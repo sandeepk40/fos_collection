@@ -26,7 +26,13 @@ class _CollectionHomeScreenState extends State<CollectionHomeScreen> {
           ],
         ),
         body: Center(
-          child: TextButton(onPressed: () {}, child: const Text("My Account")),
+          child: Column(
+            children: [
+              TextButton(onPressed: () {}, child: const Text("My Account")),
+              TextButton(
+                  onPressed: () {}, child: const Text("Account Listing Page"))
+            ],
+          ),
         ),
       ),
     );

@@ -1,1 +1,0 @@
-const String callButtonImage = "assets/images/icon_call.svg";

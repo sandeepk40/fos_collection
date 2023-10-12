@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fos_collection/features/accounts/presentation/bloc/account_listing_bloc.dart';
+import 'package:fos_collection/features/accounts/presentation/ui/accounts_listing_screen.dart';
 
 class CollectionHomeScreen extends StatefulWidget {
   final Function? onSwitchBack;
@@ -28,9 +31,18 @@ class _CollectionHomeScreenState extends State<CollectionHomeScreen> {
         body: Center(
           child: Column(
             children: [
-              TextButton(onPressed: () {}, child: const Text("My Account")),
+              TextButton(onPressed: () {
+              }, child: const Text("My Account")),
               TextButton(
-                  onPressed: () {}, child: const Text("Account Listing Page"))
+                  onPressed: () {
+                    Navigator.push(context, MaterialPageRoute(builder: (context) {
+                      return BlocProvider(
+                        create: (context) =>
+                        AccountListingBloc(null)..add(GetAccountListingEvent(allocationUser: '')),
+                        child: AccountsScreen(),
+                      );
+                    }));
+                  }, child: const Text("Account Listing Page"))
             ],
           ),
         ),

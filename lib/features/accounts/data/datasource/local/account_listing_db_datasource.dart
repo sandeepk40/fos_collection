@@ -1,6 +1,6 @@
 import 'package:fos_collection/core/utils/realm_helper.dart';
 import 'package:fos_collection/features/accounts/data/model/account_listing_response_model.dart';
-import 'package:realm/realm.dart';
+// import 'package:realm/realm.dart';
 
 abstract class AccountListingDbDataSource {
   void saveAccountListing(List<AccountListingModel> accountList);
@@ -8,11 +8,11 @@ abstract class AccountListingDbDataSource {
 }
 
 class AccountListingDbDataSourceImpl extends AccountListingDbDataSource {
-  late Realm realm;
+  // late Realm realm;
 
-  DbStatAccountDataSourceImpl([Realm? realmObject]) {
-    realm = realmObject ?? RealmHelper().openRealm();
-  }
+  // AccountListingDbDataSourceImpl([Realm? realmObject]) {
+  //   // realm = realmObject ?? RealmHelper().openRealm();
+  // }
 
   @override
   List<AccountListingModel> fetchAccountListing() {
@@ -42,8 +42,8 @@ class AccountListingDbDataSourceImpl extends AccountListingDbDataSource {
     //   );
     // }).toList();
 
-    realm.write(() {
-      // realm.addAll(list, update: true);
-    });
+    // realm.write(() {
+    //   // realm.addAll(list, update: true);
+    // });
   }
 }

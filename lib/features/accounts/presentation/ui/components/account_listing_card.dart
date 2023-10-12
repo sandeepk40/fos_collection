@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:fos_collection/core/constants/app_assests.dart';
+import 'package:fos_collection/core/constants/app_assets.dart';
 import 'package:fos_collection/core/constants/app_colors.dart';
 import 'package:fos_collection/core/constants/app_sizes.dart';
 import 'package:fos_collection/core/constants/app_strings.dart';
@@ -55,9 +55,9 @@ class AccountListingCard extends StatelessWidget {
                 style: textStyleRegularW600(
                     (accountListingEntity.caseType == CaseType.bd ||
                             accountListingEntity.caseType == CaseType.dl
-                        ? const Color(redColor)
-                        : const Color(primaryColor)),
-                    12.0),
+                        ? kRedColor
+                        : kPrimaryColor),
+                    size12),
               ),
               const SizedBox(height: size2),
               KeyValueWidget('$hpa ', accountListingEntity.hpaNumber),
@@ -92,7 +92,7 @@ class AccountListingCard extends StatelessWidget {
                         ? const SizedBox()
                         : RiskTypeWidget(
                             color: accountListingEntity.riskRatingColor ??
-                                const Color(redColor),
+                                kRedColor,
                             title: accountListingEntity.riskRatingText ?? '',
                             alignment: Alignment.centerLeft,
                           ),
@@ -126,7 +126,7 @@ class AccountListingCard extends StatelessWidget {
                 ],
               ),
               child: SvgPicture.asset(
-                callButtonImage,
+                kCallButtonImage,
               ),
             ),
           ),
@@ -138,17 +138,17 @@ class AccountListingCard extends StatelessWidget {
   }
 
   ShapeDecoration _getCardDecoration() {
-    Color borderColor = const Color(transparentColor);
+    Color borderColor = kTransparentColor;
     if (accountListingEntity.ccReffered == true) {
       if (accountListingEntity.caseType == CaseType.bd ||
           accountListingEntity.caseType == CaseType.dl) {
-        borderColor = const Color(redBorderColor);
+        borderColor = kRedBorderColor;
       } else {
-        borderColor = const Color(blackBorderColor);
+        borderColor = kBlackBorderColor;
       }
     } else if (accountListingEntity.caseType == CaseType.bd ||
         accountListingEntity.caseType == CaseType.dl) {
-      borderColor = const Color(redBorderColor);
+      borderColor = kRedBorderColor;
     }
 
     return ShapeDecoration(
@@ -158,7 +158,7 @@ class AccountListingCard extends StatelessWidget {
           side: BorderSide(color: borderColor)),
       shadows: const [
         BoxShadow(
-          color: Color(shadowColor),
+          color: kShadowColor,
           blurRadius: 10,
           offset: Offset(0, 5),
           spreadRadius: 0,
@@ -175,18 +175,18 @@ class AccountListingCard extends StatelessWidget {
       children: [
         Text(
           key,
-          style: textStyleRegularW400(const Color(textColorPrimary), size12),
+          style: textStyleRegularW400(kTextColorPrimary, size12),
         ),
         const SizedBox(height: 2),
         Text(
           value,
-          style: textStyleRegularW700(const Color(textColorPrimary), size12),
+          style: textStyleRegularW700(kTextColorPrimary, size12),
         ),
       ],
     );
   }
 
-  Widget _dividerLine({Color color = const Color(dividerColor)}) {
+  Widget _dividerLine({Color color = kDividerColor}) {
     return Container(
       width: double.infinity,
       height: 1,
@@ -201,7 +201,7 @@ class AccountListingCard extends StatelessWidget {
         margin: margin,
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
         decoration: ShapeDecoration(
-          color: const Color(textColorPrimary),
+          color: kTextColorPrimary,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.only(
               topRight: Radius.circular(circularBorder),
@@ -210,7 +210,7 @@ class AccountListingCard extends StatelessWidget {
           ),
         ),
         child: Text('CC Referred',
-            style: textStyleRegularW500(const Color(whiteColor), size12)),
+            style: textStyleRegularW500(kWhiteColor, size12)),
       ),
     );
   }

@@ -23,15 +23,15 @@ extension RiskTypeExtension on RiskTypeEnum {
   Color get riskTypeColor {
     switch (this) {
       case RiskTypeEnum.veryLowRisk:
-        return const Color(veryLowRiskColor);
+        return kVeryLowRiskColor;
       case RiskTypeEnum.lowRisk:
-        return const Color(lowRiskColor);
+        return kLowRiskColor;
       case RiskTypeEnum.mediumRisk:
-        return const Color(mediumRiskColor);
+        return kMediumRiskColor;
       case RiskTypeEnum.highRisk:
-        return const Color(highRiskColor);
+        return kHighRiskColor;
       case RiskTypeEnum.veryHighRisk:
-        return const Color(veryHighRiskColor);
+        return kVeryHighRiskColor;
       default:
         return Colors.red;
     }

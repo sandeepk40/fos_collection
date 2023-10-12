@@ -36,7 +36,7 @@ TextStyle textStyleRegularW800(Color color, double fontSize) {
 }
 
 TextStyle _baseTextStyle(
-    {Color textColor = const Color(textColorPrimary),
+    {Color textColor = kTextColorPrimary,
     FontWeight fWeight = FontWeight.w400,
     double fSize = 12}) {
   return TextStyle(
@@ -48,37 +48,36 @@ TextStyle _baseTextStyle(
 }
 
 TextStyle regularTextStyle(
-    {Color textColor = const Color(textColorPrimary),
+    {Color textColor = kTextColorPrimary,
     FontWeight fWeight = FontWeight.w400,
     double fSize = 14.00}) {
   return _baseTextStyle();
 }
 
 TextStyle semiBoldTextStyle(
-    {Color textColor = const Color(textColorPrimary),
+    {Color textColor = kTextColorPrimary,
     FontWeight fWeight = FontWeight.w600,
     double fSize = 14.00}) {
   return _baseTextStyle(fSize: fSize, textColor: textColor, fWeight: fWeight);
 }
 
-TextStyle captionBoldTextStyle(
-    {Color textColor = const Color(textColorPrimary)}) {
+TextStyle captionBoldTextStyle({Color textColor = kTextColorPrimary}) {
   return _baseTextStyle(fWeight: FontWeight.w700, textColor: textColor);
 }
 
-TextStyle captionTextStyle({Color textColor = const Color(textColorPrimary)}) {
+TextStyle captionTextStyle({Color textColor = kTextColorPrimary}) {
   return _baseTextStyle(textColor: textColor);
 }
 
 TextStyle titleTextStyle(
-    {Color textColor = const Color(textColorPrimary), double fSize = 14}) {
+    {Color textColor = kTextColorPrimary, double fSize = 14}) {
   return _baseTextStyle(
       fSize: fSize, fWeight: FontWeight.w600, textColor: textColor);
 }
 
 TextStyle calendarTabUnselectedStyle({FontWeight fWeight = FontWeight.w400}) {
   return TextStyle(
-    color: Color(unselectedTabTextColor),
+    color: kUnselectedTabTextColor,
     fontSize: 13,
     fontFamily: 'EYInterstate',
     fontWeight: fWeight,

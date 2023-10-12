@@ -1,4 +1,4 @@
-
+const allocatedAccounts = "Allocated Accounts";
 const disposalLossAmount = "Disposal Loss Amt:";
 const overdueDemand = "Overdue Demand:";
 const currentDemand = "Current Demand:";

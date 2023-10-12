@@ -6,6 +6,8 @@ import 'package:fos_collection/core/constants/app_sizes.dart';
 import 'package:fos_collection/core/constants/app_strings.dart';
 import 'package:fos_collection/core/styles/app_styles.dart';
 import 'package:fos_collection/features/accounts/domain/entities/account_listing_entity.dart';
+import 'package:fos_collection/features/accounts/presentation/ui/components/risk_type_widget.dart';
+import 'package:fos_collection/features/widgets/key_value_widget.dart';
 
 class AccountListingCard extends StatelessWidget {
   final Function()? onActionTap;
@@ -20,20 +22,17 @@ class AccountListingCard extends StatelessWidget {
     required this.accountListingEntity,
     this.circularBorder = size10,
     this.onActionTap,
-    this.padding = const EdgeInsets.symmetric(
-        horizontal: size12, vertical: size12),
-    this.margin = const EdgeInsets.symmetric(
-        horizontal: size20, vertical: size10),
+    this.padding =
+        const EdgeInsets.symmetric(horizontal: size12, vertical: size12),
+    this.margin =
+        const EdgeInsets.symmetric(horizontal: size20, vertical: size10),
   });
 
   @override
   Widget build(BuildContext context) {
     if (accountListingEntity.ccReffered == true) {
       padding = const EdgeInsets.only(
-          top: size24,
-          left: size12,
-          right: size12,
-          bottom: size12);
+          top: size24, left: size12, right: size12, bottom: size12);
       positionedDistance = size28;
     }
     return _plainCard();
@@ -56,8 +55,8 @@ class AccountListingCard extends StatelessWidget {
                 style: textStyleRegularW600(
                     (accountListingEntity.caseType == CaseType.bd ||
                             accountListingEntity.caseType == CaseType.dl
-                        ? Color(redColor)
-                        : Color(primaryColor)),
+                        ? const Color(redColor)
+                        : const Color(primaryColor)),
                     12.0),
               ),
               const SizedBox(height: size2),
@@ -81,8 +80,7 @@ class AccountListingCard extends StatelessWidget {
                         accountListingEntity.caseType == CaseType.dl ||
                                 accountListingEntity.caseType == CaseType.bd
                             ? const SizedBox()
-                            : KeyValueWidget(
-                                '$currentDemand ',
+                            : KeyValueWidget('$currentDemand ',
                                 accountListingEntity.currentDemand.toString(),
                                 isBold: true),
                       ],
@@ -94,7 +92,7 @@ class AccountListingCard extends StatelessWidget {
                         ? const SizedBox()
                         : RiskTypeWidget(
                             color: accountListingEntity.riskRatingColor ??
-                                Color(redColor),
+                                const Color(redColor),
                             title: accountListingEntity.riskRatingText ?? '',
                             alignment: Alignment.centerLeft,
                           ),
@@ -177,14 +175,12 @@ class AccountListingCard extends StatelessWidget {
       children: [
         Text(
           key,
-          style:
-              textStyleRegularW400(Color(textColorPrimary), size12),
+          style: textStyleRegularW400(const Color(textColorPrimary), size12),
         ),
         const SizedBox(height: 2),
         Text(
           value,
-          style:
-              textStyleRegularW700(Color(textColorPrimary), size12),
+          style: textStyleRegularW700(const Color(textColorPrimary), size12),
         ),
       ],
     );
@@ -205,7 +201,7 @@ class AccountListingCard extends StatelessWidget {
         margin: margin,
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
         decoration: ShapeDecoration(
-          color: Color(textColorPrimary),
+          color: const Color(textColorPrimary),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.only(
               topRight: Radius.circular(circularBorder),
@@ -214,8 +210,7 @@ class AccountListingCard extends StatelessWidget {
           ),
         ),
         child: Text('CC Referred',
-            style: textStyleRegularW500(
-                Color(whiteColor), size12)),
+            style: textStyleRegularW500(const Color(whiteColor), size12)),
       ),
     );
   }

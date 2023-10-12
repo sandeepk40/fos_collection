@@ -14,4 +14,5 @@ const Color kPrimaryColor = Color(0XFF0C0404);
 const Color kShadowColor = Color(0XFF19000000);
 const Color kDividerColor = Color(0XFFDFDFDF);
 const Color kWhiteColor = Color(0XFFFFFFFF);
+const Color kBlackColor = Color(0XFF000000);
 const Color kUnselectedTabTextColor = Color(0XFF2E2E38);

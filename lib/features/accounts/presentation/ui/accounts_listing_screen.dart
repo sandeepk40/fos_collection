@@ -45,16 +45,22 @@ class _AccountsScreenState extends State<AccountsScreen> {
         subTitle: '$caseCount cases',
         actions: <Widget>[
           IconButton(
-            icon: const Icon(Icons.search),
+            icon: const Icon(
+                color: kBlackColor,
+                Icons.search),
             onPressed: () {},
           ),
           IconButton(
-            icon: const Icon(Icons.more_vert),
+            icon: const Icon(
+                color: kBlackColor,
+                Icons.more_vert),
             onPressed: () {},
           ),
         ],
         leading: IconButton(
-            icon: const Icon(Icons.arrow_back),
+            icon: const Icon(
+                color: kBlackColor,
+                Icons.arrow_back),
             tooltip: 'BackIcon',
             onPressed: () {
               Navigator.pop(context);

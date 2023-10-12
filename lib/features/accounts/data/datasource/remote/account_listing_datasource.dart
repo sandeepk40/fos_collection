@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:fos_collection/core/error/exception_to_failure_mapper.dart';
 import 'package:fos_collection/core/network/api_config.dart';
-import 'package:mfin/feature/account_listing/data/models/account_response_model.dart';
+import 'package:fos_collection/features/accounts/data/model/account_response_model.dart';
 
 abstract class AccountListingDataSource {
   Future<AccountResponseModel> fetchAccountListing();

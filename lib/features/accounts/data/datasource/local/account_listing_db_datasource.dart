@@ -1,6 +1,5 @@
 import 'package:fos_collection/core/utils/realm_helper.dart';
-import 'package:mfin/core/utils/realm_helper.dart';
-import 'package:mfin/feature/account_listing/data/models/account_listing_response_model.dart';
+import 'package:fos_collection/features/accounts/data/model/account_listing_response_model.dart';
 import 'package:realm/realm.dart';
 
 abstract class AccountListingDbDataSource {
@@ -9,7 +8,6 @@ abstract class AccountListingDbDataSource {
 }
 
 class AccountListingDbDataSourceImpl extends AccountListingDbDataSource {
-
   late Realm realm;
 
   DbStatAccountDataSourceImpl([Realm? realmObject]) {
@@ -48,5 +46,4 @@ class AccountListingDbDataSourceImpl extends AccountListingDbDataSource {
       // realm.addAll(list, update: true);
     });
   }
-
 }

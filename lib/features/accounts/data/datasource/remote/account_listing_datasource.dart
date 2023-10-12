@@ -1,0 +1,26 @@
+import 'package:dio/dio.dart';
+import 'package:fos_collection/core/error/exception_to_failure_mapper.dart';
+import 'package:fos_collection/core/network/api_config.dart';
+import 'package:mfin/feature/account_listing/data/models/account_response_model.dart';
+
+abstract class AccountListingDataSource {
+  Future<AccountResponseModel> fetchAccountListing();
+}
+
+class AccountListingDataSourceImpl implements AccountListingDataSource {
+  late Dio dio;
+
+  AccountListingDataSourceImpl([Dio? dioObject]) {
+    dio = dioObject ?? Dio();
+  }
+
+  @override
+  Future<AccountResponseModel> fetchAccountListing() async {
+    Response response = await dio.get(getAllotedAccountsUrl);
+    if (response.statusCode == 200) {
+      return AccountResponseModel.fromJson(response.data);
+    } else {
+      throw exceptionToFailure(response.statusCode);
+    }
+  }
+}

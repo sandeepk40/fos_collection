@@ -30,7 +30,9 @@ class AccountListingRepositoryImpl extends AccountListingRepository {
       var listAccountsData =
           await accountListingDataSource.fetchAccountListing();
       List<AccountListingEntity> listAccounts = [];
-      listAccounts = listAccountsData.data != null ? mapAccountListingEntity(listAccountsData.data!.account) : [];
+      listAccounts = listAccountsData.data != null
+          ? mapAccountListingEntity(listAccountsData.data!.account)
+          : [];
       return Right(listAccounts);
     } catch (e) {
       return Left(e as Failure);

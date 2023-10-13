@@ -18,16 +18,16 @@ class AccountListingItemModel {
       required this.accountStatus,});
 
   AccountListingItemModel.fromJson(dynamic json) {
-    hpaNumber = json['hpaNumber'];
-    firstName = json['customerFirstName'];
-    middleName = json['customerMiddleName'];
-    lastName = json['customerLastName'];
+    hpaNumber = json['loanAccountNumber'];
+    firstName = json['firstName'];
+    middleName = json['middleName'];
+    lastName = json['lastName'];
     overdueDemand = json['overdueDemand'];
     currentDemand = json['currentDemand'];
     riskRating = json['riskRating'];
     openingDPD = json ['openingDPD'];
     isCCReferred = json['isCCReferred'];
-    dueDate = json['dueDate'];
+    dueDate = json['dueData'];
     badDebtDate = json['badDebtDate'];
     lastEmiDate = json['lastEmiDate'];
     disposalLossAmount = json['disposalLossAmount'];
@@ -57,16 +57,16 @@ class AccountListingItemModel {
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
-    map['hpaNumber'] = hpaNumber;
-    map['customerFirstName'] = firstName;
-    map['customerMiddleName'] = middleName;
-    map['customerLastName'] = lastName;
+    map['loanAccountNumber'] = hpaNumber;
+    map['firstName'] = firstName;
+    map['middleName'] = middleName;
+    map['lastName'] = lastName;
     map['overdueDemand'] = overdueDemand ?? 0.0;
     map['currentDemand'] = currentDemand ?? 0.0;
     map['riskRating'] = riskRating;
     map['openingDPD'] = openingDPD;
     map['isCCReferred'] = isCCReferred;
-    map['dueDate'] = dueDate;
+    map['dueData'] = dueDate;
     map['badDebtDate'] = badDebtDate;
     map['lastEmiDate'] = lastEmiDate;
     map['disposalLossAmount'] = disposalLossAmount;

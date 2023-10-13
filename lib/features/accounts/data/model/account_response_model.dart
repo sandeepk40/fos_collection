@@ -8,7 +8,7 @@ class AccountListingResponseModel {
 
   AccountListingResponseModel.fromJson(Map<String, dynamic> json) {
     status = json['status'];
-    data = json['data'];
+    data = AccountListingDetailsModel.fromJson(json['data']);
   }
 
   Map<String, dynamic> toJson() {

@@ -31,9 +31,9 @@ class AccountListingDetailsModel {
   });
 
   AccountListingDetailsModel.fromJson(dynamic json) {
-    if (json['account'] != null) {
+    if (json['Accounts'] != null) {
       account = [];
-      json['account'].forEach((v) {
+      json['Accounts'].forEach((v) {
         account.add(AccountListingItemModel.fromJson(v));
       });
     }
@@ -42,7 +42,7 @@ class AccountListingDetailsModel {
   
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
-    map['account'] = account.map((v) => v.toJson()).toList();
+    map['Accounts'] = account.map((v) => v.toJson()).toList();
     map['totalCount'] = totalCount;
     return map;
   }

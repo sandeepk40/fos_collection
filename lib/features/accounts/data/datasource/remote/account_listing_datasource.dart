@@ -4,7 +4,7 @@ import 'package:fos_collection/core/network/api_config.dart';
 import 'package:fos_collection/features/accounts/data/model/account_response_model.dart';
 
 abstract class AccountListingDataSource {
-  Future<AccountResponseModel> fetchAccountListing();
+  Future<AccountListingResponseModel> fetchAccountListing();
 }
 
 class AccountListingDataSourceImpl implements AccountListingDataSource {
@@ -15,10 +15,10 @@ class AccountListingDataSourceImpl implements AccountListingDataSource {
   }
 
   @override
-  Future<AccountResponseModel> fetchAccountListing() async {
+  Future<AccountListingResponseModel> fetchAccountListing() async {
     Response response = await dio.get(getAllotedAccountsUrl);
     if (response.statusCode == 200) {
-      return AccountResponseModel.fromJson(response.data);
+      return AccountListingResponseModel.fromJson(response.data);
     } else {
       throw exceptionToFailure(response.statusCode);
     }

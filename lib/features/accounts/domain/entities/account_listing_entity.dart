@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 class AccountListingEntity {
   AccountListingEntity({
     required this.accountName,
-    required this.hpaNumber,
+    required this.loanAccountNumber,
     required this.amount,
     this.currentDemand,
     this.riskType,
@@ -19,7 +19,7 @@ class AccountListingEntity {
   });
 
   final String accountName;
-  final String hpaNumber;
+  final String loanAccountNumber;
   final double amount;
   final double? currentDemand;
   final String? lastEmiDate;

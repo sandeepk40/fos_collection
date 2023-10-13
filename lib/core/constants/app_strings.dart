@@ -9,3 +9,4 @@ const badDebtDate = "Bad Debt Date";
 const dlDate = "DL Date";
 const lastEmiDate = "Last EMI Date";
 const hpa = "HPA:";
+const ccReffered = 'CC Referred';

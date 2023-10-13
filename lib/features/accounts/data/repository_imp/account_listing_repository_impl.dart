@@ -30,7 +30,7 @@ class AccountListingRepositoryImpl extends AccountListingRepository {
       var listAccountsData =
           await accountListingDataSource.fetchAccountListing();
       List<AccountListingEntity> listAccounts =
-          mapAccountListingEntity(listAccountsData.account);
+          mapAccountListingEntity(listAccountsData.data!.account);
       return Right(listAccounts);
     } catch (e) {
       return Left(e as Failure);
@@ -38,7 +38,7 @@ class AccountListingRepositoryImpl extends AccountListingRepository {
   }
 
   List<AccountListingEntity> mapAccountListingEntity(
-      List<AccountListingModel> accountListing) {
+      List<AccountListingItemModel> accountListing) {
     return accountListing
         .map((account) => AccountListingEntity(
             hpaNumber: account.hpaNumber,
@@ -98,7 +98,7 @@ class AccountListingRepositoryImpl extends AccountListingRepository {
   }
 
   List<AccountListingEntity> getAccountListingOffline() {
-    List<AccountListingModel> list =
+    List<AccountListingItemModel> list =
         accountListingDbDataSource.fetchAccountListing();
     List<AccountListingEntity> resultList = [];
     return resultList;

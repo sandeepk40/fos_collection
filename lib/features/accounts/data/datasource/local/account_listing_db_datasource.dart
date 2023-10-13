@@ -3,8 +3,8 @@ import 'package:fos_collection/features/accounts/data/model/account_listing_resp
 // import 'package:realm/realm.dart';
 
 abstract class AccountListingDbDataSource {
-  void saveAccountListing(List<AccountListingModel> accountList);
-  List<AccountListingModel> fetchAccountListing();
+  void saveAccountListing(List<AccountListingItemModel> accountList);
+  List<AccountListingItemModel> fetchAccountListing();
 }
 
 class AccountListingDbDataSourceImpl extends AccountListingDbDataSource {
@@ -15,14 +15,14 @@ class AccountListingDbDataSourceImpl extends AccountListingDbDataSource {
   // }
 
   @override
-  List<AccountListingModel> fetchAccountListing() {
-    List<AccountListingModel> list = [];
+  List<AccountListingItemModel> fetchAccountListing() {
+    List<AccountListingItemModel> list = [];
     // return realm.all<AccountListingModel>().toList();
     return list;
   }
 
   @override
-  void saveAccountListing(List<AccountListingModel> accountList) {
+  void saveAccountListing(List<AccountListingItemModel> accountList) {
     // var list = accountList.map((account) {
     //   return AccountListingModel(
     //     // account.hpaNumber,

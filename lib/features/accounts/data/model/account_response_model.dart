@@ -1,23 +1,45 @@
 import 'package:fos_collection/features/accounts/data/model/account_listing_response_model.dart';
 
-class AccountResponseModel {
-  AccountResponseModel({
+class AccountListingResponseModel {
+  String? status;
+  AccountListingDetailsModel? data;
+
+  AccountListingResponseModel({this.status, this.data});
+
+  AccountListingResponseModel.fromJson(Map<String, dynamic> json) {
+    status = json['status'];
+    data = json['data'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final data = <String, dynamic>{};
+    data['status'] = status;
+    if (this.data != null) {
+      data['data'] = this.data!.toJson();
+    }
+    return data;
+  }
+}
+
+class AccountListingDetailsModel {
+  List<AccountListingItemModel> account = [];
+  int? totalCount;
+
+  AccountListingDetailsModel({
     required this.account,
     this.totalCount,
   });
 
-  AccountResponseModel.fromJson(dynamic json) {
+  AccountListingDetailsModel.fromJson(dynamic json) {
     if (json['account'] != null) {
       account = [];
       json['account'].forEach((v) {
-        account.add(AccountListingModel.fromJson(v));
+        account.add(AccountListingItemModel.fromJson(v));
       });
     }
     totalCount = json['totalCount'];
   }
-  List<AccountListingModel> account = [];
-  int? totalCount;
-
+  
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
     map['account'] = account.map((v) => v.toJson()).toList();

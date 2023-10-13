@@ -1,5 +1,5 @@
-class AccountListingModel {
-  AccountListingModel({
+class AccountListingItemModel {
+  AccountListingItemModel({
       required this.hpaNumber,
       required this.firstName,
       this.middleName,
@@ -17,7 +17,7 @@ class AccountListingModel {
       this.currentDPD, 
       required this.accountStatus,});
 
-  AccountListingModel.fromJson(dynamic json) {
+  AccountListingItemModel.fromJson(dynamic json) {
     hpaNumber = json['hpaNumber'];
     firstName = json['customerFirstName'];
     middleName = json['customerMiddleName'];

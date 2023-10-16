@@ -1,0 +1,23 @@
+# melos_managed_dependency_overrides: config,dls,localization,network,storage
+dependency_overrides:
+  config:
+    path: ../packages/config
+  dls:
+    path: ../packages/dls
+  localization:
+    path: ../packages/localization
+  network:
+    path: ../packages/network
+  storage:
+    path: ../packages/storage
+  database:
+    path: ../packages/database
+  notifications:
+    path: ../packages/notifications
+  fnc:
+    path: ../packages/fnc
+  logger:
+    path: ../packages/logger
+  mastersync:
+    path: ../packages/mastersync
+

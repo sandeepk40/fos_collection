@@ -14,11 +14,23 @@ dependencies:
   realm: 1.2.0
   flutter_bloc:
   equatable: ^2.0.5
-  dio: ^5.3.3
+  dio: ^5.2.1+1
   connectivity_plus: ^4.0.2
   dartz: ^0.10.1
-  intl: ^0.18.1
+  intl: ^0.17.0
   flutter_svg:
+
+  # Internal plugins
+  storage: 0.0.1
+  network: 0.0.1
+  config: 0.0.1
+  localization: 0.0.1
+  dls: 0.0.1
+  database: 0.0.1
+  notifications: 0.0.1
+  fnc: 0.0.1
+  mastersync: 0.0.1
+  logger: 0.0.1
 
 dev_dependencies:
   flutter_test:

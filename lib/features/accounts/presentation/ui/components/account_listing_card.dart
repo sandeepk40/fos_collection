@@ -60,7 +60,7 @@ class AccountListingCard extends StatelessWidget {
                     size12),
               ),
               const SizedBox(height: size2),
-              KeyValueWidget('$hpa ', accountListingEntity.hpaNumber),
+              KeyValueWidget('$hpa ', accountListingEntity.loanAccountNumber),
               const SizedBox(height: size12),
               Row(
                 children: [
@@ -209,7 +209,7 @@ class AccountListingCard extends StatelessWidget {
             ),
           ),
         ),
-        child: Text('CC Referred',
+        child: Text(ccReffered,
             style: textStyleRegularW500(kWhiteColor, size12)),
       ),
     );

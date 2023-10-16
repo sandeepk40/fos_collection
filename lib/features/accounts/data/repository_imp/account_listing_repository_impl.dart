@@ -45,7 +45,7 @@ class AccountListingRepositoryImpl extends AccountListingRepository {
       List<AccountListingItemModel> accountListing) {
     return accountListing
         .map((account) => AccountListingEntity(
-            hpaNumber: account.hpaNumber,
+            loanAccountNumber: account.loanAccountNumber,
             accountName: account.firstName +
                 (account.middleName ?? "") +
                 account.lastName,

@@ -1,8 +1,28 @@
 class AccountListingItemModel {
+  late String loanAccountNumber;
+  late String firstName;
+  late String? middleName;
+  late String? fatherName;
+  late String lastName;
+  late String accountStatus;
+  late double? overdueDemand;
+  late double? currentDemand;
+  late int riskRating;
+  late int? openingDPD;
+  late int? currentDPD;
+  late bool isCCReferred;
+  late int? dueDate;
+  late int? badDebtDate;
+  late int? lastEmiDate;
+  late int? dlDate;
+  late double? disposalLossAmount;
+  late int? disposalLossDate;
+  
   AccountListingItemModel({
-      required this.hpaNumber,
+      required this.loanAccountNumber,
       required this.firstName,
       this.middleName,
+      this.fatherName,
       required this.lastName,
       this.overdueDemand, 
       this.currentDemand, 
@@ -18,9 +38,10 @@ class AccountListingItemModel {
       required this.accountStatus,});
 
   AccountListingItemModel.fromJson(dynamic json) {
-    hpaNumber = json['loanAccountNumber'];
+    loanAccountNumber = json['loanAccountNumber'];
     firstName = json['firstName'];
     middleName = json['middleName'];
+    fatherName = json['fatherName'];
     lastName = json['lastName'];
     overdueDemand = json['overdueDemand'];
     currentDemand = json['currentDemand'];
@@ -37,29 +58,12 @@ class AccountListingItemModel {
     disposalLossDate = json['disposalLossDate'];
   }
 
-  late String hpaNumber;
-  late String firstName;
-  late String? middleName;
-  late String lastName;
-  late String accountStatus;
-  late double? overdueDemand;
-  late double? currentDemand;
-  late int riskRating;
-  late int? openingDPD;
-  late int? currentDPD;
-  late bool isCCReferred;
-  late int? dueDate;
-  late int? badDebtDate;
-  late int? lastEmiDate;
-  late int? dlDate;
-  late double? disposalLossAmount;
-  late int? disposalLossDate;
-
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
-    map['loanAccountNumber'] = hpaNumber;
+    map['loanAccountNumber'] = loanAccountNumber;
     map['firstName'] = firstName;
     map['middleName'] = middleName;
+    map['fatherName'] = fatherName;
     map['lastName'] = lastName;
     map['overdueDemand'] = overdueDemand ?? 0.0;
     map['currentDemand'] = currentDemand ?? 0.0;

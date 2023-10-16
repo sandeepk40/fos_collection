@@ -18,16 +18,26 @@ class RiskTypeWidget extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.end,
       children: [
-        Container(
-          width: size6,
-          height: size6,
-          decoration: ShapeDecoration(
-            color: color,
-            shape: const OvalBorder(),
+        Expanded(
+          child: Align(
+            alignment: alignment,
+            child: Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text: '•',
+                    style: textStyleRegularW600(color, size16),
+                  ),
+                  const TextSpan(text: ' '),
+                  TextSpan(
+                    text: title,
+                    style: textStyleRegularW600(color, size12),
+                  ),
+                ],
+              ),
+            ),
           ),
-        ),
-        const SizedBox(width: size4),
-        Text(title, style: textStyleRegularW600(color, 12.0)),
+        )
       ],
     );
   }

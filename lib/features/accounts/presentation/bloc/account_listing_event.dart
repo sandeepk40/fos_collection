@@ -4,10 +4,7 @@ part of 'account_listing_bloc.dart';
 abstract class AccountListingEvent {}
 
 class GetAccountListingEvent extends AccountListingEvent {
-  final String allocationUser;
-  final String? lastSyncDate;
-  final int? pageNumber;
-  final int? pageSize;
+  final AccountListingReqModel? accountListingReqModel;
   GetAccountListingEvent(
-      {required this.allocationUser, this.lastSyncDate, this.pageNumber, this.pageSize});
+      {this.accountListingReqModel});
 }

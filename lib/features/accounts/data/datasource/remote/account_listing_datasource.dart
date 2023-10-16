@@ -1,10 +1,12 @@
 import 'package:dio/dio.dart';
 import 'package:fos_collection/core/error/exception_to_failure_mapper.dart';
 import 'package:fos_collection/core/network/api_config.dart';
+import 'package:fos_collection/features/accounts/data/model/account_listing_request_model.dart';
 import 'package:fos_collection/features/accounts/data/model/account_response_model.dart';
 
 abstract class AccountListingDataSource {
-  Future<AccountListingResponseModel> fetchAccountListing();
+  Future<AccountListingResponseModel> fetchAccountListing(
+      {AccountListingReqModel? accountListingReqModel});
 }
 
 class AccountListingDataSourceImpl implements AccountListingDataSource {
@@ -15,7 +17,8 @@ class AccountListingDataSourceImpl implements AccountListingDataSource {
   }
 
   @override
-  Future<AccountListingResponseModel> fetchAccountListing() async {
+  Future<AccountListingResponseModel> fetchAccountListing(
+      {AccountListingReqModel? accountListingReqModel}) async {
     Response response = await dio.get(getAllotedAccountsUrl);
     if (response.statusCode == 200) {
       return AccountListingResponseModel.fromJson(response.data);

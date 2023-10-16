@@ -38,7 +38,7 @@ class _CollectionHomeScreenState extends State<CollectionHomeScreen> {
                     Navigator.push(context, MaterialPageRoute(builder: (context) {
                       return BlocProvider(
                         create: (context) =>
-                        AccountListingBloc(null)..add(GetAccountListingEvent(allocationUser: '')),
+                        AccountListingBloc(null)..add(GetAccountListingEvent()),
                         child: AccountsScreen(),
                       );
                     }));

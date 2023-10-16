@@ -4,6 +4,7 @@ import 'package:fos_collection/core/extensions/enum_extensions.dart';
 import 'package:fos_collection/core/network/network_info.dart';
 import 'package:fos_collection/features/accounts/data/datasource/local/account_listing_db_datasource.dart';
 import 'package:fos_collection/features/accounts/data/datasource/remote/account_listing_datasource.dart';
+import 'package:fos_collection/features/accounts/data/model/account_listing_request_model.dart';
 import 'package:fos_collection/features/accounts/data/model/account_listing_response_model.dart';
 import 'package:fos_collection/features/accounts/domain/entities/account_listing_entity.dart';
 import 'package:fos_collection/features/accounts/domain/repositories/account_listing_repository.dart';
@@ -20,15 +21,16 @@ class AccountListingRepositoryImpl extends AccountListingRepository {
     required this.accountListingDbDataSource,
   });
 
+
   @override
-  Future<Either<Failure, List<AccountListingEntity>>>
-      fetchAccountListing() async {
+  Future<Either<Failure, List<AccountListingEntity>>> fetchAccountListing(
+      {AccountListingReqModel? accountListingReqModel}) async {
     if (await networkInfo.isConnected == false) {
       return Right(getAccountListingOffline());
     }
     try {
-      var listAccountsData =
-          await accountListingDataSource.fetchAccountListing();
+      var listAccountsData = await accountListingDataSource.fetchAccountListing(
+          accountListingReqModel: accountListingReqModel);
       List<AccountListingEntity> listAccounts = [];
       listAccounts = listAccountsData.data != null
           ? mapAccountListingEntity(listAccountsData.data!.account)

@@ -5,6 +5,7 @@ import 'package:fos_collection/core/constants/app_colors.dart';
 import 'package:fos_collection/core/constants/app_sizes.dart';
 import 'package:fos_collection/core/constants/app_strings.dart';
 import 'package:fos_collection/core/styles/app_styles.dart';
+import 'package:fos_collection/features/accounts/data/model/account_listing_request_model.dart';
 import 'package:fos_collection/features/accounts/domain/entities/account_listing_entity.dart';
 import 'package:fos_collection/features/accounts/domain/entities/filter_category_entity.dart';
 import 'package:fos_collection/features/accounts/domain/entities/search_filter_entity.dart';
@@ -33,7 +34,15 @@ class _AccountsScreenState extends State<AccountsScreen> {
 
   void _loadMoreData() {
     if (_scrollController.position.pixels ==
-        _scrollController.position.maxScrollExtent) {}
+        _scrollController.position.maxScrollExtent) {
+      if (!context.read<AccountListingBloc>().isDataLoading &&
+          !context.read<AccountListingBloc>().isReachMax) {
+        AccountListingReqModel accountListingReqModel =
+            AccountListingReqModel(allocationUser: '');
+        context.read<AccountListingBloc>().add(GetAccountListingEvent(
+            accountListingReqModel: accountListingReqModel));
+      }
+    }
   }
 
   @override
@@ -45,22 +54,16 @@ class _AccountsScreenState extends State<AccountsScreen> {
         subTitle: '$caseCount cases',
         actions: <Widget>[
           IconButton(
-            icon: const Icon(
-                color: kBlackColor,
-                Icons.search),
+            icon: const Icon(color: kBlackColor, Icons.search),
             onPressed: () {},
           ),
           IconButton(
-            icon: const Icon(
-                color: kBlackColor,
-                Icons.more_vert),
+            icon: const Icon(color: kBlackColor, Icons.more_vert),
             onPressed: () {},
           ),
         ],
         leading: IconButton(
-            icon: const Icon(
-                color: kBlackColor,
-                Icons.arrow_back),
+            icon: const Icon(color: kBlackColor, Icons.arrow_back),
             tooltip: 'BackIcon',
             onPressed: () {
               Navigator.pop(context);
@@ -81,16 +84,39 @@ class _AccountsScreenState extends State<AccountsScreen> {
             listener: (context, state) {},
             builder: (context, state) {
               if (state is AccountListingLoadedState) {
-                return _buildListView(state.listAccounts, state.loadMore);
-              } else {
+                if (state.listAccounts.isNotEmpty) {
+                  return _buildListView(state.listAccounts, state.loadMore);
+                } else {
+                  return _noDatafound();
+                }
+              } else if (state is AccountListingInitial) {
                 return Expanded(
                     child: const Center(child: CircularProgressIndicator()));
+              } else {
+                if (context
+                    .read<AccountListingBloc>()
+                    .listAccounts
+                    .isNotEmpty) {
+                  return _buildListView(
+                      context.read<AccountListingBloc>().listAccounts, false);
+                } else {
+                  return _noDatafound();
+                }
               }
             },
           ),
         ],
       ),
     );
+  }
+
+  Widget _noDatafound() {
+    return Expanded(
+        child: const Center(
+      child: Text(
+        'No Data found',
+      ),
+    ));
   }
 
   Widget _buildListView(

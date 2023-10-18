@@ -50,7 +50,7 @@ class _AccountsScreenState extends State<AccountsScreen> {
     return Scaffold(
       backgroundColor: kWhiteColor,
       appBar: CustomAppBar(
-        title: allocatedAccounts,
+        title: kAllocatedAccounts,
         subTitle: '$caseCount cases',
         actions: <Widget>[
           IconButton(

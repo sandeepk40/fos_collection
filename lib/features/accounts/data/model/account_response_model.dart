@@ -1,10 +1,12 @@
 import 'package:fos_collection/features/accounts/data/model/account_listing_response_model.dart';
+import 'package:network/endpoints/common/error_response.dart';
 
 class AccountListingResponseModel {
-  String? status;
+  String status = '';
   AccountListingDetailsModel? data;
+  ErrorResponse? errorResponse;
 
-  AccountListingResponseModel({this.status, this.data});
+  AccountListingResponseModel({required this.status, this.data,this.errorResponse});
 
   AccountListingResponseModel.fromJson(Map<String, dynamic> json) {
     status = json['status'];

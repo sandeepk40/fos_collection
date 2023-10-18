@@ -1,3 +1,4 @@
+const kPackageName = "fos_collection";
 const allocatedAccounts = "Allocated Accounts";
 const disposalLossAmount = "Disposal Loss Amt:";
 const overdueDemand = "Overdue Demand:";

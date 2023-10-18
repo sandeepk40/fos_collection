@@ -1,27 +1,17 @@
+import 'package:dls/assets/constants.dart';
+import 'package:dls/assets/f_o_s_icons_icons.dart';
+import 'package:dls/colors/app_color.dart';
+import 'package:dls/colors/app_theme_context_extension.dart';
 import 'package:flutter/material.dart';
-import 'package:fos_collection/core/constants/app_colors.dart';
-import 'package:fos_collection/core/styles/app_styles.dart';
 import 'package:fos_collection/features/accounts/domain/entities/filter_category_entity.dart';
 
 class SearchFilterItem extends StatelessWidget {
   final FilterCategoryEntity filterCategory;
-  final Color colorSelectedView;
-  final Color colorUnSelectedView;
-  final Color borderColorSelected;
-  final Color borderColorUnSelected;
   final double borderWidth;
-  final Color backgroundSelected;
-  final Color backgroundUnSelected;
 
   SearchFilterItem({
     required this.filterCategory,
-    this.borderColorSelected = kPrimaryColor,
-    this.borderColorUnSelected = kPrimaryColor,
-    this.colorSelectedView = kWhiteColor,
-    this.colorUnSelectedView = kPrimaryColor,
-    this.borderWidth = 1,
-    this.backgroundSelected = kPrimaryColor,
-    this.backgroundUnSelected = kWhiteColor,
+    this.borderWidth = Constants.kSize1_2,
   });
 
   @override
@@ -29,47 +19,78 @@ class SearchFilterItem extends StatelessWidget {
     return Container(
       decoration: ShapeDecoration(
           color: !filterCategory.isSelected
-              ? backgroundUnSelected
-              : backgroundSelected,
+              ? context.getColor(AppColor.primary_white)
+              : context.getColor(AppColor.secondary_blue),
           shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(10.0),
+              borderRadius: BorderRadius.circular(Constants.kBorderRadius10),
               side: BorderSide(
                   width: borderWidth,
                   color: filterCategory.isSelected
-                      ? borderColorSelected
-                      : borderColorUnSelected))),
+                      ? context.getColor(AppColor.secondary_blue)
+                      : context.getColor(AppColor.secondary_blue)))),
       child: Padding(
-        padding: const EdgeInsets.all(8.0),
+        padding: const EdgeInsets.all(Constants.kPadding8),
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(filterCategory.categoryName,
-                style: textStyleRegularW400(
-                    filterCategory.isSelected
-                        ? colorSelectedView
-                        : colorUnSelectedView,
-                    15.0)),
-            filterCategory.count.isNotEmpty
-                ? Text(' (' + filterCategory.count + ')',
-                    style: textStyleRegularW400(
-                        filterCategory.isSelected
-                            ? colorSelectedView
-                            : colorUnSelectedView,
-                        15.0))
+            filterCategory.filterCategoryType == FilterCategoryType.filter
+                ? Padding(
+                    padding: const EdgeInsets.only(right: Constants.kPadding8),
+                    child: Icon(
+                      FOSIcons.filter_icon,
+                      color: filterCategory.isSelected
+                          ? context.getColor(AppColor.primary_white)
+                          : context.getColor(AppColor.secondary_blue),
+                      size: Constants.kSize12,
+                    ),
+                  )
                 : SizedBox(),
-            filterCategory.icon.isNotEmpty
-                ? SizedBox(
-                    height: 20.0,
-                    width: 25.0,
-                    child: IconButton(
-                        onPressed: () {},
-                        padding: EdgeInsets.zero,
-                        constraints: BoxConstraints(),
-                        icon: ImageIcon(
-                          AssetImage(filterCategory.icon),
-                          color: filterCategory.isSelected
-                              ? colorSelectedView
-                              : colorUnSelectedView,
-                        )),
+            Center(
+              child: Text(filterCategory.categoryName,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: filterCategory.isSelected
+                          ? context.getColor(AppColor.primary_white)
+                          : context.getColor(AppColor.secondary_blue))),
+            ),
+            filterCategory.count.isNotEmpty
+                ? Padding(
+                    padding: const EdgeInsets.only(left: Constants.kPadding8),
+                    child: Container(
+                      width: Constants.kSize18,
+                      // Adjust the width and height as needed
+                      height: Constants.kSize18,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: context.getColor(AppColor
+                            .primary_white), // White circular background
+                      ),
+                      child: Center(
+                        child: Text(
+                          filterCategory.count,
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodyMedium
+                              ?.copyWith(
+                                color: filterCategory.isSelected
+                                    ? context.getColor(AppColor.secondary_blue)
+                                    : context.getColor(AppColor.primary_white),
+                              ),
+                        ),
+                      ),
+                    ),
+                  )
+                : SizedBox(),
+            filterCategory.filterCategoryType == FilterCategoryType.sort
+                ? Padding(
+                    padding: const EdgeInsets.only(left: Constants.kPadding8),
+                    child: Icon(
+                      FOSIcons.drop_down_down_arrow,
+                      color: filterCategory.isSelected
+                          ? context.getColor(AppColor.primary_white)
+                          : context.getColor(AppColor.secondary_blue),
+                      size: Constants.kSize12,
+                    ),
                   )
                 : SizedBox(),
           ],

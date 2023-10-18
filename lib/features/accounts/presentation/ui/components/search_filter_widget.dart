@@ -1,6 +1,6 @@
+import 'package:dls/assets/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:fos_collection/core/constants/app_colors.dart';
 import 'package:fos_collection/features/accounts/domain/entities/main_filter_category_entity.dart';
 import 'package:fos_collection/features/accounts/domain/entities/search_filter_entity.dart';
 import 'package:fos_collection/features/accounts/presentation/ui/components/item_search_filter_widget.dart';
@@ -9,34 +9,22 @@ class SearchFilterWidget extends StatelessWidget {
   final SearchFilterEntity searchFilterModel;
   final Function? itemSelection;
   final Function(List<MainFilterCategoryEntity>)? selectedFilterClosure;
-  final Color colorSelectedView;
-  final Color colorUnSelectedView;
-  final Color borderColorSelected;
-  final Color borderColorUnSelected;
   final double borderWidth;
   final double spaceBetweenItems;
-  final Color backgroundSelected;
-  final Color backgroundUnSelected;
 
   SearchFilterWidget({
     required this.searchFilterModel,
     this.itemSelection,
     this.selectedFilterClosure,
-    this.borderColorSelected = kPrimaryColor,
-    this.borderColorUnSelected = kPrimaryColor,
-    this.colorSelectedView = kWhiteColor,
-    this.colorUnSelectedView = kPrimaryColor,
-    this.borderWidth = 1,
-    this.spaceBetweenItems = 5,
-    this.backgroundSelected = kPrimaryColor,
-    this.backgroundUnSelected = kWhiteColor,
+    this.borderWidth = Constants.kSize1_2,
+    this.spaceBetweenItems = Constants.kSize10,
   });
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       width: double.infinity,
-      height: 40.0,
+      height: Constants.kSize40,
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         child: Row(

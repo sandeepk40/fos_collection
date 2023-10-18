@@ -3,7 +3,13 @@ class FilterCategoryEntity{
   String categoryName;
   String catgeoryId;
   String count;
-  String icon;
+  FilterCategoryType? filterCategoryType;
   bool isSelected;
-  FilterCategoryEntity({required this.categoryName, this.catgeoryId = '',this.icon = '',this.isSelected = false,this.count = ''});
+  FilterCategoryEntity({required this.categoryName, this.catgeoryId = '',this.filterCategoryType = FilterCategoryType.none,this.isSelected = false,this.count = ''});
+}
+
+enum FilterCategoryType{
+  filter,
+  sort,
+  none
 }

@@ -43,6 +43,12 @@ dev_dependencies:
 # The following section is specific to Flutter packages.
 flutter:
   uses-material-design: true
+
+  assets:
+    - packages/fos_collection/assets/images/icon_call.svg
+    - packages/fos_collection/assets/images/filter.png
+    - packages/fos_collection/assets/images/down_arrow.png
+
   plugin:
     platforms:
       android:
@@ -50,6 +56,4 @@ flutter:
         pluginClass: FosCollectionPlugin
       ios:
         pluginClass: FosCollectionPlugin
-  assets:
-    - assets/images/
 

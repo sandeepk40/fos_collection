@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:fos_collection/core/constants/app_sizes.dart';
-import 'package:fos_collection/core/styles/app_styles.dart';
 
 class RiskTypeWidget extends StatelessWidget {
   final Color color;
   final String title;
   final Alignment alignment;
+
   const RiskTypeWidget({
     super.key,
     required this.color,
@@ -17,6 +16,7 @@ class RiskTypeWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.end,
+
       children: [
         Expanded(
           child: Align(
@@ -25,13 +25,18 @@ class RiskTypeWidget extends StatelessWidget {
               TextSpan(
                 children: [
                   TextSpan(
-                    text: '•',
-                    style: textStyleRegularW600(color, size16),
-                  ),
+                      text: '•',
+                      style: Theme.of(context)
+                          .textTheme
+                          .titleMedium
+                          ?.copyWith(color: color)),
                   const TextSpan(text: ' '),
                   TextSpan(
                     text: title,
-                    style: textStyleRegularW600(color, size12),
+                    style: Theme.of(context)
+                        .textTheme
+                        .labelMedium
+                        ?.copyWith(color: color),
                   ),
                 ],
               ),

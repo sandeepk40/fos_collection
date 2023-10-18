@@ -1,9 +1,8 @@
 import 'package:dls/assets/constants.dart';
+import 'package:dls/assets/f_o_s_icons_icons.dart';
 import 'package:dls/colors/app_color.dart';
 import 'package:dls/colors/app_theme_context_extension.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:fos_collection/core/constants/app_assets.dart';
 import 'package:fos_collection/core/constants/app_colors.dart';
 import 'package:fos_collection/core/constants/app_sizes.dart';
 import 'package:fos_collection/core/constants/app_strings.dart';
@@ -104,25 +103,21 @@ class AccountListingCard extends StatelessWidget {
           ),
         ),
         Positioned(
-          right: Constants.kPadding20,
+          right: Constants.kPadding30,
           top: Constants.kPadding16,
-          child: GestureDetector(
-            onTap: onActionTap ?? () {},
-            child: Container(
-              decoration: const ShapeDecoration(
-                shape: CircleBorder(side: BorderSide.none),
-                shadows: [
-                  BoxShadow(
-                      color: Color(0x10000000),
-                      blurRadius: Constants.kSize2,
-                      offset: Offset.zero,
-                      spreadRadius: -6)
-                ],
-              ),
-              child: SvgPicture.asset(
-                kCallButtonImage,
-              ),
+          child: RawMaterialButton(
+            shape: CircleBorder(),
+            fillColor: context.getColor(AppColor.primary_white),
+            constraints: BoxConstraints.tightFor(
+              width: Constants.kSize36,
+              height: Constants.kSize36,
             ),
+            child: Icon(
+              FOSIcons.phone_icon,
+              color: context.getColor(AppColor.secondary_blue),
+              size: Constants.kSize18,
+            ),
+            onPressed: () {},
           ),
         ),
         // positionedWidget ?? Container(),

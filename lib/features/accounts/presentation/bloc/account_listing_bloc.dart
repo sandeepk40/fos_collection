@@ -11,6 +11,8 @@ import 'package:fos_collection/features/accounts/data/repository_imp/account_lis
 import 'package:fos_collection/features/accounts/domain/entities/account_listing_entity.dart';
 import 'package:fos_collection/features/accounts/domain/repositories/account_listing_repository.dart';
 import 'package:meta/meta.dart';
+import 'package:network/networkmanager/dio_network_manager.dart';
+import 'package:network/utils/connectivity_info.dart';
 
 part 'account_listing_event.dart';
 
@@ -25,16 +27,12 @@ class AccountListingBloc
   bool isReachMax = false;
   List<AccountListingEntity> listAccounts = [];
 
-  AccountListingBloc(AccountListingRepository? accountListingRepo)
+  AccountListingBloc([AccountListingRepository? accountListingRepo])
       : super(AccountListingInitial()) {
     accountListingRepository = accountListingRepo ??
         AccountListingRepositoryImpl(
-          networkInfo: NetworkInfoImpl(
-            internetAddressInfo: InternetAddressInfoImpl(),
-            connectivity: Connectivity(),
-            streamController: StreamController(),
-          ),
-          accountListingDataSource: AccountListingDataSourceImpl(),
+          networkInfo: NetworkConnectivityInfo(),
+          accountListingDataSource: AccountListingDataSourceImpl(DioClient().dio),
           accountListingDbDataSource: AccountListingDbDataSourceImpl(),
         );
     on<GetAccountListingEvent>(_fetchAccountListing);

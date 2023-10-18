@@ -23,7 +23,6 @@ class AccountsScreen extends StatefulWidget {
 
 class _AccountsScreenState extends State<AccountsScreen> {
   int caseCount = 0;
-
   final ScrollController _scrollController = ScrollController();
 
   @override
@@ -144,26 +143,26 @@ class _AccountsScreenState extends State<AccountsScreen> {
 
   Widget _buildFilterView() {
     FilterCategoryEntity listItemSort =
-        FilterCategoryEntity(categoryName: 'Sort by', icon: kDownArrowImage);
+        FilterCategoryEntity(categoryName: 'Sort by', filterCategoryType: FilterCategoryType.sort);
     FilterCategoryEntity listItemFilter = FilterCategoryEntity(
         categoryName: 'Filter',
-        icon: kFilterImage,
+        filterCategoryType: FilterCategoryType.filter,
         isSelected: true,
         count: '2');
     List<FilterCategoryEntity> listFilterCategories = [];
-    // FilterCategoryEntity filterCategory;
-    // filterCategory = FilterCategoryEntity(categoryName: 'New Allocations');
-    // listFilterCategories.add(filterCategory);
-    // filterCategory = FilterCategoryEntity(categoryName: 'Open Ptp');
-    // listFilterCategories.add(filterCategory);
-    // filterCategory = FilterCategoryEntity(categoryName: 'Broken Ptt');
-    // listFilterCategories.add(filterCategory);
-    // filterCategory = FilterCategoryEntity(categoryName: 'New Allocations');
-    // listFilterCategories.add(filterCategory);
-    // filterCategory = FilterCategoryEntity(categoryName: 'Open Ptp');
-    // listFilterCategories.add(filterCategory);
-    // filterCategory = FilterCategoryEntity(categoryName: 'Broken Ptt');
-    // listFilterCategories.add(filterCategory);
+    FilterCategoryEntity filterCategory;
+    filterCategory = FilterCategoryEntity(categoryName: 'New Allocations');
+    listFilterCategories.add(filterCategory);
+    filterCategory = FilterCategoryEntity(categoryName: 'Open Ptp');
+    listFilterCategories.add(filterCategory);
+    filterCategory = FilterCategoryEntity(categoryName: 'Broken Ptt');
+    listFilterCategories.add(filterCategory);
+    filterCategory = FilterCategoryEntity(categoryName: 'New Allocations');
+    listFilterCategories.add(filterCategory);
+    filterCategory = FilterCategoryEntity(categoryName: 'Open Ptp');
+    listFilterCategories.add(filterCategory);
+    filterCategory = FilterCategoryEntity(categoryName: 'Broken Ptt');
+    listFilterCategories.add(filterCategory);
     SearchFilterEntity filterModel =
         SearchFilterEntity(filterItem: listItemFilter, sortItem: listItemSort);
     filterModel.listFilterCategories = listFilterCategories;

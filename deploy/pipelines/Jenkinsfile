@@ -1,14 +1,9 @@
 @Library('MfSharedPipeline') _
 
-buildAndPushService {
+buildMobileAppCI {
     gitUrl = 'git@bitbucket.org:mmfss/fos-coll-mobile.git'
     gitCredentials = 'bitbucket-auth'
     branch = 'main'
     project = 'fos-coll'
-    jfrogCreds = 'jfrog-artifactory-creds'
-    registry = 'jfrog.shared.aws.mmfsl.net/docker-local-repository'
-    enableTest = "spring-app-unit-test,spring-app-integration-test"
-    enableSonarScanFor = "java-project"
-    enableAutomatedDeploymentForDev = true
+    enableSonarScanFor = 'coll-mobile-app'
 }
-

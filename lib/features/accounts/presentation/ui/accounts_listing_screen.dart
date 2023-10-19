@@ -1,10 +1,12 @@
+import 'package:dls/assets/constants.dart';
+import 'package:dls/assets/f_o_s_icons_icons.dart';
+import 'package:dls/colors/app_color.dart';
+import 'package:dls/colors/app_theme_context_extension.dart';
+import 'package:dls/widgets/appbar/appbar_widget_fullscreen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:fos_collection/core/constants/app_assets.dart';
 import 'package:fos_collection/core/constants/app_colors.dart';
-import 'package:fos_collection/core/constants/app_sizes.dart';
 import 'package:fos_collection/core/constants/app_strings.dart';
-import 'package:fos_collection/core/styles/app_styles.dart';
 import 'package:fos_collection/features/accounts/data/model/account_listing_request_model.dart';
 import 'package:fos_collection/features/accounts/domain/entities/account_listing_entity.dart';
 import 'package:fos_collection/features/accounts/domain/entities/filter_category_entity.dart';
@@ -12,7 +14,7 @@ import 'package:fos_collection/features/accounts/domain/entities/search_filter_e
 import 'package:fos_collection/features/accounts/presentation/bloc/account_listing_bloc.dart';
 import 'package:fos_collection/features/accounts/presentation/ui/components/account_listing_card.dart';
 import 'package:fos_collection/features/accounts/presentation/ui/components/search_filter_widget.dart';
-import 'package:fos_collection/features/widgets/custom_app_bar.dart';
+import 'package:localization/localization.dart';
 
 class AccountsScreen extends StatefulWidget {
   const AccountsScreen({super.key});
@@ -22,7 +24,6 @@ class AccountsScreen extends StatefulWidget {
 }
 
 class _AccountsScreenState extends State<AccountsScreen> {
-  int caseCount = 0;
   final ScrollController _scrollController = ScrollController();
 
   @override
@@ -44,33 +45,66 @@ class _AccountsScreenState extends State<AccountsScreen> {
     }
   }
 
+  Widget allotedAccountsCountWidget(int casesCount) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          kAllocatedAccounts,
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        casesCount != 0
+            ? Text(
+                '$casesCount cases',
+                style: Theme.of(context).textTheme.bodyMedium,
+              )
+            : SizedBox()
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: kWhiteColor,
-      appBar: CustomAppBar(
-        title: kAllocatedAccounts,
-        subTitle: '$caseCount cases',
-        actions: <Widget>[
+      appBar: AppBarFullScreenWidget(
+        titleWidget: BlocBuilder<AccountListingBloc, AccountListingState>(
+          builder: (context, state) {
+            return allotedAccountsCountWidget(
+                context.read<AccountListingBloc>().listAccounts.length);
+          },
+        ),
+        centerTitle: false,
+        automaticallyImplyLeading: false,
+        trailingIcons: <Widget>[
           IconButton(
-            icon: const Icon(color: kBlackColor, Icons.search),
+            icon: Icon(
+              FOSIcons.search_icon,
+              size: Constants.kSize16,
+              color: context.getColor(AppColor.primary_dark_grey),
+              semanticLabel: "backButton",
+            ),
             onPressed: () {},
           ),
           IconButton(
-            icon: const Icon(color: kBlackColor, Icons.more_vert),
+            icon: Icon(
+              FOSIcons.kebab_menu,
+              size: Constants.kSize16,
+              color: context.getColor(AppColor.primary_dark_grey),
+              semanticLabel: "backButton",
+            ),
             onPressed: () {},
           ),
         ],
-        leading: IconButton(
-            icon: const Icon(color: kBlackColor, Icons.arrow_back),
-            tooltip: 'BackIcon',
-            onPressed: () {
-              Navigator.pop(context);
-            }),
-        backgroundColour: Colors.grey.shade200,
-        titleSpacing: size10,
-        titleStyle: textStyleRegularW500(kPrimaryColor, size16),
-        subTitleStyle: textStyleRegularW400(kPrimaryColor, size12),
+        leadingIcon: IconButton(
+          icon: Icon(
+            FOSIcons.back_icon,
+            size: Constants.kSize16,
+            color: context.getColor(AppColor.primary_dark_grey),
+            semanticLabel: "backButton",
+          ),
+          onPressed: null,
+        ),
       ),
       body: Column(
         children: [
@@ -142,8 +176,8 @@ class _AccountsScreenState extends State<AccountsScreen> {
   }
 
   Widget _buildFilterView() {
-    FilterCategoryEntity listItemSort =
-        FilterCategoryEntity(categoryName: 'Sort by', filterCategoryType: FilterCategoryType.sort);
+    FilterCategoryEntity listItemSort = FilterCategoryEntity(
+        categoryName: 'Sort by', filterCategoryType: FilterCategoryType.sort);
     FilterCategoryEntity listItemFilter = FilterCategoryEntity(
         categoryName: 'Filter',
         filterCategoryType: FilterCategoryType.filter,

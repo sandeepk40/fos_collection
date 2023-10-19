@@ -29,7 +29,8 @@ class SearchFilterItem extends StatelessWidget {
                       ? context.getColor(AppColor.secondary_blue)
                       : context.getColor(AppColor.secondary_blue)))),
       child: Padding(
-        padding: const EdgeInsets.all(Constants.kPadding8),
+        padding: const EdgeInsets.only(
+            left: Constants.kPadding8, right: Constants.kPadding8),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisAlignment: MainAxisAlignment.center,
@@ -58,7 +59,6 @@ class SearchFilterItem extends StatelessWidget {
                     padding: const EdgeInsets.only(left: Constants.kPadding8),
                     child: Container(
                       width: Constants.kSize18,
-                      // Adjust the width and height as needed
                       height: Constants.kSize18,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:dls/colors/app_color.dart';
 import 'package:dls/widgets/tags/offer_tag_widget.dart';
+import 'package:fos_collection/core/constants/app_strings.dart';
 
 class RiskTypeWidget extends StatelessWidget {
   final Color color;
@@ -48,7 +49,7 @@ class RiskTypeWidget extends StatelessWidget {
         ),
         isCCReffered
             ? const OfferTagWidget(
-                text: 'CC Referred',
+                text: kCcReffered,
                 statusFillColor: AppColor.primary_black,
                 isLeftClip: true,
               )

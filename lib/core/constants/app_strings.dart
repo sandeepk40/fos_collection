@@ -10,4 +10,4 @@ const kDlDate = "DL Date";
 const kLastEmiDate = "Last EMI Date";
 const kHpa = "HPA:";
 const kPackageName = "fos_collection";
-const ccReffered = 'CC Referred';
+const kCcReffered = 'CC Referred';

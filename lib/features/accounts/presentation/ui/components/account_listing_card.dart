@@ -210,7 +210,7 @@ class AccountListingCard extends StatelessWidget {
           ),
         ),
         child:
-            Text(ccReffered, style: textStyleRegularW500(kWhiteColor, size12)),
+            Text(kCcReffered, style: textStyleRegularW500(kWhiteColor, size12)),
       ),
     );
   }

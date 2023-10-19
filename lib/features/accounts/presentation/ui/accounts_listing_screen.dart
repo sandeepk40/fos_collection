@@ -14,7 +14,6 @@ import 'package:fos_collection/features/accounts/domain/entities/search_filter_e
 import 'package:fos_collection/features/accounts/presentation/bloc/account_listing_bloc.dart';
 import 'package:fos_collection/features/accounts/presentation/ui/components/account_listing_card.dart';
 import 'package:fos_collection/features/accounts/presentation/ui/components/search_filter_widget.dart';
-import 'package:localization/localization.dart';
 
 class AccountsScreen extends StatefulWidget {
   const AccountsScreen({super.key});
@@ -103,7 +102,9 @@ class _AccountsScreenState extends State<AccountsScreen> {
             color: context.getColor(AppColor.primary_dark_grey),
             semanticLabel: "backButton",
           ),
-          onPressed: null,
+          onPressed: () {
+            Navigator.pop(context);
+          },
         ),
       ),
       body: Column(

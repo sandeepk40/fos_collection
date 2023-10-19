@@ -1,22 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:dls/colors/app_color.dart';
+import 'package:dls/widgets/tags/offer_tag_widget.dart';
 
 class RiskTypeWidget extends StatelessWidget {
   final Color color;
   final String title;
   final Alignment alignment;
+  final bool isCCReffered;
 
   const RiskTypeWidget({
     super.key,
     required this.color,
     required this.title,
     this.alignment = Alignment.centerRight,
+    this.isCCReffered = false,
   });
 
   @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.end,
-
       children: [
         Expanded(
           child: Align(
@@ -42,7 +45,14 @@ class RiskTypeWidget extends StatelessWidget {
               ),
             ),
           ),
-        )
+        ),
+        isCCReffered
+            ? const OfferTagWidget(
+                text: 'CC Referred',
+                statusFillColor: AppColor.primary_black,
+                isLeftClip: true,
+              )
+            : const SizedBox()
       ],
     );
   }

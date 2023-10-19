@@ -33,7 +33,7 @@ class AccountListingEntity {
   final Color? riskRatingColor;
 }
 
-enum CaseType { pd, sbc, hbc, npa, bd, dl }
+enum CaseType { pd, sbc, hbc, npc, bd, dl }
 
 enum RiskTypeEnum {
   veryLowRisk,

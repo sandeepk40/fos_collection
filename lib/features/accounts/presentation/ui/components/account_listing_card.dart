@@ -24,8 +24,11 @@ class AccountListingCard extends StatelessWidget {
     required this.accountListingEntity,
     this.circularBorder = Constants.kBorderRadius10,
     this.onActionTap,
-    this.padding = const EdgeInsets.symmetric(
-        horizontal: Constants.kPadding20, vertical: Constants.kPadding16),
+    this.padding = const EdgeInsets.only(
+        left: Constants.kPadding20,
+        top: Constants.kPadding16,
+        bottom: Constants.kPadding16,
+        right: 0),
     this.margin = const EdgeInsets.symmetric(
         horizontal: Constants.kPadding20, vertical: Constants.kPadding10),
   });
@@ -51,7 +54,8 @@ class AccountListingCard extends StatelessWidget {
                 accountListingEntity.accountName,
                 style: Theme.of(context).textTheme.displayMedium?.copyWith(
                     color: (accountListingEntity.caseType == CaseType.bd ||
-                            accountListingEntity.caseType == CaseType.dl)
+                            accountListingEntity.caseType == CaseType.dl ||
+                            accountListingEntity.caseType == CaseType.npc)
                         ? context.getColor(AppColor.primary_red)
                         : context.getColor(AppColor.primary_dark_grey)),
               ),
@@ -91,14 +95,20 @@ class AccountListingCard extends StatelessWidget {
                       color: accountListingEntity.riskRatingColor ?? kRedColor,
                       title: accountListingEntity.riskRatingText ?? '',
                       alignment: Alignment.centerLeft,
+                      isCCReffered: accountListingEntity.ccReffered ?? false,
                     ),
               const SizedBox(height: Constants.kPadding8),
-              _dividerLine(),
+              Container(
+                  padding: const EdgeInsets.only(right: Constants.kPadding20),
+                  child: _dividerLine()),
               const SizedBox(height: Constants.kPadding8),
-              accountListingEntity.caseType == CaseType.bd ||
-                      accountListingEntity.caseType == CaseType.dl
-                  ? _getBottomBadDebtSection(context)
-                  : _getBottomDueDateSection(context),
+              Container(
+                padding: const EdgeInsets.only(right: Constants.kPadding20),
+                child: accountListingEntity.caseType == CaseType.bd ||
+                        accountListingEntity.caseType == CaseType.dl
+                    ? _getBottomBadDebtSection(context)
+                    : _getBottomDueDateSection(context),
+              )
             ],
           ),
         ),
@@ -106,9 +116,9 @@ class AccountListingCard extends StatelessWidget {
           right: Constants.kPadding30,
           top: Constants.kPadding16,
           child: RawMaterialButton(
-            shape: CircleBorder(),
+            shape: const CircleBorder(),
             fillColor: context.getColor(AppColor.primary_white),
-            constraints: BoxConstraints.tightFor(
+            constraints: const BoxConstraints.tightFor(
               width: Constants.kSize36,
               height: Constants.kSize36,
             ),
@@ -120,8 +130,6 @@ class AccountListingCard extends StatelessWidget {
             onPressed: () {},
           ),
         ),
-        // positionedWidget ?? Container(),
-        //(accountListingEntity.ccReffered == true) ? _ccReference() : Container()
       ],
     );
   }
@@ -130,13 +138,15 @@ class AccountListingCard extends StatelessWidget {
     Color borderColor = kTransparentColor;
     if (accountListingEntity.ccReffered == true) {
       if (accountListingEntity.caseType == CaseType.bd ||
-          accountListingEntity.caseType == CaseType.dl) {
+          accountListingEntity.caseType == CaseType.dl ||
+          accountListingEntity.caseType == CaseType.npc) {
         borderColor = context.getColor(AppColor.primary_red);
       } else {
         borderColor = context.getColor(AppColor.primary_dark_grey);
       }
     } else if (accountListingEntity.caseType == CaseType.bd ||
-        accountListingEntity.caseType == CaseType.dl) {
+        accountListingEntity.caseType == CaseType.dl ||
+        accountListingEntity.caseType == CaseType.npc) {
       borderColor = context.getColor(AppColor.primary_red);
     }
 

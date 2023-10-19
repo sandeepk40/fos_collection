@@ -22,7 +22,7 @@ class SearchFilterItem extends StatelessWidget {
               ? context.getColor(AppColor.primary_white)
               : context.getColor(AppColor.secondary_blue),
           shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(Constants.kBorderRadius10),
+              borderRadius: BorderRadius.circular(Constants.kBorderRadius4),
               side: BorderSide(
                   width: borderWidth,
                   color: filterCategory.isSelected
@@ -57,28 +57,44 @@ class SearchFilterItem extends StatelessWidget {
             filterCategory.count.isNotEmpty
                 ? Padding(
                     padding: const EdgeInsets.only(left: Constants.kPadding8),
-                    child: Container(
-                      width: Constants.kSize18,
-                      height: Constants.kSize18,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: context.getColor(AppColor
-                            .primary_white), // White circular background
-                      ),
-                      child: Center(
-                        child: Text(
-                          filterCategory.count,
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyMedium
-                              ?.copyWith(
-                                color: filterCategory.isSelected
-                                    ? context.getColor(AppColor.secondary_blue)
-                                    : context.getColor(AppColor.primary_white),
+                    child: filterCategory.filterCategoryType ==
+                            FilterCategoryType.none
+                        ? Center(
+                            child: Text(
+                              '(${filterCategory.count})',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyMedium
+                                  ?.copyWith(
+                                    color: context
+                                        .getColor(AppColor.secondary_blue),
+                                  ),
+                            ),
+                          )
+                        : Container(
+                            width: Constants.kSize18,
+                            height: Constants.kSize18,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: context.getColor(AppColor
+                                  .primary_white), // White circular background
+                            ),
+                            child: Center(
+                              child: Text(
+                                filterCategory.count,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodyMedium
+                                    ?.copyWith(
+                                      color: filterCategory.isSelected
+                                          ? context
+                                              .getColor(AppColor.secondary_blue)
+                                          : context
+                                              .getColor(AppColor.primary_white),
+                                    ),
                               ),
-                        ),
-                      ),
-                    ),
+                            ),
+                          ),
                   )
                 : SizedBox(),
             filterCategory.filterCategoryType == FilterCategoryType.sort
@@ -86,10 +102,8 @@ class SearchFilterItem extends StatelessWidget {
                     padding: const EdgeInsets.only(left: Constants.kPadding8),
                     child: Icon(
                       FOSIcons.drop_down_down_arrow,
-                      color: filterCategory.isSelected
-                          ? context.getColor(AppColor.primary_white)
-                          : context.getColor(AppColor.secondary_blue),
-                      size: Constants.kSize12,
+                      color: context.getColor(AppColor.primary_dark_grey),
+                      size: Constants.kSize20,
                     ),
                   )
                 : SizedBox(),

@@ -33,6 +33,7 @@ dependencies:
   logger: 0.0.1
 
 dev_dependencies:
+  golden_toolkit: 0.15.0
   flutter_test:
     sdk: flutter
   flutter_lints: ^2.0.0
@@ -43,6 +44,14 @@ dev_dependencies:
 # The following section is specific to Flutter packages.
 flutter:
   uses-material-design: true
+  fonts:
+    - family: Georama
+      fonts:
+        - asset: ../assets/fonts/Georama/Georama-Regular.ttf
+        - asset: ../assets/fonts/Georama/Georama-Medium.ttf
+        - asset: ../assets/fonts/Georama/Georama-Bold.ttf
+        - asset: ../assets/fonts/Georama/Georama-SemiBold.ttf
+        - asset: ../assets/fonts/Georama/Georama-Black.ttf
   plugin:
     platforms:
       android:

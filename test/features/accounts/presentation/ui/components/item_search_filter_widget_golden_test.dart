@@ -9,14 +9,14 @@ void main() {
   var builder;
 
   setUp(
-    () => {builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 1)},
+    () => {builder = GoldenBuilder.grid(columns: 3, widthToHeightRatio: 1)},
   );
 
   Widget buildFilterWidget() {
     FilterCategoryEntity filterCategoryEntity = FilterCategoryEntity(
         categoryName: 'Filter',
         isSelected: true,
-        count: '2',
+        count: 2,
         filterCategoryType: FilterCategoryType.filter);
     return SizedBox(
       width: 100.0,
@@ -38,6 +38,16 @@ void main() {
   Widget buildFilterCategoryWidget() {
     FilterCategoryEntity filterCategoryEntity =
         FilterCategoryEntity(categoryName: 'New Allocation');
+    return SizedBox(
+      width: 150.0,
+      height: 40.0,
+      child: SearchFilterItem(filterCategory: filterCategoryEntity),
+    );
+  }
+
+  Widget buildFilterCategoryWidgetWithCount() {
+    FilterCategoryEntity filterCategoryEntity =
+    FilterCategoryEntity(categoryName: 'New Allocation',count: 10);
     return SizedBox(
       width: 150.0,
       height: 40.0,
@@ -72,6 +82,10 @@ void main() {
         ..addScenario(
           "Sort Widget",
           buildSortWidget(),
+        )
+        ..addScenario(
+          "Sort Widget",
+          buildFilterCategoryWidgetWithCount(),
         )
         ..addScenario(
           "Filter Selected Category Widget",

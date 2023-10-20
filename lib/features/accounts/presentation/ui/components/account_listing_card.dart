@@ -82,9 +82,9 @@ class AccountListingCard extends StatelessWidget {
               RiskTypeWidget(
                 color: accountListingEntity.riskRatingColor ?? kRedColor,
                 title: accountListingEntity.riskRatingText ?? '',
-                alignment: Alignment.centerLeft,
                 isCCReffered: accountListingEntity.ccReffered ?? false,
-                riskTypeEnum: accountListingEntity.riskType,
+                riskTypeEnum:
+                    accountListingEntity.riskType ?? RiskTypeEnum.none,
               ),
               const SizedBox(height: Constants.kPadding8),
               Container(

@@ -14,6 +14,7 @@ class AccountListingRepositoryImpl extends AccountListingRepository {
   final AccountListingDataSource accountListingDataSource;
   final NetworkConnectivityInfo networkInfo;
   final AccountListingDbDataSource accountListingDbDataSource;
+  int currentPage = 1;
 
   AccountListingRepositoryImpl({
     required this.accountListingDataSource,

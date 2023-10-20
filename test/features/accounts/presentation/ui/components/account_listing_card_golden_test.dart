@@ -19,7 +19,7 @@ void main() {
   Widget accountListingNPCBDDLCard(
       {bool isCCReferred = false,
       RiskTypeEnum risktype = RiskTypeEnum.none,
-      CaseType caseType = CaseType.npc}) {
+      required CaseType caseType}) {
     AccountListingEntity accountListingEntity = AccountListingEntity(
         accountName: "Rakesh Nair",
         loanAccountNumber: 'LOREM123456354',
@@ -158,8 +158,10 @@ void main() {
     },
   );
 
-  Widget accountListingPd(
-      {bool isCCReferred = false, RiskTypeEnum risktype = RiskTypeEnum.none}) {
+  Widget accountListingCard(
+      {bool isCCReferred = false,
+      RiskTypeEnum risktype = RiskTypeEnum.none,
+      required CaseType caseType}) {
     AccountListingEntity accountListingEntity = AccountListingEntity(
         accountName: "Rakesh Nair",
         loanAccountNumber: 'LOREM123456354',
@@ -181,19 +183,70 @@ void main() {
     (tester) async {
       builder
         ..addScenario(
-          'Pd Card',
-          accountListingPd(isCCReferred: true),
+          'Pd Card With CCReferral Only',
+          accountListingCard(isCCReferred: true, caseType: CaseType.pd),
         )
         ..addScenario(
           'Pd Card With CCReferred',
-          accountListingPd(isCCReferred: true, risktype: RiskTypeEnum.highRisk),
+          accountListingCard(
+              isCCReferred: true,
+              risktype: RiskTypeEnum.highRisk,
+              caseType: CaseType.pd),
         );
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: materialAppWrapper(
             theme: AppTheme.lightTheme,
           ));
       // await Future.delayed(const Duration(seconds: 1));
-      await screenMatchesGolden(tester, "account_listing_card_golden_test_pd");
+      await screenMatchesGolden(tester, "account_listing_card_pd_golden_test");
+    },
+  );
+
+  testGoldens(
+    "Account Listing Card",
+    (tester) async {
+      builder
+        ..addScenario(
+          'SBC Card',
+          accountListingCard(caseType: CaseType.sbc),
+        )
+        ..addScenario(
+          'SBC Card With CCReferred',
+          accountListingCard(
+              isCCReferred: true,
+              risktype: RiskTypeEnum.highRisk,
+              caseType: CaseType.sbc),
+        );
+      await tester.pumpWidgetBuilder(builder.build(),
+          wrapper: materialAppWrapper(
+            theme: AppTheme.lightTheme,
+          ));
+      // await Future.delayed(const Duration(seconds: 1));
+      await screenMatchesGolden(tester, "account_listing_card_sbc_golden_test");
+    },
+  );
+
+  testGoldens(
+    "Account Listing Card",
+    (tester) async {
+      builder
+        ..addScenario(
+          'HBC Card',
+          accountListingCard(isCCReferred: true, caseType: CaseType.hbc),
+        )
+        ..addScenario(
+          'HBC Card With CCReferred',
+          accountListingCard(
+              isCCReferred: true,
+              risktype: RiskTypeEnum.highRisk,
+              caseType: CaseType.hbc),
+        );
+      await tester.pumpWidgetBuilder(builder.build(),
+          wrapper: materialAppWrapper(
+            theme: AppTheme.lightTheme,
+          ));
+      // await Future.delayed(const Duration(seconds: 1));
+      await screenMatchesGolden(tester, "account_listing_card_hbc_golden_test");
     },
   );
 }

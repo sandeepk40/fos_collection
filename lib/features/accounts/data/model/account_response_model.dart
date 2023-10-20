@@ -6,7 +6,8 @@ class AccountListingResponseModel {
   AccountListingDetailsModel? data;
   ErrorResponse? errorResponse;
 
-  AccountListingResponseModel({required this.status, this.data,this.errorResponse});
+  AccountListingResponseModel(
+      {required this.status, this.data, this.errorResponse});
 
   AccountListingResponseModel.fromJson(Map<String, dynamic> json) {
     status = json['status'];
@@ -33,18 +34,18 @@ class AccountListingDetailsModel {
   });
 
   AccountListingDetailsModel.fromJson(dynamic json) {
-    if (json['Accounts'] != null) {
+    if (json['allocatedAccounts'] != null) {
       account = [];
-      json['Accounts'].forEach((v) {
+      json['allocatedAccounts'].forEach((v) {
         account.add(AccountListingItemModel.fromJson(v));
       });
     }
     totalCount = json['totalCount'];
   }
-  
+
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
-    map['Accounts'] = account.map((v) => v.toJson()).toList();
+    map['allocatedAccounts'] = account.map((v) => v.toJson()).toList();
     map['totalCount'] = totalCount;
     return map;
   }

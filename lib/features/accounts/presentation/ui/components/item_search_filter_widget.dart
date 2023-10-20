@@ -54,7 +54,7 @@ class SearchFilterItem extends StatelessWidget {
                           ? context.getColor(AppColor.primary_white)
                           : context.getColor(AppColor.secondary_blue))),
             ),
-            filterCategory.count.isNotEmpty
+            filterCategory.count != 0
                 ? Padding(
                     padding: const EdgeInsets.only(left: Constants.kPadding8),
                     child: filterCategory.filterCategoryType ==
@@ -81,7 +81,7 @@ class SearchFilterItem extends StatelessWidget {
                             ),
                             child: Center(
                               child: Text(
-                                filterCategory.count,
+                                filterCategory.count.toString(),
                                 style: Theme.of(context)
                                     .textTheme
                                     .bodyMedium

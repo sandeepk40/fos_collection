@@ -3,6 +3,7 @@ import 'dart:ffi';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fos_collection/core/constants/app_colors.dart';
+import 'package:fos_collection/core/extensions/enum_extensions.dart';
 import 'package:fos_collection/features/accounts/domain/entities/account_listing_entity.dart';
 import 'package:fos_collection/features/accounts/presentation/ui/components/account_listing_card.dart';
 import 'package:golden_toolkit/golden_toolkit.dart';
@@ -15,37 +16,24 @@ void main() {
     () => {builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 1)},
   );
 
-  Widget accountListingNPCCard() {
+  Widget accountListingNPCBDDLCard(
+      {bool isCCReferred = false,
+      RiskTypeEnum risktype = RiskTypeEnum.none,
+      CaseType caseType = CaseType.npc}) {
     AccountListingEntity accountListingEntity = AccountListingEntity(
         accountName: "Rakesh Nair",
         loanAccountNumber: 'LOREM123456354',
         amount: 10000.0,
         currentDemand: 10000.0,
         riskType: RiskTypeEnum.mediumRisk,
-        riskRatingText: 'Medium Risk',
-        riskRatingColor: kMediumRiskColor,
-        ccReffered: false,
+        riskRatingText: risktype.riskTypeText,
+        riskRatingColor: risktype.riskTypeColor,
+        ccReffered: isCCReferred,
         openingDPD: 10,
         currentDPD: 10,
         dDate: '05 Jun 23',
-        caseType: CaseType.npc);
-    return AccountListingCard(accountListingEntity: accountListingEntity);
-  }
-
-  Widget accountListingNPCReferredCard() {
-    AccountListingEntity accountListingEntity = AccountListingEntity(
-        accountName: "Rakesh Nair",
-        loanAccountNumber: 'LOREM123456354',
-        amount: 10000.0,
-        currentDemand: 10000.0,
-        riskType: RiskTypeEnum.mediumRisk,
-        riskRatingText: 'Medium Risk',
-        riskRatingColor: kMediumRiskColor,
-        ccReffered: true,
-        openingDPD: 10,
-        currentDPD: 10,
-        dDate: '05 Jun 23',
-        caseType: CaseType.npc);
+        lastEmiDate: '05 Jun 23',
+        caseType: caseType);
     return AccountListingCard(accountListingEntity: accountListingEntity);
   }
 
@@ -55,22 +43,123 @@ void main() {
       builder
         ..addScenario(
           'NPC Card CCReferred',
-          accountListingNPCReferredCard(),
+          accountListingNPCBDDLCard(
+              isCCReferred: true,
+              risktype: RiskTypeEnum.mediumRisk,
+              caseType: CaseType.npc),
         )
         ..addScenario(
           'NPC Card',
-          accountListingNPCCard(),
+          accountListingNPCBDDLCard(
+              risktype: RiskTypeEnum.veryLowRisk, caseType: CaseType.npc),
         );
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: materialAppWrapper(
             theme: AppTheme.lightTheme,
           ));
       // await Future.delayed(const Duration(seconds: 1));
-      await screenMatchesGolden(tester, "account_listing_card_golden_test");
+      await screenMatchesGolden(tester, "account_listing_card_golden_test_npc");
     },
   );
 
-  Widget accountListingPd({bool isCCReferred = false, RiskTypeEnum risktype = RiskTypeEnum.none}) {
+  testGoldens(
+    "Account Listing Card",
+    (tester) async {
+      builder
+        ..addScenario(
+          'BD Card CCReferred',
+          accountListingNPCBDDLCard(isCCReferred: true, caseType: CaseType.bd),
+        )
+        ..addScenario(
+          'BD Card With RiskType and CCReferred',
+          accountListingNPCBDDLCard(
+              isCCReferred: true,
+              risktype: RiskTypeEnum.lowRisk,
+              caseType: CaseType.bd),
+        );
+      await tester.pumpWidgetBuilder(builder.build(),
+          wrapper: materialAppWrapper(
+            theme: AppTheme.lightTheme,
+          ));
+      // await Future.delayed(const Duration(seconds: 1));
+      await screenMatchesGolden(
+          tester, "account_listing_card_golden_test_bd_cc_referred");
+    },
+  );
+
+  testGoldens(
+    "Account Listing Card",
+    (tester) async {
+      builder
+        ..addScenario(
+          'BD Card',
+          accountListingNPCBDDLCard(caseType: CaseType.bd),
+        )
+        ..addScenario(
+          'BD Card With RiskType',
+          accountListingNPCBDDLCard(
+              risktype: RiskTypeEnum.lowRisk, caseType: CaseType.bd),
+        );
+      await tester.pumpWidgetBuilder(builder.build(),
+          wrapper: materialAppWrapper(
+            theme: AppTheme.lightTheme,
+          ));
+      // await Future.delayed(const Duration(seconds: 1));
+      await screenMatchesGolden(
+          tester, "account_listing_card_golden_test_bd_risk_type");
+    },
+  );
+
+  testGoldens(
+    "Account Listing Card",
+    (tester) async {
+      builder
+        ..addScenario(
+          'DL Card CCReferred',
+          accountListingNPCBDDLCard(isCCReferred: true, caseType: CaseType.dl),
+        )
+        ..addScenario(
+          'DL Card With RiskType and CCReferred',
+          accountListingNPCBDDLCard(
+              isCCReferred: true,
+              risktype: RiskTypeEnum.veryHighRisk,
+              caseType: CaseType.dl),
+        );
+      await tester.pumpWidgetBuilder(builder.build(),
+          wrapper: materialAppWrapper(
+            theme: AppTheme.lightTheme,
+          ));
+      // await Future.delayed(const Duration(seconds: 1));
+      await screenMatchesGolden(
+          tester, "account_listing_card_golden_test_dl_cc_referred");
+    },
+  );
+
+  testGoldens(
+    "Account Listing Card",
+    (tester) async {
+      builder
+        ..addScenario(
+          'DL Card',
+          accountListingNPCBDDLCard(caseType: CaseType.dl),
+        )
+        ..addScenario(
+          'DL Card With RiskType',
+          accountListingNPCBDDLCard(
+              risktype: RiskTypeEnum.highRisk, caseType: CaseType.dl),
+        );
+      await tester.pumpWidgetBuilder(builder.build(),
+          wrapper: materialAppWrapper(
+            theme: AppTheme.lightTheme,
+          ));
+      // await Future.delayed(const Duration(seconds: 1));
+      await screenMatchesGolden(
+          tester, "account_listing_card_golden_test_dl_risk_type");
+    },
+  );
+
+  Widget accountListingPd(
+      {bool isCCReferred = false, RiskTypeEnum risktype = RiskTypeEnum.none}) {
     AccountListingEntity accountListingEntity = AccountListingEntity(
         accountName: "Rakesh Nair",
         loanAccountNumber: 'LOREM123456354',
@@ -89,7 +178,7 @@ void main() {
 
   testGoldens(
     "Account Listing Card",
-        (tester) async {
+    (tester) async {
       builder
         ..addScenario(
           'Pd Card',
@@ -107,5 +196,4 @@ void main() {
       await screenMatchesGolden(tester, "account_listing_card_golden_test_pd");
     },
   );
-
 }

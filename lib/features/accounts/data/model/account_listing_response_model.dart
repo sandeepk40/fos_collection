@@ -17,25 +17,26 @@ class AccountListingItemModel {
   late int? dlDate;
   late double? disposalLossAmount;
   late int? disposalLossDate;
-  
+
   AccountListingItemModel({
-      required this.loanAccountNumber,
-      required this.firstName,
-      this.middleName,
-      this.fatherName,
-      required this.lastName,
-      this.overdueDemand, 
-      this.currentDemand, 
-      required this.riskRating,
-      this.openingDPD, 
-      required this.isCCReferred,
-      this.dueDate, 
-      this.badDebtDate, 
-      this.lastEmiDate, 
-      this.disposalLossAmount, 
-      this.dlDate, 
-      this.currentDPD, 
-      required this.accountStatus,});
+    required this.loanAccountNumber,
+    required this.firstName,
+    this.middleName,
+    this.fatherName,
+    required this.lastName,
+    this.overdueDemand,
+    this.currentDemand,
+    required this.riskRating,
+    this.openingDPD,
+    required this.isCCReferred,
+    this.dueDate,
+    this.badDebtDate,
+    this.lastEmiDate,
+    this.disposalLossAmount,
+    this.dlDate,
+    this.currentDPD,
+    required this.accountStatus,
+  });
 
   AccountListingItemModel.fromJson(dynamic json) {
     loanAccountNumber = json['loanAccountNumber'];
@@ -46,11 +47,11 @@ class AccountListingItemModel {
     overdueDemand = json['overdueDemand'];
     currentDemand = json['currentDemand'];
     riskRating = json['riskRating'];
-    openingDPD = json ['openingDPD'];
+    openingDPD = json['openingDPD'];
     isCCReferred = json['isCCReferred'];
     dueDate = json['dueData'];
     badDebtDate = json['badDebtDate'];
-    lastEmiDate = json['lastEmiDate'];
+    lastEmiDate = json['lastEMIDate'];
     disposalLossAmount = json['disposalLossAmount'];
     dlDate = json['dlDate'];
     currentDPD = json['currentDPD'];
@@ -72,7 +73,7 @@ class AccountListingItemModel {
     map['isCCReferred'] = isCCReferred;
     map['dueData'] = dueDate;
     map['badDebtDate'] = badDebtDate;
-    map['lastEmiDate'] = lastEmiDate;
+    map['lastEMIDate'] = lastEmiDate;
     map['disposalLossAmount'] = disposalLossAmount;
     map['dlDate'] = dlDate;
     map['currentDPD'] = currentDPD;
@@ -80,5 +81,4 @@ class AccountListingItemModel {
     map['disposalLossDate'] = disposalLossDate;
     return map;
   }
-
 }

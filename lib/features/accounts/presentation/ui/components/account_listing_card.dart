@@ -215,7 +215,7 @@ class AccountListingCard extends StatelessWidget {
             accountListingEntity.dDate,
             context),
         _keyValueColumn(
-            kLastEmiDate, accountListingEntity.openingDPD.toString(), context),
+            kLastEmiDate, accountListingEntity.lastEmiDate.toString(), context),
         _keyValueColumn('', '', context),
       ],
     );

@@ -33,7 +33,7 @@ extension RiskTypeExtension on RiskTypeEnum {
       case RiskTypeEnum.veryHighRisk:
         return kVeryHighRiskColor;
       default:
-        return Colors.red;
+        return kTransparentColor;
     }
   }
 }

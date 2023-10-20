@@ -79,14 +79,13 @@ class AccountListingCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: Constants.kPadding8),
-              accountListingEntity.riskType == RiskTypeEnum.none
-                  ? const SizedBox()
-                  : RiskTypeWidget(
-                      color: accountListingEntity.riskRatingColor ?? kRedColor,
-                      title: accountListingEntity.riskRatingText ?? '',
-                      alignment: Alignment.centerLeft,
-                      isCCReffered: accountListingEntity.ccReffered ?? false,
-                    ),
+              RiskTypeWidget(
+                color: accountListingEntity.riskRatingColor ?? kRedColor,
+                title: accountListingEntity.riskRatingText ?? '',
+                alignment: Alignment.centerLeft,
+                isCCReffered: accountListingEntity.ccReffered ?? false,
+                riskTypeEnum: accountListingEntity.riskType,
+              ),
               const SizedBox(height: Constants.kPadding8),
               Container(
                   padding: const EdgeInsets.only(right: Constants.kPadding20),

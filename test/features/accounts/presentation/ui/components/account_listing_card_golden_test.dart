@@ -69,4 +69,43 @@ void main() {
       await screenMatchesGolden(tester, "account_listing_card_golden_test");
     },
   );
+
+  Widget accountListingPd({bool isCCReferred = false, RiskTypeEnum risktype = RiskTypeEnum.none}) {
+    AccountListingEntity accountListingEntity = AccountListingEntity(
+        accountName: "Rakesh Nair",
+        loanAccountNumber: 'LOREM123456354',
+        amount: 10000.0,
+        currentDemand: 10000.0,
+        riskType: risktype,
+        riskRatingText: 'Medium Risk',
+        riskRatingColor: kMediumRiskColor,
+        ccReffered: isCCReferred,
+        openingDPD: 10,
+        currentDPD: 10,
+        dDate: '05 Jun 23',
+        caseType: CaseType.pd);
+    return AccountListingCard(accountListingEntity: accountListingEntity);
+  }
+
+  testGoldens(
+    "Account Listing Card",
+        (tester) async {
+      builder
+        ..addScenario(
+          'Pd Card',
+          accountListingPd(isCCReferred: true),
+        )
+        ..addScenario(
+          'Pd Card With CCReferred',
+          accountListingPd(isCCReferred: true, risktype: RiskTypeEnum.highRisk),
+        );
+      await tester.pumpWidgetBuilder(builder.build(),
+          wrapper: materialAppWrapper(
+            theme: AppTheme.lightTheme,
+          ));
+      // await Future.delayed(const Duration(seconds: 1));
+      await screenMatchesGolden(tester, "account_listing_card_golden_test_pd");
+    },
+  );
+
 }

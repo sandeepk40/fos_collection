@@ -20,38 +20,34 @@ class RiskTypeWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Expanded(
-          child: Align(
-            alignment: alignment,
-            child: Text.rich(
+        Text.rich(
+          TextSpan(
+            children: [
               TextSpan(
-                children: [
-                  TextSpan(
-                      text: '•',
-                      style: Theme.of(context)
-                          .textTheme
-                          .titleMedium
-                          ?.copyWith(color: color)),
-                  const TextSpan(text: ' '),
-                  TextSpan(
-                    text: title,
-                    style: Theme.of(context)
-                        .textTheme
-                        .labelMedium
-                        ?.copyWith(color: color),
-                  ),
-                ],
+                  text: '•',
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleMedium
+                      ?.copyWith(color: color)),
+              const TextSpan(text: ' '),
+              TextSpan(
+                text: title,
+                style: Theme.of(context)
+                    .textTheme
+                    .labelMedium
+                    ?.copyWith(color: color),
               ),
-            ),
+            ],
           ),
         ),
         isCCReffered
             ? const OfferTagWidget(
-                text: kCcReffered,
-                statusFillColor: AppColor.primary_black,
-                isLeftClip: true,
-              )
+              text: kCcReffered,
+              statusFillColor: AppColor.primary_black,
+              // isLeftClip: true,
+            )
             : const SizedBox()
       ],
     );

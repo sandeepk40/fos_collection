@@ -52,6 +52,9 @@ flutter:
         - asset: ../assets/fonts/Georama/Georama-Bold.ttf
         - asset: ../assets/fonts/Georama/Georama-SemiBold.ttf
         - asset: ../assets/fonts/Georama/Georama-Black.ttf
+    - family: FOSIcons
+      fonts:
+        - asset: ../assets/fonts/FOSIcons.ttf
   plugin:
     platforms:
       android:

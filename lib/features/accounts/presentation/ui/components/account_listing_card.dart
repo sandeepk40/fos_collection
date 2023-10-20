@@ -13,24 +13,12 @@ import 'package:fos_collection/features/widgets/key_value_widget.dart';
 
 class AccountListingCard extends StatelessWidget {
   final Function()? onActionTap;
-  late EdgeInsets? padding;
-  final EdgeInsets margin;
-  final double circularBorder;
   AccountListingEntity accountListingEntity;
-  double positionedDistance = size12;
 
   AccountListingCard({
     super.key,
     required this.accountListingEntity,
-    this.circularBorder = Constants.kBorderRadius10,
     this.onActionTap,
-    this.padding = const EdgeInsets.only(
-        left: Constants.kPadding20,
-        top: Constants.kPadding16,
-        bottom: Constants.kPadding16,
-        right: 0),
-    this.margin = const EdgeInsets.symmetric(
-        horizontal: Constants.kPadding20, vertical: Constants.kPadding10),
   });
 
   @override
@@ -42,8 +30,13 @@ class AccountListingCard extends StatelessWidget {
     return Stack(
       children: [
         Container(
-          padding: padding,
-          margin: margin,
+          padding: const EdgeInsets.only(
+              left: Constants.kPadding20,
+              top: Constants.kPadding16,
+              bottom: Constants.kPadding16,
+              right: 0),
+          margin: const EdgeInsets.symmetric(
+              horizontal: Constants.kPadding20, vertical: Constants.kPadding10),
           decoration: _getCardDecoration(context),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -64,27 +57,24 @@ class AccountListingCard extends StatelessWidget {
               const SizedBox(height: Constants.kPadding8),
               Row(
                 children: [
-                  Expanded(
-                    flex: 7,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        accountListingEntity.caseType == CaseType.dl
-                            ? KeyValueWidget('$kDisposalLossAmount ',
-                                accountListingEntity.amount.toString(),
-                                isBold: true)
-                            : KeyValueWidget('$kOverdueDemand ',
-                                accountListingEntity.amount.toString(),
-                                isBold: true),
-                        const SizedBox(height: Constants.kPadding4),
-                        accountListingEntity.caseType == CaseType.dl ||
-                                accountListingEntity.caseType == CaseType.bd
-                            ? const SizedBox()
-                            : KeyValueWidget('$kCurrentDemand ',
-                                accountListingEntity.currentDemand.toString(),
-                                isBold: true),
-                      ],
-                    ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      accountListingEntity.caseType == CaseType.dl
+                          ? KeyValueWidget('$kDisposalLossAmount ',
+                              accountListingEntity.amount.toString(),
+                              isBold: true)
+                          : KeyValueWidget('$kOverdueDemand ',
+                              accountListingEntity.amount.toString(),
+                              isBold: true),
+                      const SizedBox(height: Constants.kPadding4),
+                      accountListingEntity.caseType == CaseType.dl ||
+                              accountListingEntity.caseType == CaseType.bd
+                          ? const SizedBox()
+                          : KeyValueWidget('$kCurrentDemand ',
+                              accountListingEntity.currentDemand.toString(),
+                              isBold: true),
+                    ],
                   ),
                 ],
               ),
@@ -153,7 +143,9 @@ class AccountListingCard extends StatelessWidget {
     return ShapeDecoration(
       color: Colors.white,
       shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(circularBorder),
+          borderRadius: BorderRadius.circular(
+            Constants.kBorderRadius10,
+          ),
           side: BorderSide(color: borderColor)),
       shadows: const [
         BoxShadow(
@@ -179,8 +171,10 @@ class AccountListingCard extends StatelessWidget {
         const SizedBox(height: Constants.kSize5),
         Text(
           value,
-          style:
-              Theme.of(context).textTheme.displayMedium?.copyWith(fontSize: 12),
+          style: Theme.of(context)
+              .textTheme
+              .displayMedium
+              ?.copyWith(fontSize: Constants.kSize12),
         ),
       ],
     );
@@ -191,27 +185,6 @@ class AccountListingCard extends StatelessWidget {
       width: double.infinity,
       height: 1,
       color: color,
-    );
-  }
-
-  Widget _ccReference() {
-    return Align(
-      alignment: Alignment.topRight,
-      child: Container(
-        margin: margin,
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-        decoration: ShapeDecoration(
-          color: kTextColorPrimary,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.only(
-              topRight: Radius.circular(circularBorder),
-              bottomLeft: Radius.circular(circularBorder),
-            ),
-          ),
-        ),
-        child:
-            Text(kCcReffered, style: textStyleRegularW500(kWhiteColor, size12)),
-      ),
     );
   }
 

@@ -186,7 +186,8 @@ class _AccountsScreenState extends State<AccountsScreen> {
         count: '2');
     List<FilterCategoryEntity> listFilterCategories = [];
     FilterCategoryEntity filterCategory;
-    filterCategory = FilterCategoryEntity(categoryName: 'New Allocations',count: '10');
+    filterCategory =
+        FilterCategoryEntity(categoryName: 'New Allocations', count: '10');
     listFilterCategories.add(filterCategory);
     filterCategory = FilterCategoryEntity(categoryName: 'Open Ptp');
     listFilterCategories.add(filterCategory);

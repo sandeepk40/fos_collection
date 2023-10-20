@@ -7,7 +7,7 @@ class AccountListingEntity {
     required this.loanAccountNumber,
     required this.amount,
     this.currentDemand,
-    this.riskType,
+    this.riskType = RiskTypeEnum.none,
     required this.dDate,
     this.ccReffered,
     this.openingDPD,
@@ -26,7 +26,7 @@ class AccountListingEntity {
   final String dDate;
   final int? openingDPD;
   final int? currentDPD;
-  final RiskTypeEnum? riskType;
+  final RiskTypeEnum riskType;
   final CaseType caseType;
   final bool? ccReffered;
   final String? riskRatingText;

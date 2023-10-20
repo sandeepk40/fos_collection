@@ -7,15 +7,13 @@ import 'package:fos_collection/features/accounts/domain/entities/account_listing
 class RiskTypeWidget extends StatelessWidget {
   final Color color;
   final String title;
-  final Alignment alignment;
   final bool isCCReffered;
-  final RiskTypeEnum? riskTypeEnum;
+  final RiskTypeEnum riskTypeEnum;
 
   const RiskTypeWidget({
     super.key,
     required this.color,
     required this.title,
-    this.alignment = Alignment.centerRight,
     this.isCCReffered = false,
     this.riskTypeEnum = RiskTypeEnum.none,
   });

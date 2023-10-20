@@ -1,9 +1,7 @@
 import 'dart:async';
 
 import 'package:bloc/bloc.dart';
-import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:fos_collection/core/error/failures.dart';
-import 'package:fos_collection/core/network/network_info.dart';
 import 'package:fos_collection/features/accounts/data/datasource/local/account_listing_db_datasource.dart';
 import 'package:fos_collection/features/accounts/data/datasource/remote/account_listing_datasource.dart';
 import 'package:fos_collection/features/accounts/data/model/account_listing_request_model.dart';
@@ -23,8 +21,8 @@ class AccountListingBloc
   late AccountListingRepository accountListingRepository;
 
   int _currentPage = 1;
-  bool isDataLoading = false;
-  bool isReachMax = false;
+  bool isApiCall = false;
+  bool isLastPage = false;
   List<AccountListingEntity> listAccounts = [];
 
   AccountListingBloc([AccountListingRepository? accountListingRepo])
@@ -41,7 +39,7 @@ class AccountListingBloc
   FutureOr<void> _fetchAccountListing(
       GetAccountListingEvent event, Emitter<AccountListingState> emit) async {
     bool isInitial = _currentPage == 1;
-    isDataLoading = true;
+    isApiCall = true;
     isInitial
         ? emit(AccountListingInitial())
         : emit(AccountListingLoadedState(
@@ -49,12 +47,12 @@ class AccountListingBloc
 
     var result = await accountListingRepository.fetchAccountListing(accountListingReqModel: event.accountListingReqModel);
     result.fold((failure) {
-      isDataLoading = false;
+      isApiCall = false;
       emit(AccountListingErrorState(failure));
     }, (accounts) {
-      isDataLoading = false;
+      isApiCall = false;
       if (accounts.isEmpty) {
-        isReachMax = true;
+        isLastPage = true;
         emit(AccountListingLoadedState(
             listAccounts: listAccounts, loadMore: false));
       } else {

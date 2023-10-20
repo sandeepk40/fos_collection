@@ -34,8 +34,8 @@ class _AccountsScreenState extends State<AccountsScreen> {
   void _loadMoreData() {
     if (_scrollController.position.pixels ==
         _scrollController.position.maxScrollExtent) {
-      if (!context.read<AccountListingBloc>().isDataLoading &&
-          !context.read<AccountListingBloc>().isReachMax) {
+      if (!context.read<AccountListingBloc>().isApiCall &&
+          !context.read<AccountListingBloc>().isLastPage) {
         AccountListingReqModel accountListingReqModel =
             AccountListingReqModel(allocationUser: '');
         context.read<AccountListingBloc>().add(GetAccountListingEvent(
@@ -186,7 +186,7 @@ class _AccountsScreenState extends State<AccountsScreen> {
         count: '2');
     List<FilterCategoryEntity> listFilterCategories = [];
     FilterCategoryEntity filterCategory;
-    filterCategory = FilterCategoryEntity(categoryName: 'New Allocations');
+    filterCategory = FilterCategoryEntity(categoryName: 'New Allocations',count: '10');
     listFilterCategories.add(filterCategory);
     filterCategory = FilterCategoryEntity(categoryName: 'Open Ptp');
     listFilterCategories.add(filterCategory);

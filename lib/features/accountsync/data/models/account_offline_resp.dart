@@ -53,112 +53,130 @@ class AccountOfflineDataResp {
 @JsonSerializable()
 class AccountOfflineModel {
   @JsonKey(name: "firstName")
-  late String firstName;
+  final String firstName;
 
   @JsonKey(name: "middleName")
-  late String middleName;
+  final String? middleName;
 
   @JsonKey(name: "fatherName")
-  late String fatherName;
+  final String? fatherName;
 
   @JsonKey(name: "lastName")
-  late String lastName;
+  final String lastName;
 
   @JsonKey(name: "loanAccountNumber")
-  late String loanAccountNumber;
+  final String loanAccountNumber;
 
   @JsonKey(name: "overdueDemand")
-  late String overdueDemand;
+  final String? overdueDemand;
 
   @JsonKey(name: "Current Demand")
-  late String currentDemand;
+  final String? currentDemand;
 
   @JsonKey(name: "riskRating")
-  late String riskRating;
+  final String riskRating;
 
   @JsonKey(name: "dueDate")
-  late String dueDate;
+  final String? dueDate;
 
   @JsonKey(name: "openingDPD")
-  late String openingDPD;
+  final String? openingDPD;
 
   @JsonKey(name: "currentDPD")
-  late String currentDPD;
+  final String? currentDPD;
 
   @JsonKey(name: "badDebtDate")
-  late String badDebtDate;
+  final String? badDebtDate;
 
   @JsonKey(name: "lastEMIDate")
-  late String lastEMIDate;
-
-  @JsonKey(name: "isCCReferred")
-  late String isCCReferred;
+  final String? lastEMIDate;
 
   @JsonKey(name: "accountStatus")
-  late String accountStatus;
+  final String accountStatus;
 
   @JsonKey(name: "openPTP")
-  late bool openPTP;
+  final bool? openPTP;
 
   @JsonKey(name: "brokenPTP")
-  late bool brokenPTP;
+  final bool? brokenPTP;
 
   @JsonKey(name: "allocationDate")
-  late String allocationDate;
+  final String? allocationDate;
 
   @JsonKey(name: "assetClassification-NPA")
-  late bool assetClassificationNPA;
+  final bool? assetClassificationNPA;
 
   @JsonKey(name: "partiallyPaid")
-  late bool partiallyPaid;
+  final bool? partiallyPaid;
 
   @JsonKey(name: "unpaidForThisMonth")
-  late bool unpaidForThisMonth;
+  final bool? unpaidForThisMonth;
 
   @JsonKey(name: "lastRecieptDate")
-  late String lastRecieptDate;
+  final String? lastRecieptDate;
 
   @JsonKey(name: "nextDueDay")
-  late String nextDueDay;
+  final int? nextDueDay;
 
   @JsonKey(name: "ageing")
-  late String ageing;
+  final int? ageing;
 
   @JsonKey(name: "paymentFrequency")
-  late String paymentFrequency;
+  final String? paymentFrequency;
 
   @JsonKey(name: "disposalLossDate")
-  late String disposalLossDate;
+  final String? disposalLossDate;
 
   @JsonKey(name: "TotalOutstanding")
-  late String totalOutstanding;
+  final double? totalOutstanding;
 
   @JsonKey(name: "nachStatus")
-  late bool nachStatus;
+  final bool? nachStatus;
 
   @JsonKey(name: "nonStarter")
-  late bool nonStarter;
+  final bool? nonStarter;
 
   @JsonKey(name: "supervisorVisit")
-  late bool supervisorVisit;
+  final bool? supervisorVisit;
 
   @JsonKey(name: "isPresettlementApproved")
-  late bool isPresettlementApproved;
+  final bool? isPresettlementApproved;
 
   @JsonKey(name: "isSettlementApproved")
-  late bool isSettlementApproved;
+  final bool? isSettlementApproved;
 
   @JsonKey(name: "ccReferred")
-  late bool ccReferred;
+  final bool? ccReferred;
 
   @JsonKey(name: "ccReferredDate")
-  late String ccReferredDate;
+  final String? ccReferredDate;
 
   @JsonKey(name: "30+6onBooks")
-  late bool thirtyPlusSixOnBooks;
+  final bool? thirtyPlusSixOnBooks;
 
   @JsonKey(name: "isFollowup")
-  late bool isFollowup;
+  final bool? isFollowup;
+
+  @JsonKey(name: "forwardFlow")
+  final bool? forwardFlow;
+
+  @JsonKey(name: "rollBack")
+  final bool? rollBack;
+
+  @JsonKey(name: "normalised")
+  final bool? normalised;
+
+  @JsonKey(name: "stabilised")
+  final bool? stabilised;
+
+  @JsonKey(name: "fullyPaid")
+  final bool? fullyPaid;
+
+  @JsonKey(name: "lastTwoMonthNoMovement")
+  final bool? lastTwoMonthNoMovement;
+
+  @JsonKey(name: "lastThreeMonthNoMovement")
+  final bool? lastThreeMonthNoMovement;
 
   AccountOfflineModel({
     required this.firstName,
@@ -174,7 +192,6 @@ class AccountOfflineModel {
     required this.currentDPD,
     required this.badDebtDate,
     required this.lastEMIDate,
-    required this.isCCReferred,
     required this.accountStatus,
     required this.openPTP,
     required this.brokenPTP,
@@ -197,6 +214,13 @@ class AccountOfflineModel {
     required this.ccReferredDate,
     required this.thirtyPlusSixOnBooks,
     required this.isFollowup,
+    required this.forwardFlow,
+    required this.rollBack,
+    required this.normalised,
+    required this.stabilised,
+    required this.fullyPaid,
+    required this.lastTwoMonthNoMovement,
+    required this.lastThreeMonthNoMovement
   });
 
   factory AccountOfflineModel.fromJson(Map<String, dynamic> json) =>

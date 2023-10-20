@@ -18,33 +18,29 @@ void main() {
       builder
         ..addScenario(
           "Very Low Risk Type",
-          Container(
-            width: 100.0,
-              child: RiskTypeWidget(color: kVeryLowRiskColor, title: 'Very Low Risk')),
+          RiskTypeWidget(
+              color: kVeryLowRiskColor,
+              title: 'Very Low Risk',
+              isCCReffered: true),
         )
         ..addScenario(
           "Low Risk Type",
-          Container(
-              width: 100.0,
-              child: RiskTypeWidget(color: kLowRiskColor, title: 'Low Risk')),
+          RiskTypeWidget(color: kLowRiskColor, title: 'Low Risk'),
         )
         ..addScenario(
           "Medium Risk Type",
-          Container(
-              width: 100.0,
-              child: RiskTypeWidget(color: kMediumRiskColor, title: 'Medium Risk')),
+          RiskTypeWidget(
+              color: kMediumRiskColor,
+              title: 'Medium Risk',
+              isCCReffered: true),
         )
         ..addScenario(
           "High Risk Type",
-          Container(
-              width: 100.0,
-              child: RiskTypeWidget(color: kHighRiskColor, title: 'High Risk')),
+          RiskTypeWidget(color: kHighRiskColor, title: 'High Risk'),
         )
         ..addScenario(
           "Very High Risk Type",
-          Container(
-              width: 100.0,
-              child: RiskTypeWidget(color: kVeryHighRiskColor, title: 'Very High Risk')),
+          RiskTypeWidget(color: kVeryHighRiskColor, title: 'Very High Risk'),
         );
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: materialAppWrapper(
@@ -54,5 +50,4 @@ void main() {
       await screenMatchesGolden(tester, "risk_type_widget_golden_test");
     },
   );
-
 }

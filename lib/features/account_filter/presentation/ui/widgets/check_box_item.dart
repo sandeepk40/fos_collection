@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:mfin/core/styles/app_styles.dart';
-import 'package:mfin/feature/filter/domain/entities/mainfiltercategory.dart';
+import 'package:dls/fonts/app_fonts.dart';
+import '../../../domain/entities/mainfiltercategory.dart';
+
 
 class CheckBoxItem extends StatefulWidget {
   List<SubFilterCategory>? subFilterCategory;
@@ -25,7 +26,7 @@ class _CheckBoxItemState extends State<CheckBoxItem> {
           return ListTile(
             title: Text(
               subFilterItems?[index].name ?? "",
-                style: AppStyles.regularTextStyle(),
+              style: AppFonts.georamaRegular14,
             ),
             trailing: Checkbox(
               value: subFilterItems?[index].isSelected,

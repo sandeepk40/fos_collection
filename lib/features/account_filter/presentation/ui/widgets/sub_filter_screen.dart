@@ -1,6 +1,5 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:fos_collection/features/account_filter/presentation/ui/widgets/price_range_item.dart';
 import '../../../domain/entities/mainfiltercategory.dart';
 import '../screens/filter_screen.dart';
 import 'check_box_item.dart';

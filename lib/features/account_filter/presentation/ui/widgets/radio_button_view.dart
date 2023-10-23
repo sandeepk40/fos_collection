@@ -33,6 +33,7 @@ class _RadioButtonViewState extends State<RadioButtonView> {
             ),
             trailing: Radio<int>(
               value: index,
+              activeColor: AppColors.secondaryBlue,
               groupValue: widget.subfilterCategory
                   ?.indexWhere((item) => item.isSelected),
               onChanged: (value) {

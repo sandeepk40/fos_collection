@@ -1,3 +1,4 @@
+import 'package:dls/colors/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:dls/fonts/app_fonts.dart';
 import '../../../domain/entities/mainfiltercategory.dart';
@@ -30,7 +31,7 @@ class _CheckBoxItemState extends State<CheckBoxItem> {
             ),
             trailing: Checkbox(
               value: subFilterItems?[index].isSelected,
-              //activeColor: AppColors.secondaryColor,
+              activeColor: AppColors.secondaryBlue,
 
               onChanged: (value) {
                 setState(() {

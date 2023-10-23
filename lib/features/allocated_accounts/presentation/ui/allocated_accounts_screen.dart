@@ -14,6 +14,8 @@ import 'package:fos_collection/features/allocated_accounts/presentation/bloc/all
 import 'package:fos_collection/features/allocated_accounts/presentation/ui/components/allocated_account_card.dart';
 import 'package:fos_collection/features/allocated_accounts/presentation/ui/components/search_filter_widget.dart';
 
+import '../../../account_filter/presentation/ui/screens/filter_screen.dart';
+
 class AllocatedAccountsPage extends StatelessWidget {
   const AllocatedAccountsPage({super.key});
 
@@ -212,12 +214,13 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
     SearchFilterEntity filterModel =
         SearchFilterEntity(filterItem: listItemFilter, sortItem: listItemSort);
     filterModel.listFilterCategories = listFilterCategories;
+
     return SearchFilterWidget(
       searchFilterModel: filterModel,
       itemSelection: onFilterItemSelected,
       selectedFilterClosure: (value) {
         AllocatedAccountsBloc bloc = BlocProvider.of<AllocatedAccountsBloc>(context);
-        // bloc.add(ApplyFilterStatAccountEvent(value));
+         //bloc.add(ApplyFilterStatAccountEvent(value));
       },
     );
   }
@@ -226,4 +229,6 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
     print("onFilterItemSelected");
     print(filterCategory.categoryName);
   }
+
+  //Navigator.push(context, MaterialPageRoute(builder: (context) =>  FilterScreen()));
 }

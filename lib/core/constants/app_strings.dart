@@ -1,13 +1,2 @@
-const kAllocatedAccounts = "Allocated Accounts";
-const kDisposalLossAmount = "DL Amount:";
-const kOverdueDemand = "Overdue Demand:";
-const kCurrentDemand = "Current Demand:";
-const kDueDate = "Due Date";
-const kOpeningDPD = "Opening DPD";
-const kCurrentDPD = "Current DPD";
-const kBadDebtDate = "Bad Debt Date";
-const kDlDate = "DL Date";
-const kLastEmiDate = "Last EMI Date";
-const kHpa = "HPA:";
-const kPackageName = "fos_collection";
-const kCcReffered = 'CC Referred';
+
+

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:mfin/core/styles/app_styles.dart';
-import 'package:mfin/feature/filter/domain/entities/mainfiltercategory.dart';
+import 'package:dls/fonts/app_fonts.dart';
+import 'package:dls/colors/app_colors.dart';
+
+import '../../../domain/entities/mainfiltercategory.dart';
 
 class RadioButtonView extends StatefulWidget {
   final List<SubFilterCategory>? subfilterCategory;
@@ -27,7 +29,7 @@ class _RadioButtonViewState extends State<RadioButtonView> {
           return ListTile(
             title: Text(
               widget.subfilterCategory?[index]?.name ?? "",
-              style: AppStyles.regularTextStyle(),
+              style: AppFonts.georamaRegular14,
             ),
             trailing: Radio<int>(
               value: index,

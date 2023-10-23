@@ -1,18 +1,17 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:mfin/feature/filter/domain/entities/mainfiltercategory.dart';
-import 'package:mfin/feature/filter/presentation/ui/screens/filter_screen.dart';
-import 'package:mfin/feature/filter/presentation/ui/widgets/price_range_item.dart';
-import 'package:mfin/feature/filter/presentation/ui/widgets/radio_button_view.dart';
+import 'package:fos_collection/features/account_filter/presentation/ui/widgets/price_range_item.dart';
+import '../../../domain/entities/mainfiltercategory.dart';
+import '../screens/filter_screen.dart';
 import 'check_box_item.dart';
+import 'radio_button_view.dart';
 
 class SubFilterWidget extends StatelessWidget {
   SubFilterTypeEnum viewTypeEnum;
   List<SubFilterCategory>? subFilterCategory;
-  final Price? price;
   //Function onFilterModified;
 
-  SubFilterWidget(this.viewTypeEnum, this.subFilterCategory, this.price,
+  SubFilterWidget(this.viewTypeEnum, this.subFilterCategory,
       {Key? key})
       : super(key: key);
 
@@ -25,9 +24,7 @@ class SubFilterWidget extends StatelessWidget {
           subFilterCategory?[index].isSelected = !(subFilterCategory?[index].isSelected ?? false);
          // onFilterModified(subFilterCategory);
         });
-      case SubFilterTypeEnum.rangeView:
-        return PriceRangeWidget(price);
-      case SubFilterTypeEnum.radioSingleSelectView:
+      default :
         return RadioButtonView(subFilterCategory,
             (List<SubFilterCategory>? filterCategory) {
            subFilterCategory = filterCategory;

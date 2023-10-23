@@ -3,8 +3,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../domain/entities/mainfiltercategory.dart';
 import 'package:dls/colors/app_colors.dart';
 import 'package:dls/fonts/app_fonts.dart';
-import 'package:dls/assets/constants.dart';
+import 'package:dls/widgets/buttons/outlined_buttons/outlined_button_widget.dart';
+import 'package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart';
+import "package:localization/localization.dart";
 
+import '../../bloc/filter_bloc.dart';
+import '../widgets/filter_main_list_tile.dart';
+import '../widgets/sub_filter_screen.dart';
 
 enum SubFilterTypeEnum {
   checkBoxMultiSelectView,
@@ -27,14 +32,14 @@ class _FilterScreenState extends State<FilterScreen> {
   late Future<List<MainFilterCategory>> futureListOfFilterData;
 
   @override
-   void initState() {
-  //   futureListOfFilterData = _addDummyData();
-  //   futureListOfFilterData.then((value) {
-  //     setState(() {
-  //       debugPrint("data Added to list ");
-  //       widget.listOfFilterData = value;
-  //     });
-  //   });
+  void initState() {
+    //   futureListOfFilterData = _addDummyData();
+    //   futureListOfFilterData.then((value) {
+    //     setState(() {
+    //       debugPrint("data Added to list ");
+    //       widget.listOfFilterData = value;
+    //     });
+    //   });
     super.initState();
   }
 
@@ -42,45 +47,49 @@ class _FilterScreenState extends State<FilterScreen> {
   Widget build(BuildContext context) {
     debugPrint("Build called");
     return Scaffold(
-      body: Column(
-        children: [
-          SizedBox(
-            height: 56,
-            child: Row(
-              children: [
-                Expanded(
-                    child: Center(
-                  child: Text(AppStrings.filterSortText,
-                      style: AppFonts.georamaSemiBold16 ,
-                )),
-                IconButton(
-                    onPressed: () {
-                      Navigator.pop(context);
-                    },
-                    icon: const Icon(Icons.close))
-              ],
+      body: SafeArea(
+        child: Column(
+          children: [
+            SizedBox(
+              height: 56,
+              child: Row(
+                children: [
+                  Expanded(
+                      child: Center(
+                          child: Text(
+                    getTranslated(context, "filter_and_sort"),
+                    style: AppFonts.georamaSemiBold16,
+                  ))),
+                  IconButton(
+                      onPressed: () {
+                        Navigator.pop(context);
+                      },
+                      icon: const Icon(Icons.close))
+                ],
+              ),
             ),
-          ),
-          const SizedBox(
-            height: 0.5,
-            width: double.infinity,
-            child: DecoratedBox(
-              decoration: BoxDecoration(color: Colors.grey),
+            const SizedBox(
+              height: 0.5,
+              width: double.infinity,
+              child: DecoratedBox(
+                decoration: BoxDecoration(color: Colors.grey),
+              ),
             ),
-          ),
-          BlocBuilder<FilterBloc , FilterState>(
-              builder: (context, state) {
-                if (state is FetchedFilterDataState){
-                  widget.listOfFilterData = state.filterData;
-                  return _buildExpanded();
-                }
-                return const Expanded(
-                    child: Align(
-                        alignment: FractionalOffset.center,
-                        child: CircularProgressIndicator(color: AppColors.secondaryColor,)));
-              }),
-          _buildBottomContainerForButtons()
-        ],
+            BlocBuilder<FilterBloc, FilterState>(builder: (context, state) {
+              if (state is FetchedFilterDataState) {
+                widget.listOfFilterData = state.filterData;
+                return _buildExpanded();
+              }
+              return const Expanded(
+                  child: Align(
+                      alignment: FractionalOffset.center,
+                      child: CircularProgressIndicator(
+                        color: AppColors.secondaryBlue,
+                      )));
+            }),
+            _buildBottomContainerForButtons()
+          ],
+        ),
       ),
     );
   }
@@ -88,7 +97,7 @@ class _FilterScreenState extends State<FilterScreen> {
   Container _buildBottomContainerForButtons() {
     return Container(
       // Bottom view buttons container
-      color: AppColors.tertiaryColor,
+      color: AppColors.primaryWhite,
       width: double.infinity,
       height: 70,
       padding: const EdgeInsets.symmetric(vertical: 15.0, horizontal: 15.0),
@@ -96,25 +105,20 @@ class _FilterScreenState extends State<FilterScreen> {
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
           Expanded(
-            child: UCOutlinedButton(
-              onPressed: () {
+            child: OutlinedButtonWidget(
+              onButtonPress: () {
                 _clearAll(_currentSelectedMainIndex);
               },
-              buttonTextStyle:
-                  AppStyles.semiBoldTextStyle(fSize: AppSizes.size16),
-              text: AppStrings.clearAll,
+              title: getTranslated(context, "clear_all"),
             ),
           ),
           const SizedBox(width: 15),
           Expanded(
-            child: UCFilledButton(
-              text: AppStrings.apply,
-              color: AppColors.primaryColor,
-              onPressed: () {
+            child: FilledButtonWidget(
+              title: getTranslated(context, "apply"),
+              onButtonPress: () {
                 _applyFilter();
               },
-              buttonTextStyle:
-                  AppStyles.semiBoldTextStyle(fSize: AppSizes.size16),
             ),
           ),
         ],
@@ -129,7 +133,7 @@ class _FilterScreenState extends State<FilterScreen> {
         children: [
           Container(
             //left main filter container
-            color: AppColors.colorBackgroundPrimary,
+            color: AppColors.primaryBackgroundGrey,
             width: 150,
             child: ListView.builder(
               itemCount: widget.listOfFilterData?.length ?? 0,
@@ -143,15 +147,19 @@ class _FilterScreenState extends State<FilterScreen> {
                             .listOfFilterData?[_currentSelectedMainIndex]
                             .subCategories
                             ?.where((item) => item.isSelected)
-                            .length ?? 0;
+                            .length ??
+                        0;
                     setState(() {
                       _currentSelectedMainIndex = index;
                       switch (_currentSelectedMainIndex) {
                         case 0:
                           viewTypeEnum =
                               SubFilterTypeEnum.checkBoxMultiSelectView;
+                          break;
                         case 1:
-                          viewTypeEnum = SubFilterTypeEnum.checkBoxMultiSelectView;
+                          viewTypeEnum =
+                              SubFilterTypeEnum.checkBoxMultiSelectView;
+                          break;
                         case 2:
                           viewTypeEnum =
                               SubFilterTypeEnum.radioSingleSelectView;
@@ -167,7 +175,7 @@ class _FilterScreenState extends State<FilterScreen> {
             child: SubFilterWidget(
               viewTypeEnum,
               widget.listOfFilterData?[_currentSelectedMainIndex].subCategories,
-              widget.listOfFilterData?[_currentSelectedMainIndex].priceObj,
+              // widget.listOfFilterDataistOfFilterData?[_currentSelectedMainIndex].priceObj,
               // (List<SubFilterCategory> updatedData) {
               //   //onFilterModified
               //   //on Each selection and changes in filter the data gets updated in the modifiedFilterData.
@@ -189,5 +197,4 @@ class _FilterScreenState extends State<FilterScreen> {
     debugPrint(widget.listOfFilterData.toString());
     Navigator.pop(context, widget.listOfFilterData);
   }
-
 }

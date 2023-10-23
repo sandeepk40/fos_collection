@@ -1,8 +1,9 @@
 import 'package:flutter/cupertino.dart';
-import 'package:mfin/feature/filter/filter_repo/filter_repository.dart';
 
-import '../domain/datasource/filter_api_datasource.dart';
-import '../domain/entities/mainfiltercategory.dart';
+import '../../domain/entities/mainfiltercategory.dart';
+import '../../domain/repositories/filter_repository.dart';
+import '../datasource/filter_api_datasource.dart';
+
 
 class FilterRepositoryImpl extends FilterRepository{
   FilterApiDataSource dataSource;

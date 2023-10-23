@@ -41,7 +41,15 @@ class FilterMainTileItem extends StatelessWidget {
                 visible: (filterItem?.filterSelectedCount ?? 0) > 0,
                 child: Text("${filterItem?.filterSelectedCount}",
 
-                    style: AppFonts.georamaRegular14)),
+                    style: isSelected ?
+                    const TextStyle(
+                      color: AppColors.secondaryBlue,
+                      fontFamily: "Georama",
+                      fontWeight: FontWeight.w400,
+                      fontSize: 14,
+                    )
+                    : AppFonts.georamaRegular14
+                )),
             splashColor: Colors.transparent,
             selected: isSelected,
             selectedTileColor: Colors.white,

@@ -14,6 +14,6 @@ abstract class AllocatedAccountSyncApi {
     @Query('allocationUser') String allocationUser,
     @Query('lastSynchDate') DateTime? lastSyncDate,
     @Query('pageNumber') int? pageNumber,
-    @Query('pageNumber') int? pageSize,
+    @Query('pageSize') int? pageSize,
   );
 }

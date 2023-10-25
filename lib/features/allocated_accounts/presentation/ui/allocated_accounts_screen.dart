@@ -21,9 +21,10 @@ class AllocatedAccountsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) =>
-      AllocatedAccountsBloc()..add( GetAllocatedAccountsEvent()),
+          AllocatedAccountsBloc()..add(GetAllocatedAccountsEvent()),
       child: const AllocatedAccountsView(),
-    );;
+    );
+    ;
   }
 }
 
@@ -48,7 +49,6 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
         _scrollController.position.maxScrollExtent) {
       if (!context.read<AllocatedAccountsBloc>().isApiCall &&
           !context.read<AllocatedAccountsBloc>().isLastPage) {
-
         context.read<AllocatedAccountsBloc>().add(GetAllocatedAccountsEvent());
       }
     }
@@ -64,7 +64,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
         ),
         casesCount != 0
             ? Text(
-                '$casesCount cases',
+                '${casesCount} ${AllocatedAccountsConstants.kCases}',
                 style: Theme.of(context).textTheme.bodyMedium,
               )
             : const SizedBox()
@@ -91,7 +91,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
               FOSIcons.search_icon,
               size: Constants.kSize16,
               color: context.getColor(AppColor.primary_dark_grey),
-              semanticLabel: "backButton",
+              semanticLabel: "searchIcon",
             ),
             onPressed: () {},
           ),
@@ -100,7 +100,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
               FOSIcons.kebab_menu,
               size: Constants.kSize16,
               color: context.getColor(AppColor.primary_dark_grey),
-              semanticLabel: "backButton",
+              semanticLabel: "menuIcon",
             ),
             onPressed: () {},
           ),
@@ -142,7 +142,8 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                     .listAccounts
                     .isNotEmpty) {
                   return _buildListView(
-                      context.read<AllocatedAccountsBloc>().listAccounts, false);
+                      context.read<AllocatedAccountsBloc>().listAccounts,
+                      false);
                 } else {
                   return _noDatafound();
                 }
@@ -158,7 +159,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
     return Expanded(
         child: const Center(
       child: Text(
-        'No Data found',
+        AllocatedAccountsConstants.kNoDataFound,
       ),
     ));
   }
@@ -188,9 +189,10 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
 
   Widget _buildFilterView() {
     FilterCategoryEntity listItemSort = FilterCategoryEntity(
-        categoryName: 'Sort by', filterCategoryType: FilterCategoryType.sort);
+        categoryName: AllocatedAccountsConstants.kSortBy,
+        filterCategoryType: FilterCategoryType.sort);
     FilterCategoryEntity listItemFilter = FilterCategoryEntity(
-        categoryName: 'Filter',
+        categoryName: AllocatedAccountsConstants.kFilter,
         filterCategoryType: FilterCategoryType.filter,
         isSelected: true,
         count: 2);
@@ -216,7 +218,8 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
       searchFilterModel: filterModel,
       itemSelection: onFilterItemSelected,
       selectedFilterClosure: (value) {
-        AllocatedAccountsBloc bloc = BlocProvider.of<AllocatedAccountsBloc>(context);
+        AllocatedAccountsBloc bloc =
+            BlocProvider.of<AllocatedAccountsBloc>(context);
         // bloc.add(ApplyFilterStatAccountEvent(value));
       },
     );

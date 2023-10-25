@@ -93,33 +93,33 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                 (account.middleName ?? "") +
                 account.lastName,
             amount: (account.accountStatus == CaseType.dl.name)
-                ? account.disposalLossAmount ?? 0
-                : account.overdueDemand ?? 0,
+                ? account.disposalLossAmount ?? '0'
+                : account.overdueDemand ?? '0',
             currentDemand: account.currentDemand,
             riskType: getRiskType(account.riskRating),
             dDate: (account.accountStatus == CaseType.dl.name)
                 ? account.disposalLossDate != null
                     ? DateFormat('dd MMM yyyy').format(
                         DateTime.fromMicrosecondsSinceEpoch(
-                            account.disposalLossDate! * 1000))
+                            int.parse(account.disposalLossDate ?? '0') * 1000))
                     : ''
                 : account.accountStatus == CaseType.bd.name
                     ? account.badDebtDate != null
                         ? DateFormat('dd MMM yyyy').format(
                             DateTime.fromMicrosecondsSinceEpoch(
-                                account.badDebtDate! * 1000))
+                                int.parse(account.badDebtDate ?? '0') * 1000))
                         : ''
                     : account.dueDate != null
                         ? DateFormat('dd MMM yyyy').format(
                             DateTime.fromMicrosecondsSinceEpoch(
-                                account.dueDate! * 1000))
+                                int.parse(account.dueDate ?? '0') * 1000))
                         : '',
             ccReferred: account.isCCReferred,
             openingDPD: account.openingDPD,
             currentDPD: account.currentDPD,
             lastEmiDate: account.lastEmiDate != null
                 ? DateFormat('dd MMM yyyy').format(
-                    DateTime.fromMicrosecondsSinceEpoch(account.lastEmiDate! * 1000))
+                    DateTime.fromMicrosecondsSinceEpoch(int.parse(account.lastEmiDate ?? '0') * 1000))
                 : "",
             caseType: CaseType.values.byName(account.accountStatus),
             riskRatingText: getRiskType(account.riskRating).riskTypeText,
@@ -127,17 +127,17 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
         .toList();
   }
 
-  RiskType getRiskType(int riskRating) {
+  RiskType getRiskType(String riskRating) {
     switch (riskRating) {
-      case 1:
+      case 'Very Low Risk':
         return RiskType.veryLowRisk;
-      case 2:
+      case 'Low Risk':
         return RiskType.lowRisk;
-      case 3:
+      case 'Medium Risk':
         return RiskType.mediumRisk;
-      case 4:
+      case 'High Risk':
         return RiskType.highRisk;
-      case 5:
+      case 'Very High Risk':
         return RiskType.veryHighRisk;
       default:
         return RiskType.none;

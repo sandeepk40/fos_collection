@@ -48,7 +48,7 @@ class AllocatedAccountCard extends StatelessWidget {
                         : context.getColor(AppColor.primary_dark_grey)),
               ),
               const SizedBox(height: Constants.kPadding4),
-              KeyValueWidget('$AllocatedAccountsConstants.kHpa ',
+              KeyValueWidget('${AllocatedAccountsConstants.kHpa} ',
                   accountListingEntity.loanAccountNumber),
               const SizedBox(height: Constants.kPadding8),
               Row(
@@ -58,8 +58,8 @@ class AllocatedAccountCard extends StatelessWidget {
                     children: [
                       KeyValueWidget(
                           accountListingEntity.caseType == CaseType.dl
-                              ? '$AllocatedAccountsConstants.kDisposalLossAmount '
-                              : '$AllocatedAccountsConstants.kOverdueDemand ',
+                              ? '${AllocatedAccountsConstants.kDisposalLossAmount} '
+                              : '${AllocatedAccountsConstants.kOverdueDemand} ',
                           accountListingEntity.amount.toString(),
                           isBold: true),
                       const SizedBox(height: Constants.kPadding4),
@@ -67,7 +67,7 @@ class AllocatedAccountCard extends StatelessWidget {
                               accountListingEntity.caseType == CaseType.bd
                           ? const SizedBox()
                           : KeyValueWidget(
-                              '$AllocatedAccountsConstants.kCurrentDemand ',
+                              '${AllocatedAccountsConstants.kCurrentDemand} ',
                               accountListingEntity.currentDemand.toString(),
                               isBold: true),
                     ],

@@ -21,17 +21,15 @@ class AllocatedAccountEntity {
 
   final String accountName;
   final String loanAccountNumber;
-  final double amount;
-  final double? currentDemand;
+  final String amount;
+  final String? currentDemand;
   final String? lastEmiDate;
   final String dDate;
-  final int? openingDPD;
-  final int? currentDPD;
+  final String? openingDPD;
+  final String? currentDPD;
   final RiskType? riskType;
   final CaseType caseType;
   final bool? ccReferred;
   final String? riskRatingText;
   final Color? riskRatingColor;
 }
-
-

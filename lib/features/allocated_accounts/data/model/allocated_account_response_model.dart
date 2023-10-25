@@ -5,18 +5,18 @@ class AllocatedAccountModel {
   late String? fatherName;
   late String lastName;
   late String accountStatus;
-  late double? overdueDemand;
-  late double? currentDemand;
-  late int riskRating;
-  late int? openingDPD;
-  late int? currentDPD;
+  late String? overdueDemand;
+  late String? currentDemand;
+  late String riskRating;
+  late String? openingDPD;
+  late String? currentDPD;
   late bool isCCReferred;
-  late int? dueDate;
-  late int? badDebtDate;
-  late int? lastEmiDate;
-  late int? dlDate;
-  late double? disposalLossAmount;
-  late int? disposalLossDate;
+  late String? dueDate;
+  late String? badDebtDate;
+  late String? lastEmiDate;
+  late String? dlDate;
+  late String? disposalLossAmount;
+  late String? disposalLossDate;
 
   AllocatedAccountModel({
     required this.loanAccountNumber,
@@ -45,7 +45,7 @@ class AllocatedAccountModel {
     fatherName = json['fatherName'];
     lastName = json['lastName'];
     overdueDemand = json['overdueDemand'];
-    currentDemand = json['currentDemand'];
+    currentDemand = json['Current Demand'];
     riskRating = json['riskRating'];
     openingDPD = json['openingDPD'];
     isCCReferred = json['isCCReferred'];
@@ -67,7 +67,7 @@ class AllocatedAccountModel {
     map['fatherName'] = fatherName;
     map['lastName'] = lastName;
     map['overdueDemand'] = overdueDemand ?? 0.0;
-    map['currentDemand'] = currentDemand ?? 0.0;
+    map['Current Demand'] = currentDemand ?? 0.0;
     map['riskRating'] = riskRating;
     map['openingDPD'] = openingDPD;
     map['isCCReferred'] = isCCReferred;

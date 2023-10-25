@@ -6,6 +6,7 @@ import 'package:fos_collection/core/constants/app_constants.dart';
 
 abstract class AllocatedAccountSyncDBSource {
   bool storeAllocatedAccounts(List<AllocatedAccountDB> accounts);
+  bool clearAllocatedAccountsOldThan(DateTime date);
 }
 
 class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
@@ -26,6 +27,20 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
     try {
       realm.write(() {
         realm.addAll(accounts, update: true);
+      });
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  @override
+  bool clearAllocatedAccountsOldThan(DateTime date) {
+    try {
+      List<AllocatedAccountDB> oldAccounts = realm.query<AllocatedAccountDB>(r'syncDate < $0', [date]).toList();
+      // print("Deleted: ${oldAccounts.map((e) => "${e.hpaNumber}=>${e.accountStatus}")}");
+      realm.write(() {
+        realm.deleteMany(oldAccounts);
       });
       return true;
     } catch (err) {

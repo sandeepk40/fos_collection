@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:network/utils/connectivity_info.dart';
 import "package:storage/storage_manager.dart";
+import 'package:dls/widgets/image_view/image_view_widget.dart';
+import 'package:dls/assets/app_asset.dart';
 
 import 'package:fos_collection/features/allocated_accountsync/data/repository_impl/allocated_accountsync_manager_impl.dart';
 import 'package:fos_collection/features/allocated_accountsync/data/repository_impl/allocated_accountsync_repository_impl.dart';
@@ -27,6 +30,7 @@ class _CollectionHomeScreenState extends State<CollectionHomeScreen> {
     return MaterialApp(
       home: BlocProvider(
         create: (context) => CollectionHomeBloc(
+            connectivityInfo: NetworkConnectivityInfo(),
             accountSyncManager: AllocatedAccountSyncManagerImpl(
                 accountSyncRepository: AllocatedAccountSyncRepositoryImpl(),
                 storage: Storage.localManager))
@@ -66,7 +70,13 @@ class _CollectionHomeScreenState extends State<CollectionHomeScreen> {
                   ),
                 );
               } else {
-                return const Center(child: CircularProgressIndicator());
+                return Center(
+                  child: ImageViewWidget(
+                    asset: AppAsset.circular_loader,
+                    height: 60,
+                    width: 60,
+                  ),
+                );
               }
             },
           ),

@@ -37,7 +37,7 @@ class AllocatedAccountSyncRepositoryImpl implements AllocatedAccountSyncReposito
       AllocatedAccountOfflineResp response =
           await _accountSyncApi.fetchAllocatedAccountsForOffline(
               allocationUser, lastSyncDate, pageNumber, pageSize);
-      switch (checkResponseStatus(response.status)) {
+      switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
           List<AllocatedAccountOfflineEntity> accounts =
               AllocatedAccountOfflineEntityMapper.mapToEntity(
@@ -60,5 +60,10 @@ class AllocatedAccountSyncRepositoryImpl implements AllocatedAccountSyncReposito
     } catch (e) {
       return Result.apiFailure(e);
     }
+  }
+
+  @override
+  bool clearOutDatedAccountsFromDB(DateTime lastSyncDate) {
+    return _accountSyncDb.clearAllocatedAccountsOldThan(lastSyncDate);
   }
 }

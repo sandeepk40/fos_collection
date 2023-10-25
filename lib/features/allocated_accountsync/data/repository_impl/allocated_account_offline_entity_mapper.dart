@@ -8,6 +8,8 @@ import 'package:fos_collection/features/allocated_accountsync/data/models/alloca
 class AllocatedAccountOfflineEntityMapper {
   static List<AllocatedAccountDB> mapToDbModel(
       List<AllocatedAccountOfflineEntity> accounts) {
+    DateTime currentDate = DateTime.now();
+    currentDate = DateTime(currentDate.year, currentDate.month, currentDate.day);
     return accounts
         .map((e) => AllocatedAccountDB(
               e.firstName,
@@ -15,7 +17,7 @@ class AllocatedAccountOfflineEntityMapper {
               e.amount,
               e.riskRating?.dbValue ?? "",
               e.loanAccountNumber,
-              DateTime.now(),
+              currentDate,
               e.accountStatus?.dbValue ?? "",
               middleName: e.middleName,
               currentDemand: e.currentDemand,

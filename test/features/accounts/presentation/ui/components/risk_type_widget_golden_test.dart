@@ -1,9 +1,8 @@
 import 'package:dls/theme/app_theme.dart';
-import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fos_collection/core/collection_enums.dart';
 import 'package:fos_collection/core/constants/app_colors.dart';
-import 'package:fos_collection/features/accounts/domain/entities/account_listing_entity.dart';
-import 'package:fos_collection/features/accounts/presentation/ui/components/risk_type_widget.dart';
+import 'package:fos_collection/features/allocated_accounts/presentation/ui/components/risk_type_widget.dart';
 import 'package:golden_toolkit/golden_toolkit.dart';
 
 void main() {
@@ -19,48 +18,48 @@ void main() {
       builder
         ..addScenario(
           "CC Referred",
-          RiskTypeWidget(
+          const RiskTypeWidget(
             color: kVeryHighRiskColor,
             title: 'Very High Risk',
-            isCCReffered: true,
+            isCCReferred: true,
           ),
         )
         ..addScenario(
           "Very Low Risk Type",
-          RiskTypeWidget(
+          const RiskTypeWidget(
               color: kVeryLowRiskColor,
               title: 'Very Low Risk',
-              isCCReffered: true,
-              riskTypeEnum: RiskTypeEnum.veryLowRisk),
+              isCCReferred: true,
+              riskTypeEnum: RiskType.veryLowRisk),
         )
         ..addScenario(
           "Low Risk Type",
-          RiskTypeWidget(
+          const RiskTypeWidget(
               color: kLowRiskColor,
               title: 'Low Risk',
-              riskTypeEnum: RiskTypeEnum.lowRisk),
+              riskTypeEnum: RiskType.lowRisk),
         )
         ..addScenario(
           "Medium Risk Type",
-          RiskTypeWidget(
+          const RiskTypeWidget(
               color: kMediumRiskColor,
               title: 'Medium Risk',
-              isCCReffered: true,
-              riskTypeEnum: RiskTypeEnum.mediumRisk),
+              isCCReferred: true,
+              riskTypeEnum: RiskType.mediumRisk),
         )
         ..addScenario(
           "High Risk Type",
-          RiskTypeWidget(
+          const RiskTypeWidget(
               color: kHighRiskColor,
               title: 'High Risk',
-              riskTypeEnum: RiskTypeEnum.highRisk),
+              riskTypeEnum: RiskType.highRisk),
         )
         ..addScenario(
           "Very High Risk Type",
-          RiskTypeWidget(
+          const RiskTypeWidget(
               color: kVeryHighRiskColor,
               title: 'Very High Risk',
-              riskTypeEnum: RiskTypeEnum.veryHighRisk),
+              riskTypeEnum: RiskType.veryHighRisk),
         );
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: materialAppWrapper(

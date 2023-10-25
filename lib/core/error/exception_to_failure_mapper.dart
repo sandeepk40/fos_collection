@@ -1,6 +1,6 @@
-import 'failures.dart';
+import 'collection_exception.dart';
 
-Failure exceptionToFailure(int? responseCode) {
+CollectionException exceptionToFailure(int? responseCode) {
   switch(responseCode){
     case 404:
       return NotFoundFailure();

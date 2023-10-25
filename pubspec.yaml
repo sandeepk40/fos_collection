@@ -1,7 +1,6 @@
 name: fos_collection
 description: A new Flutter plugin project for Collection.
 version: 0.0.1
-homepage:
 
 environment:
   sdk: ">=2.19.6 <3.0.0"

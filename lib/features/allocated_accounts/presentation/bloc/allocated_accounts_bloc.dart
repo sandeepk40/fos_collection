@@ -1,14 +1,12 @@
 import 'dart:async';
 import 'package:equatable/equatable.dart';
 import 'package:bloc/bloc.dart';
-import 'package:fos_collection/core/error/collection_exception.dart';
 import 'package:fos_collection/features/allocated_accounts/data/datasource/local/allocated_accounts_db_datasource.dart';
-import 'package:fos_collection/features/allocated_accounts/data/datasource/remote/allocated_accounts_datasource.dart';
 import 'package:fos_collection/features/allocated_accounts/data/repository_imp/allocated_accounts_repository_impl.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart';
+import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_request_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/repositories/allocated_accounts_repository.dart';
-import 'package:meta/meta.dart';
-import 'package:network/networkmanager/dio_network_manager.dart';
+import 'package:network/repository/models/result.dart';
 import 'package:network/utils/connectivity_info.dart';
 import 'package:fos_collection/features/allocated_accounts/data/model/allocated_accounts_request_model.dart';
 
@@ -21,6 +19,7 @@ class AllocatedAccountsBloc
   late AllocatedAccountsRepository accountListingRepository;
 
   int _currentPage = 1;
+  int _totalAllocatedAccounts = 0;
   bool isApiCall = false;
   List<AllocatedAccountEntity> listAccounts = [];
 
@@ -29,16 +28,13 @@ class AllocatedAccountsBloc
     accountListingRepository = accountListingRepo ??
         AllocatedAccountsRepositoryImpl(
           networkInfo: NetworkConnectivityInfo(),
-          accountListingDataSource:
-              AllocatedAccountsDataSourceImpl(DioClient().dio),
           accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
         );
     on<GetAllocatedAccountsEvent>(_fetchAccountListing);
   }
 
   bool shouldMakeAPICall() {
-    return _currentPage == 1 ||
-        listAccounts.length < accountListingRepository.totalAllocatedAccounts;
+    return _currentPage == 1 || listAccounts.length < _totalAllocatedAccounts;
   }
 
   FutureOr<void> _fetchAccountListing(GetAllocatedAccountsEvent event,
@@ -56,49 +52,48 @@ class AllocatedAccountsBloc
           : emit(AllocatedAccountsLoadedState(
               listAccounts: listAccounts,
               loadMore: true,
-              totalAllocatedAccounts:
-                  accountListingRepository.totalAllocatedAccounts));
-
-      var result = await accountListingRepository.fetchAccountListing(
-          accountListingReqModel: null);
-      result.fold((failure) {
-        handleAllocatedAccountsFailure(emit, failure);
-      }, (accounts) {
-        handleAllocatedAccountsSuccess(emit, accounts);
-      });
+              totalAllocatedAccounts: _totalAllocatedAccounts));
+      AllocatedAccountsReqEntity accountsReqEntity =
+          AllocatedAccountsReqEntity(pageNumber: _currentPage, pageSize: 10);
+      final Result<dynamic> result = await accountListingRepository
+          .fetchAllocatedAccounts(accountListingReqModel: accountsReqEntity);
+      if (result is Success<AllocatedAccountDataEntity>) {
+        handleAllocatedAccountsSuccess(emit, result.data);
+      } else if (result is Fail) {
+        handleAllocatedAccountsFailure(emit, result);
+      }
     }
   }
 
   void handleAllocatedAccountsSuccess(Emitter<AllocatedAccountsState> emit,
-      List<AllocatedAccountEntity> accounts) {
+      AllocatedAccountDataEntity accounts) {
     isApiCall = false;
-    if (accounts.isEmpty) {
+    _totalAllocatedAccounts = int.parse(accounts.totalCount ?? "0");
+    if (accounts.allocatedAccounts.isEmpty) {
       emit(AllocatedAccountsLoadedState(
           listAccounts: listAccounts,
           loadMore: false,
-          totalAllocatedAccounts:
-              accountListingRepository.totalAllocatedAccounts));
+          totalAllocatedAccounts: _totalAllocatedAccounts));
     } else {
       _currentPage++;
-      listAccounts.addAll(accounts);
+      listAccounts.addAll(accounts.allocatedAccounts);
       emit(AllocatedAccountsLoadedState(
           listAccounts: listAccounts,
           loadMore: false,
-          totalAllocatedAccounts:
-              accountListingRepository.totalAllocatedAccounts));
+          totalAllocatedAccounts: _totalAllocatedAccounts));
     }
   }
 
   void handleAllocatedAccountsFailure(
-      Emitter<AllocatedAccountsState> emit, CollectionException failure) {
+      Emitter<AllocatedAccountsState> emit, Fail failure) {
     isApiCall = false;
-    emit(AccountListingErrorState(failure));
+    emit(AccountListingErrorState(failure.errorMessage ?? ""));
   }
 
   resetAllocatedAccountList() {
-    accountListingRepository.totalAllocatedAccounts = 0;
     listAccounts = [];
     _currentPage = 1;
+    _totalAllocatedAccounts = 0;
     isApiCall = false;
   }
 }

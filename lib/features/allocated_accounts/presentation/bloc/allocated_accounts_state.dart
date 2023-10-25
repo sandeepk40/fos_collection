@@ -10,12 +10,12 @@ abstract class AllocatedAccountsState extends Equatable {
 class AllocatedAccountsInitialState extends AllocatedAccountsState {}
 
 class AccountListingErrorState extends AllocatedAccountsState {
-  const AccountListingErrorState(this.failure);
+  const AccountListingErrorState(this.errorMessage);
 
-  final CollectionException failure;
+  final String errorMessage;
 
   @override
-  List<Object> get props => [failure];
+  List<Object> get props => [errorMessage];
 }
 
 class AllocatedAccountsLoadedState extends AllocatedAccountsState {

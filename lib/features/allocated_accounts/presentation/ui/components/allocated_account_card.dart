@@ -41,6 +41,7 @@ class AllocatedAccountCard extends StatelessWidget {
               Text(
                 accountListingEntity.accountName,
                 style: Theme.of(context).textTheme.displayMedium?.copyWith(
+                    fontSize: 14.0,
                     color: (accountListingEntity.caseType == CaseType.BD ||
                             accountListingEntity.caseType == CaseType.DL ||
                             accountListingEntity.caseType == CaseType.NPC)

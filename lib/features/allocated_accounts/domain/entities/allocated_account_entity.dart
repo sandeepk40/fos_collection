@@ -1,8 +1,15 @@
-import 'dart:ffi';
+import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:fos_collection/core/collection_enums.dart';
 
-class AllocatedAccountEntity {
+class AllocatedAccountDataEntity {
+  final List<AllocatedAccountEntity> allocatedAccounts;
+  final String? totalCount;
+
+  AllocatedAccountDataEntity(this.allocatedAccounts, this.totalCount);
+}
+
+class AllocatedAccountEntity with EquatableMixin {
   AllocatedAccountEntity({
     required this.accountName,
     required this.loanAccountNumber,
@@ -32,4 +39,8 @@ class AllocatedAccountEntity {
   final bool? ccReferred;
   final String? riskRatingText;
   final Color? riskRatingColor;
+
+  @override
+  // TODO: implement props
+  List<Object?> get props => [loanAccountNumber];
 }

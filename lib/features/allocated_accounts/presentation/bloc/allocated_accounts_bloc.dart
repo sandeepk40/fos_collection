@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:equatable/equatable.dart';
 import 'package:bloc/bloc.dart';
-import 'package:fos_collection/core/error/failures.dart';
+import 'package:fos_collection/core/error/collection_exception.dart';
 import 'package:fos_collection/features/allocated_accounts/data/datasource/local/allocated_accounts_db_datasource.dart';
 import 'package:fos_collection/features/allocated_accounts/data/datasource/remote/allocated_accounts_datasource.dart';
 import 'package:fos_collection/features/allocated_accounts/data/repository_imp/allocated_accounts_repository_impl.dart';
@@ -32,11 +32,11 @@ class AllocatedAccountsBloc
           accountListingDataSource: AllocatedAccountsDataSourceImpl(DioClient().dio),
           accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
         );
-    on<GetAccountListingEvent>(_fetchAccountListing);
+    on<GetAllocatedAccountsEvent>(_fetchAccountListing);
   }
 
   FutureOr<void> _fetchAccountListing(
-      GetAccountListingEvent event, Emitter<AllocatedAccountsState> emit) async {
+      GetAllocatedAccountsEvent event, Emitter<AllocatedAccountsState> emit) async {
     bool isInitial = _currentPage == 1;
     isApiCall = true;
     isInitial
@@ -44,7 +44,7 @@ class AllocatedAccountsBloc
         : emit(AllocatedAccountsLoadedState(
             listAccounts: listAccounts, loadMore: true));
 
-    var result = await accountListingRepository.fetchAccountListing(accountListingReqModel: event.accountListingReqModel);
+    var result = await accountListingRepository.fetchAccountListing(accountListingReqModel: null);
     result.fold((failure) {
       isApiCall = false;
       emit(AccountListingErrorState(failure));

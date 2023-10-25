@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
+import 'package:dio/dio.dart';
 import 'package:fos_collection/core/collection_enums.dart';
-import 'package:fos_collection/core/error/failures.dart';
+import 'package:fos_collection/core/error/collection_exception.dart';
 import 'package:fos_collection/core/extensions/enum_extensions.dart';
 import 'package:fos_collection/features/allocated_accounts/data/datasource/local/allocated_accounts_db_datasource.dart';
 import 'package:fos_collection/features/allocated_accounts/data/datasource/remote/allocated_accounts_datasource.dart';
@@ -25,7 +26,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
   });
 
   @override
-  Future<Either<Failure, List<AllocatedAccountEntity>>> fetchAccountListing(
+  Future<Either<CollectionException, List<AllocatedAccountEntity>>> fetchAccountListing(
       {AllocatedAccountsReqModel? accountListingReqModel}) async {
     if (await networkInfo.isConnected == false) {
       return Right(getAccountListingOffline());
@@ -39,7 +40,42 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
           : [];
       return Right(listAccounts);
     } catch (e) {
-      return Left(e as Failure);
+      DioException exception = e as DioException;
+      String errCode = "";
+      String errMsg ="";
+      switch (exception.type){
+        case DioExceptionType.connectionError:
+          errCode="1001";
+          errMsg ="Connection Error";
+          break;
+        case DioExceptionType.connectionTimeout:
+          errCode="1002";
+          errMsg ="Connection Timeout";
+          break;
+        case DioExceptionType.receiveTimeout:
+          errCode="1003";
+          errMsg ="Received Timeout Error";
+          break;
+        case DioExceptionType.sendTimeout:
+          errCode="1004";
+          errMsg ="Send Timeout Error";
+          break;
+        case DioExceptionType.badResponse:
+          errCode="1005";
+          errMsg ="Bad Response Error";
+          break;
+        case DioExceptionType.badCertificate:
+          errCode="1006";
+          errMsg ="Bad Certificate Error";
+          break;
+        case DioExceptionType.unknown:
+          errCode="1007";
+          errMsg ="Unknown Error";
+          break;
+      }
+
+      CollectionException colException = ServiceError(errCode, errMsg);
+      return Left(colException);
     }
   }
 

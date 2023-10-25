@@ -2,6 +2,8 @@ import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/assets/app_asset_context_extension.dart";
+import "package:dls/widgets/nudge/blue_nudge.dart";
+import "package:dls/widgets/nudge/nudge_view.dart";
 
 import 'package:flutter/material.dart';
 import "package:dls/widgets/appbar/appbar_widget.dart";
@@ -40,7 +42,7 @@ class AccountDetailsScreen extends StatelessWidget {
                   ),
                 ),
                 Container(
-                  //height: MediaQuery.of(context).size.height * 0.6,
+                  //  height: MediaQuery.of(context).size.height * 0.6,
                   padding: const EdgeInsets.all(Constants.kSize24),
                   child: Card(
                     clipBehavior: Clip.antiAliasWithSaveLayer,
@@ -51,7 +53,7 @@ class AccountDetailsScreen extends StatelessWidget {
                         AppColor.primary_white), // Set the card to transparent
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.center,
-                      mainAxisSize: MainAxisSize.max,
+                      mainAxisSize: MainAxisSize.min,
                       children: [
                         ListTile(
                           tileColor: kLightGreyColor,
@@ -76,10 +78,10 @@ class AccountDetailsScreen extends StatelessWidget {
                                       color: context.getColor(
                                           AppColor.primary_shadow_black))),
                         ),
-                        Container(
-                          height: 200,
-                          width: 300,
+                        SizedBox(
+                          height: MediaQuery.of(context).size.height * 0.2,
                           child: GridView.count(
+                            shrinkWrap: true,
                             // Create a grid with 2 columns. If you change the scrollDirection to
                             // horizontal, this produces 2 rows.
                             crossAxisCount: 4,
@@ -117,6 +119,27 @@ class AccountDetailsScreen extends StatelessWidget {
                             }),
                           ),
                         ),
+                        Container(
+                          margin: EdgeInsets.only(left: 16, right: 16),
+                          child: ListTile(
+                            leading: Icon(Icons.warning),
+                            title: Text("Legal initiated"),
+                            trailing: Icon(Icons.arrow_forward_ios_rounded),
+                          ),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.all(
+                              Radius.circular(
+                                Constants.kBorderRadius10,
+                              ),
+                            ),
+                            color: context.getColor(
+                              AppColor.secondary_light_blue2,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(
+                          height: 16,
+                        )
                       ],
                     ),
                   ),

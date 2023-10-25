@@ -5,7 +5,6 @@ import 'package:fos_collection/features/accountsync/domain/entities/account_offl
 import 'package:intl/intl.dart';
 import 'package:network/repository/models/result.dart';
 
-import '../../../accounts/domain/entities/account_listing_entity.dart';
 import '../datasource/accountsync_db_source_impl.dart';
 import 'account_offline_entity_mapper.dart';
 

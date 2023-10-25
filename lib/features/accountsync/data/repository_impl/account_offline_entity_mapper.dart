@@ -1,9 +1,9 @@
 import 'package:fos_collection/features/accountsync/data/models/allocated_account_db.dart';
 import 'package:intl/intl.dart';
 
-import '../../../accounts/domain/entities/account_listing_entity.dart';
-import '../../domain/entities/account_offline_entity.dart';
-import '../models/account_offline_resp.dart';
+import 'package:fos_collection/core/collection_enums.dart';
+import 'package:fos_collection/features/accountsync/domain/entities/account_offline_entity.dart';
+import 'package:fos_collection/features/accountsync/data/models/account_offline_resp.dart';
 
 class AccountOfflineEntityMapper {
   static List<AllocatedAccountDB> mapToDbModel(
@@ -141,8 +141,8 @@ class AccountOfflineEntityMapper {
         return CaseType.sbc;
       case "HBC":
         return CaseType.hbc;
-      case "NPA":
-        return CaseType.npa;
+      case "NPC":
+        return CaseType.npc;
       case "BD":
         return CaseType.bd;
       case "DL":
@@ -152,18 +152,18 @@ class AccountOfflineEntityMapper {
     }
   }
 
-  static RiskTypeEnum? getRiskType(String riskRating) {
+  static RiskType? getRiskType(String riskRating) {
     switch (riskRating) {
       case "Very Low Risk":
-        return RiskTypeEnum.veryLowRisk;
+        return RiskType.veryLowRisk;
       case "Low Risk":
-        return RiskTypeEnum.lowRisk;
+        return RiskType.lowRisk;
       case "Medium Risk":
-        return RiskTypeEnum.mediumRisk;
+        return RiskType.mediumRisk;
       case "High Risk":
-        return RiskTypeEnum.highRisk;
+        return RiskType.highRisk;
       case "Very High Risk":
-        return RiskTypeEnum.veryHighRisk;
+        return RiskType.veryHighRisk;
       default:
         return null;
     }
@@ -183,18 +183,18 @@ class AccountOfflineEntityMapper {
   }
 }
 
-extension RiskTypeExt on RiskTypeEnum {
+extension RiskTypeExt on RiskType {
   String? get dbValue {
     switch (this) {
-      case RiskTypeEnum.veryLowRisk:
+      case RiskType.veryLowRisk:
         return 'Very Low Risk';
-      case RiskTypeEnum.lowRisk:
+      case RiskType.lowRisk:
         return 'Low Risk';
-      case RiskTypeEnum.mediumRisk:
+      case RiskType.mediumRisk:
         return 'Medium Risk';
-      case RiskTypeEnum.highRisk:
+      case RiskType.highRisk:
         return 'High Risk';
-      case RiskTypeEnum.veryHighRisk:
+      case RiskType.veryHighRisk:
         return 'Very High Risk';
       default:
         return null;
@@ -211,8 +211,8 @@ extension CaseTypeExt on CaseType {
         return 'SBC';
       case CaseType.hbc:
         return 'HBC';
-      case CaseType.npa:
-        return 'NPA';
+      case CaseType.npc:
+        return 'NPC';
       case CaseType.bd:
         return 'BD';
       case CaseType.dl:

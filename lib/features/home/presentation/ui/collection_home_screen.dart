@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:fos_collection/features/accounts/presentation/bloc/account_listing_bloc.dart';
-import 'package:fos_collection/features/accounts/presentation/ui/accounts_listing_screen.dart';
-import 'package:fos_collection/features/accountsync/data/repository_impl/accountsync_manager_impl.dart';
-
-import '../../../accountsync/data/repository_impl/accountsync_repository_impl.dart';
-import '../bloc/collection_home_bloc.dart';
 import "package:storage/storage_manager.dart";
+
+import 'package:fos_collection/features/accountsync/data/repository_impl/accountsync_manager_impl.dart';
+import 'package:fos_collection/features/accountsync/data/repository_impl/accountsync_repository_impl.dart';
+import 'package:fos_collection/features/home/presentation/bloc/collection_home_bloc.dart';
+import 'package:fos_collection/features/allocated_accounts/presentation/ui/allocated_accounts_screen.dart';
 
 class CollectionHomeScreen extends StatefulWidget {
   final Function? onSwitchBack;
@@ -59,11 +58,7 @@ class _CollectionHomeScreenState extends State<CollectionHomeScreen> {
                           onPressed: () {
                             Navigator.push(context,
                                 MaterialPageRoute(builder: (context) {
-                              return BlocProvider(
-                                create: (context) => AccountListingBloc(null)
-                                  ..add(GetAccountListingEvent()),
-                                child: const AccountsScreen(),
-                              );
+                              return AllocatedAccountsPage();
                             }));
                           },
                           child: const Text("Account Listing Page"))

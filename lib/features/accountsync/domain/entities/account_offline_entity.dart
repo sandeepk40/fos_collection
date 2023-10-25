@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-import '../../../accounts/domain/entities/account_listing_entity.dart';
+import 'package:fos_collection/core/collection_enums.dart';
 
 class AccountOfflineDataEntity {
    final List<AccountOfflineEntity> allocatedAccounts;
@@ -54,7 +54,7 @@ class AccountOfflineEntity with EquatableMixin {
   final bool? stabilised;
 
   /* Filter & Sort: 4. Risk Rating */
-  final RiskTypeEnum? riskRating; // 1 (Very Low), 2, 3, 4, 5 (Very High)
+  final RiskType? riskRating; // 1 (Very Low), 2, 3, 4, 5 (Very High)
 
   /* Filter & Sort: 5. Actions */
   final bool? isPresettlementApproved;

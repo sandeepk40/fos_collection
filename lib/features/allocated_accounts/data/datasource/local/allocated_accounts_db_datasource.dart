@@ -29,8 +29,9 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
       int currentPage, int itemsPerPage) {
     var accountList = realm
         .all<AllocatedAccountDB>()
-        .skip(currentPage * itemsPerPage)
-        .take(itemsPerPage)
+        //TODO: Skip and take is not supported in the Realm 1.2.0 version for pagination
+        // .skip(currentPage * itemsPerPage)
+        // .take(itemsPerPage)
         .toList();
     return accountList;
   }

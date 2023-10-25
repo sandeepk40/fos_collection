@@ -49,7 +49,7 @@ class AllocatedAccountModel {
     riskRating = json['riskRating'];
     openingDPD = json['openingDPD'];
     isCCReferred = json['isCCReferred'];
-    dueDate = json['dueData'];
+    dueDate = json['dueDate'];
     badDebtDate = json['badDebtDate'];
     lastEmiDate = json['lastEMIDate'];
     disposalLossAmount = json['disposalLossAmount'];
@@ -66,12 +66,12 @@ class AllocatedAccountModel {
     map['middleName'] = middleName;
     map['fatherName'] = fatherName;
     map['lastName'] = lastName;
-    map['overdueDemand'] = overdueDemand ?? 0.0;
-    map['Current Demand'] = currentDemand ?? 0.0;
+    map['overdueDemand'] = overdueDemand ?? "";
+    map['Current Demand'] = currentDemand ?? "";
     map['riskRating'] = riskRating;
     map['openingDPD'] = openingDPD;
     map['isCCReferred'] = isCCReferred;
-    map['dueData'] = dueDate;
+    map['dueDate'] = dueDate;
     map['badDebtDate'] = badDebtDate;
     map['lastEMIDate'] = lastEmiDate;
     map['disposalLossAmount'] = disposalLossAmount;

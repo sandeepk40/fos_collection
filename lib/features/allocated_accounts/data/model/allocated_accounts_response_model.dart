@@ -26,7 +26,7 @@ class AllocatedAccountsResponseModel {
 
 class AllocatedAccountDetailsModel {
   List<AllocatedAccountModel> account = [];
-  int? totalCount;
+  String? totalCount;
 
   AllocatedAccountDetailsModel({
     required this.account,

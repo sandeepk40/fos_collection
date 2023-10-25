@@ -27,8 +27,8 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
 
   @override
   Future<Either<CollectionException, List<AllocatedAccountEntity>>>
-      fetchAccountListing(
-          {AllocatedAccountsReqModel? accountListingReqModel}) async {
+  fetchAccountListing(
+      {AllocatedAccountsReqModel? accountListingReqModel}) async {
     if (await networkInfo.isConnected == false) {
       return Right(getAccountListingOffline());
     }
@@ -39,7 +39,9 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
       listAccounts = listAccountsData.data != null
           ? mapAccountListingEntity(listAccountsData.data!.account)
           : [];
-      totalAllocatedAccounts = listAccountsData.data!.totalCount != null ? listAccountsData.data!.totalCount! : 0;
+      totalAllocatedAccounts =
+      listAccountsData.data!.totalCount != null ? int.parse(
+          listAccountsData.data!.totalCount ?? "") : 0;
       return Right(listAccounts);
     } catch (e) {
       DioException exception = e as DioException;
@@ -50,39 +52,41 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
   List<AllocatedAccountEntity> mapAccountListingEntity(
       List<AllocatedAccountModel> accountListing) {
     return accountListing
-        .map((account) => AllocatedAccountEntity(
+        .map((account) =>
+        AllocatedAccountEntity(
             loanAccountNumber: account.loanAccountNumber,
             accountName: account.firstName +
                 (account.middleName ?? "") +
                 account.lastName,
-            amount: (account.accountStatus == CaseType.dl.name)
+            amount: (account.accountStatus == CaseType.DL.name)
                 ? account.disposalLossAmount ?? '0'
                 : account.overdueDemand ?? '0',
             currentDemand: account.currentDemand,
             riskType: getRiskType(account.riskRating),
-            dDate: (account.accountStatus == CaseType.dl.name)
+            dDate: (account.accountStatus == CaseType.DL.name)
                 ? account.disposalLossDate != null
-                    ? DateFormat('dd MMM yyyy').format(
-                        DateTime.fromMicrosecondsSinceEpoch(
-                            int.parse(account.disposalLossDate ?? '0') * 1000))
-                    : ''
-                : account.accountStatus == CaseType.bd.name
-                    ? account.badDebtDate != null
-                        ? DateFormat('dd MMM yyyy').format(
-                            DateTime.fromMicrosecondsSinceEpoch(
-                                int.parse(account.badDebtDate ?? '0') * 1000))
-                        : ''
-                    : account.dueDate != null
-                        ? DateFormat('dd MMM yyyy').format(
-                            DateTime.fromMicrosecondsSinceEpoch(
-                                int.parse(account.dueDate ?? '0') * 1000))
-                        : '',
+                ? DateFormat('dd MMM yyyy').format(
+                DateTime.fromMicrosecondsSinceEpoch(
+                    int.parse(account.disposalLossDate ?? '0') * 1000))
+                : ''
+                : account.accountStatus == CaseType.BD.name
+                ? account.badDebtDate != null
+                ? DateFormat('dd MMM yyyy').format(
+                DateTime.fromMicrosecondsSinceEpoch(
+                    int.parse(account.badDebtDate ?? '0') * 1000))
+                : ''
+                : account.dueDate != null
+                ? DateFormat('dd MMM yyyy').format(
+                DateTime.fromMicrosecondsSinceEpoch(
+                    int.parse(account.dueDate ?? '0') * 1000))
+                : '',
             ccReferred: account.isCCReferred,
             openingDPD: account.openingDPD,
             currentDPD: account.currentDPD,
             lastEmiDate: account.lastEmiDate != null
                 ? DateFormat('dd MMM yyyy').format(
-                    DateTime.fromMicrosecondsSinceEpoch(int.parse(account.lastEmiDate ?? '0') * 1000))
+                DateTime.fromMicrosecondsSinceEpoch(
+                    int.parse(account.lastEmiDate ?? '0') * 1000))
                 : "",
             caseType: CaseType.values.byName(account.accountStatus),
             riskRatingText: getRiskType(account.riskRating).riskTypeText,

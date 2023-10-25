@@ -172,18 +172,20 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen>
       SizedBox(
         height: 500.0,
         child: TabWidget(
-            selectedIndex: 0,
-            tabController: TabController(length: 3, vsync: this),
-            tabTitles: [
-              'Borrower',
-              'Co-Borrower',
-              'Guarantor'
-            ],
-            tabContent: [
-              borrowerWidget(context),
-              coBorrowerWidget(context),
-              guarantorWidget(context),
-            ]),
+              selectedIndex: 0,
+              tabController: TabController(length: 3, vsync: this),
+              tabTitles: [
+                'Borrower',
+                'Co-Borrower',
+                'Guarantor'
+              ],
+              tabContent: [
+                borrowerWidget(context),
+                //coBorrowerWidget(context),
+                coBorrowerListWidget(context),
+                //guarantorWidget(context),
+                guarantorListWidget(context)
+              ]),
       ),
       isExpanded: true,
     );
@@ -216,9 +218,21 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen>
   }
 
   Widget coBorrowerListWidget(BuildContext context) {
-    return ListView(
-      shrinkWrap: true,
-      children: [coBorrowerWidget(context)],
+    return ListView.builder(
+        shrinkWrap: true,
+        itemCount: 10,
+        itemBuilder: (BuildContext context, int index) {
+          return Padding(
+            padding: const EdgeInsets.all(Constants.kSize12),
+            child: Column(
+              children: [
+                BlueNudge(description: 'Co-Borrower ${index+1}'),
+                coBorrowerWidget(context),
+                verticalDivider(height: 3),
+              ],
+            ),
+          );
+        }
     );
   }
 
@@ -229,15 +243,27 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen>
         '#LORUM IPSUM LORUM IPSUM LORUM IPSUM';
     coBorrowerTableData['Current Address'] =
         '#LORUM IPSUM LORUM IPSUM LORUM IPSUM';
-    return Padding(
-      padding: const EdgeInsets.all(Constants.kSize24),
-      child: Column(
-        children: [
-          const Flexible(child: BlueNudge(description: 'Co-Borrower')),
-          verticalDivider(height: 3),
-          Flexible(child: TableWidget(keyValueHash: coBorrowerTableData)),
-        ],
-      ),
+    coBorrowerTableData['Mobile Number'] = 'XXXXXXXXXX';
+    return TableWidget(keyValueHash: coBorrowerTableData);
+  }
+
+  Widget guarantorListWidget(BuildContext context) {
+    return ListView.builder(
+        shrinkWrap: true,
+        itemCount: 10,
+        itemBuilder: (BuildContext context, int index) {
+          return Padding(
+            padding: const EdgeInsets.all(Constants.kSize24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                BlueNudge(description: 'Gaurantor ${index+1}'),
+                guarantorWidget(context),
+                verticalDivider(height: 3),
+              ],
+            ),
+          );
+        }
     );
   }
 
@@ -249,15 +275,6 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen>
     guarantorTableData['Current Address'] =
         '#LORUM IPSUM LORUM IPSUM LORUM IPSUM';
     guarantorTableData['Mobile Number'] = 'XXXXXXXXXX';
-    return Padding(
-      padding: const EdgeInsets.all(Constants.kSize24),
-      child: Column(
-        children: [
-          const Flexible(child: BlueNudge(description: 'Gaurantor')),
-          verticalDivider(height: 3),
-          Flexible(child: TableWidget(keyValueHash: guarantorTableData)),
-        ],
-      ),
-    );
+    return TableWidget(keyValueHash: guarantorTableData);
   }
 }

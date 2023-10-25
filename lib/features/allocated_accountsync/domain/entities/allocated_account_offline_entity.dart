@@ -2,13 +2,13 @@ import 'package:equatable/equatable.dart';
 
 import 'package:fos_collection/core/collection_enums.dart';
 
-class AccountOfflineDataEntity {
-   final List<AccountOfflineEntity> allocatedAccounts;
+class AllocatedAccountOfflineDataEntity {
+   final List<AllocatedAccountOfflineEntity> allocatedAccounts;
    final int? totalCount;
-   AccountOfflineDataEntity(this.allocatedAccounts, this.totalCount);
+   AllocatedAccountOfflineDataEntity(this.allocatedAccounts, this.totalCount);
 }
 
-class AccountOfflineEntity with EquatableMixin {
+class AllocatedAccountOfflineEntity with EquatableMixin {
   final String firstName;
   final String? middleName;
   final String lastName;
@@ -78,7 +78,7 @@ class AccountOfflineEntity with EquatableMixin {
   // final double? totalOutstanding;
   // final DateTime? ccReferredDate;
 
-  AccountOfflineEntity({
+  AllocatedAccountOfflineEntity({
     required this.firstName,
     required this.middleName,
     required this.lastName,

@@ -1,20 +1,16 @@
 import 'package:network/repository/models/result.dart';
 import "package:storage/storage_manager.dart";
 
-import '../../../../core/constants/app_constants.dart';
-import '../../domain/entities/account_offline_entity.dart';
-import 'accountsync_repository_impl.dart';
+import 'package:fos_collection/core/constants/app_constants.dart';
+import 'package:fos_collection/features/allocated_accountsync/domain/entities/allocated_account_offline_entity.dart';
+import 'package:fos_collection/features/allocated_accountsync/domain/repository/allocated_accountsync_manager.dart';
+import 'package:fos_collection/features/allocated_accountsync/domain/repository/allocated_accountsync_repository.dart';
 
-abstract class AccountSyncManager {
-
-  Future<void> startAccountSync();
-}
-
-class AccountSyncManagerImpl implements AccountSyncManager {
-  late AccountSyncRepository accountSyncRepository;
+class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
+  late AllocatedAccountSyncRepository accountSyncRepository;
   late Storage storage;
 
-  AccountSyncManagerImpl({required this.accountSyncRepository, required this.storage});
+  AllocatedAccountSyncManagerImpl({required this.accountSyncRepository, required this.storage});
 
   bool isStartAccountSync = false;
   int pageSize = 50;
@@ -63,7 +59,7 @@ class AccountSyncManagerImpl implements AccountSyncManager {
     final Result<dynamic> result =
         await accountSyncRepository.fetchAllocatedAccountsForOffline(
             "12345", DateTime.now(), currentPageNumber, pageSize);
-    if (result is Success<AccountOfflineDataEntity>) {
+    if (result is Success<AllocatedAccountOfflineDataEntity>) {
       var accounts = result.data.allocatedAccounts;
       if (accounts.isEmpty) {
         await _finishedAccountSync(currentDate);

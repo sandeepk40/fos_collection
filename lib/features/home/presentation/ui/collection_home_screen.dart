@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import "package:storage/storage_manager.dart";
 
-import 'package:fos_collection/features/accountsync/data/repository_impl/accountsync_manager_impl.dart';
-import 'package:fos_collection/features/accountsync/data/repository_impl/accountsync_repository_impl.dart';
+import 'package:fos_collection/features/allocated_accountsync/data/repository_impl/allocated_accountsync_manager_impl.dart';
+import 'package:fos_collection/features/allocated_accountsync/data/repository_impl/allocated_accountsync_repository_impl.dart';
 import 'package:fos_collection/features/home/presentation/bloc/collection_home_bloc.dart';
 import 'package:fos_collection/features/allocated_accounts/presentation/ui/allocated_accounts_screen.dart';
 
@@ -27,8 +27,8 @@ class _CollectionHomeScreenState extends State<CollectionHomeScreen> {
     return MaterialApp(
       home: BlocProvider(
         create: (context) => CollectionHomeBloc(
-            accountSyncManager: AccountSyncManagerImpl(
-                accountSyncRepository: AccountSyncRepositoryImpl(),
+            accountSyncManager: AllocatedAccountSyncManagerImpl(
+                accountSyncRepository: AllocatedAccountSyncRepositoryImpl(),
                 storage: Storage.localManager))
           ..add(const StartAccountSyncEvent()),
         child: Scaffold(

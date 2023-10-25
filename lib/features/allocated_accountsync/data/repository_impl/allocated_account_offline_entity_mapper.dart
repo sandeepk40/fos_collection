@@ -1,13 +1,13 @@
-import 'package:fos_collection/features/accountsync/data/models/allocated_account_db.dart';
 import 'package:intl/intl.dart';
 
 import 'package:fos_collection/core/collection_enums.dart';
-import 'package:fos_collection/features/accountsync/domain/entities/account_offline_entity.dart';
-import 'package:fos_collection/features/accountsync/data/models/account_offline_resp.dart';
+import 'package:fos_collection/features/allocated_accountsync/data/models/allocated_account_db.dart';
+import 'package:fos_collection/features/allocated_accountsync/domain/entities/allocated_account_offline_entity.dart';
+import 'package:fos_collection/features/allocated_accountsync/data/models/allocated_account_offline_resp.dart';
 
-class AccountOfflineEntityMapper {
+class AllocatedAccountOfflineEntityMapper {
   static List<AllocatedAccountDB> mapToDbModel(
-      List<AccountOfflineEntity> accounts) {
+      List<AllocatedAccountOfflineEntity> accounts) {
     return accounts
         .map((e) => AllocatedAccountDB(
               e.firstName,
@@ -53,8 +53,8 @@ class AccountOfflineEntityMapper {
         .toList();
   }
 
-  static List<AccountOfflineEntity> mapToEntity(
-      List<AccountOfflineModel> models) {
+  static List<AllocatedAccountOfflineEntity> mapToEntity(
+      List<AllocatedAccountOfflineModel> models) {
     return models.map((e) {
       CaseType? caseType = getAccountStatus(e.accountStatus);
       DateTime? dlDate = parseDateFromString(e.disposalLossDate ?? "");
@@ -65,7 +65,7 @@ class AccountOfflineEntityMapper {
       // DateTime? lastRecieptDate = parseDateFromString(e.lastRecieptDate);
       // DateTime? ccReferredDate = parseDateFromString(e.ccReferredDate);
 
-      return AccountOfflineEntity(
+      return AllocatedAccountOfflineEntity(
         firstName: e.firstName,
         middleName: e.middleName,
         lastName: e.lastName,

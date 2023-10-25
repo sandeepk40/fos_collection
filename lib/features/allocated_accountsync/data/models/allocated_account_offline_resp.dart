@@ -2,15 +2,15 @@ import "package:json_annotation/json_annotation.dart";
 
 import "package:network/endpoints/common/error_response.dart";
 
-part 'account_offline_resp.g.dart';
+part 'allocated_account_offline_resp.g.dart';
 
 @JsonSerializable()
-class AccountOfflineResp {
+class AllocatedAccountOfflineResp {
   @JsonKey(name: "status")
   late String status;
 
   @JsonKey(name: "data")
-  late AccountOfflineDataResp data;
+  late AllocatedAccountOfflineDataResp data;
 
   @JsonKey(name: "errorCode")
   late String? errorCode;
@@ -18,40 +18,40 @@ class AccountOfflineResp {
   @JsonKey(name: "errorMessages")
   ErrorResponse? errorResponse;
 
-  AccountOfflineResp({
+  AllocatedAccountOfflineResp({
     required this.status,
     required this.data,
     this.errorCode = "",
     this.errorResponse,
   });
 
-  factory AccountOfflineResp.fromJson(Map<String, dynamic> json) =>
-      _$AccountOfflineRespFromJson(json);
+  factory AllocatedAccountOfflineResp.fromJson(Map<String, dynamic> json) =>
+      _$AllocatedAccountOfflineRespFromJson(json);
 
-  Map<String, dynamic> toJson() => _$AccountOfflineRespToJson(this);
+  Map<String, dynamic> toJson() => _$AllocatedAccountOfflineRespToJson(this);
 }
 
 @JsonSerializable()
-class AccountOfflineDataResp {
+class AllocatedAccountOfflineDataResp {
   @JsonKey(name: "allocatedAccounts")
-  late List<AccountOfflineModel> allocatedAccounts;
+  late List<AllocatedAccountOfflineModel> allocatedAccounts;
 
   @JsonKey(name: "totalCount")
   late int? totalCount;
 
-  AccountOfflineDataResp({
+  AllocatedAccountOfflineDataResp({
     required this.allocatedAccounts,
     required this.totalCount,
   });
 
-  factory AccountOfflineDataResp.fromJson(Map<String, dynamic> json) =>
-      _$AccountOfflineDataRespFromJson(json);
+  factory AllocatedAccountOfflineDataResp.fromJson(Map<String, dynamic> json) =>
+      _$AllocatedAccountOfflineDataRespFromJson(json);
 
-  Map<String, dynamic> toJson() => _$AccountOfflineDataRespToJson(this);
+  Map<String, dynamic> toJson() => _$AllocatedAccountOfflineDataRespToJson(this);
 }
 
 @JsonSerializable()
-class AccountOfflineModel {
+class AllocatedAccountOfflineModel {
   @JsonKey(name: "firstName")
   final String firstName;
 
@@ -181,7 +181,7 @@ class AccountOfflineModel {
   @JsonKey(name: "disposalLossAmount")
   final double? disposalLossAmount;
 
-  AccountOfflineModel({
+  AllocatedAccountOfflineModel({
     required this.firstName,
     required this.middleName,
     required this.fatherName,
@@ -227,8 +227,8 @@ class AccountOfflineModel {
     required this.disposalLossAmount,
   });
 
-  factory AccountOfflineModel.fromJson(Map<String, dynamic> json) =>
-      _$AccountOfflineModelFromJson(json);
+  factory AllocatedAccountOfflineModel.fromJson(Map<String, dynamic> json) =>
+      _$AllocatedAccountOfflineModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$AccountOfflineModelToJson(this);
+  Map<String, dynamic> toJson() => _$AllocatedAccountOfflineModelToJson(this);
 }

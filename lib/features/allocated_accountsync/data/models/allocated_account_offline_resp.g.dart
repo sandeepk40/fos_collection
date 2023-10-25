@@ -1,16 +1,17 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'account_offline_resp.dart';
+part of 'allocated_account_offline_resp.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator
 // **************************************************************************
 
-AccountOfflineResp _$AccountOfflineRespFromJson(Map<String, dynamic> json) =>
-    AccountOfflineResp(
+AllocatedAccountOfflineResp _$AllocatedAccountOfflineRespFromJson(
+        Map<String, dynamic> json) =>
+    AllocatedAccountOfflineResp(
       status: json['status'] as String,
-      data:
-          AccountOfflineDataResp.fromJson(json['data'] as Map<String, dynamic>),
+      data: AllocatedAccountOfflineDataResp.fromJson(
+          json['data'] as Map<String, dynamic>),
       errorCode: json['errorCode'] as String? ?? "",
       errorResponse: json['errorMessages'] == null
           ? null
@@ -18,7 +19,8 @@ AccountOfflineResp _$AccountOfflineRespFromJson(Map<String, dynamic> json) =>
               json['errorMessages'] as Map<String, dynamic>),
     );
 
-Map<String, dynamic> _$AccountOfflineRespToJson(AccountOfflineResp instance) =>
+Map<String, dynamic> _$AllocatedAccountOfflineRespToJson(
+        AllocatedAccountOfflineResp instance) =>
     <String, dynamic>{
       'status': instance.status,
       'data': instance.data,
@@ -26,24 +28,26 @@ Map<String, dynamic> _$AccountOfflineRespToJson(AccountOfflineResp instance) =>
       'errorMessages': instance.errorResponse,
     };
 
-AccountOfflineDataResp _$AccountOfflineDataRespFromJson(
+AllocatedAccountOfflineDataResp _$AllocatedAccountOfflineDataRespFromJson(
         Map<String, dynamic> json) =>
-    AccountOfflineDataResp(
+    AllocatedAccountOfflineDataResp(
       allocatedAccounts: (json['allocatedAccounts'] as List<dynamic>)
-          .map((e) => AccountOfflineModel.fromJson(e as Map<String, dynamic>))
+          .map((e) =>
+              AllocatedAccountOfflineModel.fromJson(e as Map<String, dynamic>))
           .toList(),
       totalCount: json['totalCount'] as int?,
     );
 
-Map<String, dynamic> _$AccountOfflineDataRespToJson(
-        AccountOfflineDataResp instance) =>
+Map<String, dynamic> _$AllocatedAccountOfflineDataRespToJson(
+        AllocatedAccountOfflineDataResp instance) =>
     <String, dynamic>{
       'allocatedAccounts': instance.allocatedAccounts,
       'totalCount': instance.totalCount,
     };
 
-AccountOfflineModel _$AccountOfflineModelFromJson(Map<String, dynamic> json) =>
-    AccountOfflineModel(
+AllocatedAccountOfflineModel _$AllocatedAccountOfflineModelFromJson(
+        Map<String, dynamic> json) =>
+    AllocatedAccountOfflineModel(
       firstName: json['firstName'] as String,
       middleName: json['middleName'] as String?,
       fatherName: json['fatherName'] as String?,
@@ -89,8 +93,8 @@ AccountOfflineModel _$AccountOfflineModelFromJson(Map<String, dynamic> json) =>
       disposalLossAmount: (json['disposalLossAmount'] as num?)?.toDouble(),
     );
 
-Map<String, dynamic> _$AccountOfflineModelToJson(
-        AccountOfflineModel instance) =>
+Map<String, dynamic> _$AllocatedAccountOfflineModelToJson(
+        AllocatedAccountOfflineModel instance) =>
     <String, dynamic>{
       'firstName': instance.firstName,
       'middleName': instance.middleName,

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'accountsync_api.dart';
+part of 'allocated_accountsync_api.dart';
 
 // **************************************************************************
 // RetrofitGenerator
@@ -8,8 +8,8 @@ part of 'accountsync_api.dart';
 
 // ignore_for_file: unnecessary_brace_in_string_interps,no_leading_underscores_for_local_identifiers
 
-class _AccountSyncApi implements AccountSyncApi {
-  _AccountSyncApi(
+class _AllocatedAccountSyncApi implements AllocatedAccountSyncApi {
+  _AllocatedAccountSyncApi(
     this._dio, {
     this.baseUrl,
   });
@@ -19,7 +19,7 @@ class _AccountSyncApi implements AccountSyncApi {
   String? baseUrl;
 
   @override
-  Future<AccountOfflineResp> fetchAllocatedAccountsForOffline(
+  Future<AllocatedAccountOfflineResp> fetchAllocatedAccountsForOffline(
     String allocationUser,
     DateTime? lastSyncDate,
     int? pageNumber,
@@ -35,8 +35,8 @@ class _AccountSyncApi implements AccountSyncApi {
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
-    final _result = await _dio
-        .fetch<Map<String, dynamic>>(_setStreamType<AccountOfflineResp>(Options(
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<AllocatedAccountOfflineResp>(Options(
       method: 'GET',
       headers: _headers,
       extra: _extra,
@@ -52,7 +52,7 @@ class _AccountSyncApi implements AccountSyncApi {
               _dio.options.baseUrl,
               baseUrl,
             ))));
-    final value = AccountOfflineResp.fromJson(_result.data!);
+    final value = AllocatedAccountOfflineResp.fromJson(_result.data!);
     return value;
   }
 

@@ -1,17 +1,17 @@
 import 'package:realm/realm.dart';
 
-import 'package:fos_collection/features/accountsync/data/models/allocated_account_db.dart';
+import 'package:fos_collection/features/allocated_accountsync/data/models/allocated_account_db.dart';
 
-import '../../../../core/constants/app_constants.dart';
+import 'package:fos_collection/core/constants/app_constants.dart';
 
-abstract class AccountSyncDBSource {
+abstract class AllocatedAccountSyncDBSource {
   bool storeAllocatedAccounts(List<AllocatedAccountDB> accounts);
 }
 
-class AccountSyncDBSourceImpl implements AccountSyncDBSource {
+class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
   late Realm realm;
 
-  AccountSyncDBSourceImpl([Realm? realmObject]) {
+  AllocatedAccountSyncDBSourceImpl([Realm? realmObject]) {
     realm = realmObject ??
         Realm(Configuration.local(
           [

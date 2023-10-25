@@ -1,0 +1,64 @@
+import 'package:dio/dio.dart';
+import 'package:intl/intl.dart';
+import 'package:network/repository/models/result.dart';
+
+import 'package:fos_collection/features/allocated_accountsync/data/datasource/allocated_accountsync_api.dart';
+import 'package:fos_collection/features/allocated_accountsync/data/models/allocated_account_offline_resp.dart';
+import 'package:fos_collection/features/allocated_accountsync/domain/entities/allocated_account_offline_entity.dart';
+import 'package:fos_collection/features/allocated_accountsync/data/datasource/allocated_accountsync_db_source_impl.dart';
+import 'package:fos_collection/features/allocated_accountsync/data/repository_impl/allocated_account_offline_entity_mapper.dart';
+import 'package:fos_collection/features/allocated_accountsync/domain/repository/allocated_accountsync_repository.dart';
+
+class AllocatedAccountSyncRepositoryImpl implements AllocatedAccountSyncRepository {
+  late final AllocatedAccountSyncApi _accountSyncApi;
+  late final AllocatedAccountSyncDBSource _accountSyncDb;
+
+  AllocatedAccountSyncRepositoryImpl(
+      [AllocatedAccountSyncApi? accountSyncApi, AllocatedAccountSyncDBSource? accountSyncDb]) {
+    Dio dio = Dio(
+      BaseOptions(
+        baseUrl: "http://localhost:3001/",
+        responseType: ResponseType.json,
+      ),
+    );
+    // DioClient().dio;
+    dio.options.baseUrl = "http://localhost:3001/";
+    _accountSyncApi = accountSyncApi ?? AllocatedAccountSyncApi(dio);
+    _accountSyncDb = accountSyncDb ?? AllocatedAccountSyncDBSourceImpl();
+  }
+
+  @override
+  Future<Result<AllocatedAccountOfflineDataEntity>> fetchAllocatedAccountsForOffline(
+      String allocationUser,
+      DateTime? lastSyncDate,
+      int pageNumber,
+      int pageSize) async {
+    try {
+      AllocatedAccountOfflineResp response =
+          await _accountSyncApi.fetchAllocatedAccountsForOffline(
+              allocationUser, lastSyncDate, pageNumber, pageSize);
+      switch (checkResponseStatus(response.status)) {
+        case APIStatus.success:
+          List<AllocatedAccountOfflineEntity> accounts =
+              AllocatedAccountOfflineEntityMapper.mapToEntity(
+                  response.data.allocatedAccounts);
+
+          // Save into database
+          final accountsForDb =
+              AllocatedAccountOfflineEntityMapper.mapToDbModel(accounts);
+          final result = _accountSyncDb.storeAllocatedAccounts(accountsForDb);
+          if (!result) {
+            return Result.apiFailure("Storage Failure");
+          }
+          return Result.success(AllocatedAccountOfflineDataEntity(
+              accounts, response.data.totalCount));
+        case APIStatus.failure:
+          return Result.failure(response.errorResponse);
+      }
+    } on Exception catch (e) {
+      return Result.apiFailure(e);
+    } catch (e) {
+      return Result.apiFailure(e);
+    }
+  }
+}

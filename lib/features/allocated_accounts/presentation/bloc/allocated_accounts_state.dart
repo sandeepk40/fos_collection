@@ -20,10 +20,13 @@ class AccountListingErrorState extends AllocatedAccountsState {
 
 class AllocatedAccountsLoadedState extends AllocatedAccountsState {
   const AllocatedAccountsLoadedState(
-      {required this.listAccounts, required this.loadMore});
+      {required this.listAccounts,
+      required this.loadMore,
+      required this.totalAllocatedAccounts});
 
   final List<AllocatedAccountEntity> listAccounts;
   final bool loadMore;
+  final int totalAllocatedAccounts;
 
   @override
   List<Object> get props => [listAccounts, loadMore];

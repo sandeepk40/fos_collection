@@ -2,6 +2,7 @@ import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:fos_collection/core/collection_enums.dart';
 import 'package:fos_collection/core/error/collection_exception.dart';
+import 'package:fos_collection/core/error/exception_to_failure_mapper.dart';
 import 'package:fos_collection/core/extensions/enum_extensions.dart';
 import 'package:fos_collection/features/allocated_accounts/data/datasource/local/allocated_accounts_db_datasource.dart';
 import 'package:fos_collection/features/allocated_accounts/data/datasource/remote/allocated_accounts_datasource.dart';
@@ -17,7 +18,6 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
   final AllocatedAccountsDataSource accountListingDataSource;
   final NetworkConnectivityInfo networkInfo;
   final AllocatedAccountsDbDataSource accountListingDbDataSource;
-  int currentPage = 1;
 
   AllocatedAccountsRepositoryImpl({
     required this.accountListingDataSource,
@@ -39,49 +39,12 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
       listAccounts = listAccountsData.data != null
           ? mapAccountListingEntity(listAccountsData.data!.account)
           : [];
+      totalAllocatedAccounts = listAccountsData.data!.totalCount != null ? listAccountsData.data!.totalCount! : 0;
       return Right(listAccounts);
     } catch (e) {
       DioException exception = e as DioException;
-
       return Left(getServiceError(exception));
     }
-  }
-
-  CollectionException getServiceError(DioException exception) {
-    String errCode = "";
-    String errMsg = "";
-    switch (exception.type) {
-      case DioExceptionType.connectionError:
-        errCode = "1001";
-        errMsg = "Connection Error";
-        break;
-      case DioExceptionType.connectionTimeout:
-        errCode = "1002";
-        errMsg = "Connection Timeout";
-        break;
-      case DioExceptionType.receiveTimeout:
-        errCode = "1003";
-        errMsg = "Received Timeout Error";
-        break;
-      case DioExceptionType.sendTimeout:
-        errCode = "1004";
-        errMsg = "Send Timeout Error";
-        break;
-      case DioExceptionType.badResponse:
-        errCode = "1005";
-        errMsg = "Bad Response Error";
-        break;
-      case DioExceptionType.badCertificate:
-        errCode = "1006";
-        errMsg = "Bad Certificate Error";
-        break;
-      case DioExceptionType.unknown:
-        errCode = "1007";
-        errMsg = "Unknown Error";
-        break;
-    }
-
-    return ServiceError(errCode, errMsg);
   }
 
   List<AllocatedAccountEntity> mapAccountListingEntity(

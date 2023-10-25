@@ -47,14 +47,11 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
   void _loadMoreData() {
     if (_scrollController.position.pixels ==
         _scrollController.position.maxScrollExtent) {
-      if (!context.read<AllocatedAccountsBloc>().isApiCall &&
-          !context.read<AllocatedAccountsBloc>().isLastPage) {
-        context.read<AllocatedAccountsBloc>().add(GetAllocatedAccountsEvent());
-      }
+      context.read<AllocatedAccountsBloc>().add(GetAllocatedAccountsEvent());
     }
   }
 
-  Widget allotedAccountsCountWidget(int casesCount) {
+  Widget allocatedAccountsCountWidget([int? casesCount = 0]) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -79,8 +76,11 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
       appBar: AppBarFullScreenWidget(
         titleWidget: BlocBuilder<AllocatedAccountsBloc, AllocatedAccountsState>(
           builder: (context, state) {
-            return allotedAccountsCountWidget(
-                context.read<AllocatedAccountsBloc>().listAccounts.length);
+            if (state is AllocatedAccountsLoadedState) {
+              return allocatedAccountsCountWidget(state.totalAllocatedAccounts);
+            } else {
+              return allocatedAccountsCountWidget();
+            }
           },
         ),
         centerTitle: false,

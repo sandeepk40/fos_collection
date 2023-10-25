@@ -122,7 +122,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
           Padding(
             padding:
                 const EdgeInsets.only(top: 20, left: 10, right: 0, bottom: 10),
-            child: _buildFilterView(),
+            child: FilterWidget(),
           ),
           BlocConsumer<AllocatedAccountsBloc, AllocatedAccountsState>(
             listener: (context, state) {
@@ -133,9 +133,12 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
             builder: (context, state) {
               if (state is AllocatedAccountsLoadedState) {
                 if (state.listAccounts.isNotEmpty) {
-                  return _buildListView(state.listAccounts, state.loadMore);
+                  return AllocatedAccountsListWidget(
+                      listAccounts: state.listAccounts,
+                      scrollController: _scrollController,
+                      loadMore: state.loadMore);
                 } else {
-                  return _noDatafound();
+                  return _NoDataFoundWidget();
                 }
               } else if (state is AllocatedAccountsInitialState) {
                 return Expanded(
@@ -145,11 +148,13 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                     .read<AllocatedAccountsBloc>()
                     .listAccounts
                     .isNotEmpty) {
-                  return _buildListView(
-                      context.read<AllocatedAccountsBloc>().listAccounts,
-                      false);
+                  return AllocatedAccountsListWidget(
+                      listAccounts:
+                          context.read<AllocatedAccountsBloc>().listAccounts,
+                      scrollController: _scrollController,
+                      loadMore: false);
                 } else {
-                  return _noDatafound();
+                  return _NoDataFoundWidget();
                 }
               }
             },
@@ -158,21 +163,23 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
       ),
     );
   }
+}
 
-  Widget _noDatafound() {
-    return Expanded(
-        child: const Center(
-      child: Text(
-        AllocatedAccountsConstants.kNoDataFound,
-      ),
-    ));
-  }
+class AllocatedAccountsListWidget extends StatelessWidget {
+  final List<AllocatedAccountEntity> listAccounts;
+  final ScrollController scrollController;
+  final bool loadMore;
+  const AllocatedAccountsListWidget(
+      {super.key,
+      required this.listAccounts,
+      required this.scrollController,
+      required this.loadMore});
 
-  Widget _buildListView(
-      List<AllocatedAccountEntity> listAccounts, bool loadMore) {
+  @override
+  Widget build(BuildContext context) {
     return Expanded(
       child: ListView.builder(
-        controller: _scrollController,
+        controller: scrollController,
         itemCount: listAccounts.length + 1,
         itemBuilder: (BuildContext context, int index) {
           if (index < listAccounts.length) {
@@ -190,8 +197,28 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
       ),
     );
   }
+}
 
-  Widget _buildFilterView() {
+class _NoDataFoundWidget extends StatelessWidget {
+  const _NoDataFoundWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Expanded(
+      child: const Center(
+        child: Text(
+          AllocatedAccountsConstants.kNoDataFound,
+        ),
+      ),
+    );
+  }
+}
+
+class FilterWidget extends StatelessWidget {
+  const FilterWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
     FilterCategoryEntity listItemSort = FilterCategoryEntity(
         categoryName: AllocatedAccountsConstants.kSortBy,
         filterCategoryType: FilterCategoryType.sort);

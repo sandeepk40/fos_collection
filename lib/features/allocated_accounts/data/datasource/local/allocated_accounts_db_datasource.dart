@@ -29,8 +29,8 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
       int currentPage, int itemsPerPage) {
     var accountList = realm
         .all<AllocatedAccountDB>()
-        .skip(currentPage * itemsPerPage)
-        .take(itemsPerPage)
+        // .skip(currentPage * itemsPerPage)
+        // .take(itemsPerPage)
         .toList();
     return accountList;
   }

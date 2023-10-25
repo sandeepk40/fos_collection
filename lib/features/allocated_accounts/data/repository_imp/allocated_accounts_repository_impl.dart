@@ -7,6 +7,7 @@ import 'package:fos_collection/features/allocated_accounts/data/model/allocated_
 import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_request_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/repositories/allocated_accounts_repository.dart';
+import 'package:fos_collection/features/allocated_accountsync/data/models/allocated_account_db.dart';
 import 'package:intl/intl.dart';
 import 'package:network/repository/models/result.dart';
 import 'package:network/utils/connectivity_info.dart';
@@ -33,16 +34,17 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
 
   AllocatedAccountDataEntity fetchAllocatedAccountListingOffline(
       {AllocatedAccountsReqEntity? accountListingReqModel}) {
-    accountListingDbDataSource.fetchAccountListing(
+    List<AllocatedAccountDB>  accountList = accountListingDbDataSource.fetchAccountListing(
         accountListingReqModel?.pageNumber ?? 0,
         accountListingReqModel?.pageSize ?? 10);
-    return AllocatedAccountDataEntity([], null);
+    List<AllocatedAccountEntity> accountListEntity = mapAccountListingOfflineEntity(accountList);
+    return AllocatedAccountDataEntity(accountListEntity, null);
   }
 
   @override
   Future<Result<AllocatedAccountDataEntity>> fetchAllocatedAccounts(
       {AllocatedAccountsReqEntity? accountListingReqModel}) async {
-    if (await networkInfo.isConnected() == false) {
+    if (await networkInfo.isConnected() == true) {
       return Result.success(fetchAllocatedAccountListingOffline(
           accountListingReqModel: accountListingReqModel));
     }
@@ -63,6 +65,29 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
     } catch (e) {
       return Result.apiFailure(e);
     }
+  }
+
+  List<AllocatedAccountEntity> mapAccountListingOfflineEntity(
+      List<AllocatedAccountDB> accountListing) {
+    return accountListing
+        .map((account) =>
+        AllocatedAccountEntity(
+            loanAccountNumber: account.hpaNumber,
+            accountName: account.firstName.toString() +
+                (account.middleName ?? "") +
+                account.lastName,
+            amount: account.amount.toString(),
+            currentDemand: account.currentDemand.toString(),
+            riskType: getRiskType(account.riskRating),
+            dDate: account.dDate.toString(),
+            ccReferred: account.ccReferred,
+            openingDPD: account.openingDpd.toString(),
+            currentDPD: account.currentDpd.toString(),
+            lastEmiDate: account.lastEmiDate.toString(),
+            caseType: CaseType.values.byName(account.accountStatus.toString()),
+            riskRatingText: getRiskType(account.riskRating).riskTypeText,
+            riskRatingColor: getRiskType(account.riskRating).riskTypeColor))
+        .toList();
   }
 
   List<AllocatedAccountEntity> mapAccountListingEntity(

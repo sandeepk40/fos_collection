@@ -1,30 +1,20 @@
-import 'package:dio/dio.dart';
-import 'package:fos_collection/features/accountsync/data/datasource/accountsync_api.dart';
-import 'package:network/networkmanager/dio_network_manager.dart';
 import 'package:network/repository/models/result.dart';
 import "package:storage/storage_manager.dart";
 
 import '../../../../core/constants/app_constants.dart';
 import '../../domain/entities/account_offline_entity.dart';
 import 'accountsync_repository_impl.dart';
-import 'package:flutter/material.dart';
-abstract class AccountSyncManager {
-  static AccountSyncManager syncManager = AccountSyncManagerImpl();
 
-  void initialize();
+abstract class AccountSyncManager {
 
   Future<void> startAccountSync();
 }
 
 class AccountSyncManagerImpl implements AccountSyncManager {
   late AccountSyncRepository accountSyncRepository;
-  late Storage _storage;
+  late Storage storage;
 
-  @override
-  void initialize() {
-    accountSyncRepository = AccountSyncRepositoryImpl();
-    _storage = Storage.localManager;
-  }
+  AccountSyncManagerImpl({required this.accountSyncRepository, required this.storage});
 
   bool isStartAccountSync = false;
   int pageSize = 50;
@@ -35,12 +25,14 @@ class AccountSyncManagerImpl implements AccountSyncManager {
   @override
   Future<void> startAccountSync() async {
     // NOTE: Remove it
-    await _storage.setItem(
+    /*
+    await storage.setItem(
         key: LocalStorageKey.lastAllocAccSyncDate, value: null);
-    await _storage.setItem(
+    await storage.setItem(
         key: LocalStorageKey.inProgressAllocAccSyncDate, value: null);
-    await _storage.setItem(
+    await storage.setItem(
         key: LocalStorageKey.inProgressAllocAccCurrentPageNumber, value: null);
+    */
     // Synchronization is in progress
     if (isStartAccountSync) {
       return;
@@ -50,8 +42,8 @@ class AccountSyncManagerImpl implements AccountSyncManager {
   }
 
   Future<void> _startedAccountSync() async {
-    DateTime? lastSyncDate = await _storage.getItem(key: LocalStorageKey.lastAllocAccSyncDate);
-    DateTime? inProgressAllocAccSyncDate = await _storage.getItem(key: LocalStorageKey.inProgressAllocAccSyncDate);
+    DateTime? lastSyncDate = await storage.getItem(key: LocalStorageKey.lastAllocAccSyncDate);
+    DateTime? inProgressAllocAccSyncDate = await storage.getItem(key: LocalStorageKey.inProgressAllocAccSyncDate);
 
     DateTime currentDate = DateTime.now();
     currentDate =
@@ -62,8 +54,8 @@ class AccountSyncManagerImpl implements AccountSyncManager {
     }
 
     if (inProgressAllocAccSyncDate != null && _isSameDay(inProgressAllocAccSyncDate, currentDate)) {
-      final currentPageNumberLastTimeStopSaved = await _storage.getItem(key: LocalStorageKey.inProgressAllocAccSyncDate);
-      if (currentPageNumberLastTimeStopSaved > currentPageNumber) {
+      int? currentPageNumberLastTimeStopSaved = await storage.getItem(key: LocalStorageKey.inProgressAllocAccCurrentPageNumber);
+      if (currentPageNumberLastTimeStopSaved != null && currentPageNumberLastTimeStopSaved > currentPageNumber) {
         currentPageNumber = currentPageNumberLastTimeStopSaved;
       }
     }
@@ -83,7 +75,7 @@ class AccountSyncManagerImpl implements AccountSyncManager {
 
       if (totalCount != null) {
         currentPageNumber += pageSize;
-        _updateInProgressCurrentSync(currentDate);
+        await _updateInProgressCurrentSync(currentDate);
         // Current Page Number to fetch from api got accessed from total record on server.
         // Terminal condition: end of synchronization
         if (currentPageNumber >= totalCount!) {
@@ -102,9 +94,9 @@ class AccountSyncManagerImpl implements AccountSyncManager {
   }
 
   Future<void> _updateInProgressCurrentSync(DateTime currentDate) async {
-    await _storage.setItem(
+    await storage.setItem(
         key: LocalStorageKey.inProgressAllocAccSyncDate, value: currentDate);
-    await _storage.setItem(
+    await storage.setItem(
         key: LocalStorageKey.inProgressAllocAccCurrentPageNumber, value: currentPageNumber);
   }
 
@@ -116,11 +108,11 @@ class AccountSyncManagerImpl implements AccountSyncManager {
     currentPageNumber = 0;
     // Save lastSyncDate to currentDate
     _clearOutDatedAccountsFromDB();
-    await _storage.setItem(
+    await storage.setItem(
         key: LocalStorageKey.lastAllocAccSyncDate, value: currentDate);
-    await _storage.setItem(
+    await storage.setItem(
         key: LocalStorageKey.inProgressAllocAccSyncDate, value: null);
-    await _storage.setItem(
+    await storage.setItem(
         key: LocalStorageKey.inProgressAllocAccCurrentPageNumber, value: null);
     isStartAccountSync = false;
   }

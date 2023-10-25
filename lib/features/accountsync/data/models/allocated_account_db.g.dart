@@ -1,14 +1,14 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'allocated_account_db_model.dart';
+part of 'allocated_account_db.dart';
 
 // **************************************************************************
 // RealmObjectGenerator
 // **************************************************************************
 
-class AllocatedAccountDBModel extends _AllocatedAccountDBModel
+class AllocatedAccountDB extends _AllocatedAccountDB
     with RealmEntity, RealmObjectBase, RealmObject {
-  AllocatedAccountDBModel(
+  AllocatedAccountDB(
     String firstName,
     String lastName,
     double amount,
@@ -92,7 +92,7 @@ class AllocatedAccountDBModel extends _AllocatedAccountDBModel
         this, 'lastThreeMonthNoMovement', lastThreeMonthNoMovement);
   }
 
-  AllocatedAccountDBModel._();
+  AllocatedAccountDB._();
 
   @override
   bool? get afc => RealmObjectBase.get<bool>(this, 'afc') as bool?;
@@ -333,19 +333,19 @@ class AllocatedAccountDBModel extends _AllocatedAccountDBModel
       RealmObjectBase.set(this, 'lastThreeMonthNoMovement', value);
 
   @override
-  Stream<RealmObjectChanges<AllocatedAccountDBModel>> get changes =>
-      RealmObjectBase.getChanges<AllocatedAccountDBModel>(this);
+  Stream<RealmObjectChanges<AllocatedAccountDB>> get changes =>
+      RealmObjectBase.getChanges<AllocatedAccountDB>(this);
 
   @override
-  AllocatedAccountDBModel freeze() =>
-      RealmObjectBase.freezeObject<AllocatedAccountDBModel>(this);
+  AllocatedAccountDB freeze() =>
+      RealmObjectBase.freezeObject<AllocatedAccountDB>(this);
 
   static SchemaObject get schema => _schema ??= _initSchema();
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
-    RealmObjectBase.registerFactory(AllocatedAccountDBModel._);
-    return const SchemaObject(ObjectType.realmObject, AllocatedAccountDBModel,
-        'AllocatedAccountDBModel', [
+    RealmObjectBase.registerFactory(AllocatedAccountDB._);
+    return const SchemaObject(
+        ObjectType.realmObject, AllocatedAccountDB, 'AllocatedAccountDB', [
       SchemaProperty('afc', RealmPropertyType.bool, optional: true),
       SchemaProperty('firstName', RealmPropertyType.string),
       SchemaProperty('middleName', RealmPropertyType.string, optional: true),

@@ -59,7 +59,7 @@ class AccountSyncRepositoryImpl implements AccountSyncRepository {
             return Result.apiFailure("Storage Failure");
           }
           return Result.success(AccountOfflineDataEntity(
-              accounts, int.tryParse(response.data.totalCount)));
+              accounts, response.data.totalCount));
         case APIStatus.failure:
           return Result.failure(response.errorResponse);
       }

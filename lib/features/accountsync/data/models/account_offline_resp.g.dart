@@ -32,7 +32,7 @@ AccountOfflineDataResp _$AccountOfflineDataRespFromJson(
       allocatedAccounts: (json['allocatedAccounts'] as List<dynamic>)
           .map((e) => AccountOfflineModel.fromJson(e as Map<String, dynamic>))
           .toList(),
-      totalCount: json['totalCount'] as String,
+      totalCount: json['totalCount'] as int?,
     );
 
 Map<String, dynamic> _$AccountOfflineDataRespToJson(
@@ -49,8 +49,8 @@ AccountOfflineModel _$AccountOfflineModelFromJson(Map<String, dynamic> json) =>
       fatherName: json['fatherName'] as String?,
       lastName: json['lastName'] as String,
       loanAccountNumber: json['loanAccountNumber'] as String,
-      overdueDemand: json['overdueDemand'] as String?,
-      currentDemand: json['Current Demand'] as String?,
+      overdueDemand: (json['overdueDemand'] as num?)?.toDouble(),
+      currentDemand: (json['currentDemand'] as num?)?.toDouble(),
       riskRating: json['riskRating'] as String,
       dueDate: json['dueDate'] as String?,
       openingDPD: json['openingDPD'] as String?,
@@ -75,7 +75,7 @@ AccountOfflineModel _$AccountOfflineModelFromJson(Map<String, dynamic> json) =>
       supervisorVisit: json['supervisorVisit'] as bool?,
       isPresettlementApproved: json['isPresettlementApproved'] as bool?,
       isSettlementApproved: json['isSettlementApproved'] as bool?,
-      ccReferred: json['ccReferred'] as bool?,
+      isCCReferred: json['isCCReferred'] as bool?,
       ccReferredDate: json['ccReferredDate'] as String?,
       thirtyPlusSixOnBooks: json['30+6onBooks'] as bool?,
       isFollowup: json['isFollowup'] as bool?,
@@ -86,6 +86,7 @@ AccountOfflineModel _$AccountOfflineModelFromJson(Map<String, dynamic> json) =>
       fullyPaid: json['fullyPaid'] as bool?,
       lastTwoMonthNoMovement: json['lastTwoMonthNoMovement'] as bool?,
       lastThreeMonthNoMovement: json['lastThreeMonthNoMovement'] as bool?,
+      disposalLossAmount: (json['disposalLossAmount'] as num?)?.toDouble(),
     );
 
 Map<String, dynamic> _$AccountOfflineModelToJson(
@@ -97,7 +98,7 @@ Map<String, dynamic> _$AccountOfflineModelToJson(
       'lastName': instance.lastName,
       'loanAccountNumber': instance.loanAccountNumber,
       'overdueDemand': instance.overdueDemand,
-      'Current Demand': instance.currentDemand,
+      'currentDemand': instance.currentDemand,
       'riskRating': instance.riskRating,
       'dueDate': instance.dueDate,
       'openingDPD': instance.openingDPD,
@@ -122,7 +123,7 @@ Map<String, dynamic> _$AccountOfflineModelToJson(
       'supervisorVisit': instance.supervisorVisit,
       'isPresettlementApproved': instance.isPresettlementApproved,
       'isSettlementApproved': instance.isSettlementApproved,
-      'ccReferred': instance.ccReferred,
+      'isCCReferred': instance.isCCReferred,
       'ccReferredDate': instance.ccReferredDate,
       '30+6onBooks': instance.thirtyPlusSixOnBooks,
       'isFollowup': instance.isFollowup,
@@ -133,4 +134,5 @@ Map<String, dynamic> _$AccountOfflineModelToJson(
       'fullyPaid': instance.fullyPaid,
       'lastTwoMonthNoMovement': instance.lastTwoMonthNoMovement,
       'lastThreeMonthNoMovement': instance.lastThreeMonthNoMovement,
+      'disposalLossAmount': instance.disposalLossAmount,
     };

@@ -37,7 +37,7 @@ class AccountOfflineDataResp {
   late List<AccountOfflineModel> allocatedAccounts;
 
   @JsonKey(name: "totalCount")
-  late String totalCount;
+  late int? totalCount;
 
   AccountOfflineDataResp({
     required this.allocatedAccounts,
@@ -68,10 +68,10 @@ class AccountOfflineModel {
   final String loanAccountNumber;
 
   @JsonKey(name: "overdueDemand")
-  final String? overdueDemand;
+  final double? overdueDemand;
 
-  @JsonKey(name: "Current Demand")
-  final String? currentDemand;
+  @JsonKey(name: "currentDemand")
+  final double? currentDemand;
 
   @JsonKey(name: "riskRating")
   final String riskRating;
@@ -145,8 +145,8 @@ class AccountOfflineModel {
   @JsonKey(name: "isSettlementApproved")
   final bool? isSettlementApproved;
 
-  @JsonKey(name: "ccReferred")
-  final bool? ccReferred;
+  @JsonKey(name: "isCCReferred")
+  final bool? isCCReferred;
 
   @JsonKey(name: "ccReferredDate")
   final String? ccReferredDate;
@@ -177,6 +177,9 @@ class AccountOfflineModel {
 
   @JsonKey(name: "lastThreeMonthNoMovement")
   final bool? lastThreeMonthNoMovement;
+
+  @JsonKey(name: "disposalLossAmount")
+  final double? disposalLossAmount;
 
   AccountOfflineModel({
     required this.firstName,
@@ -210,7 +213,7 @@ class AccountOfflineModel {
     required this.supervisorVisit,
     required this.isPresettlementApproved,
     required this.isSettlementApproved,
-    required this.ccReferred,
+    required this.isCCReferred,
     required this.ccReferredDate,
     required this.thirtyPlusSixOnBooks,
     required this.isFollowup,
@@ -220,7 +223,8 @@ class AccountOfflineModel {
     required this.stabilised,
     required this.fullyPaid,
     required this.lastTwoMonthNoMovement,
-    required this.lastThreeMonthNoMovement
+    required this.lastThreeMonthNoMovement,
+    required this.disposalLossAmount,
   });
 
   factory AccountOfflineModel.fromJson(Map<String, dynamic> json) =>

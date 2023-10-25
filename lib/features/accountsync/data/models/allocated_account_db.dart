@@ -1,9 +1,9 @@
 import 'package:realm/realm.dart';
 
-part 'allocated_account_db_model.g.dart';
+part 'allocated_account_db.g.dart';
 
 @RealmModel()
-class _AllocatedAccountDBModel {
+class _AllocatedAccountDB {
   @PrimaryKey()
   late String hpaNumber;
 

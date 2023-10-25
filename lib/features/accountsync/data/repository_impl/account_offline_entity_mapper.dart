@@ -1,4 +1,4 @@
-import 'package:fos_collection/features/accountsync/data/models/allocated_account_db_model.dart';
+import 'package:fos_collection/features/accountsync/data/models/allocated_account_db.dart';
 import 'package:intl/intl.dart';
 
 import '../../../accounts/domain/entities/account_listing_entity.dart';
@@ -6,10 +6,10 @@ import '../../domain/entities/account_offline_entity.dart';
 import '../models/account_offline_resp.dart';
 
 class AccountOfflineEntityMapper {
-  static List<AllocatedAccountDBModel> mapToDbModel(
+  static List<AllocatedAccountDB> mapToDbModel(
       List<AccountOfflineEntity> accounts) {
     return accounts
-        .map((e) => AllocatedAccountDBModel(
+        .map((e) => AllocatedAccountDB(
               e.firstName,
               e.lastName,
               e.amount,
@@ -72,9 +72,9 @@ class AccountOfflineEntityMapper {
         loanAccountNumber: e.loanAccountNumber,
         accountStatus: caseType,
         amount: (caseType == CaseType.dl)
-            ? 0.0 /*NOTE: e.disposalLossAmount*/
-            : double.tryParse(e.overdueDemand ?? "") ?? 0.0,
-        currentDemand: double.tryParse(e.currentDemand ?? ""),
+            ? e.disposalLossAmount ?? 0.0
+            : e.overdueDemand ?? 0.0,
+        currentDemand: e.currentDemand,
         riskRating: getRiskType(e.riskRating),
         dDate: caseType == CaseType.dl
             ? dlDate
@@ -96,7 +96,7 @@ class AccountOfflineEntityMapper {
         supervisorVisitNeeded: e.supervisorVisit,
         isPresettlementApproved: e.isPresettlementApproved,
         isSettlementApproved: e.isSettlementApproved,
-        ccReferred: e.ccReferred,
+        ccReferred: e.isCCReferred,
         thirtyPlusSixMonthOnBook: e.thirtyPlusSixOnBooks,
         isFollowup: e.isFollowup,
         forwardFlow: e.forwardFlow,

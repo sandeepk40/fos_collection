@@ -6,6 +6,7 @@ import 'package:dls/widgets/appbar/appbar_widget_fullscreen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fos_collection/core/constants/app_colors.dart';
+import 'package:fos_collection/core/extensions/context_extensions.dart';
 import 'package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/filter_category_entity.dart';
@@ -24,7 +25,6 @@ class AllocatedAccountsPage extends StatelessWidget {
           AllocatedAccountsBloc()..add(GetAllocatedAccountsEvent()),
       child: const AllocatedAccountsView(),
     );
-    ;
   }
 }
 
@@ -125,7 +125,11 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
             child: _buildFilterView(),
           ),
           BlocConsumer<AllocatedAccountsBloc, AllocatedAccountsState>(
-            listener: (context, state) {},
+            listener: (context, state) {
+              if (state is AccountListingErrorState) {
+                context.showSnackBarView(state.errorMessage);
+              }
+            },
             builder: (context, state) {
               if (state is AllocatedAccountsLoadedState) {
                 if (state.listAccounts.isNotEmpty) {

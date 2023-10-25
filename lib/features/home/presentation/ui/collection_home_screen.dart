@@ -1,4 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import "package:storage/storage_manager.dart";
+
+import 'package:fos_collection/features/allocated_accountsync/data/repository_impl/allocated_accountsync_manager_impl.dart';
+import 'package:fos_collection/features/allocated_accountsync/data/repository_impl/allocated_accountsync_repository_impl.dart';
+import 'package:fos_collection/features/home/presentation/bloc/collection_home_bloc.dart';
 import 'package:fos_collection/features/allocated_accounts/presentation/ui/allocated_accounts_screen.dart';
 
 class CollectionHomeScreen extends StatefulWidget {
@@ -12,34 +18,57 @@ class CollectionHomeScreen extends StatefulWidget {
 
 class _CollectionHomeScreenState extends State<CollectionHomeScreen> {
   @override
+  void initState() {
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text("Collection App"),
-          actions: [
-            IconButton(
-              onPressed: () {
-                widget.onSwitchBack?.call();
-              },
-              icon: const Icon(Icons.logout),
-            ),
-          ],
-        ),
-        body: Center(
-          child: Column(
-            children: [
-              TextButton(onPressed: () {}, child: const Text("My Account")),
-              TextButton(
-                  onPressed: () {
-                    Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) =>
-                                const AllocatedAccountsPage()));
-                  },
-                  child: const Text("Account Listing Page"))
+      home: BlocProvider(
+        create: (context) => CollectionHomeBloc(
+            accountSyncManager: AllocatedAccountSyncManagerImpl(
+                accountSyncRepository: AllocatedAccountSyncRepositoryImpl(),
+                storage: Storage.localManager))
+          ..add(const StartAccountSyncEvent()),
+        child: Scaffold(
+          appBar: AppBar(
+            title: const Text("Collection App"),
+            actions: [
+              IconButton(
+                onPressed: () {
+                  widget.onSwitchBack?.call();
+                },
+                icon: const Icon(Icons.logout),
+              ),
             ],
+          ),
+          body: BlocConsumer<CollectionHomeBloc, CollectionHomeState>(
+            listener: (context, state) {
+              // TODO: implement listener
+            },
+            builder: (context, state) {
+              if (state is CollectionHomeLoadedState) {
+                return Center(
+                  child: Column(
+                    children: [
+                      TextButton(
+                          onPressed: () {}, child: const Text("My Account")),
+                      TextButton(
+                          onPressed: () {
+                            Navigator.push(context,
+                                MaterialPageRoute(builder: (context) {
+                              return AllocatedAccountsPage();
+                            }));
+                          },
+                          child: const Text("Account Listing Page"))
+                    ],
+                  ),
+                );
+              } else {
+                return const Center(child: CircularProgressIndicator());
+              }
+            },
           ),
         ),
       ),

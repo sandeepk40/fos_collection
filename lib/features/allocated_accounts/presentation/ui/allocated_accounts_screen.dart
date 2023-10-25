@@ -21,9 +21,10 @@ class AllocatedAccountsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) =>
-      AllocatedAccountsBloc()..add( GetAllocatedAccountsEvent()),
+          AllocatedAccountsBloc()..add(GetAllocatedAccountsEvent()),
       child: const AllocatedAccountsView(),
-    );;
+    );
+    ;
   }
 }
 
@@ -46,15 +47,11 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
   void _loadMoreData() {
     if (_scrollController.position.pixels ==
         _scrollController.position.maxScrollExtent) {
-      if (!context.read<AllocatedAccountsBloc>().isApiCall &&
-          !context.read<AllocatedAccountsBloc>().isLastPage) {
-
-        context.read<AllocatedAccountsBloc>().add(GetAllocatedAccountsEvent());
-      }
+      context.read<AllocatedAccountsBloc>().add(GetAllocatedAccountsEvent());
     }
   }
 
-  Widget allotedAccountsCountWidget(int casesCount) {
+  Widget allocatedAccountsCountWidget([int? casesCount = 0]) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -79,8 +76,11 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
       appBar: AppBarFullScreenWidget(
         titleWidget: BlocBuilder<AllocatedAccountsBloc, AllocatedAccountsState>(
           builder: (context, state) {
-            return allotedAccountsCountWidget(
-                context.read<AllocatedAccountsBloc>().listAccounts.length);
+            if (state is AllocatedAccountsLoadedState) {
+              return allocatedAccountsCountWidget(state.totalAllocatedAccounts);
+            } else {
+              return allocatedAccountsCountWidget();
+            }
           },
         ),
         centerTitle: false,
@@ -142,7 +142,8 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                     .listAccounts
                     .isNotEmpty) {
                   return _buildListView(
-                      context.read<AllocatedAccountsBloc>().listAccounts, false);
+                      context.read<AllocatedAccountsBloc>().listAccounts,
+                      false);
                 } else {
                   return _noDatafound();
                 }
@@ -216,7 +217,8 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
       searchFilterModel: filterModel,
       itemSelection: onFilterItemSelected,
       selectedFilterClosure: (value) {
-        AllocatedAccountsBloc bloc = BlocProvider.of<AllocatedAccountsBloc>(context);
+        AllocatedAccountsBloc bloc =
+            BlocProvider.of<AllocatedAccountsBloc>(context);
         // bloc.add(ApplyFilterStatAccountEvent(value));
       },
     );

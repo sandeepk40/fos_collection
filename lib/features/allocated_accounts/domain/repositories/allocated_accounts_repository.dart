@@ -4,6 +4,9 @@ import 'package:fos_collection/features/allocated_accounts/data/model/allocated_
 import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart';
 
 abstract class AllocatedAccountsRepository {
+
+  int totalAllocatedAccounts = 0;
+
   Future<Either<CollectionException, List<AllocatedAccountEntity>>> fetchAccountListing(
       {AllocatedAccountsReqModel? accountListingReqModel});
 }

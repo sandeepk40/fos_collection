@@ -13,6 +13,7 @@ import 'package:network/utils/connectivity_info.dart';
 import 'package:fos_collection/features/allocated_accounts/data/model/allocated_accounts_request_model.dart';
 
 part 'allocated_accounts_event.dart';
+
 part 'allocated_accounts_state.dart';
 
 class AllocatedAccountsBloc
@@ -21,7 +22,6 @@ class AllocatedAccountsBloc
 
   int _currentPage = 1;
   bool isApiCall = false;
-  bool isLastPage = false;
   List<AllocatedAccountEntity> listAccounts = [];
 
   AllocatedAccountsBloc([AllocatedAccountsRepository? accountListingRepo])
@@ -29,37 +29,76 @@ class AllocatedAccountsBloc
     accountListingRepository = accountListingRepo ??
         AllocatedAccountsRepositoryImpl(
           networkInfo: NetworkConnectivityInfo(),
-          accountListingDataSource: AllocatedAccountsDataSourceImpl(DioClient().dio),
+          accountListingDataSource:
+              AllocatedAccountsDataSourceImpl(DioClient().dio),
           accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
         );
     on<GetAllocatedAccountsEvent>(_fetchAccountListing);
   }
 
-  FutureOr<void> _fetchAccountListing(
-      GetAllocatedAccountsEvent event, Emitter<AllocatedAccountsState> emit) async {
-    bool isInitial = _currentPage == 1;
-    isApiCall = true;
-    isInitial
-        ? emit(AllocatedAccountsInitialState())
-        : emit(AllocatedAccountsLoadedState(
-            listAccounts: listAccounts, loadMore: true));
+  bool shouldMakeAPICall() {
+    return _currentPage == 1 ||
+        listAccounts.length < accountListingRepository.totalAllocatedAccounts;
+  }
 
-    var result = await accountListingRepository.fetchAccountListing(accountListingReqModel: null);
-    result.fold((failure) {
-      isApiCall = false;
-      emit(AccountListingErrorState(failure));
-    }, (accounts) {
-      isApiCall = false;
-      if (accounts.isEmpty) {
-        isLastPage = true;
-        emit(AllocatedAccountsLoadedState(
-            listAccounts: listAccounts, loadMore: false));
-      } else {
-        _currentPage++;
-        listAccounts.addAll(accounts);
-        emit(AllocatedAccountsLoadedState(
-            listAccounts: listAccounts, loadMore: false));
-      }
-    });
+  FutureOr<void> _fetchAccountListing(GetAllocatedAccountsEvent event,
+      Emitter<AllocatedAccountsState> emit) async {
+    bool isInitial = _currentPage == 1;
+    //TODO: Not call the api again if it is already calling
+    if (isApiCall) {
+      return;
+    }
+
+    if (shouldMakeAPICall()) {
+      isApiCall = true;
+      isInitial
+          ? emit(AllocatedAccountsInitialState())
+          : emit(AllocatedAccountsLoadedState(
+              listAccounts: listAccounts,
+              loadMore: true,
+              totalAllocatedAccounts:
+                  accountListingRepository.totalAllocatedAccounts));
+
+      var result = await accountListingRepository.fetchAccountListing(
+          accountListingReqModel: null);
+      result.fold((failure) {
+        handleAllocatedAccountsFailure(emit, failure);
+      }, (accounts) {
+        handleAllocatedAccountsSuccess(emit, accounts);
+      });
+    }
+  }
+
+  void handleAllocatedAccountsSuccess(Emitter<AllocatedAccountsState> emit,
+      List<AllocatedAccountEntity> accounts) {
+    isApiCall = false;
+    if (accounts.isEmpty) {
+      emit(AllocatedAccountsLoadedState(
+          listAccounts: listAccounts,
+          loadMore: false,
+          totalAllocatedAccounts:
+              accountListingRepository.totalAllocatedAccounts));
+    } else {
+      _currentPage++;
+      listAccounts.addAll(accounts);
+      emit(AllocatedAccountsLoadedState(
+          listAccounts: listAccounts,
+          loadMore: false,
+          totalAllocatedAccounts:
+              accountListingRepository.totalAllocatedAccounts));
+    }
+  }
+
+  void handleAllocatedAccountsFailure(
+      Emitter<AllocatedAccountsState> emit, CollectionException failure) {
+    isApiCall = false;
+    emit(AccountListingErrorState(failure));
+  }
+
+  resetAllocatedAccountList() {
+    accountListingRepository.totalAllocatedAccounts = 0;
+    listAccounts = [];
+    _currentPage = 1;
+    isApiCall = false;
   }
 }

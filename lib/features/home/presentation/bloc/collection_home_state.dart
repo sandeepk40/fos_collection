@@ -19,3 +19,10 @@ class CollectionHomeLoadedState extends CollectionHomeState {
   @override
   List<Object> get props => [];
 }
+
+class CollectionHomeFailureState extends CollectionHomeState {
+  final String? error;
+  const CollectionHomeFailureState(this.error);
+  @override
+  List<Object> get props => [];
+}

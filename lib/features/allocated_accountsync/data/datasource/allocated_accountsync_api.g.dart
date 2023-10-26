@@ -30,7 +30,7 @@ class _AllocatedAccountSyncApi implements AllocatedAccountSyncApi {
       r'allocationUser': allocationUser,
       r'lastSynchDate': lastSyncDate?.toIso8601String(),
       r'pageNumber': pageNumber,
-      r'pageNumber': pageSize,
+      r'pageSize': pageSize,
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};

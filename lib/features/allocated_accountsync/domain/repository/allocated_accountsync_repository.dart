@@ -7,4 +7,5 @@ abstract class AllocatedAccountSyncRepository {
       DateTime? lastSyncDate,
       int pageNumber,
       int pageSize);
+  bool clearOutDatedAccountsFromDB(DateTime lastSyncDate);
 }

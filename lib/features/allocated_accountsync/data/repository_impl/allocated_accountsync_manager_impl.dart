@@ -35,15 +35,14 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
     }
     isStartAccountSync = true;
     await _startedAccountSync();
+    isStartAccountSync = false;
   }
 
   Future<void> _startedAccountSync() async {
     DateTime? lastSyncDate = await storage.getItem(key: LocalStorageKey.lastAllocAccSyncDate);
     DateTime? inProgressAllocAccSyncDate = await storage.getItem(key: LocalStorageKey.inProgressAllocAccSyncDate);
 
-    DateTime currentDate = DateTime.now();
-    currentDate =
-        DateTime(currentDate.year, currentDate.month, currentDate.day);
+    DateTime currentDate = dayOfToday();
     if (lastSyncDate != null && _isSameDay(lastSyncDate, currentDate)) {
       isStartAccountSync = false;
       return;
@@ -103,7 +102,7 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
   Future<void> _finishedAccountSync(DateTime currentDate) async {
     currentPageNumber = 0;
     // Save lastSyncDate to currentDate
-    _clearOutDatedAccountsFromDB();
+    _clearOutDatedAccountsFromDB(currentDate);
     await storage.setItem(
         key: LocalStorageKey.lastAllocAccSyncDate, value: currentDate);
     await storage.setItem(
@@ -113,8 +112,14 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
     isStartAccountSync = false;
   }
 
-  void _clearOutDatedAccountsFromDB() {
+  void _clearOutDatedAccountsFromDB(DateTime currentDate) {
     // Clear the database
+    accountSyncRepository.clearOutDatedAccountsFromDB(currentDate);
+  }
+
+  DateTime dayOfToday() {
+    DateTime currentDate = DateTime.now();
+    return DateTime(currentDate.year, currentDate.month, currentDate.day);
   }
 
   bool _isSameDay(DateTime date1, DateTime date2) {

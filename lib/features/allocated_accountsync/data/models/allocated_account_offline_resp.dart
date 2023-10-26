@@ -181,6 +181,15 @@ class AllocatedAccountOfflineModel {
   @JsonKey(name: "disposalLossAmount")
   final double? disposalLossAmount;
 
+  @JsonKey(name: "newAllocation")
+  final bool? newAllocation;
+
+  @JsonKey(name: "legalInitiated")
+  final bool? legalInitiated;
+
+  @JsonKey(name: "afc")
+  final bool? afc;
+
   AllocatedAccountOfflineModel({
     required this.firstName,
     required this.middleName,
@@ -225,6 +234,9 @@ class AllocatedAccountOfflineModel {
     required this.lastTwoMonthNoMovement,
     required this.lastThreeMonthNoMovement,
     required this.disposalLossAmount,
+    required this.newAllocation,
+    required this.legalInitiated,
+    required this.afc
   });
 
   factory AllocatedAccountOfflineModel.fromJson(Map<String, dynamic> json) =>

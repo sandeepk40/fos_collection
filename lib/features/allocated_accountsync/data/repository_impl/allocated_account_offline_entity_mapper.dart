@@ -107,11 +107,9 @@ class AllocatedAccountOfflineEntityMapper {
         stabilised: e.stabilised,
         lastTwoMonthNoMovement: e.lastTwoMonthNoMovement,
         lastThreeMonthNoMovement: e.lastThreeMonthNoMovement,
-        legalInitiated: null,
-        /*NOTE: e.legalInitiated*/
-        afc: null,
-        /*NOTE: e.afc*/
-        newAllocation: null, /*NOTE: e.newAllocation*/
+        newAllocation: e.newAllocation,
+        legalInitiated: e.legalInitiated,
+        afc: e.afc,
         // fatherName: e.fatherName,
         // allocationDate: allocationDate,
         // lastRecieptDate: lastRecieptDate,

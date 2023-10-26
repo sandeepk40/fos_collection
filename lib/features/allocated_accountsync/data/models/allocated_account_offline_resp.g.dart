@@ -91,6 +91,9 @@ AllocatedAccountOfflineModel _$AllocatedAccountOfflineModelFromJson(
       lastTwoMonthNoMovement: json['lastTwoMonthNoMovement'] as bool?,
       lastThreeMonthNoMovement: json['lastThreeMonthNoMovement'] as bool?,
       disposalLossAmount: (json['disposalLossAmount'] as num?)?.toDouble(),
+      newAllocation: json['newAllocation'] as bool?,
+      legalInitiated: json['legalInitiated'] as bool?,
+      afc: json['afc'] as bool?,
     );
 
 Map<String, dynamic> _$AllocatedAccountOfflineModelToJson(
@@ -139,4 +142,7 @@ Map<String, dynamic> _$AllocatedAccountOfflineModelToJson(
       'lastTwoMonthNoMovement': instance.lastTwoMonthNoMovement,
       'lastThreeMonthNoMovement': instance.lastThreeMonthNoMovement,
       'disposalLossAmount': instance.disposalLossAmount,
+      'newAllocation': instance.newAllocation,
+      'legalInitiated': instance.legalInitiated,
+      'afc': instance.afc,
     };

@@ -14,6 +14,7 @@ import "package:fos_collection/core/constants/app_colors.dart";
 import "package:fos_collection/features/account_details/presentation/bloc/account_details_bloc.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/blue_nudge.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/contact_action_item_widget.dart";
+import "package:fos_collection/features/account_details/presentation/ui/components/co_borrower_guarantor_widget.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/table_widget.dart";
 
 import "components/accordion_widget.dart";
@@ -250,12 +251,29 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen>
         });
   }
 
-  Widget borrowerCoBorrowerWidget(
-      BuildContext context, int index, List<String> accountDetailsList,
-      {isEditable = false}) {
+  Widget borrowerCoBorrowerWidget(BuildContext context, int index, List<String> accountDetailsList,{isEditable = true}) {
     return AccordionWidget(
       isEditable: index == 0 ? true : isEditable,
       isMandatory: false,
+      title: 'Borrower/Co-Borrower/Guarantor',
+      content:
+      SizedBox(
+        height: 500.0,
+        child: TabWidget(
+              selectedIndex: 0,
+              tabController: TabController(length: 3, vsync: this),
+              tabTitles: [
+                'Borrower',
+                'Co-Borrower',
+                'Guarantor'
+              ],
+              tabContent: [
+                borrowerWidget(context),
+                const CoBorrowerGuarantorWidget(),
+                const CoBorrowerGuarantorWidget(),
+              ]),
+      ),
+      isExpanded: true,
       title: accountDetailsList[index],
       content: index == 0
           ? SizedBox(
@@ -305,64 +323,5 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen>
         ],
       ),
     );
-  }
-
-  Widget coBorrowerListWidget(BuildContext context) {
-    return ListView.builder(
-        shrinkWrap: true,
-        itemCount: 10,
-        itemBuilder: (BuildContext context, int index) {
-          return Padding(
-            padding: const EdgeInsets.all(Constants.kSize12),
-            child: Column(
-              children: [
-                BlueNudge(description: 'Co-Borrower ${index + 1}'),
-                coBorrowerWidget(context),
-                verticalDivider(height: 3),
-              ],
-            ),
-          );
-        });
-  }
-
-  Widget coBorrowerWidget(BuildContext context) {
-    LinkedHashMap<String, String> coBorrowerTableData = LinkedHashMap();
-    coBorrowerTableData['Name'] = '#LORUM IPSUM';
-    coBorrowerTableData['Permenent Address'] =
-        '#LORUM IPSUM LORUM IPSUM LORUM IPSUM';
-    coBorrowerTableData['Current Address'] =
-        '#LORUM IPSUM LORUM IPSUM LORUM IPSUM';
-    coBorrowerTableData['Mobile Number'] = 'XXXXXXXXXX';
-    return TableWidget(keyValueHash: coBorrowerTableData);
-  }
-
-  Widget guarantorListWidget(BuildContext context) {
-    return ListView.builder(
-        shrinkWrap: true,
-        itemCount: 10,
-        itemBuilder: (BuildContext context, int index) {
-          return Padding(
-            padding: const EdgeInsets.all(Constants.kSize24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                BlueNudge(description: 'Gaurantor ${index + 1}'),
-                guarantorWidget(context),
-                verticalDivider(height: 3),
-              ],
-            ),
-          );
-        });
-  }
-
-  Widget guarantorWidget(BuildContext context) {
-    LinkedHashMap<String, String> guarantorTableData = LinkedHashMap();
-    guarantorTableData['Name'] = '#LORUM IPSUM';
-    guarantorTableData['Permenent Address'] =
-        '#LORUM IPSUM LORUM IPSUM LORUM IPSUM';
-    guarantorTableData['Current Address'] =
-        '#LORUM IPSUM LORUM IPSUM LORUM IPSUM';
-    guarantorTableData['Mobile Number'] = 'XXXXXXXXXX';
-    return TableWidget(keyValueHash: guarantorTableData);
   }
 }

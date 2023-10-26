@@ -251,29 +251,12 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen>
         });
   }
 
-  Widget borrowerCoBorrowerWidget(BuildContext context, int index, List<String> accountDetailsList,{isEditable = true}) {
+  Widget borrowerCoBorrowerWidget(
+      BuildContext context, int index, List<String> accountDetailsList,
+      {isEditable = true}) {
     return AccordionWidget(
       isEditable: index == 0 ? true : isEditable,
       isMandatory: false,
-      title: 'Borrower/Co-Borrower/Guarantor',
-      content:
-      SizedBox(
-        height: 500.0,
-        child: TabWidget(
-              selectedIndex: 0,
-              tabController: TabController(length: 3, vsync: this),
-              tabTitles: [
-                'Borrower',
-                'Co-Borrower',
-                'Guarantor'
-              ],
-              tabContent: [
-                borrowerWidget(context),
-                const CoBorrowerGuarantorWidget(),
-                const CoBorrowerGuarantorWidget(),
-              ]),
-      ),
-      isExpanded: true,
       title: accountDetailsList[index],
       content: index == 0
           ? SizedBox(
@@ -288,10 +271,8 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen>
                   ],
                   tabContent: [
                     borrowerWidget(context),
-                    //coBorrowerWidget(context),
-                    coBorrowerListWidget(context),
-                    //guarantorWidget(context),
-                    guarantorListWidget(context)
+                    const CoBorrowerGuarantorWidget(),
+                    const CoBorrowerGuarantorWidget(),
                   ]),
             )
           : const SizedBox(),

@@ -50,22 +50,16 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
       return Result.success(fetchAllocatedAccountListingOffline(
           accountListingReqModel: accountListingReqModel));
     }
-    try {
-      AllocatedAccountRespModel response =
-          await _allocatedAccountApi.fetchAllocatedAccounts();
-      switch (checkResponseStatus(response.status)) {
-        case APIStatus.success:
-          List<AllocatedAccountEntity> accounts =
-              mapAccountListingEntity(response.data.allocatedAccounts);
-          return Result.success(
-              AllocatedAccountDataEntity(accounts, response.data.totalCount));
-        case APIStatus.failure:
-          return Result.failure(response.errorResponse);
-      }
-    } on Exception catch (e) {
-      return Result.apiFailure(e);
-    } catch (e) {
-      return Result.apiFailure(e);
+    AllocatedAccountRespModel response =
+    await _allocatedAccountApi.fetchAllocatedAccounts();
+    switch (checkResponseStatus(response.status)) {
+      case APIStatus.success:
+        List<AllocatedAccountEntity> accounts =
+        mapAccountListingEntity(response.data.allocatedAccounts ?? []);
+        return Result.success(
+            AllocatedAccountDataEntity(accounts, response.data.totalCount));
+      case APIStatus.failure:
+        return Result.failure(response.errorResponse);
     }
   }
 

@@ -9,6 +9,9 @@ abstract class AllocatedAccountsEvent extends Equatable {
 }
 
 class GetAllocatedAccountsEvent extends AllocatedAccountsEvent {}
+
+class ResetAllocatedAccountListEvent extends AllocatedAccountsEvent {}
+
 class GetAccountListingEvent extends AllocatedAccountsEvent {
    GetAccountListingEvent(this.accountListingReqModel);
 

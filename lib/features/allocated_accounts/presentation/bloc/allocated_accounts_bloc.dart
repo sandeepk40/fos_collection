@@ -31,6 +31,12 @@ class AllocatedAccountsBloc
           accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
         );
     on<GetAllocatedAccountsEvent>(_fetchAccountListing);
+    on<ResetAllocatedAccountListEvent>(_resetAccountListing);
+  }
+
+  FutureOr<void> _resetAccountListing(ResetAllocatedAccountListEvent event,
+      Emitter<AllocatedAccountsState> emit) async {
+    resetAllocatedAccountList();
   }
 
   bool shouldMakeAPICall() {
@@ -55,12 +61,12 @@ class AllocatedAccountsBloc
               totalAllocatedAccounts: _totalAllocatedAccounts));
       AllocatedAccountsReqEntity accountsReqEntity =
           AllocatedAccountsReqEntity(pageNumber: _currentPage, pageSize: 10);
-      final Result<dynamic> result = await accountListingRepository
+      final Result<AllocatedAccountDataEntity> result = await accountListingRepository
           .fetchAllocatedAccounts(accountListingReqModel: accountsReqEntity);
       if (result is Success<AllocatedAccountDataEntity>) {
         handleAllocatedAccountsSuccess(emit, result.data);
       } else if (result is Fail) {
-        handleAllocatedAccountsFailure(emit, result);
+        handleAllocatedAccountsFailure(emit, result as Fail);
       }
     }
   }

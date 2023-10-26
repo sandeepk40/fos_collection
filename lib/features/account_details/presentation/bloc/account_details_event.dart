@@ -1,8 +1,15 @@
 part of 'account_details_bloc.dart';
 
 @immutable
-abstract class AccountDetailsEvent {}
+abstract class AccountDetailsEvent extends Equatable {
+  const AccountDetailsEvent();
+
+  @override
+  List<Object> get props => [];
+}
 
 class GetAccountDetailsEvent extends AccountDetailsEvent {
-  GetAccountDetailsEvent();
+  //TODO:  add request model
+  final String hpaNumber;
+  const GetAccountDetailsEvent({required this.hpaNumber});
 }

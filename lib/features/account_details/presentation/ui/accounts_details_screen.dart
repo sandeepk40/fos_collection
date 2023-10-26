@@ -9,8 +9,11 @@ import 'package:flutter/material.dart';
 import "package:dls/widgets/appbar/appbar_widget.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/assets/app_asset.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_collection/core/constants/app_colors.dart";
+import "package:fos_collection/features/account_details/presentation/bloc/account_details_bloc.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/blue_nudge.dart";
+import "package:fos_collection/features/account_details/presentation/ui/components/contact_action_item_widget.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/table_widget.dart";
 
 import "components/accordion_widget.dart";
@@ -52,112 +55,166 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen>
                     ),
                   ),
                 ),
-                Container(
-                  //height: MediaQuery.of(context).size.height * 0.6,
-                  padding: const EdgeInsets.all(Constants.kSize24),
-                  child: Column(
-                    children: [
-                      Card(
-                        clipBehavior: Clip.antiAliasWithSaveLayer,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(Constants.kSize10),
-                        ),
-                        color: context.getColor(AppColor
-                            .primary_white), // Set the card to transparent
+                BlocConsumer<AccountDetailsBloc, AccountDetailsState>(
+                  listener: (context, state) {
+                    // TODO: implement listener
+                  },
+                  builder: (context, state) {
+                    if (state is AccountDetailsCompletedState) {
+                      return Container(
+                        //height: MediaQuery.of(context).size.height * 0.6,
+                        padding: const EdgeInsets.all(Constants.kSize24),
                         child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          mainAxisSize: MainAxisSize.max,
                           children: [
-                            ListTile(
-                              tileColor: kLightGreyColor,
-                              leading:
-                              const CircleAvatar(child: Icon(Icons.person)),
-                              title: Text(
-                                "Balram Naidue",
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .displayLarge
-                                    ?.copyWith(
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 16,
-                                    color: context.getColor(
-                                        AppColor.primary_shadow_black)),
+                            Card(
+                              clipBehavior: Clip.antiAliasWithSaveLayer,
+                              shape: RoundedRectangleBorder(
+                                borderRadius:
+                                    BorderRadius.circular(Constants.kSize10),
                               ),
-                              subtitle: Text("HPA: LOREM123456354",
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .bodyMedium
-                                      ?.copyWith(
-                                      color: context.getColor(
-                                          AppColor.primary_shadow_black))),
-                        ),
-                        SizedBox(
-                          height: MediaQuery.of(context).size.height * 0.2,
-                          child: GridView.count(
-                            shrinkWrap: true,
-                            // Create a grid with 2 columns. If you change the scrollDirection to
-                            // horizontal, this produces 2 rows.
-                            crossAxisCount: 4,
-                            crossAxisSpacing: 2.0,
-                            mainAxisSpacing: 4.0,
-                            // Generate 100 widgets that display their index in the List.
-                            children: List.generate(8, (index) {
-                              //TODO: add list of icon,isEnable,label
-                              return Center(
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: <Widget>[
-                                    Icon(
-                                      FOSIcons.phone_icon,
-                                      color: context.getColor(
-                                          AppColor.primary_shadow_black),
-                                      size: Constants.kSize16,
-                                      semanticLabel: "phoneIcon",
+                              color: context.getColor(AppColor
+                                  .primary_white), // Set the card to transparent
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                mainAxisSize: MainAxisSize.max,
+                                children: [
+                                  ListTile(
+                                    tileColor: kLightGreyColor,
+                                    leading: const CircleAvatar(
+                                        child: Icon(Icons.person)),
+                                    title: Text(
+                                      state
+                                              .accountDetailsEntity
+                                              .customerDetailsEntity
+                                              ?.firstName ??
+                                          '',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displayLarge
+                                          ?.copyWith(
+                                              fontWeight: FontWeight.w600,
+                                              fontSize: 16,
+                                              color: context.getColor(AppColor
+                                                  .primary_shadow_black)),
                                     ),
-                                    const SizedBox(
-                                      height: Constants.kSize8,
-                                    ),
-                                    Padding(
-                                      padding: const EdgeInsets.all(8.0),
-                                      child: Text(
-                                        "Call",
+                                    subtitle: Text(
+                                        state
+                                                .accountDetailsEntity
+                                                .customerDetailsEntity
+                                                ?.clusterId ??
+                                            '',
                                         style: Theme.of(context)
                                             .textTheme
-                                            .bodySmall,
-                                      ),
-                                    ), // <-- Text
-                                  ],
+                                            .bodyMedium
+                                            ?.copyWith(
+                                                color: context.getColor(AppColor
+                                                    .primary_shadow_black))),
+                                  ),
+                                  SizedBox(
+                                    height: MediaQuery.of(context).size.height *
+                                        0.2,
+                                    child: GridView.count(
+                                      shrinkWrap: true,
+                                      // Create a grid with 2 columns. If you change the scrollDirection to
+                                      // horizontal, this produces 2 rows.
+                                      crossAxisCount: 4,
+                                      crossAxisSpacing: 2.0,
+                                      mainAxisSpacing: 4.0,
+                                      // Generate 100 widgets that display their index in the List.
+                                      children: List.generate(
+                                          state
+                                                  .accountDetailsEntity
+                                                  .customerDetailsEntity
+                                                  ?.contactActionItemModelList
+                                                  .length ??
+                                              0, (index) {
+                                        //TODO: add list of icon,isEnable,label
+                                        return Center(
+                                          child: ContactActionItemWidget(
+                                            iconData: state
+                                                    .accountDetailsEntity
+                                                    .customerDetailsEntity
+                                                    ?.contactActionItemModelList[
+                                                        index]
+                                                    .iconData ??
+                                                Icons.filter_none,
+                                            onTap: () {},
+                                            label: state
+                                                    .accountDetailsEntity
+                                                    .customerDetailsEntity
+                                                    ?.contactActionItemModelList[
+                                                        index]
+                                                    .label ??
+                                                '',
+                                          ),
+                                        );
+                                      }),
+                                    ),
+                                  ),
+                                  /* Container(
+                              margin: EdgeInsets.only(left: 16, right: 16),
+                              child: ListTile(
+                                leading: Icon(
+                                  Icons.warning,
                                 ),
-                              );
-                            }),
-                          ),
-                        ),
-                        Container(
-                          margin: EdgeInsets.only(left: 16, right: 16),
-                          child: ListTile(
-                            leading: Icon(Icons.warning),
-                            title: Text("Legal initiated"),
-                            trailing: Icon(Icons.arrow_forward_ios_rounded),
-                          ),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.all(
-                              Radius.circular(
-                                Constants.kBorderRadius10,
+                                title: Text("Legal initiated"),
+                                trailing: Icon(Icons.arrow_forward_ios_rounded),
+                              ),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.all(
+                                  Radius.circular(
+                                    Constants.kBorderRadius10,
+                                  ),
+                                ),
+                                color: context.getColor(
+                                  AppColor.secondary_light_blue2,
+                                ),
                               ),
                             ),
-                            color: context.getColor(
-                              AppColor.secondary_light_blue2,
+                            const SizedBox(
+                              height: 8,
                             ),
-                          ),
-                        ),
-                        const SizedBox(
-                          height: 16,
-                        ),
+                            Container(
+                              margin: EdgeInsets.only(left: 16, right: 16),
+                              child: ListTile(
+                                leading: Icon(Icons.info),
+                                title: Text("AFC Charges Pending"),
+                              ),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.all(
+                                  Radius.circular(
+                                    Constants.kBorderRadius10,
+                                  ),
+                                ),
+                                color: context.getColor(
+                                  AppColor.secondary_light_blue2,
+                                ),
+                              ),
+                            ),*/
+                                  const SizedBox(
+                                    height: 16,
+                                  ),
+                                ],
+                              ),
+                            ),
                             verticalDivider(),
                             accountDetailsList(context)
-                      ],
-                    ),
-                  ),
+                          ],
+                        ),
+                      );
+                    } else if (state is AccountDetailsLoadingState ||
+                        state is AccountDetailsInitialState) {
+                      return Container(
+                        padding: const EdgeInsets.all(Constants.kSize24),
+                        child: const Center(
+                          child: CircularProgressIndicator(),
+                        ),
+                      );
+                    } else {
+                      return const Expanded(
+                          child: Text("Something went wrong !..."));
+                    }
+                  },
                 ),
               ],
             ),
@@ -167,46 +224,60 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen>
     );
   }
 
-  Widget verticalDivider({double height = 10}) {
+  Widget verticalDivider({double height = 16}) {
     return SizedBox(
       height: height,
     );
   }
 
   Widget accountDetailsList(BuildContext context) {
-    return ListView(
-      shrinkWrap: true,
-      children: [
-        borrowerCoBorrowerWidget(context),
-      ],
-    );
+    List<String> accountDetailsList = [
+      "Borrower/Co-Borrower/Guarantor",
+      "Payment Details",
+      "Vehicle/Collateral Details",
+      "Linked Loan Details",
+      "Legal History",
+      "Payment History",
+      "Location History",
+      "Bureau History"
+    ];
+    return ListView.builder(
+        physics: const NeverScrollableScrollPhysics(),
+        shrinkWrap: true,
+        itemCount: accountDetailsList.length,
+        itemBuilder: (context, index) {
+          return borrowerCoBorrowerWidget(context, index, accountDetailsList);
+        });
   }
 
-  Widget borrowerCoBorrowerWidget(BuildContext context, {isEditable = true}) {
+  Widget borrowerCoBorrowerWidget(
+      BuildContext context, int index, List<String> accountDetailsList,
+      {isEditable = false}) {
     return AccordionWidget(
-      isEditable: isEditable,
+      isEditable: index == 0 ? true : isEditable,
       isMandatory: false,
-      title: 'Borrower/Co-Borrower/Guarantor',
-      content:
-      SizedBox(
-        height: 500.0,
-        child: TabWidget(
-              selectedIndex: 0,
-              tabController: TabController(length: 3, vsync: this),
-              tabTitles: [
-                'Borrower',
-                'Co-Borrower',
-                'Guarantor'
-              ],
-              tabContent: [
-                borrowerWidget(context),
-                //coBorrowerWidget(context),
-                coBorrowerListWidget(context),
-                //guarantorWidget(context),
-                guarantorListWidget(context)
-              ]),
-      ),
-      isExpanded: true,
+      title: accountDetailsList[index],
+      content: index == 0
+          ? SizedBox(
+              height: 500.0,
+              child: TabWidget(
+                  selectedIndex: 0,
+                  tabController: TabController(length: 3, vsync: this),
+                  tabTitles: [
+                    'Borrower',
+                    'Co-Borrower',
+                    'Guarantor'
+                  ],
+                  tabContent: [
+                    borrowerWidget(context),
+                    //coBorrowerWidget(context),
+                    coBorrowerListWidget(context),
+                    //guarantorWidget(context),
+                    guarantorListWidget(context)
+                  ]),
+            )
+          : const SizedBox(),
+      isExpanded: index == 0 ? true : isEditable,
     );
   }
 
@@ -245,14 +316,13 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen>
             padding: const EdgeInsets.all(Constants.kSize12),
             child: Column(
               children: [
-                BlueNudge(description: 'Co-Borrower ${index+1}'),
+                BlueNudge(description: 'Co-Borrower ${index + 1}'),
                 coBorrowerWidget(context),
                 verticalDivider(height: 3),
               ],
             ),
           );
-        }
-    );
+        });
   }
 
   Widget coBorrowerWidget(BuildContext context) {
@@ -276,14 +346,13 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen>
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                BlueNudge(description: 'Gaurantor ${index+1}'),
+                BlueNudge(description: 'Gaurantor ${index + 1}'),
                 guarantorWidget(context),
                 verticalDivider(height: 3),
               ],
             ),
           );
-        }
-    );
+        });
   }
 
   Widget guarantorWidget(BuildContext context) {

@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 class BlueNudge extends StatelessWidget {
   const BlueNudge({
     super.key,
-    this.description ='',
+    this.description = '',
     this.linkText = '',
     this.onTap,
   });
@@ -49,26 +49,28 @@ class BlueNudge extends StatelessWidget {
               ),
             ),
           ),
-          (linkText !=null && linkText!.isNotEmpty)?Align(
-            alignment: Alignment.topRight,
-            child: Padding(
-              padding: const EdgeInsets.only(
-                bottom: Constants.kPadding10,
-                right: Constants.kPadding20,
-              ),
-              child: InkWell(
-                onTap: onTap,
-                child: Text(
-                  linkText!,
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    color: context.getColor(
-                      AppColor.secondary_blue,
+          (linkText != null && linkText!.isNotEmpty)
+              ? Align(
+                  alignment: Alignment.topRight,
+                  child: Padding(
+                    padding: const EdgeInsets.only(
+                      bottom: Constants.kPadding10,
+                      right: Constants.kPadding20,
+                    ),
+                    child: InkWell(
+                      onTap: onTap,
+                      child: Text(
+                        linkText!,
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: context.getColor(
+                            AppColor.secondary_blue,
+                          ),
+                        ),
+                      ),
                     ),
                   ),
-                ),
-              ),
-            ),
-          ):SizedBox(),
+                )
+              : SizedBox(),
         ],
       ),
     );

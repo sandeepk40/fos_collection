@@ -52,7 +52,8 @@ class _CollectionHomeScreenState extends State<CollectionHomeScreen> {
                     Navigator.push(context,
                         MaterialPageRoute(builder: (context) {
                       return BlocProvider(
-                        create: (context) => AccountDetailsBloc(),
+                        create: (context) => AccountDetailsBloc()
+                          ..add(const GetAccountDetailsEvent(hpaNumber: '')),//TODO:needs to pass HPA account number
                         child: const AccountDetailsScreen(),
                       );
                     }));

@@ -31,8 +31,9 @@ Map<String, dynamic> _$AllocatedAccountRespModelToJson(
 AllocatedAccountDataResp _$AllocatedAccountDataRespFromJson(
         Map<String, dynamic> json) =>
     AllocatedAccountDataResp(
-      allocatedAccounts: (json['allocatedAccounts'] as List<dynamic>)
-          .map((e) => AllocatedAccountModel.fromJson(e as Map<String, dynamic>))
+      allocatedAccounts: (json['allocatedAccounts'] as List<dynamic>?)
+          ?.map(
+              (e) => AllocatedAccountModel.fromJson(e as Map<String, dynamic>))
           .toList(),
       totalCount: json['totalCount'] as int?,
     );

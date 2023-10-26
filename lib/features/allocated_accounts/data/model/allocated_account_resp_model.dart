@@ -34,7 +34,7 @@ class AllocatedAccountRespModel {
 @JsonSerializable()
 class AllocatedAccountDataResp {
   @JsonKey(name: "allocatedAccounts")
-  late List<AllocatedAccountModel> allocatedAccounts;
+  late List<AllocatedAccountModel>? allocatedAccounts;
 
   @JsonKey(name: "totalCount")
   late int? totalCount;

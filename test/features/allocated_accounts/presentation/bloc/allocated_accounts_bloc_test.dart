@@ -62,7 +62,8 @@ void main() {
       });
       // Act
       allocatedAccountsBloc.add(GetAllocatedAccountsEvent());
-      await untilCalled(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts());
+      await untilCalled(
+          () => mockAllocatedAccountsRepository.fetchAllocatedAccounts());
       // Assert
       verify(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts());
     });
@@ -73,7 +74,7 @@ void main() {
         // Mock the behavior of your repository
         when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts())
             .thenAnswer((_) async {
-          return Future.value(Success(AllocatedAccountDataEntity(
+          return Future.value(Result.success(AllocatedAccountDataEntity(
             listAllocatedAccounts,
             10,
           )));

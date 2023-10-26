@@ -61,8 +61,9 @@ class AllocatedAccountsBloc
               totalAllocatedAccounts: _totalAllocatedAccounts));
       AllocatedAccountsReqEntity accountsReqEntity =
           AllocatedAccountsReqEntity(pageNumber: _currentPage, pageSize: 10);
-      final Result<AllocatedAccountDataEntity> result = await accountListingRepository
-          .fetchAllocatedAccounts(accountListingReqModel: accountsReqEntity);
+      final Result<AllocatedAccountDataEntity> result =
+          await accountListingRepository.fetchAllocatedAccounts(
+              accountListingReqModel: accountsReqEntity);
       if (result is Success<AllocatedAccountDataEntity>) {
         handleAllocatedAccountsSuccess(emit, result.data);
       } else if (result is Fail) {

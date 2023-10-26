@@ -34,7 +34,7 @@ AllocatedAccountDataResp _$AllocatedAccountDataRespFromJson(
       allocatedAccounts: (json['allocatedAccounts'] as List<dynamic>)
           .map((e) => AllocatedAccountModel.fromJson(e as Map<String, dynamic>))
           .toList(),
-      totalCount: json['totalCount'] as String?,
+      totalCount: json['totalCount'] as int?,
     );
 
 Map<String, dynamic> _$AllocatedAccountDataRespToJson(
@@ -53,8 +53,8 @@ AllocatedAccountModel _$AllocatedAccountModelFromJson(
       fatherName: json['fatherName'] as String?,
       lastName: json['lastName'] as String,
       accountStatus: json['accountStatus'] as String?,
-      overdueDemand: json['overdueDemand'] as String?,
-      currentDemand: json['Current Demand'] as String?,
+      overdueDemand: (json['overdueDemand'] as num?)?.toDouble(),
+      currentDemand: (json['currentDemand'] as num?)?.toDouble(),
       riskRating: json['riskRating'] as String,
       openingDPD: json['openingDPD'] as String?,
       currentDPD: json['currentDPD'] as String?,
@@ -63,7 +63,7 @@ AllocatedAccountModel _$AllocatedAccountModelFromJson(
       badDebtDate: json['badDebtDate'] as String?,
       lastEMIDate: json['lastEMIDate'] as String?,
       dlDate: json['dlDate'] as String?,
-      disposalLossAmount: json['disposalLossAmount'] as String?,
+      disposalLossAmount: (json['disposalLossAmount'] as num?)?.toDouble(),
       disposalLossDate: json['disposalLossDate'] as String?,
     );
 
@@ -76,7 +76,7 @@ Map<String, dynamic> _$AllocatedAccountModelToJson(
       'fatherName': instance.fatherName,
       'lastName': instance.lastName,
       'overdueDemand': instance.overdueDemand,
-      'Current Demand': instance.currentDemand,
+      'currentDemand': instance.currentDemand,
       'riskRating': instance.riskRating,
       'openingDPD': instance.openingDPD,
       'isCCReferred': instance.isCCReferred,

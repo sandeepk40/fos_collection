@@ -4,7 +4,7 @@ import 'package:fos_collection/core/collection_enums.dart';
 
 class AllocatedAccountDataEntity {
   final List<AllocatedAccountEntity> allocatedAccounts;
-  final String? totalCount;
+  final int? totalCount;
 
   AllocatedAccountDataEntity(this.allocatedAccounts, this.totalCount);
 }

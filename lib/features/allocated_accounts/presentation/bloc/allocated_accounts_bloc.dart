@@ -68,7 +68,7 @@ class AllocatedAccountsBloc
   void handleAllocatedAccountsSuccess(Emitter<AllocatedAccountsState> emit,
       AllocatedAccountDataEntity accounts) {
     isApiCall = false;
-    _totalAllocatedAccounts = int.parse(accounts.totalCount ?? "0");
+    _totalAllocatedAccounts = accounts.totalCount ?? 0;
     if (accounts.allocatedAccounts.isEmpty) {
       emit(AllocatedAccountsLoadedState(
           listAccounts: listAccounts,

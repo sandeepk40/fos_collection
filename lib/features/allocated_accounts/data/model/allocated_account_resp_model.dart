@@ -37,7 +37,7 @@ class AllocatedAccountDataResp {
   late List<AllocatedAccountModel> allocatedAccounts;
 
   @JsonKey(name: "totalCount")
-  late String? totalCount;
+  late int? totalCount;
 
   AllocatedAccountDataResp({
     required this.allocatedAccounts,
@@ -68,10 +68,10 @@ class AllocatedAccountModel {
   final String lastName;
 
   @JsonKey(name: "overdueDemand")
-  final String? overdueDemand;
+  final double? overdueDemand;
 
-  @JsonKey(name: "Current Demand")
-  final String? currentDemand;
+  @JsonKey(name: "currentDemand")
+  final double? currentDemand;
 
   @JsonKey(name: "riskRating")
   final String riskRating;
@@ -92,7 +92,7 @@ class AllocatedAccountModel {
   final String? lastEMIDate;
 
   @JsonKey(name: "disposalLossAmount")
-  final String? disposalLossAmount;
+  final double? disposalLossAmount;
 
   @JsonKey(name: "dlDate")
   final String? dlDate;

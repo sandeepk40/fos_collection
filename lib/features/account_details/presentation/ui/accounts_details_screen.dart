@@ -1,18 +1,16 @@
 import "dart:collection";
-
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/assets/app_asset_context_extension.dart";
-
 import 'package:flutter/material.dart';
 import "package:dls/widgets/appbar/appbar_widget.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:fos_collection/core/constants/app_colors.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/blue_nudge.dart";
+import "package:fos_collection/features/account_details/presentation/ui/components/co_borrower_guarantor_widget.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/table_widget.dart";
-
 import "components/accordion_widget.dart";
 import "components/tab_widget.dart";
 
@@ -181,10 +179,8 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen>
               ],
               tabContent: [
                 borrowerWidget(context),
-                //coBorrowerWidget(context),
-                coBorrowerListWidget(context),
-                //guarantorWidget(context),
-                guarantorListWidget(context)
+                const CoBorrowerGuarantorWidget(),
+                const CoBorrowerGuarantorWidget(),
               ]),
       ),
       isExpanded: true,
@@ -215,66 +211,5 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen>
         ],
       ),
     );
-  }
-
-  Widget coBorrowerListWidget(BuildContext context) {
-    return ListView.builder(
-        shrinkWrap: true,
-        itemCount: 10,
-        itemBuilder: (BuildContext context, int index) {
-          return Padding(
-            padding: const EdgeInsets.all(Constants.kSize12),
-            child: Column(
-              children: [
-                BlueNudge(description: 'Co-Borrower ${index+1}'),
-                coBorrowerWidget(context),
-                verticalDivider(height: 3),
-              ],
-            ),
-          );
-        }
-    );
-  }
-
-  Widget coBorrowerWidget(BuildContext context) {
-    LinkedHashMap<String, String> coBorrowerTableData = LinkedHashMap();
-    coBorrowerTableData['Name'] = '#LORUM IPSUM';
-    coBorrowerTableData['Permenent Address'] =
-        '#LORUM IPSUM LORUM IPSUM LORUM IPSUM';
-    coBorrowerTableData['Current Address'] =
-        '#LORUM IPSUM LORUM IPSUM LORUM IPSUM';
-    coBorrowerTableData['Mobile Number'] = 'XXXXXXXXXX';
-    return TableWidget(keyValueHash: coBorrowerTableData);
-  }
-
-  Widget guarantorListWidget(BuildContext context) {
-    return ListView.builder(
-        shrinkWrap: true,
-        itemCount: 10,
-        itemBuilder: (BuildContext context, int index) {
-          return Padding(
-            padding: const EdgeInsets.all(Constants.kSize24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                BlueNudge(description: 'Gaurantor ${index+1}'),
-                guarantorWidget(context),
-                verticalDivider(height: 3),
-              ],
-            ),
-          );
-        }
-    );
-  }
-
-  Widget guarantorWidget(BuildContext context) {
-    LinkedHashMap<String, String> guarantorTableData = LinkedHashMap();
-    guarantorTableData['Name'] = '#LORUM IPSUM';
-    guarantorTableData['Permenent Address'] =
-        '#LORUM IPSUM LORUM IPSUM LORUM IPSUM';
-    guarantorTableData['Current Address'] =
-        '#LORUM IPSUM LORUM IPSUM LORUM IPSUM';
-    guarantorTableData['Mobile Number'] = 'XXXXXXXXXX';
-    return TableWidget(keyValueHash: guarantorTableData);
   }
 }

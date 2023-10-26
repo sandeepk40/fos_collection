@@ -74,17 +74,20 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
     return accountListing
         .map((account) => AllocatedAccountEntity(
             loanAccountNumber: account.hpaNumber,
-            accountName: account.firstName.toString() +
-                (account.middleName ?? "") +
-                account.lastName,
-            amount: account.amount.toString(),
-            currentDemand: account.currentDemand.toString(),
+            accountName:
+                '${account.firstName.toString()} ${(account.middleName ?? "")} ${account.lastName}',
+            amount: account.amount.toStringAsFixed(0),
+            currentDemand: account.currentDemand?.toStringAsFixed(0),
             riskType: getRiskType(account.riskRating),
-            dDate: account.dDate.toString(),
+            dDate: account.dDate != null
+                ? DateFormat('dd MMM yyyy').format(account.dDate!)
+                : '',
             ccReferred: account.ccReferred,
             openingDPD: account.openingDpd.toString(),
             currentDPD: account.currentDpd.toString(),
-            lastEmiDate: account.lastEmiDate.toString(),
+            lastEmiDate: account.lastEmiDate != null
+                ? DateFormat('dd MMM yyyy').format(account.lastEmiDate!)
+                : '',
             caseType: CaseType.values.byName(account.accountStatus.toString()),
             riskRatingText: getRiskType(account.riskRating).riskTypeText,
             riskRatingColor: getRiskType(account.riskRating).riskTypeColor))
@@ -118,9 +121,8 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             ccReferred: account.isCCReferred,
             openingDPD: account.openingDPD,
             currentDPD: account.currentDPD,
-            lastEmiDate: account.lastEMIDate != null
-                ? account.lastEMIDate ?? ''
-                : "",
+            lastEmiDate:
+                account.lastEMIDate != null ? account.lastEMIDate ?? '' : "",
             caseType: CaseType.values.byName(account.accountStatus.toString()),
             riskRatingText: getRiskType(account.riskRating).riskTypeText,
             riskRatingColor: getRiskType(account.riskRating).riskTypeColor))

@@ -46,7 +46,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
   @override
   Future<Result<AllocatedAccountDataEntity>> fetchAllocatedAccounts(
       {AllocatedAccountsReqEntity? accountListingReqModel}) async {
-    if (await networkInfo.isConnected() == false) {
+    if (await networkInfo.isConnected() == true) {
       return Result.success(fetchAllocatedAccountListingOffline(
           accountListingReqModel: accountListingReqModel));
     }
@@ -103,8 +103,12 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                 (account.middleName ?? "") +
                 account.lastName,
             amount: (account.accountStatus.toString() == CaseType.DL.name)
-                ? account.disposalLossAmount != null ? account.disposalLossAmount!.toStringAsFixed(0) : "0"
-                : account.overdueDemand != null ? account.overdueDemand!.toStringAsFixed(0) : "0",
+                ? account.disposalLossAmount != null
+                    ? account.disposalLossAmount!.toStringAsFixed(0)
+                    : "0"
+                : account.overdueDemand != null
+                    ? account.overdueDemand!.toStringAsFixed(0)
+                    : "0",
             currentDemand: account.currentDemand?.toStringAsFixed(0),
             riskType: getRiskType(account.riskRating),
             dDate: (account.accountStatus == CaseType.DL.name)

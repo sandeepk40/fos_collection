@@ -1,3 +1,4 @@
+import 'package:dls/assets/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../domain/entities/mainfiltercategory.dart';
@@ -9,6 +10,7 @@ import 'package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart';
 import "package:localization/localization.dart";
 
 import '../../bloc/filter_bloc.dart';
+import '../widgets/filter_bottom_view.dart';
 import '../widgets/filter_main_list_tile.dart';
 import '../widgets/sub_filter_screen.dart';
 
@@ -34,13 +36,7 @@ class _FilterScreenState extends State<FilterScreen> {
 
   @override
   void initState() {
-    //   futureListOfFilterData = _addDummyData();
-    //   futureListOfFilterData.then((value) {
-    //     setState(() {
-    //       debugPrint("data Added to list ");
-    //       widget.listOfFilterData = value;
-    //     });
-    //   });
+
     super.initState();
   }
 
@@ -51,8 +47,20 @@ class _FilterScreenState extends State<FilterScreen> {
       body: SafeArea(
         child: Column(
           children: [
+            const SizedBox(
+              height: Constants.kPadding26,
+              child: Expanded(
+                    child: Center(
+                      child: SizedBox(
+                        height: 3,
+                        width: 80,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(color: AppColors.primaryBackgroundGrey),
+                        ))))
+
+            ),
             SizedBox(
-              height: 56,
+              height: Constants.kPadding48,
               child: Row(
                 children: [
                   Expanded(
@@ -65,12 +73,15 @@ class _FilterScreenState extends State<FilterScreen> {
                       onPressed: () {
                         Navigator.pop(context);
                       },
-                      icon: const Icon(Icons.close))
+                      icon: const Icon(
+                        Icons.close,
+                        color: AppColors.primaryBlack,
+                      ))
                 ],
               ),
             ),
             const SizedBox(
-              height: 0.5,
+              height: Constants.kSize1_2,
               width: double.infinity,
               child: DecoratedBox(
                 decoration: BoxDecoration(color: Colors.grey),
@@ -88,41 +99,20 @@ class _FilterScreenState extends State<FilterScreen> {
                         color: AppColors.secondaryBlue,
                       )));
             }),
-            _buildBottomContainerForButtons()
+            const Padding(
+              padding: EdgeInsets.only(left: 16.0, right: 16.0),
+              child: SizedBox(
+                height: 1,
+                width: double.infinity,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(color: Colors.grey),
+                ),
+              ),
+            ),
+            FilterBottomView(applyFilters: _applyFilter, clearAll: _clearAll,
+                strApply: getTranslated(context, "apply") , strClearAll: getTranslated(context, "clear_all"),)
           ],
         ),
-      ),
-    );
-  }
-
-  Container _buildBottomContainerForButtons() {
-    return Container(
-      // Bottom view buttons container
-      color: AppColors.primaryWhite,
-      width: double.infinity,
-      height: 70,
-      padding: const EdgeInsets.symmetric(vertical: 15.0, horizontal: 15.0),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: [
-          Expanded(
-            child: OutlinedButtonWidget(
-              onButtonPress: () {
-                _clearAll(_currentSelectedMainIndex);
-              },
-              title: getTranslated(context, "clear_all"),
-            ),
-          ),
-          const SizedBox(width: 15),
-          Expanded(
-            child: FilledButtonWidget(
-              title: getTranslated(context, "apply"),
-              onButtonPress: () {
-                _applyFilter();
-              },
-            ),
-          ),
-        ],
       ),
     );
   }
@@ -171,6 +161,13 @@ class _FilterScreenState extends State<FilterScreen> {
               },
             ),
           ),
+          const SizedBox(
+            width: 0.5,
+            height: double.infinity,
+            child: DecoratedBox(
+              decoration: BoxDecoration(color: Colors.grey),
+            ),
+          ),
           Expanded(
             // Right sublist container
             child: SubFilterWidget(
@@ -189,13 +186,13 @@ class _FilterScreenState extends State<FilterScreen> {
     );
   }
 
-  void _clearAll(int currentSelectedMainIndex) {
+  void _clearAll() {
     //call the api to get to refresh complete screen
     BlocProvider.of<FilterBloc>(context).add(FetchFilterDataEvent());
   }
 
   void _applyFilter() {
-    debugPrint(widget.listOfFilterData.toString());
     Navigator.pop(context, widget.listOfFilterData);
   }
 }
+

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fos_collection/features/account_details/data/model/account_details_request_model.dart';
 import 'package:fos_collection/features/account_details/presentation/ui/accounts_details_screen.dart';
 import 'package:fos_collection/features/accounts/presentation/bloc/account_listing_bloc.dart';
 import 'package:fos_collection/features/accounts/presentation/ui/accounts_listing_screen.dart';
@@ -52,9 +53,15 @@ class _CollectionHomeScreenState extends State<CollectionHomeScreen> {
                     Navigator.push(context,
                         MaterialPageRoute(builder: (context) {
                       return BlocProvider(
-                        create: (context) => AccountDetailsBloc()
-                          ..add(const GetAccountDetailsEvent(hpaNumber: '')),//TODO:needs to pass HPA account number
-                        child: const AccountDetailsScreen(),
+                        create: (context) => AccountDetailsBloc(null)
+                          ..add(GetAccountDetailsEvent(
+                              accountDetailsRequestModel:
+                                  AccountDetailsRequestModel(
+                                      hpaNumber:
+                                          ''))), //TODO:needs to pass HPA account number
+                        child: const AccountDetailsScreen(
+                          hpaNumber: 'LOREM123456354',
+                        ),
                       );
                     }));
                   },

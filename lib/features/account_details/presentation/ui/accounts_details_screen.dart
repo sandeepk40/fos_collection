@@ -1,7 +1,6 @@
 import "dart:collection";
 
 import "package:dls/assets/constants.dart";
-import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/assets/app_asset_context_extension.dart";
 
@@ -21,7 +20,9 @@ import "components/accordion_widget.dart";
 import "components/tab_widget.dart";
 
 class AccountDetailsScreen extends StatefulWidget {
-  const AccountDetailsScreen({Key? key}) : super(key: key);
+  final String hpaNumber;
+  const AccountDetailsScreen({Key? key, required this.hpaNumber})
+      : super(key: key);
 
   @override
   State<AccountDetailsScreen> createState() => _AccountDetailsScreenState();
@@ -63,7 +64,6 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen>
                   builder: (context, state) {
                     if (state is AccountDetailsCompletedState) {
                       return Container(
-                        //height: MediaQuery.of(context).size.height * 0.6,
                         padding: const EdgeInsets.all(Constants.kSize24),
                         child: Column(
                           children: [
@@ -84,11 +84,7 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen>
                                     leading: const CircleAvatar(
                                         child: Icon(Icons.person)),
                                     title: Text(
-                                      state
-                                              .accountDetailsEntity
-                                              .customerDetailsEntity
-                                              ?.firstName ??
-                                          '',
+                                      "${state.accountDetailsEntity.customerDetailsEntity?.firstName} ${state.accountDetailsEntity.customerDetailsEntity?.lastName}",
                                       style: Theme.of(context)
                                           .textTheme
                                           .displayLarge
@@ -98,12 +94,7 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen>
                                               color: context.getColor(AppColor
                                                   .primary_shadow_black)),
                                     ),
-                                    subtitle: Text(
-                                        state
-                                                .accountDetailsEntity
-                                                .customerDetailsEntity
-                                                ?.clusterId ??
-                                            '',
+                                    subtitle: Text('HPA: ${widget.hpaNumber}',
                                         style: Theme.of(context)
                                             .textTheme
                                             .bodyMedium
@@ -152,46 +143,6 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen>
                                       }),
                                     ),
                                   ),
-                                  /* Container(
-                              margin: EdgeInsets.only(left: 16, right: 16),
-                              child: ListTile(
-                                leading: Icon(
-                                  Icons.warning,
-                                ),
-                                title: Text("Legal initiated"),
-                                trailing: Icon(Icons.arrow_forward_ios_rounded),
-                              ),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.all(
-                                  Radius.circular(
-                                    Constants.kBorderRadius10,
-                                  ),
-                                ),
-                                color: context.getColor(
-                                  AppColor.secondary_light_blue2,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(
-                              height: 8,
-                            ),
-                            Container(
-                              margin: EdgeInsets.only(left: 16, right: 16),
-                              child: ListTile(
-                                leading: Icon(Icons.info),
-                                title: Text("AFC Charges Pending"),
-                              ),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.all(
-                                  Radius.circular(
-                                    Constants.kBorderRadius10,
-                                  ),
-                                ),
-                                color: context.getColor(
-                                  AppColor.secondary_light_blue2,
-                                ),
-                              ),
-                            ),*/
                                   const SizedBox(
                                     height: 16,
                                   ),
@@ -264,7 +215,7 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen>
               child: TabWidget(
                   selectedIndex: 0,
                   tabController: TabController(length: 3, vsync: this),
-                  tabTitles: [
+                  tabTitles: const [
                     'Borrower',
                     'Co-Borrower',
                     'Guarantor'

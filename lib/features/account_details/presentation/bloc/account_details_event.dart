@@ -10,6 +10,6 @@ abstract class AccountDetailsEvent extends Equatable {
 
 class GetAccountDetailsEvent extends AccountDetailsEvent {
   //TODO:  add request model
-  final String hpaNumber;
-  const GetAccountDetailsEvent({required this.hpaNumber});
+  final AccountDetailsRequestModel accountDetailsRequestModel;
+  const GetAccountDetailsEvent({required this.accountDetailsRequestModel});
 }

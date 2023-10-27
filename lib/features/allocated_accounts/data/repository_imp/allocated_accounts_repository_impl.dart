@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:fos_collection/core/collection_enums.dart';
 import 'package:fos_collection/core/extensions/enum_extensions.dart';
 import 'package:fos_collection/core/utils/date_time_helper.dart';
+import 'package:fos_collection/core/utils/network_helper.dart';
 import 'package:fos_collection/features/allocated_accounts/data/datasource/local/allocated_accounts_db_datasource.dart';
 import 'package:fos_collection/features/allocated_accounts/data/datasource/remote/allocated_account_api.dart';
 import 'package:fos_collection/features/allocated_accounts/data/model/allocated_account_resp_model.dart';
@@ -23,15 +24,8 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
       {required this.networkInfo,
       required this.accountListingDbDataSource,
       AllocatedAccountApi? allocatedAccountApi}) {
-    Dio dio = Dio(
-      BaseOptions(
-        baseUrl: "http://localhost:3000/",
-        responseType: ResponseType.json,
-      ),
-    );
-    dio.options.baseUrl = "http://localhost:3000/";
     // _allocatedAccountApi = allocatedAccountApi ?? AllocatedAccountApi(DioClient().dio);
-    _allocatedAccountApi = AllocatedAccountApi(dio);
+    _allocatedAccountApi = AllocatedAccountApi(DioHelper.getDioClient());
   }
 
   AllocatedAccountDataEntity fetchAllocatedAccountListingOffline(
@@ -48,7 +42,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
   @override
   Future<Result<AllocatedAccountDataEntity>> fetchAllocatedAccounts(
       {AllocatedAccountsReqEntity? accountListingReqModel}) async {
-    if (await networkInfo.isConnected() == true) {
+    if (await networkInfo.isConnected() == false) {
       return Result.success(fetchAllocatedAccountListingOffline(
           accountListingReqModel: accountListingReqModel));
     }

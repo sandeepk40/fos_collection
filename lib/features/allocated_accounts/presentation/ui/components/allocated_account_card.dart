@@ -5,7 +5,6 @@ import 'package:dls/colors/app_theme_context_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:fos_collection/core/collection_enums.dart';
 import 'package:fos_collection/core/constants/app_colors.dart';
-import 'package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/presentation/ui/components/risk_type_widget.dart';
 import 'package:fos_collection/features/widgets/key_value_widget.dart';
@@ -81,7 +80,10 @@ class AllocatedAccountCard extends StatelessWidget {
                 color: accountListingEntity.riskRatingColor ?? kRedColor,
                 title: accountListingEntity.riskRatingText ?? '',
                 isCCReferred: accountListingEntity.ccReferred ?? false,
-                riskTypeEnum: accountListingEntity.riskType ?? RiskType.none,
+                riskTypeEnum: (accountListingEntity.caseType == CaseType.BD ||
+                        accountListingEntity.caseType == CaseType.DL)
+                    ? RiskType.none
+                    : accountListingEntity.riskType ?? RiskType.none,
               ),
               const SizedBox(height: Constants.kPadding8),
               Container(

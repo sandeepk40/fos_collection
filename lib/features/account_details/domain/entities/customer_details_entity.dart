@@ -17,7 +17,7 @@ class CustomerDetailsEntity {
     ContactActionItemEntity(
         iconData: FOSIcons.phone_icon, label: "View Stat\nCard"),
     ContactActionItemEntity(
-        iconData: FOSIcons.assignee_icon, label: "Record PTP/MOM"),
+        iconData: FOSIcons.do_insurance_icon, label: "Record PTP/MOM"),
     ContactActionItemEntity(
         iconData: FOSIcons.phone_icon, label: "Collect payment"),
     ContactActionItemEntity(

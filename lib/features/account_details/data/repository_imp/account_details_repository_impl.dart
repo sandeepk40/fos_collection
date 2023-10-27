@@ -53,7 +53,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
             lastName: accountDetailsData.primaryBorrower?.lastName ?? '',
             middleName: accountDetailsData.primaryBorrower?.middleName ?? ''),
         borrowerDetailsEntity: borrower_details.BorrowerDetailsEntity(
-            entityType: 'Individual',
+            isIndividual: true,
             borrowerTitle: 'Basic Profile',
             firstName: accountDetailsData.primaryBorrower?.firstName ?? '',
             middleName: accountDetailsData.primaryBorrower?.middleName ?? '',

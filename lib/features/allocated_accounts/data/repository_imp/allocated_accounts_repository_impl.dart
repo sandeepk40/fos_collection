@@ -10,6 +10,7 @@ import 'package:fos_collection/features/allocated_accounts/domain/entities/alloc
 import 'package:fos_collection/features/allocated_accounts/domain/repositories/allocated_accounts_repository.dart';
 import 'package:fos_collection/features/allocated_accountsync/data/models/allocated_account_db.dart';
 import 'package:intl/intl.dart';
+import 'package:network/networkmanager/dio_network_manager.dart';
 import 'package:network/repository/models/result.dart';
 import 'package:network/utils/connectivity_info.dart';
 
@@ -29,7 +30,8 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
       ),
     );
     dio.options.baseUrl = "http://localhost:3000/";
-    _allocatedAccountApi = allocatedAccountApi ?? AllocatedAccountApi(dio);
+    // _allocatedAccountApi = allocatedAccountApi ?? AllocatedAccountApi(DioClient().dio);
+    _allocatedAccountApi = AllocatedAccountApi(dio);
   }
 
   AllocatedAccountDataEntity fetchAllocatedAccountListingOffline(

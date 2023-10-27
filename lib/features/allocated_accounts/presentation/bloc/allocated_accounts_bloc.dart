@@ -2,10 +2,12 @@ import 'dart:async';
 import 'package:equatable/equatable.dart';
 import 'package:bloc/bloc.dart';
 import 'package:fos_collection/features/allocated_accounts/data/datasource/local/allocated_accounts_db_datasource.dart';
+import 'package:fos_collection/features/allocated_accounts/data/datasource/remote/allocated_account_api.dart';
 import 'package:fos_collection/features/allocated_accounts/data/repository_imp/allocated_accounts_repository_impl.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_request_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/repositories/allocated_accounts_repository.dart';
+import 'package:network/networkmanager/dio_network_manager.dart';
 import 'package:network/repository/models/result.dart';
 import 'package:network/utils/connectivity_info.dart';
 import 'package:fos_collection/features/allocated_accounts/data/model/allocated_accounts_request_model.dart';
@@ -27,9 +29,9 @@ class AllocatedAccountsBloc
       : super(AllocatedAccountsInitialState()) {
     accountListingRepository = accountListingRepo ??
         AllocatedAccountsRepositoryImpl(
-          networkInfo: NetworkConnectivityInfo(),
-          accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
-        );
+            networkInfo: NetworkConnectivityInfo(),
+            accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
+            allocatedAccountApi: AllocatedAccountApi(DioClient().dio));
     on<GetAllocatedAccountsEvent>(_fetchAccountListing);
     on<ResetAllocatedAccountListEvent>(_resetAccountListing);
   }

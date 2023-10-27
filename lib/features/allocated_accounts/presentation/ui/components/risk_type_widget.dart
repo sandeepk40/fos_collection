@@ -50,7 +50,7 @@ class RiskTypeWidget extends StatelessWidget {
             ? OfferTagWidget(
                 text: getTranslated(context, "is_cc_referred"),
                 statusFillColor: AppColor.primary_black,
-                isLeftClip: true,
+                // isLeftClip: true,
               )
             : const SizedBox()
       ],

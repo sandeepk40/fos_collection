@@ -1,5 +1,3 @@
-import 'dart:html';
-
 import 'package:dls/assets/constants.dart';
 import 'package:dls/assets/f_o_s_icons_icons.dart';
 import 'package:dls/colors/app_color.dart';
@@ -42,7 +40,6 @@ class AllocatedAccountsView extends StatefulWidget {
 
 class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
   final ScrollController _scrollController = ScrollController();
-  bool isUserOffline = false;
 
   @override
   void initState() {
@@ -125,7 +122,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
       ),
       body: Column(
         children: [
-          FutureBuilder(
+          FutureBuilder<bool>(
             future: getNetworkStatus(),
             builder: (context, snapshot) {
               if (snapshot.connectionState == ConnectionState.waiting) {
@@ -133,9 +130,9 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
               } else if (snapshot.hasError) {
                 return SizedBox();
               } else {
-                return isUserOffline
-                    ? OfflineWidget(localStorage: Storage.localManager)
-                    : SizedBox();
+                return snapshot.requireData
+                    ? SizedBox()
+                    : OfflineWidget(localStorage: Storage.localManager);
               }
             },
           ),
@@ -184,9 +181,8 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
     );
   }
 
-  getNetworkStatus() async {
-    //isUserOffline = await NetworkConnectivityInfo().isConnected();
-    isUserOffline = true;
+  Future<bool> getNetworkStatus() async {
+    return await NetworkConnectivityInfo().isConnected();
   }
 }
 
@@ -194,6 +190,7 @@ class AllocatedAccountsListWidget extends StatelessWidget {
   final List<AllocatedAccountEntity> listAccounts;
   final ScrollController scrollController;
   final bool loadMore;
+
   const AllocatedAccountsListWidget(
       {super.key,
       required this.listAccounts,

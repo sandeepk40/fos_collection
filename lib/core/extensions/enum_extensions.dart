@@ -1,20 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:fos_collection/core/collection_enums.dart';
 import 'package:fos_collection/core/constants/app_colors.dart';
-import 'package:fos_collection/features/accounts/domain/entities/account_listing_entity.dart';
+import 'package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart';
 
-extension RiskTypeExtension on RiskTypeEnum {
+extension RiskTypeExtension on RiskType {
   String get riskTypeText {
     switch (this) {
-      case RiskTypeEnum.veryLowRisk:
-        return 'Very Low Risk';
-      case RiskTypeEnum.lowRisk:
-        return 'Low Risk';
-      case RiskTypeEnum.mediumRisk:
-        return 'Medium Risk';
-      case RiskTypeEnum.highRisk:
-        return 'High Risk';
-      case RiskTypeEnum.veryHighRisk:
-        return 'Very High Risk';
+      case RiskType.veryLowRisk:
+        return AllocatedAccountsConstants.kRiskRatingVeryLow;
+      case RiskType.lowRisk:
+        return AllocatedAccountsConstants.kRiskRatingLow;
+      case RiskType.mediumRisk:
+        return AllocatedAccountsConstants.kRiskRatingMedium;
+      case RiskType.highRisk:
+        return AllocatedAccountsConstants.kRiskRatingHigh;
+      case RiskType.veryHighRisk:
+        return AllocatedAccountsConstants.kRiskRatingVeryHigh;
       default:
         return '';
     }
@@ -22,18 +23,18 @@ extension RiskTypeExtension on RiskTypeEnum {
 
   Color get riskTypeColor {
     switch (this) {
-      case RiskTypeEnum.veryLowRisk:
+      case RiskType.veryLowRisk:
         return kVeryLowRiskColor;
-      case RiskTypeEnum.lowRisk:
+      case RiskType.lowRisk:
         return kLowRiskColor;
-      case RiskTypeEnum.mediumRisk:
+      case RiskType.mediumRisk:
         return kMediumRiskColor;
-      case RiskTypeEnum.highRisk:
+      case RiskType.highRisk:
         return kHighRiskColor;
-      case RiskTypeEnum.veryHighRisk:
+      case RiskType.veryHighRisk:
         return kVeryHighRiskColor;
       default:
-        return Colors.red;
+        return kTransparentColor;
     }
   }
 }

@@ -1,0 +1,37 @@
+import 'dart:ffi';
+import 'package:flutter/material.dart';
+import 'package:fos_collection/core/collection_enums.dart';
+
+class AllocatedAccountEntity {
+  AllocatedAccountEntity({
+    required this.accountName,
+    required this.loanAccountNumber,
+    required this.amount,
+    this.currentDemand,
+    this.riskType,
+    required this.dDate,
+    this.ccReferred,
+    this.openingDPD,
+    this.currentDPD,
+    this.lastEmiDate,
+    required this.caseType,
+    this.riskRatingText,
+    this.riskRatingColor,
+  });
+
+  final String accountName;
+  final String loanAccountNumber;
+  final double amount;
+  final double? currentDemand;
+  final String? lastEmiDate;
+  final String dDate;
+  final int? openingDPD;
+  final int? currentDPD;
+  final RiskType? riskType;
+  final CaseType caseType;
+  final bool? ccReferred;
+  final String? riskRatingText;
+  final Color? riskRatingColor;
+}
+
+

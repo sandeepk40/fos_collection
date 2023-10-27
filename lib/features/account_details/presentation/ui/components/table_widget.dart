@@ -62,11 +62,17 @@ TableRow _buildTableRow(BuildContext context, String key, String value) {
     children: [
       Padding(
         padding: const EdgeInsets.all(Constants.kPadding12),
-        child: Text(key, style: Theme.of(context).textTheme.titleMedium),
+        child: Text(key,
+            style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                  color: context.getColor(AppColor.primary_shadow_black),
+                )),
       ),
       Padding(
         padding: const EdgeInsets.all(Constants.kPadding12),
-        child: Text(value, style: Theme.of(context).textTheme.bodySmall),
+        child: Text(value,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: context.getColor(AppColor.primary_shadow_black),
+                )),
       ),
     ],
   );

@@ -23,6 +23,10 @@ class CustomerDetailsEntity {
     ContactActionItemEntity(iconData: FOSIcons.phone_icon, label: "Payment link"),
   ];
 
+  String name(){
+    return '$firstName $middleName $lastName';
+  }
+
   CustomerDetailsEntity(
       {this.photo,
       this.firstName,

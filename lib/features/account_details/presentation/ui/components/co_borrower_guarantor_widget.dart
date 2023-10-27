@@ -28,6 +28,9 @@ class CoBorrowerGuarantorWidget extends StatelessWidget {
                 BlueNudge(
                     description:
                         '${coBorrowerGuarantorTableData![index].title} ${index + 1}'),
+                SizedBox(
+                  height: Constants.kPadding4,
+                ),
                 TableWidget(
                     keyValueHash: coBorrowerGuarantorTableData![index]
                         .coBorrowerDetails()),

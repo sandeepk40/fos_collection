@@ -1,22 +1,38 @@
 import 'dart:async';
 
 import 'package:bloc/bloc.dart';
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:equatable/equatable.dart';
 import 'package:fos_collection/core/error/failures.dart';
+import 'package:fos_collection/core/network/network_info.dart';
+import 'package:fos_collection/features/account_details/data/datasource/remote/account_details_datasource.dart';
+import 'package:fos_collection/features/account_details/data/repository_imp/account_details_repository_impl.dart';
 import 'package:fos_collection/features/account_details/domain/entities/accordion_entity.dart';
 import 'package:fos_collection/features/account_details/domain/entities/account_details_entity.dart';
-import 'package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart';
-import 'package:fos_collection/features/account_details/domain/entities/customer_details_entity.dart';
+import 'package:fos_collection/features/account_details/domain/repositories/account_details_repository.dart';
 import 'package:meta/meta.dart';
+
+import '../../data/model/account_details_request_model.dart';
 
 part 'account_details_event.dart';
 part 'account_details_state.dart';
 
 class AccountDetailsBloc
     extends Bloc<AccountDetailsEvent, AccountDetailsState> {
-  late AccountDetailsEntity accountDetailsEntity;
+  AccountDetailsEntity? accountDetailsEntity;
+  late AccountDetailsRepository accountDetailsRepository;
 
-  AccountDetailsBloc() : super(AccountDetailsInitialState()) {
+  AccountDetailsBloc(AccountDetailsRepository? accountDetailsRepo)
+      : super(AccountDetailsInitialState()) {
+    accountDetailsRepository = accountDetailsRepo ??
+        AccountDetailsRepositoryImpl(
+          networkInfo: NetworkInfoImpl(
+            internetAddressInfo: InternetAddressInfoImpl(),
+            connectivity: Connectivity(),
+            streamController: StreamController(),
+          ),
+          accountDetailsDataSource: AccountDetailsDataSourceImpl(),
+        );
     on<GetAccountDetailsEvent>(_getAccountDetails);
     on<AccountAccordionExpandEvent>(_onExpansionChanged);
   }
@@ -24,76 +40,28 @@ class AccountDetailsBloc
   FutureOr<void> _getAccountDetails(
       GetAccountDetailsEvent event, Emitter<AccountDetailsState> emit) async {
     emit(AccountDetailsInitialState());
-    //TODO: needs to Api call to get the account details
-    accountDetailsEntity = AccountDetailsEntity(
-        customerDetailsEntity: CustomerDetailsEntity(
-            photo: '',
-            firstName: 'Ashvinee',
-            lastName: 'Sasamkar',
-            clusterId: '12345'),
-        borrowerDetailsEntity: BorrowerDetailsEntity(
-            borrowerTitle: 'Basic Profile',
-            entityType: 'Individual',
-            permanentAddress: Address(
-                addressLine1: '345-B, 2/7, Shanti Mahal Bldg',
-                addressLine2: 'S.K Marg',
-                city: 'Palghar',
-                state: 'Maharastra'),
-            officeAddress: Address(
-                addressLine1: '345-B, 2/7, Shanti Mahal Bldg',
-                addressLine2: 'S.K Marg',
-                city: 'Palghar',
-                state: 'Maharastra'),
-            currentAddress: Address(
-                addressLine1: '345-B, 2/7, Shanti Mahal Bldg',
-                addressLine2: 'S.K Marg',
-                city: 'Palghar',
-                state: 'Maharastra'),
-            mobileNumber: 'xxxxxxxxxx',
-            altMobileNumber: 'xxxxxxxxxx',
-            firstName: 'Ashvinee',
-            lastName: 'Sasamkar',
-            clusterId: '12345',
-            segment: 'Salaried',
-            segmentSubType: 'Government',
-            entityName: '',
-            fatherName: '',
-            constitution: '',
-            middleName: '',
-            officePhoneNo: 'xxxxxxxxxx',
-            representativeDesignation: '',
-            representativeEmailId: '',
-            representativeMobileNo: '',
-            representativeName: '',
-            businessAddress: Address(
-                addressLine1: '345-B, 2/7, Shanti Mahal Bldg',
-                addressLine2: 'S.K Marg',
-                city: 'Palghar',
-                state: 'Maharastra'),
-            registeredAddress: Address(
-                addressLine1: '345-B, 2/7, Shanti Mahal Bldg',
-                addressLine2: 'S.K Marg',
-                city: 'Palghar',
-                state: 'Maharastra')));
-    accountDetailsEntity.copyWith(
-        coBorrowerEntity: accountDetailsEntity.getCoBorrowerListEntity(),
-        guarantorEntity: accountDetailsEntity.getGuarantorListEntity(),
-        accordionsEntity: accountDetailsEntity.getAccordions(),
-        borrowerCoBorrowerTabs:
-            accountDetailsEntity.getBorrowerCoBorrowerTabs());
-
-    emit(AccountDetailsCompletedState(
-        accountDetailsEntity: accountDetailsEntity));
+    var result = await accountDetailsRepository.fetchAccountDetails(
+        accountDetailsRequestModel: event.accountDetailsRequestModel);
+    result.fold((failure) {
+      emit(AccountDetailsFailedState(failure));
+    }, (accountData) {
+      accountData = accountData.copyWith(
+          accordionsEntity: accountData.getAccordions(),
+          borrowerCoBorrowerTabs: accountData.getBorrowerCoBorrowerTabs());
+      accountDetailsEntity = accountData;
+      emit(AccountDetailsCompletedState(
+          accountDetailsEntity: accountData));
+    });
   }
 
   void _onExpansionChanged(
       AccountAccordionExpandEvent event, Emitter<AccountDetailsState> emit) {
     List<AccordionEntity> accordions = [];
-    accordions.addAll(accountDetailsEntity.accordionsEntity ?? []);
+    accordions.addAll(accountDetailsEntity?.accordionsEntity ?? []);
     accordions[event.accordionIndex].isExpanded = event.isExpanded;
     accountDetailsEntity =
-        accountDetailsEntity.copyWith(accordionsEntity: accordions);
+        accountDetailsEntity?.copyWith(accordionsEntity: accordions);
     emit(AccountDetailsCompletedState(
-        accountDetailsEntity: accountDetailsEntity));
+        accountDetailsEntity: accountDetailsEntity!));
   }
 }

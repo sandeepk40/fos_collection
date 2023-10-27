@@ -1,3 +1,4 @@
+import 'package:dls/assets/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fos_collection/features/account_details/domain/entities/accordion_entity.dart';
@@ -17,8 +18,16 @@ class AccountDetailsAccordionsWidget extends StatelessWidget {
         shrinkWrap: true,
         itemCount: entity.accordionsEntity?.length ?? 0,
         itemBuilder: (context, index) {
-          return accordionItemWidget(
-              context, index, entity.accordionsEntity ?? [], entity);
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              accordionItemWidget(
+                  context, index, entity.accordionsEntity ?? [], entity),
+              const SizedBox(
+                height: Constants.kPadding16,
+              )
+            ],
+          );
         });
   }
 

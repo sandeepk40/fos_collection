@@ -12,7 +12,9 @@ import "package:fos_collection/features/account_details/presentation/ui/componen
 import "package:fos_collection/features/account_details/presentation/ui/components/contact_action_item_widget.dart";
 
 class AccountDetailsScreen extends StatelessWidget {
-  const AccountDetailsScreen({Key? key}) : super(key: key);
+  final String hpaNumber;
+  const AccountDetailsScreen({Key? key, required this.hpaNumber})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +50,6 @@ class AccountDetailsScreen extends StatelessWidget {
                   builder: (context, state) {
                     if (state is AccountDetailsCompletedState) {
                       return Container(
-                        //height: MediaQuery.of(context).size.height * 0.6,
                         padding: const EdgeInsets.all(Constants.kSize24),
                         child: Column(
                           children: [
@@ -69,11 +70,7 @@ class AccountDetailsScreen extends StatelessWidget {
                                     leading: const CircleAvatar(
                                         child: Icon(Icons.person)),
                                     title: Text(
-                                      state
-                                              .accountDetailsEntity
-                                              .customerDetailsEntity
-                                              ?.firstName ??
-                                          '',
+                                      "${state.accountDetailsEntity.customerDetailsEntity?.name()}",
                                       style: Theme.of(context)
                                           .textTheme
                                           .displayLarge
@@ -83,12 +80,7 @@ class AccountDetailsScreen extends StatelessWidget {
                                               color: context.getColor(AppColor
                                                   .primary_shadow_black)),
                                     ),
-                                    subtitle: Text(
-                                        state
-                                                .accountDetailsEntity
-                                                .customerDetailsEntity
-                                                ?.clusterId ??
-                                            '',
+                                    subtitle: Text('HPA: ${hpaNumber}',
                                         style: Theme.of(context)
                                             .textTheme
                                             .bodyMedium
@@ -137,63 +129,30 @@ class AccountDetailsScreen extends StatelessWidget {
                                       }),
                                     ),
                                   ),
-                                  /* Container(
-                              margin: EdgeInsets.only(left: 16, right: 16),
-                              child: ListTile(
-                                leading: Icon(
-                                  Icons.warning,
-                                ),
-                                title: Text("Legal initiated"),
-                                trailing: Icon(Icons.arrow_forward_ios_rounded),
-                              ),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.all(
-                                  Radius.circular(
-                                    Constants.kBorderRadius10,
-                                  ),
-                                ),
-                                color: context.getColor(
-                                  AppColor.secondary_light_blue2,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(
-                              height: 8,
-                            ),
-                            Container(
-                              margin: EdgeInsets.only(left: 16, right: 16),
-                              child: ListTile(
-                                leading: Icon(Icons.info),
-                                title: Text("AFC Charges Pending"),
-                              ),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.all(
-                                  Radius.circular(
-                                    Constants.kBorderRadius10,
-                                  ),
-                                ),
-                                color: context.getColor(
-                                  AppColor.secondary_light_blue2,
-                                ),
-                              ),
-                            ),*/
                                   const SizedBox(
                                     height: 16,
                                   ),
                                 ],
                               ),
                             ),
-                            const SizedBox(height: Constants.kPadding24,),
-                            AccountDetailsAccordionsWidget(entity: state.accountDetailsEntity,)
+                            const SizedBox(
+                              height: Constants.kPadding24,
+                            ),
+                            AccountDetailsAccordionsWidget(
+                              entity: state.accountDetailsEntity,
+                            )
                           ],
                         ),
                       );
                     } else if (state is AccountDetailsLoadingState ||
                         state is AccountDetailsInitialState) {
-                      return Container(
-                        padding: const EdgeInsets.all(Constants.kSize24),
-                        child: const Center(
-                          child: CircularProgressIndicator(),
+                      return Positioned.fill(
+                        child: Container(
+                          height: double.infinity,
+                          padding: const EdgeInsets.all(Constants.kSize24),
+                          child: const Center(
+                            child: CircularProgressIndicator(),
+                          ),
                         ),
                       );
                     } else {

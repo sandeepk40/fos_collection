@@ -20,37 +20,13 @@ class AccountDetailsResponseModel {
 }
 
 class Data {
-  List<AccountDetails>? accountDetails;
-
-  Data({this.accountDetails});
-
-  Data.fromJson(Map<String, dynamic> json) {
-    if (json['accountdetails'] != null) {
-      accountDetails = <AccountDetails>[];
-      json['accountdetails'].forEach((v) {
-        accountDetails!.add(AccountDetails.fromJson(v));
-      });
-    }
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    if (accountDetails != null) {
-      data['accountdetails'] = accountDetails!.map((v) => v.toJson()).toList();
-    }
-    return data;
-  }
-}
-
-class AccountDetails {
   String? loanAccountNumber;
   PrimaryBorrower? primaryBorrower;
   List<CoBorrowers>? coBorrowers;
 
-  AccountDetails(
-      {this.loanAccountNumber, this.primaryBorrower, this.coBorrowers});
+  Data({this.loanAccountNumber, this.primaryBorrower, this.coBorrowers});
 
-  AccountDetails.fromJson(Map<String, dynamic> json) {
+  Data.fromJson(Map<String, dynamic> json) {
     loanAccountNumber = json['loanAccountNumber'];
     primaryBorrower = json['primaryBorrower'] != null
         ? PrimaryBorrower.fromJson(json['primaryBorrower'])
@@ -77,21 +53,23 @@ class AccountDetails {
 }
 
 class PrimaryBorrower {
+  String? photo;
   String? firstName;
   String? lastName;
   String? middleName;
   String? clusterId;
   String? fatherName;
-  PermanentAddress? permanentAddress;
-  PermanentAddress? currentAddress;
-  PermanentAddress? officeAddress;
+  Address? permanentAddress;
+  Address? currentAddress;
+  Address? officeAddress;
   String? mobileNumber;
   String? altMobileNumber;
   String? segment;
   String? segmentSubType;
 
   PrimaryBorrower(
-      {this.firstName,
+      {this.photo,
+      this.firstName,
       this.lastName,
       this.middleName,
       this.clusterId,
@@ -105,19 +83,20 @@ class PrimaryBorrower {
       this.segmentSubType});
 
   PrimaryBorrower.fromJson(Map<String, dynamic> json) {
+    photo = json['photo'];
     firstName = json['firstName'];
     lastName = json['lastName'];
     middleName = json['middleName'];
     clusterId = json['clusterId'];
     fatherName = json['fatherName'];
     permanentAddress = json['Permanentaddress'] != null
-        ? PermanentAddress.fromJson(json['Permanentaddress'])
+        ? Address.fromJson(json['Permanentaddress'])
         : null;
     currentAddress = json['Currentaddress'] != null
-        ? PermanentAddress.fromJson(json['Currentaddress'])
+        ? Address.fromJson(json['Currentaddress'])
         : null;
     officeAddress = json['Officeaddress'] != null
-        ? PermanentAddress.fromJson(json['Officeaddress'])
+        ? Address.fromJson(json['Officeaddress'])
         : null;
     mobileNumber = json['Mobilenumber'];
     altMobileNumber = json['altMobileNumber'];
@@ -127,6 +106,7 @@ class PrimaryBorrower {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
+    data['photo'] = photo;
     data['firstName'] = firstName;
     data['lastName'] = lastName;
     data['middleName'] = middleName;
@@ -149,16 +129,15 @@ class PrimaryBorrower {
   }
 }
 
-class PermanentAddress {
+class Address {
   String? addressLine1;
   String? addressLine2;
   String? city;
   String? state;
 
-  PermanentAddress(
-      {this.addressLine1, this.addressLine2, this.city, this.state});
+  Address({this.addressLine1, this.addressLine2, this.city, this.state});
 
-  PermanentAddress.fromJson(Map<String, dynamic> json) {
+  Address.fromJson(Map<String, dynamic> json) {
     addressLine1 = json['addressLine1'];
     addressLine2 = json['addressLine2'];
     city = json['city'];
@@ -179,8 +158,8 @@ class CoBorrowers {
   String? firstName;
   String? lastName;
   String? middleName;
-  PermanentAddress? permanentAddress;
-  PermanentAddress? currentAddress;
+  Address? permanentAddress;
+  Address? currentAddress;
   String? mobileNumber;
 
   CoBorrowers(
@@ -196,10 +175,10 @@ class CoBorrowers {
     lastName = json['lastName'];
     middleName = json['middleName'];
     permanentAddress = json['permanentAddress'] != null
-        ? PermanentAddress.fromJson(json['permanentAddress'])
+        ? Address.fromJson(json['permanentAddress'])
         : null;
     currentAddress = json['Currentaddress'] != null
-        ? PermanentAddress.fromJson(json['Currentaddress'])
+        ? Address.fromJson(json['Currentaddress'])
         : null;
     mobileNumber = json['mobilenumber'];
   }

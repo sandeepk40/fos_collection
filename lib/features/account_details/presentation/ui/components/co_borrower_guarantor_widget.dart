@@ -13,36 +13,33 @@ class CoBorrowerGuarantorWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return coBorrowerGuarantorTableData!.isNotEmpty
         ? coBorrowerGuarantorListWidget()
-        : noDataFoundWidget();
+        : const Center(
+            child: Text('No Data Found!'),
+          );
   }
 
   Widget coBorrowerGuarantorListWidget() {
     return ListView.builder(
-        shrinkWrap: true,
-        itemCount: coBorrowerGuarantorTableData?.length,
-        itemBuilder: (BuildContext context, int index) {
-          return Padding(
-            padding: const EdgeInsets.all(Constants.kSize12),
-            child: Column(
-              children: [
-                BlueNudge(
-                    description:
-                        '${coBorrowerGuarantorTableData![index].title} ${index + 1}'),
-                SizedBox(
-                  height: Constants.kPadding4,
-                ),
-                TableWidget(
-                    keyValueHash: coBorrowerGuarantorTableData![index]
-                        .coBorrowerDetails()),
-              ],
-            ),
-          );
-        });
-  }
-
-  Widget noDataFoundWidget() {
-    return const Center(
-      child: Text('No Data Found!'),
+      shrinkWrap: true,
+      itemCount: coBorrowerGuarantorTableData?.length,
+      itemBuilder: (BuildContext context, int index) {
+        return Padding(
+          padding: const EdgeInsets.all(Constants.kSize12),
+          child: Column(
+            children: [
+              BlueNudge(
+                  description:
+                      '${coBorrowerGuarantorTableData![index].title} ${index + 1}'),
+              const SizedBox(
+                height: Constants.kPadding4,
+              ),
+              TableWidget(
+                  keyValueHash:
+                      coBorrowerGuarantorTableData![index].coBorrowerDetails()),
+            ],
+          ),
+        );
+      },
     );
   }
 }

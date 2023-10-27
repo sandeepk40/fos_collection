@@ -83,44 +83,8 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
             officeAddress: borrower_details.Address(addressLine1: accountDetailsData.primaryBorrower?.officeAddress?.addressLine1 ?? '', addressLine2: accountDetailsData.primaryBorrower?.officeAddress?.addressLine2 ?? '', city: accountDetailsData.primaryBorrower?.officeAddress?.city ?? '', state: accountDetailsData.primaryBorrower?.officeAddress?.state ?? ''),
             segment: accountDetailsData.primaryBorrower?.segment,
             segmentSubType: accountDetailsData.primaryBorrower?.segmentSubType),
-        coBorrowerEntity: accountDetailsData.coBorrowers?.map((e) => CoBorrowerGuarantorEntity(
-            title: 'CoBorrower',
-            firstName: e.firstName,
-            middleName: e.middleName,
-            lastName: e.lastName,
-            mobileNumber: e.mobileNumber,
-          currentAddress: borrower_details.Address(
-            addressLine1: e.currentAddress?.addressLine1,
-            addressLine2: e.currentAddress?.addressLine2,
-            city: e.currentAddress?.city,
-            state: e.currentAddress?.state
-          ),
-          permanentAddress: borrower_details.Address(
-              addressLine1: e.permanentAddress?.addressLine1,
-              addressLine2: e.permanentAddress?.addressLine2,
-              city: e.permanentAddress?.city,
-              state: e.permanentAddress?.state
-          )
-        )).toList(),
-        guarantorEntity:  accountDetailsData.coBorrowers?.map((e) => CoBorrowerGuarantorEntity(
-            title: 'Guarantor',
-            firstName: e.firstName,
-            middleName: e.middleName,
-            lastName: e.lastName,
-            mobileNumber: e.mobileNumber,
-            currentAddress: borrower_details.Address(
-                addressLine1: e.currentAddress?.addressLine1,
-                addressLine2: e.currentAddress?.addressLine2,
-                city: e.currentAddress?.city,
-                state: e.currentAddress?.state
-            ),
-            permanentAddress: borrower_details.Address(
-                addressLine1: e.permanentAddress?.addressLine1,
-                addressLine2: e.permanentAddress?.addressLine2,
-                city: e.permanentAddress?.city,
-                state: e.permanentAddress?.state
-            )
-        )).toList()
+        coBorrowerEntity: accountDetailsData.coBorrowers?.map((e) => CoBorrowerGuarantorEntity(title: 'CoBorrower', firstName: e.firstName, middleName: e.middleName, lastName: e.lastName, mobileNumber: e.mobileNumber, currentAddress: borrower_details.Address(addressLine1: e.currentAddress?.addressLine1, addressLine2: e.currentAddress?.addressLine2, city: e.currentAddress?.city, state: e.currentAddress?.state), permanentAddress: borrower_details.Address(addressLine1: e.permanentAddress?.addressLine1, addressLine2: e.permanentAddress?.addressLine2, city: e.permanentAddress?.city, state: e.permanentAddress?.state))).toList(),
+        guarantorEntity: accountDetailsData.coBorrowers?.map((e) => CoBorrowerGuarantorEntity(title: 'Guarantor', firstName: e.firstName, middleName: e.middleName, lastName: e.lastName, mobileNumber: e.mobileNumber, currentAddress: borrower_details.Address(addressLine1: e.currentAddress?.addressLine1, addressLine2: e.currentAddress?.addressLine2, city: e.currentAddress?.city, state: e.currentAddress?.state), permanentAddress: borrower_details.Address(addressLine1: e.permanentAddress?.addressLine1, addressLine2: e.permanentAddress?.addressLine2, city: e.permanentAddress?.city, state: e.permanentAddress?.state))).toList()
         //TODO: add other details
         );
   }

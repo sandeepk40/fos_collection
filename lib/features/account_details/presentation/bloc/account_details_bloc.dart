@@ -33,6 +33,7 @@ class AccountDetailsBloc
             clusterId: '12345'),
         borrowerDetailsEntity: BorrowerDetailsEntity(
             borrowerTitle: 'Basic Profile',
+            entityType: 'Individual',
             permanentAddress: Address(
                 addressLine1: '345-B, 2/7, Shanti Mahal Bldg',
                 addressLine2: 'S.K Marg',
@@ -54,8 +55,29 @@ class AccountDetailsBloc
             lastName: 'Sasamkar',
             clusterId: '12345',
             segment: 'Salaried',
-            segmentSubType: 'Government'));
+            segmentSubType: 'Government',
+            entityName: '',
+            fatherName: '',
+            constitution: '',
+            middleName: '',
+            officePhoneNo: 'xxxxxxxxxx',
+            representativeDesignation: '',
+            representativeEmailId: '',
+            representativeMobileNo: '',
+            representativeName: '',
+            businessAddress: Address(
+                addressLine1: '345-B, 2/7, Shanti Mahal Bldg',
+                addressLine2: 'S.K Marg',
+                city: 'Palghar',
+                state: 'Maharastra'),
+            registeredAddress: Address(
+                addressLine1: '345-B, 2/7, Shanti Mahal Bldg',
+                addressLine2: 'S.K Marg',
+                city: 'Palghar',
+                state: 'Maharastra')));
     accountDetailsEntity.copyWith(
+        coBorrowerEntity: accountDetailsEntity.getCoBorrowerListEntity(),
+        guarantorEntity: accountDetailsEntity.getGuarantorListEntity(),
         accordionsEntity: accountDetailsEntity.getAccordions(),
         borrowerCoBorrowerTabs:
             accountDetailsEntity.getBorrowerCoBorrowerTabs());

@@ -111,12 +111,10 @@ class _AccordionSection extends State<AccordionWidget> {
                       thickness: 1,
                       height: 1,
                     ),
-                    Flexible(
-                      child: ContentWidget(
-                          content: widget.content, key: UniqueKey()),
-                    ),
+                    ContentWidget(
+                        content: widget.content, key: UniqueKey()),
                     const Padding(
-                        padding: EdgeInsets.only(bottom: Constants.kPadding20))
+                        padding: EdgeInsets.only(bottom: Constants.kPadding12))
                   ],
                 ),
               ),
@@ -231,6 +229,8 @@ class ContentWidget extends StatefulWidget {
 class _ContentWidgetState extends State<ContentWidget> {
   @override
   Widget build(BuildContext context) {
-    return widget.content;
+    return SizedBox(
+        height: MediaQuery.of(context).size.height * 0.45,
+        child: widget.content);
   }
 }

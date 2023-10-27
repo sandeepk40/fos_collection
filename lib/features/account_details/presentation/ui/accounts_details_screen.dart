@@ -7,24 +7,13 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_collection/core/constants/app_colors.dart";
-import "package:fos_collection/features/account_details/domain/entities/accordion_entity.dart";
-import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
 import "package:fos_collection/features/account_details/presentation/bloc/account_details_bloc.dart";
-import "package:fos_collection/features/account_details/presentation/ui/components/borrower_widget.dart";
+import "package:fos_collection/features/account_details/presentation/ui/components/account_details_accordions_widget.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/contact_action_item_widget.dart";
-import "package:fos_collection/features/account_details/presentation/ui/components/co_borrower_guarantor_widget.dart";
-import "components/accordion_widget.dart";
-import "components/tab_widget.dart";
 
-class AccountDetailsScreen extends StatefulWidget {
+class AccountDetailsScreen extends StatelessWidget {
   const AccountDetailsScreen({Key? key}) : super(key: key);
 
-  @override
-  State<AccountDetailsScreen> createState() => _AccountDetailsScreenState();
-}
-
-class _AccountDetailsScreenState extends State<AccountDetailsScreen>
-    with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -194,9 +183,8 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen>
                                 ],
                               ),
                             ),
-                            verticalDivider(),
-                            accountDetailsList(
-                                context, state.accountDetailsEntity)
+                            const SizedBox(height: Constants.kPadding24,),
+                            AccountDetailsAccordionsWidget(entity: state.accountDetailsEntity,)
                           ],
                         ),
                       );
@@ -220,80 +208,5 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen>
         ),
       ),
     );
-  }
-
-  Widget verticalDivider({double height = 16}) {
-    return SizedBox(
-      height: height,
-    );
-  }
-
-  Widget accountDetailsList(BuildContext context, AccountDetailsEntity entity) {
-    return ListView.builder(
-        physics: const NeverScrollableScrollPhysics(),
-        shrinkWrap: true,
-        itemCount: entity.accordionsEntity?.length ?? 0,
-        itemBuilder: (context, index) {
-          return borrowerCoBorrowerWidget(
-              context, index, entity.accordionsEntity ?? [], entity);
-        });
-  }
-
-  Widget borrowerCoBorrowerWidget(BuildContext context, int index,
-      List<AccordionEntity> accordions, AccountDetailsEntity entity) {
-    return AccordionWidget(
-      onExpansionChanged: (isExpanded) {
-        context.read<AccountDetailsBloc>().add(AccountAccordionExpandEvent(
-            isExpanded: isExpanded, accordionIndex: index));
-      },
-      isEnable: accordions[index].isEnable,
-      title: accordions[index].title,
-      content: accordionItem(index, entity),
-      isExpanded: accordions[index].isExpanded,
-    );
-  }
-
-  Widget accordionItem(int index, AccountDetailsEntity entity) {
-    switch (entity.accordionsEntity![index].accordionType) {
-      case AccAccordionType.borrorwerCoborrower:
-        return SizedBox(
-          height: 500.0,
-          child: TabWidget(
-              selectedIndex: 0,
-              tabController: TabController(length: 3, vsync: this),
-              tabTitles: entity.borrowerCoBorrowerTabs ?? [],
-              tabContent: [
-                BorrowerWidget(
-                    borrowerTableData:
-                        entity.borrowerDetailsEntity?.borrowerDetails(),
-                    tableHeading:
-                        entity.borrowerDetailsEntity?.borrowerTitle ?? ''),
-                const CoBorrowerGuarantorWidget(),
-                const CoBorrowerGuarantorWidget(),
-              ]),
-        );
-      case AccAccordionType.paymentDetails:
-        // TODO: Handle this case.
-        break;
-      case AccAccordionType.vehicleCollateralDetails:
-        // TODO: Handle this case.
-        break;
-      case AccAccordionType.linkedLoanDetails:
-        // TODO: Handle this case.
-        break;
-      case AccAccordionType.legalHistory:
-        // TODO: Handle this case.
-        break;
-      case AccAccordionType.paymentHistory:
-        // TODO: Handle this case.
-        break;
-      case AccAccordionType.locationHistory:
-        // TODO: Handle this case.
-        break;
-      case AccAccordionType.bureauHistory:
-        // TODO: Handle this case.
-        break;
-    }
-    return const SizedBox();
   }
 }

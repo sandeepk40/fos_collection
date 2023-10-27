@@ -21,14 +21,16 @@ class BorrowerWidget extends StatelessWidget {
   Widget borrowerTableWidget() {
     return Padding(
       padding: const EdgeInsets.all(Constants.kSize24),
-      child: Column(
-        children: [
-          Flexible(child: BlueNudge(description: tableHeading)),
-          const SizedBox(
-            height: Constants.kPadding4,
-          ),
-          Flexible(child: TableWidget(keyValueHash: borrowerTableData!)),
-        ],
+      child: SingleChildScrollView(
+        child: Column(
+          children: [
+            BlueNudge(description: tableHeading),
+            const SizedBox(
+              height: Constants.kPadding4,
+            ),
+            TableWidget(keyValueHash: borrowerTableData!),
+          ],
+        ),
       ),
     );
   }

@@ -14,7 +14,8 @@ class AccountDetailsEntity {
   CustomerDetailsEntity? customerDetailsEntity;
   List<PaymentHistoryEntity>? paymentHistoryEntity;
   BorrowerDetailsEntity? borrowerDetailsEntity;
-  List<CoBorrowerGuarantorEntity>? coBorrowerGuarantorEntity;
+  List<CoBorrowerGuarantorEntity>? coBorrowerEntity;
+  List<CoBorrowerGuarantorEntity>? guarantorEntity;
   LoanDetailsEntity? loanDetailsEntity;
   CollateralDetailsEntity? collateralDetailsEntity;
   List<LinkedLoanEntity>? linkedLoanEntity;
@@ -27,7 +28,8 @@ class AccountDetailsEntity {
       {this.customerDetailsEntity,
       this.paymentHistoryEntity,
       this.borrowerDetailsEntity,
-      this.coBorrowerGuarantorEntity,
+      this.coBorrowerEntity,
+      this.guarantorEntity,
       this.loanDetailsEntity,
       this.collateralDetailsEntity,
       this.linkedLoanEntity,
@@ -36,12 +38,19 @@ class AccountDetailsEntity {
       this.borrowerCoBorrowerTabs,
       this.accordionsEntity});
 
-  AccountDetailsEntity copyWith({List<AccordionEntity>? accordionsEntity,List<String>? borrowerCoBorrowerTabs}) {
+  AccountDetailsEntity copyWith({
+    List<AccordionEntity>? accordionsEntity,
+    List<String>? borrowerCoBorrowerTabs,
+    List<CoBorrowerGuarantorEntity>? coBorrowerEntity,
+    List<CoBorrowerGuarantorEntity>? guarantorEntity,
+  }) {
     return AccountDetailsEntity(
         borrowerDetailsEntity: this.borrowerDetailsEntity,
-        borrowerCoBorrowerTabs: borrowerCoBorrowerTabs ?? this.borrowerCoBorrowerTabs,
+        borrowerCoBorrowerTabs:
+            borrowerCoBorrowerTabs ?? this.borrowerCoBorrowerTabs,
         bureauHistoryEntity: this.bureauHistoryEntity,
-        coBorrowerGuarantorEntity: this.coBorrowerGuarantorEntity,
+        coBorrowerEntity: coBorrowerEntity ?? this.coBorrowerEntity,
+        guarantorEntity: guarantorEntity ?? this.guarantorEntity,
         collateralDetailsEntity: this.collateralDetailsEntity,
         customerDetailsEntity: this.customerDetailsEntity,
         legalHistoryEntity: this.legalHistoryEntity,
@@ -95,6 +104,154 @@ class AccountDetailsEntity {
           accordionType: AccAccordionType.bureauHistory),
     ];
     return accordionsEntity;
+  }
+
+  List<CoBorrowerGuarantorEntity>? getCoBorrowerListEntity() {
+    coBorrowerEntity = [
+      CoBorrowerGuarantorEntity(
+        title: 'CoBorrower',
+        mobileNumber: 'xxxxxxxxxx',
+        firstName: 'Mahindra',
+        lastName: 'Finance1',
+        middleName: 'Mahindra',
+        permanentAddress: Address(
+            addressLine1: '345-B, 2/7, Shanti Mahal Bldg',
+            addressLine2: 'S.K Marg',
+            city: 'Palghar',
+            state: 'Maharastra'),
+        currentAddress: Address(
+            addressLine1: '345-B, 2/7, Shanti Mahal Bldg',
+            addressLine2: 'S.K Marg',
+            city: 'Palghar',
+            state: 'Maharastra'),
+      ),
+      CoBorrowerGuarantorEntity(
+        title: 'CoBorrower',
+        mobileNumber: 'xxxxxxxxxx',
+        firstName: 'Mahindra',
+        lastName: 'Finance2',
+        middleName: 'Mahindra',
+        permanentAddress: Address(
+            addressLine1: '345-B, 2/7, Shanti Mahal Bldg',
+            addressLine2: 'S.K Marg',
+            city: 'Palghar',
+            state: 'Maharastra'),
+        currentAddress: Address(
+            addressLine1: '345-B, 2/7, Shanti Mahal Bldg',
+            addressLine2: 'S.K Marg',
+            city: 'Palghar',
+            state: 'Maharastra'),
+      ),
+      CoBorrowerGuarantorEntity(
+        title: 'CoBorrower',
+        mobileNumber: 'xxxxxxxxxx',
+        firstName: 'Mahindra',
+        lastName: 'Finance3',
+        middleName: 'Mahindra',
+        permanentAddress: Address(
+            addressLine1: '345-B, 2/7, Shanti Mahal Bldg',
+            addressLine2: 'S.K Marg',
+            city: 'Palghar',
+            state: 'Maharastra'),
+        currentAddress: Address(
+            addressLine1: '345-B, 2/7, Shanti Mahal Bldg',
+            addressLine2: 'S.K Marg',
+            city: 'Palghar',
+            state: 'Maharastra'),
+      ),
+      CoBorrowerGuarantorEntity(
+        title: 'CoBorrower',
+        mobileNumber: 'xxxxxxxxxx',
+        firstName: 'Mahindra',
+        lastName: 'Finance4',
+        middleName: 'Mahindra',
+        permanentAddress: Address(
+            addressLine1: '345-B, 2/7, Shanti Mahal Bldg',
+            addressLine2: 'S.K Marg',
+            city: 'Palghar',
+            state: 'Maharastra'),
+        currentAddress: Address(
+            addressLine1: '345-B, 2/7, Shanti Mahal Bldg',
+            addressLine2: 'S.K Marg',
+            city: 'Palghar',
+            state: 'Maharastra'),
+      ),
+    ];
+    return coBorrowerEntity;
+  }
+
+  List<CoBorrowerGuarantorEntity>? getGuarantorListEntity() {
+    guarantorEntity = [
+      CoBorrowerGuarantorEntity(
+        title: 'Guarantor',
+        mobileNumber: 'xxxxxxxxxx',
+        firstName: 'Mahindra',
+        lastName: 'Finance5',
+        middleName: 'Mahindra',
+        permanentAddress: Address(
+            addressLine1: '345-B, 2/7, Shanti Mahal Bldg',
+            addressLine2: 'S.K Marg',
+            city: 'Palghar',
+            state: 'Maharastra'),
+        currentAddress: Address(
+            addressLine1: '345-B, 2/7, Shanti Mahal Bldg',
+            addressLine2: 'S.K Marg',
+            city: 'Palghar',
+            state: 'Maharastra'),
+      ),
+      CoBorrowerGuarantorEntity(
+        title: 'Guarantor',
+        mobileNumber: 'xxxxxxxxxx',
+        firstName: 'Mahindra',
+        lastName: 'Finance6',
+        middleName: 'Mahindra',
+        permanentAddress: Address(
+            addressLine1: '345-B, 2/7, Shanti Mahal Bldg',
+            addressLine2: 'S.K Marg',
+            city: 'Palghar',
+            state: 'Maharastra'),
+        currentAddress: Address(
+            addressLine1: '345-B, 2/7, Shanti Mahal Bldg',
+            addressLine2: 'S.K Marg',
+            city: 'Palghar',
+            state: 'Maharastra'),
+      ),
+      CoBorrowerGuarantorEntity(
+        title: 'Guarantor',
+        mobileNumber: 'xxxxxxxxxx',
+        firstName: 'Mahindra',
+        lastName: 'Finance7',
+        middleName: 'Mahindra',
+        permanentAddress: Address(
+            addressLine1: '345-B, 2/7, Shanti Mahal Bldg',
+            addressLine2: 'S.K Marg',
+            city: 'Palghar',
+            state: 'Maharastra'),
+        currentAddress: Address(
+            addressLine1: '345-B, 2/7, Shanti Mahal Bldg',
+            addressLine2: 'S.K Marg',
+            city: 'Palghar',
+            state: 'Maharastra'),
+      ),
+      CoBorrowerGuarantorEntity(
+        title: 'Guarantor',
+        mobileNumber: 'xxxxxxxxxx',
+        firstName: 'Mahindra',
+        lastName: 'Finance8',
+        middleName: 'Mahindra',
+        permanentAddress: Address(
+            addressLine1: '345-B, 2/7, Shanti Mahal Bldg',
+            addressLine2: 'S.K Marg',
+            city: 'Palghar',
+            state: 'Maharastra'),
+        currentAddress: Address(
+            addressLine1: '345-B, 2/7, Shanti Mahal Bldg',
+            addressLine2: 'S.K Marg',
+            city: 'Palghar',
+            state: 'Maharastra'),
+      ),
+    ];
+    return guarantorEntity;
   }
 
   List<String>? getBorrowerCoBorrowerTabs() {

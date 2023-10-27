@@ -14,6 +14,7 @@ class AccordionWidget extends StatefulWidget {
   final bool? isEditable;
   final String? jsonKey;
   final ValueChanged<bool>? onExpansionChanged;
+  final bool isEnable;
 
   AccordionWidget(
       {required this.title,
@@ -22,6 +23,7 @@ class AccordionWidget extends StatefulWidget {
       this.onExpansionChanged,
       this.isMandatory = false,
       this.isEditable,
+      this.isEnable = true,
       this.jsonKey});
 
   @override
@@ -34,7 +36,7 @@ class _AccordionSection extends State<AccordionWidget> {
 
   @override
   void initState() {
-    _isExpanded = widget.isExpanded;
+    _isExpanded = widget.isExpanded && widget.isEnable;
     super.initState();
   }
 
@@ -62,7 +64,7 @@ class _AccordionSection extends State<AccordionWidget> {
           child: ExpansionTile(
             trailing: Padding(
               padding: const EdgeInsets.only(right: Constants.kPadding24),
-              child: widget.isExpanded
+              child: widget.isExpanded && widget.isEnable
                   ? Icon(
                       FOSIcons.accordion_up_arrow,
                       color: context.getColor(AppColor.primary_dark_grey),
@@ -77,7 +79,7 @@ class _AccordionSection extends State<AccordionWidget> {
             tilePadding: EdgeInsets.zero,
             title: HeaderWidget(
               widget: widget,
-              isExpanded: widget.isExpanded,
+              isExpanded: widget.isExpanded && widget.isEnable,
               isMandatory: widget.isMandatory,
               controller: _controller,
             ),
@@ -97,10 +99,10 @@ class _AccordionSection extends State<AccordionWidget> {
               });
               widget.onExpansionChanged?.call(expanded);
             },
-            initiallyExpanded: _isExpanded,
+            initiallyExpanded: _isExpanded && widget.isEnable,
             children: <Widget>[
               Visibility(
-                visible: widget.isExpanded,
+                visible: widget.isExpanded && widget.isEnable,
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -109,8 +111,12 @@ class _AccordionSection extends State<AccordionWidget> {
                       thickness: 1,
                       height: 1,
                     ),
-                    Flexible(child: ContentWidget(content: widget.content, key: UniqueKey()),),
-                    const Padding(padding: EdgeInsets.only(bottom: Constants.kPadding20))
+                    Flexible(
+                      child: ContentWidget(
+                          content: widget.content, key: UniqueKey()),
+                    ),
+                    const Padding(
+                        padding: EdgeInsets.only(bottom: Constants.kPadding20))
                   ],
                 ),
               ),

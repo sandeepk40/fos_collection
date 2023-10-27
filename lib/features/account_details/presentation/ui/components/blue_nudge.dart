@@ -41,12 +41,10 @@ class BlueNudge extends StatelessWidget {
               Constants.kPadding20,
               Constants.kPadding10,
             ),
-            child: Flexible(
-              child: Text(
-                description ?? '',
-                style: theme.textTheme.bodySmall,
-                textAlign: TextAlign.left,
-              ),
+            child: Text(
+              description ?? '',
+              style: theme.textTheme.bodySmall,
+              textAlign: TextAlign.left,
             ),
           ),
           (linkText != null && linkText!.isNotEmpty)

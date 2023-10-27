@@ -1,3 +1,5 @@
+import 'dart:collection';
+
 class BorrowerDetailsEntity {
   String? firstName;
   String? lastName;
@@ -10,6 +12,8 @@ class BorrowerDetailsEntity {
   String? altMobileNumber;
   String? segment;
   String? segmentSubType;
+  String? clusterId;
+  String? borrowerTitle;
 
   BorrowerDetailsEntity(
       {this.firstName,
@@ -22,7 +26,25 @@ class BorrowerDetailsEntity {
       this.mobileNumber,
       this.altMobileNumber,
       this.segment,
-      this.segmentSubType});
+      this.segmentSubType,
+      this.clusterId,
+      this.borrowerTitle});
+
+  String name() => '$firstName $middleName $lastName';
+
+  LinkedHashMap<String, String> borrowerDetails() {
+    LinkedHashMap<String, String> borrowerTableData = LinkedHashMap();
+    borrowerTableData['CIF/Cluster ID'] = clusterId ?? '';
+    borrowerTableData['Name'] = name();
+    borrowerTableData['Permanent Address'] = permanentAddress?.address() ?? '';
+    borrowerTableData['Current Address'] = currentAddress?.address() ?? '';
+    borrowerTableData['Office Address'] = officeAddress?.address() ?? '';
+    borrowerTableData['Mobile Number'] = mobileNumber ?? '';
+    borrowerTableData['Alternate Mobile Number'] = altMobileNumber ?? '';
+    borrowerTableData['Customer Segmentation'] = segment ?? '';
+    borrowerTableData['Customer Segmentation Sub-type'] = segmentSubType ?? '';
+    return borrowerTableData;
+  }
 }
 
 class Address {
@@ -32,4 +54,8 @@ class Address {
   String? state;
 
   Address({this.addressLine1, this.addressLine2, this.city, this.state});
+
+  String address() {
+    return '$addressLine1, $addressLine2, $city, $state';
+  }
 }

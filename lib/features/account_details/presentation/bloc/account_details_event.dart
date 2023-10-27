@@ -13,3 +13,9 @@ class GetAccountDetailsEvent extends AccountDetailsEvent {
   final String hpaNumber;
   const GetAccountDetailsEvent({required this.hpaNumber});
 }
+
+class AccountAccordionExpandEvent extends AccountDetailsEvent{
+  final bool isExpanded;
+  final int accordionIndex;
+  const AccountAccordionExpandEvent({required this.isExpanded,required this.accordionIndex});
+}

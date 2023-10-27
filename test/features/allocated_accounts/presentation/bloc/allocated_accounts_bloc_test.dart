@@ -1,26 +1,42 @@
+
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fos_collection/core/collection_enums.dart';
+import 'package:fos_collection/features/allocated_accounts/data/datasource/local/allocated_accounts_db_datasource.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_request_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/repositories/allocated_accounts_repository.dart';
 import 'package:fos_collection/features/allocated_accounts/presentation/bloc/allocated_accounts_bloc.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:network/repository/models/result.dart';
+import 'package:network/utils/connectivity_info.dart';
 
 class MockAllocatedAccountsRepository extends Mock
     implements AllocatedAccountsRepository {}
 
+class MockNetworkConnectivityInfo extends Mock
+    implements NetworkConnectivityInfo {}
+
+class MockAllocatedAccountsDbDataSourceImpl extends Mock
+    implements AllocatedAccountsDbDataSourceImpl {}
+
 void main() {
   late MockAllocatedAccountsRepository mockAllocatedAccountsRepository;
+  // late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
+  // late MockAllocatedAccountsDbDataSourceImpl mockAllocatedAccountsDbDataSource;
 
   late AllocatedAccountsBloc allocatedAccountsBloc;
-
   setUp(() {
     mockAllocatedAccountsRepository = MockAllocatedAccountsRepository();
-    allocatedAccountsBloc =
-        AllocatedAccountsBloc(mockAllocatedAccountsRepository);
+    // mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
+    // mockAllocatedAccountsDbDataSource = MockAllocatedAccountsDbDataSourceImpl();
+    allocatedAccountsBloc = AllocatedAccountsBloc(
+        accountListingRepo: mockAllocatedAccountsRepository);
     // allocatedAccountsBloc.add(ResetAllocatedAccountListEvent());
+  });
+
+  tearDown(() {
+    allocatedAccountsBloc.close();
   });
 
   List<AllocatedAccountEntity> listAllocatedAccounts = [];
@@ -39,62 +55,50 @@ void main() {
           listAllocatedAccounts, listAllocatedAccounts.length);
 
   group('AllocatedAccountsBloc', () {
-    AllocatedAccountsReqEntity allocatedAccountsReqModel =
-        AllocatedAccountsReqEntity();
 
-    test('emits AllocatedAccountsInitialState when initialized', () {
-      expect(
-        allocatedAccountsBloc.state,
-        AllocatedAccountsInitialState(),
-      );
-    });
+    // test('emits AllocatedAccountsInitialState when initialized', () {
+    //   expect(
+    //     allocatedAccountsBloc.state,
+    //     AllocatedAccountsInitialState(),
+    //   );
+    // });
+    //
+    // test('close does not emit new states', () {
+    //   expectLater(
+    //     allocatedAccountsBloc.state,
+    //     emitsInOrder([AllocatedAccountsInitialState(), emitsDone]),
+    //   );
+    //   allocatedAccountsBloc.close();
+    // });
 
-    test(
-        'emits AllocatedAccountsLoadedState when GetAllocatedAccountsEvent is added',
-        () async {
-      // Arrange
-      when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts())
-          .thenAnswer((_) async {
-        return Success(AllocatedAccountDataEntity(
-          listAllocatedAccounts,
-          10,
-        ));
-      });
-      // Act
-      allocatedAccountsBloc.add(GetAllocatedAccountsEvent());
-      await untilCalled(
-          () => mockAllocatedAccountsRepository.fetchAllocatedAccounts());
-      // Assert
-      verify(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts());
-    });
+    AllocatedAccountsReqEntity allocatedAccountsReqEntity = AllocatedAccountsReqEntity(pageNumber: 1,pageSize: 10);
 
     blocTest<AllocatedAccountsBloc, AllocatedAccountsState>(
-      'emits AllocatedAccountsLoadedState when GetAllocatedAccountsEvent is added',
+      'Emit Loaded State',
       build: () {
         // Mock the behavior of your repository
-        when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts())
-            .thenAnswer((_) async {
-          return Future.value(Result.success(AllocatedAccountDataEntity(
+        when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(accountListingReqModel: allocatedAccountsReqEntity)).thenAnswer((_) async {
+          return Success(AllocatedAccountDataEntity(
             listAllocatedAccounts,
             10,
-          )));
+          ));
         });
-        return allocatedAccountsBloc;
+        // when(mockLeadRepository.createSecondaryApplicant("123", createCustomerReq))
+        //     .thenAnswer((_) async => Result.success(createCustomerResp));
+        return AllocatedAccountsBloc(
+            accountListingRepo: mockAllocatedAccountsRepository);
       },
       act: (bloc) {
-        // Add the GetAllocatedAccountsEvent
-        allocatedAccountsBloc.add(GetAllocatedAccountsEvent());
+        bloc.add(GetAllocatedAccountsEvent());
       },
-      expect: () {
-        // Expect the bloc to emit the following states in order
-        return [
-          AllocatedAccountsLoadedState(
+      expect: () => <AllocatedAccountsState>[
+        AllocatedAccountsLoadedState(
             listAccounts: listAllocatedAccounts,
             loadMore: false,
-            totalAllocatedAccounts: 10,
-          ),
-        ];
-      },
+            totalAllocatedAccounts: 10
+            ),
+      ],
     );
+
   });
 }

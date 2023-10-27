@@ -1,9 +1,14 @@
 import 'package:dls/assets/constants.dart';
+import 'package:dls/widgets/bottom_sheet/bottom_sheet_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/main_filter_category_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/search_filter_entity.dart';
 import 'package:fos_collection/features/allocated_accounts//presentation/ui/components/item_search_filter_widget.dart';
+import 'package:fos_collection/features/home/presentation/ui/collection_home_screen.dart';
+
+import '../../../../account_filter/domain/entities/mainfiltercategory.dart';
+import '../../../../account_filter/presentation/ui/screens/filter_screen.dart';
 
 class SearchFilterWidget extends StatelessWidget {
   final SearchFilterEntity searchFilterModel;
@@ -33,6 +38,7 @@ class SearchFilterWidget extends StatelessWidget {
           children: [
             GestureDetector(
                 onTap: () async {
+                  showBottomSheet(context);
                   // context.read<SearchBloc>().add(SearchFilterCategoriesListEvent(
                   //     isSelectedFilter: true, countFilter: '2'));
                   print("Filter Selected");
@@ -82,5 +88,26 @@ class SearchFilterWidget extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  void showBottomSheet(BuildContext context) {
+
+    Navigator.push(context, MaterialPageRoute(builder: (context) =>  FilterScreen()));
+
+    /*showModalBottomSheet<void>(
+      isDismissible: false,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(Constants.kSize12),
+        ),
+      ),
+      context: context,
+      builder: (BuildContext context) {
+        return BottomSheetWidget(
+          content: FilterScreen()
+        );
+      },
+    );*/
   }
 }

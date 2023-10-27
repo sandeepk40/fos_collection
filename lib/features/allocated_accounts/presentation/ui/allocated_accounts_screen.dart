@@ -1,3 +1,5 @@
+import 'dart:html';
+
 import 'package:dls/assets/constants.dart';
 import 'package:dls/assets/f_o_s_icons_icons.dart';
 import 'package:dls/colors/app_color.dart';
@@ -7,13 +9,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fos_collection/core/constants/app_colors.dart';
 import 'package:fos_collection/core/extensions/context_extensions.dart';
-import 'package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/filter_category_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/search_filter_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/presentation/bloc/allocated_accounts_bloc.dart';
 import 'package:fos_collection/features/allocated_accounts/presentation/ui/components/allocated_account_card.dart';
 import 'package:fos_collection/features/allocated_accounts/presentation/ui/components/search_filter_widget.dart';
+import 'package:fos_collection/features/widgets/offline_widget.dart';
+import 'package:localization/localization.dart';
+import 'package:network/utils/connectivity_info.dart';
+import 'package:storage/storage.dart';
 
 class AllocatedAccountsPage extends StatelessWidget {
   const AllocatedAccountsPage({super.key});
@@ -37,6 +42,7 @@ class AllocatedAccountsView extends StatefulWidget {
 
 class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
   final ScrollController _scrollController = ScrollController();
+  bool isUserOffline = false;
 
   @override
   void initState() {
@@ -56,12 +62,12 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          AllocatedAccountsConstants.kAllocatedAccounts,
+          getTranslated(context, "allocated_accounts_title"),
           style: Theme.of(context).textTheme.titleMedium,
         ),
         casesCount != 0
             ? Text(
-                '${casesCount} ${AllocatedAccountsConstants.kCases}',
+                '${casesCount} ${getTranslated(context, "cases")}',
                 style: Theme.of(context).textTheme.bodyMedium,
               )
             : const SizedBox()
@@ -119,6 +125,20 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
       ),
       body: Column(
         children: [
+          FutureBuilder(
+            future: getNetworkStatus(),
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return SizedBox();
+              } else if (snapshot.hasError) {
+                return SizedBox();
+              } else {
+                return isUserOffline
+                    ? OfflineWidget(localStorage: Storage.localManager)
+                    : SizedBox();
+              }
+            },
+          ),
           Padding(
             padding:
                 const EdgeInsets.only(top: 20, left: 10, right: 0, bottom: 10),
@@ -163,6 +183,11 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
       ),
     );
   }
+
+  getNetworkStatus() async {
+    //isUserOffline = await NetworkConnectivityInfo().isConnected();
+    isUserOffline = true;
+  }
 }
 
 class AllocatedAccountsListWidget extends StatelessWidget {
@@ -205,9 +230,10 @@ class _NoDataFoundWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Expanded(
-      child: const Center(
+      child: Center(
         child: Text(
-          AllocatedAccountsConstants.kNoDataFound,
+          getTranslated(context, "no_data_found"),
+          style: Theme.of(context).textTheme.titleMedium,
         ),
       ),
     );
@@ -220,10 +246,10 @@ class FilterWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     FilterCategoryEntity listItemSort = FilterCategoryEntity(
-        categoryName: AllocatedAccountsConstants.kSortBy,
+        categoryName: getTranslated(context, "sort_by"),
         filterCategoryType: FilterCategoryType.sort);
     FilterCategoryEntity listItemFilter = FilterCategoryEntity(
-        categoryName: AllocatedAccountsConstants.kFilter,
+        categoryName: getTranslated(context, "filter"),
         filterCategoryType: FilterCategoryType.filter,
         isSelected: true,
         count: 2);

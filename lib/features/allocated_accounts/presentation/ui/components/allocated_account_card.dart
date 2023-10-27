@@ -9,6 +9,7 @@ import 'package:fos_collection/features/allocated_accounts/allocated_accounts_co
 import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/presentation/ui/components/risk_type_widget.dart';
 import 'package:fos_collection/features/widgets/key_value_widget.dart';
+import 'package:localization/localization.dart';
 
 class AllocatedAccountCard extends StatelessWidget {
   const AllocatedAccountCard({
@@ -49,7 +50,7 @@ class AllocatedAccountCard extends StatelessWidget {
                         : context.getColor(AppColor.primary_dark_grey)),
               ),
               const SizedBox(height: Constants.kPadding4),
-              KeyValueWidget('${AllocatedAccountsConstants.kHpa} ',
+              KeyValueWidget('${getTranslated(context, "hpa")} ',
                   accountListingEntity.loanAccountNumber),
               const SizedBox(height: Constants.kPadding8),
               Row(
@@ -59,8 +60,8 @@ class AllocatedAccountCard extends StatelessWidget {
                     children: [
                       KeyValueWidget(
                           accountListingEntity.caseType == CaseType.DL
-                              ? '${AllocatedAccountsConstants.kDisposalLossAmount} '
-                              : '${AllocatedAccountsConstants.kOverdueDemand} ',
+                              ? '${getTranslated(context, "dl_amount")} '
+                              : '${getTranslated(context, "overdue_demand")} ',
                           accountListingEntity.amount.toString(),
                           isBold: true),
                       const SizedBox(height: Constants.kPadding4),
@@ -68,7 +69,7 @@ class AllocatedAccountCard extends StatelessWidget {
                               accountListingEntity.caseType == CaseType.BD
                           ? const SizedBox()
                           : KeyValueWidget(
-                              '${AllocatedAccountsConstants.kCurrentDemand} ',
+                              '${getTranslated(context, "current_demand")} ',
                               accountListingEntity.currentDemand.toString(),
                               isBold: true),
                     ],
@@ -215,13 +216,13 @@ class _BottomDueDateSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _KeyValueColumn(
-            fieldKey: AllocatedAccountsConstants.kDueDate,
+            fieldKey: getTranslated(context, "due_date"),
             fieldValue: accountListingEntity.dDate),
         _KeyValueColumn(
-            fieldKey: AllocatedAccountsConstants.kOpeningDPD,
+            fieldKey: getTranslated(context, "opening_dpd"),
             fieldValue: accountListingEntity.openingDPD.toString()),
         _KeyValueColumn(
-            fieldKey: AllocatedAccountsConstants.kCurrentDPD,
+            fieldKey: getTranslated(context, "current_dpd"),
             fieldValue: accountListingEntity.currentDPD.toString()),
       ],
     );
@@ -242,11 +243,11 @@ class _BottomBadDebtSection extends StatelessWidget {
       children: [
         _KeyValueColumn(
             fieldKey: accountListingEntity.caseType == CaseType.BD
-                ? AllocatedAccountsConstants.kBadDebtDate
-                : AllocatedAccountsConstants.kDlDate,
+                ? getTranslated(context, "bad_debt_date")
+                : getTranslated(context, "dl_date"),
             fieldValue: accountListingEntity.dDate),
         _KeyValueColumn(
-            fieldKey: AllocatedAccountsConstants.kLastEmiDate,
+            fieldKey: getTranslated(context, "last_emi_date"),
             fieldValue: accountListingEntity.lastEmiDate.toString()),
         const _KeyValueColumn(
             fieldKey: '',

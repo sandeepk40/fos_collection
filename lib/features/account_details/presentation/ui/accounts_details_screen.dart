@@ -80,7 +80,7 @@ class AccountDetailsScreen extends StatelessWidget {
                                               color: context.getColor(AppColor
                                                   .primary_shadow_black)),
                                     ),
-                                    subtitle: Text('HPA: ${hpaNumber}',
+                                    subtitle: Text('HPA: $hpaNumber',
                                         style: Theme.of(context)
                                             .textTheme
                                             .bodyMedium

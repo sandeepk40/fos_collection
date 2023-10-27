@@ -20,11 +20,14 @@ class BlueNudge extends StatelessWidget {
     final theme = Theme.of(context);
     return Container(
       width: double.maxFinite,
-      height: 50,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.all(
+        border: Border.all(
+            color: context.getColor(
+          AppColor.primary_light_grey1,
+        )),
+        borderRadius: const BorderRadius.all(
           Radius.circular(
-            Constants.kBorderRadius10,
+            Constants.kBorderRadius4,
           ),
         ),
         color: context.getColor(
@@ -35,16 +38,15 @@ class BlueNudge extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(
-              Constants.kPadding20,
-              Constants.kPadding16,
-              Constants.kPadding20,
-              Constants.kPadding10,
+            padding: const EdgeInsets.all(
+              Constants.kPadding12,
             ),
             child: Text(
               description ?? '',
-              style: theme.textTheme.bodySmall,
-              textAlign: TextAlign.left,
+              style: theme.textTheme.labelMedium?.copyWith(
+                color: context.getColor(AppColor.primary_shadow_black),
+              ),
+              textAlign: TextAlign.center,
             ),
           ),
           (linkText != null && linkText!.isNotEmpty)
@@ -68,7 +70,7 @@ class BlueNudge extends StatelessWidget {
                     ),
                   ),
                 )
-              : SizedBox(),
+              : const SizedBox(),
         ],
       ),
     );

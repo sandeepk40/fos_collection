@@ -61,11 +61,11 @@ TableRow _buildTableRow(BuildContext context, String key, String value) {
     ),
     children: [
       Padding(
-        padding: const EdgeInsets.only(top: Constants.kPadding12,left: Constants.kPadding12,bottom: Constants.kPadding12),
+        padding: const EdgeInsets.all(Constants.kPadding12),
         child: Text(key, style: Theme.of(context).textTheme.titleMedium),
       ),
       Padding(
-        padding: const EdgeInsets.only(top: Constants.kPadding12,left: Constants.kPadding12,bottom: Constants.kPadding12),
+        padding: const EdgeInsets.all(Constants.kPadding12),
         child: Text(value, style: Theme.of(context).textTheme.bodySmall),
       ),
     ],

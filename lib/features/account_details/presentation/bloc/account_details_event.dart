@@ -13,3 +13,9 @@ class GetAccountDetailsEvent extends AccountDetailsEvent {
   final AccountDetailsRequestModel accountDetailsRequestModel;
   const GetAccountDetailsEvent({required this.accountDetailsRequestModel});
 }
+
+class AccountAccordionExpandEvent extends AccountDetailsEvent{
+  final bool isExpanded;
+  final int accordionIndex;
+  const AccountAccordionExpandEvent({required this.isExpanded,required this.accordionIndex});
+}

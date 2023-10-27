@@ -21,5 +21,8 @@ class AccountDetailsFailedState extends AccountDetailsState {
 class AccountDetailsCompletedState extends AccountDetailsState {
   final AccountDetailsEntity accountDetailsEntity;
 
+  @override
+  List<Object> get props => [accountDetailsEntity];
+
   const AccountDetailsCompletedState({required this.accountDetailsEntity});
 }

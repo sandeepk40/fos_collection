@@ -7,6 +7,7 @@ import 'package:fos_collection/core/error/failures.dart';
 import 'package:fos_collection/core/network/network_info.dart';
 import 'package:fos_collection/features/account_details/data/datasource/remote/account_details_datasource.dart';
 import 'package:fos_collection/features/account_details/data/repository_imp/account_details_repository_impl.dart';
+import 'package:fos_collection/features/account_details/domain/entities/accordion_entity.dart';
 import 'package:fos_collection/features/account_details/domain/entities/account_details_entity.dart';
 import 'package:fos_collection/features/account_details/domain/repositories/account_details_repository.dart';
 import 'package:meta/meta.dart';
@@ -33,6 +34,7 @@ class AccountDetailsBloc
           accountDetailsDataSource: AccountDetailsDataSourceImpl(),
         );
     on<GetAccountDetailsEvent>(_getAccountDetails);
+    on<AccountAccordionExpandEvent>(_onExpansionChanged);
   }
 
   FutureOr<void> _getAccountDetails(
@@ -43,7 +45,23 @@ class AccountDetailsBloc
     result.fold((failure) {
       emit(AccountDetailsFailedState(failure));
     }, (accountData) {
-      emit(AccountDetailsCompletedState(accountDetailsEntity: accountData));
+      accountData = accountData.copyWith(
+          accordionsEntity: accountData.getAccordions(),
+          borrowerCoBorrowerTabs: accountData.getBorrowerCoBorrowerTabs());
+      accountDetailsEntity = accountData;
+      emit(AccountDetailsCompletedState(
+          accountDetailsEntity: accountData));
     });
+  }
+
+  void _onExpansionChanged(
+      AccountAccordionExpandEvent event, Emitter<AccountDetailsState> emit) {
+    List<AccordionEntity> accordions = [];
+    accordions.addAll(accountDetailsEntity?.accordionsEntity ?? []);
+    accordions[event.accordionIndex].isExpanded = event.isExpanded;
+    accountDetailsEntity =
+        accountDetailsEntity?.copyWith(accordionsEntity: accordions);
+    emit(AccountDetailsCompletedState(
+        accountDetailsEntity: accountDetailsEntity!));
   }
 }

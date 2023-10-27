@@ -37,26 +37,24 @@ class _TabWidgetState extends State<TabWidget>
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Flexible(
-          child: TabBar(
-            labelPadding: const EdgeInsets.all(0),
-            labelColor: context.getColor(AppColor.primary_dark_grey),
-            labelStyle: Theme.of(context).textTheme.displayMedium,
-            unselectedLabelColor: context.getColor(AppColor.primary_dark_grey),
-            unselectedLabelStyle: Theme.of(context).textTheme.bodyMedium,
-            indicatorColor: context.getColor(AppColor.secondary_blue),
-            overlayColor: MaterialStateProperty.resolveWith<Color>(
-              (states) => Colors.transparent,
-            ),
-            controller: widget.tabController,
-            onTap: widget.onTap,
-            tabs: [
-              for (final title in widget.tabTitles)
-                Tab(
-                  text: title,
-                ),
-            ],
+        TabBar(
+          labelPadding: const EdgeInsets.all(0),
+          labelColor: context.getColor(AppColor.primary_dark_grey),
+          labelStyle: Theme.of(context).textTheme.displayMedium,
+          unselectedLabelColor: context.getColor(AppColor.primary_dark_grey),
+          unselectedLabelStyle: Theme.of(context).textTheme.bodyMedium,
+          indicatorColor: context.getColor(AppColor.secondary_blue),
+          overlayColor: MaterialStateProperty.resolveWith<Color>(
+            (states) => Colors.transparent,
           ),
+          controller: widget.tabController,
+          onTap: widget.onTap,
+          tabs: [
+            for (final title in widget.tabTitles)
+              Tab(
+                text: title,
+              ),
+          ],
         ),
         Expanded(
           child: TabBarView(

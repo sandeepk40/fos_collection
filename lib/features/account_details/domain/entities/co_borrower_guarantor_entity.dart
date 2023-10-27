@@ -1,3 +1,7 @@
+import 'dart:collection';
+
+import 'package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart';
+
 class CoBorrowerGuarantorEntity {
   String? firstName;
   String? lastName;
@@ -5,6 +9,7 @@ class CoBorrowerGuarantorEntity {
   Address? permanentAddress;
   Address? currentAddress;
   String? mobileNumber;
+  String? title;
 
   CoBorrowerGuarantorEntity(
       {this.firstName,
@@ -12,14 +17,18 @@ class CoBorrowerGuarantorEntity {
       this.middleName,
       this.permanentAddress,
       this.currentAddress,
-      this.mobileNumber});
+      this.mobileNumber,
+      this.title});
+
+  String name() => '$firstName $middleName $lastName';
+
+  LinkedHashMap<String, String> coBorrowerDetails() {
+    LinkedHashMap<String, String> borrowerTableData = LinkedHashMap();
+    borrowerTableData['Name'] = name();
+    borrowerTableData['Permanent Address'] = permanentAddress?.address() ?? '';
+    borrowerTableData['Current Address'] = currentAddress?.address() ?? '';
+    borrowerTableData['Mobile Number'] = mobileNumber ?? '';
+    return borrowerTableData;
+  }
 }
 
-class Address {
-  String? addressLine1;
-  String? addressLine2;
-  String? city;
-  String? state;
-
-  Address({this.addressLine1, this.addressLine2, this.city, this.state});
-}

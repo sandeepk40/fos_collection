@@ -10,7 +10,8 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
   late AllocatedAccountSyncRepository accountSyncRepository;
   late Storage storage;
 
-  AllocatedAccountSyncManagerImpl({required this.accountSyncRepository, required this.storage});
+  AllocatedAccountSyncManagerImpl(
+      {required this.accountSyncRepository, required this.storage});
 
   bool isStartAccountSync = false;
   int pageSize = 50;
@@ -39,49 +40,52 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
   }
 
   Future<void> _startedAccountSync() async {
-    DateTime? lastSyncDate = await storage.getItem(key: LocalStorageKey.lastAllocAccSyncDate);
-    DateTime? inProgressAllocAccSyncDate = await storage.getItem(key: LocalStorageKey.inProgressAllocAccSyncDate);
+    DateTime? lastSyncDate =
+        await storage.getItem(key: LocalStorageKey.lastAllocAccSyncDate);
 
     DateTime currentDate = dayOfToday();
-    if (lastSyncDate != null && _isSameDay(lastSyncDate, currentDate)) {
+    if (lastSyncDate != null && isSameDay(lastSyncDate, currentDate)) {
       isStartAccountSync = false;
       return;
     }
 
-    if (inProgressAllocAccSyncDate != null && _isSameDay(inProgressAllocAccSyncDate, currentDate)) {
-      int? currentPageNumberLastTimeStopSaved = await storage.getItem(key: LocalStorageKey.inProgressAllocAccCurrentPageNumber);
-      if (currentPageNumberLastTimeStopSaved != null && currentPageNumberLastTimeStopSaved > currentPageNumber) {
+    DateTime? inProgressAllocAccSyncDate =
+        await storage.getItem(key: LocalStorageKey.inProgressAllocAccSyncDate);
+
+    if (inProgressAllocAccSyncDate != null &&
+        isSameDay(inProgressAllocAccSyncDate, currentDate)) {
+      int? currentPageNumberLastTimeStopSaved = await storage.getItem(
+          key: LocalStorageKey.inProgressAllocAccCurrentPageNumber);
+      if (currentPageNumberLastTimeStopSaved != null &&
+          currentPageNumberLastTimeStopSaved > currentPageNumber) {
         currentPageNumber = currentPageNumberLastTimeStopSaved;
       }
     }
 
     final Result<dynamic> result =
         await accountSyncRepository.fetchAllocatedAccountsForOffline(
-            "12345", DateTime.now(), currentPageNumber, pageSize);
+            "12345", lastSyncDate, currentPageNumber, pageSize);
     if (result is Success<AllocatedAccountOfflineDataEntity>) {
       var accounts = result.data.allocatedAccounts;
-      if (accounts.isEmpty) {
-        await _finishedAccountSync(currentDate);
-        return;
-      }
 
       // Server records got null
       totalCount ??= result.data.totalCount;
 
-      if (totalCount != null) {
-        currentPageNumber += pageSize;
-        await _updateInProgressCurrentSync(currentDate);
-        // Current Page Number to fetch from api got accessed from total record on server.
-        // Terminal condition: end of synchronization
-        if (currentPageNumber >= totalCount!) {
-          await _finishedAccountSync(currentDate);
-          return;
-        }
-        // initiate next pagination api invoke
-        await _startedAccountSync();
-      } else {
-        await _stoppedAccountSync(currentDate);
+      if (accounts.isEmpty || totalCount == null) {
+        await _finishedAccountSync(currentDate);
+        return;
       }
+
+      currentPageNumber += pageSize;
+      await _updateInProgressCurrentSync(currentDate);
+      // Current Page Number to fetch from api got accessed from total record on server.
+      // Terminal condition: end of synchronization
+      if (currentPageNumber >= totalCount!) {
+        await _finishedAccountSync(currentDate);
+        return;
+      }
+      // initiate next pagination api invoke
+      await _startedAccountSync();
     } else if (result is Fail) {
       // if (result.errorMessage == "Storage Failure") {}
       await _stoppedAccountSync(currentDate);
@@ -92,7 +96,8 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
     await storage.setItem(
         key: LocalStorageKey.inProgressAllocAccSyncDate, value: currentDate);
     await storage.setItem(
-        key: LocalStorageKey.inProgressAllocAccCurrentPageNumber, value: currentPageNumber);
+        key: LocalStorageKey.inProgressAllocAccCurrentPageNumber,
+        value: currentPageNumber);
   }
 
   Future<void> _stoppedAccountSync(DateTime currentDate) async {
@@ -116,15 +121,15 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
     // Clear the database
     accountSyncRepository.clearOutDatedAccountsFromDB(currentDate);
   }
+}
 
-  DateTime dayOfToday() {
-    DateTime currentDate = DateTime.now();
-    return DateTime(currentDate.year, currentDate.month, currentDate.day);
-  }
+DateTime dayOfToday() {
+  DateTime currentDate = DateTime.now();
+  return DateTime(currentDate.year, currentDate.month, currentDate.day);
+}
 
-  bool _isSameDay(DateTime date1, DateTime date2) {
-    return date1.year == date2.year &&
-        date1.month == date2.month &&
-        date1.day == date2.day;
-  }
+bool isSameDay(DateTime date1, DateTime date2) {
+  return date1.year == date2.year &&
+      date1.month == date2.month &&
+      date1.day == date2.day;
 }

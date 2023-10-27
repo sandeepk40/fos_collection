@@ -1,5 +1,5 @@
 
-const databaseSchemaVersion = 7;
+int databaseSchemaVersion = 7;
 
 class LocalStorageKey {
   static const String lastAllocAccSyncDate = "fe_lastAllocAccSyncDate";

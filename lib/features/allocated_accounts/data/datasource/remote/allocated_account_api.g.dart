@@ -19,9 +19,20 @@ class _AllocatedAccountApi implements AllocatedAccountApi {
   String? baseUrl;
 
   @override
-  Future<AllocatedAccountRespModel> fetchAllocatedAccounts() async {
+  Future<AllocatedAccountRespModel> fetchAllocatedAccounts({
+    String? allocationUser,
+    DateTime? lastSyncDate,
+    int? pageNumber,
+    int? pageSize,
+  }) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'allocationUser': allocationUser,
+      r'lastSynchDate': lastSyncDate?.toIso8601String(),
+      r'pageNumber': pageNumber,
+      r'pageSize': pageSize,
+    };
+    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
@@ -32,7 +43,7 @@ class _AllocatedAccountApi implements AllocatedAccountApi {
     )
             .compose(
               _dio.options,
-              'account/allocatedAccounts',
+              'account/allocatedaccounts',
               queryParameters: queryParameters,
               data: _data,
             )

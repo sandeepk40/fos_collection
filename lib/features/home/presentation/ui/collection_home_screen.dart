@@ -9,11 +9,13 @@ import 'package:fos_collection/features/allocated_accountsync/data/repository_im
 import 'package:fos_collection/features/allocated_accountsync/data/repository_impl/allocated_accountsync_repository_impl.dart';
 import 'package:fos_collection/features/home/presentation/bloc/collection_home_bloc.dart';
 import 'package:fos_collection/features/allocated_accounts/presentation/ui/allocated_accounts_screen.dart';
+import 'package:fos_collection/core/constants/app_constants.dart';
 
 class CollectionHomeScreen extends StatefulWidget {
+  final int appBuildNumber;
   final Function? onSwitchBack;
 
-  const CollectionHomeScreen({super.key, this.onSwitchBack});
+  const CollectionHomeScreen({super.key, required this.appBuildNumber, this.onSwitchBack});
 
   @override
   State<CollectionHomeScreen> createState() => _CollectionHomeScreenState();
@@ -23,6 +25,11 @@ class _CollectionHomeScreenState extends State<CollectionHomeScreen> {
   @override
   void initState() {
     super.initState();
+    updateAppInfo();
+  }
+
+  void updateAppInfo() {
+    databaseSchemaVersion = widget.appBuildNumber;
   }
 
   @override

@@ -45,8 +45,8 @@ class FilterData {
   String? type;
   List<String>? values;
   String? typeDisplayName;
-  String? multiSelect;
-  String? displayOrder;
+  bool? multiSelect;
+  int? displayOrder;
 
   FilterData(
       {this.type,

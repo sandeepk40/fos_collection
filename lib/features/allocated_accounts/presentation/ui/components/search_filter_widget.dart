@@ -41,7 +41,7 @@ class SearchFilterWidget extends StatelessWidget {
                   showBottomSheet(context);
                   // context.read<SearchBloc>().add(SearchFilterCategoriesListEvent(
                   //     isSelectedFilter: true, countFilter: '2'));
-                  print("Filter Selected");
+                  //print("Filter Selected");
                   // final List<MainFilterCategory> filterData= await showDialog(context: context, builder: (context) => FilterScreen());
                   // selectedFilterClosure!(filterData);
                 },
@@ -92,9 +92,9 @@ class SearchFilterWidget extends StatelessWidget {
 
   void showBottomSheet(BuildContext context) {
 
-    Navigator.push(context, MaterialPageRoute(builder: (context) =>  FilterScreen()));
+   // Navigator.push(context, MaterialPageRoute(builder: (context) =>  FilterScreen()));
 
-    /*showModalBottomSheet<void>(
+    showModalBottomSheet<void>(
       isDismissible: false,
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(
@@ -104,10 +104,8 @@ class SearchFilterWidget extends StatelessWidget {
       ),
       context: context,
       builder: (BuildContext context) {
-        return BottomSheetWidget(
-          content: FilterScreen()
-        );
+        return FilterScreen();
       },
-    );*/
+    );
   }
 }

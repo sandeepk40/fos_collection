@@ -25,22 +25,23 @@ class FiltersDataSourceImpl implements FiltersDataSource {
       List<MainFilterCategory> mainFilterList = <MainFilterCategory>[];
       MasterFilterResponseModel.fromJson(response.data).data?.filterData?.forEach((element) {
         List<SubFilterCategory> subCategories = <SubFilterCategory>[];
-        if (element.values?.isEmpty ?? true) {
+        if (element.values?.isNotEmpty ?? true) {
            element.values?.forEach((filterOptions) {
              subCategories.add(SubFilterCategory(name: filterOptions));
            });
            if(element.type?.isNotEmpty ?? true) {
-             String multiSelect = element.multiSelect ?? "true";
+             bool multiSelect = element.multiSelect ?? true;
              int viewType = 0;
-             if(multiSelect == "false") {
+             if(!multiSelect) {
                viewType = 2;
              }
              mainFilterList.add(
-                 MainFilterCategory(name: element.typeDisplayName ?? "", type: element.type ?? "", subCategories: subCategories, viewType: viewType)
+                 MainFilterCategory(name: element.typeDisplayName ?? "", type: element.type ?? "", subCategories: subCategories,order: element.displayOrder ?? 0, viewType: viewType)
              );
            }
         }
       });
+      mainFilterList.sort((a, b) => a.order.compareTo(b.order));
       return mainFilterList;
     } else {
       throw exceptionToFailure(response.statusCode);

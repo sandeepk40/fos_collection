@@ -50,6 +50,7 @@ class _FilterScreenState extends State<FilterScreen> {
     return Scaffold(
       body: SafeArea(
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
             SizedBox(
               height: 56,

@@ -12,7 +12,7 @@ class AllocatedAccountsInitialState extends AllocatedAccountsState {}
 class AccountListingErrorState extends AllocatedAccountsState {
   const AccountListingErrorState(this.failure);
 
-  final Failure failure;
+  final CollectionException failure;
 
   @override
   List<Object> get props => [failure];

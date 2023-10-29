@@ -46,6 +46,7 @@ class _FilterScreenState extends State<FilterScreen> {
     return Scaffold(
       body: SafeArea(
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
             const SizedBox(
               height: Constants.kPadding26,

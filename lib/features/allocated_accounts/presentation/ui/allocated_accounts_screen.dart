@@ -223,38 +223,28 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
       itemSelection: onFilterItemSelected,
       selectedFilterClosure: (value) {
         AllocatedAccountsBloc bloc = BlocProvider.of<AllocatedAccountsBloc>(context);
-        
 
-        var mapFilter = value.map((category) {
-          return {
-             category.name,
-             category.subCategories?.map((subCategory) {
-              return subCategory.name;
-            }
-            ).toList(),
-          };
+        var mapFilter = Map<String,List<String>?>();
+        value.forEach((element) {
+          final List<String>? subCategory = element.subCategories?.where((element) => element.isSelected).toList().map((e) => e.name).toList();
+          mapFilter.putIfAbsent(element.type, subCategory as List<String>? Function());
         });
 
         print("mapFilter =>$mapFilter");
 
-
-     /*  collectionStatus;
-        ageing;
-      rollRate;
-    actions;
-       frequencyOfPayments;
-     sortBy;
-       sortOrder;
-        searchText*/
-
-        bloc.add(GetAccountListingEvent(
-            AllocatedAccountsReqModel(
-              allocationUser: "0001",
-              lastSynchDate: "30/10/2023",
-              pageNumber: 1,
-              pageSize: 20,
-            )
-        ));
+        bloc.add(GetAccountListingEvent(AllocatedAccountsReqModel(
+            allocationUser: "0001",
+            lastSynchDate: "30/10/2023",
+            pageNumber: 1,
+            pageSize: 20,
+            collectionStatus: mapFilter['collectionStatus'],
+            ageing: mapFilter['ageing'],
+            rollRate: mapFilter['rollRate'],
+            actions: mapFilter['actions'],
+            frequencyOfPayments: mapFilter['frequencyOfPayments'],
+            sortBy: mapFilter['sortBy']?.first,
+            sortOrder: 'asc',
+            searchText: null)));
       },
     );
   }

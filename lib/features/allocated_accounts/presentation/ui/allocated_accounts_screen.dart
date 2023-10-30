@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fos_collection/core/constants/app_colors.dart';
 import 'package:fos_collection/core/extensions/context_extensions.dart';
+import 'package:fos_collection/features/account_details/presentation/ui/accounts_details_screen.dart';
 import 'package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/filter_category_entity.dart';
@@ -208,6 +209,12 @@ class AllocatedAccountsListWidget extends StatelessWidget {
           if (index < listAccounts.length) {
             return AllocatedAccountCard(
               accountListingEntity: listAccounts[index],
+              onRowTap: () {
+                Navigator.push(context, MaterialPageRoute(builder: (context) {
+                  return AccountDetailsScreen(
+                      hpaNumber: listAccounts[index].loanAccountNumber);
+                }));
+              },
             );
           } else if (loadMore) {
             return Center(

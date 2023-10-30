@@ -13,9 +13,12 @@ class AccountDetailsInitialState extends AccountDetailsState {}
 class AccountDetailsLoadingState extends AccountDetailsState {}
 
 class AccountDetailsFailedState extends AccountDetailsState {
-  final Failure failure;
+  const AccountDetailsFailedState(this.errorMessage);
 
-  const AccountDetailsFailedState(this.failure);
+  final String errorMessage;
+
+  @override
+  List<Object> get props => [errorMessage];
 }
 
 class AccountDetailsCompletedState extends AccountDetailsState {

@@ -1,6 +1,5 @@
-import 'package:dartz/dartz.dart';
-import 'package:fos_collection/core/error/failures.dart';
 import 'package:fos_collection/core/network/network_info.dart';
+import 'package:fos_collection/features/account_details/data/datasource/remote/account_details_api.dart';
 import 'package:fos_collection/features/account_details/data/datasource/remote/account_details_datasource.dart';
 import 'package:fos_collection/features/account_details/data/model/account_details_request_model.dart';
 import 'package:fos_collection/features/account_details/data/model/account_details_response_model.dart';
@@ -10,41 +9,46 @@ import 'package:fos_collection/features/account_details/domain/entities/borrower
 import 'package:fos_collection/features/account_details/domain/entities/co_borrower_guarantor_entity.dart';
 import 'package:fos_collection/features/account_details/domain/entities/customer_details_entity.dart';
 import 'package:fos_collection/features/account_details/domain/repositories/account_details_repository.dart';
+import 'package:fos_collection/core/utils/network_helper.dart';
+import 'package:network/networkmanager/dio_network_manager.dart';
+import 'package:network/repository/models/result.dart';
 
 class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
   final AccountDetailsDataSource accountDetailsDataSource;
   final NetworkInfo networkInfo;
+  late final AccountDetailsApi _accountDetailsApi;
 
-  AccountDetailsRepositoryImpl({
-    required this.accountDetailsDataSource,
-    required this.networkInfo,
-  });
+  AccountDetailsRepositoryImpl(
+      {required this.networkInfo,
+      required this.accountDetailsDataSource,
+      AccountDetailsApi? accountDetailsApi}) {
+    // _accountDetailsApi = _accountDetailsApi ?? AccountDetailsApi(DioClient().dio);
+    _accountDetailsApi = AccountDetailsApi(DioHelper.getDioClient());
+  }
 
   @override
-  Future<Either<Failure, AccountDetailsEntity>> fetchAccountDetails(
+  Future<Result<AccountDetailsEntity>> fetchAccountDetails(
       {AccountDetailsRequestModel? accountDetailsRequestModel}) async {
     if (await networkInfo.isConnected == false) {
-      return Right(getAccountDetailsOffline());
+      return Result.success(getAccountDetailsOffline(
+          accountDetailsRequestModel: accountDetailsRequestModel));
     }
-    try {
-      var accountDetailsData =
-          await accountDetailsDataSource.fetchAccountDetails(
-              accountDetailsRequestModel: accountDetailsRequestModel);
-      AccountDetailsEntity accountDetailsEntity;
-      accountDetailsEntity = accountDetailsData.data != null
-          ? mapAccountDetailsEntity(accountDetailsData.data!)
-          : AccountDetailsEntity();
-      return Right(accountDetailsEntity);
-    } catch (e) {
-      return Left(e as Failure);
+    AccountDetailsResponseModel response =
+        await _accountDetailsApi.fetchAllocatedAccounts();
+    switch (checkResponseStatus(response.status)) {
+      case APIStatus.success:
+        return Result.success(mapAccountDetailsEntity(response.data));
+      case APIStatus.failure:
+        return Result.failure(response.errorResponse);
     }
   }
 
-  AccountDetailsEntity getAccountDetailsOffline() {
+  AccountDetailsEntity getAccountDetailsOffline(
+      {AccountDetailsRequestModel? accountDetailsRequestModel}) {
     return AccountDetailsEntity(); //TODO get details from db source
   }
 
-  mapAccountDetailsEntity(Data accountDetailsData) {
+  mapAccountDetailsEntity(AccountDetailsData accountDetailsData) {
     return AccountDetailsEntity(
         customerDetailsEntity: CustomerDetailsEntity(
             photo: accountDetailsData.primaryBorrower?.photo ?? '',
@@ -53,7 +57,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
             lastName: accountDetailsData.primaryBorrower?.lastName ?? '',
             middleName: accountDetailsData.primaryBorrower?.middleName ?? ''),
         borrowerDetailsEntity: borrower_details.BorrowerDetailsEntity(
-            isIndividual: true,//TODO: change it with api response field
+            isIndividual: true, //TODO: change it with api response field
             borrowerTitle: 'Basic Profile',
             firstName: accountDetailsData.primaryBorrower?.firstName ?? '',
             middleName: accountDetailsData.primaryBorrower?.middleName ?? '',
@@ -75,9 +79,11 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                 state: accountDetailsData.primaryBorrower?.currentAddress?.state ??
                     ''),
             permanentAddress: borrower_details.Address(
-                addressLine1:
-                    accountDetailsData.primaryBorrower?.permanentAddress?.addressLine1 ?? '',
-                addressLine2: accountDetailsData.primaryBorrower?.permanentAddress?.addressLine2 ?? '',
+                addressLine1: accountDetailsData
+                        .primaryBorrower?.permanentAddress?.addressLine1 ??
+                    '',
+                addressLine2:
+                    accountDetailsData.primaryBorrower?.permanentAddress?.addressLine2 ?? '',
                 city: accountDetailsData.primaryBorrower?.permanentAddress?.city ?? '',
                 state: accountDetailsData.primaryBorrower?.permanentAddress?.state ?? ''),
             officeAddress: borrower_details.Address(addressLine1: accountDetailsData.primaryBorrower?.officeAddress?.addressLine1 ?? '', addressLine2: accountDetailsData.primaryBorrower?.officeAddress?.addressLine2 ?? '', city: accountDetailsData.primaryBorrower?.officeAddress?.city ?? '', state: accountDetailsData.primaryBorrower?.officeAddress?.state ?? ''),

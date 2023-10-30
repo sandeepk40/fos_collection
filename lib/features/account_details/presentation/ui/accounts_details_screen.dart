@@ -1,27 +1,75 @@
 import "package:dls/assets/constants.dart";
+import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/assets/app_asset_context_extension.dart";
+import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import 'package:flutter/material.dart';
-import "package:dls/widgets/appbar/appbar_widget.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/assets/app_asset.dart";
-import "package:flutter_bloc/flutter_bloc.dart";
+import 'package:flutter_bloc/flutter_bloc.dart';
 import "package:fos_collection/core/constants/app_colors.dart";
+import "package:fos_collection/features/account_details/data/model/account_details_request_model.dart";
 import "package:fos_collection/features/account_details/presentation/bloc/account_details_bloc.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/account_details_accordions_widget.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/contact_action_item_widget.dart";
 
 class AccountDetailsScreen extends StatelessWidget {
   final String hpaNumber;
-  const AccountDetailsScreen({Key? key, required this.hpaNumber})
+
+  const AccountDetailsScreen({super.key, required this.hpaNumber});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (context) => AccountDetailsBloc()
+        ..add(GetAccountDetailsEvent(
+            accountDetailsRequestModel:
+                AccountDetailsRequestModel(hpaNumber: hpaNumber))),
+      child: AccountDetailsView(
+        hpaNumber: hpaNumber,
+      ),
+    );
+  }
+}
+
+class AccountDetailsView extends StatelessWidget {
+  final String hpaNumber;
+  const AccountDetailsView({Key? key, required this.hpaNumber})
       : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: context.getColor(AppColor.primary_background_white),
-      appBar: const AppBarWidget(
-        titleName: 'Account Details',
+      appBar: AppBarFullScreenWidget(
+        titleWidget: Text(
+          'Account Details',
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        centerTitle: false,
+        automaticallyImplyLeading: false,
+        trailingIcons: <Widget>[
+          IconButton(
+            icon: Icon(
+              FOSIcons.kebab_menu,
+              size: Constants.kSize16,
+              color: context.getColor(AppColor.primary_dark_grey),
+              semanticLabel: "menuIcon",
+            ),
+            onPressed: () {},
+          ),
+        ],
+        leadingIcon: IconButton(
+          icon: Icon(
+            FOSIcons.back_icon,
+            size: Constants.kSize16,
+            color: context.getColor(AppColor.primary_dark_grey),
+            semanticLabel: "backButton",
+          ),
+          onPressed: () {
+            Navigator.pop(context);
+          },
+        ),
       ),
       body: SingleChildScrollView(
         child: Column(

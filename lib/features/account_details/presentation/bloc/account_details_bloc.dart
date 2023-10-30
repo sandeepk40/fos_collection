@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:bloc/bloc.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:equatable/equatable.dart';
-import 'package:fos_collection/core/error/failures.dart';
 import 'package:fos_collection/core/network/network_info.dart';
 import 'package:fos_collection/features/account_details/data/datasource/remote/account_details_datasource.dart';
 import 'package:fos_collection/features/account_details/data/repository_imp/account_details_repository_impl.dart';
@@ -11,6 +10,7 @@ import 'package:fos_collection/features/account_details/domain/entities/accordio
 import 'package:fos_collection/features/account_details/domain/entities/account_details_entity.dart';
 import 'package:fos_collection/features/account_details/domain/repositories/account_details_repository.dart';
 import 'package:meta/meta.dart';
+import 'package:network/repository/models/result.dart';
 
 import '../../data/model/account_details_request_model.dart';
 
@@ -22,7 +22,7 @@ class AccountDetailsBloc
   AccountDetailsEntity? accountDetailsEntity;
   late AccountDetailsRepository accountDetailsRepository;
 
-  AccountDetailsBloc(AccountDetailsRepository? accountDetailsRepo)
+  AccountDetailsBloc([AccountDetailsRepository? accountDetailsRepo])
       : super(AccountDetailsInitialState()) {
     accountDetailsRepository = accountDetailsRepo ??
         AccountDetailsRepositoryImpl(
@@ -40,18 +40,14 @@ class AccountDetailsBloc
   FutureOr<void> _getAccountDetails(
       GetAccountDetailsEvent event, Emitter<AccountDetailsState> emit) async {
     emit(AccountDetailsInitialState());
-    var result = await accountDetailsRepository.fetchAccountDetails(
-        accountDetailsRequestModel: event.accountDetailsRequestModel);
-    result.fold((failure) {
-      emit(AccountDetailsFailedState(failure));
-    }, (accountData) {
-      accountData = accountData.copyWith(
-          accordionsEntity: accountData.getAccordions(),
-          borrowerCoBorrowerTabs: accountData.getBorrowerCoBorrowerTabs());
-      accountDetailsEntity = accountData;
-      emit(AccountDetailsCompletedState(
-          accountDetailsEntity: accountData));
-    });
+    final Result<AccountDetailsEntity> result =
+        await accountDetailsRepository.fetchAccountDetails(
+            accountDetailsRequestModel: event.accountDetailsRequestModel);
+    if (result is Success<AccountDetailsEntity>) {
+      handleAccountDetailsSuccess(emit, result.data);
+    } else if (result is Fail) {
+      handleAccountDetailsFailure(emit, result as Fail);
+    }
   }
 
   void _onExpansionChanged(
@@ -63,5 +59,21 @@ class AccountDetailsBloc
         accountDetailsEntity?.copyWith(accordionsEntity: accordions);
     emit(AccountDetailsCompletedState(
         accountDetailsEntity: accountDetailsEntity!));
+  }
+
+  void handleAccountDetailsFailure(
+      Emitter<AccountDetailsState> emit, Fail failure) {
+    emit(AccountDetailsFailedState(failure.errorMessage ?? ""));
+  }
+
+  void handleAccountDetailsSuccess(Emitter<AccountDetailsState> emit,
+      AccountDetailsEntity accountDetailsEntity) {
+    accountDetailsEntity = accountDetailsEntity.copyWith(
+        accordionsEntity: accountDetailsEntity.getAccordions(),
+        borrowerCoBorrowerTabs:
+            accountDetailsEntity.getBorrowerCoBorrowerTabs());
+    accountDetailsEntity = accountDetailsEntity;
+    emit(AccountDetailsCompletedState(
+        accountDetailsEntity: accountDetailsEntity));
   }
 }

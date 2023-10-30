@@ -36,11 +36,16 @@ void main() {
     "Filter Main Listing Card",
         (tester) async {
       builder
-        .addScenario(
+        ..addScenario(
           'Filter Main Listing Card selected',
           mainFilterCard(viewType:  SubFilterTypeEnum.radioSingleSelectView
           ),
-        );
+        )
+      ..addScenario(
+        'Filter Main Listing Card selected',
+        mainFilterCard(viewType:  SubFilterTypeEnum.checkBoxMultiSelectView
+        ),
+      );
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: materialAppWrapper(
             theme: AppTheme.lightTheme,

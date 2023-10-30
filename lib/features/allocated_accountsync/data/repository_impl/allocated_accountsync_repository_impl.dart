@@ -41,7 +41,7 @@ class AllocatedAccountSyncRepositoryImpl implements AllocatedAccountSyncReposito
         case APIStatus.success:
           List<AllocatedAccountOfflineEntity> accounts =
               AllocatedAccountOfflineEntityMapper.mapToEntity(
-                  response.data.allocatedAccounts);
+                  response.data?.allocatedAccounts ?? []);
 
           // Save into database
           final accountsForDb =
@@ -51,7 +51,7 @@ class AllocatedAccountSyncRepositoryImpl implements AllocatedAccountSyncReposito
             return Result.apiFailure("Storage Failure");
           }
           return Result.success(AllocatedAccountOfflineDataEntity(
-              accounts, response.data.totalCount));
+              accounts, response.data?.totalCount));
         case APIStatus.failure:
           return Result.failure(response.errorResponse);
       }

@@ -9,21 +9,24 @@ abstract class AllocatedAccountsState extends Equatable {
 
 class AllocatedAccountsInitialState extends AllocatedAccountsState {}
 
-class AccountListingErrorState extends AllocatedAccountsState {
-  const AccountListingErrorState(this.failure);
+class AllocatedAccountsErrorState extends AllocatedAccountsState {
+  const AllocatedAccountsErrorState(this.errorMessage);
 
-  final CollectionException failure;
+  final String errorMessage;
 
   @override
-  List<Object> get props => [failure];
+  List<Object> get props => [errorMessage];
 }
 
 class AllocatedAccountsLoadedState extends AllocatedAccountsState {
   const AllocatedAccountsLoadedState(
-      {required this.listAccounts, required this.loadMore});
+      {required this.listAccounts,
+      required this.loadMore,
+      required this.totalAllocatedAccounts});
 
   final List<AllocatedAccountEntity> listAccounts;
   final bool loadMore;
+  final int totalAllocatedAccounts;
 
   @override
   List<Object> get props => [listAccounts, loadMore];

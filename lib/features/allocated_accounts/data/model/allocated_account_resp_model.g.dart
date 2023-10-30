@@ -1,0 +1,92 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'allocated_account_resp_model.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+AllocatedAccountRespModel _$AllocatedAccountRespModelFromJson(
+        Map<String, dynamic> json) =>
+    AllocatedAccountRespModel(
+      status: json['status'] as String,
+      data: AllocatedAccountDataResp.fromJson(
+          json['data'] as Map<String, dynamic>),
+      errorCode: json['errorCode'] as String? ?? "",
+      errorResponse: json['errorMessages'] == null
+          ? null
+          : ErrorResponse.fromJson(
+              json['errorMessages'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$AllocatedAccountRespModelToJson(
+        AllocatedAccountRespModel instance) =>
+    <String, dynamic>{
+      'status': instance.status,
+      'data': instance.data,
+      'errorCode': instance.errorCode,
+      'errorMessages': instance.errorResponse,
+    };
+
+AllocatedAccountDataResp _$AllocatedAccountDataRespFromJson(
+        Map<String, dynamic> json) =>
+    AllocatedAccountDataResp(
+      allocatedAccounts: (json['allocatedAccounts'] as List<dynamic>?)
+          ?.map(
+              (e) => AllocatedAccountModel.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      totalCount: json['totalCount'] as int?,
+    );
+
+Map<String, dynamic> _$AllocatedAccountDataRespToJson(
+        AllocatedAccountDataResp instance) =>
+    <String, dynamic>{
+      'allocatedAccounts': instance.allocatedAccounts,
+      'totalCount': instance.totalCount,
+    };
+
+AllocatedAccountModel _$AllocatedAccountModelFromJson(
+        Map<String, dynamic> json) =>
+    AllocatedAccountModel(
+      loanAccountNumber: json['loanAccountNumber'] as String,
+      firstName: json['firstName'] as String?,
+      middleName: json['middleName'] as String?,
+      fatherName: json['fatherName'] as String?,
+      lastName: json['lastName'] as String,
+      accountStatus: json['accountStatus'] as String?,
+      overdueDemand: (json['overdueDemand'] as num?)?.toDouble(),
+      currentDemand: (json['currentDemand'] as num?)?.toDouble(),
+      riskRating: json['riskRating'] as String,
+      openingDPD: json['openingDPD'] as String?,
+      currentDPD: json['currentDPD'] as String?,
+      isCCReferred: json['isCCReferred'] as bool?,
+      dueDate: json['dueDate'] as String?,
+      badDebtDate: json['badDebtDate'] as String?,
+      lastEMIDate: json['lastEMIDate'] as String?,
+      dlDate: json['dlDate'] as String?,
+      disposalLossAmount: (json['disposalLossAmount'] as num?)?.toDouble(),
+      disposalLossDate: json['disposalLossDate'] as String?,
+    );
+
+Map<String, dynamic> _$AllocatedAccountModelToJson(
+        AllocatedAccountModel instance) =>
+    <String, dynamic>{
+      'loanAccountNumber': instance.loanAccountNumber,
+      'firstName': instance.firstName,
+      'middleName': instance.middleName,
+      'fatherName': instance.fatherName,
+      'lastName': instance.lastName,
+      'overdueDemand': instance.overdueDemand,
+      'currentDemand': instance.currentDemand,
+      'riskRating': instance.riskRating,
+      'openingDPD': instance.openingDPD,
+      'isCCReferred': instance.isCCReferred,
+      'dueDate': instance.dueDate,
+      'badDebtDate': instance.badDebtDate,
+      'lastEMIDate': instance.lastEMIDate,
+      'disposalLossAmount': instance.disposalLossAmount,
+      'dlDate': instance.dlDate,
+      'currentDPD': instance.currentDPD,
+      'accountStatus': instance.accountStatus,
+      'disposalLossDate': instance.disposalLossDate,
+    };

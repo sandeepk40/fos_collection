@@ -73,14 +73,14 @@ class AllocatedAccountOfflineEntityMapper {
         lastName: e.lastName,
         loanAccountNumber: e.loanAccountNumber,
         accountStatus: caseType,
-        amount: (caseType == CaseType.dl)
+        amount: (caseType == CaseType.DL)
             ? e.disposalLossAmount ?? 0.0
             : e.overdueDemand ?? 0.0,
         currentDemand: e.currentDemand,
         riskRating: getRiskType(e.riskRating),
-        dDate: caseType == CaseType.dl
+        dDate: caseType == CaseType.DL
             ? dlDate
-            : (caseType == CaseType.bd ? bdDate : dueDate),
+            : (caseType == CaseType.BD ? bdDate : dueDate),
         openingDpd: int.tryParse(e.openingDPD ?? ""),
         currentDpd: int.tryParse(e.currentDPD ?? ""),
         lastEmiDate: lastEMIDate,
@@ -136,17 +136,17 @@ class AllocatedAccountOfflineEntityMapper {
   static CaseType? getAccountStatus(String status) {
     switch (status) {
       case "PD":
-        return CaseType.pd;
+        return CaseType.PD;
       case "SBC":
-        return CaseType.sbc;
+        return CaseType.SBC;
       case "HBC":
-        return CaseType.hbc;
+        return CaseType.HBC;
       case "NPC":
-        return CaseType.npc;
+        return CaseType.NPC;
       case "BD":
-        return CaseType.bd;
+        return CaseType.BD;
       case "DL":
-        return CaseType.dl;
+        return CaseType.DL;
       default:
         return null;
     }
@@ -205,17 +205,17 @@ extension RiskTypeExt on RiskType {
 extension CaseTypeExt on CaseType {
   String? get dbValue {
     switch (this) {
-      case CaseType.pd:
+      case CaseType.PD:
         return 'PD';
-      case CaseType.sbc:
+      case CaseType.SBC:
         return 'SBC';
-      case CaseType.hbc:
+      case CaseType.HBC:
         return 'HBC';
-      case CaseType.npc:
+      case CaseType.NPC:
         return 'NPC';
-      case CaseType.bd:
+      case CaseType.BD:
         return 'BD';
-      case CaseType.dl:
+      case CaseType.DL:
         return 'DL';
       default:
         return null;

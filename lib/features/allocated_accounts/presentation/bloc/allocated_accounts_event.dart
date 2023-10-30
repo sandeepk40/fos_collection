@@ -8,12 +8,15 @@ abstract class AllocatedAccountsEvent extends Equatable {
   List<Object> get props => [];
 }
 
-class GetAllocatedAccountsEvent extends AllocatedAccountsEvent {}
-class GetAccountListingEvent extends AllocatedAccountsEvent {
-   GetAccountListingEvent(this.accountListingReqModel);
+class GetAllocatedAccountsEvent extends AllocatedAccountsEvent {
+  GetAllocatedAccountsEvent({this.accountListingReqModel});
 
-  final AllocatedAccountsReqModel accountListingReqModel;
+  final AllocatedAccountsReqEntity? accountListingReqModel;
 
   @override
-  List<Object> get props => [accountListingReqModel];
+  List<Object> get props {
+    return [accountListingReqModel ?? 'default_value']; // Use a default value if it's null
+  }
 }
+
+class ResetAllocatedAccountListEvent extends AllocatedAccountsEvent {}

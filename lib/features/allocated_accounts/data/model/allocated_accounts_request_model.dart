@@ -1,4 +1,6 @@
-class AllocatedAccountsReqModel {
+import 'package:equatable/equatable.dart';
+
+class AllocatedAccountsReqModel with EquatableMixin {
   String? allocationUser;
   String? lastSynchDate;
   int? pageNumber;
@@ -26,4 +28,8 @@ class AllocatedAccountsReqModel {
       this.sortOrder,
       this.searchText
       });
+
+  @override
+  // TODO: implement props
+  List<Object?> get props => throw UnimplementedError();
 }

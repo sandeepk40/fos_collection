@@ -47,11 +47,11 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
           accountListingReqModel: accountListingReqModel));
     }
     AllocatedAccountRespModel response =
-    await _allocatedAccountApi.fetchAllocatedAccounts();
+        await _allocatedAccountApi.fetchAllocatedAccounts();
     switch (checkResponseStatus(response.status)) {
       case APIStatus.success:
         List<AllocatedAccountEntity> accounts =
-        mapAccountListingEntity(response.data.allocatedAccounts ?? []);
+            mapAccountListingEntity(response.data.allocatedAccounts ?? []);
         return Result.success(
             AllocatedAccountDataEntity(accounts, response.data.totalCount));
       case APIStatus.failure:
@@ -138,12 +138,5 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
       default:
         return RiskType.none;
     }
-  }
-
-  List<AllocatedAccountEntity> getAccountListingOffline() {
-    // AllocatedAccountsResponseModel list =
-    //     accountListingDbDataSource.fetchAccountListing();
-    List<AllocatedAccountEntity> resultList = [];
-    return resultList;
   }
 }

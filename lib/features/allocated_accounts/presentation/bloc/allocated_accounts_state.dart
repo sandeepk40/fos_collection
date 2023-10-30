@@ -9,8 +9,8 @@ abstract class AllocatedAccountsState extends Equatable {
 
 class AllocatedAccountsInitialState extends AllocatedAccountsState {}
 
-class AccountListingErrorState extends AllocatedAccountsState {
-  const AccountListingErrorState(this.errorMessage);
+class AllocatedAccountsErrorState extends AllocatedAccountsState {
+  const AllocatedAccountsErrorState(this.errorMessage);
 
   final String errorMessage;
 

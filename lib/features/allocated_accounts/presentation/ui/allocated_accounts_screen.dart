@@ -143,7 +143,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
           ),
           BlocConsumer<AllocatedAccountsBloc, AllocatedAccountsState>(
             listener: (context, state) {
-              if (state is AccountListingErrorState) {
+              if (state is AllocatedAccountsErrorState) {
                 context.showSnackBarView(state.errorMessage);
               }
             },

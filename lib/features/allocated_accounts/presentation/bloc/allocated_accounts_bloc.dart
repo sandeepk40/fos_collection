@@ -20,7 +20,7 @@ class AllocatedAccountsBloc
     extends Bloc<AllocatedAccountsEvent, AllocatedAccountsState> {
   late AllocatedAccountsRepository accountListingRepository;
 
-  int _currentPage = 1;
+  int currentPage = 1;
   int _totalAllocatedAccounts = 0;
   bool isApiCall = false;
   List<AllocatedAccountEntity> listAccounts = [];
@@ -42,12 +42,12 @@ class AllocatedAccountsBloc
   }
 
   bool shouldMakeAPICall() {
-    return _currentPage == 1 || listAccounts.length < _totalAllocatedAccounts;
+    return currentPage == 1 || listAccounts.length < _totalAllocatedAccounts;
   }
 
   FutureOr<void> _fetchAccountListing(GetAllocatedAccountsEvent event,
       Emitter<AllocatedAccountsState> emit) async {
-    bool isInitial = _currentPage == 1;
+    bool isInitial = currentPage == 1;
     //TODO: Not call the api again if it is already calling
     if (isApiCall) {
       return;
@@ -62,7 +62,7 @@ class AllocatedAccountsBloc
               loadMore: true,
               totalAllocatedAccounts: _totalAllocatedAccounts));
       AllocatedAccountsReqEntity accountsReqEntity =
-          AllocatedAccountsReqEntity(pageNumber: _currentPage, pageSize: 10);
+          AllocatedAccountsReqEntity(pageNumber: currentPage, pageSize: 10);
       final Result<AllocatedAccountDataEntity> result =
           await accountListingRepository.fetchAllocatedAccounts(
               accountListingReqModel: accountsReqEntity);
@@ -84,7 +84,7 @@ class AllocatedAccountsBloc
           loadMore: false,
           totalAllocatedAccounts: _totalAllocatedAccounts));
     } else {
-      _currentPage++;
+      currentPage++;
       listAccounts.addAll(accounts.allocatedAccounts);
       emit(AllocatedAccountsLoadedState(
           listAccounts: listAccounts,
@@ -96,12 +96,12 @@ class AllocatedAccountsBloc
   void handleAllocatedAccountsFailure(
       Emitter<AllocatedAccountsState> emit, Fail failure) {
     isApiCall = false;
-    emit(AccountListingErrorState(failure.errorMessage ?? ""));
+    emit(AllocatedAccountsErrorState(failure.errorMessage ?? ""));
   }
 
   resetAllocatedAccountList() {
     listAccounts = [];
-    _currentPage = 1;
+    currentPage = 1;
     _totalAllocatedAccounts = 0;
     isApiCall = false;
   }

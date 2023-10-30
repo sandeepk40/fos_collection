@@ -21,7 +21,7 @@ class AllocatedAccountsBloc
   late AllocatedAccountsRepository accountListingRepository;
 
   int currentPage = 1;
-  int _totalAllocatedAccounts = 0;
+  int totalAllocatedAccounts = 0;
   bool isApiCall = false;
   List<AllocatedAccountEntity> listAccounts = [];
 
@@ -42,7 +42,7 @@ class AllocatedAccountsBloc
   }
 
   bool shouldMakeAPICall() {
-    return currentPage == 1 || listAccounts.length < _totalAllocatedAccounts;
+    return currentPage == 1 || listAccounts.length < totalAllocatedAccounts;
   }
 
   FutureOr<void> _fetchAccountListing(GetAllocatedAccountsEvent event,
@@ -60,12 +60,12 @@ class AllocatedAccountsBloc
           : emit(AllocatedAccountsLoadedState(
               listAccounts: listAccounts,
               loadMore: true,
-              totalAllocatedAccounts: _totalAllocatedAccounts));
+              totalAllocatedAccounts: totalAllocatedAccounts));
       AllocatedAccountsReqEntity accountsReqEntity =
           AllocatedAccountsReqEntity(pageNumber: currentPage, pageSize: 10);
       final Result<AllocatedAccountDataEntity> result =
-          await accountListingRepository.fetchAllocatedAccounts(
-              accountListingReqModel: accountsReqEntity);
+          await accountListingRepository
+              .fetchAllocatedAccounts(accountsReqEntity);
       if (result is Success<AllocatedAccountDataEntity>) {
         handleAllocatedAccountsSuccess(emit, result.data);
       } else if (result is Fail) {
@@ -77,19 +77,19 @@ class AllocatedAccountsBloc
   void handleAllocatedAccountsSuccess(Emitter<AllocatedAccountsState> emit,
       AllocatedAccountDataEntity accounts) {
     isApiCall = false;
-    _totalAllocatedAccounts = accounts.totalCount ?? 0;
+    totalAllocatedAccounts = accounts.totalCount ?? 0;
     if (accounts.allocatedAccounts.isEmpty) {
       emit(AllocatedAccountsLoadedState(
           listAccounts: listAccounts,
           loadMore: false,
-          totalAllocatedAccounts: _totalAllocatedAccounts));
+          totalAllocatedAccounts: totalAllocatedAccounts));
     } else {
       currentPage++;
       listAccounts.addAll(accounts.allocatedAccounts);
       emit(AllocatedAccountsLoadedState(
           listAccounts: listAccounts,
           loadMore: false,
-          totalAllocatedAccounts: _totalAllocatedAccounts));
+          totalAllocatedAccounts: totalAllocatedAccounts));
     }
   }
 
@@ -102,7 +102,7 @@ class AllocatedAccountsBloc
   resetAllocatedAccountList() {
     listAccounts = [];
     currentPage = 1;
-    _totalAllocatedAccounts = 0;
+    totalAllocatedAccounts = 0;
     isApiCall = false;
   }
 }

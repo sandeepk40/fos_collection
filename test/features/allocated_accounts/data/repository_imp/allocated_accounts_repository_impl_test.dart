@@ -2,8 +2,10 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:fos_collection/core/collection_enums.dart';
+import 'package:fos_collection/core/extensions/enum_extensions.dart';
 import 'package:fos_collection/features/allocated_accounts/data/repository_imp/allocated_accounts_repository_impl.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart';
+import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_request_entity.dart';
 import 'package:fos_collection/features/allocated_accountsync/data/models/allocated_account_db.dart';
 import 'package:network/networkmanager/dio_network_manager.dart';
 import 'package:network/repository/models/result.dart';
@@ -15,7 +17,9 @@ import 'package:fos_collection/features/allocated_accounts/data/model/allocated_
 import 'package:mocktail/mocktail.dart';
 import 'package:network/utils/connectivity_info.dart';
 
-class MockAllocatedAccountApi extends Mock implements AllocatedAccountApi {}
+class MockAllocatedAccountApi extends Mock implements AllocatedAccountApi {
+  MockAllocatedAccountApi(MockDio mockDio);
+}
 
 class MockAllocatedAccountsDbDataSource extends Mock
     implements AllocatedAccountsDbDataSource {}
@@ -34,12 +38,13 @@ void main() {
 
   setUp(() => {
         mockDio = MockDio(),
-        mockAllocatedAccountApi = MockAllocatedAccountApi(),
+        mockAllocatedAccountApi = MockAllocatedAccountApi(mockDio),
         mockNetworkConnectivityInfo = MockNetworkConnectivityInfo(),
         mockAllocatedAccountsDbDataSource = MockAllocatedAccountsDbDataSource(),
         allocatedAccountsRepositoryImpl = AllocatedAccountsRepositoryImpl(
             networkInfo: mockNetworkConnectivityInfo,
-            accountListingDbDataSource: mockAllocatedAccountsDbDataSource)
+            accountListingDbDataSource: mockAllocatedAccountsDbDataSource,
+            allocatedAccountApi: mockAllocatedAccountApi)
       });
 
   group('allocated Accounts', () {
@@ -65,13 +70,13 @@ void main() {
       final data = json.decode(jsonString);
       var expectedResponse = AllocatedAccountRespModel.fromJson(data);
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
-          .thenAnswer((_) => Future.value(true));
+      // when(() => mockNetworkConnectivityInfo.isConnected())
+      //     .thenAnswer((_) => Future.value(true));
       when(() => mockAllocatedAccountApi.fetchAllocatedAccounts())
           .thenAnswer((_) async => expectedResponse);
       //act
-      await allocatedAccountsRepositoryImpl.fetchAllocatedAccounts(
-          accountListingReqModel: any());
+      // AllocatedAccountsReqEntity accountsReqEntity = AllocatedAccountsReqEntity(pageSize: 10,pageNumber: 1);
+      await allocatedAccountsRepositoryImpl.fetchAllocatedAccounts(any());
       //assert
       // verify(mockNetworkConnectivityInfo.isConnected);
       expect(mockNetworkConnectivityInfo.isConnected, equals(true));
@@ -84,16 +89,60 @@ void main() {
       final jsonString = await file.readAsString();
       final data = json.decode(jsonString);
       var expectedResponse = AllocatedAccountRespModel.fromJson(data);
+
+      var resModel1 = AllocatedAccountModel(
+          loanAccountNumber: '',
+          firstName: '',
+          middleName: '',
+          fatherName: '',
+          lastName: '',
+          accountStatus: 'PD',
+          overdueDemand: 0,
+          currentDemand: 0,
+          riskRating: '',
+          openingDPD: '',
+          currentDPD: '',
+          isCCReferred: false,
+          dueDate: '',
+          badDebtDate: '',
+          lastEMIDate: '',
+          dlDate: '',
+          disposalLossAmount: 0,
+          disposalLossDate: '');
+      var response = AllocatedAccountRespModel(
+          status: 'success',
+          data: AllocatedAccountDataResp(
+              allocatedAccounts: [resModel1], totalCount: 100));
+
+      var resEntity1 = AllocatedAccountEntity(
+          accountName: '',
+          ccReferred: false,
+          loanAccountNumber: '',
+          amount: '0',
+          dDate: '',
+          lastEmiDate: '',
+          caseType: CaseType.PD,
+          currentDPD: '',
+          currentDemand: '0',
+          openingDPD: '',
+          riskRatingText: '',
+          riskType: RiskType.none,
+          riskRatingColor:
+              allocatedAccountsRepositoryImpl.getRiskType('').riskTypeColor);
+
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockAllocatedAccountApi.fetchAllocatedAccounts(
-          pageNumber: 1,
-          pageSize: 10)).thenAnswer((_) => Future.value(expectedResponse));
-      final result = await allocatedAccountsRepositoryImpl
-          .fetchAllocatedAccounts(accountListingReqModel: any());
+      when(() => mockAllocatedAccountApi.fetchAllocatedAccounts())
+          .thenAnswer((_) => Future.value(response));
+      // AllocatedAccountsReqEntity accountsReqEntity =
+      //     AllocatedAccountsReqEntity(null);
+      Result<AllocatedAccountDataEntity> result =
+          await allocatedAccountsRepositoryImpl.fetchAllocatedAccounts(null);
       //Assert
-      expect(result, equals(expectedResponse));
+      expect(result.status, Status.Success);
+      expect((result as Success<AllocatedAccountDataEntity>).data,
+          AllocatedAccountDataEntity([resEntity1], response.data.totalCount));
     });
 
     /* test("Allocated Account Offline Success Response", () async {
@@ -142,9 +191,8 @@ void main() {
           'BD');
       offlineListAllocatedAccounts.add(allocatedAccountDB);
       // Stub the `sound` method.
-      when(() => allocatedAccountsRepositoryImpl
-              .mapAccountListingOfflineEntity(offlineListAllocatedAccounts))
-          .thenAnswer((_) => listAllocatedAccounts);
+      when(() => allocatedAccountsRepositoryImpl.mapAccountListingOfflineEntity(
+          offlineListAllocatedAccounts)).thenReturn(listAllocatedAccounts);
 
       //Assert
       verify(() => allocatedAccountsRepositoryImpl

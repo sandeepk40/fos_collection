@@ -2,10 +2,13 @@ import 'package:equatable/equatable.dart';
 
 import 'package:fos_collection/core/collection_enums.dart';
 
-class AllocatedAccountOfflineDataEntity {
+class AllocatedAccountOfflineDataEntity with EquatableMixin {
    final List<AllocatedAccountOfflineEntity> allocatedAccounts;
    final int? totalCount;
    AllocatedAccountOfflineDataEntity(this.allocatedAccounts, this.totalCount);
+
+  @override
+  List<Object?> get props => [allocatedAccounts, totalCount];
 }
 
 class AllocatedAccountOfflineEntity with EquatableMixin {

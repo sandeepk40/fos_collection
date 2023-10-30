@@ -2,50 +2,37 @@
 // import 'package:fos_collection/features/accounts/data/model/account_listing_response_model.dart';
 // import 'package:realm/realm.dart';
 
-import 'package:fos_collection/features/allocated_accounts/data/model/allocated_account_response_model.dart';
+import 'package:fos_collection/core/constants/app_constants.dart';
+import 'package:fos_collection/features/allocated_accountsync/data/models/allocated_account_db.dart';
+import 'package:realm/realm.dart';
 
 abstract class AllocatedAccountsDbDataSource {
-  void saveAccountListing(List<AllocatedAccountModel> accountList);
-  List<AllocatedAccountModel> fetchAccountListing();
+  List<AllocatedAccountDB> fetchAccountListing(
+      int currentPage, int itemsPerPage);
 }
 
 class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
-  // late Realm realm;
+  late Realm realm;
 
-  // AccountListingDbDataSourceImpl([Realm? realmObject]) {
-  //   // realm = realmObject ?? RealmHelper().openRealm();
-  // }
-
-  @override
-  List<AllocatedAccountModel> fetchAccountListing()  {
-    List<AllocatedAccountModel> list =[];
-    // return realm.all<AccountListingModel>().toList();
-    return list;
+  AllocatedAccountsDbDataSourceImpl([Realm? realmObject]) {
+    realm = realmObject ??
+        Realm(Configuration.local(
+          [
+            AllocatedAccountDB.schema,
+          ],
+          schemaVersion: databaseSchemaVersion,
+        ));
   }
 
   @override
-  void saveAccountListing(List<AllocatedAccountModel> accountList) {
-    // var list = accountList.map((account) {
-    //   return AccountListingModel(
-    //     // account.hpaNumber,
-    //     // account.customerFirstName,
-    //     // account.customerLastName,
-    //     // account.riskRating,
-    //     // customerMiddleName: account.customerMiddleName,
-    //     // overDueDemand: account.overDueDemand,
-    //     // currentDemand: account.currentDemand,
-    //     // dueDate: account.dueDate,
-    //     // openingDpd: account.openingDpd,
-    //     // currentDpd: account.currentDpd,
-    //     // isCCReferred: account.isCCReferred,
-    //     // badDebtDate: account.badDebtDate,
-    //     // disposalLossAmount: account.disposalLossAmount,
-    //     // dlDate: account.dlDate,
-    //   );
-    // }).toList();
-
-    // realm.write(() {
-    //   // realm.addAll(list, update: true);
-    // });
+  List<AllocatedAccountDB> fetchAccountListing(
+      int currentPage, int itemsPerPage) {
+    var accountList = realm
+        .all<AllocatedAccountDB>()
+        //TODO: Skip and take is not supported in the Realm 1.2.0 version for pagination
+        // .skip(currentPage * itemsPerPage)
+        // .take(itemsPerPage)
+        .toList();
+    return accountList;
   }
 }

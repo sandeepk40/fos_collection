@@ -229,8 +229,6 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
           final List<String>? subCategory = element.subCategories?.where((element) => element.isSelected).toList().map((e) => e.name).toList();
           mapFilter.putIfAbsent(element.type, subCategory as List<String>? Function());
         });
-        
-
 
         bloc.add(GetAccountListingEvent(AllocatedAccountsReqModel(
             allocationUser: "0001",

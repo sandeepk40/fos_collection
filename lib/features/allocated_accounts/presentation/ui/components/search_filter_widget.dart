@@ -1,11 +1,13 @@
 import 'package:dls/assets/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/main_filter_category_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/search_filter_entity.dart';
 import 'package:fos_collection/features/allocated_accounts//presentation/ui/components/item_search_filter_widget.dart';
 
 import '../../../../account_filter/domain/entities/mainfiltercategory.dart';
+import '../../../../account_filter/presentation/bloc/filter_bloc.dart';
 import '../../../../account_filter/presentation/ui/screens/filter_screen.dart';
 
 class SearchFilterWidget extends StatelessWidget {
@@ -45,7 +47,10 @@ class SearchFilterWidget extends StatelessWidget {
                       backgroundColor: Colors.white,
                       clipBehavior: Clip.antiAliasWithSaveLayer,
                       builder: (BuildContext context){
-                        return FilterScreen();
+                        return BlocProvider(
+                          create: (context) => FilterBloc()..add(FetchFilterDataEvent()),
+                          child: FilterScreen(),
+                        );
                       });
                   future.then((List<MainFilterCategory>?  list) => selectedFilterClosure!(list!));
 

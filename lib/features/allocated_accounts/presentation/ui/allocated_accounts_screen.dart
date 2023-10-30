@@ -28,7 +28,7 @@ class AllocatedAccountsPage extends StatelessWidget {
       create: (context) =>
       AllocatedAccountsBloc()..add( GetAllocatedAccountsEvent()),
       child: const AllocatedAccountsView(),
-    );;
+    );
   }
 }
 

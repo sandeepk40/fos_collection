@@ -11,10 +11,7 @@ class AllocatedAccountsReqModel {
   String? sortBy;
   String? sortOrder;
   String? searchText;
-
-
-
-
+  
   AllocatedAccountsReqModel(
       {this.allocationUser,
       this.lastSynchDate,

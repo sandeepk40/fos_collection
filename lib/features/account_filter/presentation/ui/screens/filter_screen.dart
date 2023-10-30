@@ -67,7 +67,7 @@ class _FilterScreenState extends State<FilterScreen> {
                   Expanded(
                       child: Center(
                           child: Text(
-                    getTranslated(context, "filter_and_sort"),
+                    "Filter & Sort",
                     style: AppFonts.georamaSemiBold16,
                   ))),
                   IconButton(

@@ -58,8 +58,8 @@ void main() {
         'emits AllocatedAccountsLoadedState when GetAllocatedAccountsEvent is added',
         () async {
       // Arrange
-      when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(
-          any())).thenAnswer(
+      when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
+          .thenAnswer(
         (_) => Future.value(
           Success(AllocatedAccountDataEntity(
             listAllocatedAccounts,
@@ -69,11 +69,11 @@ void main() {
       );
       // Act
       allocatedAccountsBloc.add(GetAllocatedAccountsEvent());
-      await untilCalled(() => mockAllocatedAccountsRepository
-          .fetchAllocatedAccounts(any()));
+      await untilCalled(
+          () => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()));
       // Assert
-      verify(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(
-          any()));
+      verify(
+          () => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()));
     });
 
     test(
@@ -81,8 +81,8 @@ void main() {
         () async {
       // Arrange
       List<AllocatedAccountEntity> allocatedAccounts = [];
-      when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(
-          any())).thenAnswer(
+      when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
+          .thenAnswer(
         (_) => Future.value(
           Success(AllocatedAccountDataEntity(
             allocatedAccounts,
@@ -92,18 +92,18 @@ void main() {
       );
       // Act
       allocatedAccountsBloc.add(GetAllocatedAccountsEvent());
-      await untilCalled(() => mockAllocatedAccountsRepository
-          .fetchAllocatedAccounts(any()));
+      await untilCalled(
+          () => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()));
       // Assert
-      verify(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(
-          any()));
+      verify(
+          () => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()));
     });
 
     test('Bloc States Verify when GetAllocatedAccountsEvent is added',
         () async {
       // Arrange
-      when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(
-          any())).thenAnswer(
+      when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
+          .thenAnswer(
         (_) => Future.value(
           Success(AllocatedAccountDataEntity(
             listAllocatedAccounts,
@@ -125,8 +125,7 @@ void main() {
 
     test('Bloc Error States Verify when GetAllocatedAccountsEvent is added',
         () async {
-      when(() => mockAllocatedAccountsRepository
-              .fetchAllocatedAccounts(any()))
+      when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
           .thenAnswer((_) => Future.value(
                 Fail(ErrorResponse("", [""])),
               ));
@@ -144,8 +143,8 @@ void main() {
         'Bloc States Verify with CurrentPage 2 when GetAllocatedAccountsEvent is added',
         () async {
       // Arrange
-      when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(
-          any())).thenAnswer(
+      when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
+          .thenAnswer(
         (_) => Future.value(
           Success(AllocatedAccountDataEntity(
             listAllocatedAccounts,
@@ -169,5 +168,20 @@ void main() {
       ];
       expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
     });
+
+    /*test(
+        'Reset List when ResetAllocatedAccountListEvent is added',
+            () async {
+          // Arrange
+          List<AllocatedAccountEntity> allocatedAccounts = [];
+          when(() => allocatedAccountsBloc.resetAllocatedAccountList()).thenAnswer(
+                (_) => ()
+          );
+          // Act
+          allocatedAccountsBloc.add(ResetAllocatedAccountListEvent());
+          // Assert
+          verify(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(
+              any()));
+        });*/
   });
 }

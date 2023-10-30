@@ -1,6 +1,4 @@
 import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:fos_collection/core/collection_enums.dart';
 import 'package:fos_collection/core/extensions/enum_extensions.dart';
@@ -9,7 +7,6 @@ import 'package:fos_collection/features/allocated_accounts/domain/entities/alloc
 import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_request_entity.dart';
 import 'package:fos_collection/features/allocated_accountsync/data/models/allocated_account_db.dart';
 import 'package:network/repository/models/result.dart';
-import 'package:path/path.dart' as path;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fos_collection/features/allocated_accounts/data/datasource/local/allocated_accounts_db_datasource.dart';
 import 'package:fos_collection/features/allocated_accounts/data/datasource/remote/allocated_account_api.dart';

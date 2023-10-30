@@ -5,7 +5,7 @@ import '../../model/master_allocated_accounts_filter_db.dart';
 import '../../model/master_filter_response_model.dart';
 
 abstract class FiltersDbDataSource {
-  void saveFilters(List<MasterAllocatedAccountsFilterDB> filterData);
+  bool saveFilters(List<MasterAllocatedAccountsFilterDB> filterData);
 
   List<MasterAllocatedAccountsFilterDB> fetchFilters();
 }
@@ -24,14 +24,19 @@ class FiltersDbDataSourceImpl extends FiltersDbDataSource {
   }
 
   @override
-  void saveFilters(List<MasterAllocatedAccountsFilterDB> filterData) {
+  bool saveFilters(List<MasterAllocatedAccountsFilterDB> filterData) {
     if (filterData.isEmpty) {
-      return;
+      return false;
     }
-    realm.write(() {
-      realm.deleteAll<MasterAllocatedAccountsFilterDB>();
-      realm.addAll(filterData, update: true);
-    });
+    try {
+      realm.write(() {
+        realm.deleteAll<MasterAllocatedAccountsFilterDB>();
+        realm.addAll(filterData, update: true);
+      });
+      return true;
+    } catch (e) {
+      return false;
+    }
   }
 
   @override

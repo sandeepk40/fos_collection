@@ -41,7 +41,7 @@ class _CollectionHomeScreenState extends State<CollectionHomeScreen> {
             accountSyncManager: AllocatedAccountSyncManagerImpl(
                 accountSyncRepository: AllocatedAccountSyncRepositoryImpl(),
                 storage: Storage.localManager))
-          ..add(const StartAccountSyncEvent()),
+          ..add(StartAccountSyncEvent()),
         child: Scaffold(
           appBar: AppBar(
             title: const Text("Collection App"),

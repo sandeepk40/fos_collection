@@ -5,8 +5,6 @@ abstract class CollectionHomeEvent extends Equatable {
 }
 
 class StartAccountSyncEvent extends CollectionHomeEvent {
-  const StartAccountSyncEvent();
-
   @override
   List<Object?> get props => [];
 }

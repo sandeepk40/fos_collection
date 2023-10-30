@@ -224,13 +224,13 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
       selectedFilterClosure: (value) {
         AllocatedAccountsBloc bloc = BlocProvider.of<AllocatedAccountsBloc>(context);
 
-        var mapFilter = Map<String,List<String>?>();
+        var mapFilter = <String,List<String>?>{};
         value.forEach((element) {
           final List<String>? subCategory = element.subCategories?.where((element) => element.isSelected).toList().map((e) => e.name).toList();
           mapFilter.putIfAbsent(element.type, subCategory as List<String>? Function());
         });
+        
 
-        print("mapFilter =>$mapFilter");
 
         bloc.add(GetAccountListingEvent(AllocatedAccountsReqModel(
             allocationUser: "0001",

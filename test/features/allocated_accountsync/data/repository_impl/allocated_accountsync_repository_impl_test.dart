@@ -51,7 +51,7 @@ void main() {
             allocatedAccounts: [resModel1], totalCount: 100));
     when(() => mockApi.fetchAllocatedAccountsForOffline('12345', null, 0, 50))
         .thenAnswer((_) => Future.value(response));
-    when(() => mockDBSource.storeAllocatedAccounts([]))
+    when(() => mockDBSource.storeAllocatedAccounts(any()))
         .thenAnswer((_) => true);
 
     // Act

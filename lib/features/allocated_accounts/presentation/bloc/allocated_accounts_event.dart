@@ -9,11 +9,6 @@ abstract class AllocatedAccountsEvent extends Equatable {
 }
 
 class GetAllocatedAccountsEvent extends AllocatedAccountsEvent {}
-class GetAccountListingEvent extends AllocatedAccountsEvent {
-   GetAccountListingEvent(this.accountListingReqModel);
 
-  final AllocatedAccountsReqModel accountListingReqModel;
+class ResetAllocatedAccountListEvent extends AllocatedAccountsEvent {}
 
-  @override
-  List<Object> get props => [accountListingReqModel];
-}

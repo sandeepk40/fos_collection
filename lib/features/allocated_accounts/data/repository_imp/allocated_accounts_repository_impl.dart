@@ -1,87 +1,87 @@
-import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:fos_collection/core/collection_enums.dart';
-import 'package:fos_collection/core/error/collection_exception.dart';
 import 'package:fos_collection/core/extensions/enum_extensions.dart';
+import 'package:fos_collection/core/utils/date_time_helper.dart';
+import 'package:fos_collection/core/utils/network_helper.dart';
 import 'package:fos_collection/features/allocated_accounts/data/datasource/local/allocated_accounts_db_datasource.dart';
-import 'package:fos_collection/features/allocated_accounts/data/datasource/remote/allocated_accounts_datasource.dart';
-import 'package:fos_collection/features/allocated_accounts/data/model/allocated_account_response_model.dart';
-import 'package:fos_collection/features/allocated_accounts/data/model/allocated_accounts_request_model.dart';
-import 'package:fos_collection/features/allocated_accounts/data/model/allocated_accounts_response_model.dart';
+import 'package:fos_collection/features/allocated_accounts/data/datasource/remote/allocated_account_api.dart';
+import 'package:fos_collection/features/allocated_accounts/data/model/allocated_account_resp_model.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart';
+import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_request_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/repositories/allocated_accounts_repository.dart';
+import 'package:fos_collection/features/allocated_accountsync/data/models/allocated_account_db.dart';
 import 'package:intl/intl.dart';
+import 'package:network/networkmanager/dio_network_manager.dart';
+import 'package:network/repository/models/result.dart';
 import 'package:network/utils/connectivity_info.dart';
 
 class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
-  final AllocatedAccountsDataSource accountListingDataSource;
   final NetworkConnectivityInfo networkInfo;
   final AllocatedAccountsDbDataSource accountListingDbDataSource;
-  int currentPage = 1;
+  late final AllocatedAccountApi _allocatedAccountApi;
 
-  AllocatedAccountsRepositoryImpl({
-    required this.accountListingDataSource,
-    required this.networkInfo,
-    required this.accountListingDbDataSource,
-  });
+  AllocatedAccountsRepositoryImpl(
+      {required this.networkInfo,
+      required this.accountListingDbDataSource,
+      AllocatedAccountApi? allocatedAccountApi}) {
+    // _allocatedAccountApi = allocatedAccountApi ?? AllocatedAccountApi(DioClient().dio);
+    _allocatedAccountApi = AllocatedAccountApi(DioHelper.getDioClient());
+  }
+
+  AllocatedAccountDataEntity fetchAllocatedAccountListingOffline(
+      {AllocatedAccountsReqEntity? accountListingReqModel}) {
+    List<AllocatedAccountDB> accountList =
+        accountListingDbDataSource.fetchAccountListing(
+            accountListingReqModel?.pageNumber ?? 0,
+            accountListingReqModel?.pageSize ?? 10);
+    List<AllocatedAccountEntity> accountListEntity =
+        mapAccountListingOfflineEntity(accountList);
+    return AllocatedAccountDataEntity(accountListEntity, accountList.length);
+  }
 
   @override
-  Future<Either<CollectionException, List<AllocatedAccountEntity>>>
-      fetchAccountListing(
-          {AllocatedAccountsReqModel? accountListingReqModel}) async {
-    if (await networkInfo.isConnected == false) {
-      return Right(getAccountListingOffline());
+  Future<Result<AllocatedAccountDataEntity>> fetchAllocatedAccounts(
+      {AllocatedAccountsReqEntity? accountListingReqModel}) async {
+    if (await networkInfo.isConnected() == false) {
+      return Result.success(fetchAllocatedAccountListingOffline(
+          accountListingReqModel: accountListingReqModel));
     }
-    try {
-      var listAccountsData = await accountListingDataSource.fetchAccountListing(
-          accountListingReqModel: accountListingReqModel);
-      List<AllocatedAccountEntity> listAccounts = [];
-      listAccounts = listAccountsData.data != null
-          ? mapAccountListingEntity(listAccountsData.data!.account)
-          : [];
-      return Right(listAccounts);
-    } catch (e) {
-      DioException exception = e as DioException;
-
-      return Left(getServiceError(exception));
+    AllocatedAccountRespModel response =
+        await _allocatedAccountApi.fetchAllocatedAccounts();
+    switch (checkResponseStatus(response.status)) {
+      case APIStatus.success:
+        List<AllocatedAccountEntity> accounts =
+            mapAccountListingEntity(response.data.allocatedAccounts ?? []);
+        return Result.success(
+            AllocatedAccountDataEntity(accounts, response.data.totalCount));
+      case APIStatus.failure:
+        return Result.failure(response.errorResponse);
     }
   }
 
-  CollectionException getServiceError(DioException exception) {
-    String errCode = "";
-    String errMsg = "";
-    switch (exception.type) {
-      case DioExceptionType.connectionError:
-        errCode = "1001";
-        errMsg = "Connection Error";
-        break;
-      case DioExceptionType.connectionTimeout:
-        errCode = "1002";
-        errMsg = "Connection Timeout";
-        break;
-      case DioExceptionType.receiveTimeout:
-        errCode = "1003";
-        errMsg = "Received Timeout Error";
-        break;
-      case DioExceptionType.sendTimeout:
-        errCode = "1004";
-        errMsg = "Send Timeout Error";
-        break;
-      case DioExceptionType.badResponse:
-        errCode = "1005";
-        errMsg = "Bad Response Error";
-        break;
-      case DioExceptionType.badCertificate:
-        errCode = "1006";
-        errMsg = "Bad Certificate Error";
-        break;
-      case DioExceptionType.unknown:
-        errCode = "1007";
-        errMsg = "Unknown Error";
-        break;
-    }
-
-    return ServiceError(errCode, errMsg);
+  List<AllocatedAccountEntity> mapAccountListingOfflineEntity(
+      List<AllocatedAccountDB> accountListing) {
+    return accountListing
+        .map((account) => AllocatedAccountEntity(
+            loanAccountNumber: account.hpaNumber,
+            accountName:
+                '${account.firstName.toString()} ${(account.middleName ?? "")} ${account.lastName}',
+            amount: account.amount.toStringAsFixed(0),
+            currentDemand: account.currentDemand?.toStringAsFixed(0),
+            riskType: getRiskType(account.riskRating),
+            dDate: account.dDate != null
+                ? DateFormat('dd MMM yyyy').format(account.dDate!)
+                : '',
+            ccReferred: account.ccReferred,
+            openingDPD: account.openingDpd.toString(),
+            currentDPD: account.currentDpd.toString(),
+            lastEmiDate: account.lastEmiDate != null
+                ? DateFormat('dd MMM yyyy').format(account.lastEmiDate!)
+                : '',
+            caseType: CaseType.values.byName(account.accountStatus.toString()),
+            riskRatingText: getRiskType(account.riskRating).riskTypeText,
+            riskRatingColor: getRiskType(account.riskRating).riskTypeColor))
+        .toList();
   }
 
   List<AllocatedAccountEntity> mapAccountListingEntity(
@@ -89,65 +89,54 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
     return accountListing
         .map((account) => AllocatedAccountEntity(
             loanAccountNumber: account.loanAccountNumber,
-            accountName: account.firstName +
+            accountName: account.firstName.toString() +
                 (account.middleName ?? "") +
                 account.lastName,
-            amount: (account.accountStatus == CaseType.dl.name)
-                ? account.disposalLossAmount ?? 0
-                : account.overdueDemand ?? 0,
-            currentDemand: account.currentDemand,
+            amount: (account.accountStatus.toString() == CaseType.DL.name)
+                ? account.disposalLossAmount != null
+                    ? account.disposalLossAmount!.toStringAsFixed(0)
+                    : "0"
+                : account.overdueDemand != null
+                    ? account.overdueDemand!.toStringAsFixed(0)
+                    : "0",
+            currentDemand: account.currentDemand?.toStringAsFixed(0),
             riskType: getRiskType(account.riskRating),
-            dDate: (account.accountStatus == CaseType.dl.name)
+            dDate: (account.accountStatus == CaseType.DL.name)
                 ? account.disposalLossDate != null
-                    ? DateFormat('dd MMM yyyy').format(
-                        DateTime.fromMicrosecondsSinceEpoch(
-                            account.disposalLossDate! * 1000))
+                    ? account.disposalLossDate ?? ''
                     : ''
-                : account.accountStatus == CaseType.bd.name
+                : account.accountStatus == CaseType.BD.name
                     ? account.badDebtDate != null
-                        ? DateFormat('dd MMM yyyy').format(
-                            DateTime.fromMicrosecondsSinceEpoch(
-                                account.badDebtDate! * 1000))
+                        ? account.badDebtDate ?? ''
                         : ''
                     : account.dueDate != null
-                        ? DateFormat('dd MMM yyyy').format(
-                            DateTime.fromMicrosecondsSinceEpoch(
-                                account.dueDate! * 1000))
+                        ? account.dueDate ?? ''
                         : '',
             ccReferred: account.isCCReferred,
             openingDPD: account.openingDPD,
             currentDPD: account.currentDPD,
-            lastEmiDate: account.lastEmiDate != null
-                ? DateFormat('dd MMM yyyy').format(
-                    DateTime.fromMicrosecondsSinceEpoch(account.lastEmiDate! * 1000))
-                : "",
-            caseType: CaseType.values.byName(account.accountStatus),
+            lastEmiDate:
+                account.lastEMIDate != null ? account.lastEMIDate ?? '' : "",
+            caseType: CaseType.values.byName(account.accountStatus.toString()),
             riskRatingText: getRiskType(account.riskRating).riskTypeText,
             riskRatingColor: getRiskType(account.riskRating).riskTypeColor))
         .toList();
   }
 
-  RiskType getRiskType(int riskRating) {
+  RiskType getRiskType(String riskRating) {
     switch (riskRating) {
-      case 1:
+      case 'Very Low Risk':
         return RiskType.veryLowRisk;
-      case 2:
+      case 'Low Risk':
         return RiskType.lowRisk;
-      case 3:
+      case 'Medium Risk':
         return RiskType.mediumRisk;
-      case 4:
+      case 'High Risk':
         return RiskType.highRisk;
-      case 5:
+      case 'Very High Risk':
         return RiskType.veryHighRisk;
       default:
         return RiskType.none;
     }
-  }
-
-  List<AllocatedAccountEntity> getAccountListingOffline() {
-    // AllocatedAccountsResponseModel list =
-    //     accountListingDbDataSource.fetchAccountListing();
-    List<AllocatedAccountEntity> resultList = [];
-    return resultList;
   }
 }

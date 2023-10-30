@@ -48,7 +48,7 @@ class RiskTypeWidget extends StatelessWidget {
               ),
         isCCReferred
             ? OfferTagWidget(
-                text: getTranslated(context, "is_cc_referred"),
+                text: AllocatedAccountsConstants.kCcReffered,
                 statusFillColor: AppColor.primary_black,
                 // isLeftClip: true,
               )

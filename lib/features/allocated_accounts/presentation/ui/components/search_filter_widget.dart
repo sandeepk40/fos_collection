@@ -13,7 +13,7 @@ import '../../../../account_filter/presentation/ui/screens/filter_screen.dart';
 class SearchFilterWidget extends StatelessWidget {
   final SearchFilterEntity searchFilterModel;
   final Function? itemSelection;
-  final Function(List<MainFilterCategoryEntity>)? selectedFilterClosure;
+  final Function(List<MainFilterCategory>)? selectedFilterClosure;
   final double borderWidth;
   final double spaceBetweenItems;
 

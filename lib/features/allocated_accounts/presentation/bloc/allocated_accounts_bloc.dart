@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:equatable/equatable.dart';
 import 'package:bloc/bloc.dart';
 import 'package:fos_collection/core/error/collection_exception.dart';
+import 'package:fos_collection/features/account_filter/domain/entities/mainfiltercategory.dart';
 import 'package:fos_collection/features/allocated_accounts/data/datasource/local/allocated_accounts_db_datasource.dart';
 import 'package:fos_collection/features/allocated_accounts/data/datasource/remote/allocated_accounts_datasource.dart';
 import 'package:fos_collection/features/allocated_accounts/data/repository_imp/allocated_accounts_repository_impl.dart';
@@ -11,6 +12,8 @@ import 'package:meta/meta.dart';
 import 'package:network/networkmanager/dio_network_manager.dart';
 import 'package:network/utils/connectivity_info.dart';
 import 'package:fos_collection/features/allocated_accounts/data/model/allocated_accounts_request_model.dart';
+
+import '../../domain/entities/main_filter_category_entity.dart';
 
 part 'allocated_accounts_event.dart';
 part 'allocated_accounts_state.dart';

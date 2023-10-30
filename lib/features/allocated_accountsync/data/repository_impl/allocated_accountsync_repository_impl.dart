@@ -15,14 +15,14 @@ class AllocatedAccountSyncRepositoryImpl implements AllocatedAccountSyncReposito
 
   AllocatedAccountSyncRepositoryImpl(
       [AllocatedAccountSyncApi? accountSyncApi, AllocatedAccountSyncDBSource? accountSyncDb]) {
+
     Dio dio = Dio(
       BaseOptions(
-        baseUrl: "http://localhost:3001/",
+        baseUrl: "https://api-dev.mmfsl.com/",
         responseType: ResponseType.json,
       ),
     );
     // DioClient().dio;
-    dio.options.baseUrl = "http://localhost:3001/";
     _accountSyncApi = accountSyncApi ?? AllocatedAccountSyncApi(dio);
     _accountSyncDb = accountSyncDb ?? AllocatedAccountSyncDBSourceImpl();
   }

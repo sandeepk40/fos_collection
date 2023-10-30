@@ -2,10 +2,13 @@ import 'package:equatable/equatable.dart';
 
 import 'package:fos_collection/core/collection_enums.dart';
 
-class AllocatedAccountOfflineDataEntity {
+class AllocatedAccountOfflineDataEntity with EquatableMixin {
    final List<AllocatedAccountOfflineEntity> allocatedAccounts;
    final int? totalCount;
    AllocatedAccountOfflineDataEntity(this.allocatedAccounts, this.totalCount);
+
+  @override
+  List<Object?> get props => [allocatedAccounts, totalCount];
 }
 
 class AllocatedAccountOfflineEntity with EquatableMixin {
@@ -80,43 +83,43 @@ class AllocatedAccountOfflineEntity with EquatableMixin {
 
   AllocatedAccountOfflineEntity({
     required this.firstName,
-    required this.middleName,
+    this.middleName,
     required this.lastName,
     required this.loanAccountNumber,
     required this.amount,
-    required this.currentDemand,
+    this.currentDemand,
     required this.riskRating,
     required this.dDate,
-    required this.ccReferred,
-    required this.openingDpd,
-    required this.currentDpd,
-    required this.lastEmiDate,
+    this.ccReferred,
+    this.openingDpd,
+    this.currentDpd,
+    this.lastEmiDate,
     required this.accountStatus,
-    required this.newAllocation,
-    required this.openPTP,
-    required this.brokenPTP,
-    required this.assetClassificationNPA,
-    required this.fullyPaid,
-    required this.partiallyPaid,
-    required this.unpaidForThisMonth,
-    required this.nextDueDay,
-    required this.ageing,
-    required this.paymentFrequency,
-    required this.nachStatus,
-    required this.nonStarter,
-    required this.supervisorVisitNeeded,
-    required this.isPresettlementApproved,
-    required this.isSettlementApproved,
-    required this.legalInitiated,
-    required this.thirtyPlusSixMonthOnBook,
-    required this.afc,
-    required this.isFollowup,
-    required this.forwardFlow,
-    required this.rollBack,
-    required this.normalised,
-    required this.stabilised,
-    required this.lastTwoMonthNoMovement,
-    required this.lastThreeMonthNoMovement,
+    this.newAllocation,
+    this.openPTP,
+    this.brokenPTP,
+    this.assetClassificationNPA,
+    this.fullyPaid,
+    this.partiallyPaid,
+    this.unpaidForThisMonth,
+    this.nextDueDay,
+    this.ageing,
+    this.paymentFrequency,
+    this.nachStatus,
+    this.nonStarter,
+    this.supervisorVisitNeeded,
+    this.isPresettlementApproved,
+    this.isSettlementApproved,
+    this.legalInitiated,
+    this.thirtyPlusSixMonthOnBook,
+    this.afc,
+    this.isFollowup,
+    this.forwardFlow,
+    this.rollBack,
+    this.normalised,
+    this.stabilised,
+    this.lastTwoMonthNoMovement,
+    this.lastThreeMonthNoMovement,
     // required this.fatherName,
     // required this.allocationDate,
     // required this.lastRecieptDate,

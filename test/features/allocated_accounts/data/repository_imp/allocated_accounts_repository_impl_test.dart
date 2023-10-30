@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:dio/dio.dart';
@@ -7,7 +8,6 @@ import 'package:fos_collection/features/allocated_accounts/data/repository_imp/a
 import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_request_entity.dart';
 import 'package:fos_collection/features/allocated_accountsync/data/models/allocated_account_db.dart';
-import 'package:network/networkmanager/dio_network_manager.dart';
 import 'package:network/repository/models/result.dart';
 import 'package:path/path.dart' as path;
 import 'package:flutter_test/flutter_test.dart';
@@ -172,6 +172,8 @@ void main() {
           data: AllocatedAccountDataResp(
               allocatedAccounts: [resModel1], totalCount: 100));
 
+
+      List<AllocatedAccountEntity> listAllocatedAccountEntity = [];
       var resEntity1 = AllocatedAccountEntity(
           accountName: '',
           ccReferred: false,
@@ -187,15 +189,20 @@ void main() {
           riskType: RiskType.none,
           riskRatingColor:
               allocatedAccountsRepositoryImpl.getRiskType('').riskTypeColor);
+      listAllocatedAccountEntity.add(resEntity1);
+      AllocatedAccountDataEntity allocatedAccountDataEntity  = AllocatedAccountDataEntity(listAllocatedAccountEntity, listAllocatedAccountEntity.length);
 
+      List<AllocatedAccountDB> list = [];
+      AllocatedAccountDB allocatedAccountDB = AllocatedAccountDB('', '', 0, '', '', DateTime.now(), 'PD');
+      list.add(allocatedAccountDB);
+      AllocatedAccountsReqEntity allocatedAccountsReqEntity = AllocatedAccountsReqEntity();
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(false));
-      when(() => mockAllocatedAccountApi.fetchAllocatedAccounts())
-          .thenAnswer((_) => Future.value(response));
+      when(() => mockAllocatedAccountsDbDataSource.fetchAccountListing(0, 10))
+          .thenReturn(list);
       //Assert
-      Result<AllocatedAccountDataEntity> result =
-          await allocatedAccountsRepositoryImpl.fetchAllocatedAccounts(null);
+      Result<AllocatedAccountDataEntity> result = await allocatedAccountsRepositoryImpl.fetchAllocatedAccounts(allocatedAccountsReqEntity);
       //Assert
       expect(result.status, Status.Success);
     });

@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fos_collection/core/constants/app_colors.dart';
 import 'package:fos_collection/core/extensions/context_extensions.dart';
+import 'package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/filter_category_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/search_filter_entity.dart';
@@ -59,12 +60,12 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          getTranslated(context, "allocated_accounts_title"),
+          AllocatedAccountsConstants.kAllocatedAccounts,
           style: Theme.of(context).textTheme.titleMedium,
         ),
         casesCount != 0
             ? Text(
-                '${casesCount} ${getTranslated(context, "cases")}',
+                '${casesCount} ${AllocatedAccountsConstants.kCases}',
                 style: Theme.of(context).textTheme.bodyMedium,
               )
             : const SizedBox()
@@ -243,10 +244,10 @@ class FilterWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     FilterCategoryEntity listItemSort = FilterCategoryEntity(
-        categoryName: getTranslated(context, "sort_by"),
+        categoryName: AllocatedAccountsConstants.kSortBy,
         filterCategoryType: FilterCategoryType.sort);
     FilterCategoryEntity listItemFilter = FilterCategoryEntity(
-        categoryName: getTranslated(context, "filter"),
+        categoryName: AllocatedAccountsConstants.kFilter,
         filterCategoryType: FilterCategoryType.filter,
         isSelected: true,
         count: 2);

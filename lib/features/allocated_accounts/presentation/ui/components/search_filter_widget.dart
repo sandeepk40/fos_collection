@@ -5,10 +5,13 @@ import 'package:fos_collection/features/allocated_accounts/domain/entities/main_
 import 'package:fos_collection/features/allocated_accounts/domain/entities/search_filter_entity.dart';
 import 'package:fos_collection/features/allocated_accounts//presentation/ui/components/item_search_filter_widget.dart';
 
+import '../../../../account_filter/domain/entities/mainfiltercategory.dart';
+import '../../../../account_filter/presentation/ui/screens/filter_screen.dart';
+
 class SearchFilterWidget extends StatelessWidget {
   final SearchFilterEntity searchFilterModel;
   final Function? itemSelection;
-  final Function(List<MainFilterCategoryEntity>)? selectedFilterClosure;
+  final Function(List<MainFilterCategory>)? selectedFilterClosure;
   final double borderWidth;
   final double spaceBetweenItems;
 
@@ -33,11 +36,19 @@ class SearchFilterWidget extends StatelessWidget {
           children: [
             GestureDetector(
                 onTap: () async {
-                  // context.read<SearchBloc>().add(SearchFilterCategoriesListEvent(
-                  //     isSelectedFilter: true, countFilter: '2'));
-                  print("Filter Selected");
-                  // final List<MainFilterCategory> filterData= await showDialog(context: context, builder: (context) => FilterScreen());
-                  // selectedFilterClosure!(filterData);
+                 Future<List<MainFilterCategory>?> future =  showModalBottomSheet<List<MainFilterCategory>>(context: context,
+                      shape: const RoundedRectangleBorder(
+                        borderRadius: BorderRadius.vertical(
+                          top: Radius.circular(Constants.kSize12),
+                        ),
+                      ),
+                      backgroundColor: Colors.white,
+                      clipBehavior: Clip.antiAliasWithSaveLayer,
+                      builder: (BuildContext context){
+                        return FilterScreen();
+                      });
+                  future.then((List<MainFilterCategory>?  list) => selectedFilterClosure!(list!));
+
                 },
                 child: SearchFilterItem(
                     filterCategory: searchFilterModel.filterItem)),

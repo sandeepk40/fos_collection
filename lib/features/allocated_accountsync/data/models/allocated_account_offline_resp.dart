@@ -10,7 +10,7 @@ class AllocatedAccountOfflineResp {
   late String status;
 
   @JsonKey(name: "data")
-  late AllocatedAccountOfflineDataResp data;
+  late AllocatedAccountOfflineDataResp? data;
 
   @JsonKey(name: "errorCode")
   late String? errorCode;

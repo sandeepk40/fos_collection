@@ -1,0 +1,37 @@
+class AllocatedAccountsConstants {
+  static const String kRiskRatingVeryHigh = 'Very Low Risk';
+  static const String kRiskRatingHigh = 'High Risk';
+  static const String kRiskRatingMedium = 'Medium Risk';
+  static const String kRiskRatingVeryLow = 'Very Low Risk';
+  static const String kRiskRatingLow = 'Low Risk';
+  static const String kPackageName = "fos_collection";
+  static const String kAllocatedAccounts = "Allocated Accounts";
+  static const String kDisposalLossAmount = "DL Amount:";
+  static const String kOverdueDemand = "Overdue Demand:";
+  static const String kCurrentDemand = "Current Demand:";
+  static const String kDueDate = "Due Date";
+  static const String kOpeningDPD = "Opening DPD";
+  static const String kCurrentDPD = "Current DPD";
+  static const String kBadDebtDate = "Bad Debt Date";
+  static const String kDlDate = "DL Date";
+  static const String kLastEmiDate = "Last EMI Date";
+  static const String kHpa = "HPA:";
+  static const String kCcReffered = 'CC Referred';
+  static const String kCases = 'Cases';
+  static const String kSortBy = 'Sort by';
+  static const String kFilter = 'Filter';
+  static const int kPageSize = 10;
+  static const String kVeryLowRisk = 'Very Low Risk';
+  static const String kLowRisk = 'Low Risk';
+  static const String kMediumRisk = 'Medium Risk';
+  static const String kHighRisk = 'High Risk';
+  static const String kVeryHighRisk = 'Very High Risk';
+  static const int kDefaultCaseValue = 0;
+  static const int kDefaultValueOne = 1;
+  static const String kNodataFound = 'No Data Found';
+  static const String kBackButtonLabel = "backButton";
+  static const String kSearchIconLabel = "searchIcon";
+  static const String kMenuIconLabel = "menuIcon";
+  static const String kLastSyncOn = "Last Sync on :";
+  static const String kCurrentlyYouAreOffline = "Currently you are in an Offline Mode.";
+}

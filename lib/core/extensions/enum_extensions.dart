@@ -1,0 +1,40 @@
+import 'package:flutter/material.dart';
+import 'package:fos_collection/core/collection_enums.dart';
+import 'package:fos_collection/core/constants/app_colors.dart';
+import 'package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart';
+
+extension RiskTypeExtension on RiskType {
+  String get riskTypeText {
+    switch (this) {
+      case RiskType.veryLowRisk:
+        return AllocatedAccountsConstants.kRiskRatingVeryLow;
+      case RiskType.lowRisk:
+        return AllocatedAccountsConstants.kRiskRatingLow;
+      case RiskType.mediumRisk:
+        return AllocatedAccountsConstants.kRiskRatingMedium;
+      case RiskType.highRisk:
+        return AllocatedAccountsConstants.kRiskRatingHigh;
+      case RiskType.veryHighRisk:
+        return AllocatedAccountsConstants.kRiskRatingVeryHigh;
+      default:
+        return '';
+    }
+  }
+
+  Color get riskTypeColor {
+    switch (this) {
+      case RiskType.veryLowRisk:
+        return kVeryLowRiskColor;
+      case RiskType.lowRisk:
+        return kLowRiskColor;
+      case RiskType.mediumRisk:
+        return kMediumRiskColor;
+      case RiskType.highRisk:
+        return kHighRiskColor;
+      case RiskType.veryHighRisk:
+        return kVeryHighRiskColor;
+      default:
+        return Colors.transparent;
+    }
+  }
+}

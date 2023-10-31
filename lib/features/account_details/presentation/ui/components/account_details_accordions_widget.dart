@@ -38,7 +38,7 @@ class AccountDetailsAccordionsWidget extends StatelessWidget {
         context.read<AccountDetailsBloc>().add(AccountAccordionExpandEvent(
             isExpanded: isExpanded, accordionIndex: index));
       },
-      isEnable: accordions[index].isEnable,
+      isEnable: accordions[index].isEnable && !(entity.isOffline ?? false),
       title: accordions[index].title,
       content: accordionItemContent(index, entity),
       isExpanded: accordions[index].isExpanded,

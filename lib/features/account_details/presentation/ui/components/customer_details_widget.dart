@@ -1,12 +1,17 @@
 import 'package:dls/assets/constants.dart';
-import 'package:dls/assets/f_o_s_icons_icons.dart';
 import 'package:dls/colors/app_color.dart';
 import 'package:dls/colors/app_theme_context_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:fos_collection/core/constants/app_colors.dart';
+import 'package:fos_collection/features/account_details/domain/entities/account_details_entity.dart';
+import 'package:fos_collection/features/account_details/presentation/ui/components/contact_action_item_widget.dart';
 
 class CustomerDetailsWidget extends StatelessWidget {
-  const CustomerDetailsWidget({Key? key}) : super(key: key);
+  final AccountDetailsEntity accountDetailsEntity;
+  final String? hpaNumber;
+  const CustomerDetailsWidget(
+      {Key? key, required this.accountDetailsEntity, this.hpaNumber = ''})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -25,13 +30,13 @@ class CustomerDetailsWidget extends StatelessWidget {
             tileColor: kLightGreyColor,
             leading: const CircleAvatar(child: Icon(Icons.person)),
             title: Text(
-              "Balram Naidue",
+              "${accountDetailsEntity.customerDetailsEntity?.name()}",
               style: Theme.of(context).textTheme.displayLarge?.copyWith(
                   fontWeight: FontWeight.w600,
                   fontSize: 16,
                   color: context.getColor(AppColor.primary_shadow_black)),
             ),
-            subtitle: Text("HPA: LOREM123456354",
+            subtitle: Text('HPA: $hpaNumber',
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: context.getColor(AppColor.primary_shadow_black))),
           ),
@@ -45,75 +50,27 @@ class CustomerDetailsWidget extends StatelessWidget {
               crossAxisSpacing: 2.0,
               mainAxisSpacing: 4.0,
               // Generate 100 widgets that display their index in the List.
-              children: List.generate(8, (index) {
+              children: List.generate(
+                  accountDetailsEntity.customerDetailsEntity
+                          ?.contactActionItemModelList.length ??
+                      0, (index) {
                 //TODO: add list of icon,isEnable,label
-
                 return Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: <Widget>[
-                      Icon(
-                        FOSIcons.phone_icon,
-                        color: context.getColor(AppColor.primary_shadow_black),
-                        size: Constants.kSize16,
-                        semanticLabel: "phoneIcon",
-                      ),
-                      const SizedBox(
-                        height: Constants.kSize8,
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Text(
-                          "Call",
-                          style: Theme.of(context).textTheme.bodySmall,
-                        ),
-                      ), // <-- Text
-                    ],
+                  child: ContactActionItemWidget(
+                    iconData: accountDetailsEntity.customerDetailsEntity
+                            ?.contactActionItemModelList[index].iconData ??
+                        Icons.filter_none,
+                    onTap: () {
+                      //TODO: Handle tap event for icon
+                    },
+                    label: accountDetailsEntity.customerDetailsEntity
+                            ?.contactActionItemModelList[index].label ??
+                        '',
                   ),
                 );
               }),
             ),
           ),
-          /* Container(
-                              margin: EdgeInsets.only(left: 16, right: 16),
-                              child: ListTile(
-                                leading: Icon(
-                                  Icons.warning,
-                                ),
-                                title: Text("Legal initiated"),
-                                trailing: Icon(Icons.arrow_forward_ios_rounded),
-                              ),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.all(
-                                  Radius.circular(
-                                    Constants.kBorderRadius10,
-                                  ),
-                                ),
-                                color: context.getColor(
-                                  AppColor.secondary_light_blue2,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(
-                              height: 8,
-                            ),
-                            Container(
-                              margin: EdgeInsets.only(left: 16, right: 16),
-                              child: ListTile(
-                                leading: Icon(Icons.info),
-                                title: Text("AFC Charges Pending"),
-                              ),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.all(
-                                  Radius.circular(
-                                    Constants.kBorderRadius10,
-                                  ),
-                                ),
-                                color: context.getColor(
-                                  AppColor.secondary_light_blue2,
-                                ),
-                              ),
-                            ),*/
           const SizedBox(
             height: 16,
           ),

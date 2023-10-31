@@ -8,7 +8,7 @@ import 'package:realm/realm.dart';
 
 abstract class AllocatedAccountsDbDataSource {
   List<AllocatedAccountDB> fetchAccountListing(
-      int currentPage, int itemsPerPage);
+      int currentPage, int itemsPerPage, Map? filterSortSearch);
 }
 
 class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
@@ -26,7 +26,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
 
   @override
   List<AllocatedAccountDB> fetchAccountListing(
-      int currentPage, int itemsPerPage) {
+      int currentPage, int itemsPerPage, Map? query) {
     var accountList = realm
         .all<AllocatedAccountDB>()
         //TODO: Skip and take is not supported in the Realm 1.2.0 version for pagination

@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:intl/intl.dart';
+import 'package:network/networkmanager/dio_network_manager.dart';
 import 'package:network/repository/models/result.dart';
 
 import 'package:fos_collection/features/allocated_accountsync/data/datasource/allocated_accountsync_api.dart';
@@ -15,15 +16,13 @@ class AllocatedAccountSyncRepositoryImpl implements AllocatedAccountSyncReposito
 
   AllocatedAccountSyncRepositoryImpl(
       [AllocatedAccountSyncApi? accountSyncApi, AllocatedAccountSyncDBSource? accountSyncDb]) {
-
-    Dio dio = Dio(
-      BaseOptions(
-        baseUrl: "https://api-dev.mmfsl.com/",
-        responseType: ResponseType.json,
-      ),
-    );
-    // DioClient().dio;
-    _accountSyncApi = accountSyncApi ?? AllocatedAccountSyncApi(dio);
+    // Dio dio = Dio(
+    //   BaseOptions(
+    //     baseUrl: "https://api-dev.mmfsl.com/",
+    //     responseType: ResponseType.json,
+    //   ),
+    // );
+    _accountSyncApi = accountSyncApi ?? AllocatedAccountSyncApi(DioClient().dio);
     _accountSyncDb = accountSyncDb ?? AllocatedAccountSyncDBSourceImpl();
   }
 

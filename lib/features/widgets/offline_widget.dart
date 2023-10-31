@@ -5,7 +5,6 @@ import 'package:fos_collection/core/constants/app_constants.dart';
 import 'package:fos_collection/core/utils/date_time_helper.dart';
 import 'package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart';
 import 'package:intl/intl.dart';
-import 'package:localization/localization.dart';
 import 'package:storage/storage_manager.dart';
 
 class OfflineWidget extends StatelessWidget {
@@ -33,9 +32,9 @@ class OfflineWidget extends StatelessWidget {
               future: getLastSyncDate(),
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
-                  return SizedBox();
+                  return const SizedBox();
                 } else if (snapshot.hasError) {
-                  return SizedBox();
+                  return const SizedBox();
                 } else {
                   return Text(
                     '${AllocatedAccountsConstants.kLastSyncOn} ${snapshot.requireData}',

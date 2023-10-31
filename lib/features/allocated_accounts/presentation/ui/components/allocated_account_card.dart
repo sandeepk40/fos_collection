@@ -9,7 +9,6 @@ import 'package:fos_collection/features/allocated_accounts/allocated_accounts_co
 import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/presentation/ui/components/risk_type_widget.dart';
 import 'package:fos_collection/features/widgets/key_value_widget.dart';
-import 'package:localization/localization.dart';
 
 class AllocatedAccountCard extends StatelessWidget {
   const AllocatedAccountCard({
@@ -29,8 +28,7 @@ class AllocatedAccountCard extends StatelessWidget {
           padding: const EdgeInsets.only(
               left: Constants.kPadding20,
               top: Constants.kPadding16,
-              bottom: Constants.kPadding16,
-              right: 0),
+              bottom: Constants.kPadding16),
           margin: const EdgeInsets.symmetric(
               horizontal: Constants.kPadding20, vertical: Constants.kPadding10),
           decoration: _getCardDecoration(context),
@@ -42,7 +40,7 @@ class AllocatedAccountCard extends StatelessWidget {
               Text(
                 accountListingEntity.accountName,
                 style: Theme.of(context).textTheme.displayMedium?.copyWith(
-                    fontSize: 14.0,
+                    fontSize: Constants.kSize14,
                     color: (accountListingEntity.caseType == CaseType.BD ||
                             accountListingEntity.caseType == CaseType.DL ||
                             accountListingEntity.caseType == CaseType.NPC)
@@ -78,9 +76,9 @@ class AllocatedAccountCard extends StatelessWidget {
               ),
               const SizedBox(height: Constants.kPadding8),
               RiskTypeWidget(
-                color: accountListingEntity.riskRatingColor ?? kRedColor,
-                title: accountListingEntity.riskRatingText ?? '',
-                isCCReferred: accountListingEntity.ccReferred ?? false,
+                color: accountListingEntity.riskRatingColor,
+                title: accountListingEntity.riskRatingText,
+                isCCReferred: accountListingEntity.ccReferred,
                 riskTypeEnum: (accountListingEntity.caseType == CaseType.BD ||
                         accountListingEntity.caseType == CaseType.DL)
                     ? RiskType.none
@@ -125,21 +123,17 @@ class AllocatedAccountCard extends StatelessWidget {
   }
 
   ShapeDecoration _getCardDecoration(BuildContext context) {
-    Color borderColor = kTransparentColor;
-    if (accountListingEntity.ccReferred == true) {
-      if (accountListingEntity.caseType == CaseType.BD ||
-          accountListingEntity.caseType == CaseType.DL ||
-          accountListingEntity.caseType == CaseType.NPC) {
-        borderColor = context.getColor(AppColor.primary_red);
-      } else {
-        borderColor = context.getColor(AppColor.primary_dark_grey);
-      }
-    } else if (accountListingEntity.caseType == CaseType.BD ||
-        accountListingEntity.caseType == CaseType.DL ||
-        accountListingEntity.caseType == CaseType.NPC) {
-      borderColor = context.getColor(AppColor.primary_red);
-    }
-
+    var borderColor = accountListingEntity.ccReferred
+        ? (accountListingEntity.caseType == CaseType.BD ||
+                accountListingEntity.caseType == CaseType.DL ||
+                accountListingEntity.caseType == CaseType.NPC)
+            ? context.getColor(AppColor.primary_red)
+            : context.getColor(AppColor.primary_dark_grey)
+        : (accountListingEntity.caseType == CaseType.BD ||
+                accountListingEntity.caseType == CaseType.DL ||
+                accountListingEntity.caseType == CaseType.NPC)
+            ? context.getColor(AppColor.primary_red)
+            : Colors.transparent;
     return ShapeDecoration(
       color: Colors.white,
       shape: RoundedRectangleBorder(
@@ -151,8 +145,7 @@ class AllocatedAccountCard extends StatelessWidget {
         BoxShadow(
           color: kShadowColor,
           blurRadius: Constants.kBorderRadius10,
-          //offset: Offset(0, 5),
-          spreadRadius: 0,
+          spreadRadius: Constants.kPadding0,
         )
       ],
     );
@@ -160,18 +153,14 @@ class AllocatedAccountCard extends StatelessWidget {
 }
 
 class _DividerLineWidget extends StatelessWidget {
-  const _DividerLineWidget(
-      {super.key, this.lineColor = kDividerColor, this.dividerHeight = 1});
-
-  final Color lineColor;
-  final double dividerHeight;
+  const _DividerLineWidget();
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      height: dividerHeight,
-      color: lineColor,
+      height: AllocatedAccountsConstants.kDefaultValueOne.toDouble(),
+      color: kDividerColor,
     );
   }
 }
@@ -207,7 +196,7 @@ class _KeyValueColumn extends StatelessWidget {
 }
 
 class _BottomDueDateSection extends StatelessWidget {
-  const _BottomDueDateSection({super.key, required this.accountListingEntity});
+  const _BottomDueDateSection({required this.accountListingEntity});
 
   final AllocatedAccountEntity accountListingEntity;
 
@@ -233,7 +222,7 @@ class _BottomDueDateSection extends StatelessWidget {
 }
 
 class _BottomBadDebtSection extends StatelessWidget {
-  const _BottomBadDebtSection({super.key, required this.accountListingEntity});
+  const _BottomBadDebtSection({required this.accountListingEntity});
 
   final AllocatedAccountEntity accountListingEntity;
 
@@ -244,17 +233,20 @@ class _BottomBadDebtSection extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _KeyValueColumn(
+        Expanded(
+          child: _KeyValueColumn(
             fieldKey: accountListingEntity.caseType == CaseType.BD
                 ? AllocatedAccountsConstants.kBadDebtDate
                 : AllocatedAccountsConstants.kDlDate,
-            fieldValue: accountListingEntity.dDate),
-        _KeyValueColumn(
+            fieldValue: accountListingEntity.dDate,
+          ),
+        ),
+        Expanded(
+          child: _KeyValueColumn(
             fieldKey: AllocatedAccountsConstants.kLastEmiDate,
-            fieldValue: accountListingEntity.lastEmiDate.toString()),
-        const _KeyValueColumn(
-            fieldKey: '',
-            fieldValue: ''), //TODO - Gurvinder/Bala - Why do you need it
+            fieldValue: accountListingEntity.lastEmiDate.toString(),
+          ),
+        ),
       ],
     );
   }

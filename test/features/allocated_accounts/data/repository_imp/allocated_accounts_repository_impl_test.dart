@@ -1,15 +1,14 @@
 import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:fos_collection/core/collection_enums.dart';
 import 'package:fos_collection/core/extensions/enum_extensions.dart';
+import 'package:fos_collection/core/utils/common_utils.dart';
+import 'package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart';
 import 'package:fos_collection/features/allocated_accounts/data/repository_imp/allocated_accounts_repository_impl.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_request_entity.dart';
 import 'package:fos_collection/features/allocated_accountsync/data/models/allocated_account_db.dart';
 import 'package:network/repository/models/result.dart';
-import 'package:path/path.dart' as path;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fos_collection/features/allocated_accounts/data/datasource/local/allocated_accounts_db_datasource.dart';
 import 'package:fos_collection/features/allocated_accounts/data/datasource/remote/allocated_account_api.dart';
@@ -50,14 +49,21 @@ void main() {
   group('allocated Accounts', () {
     List<AllocatedAccountEntity> listAllocatedAccounts = [];
     AllocatedAccountEntity allocatedAccountEntity = AllocatedAccountEntity(
-        accountName: 'Balram',
-        loanAccountNumber: 'LOREM123456354',
-        amount: '10000',
-        dDate: '23 Sep 2023',
-        caseType: CaseType.PD,
-        ccReferred: true,
-        openingDPD: '10',
-        currentDPD: '20');
+      accountName: 'Balram',
+      loanAccountNumber: 'LOREM123456354',
+      amount: '10000',
+      dDate: '23 Sep 2023',
+      caseType: CaseType.PD,
+      ccReferred: true,
+      openingDPD: '10',
+      currentDPD: '20',
+      riskRatingColor:
+          CommonUtils.getRiskType(AllocatedAccountsConstants.kVeryLowRisk)
+              .riskTypeColor,
+      riskRatingText:
+          CommonUtils.getRiskType(AllocatedAccountsConstants.kVeryLowRisk)
+              .riskTypeText,
+    );
     listAllocatedAccounts.add(allocatedAccountEntity);
 
     test("Network Status when connected", () async {
@@ -116,8 +122,7 @@ void main() {
           openingDPD: '',
           riskRatingText: '',
           riskType: RiskType.none,
-          riskRatingColor:
-              allocatedAccountsRepositoryImpl.getRiskType('').riskTypeColor);
+          riskRatingColor: CommonUtils.getRiskType('').riskTypeColor);
 
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isConnected())
@@ -172,7 +177,6 @@ void main() {
           data: AllocatedAccountDataResp(
               allocatedAccounts: [resModel1], totalCount: 100));
 
-
       List<AllocatedAccountEntity> listAllocatedAccountEntity = [];
       var resEntity1 = AllocatedAccountEntity(
           accountName: '',
@@ -187,22 +191,27 @@ void main() {
           openingDPD: '',
           riskRatingText: '',
           riskType: RiskType.none,
-          riskRatingColor:
-              allocatedAccountsRepositoryImpl.getRiskType('').riskTypeColor);
+          riskRatingColor: CommonUtils.getRiskType('').riskTypeColor);
       listAllocatedAccountEntity.add(resEntity1);
-      AllocatedAccountDataEntity allocatedAccountDataEntity  = AllocatedAccountDataEntity(listAllocatedAccountEntity, listAllocatedAccountEntity.length);
+      AllocatedAccountDataEntity allocatedAccountDataEntity =
+          AllocatedAccountDataEntity(
+              listAllocatedAccountEntity, listAllocatedAccountEntity.length);
 
       List<AllocatedAccountDB> list = [];
-      AllocatedAccountDB allocatedAccountDB = AllocatedAccountDB('', '', 0, '', '', DateTime.now(), 'PD');
+      AllocatedAccountDB allocatedAccountDB =
+          AllocatedAccountDB('', '', 0, '', '', DateTime.now(), 'PD');
       list.add(allocatedAccountDB);
-      AllocatedAccountsReqEntity allocatedAccountsReqEntity = AllocatedAccountsReqEntity();
+      AllocatedAccountsReqEntity allocatedAccountsReqEntity =
+          AllocatedAccountsReqEntity();
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(false));
       when(() => mockAllocatedAccountsDbDataSource.fetchAccountListing(0, 10))
           .thenReturn(list);
       //Assert
-      Result<AllocatedAccountDataEntity> result = await allocatedAccountsRepositoryImpl.fetchAllocatedAccounts(allocatedAccountsReqEntity);
+      Result<AllocatedAccountDataEntity> result =
+          await allocatedAccountsRepositoryImpl
+              .fetchAllocatedAccounts(allocatedAccountsReqEntity);
       //Assert
       expect(result.status, Status.Success);
     });

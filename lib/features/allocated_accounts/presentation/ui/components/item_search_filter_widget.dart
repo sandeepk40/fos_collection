@@ -9,7 +9,8 @@ class SearchFilterItem extends StatelessWidget {
   final FilterCategoryEntity filterCategory;
   final double borderWidth;
 
-  SearchFilterItem({
+  const SearchFilterItem({
+    super.key,
     required this.filterCategory,
     this.borderWidth = Constants.kSize1_2,
   });
@@ -46,7 +47,7 @@ class SearchFilterItem extends StatelessWidget {
                       size: Constants.kSize12,
                     ),
                   )
-                : SizedBox(),
+                : const SizedBox(),
             Center(
               child: Text(filterCategory.categoryName,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
@@ -96,7 +97,7 @@ class SearchFilterItem extends StatelessWidget {
                             ),
                           ),
                   )
-                : SizedBox(),
+                : const SizedBox(),
             filterCategory.filterCategoryType == FilterCategoryType.sort
                 ? Padding(
                     padding: const EdgeInsets.only(left: Constants.kPadding8),
@@ -106,7 +107,7 @@ class SearchFilterItem extends StatelessWidget {
                       size: Constants.kSize20,
                     ),
                   )
-                : SizedBox(),
+                : const SizedBox(),
           ],
         ),
       ),

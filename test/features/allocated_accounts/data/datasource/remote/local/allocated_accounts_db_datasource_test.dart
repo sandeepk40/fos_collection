@@ -44,7 +44,7 @@ void main() {
           .thenAnswer((_) => mockResults);
       when(() => mockResults.toList()).thenReturn(mockAccountList);
       // Act
-      final result = dataSource.fetchAccountListing(currentPage, itemsPerPage);
+      final result = dataSource.fetchAccountListing(currentPage, itemsPerPage, null);
       // Assert
       expect(result, isA<List<AllocatedAccountDB>>());
       expect(result, equals(mockAccountList));
@@ -59,7 +59,7 @@ void main() {
           .thenAnswer((_) => mockResults);
       when(() => mockResults.toList()).thenReturn([]);
       // Act
-      final result = dataSource.fetchAccountListing(currentPage, itemsPerPage);
+      final result = dataSource.fetchAccountListing(currentPage, itemsPerPage, null);
       // Assert
       expect(result, isA<List<AllocatedAccountDB>>());
       expect(result, isEmpty);

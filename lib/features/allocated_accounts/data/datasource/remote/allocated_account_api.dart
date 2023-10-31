@@ -13,5 +13,13 @@ abstract class AllocatedAccountApi {
     @Query('lastSynchDate') DateTime? lastSyncDate,
     @Query('pageNumber') int? pageNumber,
     @Query('pageSize') int? pageSize,
+    @Query('collectionStatus') String? collectionStatus,
+    @Query('ageing') String? ageing,
+    @Query('rollRate') String? rollRate,
+    @Query('actions') String? actions,
+    @Query('frequencyOfPayments') String? frequencyOfPayments,
+    @Query('sortBy') String? sortBy,
+    @Query('sortOrder') String? sortOrder,
+    @Query('searchText') String? searchText
   });
 }

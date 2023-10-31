@@ -199,7 +199,7 @@ void main() {
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(false));
-      when(() => mockAllocatedAccountsDbDataSource.fetchAccountListing(0, 10))
+      when(() => mockAllocatedAccountsDbDataSource.fetchAccountListing(0, 10, null))
           .thenReturn(list);
       //Assert
       Result<AllocatedAccountDataEntity> result = await allocatedAccountsRepositoryImpl.fetchAllocatedAccounts(allocatedAccountsReqEntity);

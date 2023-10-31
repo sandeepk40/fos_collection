@@ -273,12 +273,9 @@ class FilterWidget extends StatelessWidget {
           final List<String>? subCategory = element.subCategories?.where((element) => element.isSelected).toList().map((e) => e.name).toList();
           print("subCategory => ${subCategory}");
           if(subCategory?.isNotEmpty ?? false){
-           // mapFilter.putIfAbsent(element.type, subCategory);
             mapFilter[element.type] = subCategory;
           }
         });
-       // mapFilter['collectionStatus'] = {"New Allocation"} as List<String>?;
-        print("mapFilter => ${mapFilter}");
 
         bloc.add(ResetAllocatedAccountListEvent());
         bloc.add(GetAllocatedAccountsEvent(accountListingReqModel:AllocatedAccountsReqEntity(
@@ -286,11 +283,12 @@ class FilterWidget extends StatelessWidget {
             lastSynchDate: "30/10/2023",
             pageNumber: 1,
             pageSize: 20,
-            collectionStatus: mapFilter['collectionStatus'],
-            ageing: mapFilter['ageing'],
-            rollRate: mapFilter['rollRate'],
-            actions: mapFilter['actions'],
-            frequencyOfPayments: mapFilter['frequencyOfPayments'],
+            collectionStatus: mapFilter['CollectionStatus']?.toString(),
+            ageing: mapFilter['Ageing']?.toString(),
+            rollRate: mapFilter['Rollrate']?.toString(),
+            actions: mapFilter['Actions']?.toString(),
+            frequencyOfPayments: mapFilter['frequencyOfPayments']?.toString(),
+            riskRating: mapFilter['RiskRating']?.toString(),
             sortBy: mapFilter['sortBy']?.first,
             sortOrder: 'asc',
             searchText: null)));
@@ -301,6 +299,4 @@ class FilterWidget extends StatelessWidget {
   void onFilterItemSelected(FilterCategoryEntity filterCategory) {
 
   }
-
- // Navigator.push(context, MaterialPageRoute(builder: (context) =>  FilterScreen()));
 }

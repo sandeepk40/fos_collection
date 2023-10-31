@@ -3,11 +3,12 @@ class AllocatedAccountsReqEntity {
   String? lastSynchDate;
   int? pageNumber;
   int? pageSize;
-  List<String>? collectionStatus;
-  List<String>? ageing;
-  List<String>? rollRate;
-  List<String>? actions;
-  List<String>? frequencyOfPayments;
+  String? collectionStatus;
+  String? ageing;
+  String? rollRate;
+  String? actions;
+  String? frequencyOfPayments;
+  String? riskRating;
   String? sortBy;
   String? sortOrder;
   String? searchText;
@@ -22,6 +23,7 @@ class AllocatedAccountsReqEntity {
       this.rollRate,
       this.actions,
       this.frequencyOfPayments,
+      this.riskRating,
       this.sortBy,
       this.sortOrder,
       this.searchText

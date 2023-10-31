@@ -43,7 +43,7 @@ class AllocatedAccountsBloc
 
   FutureOr<void> _resetAccountListing(ResetAllocatedAccountListEvent event,
       Emitter<AllocatedAccountsState> emit) async {
-    resetAllocatedAccountList();
+     resetAllocatedAccountList();
   }
 
   bool shouldMakeAPICall() {
@@ -66,7 +66,7 @@ class AllocatedAccountsBloc
               listAccounts: listAccounts,
               loadMore: true,
               totalAllocatedAccounts: totalAllocatedAccounts));
-      accountsReqEntity == null ? event.accountListingReqModel != null ? event.accountListingReqModel : AllocatedAccountsReqEntity() : accountsReqEntity;
+      accountsReqEntity =  accountsReqEntity ?? (event.accountListingReqModel ?? AllocatedAccountsReqEntity());
       accountsReqEntity?.pageNumber = currentPage;
       accountsReqEntity?.pageSize = 10;
 

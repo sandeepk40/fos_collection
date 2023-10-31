@@ -24,6 +24,14 @@ class _AllocatedAccountApi implements AllocatedAccountApi {
     DateTime? lastSyncDate,
     int? pageNumber,
     int? pageSize,
+    String? collectionStatus,
+    String? ageing,
+    String? rollRate,
+    String? actions,
+    String? frequencyOfPayments,
+    String? sortBy,
+    String? sortOrder,
+    String? searchText
   }) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{

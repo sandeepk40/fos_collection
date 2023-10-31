@@ -20,4 +20,10 @@ class AllocatedAccountsConstants {
   static const String kCases = 'Cases';
   static const String kSortBy = 'Sort by';
   static const String kFilter = 'Filter';
+  static const int kDefaultCaseValue = 0;
+  static const int kDefaultValueOne = 1;
+  static const String kNodataFound = 'No Data Found';
+  static const String kBackButtonLabel = "backButton";
+  static const String kSearchIconLabel = "searchIcon";
+  static const String kMenuIconLabel = "menuIcon";
 }

@@ -46,7 +46,7 @@ class SearchFilterItem extends StatelessWidget {
                       size: Constants.kSize12,
                     ),
                   )
-                : SizedBox(),
+                : const SizedBox(),
             Center(
               child: Text(filterCategory.categoryName,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
@@ -96,7 +96,7 @@ class SearchFilterItem extends StatelessWidget {
                             ),
                           ),
                   )
-                : SizedBox(),
+                : const SizedBox(),
             filterCategory.filterCategoryType == FilterCategoryType.sort
                 ? Padding(
                     padding: const EdgeInsets.only(left: Constants.kPadding8),
@@ -106,7 +106,7 @@ class SearchFilterItem extends StatelessWidget {
                       size: Constants.kSize20,
                     ),
                   )
-                : SizedBox(),
+                : const SizedBox(),
           ],
         ),
       ),

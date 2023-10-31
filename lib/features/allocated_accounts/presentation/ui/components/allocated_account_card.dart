@@ -9,7 +9,6 @@ import 'package:fos_collection/features/allocated_accounts/allocated_accounts_co
 import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/presentation/ui/components/risk_type_widget.dart';
 import 'package:fos_collection/features/widgets/key_value_widget.dart';
-import 'package:localization/localization.dart';
 
 class AllocatedAccountCard extends StatelessWidget {
   const AllocatedAccountCard({
@@ -125,7 +124,7 @@ class AllocatedAccountCard extends StatelessWidget {
   }
 
   ShapeDecoration _getCardDecoration(BuildContext context) {
-    Color borderColor = kTransparentColor;
+    Color borderColor = Colors.transparent;
     if (accountListingEntity.ccReferred == true) {
       if (accountListingEntity.caseType == CaseType.BD ||
           accountListingEntity.caseType == CaseType.DL ||
@@ -151,8 +150,7 @@ class AllocatedAccountCard extends StatelessWidget {
         BoxShadow(
           color: kShadowColor,
           blurRadius: Constants.kBorderRadius10,
-          //offset: Offset(0, 5),
-          spreadRadius: 0,
+          spreadRadius: Constants.kPadding0,
         )
       ],
     );
@@ -160,18 +158,14 @@ class AllocatedAccountCard extends StatelessWidget {
 }
 
 class _DividerLineWidget extends StatelessWidget {
-  const _DividerLineWidget(
-      {super.key, this.lineColor = kDividerColor, this.dividerHeight = 1});
-
-  final Color lineColor;
-  final double dividerHeight;
+  const _DividerLineWidget();
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      height: dividerHeight,
-      color: lineColor,
+      height: AllocatedAccountsConstants.kDefaultValueOne.toDouble(),
+      color: kDividerColor,
     );
   }
 }
@@ -207,7 +201,7 @@ class _KeyValueColumn extends StatelessWidget {
 }
 
 class _BottomDueDateSection extends StatelessWidget {
-  const _BottomDueDateSection({super.key, required this.accountListingEntity});
+  const _BottomDueDateSection({required this.accountListingEntity});
 
   final AllocatedAccountEntity accountListingEntity;
 
@@ -233,7 +227,7 @@ class _BottomDueDateSection extends StatelessWidget {
 }
 
 class _BottomBadDebtSection extends StatelessWidget {
-  const _BottomBadDebtSection({super.key, required this.accountListingEntity});
+  const _BottomBadDebtSection({required this.accountListingEntity});
 
   final AllocatedAccountEntity accountListingEntity;
 

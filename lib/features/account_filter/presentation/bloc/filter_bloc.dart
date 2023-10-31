@@ -18,8 +18,8 @@ class FilterBloc extends Bloc<FilterEvent, FilterState> {
 
     on<FilterEvent>((event, emit) async {
       emit(FilterLoadingState());
-      List<MainFilterCategory> result = await filterRepository?.fetchFilterData();
-      emit(FetchedFilterDataState(result));
+      List<MainFilterCategory>? result = await filterRepository?.fetchFilterData();
+      emit(FetchedFilterDataState(result!));
     });
   }
 }

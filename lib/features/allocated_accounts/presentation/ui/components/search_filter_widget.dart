@@ -1,12 +1,15 @@
 import 'package:dls/assets/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:fos_collection/features/allocated_accounts/domain/entities/main_filter_category_entity.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fos_collection/features/account_filter/presentation/bloc/sort_bloc.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/search_filter_entity.dart';
 import 'package:fos_collection/features/allocated_accounts//presentation/ui/components/item_search_filter_widget.dart';
 
 import '../../../../account_filter/domain/entities/mainfiltercategory.dart';
+import '../../../../account_filter/presentation/bloc/filter_bloc.dart';
 import '../../../../account_filter/presentation/ui/screens/filter_screen.dart';
+import '../../../../account_filter/presentation/ui/screens/sort_by_screen.dart';
 
 class SearchFilterWidget extends StatelessWidget {
   final SearchFilterEntity searchFilterModel;
@@ -36,7 +39,37 @@ class SearchFilterWidget extends StatelessWidget {
           children: [
             GestureDetector(
                 onTap: () async {
-                 Future<List<MainFilterCategory>?> future =  showModalBottomSheet<List<MainFilterCategory>>(context: context,
+                  // Display bottom sheet for filters
+
+                  Future<List<MainFilterCategory>?> future =
+                      showModalBottomSheet<List<MainFilterCategory>>(
+                          context: context,
+                          shape: const RoundedRectangleBorder(
+                            borderRadius: BorderRadius.vertical(
+                              top: Radius.circular(Constants.kSize12),
+                            ),
+                          ),
+                          backgroundColor: Colors.white,
+                          clipBehavior: Clip.antiAliasWithSaveLayer,
+                          builder: (BuildContext context) {
+                            return BlocProvider(
+                              create: (BuildContext context) => FilterBloc()..add(FetchFilterDataEvent()),
+                              child: FilterScreen(),
+                            );
+
+                          });
+                  // get response from filter bottom sheet
+                  future.then((List<MainFilterCategory>? list) =>
+                      selectedFilterClosure!(list!));
+                },
+                child: SearchFilterItem(
+                    filterCategory: searchFilterModel.filterItem)),
+            SizedBox(width: spaceBetweenItems),
+            GestureDetector(
+                onTap: () {
+                  Future<List<SubFilterCategory>?> future =
+                  showModalBottomSheet<List<SubFilterCategory>>(
+                      context: context,
                       shape: const RoundedRectangleBorder(
                         borderRadius: BorderRadius.vertical(
                           top: Radius.circular(Constants.kSize12),
@@ -44,20 +77,19 @@ class SearchFilterWidget extends StatelessWidget {
                       ),
                       backgroundColor: Colors.white,
                       clipBehavior: Clip.antiAliasWithSaveLayer,
-                      builder: (BuildContext context){
-                        return FilterScreen();
-                      });
-                  future.then((List<MainFilterCategory>?  list) => selectedFilterClosure!(list!));
+                      builder: (BuildContext context) {
+                        return BlocProvider(
+                          create: (BuildContext context) => SortBloc()..add(FetchSortDataEvent()),
+                          child: SortByScreen(onOptionSelected: (int index) {},),
+                        );
 
+                      });
+                  // get response from filter bottom sheet
+                  future.then((List<SubFilterCategory>? list) =>
+                      debugPrint("")
+                  );
                 },
-                child: SearchFilterItem(
-                    filterCategory: searchFilterModel.filterItem)),
-            SizedBox(width: spaceBetweenItems),
-            GestureDetector(
-                onTap: () {
-                  // context.read<SearchBloc>().add(SearchFilterCategoriesListEvent(
-                  //     isSelectedSort: true, countSort: '2'));
-                },
+
                 child: SearchFilterItem(
                     filterCategory: searchFilterModel.sortItem)),
             SizedBox(width: spaceBetweenItems),

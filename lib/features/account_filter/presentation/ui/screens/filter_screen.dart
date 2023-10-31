@@ -36,7 +36,8 @@ class _FilterScreenState extends State<FilterScreen> {
 
   @override
   void initState() {
-
+    FilterBloc filteBloc = BlocProvider.of<FilterBloc>(context);
+    filteBloc.add(FetchFilterDataEvent());
     super.initState();
   }
 

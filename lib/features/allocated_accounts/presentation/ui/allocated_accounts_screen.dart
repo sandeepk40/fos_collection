@@ -255,23 +255,9 @@ class FilterWidget extends StatelessWidget {
     FilterCategoryEntity listItemFilter = FilterCategoryEntity(
         categoryName: AllocatedAccountsConstants.kFilter,
         filterCategoryType: FilterCategoryType.filter,
-        isSelected: true,
-        count: 2);
+        );
     List<FilterCategoryEntity> listFilterCategories = [];
-    FilterCategoryEntity filterCategory;
-    filterCategory =
-        FilterCategoryEntity(categoryName: 'New Allocations', count: 10);
-    listFilterCategories.add(filterCategory);
-    filterCategory = FilterCategoryEntity(categoryName: 'Open Ptp');
-    listFilterCategories.add(filterCategory);
-    filterCategory = FilterCategoryEntity(categoryName: 'Broken Ptt');
-    listFilterCategories.add(filterCategory);
-    filterCategory = FilterCategoryEntity(categoryName: 'New Allocations');
-    listFilterCategories.add(filterCategory);
-    filterCategory = FilterCategoryEntity(categoryName: 'Open Ptp');
-    listFilterCategories.add(filterCategory);
-    filterCategory = FilterCategoryEntity(categoryName: 'Broken Ptt');
-    listFilterCategories.add(filterCategory);
+
     SearchFilterEntity filterModel =
         SearchFilterEntity(filterItem: listItemFilter, sortItem: listItemSort);
     filterModel.listFilterCategories = listFilterCategories;
@@ -313,8 +299,7 @@ class FilterWidget extends StatelessWidget {
   }
 
   void onFilterItemSelected(FilterCategoryEntity filterCategory) {
-    print("onFilterItemSelected");
-    print(filterCategory.categoryName);
+
   }
 
  // Navigator.push(context, MaterialPageRoute(builder: (context) =>  FilterScreen()));

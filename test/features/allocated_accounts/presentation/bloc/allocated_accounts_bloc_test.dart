@@ -1,4 +1,3 @@
-import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fos_collection/core/collection_enums.dart';
 import 'package:fos_collection/core/extensions/enum_extensions.dart';
@@ -6,7 +5,6 @@ import 'package:fos_collection/core/utils/common_utils.dart';
 import 'package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart';
 import 'package:fos_collection/features/allocated_accounts/data/datasource/local/allocated_accounts_db_datasource.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart';
-import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_request_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/repositories/allocated_accounts_repository.dart';
 import 'package:fos_collection/features/allocated_accounts/presentation/bloc/allocated_accounts_bloc.dart';
 import 'package:mocktail/mocktail.dart';
@@ -39,27 +37,24 @@ void main() {
 
   List<AllocatedAccountEntity> listAllocatedAccounts = [];
   AllocatedAccountEntity allocatedAccountEntity = AllocatedAccountEntity(
-      accountName: 'Balram',
-      loanAccountNumber: 'LOREM123456354',
-      amount: '10000',
-      dDate: '23 Sep 2023',
-      caseType: CaseType.PD,
-      ccReferred: true,
-      openingDPD: '10',
-      currentDPD: '20',
-      riskRatingColor: CommonUtils.getRiskType(AllocatedAccountsConstants.kVeryLowRisk).riskTypeColor,
-      riskRatingText: CommonUtils.getRiskType(AllocatedAccountsConstants.kVeryLowRisk).riskTypeText,
+    accountName: 'Balram',
+    loanAccountNumber: 'LOREM123456354',
+    amount: '10000',
+    dDate: '23 Sep 2023',
+    caseType: CaseType.PD,
+    ccReferred: true,
+    openingDPD: '10',
+    currentDPD: '20',
+    riskRatingColor:
+        CommonUtils.getRiskType(AllocatedAccountsConstants.kVeryLowRisk)
+            .riskTypeColor,
+    riskRatingText:
+        CommonUtils.getRiskType(AllocatedAccountsConstants.kVeryLowRisk)
+            .riskTypeText,
   );
   listAllocatedAccounts.add(allocatedAccountEntity);
-  AllocatedAccountDataEntity allocatedAccountDataEntity =
-      AllocatedAccountDataEntity(
-          listAllocatedAccounts, listAllocatedAccounts.length);
 
   group('AllocatedAccountsBloc', () {
-    AllocatedAccountsReqEntity accountsReqEntity =
-        AllocatedAccountsReqEntity(pageNumber: 1, pageSize: 10);
-    AllocatedAccountsReqEntity allocatedAccountsReqModel =
-        AllocatedAccountsReqEntity();
     test(
         'emits AllocatedAccountsLoadedState when GetAllocatedAccountsEvent is added',
         () async {
@@ -140,7 +135,7 @@ void main() {
       // Create an instance of Failure with the same message.
       final expectedStates = [
         AllocatedAccountsInitialState(),
-        AllocatedAccountsErrorState(""),
+        const AllocatedAccountsErrorState(""),
       ];
       expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
     });

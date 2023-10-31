@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:fos_collection/core/collection_enums.dart';
 import 'package:fos_collection/core/extensions/enum_extensions.dart';
@@ -108,22 +107,6 @@ void main() {
           status: 'success',
           data: AllocatedAccountDataResp(
               allocatedAccounts: [resModel1], totalCount: 100));
-
-      var resEntity1 = AllocatedAccountEntity(
-          accountName: '',
-          ccReferred: false,
-          loanAccountNumber: '',
-          amount: '0',
-          dDate: '',
-          lastEmiDate: '',
-          caseType: CaseType.PD,
-          currentDPD: '',
-          currentDemand: '0',
-          openingDPD: '',
-          riskRatingText: '',
-          riskType: RiskType.none,
-          riskRatingColor: CommonUtils.getRiskType('').riskTypeColor);
-
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
@@ -134,8 +117,6 @@ void main() {
           await allocatedAccountsRepositoryImpl.fetchAllocatedAccounts(null);
       //Assert
       expect(result.status, Status.Success);
-      //expect((result as Success<AllocatedAccountDataEntity>).data,
-      //AllocatedAccountDataEntity([resEntity1], response.data.totalCount));
     });
 
     test("Allocated Account Failure Status", () async {
@@ -153,50 +134,6 @@ void main() {
     });
 
     test("Allocated Account Offline Success Response", () async {
-      var resModel1 = AllocatedAccountModel(
-          loanAccountNumber: '',
-          firstName: '',
-          middleName: '',
-          fatherName: '',
-          lastName: '',
-          accountStatus: 'PD',
-          overdueDemand: 0,
-          currentDemand: 0,
-          riskRating: '',
-          openingDPD: '',
-          currentDPD: '',
-          isCCReferred: false,
-          dueDate: '',
-          badDebtDate: '',
-          lastEMIDate: '',
-          dlDate: '',
-          disposalLossAmount: 0,
-          disposalLossDate: '');
-      var response = AllocatedAccountRespModel(
-          status: 'success',
-          data: AllocatedAccountDataResp(
-              allocatedAccounts: [resModel1], totalCount: 100));
-
-      List<AllocatedAccountEntity> listAllocatedAccountEntity = [];
-      var resEntity1 = AllocatedAccountEntity(
-          accountName: '',
-          ccReferred: false,
-          loanAccountNumber: '',
-          amount: '0',
-          dDate: '',
-          lastEmiDate: '',
-          caseType: CaseType.PD,
-          currentDPD: '',
-          currentDemand: '0',
-          openingDPD: '',
-          riskRatingText: '',
-          riskType: RiskType.none,
-          riskRatingColor: CommonUtils.getRiskType('').riskTypeColor);
-      listAllocatedAccountEntity.add(resEntity1);
-      AllocatedAccountDataEntity allocatedAccountDataEntity =
-          AllocatedAccountDataEntity(
-              listAllocatedAccountEntity, listAllocatedAccountEntity.length);
-
       List<AllocatedAccountDB> list = [];
       AllocatedAccountDB allocatedAccountDB =
           AllocatedAccountDB('', '', 0, '', '', DateTime.now(), 'PD');

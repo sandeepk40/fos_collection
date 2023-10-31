@@ -1,9 +1,12 @@
+import 'dart:ffi';
+
 import 'package:fos_collection/core/collection_enums.dart';
 import 'package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart';
+import 'package:intl/intl.dart';
 
 class CommonUtils {
   static RiskType getRiskType(String riskRating) {
-    switch (riskRating) {
+    switch (riskRating.toLowerCase()) {
       case AllocatedAccountsConstants.kVeryLowRisk:
         return RiskType.veryLowRisk;
       case AllocatedAccountsConstants.kLowRisk:
@@ -17,5 +20,10 @@ class CommonUtils {
       default:
         return RiskType.none;
     }
+  }
+
+  static String formatAmountWithCommas(double amount) {
+    return (NumberFormat.currency(locale: 'en_IN', symbol: '₹').format(amount))
+        .replaceAll('.00', '');
   }
 }

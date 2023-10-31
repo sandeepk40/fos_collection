@@ -149,13 +149,13 @@ void main() {
         (_) => Future.value(
           Success(AllocatedAccountDataEntity(
             listAllocatedAccounts,
-            10,
+            20,
           )),
         ),
       );
       // Act
       allocatedAccountsBloc.currentPage = 2;
-      allocatedAccountsBloc.totalAllocatedAccounts = 20;
+      allocatedAccountsBloc.totalAllocatedAccounts = 10;
       allocatedAccountsBloc.add(GetAllocatedAccountsEvent());
       final expectedStates = [
         AllocatedAccountsLoadedState(
@@ -165,7 +165,7 @@ void main() {
         AllocatedAccountsLoadedState(
             listAccounts: listAllocatedAccounts,
             loadMore: false,
-            totalAllocatedAccounts: 10),
+            totalAllocatedAccounts: 20),
       ];
       expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
     });

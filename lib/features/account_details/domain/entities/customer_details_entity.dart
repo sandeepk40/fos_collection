@@ -12,15 +12,15 @@ class CustomerDetailsEntity {
         iconData: FOSIcons.phone_icon, label: "Call", isEnabled: true),
     ContactActionItemEntity(
         iconData: FOSIcons.whatsapp_icon, label: "WhatsApp"),
-    ContactActionItemEntity(iconData: FOSIcons.phone_icon, label: "SMS"),
-    ContactActionItemEntity(iconData: FOSIcons.phone_icon, label: "Location"),
+    ContactActionItemEntity(iconData: FOSIcons.sms, label: "SMS"),
+    ContactActionItemEntity(iconData: FOSIcons.navigation, label: "Location"),
     ContactActionItemEntity(
-        iconData: FOSIcons.phone_icon, label: "View Stat\nCard"),
+        iconData: FOSIcons.assignment, label: "View Stat\nCard"),
     ContactActionItemEntity(
         iconData: FOSIcons.do_insurance_icon, label: "Record PTP/MOM"),
     ContactActionItemEntity(
-        iconData: FOSIcons.phone_icon, label: "Collect payment"),
-    ContactActionItemEntity(iconData: FOSIcons.phone_icon, label: "Payment link"),
+        iconData: FOSIcons.collect_payment, label: "Collect payment"),
+    ContactActionItemEntity(iconData: FOSIcons.link, label: "Payment link"),
   ];
 
   String name(){

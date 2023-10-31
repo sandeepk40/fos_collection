@@ -1,0 +1,84 @@
+import 'package:dls/theme/app_theme.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:fos_collection/features/account_details/domain/entities/account_details_entity.dart';
+import 'package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart';
+import 'package:fos_collection/features/account_details/presentation/ui/components/account_details_accordions_widget.dart';
+import 'package:golden_toolkit/golden_toolkit.dart';
+
+void main() {
+  var builder;
+
+  setUp(
+    () => {builder = GoldenBuilder.grid(columns: 3, widthToHeightRatio: 1)},
+  );
+
+  AccountDetailsEntity getAccountDetails(
+      {bool isIndividual = false, bool isExpanded = false}) {
+    var borrwerEntity;
+    if (isIndividual) {
+      borrwerEntity = BorrowerDetailsEntity(
+          isIndividual: true,
+          firstName: '',
+          middleName: '',
+          lastName: '',
+          fatherName: '',
+          mobileNumber: '',
+          altMobileNumber: '',
+          currentAddress:
+              Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+          permanentAddress:
+              Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+          officeAddress:
+              Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+          segment: '',
+          segmentSubType: '');
+    } else {
+      borrwerEntity = BorrowerDetailsEntity(
+        isIndividual: false,
+        clusterId: '',
+        entityName: '',
+        constitution: '',
+        registeredAddress:
+            Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+        businessAddress:
+            Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+        officePhoneNo: '',
+        representativeName: '',
+        representativeDesignation: '',
+        representativeMobileNo: '',
+        representativeEmailId: '',
+      );
+    }
+    AccountDetailsEntity entity =
+        AccountDetailsEntity(borrowerDetailsEntity: borrwerEntity);
+    entity = entity.copyWith(
+        borrowerCoBorrowerTabs: entity.getBorrowerCoBorrowerTabs(),
+        accordionsEntity: entity.getAccordions(isExpanded: isExpanded));
+    return entity;
+  }
+
+  testGoldens(
+    'Account Details Accordions',
+    (tester) async {
+      builder
+        ..addScenario(
+            'All Accordions',
+            Expanded(
+                child: AccountDetailsAccordionsWidget(
+                    entity: getAccountDetails())));
+        // ..addScenario(
+        //     'Borrower/CoBorrower/Guarantor',
+        //     Expanded(
+        //       child: AccountDetailsAccordionsWidget(
+        //           entity: getAccountDetails(isExpanded: true)),
+        //     ));
+      await tester.pumpWidgetBuilder(builder.build(),
+          wrapper: materialAppWrapper(
+            theme: AppTheme.lightTheme,
+          ));
+      await screenMatchesGolden(
+          tester, 'account_details_accordions_golden_test');
+    },
+  );
+}

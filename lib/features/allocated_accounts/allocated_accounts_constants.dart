@@ -26,4 +26,10 @@ class AllocatedAccountsConstants {
   static const String mediumRisk = 'Medium Risk';
   static const String highRisk = 'High Risk';
   static const String veryHighRisk = 'Very High Risk';
+  static const int kDefaultCaseValue = 0;
+  static const int kDefaultValueOne = 1;
+  static const String kNodataFound = 'No Data Found';
+  static const String kBackButtonLabel = "backButton";
+  static const String kSearchIconLabel = "searchIcon";
+  static const String kMenuIconLabel = "menuIcon";
 }

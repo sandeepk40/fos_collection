@@ -41,7 +41,7 @@ class _AllocatedAccountApi implements AllocatedAccountApi {
     )
             .compose(
               _dio.options,
-              'account/allocatedaccounts',
+              'collections/v1/account/allocatedaccounts',
               queryParameters: queryParameters,
               data: _data,
             )

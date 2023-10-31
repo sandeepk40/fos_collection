@@ -1,6 +1,9 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fos_collection/core/collection_enums.dart';
+import 'package:fos_collection/core/extensions/enum_extensions.dart';
+import 'package:fos_collection/core/utils/common_utils.dart';
+import 'package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart';
 import 'package:fos_collection/features/allocated_accounts/data/datasource/local/allocated_accounts_db_datasource.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_request_entity.dart';
@@ -43,7 +46,10 @@ void main() {
       caseType: CaseType.PD,
       ccReferred: true,
       openingDPD: '10',
-      currentDPD: '20');
+      currentDPD: '20',
+      riskRatingColor: CommonUtils.getRiskType(AllocatedAccountsConstants.veryLowRisk).riskTypeColor,
+      riskRatingText: CommonUtils.getRiskType(AllocatedAccountsConstants.veryLowRisk).riskTypeText,
+  );
   listAllocatedAccounts.add(allocatedAccountEntity);
   AllocatedAccountDataEntity allocatedAccountDataEntity =
       AllocatedAccountDataEntity(

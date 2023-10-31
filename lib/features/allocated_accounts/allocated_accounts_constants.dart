@@ -20,4 +20,10 @@ class AllocatedAccountsConstants {
   static const String kCases = 'Cases';
   static const String kSortBy = 'Sort by';
   static const String kFilter = 'Filter';
+  static const int pageSize = 10;
+  static const String veryLowRisk = 'Very Low Risk';
+  static const String lowRisk = 'Low Risk';
+  static const String mediumRisk = 'Medium Risk';
+  static const String highRisk = 'High Risk';
+  static const String veryHighRisk = 'Very High Risk';
 }

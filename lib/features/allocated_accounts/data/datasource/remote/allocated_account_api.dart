@@ -9,7 +9,6 @@ abstract class AllocatedAccountApi {
 
   @GET("account/allocatedaccounts")
   Future<AllocatedAccountRespModel> fetchAllocatedAccounts({
-    @Query('allocationUser') String? allocationUser,
     @Query('lastSynchDate') DateTime? lastSyncDate,
     @Query('pageNumber') int? pageNumber,
     @Query('pageSize') int? pageSize,

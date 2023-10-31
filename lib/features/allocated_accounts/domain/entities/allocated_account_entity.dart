@@ -17,13 +17,13 @@ class AllocatedAccountEntity with EquatableMixin {
     this.currentDemand,
     this.riskType,
     required this.dDate,
-    this.ccReferred,
+    required this.ccReferred,
     this.openingDPD,
     this.currentDPD,
     this.lastEmiDate,
     required this.caseType,
-    this.riskRatingText,
-    this.riskRatingColor,
+    required this.riskRatingText,
+    required this.riskRatingColor,
   });
 
   final String accountName;
@@ -36,11 +36,25 @@ class AllocatedAccountEntity with EquatableMixin {
   final String? currentDPD;
   final RiskType? riskType;
   final CaseType caseType;
-  final bool? ccReferred;
-  final String? riskRatingText;
-  final Color? riskRatingColor;
+  final bool ccReferred;
+  final String riskRatingText;
+  final Color riskRatingColor;
 
   @override
   // TODO: implement props
-  List<Object?> get props => [loanAccountNumber];
+  List<Object?> get props => [
+        accountName,
+        loanAccountNumber,
+        amount,
+        currentDemand,
+        lastEmiDate,
+        dDate,
+        openingDPD,
+        currentDPD,
+        riskType,
+        caseType,
+        ccReferred,
+        riskRatingText,
+        riskRatingColor
+      ];
 }

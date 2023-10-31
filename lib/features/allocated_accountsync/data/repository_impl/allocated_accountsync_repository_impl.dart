@@ -28,14 +28,14 @@ class AllocatedAccountSyncRepositoryImpl implements AllocatedAccountSyncReposito
 
   @override
   Future<Result<AllocatedAccountOfflineDataEntity>> fetchAllocatedAccountsForOffline(
-      String allocationUser,
       DateTime? lastSyncDate,
       int pageNumber,
       int pageSize) async {
     try {
+      String? dateString = lastSyncDate != null ? DateFormat("dd/MM/yyyy").format(lastSyncDate) : null;
       AllocatedAccountOfflineResp response =
           await _accountSyncApi.fetchAllocatedAccountsForOffline(
-              allocationUser, lastSyncDate, pageNumber, pageSize);
+              dateString, pageNumber, pageSize);
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
           List<AllocatedAccountOfflineEntity> accounts =

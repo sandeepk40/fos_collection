@@ -1,6 +1,5 @@
 import 'package:fos_collection/core/network/network_info.dart';
 import 'package:fos_collection/features/account_details/data/datasource/remote/account_details_api.dart';
-import 'package:fos_collection/features/account_details/data/datasource/remote/account_details_datasource.dart';
 import 'package:fos_collection/features/account_details/data/model/account_details_request_model.dart';
 import 'package:fos_collection/features/account_details/data/model/account_details_response_model.dart';
 import 'package:fos_collection/features/account_details/domain/entities/account_details_entity.dart';
@@ -9,21 +8,18 @@ import 'package:fos_collection/features/account_details/domain/entities/borrower
 import 'package:fos_collection/features/account_details/domain/entities/co_borrower_guarantor_entity.dart';
 import 'package:fos_collection/features/account_details/domain/entities/customer_details_entity.dart';
 import 'package:fos_collection/features/account_details/domain/repositories/account_details_repository.dart';
-import 'package:fos_collection/core/utils/network_helper.dart';
 import 'package:network/networkmanager/dio_network_manager.dart';
 import 'package:network/repository/models/result.dart';
 
 class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
-  final AccountDetailsDataSource accountDetailsDataSource;
   final NetworkInfo networkInfo;
   late final AccountDetailsApi _accountDetailsApi;
 
   AccountDetailsRepositoryImpl(
-      {required this.networkInfo,
-      required this.accountDetailsDataSource,
-      AccountDetailsApi? accountDetailsApi}) {
-    // _accountDetailsApi = _accountDetailsApi ?? AccountDetailsApi(DioClient().dio);
-    _accountDetailsApi = AccountDetailsApi(DioHelper.getDioClient());
+      {required this.networkInfo, AccountDetailsApi? accountDetailsApi}) {
+    _accountDetailsApi =
+        accountDetailsApi ?? AccountDetailsApi(DioClient().dio);
+    //_accountDetailsApi = AccountDetailsApi(DioHelper.getDioClient());
   }
 
   @override

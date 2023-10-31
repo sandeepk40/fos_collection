@@ -83,13 +83,7 @@ class _SortByScreenState extends State<SortByScreen> {
                 return Expanded(
                   child: SubFilterWidget(
                     SubFilterTypeEnum.radioSingleSelectView,
-                    sortList,
-                    // widget.listOfFilterDataistOfFilterData?[_currentSelectedMainIndex].priceObj,
-                    // (List<SubFilterCategory> updatedData) {
-                    //   //onFilterModified
-                    //   //on Each selection and changes in filter the data gets updated in the modifiedFilterData.
-                    //  // widget.listOfFilterData?[_currentSelectedMainIndex]?.subCategories = updatedData;
-                    // },
+                    sortList,(value) {}
                   ),
                 );
               } else {

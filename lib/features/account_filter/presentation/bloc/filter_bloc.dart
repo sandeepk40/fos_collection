@@ -12,15 +12,30 @@ part 'filter_state.dart';
 class FilterBloc extends Bloc<FilterEvent, FilterState> {
 
   late FilterRepository? filterRepository;
-
+  List<MainFilterCategory>? result =[];
   FilterBloc([this.filterRepository]) : super(FilterInitial()) {
     filterRepository ??= FilterRepositoryImpl(FilterApiDataSourceImpl()) as FilterRepository?;
 
     on<FilterEvent>((event, emit) async {
       emit(FilterLoadingState());
-      List<MainFilterCategory>? result = await filterRepository?.fetchFilterData();
+      if(result?.isNotEmpty == true){
+        emit(FetchedFilterDataState(result!));
+      } else {
+        result = await filterRepository?.fetchFilterData();
+      }
       emit(FetchedFilterDataState(result!));
     });
+  }
+  @override
+  Stream<FetchedFilterDataState> mapEventToState(FilterEvent event) async* {
+    if (event is FilterAppliedEvent) {
+      yield* _mapGetInputEventToState(event);
+    }
+  }
+
+  Stream<FetchedFilterDataState> _mapGetInputEventToState(FilterAppliedEvent event) async* {
+
+    yield FetchedFilterDataState(event.filterData);
   }
 }
 

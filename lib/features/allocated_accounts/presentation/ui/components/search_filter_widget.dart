@@ -11,7 +11,7 @@ import '../../../../account_filter/presentation/bloc/filter_bloc.dart';
 import '../../../../account_filter/presentation/ui/screens/filter_screen.dart';
 import '../../../../account_filter/presentation/ui/screens/sort_by_screen.dart';
 
-class SearchFilterWidget extends StatelessWidget {
+class SearchFilterWidget extends StatefulWidget {
   final SearchFilterEntity searchFilterModel;
   final Function? itemSelection;
   final Function(List<MainFilterCategory>)? selectedFilterClosure;
@@ -26,6 +26,21 @@ class SearchFilterWidget extends StatelessWidget {
     this.spaceBetweenItems = Constants.kSize10,
   });
 
+  @override
+  State<SearchFilterWidget> createState() => _SearchFilterWidgetState();
+}
+
+class _SearchFilterWidgetState extends State<SearchFilterWidget> {
+
+  updateCounter(int count){
+    setState(() {
+
+      widget.searchFilterModel.filterItem.isSelected = count >0;
+      widget.searchFilterModel.filterItem.count = count;
+    });
+
+
+  }
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -54,17 +69,18 @@ class SearchFilterWidget extends StatelessWidget {
                           builder: (BuildContext context) {
                             return BlocProvider(
                               create: (BuildContext context) => FilterBloc()..add(FetchFilterDataEvent()),
-                              child: FilterScreen(),
+                              child: FilterScreen(updateCounter ),
                             );
 
                           });
                   // get response from filter bottom sheet
                   future.then((List<MainFilterCategory>? list) =>
-                      selectedFilterClosure!(list!));
+                      widget.selectedFilterClosure!(list!));
                 },
                 child: SearchFilterItem(
-                    filterCategory: searchFilterModel.filterItem)),
-            SizedBox(width: spaceBetweenItems),
+                    filterCategory: widget.searchFilterModel.filterItem)
+            ),
+            SizedBox(width: widget.spaceBetweenItems),
             GestureDetector(
                 onTap: () {
                   Future<List<SubFilterCategory>?> future =
@@ -91,13 +107,13 @@ class SearchFilterWidget extends StatelessWidget {
                 },
 
                 child: SearchFilterItem(
-                    filterCategory: searchFilterModel.sortItem)),
-            SizedBox(width: spaceBetweenItems),
-            (searchFilterModel.listFilterCategories != null &&
-                    searchFilterModel.listFilterCategories!.isNotEmpty)
+                    filterCategory: widget.searchFilterModel.sortItem)),
+            SizedBox(width: widget.spaceBetweenItems),
+            (widget.searchFilterModel.listFilterCategories != null &&
+                    widget.searchFilterModel.listFilterCategories!.isNotEmpty)
                 ? ListView.separated(
                     separatorBuilder: (BuildContext context, int index) {
-                      return SizedBox(width: spaceBetweenItems);
+                      return SizedBox(width: widget.spaceBetweenItems);
                     },
                     scrollDirection: Axis.horizontal,
                     itemBuilder: (context, index) {
@@ -113,12 +129,12 @@ class SearchFilterWidget extends StatelessWidget {
                             //     searchFilterModel.listFilterCategories![index]);
                           },
                           child: SearchFilterItem(
-                              filterCategory: searchFilterModel
+                              filterCategory: widget.searchFilterModel
                                   .listFilterCategories![index]));
                     },
                     shrinkWrap: true,
                     // physics: NeverScrollableScrollPhysics(),
-                    itemCount: searchFilterModel.listFilterCategories!.length,
+                    itemCount: widget.searchFilterModel.listFilterCategories!.length,
                   )
                 : const SizedBox(),
           ],

@@ -4,15 +4,15 @@ import 'package:fos_collection/features/allocated_accounts/allocated_accounts_co
 class CommonUtils {
   static RiskType getRiskType(String riskRating) {
     switch (riskRating) {
-      case AllocatedAccountsConstants.veryLowRisk:
+      case AllocatedAccountsConstants.kVeryLowRisk:
         return RiskType.veryLowRisk;
-      case AllocatedAccountsConstants.lowRisk:
+      case AllocatedAccountsConstants.kLowRisk:
         return RiskType.lowRisk;
-      case AllocatedAccountsConstants.mediumRisk:
+      case AllocatedAccountsConstants.kMediumRisk:
         return RiskType.mediumRisk;
-      case AllocatedAccountsConstants.highRisk:
+      case AllocatedAccountsConstants.kHighRisk:
         return RiskType.highRisk;
-      case AllocatedAccountsConstants.veryHighRisk:
+      case AllocatedAccountsConstants.kVeryHighRisk:
         return RiskType.veryHighRisk;
       default:
         return RiskType.none;

@@ -233,17 +233,20 @@ class _BottomBadDebtSection extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _KeyValueColumn(
+        Expanded(
+          child: _KeyValueColumn(
             fieldKey: accountListingEntity.caseType == CaseType.BD
                 ? AllocatedAccountsConstants.kBadDebtDate
                 : AllocatedAccountsConstants.kDlDate,
-            fieldValue: accountListingEntity.dDate),
-        _KeyValueColumn(
+            fieldValue: accountListingEntity.dDate,
+          ),
+        ),
+        Expanded(
+          child: _KeyValueColumn(
             fieldKey: AllocatedAccountsConstants.kLastEmiDate,
-            fieldValue: accountListingEntity.lastEmiDate.toString()),
-        const _KeyValueColumn(
-            fieldKey: '',
-            fieldValue: ''), //TODO - Gurvinder/Bala - Why do you need it
+            fieldValue: accountListingEntity.lastEmiDate.toString(),
+          ),
+        ),
       ],
     );
   }

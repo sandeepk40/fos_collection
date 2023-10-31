@@ -35,7 +35,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
         accountListingDbDataSource.fetchAccountListing(
             accountListingReqModel?.pageNumber ?? 0,
             accountListingReqModel?.pageSize ??
-                AllocatedAccountsConstants.pageSize);
+                AllocatedAccountsConstants.kPageSize);
     List<AllocatedAccountEntity> accountListEntity =
         mapAccountListingOfflineEntity(accountList);
     return AllocatedAccountDataEntity(accountListEntity, accountList.length);

@@ -47,8 +47,8 @@ void main() {
       ccReferred: true,
       openingDPD: '10',
       currentDPD: '20',
-      riskRatingColor: CommonUtils.getRiskType(AllocatedAccountsConstants.veryLowRisk).riskTypeColor,
-      riskRatingText: CommonUtils.getRiskType(AllocatedAccountsConstants.veryLowRisk).riskTypeText,
+      riskRatingColor: CommonUtils.getRiskType(AllocatedAccountsConstants.kVeryLowRisk).riskTypeColor,
+      riskRatingText: CommonUtils.getRiskType(AllocatedAccountsConstants.kVeryLowRisk).riskTypeText,
   );
   listAllocatedAccounts.add(allocatedAccountEntity);
   AllocatedAccountDataEntity allocatedAccountDataEntity =

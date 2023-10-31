@@ -58,10 +58,10 @@ void main() {
       openingDPD: '10',
       currentDPD: '20',
       riskRatingColor:
-          CommonUtils.getRiskType(AllocatedAccountsConstants.veryLowRisk)
+          CommonUtils.getRiskType(AllocatedAccountsConstants.kVeryLowRisk)
               .riskTypeColor,
       riskRatingText:
-          CommonUtils.getRiskType(AllocatedAccountsConstants.veryLowRisk)
+          CommonUtils.getRiskType(AllocatedAccountsConstants.kVeryLowRisk)
               .riskTypeText,
     );
     listAllocatedAccounts.add(allocatedAccountEntity);

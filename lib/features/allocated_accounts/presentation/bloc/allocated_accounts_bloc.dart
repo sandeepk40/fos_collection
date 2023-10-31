@@ -63,7 +63,7 @@ class AllocatedAccountsBloc
               totalAllocatedAccounts: totalAllocatedAccounts));
       AllocatedAccountsReqEntity accountsReqEntity = AllocatedAccountsReqEntity(
           pageNumber: currentPage,
-          pageSize: AllocatedAccountsConstants.pageSize);
+          pageSize: AllocatedAccountsConstants.kPageSize);
       final Result<AllocatedAccountDataEntity> result =
           await accountListingRepository
               .fetchAllocatedAccounts(accountsReqEntity);

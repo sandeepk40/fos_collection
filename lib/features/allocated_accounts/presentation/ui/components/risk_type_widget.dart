@@ -49,7 +49,7 @@ class RiskTypeWidget extends StatelessWidget {
             ? const OfferTagWidget(
                 text: AllocatedAccountsConstants.kCcReffered,
                 statusFillColor: AppColor.primary_black,
-                isLeftClip: true,
+                // isLeftClip: true,
               )
             : const SizedBox()
       ],

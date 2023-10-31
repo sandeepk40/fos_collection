@@ -173,6 +173,7 @@ class _HeaderWidgetState extends State<HeaderWidget> {
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
             children: [
               Padding(
                   padding: EdgeInsets.only(

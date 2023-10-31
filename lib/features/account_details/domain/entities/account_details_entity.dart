@@ -60,11 +60,11 @@ class AccountDetailsEntity {
         accordionsEntity: accordionsEntity ?? this.accordionsEntity);
   }
 
-  List<AccordionEntity>? getAccordions() {
+  List<AccordionEntity>? getAccordions({bool isExpanded=false}) {
     accordionsEntity = [
       AccordionEntity(
           isEnable: true,
-          isExpanded: false,
+          isExpanded: isExpanded,
           title: 'Borrower/Co-Borrower/Guarantor',
           accordionType: AccAccordionType.borrorwerCoborrower),
       AccordionEntity(

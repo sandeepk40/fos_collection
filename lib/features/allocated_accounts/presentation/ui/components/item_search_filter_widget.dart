@@ -9,7 +9,8 @@ class SearchFilterItem extends StatelessWidget {
   final FilterCategoryEntity filterCategory;
   final double borderWidth;
 
-  SearchFilterItem({
+  const SearchFilterItem({
+    super.key,
     required this.filterCategory,
     this.borderWidth = Constants.kSize1_2,
   });

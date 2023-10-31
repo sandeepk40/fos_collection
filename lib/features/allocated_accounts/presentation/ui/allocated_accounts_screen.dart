@@ -285,8 +285,14 @@ class FilterWidget extends StatelessWidget {
         var mapFilter = <String,List<String>?>{};
         value.forEach((element) {
           final List<String>? subCategory = element.subCategories?.where((element) => element.isSelected).toList().map((e) => e.name).toList();
-          mapFilter.putIfAbsent(element.type, subCategory as List<String>? Function());
+          print("subCategory => ${subCategory}");
+          if(subCategory?.isNotEmpty ?? false){
+           // mapFilter.putIfAbsent(element.type, subCategory);
+            mapFilter[element.type] = subCategory;
+          }
         });
+       // mapFilter['collectionStatus'] = {"New Allocation"} as List<String>?;
+        print("mapFilter => ${mapFilter}");
 
         bloc.add(ResetAllocatedAccountListEvent());
         bloc.add(GetAllocatedAccountsEvent(accountListingReqModel:AllocatedAccountsReqEntity(

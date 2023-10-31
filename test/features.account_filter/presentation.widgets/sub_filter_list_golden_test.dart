@@ -18,13 +18,13 @@ void main() {
         required SubFilterTypeEnum viewType
       }) {
     List<SubFilterCategory> items = [
-      SubFilterCategory(name: "High", description: '')..isSelected=true,
-      SubFilterCategory(name: "Medium", description: ''),
-      SubFilterCategory(name: "Low", description: ''),
+      SubFilterCategory(name: "High")..isSelected=true,
+      SubFilterCategory(name: "Medium"),
+      SubFilterCategory(name: "Low"),
     ];
 
     List<MainFilterCategory>? listOfFilter = [
-      MainFilterCategory(name: 'Collection Status', isSelected: true, viewType: 0, subCategories: items),
+      MainFilterCategory(name: 'Collection Status',type:'CollectionStatus',subCategories: items,  viewType: 0, order: 0, isSelected: true),
     ];
     return Container(
         width: 300,

@@ -143,7 +143,8 @@ class _FilterScreenState extends State<FilterScreen> {
                         0;
                     setState(() {
                       _currentSelectedMainIndex = index;
-                      switch (_currentSelectedMainIndex) {
+                      var viewType = widget.listOfFilterData?[_currentSelectedMainIndex].viewType;
+                      switch (viewType) {
                         case 0:
                           viewTypeEnum =
                               SubFilterTypeEnum.checkBoxMultiSelectView;

@@ -24,8 +24,9 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
       {required this.networkInfo,
       required this.accountListingDbDataSource,
       AllocatedAccountApi? allocatedAccountApi}) {
-    // _allocatedAccountApi = allocatedAccountApi ?? AllocatedAccountApi(DioClient().dio);
-    _allocatedAccountApi = AllocatedAccountApi(DioHelper.getDioClient());
+    _allocatedAccountApi =
+        allocatedAccountApi ?? AllocatedAccountApi(DioClient().dio);
+    // _allocatedAccountApi = allocatedAccountApi ?? AllocatedAccountApi(DioHelper.getDioClient());
   }
 
   AllocatedAccountDataEntity fetchAllocatedAccountListingOffline(
@@ -82,7 +83,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
 
   @override
   Future<Result<AllocatedAccountDataEntity>> fetchAllocatedAccounts(
-      {AllocatedAccountsReqEntity? accountListingReqModel}) async {
+      AllocatedAccountsReqEntity? accountListingReqModel) async {
     if (await networkInfo.isConnected() == false) {
       return Result.success(fetchAllocatedAccountListingOffline(
           accountListingReqModel: accountListingReqModel));

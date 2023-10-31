@@ -58,8 +58,8 @@ void main() {
         'emits AllocatedAccountsLoadedState when GetAllocatedAccountsEvent is added',
         () async {
       // Arrange
-      when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(
-          accountListingReqModel: any())).thenAnswer(
+      when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
+          .thenAnswer(
         (_) => Future.value(
           Success(AllocatedAccountDataEntity(
             listAllocatedAccounts,
@@ -69,11 +69,11 @@ void main() {
       );
       // Act
       allocatedAccountsBloc.add(GetAllocatedAccountsEvent());
-      await untilCalled(() => mockAllocatedAccountsRepository
-          .fetchAllocatedAccounts(accountListingReqModel: any()));
+      await untilCalled(
+          () => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()));
       // Assert
-      verify(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(
-          accountListingReqModel: any()));
+      verify(
+          () => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()));
     });
 
     test(
@@ -81,8 +81,8 @@ void main() {
         () async {
       // Arrange
       List<AllocatedAccountEntity> allocatedAccounts = [];
-      when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(
-          accountListingReqModel: any())).thenAnswer(
+      when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
+          .thenAnswer(
         (_) => Future.value(
           Success(AllocatedAccountDataEntity(
             allocatedAccounts,
@@ -92,18 +92,18 @@ void main() {
       );
       // Act
       allocatedAccountsBloc.add(GetAllocatedAccountsEvent());
-      await untilCalled(() => mockAllocatedAccountsRepository
-          .fetchAllocatedAccounts(accountListingReqModel: any()));
+      await untilCalled(
+          () => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()));
       // Assert
-      verify(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(
-          accountListingReqModel: any()));
+      verify(
+          () => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()));
     });
 
     test('Bloc States Verify when GetAllocatedAccountsEvent is added',
         () async {
       // Arrange
-      when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(
-          accountListingReqModel: any())).thenAnswer(
+      when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
+          .thenAnswer(
         (_) => Future.value(
           Success(AllocatedAccountDataEntity(
             listAllocatedAccounts,
@@ -125,17 +125,16 @@ void main() {
 
     test('Bloc Error States Verify when GetAllocatedAccountsEvent is added',
         () async {
-      when(() => mockAllocatedAccountsRepository
-              .fetchAllocatedAccounts(accountListingReqModel: any()))
+      when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
           .thenAnswer((_) => Future.value(
-                Fail(ErrorResponse("failure", [""])),
+                Fail(ErrorResponse("", [""])),
               ));
       // Act
       allocatedAccountsBloc.add(GetAllocatedAccountsEvent());
       // Create an instance of Failure with the same message.
       final expectedStates = [
         AllocatedAccountsInitialState(),
-        AllocatedAccountsErrorState("failure"),
+        AllocatedAccountsErrorState(""),
       ];
       expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
     });
@@ -144,8 +143,8 @@ void main() {
         'Bloc States Verify with CurrentPage 2 when GetAllocatedAccountsEvent is added',
         () async {
       // Arrange
-      when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(
-          accountListingReqModel: any())).thenAnswer(
+      when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
+          .thenAnswer(
         (_) => Future.value(
           Success(AllocatedAccountDataEntity(
             listAllocatedAccounts,
@@ -154,14 +153,37 @@ void main() {
         ),
       );
       // Act
+      allocatedAccountsBloc.currentPage = 2;
+      allocatedAccountsBloc.totalAllocatedAccounts = 20;
       allocatedAccountsBloc.add(GetAllocatedAccountsEvent());
       final expectedStates = [
         AllocatedAccountsLoadedState(
             listAccounts: listAllocatedAccounts,
             loadMore: true,
             totalAllocatedAccounts: 10),
+        AllocatedAccountsLoadedState(
+            listAccounts: listAllocatedAccounts,
+            loadMore: false,
+            totalAllocatedAccounts: 10),
       ];
       expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test('resetAllocatedAccountList should reset bloc properties', () {
+      // Arrange
+      allocatedAccountsBloc.currentPage = 2;
+      allocatedAccountsBloc.totalAllocatedAccounts = 20;
+      allocatedAccountsBloc.isApiCall = true;
+      allocatedAccountsBloc.listAccounts = [/* some data */];
+
+      // Act
+      allocatedAccountsBloc.resetAllocatedAccountList();
+
+      // Assert
+      expect(allocatedAccountsBloc.currentPage, 1);
+      expect(allocatedAccountsBloc.totalAllocatedAccounts, 0);
+      expect(allocatedAccountsBloc.isApiCall, false);
+      expect(allocatedAccountsBloc.listAccounts, isEmpty);
     });
   });
 }

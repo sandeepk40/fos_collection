@@ -59,7 +59,7 @@ void main() {
             key: LocalStorageKey.inProgressAllocAccSyncDate))
         .thenAnswer((_) => Future.value(null));
     when(() => mockAllocatedAccountSyncRepository
-            .fetchAllocatedAccountsForOffline("12345", yesterdayDate, 0, repositoryImpl.pageSize))
+            .fetchAllocatedAccountsForOffline(yesterdayDate, 0, repositoryImpl.pageSize))
         .thenAnswer((_) => Future.value(
             Result.success(AllocatedAccountOfflineDataEntity([], repositoryImpl.pageSize))));
     when(() => mockAllocatedAccountSyncRepository
@@ -104,7 +104,7 @@ void main() {
         .thenAnswer((_) => Future.value(null));
 
     when(() => mockAllocatedAccountSyncRepository
-        .fetchAllocatedAccountsForOffline("12345", yesterdayDate, 0, repositoryImpl.pageSize))
+        .fetchAllocatedAccountsForOffline(yesterdayDate, 0, repositoryImpl.pageSize))
         .thenAnswer((_) => Future.value(
         Result.success(AllocatedAccountOfflineDataEntity([allocatedAccountOfflineEntity1], null))));
 
@@ -151,13 +151,13 @@ void main() {
             .thenAnswer((_) => Future.value(null));
 
         when(() => mockAllocatedAccountSyncRepository
-            .fetchAllocatedAccountsForOffline("12345", yesterdayDate, 0, repositoryImpl.pageSize))
+            .fetchAllocatedAccountsForOffline(yesterdayDate, 0, repositoryImpl.pageSize))
             .thenAnswer((_) => Future.value(Result.success(
             AllocatedAccountOfflineDataEntity(
                 [allocatedAccountOfflineEntity1], 100))));
 
         when(() => mockAllocatedAccountSyncRepository
-            .fetchAllocatedAccountsForOffline("12345", yesterdayDate, repositoryImpl.pageSize, repositoryImpl.pageSize))
+            .fetchAllocatedAccountsForOffline(yesterdayDate, repositoryImpl.pageSize, repositoryImpl.pageSize))
             .thenAnswer((_) => Future.value(Result.success(
             AllocatedAccountOfflineDataEntity(
                 [allocatedAccountOfflineEntity1], 100))));
@@ -216,7 +216,7 @@ void main() {
         .thenAnswer((_) => Future.value(repositoryImpl.pageSize));
 
     when(() => mockAllocatedAccountSyncRepository
-            .fetchAllocatedAccountsForOffline("12345", yesterdayDate, repositoryImpl.pageSize, repositoryImpl.pageSize))
+            .fetchAllocatedAccountsForOffline(yesterdayDate, repositoryImpl.pageSize, repositoryImpl.pageSize))
         .thenAnswer((_) => Future.value(Result.success(
             AllocatedAccountOfflineDataEntity(
                 [allocatedAccountOfflineEntity1], 100))));
@@ -260,7 +260,7 @@ void main() {
         .thenAnswer((_) => Future.value(null));
 
     when(() => mockAllocatedAccountSyncRepository
-        .fetchAllocatedAccountsForOffline("12345", yesterdayDate, 0, repositoryImpl.pageSize))
+        .fetchAllocatedAccountsForOffline(yesterdayDate, 0, repositoryImpl.pageSize))
         .thenAnswer((_) => Future.value(Result.apiFailure("Bad Request")));
 
     //act

@@ -17,7 +17,8 @@ void main() {
       builder
         ..addScenario(
           "AccordionWidget - Collapsed",
-          Expanded(
+          SizedBox(
+            height: 80,
             child: AccordionWidget(
               title: "Accordion Collapsed",
               content: const Text("Accordion Content"),

@@ -209,7 +209,7 @@ class AllocatedAccountsListWidget extends StatelessWidget {
           if (index < listAccounts.length) {
             return AllocatedAccountCard(
               accountListingEntity: listAccounts[index],
-              onRowTap: () {
+              onTapCard: () {
                 Navigator.push(context, MaterialPageRoute(builder: (context) {
                   return AccountDetailsScreen(
                       hpaNumber: listAccounts[index].loanAccountNumber);

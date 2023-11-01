@@ -54,19 +54,20 @@ PrimaryBorrower _$PrimaryBorrowerFromJson(Map<String, dynamic> json) =>
       middleName: json['middleName'] as String? ?? '',
       clusterId: json['clusterId'] as String? ?? '',
       fatherName: json['fatherName'] as String? ?? '',
-      permanentAddress: json['Permanentaddress'] == null
+      permanentAddress: json['permanentAddress'] == null
           ? null
-          : Address.fromJson(json['Permanentaddress'] as Map<String, dynamic>),
-      currentAddress: json['Currentaddress'] == null
+          : Address.fromJson(json['permanentAddress'] as Map<String, dynamic>),
+      currentAddress: json['currentAddress'] == null
           ? null
-          : Address.fromJson(json['Currentaddress'] as Map<String, dynamic>),
-      officeAddress: json['Officeaddress'] == null
+          : Address.fromJson(json['currentAddress'] as Map<String, dynamic>),
+      officeAddress: json['officeAddress'] == null
           ? null
-          : Address.fromJson(json['Officeaddress'] as Map<String, dynamic>),
-      mobileNumber: json['Mobilenumber'] as String? ?? '',
+          : Address.fromJson(json['officeAddress'] as Map<String, dynamic>),
+      mobileNumber: json['mobileNumber'] as String? ?? '',
       altMobileNumber: json['altMobileNumber'] as String? ?? '',
       segment: json['segment'] as String? ?? '',
       segmentSubType: json['segmentSubType'] as String? ?? '',
+      isIndividual: json['isIndividual'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$PrimaryBorrowerToJson(PrimaryBorrower instance) =>
@@ -76,11 +77,12 @@ Map<String, dynamic> _$PrimaryBorrowerToJson(PrimaryBorrower instance) =>
       'lastName': instance.lastName,
       'middleName': instance.middleName,
       'clusterId': instance.clusterId,
+      'isIndividual': instance.isIndividual,
       'fatherName': instance.fatherName,
-      'Permanentaddress': instance.permanentAddress,
-      'Currentaddress': instance.currentAddress,
-      'Officeaddress': instance.officeAddress,
-      'Mobilenumber': instance.mobileNumber,
+      'permanentAddress': instance.permanentAddress,
+      'currentAddress': instance.currentAddress,
+      'officeAddress': instance.officeAddress,
+      'mobileNumber': instance.mobileNumber,
       'altMobileNumber': instance.altMobileNumber,
       'segment': instance.segment,
       'segmentSubType': instance.segmentSubType,
@@ -107,9 +109,9 @@ CoBorrowers _$CoBorrowersFromJson(Map<String, dynamic> json) => CoBorrowers(
       permanentAddress: json['permanentAddress'] == null
           ? null
           : Address.fromJson(json['permanentAddress'] as Map<String, dynamic>),
-      currentAddress: json['Currentaddress'] == null
+      currentAddress: json['currentAddress'] == null
           ? null
-          : Address.fromJson(json['Currentaddress'] as Map<String, dynamic>),
+          : Address.fromJson(json['currentAddress'] as Map<String, dynamic>),
       mobileNumber: json['mobilenumber'] as String? ?? '',
     );
 
@@ -119,6 +121,6 @@ Map<String, dynamic> _$CoBorrowersToJson(CoBorrowers instance) =>
       'lastName': instance.lastName,
       'middleName': instance.middleName,
       'permanentAddress': instance.permanentAddress,
-      'Currentaddress': instance.currentAddress,
+      'currentAddress': instance.currentAddress,
       'mobilenumber': instance.mobileNumber,
     };

@@ -72,7 +72,7 @@ class CustomerDetailsWidget extends StatelessWidget {
             ),
           ),
           const SizedBox(
-            height: 16,
+            height: Constants.kSize16,
           ),
         ],
       ),

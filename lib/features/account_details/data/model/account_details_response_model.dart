@@ -66,19 +66,22 @@ class PrimaryBorrower {
   @JsonKey(name: "clusterId")
   late String? clusterId;
 
+  @JsonKey(name: "isIndividual")
+  late bool isIndividual;
+
   @JsonKey(name: "fatherName")
   late String? fatherName;
 
-  @JsonKey(name: "Permanentaddress")
+  @JsonKey(name: "permanentAddress")
   late Address? permanentAddress;
 
-  @JsonKey(name: "Currentaddress")
+  @JsonKey(name: "currentAddress")
   late Address? currentAddress;
 
-  @JsonKey(name: "Officeaddress")
+  @JsonKey(name: "officeAddress")
   late Address? officeAddress;
 
-  @JsonKey(name: "Mobilenumber")
+  @JsonKey(name: "mobileNumber")
   late String? mobileNumber;
 
   @JsonKey(name: "altMobileNumber")
@@ -103,7 +106,8 @@ class PrimaryBorrower {
       this.mobileNumber = '',
       this.altMobileNumber = '',
       this.segment = '',
-      this.segmentSubType = ''});
+      this.segmentSubType = '',
+      this.isIndividual = false});
   factory PrimaryBorrower.fromJson(Map<String, dynamic> json) =>
       _$PrimaryBorrowerFromJson(json);
 
@@ -146,7 +150,7 @@ class CoBorrowers {
   late String? middleName;
   @JsonKey(name: "permanentAddress")
   late Address? permanentAddress;
-  @JsonKey(name: "Currentaddress")
+  @JsonKey(name: "currentAddress")
   late Address? currentAddress;
   @JsonKey(name: "mobilenumber")
   late String? mobileNumber;

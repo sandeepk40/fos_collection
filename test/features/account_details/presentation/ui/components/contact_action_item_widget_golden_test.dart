@@ -10,7 +10,7 @@ void main() {
   var builder;
 
   setUp(
-    () => {builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 1)},
+    () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},
   );
 
   testGoldens(
@@ -19,7 +19,8 @@ void main() {
       builder.addScenario(
           "Contact Action Item",
           SizedBox(
-            height: 250,
+            width: 60.0,
+            height: 60.0,
             child: ContactActionItemWidget(
               iconData: FOSIcons.phone_icon,
               onTap: () {},

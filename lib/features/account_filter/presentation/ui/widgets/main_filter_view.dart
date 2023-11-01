@@ -44,7 +44,7 @@ class _MainFilterViewState extends State<MainFilterView> {
                         .length ??
                         0;
                     widget.currentSelectedMainIndex = index;
-                    switch (widget.currentSelectedMainIndex) {
+                    switch (widget.listOfFilterData?[widget.currentSelectedMainIndex].viewType) {
                       case 0:
                         viewTypeEnum =
                             SubFilterTypeEnum.checkBoxMultiSelectView;

@@ -23,15 +23,5 @@ class FilterBloc extends Bloc<FilterEvent, FilterState> {
       emit(FetchedFilterDataState(result));
     });
   }
-  @override
-  Stream<FetchedFilterDataState> mapEventToState(FilterEvent event) async* {
-    if (event is FilterAppliedEvent) {
-      yield* _mapGetInputEventToState(event);
-    }
-  }
 
-  Stream<FetchedFilterDataState> _mapGetInputEventToState(FilterAppliedEvent event) async* {
-
-    yield FetchedFilterDataState(event.filterData);
-  }
 }

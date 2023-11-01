@@ -19,7 +19,7 @@ class _AccountDetailsApi implements AccountDetailsApi {
   String? baseUrl;
 
   @override
-  Future<AccountDetailsResponseModel> fetchAllocatedAccounts(
+  Future<AccountDetailsResponseModel> fetchAccountDetails(
       {String? hpaNumber}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{r'hpaNumber': hpaNumber};

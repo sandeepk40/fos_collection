@@ -7,7 +7,7 @@ abstract class AccountDetailsApi {
   factory AccountDetailsApi(Dio dio) = _AccountDetailsApi;
 
   @GET("account/allocatedetails")
-  Future<AccountDetailsResponseModel> fetchAllocatedAccounts({
+  Future<AccountDetailsResponseModel> fetchAccountDetails({
     @Query('hpaNumber') String? hpaNumber,
   });
 }

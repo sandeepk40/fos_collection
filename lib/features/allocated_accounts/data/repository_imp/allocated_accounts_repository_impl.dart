@@ -26,7 +26,6 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
       AllocatedAccountApi? allocatedAccountApi}) {
     _allocatedAccountApi =
         allocatedAccountApi ?? AllocatedAccountApi(DioClient().dio);
-    // _allocatedAccountApi = allocatedAccountApi ?? AllocatedAccountApi(DioHelper.getDioClient());
   }
 
   AllocatedAccountDataEntity fetchAllocatedAccountListingOffline(

@@ -2,6 +2,7 @@ import 'package:dls/assets/constants.dart';
 import 'package:dls/assets/f_o_s_icons_icons.dart';
 import 'package:dls/colors/app_color.dart';
 import 'package:dls/colors/app_theme_context_extension.dart';
+import 'package:dls/fonts/app_fonts.dart';
 import 'package:flutter/material.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/filter_category_entity.dart';
 
@@ -9,7 +10,8 @@ class SearchFilterItem extends StatelessWidget {
   final FilterCategoryEntity filterCategory;
   final double borderWidth;
 
-  SearchFilterItem({
+  const SearchFilterItem({
+    super.key,
     required this.filterCategory,
     this.borderWidth = Constants.kSize1_2,
   });
@@ -46,10 +48,10 @@ class SearchFilterItem extends StatelessWidget {
                       size: Constants.kSize12,
                     ),
                   )
-                : SizedBox(),
+                : const SizedBox(),
             Center(
               child: Text(filterCategory.categoryName,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  style: AppFonts.georamaMedium14.copyWith(
                       color: filterCategory.isSelected
                           ? context.getColor(AppColor.primary_white)
                           : context.getColor(AppColor.secondary_blue))),
@@ -62,13 +64,10 @@ class SearchFilterItem extends StatelessWidget {
                         ? Center(
                             child: Text(
                               '(${filterCategory.count})',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodyMedium
-                                  ?.copyWith(
-                                    color: context
-                                        .getColor(AppColor.secondary_blue),
-                                  ),
+                              style: AppFonts.georamaMedium14.copyWith(
+                                color:
+                                    context.getColor(AppColor.secondary_blue),
+                              ),
                             ),
                           )
                         : Container(
@@ -82,21 +81,18 @@ class SearchFilterItem extends StatelessWidget {
                             child: Center(
                               child: Text(
                                 filterCategory.count.toString(),
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodyMedium
-                                    ?.copyWith(
-                                      color: filterCategory.isSelected
-                                          ? context
-                                              .getColor(AppColor.secondary_blue)
-                                          : context
-                                              .getColor(AppColor.primary_white),
-                                    ),
+                                style: AppFonts.georamaMedium14.copyWith(
+                                  color: filterCategory.isSelected
+                                      ? context
+                                          .getColor(AppColor.secondary_blue)
+                                      : context
+                                          .getColor(AppColor.primary_white),
+                                ),
                               ),
                             ),
                           ),
                   )
-                : SizedBox(),
+                : const SizedBox(),
             filterCategory.filterCategoryType == FilterCategoryType.sort
                 ? Padding(
                     padding: const EdgeInsets.only(left: Constants.kPadding8),
@@ -106,7 +102,7 @@ class SearchFilterItem extends StatelessWidget {
                       size: Constants.kSize20,
                     ),
                   )
-                : SizedBox(),
+                : const SizedBox(),
           ],
         ),
       ),

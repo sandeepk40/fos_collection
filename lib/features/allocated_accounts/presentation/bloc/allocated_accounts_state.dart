@@ -29,5 +29,5 @@ class AllocatedAccountsLoadedState extends AllocatedAccountsState {
   final int totalAllocatedAccounts;
 
   @override
-  List<Object> get props => [listAccounts, loadMore];
+  List<Object> get props => [listAccounts, loadMore, totalAllocatedAccounts];
 }

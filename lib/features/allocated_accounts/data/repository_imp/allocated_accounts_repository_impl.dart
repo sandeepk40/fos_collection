@@ -1,8 +1,8 @@
-import 'package:dio/dio.dart';
 import 'package:fos_collection/core/collection_enums.dart';
 import 'package:fos_collection/core/extensions/enum_extensions.dart';
+import 'package:fos_collection/core/utils/common_utils.dart';
 import 'package:fos_collection/core/utils/date_time_helper.dart';
-import 'package:fos_collection/core/utils/network_helper.dart';
+import 'package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart';
 import 'package:fos_collection/features/allocated_accounts/data/datasource/local/allocated_accounts_db_datasource.dart';
 import 'package:fos_collection/features/allocated_accounts/data/datasource/remote/allocated_account_api.dart';
 import 'package:fos_collection/features/allocated_accounts/data/model/allocated_account_resp_model.dart';
@@ -26,7 +26,6 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
       AllocatedAccountApi? allocatedAccountApi}) {
     _allocatedAccountApi =
         allocatedAccountApi ?? AllocatedAccountApi(DioClient().dio);
-    //_allocatedAccountApi = AllocatedAccountApi(DioHelper.getDioClient());
   }
 
   AllocatedAccountDataEntity fetchAllocatedAccountListingOffline(
@@ -34,7 +33,8 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
     List<AllocatedAccountDB> accountList =
         accountListingDbDataSource.fetchAccountListing(
             accountListingReqModel?.pageNumber ?? 0,
-            accountListingReqModel?.pageSize ?? 10);
+            accountListingReqModel?.pageSize ??
+                AllocatedAccountsConstants.kPageSize);
     List<AllocatedAccountEntity> accountListEntity =
         mapAccountListingOfflineEntity(accountList);
     return AllocatedAccountDataEntity(accountListEntity, accountList.length);
@@ -42,21 +42,25 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
 
   @override
   Future<Result<AllocatedAccountDataEntity>> fetchAllocatedAccounts(
-      {AllocatedAccountsReqEntity? accountListingReqModel}) async {
+      AllocatedAccountsReqEntity? accountListingReqModel) async {
     if (await networkInfo.isConnected() == false) {
       return Result.success(fetchAllocatedAccountListingOffline(
           accountListingReqModel: accountListingReqModel));
     }
-    AllocatedAccountRespModel response =
-        await _allocatedAccountApi.fetchAllocatedAccounts();
-    switch (checkResponseStatus(response.status)) {
-      case APIStatus.success:
-        List<AllocatedAccountEntity> accounts =
-            mapAccountListingEntity(response.data.allocatedAccounts ?? []);
-        return Result.success(
-            AllocatedAccountDataEntity(accounts, response.data.totalCount));
-      case APIStatus.failure:
-        return Result.failure(response.errorResponse);
+    try {
+      AllocatedAccountRespModel response =
+          await _allocatedAccountApi.fetchAllocatedAccounts(pageNumber: accountListingReqModel?.pageNumber,pageSize: accountListingReqModel?.pageSize);
+      switch (checkResponseStatus(response.status)) {
+        case APIStatus.success:
+          List<AllocatedAccountEntity> accounts =
+              mapAccountListingEntity(response.data.allocatedAccounts ?? []);
+          return Result.success(
+              AllocatedAccountDataEntity(accounts, response.data.totalCount));
+        case APIStatus.failure:
+          return Result.failure(response.errorResponse);
+      }
+    } catch (e) {
+      return Result.apiFailure(e);
     }
   }
 
@@ -69,19 +73,23 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                 '${account.firstName.toString()} ${(account.middleName ?? "")} ${account.lastName}',
             amount: account.amount.toStringAsFixed(0),
             currentDemand: account.currentDemand?.toStringAsFixed(0),
-            riskType: getRiskType(account.riskRating),
+            riskType: CommonUtils.getRiskType(account.riskRating),
             dDate: account.dDate != null
-                ? DateFormat('dd MMM yyyy').format(account.dDate!)
+                ? DateFormat(DateTimeHelper.dateFormat_ddMMMyyyy)
+                    .format(account.dDate!)
                 : '',
-            ccReferred: account.ccReferred,
+            ccReferred: account.ccReferred ?? false,
             openingDPD: account.openingDpd.toString(),
             currentDPD: account.currentDpd.toString(),
             lastEmiDate: account.lastEmiDate != null
-                ? DateFormat('dd MMM yyyy').format(account.lastEmiDate!)
+                ? DateFormat(DateTimeHelper.dateFormat_ddMMMyyyy)
+                    .format(account.lastEmiDate!)
                 : '',
             caseType: CaseType.values.byName(account.accountStatus.toString()),
-            riskRatingText: getRiskType(account.riskRating).riskTypeText,
-            riskRatingColor: getRiskType(account.riskRating).riskTypeColor))
+            riskRatingText:
+                CommonUtils.getRiskType(account.riskRating).riskTypeText,
+            riskRatingColor:
+                CommonUtils.getRiskType(account.riskRating).riskTypeColor))
         .toList();
   }
 
@@ -93,15 +101,15 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             accountName: account.firstName.toString() +
                 (account.middleName ?? "") +
                 account.lastName,
-            amount: (account.accountStatus.toString() == CaseType.DL.name)
+            amount: CommonUtils.formatAmountWithCommas((account.accountStatus.toString() == CaseType.DL.name)
                 ? account.disposalLossAmount != null
-                    ? account.disposalLossAmount!.toStringAsFixed(0)
-                    : "0"
+                    ? account.disposalLossAmount ?? 0
+                    : 0
                 : account.overdueDemand != null
-                    ? account.overdueDemand!.toStringAsFixed(0)
-                    : "0",
-            currentDemand: account.currentDemand?.toStringAsFixed(0),
-            riskType: getRiskType(account.riskRating),
+                    ? account.overdueDemand ?? 0
+                    : 0),
+            currentDemand: CommonUtils.formatAmountWithCommas(account.currentDemand ?? 0),
+            riskType: CommonUtils.getRiskType(account.riskRating),
             dDate: (account.accountStatus == CaseType.DL.name)
                 ? account.disposalLossDate != null
                     ? account.disposalLossDate ?? ''
@@ -113,31 +121,16 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                     : account.dueDate != null
                         ? account.dueDate ?? ''
                         : '',
-            ccReferred: account.isCCReferred,
+            ccReferred: account.isCCReferred ?? false,
             openingDPD: account.openingDPD,
             currentDPD: account.currentDPD,
             lastEmiDate:
                 account.lastEMIDate != null ? account.lastEMIDate ?? '' : "",
             caseType: CaseType.values.byName(account.accountStatus.toString()),
-            riskRatingText: getRiskType(account.riskRating).riskTypeText,
-            riskRatingColor: getRiskType(account.riskRating).riskTypeColor))
+            riskRatingText:
+                CommonUtils.getRiskType(account.riskRating).riskTypeText,
+            riskRatingColor:
+                CommonUtils.getRiskType(account.riskRating).riskTypeColor))
         .toList();
-  }
-
-  RiskType getRiskType(String riskRating) {
-    switch (riskRating) {
-      case 'Very Low Risk':
-        return RiskType.veryLowRisk;
-      case 'Low Risk':
-        return RiskType.lowRisk;
-      case 'Medium Risk':
-        return RiskType.mediumRisk;
-      case 'High Risk':
-        return RiskType.highRisk;
-      case 'Very High Risk':
-        return RiskType.veryHighRisk;
-      default:
-        return RiskType.none;
-    }
   }
 }

@@ -34,7 +34,7 @@ extension RiskTypeExtension on RiskType {
       case RiskType.veryHighRisk:
         return kVeryHighRiskColor;
       default:
-        return kTransparentColor;
+        return Colors.transparent;
     }
   }
 }

@@ -10,8 +10,10 @@ AllocatedAccountOfflineResp _$AllocatedAccountOfflineRespFromJson(
         Map<String, dynamic> json) =>
     AllocatedAccountOfflineResp(
       status: json['status'] as String,
-      data: AllocatedAccountOfflineDataResp.fromJson(
-          json['data'] as Map<String, dynamic>),
+      data: json['data'] == null
+          ? null
+          : AllocatedAccountOfflineDataResp.fromJson(
+              json['data'] as Map<String, dynamic>),
       errorCode: json['errorCode'] as String? ?? "",
       errorResponse: json['errorMessages'] == null
           ? null

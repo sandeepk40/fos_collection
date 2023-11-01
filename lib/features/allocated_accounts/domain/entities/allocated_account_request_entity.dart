@@ -1,12 +1,10 @@
 class AllocatedAccountsReqEntity {
-  String? allocationUser;
-  String? lastSynchDate;
+  int? lastSynchDate;
   int? pageNumber;
   int? pageSize;
 
   AllocatedAccountsReqEntity(
-      {this.allocationUser,
-      this.lastSynchDate,
+      {this.lastSynchDate,
       this.pageNumber,
       this.pageSize});
 }

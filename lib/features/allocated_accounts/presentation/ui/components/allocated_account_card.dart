@@ -1,7 +1,9 @@
 import 'package:dls/assets/constants.dart';
 import 'package:dls/assets/f_o_s_icons_icons.dart';
 import 'package:dls/colors/app_color.dart';
+import 'package:dls/colors/app_colors.dart';
 import 'package:dls/colors/app_theme_context_extension.dart';
+import 'package:dls/fonts/app_fonts.dart';
 import 'package:flutter/material.dart';
 import 'package:fos_collection/core/collection_enums.dart';
 import 'package:fos_collection/core/constants/app_colors.dart';
@@ -9,145 +11,132 @@ import 'package:fos_collection/features/allocated_accounts/allocated_accounts_co
 import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/presentation/ui/components/risk_type_widget.dart';
 import 'package:fos_collection/features/widgets/key_value_widget.dart';
-import 'package:localization/localization.dart';
 
 class AllocatedAccountCard extends StatelessWidget {
   const AllocatedAccountCard({
     super.key,
     required this.accountListingEntity,
     this.onRowTap,
-    this.onTapCard,
   });
 
   final Function? onRowTap;
-  final Function()? onTapCard;
   final AllocatedAccountEntity accountListingEntity;
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTapCard,
-      child: Stack(
-        children: [
-          Container(
-            padding: const EdgeInsets.only(
-                left: Constants.kPadding20,
-                top: Constants.kPadding16,
-                bottom: Constants.kPadding16,
-                right: 0),
-            margin: const EdgeInsets.symmetric(
-                horizontal: Constants.kPadding20,
-                vertical: Constants.kPadding10),
-            decoration: _getCardDecoration(context),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  accountListingEntity.accountName,
-                  style: Theme.of(context).textTheme.displayMedium?.copyWith(
-                      fontSize: 14.0,
-                      color: (accountListingEntity.caseType == CaseType.BD ||
-                              accountListingEntity.caseType == CaseType.DL ||
-                              accountListingEntity.caseType == CaseType.NPC)
-                          ? context.getColor(AppColor.primary_red)
-                          : context.getColor(AppColor.primary_dark_grey)),
-                ),
-                const SizedBox(height: Constants.kPadding4),
-                KeyValueWidget('${AllocatedAccountsConstants.kHpa} ',
-                    accountListingEntity.loanAccountNumber),
-                const SizedBox(height: Constants.kPadding8),
-                Row(
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        KeyValueWidget(
-                            accountListingEntity.caseType == CaseType.DL
-                                ? '${AllocatedAccountsConstants.kDisposalLossAmount} '
-                                : '${AllocatedAccountsConstants.kOverdueDemand} ',
-                            accountListingEntity.amount.toString(),
-                            isBold: true),
-                        const SizedBox(height: Constants.kPadding4),
-                        accountListingEntity.caseType == CaseType.DL ||
-                                accountListingEntity.caseType == CaseType.BD
-                            ? const SizedBox()
-                            : KeyValueWidget(
-                                '${AllocatedAccountsConstants.kCurrentDemand} ',
-                                accountListingEntity.currentDemand.toString(),
-                                isBold: true),
-                      ],
-                    ),
-                  ],
-                ),
-                const SizedBox(height: Constants.kPadding8),
-                RiskTypeWidget(
-                  color: accountListingEntity.riskRatingColor ?? kRedColor,
-                  title: accountListingEntity.riskRatingText ?? '',
-                  isCCReferred: accountListingEntity.ccReferred ?? false,
-                  riskTypeEnum: (accountListingEntity.caseType == CaseType.BD ||
-                          accountListingEntity.caseType == CaseType.DL)
-                      ? RiskType.none
-                      : accountListingEntity.riskType ?? RiskType.none,
-                ),
-                const SizedBox(height: Constants.kPadding8),
-                Container(
-                    padding: const EdgeInsets.only(right: Constants.kPadding20),
-                    child: const _DividerLineWidget()),
-                const SizedBox(height: Constants.kPadding8),
-                Container(
-                  padding: const EdgeInsets.only(right: Constants.kPadding20),
-                  child: accountListingEntity.caseType == CaseType.BD ||
+    return Stack(
+      children: [
+        Container(
+          padding: const EdgeInsets.only(
+              left: Constants.kPadding20,
+              top: Constants.kPadding16,
+              bottom: Constants.kPadding16),
+          margin: const EdgeInsets.symmetric(
+              horizontal: Constants.kPadding20, vertical: Constants.kPadding10),
+          decoration: _getCardDecoration(context),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                accountListingEntity.accountName,
+                style: AppFonts.georamaSemiBold14.copyWith(
+                    color: (accountListingEntity.caseType == CaseType.BD ||
+                            accountListingEntity.caseType == CaseType.DL ||
+                            accountListingEntity.caseType == CaseType.NPC)
+                        ? context.getColor(AppColor.primary_red)
+                        : context.getColor(AppColor.primary_dark_grey)),
+              ),
+              const SizedBox(height: Constants.kPadding4),
+              KeyValueWidget('${AllocatedAccountsConstants.kHpa} ',
+                  accountListingEntity.loanAccountNumber),
+              const SizedBox(height: Constants.kPadding8),
+              Row(
+                children: [
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      KeyValueWidget(
                           accountListingEntity.caseType == CaseType.DL
-                      ? _BottomBadDebtSection(
-                          accountListingEntity: accountListingEntity)
-                      : _BottomDueDateSection(
-                          accountListingEntity: accountListingEntity),
-                )
-              ],
-            ),
+                              ? '${AllocatedAccountsConstants.kDisposalLossAmount} '
+                              : '${AllocatedAccountsConstants.kOverdueDemand} ',
+                          accountListingEntity.amount.toString(),
+                          isBold: true),
+                      const SizedBox(height: Constants.kPadding4),
+                      accountListingEntity.caseType == CaseType.DL ||
+                              accountListingEntity.caseType == CaseType.BD
+                          ? const SizedBox()
+                          : KeyValueWidget(
+                              '${AllocatedAccountsConstants.kCurrentDemand} ',
+                              accountListingEntity.currentDemand.toString(),
+                              isBold: true),
+                    ],
+                  ),
+                ],
+              ),
+              const SizedBox(height: Constants.kPadding8),
+              RiskTypeWidget(
+                color: accountListingEntity.riskRatingColor,
+                title: accountListingEntity.riskRatingText,
+                isCCReferred: accountListingEntity.ccReferred,
+                riskTypeEnum: (accountListingEntity.caseType == CaseType.BD ||
+                        accountListingEntity.caseType == CaseType.DL)
+                    ? RiskType.none
+                    : accountListingEntity.riskType ?? RiskType.none,
+              ),
+              const SizedBox(height: Constants.kPadding8),
+              Container(
+                  padding: const EdgeInsets.only(right: Constants.kPadding20),
+                  child: const _DividerLineWidget()),
+              const SizedBox(height: Constants.kPadding8),
+              Container(
+                padding: const EdgeInsets.only(right: Constants.kPadding20),
+                child: accountListingEntity.caseType == CaseType.BD ||
+                        accountListingEntity.caseType == CaseType.DL
+                    ? _BottomBadDebtSection(
+                        accountListingEntity: accountListingEntity)
+                    : _BottomDueDateSection(
+                        accountListingEntity: accountListingEntity),
+              )
+            ],
           ),
-          Positioned(
-            right: Constants.kPadding30,
-            top: Constants.kPadding16,
-            child: RawMaterialButton(
-                shape: const CircleBorder(),
-                fillColor: context.getColor(AppColor.primary_white),
-                constraints: const BoxConstraints.tightFor(
-                  width: Constants.kSize36,
-                  height: Constants.kSize36,
-                ),
-                child: Icon(
-                  FOSIcons.phone_icon,
-                  color: context.getColor(AppColor.secondary_blue),
-                  size: Constants.kSize18,
-                ),
-                onPressed: () => onRowTap!(accountListingEntity)),
-          ),
-        ],
-      ),
+        ),
+        Positioned(
+          right: Constants.kPadding30,
+          top: Constants.kPadding16,
+          child: RawMaterialButton(
+              shape: const CircleBorder(),
+              fillColor: context.getColor(AppColor.primary_white),
+              constraints: const BoxConstraints.tightFor(
+                width: Constants.kSize36,
+                height: Constants.kSize36,
+              ),
+              child: Icon(
+                FOSIcons.phone_icon,
+                color: context.getColor(AppColor.secondary_blue),
+                size: Constants.kSize18,
+              ),
+              onPressed: () => onRowTap!(accountListingEntity)),
+        ),
+      ],
     );
   }
 
   ShapeDecoration _getCardDecoration(BuildContext context) {
-    Color borderColor = kTransparentColor;
-    if (accountListingEntity.ccReferred == true) {
-      if (accountListingEntity.caseType == CaseType.BD ||
-          accountListingEntity.caseType == CaseType.DL ||
-          accountListingEntity.caseType == CaseType.NPC) {
-        borderColor = context.getColor(AppColor.primary_red);
-      } else {
-        borderColor = context.getColor(AppColor.primary_dark_grey);
-      }
-    } else if (accountListingEntity.caseType == CaseType.BD ||
-        accountListingEntity.caseType == CaseType.DL ||
-        accountListingEntity.caseType == CaseType.NPC) {
-      borderColor = context.getColor(AppColor.primary_red);
-    }
-
+    var borderColor = accountListingEntity.ccReferred
+        ? (accountListingEntity.caseType == CaseType.BD ||
+                accountListingEntity.caseType == CaseType.DL ||
+                accountListingEntity.caseType == CaseType.NPC)
+            ? context.getColor(AppColor.primary_red)
+            : context.getColor(AppColor.primary_dark_grey)
+        : (accountListingEntity.caseType == CaseType.BD ||
+                accountListingEntity.caseType == CaseType.DL ||
+                accountListingEntity.caseType == CaseType.NPC)
+            ? context.getColor(AppColor.primary_red)
+            : Colors.transparent;
     return ShapeDecoration(
-      color: Colors.white,
+      color: context.getColor(AppColor.primary_white),
       shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(
             Constants.kBorderRadius10,
@@ -157,8 +146,7 @@ class AllocatedAccountCard extends StatelessWidget {
         BoxShadow(
           color: kShadowColor,
           blurRadius: Constants.kBorderRadius10,
-          //offset: Offset(0, 5),
-          spreadRadius: 0,
+          spreadRadius: Constants.kPadding0,
         )
       ],
     );
@@ -166,18 +154,14 @@ class AllocatedAccountCard extends StatelessWidget {
 }
 
 class _DividerLineWidget extends StatelessWidget {
-  const _DividerLineWidget(
-      {super.key, this.lineColor = kDividerColor, this.dividerHeight = 1});
-
-  final Color lineColor;
-  final double dividerHeight;
+  const _DividerLineWidget();
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      height: dividerHeight,
-      color: lineColor,
+      height: AllocatedAccountsConstants.kDefaultValueOne.toDouble(),
+      color: kDividerColor,
     );
   }
 }
@@ -197,15 +181,12 @@ class _KeyValueColumn extends StatelessWidget {
       children: [
         Text(
           fieldKey,
-          style: Theme.of(context).textTheme.bodySmall,
+          style: AppFonts.georamaRegular12,
         ),
         const SizedBox(height: Constants.kSize5),
         Text(
           fieldValue,
-          style: Theme.of(context)
-              .textTheme
-              .displayMedium
-              ?.copyWith(fontSize: Constants.kSize12),
+          style: AppFonts.georamaSemiBold12,
         ),
       ],
     );
@@ -213,7 +194,7 @@ class _KeyValueColumn extends StatelessWidget {
 }
 
 class _BottomDueDateSection extends StatelessWidget {
-  const _BottomDueDateSection({super.key, required this.accountListingEntity});
+  const _BottomDueDateSection({required this.accountListingEntity});
 
   final AllocatedAccountEntity accountListingEntity;
 
@@ -239,7 +220,7 @@ class _BottomDueDateSection extends StatelessWidget {
 }
 
 class _BottomBadDebtSection extends StatelessWidget {
-  const _BottomBadDebtSection({super.key, required this.accountListingEntity});
+  const _BottomBadDebtSection({required this.accountListingEntity});
 
   final AllocatedAccountEntity accountListingEntity;
 
@@ -250,17 +231,20 @@ class _BottomBadDebtSection extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _KeyValueColumn(
+        Expanded(
+          child: _KeyValueColumn(
             fieldKey: accountListingEntity.caseType == CaseType.BD
                 ? AllocatedAccountsConstants.kBadDebtDate
                 : AllocatedAccountsConstants.kDlDate,
-            fieldValue: accountListingEntity.dDate),
-        _KeyValueColumn(
+            fieldValue: accountListingEntity.dDate,
+          ),
+        ),
+        Expanded(
+          child: _KeyValueColumn(
             fieldKey: AllocatedAccountsConstants.kLastEmiDate,
-            fieldValue: accountListingEntity.lastEmiDate.toString()),
-        const _KeyValueColumn(
-            fieldKey: '',
-            fieldValue: ''), //TODO - Gurvinder/Bala - Why do you need it
+            fieldValue: accountListingEntity.lastEmiDate.toString(),
+          ),
+        ),
       ],
     );
   }

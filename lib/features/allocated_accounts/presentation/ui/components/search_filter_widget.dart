@@ -1,6 +1,5 @@
 import 'package:dls/assets/constants.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/main_filter_category_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/search_filter_entity.dart';
 import 'package:fos_collection/features/allocated_accounts//presentation/ui/components/item_search_filter_widget.dart';
@@ -12,7 +11,8 @@ class SearchFilterWidget extends StatelessWidget {
   final double borderWidth;
   final double spaceBetweenItems;
 
-  const SearchFilterWidget({super.key,
+  const SearchFilterWidget({
+    super.key,
     required this.searchFilterModel,
     this.itemSelection,
     this.selectedFilterClosure,
@@ -35,7 +35,7 @@ class SearchFilterWidget extends StatelessWidget {
                 onTap: () async {
                   // context.read<SearchBloc>().add(SearchFilterCategoriesListEvent(
                   //     isSelectedFilter: true, countFilter: '2'));
-                  print("Filter Selected");
+                  //print("Filter Selected");
                   // final List<MainFilterCategory> filterData= await showDialog(context: context, builder: (context) => FilterScreen());
                   // selectedFilterClosure!(filterData);
                 },

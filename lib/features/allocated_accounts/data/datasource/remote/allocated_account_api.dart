@@ -7,9 +7,8 @@ part 'allocated_account_api.g.dart';
 abstract class AllocatedAccountApi {
   factory AllocatedAccountApi(Dio dio) = _AllocatedAccountApi;
 
-  @GET("account/allocatedaccounts")
+  @GET("collections/v1/account/allocatedaccounts")
   Future<AllocatedAccountRespModel> fetchAllocatedAccounts({
-    @Query('allocationUser') String? allocationUser,
     @Query('lastSynchDate') DateTime? lastSyncDate,
     @Query('pageNumber') int? pageNumber,
     @Query('pageSize') int? pageSize,

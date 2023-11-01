@@ -69,6 +69,27 @@ class PrimaryBorrower {
   @JsonKey(name: "isIndividual")
   late bool isIndividual;
 
+  @JsonKey(name: "representativeName")
+  late String? representativeName;
+
+  @JsonKey(name: "representativeDesignation")
+  late String? representativeDesignation;
+
+  @JsonKey(name: "representativeMobileNo")
+  late String? representativeMobileNo;
+
+  @JsonKey(name: "representativeEmail")
+  late String? representativeEmail;
+
+  @JsonKey(name: "officePhoneNo")
+  late String? officePhoneNo;
+
+  @JsonKey(name: "registeredAddress")
+  late Address? registeredAddress;
+
+  @JsonKey(name: "placeOfBusinessAddress")
+  late Address? placeOfBusinessAddress;
+
   @JsonKey(name: "fatherName")
   late String? fatherName;
 
@@ -107,7 +128,14 @@ class PrimaryBorrower {
       this.altMobileNumber = '',
       this.segment = '',
       this.segmentSubType = '',
-      this.isIndividual = false});
+      this.isIndividual = false,
+      this.representativeDesignation = '',
+      this.officePhoneNo = '',
+      this.representativeEmail = '',
+      this.representativeMobileNo = '',
+      this.representativeName = '',
+      this.placeOfBusinessAddress,
+      this.registeredAddress});
   factory PrimaryBorrower.fromJson(Map<String, dynamic> json) =>
       _$PrimaryBorrowerFromJson(json);
 

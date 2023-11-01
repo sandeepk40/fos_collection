@@ -68,6 +68,19 @@ PrimaryBorrower _$PrimaryBorrowerFromJson(Map<String, dynamic> json) =>
       segment: json['segment'] as String? ?? '',
       segmentSubType: json['segmentSubType'] as String? ?? '',
       isIndividual: json['isIndividual'] as bool? ?? false,
+      representativeDesignation:
+          json['representativeDesignation'] as String? ?? '',
+      officePhoneNo: json['officePhoneNo'] as String? ?? '',
+      representativeEmail: json['representativeEmail'] as String? ?? '',
+      representativeMobileNo: json['representativeMobileNo'] as String? ?? '',
+      representativeName: json['representativeName'] as String? ?? '',
+      placeOfBusinessAddress: json['placeOfBusinessAddress'] == null
+          ? null
+          : Address.fromJson(
+              json['placeOfBusinessAddress'] as Map<String, dynamic>),
+      registeredAddress: json['registeredAddress'] == null
+          ? null
+          : Address.fromJson(json['registeredAddress'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$PrimaryBorrowerToJson(PrimaryBorrower instance) =>
@@ -78,6 +91,13 @@ Map<String, dynamic> _$PrimaryBorrowerToJson(PrimaryBorrower instance) =>
       'middleName': instance.middleName,
       'clusterId': instance.clusterId,
       'isIndividual': instance.isIndividual,
+      'representativeName': instance.representativeName,
+      'representativeDesignation': instance.representativeDesignation,
+      'representativeMobileNo': instance.representativeMobileNo,
+      'representativeEmail': instance.representativeEmail,
+      'officePhoneNo': instance.officePhoneNo,
+      'registeredAddress': instance.registeredAddress,
+      'placeOfBusinessAddress': instance.placeOfBusinessAddress,
       'fatherName': instance.fatherName,
       'permanentAddress': instance.permanentAddress,
       'currentAddress': instance.currentAddress,

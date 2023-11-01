@@ -47,9 +47,9 @@ class _FilterScreenState extends State<FilterScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            const SizedBox(
+             Container(
                 height: Constants.kPadding26,
-                child: Expanded(
+                child: const Expanded(
                     child: Center(
                         child: SizedBox(
                             height: 3,
@@ -58,11 +58,11 @@ class _FilterScreenState extends State<FilterScreen> {
                               decoration: BoxDecoration(
                                   color: AppColors.primaryBackgroundGrey),
                             ))))),
-            SizedBox(
+            Container(
               height: Constants.kPadding48,
               child: Row(
                 children: [
-                  Expanded(
+                  const Expanded(
                       child: Center(
                           child: Text(
                     "Filter & Sort",
@@ -79,10 +79,10 @@ class _FilterScreenState extends State<FilterScreen> {
                 ],
               ),
             ),
-            const SizedBox(
+            Container(
               height: Constants.kSize1_2,
               width: double.infinity,
-              child: DecoratedBox(
+              child: const DecoratedBox(
                 decoration: BoxDecoration(color: Colors.grey),
               ),
             ),

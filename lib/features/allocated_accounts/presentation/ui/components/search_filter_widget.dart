@@ -2,15 +2,12 @@ import 'package:dls/assets/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:fos_collection/features/account_filter/presentation/bloc/sort_bloc.dart';
-import 'package:fos_collection/features/allocated_accounts/domain/entities/main_filter_category_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/search_filter_entity.dart';
 import 'package:fos_collection/features/allocated_accounts//presentation/ui/components/item_search_filter_widget.dart';
 
 import '../../../../account_filter/domain/entities/mainfiltercategory.dart';
 import '../../../../account_filter/presentation/bloc/filter_bloc.dart';
 import '../../../../account_filter/presentation/ui/screens/filter_screen.dart';
-import '../../../../account_filter/presentation/ui/screens/sort_by_screen.dart';
 
 class SearchFilterWidget extends StatefulWidget {
   final SearchFilterEntity searchFilterModel;
@@ -96,8 +93,8 @@ class _SearchFilterWidgetState extends State<SearchFilterWidget> {
                       clipBehavior: Clip.antiAliasWithSaveLayer,
                       builder: (BuildContext context) {
                         return BlocProvider(
-                          create: (BuildContext context) => SortBloc()..add(FetchSortDataEvent()),
-                          child: SortByScreen(onOptionSelected: (int index) {},),
+                          create: (BuildContext context) => FilterBloc()..add(FetchFilterDataEvent()),
+                          child: FilterScreen(updateCounter ),
                         );
 
                       });

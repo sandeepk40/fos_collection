@@ -32,43 +32,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
   AllocatedAccountDataEntity fetchAllocatedAccountListingOffline(
       {AllocatedAccountsReqEntity? accountListingReqModel}) {
 
-    Map<String, dynamic>? query = {};
-
-    if(accountListingReqModel?.searchText?.isNotEmpty ?? true ){
-      query.putIfAbsent("searchText",accountListingReqModel?.searchText as Function());
-    }
-
-    if(accountListingReqModel?.sortOrder?.isNotEmpty ?? true){
-      query.putIfAbsent("sortOrder", accountListingReqModel?.sortOrder as Function());
-    }
-
-    if(accountListingReqModel?.sortBy?.isNotEmpty ?? true){
-      query.putIfAbsent("sortBy", accountListingReqModel?.sortBy as Function());
-    }
-
-    if(accountListingReqModel?.collectionStatus?.isNotEmpty ?? true){
-      query.putIfAbsent("collectionStatus", accountListingReqModel?.collectionStatus as Function());
-    }
-
-    if(accountListingReqModel?.collectionStatus?.isNotEmpty ?? true){
-      query.putIfAbsent("collectionStatus", accountListingReqModel?.collectionStatus as Function());
-    }
-
-    if(accountListingReqModel?.collectionStatus?.isNotEmpty ?? true){
-      query.putIfAbsent("collectionStatus", accountListingReqModel?.collectionStatus as Function());
-    }
-
-    if(accountListingReqModel?.rollRate?.isNotEmpty ?? true){
-      query.putIfAbsent("rollRate", accountListingReqModel?.rollRate as Function());
-    }
-
-    if(accountListingReqModel?.actions?.isNotEmpty ?? true){
-      query.putIfAbsent("actions", accountListingReqModel?.actions as Function());
-    }
-
-    if(accountListingReqModel?.frequencyOfPayments?.isNotEmpty ?? true){
-      query.putIfAbsent("frequencyOfPayments", accountListingReqModel?.frequencyOfPayments as Function());
-    }
+    Map<String, List<String>?>? query = accountListingReqModel?.filterSortAttributes?.cast<String, List<String>?>();
 
     List<AllocatedAccountDB> accountList =
         accountListingDbDataSource.fetchAccountListing(
@@ -76,6 +40,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             accountListingReqModel?.pageSize ?? 10,
             query
         );
+
     List<AllocatedAccountEntity> accountListEntity =
         mapAccountListingOfflineEntity(accountList);
     return AllocatedAccountDataEntity(accountListEntity, accountList.length);

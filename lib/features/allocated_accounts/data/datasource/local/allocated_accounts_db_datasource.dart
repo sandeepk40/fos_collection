@@ -27,12 +27,26 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
   @override
   List<AllocatedAccountDB> fetchAccountListing(
       int currentPage, int itemsPerPage, Map? query) {
-    var accountList = realm
-        .all<AllocatedAccountDB>()
-        //TODO: Skip and take is not supported in the Realm 1.2.0 version for pagination
-        // .skip(currentPage * itemsPerPage)
-        // .take(itemsPerPage)
-        .toList();
-    return accountList;
+    if (query?.isNotEmpty ?? true) {
+      String formedQuery = "(";
+      query?.forEach((index, selectedOptions) {
+        formedQuery += "${selectedOptions.value} = true ";
+        if(index != query.length) formedQuery += "OR ";
+      });
+      formedQuery += ")";
+      var accountList = realm
+          .all<AllocatedAccountDB>()
+          .query(formedQuery)
+          .toList();
+      return accountList;
+    } else {
+      var accountList = realm
+          .all<AllocatedAccountDB>()
+      //TODO: Skip and take is not supported in the Realm 1.2.0 version for pagination
+      // .skip(currentPage * itemsPerPage)
+      // .take(itemsPerPage)
+          .toList();
+      return accountList;
+    }
   }
 }

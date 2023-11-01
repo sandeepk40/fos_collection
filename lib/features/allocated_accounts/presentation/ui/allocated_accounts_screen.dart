@@ -7,6 +7,7 @@ import 'package:dls/widgets/bottom_sheet/bottom_sheet_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fos_collection/core/constants/app_colors.dart';
+import 'package:fos_collection/core/constants/app_constants.dart';
 import 'package:fos_collection/core/extensions/context_extensions.dart';
 import 'package:fos_collection/features/account_filter/domain/entities/mainfiltercategory.dart';
 import 'package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart';
@@ -18,6 +19,7 @@ import 'package:fos_collection/features/allocated_accounts/presentation/bloc/all
 import 'package:fos_collection/features/allocated_accounts/presentation/ui/components/allocated_account_card.dart';
 import 'package:fos_collection/features/allocated_accounts/presentation/ui/components/search_filter_widget.dart';
 import 'package:fos_collection/features/widgets/offline_widget.dart';
+import 'package:intl/intl.dart';
 import 'package:localization/localization.dart';
 import 'package:network/utils/connectivity_info.dart';
 import 'package:storage/storage.dart';
@@ -269,9 +271,8 @@ class FilterWidget extends StatelessWidget {
         AllocatedAccountsBloc bloc = BlocProvider.of<AllocatedAccountsBloc>(context);
 
         var mapFilter = <String,List<String>?>{};
-        value.forEach((element) {
+        value.where((element) => element.isSelected).forEach((element) {
           final List<String>? subCategory = element.subCategories?.where((element) => element.isSelected).toList().map((e) => e.name).toList();
-          print("subCategory => ${subCategory}");
           if(subCategory?.isNotEmpty ?? false){
             mapFilter[element.type] = subCategory;
           }
@@ -279,17 +280,10 @@ class FilterWidget extends StatelessWidget {
 
         bloc.add(ResetAllocatedAccountListEvent());
         bloc.add(GetAllocatedAccountsEvent(accountListingReqModel:AllocatedAccountsReqEntity(
-            allocationUser: "0001",
-            lastSynchDate: "30/10/2023",
+            lastSynchDate:getLastSyncDate(),
             pageNumber: 1,
             pageSize: 20,
-            collectionStatus: mapFilter['CollectionStatus']?.toString(),
-            ageing: mapFilter['Ageing']?.toString(),
-            rollRate: mapFilter['Rollrate']?.toString(),
-            actions: mapFilter['Actions']?.toString(),
-            frequencyOfPayments: mapFilter['frequencyOfPayments']?.toString(),
-            riskRating: mapFilter['RiskRating']?.toString(),
-            sortBy: mapFilter['sortBy']?.first,
+            filterSortAttributes: mapFilter,
             sortOrder: 'asc',
             searchText: null)));
       },
@@ -299,4 +293,12 @@ class FilterWidget extends StatelessWidget {
   void onFilterItemSelected(FilterCategoryEntity filterCategory) {
 
   }
+
+  String? getLastSyncDate()  {
+    DateTime? lastSyncDate = Storage.localManager.getItem(key: LocalStorageKey.lastAllocAccSyncDate) as DateTime?;
+    if (lastSyncDate != null) {
+      return DateFormat('dd MMM yyyy').format(lastSyncDate);
+    } else {
+      return null;
+    }}
 }

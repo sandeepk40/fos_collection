@@ -43,51 +43,48 @@ class CustomerDetailsWidget extends StatelessWidget {
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: context.getColor(AppColor.primary_shadow_black))),
           ),
-          SizedBox(
-            height: MediaQuery.of(context).size.height * 0.2,
-            child: GridView.count(
-              shrinkWrap: true,
-              crossAxisCount: 4,
-              crossAxisSpacing: 2.0,
-              mainAxisSpacing: 4.0,
-              children: List.generate(
-                  accountDetailsEntity.customerDetailsEntity
-                          ?.contactActionItemModelList?.length ??
-                      0, (index) {
-                return Center(
-                  child: ContactActionItemWidget(
-                    contactActionItemType: accountDetailsEntity
-                        .customerDetailsEntity
-                        ?.contactActionItemModelList![index]
-                        .contactActionItemType,
-                    isEnable: accountDetailsEntity.customerDetailsEntity
-                            ?.contactActionItemModelList![index].isEnabled ??
-                        true,
-                    iconData: accountDetailsEntity.customerDetailsEntity
-                            ?.contactActionItemModelList![index].iconData ??
-                        Icons.filter_none,
-                    onTap: (contactActionItemType) async{
-                      if(index == 0 && checkForSingleContact(accountDetailsEntity.borrowerDetailsEntity)){
-                        var selectedValue;
-                        if(accountDetailsEntity.borrowerDetailsEntity!.mobileNumber.toString().isNotEmpty){
-                          selectedValue = accountDetailsEntity.borrowerDetailsEntity!.mobileNumber.toString();
-                        }
-                        if(accountDetailsEntity.borrowerDetailsEntity!.altMobileNumber.toString().isNotEmpty){
-                          selectedValue = accountDetailsEntity.borrowerDetailsEntity!.altMobileNumber.toString();
-                        }
-                        var parsedUrl = Uri.parse("tel://"+selectedValue);
-                        await launchUrl(parsedUrl);
-                      }else{
-                        performActionOnClick(index, context, accountDetailsEntity);
+          GridView.count(
+            shrinkWrap: true,
+            crossAxisCount: 4,
+            crossAxisSpacing: 2.0,
+            mainAxisSpacing: 4.0,
+            children: List.generate(
+                accountDetailsEntity.customerDetailsEntity
+                        ?.contactActionItemModelList?.length ??
+                    0, (index) {
+              return Center(
+                child: ContactActionItemWidget(
+                  contactActionItemType: accountDetailsEntity
+                      .customerDetailsEntity
+                      ?.contactActionItemModelList![index]
+                      .contactActionItemType,
+                  isEnable: accountDetailsEntity.customerDetailsEntity
+                          ?.contactActionItemModelList![index].isEnabled ??
+                      true,
+                  iconData: accountDetailsEntity.customerDetailsEntity
+                          ?.contactActionItemModelList![index].iconData ??
+                      Icons.filter_none,
+                  onTap: (contactActionItemType) {
+                    if(index == 0 && checkForSingleContact(accountDetailsEntity.borrowerDetailsEntity)){
+                      var selectedValue;
+                      if(accountDetailsEntity.borrowerDetailsEntity!.mobileNumber.toString().isNotEmpty){
+                        selectedValue = accountDetailsEntity.borrowerDetailsEntity!.mobileNumber.toString();
                       }
-                    },
-                    label: accountDetailsEntity.customerDetailsEntity
-                            ?.contactActionItemModelList![index].label ??
-                        '',
-                  ),
-                );
-              }),
-            ),
+                      if(accountDetailsEntity.borrowerDetailsEntity!.altMobileNumber.toString().isNotEmpty){
+                        selectedValue = accountDetailsEntity.borrowerDetailsEntity!.altMobileNumber.toString();
+                      }
+                      var parsedUrl = Uri.parse("tel://"+selectedValue);
+                      await launchUrl(parsedUrl);
+                    }else{
+                      performActionOnClick(index, context, accountDetailsEntity);
+                    }
+                  },
+                  label: accountDetailsEntity.customerDetailsEntity
+                          ?.contactActionItemModelList![index].label ??
+                      '',
+                ),
+              );
+            }),
           ),
           const SizedBox(
             height: Constants.kSize16,

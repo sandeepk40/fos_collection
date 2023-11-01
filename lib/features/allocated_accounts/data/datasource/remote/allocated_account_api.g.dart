@@ -30,13 +30,21 @@ class _AllocatedAccountApi implements AllocatedAccountApi {
     String? frequencyOfPayments,
     String? sortBy,
     String? sortOrder,
-    String? searchText
+    String? searchText,
   }) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
       r'lastSynchDate': lastSyncDate?.toIso8601String(),
       r'pageNumber': pageNumber,
       r'pageSize': pageSize,
+      r'collectionStatus': collectionStatus,
+      r'ageing': ageing,
+      r'rollRate': rollRate,
+      r'actions': actions,
+      r'frequencyOfPayments': frequencyOfPayments,
+      r'sortBy': sortBy,
+      r'sortOrder': sortOrder,
+      r'searchText': searchText,
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};

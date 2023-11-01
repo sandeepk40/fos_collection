@@ -53,8 +53,22 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
           accountListingReqModel: accountListingReqModel));
     }
     try {
-      AllocatedAccountRespModel response =
-          await _allocatedAccountApi.fetchAllocatedAccounts(pageNumber: accountListingReqModel?.pageNumber,pageSize: accountListingReqModel?.pageSize);
+
+
+        AllocatedAccountRespModel response =
+        await _allocatedAccountApi.fetchAllocatedAccounts(
+            pageNumber: accountListingReqModel?.pageNumber,
+            pageSize: accountListingReqModel?.pageSize,
+            collectionStatus: accountListingReqModel?.filterSortAttributes!['CollectionStatus'],
+            ageing: accountListingReqModel?.filterSortAttributes!['Ageing'],
+            rollRate: accountListingReqModel?.filterSortAttributes!['Rollrate'],
+            actions: accountListingReqModel?.filterSortAttributes!['Actions'],
+            frequencyOfPayments:accountListingReqModel?.filterSortAttributes!['frequencyOfPayments'],
+            sortBy: accountListingReqModel?.filterSortAttributes!['sortBy'],
+            searchText: accountListingReqModel?.searchText
+        );
+
+
       switch (checkResponseStatus(response.status)) {
         case APIStatus.success:
           List<AllocatedAccountEntity> accounts =

@@ -31,7 +31,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
   AllocatedAccountDataEntity fetchAllocatedAccountListingOffline(
       {AllocatedAccountsReqEntity? accountListingReqModel}) {
 
-    Map<String, List<String>?>? query = accountListingReqModel?.filterSortAttributes?.cast<String, List<String>?>();
+    Map<String, String?>? query = accountListingReqModel?.filterSortAttributes?.cast<String, String?>();
 
     List<AllocatedAccountDB> accountList =
         accountListingDbDataSource.fetchAccountListing(
@@ -53,21 +53,55 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
           accountListingReqModel: accountListingReqModel));
     }
     try {
+          var hasCollectionStatus =  accountListingReqModel?.filterSortAttributes?.containsKey('CollectionStatus');
+          String? valueCollectionStatus;
+          if(hasCollectionStatus ?? false){
+            valueCollectionStatus = accountListingReqModel?.filterSortAttributes!['CollectionStatus'];
+          }
 
+          var hasAgeing =  accountListingReqModel?.filterSortAttributes?.containsKey('Ageing');
+          String? valueAgeing;
+          if(hasAgeing ?? false){
+            valueAgeing = accountListingReqModel?.filterSortAttributes!['Ageing'];
+          }
+
+
+          var hasRollRate =  accountListingReqModel?.filterSortAttributes?.containsKey('Rollrate');
+          String? valueRollRate;
+          if(hasRollRate ?? false){
+            valueRollRate = accountListingReqModel?.filterSortAttributes!['Rollrate'];
+          }
+
+          var hasActions =  accountListingReqModel?.filterSortAttributes?.containsKey('Actions');
+          String? valueActions;
+          if(hasActions ?? false){
+            valueActions = accountListingReqModel?.filterSortAttributes!['Actions'];
+          }
+
+          var hasFrequencyOfPayments =  accountListingReqModel?.filterSortAttributes?.containsKey('frequencyOfPayments');
+          String? valueFrequencyOfPayments;
+          if(hasFrequencyOfPayments ?? false){
+            valueFrequencyOfPayments = accountListingReqModel?.filterSortAttributes!['frequencyOfPayments'];
+          }
+
+          var haSortBy =  accountListingReqModel?.filterSortAttributes?.containsKey('sortBy');
+          String? valueSortBy;
+          if(haSortBy ?? false){
+            valueSortBy = accountListingReqModel?.filterSortAttributes!['sortBy'];
+          }
 
         AllocatedAccountRespModel response =
         await _allocatedAccountApi.fetchAllocatedAccounts(
             pageNumber: accountListingReqModel?.pageNumber,
             pageSize: accountListingReqModel?.pageSize,
-            collectionStatus: accountListingReqModel?.filterSortAttributes!['CollectionStatus'],
-            ageing: accountListingReqModel?.filterSortAttributes!['Ageing'],
-            rollRate: accountListingReqModel?.filterSortAttributes!['Rollrate'],
-            actions: accountListingReqModel?.filterSortAttributes!['Actions'],
-            frequencyOfPayments:accountListingReqModel?.filterSortAttributes!['frequencyOfPayments'],
-            sortBy: accountListingReqModel?.filterSortAttributes!['sortBy'],
+            collectionStatus: valueCollectionStatus,
+            ageing: valueAgeing,
+            rollRate: valueRollRate,
+            actions: valueActions,
+            frequencyOfPayments:valueFrequencyOfPayments,
+            sortBy: valueSortBy,
             searchText: accountListingReqModel?.searchText
         );
-
 
       switch (checkResponseStatus(response.status)) {
         case APIStatus.success:

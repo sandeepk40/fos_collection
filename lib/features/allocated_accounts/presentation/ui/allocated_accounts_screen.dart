@@ -276,11 +276,14 @@ class FilterWidget extends StatelessWidget {
       selectedFilterClosure: (value) {
         AllocatedAccountsBloc bloc = BlocProvider.of<AllocatedAccountsBloc>(context);
 
-        var mapFilter = <String,List<String>?>{};
-        value.where((element) => element.isSelected).forEach((element) {
+        var mapFilter = <String,String?>{};
+        value.forEach((element) {
           final List<String>? subCategory = element.subCategories?.where((element) => element.isSelected).toList().map((e) => e.name).toList();
           if(subCategory?.isNotEmpty ?? false){
-            mapFilter[element.type] = subCategory;
+            var options =  subCategory?.join(', ');
+            mapFilter[element.type] = options;
+          } else {
+            mapFilter[element.type] = null;
           }
         });
 

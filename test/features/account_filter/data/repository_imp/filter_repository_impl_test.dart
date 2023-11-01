@@ -72,7 +72,6 @@ void main() {
     });
 
     test("fetch Filter Data after save in db", () async {
-      // Stub the `sound` method.
       when(() => mockFilterRepository.fetchFilterData())
           .thenAnswer((_) => Future.value(getListMainCategories()));
 
@@ -84,10 +83,8 @@ void main() {
 
       when(() => mockFiltersDbDataSource.saveFilters(any()))
           .thenAnswer((_) => true);
-
       final result = await filterRepositoryImpl.fetchFilterData();
       expect(result.isNotEmpty, getListMainCategories().isNotEmpty);
-      //assert
     });
 
   });

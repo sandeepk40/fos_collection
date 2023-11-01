@@ -7,23 +7,68 @@ class CustomerDetailsEntity {
   String? middleName;
   String? lastName;
   String? clusterId;
-  List<ContactActionItemEntity> contactActionItemModelList = [
-    ContactActionItemEntity(
-        iconData: FOSIcons.phone_icon, label: "Call", isEnabled: true),
-    ContactActionItemEntity(
-        iconData: FOSIcons.whatsapp_icon, label: "WhatsApp"),
-    ContactActionItemEntity(iconData: FOSIcons.phone_icon, label: "SMS"),
-    ContactActionItemEntity(iconData: FOSIcons.phone_icon, label: "Location"),
-    ContactActionItemEntity(
-        iconData: FOSIcons.phone_icon, label: "View Stat\nCard"),
-    ContactActionItemEntity(
-        iconData: FOSIcons.do_insurance_icon, label: "Record PTP/MOM"),
-    ContactActionItemEntity(
-        iconData: FOSIcons.phone_icon, label: "Collect payment"),
-    ContactActionItemEntity(iconData: FOSIcons.phone_icon, label: "Payment link"),
-  ];
+  List<ContactActionItemEntity>? contactActionItemModelList;
 
-  String name(){
+  CustomerDetailsEntity copyWith(
+      {List<ContactActionItemEntity>? contactActionItemModelList}) {
+    return CustomerDetailsEntity(
+        firstName: firstName,
+        middleName: middleName,
+        lastName: lastName,
+        clusterId: clusterId,
+        photo: photo,
+        contactActionItemModelList:
+            contactActionItemModelList ?? this.contactActionItemModelList);
+  }
+
+  List<ContactActionItemEntity>? getContactActionItems(
+      {bool isOffline = false}) {
+    contactActionItemModelList = [
+      ContactActionItemEntity(
+          iconData: FOSIcons.phone_icon,
+          label: "Call",
+          isEnabled: true,
+          contactActionItemType: ContactActionItemType.call),
+      ContactActionItemEntity(
+          iconData: FOSIcons.whatsapp_icon,
+          label: "WhatsApp",
+          isEnabled: !isOffline,
+          contactActionItemType: ContactActionItemType.whatsApp),
+      ContactActionItemEntity(
+          iconData: FOSIcons.sms,
+          label: "SMS",
+          isEnabled: !isOffline,
+          contactActionItemType: ContactActionItemType.sms),
+      ContactActionItemEntity(
+          iconData: FOSIcons.navigation,
+          label: "Location",
+          isEnabled: !isOffline,
+          contactActionItemType: ContactActionItemType.location),
+      ContactActionItemEntity(
+          iconData: FOSIcons.assignment,
+          label: "View Stat\nCard",
+          isEnabled: !isOffline,
+          contactActionItemType: ContactActionItemType.viewStatCard),
+      ContactActionItemEntity(
+          iconData: FOSIcons.do_insurance_icon,
+          label: "Record PTP/MOM",
+          isEnabled: !isOffline,
+          contactActionItemType: ContactActionItemType.recordPTPMOM),
+      ContactActionItemEntity(
+          iconData: FOSIcons.collect_payment,
+          label: "Collect payment",
+          isEnabled: !isOffline,
+          contactActionItemType: ContactActionItemType.collectPayment),
+      ContactActionItemEntity(
+          iconData: FOSIcons.link,
+          label: "Payment link",
+          isEnabled: !isOffline,
+          contactActionItemType: ContactActionItemType.paymentLink),
+    ];
+    return contactActionItemModelList;
+  }
+
+  String name() {
     return '$firstName $middleName $lastName';
   }
 
@@ -32,5 +77,6 @@ class CustomerDetailsEntity {
       this.firstName,
       this.middleName,
       this.lastName,
-      this.clusterId});
+      this.clusterId,
+      this.contactActionItemModelList});
 }

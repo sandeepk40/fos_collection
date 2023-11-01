@@ -1,200 +1,198 @@
+import 'package:json_annotation/json_annotation.dart';
+import 'package:network/endpoints/common/error_response.dart';
+part 'account_details_response_model.g.dart';
+
+@JsonSerializable()
 class AccountDetailsResponseModel {
-  String? status;
-  Data? data;
+  @JsonKey(name: "status")
+  late String status;
 
-  AccountDetailsResponseModel({this.status, this.data});
+  @JsonKey(name: "data")
+  late AccountDetailsData data;
 
-  AccountDetailsResponseModel.fromJson(Map<String, dynamic> json) {
-    status = json['status'];
-    data = json['data'] != null ? Data.fromJson(json['data']) : null;
-  }
+  @JsonKey(name: "errorCode")
+  late String? errorCode;
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['status'] = status;
-    if (this.data != null) {
-      data['data'] = this.data!.toJson();
-    }
-    return data;
-  }
+  @JsonKey(name: "errorMessages")
+  ErrorResponse? errorResponse;
+
+  AccountDetailsResponseModel({
+    required this.status,
+    required this.data,
+    this.errorCode = "",
+    this.errorResponse,
+  });
+
+  factory AccountDetailsResponseModel.fromJson(Map<String, dynamic> json) =>
+      _$AccountDetailsResponseModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$AccountDetailsResponseModelToJson(this);
 }
 
-class Data {
+@JsonSerializable()
+class AccountDetailsData {
+  @JsonKey(name: "loanAccountNumber")
   String? loanAccountNumber;
+
+  @JsonKey(name: "primaryBorrower")
   PrimaryBorrower? primaryBorrower;
+
+  @JsonKey(name: "coborrowers")
   List<CoBorrowers>? coBorrowers;
 
-  Data({this.loanAccountNumber, this.primaryBorrower, this.coBorrowers});
+  AccountDetailsData(
+      {this.loanAccountNumber, this.primaryBorrower, this.coBorrowers});
 
-  Data.fromJson(Map<String, dynamic> json) {
-    loanAccountNumber = json['loanAccountNumber'];
-    primaryBorrower = json['primaryBorrower'] != null
-        ? PrimaryBorrower.fromJson(json['primaryBorrower'])
-        : null;
-    if (json['coborrowers'] != null) {
-      coBorrowers = <CoBorrowers>[];
-      json['coborrowers'].forEach((v) {
-        coBorrowers!.add(CoBorrowers.fromJson(v));
-      });
-    }
-  }
+  factory AccountDetailsData.fromJson(Map<String, dynamic> json) =>
+      _$AccountDetailsDataFromJson(json);
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['loanAccountNumber'] = loanAccountNumber;
-    if (primaryBorrower != null) {
-      data['primaryBorrower'] = primaryBorrower!.toJson();
-    }
-    if (coBorrowers != null) {
-      data['coborrowers'] = coBorrowers!.map((v) => v.toJson()).toList();
-    }
-    return data;
-  }
+  Map<String, dynamic> toJson() => _$AccountDetailsDataToJson(this);
 }
 
+@JsonSerializable()
 class PrimaryBorrower {
-  String? photo;
-  String? firstName;
-  String? lastName;
-  String? middleName;
-  String? clusterId;
-  String? fatherName;
-  Address? permanentAddress;
-  Address? currentAddress;
-  Address? officeAddress;
-  String? mobileNumber;
-  String? altMobileNumber;
-  String? segment;
-  String? segmentSubType;
+  @JsonKey(name: "photo")
+  late String? photo;
+
+  @JsonKey(name: "firstName")
+  late String? firstName;
+
+  @JsonKey(name: "lastName")
+  late String? lastName;
+
+  @JsonKey(name: "middleName")
+  late String? middleName;
+
+  @JsonKey(name: "clusterId")
+  late String? clusterId;
+
+  @JsonKey(name: "isIndividual")
+  late bool isIndividual;
+
+  @JsonKey(name: "representativeName")
+  late String? representativeName;
+
+  @JsonKey(name: "representativeDesignation")
+  late String? representativeDesignation;
+
+  @JsonKey(name: "representativeMobileNo")
+  late String? representativeMobileNo;
+
+  @JsonKey(name: "representativeEmail")
+  late String? representativeEmail;
+
+  @JsonKey(name: "officePhoneNo")
+  late String? officePhoneNo;
+
+  @JsonKey(name: "registeredAddress")
+  late Address? registeredAddress;
+
+  @JsonKey(name: "placeOfBusinessAddress")
+  late Address? placeOfBusinessAddress;
+
+  @JsonKey(name: "fatherName")
+  late String? fatherName;
+
+  @JsonKey(name: "permanentAddress")
+  late Address? permanentAddress;
+
+  @JsonKey(name: "currentAddress")
+  late Address? currentAddress;
+
+  @JsonKey(name: "officeAddress")
+  late Address? officeAddress;
+
+  @JsonKey(name: "mobileNumber")
+  late String? mobileNumber;
+
+  @JsonKey(name: "altMobileNumber")
+  late String? altMobileNumber;
+
+  @JsonKey(name: "segment")
+  late String? segment;
+
+  @JsonKey(name: "segmentSubType")
+  late String? segmentSubType;
 
   PrimaryBorrower(
-      {this.photo,
-      this.firstName,
-      this.lastName,
-      this.middleName,
-      this.clusterId,
-      this.fatherName,
+      {this.photo = '',
+      this.firstName = '',
+      this.lastName = '',
+      this.middleName = '',
+      this.clusterId = '',
+      this.fatherName = '',
       this.permanentAddress,
       this.currentAddress,
       this.officeAddress,
-      this.mobileNumber,
-      this.altMobileNumber,
-      this.segment,
-      this.segmentSubType});
+      this.mobileNumber = '',
+      this.altMobileNumber = '',
+      this.segment = '',
+      this.segmentSubType = '',
+      this.isIndividual = false,
+      this.representativeDesignation = '',
+      this.officePhoneNo = '',
+      this.representativeEmail = '',
+      this.representativeMobileNo = '',
+      this.representativeName = '',
+      this.placeOfBusinessAddress,
+      this.registeredAddress});
+  factory PrimaryBorrower.fromJson(Map<String, dynamic> json) =>
+      _$PrimaryBorrowerFromJson(json);
 
-  PrimaryBorrower.fromJson(Map<String, dynamic> json) {
-    photo = json['photo'];
-    firstName = json['firstName'];
-    lastName = json['lastName'];
-    middleName = json['middleName'];
-    clusterId = json['clusterId'];
-    fatherName = json['fatherName'];
-    permanentAddress = json['Permanentaddress'] != null
-        ? Address.fromJson(json['Permanentaddress'])
-        : null;
-    currentAddress = json['Currentaddress'] != null
-        ? Address.fromJson(json['Currentaddress'])
-        : null;
-    officeAddress = json['Officeaddress'] != null
-        ? Address.fromJson(json['Officeaddress'])
-        : null;
-    mobileNumber = json['Mobilenumber'];
-    altMobileNumber = json['altMobileNumber'];
-    segment = json['segment'];
-    segmentSubType = json['segmentSubType'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['photo'] = photo;
-    data['firstName'] = firstName;
-    data['lastName'] = lastName;
-    data['middleName'] = middleName;
-    data['clusterId'] = clusterId;
-    data['fatherName'] = fatherName;
-    if (permanentAddress != null) {
-      data['Permanentaddress'] = permanentAddress!.toJson();
-    }
-    if (currentAddress != null) {
-      data['Currentaddress'] = currentAddress!.toJson();
-    }
-    if (officeAddress != null) {
-      data['Officeaddress'] = officeAddress!.toJson();
-    }
-    data['Mobilenumber'] = mobileNumber;
-    data['altMobileNumber'] = altMobileNumber;
-    data['segment'] = segment;
-    data['segmentSubType'] = segmentSubType;
-    return data;
-  }
+  Map<String, dynamic> toJson() => _$PrimaryBorrowerToJson(this);
 }
 
+@JsonSerializable()
 class Address {
-  String? addressLine1;
-  String? addressLine2;
-  String? city;
-  String? state;
+  @JsonKey(name: "addressLine1")
+  late String? addressLine1;
 
-  Address({this.addressLine1, this.addressLine2, this.city, this.state});
+  @JsonKey(name: "addressLine2")
+  late String? addressLine2;
 
-  Address.fromJson(Map<String, dynamic> json) {
-    addressLine1 = json['addressLine1'];
-    addressLine2 = json['addressLine2'];
-    city = json['city'];
-    state = json['state'];
-  }
+  @JsonKey(name: "city")
+  late String? city;
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['addressLine1'] = addressLine1;
-    data['addressLine2'] = addressLine2;
-    data['city'] = city;
-    data['state'] = state;
-    return data;
-  }
+  @JsonKey(name: "state")
+  late String? state;
+
+  Address(
+      {this.addressLine1 = '',
+      this.addressLine2 = '',
+      this.city = '',
+      this.state = ''});
+
+  factory Address.fromJson(Map<String, dynamic> json) =>
+      _$AddressFromJson(json);
+
+  Map<String, dynamic> toJson() => _$AddressToJson(this);
 }
 
+@JsonSerializable()
 class CoBorrowers {
-  String? firstName;
-  String? lastName;
-  String? middleName;
-  Address? permanentAddress;
-  Address? currentAddress;
-  String? mobileNumber;
+  @JsonKey(name: "firstName")
+  late String? firstName;
+  @JsonKey(name: "lastName")
+  late String? lastName;
+  @JsonKey(name: "middleName")
+  late String? middleName;
+  @JsonKey(name: "permanentAddress")
+  late Address? permanentAddress;
+  @JsonKey(name: "currentAddress")
+  late Address? currentAddress;
+  @JsonKey(name: "mobilenumber")
+  late String? mobileNumber;
 
   CoBorrowers(
-      {this.firstName,
-      this.lastName,
-      this.middleName,
+      {this.firstName = '',
+      this.lastName = '',
+      this.middleName = '',
       this.permanentAddress,
       this.currentAddress,
-      this.mobileNumber});
+      this.mobileNumber = ''});
 
-  CoBorrowers.fromJson(Map<String, dynamic> json) {
-    firstName = json['firstName'];
-    lastName = json['lastName'];
-    middleName = json['middleName'];
-    permanentAddress = json['permanentAddress'] != null
-        ? Address.fromJson(json['permanentAddress'])
-        : null;
-    currentAddress = json['Currentaddress'] != null
-        ? Address.fromJson(json['Currentaddress'])
-        : null;
-    mobileNumber = json['mobilenumber'];
-  }
+  factory CoBorrowers.fromJson(Map<String, dynamic> json) =>
+      _$CoBorrowersFromJson(json);
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['firstName'] = firstName;
-    data['lastName'] = lastName;
-    data['middleName'] = middleName;
-    if (permanentAddress != null) {
-      data['permanentAddress'] = permanentAddress!.toJson();
-    }
-    if (currentAddress != null) {
-      data['Currentaddress'] = currentAddress!.toJson();
-    }
-    data['mobilenumber'] = mobileNumber;
-    return data;
-  }
+  Map<String, dynamic> toJson() => _$CoBorrowersToJson(this);
 }

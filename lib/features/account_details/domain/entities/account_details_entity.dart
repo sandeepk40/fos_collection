@@ -23,6 +23,7 @@ class AccountDetailsEntity {
   BureauHistoryEntity? bureauHistoryEntity;
   List<AccordionEntity>? accordionsEntity;
   List<String>? borrowerCoBorrowerTabs;
+  bool? isOffline;
 
   AccountDetailsEntity(
       {this.customerDetailsEntity,
@@ -36,27 +37,31 @@ class AccountDetailsEntity {
       this.legalHistoryEntity,
       this.bureauHistoryEntity,
       this.borrowerCoBorrowerTabs,
-      this.accordionsEntity});
+      this.accordionsEntity,
+      this.isOffline});
 
-  AccountDetailsEntity copyWith({
-    List<AccordionEntity>? accordionsEntity,
-    List<String>? borrowerCoBorrowerTabs,
-    List<CoBorrowerGuarantorEntity>? coBorrowerEntity,
-    List<CoBorrowerGuarantorEntity>? guarantorEntity,
-  }) {
+  AccountDetailsEntity copyWith(
+      {CustomerDetailsEntity? customerDetailsEntity,
+      List<AccordionEntity>? accordionsEntity,
+      List<String>? borrowerCoBorrowerTabs,
+      List<CoBorrowerGuarantorEntity>? coBorrowerEntity,
+      List<CoBorrowerGuarantorEntity>? guarantorEntity,
+      bool? isOffline}) {
     return AccountDetailsEntity(
-        borrowerDetailsEntity: this.borrowerDetailsEntity,
+        isOffline: isOffline ?? this.isOffline,
+        borrowerDetailsEntity: borrowerDetailsEntity,
         borrowerCoBorrowerTabs:
             borrowerCoBorrowerTabs ?? this.borrowerCoBorrowerTabs,
-        bureauHistoryEntity: this.bureauHistoryEntity,
+        bureauHistoryEntity: bureauHistoryEntity,
         coBorrowerEntity: coBorrowerEntity ?? this.coBorrowerEntity,
         guarantorEntity: guarantorEntity ?? this.guarantorEntity,
-        collateralDetailsEntity: this.collateralDetailsEntity,
-        customerDetailsEntity: this.customerDetailsEntity,
-        legalHistoryEntity: this.legalHistoryEntity,
-        linkedLoanEntity: this.linkedLoanEntity,
-        loanDetailsEntity: this.loanDetailsEntity,
-        paymentHistoryEntity: this.paymentHistoryEntity,
+        collateralDetailsEntity: collateralDetailsEntity,
+        customerDetailsEntity:
+            customerDetailsEntity ?? this.customerDetailsEntity,
+        legalHistoryEntity: legalHistoryEntity,
+        linkedLoanEntity: linkedLoanEntity,
+        loanDetailsEntity: loanDetailsEntity,
+        paymentHistoryEntity: paymentHistoryEntity,
         accordionsEntity: accordionsEntity ?? this.accordionsEntity);
   }
 

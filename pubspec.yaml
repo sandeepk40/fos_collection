@@ -1,7 +1,6 @@
 name: fos_collection
 description: A new Flutter plugin project for Collection.
 version: 0.0.1
-homepage:
 
 environment:
   sdk: ">=2.19.6 <3.0.0"
@@ -19,6 +18,8 @@ dependencies:
   dartz: ^0.10.1
   intl: ^0.17.0
   flutter_svg:
+  retrofit: 4.0.1
+  json_annotation: 4.8.1
 
   # Internal plugins
   storage: 0.0.1
@@ -49,7 +50,8 @@ dev_dependencies:
 # The following section is specific to Flutter packages.
 flutter:
   uses-material-design: true
-
+  assets:
+    - ../assets/lang/en.json
   fonts:
     - family: Georama
       fonts:
@@ -68,6 +70,4 @@ flutter:
         pluginClass: FosCollectionPlugin
       ios:
         pluginClass: FosCollectionPlugin
-  assets:
-    - assets/images/
 

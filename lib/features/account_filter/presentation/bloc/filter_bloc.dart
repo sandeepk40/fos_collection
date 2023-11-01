@@ -13,25 +13,27 @@ part 'filter_state.dart';
 class FilterBloc extends Bloc<FilterEvent, FilterState> {
 
   late FilterRepository filterRepository;
-  List<MainFilterCategory>? result =[];
+  List<MainFilterCategory>? selectedFilterList =[];
   FilterBloc([FilterRepository? filterRepositoryObject]) : super(FilterInitial()) {
     filterRepository = filterRepositoryObject ?? FilterRepositoryImpl(FiltersDataSourceImpl(), FiltersDbDataSourceImpl());
 
     on<FilterEvent>((event, emit) async {
       emit(FilterLoadingState());
-      List<MainFilterCategory> result = await filterRepository.fetchFilterData();
-      emit(FetchedFilterDataState(result));
+      if(selectedFilterList?.isNotEmpty == true){
+        emit(FetchedFilterDataState(selectedFilterList!));
+      }else {
+        List<MainFilterCategory> result = await filterRepository
+            .fetchFilterData();
+        emit(FetchedFilterDataState(result));
+      }
     });
-  }
-  @override
-  Stream<FetchedFilterDataState> mapEventToState(FilterEvent event) async* {
-    if (event is FilterAppliedEvent) {
-      yield* _mapGetInputEventToState(event);
-    }
-  }
+    on<ClearAllFilterDataEvent>((event, emit) async {
+      emit(FilterLoadingState());
+      selectedFilterList = [];
+        List<MainFilterCategory> result = await filterRepository
+            .fetchFilterData();
+        emit(FetchedFilterDataState(result));
 
-  Stream<FetchedFilterDataState> _mapGetInputEventToState(FilterAppliedEvent event) async* {
-
-    yield FetchedFilterDataState(event.filterData);
+    });
   }
 }

@@ -15,8 +15,9 @@ class SearchFilterWidget extends StatefulWidget {
   final Function(List<MainFilterCategory>)? selectedFilterClosure;
   final double borderWidth;
   final double spaceBetweenItems;
+  List<MainFilterCategory> selectedFilterList = [];
 
-  const SearchFilterWidget({
+   SearchFilterWidget({
     super.key,
     required this.searchFilterModel,
     this.itemSelection,
@@ -37,7 +38,6 @@ class _SearchFilterWidgetState extends State<SearchFilterWidget> {
       widget.searchFilterModel.filterItem.isSelected = count >0;
       widget.searchFilterModel.filterItem.count = count;
     });
-
 
   }
   @override
@@ -70,15 +70,24 @@ class _SearchFilterWidgetState extends State<SearchFilterWidget> {
                             return SizedBox(
                               height: MediaQuery.of(context).size.height * 0.75,
                               child: BlocProvider(
-                                create: (BuildContext context) => FilterBloc()..add(FetchFilterDataEvent()),
-                                child: FilterScreen(updateCounter ),
-                              ),
+                                  create: (BuildContext context) {
+                                    FilterBloc filterBloc = FilterBloc();
+                                    filterBloc.selectedFilterList = widget.selectedFilterList;
+                                        filterBloc.add(FetchFilterDataEvent());
+                                        return filterBloc;
+                                  },
+                                  child: FilterScreen(updateCounter )
+                            )
                             );
 
                           });
                   // get response from filter bottom sheet
-                  future.then((List<MainFilterCategory>? list) =>
-                      widget.selectedFilterClosure!(list!));
+                  future.then((List<MainFilterCategory>? list)
+                  {
+                    widget.selectedFilterList = list!;
+                  widget.selectedFilterClosure!(list!);
+                  }
+                  );
                 },
                 child: SearchFilterItem(
                     filterCategory: widget.searchFilterModel.filterItem)
@@ -97,9 +106,12 @@ class _SearchFilterWidgetState extends State<SearchFilterWidget> {
                       backgroundColor: Colors.white,
                       clipBehavior: Clip.antiAliasWithSaveLayer,
                       builder: (BuildContext context) {
-                        return BlocProvider(
-                          create: (BuildContext context) => FilterBloc()..add(FetchFilterDataEvent()),
-                          child: FilterScreen(updateCounter ),
+                        return SizedBox(
+                          height: MediaQuery.of(context).size.height * 0.75,
+                          child: BlocProvider(
+                            create: (BuildContext context) => FilterBloc()..add(FetchFilterDataEvent()),
+                            child: FilterScreen(updateCounter ),
+                          ),
                         );
 
                       });
@@ -122,14 +134,7 @@ class _SearchFilterWidgetState extends State<SearchFilterWidget> {
                     itemBuilder: (context, index) {
                       return GestureDetector(
                           onTap: () {
-                            // searchFilterModel.listFilterCategories!
-                            //     .forEach((f) => f.isSelected = false);
-                            // setState(() {
-                            //   searchFilterModel.listFilterCategories![index]
-                            //       .isSelected = true;
-                            // });
-                            // itemSelection?.call(
-                            //     searchFilterModel.listFilterCategories![index]);
+
                           },
                           child: SearchFilterItem(
                               filterCategory: widget.searchFilterModel

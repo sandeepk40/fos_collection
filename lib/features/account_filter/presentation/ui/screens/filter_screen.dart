@@ -132,11 +132,15 @@ class _FilterScreenState extends State<FilterScreen> {
   }
 
   void _clearAll() {
+    widget.updateCounter(0);
     //call the api to get to refresh complete screen
-    BlocProvider.of<FilterBloc>(context).add(FetchFilterDataEvent());
+    BlocProvider.of<FilterBloc>(context).add(ClearAllFilterDataEvent());
   }
 
   void _applyFilter() {
-    Navigator.pop(context, widget.listOfFilterData);
+    Future.delayed(Duration.zero, () {
+      Navigator.pop(context, widget.listOfFilterData);
+    });
+
   }
 }

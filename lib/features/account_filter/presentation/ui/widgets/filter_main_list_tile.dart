@@ -3,7 +3,7 @@ import 'package:dls/fonts/app_fonts.dart';
 import 'package:dls/colors/app_colors.dart';
 import '../../../domain/entities/mainfiltercategory.dart';
 
-class FilterMainTileItem extends StatelessWidget {
+class FilterMainTileItem extends StatefulWidget {
   final MainFilterCategory? filterItem;
   final bool isSelected;
   final Function onSelect;
@@ -16,6 +16,11 @@ class FilterMainTileItem extends StatelessWidget {
       : super(key: key);
 
   @override
+  State<FilterMainTileItem> createState() => _FilterMainTileItemState();
+}
+
+class _FilterMainTileItemState extends State<FilterMainTileItem> {
+  @override
   Widget build(BuildContext context) {
     return Material(
       child: Container(
@@ -23,25 +28,25 @@ class FilterMainTileItem extends StatelessWidget {
             border: Border(
               left: BorderSide(
                 color: AppColors.secondaryBlue,
-                width: isSelected
+                width: widget.isSelected
                     ? 5.0
                     : 0.0, // Adjust the width of the blue line as needed
               ),
             ) ,
           ),
           child: ListTile(
-            title: Text(filterItem?.name ?? "",
-                style: isSelected
+            title: Text(widget.filterItem?.name ?? "",
+                style: widget.isSelected
                     ? AppFonts.georamaSemiBold14
                     : AppFonts.georamaRegular14),
             onTap: () {
-              onSelect();
+              widget.onSelect();
             },
             trailing: Visibility(
-                visible: (filterItem?.filterSelectedCount ?? 0) > 0,
-                child: Text("${filterItem?.filterSelectedCount}",
+                visible: (widget.filterItem?.filterSelectedCount ?? 0) > 0,
+                child: Text("${widget.filterItem?.filterSelectedCount}",
 
-                    style: isSelected ?
+                    style: widget.isSelected ?
                     const TextStyle(
                       color: AppColors.secondaryBlue,
                       fontFamily: "Georama",
@@ -51,7 +56,7 @@ class FilterMainTileItem extends StatelessWidget {
                     : AppFonts.georamaRegular14
                 )),
             splashColor: Colors.transparent,
-            selected: isSelected,
+            selected: widget.isSelected,
             selectedTileColor: Colors.white,
             tileColor: AppColors.primaryBackgroundGrey,
           )),

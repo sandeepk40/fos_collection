@@ -2,7 +2,6 @@ import 'package:dls/assets/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:fos_collection/features/allocated_accounts/domain/entities/main_filter_category_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/search_filter_entity.dart';
 import 'package:fos_collection/features/allocated_accounts//presentation/ui/components/item_search_filter_widget.dart';
 
@@ -10,7 +9,7 @@ import '../../../../account_filter/domain/entities/mainfiltercategory.dart';
 import '../../../../account_filter/presentation/bloc/filter_bloc.dart';
 import '../../../../account_filter/presentation/ui/screens/filter_screen.dart';
 
-class SearchFilterWidget extends StatelessWidget {
+class SearchFilterWidget extends StatefulWidget {
   final SearchFilterEntity searchFilterModel;
   final Function? itemSelection;
   final Function(List<MainFilterCategory>)? selectedFilterClosure;
@@ -27,6 +26,21 @@ class SearchFilterWidget extends StatelessWidget {
   });
 
   @override
+  State<SearchFilterWidget> createState() => _SearchFilterWidgetState();
+}
+
+class _SearchFilterWidgetState extends State<SearchFilterWidget> {
+
+  updateCounter(int count){
+    setState(() {
+
+      widget.searchFilterModel.filterItem.isSelected = count >0;
+      widget.searchFilterModel.filterItem.count = count;
+    });
+
+
+  }
+  @override
   Widget build(BuildContext context) {
     return SizedBox(
       width: double.infinity,
@@ -39,7 +53,38 @@ class SearchFilterWidget extends StatelessWidget {
           children: [
             GestureDetector(
                 onTap: () async {
-                 Future<List<MainFilterCategory>?> future =  showModalBottomSheet<List<MainFilterCategory>>(context: context,
+                  // Display bottom sheet for filters
+
+                  Future<List<MainFilterCategory>?> future =
+                      showModalBottomSheet<List<MainFilterCategory>>(
+                          context: context,
+                          shape: const RoundedRectangleBorder(
+                            borderRadius: BorderRadius.vertical(
+                              top: Radius.circular(Constants.kSize12),
+                            ),
+                          ),
+                          backgroundColor: Colors.white,
+                          clipBehavior: Clip.antiAliasWithSaveLayer,
+                          builder: (BuildContext context) {
+                            return BlocProvider(
+                              create: (BuildContext context) => FilterBloc()..add(FetchFilterDataEvent()),
+                              child: FilterScreen(updateCounter ),
+                            );
+
+                          });
+                  // get response from filter bottom sheet
+                  future.then((List<MainFilterCategory>? list) =>
+                      widget.selectedFilterClosure!(list!));
+                },
+                child: SearchFilterItem(
+                    filterCategory: widget.searchFilterModel.filterItem)
+            ),
+            SizedBox(width: widget.spaceBetweenItems),
+            GestureDetector(
+                onTap: () {
+                  Future<List<SubFilterCategory>?> future =
+                  showModalBottomSheet<List<SubFilterCategory>>(
+                      context: context,
                       shape: const RoundedRectangleBorder(
                         borderRadius: BorderRadius.vertical(
                           top: Radius.circular(Constants.kSize12),
@@ -47,31 +92,27 @@ class SearchFilterWidget extends StatelessWidget {
                       ),
                       backgroundColor: Colors.white,
                       clipBehavior: Clip.antiAliasWithSaveLayer,
-                      builder: (BuildContext context){
+                      builder: (BuildContext context) {
                         return BlocProvider(
-                          create: (context) => FilterBloc()..add(FetchFilterDataEvent()),
-                          child: FilterScreen(),
+                          create: (BuildContext context) => FilterBloc()..add(FetchFilterDataEvent()),
+                          child: FilterScreen(updateCounter ),
                         );
-                      });
-                  future.then((List<MainFilterCategory>?  list) => selectedFilterClosure!(list!));
 
+                      });
+                  // get response from filter bottom sheet
+                  future.then((List<SubFilterCategory>? list) =>
+                      debugPrint("")
+                  );
                 },
+
                 child: SearchFilterItem(
-                    filterCategory: searchFilterModel.filterItem)),
-            SizedBox(width: spaceBetweenItems),
-            GestureDetector(
-                onTap: () {
-                  // context.read<SearchBloc>().add(SearchFilterCategoriesListEvent(
-                  //     isSelectedSort: true, countSort: '2'));
-                },
-                child: SearchFilterItem(
-                    filterCategory: searchFilterModel.sortItem)),
-            SizedBox(width: spaceBetweenItems),
-            (searchFilterModel.listFilterCategories != null &&
-                    searchFilterModel.listFilterCategories!.isNotEmpty)
+                    filterCategory: widget.searchFilterModel.sortItem)),
+            SizedBox(width: widget.spaceBetweenItems),
+            (widget.searchFilterModel.listFilterCategories != null &&
+                    widget.searchFilterModel.listFilterCategories!.isNotEmpty)
                 ? ListView.separated(
                     separatorBuilder: (BuildContext context, int index) {
-                      return SizedBox(width: spaceBetweenItems);
+                      return SizedBox(width: widget.spaceBetweenItems);
                     },
                     scrollDirection: Axis.horizontal,
                     itemBuilder: (context, index) {
@@ -87,12 +128,12 @@ class SearchFilterWidget extends StatelessWidget {
                             //     searchFilterModel.listFilterCategories![index]);
                           },
                           child: SearchFilterItem(
-                              filterCategory: searchFilterModel
+                              filterCategory: widget.searchFilterModel
                                   .listFilterCategories![index]));
                     },
                     shrinkWrap: true,
                     // physics: NeverScrollableScrollPhysics(),
-                    itemCount: searchFilterModel.listFilterCategories!.length,
+                    itemCount: widget.searchFilterModel.listFilterCategories!.length,
                   )
                 : const SizedBox(),
           ],

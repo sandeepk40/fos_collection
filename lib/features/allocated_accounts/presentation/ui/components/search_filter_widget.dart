@@ -58,6 +58,7 @@ class _SearchFilterWidgetState extends State<SearchFilterWidget> {
                   Future<List<MainFilterCategory>?> future =
                       showModalBottomSheet<List<MainFilterCategory>>(
                           context: context,
+                          isScrollControlled: true,
                           shape: const RoundedRectangleBorder(
                             borderRadius: BorderRadius.vertical(
                               top: Radius.circular(Constants.kSize12),
@@ -66,9 +67,12 @@ class _SearchFilterWidgetState extends State<SearchFilterWidget> {
                           backgroundColor: Colors.white,
                           clipBehavior: Clip.antiAliasWithSaveLayer,
                           builder: (BuildContext context) {
-                            return BlocProvider(
-                              create: (BuildContext context) => FilterBloc()..add(FetchFilterDataEvent()),
-                              child: FilterScreen(updateCounter ),
+                            return SizedBox(
+                              height: MediaQuery.of(context).size.height * 0.75,
+                              child: BlocProvider(
+                                create: (BuildContext context) => FilterBloc()..add(FetchFilterDataEvent()),
+                                child: FilterScreen(updateCounter ),
+                              ),
                             );
 
                           });

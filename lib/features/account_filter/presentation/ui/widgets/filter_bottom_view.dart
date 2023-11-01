@@ -26,13 +26,13 @@ class FilterBottomView extends StatelessWidget{
               onButtonPress: () {
                 clearAll();
               },
-              title: strClearAll,
+              title: "Clear all",
             ),
           ),
           const SizedBox(width: 15),
           Expanded(
             child: FilledButtonWidget(
-              title: strApply,
+              title: "Apply",
               onButtonPress: () {
                 applyFilters();
               },

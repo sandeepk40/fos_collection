@@ -1,37 +1,28 @@
 
 class MainFilterCategory {
   final String name;
+  final String type;
   bool isSelected = false;
   final int viewType;
   int filterSelectedCount = 0;
   List<SubFilterCategory>? subCategories;
-  final Price? priceObj;
+  int order = 0;
 
   MainFilterCategory({
     required this.name,
+    required this.type,
     required this.subCategories,
     required this.viewType,
-    this.priceObj,
+    required this.order,
     isSelected = false,
   });
 }
 
 class SubFilterCategory {
   final String name;
-  final String description;
   bool isSelected = false;
 
   SubFilterCategory({
-    required this.name,
-    required this.description,
+    required this.name
   });
-}
-
-class Price {
-   double minPriceValue;
-   double maxPriceValue;
-  final double minPriceRange;
-  final double maxPriceRange;
-
-  Price(this.minPriceValue, this.maxPriceValue, this.minPriceRange, this.maxPriceRange);
 }

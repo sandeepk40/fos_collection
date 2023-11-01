@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fos_collection/features/account_filter/presentation/bloc/sort_bloc.dart';
+import 'package:fos_collection/features/allocated_accounts/domain/entities/main_filter_category_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/search_filter_entity.dart';
 import 'package:fos_collection/features/allocated_accounts//presentation/ui/components/item_search_filter_widget.dart';
 

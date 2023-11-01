@@ -3,18 +3,27 @@ import 'package:dls/assets/f_o_s_icons_icons.dart';
 import 'package:dls/colors/app_color.dart';
 import 'package:dls/colors/app_theme_context_extension.dart';
 import 'package:dls/widgets/appbar/appbar_widget_fullscreen.dart';
+import 'package:dls/widgets/bottom_sheet/bottom_sheet_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fos_collection/core/constants/app_colors.dart';
+import 'package:fos_collection/core/extensions/context_extensions.dart';
+import 'package:fos_collection/features/account_filter/domain/entities/mainfiltercategory.dart';
 import 'package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart';
+import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_request_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/filter_category_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/search_filter_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/presentation/bloc/allocated_accounts_bloc.dart';
 import 'package:fos_collection/features/allocated_accounts/presentation/ui/components/allocated_account_card.dart';
 import 'package:fos_collection/features/allocated_accounts/presentation/ui/components/search_filter_widget.dart';
+import 'package:fos_collection/features/widgets/offline_widget.dart';
+import 'package:localization/localization.dart';
+import 'package:network/utils/connectivity_info.dart';
+import 'package:storage/storage.dart';
 
 import '../../../account_filter/presentation/ui/screens/filter_screen.dart';
+import '../../data/model/allocated_accounts_request_model.dart';
 
 class AllocatedAccountsPage extends StatelessWidget {
   const AllocatedAccountsPage({super.key});
@@ -23,9 +32,9 @@ class AllocatedAccountsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) =>
-      AllocatedAccountsBloc()..add( GetAllocatedAccountsEvent()),
+          AllocatedAccountsBloc()..add(GetAllocatedAccountsEvent()),
       child: const AllocatedAccountsView(),
-    );;
+    );
   }
 }
 
@@ -48,15 +57,11 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
   void _loadMoreData() {
     if (_scrollController.position.pixels ==
         _scrollController.position.maxScrollExtent) {
-      if (!context.read<AllocatedAccountsBloc>().isApiCall &&
-          !context.read<AllocatedAccountsBloc>().isLastPage) {
-
-        context.read<AllocatedAccountsBloc>().add(GetAllocatedAccountsEvent());
-      }
+      context.read<AllocatedAccountsBloc>().add(GetAllocatedAccountsEvent());
     }
   }
 
-  Widget allotedAccountsCountWidget(int casesCount) {
+  Widget allocatedAccountsCountWidget([int? casesCount = 0]) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -66,7 +71,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
         ),
         casesCount != 0
             ? Text(
-                '$casesCount cases',
+                '${casesCount} ${AllocatedAccountsConstants.kCases}',
                 style: Theme.of(context).textTheme.bodyMedium,
               )
             : const SizedBox()
@@ -81,8 +86,11 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
       appBar: AppBarFullScreenWidget(
         titleWidget: BlocBuilder<AllocatedAccountsBloc, AllocatedAccountsState>(
           builder: (context, state) {
-            return allotedAccountsCountWidget(
-                context.read<AllocatedAccountsBloc>().listAccounts.length);
+            if (state is AllocatedAccountsLoadedState) {
+              return allocatedAccountsCountWidget(state.totalAllocatedAccounts);
+            } else {
+              return allocatedAccountsCountWidget();
+            }
           },
         ),
         centerTitle: false,
@@ -93,7 +101,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
               FOSIcons.search_icon,
               size: Constants.kSize16,
               color: context.getColor(AppColor.primary_dark_grey),
-              semanticLabel: "backButton",
+              semanticLabel: "searchIcon",
             ),
             onPressed: () {},
           ),
@@ -102,7 +110,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
               FOSIcons.kebab_menu,
               size: Constants.kSize16,
               color: context.getColor(AppColor.primary_dark_grey),
-              semanticLabel: "backButton",
+              semanticLabel: "menuIcon",
             ),
             onPressed: () {},
           ),
@@ -121,19 +129,40 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
       ),
       body: Column(
         children: [
+          FutureBuilder<bool>(
+            future: getNetworkStatus(),
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return SizedBox();
+              } else if (snapshot.hasError) {
+                return SizedBox();
+              } else {
+                return snapshot.requireData
+                    ? SizedBox()
+                    : OfflineWidget(localStorage: Storage.localManager);
+              }
+            },
+          ),
           Padding(
             padding:
                 const EdgeInsets.only(top: 20, left: 10, right: 0, bottom: 10),
-            child: _buildFilterView(),
+            child: FilterWidget(),
           ),
           BlocConsumer<AllocatedAccountsBloc, AllocatedAccountsState>(
-            listener: (context, state) {},
+            listener: (context, state) {
+              if (state is AllocatedAccountsErrorState) {
+                context.showSnackBarView(state.errorMessage);
+              }
+            },
             builder: (context, state) {
               if (state is AllocatedAccountsLoadedState) {
                 if (state.listAccounts.isNotEmpty) {
-                  return _buildListView(state.listAccounts, state.loadMore);
+                  return AllocatedAccountsListWidget(
+                      listAccounts: state.listAccounts,
+                      scrollController: _scrollController,
+                      loadMore: state.loadMore);
                 } else {
-                  return _noDatafound();
+                  return _NoDataFoundWidget();
                 }
               } else if (state is AllocatedAccountsInitialState) {
                 return Expanded(
@@ -143,10 +172,13 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                     .read<AllocatedAccountsBloc>()
                     .listAccounts
                     .isNotEmpty) {
-                  return _buildListView(
-                      context.read<AllocatedAccountsBloc>().listAccounts, false);
+                  return AllocatedAccountsListWidget(
+                      listAccounts:
+                          context.read<AllocatedAccountsBloc>().listAccounts,
+                      scrollController: _scrollController,
+                      loadMore: false);
                 } else {
-                  return _noDatafound();
+                  return _NoDataFoundWidget();
                 }
               }
             },
@@ -156,20 +188,27 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
     );
   }
 
-  Widget _noDatafound() {
-    return Expanded(
-        child: const Center(
-      child: Text(
-        'No Data found',
-      ),
-    ));
+  Future<bool> getNetworkStatus() async {
+    return await NetworkConnectivityInfo().isConnected();
   }
+}
 
-  Widget _buildListView(
-      List<AllocatedAccountEntity> listAccounts, bool loadMore) {
+class AllocatedAccountsListWidget extends StatelessWidget {
+  final List<AllocatedAccountEntity> listAccounts;
+  final ScrollController scrollController;
+  final bool loadMore;
+
+  const AllocatedAccountsListWidget(
+      {super.key,
+      required this.listAccounts,
+      required this.scrollController,
+      required this.loadMore});
+
+  @override
+  Widget build(BuildContext context) {
     return Expanded(
       child: ListView.builder(
-        controller: _scrollController,
+        controller: scrollController,
         itemCount: listAccounts.length + 1,
         itemBuilder: (BuildContext context, int index) {
           if (index < listAccounts.length) {
@@ -187,12 +226,34 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
       ),
     );
   }
+}
 
-  Widget _buildFilterView() {
+class _NoDataFoundWidget extends StatelessWidget {
+  const _NoDataFoundWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Expanded(
+      child: Center(
+        child: Text(
+          getTranslated(context, "no_data_found"),
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+      ),
+    );
+  }
+}
+
+class FilterWidget extends StatelessWidget {
+  const FilterWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
     FilterCategoryEntity listItemSort = FilterCategoryEntity(
-        categoryName: 'Sort by', filterCategoryType: FilterCategoryType.sort);
+        categoryName: AllocatedAccountsConstants.kSortBy,
+        filterCategoryType: FilterCategoryType.sort);
     FilterCategoryEntity listItemFilter = FilterCategoryEntity(
-        categoryName: 'Filter',
+        categoryName: AllocatedAccountsConstants.kFilter,
         filterCategoryType: FilterCategoryType.filter,
         );
     List<FilterCategoryEntity> listFilterCategories = [];
@@ -206,8 +267,33 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
       itemSelection: onFilterItemSelected,
       selectedFilterClosure: (value) {
         AllocatedAccountsBloc bloc = BlocProvider.of<AllocatedAccountsBloc>(context);
-         //bloc.add(ApplyFilterStatAccountEvent(value));
 
+        var mapFilter = <String,List<String>?>{};
+        value.forEach((element) {
+          final List<String>? subCategory = element.subCategories?.where((element) => element.isSelected).toList().map((e) => e.name).toList();
+          print("subCategory => ${subCategory}");
+          if(subCategory?.isNotEmpty ?? false){
+           // mapFilter.putIfAbsent(element.type, subCategory);
+            mapFilter[element.type] = subCategory;
+          }
+        });
+       // mapFilter['collectionStatus'] = {"New Allocation"} as List<String>?;
+        print("mapFilter => ${mapFilter}");
+
+        bloc.add(ResetAllocatedAccountListEvent());
+        bloc.add(GetAllocatedAccountsEvent(accountListingReqModel:AllocatedAccountsReqEntity(
+            allocationUser: "0001",
+            lastSynchDate: "30/10/2023",
+            pageNumber: 1,
+            pageSize: 20,
+            collectionStatus: mapFilter['collectionStatus'],
+            ageing: mapFilter['ageing'],
+            rollRate: mapFilter['rollRate'],
+            actions: mapFilter['actions'],
+            frequencyOfPayments: mapFilter['frequencyOfPayments'],
+            sortBy: mapFilter['sortBy']?.first,
+            sortOrder: 'asc',
+            searchText: null)));
       },
     );
   }
@@ -216,5 +302,5 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
 
   }
 
-  //Navigator.push(context, MaterialPageRoute(builder: (context) =>  FilterScreen()));
+ // Navigator.push(context, MaterialPageRoute(builder: (context) =>  FilterScreen()));
 }

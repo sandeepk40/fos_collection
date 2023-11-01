@@ -13,7 +13,7 @@ class FetchedFilterDataState extends FilterState{
   FetchedFilterDataState(this.filterData);
 
   @override
-  List<Object?> get props =>[];
+  List<Object?> get props =>[filterData];
 }
 
 class FilterLoadingState extends FilterState{

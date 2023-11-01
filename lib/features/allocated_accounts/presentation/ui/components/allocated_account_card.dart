@@ -9,6 +9,7 @@ import 'package:fos_collection/features/allocated_accounts/allocated_accounts_co
 import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/presentation/ui/components/risk_type_widget.dart';
 import 'package:fos_collection/features/widgets/key_value_widget.dart';
+import 'package:localization/localization.dart';
 
 class AllocatedAccountCard extends StatelessWidget {
   const AllocatedAccountCard({
@@ -41,14 +42,15 @@ class AllocatedAccountCard extends StatelessWidget {
               Text(
                 accountListingEntity.accountName,
                 style: Theme.of(context).textTheme.displayMedium?.copyWith(
-                    color: (accountListingEntity.caseType == CaseType.bd ||
-                            accountListingEntity.caseType == CaseType.dl ||
-                            accountListingEntity.caseType == CaseType.npc)
+                    fontSize: 14.0,
+                    color: (accountListingEntity.caseType == CaseType.BD ||
+                            accountListingEntity.caseType == CaseType.DL ||
+                            accountListingEntity.caseType == CaseType.NPC)
                         ? context.getColor(AppColor.primary_red)
                         : context.getColor(AppColor.primary_dark_grey)),
               ),
               const SizedBox(height: Constants.kPadding4),
-              KeyValueWidget('$AllocatedAccountsConstants.kHpa ',
+              KeyValueWidget('${AllocatedAccountsConstants.kHpa} ',
                   accountListingEntity.loanAccountNumber),
               const SizedBox(height: Constants.kPadding8),
               Row(
@@ -57,17 +59,17 @@ class AllocatedAccountCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       KeyValueWidget(
-                          accountListingEntity.caseType == CaseType.dl
-                              ? '$AllocatedAccountsConstants.kDisposalLossAmount '
-                              : '$AllocatedAccountsConstants.kOverdueDemand ',
+                          accountListingEntity.caseType == CaseType.DL
+                              ? '${AllocatedAccountsConstants.kDisposalLossAmount} '
+                              : '${AllocatedAccountsConstants.kOverdueDemand} ',
                           accountListingEntity.amount.toString(),
                           isBold: true),
                       const SizedBox(height: Constants.kPadding4),
-                      accountListingEntity.caseType == CaseType.dl ||
-                              accountListingEntity.caseType == CaseType.bd
+                      accountListingEntity.caseType == CaseType.DL ||
+                              accountListingEntity.caseType == CaseType.BD
                           ? const SizedBox()
                           : KeyValueWidget(
-                              '$AllocatedAccountsConstants.kCurrentDemand ',
+                              '${AllocatedAccountsConstants.kCurrentDemand} ',
                               accountListingEntity.currentDemand.toString(),
                               isBold: true),
                     ],
@@ -79,7 +81,10 @@ class AllocatedAccountCard extends StatelessWidget {
                 color: accountListingEntity.riskRatingColor ?? kRedColor,
                 title: accountListingEntity.riskRatingText ?? '',
                 isCCReferred: accountListingEntity.ccReferred ?? false,
-                riskTypeEnum: accountListingEntity.riskType ?? RiskType.none,
+                riskTypeEnum: (accountListingEntity.caseType == CaseType.BD ||
+                        accountListingEntity.caseType == CaseType.DL)
+                    ? RiskType.none
+                    : accountListingEntity.riskType ?? RiskType.none,
               ),
               const SizedBox(height: Constants.kPadding8),
               Container(
@@ -88,8 +93,8 @@ class AllocatedAccountCard extends StatelessWidget {
               const SizedBox(height: Constants.kPadding8),
               Container(
                 padding: const EdgeInsets.only(right: Constants.kPadding20),
-                child: accountListingEntity.caseType == CaseType.bd ||
-                        accountListingEntity.caseType == CaseType.dl
+                child: accountListingEntity.caseType == CaseType.BD ||
+                        accountListingEntity.caseType == CaseType.DL
                     ? _BottomBadDebtSection(
                         accountListingEntity: accountListingEntity)
                     : _BottomDueDateSection(
@@ -122,16 +127,16 @@ class AllocatedAccountCard extends StatelessWidget {
   ShapeDecoration _getCardDecoration(BuildContext context) {
     Color borderColor = kTransparentColor;
     if (accountListingEntity.ccReferred == true) {
-      if (accountListingEntity.caseType == CaseType.bd ||
-          accountListingEntity.caseType == CaseType.dl ||
-          accountListingEntity.caseType == CaseType.npc) {
+      if (accountListingEntity.caseType == CaseType.BD ||
+          accountListingEntity.caseType == CaseType.DL ||
+          accountListingEntity.caseType == CaseType.NPC) {
         borderColor = context.getColor(AppColor.primary_red);
       } else {
         borderColor = context.getColor(AppColor.primary_dark_grey);
       }
-    } else if (accountListingEntity.caseType == CaseType.bd ||
-        accountListingEntity.caseType == CaseType.dl ||
-        accountListingEntity.caseType == CaseType.npc) {
+    } else if (accountListingEntity.caseType == CaseType.BD ||
+        accountListingEntity.caseType == CaseType.DL ||
+        accountListingEntity.caseType == CaseType.NPC) {
       borderColor = context.getColor(AppColor.primary_red);
     }
 
@@ -240,7 +245,7 @@ class _BottomBadDebtSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _KeyValueColumn(
-            fieldKey: accountListingEntity.caseType == CaseType.bd
+            fieldKey: accountListingEntity.caseType == CaseType.BD
                 ? AllocatedAccountsConstants.kBadDebtDate
                 : AllocatedAccountsConstants.kDlDate,
             fieldValue: accountListingEntity.dDate),

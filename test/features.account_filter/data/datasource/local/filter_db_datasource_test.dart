@@ -6,6 +6,8 @@ import 'package:fos_collection/features/account_filter/data/datasource/local/fil
 
 class MockRealm extends Mock implements Realm {}
 
+class MockRealmResults<T> extends Mock implements RealmResults<T> {}
+
 void main() {
   late MockRealm mockRealm;
   late FiltersDbDataSource dbDataSource;
@@ -28,7 +30,7 @@ void main() {
     expect(result, false);
   });
 
-  test('fetchFilters: non empty list pass then going to save', () {
+  test('saveFilters: non empty list pass then going to save', () {
     // Arrange
     var params = [
       MasterAllocatedAccountsFilterDB('', '', false, 0, values: [])
@@ -53,12 +55,21 @@ void main() {
   //   expect(result, false);
   // });
 
-  // test('fetchFilters: ', () {
-  //   // Arrange
-  //   when(() => mockRealm.all<MasterAllocatedAccountsFilterDB>()).thenAnswer((_) => RealmResults<MasterAllocatedAccountsFilterDB>());
-  //   // Act
-  //   var result = dbDataSource.fetchFilters();
-  //   // Expect
-  //   expect(result, []);
-  // });
+  test('fetchFilters: non empty data get from fetch filters', () {
+    // Arrange
+    MockRealmResults<MasterAllocatedAccountsFilterDB> mockResults =
+        MockRealmResults<MasterAllocatedAccountsFilterDB>();
+    when(() => mockRealm.all<MasterAllocatedAccountsFilterDB>())
+        .thenAnswer((_) => mockResults);
+    List<MasterAllocatedAccountsFilterDB> stubData = [
+      MasterAllocatedAccountsFilterDB(
+          'CollectionStatus', 'Collection Status', false, 1,
+          values: [])
+    ];
+    when(() => mockResults.toList()).thenReturn(stubData);
+    // Act
+    var result = dbDataSource.fetchFilters();
+    // Expect
+    expect(result, stubData);
+  });
 }

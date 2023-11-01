@@ -2,6 +2,7 @@ import 'package:dls/assets/constants.dart';
 import 'package:dls/assets/f_o_s_icons_icons.dart';
 import 'package:dls/colors/app_color.dart';
 import 'package:dls/colors/app_theme_context_extension.dart';
+import 'package:dls/fonts/app_fonts.dart';
 import 'package:dls/widgets/appbar/appbar_widget_fullscreen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -60,12 +61,12 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
       children: [
         Text(
           AllocatedAccountsConstants.kAllocatedAccounts,
-          style: Theme.of(context).textTheme.titleMedium,
+          style: AppFonts.georamaMedium16,
         ),
         casesCount != AllocatedAccountsConstants.kDefaultCaseValue
             ? Text(
                 '$casesCount ${AllocatedAccountsConstants.kCases}',
-                style: Theme.of(context).textTheme.bodyMedium,
+                style: AppFonts.georamaRegular14,
               )
             : const SizedBox()
       ],
@@ -75,7 +76,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: context.getColor(AppColor.primary_white),
+      backgroundColor: context.getColor(AppColor.primary_background_white),
       appBar: AppBarFullScreenWidget(
         titleWidget: BlocBuilder<AllocatedAccountsBloc, AllocatedAccountsState>(
           builder: (context, state) {

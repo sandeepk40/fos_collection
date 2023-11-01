@@ -1,7 +1,9 @@
 import 'package:dls/assets/constants.dart';
 import 'package:dls/assets/f_o_s_icons_icons.dart';
 import 'package:dls/colors/app_color.dart';
+import 'package:dls/colors/app_colors.dart';
 import 'package:dls/colors/app_theme_context_extension.dart';
+import 'package:dls/fonts/app_fonts.dart';
 import 'package:flutter/material.dart';
 import 'package:fos_collection/core/collection_enums.dart';
 import 'package:fos_collection/core/constants/app_colors.dart';
@@ -39,8 +41,7 @@ class AllocatedAccountCard extends StatelessWidget {
             children: [
               Text(
                 accountListingEntity.accountName,
-                style: Theme.of(context).textTheme.displayMedium?.copyWith(
-                    fontSize: Constants.kSize14,
+                style: AppFonts.georamaSemiBold14.copyWith(
                     color: (accountListingEntity.caseType == CaseType.BD ||
                             accountListingEntity.caseType == CaseType.DL ||
                             accountListingEntity.caseType == CaseType.NPC)
@@ -135,7 +136,7 @@ class AllocatedAccountCard extends StatelessWidget {
             ? context.getColor(AppColor.primary_red)
             : Colors.transparent;
     return ShapeDecoration(
-      color: Colors.white,
+      color: context.getColor(AppColor.primary_white),
       shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(
             Constants.kBorderRadius10,
@@ -180,15 +181,12 @@ class _KeyValueColumn extends StatelessWidget {
       children: [
         Text(
           fieldKey,
-          style: Theme.of(context).textTheme.bodySmall,
+          style: AppFonts.georamaRegular12,
         ),
         const SizedBox(height: Constants.kSize5),
         Text(
           fieldValue,
-          style: Theme.of(context)
-              .textTheme
-              .displayMedium
-              ?.copyWith(fontSize: Constants.kSize12),
+          style: AppFonts.georamaSemiBold12,
         ),
       ],
     );

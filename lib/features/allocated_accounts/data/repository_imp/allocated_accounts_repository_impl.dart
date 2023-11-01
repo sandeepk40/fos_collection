@@ -26,7 +26,6 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
       AllocatedAccountApi? allocatedAccountApi}) {
     _allocatedAccountApi =
         allocatedAccountApi ?? AllocatedAccountApi(DioClient().dio);
-    // _allocatedAccountApi = allocatedAccountApi ?? AllocatedAccountApi(DioHelper.getDioClient());
   }
 
   AllocatedAccountDataEntity fetchAllocatedAccountListingOffline(
@@ -50,7 +49,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
     }
     try {
       AllocatedAccountRespModel response =
-          await _allocatedAccountApi.fetchAllocatedAccounts();
+          await _allocatedAccountApi.fetchAllocatedAccounts(pageNumber: accountListingReqModel?.pageNumber,pageSize: accountListingReqModel?.pageSize);
       switch (checkResponseStatus(response.status)) {
         case APIStatus.success:
           List<AllocatedAccountEntity> accounts =
@@ -102,14 +101,14 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             accountName: account.firstName.toString() +
                 (account.middleName ?? "") +
                 account.lastName,
-            amount: (account.accountStatus.toString() == CaseType.DL.name)
+            amount: CommonUtils.formatAmountWithCommas((account.accountStatus.toString() == CaseType.DL.name)
                 ? account.disposalLossAmount != null
-                    ? account.disposalLossAmount!.toStringAsFixed(0)
-                    : "0"
+                    ? account.disposalLossAmount ?? 0
+                    : 0
                 : account.overdueDemand != null
-                    ? account.overdueDemand!.toStringAsFixed(0)
-                    : "0",
-            currentDemand: account.currentDemand?.toStringAsFixed(0),
+                    ? account.overdueDemand ?? 0
+                    : 0),
+            currentDemand: CommonUtils.formatAmountWithCommas(account.currentDemand ?? 0),
             riskType: CommonUtils.getRiskType(account.riskRating),
             dDate: (account.accountStatus == CaseType.DL.name)
                 ? account.disposalLossDate != null

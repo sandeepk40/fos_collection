@@ -1,3 +1,4 @@
+import 'package:dls/fonts/app_fonts.dart';
 import 'package:flutter/material.dart';
 import 'package:dls/colors/app_color.dart';
 import 'package:dls/widgets/tags/offer_tag_widget.dart';
@@ -37,10 +38,8 @@ class RiskTypeWidget extends StatelessWidget {
                     const TextSpan(text: ' '),
                     TextSpan(
                       text: title,
-                      style: Theme.of(context)
-                          .textTheme
-                          .labelMedium
-                          ?.copyWith(color: color),
+                      style: AppFonts.georamaMedium12
+                          .copyWith(color: color),
                     ),
                   ],
                 ),

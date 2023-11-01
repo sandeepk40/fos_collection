@@ -1,0 +1,9 @@
+@Library('MfSharedPipeline') _
+
+buildMobileAppCI {
+    gitUrl = 'git@bitbucket.org:mmfss/fos-coll-mobile.git'
+    gitCredentials = 'bitbucket-auth'
+    branch = 'main'
+    project = 'fos-coll'
+    enableSonarScanFor = 'coll-mobile-app'
+}

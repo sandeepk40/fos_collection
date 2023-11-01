@@ -40,7 +40,11 @@ class _TabWidgetState extends State<TabWidget>
         TabBar(
           labelPadding: const EdgeInsets.all(0),
           labelColor: context.getColor(AppColor.primary_dark_grey),
-          labelStyle: Theme.of(context).textTheme.displayMedium,
+          labelStyle: Theme.of(context).textTheme.displayMedium?.copyWith(
+              fontWeight: FontWeight.w600,
+              fontSize: 14,
+              color: context.getColor(AppColor
+                  .primary_shadow_black)),
           unselectedLabelColor: context.getColor(AppColor.primary_dark_grey),
           unselectedLabelStyle: Theme.of(context).textTheme.bodyMedium,
           indicatorColor: context.getColor(AppColor.secondary_blue),

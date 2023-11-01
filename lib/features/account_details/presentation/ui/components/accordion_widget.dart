@@ -111,8 +111,7 @@ class _AccordionSection extends State<AccordionWidget> {
                       thickness: 1,
                       height: 1,
                     ),
-                    ContentWidget(
-                        content: widget.content, key: UniqueKey()),
+                    ContentWidget(content: widget.content, key: UniqueKey()),
                     const Padding(
                         padding: EdgeInsets.only(bottom: Constants.kPadding12))
                   ],
@@ -189,7 +188,12 @@ class _HeaderWidgetState extends State<HeaderWidget> {
                                 child: Text(widget.widget.title,
                                     style: Theme.of(context)
                                         .textTheme
-                                        .displayLarge),
+                                        .displayLarge
+                                        ?.copyWith(
+                                            fontWeight: FontWeight.w600,
+                                            fontSize: 16,
+                                            color: context.getColor(AppColor
+                                                .primary_shadow_black))),
                               ),
                               WidgetSpan(
                                 child: Text(
@@ -209,7 +213,12 @@ class _HeaderWidgetState extends State<HeaderWidget> {
                               child: Text(widget.widget.title,
                                   style: Theme.of(context)
                                       .textTheme
-                                      .displayLarge)))),
+                                      .displayLarge
+                                      ?.copyWith(
+                                          fontWeight: FontWeight.w600,
+                                          fontSize: 16,
+                                          color: context.getColor(AppColor
+                                              .primary_shadow_black)))))),
             ],
           ),
         ),

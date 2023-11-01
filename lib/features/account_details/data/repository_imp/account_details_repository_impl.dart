@@ -8,6 +8,7 @@ import 'package:fos_collection/features/account_details/domain/entities/borrower
 import 'package:fos_collection/features/account_details/domain/entities/co_borrower_guarantor_entity.dart';
 import 'package:fos_collection/features/account_details/domain/entities/customer_details_entity.dart';
 import 'package:fos_collection/features/account_details/domain/repositories/account_details_repository.dart';
+import 'package:fos_collection/core/utils/network_helper.dart';
 import 'package:network/networkmanager/dio_network_manager.dart';
 import 'package:network/repository/models/result.dart';
 
@@ -31,7 +32,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
     }
     AccountDetailsResponseModel response =
         await _accountDetailsApi.fetchAllocatedAccounts();
-    switch (checkResponseStatus(response.status)) {
+    switch (checkResponseStatus(response.status.toLowerCase())) {
       case APIStatus.success:
         return Result.success(mapAccountDetailsEntity(response.data));
       case APIStatus.failure:
@@ -41,11 +42,15 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
 
   AccountDetailsEntity getAccountDetailsOffline(
       {AccountDetailsRequestModel? accountDetailsRequestModel}) {
-    return AccountDetailsEntity(); //TODO get details from db source
+    return AccountDetailsEntity(
+        isOffline: true,
+        customerDetailsEntity:
+            CustomerDetailsEntity()); //TODO get details from db source
   }
 
   mapAccountDetailsEntity(AccountDetailsData accountDetailsData) {
     return AccountDetailsEntity(
+        isOffline: false,
         customerDetailsEntity: CustomerDetailsEntity(
             photo: accountDetailsData.primaryBorrower?.photo ?? '',
             clusterId: accountDetailsData.primaryBorrower?.clusterId ?? '',

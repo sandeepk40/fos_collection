@@ -66,14 +66,17 @@ class AccountDetailsBloc
     emit(AccountDetailsFailedState(failure.errorMessage ?? ""));
   }
 
-  void handleAccountDetailsSuccess(Emitter<AccountDetailsState> emit,
-      AccountDetailsEntity accountDetailsEntity) {
-    accountDetailsEntity = accountDetailsEntity.copyWith(
-        accordionsEntity: accountDetailsEntity.getAccordions(),
-        borrowerCoBorrowerTabs:
-            accountDetailsEntity.getBorrowerCoBorrowerTabs());
-    accountDetailsEntity = accountDetailsEntity;
-    emit(AccountDetailsCompletedState(
-        accountDetailsEntity: accountDetailsEntity));
+  void handleAccountDetailsSuccess(
+      Emitter<AccountDetailsState> emit, AccountDetailsEntity entity) {
+    var customerDetailsEntity = entity.customerDetailsEntity;
+    customerDetailsEntity = customerDetailsEntity?.copyWith(
+        contactActionItemModelList: customerDetailsEntity.getContactActionItems(
+            isOffline: entity.isOffline ?? false));
+    entity = entity.copyWith(
+        customerDetailsEntity: customerDetailsEntity,
+        accordionsEntity: entity.getAccordions(),
+        borrowerCoBorrowerTabs: entity.getBorrowerCoBorrowerTabs());
+    accountDetailsEntity = entity;
+    emit(AccountDetailsCompletedState(accountDetailsEntity: entity));
   }
 }

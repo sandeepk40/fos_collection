@@ -44,27 +44,30 @@ class CustomerDetailsWidget extends StatelessWidget {
             height: MediaQuery.of(context).size.height * 0.2,
             child: GridView.count(
               shrinkWrap: true,
-              // Create a grid with 2 columns. If you change the scrollDirection to
-              // horizontal, this produces 2 rows.
               crossAxisCount: 4,
               crossAxisSpacing: 2.0,
               mainAxisSpacing: 4.0,
-              // Generate 100 widgets that display their index in the List.
               children: List.generate(
                   accountDetailsEntity.customerDetailsEntity
-                          ?.contactActionItemModelList.length ??
+                          ?.contactActionItemModelList?.length ??
                       0, (index) {
-                //TODO: add list of icon,isEnable,label
                 return Center(
                   child: ContactActionItemWidget(
+                    contactActionItemType: accountDetailsEntity
+                        .customerDetailsEntity
+                        ?.contactActionItemModelList![index]
+                        .contactActionItemType,
+                    isEnable: accountDetailsEntity.customerDetailsEntity
+                            ?.contactActionItemModelList![index].isEnabled ??
+                        true,
                     iconData: accountDetailsEntity.customerDetailsEntity
-                            ?.contactActionItemModelList[index].iconData ??
+                            ?.contactActionItemModelList![index].iconData ??
                         Icons.filter_none,
-                    onTap: () {
+                    onTap: (contactActionItemType) {
                       //TODO: Handle tap event for icon
                     },
                     label: accountDetailsEntity.customerDetailsEntity
-                            ?.contactActionItemModelList[index].label ??
+                            ?.contactActionItemModelList![index].label ??
                         '',
                   ),
                 );

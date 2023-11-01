@@ -10,7 +10,7 @@ void main() {
   var builder;
 
   setUp(
-    () => {builder = GoldenBuilder.grid(columns: 3, widthToHeightRatio: 1)},
+    () => {builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 1)},
   );
 
   AccountDetailsEntity getAccountDetails(
@@ -18,6 +18,7 @@ void main() {
     var borrwerEntity;
     if (isIndividual) {
       borrwerEntity = BorrowerDetailsEntity(
+          borrowerTitle: 'Basic Profile',
           isIndividual: true,
           firstName: '',
           middleName: '',
@@ -35,6 +36,7 @@ void main() {
           segmentSubType: '');
     } else {
       borrwerEntity = BorrowerDetailsEntity(
+        borrowerTitle: 'Basic Profile',
         isIndividual: false,
         clusterId: '',
         entityName: '',
@@ -63,16 +65,16 @@ void main() {
     (tester) async {
       builder
         ..addScenario(
-            'All Accordions',
+            'Accordions List',
             Expanded(
                 child: AccountDetailsAccordionsWidget(
-                    entity: getAccountDetails())));
-        // ..addScenario(
-        //     'Borrower/CoBorrower/Guarantor',
-        //     Expanded(
-        //       child: AccountDetailsAccordionsWidget(
-        //           entity: getAccountDetails(isExpanded: true)),
-        //     ));
+                    entity: getAccountDetails())))
+        ..addScenario(
+            'Borrower/CoBorrower/Guarantor',
+            Expanded(
+              child: AccountDetailsAccordionsWidget(
+                  entity: getAccountDetails(isExpanded: true)),
+            ));
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: materialAppWrapper(
             theme: AppTheme.lightTheme,

@@ -49,6 +49,18 @@ dev_dependencies:
 # The following section is specific to Flutter packages.
 flutter:
   uses-material-design: true
+
+  fonts:
+    - family: Georama
+      fonts:
+        - asset: ../assets/fonts/Georama/Georama-Regular.ttf
+        - asset: ../assets/fonts/Georama/Georama-Medium.ttf
+        - asset: ../assets/fonts/Georama/Georama-Bold.ttf
+        - asset: ../assets/fonts/Georama/Georama-SemiBold.ttf
+        - asset: ../assets/fonts/Georama/Georama-Black.ttf
+    - family: FOSIcons
+      fonts:
+        - asset: ../assets/fonts/FOSIcons.ttf
   plugin:
     platforms:
       android:

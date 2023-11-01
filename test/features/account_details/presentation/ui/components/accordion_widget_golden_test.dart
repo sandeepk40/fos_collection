@@ -17,27 +17,60 @@ void main() {
       builder
         ..addScenario(
           "AccordionWidget - Collapsed",
-          Expanded(
-            child: AccordionWidget(
-              title: "Accordion Collapsed",
-              content: const Text("Accordion Content"),
-              isExpanded: false,
-              isEnable: true,
+          Flexible(
+            child: SizedBox(
+              height: 700,
+              width: 320,
+              child: ListView(
+                shrinkWrap: true,
+                children: [
+                  AccordionWidget(
+                    title: "Accordion 1 Collapsed",
+                    content: const SizedBox(),
+                    isExpanded: false,
+                    isEnable: false,
+                  ),
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  AccordionWidget(
+                    title: "Accordion 2 Collapsed",
+                    content: const SizedBox(),
+                    isExpanded: false,
+                    isEnable: false,
+                  ),
+                ],
+              ),
             ),
           ),
-        );
-        // ..addScenario(
-        //   "AccordionWidget - Expanded",
-        //   Expanded(
-        //     child: AccordionWidget(
-        //       title: "Accordion Expanded",
-        //       content: const Text("Accordion Content"),
-        //       isExpanded: true,
-        //       isEnable: true,
-        //     ),
-        //   ),
-        // );
-
+        )
+      ..addScenario(
+        "AccordionWidget - Expanded",
+        Flexible(
+          child: SizedBox(
+            height: 700,
+            width: 320,
+            child: ListView(
+              shrinkWrap: true,
+              children: [
+                AccordionWidget(
+                  title: "Accordion 1 Expanded",
+                  contentHeight: 50,
+                  content: const Text("Accordion Content"),
+                  isExpanded: true,
+                  isEnable: true,
+                ),
+                AccordionWidget(
+                  title: "Accordion 2 Collapsed",
+                  content: const SizedBox(),
+                  isExpanded: false,
+                  isEnable: false,
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: materialAppWrapper(
             theme: AppTheme.lightTheme,

@@ -8,20 +8,23 @@ void main() {
   var builder;
 
   setUp(
-    () => {builder = GoldenBuilder.grid(columns: 3, widthToHeightRatio: 1)},
+    () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},
   );
 
   testGoldens(
     "TabWidget Golden Test",
     (tester) async {
       builder.addScenario(
-          "Tab bar basic text ",
+          "Tabs",
           SizedBox(
-            height: 250,
-            child: TabWidget(
-              key: UniqueKey(),
-              tabTitles: const ["Tab 1", "Tab 2"],
-              tabContent: const [Text("Inside Tab 1"), Text("Inside Tab 2")],
+            height: 420,
+            child: DefaultTabController(
+              length: 2,
+              child: TabWidget(
+                key: UniqueKey(),
+                tabTitles: const ["Tab 1", "Tab 2"],
+                tabContent: const [Text("Inside Tab 1"), Text("Inside Tab 2")],
+              ),
             ),
           ));
 

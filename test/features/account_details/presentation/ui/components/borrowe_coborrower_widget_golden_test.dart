@@ -1,4 +1,5 @@
 import 'package:dls/theme/app_theme.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fos_collection/features/account_details/domain/entities/account_details_entity.dart';
 import 'package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart';
@@ -10,7 +11,7 @@ void main() {
   var builder;
 
   setUp(
-    () => {builder = GoldenBuilder.grid(columns: 3, widthToHeightRatio: 1)},
+    () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},
   );
 
   List<CoBorrowerGuarantorEntity> coBorrowerDetails({String title = ''}) {
@@ -57,6 +58,7 @@ void main() {
     var borrwerEntity;
     if (isIndividual) {
       borrwerEntity = BorrowerDetailsEntity(
+          borrowerTitle: 'Basic Profile',
           isIndividual: true,
           firstName: '',
           middleName: '',
@@ -74,6 +76,7 @@ void main() {
           segmentSubType: '');
     } else {
       borrwerEntity = BorrowerDetailsEntity(
+        borrowerTitle: 'Basic Profile',
         isIndividual: false,
         clusterId: '',
         entityName: '',
@@ -101,18 +104,20 @@ void main() {
   }
 
   testGoldens(
-    'Borrower CoBorrower',
+    'Borrower CoBorrower Guarantor',
     (tester) async {
       builder.addScenario(
-          'All Accordions',
-          BorrowerCoBorrowerWidget(
-              entity: getAccountDetails(isExpanded: true)));
+          'Borrower/CoBorrower/Guarantor',
+          SizedBox(
+            height: 520,
+            child: BorrowerCoBorrowerWidget(
+                entity: getAccountDetails()),
+          ));
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: materialAppWrapper(
             theme: AppTheme.lightTheme,
           ));
-      await screenMatchesGolden(
-          tester, 'account_details_accordions_golden_test');
+      await screenMatchesGolden(tester, 'borrower_co_borrower_golden_test');
     },
   );
 }

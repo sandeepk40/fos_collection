@@ -9,6 +9,7 @@ import 'package:fnc/notification_center.dart';
 class AccordionWidget extends StatefulWidget {
   final String title;
   final Widget content;
+  final double? contentHeight;
   final bool isExpanded;
   late bool isMandatory;
   final bool? isEditable;
@@ -24,6 +25,7 @@ class AccordionWidget extends StatefulWidget {
       this.isMandatory = false,
       this.isEditable,
       this.isEnable = true,
+      this.contentHeight,
       this.jsonKey});
 
   @override
@@ -112,7 +114,9 @@ class _AccordionSection extends State<AccordionWidget> {
                       height: 1,
                     ),
                     ContentWidget(
-                        content: widget.content, key: UniqueKey()),
+                        content: widget.content,
+                        height: widget.contentHeight,
+                        key: UniqueKey()),
                     const Padding(
                         padding: EdgeInsets.only(bottom: Constants.kPadding12))
                   ],
@@ -189,7 +193,12 @@ class _HeaderWidgetState extends State<HeaderWidget> {
                                 child: Text(widget.widget.title,
                                     style: Theme.of(context)
                                         .textTheme
-                                        .displayLarge),
+                                        .displayLarge
+                                        ?.copyWith(
+                                            fontWeight: FontWeight.w600,
+                                            fontSize: 16,
+                                            color: context.getColor(AppColor
+                                                .primary_shadow_black))),
                               ),
                               WidgetSpan(
                                 child: Text(
@@ -209,7 +218,12 @@ class _HeaderWidgetState extends State<HeaderWidget> {
                               child: Text(widget.widget.title,
                                   style: Theme.of(context)
                                       .textTheme
-                                      .displayLarge)))),
+                                      .displayLarge
+                                      ?.copyWith(
+                                          fontWeight: FontWeight.w600,
+                                          fontSize: 16,
+                                          color: context.getColor(AppColor
+                                              .primary_shadow_black)))))),
             ],
           ),
         ),
@@ -220,8 +234,10 @@ class _HeaderWidgetState extends State<HeaderWidget> {
 
 class ContentWidget extends StatefulWidget {
   final Widget content;
+  final double? height;
 
-  ContentWidget({Key? key, required this.content}) : super(key: key);
+  ContentWidget({Key? key, required this.content, this.height})
+      : super(key: key);
 
   @override
   _ContentWidgetState createState() => _ContentWidgetState();
@@ -231,7 +247,7 @@ class _ContentWidgetState extends State<ContentWidget> {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-        height: MediaQuery.of(context).size.height * 0.45,
+        height: widget.height ?? MediaQuery.of(context).size.height * 0.45,
         child: widget.content);
   }
 }

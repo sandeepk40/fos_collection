@@ -29,7 +29,7 @@ void main() {
     return Container(
         width: 300,
         height: 343,
-        child: SubFilterWidget(viewType,items));
+        child: SubFilterWidget(viewType,items,(value){}));
   }
 
   testGoldens(

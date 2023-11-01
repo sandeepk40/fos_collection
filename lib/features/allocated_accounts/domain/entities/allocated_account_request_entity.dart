@@ -1,6 +1,5 @@
 class AllocatedAccountsReqEntity {
-  String? allocationUser;
-  String? lastSynchDate;
+  int? lastSynchDate;
   int? pageNumber;
   int? pageSize;
   Map? filterSortAttributes;
@@ -8,8 +7,7 @@ class AllocatedAccountsReqEntity {
   String? searchText;
 
   AllocatedAccountsReqEntity(
-      {this.allocationUser,
-      this.lastSynchDate,
+      {this.lastSynchDate,
       this.pageNumber,
       this.pageSize,
       this.filterSortAttributes,

@@ -3,7 +3,6 @@ import 'package:fos_collection/features/allocated_accountsync/domain/entities/al
 
 abstract class AllocatedAccountSyncRepository {
   Future<Result<AllocatedAccountOfflineDataEntity>> fetchAllocatedAccountsForOffline(
-      String allocationUser,
       DateTime? lastSyncDate,
       int pageNumber,
       int pageSize);

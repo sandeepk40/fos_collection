@@ -2,9 +2,9 @@ import 'dart:ffi';
 
 import 'package:dio/dio.dart';
 import 'package:fos_collection/core/error/exception_to_failure_mapper.dart';
-import 'package:fos_collection/core/network/api_config.dart';
 import 'package:fos_collection/features/account_filter/data/model/master_filter_response_model.dart';
 
+import '../../../../../core/constants/api_config.dart';
 import '../../../domain/entities/mainfiltercategory.dart';
 
 abstract class FiltersDataSource {

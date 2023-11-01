@@ -17,7 +17,8 @@ class SearchFilterWidget extends StatelessWidget {
   final double borderWidth;
   final double spaceBetweenItems;
 
-  const SearchFilterWidget({super.key,
+  const SearchFilterWidget({
+    super.key,
     required this.searchFilterModel,
     this.itemSelection,
     this.selectedFilterClosure,

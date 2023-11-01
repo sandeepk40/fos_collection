@@ -20,7 +20,6 @@ class _AllocatedAccountApi implements AllocatedAccountApi {
 
   @override
   Future<AllocatedAccountRespModel> fetchAllocatedAccounts({
-    String? allocationUser,
     DateTime? lastSyncDate,
     int? pageNumber,
     int? pageSize,
@@ -35,7 +34,6 @@ class _AllocatedAccountApi implements AllocatedAccountApi {
   }) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
-      r'allocationUser': allocationUser,
       r'lastSynchDate': lastSyncDate?.toIso8601String(),
       r'pageNumber': pageNumber,
       r'pageSize': pageSize,

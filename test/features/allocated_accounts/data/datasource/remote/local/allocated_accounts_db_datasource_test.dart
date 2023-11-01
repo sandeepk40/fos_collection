@@ -34,8 +34,8 @@ void main() {
     });
     test('fetchAccountListing should return a list of AllocatedAccountDB', () {
       // Arrange
-      final currentPage = 1;
-      final itemsPerPage = 10;
+      const currentPage = 1;
+      const itemsPerPage = 10;
       final mockAccountList = [
         AllocatedAccountDB('', '', 0, '', '', DateTime.now(), 'PD'),
         AllocatedAccountDB('', '', 0, '', '', DateTime.now(), 'BD'),
@@ -53,8 +53,8 @@ void main() {
         'fetchAccountListing should return an empty list if no data is available',
         () {
       // Arrange
-      final currentPage = 1;
-      final itemsPerPage = 10;
+      const currentPage = 1;
+      const itemsPerPage = 10;
       when(() => mockRealm.all<AllocatedAccountDB>())
           .thenAnswer((_) => mockResults);
       when(() => mockResults.toList()).thenReturn([]);

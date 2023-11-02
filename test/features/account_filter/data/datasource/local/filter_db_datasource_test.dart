@@ -42,6 +42,20 @@ void main() {
     expect(result, true);
   });
 
+  test('saveFilters: non empty list pass then going to Delete and save', () {
+    // Arrange
+    var params = [
+      MasterAllocatedAccountsFilterDB('', '', false, 0, values: [])
+    ];
+    when(() => mockRealm
+            .write(mockRealm.deleteAll<MasterAllocatedAccountsFilterDB>))
+        .thenAnswer((_) => null);
+    // Act
+    var result = dbDataSource.saveFilters(params);
+    // Expect
+    expect(result, true);
+  });
+
   // test('saveFilters: empty list pass then not going to save', () {
   //   // Arrange
   //   var params = [

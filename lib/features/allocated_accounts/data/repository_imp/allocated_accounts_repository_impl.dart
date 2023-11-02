@@ -53,42 +53,13 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
           accountListingReqModel: accountListingReqModel));
     }
     try {
-          var hasCollectionStatus =  accountListingReqModel?.filterSortAttributes?.containsKey('CollectionStatus');
-          String? valueCollectionStatus;
-          if(hasCollectionStatus ?? false){
-            valueCollectionStatus = accountListingReqModel?.filterSortAttributes!['CollectionStatus'];
-          }
-
-          var hasAgeing =  accountListingReqModel?.filterSortAttributes?.containsKey('Ageing');
-          String? valueAgeing;
-          if(hasAgeing ?? false){
-            valueAgeing = accountListingReqModel?.filterSortAttributes!['Ageing'];
-          }
-
-
-          var hasRollRate =  accountListingReqModel?.filterSortAttributes?.containsKey('Rollrate');
-          String? valueRollRate;
-          if(hasRollRate ?? false){
-            valueRollRate = accountListingReqModel?.filterSortAttributes!['Rollrate'];
-          }
-
-          var hasActions =  accountListingReqModel?.filterSortAttributes?.containsKey('Actions');
-          String? valueActions;
-          if(hasActions ?? false){
-            valueActions = accountListingReqModel?.filterSortAttributes!['Actions'];
-          }
-
-          var hasFrequencyOfPayments =  accountListingReqModel?.filterSortAttributes?.containsKey('frequencyOfPayments');
-          String? valueFrequencyOfPayments;
-          if(hasFrequencyOfPayments ?? false){
-            valueFrequencyOfPayments = accountListingReqModel?.filterSortAttributes!['frequencyOfPayments'];
-          }
-
-          var haSortBy =  accountListingReqModel?.filterSortAttributes?.containsKey('sortBy');
-          String? valueSortBy;
-          if(haSortBy ?? false){
-            valueSortBy = accountListingReqModel?.filterSortAttributes!['sortBy'];
-          }
+          var valueCollectionStatus = accountListingReqModel?.filterSortAttributes?['CollectionStatus'];
+          var valueAgeing = accountListingReqModel?.filterSortAttributes?['Ageing'];
+          var valueRollRate = accountListingReqModel?.filterSortAttributes?['Rollrate'];
+          var valueActions = accountListingReqModel?.filterSortAttributes?['Actions'];
+          var valueFrequencyOfPayments = accountListingReqModel?.filterSortAttributes?['frequencyOfPayments'];
+          var valueSortBy = accountListingReqModel?.filterSortAttributes?['sortBy'];
+          var valueRiskRating = accountListingReqModel?.filterSortAttributes?['RiskRating'];
 
         AllocatedAccountRespModel response =
         await _allocatedAccountApi.fetchAllocatedAccounts(
@@ -99,6 +70,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             rollRate: valueRollRate,
             actions: valueActions,
             frequencyOfPayments:valueFrequencyOfPayments,
+            riskRating:valueRiskRating,
             sortBy: valueSortBy,
             searchText: accountListingReqModel?.searchText
         );

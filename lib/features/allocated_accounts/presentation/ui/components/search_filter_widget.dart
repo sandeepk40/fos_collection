@@ -84,8 +84,8 @@ class _SearchFilterWidgetState extends State<SearchFilterWidget> {
                   // get response from filter bottom sheet
                   future.then((List<MainFilterCategory>? list)
                   {
-                    widget.selectedFilterList = list!;
-                  widget.selectedFilterClosure!(list!);
+                    widget.selectedFilterList = list ?? [];
+                    widget.selectedFilterClosure?.call(list ?? []);
                   }
                   );
                 },

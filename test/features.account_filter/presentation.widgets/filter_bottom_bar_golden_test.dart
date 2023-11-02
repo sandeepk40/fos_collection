@@ -23,7 +23,7 @@ void main() {
   }
 
   testGoldens(
-    "Filter Main Listing Card",
+    "Filter Bottom bar Card",
         (tester) async {
       builder
           .addScenario(

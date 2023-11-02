@@ -3,6 +3,7 @@ import 'dart:ffi';
 import 'package:dio/dio.dart';
 import 'package:fos_collection/core/error/exception_to_failure_mapper.dart';
 import 'package:fos_collection/features/account_filter/data/model/master_filter_response_model.dart';
+import 'package:network/networkmanager/dio_network_manager.dart';
 
 import '../../../../../core/constants/api_config.dart';
 import '../../../domain/entities/mainfiltercategory.dart';
@@ -15,7 +16,7 @@ class FiltersDataSourceImpl implements FiltersDataSource {
   late Dio dio;
 
   FiltersDataSourceImpl([Dio? dioObject]) {
-    dio = Dio();
+    dio = dioObject ?? DioClient().dio;
   }
 
   @override

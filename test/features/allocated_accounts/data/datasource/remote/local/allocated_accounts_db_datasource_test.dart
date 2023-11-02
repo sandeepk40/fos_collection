@@ -87,28 +87,121 @@ void main() {
           allocatedAccountsReqEntity.searchText = '';
           allocatedAccountsReqEntity.filterSortAttributes = mapFilters;
 
-          final mockAccountList = [
-            AllocatedAccountDB('', '', 0, '', '', DateTime.now(), 'PD'),
-            AllocatedAccountDB('', '', 0, '', '', DateTime.now(), 'BD'),
-          ];
+          when(() => mockResults.toList()).thenReturn([]);
+
+          Map<String, String?>? query = allocatedAccountsReqEntity.filterSortAttributes?.cast<String, String?>();
+
+          when(() => mockRealm.query<AllocatedAccountDB>(any()))
+              .thenAnswer((_) => mockResults);
+          // Act
+          final result = dataSource.fetchAccountListing(currentPage, itemsPerPage, query);
+          // Assert
+          expect(result, isA<List<AllocatedAccountDB>>());
+          expect(result, isEmpty);
+        });
+
+    test(
+        'fetchAccountListing with Due day (Ascending) Sort and Different Ages 3, 4-12,18+',
+            () {
+          // Arrange
+          const currentPage = 1;
+          const itemsPerPage = 10;
+
+          AllocatedAccountsReqEntity allocatedAccountsReqEntity =
+          AllocatedAccountsReqEntity();
+          Map<String, String?> mapFilters = Map<String, String?>();
+          mapFilters.putIfAbsent('CollectionStatus', () => 'New Allocations');
+          mapFilters.putIfAbsent('Ageing', () => '3, 4-12,18+');
+          mapFilters.putIfAbsent('Rollrate', () => 'Forward flow');
+          mapFilters.putIfAbsent('Actions', () => 'Pre-Approved settlement offer');
+          mapFilters.putIfAbsent('frequencyOfPayments', () => 'Monthly');
+          mapFilters.putIfAbsent('sortBy', () => 'Due day (Ascending)');
+          allocatedAccountsReqEntity.pageSize = 10;
+          allocatedAccountsReqEntity.pageNumber = 1;
+          allocatedAccountsReqEntity.searchText = '';
+          allocatedAccountsReqEntity.filterSortAttributes = mapFilters;
 
           when(() => mockResults.toList()).thenReturn([]);
 
           Map<String, String?>? query = allocatedAccountsReqEntity.filterSortAttributes?.cast<String, String?>();
 
-          when(() => mockRealm.all<AllocatedAccountDB>())
+          when(() => mockRealm.query<AllocatedAccountDB>(any()))
               .thenAnswer((_) => mockResults);
-
-          when(() => mockAllocatedAccountsDbDataSource.fetchAccountListing(1, 10, allocatedAccountsReqEntity.filterSortAttributes))
-              .thenAnswer((_) => mockAccountList);
-
           // Act
           final result = dataSource.fetchAccountListing(currentPage, itemsPerPage, query);
-
           // Assert
           expect(result, isA<List<AllocatedAccountDB>>());
           expect(result, isEmpty);
         });
+
+    test(
+        'fetchAccountListing with Ageing (High to low) Sort and Different Ages 3, 4-12,18+',
+            () {
+          // Arrange
+          const currentPage = 1;
+          const itemsPerPage = 10;
+
+          AllocatedAccountsReqEntity allocatedAccountsReqEntity =
+          AllocatedAccountsReqEntity();
+          Map<String, String?> mapFilters = Map<String, String?>();
+          mapFilters.putIfAbsent('CollectionStatus', () => 'New Allocations');
+          mapFilters.putIfAbsent('Ageing', () => '3, 4-12,18+');
+          mapFilters.putIfAbsent('Rollrate', () => 'Forward flow');
+          mapFilters.putIfAbsent('Actions', () => 'Pre-Approved settlement offer');
+          mapFilters.putIfAbsent('frequencyOfPayments', () => 'Monthly');
+          mapFilters.putIfAbsent('sortBy', () => 'Ageing (High to low)');
+          allocatedAccountsReqEntity.pageSize = 10;
+          allocatedAccountsReqEntity.pageNumber = 1;
+          allocatedAccountsReqEntity.searchText = '';
+          allocatedAccountsReqEntity.filterSortAttributes = mapFilters;
+
+          when(() => mockResults.toList()).thenReturn([]);
+
+          Map<String, String?>? query = allocatedAccountsReqEntity.filterSortAttributes?.cast<String, String?>();
+
+          when(() => mockRealm.query<AllocatedAccountDB>(any()))
+              .thenAnswer((_) => mockResults);
+          // Act
+          final result = dataSource.fetchAccountListing(currentPage, itemsPerPage, query);
+          // Assert
+          expect(result, isA<List<AllocatedAccountDB>>());
+          expect(result, isEmpty);
+        });
+
+    test(
+        'fetchAccountListing with Total Overdue Amount (High to low) Sort and Different Ages 3, 4-12,18+',
+            () {
+          // Arrange
+          const currentPage = 1;
+          const itemsPerPage = 10;
+
+          AllocatedAccountsReqEntity allocatedAccountsReqEntity =
+          AllocatedAccountsReqEntity();
+          Map<String, String?> mapFilters = Map<String, String?>();
+          mapFilters.putIfAbsent('CollectionStatus', () => 'New Allocations');
+          mapFilters.putIfAbsent('Ageing', () => '3, 4-12,18+');
+          mapFilters.putIfAbsent('Rollrate', () => 'Forward flow');
+          mapFilters.putIfAbsent('Actions', () => 'Pre-Approved settlement offer');
+          mapFilters.putIfAbsent('frequencyOfPayments', () => 'Monthly');
+          mapFilters.putIfAbsent('sortBy', () => 'Total Overdue Amount (High to low)');
+          allocatedAccountsReqEntity.pageSize = 10;
+          allocatedAccountsReqEntity.pageNumber = 1;
+          allocatedAccountsReqEntity.searchText = '';
+          allocatedAccountsReqEntity.filterSortAttributes = mapFilters;
+
+          when(() => mockResults.toList()).thenReturn([]);
+
+          Map<String, String?>? query = allocatedAccountsReqEntity.filterSortAttributes?.cast<String, String?>();
+
+          when(() => mockRealm.query<AllocatedAccountDB>(any()))
+              .thenAnswer((_) => mockResults);
+          // Act
+          final result = dataSource.fetchAccountListing(currentPage, itemsPerPage, query);
+          // Assert
+          expect(result, isA<List<AllocatedAccountDB>>());
+          expect(result, isEmpty);
+        });
+
 
   });
 

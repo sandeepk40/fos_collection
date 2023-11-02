@@ -48,7 +48,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
   @override
   List<AllocatedAccountDB> fetchAccountListing(int currentPage,
       int itemsPerPage, Map? query) {
-    if (query?.isNotEmpty ?? true) {
+    if (query!= null && query.isNotEmpty ?? true) {
       var formedQuery = buildQuery(query);
       if(formedQuery?.isNotEmpty ?? false) {
         final filteredResult = realm.query<AllocatedAccountDB>(formedQuery!).toList();

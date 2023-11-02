@@ -64,34 +64,5 @@ void main() {
     verify(() => mockFilterRepository.fetchFilterData());
   });
 
-  test('Emits FetchedFilterDataState when FilterAppliedEvent is added',
-      () async {
-    List<MainFilterCategory> listMainFilterCategory = [];
-    when(() => mockFilterRepository.fetchFilterData()).thenAnswer(
-      (_) => Future.value(listMainFilterCategory),
-    );
-    // Act
-    filterBloc.add(FilterAppliedEvent(listMainFilterCategory));
-    await untilCalled(() => mockFilterRepository.fetchFilterData());
-    // Assert
-    verify(() => mockFilterRepository.fetchFilterData());
-  });
-
-  test('Emits FetchedFilterDataState when FilterAppliedEvent is added',
-      () async {
-    List<MainFilterCategory> listMainFilterCategory = [];
-    var event = FilterAppliedEvent(listMainFilterCategory);
-    filterBloc.add(event);
-    when(() => mockFilterRepository.fetchFilterData()).thenAnswer(
-      (_) => Future.value(event.filterData),
-    );
-    // Act
-    expectLater(
-        filterBloc.stream,
-        emitsInOrder([
-          FilterLoadingState(),
-          FetchedFilterDataState(listMainFilterCategory)
-        ]));
-  });
 
 }

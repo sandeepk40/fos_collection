@@ -2,7 +2,7 @@ class AllocatedAccountsReqEntity {
   int? lastSynchDate;
   int? pageNumber;
   int? pageSize;
-  Map? filterSortAttributes;
+  Map<String,String?>? filterSortAttributes;
   String? sortOrder;
   String? searchText;
 

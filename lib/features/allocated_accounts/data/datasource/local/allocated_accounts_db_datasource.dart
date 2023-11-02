@@ -1,3 +1,5 @@
+import 'dart:ffi';
+
 import 'package:fos_collection/core/constants/app_constants.dart';
 import 'package:fos_collection/features/allocated_accountsync/data/models/allocated_account_db.dart';
 import 'package:realm/realm.dart';
@@ -9,6 +11,30 @@ abstract class AllocatedAccountsDbDataSource {
 
 class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
   late Realm realm;
+  final Map<String, String> mapFilterFieldAndValues = {
+    'afc':'AFC',
+    'rollBack': 'Rollback',
+    'openPTP' :'Open PTP',
+    'brokenPTP': 'Broken PTP',
+    'newAllocation':'New Allocations',
+    'followUp':'Follow Up',
+    'nbd': 'NPA by Definition (NBD)',
+    'fullyPaid':'Fully Paid',
+    'forwardFlow': 'Forward flow',
+    'unpaidThisMonth': 'Unpaid for this month',
+    'normalised':  'Normal flow',
+    'supervisorVisitNeeded': 'Supervisor Visit Needed',
+    'preApprovedSettlementOffer':'Pre-Approved settlement offer',
+    'approvedSettlement': 'Settlement approved',
+    'legalInitiated':   'Legal initiated',
+    'nachActive': 'NACH Active',
+    'nonStarter': 'Non Starter',
+    'monthOnBook36':'30+6 Month on Book',
+    'stabilised':'Stabilized',
+    'partiallyPaid':'Partially Paid',
+    'lastTwoMonthNoMovement': 'Last 2 months no movement',
+    'frequency': 'Frequency of payments'
+  };
 
   AllocatedAccountsDbDataSourceImpl([Realm? realmObject]) {
     realm = realmObject ??
@@ -21,28 +47,93 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
   }
 
   @override
-  List<AllocatedAccountDB> fetchAccountListing(
-      int currentPage, int itemsPerPage, Map? query) {
+  List<AllocatedAccountDB> fetchAccountListing(int currentPage,
+      int itemsPerPage, Map? query) {
     if (query?.isNotEmpty ?? true) {
-      String formedQuery = "(";
-      query?.forEach((index, selectedOptions) {
-        formedQuery += "${selectedOptions.value} = true ";
-        if(index != query.length) formedQuery += "OR ";
-      });
-      formedQuery += ")";
-      var accountList = realm
-          .all<AllocatedAccountDB>()
-          .query(formedQuery)
-          .toList();
-      return accountList;
-    } else {
-      var accountList = realm
-          .all<AllocatedAccountDB>()
-      //TODO: Skip and take is not supported in the Realm 1.2.0 version for pagination
-      // .skip(currentPage * itemsPerPage)
-      // .take(itemsPerPage)
-          .toList();
-      return accountList;
+      var formedQuery = buildQuery(query);
+      if(formedQuery?.isNotEmpty ?? false) {
+        final filteredResult = realm.query<AllocatedAccountDB>(formedQuery!).toList();
+        return filteredResult;
+      }
+    }
+    var accountList = realm
+        .all<AllocatedAccountDB>()
+        .toList();
+    return accountList;
+
+  }
+
+  String? buildQuery(Map? query) {
+    String buildQuery ="";
+    var queryEntries = query?.values;
+    var dbEntries = mapFilterFieldAndValues.values;
+    query?.forEach((key, value) {
+      if(value != null) {
+        var valueList = value.toString().split(",");
+        valueList.forEach((element) {
+          if (key.toString().toLowerCase() == "riskrating") {
+            buildQuery += "riskrating = $element OR ";
+          } else if (key.toString().toLowerCase() == "ageing") {
+            //ageing
+            buildQuery += formRange("ageing", element);
+          } else if (key.toString().toLowerCase() == "sortby") {
+            // ignore
+          } else {
+            if (dbEntries.contains(value)) {
+              var columName = dbColumnName(element);
+              buildQuery += "$columName = 'true' OR ";
+            }
+          }
+        });
+      }
+    });
+
+    if(buildQuery.endsWith("OR ")){
+      buildQuery = buildQuery.substring(0,buildQuery.length -3);
+    }
+
+    if(query?.containsKey("sortBy") ?? false) {
+      buildQuery += sortBy(query!['sortBy']);
+    }
+    return buildQuery;
+  }
+
+  String? dbColumnName(value)
+  {
+    return mapFilterFieldAndValues.keys.firstWhere((key) => mapFilterFieldAndValues[key] == value);
+  }
+
+  String formRange( columnName, value) {
+    if(value.toString().contains("-")){
+      var range = value.toString().split('-');
+      var startRange = range[0] as int;
+      var endRange = range[1] as int;
+      var ranges = List<int>.generate(startRange - endRange, (i) => startRange);
+      var queryReange =  ranges.join(",");
+      return "$columnName IN [$queryReange] OR ";
+    } else if(value.toString().contains("+")){
+      var range = value.toString().replaceAll("+", "");
+      var rangeInt = int.parse(range);
+      return "$columnName <= $rangeInt OR ";
+    } else{
+      var range = value.toString();
+      var rangeInt = int.parse(range);
+      return "$columnName == $rangeInt OR ";
     }
   }
+
+  String sortBy(value) {
+    if(value.toString().toLowerCase() == "Due date (Ascending)".toLowerCase()){
+      return " SORT(dDate ASC)";
+    } else if (value.toString().toLowerCase() == "Due day (Ascending)".toLowerCase()){
+      return " SORT(dDay ASC)";
+    } else if (value.toString().toLowerCase() == "Ageing (High to low)".toLowerCase()){
+      return " SORT(ageing DSC)";
+    } else if (value.toString().toLowerCase() == "Total Overdue Amount (High to low)".toLowerCase()) {
+      return " SORT(overdueDemand DSC)";
+    } else {
+      return "";
+    }
+  }
+
 }

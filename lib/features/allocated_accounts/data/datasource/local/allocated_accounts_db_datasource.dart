@@ -73,16 +73,22 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
       if(value != null) {
         var valueList = value.toString().split(",");
         valueList.forEach((element) {
-          if (key.toString().toLowerCase() == "riskrating") {
-            buildQuery += "riskRating = '$element' OR ";
-          } else if (key.toString().toLowerCase() == "ageing") {
-            //ageing
-            buildQuery += formRange("ageing", element);
-          } else if (key.toString().toLowerCase() == "sortby") {
+          var elementValue = element.trim();
+          if (key.toString().toLowerCase() == "riskRating".toLowerCase()) {
+            buildQuery += "riskRating = '$elementValue' OR ";
+          }
+          else if (key.toString().toLowerCase() == "frequencyOfPayments".toLowerCase()) {
+            buildQuery += "frequency = '$elementValue' OR ";
+          }
+          else if (key.toString().toLowerCase() == "ageing") {
+            buildQuery += formRange("ageing", elementValue);
+          }
+          else if (key.toString().toLowerCase() == "sortby") {
             // ignore
-          } else {
-            if (dbEntries.contains(value)) {
-              var columName = dbColumnName(element);
+          }
+          else {
+            if (dbEntries.contains(elementValue)) {
+              var columName = dbColumnName(elementValue);
               buildQuery += "$columName = true OR ";
             }
           }
@@ -95,12 +101,16 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
     }
 
     if(query?.containsKey("sortBy") ?? false) {
-      buildQuery += sortBy(query!['sortBy']);
+      if (buildQuery.isNotEmpty) {
+        buildQuery += " AND ${sortBy(query!['sortBy'])}";
+      } else {
+        buildQuery += sortBy(query!['sortBy']);
+      }
     }
-    return buildQuery;
+    return buildQuery.trim();
   }
 
-  String? dbColumnName(value)
+  String dbColumnName(value)
   {
     return mapFilterFieldAndValues.keys.firstWhere((key) => mapFilterFieldAndValues[key] == value);
   }
@@ -116,7 +126,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
     } else if(value.toString().contains("+")){
       var range = value.toString().replaceAll("+", "");
       var rangeInt = int.parse(range);
-      return "$columnName <= $rangeInt OR ";
+      return "$columnName > $rangeInt OR ";
     } else{
       var range = value.toString();
       var rangeInt = int.parse(range);
@@ -126,13 +136,13 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
 
   String sortBy(value) {
     if(value.toString().toLowerCase() == "Due date (Ascending)".toLowerCase()){
-      return " SORT (dDate ASC)";
+      return " TRUEPREDICATE SORT (dDate ASC)";
     } else if (value.toString().toLowerCase() == "Due day (Ascending)".toLowerCase()){
-      return " SORT (dDay ASC)";
+      return " TRUEPREDICATE SORT (dDay ASC)";
     } else if (value.toString().toLowerCase() == "Ageing (High to low)".toLowerCase()){
-      return " SORT (ageing DESC)";
+      return " TRUEPREDICATE SORT (ageing DESC)";
     } else if (value.toString().toLowerCase() == "Total Overdue Amount (High to low)".toLowerCase()) {
-      return " SORT (amount DESC)";
+      return " TRUEPREDICATE SORT (amount DESC)";
     }else {
       return "";
     }

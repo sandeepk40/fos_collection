@@ -95,9 +95,10 @@ class _SearchFilterWidgetState extends State<SearchFilterWidget> {
             SizedBox(width: widget.spaceBetweenItems),
             GestureDetector(
                 onTap: () {
-                  Future<List<SubFilterCategory>?> future =
-                  showModalBottomSheet<List<SubFilterCategory>>(
+                  Future<List<MainFilterCategory>?> future =
+                  showModalBottomSheet<List<MainFilterCategory>>(
                       context: context,
+                      isScrollControlled: true,
                       shape: const RoundedRectangleBorder(
                         borderRadius: BorderRadius.vertical(
                           top: Radius.circular(Constants.kSize12),
@@ -107,17 +108,25 @@ class _SearchFilterWidgetState extends State<SearchFilterWidget> {
                       clipBehavior: Clip.antiAliasWithSaveLayer,
                       builder: (BuildContext context) {
                         return SizedBox(
-                          height: MediaQuery.of(context).size.height * 0.75,
-                          child: BlocProvider(
-                            create: (BuildContext context) => FilterBloc()..add(FetchFilterDataEvent()),
-                            child: FilterScreen(updateCounter ),
-                          ),
+                            height: MediaQuery.of(context).size.height * 0.75,
+                            child: BlocProvider(
+                                create: (BuildContext context) {
+                                  FilterBloc filterBloc = FilterBloc();
+                                  filterBloc.selectedFilterList = widget.selectedFilterList;
+                                  filterBloc.add(FetchFilterDataEvent());
+                                  return filterBloc;
+                                },
+                                child: FilterScreen(updateCounter )
+                            )
                         );
 
                       });
                   // get response from filter bottom sheet
-                  future.then((List<SubFilterCategory>? list) =>
-                      debugPrint("")
+                  future.then((List<MainFilterCategory>? list)
+                  {
+                    widget.selectedFilterList = list!;
+                    widget.selectedFilterClosure!(list!);
+                  }
                   );
                 },
 

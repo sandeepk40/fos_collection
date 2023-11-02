@@ -19,7 +19,7 @@ class _AccountDetailsApi implements AccountDetailsApi {
   String? baseUrl;
 
   @override
-  Future<AccountDetailsResponseModel> fetchAllocatedAccounts(
+  Future<AccountDetailsResponseModel> fetchAccountDetails(
       {String? hpaNumber}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{r'hpaNumber': hpaNumber};
@@ -34,7 +34,7 @@ class _AccountDetailsApi implements AccountDetailsApi {
     )
             .compose(
               _dio.options,
-              'account/allocatedetails',
+              'collections/v1/account/allocatedetails',
               queryParameters: queryParameters,
               data: _data,
             )

@@ -1,9 +1,7 @@
 import 'dart:async';
 
 import 'package:bloc/bloc.dart';
-import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:equatable/equatable.dart';
-import 'package:fos_collection/core/network/network_info.dart';
 import 'package:fos_collection/features/account_details/data/datasource/remote/account_details_api.dart';
 import 'package:fos_collection/features/account_details/data/repository_imp/account_details_repository_impl.dart';
 import 'package:fos_collection/features/account_details/domain/entities/accordion_entity.dart';
@@ -12,6 +10,7 @@ import 'package:fos_collection/features/account_details/domain/repositories/acco
 import 'package:meta/meta.dart';
 import 'package:network/networkmanager/dio_network_manager.dart';
 import 'package:network/repository/models/result.dart';
+import 'package:network/utils/connectivity_info.dart';
 
 import '../../data/model/account_details_request_model.dart';
 
@@ -27,11 +26,7 @@ class AccountDetailsBloc
       : super(AccountDetailsInitialState()) {
     accountDetailsRepository = accountDetailsRepo ??
         AccountDetailsRepositoryImpl(
-            networkInfo: NetworkInfoImpl(
-              internetAddressInfo: InternetAddressInfoImpl(),
-              connectivity: Connectivity(),
-              streamController: StreamController(),
-            ),
+            networkInfo: NetworkConnectivityInfo(),
             accountDetailsApi: AccountDetailsApi(DioClient().dio));
     on<GetAccountDetailsEvent>(_getAccountDetails);
     on<AccountAccordionExpandEvent>(_onExpansionChanged);

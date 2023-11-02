@@ -1,11 +1,11 @@
 
 class FilterCategoryEntity{
   String categoryName;
-  String catgeoryId;
+  String categoryId;
   int count;
   FilterCategoryType? filterCategoryType;
   bool isSelected;
-  FilterCategoryEntity({required this.categoryName, this.catgeoryId = '',this.filterCategoryType = FilterCategoryType.none,this.isSelected = false,this.count = 0});
+  FilterCategoryEntity({required this.categoryName, this.categoryId = '',this.filterCategoryType = FilterCategoryType.none,this.isSelected = false,this.count = 0});
 }
 
 enum FilterCategoryType{

@@ -9,6 +9,7 @@ import 'package:fnc/notification_center.dart';
 class AccordionWidget extends StatefulWidget {
   final String title;
   final Widget content;
+  final double? contentHeight;
   final bool isExpanded;
   late bool isMandatory;
   final bool? isEditable;
@@ -24,6 +25,7 @@ class AccordionWidget extends StatefulWidget {
       this.isMandatory = false,
       this.isEditable,
       this.isEnable = true,
+      this.contentHeight,
       this.jsonKey});
 
   @override
@@ -111,7 +113,10 @@ class _AccordionSection extends State<AccordionWidget> {
                       thickness: 1,
                       height: 1,
                     ),
-                    ContentWidget(content: widget.content, key: UniqueKey()),
+                    ContentWidget(
+                        content: widget.content,
+                        height: widget.contentHeight,
+                        key: UniqueKey()),
                     const Padding(
                         padding: EdgeInsets.only(bottom: Constants.kPadding12))
                   ],
@@ -229,8 +234,10 @@ class _HeaderWidgetState extends State<HeaderWidget> {
 
 class ContentWidget extends StatefulWidget {
   final Widget content;
+  final double? height;
 
-  ContentWidget({Key? key, required this.content}) : super(key: key);
+  ContentWidget({Key? key, required this.content, this.height})
+      : super(key: key);
 
   @override
   _ContentWidgetState createState() => _ContentWidgetState();
@@ -240,7 +247,7 @@ class _ContentWidgetState extends State<ContentWidget> {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-        height: MediaQuery.of(context).size.height * 0.45,
+        height: widget.height ?? MediaQuery.of(context).size.height * 0.45,
         child: widget.content);
   }
 }

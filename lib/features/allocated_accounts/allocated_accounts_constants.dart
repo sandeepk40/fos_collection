@@ -1,5 +1,5 @@
 class AllocatedAccountsConstants {
-  static const String kRiskRatingVeryHigh = 'Very Low Risk';
+  static const String kRiskRatingVeryHigh = 'Very High Risk';
   static const String kRiskRatingHigh = 'High Risk';
   static const String kRiskRatingMedium = 'Medium Risk';
   static const String kRiskRatingVeryLow = 'Very Low Risk';
@@ -20,4 +20,18 @@ class AllocatedAccountsConstants {
   static const String kCases = 'Cases';
   static const String kSortBy = 'Sort by';
   static const String kFilter = 'Filter';
+  static const int kPageSize = 10;
+  static const String kVeryLowRisk = 'very low risk';
+  static const String kLowRisk = 'low risk';
+  static const String kMediumRisk = 'medium risk';
+  static const String kHighRisk = 'high risk';
+  static const String kVeryHighRisk = 'very high risk';
+  static const int kDefaultCaseValue = 0;
+  static const int kDefaultValueOne = 1;
+  static const String kNodataFound = 'No Data Found';
+  static const String kBackButtonLabel = "backButton";
+  static const String kSearchIconLabel = "searchIcon";
+  static const String kMenuIconLabel = "menuIcon";
+  static const String kLastSyncOn = "Last Sync on :";
+  static const String kCurrentlyYouAreOffline = "Currently you are in an Offline Mode.";
 }

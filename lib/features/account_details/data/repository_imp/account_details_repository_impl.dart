@@ -1,4 +1,3 @@
-import 'package:fos_collection/core/network/network_info.dart';
 import 'package:fos_collection/features/account_details/data/datasource/remote/account_details_api.dart';
 import 'package:fos_collection/features/account_details/data/model/account_details_request_model.dart';
 import 'package:fos_collection/features/account_details/data/model/account_details_response_model.dart';
@@ -8,12 +7,12 @@ import 'package:fos_collection/features/account_details/domain/entities/borrower
 import 'package:fos_collection/features/account_details/domain/entities/co_borrower_guarantor_entity.dart';
 import 'package:fos_collection/features/account_details/domain/entities/customer_details_entity.dart';
 import 'package:fos_collection/features/account_details/domain/repositories/account_details_repository.dart';
-import 'package:fos_collection/core/utils/network_helper.dart';
 import 'package:network/networkmanager/dio_network_manager.dart';
 import 'package:network/repository/models/result.dart';
+import 'package:network/utils/connectivity_info.dart';
 
 class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
-  final NetworkInfo networkInfo;
+  final NetworkConnectivityInfo networkInfo;
   late final AccountDetailsApi _accountDetailsApi;
 
   AccountDetailsRepositoryImpl(
@@ -31,7 +30,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
           accountDetailsRequestModel: accountDetailsRequestModel));
     }
     AccountDetailsResponseModel response =
-        await _accountDetailsApi.fetchAllocatedAccounts();
+        await _accountDetailsApi.fetchAccountDetails();
     switch (checkResponseStatus(response.status.toLowerCase())) {
       case APIStatus.success:
         return Result.success(mapAccountDetailsEntity(response.data));

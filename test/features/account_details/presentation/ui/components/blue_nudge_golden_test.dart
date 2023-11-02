@@ -1,5 +1,3 @@
-import 'dart:collection';
-
 import 'package:dls/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,19 +8,18 @@ void main() {
   var builder;
 
   setUp(
-    () => {builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 1)},
+    () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},
   );
 
   testGoldens(
     "Blue Nudge Golden Test",
     (tester) async {
-      builder
-        .addScenario(
-            "Blue Nudge",
-            const SizedBox(
-              height: 250,
-              child: BlueNudge(description: 'Sample1'),
-            ));
+      builder.addScenario(
+          "Blue Nudge",
+          SizedBox(
+              height: 50,
+              width: 340,
+              child: const BlueNudge(description: 'Sample1')));
 
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: materialAppWrapper(

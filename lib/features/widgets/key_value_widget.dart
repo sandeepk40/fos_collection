@@ -1,4 +1,4 @@
-import 'package:dls/assets/constants.dart';
+import 'package:dls/fonts/app_fonts.dart';
 import 'package:flutter/material.dart';
 
 class KeyValueWidget extends StatelessWidget {
@@ -25,9 +25,9 @@ class KeyValueWidget extends StatelessWidget {
           TextSpan(
             text: value,
             style: isBold
-                ? Theme.of(context).textTheme.displayLarge?.copyWith(
-                    fontWeight: FontWeight.w700, fontSize: Constants.kSize12)
-                : Theme.of(context).textTheme.bodySmall,
+                ? AppFonts.georamaRegular12
+                    .copyWith(fontWeight: FontWeight.w700)
+                : AppFonts.georamaRegular12,
           ),
         ],
       ),

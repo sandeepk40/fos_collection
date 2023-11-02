@@ -32,7 +32,8 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
     'stabilised':'Stabilized',
     'partiallyPaid':'Partially Paid',
     'lastTwoMonthNoMovement': 'Last 2 months no movement',
-    'frequency': 'Frequency of payments'
+    'frequency': 'Frequency of payments',
+    'lastThreeMonthNoMovement': 'Last 3 months no movement'
   };
 
   AllocatedAccountsDbDataSourceImpl([Realm? realmObject]) {
@@ -51,7 +52,9 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
     if (query?.isNotEmpty ?? true) {
       var formedQuery = buildQuery(query);
       if(formedQuery?.isNotEmpty ?? false) {
-        final filteredResult = realm.query<AllocatedAccountDB>(formedQuery!).toList();
+        final filteredResult = realm
+            .query<AllocatedAccountDB>(formedQuery!)
+            .toList();
         return filteredResult;
       }
     }
@@ -71,7 +74,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
         var valueList = value.toString().split(",");
         valueList.forEach((element) {
           if (key.toString().toLowerCase() == "riskrating") {
-           // buildQuery += "riskrating = '$element' OR ";
+            buildQuery += "riskRating = '$element' OR ";
           } else if (key.toString().toLowerCase() == "ageing") {
             //ageing
             buildQuery += formRange("ageing", element);
@@ -105,11 +108,11 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
   String formRange( columnName, value) {
     if(value.toString().contains("-")){
       var range = value.toString().split('-');
-      var startRange = range[0] as int;
-      var endRange = range[1] as int;
-      var ranges = List<int>.generate(startRange - endRange, (i) => startRange);
-      var queryReange =  ranges.join(",");
-      return "$columnName IN [$queryReange] OR ";
+      var startRange = int.parse(range[0]);
+      var endRange = int.parse(range[1]);
+      var list = [for (var i = startRange; i <= endRange; i++) i];
+      var queryReange =  list.join(",");
+      return "$columnName IN {$queryReange} OR ";
     } else if(value.toString().contains("+")){
       var range = value.toString().replaceAll("+", "");
       var rangeInt = int.parse(range);
@@ -123,15 +126,14 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
 
   String sortBy(value) {
     if(value.toString().toLowerCase() == "Due date (Ascending)".toLowerCase()){
-      return " SORT(dDate ascending)";
+      return " SORT (dDate ASC)";
     } else if (value.toString().toLowerCase() == "Due day (Ascending)".toLowerCase()){
-      return " SORT(dDay ascending)";
+      return " SORT (dDay ASC)";
     } else if (value.toString().toLowerCase() == "Ageing (High to low)".toLowerCase()){
-      return " SORT(ageing descending)";
+      return " SORT (ageing DESC)";
     } else if (value.toString().toLowerCase() == "Total Overdue Amount (High to low)".toLowerCase()) {
-      //return " SORT(overdueDemand descending)";
-      return "";
-    } else {
+      return " SORT (amount DESC)";
+    }else {
       return "";
     }
   }

@@ -1,4 +1,3 @@
-import 'dart:ffi';
 
 import 'package:fos_collection/core/constants/app_constants.dart';
 import 'package:fos_collection/features/allocated_accountsync/data/models/allocated_account_db.dart';
@@ -72,7 +71,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
         var valueList = value.toString().split(",");
         valueList.forEach((element) {
           if (key.toString().toLowerCase() == "riskrating") {
-            buildQuery += "riskrating = $element OR ";
+           // buildQuery += "riskrating = '$element' OR ";
           } else if (key.toString().toLowerCase() == "ageing") {
             //ageing
             buildQuery += formRange("ageing", element);
@@ -81,7 +80,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
           } else {
             if (dbEntries.contains(value)) {
               var columName = dbColumnName(element);
-              buildQuery += "$columName = 'true' OR ";
+              buildQuery += "$columName = true OR ";
             }
           }
         });
@@ -124,13 +123,14 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
 
   String sortBy(value) {
     if(value.toString().toLowerCase() == "Due date (Ascending)".toLowerCase()){
-      return " SORT(dDate ASC)";
+      return " SORT(dDate ascending)";
     } else if (value.toString().toLowerCase() == "Due day (Ascending)".toLowerCase()){
-      return " SORT(dDay ASC)";
+      return " SORT(dDay ascending)";
     } else if (value.toString().toLowerCase() == "Ageing (High to low)".toLowerCase()){
-      return " SORT(ageing DSC)";
+      return " SORT(ageing descending)";
     } else if (value.toString().toLowerCase() == "Total Overdue Amount (High to low)".toLowerCase()) {
-      return " SORT(overdueDemand DSC)";
+      //return " SORT(overdueDemand descending)";
+      return "";
     } else {
       return "";
     }

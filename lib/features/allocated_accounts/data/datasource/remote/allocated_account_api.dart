@@ -17,6 +17,7 @@ abstract class AllocatedAccountApi {
     @Query('rollRate') String? rollRate,
     @Query('actions') String? actions,
     @Query('frequencyOfPayments') String? frequencyOfPayments,
+    @Query('riskRating') String? riskRating,
     @Query('sortBy') String? sortBy,
     @Query('sortOrder') String? sortOrder,
     @Query('searchText') String? searchText

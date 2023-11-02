@@ -59,6 +59,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
           var valueActions = accountListingReqModel?.filterSortAttributes?['Actions'];
           var valueFrequencyOfPayments = accountListingReqModel?.filterSortAttributes?['frequencyOfPayments'];
           var valueSortBy = accountListingReqModel?.filterSortAttributes?['sortBy'];
+          var valueRiskRating = accountListingReqModel?.filterSortAttributes?['RiskRating'];
 
         AllocatedAccountRespModel response =
         await _allocatedAccountApi.fetchAllocatedAccounts(
@@ -69,6 +70,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             rollRate: valueRollRate,
             actions: valueActions,
             frequencyOfPayments:valueFrequencyOfPayments,
+            riskRating:valueRiskRating,
             sortBy: valueSortBy,
             searchText: accountListingReqModel?.searchText
         );

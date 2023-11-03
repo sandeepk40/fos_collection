@@ -2,15 +2,15 @@
 
 analyzer:
   errors:
-    missing_required_param: warning
-    parameter_assignments: warning
-    avoid_print: warning
-    avoid_unnecessary_containers: warning
-    empty_catches: warning
-    avoid_init_to_null: warning
-    curly_braces_in_flow_control_structures: warning
-    await_only_futures: warning
-    avoid_void_async: warning
+    missing_required_param: error
+    parameter_assignments: error
+    avoid_print: error
+    avoid_unnecessary_containers: error
+    empty_catches: error
+    avoid_init_to_null: error
+    curly_braces_in_flow_control_structures: error
+    await_only_futures: error
+    avoid_void_async: error
     no_leading_underscores_for_local_identifiers: warning
     avoid_function_literals_in_foreach_calls: warning
     sort_child_properties_last: warning

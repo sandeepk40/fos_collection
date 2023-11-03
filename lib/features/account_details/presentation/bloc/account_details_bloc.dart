@@ -62,7 +62,8 @@ class AccountDetailsBloc
   }
 
   void handleAccountDetailsSuccess(
-      Emitter<AccountDetailsState> emit, AccountDetailsEntity entity) {
+      Emitter<AccountDetailsState> emit, AccountDetailsEntity accEntity) {
+    AccountDetailsEntity entity = accEntity;
     var customerDetailsEntity = entity.customerDetailsEntity;
     customerDetailsEntity = customerDetailsEntity?.copyWith(
         contactActionItemModelList: customerDetailsEntity.getContactActionItems(

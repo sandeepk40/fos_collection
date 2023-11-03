@@ -121,7 +121,8 @@ class AllocatedAccountOfflineEntityMapper {
     }).toList();
   }
 
-  static DateTime? parseDateFromString(String date) {
+  static DateTime? parseDateFromString(String dateString) {
+    String date = dateString;
     try {
       if (date.length >= 11) {
         date =

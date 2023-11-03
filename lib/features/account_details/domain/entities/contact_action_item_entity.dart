@@ -1,8 +1,7 @@
-import 'package:equatable/equatable.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:fos_collection/core/collection_enums.dart';
 
-class ContactActionItemEntity with EquatableMixin {
+class ContactActionItemEntity {
   IconData iconData;
   bool isEnabled;
   String label;
@@ -13,8 +12,4 @@ class ContactActionItemEntity with EquatableMixin {
       this.isEnabled = true,
       required this.label,
       required this.contactActionItemType});
-
-  @override
-  List<Object?> get props =>
-      [iconData, isEnabled, label, contactActionItemType];
 }

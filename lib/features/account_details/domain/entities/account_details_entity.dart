@@ -1,5 +1,4 @@
 import 'dart:core';
-import 'package:equatable/equatable.dart';
 import 'package:fos_collection/core/collection_enums.dart';
 import 'package:fos_collection/core/constants/app_strings.dart';
 import 'package:fos_collection/features/account_details/domain/entities/accordion_entity.dart';
@@ -13,7 +12,7 @@ import 'package:fos_collection/features/account_details/domain/entities/linked_l
 import 'package:fos_collection/features/account_details/domain/entities/loan_details_entity.dart';
 import 'package:fos_collection/features/account_details/domain/entities/payment_history_entity.dart';
 
-class AccountDetailsEntity with EquatableMixin {
+class AccountDetailsEntity {
   CustomerDetailsEntity? customerDetailsEntity;
   List<PaymentHistoryEntity>? paymentHistoryEntity;
   BorrowerDetailsEntity? borrowerDetailsEntity;
@@ -118,21 +117,4 @@ class AccountDetailsEntity with EquatableMixin {
     borrowerCoBorrowerTabs = ['Borrower', 'Co-Borrower', 'Guarantor'];
     return borrowerCoBorrowerTabs;
   }
-
-  @override
-  List<Object?> get props => [
-        customerDetailsEntity,
-        paymentHistoryEntity,
-        borrowerDetailsEntity,
-        coBorrowerEntity,
-        guarantorEntity,
-        loanDetailsEntity,
-        collateralDetailsEntity,
-        linkedLoanEntity,
-        legalHistoryEntity,
-        bureauHistoryEntity,
-        borrowerCoBorrowerTabs,
-        accordionsEntity,
-        isOffline
-      ];
 }

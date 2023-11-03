@@ -1,8 +1,6 @@
 import 'dart:collection';
 
-import 'package:equatable/equatable.dart';
-
-class BorrowerDetailsEntity with EquatableMixin {
+class BorrowerDetailsEntity {
   //Individual
   String? firstName;
   String? lastName;
@@ -91,36 +89,9 @@ class BorrowerDetailsEntity with EquatableMixin {
     }
     return borrowerTableData;
   }
-
-  @override
-  List<Object?> get props => [
-        firstName,
-        lastName,
-        middleName,
-        fatherName,
-        permanentAddress,
-        currentAddress,
-        officeAddress,
-        mobileNumber,
-        altMobileNumber,
-        segment,
-        segmentSubType,
-        clusterId,
-        borrowerTitle,
-        isIndividual,
-        representativeEmailId,
-        representativeMobileNo,
-        representativeDesignation,
-        representativeName,
-        officePhoneNo,
-        businessAddress,
-        registeredAddress,
-        constitution,
-        entityName,
-      ];
 }
 
-class AddressEntity with EquatableMixin {
+class AddressEntity {
   String? addressLine1;
   String? addressLine2;
   String? city;
@@ -131,7 +102,4 @@ class AddressEntity with EquatableMixin {
   String address() {
     return '$addressLine1, $addressLine2, $city, $state';
   }
-
-  @override
-  List<Object?> get props => [addressLine1, addressLine2, city, state];
 }

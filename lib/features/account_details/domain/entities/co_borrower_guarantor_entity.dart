@@ -1,9 +1,8 @@
 import 'dart:collection';
 
-import 'package:equatable/equatable.dart';
 import 'package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart';
 
-class CoBorrowerGuarantorEntity with EquatableMixin {
+class CoBorrowerGuarantorEntity {
   String? firstName;
   String? lastName;
   String? middleName;
@@ -31,15 +30,4 @@ class CoBorrowerGuarantorEntity with EquatableMixin {
     borrowerTableData['Mobile Number'] = mobileNumber ?? '';
     return borrowerTableData;
   }
-
-  @override
-  List<Object?> get props => [
-        firstName,
-        lastName,
-        middleName,
-        permanentAddress,
-        currentAddress,
-        mobileNumber,
-        title
-      ];
 }

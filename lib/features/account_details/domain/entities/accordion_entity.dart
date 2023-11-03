@@ -1,7 +1,6 @@
-import 'package:equatable/equatable.dart';
 import 'package:fos_collection/core/collection_enums.dart';
 
-class AccordionEntity with EquatableMixin {
+class AccordionEntity {
   bool isEnable;
   bool isExpanded;
   String title;
@@ -12,7 +11,4 @@ class AccordionEntity with EquatableMixin {
       required this.isExpanded,
       required this.title,
       required this.accordionType});
-
-  @override
-  List<Object?> get props => [isEnable, isExpanded, title, accordionType];
 }

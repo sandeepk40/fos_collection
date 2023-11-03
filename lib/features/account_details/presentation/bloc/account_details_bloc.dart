@@ -52,7 +52,8 @@ class AccountDetailsBloc
     accountDetailsEntity =
         accountDetailsEntity?.copyWith(accordionsEntity: accordions);
     emit(AccountDetailsCompletedState(
-        accountDetailsEntity: accountDetailsEntity!));
+      accountDetailsEntity: accountDetailsEntity!,
+    ));
   }
 
   void handleAccountDetailsFailure(

@@ -4,7 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:fos_collection/core/constants/app_colors.dart';
 import 'package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart';
-import "package:url_launcher/url_launcher.dart";
+//import "package:url_launcher/url_launcher.dart"; // TODO: resolve
 
 class BorrowerContactWidget extends StatefulWidget{
   final BorrowerDetailsEntity borrowerDetailsEntity;
@@ -73,7 +73,7 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget>{
                 switch(index){
                   case 0:{
                     var parsedUrl = Uri.parse("tel://"+selectedValue);
-                    await launchUrl(parsedUrl);
+                    //await launchUrl(parsedUrl); // TODO: Resolve the comilation issue
                   }
                 }
               },

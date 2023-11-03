@@ -30,11 +30,16 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
 
   AllocatedAccountDataEntity fetchAllocatedAccountListingOffline(
       {AllocatedAccountsReqEntity? accountListingReqModel}) {
+
+    Map<String, String?>? query = accountListingReqModel?.filterSortAttributes?.cast<String, String?>();
+
     List<AllocatedAccountDB> accountList =
         accountListingDbDataSource.fetchAccountListing(
             accountListingReqModel?.pageNumber ?? 0,
-            accountListingReqModel?.pageSize ??
-                AllocatedAccountsConstants.kPageSize);
+            accountListingReqModel?.pageSize ?? AllocatedAccountsConstants.kPageSize,
+            query
+        );
+
     List<AllocatedAccountEntity> accountListEntity =
         mapAccountListingOfflineEntity(accountList);
     return AllocatedAccountDataEntity(accountListEntity, accountList.length);
@@ -48,8 +53,28 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
           accountListingReqModel: accountListingReqModel));
     }
     try {
-      AllocatedAccountRespModel response =
-          await _allocatedAccountApi.fetchAllocatedAccounts(pageNumber: accountListingReqModel?.pageNumber,pageSize: accountListingReqModel?.pageSize);
+          var valueCollectionStatus = accountListingReqModel?.filterSortAttributes?['CollectionStatus'];
+          var valueAgeing = accountListingReqModel?.filterSortAttributes?['Ageing'];
+          var valueRollRate = accountListingReqModel?.filterSortAttributes?['Rollrate'];
+          var valueActions = accountListingReqModel?.filterSortAttributes?['Actions'];
+          var valueFrequencyOfPayments = accountListingReqModel?.filterSortAttributes?['frequencyOfPayments'];
+          var valueSortBy = accountListingReqModel?.filterSortAttributes?['sortBy'];
+          var valueRiskRating = accountListingReqModel?.filterSortAttributes?['RiskRating'];
+
+        AllocatedAccountRespModel response =
+        await _allocatedAccountApi.fetchAllocatedAccounts(
+            pageNumber: accountListingReqModel?.pageNumber,
+            pageSize: accountListingReqModel?.pageSize,
+            collectionStatus: valueCollectionStatus,
+            ageing: valueAgeing,
+            rollRate: valueRollRate,
+            actions: valueActions,
+            frequencyOfPayments:valueFrequencyOfPayments,
+            riskRating:valueRiskRating,
+            sortBy: valueSortBy,
+            searchText: accountListingReqModel?.searchText
+        );
+
       switch (checkResponseStatus(response.status)) {
         case APIStatus.success:
           List<AllocatedAccountEntity> accounts =

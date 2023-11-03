@@ -1,0 +1,104 @@
+import 'package:dls/colors/app_colors.dart';
+import 'package:flutter/material.dart';
+import 'package:fos_collection/features/account_filter/presentation/ui/widgets/sub_filter_screen.dart';
+
+import '../../../domain/entities/mainfiltercategory.dart';
+import '../screens/filter_screen.dart';
+import 'filter_main_list_tile.dart';
+class MainFilterView extends StatefulWidget {
+Function(List<MainFilterCategory>) updateData;
+Function(int) updateCounter;
+List<MainFilterCategory> listOfFilterData;
+int currentSelectedMainIndex= 0;
+  MainFilterView(this.listOfFilterData,this.updateData, this.updateCounter);
+
+  @override
+  State<MainFilterView> createState() => _MainFilterViewState();
+}
+
+class _MainFilterViewState extends State<MainFilterView> {
+  SubFilterTypeEnum viewTypeEnum = SubFilterTypeEnum.checkBoxMultiSelectView;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Container(
+          //left main filter container
+          color: AppColors.primaryBackgroundGrey,
+          width: 150,
+          child: ListView.builder(
+            itemCount: widget.listOfFilterData?.length ?? 0,
+            itemBuilder: (context, index) {
+              return FilterMainTileItem(
+                filterItem: widget.listOfFilterData?[index],
+                isSelected: widget.currentSelectedMainIndex == index,
+                onSelect: () {
+                  setState(() {
+
+                    widget.listOfFilterData?[widget.currentSelectedMainIndex]
+                        .filterSelectedCount = widget
+                        .listOfFilterData?[widget.currentSelectedMainIndex]
+                        .subCategories
+                        ?.where((item) => item.isSelected)
+                        .length ??
+                        0;
+                    widget.currentSelectedMainIndex = index;
+                    switch (widget.listOfFilterData?[widget.currentSelectedMainIndex].viewType) {
+                      case 0:
+                        viewTypeEnum =
+                            SubFilterTypeEnum.checkBoxMultiSelectView;
+                        break;
+                      case 1:
+                        viewTypeEnum =
+                            SubFilterTypeEnum.checkBoxMultiSelectView;
+                        break;
+                      case 2:
+                        viewTypeEnum =
+                            SubFilterTypeEnum.radioSingleSelectView;
+                    }
+                  });
+                },
+              );
+            },
+          ),
+        ),
+        const SizedBox(
+          width: 0.5,
+          height: double.infinity,
+          child: DecoratedBox(
+            decoration: BoxDecoration(color: Colors.grey),
+          ),
+        ),
+        Expanded(
+          // Right sublist container
+          child: SubFilterWidget(
+              viewTypeEnum,
+              widget.listOfFilterData?[widget.currentSelectedMainIndex].subCategories,
+              _onSubFilterUpdated
+
+          ),
+        )
+      ],
+    );
+  }
+  void _onSubFilterUpdated(List<SubFilterCategory> list){
+    setState(() {
+      widget.listOfFilterData?[widget.currentSelectedMainIndex].subCategories = list;
+      int counter = 0;
+      if (widget.listOfFilterData != null) {
+        widget.listOfFilterData?.forEach((element) {
+          element.filterSelectedCount = 0;
+          element.subCategories?.forEach((element2) {
+            if (element2.isSelected) {
+              counter++;
+              element.filterSelectedCount = element.filterSelectedCount + 1;
+            }
+          });
+        });
+      }
+      widget.updateCounter(counter);
+    });
+
+  }
+}

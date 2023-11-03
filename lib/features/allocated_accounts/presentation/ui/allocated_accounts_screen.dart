@@ -4,12 +4,17 @@ import 'package:dls/colors/app_color.dart';
 import 'package:dls/colors/app_theme_context_extension.dart';
 import 'package:dls/fonts/app_fonts.dart';
 import 'package:dls/widgets/appbar/appbar_widget_fullscreen.dart';
+import 'package:dls/widgets/bottom_sheet/bottom_sheet_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fos_collection/core/constants/app_colors.dart';
+import 'package:fos_collection/core/constants/app_constants.dart';
 import 'package:fos_collection/core/extensions/context_extensions.dart';
+import 'package:fos_collection/features/account_filter/domain/entities/mainfiltercategory.dart';
 import 'package:fos_collection/features/account_details/presentation/ui/accounts_details_screen.dart';
 import 'package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart';
+import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_request_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/filter_category_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/search_filter_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/presentation/bloc/allocated_accounts_bloc.dart';
@@ -17,8 +22,13 @@ import 'package:fos_collection/features/allocated_accounts/presentation/ui/compo
 import 'package:fos_collection/features/allocated_accounts/presentation/ui/components/search_filter_widget.dart';
 import 'package:fos_collection/features/allocated_accounts/presentation/ui/components/search_widget.dart';
 import 'package:fos_collection/features/widgets/offline_widget.dart';
+import 'package:intl/intl.dart';
+import 'package:localization/localization.dart';
 import 'package:network/utils/connectivity_info.dart';
 import 'package:storage/storage.dart';
+
+import '../../../account_filter/presentation/ui/screens/filter_screen.dart';
+import '../../data/model/allocated_accounts_request_model.dart';
 
 class AllocatedAccountsPage extends StatelessWidget {
   const AllocatedAccountsPage({super.key});
@@ -327,18 +337,48 @@ class FilterWidget extends StatelessWidget {
         filterCategoryType: FilterCategoryType.filter,
         isSelected: true,
         count: AllocatedAccountsConstants.kDefaultCaseValue);
+    List<FilterCategoryEntity> listFilterCategories = [];
+
     SearchFilterEntity filterModel =
         SearchFilterEntity(filterItem: listItemFilter, sortItem: listItemSort);
+    filterModel.listFilterCategories = listFilterCategories;
+
     return SearchFilterWidget(
       searchFilterModel: filterModel,
       itemSelection: onFilterItemSelected,
       selectedFilterClosure: (value) {
-        //AllocatedAccountsBloc bloc =
-        //BlocProvider.of<AllocatedAccountsBloc>(context);
-        // bloc.add(ApplyFilterStatAccountEvent(value));
+        AllocatedAccountsBloc bloc = BlocProvider.of<AllocatedAccountsBloc>(context);
+
+        var mapFilter = <String,String?>{};
+        value.forEach((element) {
+          final List<String>? subCategory = element.subCategories?.where((element) => element.isSelected).toList().map((e) => e.name).toList();
+          if(subCategory?.isNotEmpty ?? false){
+            var options =  subCategory?.join(', ');
+            mapFilter[element.type] = options;
+          } else {
+            mapFilter[element.type] = null;
+          }
+        });
+
+        bloc.add(ResetAllocatedAccountListEvent());
+        bloc.add(GetAllocatedAccountsEvent(accountListingReqModel:AllocatedAccountsReqEntity(
+            lastSynchDate:20231031,
+            pageNumber: 1,
+            pageSize: 20,
+            filterSortAttributes: mapFilter,
+            sortOrder: 'asc',
+            searchText: null)));
       },
     );
   }
 
   void onFilterItemSelected(FilterCategoryEntity filterCategory) {}
+
+  String? getLastSyncDate()  {
+    DateTime? lastSyncDate = Storage.localManager.getItem(key: LocalStorageKey.lastAllocAccSyncDate) as DateTime?;
+    if (lastSyncDate != null) {
+      return DateFormat('dd MMM yyyy').format(lastSyncDate);
+    } else {
+      return null;
+    }}
 }

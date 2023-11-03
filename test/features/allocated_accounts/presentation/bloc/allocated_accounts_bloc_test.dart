@@ -186,5 +186,25 @@ void main() {
       expect(allocatedAccountsBloc.isApiCall, false);
       expect(allocatedAccountsBloc.listAccounts, isEmpty);
     });
+
+    test('Reset AllocatedAccountList Event should reset bloc properties', () {
+      // Arrange
+      allocatedAccountsBloc.currentPage = 2;
+      allocatedAccountsBloc.totalAllocatedAccounts = 20;
+      allocatedAccountsBloc.isApiCall = true;
+      allocatedAccountsBloc.listAccounts = [/* some data */];
+
+      allocatedAccountsBloc.add(ResetAllocatedAccountListEvent());
+
+      // Act
+      allocatedAccountsBloc.resetAllocatedAccountList();
+
+      // Assert
+      expect(allocatedAccountsBloc.currentPage, 1);
+      expect(allocatedAccountsBloc.totalAllocatedAccounts, 0);
+      expect(allocatedAccountsBloc.isApiCall, false);
+      expect(allocatedAccountsBloc.listAccounts, isEmpty);
+    });
+
   });
 }

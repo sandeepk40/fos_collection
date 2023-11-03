@@ -1,17 +1,13 @@
-import 'package:dartz/dartz_unsafe.dart';
 import 'package:dls/assets/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fos_collection/features/account_filter/presentation/ui/widgets/main_filter_view.dart';
-import '../../../domain/entities/mainfiltercategory.dart';
+import 'package:fos_collection/features/account_filter/domain/entities/category_entity.dart';
 import 'package:dls/colors/app_colors.dart';
 import 'package:dls/fonts/app_fonts.dart';
 import "package:localization/localization.dart";
-
-import '../../bloc/filter_bloc.dart';
-import '../widgets/filter_bottom_view.dart';
-import '../widgets/filter_main_list_tile.dart';
-import '../widgets/sub_filter_screen.dart';
+import 'package:fos_collection/features/account_filter/presentation/bloc/allocated_accounts_filter_bloc.dart';
+import 'package:fos_collection/features/account_filter/presentation/ui/widgets/filter_bottom_view.dart';
 
 enum SubFilterTypeEnum {
   checkBoxMultiSelectView,
@@ -20,7 +16,7 @@ enum SubFilterTypeEnum {
 }
 
 class FilterScreen extends StatefulWidget {
-  List<MainFilterCategory>? listOfFilterData;
+  List<CategoryEntity>? listOfFilterData;
   Function(int count) updateCounter;
   FilterScreen(this.updateCounter, {super.key});
 
@@ -29,14 +25,13 @@ class FilterScreen extends StatefulWidget {
 }
 
 class _FilterScreenState extends State<FilterScreen> {
-  int _currentSelectedMainIndex = 0;
   SubFilterTypeEnum viewTypeEnum = SubFilterTypeEnum.checkBoxMultiSelectView;
-  late Future<List<MainFilterCategory>> futureListOfFilterData;
-  late FilterBloc filteBloc;
+  late Future<List<CategoryEntity>> futureListOfFilterData;
+  late AllocatedAccountsFilterBloc filteBloc;
   @override
   void initState() {
-    filteBloc = BlocProvider.of<FilterBloc>(context);
-    filteBloc.add(FetchFilterDataEvent());
+    filteBloc = BlocProvider.of<AllocatedAccountsFilterBloc>(context);
+    filteBloc.add(FetchAllocatedAccountsFilterDataEvent());
     super.initState();
   }
 
@@ -47,18 +42,20 @@ class _FilterScreenState extends State<FilterScreen> {
       body: SafeArea(
         child: Column(
           children: [
-             Container(
-                height: Constants.kPadding26,
-                child: const Expanded(
-                    child: Center(
-                        child: SizedBox(
-                            height: 3,
-                            width: 80,
-                            child: DecoratedBox(
-                              decoration: BoxDecoration(
-                                  color: AppColors.primaryBackgroundGrey),
-                            ))))),
-            Container(
+            const SizedBox(
+              height: Constants.kPadding26,
+              child: Center(
+                child: SizedBox(
+                  height: 3,
+                  width: 80,
+                  child: DecoratedBox(
+                    decoration:
+                        BoxDecoration(color: AppColors.primaryBackgroundGrey),
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(
               height: Constants.kPadding48,
               child: Row(
                 children: [
@@ -79,15 +76,15 @@ class _FilterScreenState extends State<FilterScreen> {
                 ],
               ),
             ),
-            Container(
+            const SizedBox(
               height: Constants.kSize1_2,
               width: double.infinity,
-              child: const DecoratedBox(
+              child: DecoratedBox(
                 decoration: BoxDecoration(color: Colors.grey),
               ),
             ),
-            BlocBuilder<FilterBloc, FilterState>(builder: (context, state) {
-              if (state is FetchedFilterDataState) {
+            BlocBuilder<AllocatedAccountsFilterBloc, AllocatedAccountsFilterState>(builder: (context, state) {
+              if (state is FetchedAllocatedAccountsFilterDataState) {
                 widget.listOfFilterData = state.filterData;
                 return _buildExpanded();
               }
@@ -134,13 +131,12 @@ class _FilterScreenState extends State<FilterScreen> {
   void _clearAll() {
     widget.updateCounter(0);
     //call the api to get to refresh complete screen
-    BlocProvider.of<FilterBloc>(context).add(ClearAllFilterDataEvent());
+    BlocProvider.of<AllocatedAccountsFilterBloc>(context).add(ClearAllAllocatedAccountsFilterDataEvent());
   }
 
   void _applyFilter() {
     Future.delayed(Duration.zero, () {
       Navigator.pop(context, widget.listOfFilterData);
     });
-
   }
 }

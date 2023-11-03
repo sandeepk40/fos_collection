@@ -2,20 +2,20 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'package:fos_collection/core/error/collection_exception.dart';
-import 'package:fos_collection/features/account_filter/data/model/master_filter_response_model.dart';
+import 'package:fos_collection/features/account_filter/data/model/allocated_accounts_filters_response_model.dart';
 import 'package:test/test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:dio/dio.dart';
-import 'package:fos_collection/features/account_filter/data/datasource/remote/filters_remote_datasource.dart';
+import 'package:fos_collection/features/account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart';
 
 class MockDio extends Mock implements Dio {}
 
 void main() {
   late MockDio mockDio;
-  late FiltersDataSource dataSourceImpl;
+  late AllocatedAccountsFiltersRemoteDataSource dataSourceImpl;
   setUp(() {
     mockDio = MockDio();
-    dataSourceImpl = FiltersDataSourceImpl(mockDio);
+    dataSourceImpl = AllocatedAccountsFiltersDataSourceImpl(mockDio);
   });
 
   String jsonString = """
@@ -164,7 +164,7 @@ void main() {
 
   test('model to map', () {
     // Arrange
-    var object = MasterFilterResponseModel(
+    var object = AllocatedAccountsFiltersResponseModel(
         status: 'success',
         data: Data(filterData: [
           FilterData(

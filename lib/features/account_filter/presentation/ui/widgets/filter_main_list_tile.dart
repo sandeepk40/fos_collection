@@ -1,10 +1,11 @@
+import 'package:dls/assets/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:dls/fonts/app_fonts.dart';
 import 'package:dls/colors/app_colors.dart';
-import '../../../domain/entities/mainfiltercategory.dart';
+import 'package:fos_collection/features/account_filter/domain/entities/category_entity.dart';
 
 class FilterMainTileItem extends StatefulWidget {
-  final MainFilterCategory? filterItem;
+  final CategoryEntity? filterItem;
   final bool isSelected;
   final Function onSelect;
 
@@ -29,8 +30,8 @@ class _FilterMainTileItemState extends State<FilterMainTileItem> {
               left: BorderSide(
                 color: AppColors.secondaryBlue,
                 width: widget.isSelected
-                    ? 5.0
-                    : 0.0, // Adjust the width of the blue line as needed
+                    ? Constants.kSize5
+                    : Constants.kPadding0, // Adjust the width of the blue line as needed
               ),
             ) ,
           ),
@@ -45,15 +46,9 @@ class _FilterMainTileItemState extends State<FilterMainTileItem> {
             trailing: Visibility(
                 visible: (widget.filterItem?.filterSelectedCount ?? 0) > 0,
                 child: Text("${widget.filterItem?.filterSelectedCount}",
-
-                    style: widget.isSelected ?
-                    const TextStyle(
-                      color: AppColors.secondaryBlue,
-                      fontFamily: "Georama",
-                      fontWeight: FontWeight.w400,
-                      fontSize: 14,
-                    )
-                    : AppFonts.georamaRegular14
+                    style: widget.isSelected ?  AppFonts.georamaRegular14.copyWith(
+                      color: AppColors.secondaryBlue
+                    ): AppFonts.georamaRegular14
                 )),
             splashColor: Colors.transparent,
             selected: widget.isSelected,

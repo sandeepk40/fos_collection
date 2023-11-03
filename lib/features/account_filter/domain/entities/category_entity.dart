@@ -1,14 +1,14 @@
 
-class MainFilterCategory {
+class CategoryEntity {
   final String name;
   final String type;
   bool isSelected = false;
   final int viewType;
   int filterSelectedCount = 0;
-  List<SubFilterCategory>? subCategories;
+  List<SubCategoryEntity>? subCategories;
   int order = 0;
 
-  MainFilterCategory({
+  CategoryEntity({
     required this.name,
     required this.type,
     required this.subCategories,
@@ -18,11 +18,11 @@ class MainFilterCategory {
   });
 }
 
-class SubFilterCategory {
+class SubCategoryEntity {
   final String name;
   bool isSelected = false;
 
-  SubFilterCategory({
+  SubCategoryEntity({
     required this.name
   });
 }

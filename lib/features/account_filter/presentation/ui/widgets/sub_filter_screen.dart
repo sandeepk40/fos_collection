@@ -1,14 +1,14 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import '../../../domain/entities/mainfiltercategory.dart';
+import '../../../domain/entities/category_entity.dart';
 import '../screens/filter_screen.dart';
 import 'check_box_item.dart';
 import 'radio_button_view.dart';
 
 class SubFilterWidget extends StatelessWidget {
-  SubFilterTypeEnum viewTypeEnum;
-  List<SubFilterCategory>? subFilterCategory;
-  Function(List<SubFilterCategory>) onFilterModified;
+  final SubFilterTypeEnum viewTypeEnum;
+  List<SubCategoryEntity>? subFilterCategory;
+  final Function(List<SubCategoryEntity>) onFilterModified;
 
   SubFilterWidget(this.viewTypeEnum, this.subFilterCategory,this.onFilterModified,
       {Key? key})
@@ -25,7 +25,7 @@ class SubFilterWidget extends StatelessWidget {
         });
       default :
         return RadioButtonView(subFilterCategory,
-            (List<SubFilterCategory>? filterCategory) {
+            (List<SubCategoryEntity>? filterCategory) {
            subFilterCategory = filterCategory;
            onFilterModified(subFilterCategory!);
         });

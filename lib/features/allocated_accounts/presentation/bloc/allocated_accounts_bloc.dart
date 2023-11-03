@@ -11,6 +11,7 @@ import 'package:fos_collection/features/allocated_accounts/domain/repositories/a
 import 'package:network/networkmanager/dio_network_manager.dart';
 import 'package:network/repository/models/result.dart';
 import 'package:network/utils/connectivity_info.dart';
+
 part 'allocated_accounts_event.dart';
 part 'allocated_accounts_state.dart';
 
@@ -22,7 +23,7 @@ class AllocatedAccountsBloc
   int totalAllocatedAccounts = 0;
   bool isApiCall = false;
   List<AllocatedAccountEntity> listAccounts = [];
-  AllocatedAccountsReqEntity? accountsReqEntity;
+  AllocatedAccountsReqEntity? accountsReqEntity ;
   bool isSearchEnabled = false;
   String? searchText;
 

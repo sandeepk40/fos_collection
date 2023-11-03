@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:fos_collection/features/account_filter/domain/entities/mainfiltercategory.dart';
+import 'package:fos_collection/features/account_filter/domain/entities/category_entity.dart';
 import 'package:fos_collection/features/account_filter/presentation/ui/widgets/main_filter_view.dart';
 import 'package:fos_collection/features/account_filter/presentation/ui/widgets/radio_button_view.dart';
 
 void main() {
   testWidgets('Main filter view widget view type 0', (tester) async {
-    List<SubFilterCategory>? items = [
-      SubFilterCategory(name: "High")..isSelected=true,
-      SubFilterCategory(name: "Medium"),
-      SubFilterCategory(name: "Low"),
+    List<SubCategoryEntity>? items = [
+      SubCategoryEntity(name: "High")..isSelected=true,
+      SubCategoryEntity(name: "Medium"),
+      SubCategoryEntity(name: "Low"),
     ];
-    List<MainFilterCategory>? listOfFilter = [
-      MainFilterCategory(name: 'Collection Status',type:'CollectionStatus',subCategories: items,  viewType: 0, order: 0, isSelected: true),
+    List<CategoryEntity>? listOfFilter = [
+      CategoryEntity(name: 'Collection Status',type:'CollectionStatus',subCategories: items,  viewType: 0, order: 0, isSelected: true),
     ];
 
     Widget testWidget = new MediaQuery(
@@ -36,13 +36,13 @@ void main() {
   });
 
   testWidgets('Main filter view widget view type 1', (tester) async {
-    List<SubFilterCategory>? items = [
-      SubFilterCategory(name: "High")..isSelected=true,
-      SubFilterCategory(name: "Medium"),
-      SubFilterCategory(name: "Low"),
+    List<SubCategoryEntity>? items = [
+      SubCategoryEntity(name: "High")..isSelected=true,
+      SubCategoryEntity(name: "Medium"),
+      SubCategoryEntity(name: "Low"),
     ];
-    List<MainFilterCategory>? listOfFilter = [
-      MainFilterCategory(name: 'Collection Status',type:'CollectionStatus',subCategories: items,  viewType: 1, order: 0, isSelected: true),
+    List<CategoryEntity>? listOfFilter = [
+      CategoryEntity(name: 'Collection Status',type:'CollectionStatus',subCategories: items,  viewType: 1, order: 0, isSelected: true),
     ];
 
     Widget testWidget = new MediaQuery(
@@ -66,13 +66,13 @@ void main() {
   });
 
   testWidgets('Main filter view widget view type 2', (tester) async {
-    List<SubFilterCategory>? items = [
-      SubFilterCategory(name: "High")..isSelected=true,
-      SubFilterCategory(name: "Medium"),
-      SubFilterCategory(name: "Low"),
+    List<SubCategoryEntity>? items = [
+      SubCategoryEntity(name: "High")..isSelected=true,
+      SubCategoryEntity(name: "Medium"),
+      SubCategoryEntity(name: "Low"),
     ];
-    List<MainFilterCategory>? listOfFilter = [
-      MainFilterCategory(name: 'Collection Status',type:'CollectionStatus',subCategories: items,  viewType: 2, order: 0, isSelected: true),
+    List<CategoryEntity>? listOfFilter = [
+      CategoryEntity(name: 'Collection Status',type:'CollectionStatus',subCategories: items,  viewType: 2, order: 0, isSelected: true),
     ];
 
     Widget testWidget = new MediaQuery(

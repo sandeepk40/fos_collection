@@ -1,41 +1,41 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:fos_collection/features/account_filter/data/datasource/local/filters_db_datasource.dart';
-import 'package:fos_collection/features/account_filter/data/datasource/remote/filters_remote_datasource.dart';
-import 'package:fos_collection/features/account_filter/data/model/master_allocated_accounts_filter_db.dart';
-import 'package:fos_collection/features/account_filter/data/repository_imp/filter_repository_impl.dart';
-import 'package:fos_collection/features/account_filter/domain/entities/mainfiltercategory.dart';
-import 'package:fos_collection/features/account_filter/domain/repositories/filter_repository.dart';
+import 'package:fos_collection/features/account_filter/data/datasource/local/allocated_accounts_filters_db_datasource.dart';
+import 'package:fos_collection/features/account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart';
+import 'package:fos_collection/features/account_filter/data/model/allocated_accounts_filters_db.dart';
+import 'package:fos_collection/features/account_filter/data/repository_imp/allocated_accounts_filters_repository_impl.dart';
+import 'package:fos_collection/features/account_filter/domain/entities/category_entity.dart';
+import 'package:fos_collection/features/account_filter/domain/repositories/allocated_accounts_filters_repository.dart';
 import 'package:mocktail/mocktail.dart';
 
-class MockFiltersDataSource extends Mock implements FiltersDataSource {}
+class MockFiltersDataSource extends Mock implements AllocatedAccountsFiltersRemoteDataSource {}
 
-class MockFiltersDbDataSource extends Mock implements FiltersDbDataSource {}
+class MockFiltersDbDataSource extends Mock implements AllocatedAccountsFiltersDbDataSource {}
 
-class MockFilterRepository extends Mock implements FilterRepository {}
+class MockFilterRepository extends Mock implements AllocatedAccountsFiltersRepository {}
 
 void main() {
   late MockFiltersDataSource mockFiltersDataSource;
   late MockFiltersDbDataSource mockFiltersDbDataSource;
   late MockFilterRepository mockFilterRepository;
-  late FilterRepositoryImpl filterRepositoryImpl;
+  late AllocatedAccountsFiltersRepositoryImpl filterRepositoryImpl;
 
   setUp(() {
     mockFiltersDataSource = MockFiltersDataSource();
     mockFiltersDbDataSource = MockFiltersDbDataSource();
     mockFilterRepository = MockFilterRepository();
     filterRepositoryImpl =
-        FilterRepositoryImpl(mockFiltersDataSource, mockFiltersDbDataSource);
+        AllocatedAccountsFiltersRepositoryImpl(mockFiltersDataSource, mockFiltersDbDataSource);
   });
 
-  List<MasterAllocatedAccountsFilterDB> listMasterAllocatedAccountsFilterDB =
+  List<AllocatedAccountsFilterDB> listMasterAllocatedAccountsFilterDB =
       [];
-  MasterAllocatedAccountsFilterDB masterAllocatedAccountsFilterDB =
-      MasterAllocatedAccountsFilterDB('', '', false, 0);
+  AllocatedAccountsFilterDB masterAllocatedAccountsFilterDB =
+      AllocatedAccountsFilterDB('', '', false, 0);
   listMasterAllocatedAccountsFilterDB.add(masterAllocatedAccountsFilterDB);
 
-  List<MainFilterCategory> getListMainCategories() {
-    List<MainFilterCategory> listMainFilterCategory = [];
-    MainFilterCategory mainFilterCategory = MainFilterCategory(
+  List<CategoryEntity> getListMainCategories() {
+    List<CategoryEntity> listMainFilterCategory = [];
+    CategoryEntity mainFilterCategory = CategoryEntity(
         name: '', type: '', subCategories: [], viewType: 0, order: 1);
     listMainFilterCategory.add(mainFilterCategory);
     return listMainFilterCategory;

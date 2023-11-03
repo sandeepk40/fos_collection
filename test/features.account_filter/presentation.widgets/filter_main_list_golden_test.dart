@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:fos_collection/features/account_filter/domain/entities/mainfiltercategory.dart';
+import 'package:fos_collection/features/account_filter/domain/entities/category_entity.dart';
 import 'package:fos_collection/features/account_filter/presentation/ui/widgets/filter_main_list_tile.dart';
 import 'package:golden_toolkit/golden_toolkit.dart';
 import 'package:dls/theme/app_theme.dart';
@@ -15,14 +15,14 @@ void main() {
   Widget mainFilterCard(
       {bool isSelected = false,
       }) {
-    List<SubFilterCategory> items = [
-      SubFilterCategory(name: "High"),
-      SubFilterCategory(name: "Medium"),
-      SubFilterCategory(name: "Low"),
+    List<SubCategoryEntity> items = [
+      SubCategoryEntity(name: "High"),
+      SubCategoryEntity(name: "Medium"),
+      SubCategoryEntity(name: "Low"),
     ];
 
-    List<MainFilterCategory>? listOfFilter = [
-      MainFilterCategory(name: 'Collection Status',type:'CollectionStatus',subCategories: items,  viewType: 0, order: 0, isSelected: true)
+    List<CategoryEntity>? listOfFilter = [
+      CategoryEntity(name: 'Collection Status',type:'CollectionStatus',subCategories: items,  viewType: 0, order: 0, isSelected: true)
     ];
     return FilterMainTileItem(isSelected: isSelected,onSelect: (){},filterItem: listOfFilter.first,);
   }

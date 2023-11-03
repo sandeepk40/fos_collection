@@ -23,12 +23,67 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
   @override
   List<AllocatedAccountDB> fetchAccountListing(
       int currentPage, int itemsPerPage) {
-    var accountList = realm
-        .all<AllocatedAccountDB>()
-        //TODO: Skip and take is not supported in the Realm 1.2.0 version for pagination
-        // .skip(currentPage * itemsPerPage)
-        // .take(itemsPerPage)
-        .toList();
-    return accountList;
+    return buildSortDefaultQuery();
+  }
+
+  List<AllocatedAccountDB> sortByDateAmount(List<AllocatedAccountDB>? list) {
+    if (list != null && list.isNotEmpty) {
+      list.sort((a, b) {
+        DateTime aDate = a.dDate ??
+            DateTime(2000, 1, 1); // Provide a default date if a.dDate is null
+        DateTime bDate = b.dDate ??
+            DateTime(2000, 1, 1); // Provide a default date if b.dDate is null
+        return bDate.compareTo(aDate);
+      });
+      list.sort((a, b) => b.amount.compareTo(a.amount));
+      list.reversed.toList();
+      return list;
+    } else {
+      return [];
+    }
+  }
+
+  List<AllocatedAccountDB> buildSortDefaultQuery() {
+    List<AllocatedAccountDB> listAllocatedAccounts = [];
+    String buildQuery = '';
+    buildQuery = 'unpaidThisMonth = true';
+    var accountListUnpaid =
+        realm.query<AllocatedAccountDB>(buildQuery).toList();
+    listAllocatedAccounts.addAll(sortByDateAmount(accountListUnpaid));
+
+    buildQuery = 'partiallyPaid = true AND frequency = "Monthly"';
+    var accountListPartially =
+        realm.query<AllocatedAccountDB>(buildQuery).toList();
+    listAllocatedAccounts.addAll(sortByDateAmount(accountListPartially));
+
+    buildQuery = 'partiallyPaid = true AND frequency = "Quartely"';
+    var accountListPartiallyQuartely =
+        realm.query<AllocatedAccountDB>(buildQuery).toList();
+    listAllocatedAccounts
+        .addAll(sortByDateAmount(accountListPartiallyQuartely));
+
+    buildQuery = 'partiallyPaid = true AND frequency = "Half-yearly"';
+    var accountListPartiallyHalfYearly =
+        realm.query<AllocatedAccountDB>(buildQuery).toList();
+    listAllocatedAccounts
+        .addAll(sortByDateAmount(accountListPartiallyHalfYearly));
+
+    buildQuery = 'fullyPaid = true AND frequency = "Monthly"';
+    var accountListFullyPaid =
+        realm.query<AllocatedAccountDB>(buildQuery).toList();
+    listAllocatedAccounts.addAll(sortByDateAmount(accountListFullyPaid));
+
+    buildQuery = 'fullyPaid = true AND frequency = "Quartely"';
+    var accountListFullyPaidQuartely =
+        realm.query<AllocatedAccountDB>(buildQuery).toList();
+    listAllocatedAccounts
+        .addAll(sortByDateAmount(accountListFullyPaidQuartely));
+
+    buildQuery = 'fullyPaid = true AND frequency = "Half-yearly"';
+    var accountListFullyPaidHalfYearly =
+        realm.query<AllocatedAccountDB>(buildQuery).toList();
+    listAllocatedAccounts
+        .addAll(sortByDateAmount(accountListFullyPaidHalfYearly));
+    return listAllocatedAccounts;
   }
 }

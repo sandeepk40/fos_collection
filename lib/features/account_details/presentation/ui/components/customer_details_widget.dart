@@ -77,7 +77,7 @@ class CustomerDetailsWidget extends StatelessWidget {
                         selectedValue = accountDetailsEntity.borrowerDetailsEntity!.altMobileNumber.toString();
                       }
                       var parsedUrl = Uri.parse("tel://"+selectedValue);
-                      await launchUrl(parsedUrl);
+                      //await launchUrl(parsedUrl); TODO: Resolve the compilation issue
                     }else{
                       performActionOnClick(index, context, accountDetailsEntity);
                     }

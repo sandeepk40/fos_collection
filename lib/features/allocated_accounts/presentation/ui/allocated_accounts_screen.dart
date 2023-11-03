@@ -47,7 +47,6 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
   final ScrollController _scrollController = ScrollController();
   final TextEditingController searchTextController = TextEditingController();
 
-
   @override
   void initState() {
     super.initState();
@@ -98,7 +97,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
       appBar: AppBarFullScreenWidget(
         titleWidget: BlocBuilder<AllocatedAccountsBloc, AllocatedAccountsState>(
           buildWhen: (previousState, currentState) =>
-          previousState != currentState && currentState is SearchTapState ||
+              previousState != currentState && currentState is SearchTapState ||
               (currentState is AllocatedAccountsLoadedState &&
                   !currentState.isSearched),
           builder: (context, state) {
@@ -113,7 +112,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                 (state is AllocatedAccountsErrorState && state.isSearched) ||
                 (state is AllocatedAccountsInitialState && state.isSearched)) {
               return showSearchWidget();
-            }else {
+            } else {
               return allocatedAccountsCountWidget();
             }
           },
@@ -224,7 +223,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                       scrollController: _scrollController,
                       loadMore: state.loadMore);
                 } else {
-                  return  _NoDataFoundWidget(
+                  return _NoDataFoundWidget(
                     searchText: searchTextController.text,
                   );
                 }
@@ -339,13 +338,18 @@ class FilterWidget extends StatelessWidget {
       searchFilterModel: filterModel,
       itemSelection: onFilterItemSelected,
       selectedFilterClosure: (value) {
-        AllocatedAccountsBloc bloc = BlocProvider.of<AllocatedAccountsBloc>(context);
+        AllocatedAccountsBloc bloc =
+            BlocProvider.of<AllocatedAccountsBloc>(context);
 
-        var mapFilter = <String,String?>{};
+        var mapFilter = <String, String?>{};
         value.forEach((element) {
-          final List<String>? subCategory = element.subCategories?.where((element) => element.isSelected).toList().map((e) => e.name).toList();
-          if(subCategory?.isNotEmpty ?? false){
-            var options =  subCategory?.join(', ');
+          final List<String>? subCategory = element.subCategories
+              ?.where((element) => element.isSelected)
+              .toList()
+              .map((e) => e.name)
+              .toList();
+          if (subCategory?.isNotEmpty ?? false) {
+            var options = subCategory?.join(', ');
             mapFilter[element.type] = options;
           } else {
             mapFilter[element.type] = null;
@@ -353,24 +357,27 @@ class FilterWidget extends StatelessWidget {
         });
 
         bloc.add(ResetAllocatedAccountListEvent());
-        bloc.add(GetAllocatedAccountsEvent(accountListingReqModel:AllocatedAccountsReqEntity(
-            lastSynchDate:20231031,
-            pageNumber: 1,
-            pageSize: 20,
-            filterSortAttributes: mapFilter,
-            sortOrder: 'asc',
-            searchText: null)));
+        bloc.add(GetAllocatedAccountsEvent(
+            accountListingReqModel: AllocatedAccountsReqEntity(
+                lastSynchDate: 20231031,
+                pageNumber: 1,
+                pageSize: 20,
+                filterSortAttributes: mapFilter,
+                sortOrder: 'asc',
+                searchText: null)));
       },
     );
   }
 
   void onFilterItemSelected(FilterCategoryEntity filterCategory) {}
 
-  String? getLastSyncDate()  {
-    DateTime? lastSyncDate = Storage.localManager.getItem(key: LocalStorageKey.lastAllocAccSyncDate) as DateTime?;
+  String? getLastSyncDate() {
+    DateTime? lastSyncDate = Storage.localManager
+        .getItem(key: LocalStorageKey.lastAllocAccSyncDate) as DateTime?;
     if (lastSyncDate != null) {
       return DateFormat('dd MMM yyyy').format(lastSyncDate);
     } else {
       return null;
-    }}
+    }
+  }
 }

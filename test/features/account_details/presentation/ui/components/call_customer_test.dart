@@ -66,17 +66,17 @@ void main() {
           fatherName: '',
           mobileNumber: '9067588345',
           altMobileNumber: '',
-          currentAddress: borrower_details.Address(
+          currentAddress: borrower_details.AddressEntity(
               addressLine1: 'Aastha heights, B1-501, Near Wagheswar temple',
               addressLine2: 'Wagholi',
               city: 'Pune',
               state: 'Maharashtra'),
-          permanentAddress: borrower_details.Address(
+          permanentAddress: borrower_details.AddressEntity(
               addressLine1: 'Aastha heights, B1-501, Near Wagheswar temple',
               addressLine2: 'Wagholi',
               city: 'Pune',
               state: 'Maharashtra'),
-          officeAddress: borrower_details.Address(
+          officeAddress: borrower_details.AddressEntity(
               addressLine1: 'Hinjewadi Block-3',
               addressLine2: 'HInjewadi',
               city: 'Pune',
@@ -104,17 +104,17 @@ void main() {
           fatherName: '',
           mobileNumber: '9067588345',
           altMobileNumber: '7786745673',
-          currentAddress: borrower_details.Address(
+          currentAddress: borrower_details.AddressEntity(
               addressLine1: 'Aastha heights, B1-501, Near Wagheswar temple',
               addressLine2: 'Wagholi',
               city: 'Pune',
               state: 'Maharashtra'),
-          permanentAddress: borrower_details.Address(
+          permanentAddress: borrower_details.AddressEntity(
               addressLine1: 'Aastha heights, B1-501, Near Wagheswar temple',
               addressLine2: 'Wagholi',
               city: 'Pune',
               state: 'Maharashtra'),
-          officeAddress: borrower_details.Address(
+          officeAddress: borrower_details.AddressEntity(
               addressLine1: 'Hinjewadi Block-3',
               addressLine2: 'HInjewadi',
               city: 'Pune',
@@ -142,17 +142,17 @@ void main() {
           fatherName: '',
           mobileNumber: '',
           altMobileNumber: '7786745673',
-          currentAddress: borrower_details.Address(
+          currentAddress: borrower_details.AddressEntity(
               addressLine1: 'Aastha heights, B1-501, Near Wagheswar temple',
               addressLine2: 'Wagholi',
               city: 'Pune',
               state: 'Maharashtra'),
-          permanentAddress: borrower_details.Address(
+          permanentAddress: borrower_details.AddressEntity(
               addressLine1: 'Aastha heights, B1-501, Near Wagheswar temple',
               addressLine2: 'Wagholi',
               city: 'Pune',
               state: 'Maharashtra'),
-          officeAddress: borrower_details.Address(
+          officeAddress: borrower_details.AddressEntity(
               addressLine1: 'Hinjewadi Block-3',
               addressLine2: 'HInjewadi',
               city: 'Pune',

@@ -21,11 +21,11 @@ void main() {
           mobileNumber: '9999999999',
           altMobileNumber: '8888888888',
           currentAddress:
-          Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+          AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
           permanentAddress:
-          Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+          AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
           officeAddress:
-          Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+          AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
           segment: '',
           segmentSubType: '');
 

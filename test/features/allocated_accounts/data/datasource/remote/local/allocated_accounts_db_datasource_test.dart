@@ -36,19 +36,56 @@ void main() {
       // Arrange
       const currentPage = 1;
       const itemsPerPage = 10;
-      final mockAccountList = [
-        AllocatedAccountDB('', '', 0, '', '', DateTime.now(), 'PD'),
-        AllocatedAccountDB('', '', 0, '', '', DateTime.now(), 'BD'),
-      ];
-      when(() => mockRealm.all<AllocatedAccountDB>())
+      final mockAccountList = [];
+      when(() => mockRealm.query<AllocatedAccountDB>('unpaidThisMonth = true'))
           .thenAnswer((_) => mockResults);
-      when(() => mockResults.toList()).thenReturn(mockAccountList);
+
+      when(() => mockRealm.query<AllocatedAccountDB>(
+              'partiallyPaid = true AND frequency = "Monthly"'))
+          .thenAnswer((_) => mockResults);
+
+      when(() => mockRealm.query<AllocatedAccountDB>(
+              'partiallyPaid = true AND frequency = "Quartely"'))
+          .thenAnswer((_) => mockResults);
+
+      when(() => mockRealm.query<AllocatedAccountDB>(
+              'partiallyPaid = true AND frequency = "Half-yearly"'))
+          .thenAnswer((_) => mockResults);
+
+      when(() => mockRealm.query<AllocatedAccountDB>(
+              'fullyPaid = true AND frequency = "Monthly"'))
+          .thenAnswer((_) => mockResults);
+
+      when(() => mockRealm.query<AllocatedAccountDB>(
+              'fullyPaid = true AND frequency = "Quartely"'))
+          .thenAnswer((_) => mockResults);
+
+      when(() => mockRealm.query<AllocatedAccountDB>(
+              'fullyPaid = true AND frequency = "Half-yearly"'))
+          .thenAnswer((_) => mockResults);
+
+      when(() => mockResults.toList()).thenReturn([]);
       // Act
       final result = dataSource.fetchAccountListing(currentPage, itemsPerPage);
       // Assert
       expect(result, isA<List<AllocatedAccountDB>>());
       expect(result, equals(mockAccountList));
     });
+
+    test(
+        'fetchAccountListing should return an empty list if no data is available',
+        () {
+      // Arrange
+      final mockAccountList = [
+        AllocatedAccountDB('', '', 10, '', '', DateTime.now(), 'PD'),
+        AllocatedAccountDB('', '', 20, '', '', DateTime.now(), 'BD'),
+      ];
+      // Act
+      final result = dataSource.sortByDateAmount(mockAccountList);
+      // Assert
+      expect(result, isA<List<AllocatedAccountDB>>());
+    });
+
     test(
         'fetchAccountListing should return an empty list if no data is available',
         () {

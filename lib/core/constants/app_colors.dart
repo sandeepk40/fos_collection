@@ -8,3 +8,4 @@ const Color kVeryHighRiskColor = Color(0XFFE31837);
 const Color kShadowColor = Color(0XFF19000000);
 const Color kDividerColor = Color(0XFFDFDFDF);
 const Color kOfflineCardBackgroundColor = Color(0XFFE8E7E8);
+const Color kLightGreyColor = Color(0XFFD9D9D9);

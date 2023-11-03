@@ -45,4 +45,5 @@ class _AllocatedAccountDB {
   late bool? normalised;
   late bool? stabilised;
   late DateTime syncDate;
+  late String? vehicleRegNumber;
 }

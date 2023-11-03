@@ -20,3 +20,14 @@ class GetAllocatedAccountsEvent extends AllocatedAccountsEvent {
 }
 
 class ResetAllocatedAccountListEvent extends AllocatedAccountsEvent {}
+
+class OnSearchWidgetTapEvent extends AllocatedAccountsEvent{
+  final bool? isSearchWidgetEnabled;
+  const OnSearchWidgetTapEvent({this.isSearchWidgetEnabled});
+}
+
+class OnSearchIconTapEvent extends AllocatedAccountsEvent{
+  final String? searchText;
+  const OnSearchIconTapEvent({this.searchText});
+}
+

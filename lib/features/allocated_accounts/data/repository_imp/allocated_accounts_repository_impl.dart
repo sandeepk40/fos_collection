@@ -37,7 +37,8 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
         accountListingDbDataSource.fetchAccountListing(
             accountListingReqModel?.pageNumber ?? 0,
             accountListingReqModel?.pageSize ?? AllocatedAccountsConstants.kPageSize,
-            query
+            query,
+            searchText: accountListingReqModel?.searchText
         );
 
     List<AllocatedAccountEntity> accountListEntity =

@@ -33,5 +33,12 @@ class AllocatedAccountsConstants {
   static const String kSearchIconLabel = "searchIcon";
   static const String kMenuIconLabel = "menuIcon";
   static const String kLastSyncOn = "Last Sync on :";
-  static const String kCurrentlyYouAreOffline = "Currently you are in an Offline Mode.";
+  static const String kCurrentlyYouAreOffline =
+      "Currently you are in an Offline Mode.";
+  static const String kSearchFieldHintText = "Search using HPA & Vehicle no.";
+  static const String kSearchRegXText = "[0-9a-zA-Z]";
+  static const String kSearchWidgetSearchIconKey = "search_widget_search_icon";
+  static const String kSearchWidgetXIconKey = "search_widget_x_icon";
+  static const double kSize50 = 50;
+  static const int kMaxLength15 = 15;
 }

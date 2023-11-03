@@ -5,7 +5,8 @@ import 'package:realm/realm.dart';
 
 abstract class AllocatedAccountsDbDataSource {
   List<AllocatedAccountDB> fetchAccountListing(
-      int currentPage, int itemsPerPage, Map? filterSortSearch);
+      int currentPage, int itemsPerPage, Map? filterSortSearch,
+      {String? searchText});
 }
 
 class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
@@ -48,7 +49,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
 
   @override
   List<AllocatedAccountDB> fetchAccountListing(int currentPage,
-      int itemsPerPage, Map? query) {
+      int itemsPerPage, Map? query,{String? searchText}) {
     if (query!= null && query.isNotEmpty ?? true) {
       var formedQuery = buildQuery(query);
       if(formedQuery?.isNotEmpty ?? false) {
@@ -57,6 +58,13 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
             .toList();
         return filteredResult;
       }
+    }
+    if (searchText != null && searchText.isNotEmpty) {
+      final filteredResult = realm.query<AllocatedAccountDB>(
+        'hpaNumber == \$0 OR vehicleRegNumber == \$0 LIMIT(1)',
+        [searchText],
+      ).toList();
+      return filteredResult;
     }
     var accountList = realm
         .all<AllocatedAccountDB>()

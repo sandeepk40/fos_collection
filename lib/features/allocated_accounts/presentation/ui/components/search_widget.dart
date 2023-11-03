@@ -39,7 +39,7 @@ class _SearchWidgetState extends State<SearchWidget> {
     return Container(
       margin: const EdgeInsets.only(right: Constants.kPadding12),
       width: double.infinity,
-      height: Constants.kSize50,
+      height: AllocatedAccountsConstants.kSize50,
       child: Center(
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -56,7 +56,7 @@ class _SearchWidgetState extends State<SearchWidget> {
                     Expanded(
                       child: TextField(
                         controller: widget.searchTextController,
-                        maxLength: Constants.kMaxChars15,
+                        maxLength: AllocatedAccountsConstants.kMaxLength15,
                         cursorColor: context.getColor(AppColor.primary_black),
                         keyboardType: TextInputType.text,
                         inputFormatters: [

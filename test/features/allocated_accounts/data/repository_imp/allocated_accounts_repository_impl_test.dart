@@ -181,8 +181,10 @@ void main() {
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
       when(() => mockAllocatedAccountApi.fetchAllocatedAccounts(
-              searchText: 'LOREM123456354',pageNumber: 1, pageSize: 10,))
-          .thenAnswer((_) => Future.value(response));
+            searchText: 'LOREM123456354',
+            pageNumber: 1,
+            pageSize: 10,
+          )).thenAnswer((_) => Future.value(response));
 
       Result<AllocatedAccountDataEntity> result =
           await allocatedAccountsRepositoryImpl
@@ -208,7 +210,7 @@ void main() {
     test("Allocated Account Offline Success Response", () async {
       List<AllocatedAccountDB> list = [];
       AllocatedAccountDB allocatedAccountDB =
-          AllocatedAccountDB('', '', 0, '', '', DateTime.now(), 'PD');
+          AllocatedAccountDB('', '', 0, '', DateTime.now(), '', 'PD');
       list.add(allocatedAccountDB);
       AllocatedAccountsReqEntity allocatedAccountsReqEntity =
           AllocatedAccountsReqEntity();

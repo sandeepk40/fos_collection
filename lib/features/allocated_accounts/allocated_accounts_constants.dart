@@ -37,4 +37,6 @@ class AllocatedAccountsConstants {
       "Currently you are in an Offline Mode.";
   static const String kSearchFieldHintText = "Search using HPA & Vehicle no.";
   static const String kSearchRegXText = "[0-9a-zA-Z]";
+  static const double kSize50 = 50;
+  static const int kMaxLength15 = 15;
 }

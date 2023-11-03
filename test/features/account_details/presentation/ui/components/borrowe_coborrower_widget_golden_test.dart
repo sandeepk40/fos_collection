@@ -99,7 +99,7 @@ void main() {
         guarantorEntity: coBorrowerDetails(title: 'Guarantor'));
     entity = entity.copyWith(
         borrowerCoBorrowerTabs: entity.getBorrowerCoBorrowerTabs(),
-        accordionsEntity: entity.getAccordions(isExpanded: isExpanded));
+        accordionsEntity: entity.getAccordions());
     return entity;
   }
 
@@ -110,8 +110,7 @@ void main() {
           'Borrower/CoBorrower/Guarantor',
           SizedBox(
             height: 520,
-            child: BorrowerCoBorrowerWidget(
-                entity: getAccountDetails()),
+            child: BorrowerCoBorrowerWidget(entity: getAccountDetails()),
           ));
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: materialAppWrapper(

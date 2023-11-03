@@ -1,7 +1,8 @@
 import 'package:dls/assets/f_o_s_icons_icons.dart';
+import 'package:equatable/equatable.dart';
 import 'package:fos_collection/features/account_details/domain/entities/contact_action_item_entity.dart';
 
-class CustomerDetailsEntity {
+class CustomerDetailsEntity with EquatableMixin {
   String? photo;
   String? firstName;
   String? middleName;
@@ -79,4 +80,14 @@ class CustomerDetailsEntity {
       this.lastName,
       this.clusterId,
       this.contactActionItemModelList});
+
+  @override
+  List<Object?> get props => [
+        photo,
+        firstName,
+        middleName,
+        lastName,
+        clusterId,
+        contactActionItemModelList
+      ];
 }

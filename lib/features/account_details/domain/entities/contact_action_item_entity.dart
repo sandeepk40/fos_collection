@@ -1,20 +1,24 @@
+import 'package:equatable/equatable.dart';
 import 'package:flutter/cupertino.dart';
 
-class ContactActionItemEntity {
+class ContactActionItemEntity with EquatableMixin {
   IconData iconData;
   bool isEnabled;
   String label;
   ContactActionItemType contactActionItemType;
 
-  ContactActionItemEntity({
-    required this.iconData,
-    this.isEnabled = true,
-    required this.label,
-    required this.contactActionItemType
-  });
+  ContactActionItemEntity(
+      {required this.iconData,
+      this.isEnabled = true,
+      required this.label,
+      required this.contactActionItemType});
+
+  @override
+  List<Object?> get props =>
+      [iconData, isEnabled, label, contactActionItemType];
 }
 
-enum ContactActionItemType{
+enum ContactActionItemType {
   call,
   whatsApp,
   sms,
@@ -24,4 +28,3 @@ enum ContactActionItemType{
   collectPayment,
   paymentLink
 }
-

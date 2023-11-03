@@ -1,0 +1,211 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:fos_collection/features/account_details/data/model/account_details_request_model.dart';
+import 'package:fos_collection/features/account_details/domain/entities/account_details_entity.dart';
+import 'package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart';
+import 'package:fos_collection/features/account_details/domain/entities/co_borrower_guarantor_entity.dart';
+import 'package:fos_collection/features/account_details/domain/entities/customer_details_entity.dart';
+import 'package:fos_collection/features/account_details/domain/repositories/account_details_repository.dart';
+import 'package:fos_collection/features/account_details/presentation/bloc/account_details_bloc.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:network/endpoints/common/error_response.dart';
+import 'package:network/repository/models/result.dart';
+import 'package:network/utils/connectivity_info.dart';
+
+class MockAccountDetailsRepository extends Mock
+    implements AccountDetailsRepository {}
+
+class MockNetworkConnectivityInfo extends Mock
+    implements NetworkConnectivityInfo {}
+
+void main() {
+  late MockAccountDetailsRepository mockAccountDetailsRepository;
+  late AccountDetailsBloc accountDetailsBloc;
+  late AccountDetailsEntity accountDetailsEntity;
+
+  AccountDetailsRequestModel accountDetailsRequestModel =
+      AccountDetailsRequestModel(hpaNumber: '12345');
+
+  List<CoBorrowerGuarantorEntity> coBorrowerDetails({String title = ''}) {
+    List<CoBorrowerGuarantorEntity> coBorrowers = [
+      CoBorrowerGuarantorEntity(
+        title: title,
+        firstName: '',
+        middleName: '',
+        lastName: '',
+        mobileNumber: '',
+        currentAddress:
+            Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+        permanentAddress:
+            Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+      ),
+      CoBorrowerGuarantorEntity(
+        title: title,
+        firstName: '',
+        middleName: '',
+        lastName: '',
+        mobileNumber: '',
+        currentAddress:
+            Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+        permanentAddress:
+            Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+      ),
+      CoBorrowerGuarantorEntity(
+        title: title,
+        firstName: '',
+        middleName: '',
+        lastName: '',
+        mobileNumber: '',
+        currentAddress:
+            Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+        permanentAddress:
+            Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+      ),
+    ];
+    return coBorrowers;
+  }
+
+  AccountDetailsEntity getAccountDetails(
+      {bool isIndividual = false, bool isExpanded = false}) {
+    BorrowerDetailsEntity borrowerEntity;
+    if (isIndividual) {
+      borrowerEntity = BorrowerDetailsEntity(
+          borrowerTitle: 'Basic Profile',
+          isIndividual: true,
+          firstName: '',
+          middleName: '',
+          lastName: '',
+          fatherName: '',
+          mobileNumber: '',
+          altMobileNumber: '',
+          currentAddress:
+              Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+          permanentAddress:
+              Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+          officeAddress:
+              Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+          segment: '',
+          segmentSubType: '');
+    } else {
+      borrowerEntity = BorrowerDetailsEntity(
+        borrowerTitle: 'Basic Profile',
+        isIndividual: false,
+        clusterId: '',
+        entityName: '',
+        constitution: '',
+        registeredAddress:
+            Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+        businessAddress:
+            Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+        officePhoneNo: '',
+        representativeName: '',
+        representativeDesignation: '',
+        representativeMobileNo: '',
+        representativeEmailId: '',
+      );
+    }
+
+    AccountDetailsEntity entity = AccountDetailsEntity(
+        borrowerDetailsEntity: borrowerEntity,
+        coBorrowerEntity: coBorrowerDetails(title: 'CoBorrower'),
+        guarantorEntity: coBorrowerDetails(title: 'Guarantor'));
+    CustomerDetailsEntity customerDetailsEntity = CustomerDetailsEntity();
+    customerDetailsEntity = customerDetailsEntity.copyWith(
+        contactActionItemModelList:
+            customerDetailsEntity.getContactActionItems(isOffline: false));
+    entity = entity.copyWith(
+        isOffline: false,
+        customerDetailsEntity: customerDetailsEntity,
+        borrowerCoBorrowerTabs: entity.getBorrowerCoBorrowerTabs(),
+        accordionsEntity: entity.getAccordions(isExpanded: isExpanded));
+    return entity;
+  }
+
+  setUp(() {
+    mockAccountDetailsRepository = MockAccountDetailsRepository();
+    accountDetailsBloc = AccountDetailsBloc(mockAccountDetailsRepository);
+    accountDetailsEntity = getAccountDetails();
+  });
+
+  tearDown(() {
+    accountDetailsBloc.close();
+  });
+
+  group('AccountDetailsBloc', () {
+    test('Verify when GetAccountDetailsEvent is added', () async {
+      when(() => mockAccountDetailsRepository.fetchAccountDetails(
+              accountDetailsRequestModel: accountDetailsRequestModel))
+          .thenAnswer((_) => Future.value(
+                Success(accountDetailsEntity),
+              ));
+      accountDetailsBloc.add(GetAccountDetailsEvent(
+          accountDetailsRequestModel: accountDetailsRequestModel));
+      await untilCalled(() => mockAccountDetailsRepository.fetchAccountDetails(
+          accountDetailsRequestModel: accountDetailsRequestModel));
+      verify(() => mockAccountDetailsRepository.fetchAccountDetails(
+          accountDetailsRequestModel: accountDetailsRequestModel));
+    });
+
+    test(
+        'emits AccountDetailsCompletedState when GetAccountDetailsEvent is added',
+        () async {
+      when(() => mockAccountDetailsRepository.fetchAccountDetails(
+              accountDetailsRequestModel: accountDetailsRequestModel))
+          .thenAnswer((_) => Future.value(
+                Success(accountDetailsEntity),
+              ));
+      accountDetailsBloc.add(GetAccountDetailsEvent(
+          accountDetailsRequestModel: accountDetailsRequestModel));
+      final expectedStates = [
+        AccountDetailsInitialState(),
+        AccountDetailsCompletedState(
+            accountDetailsEntity: accountDetailsEntity),
+      ];
+      expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test('emits AccountDetailsFailedState when GetAccountDetailsEvent is added',
+        () async {
+      when(() => mockAccountDetailsRepository.fetchAccountDetails(
+              accountDetailsRequestModel: accountDetailsRequestModel))
+          .thenAnswer((_) => Future.value(
+                Fail(ErrorResponse('failure', [''])),
+              ));
+
+      accountDetailsBloc.add(GetAccountDetailsEvent(
+          accountDetailsRequestModel: accountDetailsRequestModel));
+      final expectedStates = [
+        AccountDetailsInitialState(),
+        const AccountDetailsFailedState(''),
+      ];
+      expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        'emits AccountDetailsCompletedState when AccountAccordionExpandEvent '
+        ' with is Expanded true is added', () async {
+      accountDetailsEntity = getAccountDetails(isExpanded: true);
+      accountDetailsBloc.accountDetailsEntity = accountDetailsEntity;
+      accountDetailsBloc.add(const AccountAccordionExpandEvent(
+          isExpanded: true, accordionIndex: 0));
+      final expectedStates = [
+        AccountDetailsCompletedState(
+            accountDetailsEntity: accountDetailsEntity),
+      ];
+      expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        'emits AccountDetailsCompletedState when AccountAccordionExpandEvent '
+        ' with is Expanded false is added', () {
+      accountDetailsEntity = getAccountDetails(isExpanded: false);
+      accountDetailsBloc.accountDetailsEntity = accountDetailsEntity;
+      accountDetailsBloc.add(const AccountAccordionExpandEvent(
+          isExpanded: false, accordionIndex: 0));
+      final expectedStates = [
+        AccountDetailsCompletedState(
+            accountDetailsEntity: accountDetailsEntity),
+      ];
+      expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
+    });
+  });
+}

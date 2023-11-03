@@ -2,8 +2,7 @@ import 'package:dls/assets/f_o_s_icons_icons.dart';
 import 'package:dls/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:fos_collection/features/account_details/domain/entities/contact_action_item_entity.dart';
-import 'package:fos_collection/features/account_details/presentation/ui/components/blue_nudge.dart';
+import 'package:fos_collection/core/collection_enums.dart';
 import 'package:fos_collection/features/account_details/presentation/ui/components/contact_action_item_widget.dart';
 import 'package:golden_toolkit/golden_toolkit.dart';
 

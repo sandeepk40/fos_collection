@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import "package:dls/colors/app_color.dart";
 import "package:dls/assets/app_asset.dart";
 import 'package:flutter_bloc/flutter_bloc.dart';
+import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/account_details/data/model/account_details_request_model.dart";
 import "package:fos_collection/features/account_details/presentation/bloc/account_details_bloc.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/account_details_accordions_widget.dart";
@@ -42,7 +43,7 @@ class AccountDetailsView extends StatelessWidget {
       backgroundColor: context.getColor(AppColor.primary_background_white),
       appBar: AppBarFullScreenWidget(
         titleWidget: Text(
-          'Account Details',
+          kAccountDetailsTitle,
           style: Theme.of(context).textTheme.titleMedium,
         ),
         centerTitle: false,
@@ -125,8 +126,7 @@ class AccountDetailsView extends StatelessWidget {
                         ),
                       );
                     } else {
-                      return const Expanded(
-                          child: Text("Something went wrong !..."));
+                      return const Expanded(child: Text(kFailedText));
                     }
                   },
                 ),

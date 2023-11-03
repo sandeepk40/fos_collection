@@ -30,7 +30,7 @@ void main() {
 
     entity = entity.copyWith(
         borrowerCoBorrowerTabs: entity.getBorrowerCoBorrowerTabs(),
-        accordionsEntity: entity.getAccordions(isExpanded: false));
+        accordionsEntity: entity.getAccordions());
     return entity;
   }
 

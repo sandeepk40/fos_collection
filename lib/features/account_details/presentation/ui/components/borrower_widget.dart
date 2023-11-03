@@ -3,22 +3,35 @@ import 'dart:collection';
 import 'package:dls/assets/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:fos_collection/features/account_details/presentation/ui/components/blue_nudge.dart';
+import 'package:fos_collection/features/account_details/presentation/ui/components/no_data_found_widget.dart';
 import 'package:fos_collection/features/account_details/presentation/ui/components/table_widget.dart';
 
 class BorrowerWidget extends StatelessWidget {
-  final String tableHeading;
-  final LinkedHashMap<String, String>? borrowerTableData;
   const BorrowerWidget(
       {super.key, required this.borrowerTableData, required this.tableHeading});
+  final String tableHeading;
+  final LinkedHashMap<String, String>? borrowerTableData;
 
   @override
   Widget build(BuildContext context) {
     return borrowerTableData != null
-        ? borrowerTableWidget()
-        : noDataFoundWidget();
+        ? BorrowerTableWidget(
+            borrowerTableData: borrowerTableData,
+            tableHeading: tableHeading,
+          )
+        : const NoDataFoundWidget();
   }
+}
 
-  Widget borrowerTableWidget() {
+class BorrowerTableWidget extends StatelessWidget {
+  const BorrowerTableWidget(
+      {Key? key, required this.borrowerTableData, required this.tableHeading})
+      : super(key: key);
+  final String tableHeading;
+  final LinkedHashMap<String, String>? borrowerTableData;
+
+  @override
+  Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(Constants.kSize24),
       child: SingleChildScrollView(
@@ -32,12 +45,6 @@ class BorrowerWidget extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-
-  Widget noDataFoundWidget() {
-    return const Center(
-      child: Text('No Data Found!'),
     );
   }
 }

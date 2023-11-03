@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:fos_collection/features/account_details/data/datasource/remote/account_details_api.dart';
+import 'package:fos_collection/features/account_details/data/model/account_details_request_model.dart';
 import 'package:fos_collection/features/account_details/data/model/account_details_response_model.dart';
 import 'package:fos_collection/features/account_details/data/repository_imp/account_details_repository_impl.dart';
 import 'package:fos_collection/features/account_details/domain/entities/account_details_entity.dart';
@@ -65,17 +66,17 @@ void main() {
           fatherName: '',
           mobileNumber: '9067588345',
           altMobileNumber: '7786745673',
-          currentAddress: borrower_details.Address(
+          currentAddress: borrower_details.AddressEntity(
               addressLine1: 'Aastha heights, B1-501, Near Wagheswar temple',
               addressLine2: 'Wagholi',
               city: 'Pune',
               state: 'Maharashtra'),
-          permanentAddress: borrower_details.Address(
+          permanentAddress: borrower_details.AddressEntity(
               addressLine1: 'Aastha heights, B1-501, Near Wagheswar temple',
               addressLine2: 'Wagholi',
               city: 'Pune',
               state: 'Maharashtra'),
-          officeAddress: borrower_details.Address(
+          officeAddress: borrower_details.AddressEntity(
               addressLine1: 'Hinjewadi Block-3',
               addressLine2: 'HInjewadi',
               city: 'Pune',
@@ -105,6 +106,7 @@ void main() {
     });
 
     test("Account Details Success Response", () async {
+      List<AccountDetailsData> dataList = [];
       var responseModel = AccountDetailsData(
         loanAccountNumber: "",
         coBorrowers: [
@@ -120,41 +122,55 @@ void main() {
           )
         ],
         primaryBorrower: PrimaryBorrower(
-          firstName: '',
-          mobileNumber: '',
-          middleName: '',
-          altMobileNumber: '',
-          lastName: '',
-          clusterId: '',
-          permanentAddress:
-              Address(state: '', addressLine2: '', addressLine1: '', city: ''),
-          segmentSubType: '',
-          segment: '',
-          officeAddress:
-              Address(state: '', addressLine2: '', addressLine1: '', city: ''),
-          isIndividual: true,
-          photo: '',
-          currentAddress:
-              Address(state: '', addressLine2: '', addressLine1: '', city: ''),
-          fatherName: '',
-        ),
+            firstName: '',
+            mobileNumber: '',
+            middleName: '',
+            altMobileNumber: '',
+            lastName: '',
+            clusterId: '',
+            permanentAddress: Address(
+                state: '', addressLine2: '', addressLine1: '', city: ''),
+            segmentSubType: '',
+            segment: '',
+            officeAddress: Address(
+                state: '', addressLine2: '', addressLine1: '', city: ''),
+            isIndividual: true,
+            photo: '',
+            currentAddress: Address(
+                state: '', addressLine2: '', addressLine1: '', city: ''),
+            fatherName: '',
+            representativeName: '',
+            representativeMobileNo: '',
+            representativeDesignation: '',
+            officePhoneNo: '',
+            placeOfBusinessAddress: Address(
+                state: '', addressLine2: '', addressLine1: '', city: ''),
+            registeredAddress: Address(
+                state: '', addressLine2: '', addressLine1: '', city: ''),
+            representativeEmail: '',
+            constitution: '',
+            entityName: ''),
       );
-      var response =
-          AccountDetailsResponseModel(status: 'success', data: responseModel);
+      dataList.add(responseModel);
+      var response = AccountDetailsResponseModel(
+          status: 'success',
+          accountData: AccountData(accountDetails: dataList));
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockAccountDetailsApi.fetchAccountDetails())
+      when(() => mockAccountDetailsApi.fetchAccountDetails(hpaNumber: ''))
           .thenAnswer((_) => Future.value(response));
 
-      Result<AccountDetailsEntity> result = await accountDetailsRepositoryImpl
-          .fetchAccountDetails(accountDetailsRequestModel: null); //Assert
+      Result<AccountDetailsEntity> result =
+          await accountDetailsRepositoryImpl.fetchAccountDetails(
+              accountDetailsRequestModel:
+                  AccountDetailsRequestModel(hpaNumber: '')); //Assert
       expect(result.status, Status.Success);
     });
 
     test("Allocated Account Failure Status", () async {
       var expectedResponse = AccountDetailsResponseModel(
-          status: 'failure', data: AccountDetailsData());
+          status: 'failure', accountData: AccountData(accountDetails: []));
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));

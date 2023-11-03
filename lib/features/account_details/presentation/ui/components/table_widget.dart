@@ -71,7 +71,7 @@ TableRow _buildTableRow(BuildContext context, String key, String value) {
         padding: const EdgeInsets.all(Constants.kPadding12),
         child: Text(value,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: context.getColor(AppColor.primary_shadow_black),
+                  color: context.getColor(AppColor.primary_dark_grey),
                 )),
       ),
     ],

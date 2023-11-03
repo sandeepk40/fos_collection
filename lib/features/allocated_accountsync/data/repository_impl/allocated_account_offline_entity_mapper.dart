@@ -1,5 +1,4 @@
 import 'package:intl/intl.dart';
-
 import 'package:fos_collection/core/collection_enums.dart';
 import 'package:fos_collection/features/allocated_accountsync/data/models/allocated_account_db.dart';
 import 'package:fos_collection/features/allocated_accountsync/domain/entities/allocated_account_offline_entity.dart';
@@ -9,15 +8,16 @@ class AllocatedAccountOfflineEntityMapper {
   static List<AllocatedAccountDB> mapToDbModel(
       List<AllocatedAccountOfflineEntity> accounts) {
     DateTime currentDate = DateTime.now();
-    currentDate = DateTime(currentDate.year, currentDate.month, currentDate.day);
+    currentDate =
+        DateTime(currentDate.year, currentDate.month, currentDate.day);
     return accounts
         .map((e) => AllocatedAccountDB(
               e.firstName,
               e.lastName,
               e.amount,
               e.riskRating?.dbValue ?? "",
-              e.loanAccountNumber,
               currentDate,
+              e.loanAccountNumber,
               e.accountStatus?.dbValue ?? "",
               middleName: e.middleName,
               currentDemand: e.currentDemand,
@@ -51,6 +51,7 @@ class AllocatedAccountOfflineEntityMapper {
               rollBack: e.rollBack,
               normalised: e.normalised,
               stabilised: e.stabilised,
+              vehicleRegNumber: e.vehicleRegNumber,
             ))
         .toList();
   }

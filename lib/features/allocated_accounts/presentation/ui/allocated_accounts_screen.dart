@@ -215,10 +215,9 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
               }
             },
             builder: (context, state) {
-              if (state is AllocatedAccountsLoadedState) {
-                if (state is SearchTapState) {
-                  return const SizedBox();
-                }
+              if (state is SearchTapState) {
+                return const SizedBox();
+              } else if (state is AllocatedAccountsLoadedState) {
                 if (state.listAccounts.isNotEmpty) {
                   return AllocatedAccountsListWidget(
                       listAccounts: state.listAccounts,

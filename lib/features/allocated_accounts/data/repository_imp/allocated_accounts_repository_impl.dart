@@ -96,8 +96,8 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             loanAccountNumber: account.hpaNumber,
             accountName:
                 '${account.firstName.toString()} ${(account.middleName ?? "")} ${account.lastName}',
-            amount: account.amount.toStringAsFixed(0),
-            currentDemand: account.currentDemand?.toStringAsFixed(0),
+            amount: CommonUtils.formatAmountWithCommas(account.amount),
+            currentDemand: CommonUtils.formatAmountWithCommas(account.currentDemand ?? 0),
             riskType: CommonUtils.getRiskType(account.riskRating),
             dDate: account.dDate != null
                 ? DateFormat(DateTimeHelper.dateFormat_ddMMMyyyy)

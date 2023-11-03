@@ -4,7 +4,7 @@ import 'package:fos_collection/features/account_filter/data/datasource/remote/al
 import 'package:fos_collection/features/account_filter/data/model/allocated_accounts_filters_db.dart';
 import 'package:fos_collection/features/account_filter/data/repository_imp/allocated_accounts_filters_repository_impl.dart';
 import 'package:fos_collection/features/account_filter/domain/entities/category_entity.dart';
-import 'package:fos_collection/features/account_filter/domain/repositories/filter_repository.dart';
+import 'package:fos_collection/features/account_filter/domain/repositories/allocated_accounts_filters_repository.dart';
 import 'package:mocktail/mocktail.dart';
 
 class MockFiltersDataSource extends Mock implements AllocatedAccountsFiltersRemoteDataSource {}

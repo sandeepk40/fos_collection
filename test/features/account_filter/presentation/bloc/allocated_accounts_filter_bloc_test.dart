@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fos_collection/features/account_filter/domain/entities/category_entity.dart';
-import 'package:fos_collection/features/account_filter/domain/repositories/filter_repository.dart';
+import 'package:fos_collection/features/account_filter/domain/repositories/allocated_accounts_filters_repository.dart';
 import 'package:fos_collection/features/account_filter/presentation/bloc/allocated_accounts_filter_bloc.dart';
 import 'package:mocktail/mocktail.dart';
 

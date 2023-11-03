@@ -1,0 +1,61 @@
+import 'package:dls/assets/constants.dart';
+import 'package:dls/theme/app_theme.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:fos_collection/features/allocated_accounts/presentation/ui/components/search_widget.dart';
+import 'package:golden_toolkit/golden_toolkit.dart';
+
+void main() {
+  var builder;
+
+  setUp(
+    () => {builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 1)},
+  );
+
+  Widget buildSearchWidgetWithXIcon() {
+    return Container(
+      height: 100,
+      color: Colors.white,
+      padding: const EdgeInsets.only(
+          left: Constants.kPadding12, right: Constants.kPadding12),
+      child: SearchWidget(
+        isClearText: false,
+        searchTextController: TextEditingController(),
+      ),
+    );
+  }
+
+  Widget buildSearchWidgetWithSearchIcon() {
+    return Container(
+      height: 100,
+      color: Colors.white,
+      padding: const EdgeInsets.only(
+          left: Constants.kPadding12, right: Constants.kPadding12),
+      child: SearchWidget(
+        isClearText: true,
+        searchTextController: TextEditingController(),
+      ),
+    );
+  }
+
+  testGoldens(
+    "Search Widget Test",
+    (tester) async {
+      builder
+        ..addScenario(
+          "Search Widget With SearchIcon",
+          buildSearchWidgetWithSearchIcon(),
+        )
+        ..addScenario(
+          "Search Widget With XIcon",
+          buildSearchWidgetWithXIcon(),
+        );
+
+      await tester.pumpWidgetBuilder(builder.build(),
+          wrapper: materialAppWrapper(
+            theme: AppTheme.lightTheme,
+          ));
+      await screenMatchesGolden(tester, "search_widget_golden_test");
+    },
+  );
+}

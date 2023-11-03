@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'package:equatable/equatable.dart';
 import 'package:bloc/bloc.dart';
-import 'package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart';
 import 'package:fos_collection/features/allocated_accounts/data/datasource/local/allocated_accounts_db_datasource.dart';
 import 'package:fos_collection/features/allocated_accounts/data/datasource/remote/allocated_account_api.dart';
 import 'package:fos_collection/features/allocated_accounts/data/repository_imp/allocated_accounts_repository_impl.dart';
@@ -11,6 +10,7 @@ import 'package:fos_collection/features/allocated_accounts/domain/repositories/a
 import 'package:network/networkmanager/dio_network_manager.dart';
 import 'package:network/repository/models/result.dart';
 import 'package:network/utils/connectivity_info.dart';
+
 part 'allocated_accounts_event.dart';
 part 'allocated_accounts_state.dart';
 
@@ -22,6 +22,7 @@ class AllocatedAccountsBloc
   int totalAllocatedAccounts = 0;
   bool isApiCall = false;
   List<AllocatedAccountEntity> listAccounts = [];
+  AllocatedAccountsReqEntity? accountsReqEntity ;
 
   AllocatedAccountsBloc([AllocatedAccountsRepository? accountListingRepo])
       : super(AllocatedAccountsInitialState()) {
@@ -36,7 +37,7 @@ class AllocatedAccountsBloc
 
   FutureOr<void> _resetAccountListing(ResetAllocatedAccountListEvent event,
       Emitter<AllocatedAccountsState> emit) async {
-    resetAllocatedAccountList();
+     resetAllocatedAccountList();
   }
 
   bool shouldMakeAPICall() {
@@ -59,9 +60,10 @@ class AllocatedAccountsBloc
               listAccounts: listAccounts,
               loadMore: true,
               totalAllocatedAccounts: totalAllocatedAccounts));
-      AllocatedAccountsReqEntity accountsReqEntity = AllocatedAccountsReqEntity(
-          pageNumber: currentPage,
-          pageSize: AllocatedAccountsConstants.kPageSize);
+      accountsReqEntity =  accountsReqEntity ?? (event.accountListingReqModel ?? AllocatedAccountsReqEntity());
+      accountsReqEntity?.pageNumber = currentPage;
+      accountsReqEntity?.pageSize = 10;
+
       final Result<AllocatedAccountDataEntity> result =
           await accountListingRepository
               .fetchAllocatedAccounts(accountsReqEntity);
@@ -103,5 +105,6 @@ class AllocatedAccountsBloc
     currentPage = 1;
     totalAllocatedAccounts = 0;
     isApiCall = false;
+    accountsReqEntity = null;
   }
 }

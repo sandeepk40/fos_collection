@@ -1,17 +1,23 @@
 import 'package:dls/assets/constants.dart';
 import 'package:flutter/material.dart';
-import 'package:fos_collection/features/allocated_accounts/domain/entities/main_filter_category_entity.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/search_filter_entity.dart';
 import 'package:fos_collection/features/allocated_accounts//presentation/ui/components/item_search_filter_widget.dart';
 
-class SearchFilterWidget extends StatelessWidget {
+import 'package:fos_collection/features/account_filter/domain/entities/category_entity.dart';
+import 'package:fos_collection/features/account_filter/presentation/bloc/allocated_accounts_filter_bloc.dart';
+import '../../../../account_filter/presentation/ui/screens/filter_screen.dart';
+
+class SearchFilterWidget extends StatefulWidget {
   final SearchFilterEntity searchFilterModel;
   final Function? itemSelection;
-  final Function(List<MainFilterCategoryEntity>)? selectedFilterClosure;
+  final Function(List<CategoryEntity>)? selectedFilterClosure;
   final double borderWidth;
   final double spaceBetweenItems;
+  List<CategoryEntity> selectedFilterList = [];
 
-  const SearchFilterWidget({
+   SearchFilterWidget({
     super.key,
     required this.searchFilterModel,
     this.itemSelection,
@@ -20,6 +26,20 @@ class SearchFilterWidget extends StatelessWidget {
     this.spaceBetweenItems = Constants.kSize10,
   });
 
+  @override
+  State<SearchFilterWidget> createState() => _SearchFilterWidgetState();
+}
+
+class _SearchFilterWidgetState extends State<SearchFilterWidget> {
+
+  updateCounter(int count){
+    setState(() {
+
+      widget.searchFilterModel.filterItem.isSelected = count >0;
+      widget.searchFilterModel.filterItem.count = count;
+    });
+
+  }
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -33,49 +53,103 @@ class SearchFilterWidget extends StatelessWidget {
           children: [
             GestureDetector(
                 onTap: () async {
-                  // context.read<SearchBloc>().add(SearchFilterCategoriesListEvent(
-                  //     isSelectedFilter: true, countFilter: '2'));
-                  //print("Filter Selected");
-                  // final List<MainFilterCategory> filterData= await showDialog(context: context, builder: (context) => FilterScreen());
-                  // selectedFilterClosure!(filterData);
+                  // Display bottom sheet for filters
+
+                  Future<List<CategoryEntity>?> future =
+                      showModalBottomSheet<List<CategoryEntity>>(
+                          context: context,
+                          isScrollControlled: true,
+                          shape: const RoundedRectangleBorder(
+                            borderRadius: BorderRadius.vertical(
+                              top: Radius.circular(Constants.kSize12),
+                            ),
+                          ),
+                          backgroundColor: Colors.white,
+                          clipBehavior: Clip.antiAliasWithSaveLayer,
+                          builder: (BuildContext context) {
+                            return SizedBox(
+                              height: MediaQuery.of(context).size.height * 0.75,
+                              child: BlocProvider(
+                                  create: (BuildContext context) {
+                                    AllocatedAccountsFilterBloc filterBloc = AllocatedAccountsFilterBloc();
+                                    filterBloc.selectedFilterList = widget.selectedFilterList;
+                                    return filterBloc;
+                                  },
+                                  child: FilterScreen(updateCounter )
+                            )
+                            );
+
+                          });
+                  // get response from filter bottom sheet
+                  future.then((List<CategoryEntity>? list)
+                  {
+                    widget.selectedFilterList = list ?? [];
+                    widget.selectedFilterClosure?.call(list ?? []);
+                  }
+                  );
                 },
                 child: SearchFilterItem(
-                    filterCategory: searchFilterModel.filterItem)),
-            SizedBox(width: spaceBetweenItems),
+                    filterCategory: widget.searchFilterModel.filterItem)
+            ),
+            SizedBox(width: widget.spaceBetweenItems),
             GestureDetector(
                 onTap: () {
-                  // context.read<SearchBloc>().add(SearchFilterCategoriesListEvent(
-                  //     isSelectedSort: true, countSort: '2'));
+                  Future<List<CategoryEntity>?> future =
+                  showModalBottomSheet<List<CategoryEntity>>(
+                      context: context,
+                      isScrollControlled: true,
+                      shape: const RoundedRectangleBorder(
+                        borderRadius: BorderRadius.vertical(
+                          top: Radius.circular(Constants.kSize12),
+                        ),
+                      ),
+                      backgroundColor: Colors.white,
+                      clipBehavior: Clip.antiAliasWithSaveLayer,
+                      builder: (BuildContext context) {
+                        return SizedBox(
+                            height: MediaQuery.of(context).size.height * 0.75,
+                            child: BlocProvider(
+                                create: (BuildContext context) {
+                                  AllocatedAccountsFilterBloc filterBloc = AllocatedAccountsFilterBloc();
+                                  filterBloc.selectedFilterList = widget.selectedFilterList;
+                                  return filterBloc;
+                                },
+                                child: FilterScreen(updateCounter )
+                            )
+                        );
+
+                      });
+                  // get response from filter bottom sheet
+                  future.then((List<CategoryEntity>? list)
+                  {
+                    widget.selectedFilterList = list!;
+                    widget.selectedFilterClosure!(list!);
+                  }
+                  );
                 },
+
                 child: SearchFilterItem(
-                    filterCategory: searchFilterModel.sortItem)),
-            SizedBox(width: spaceBetweenItems),
-            (searchFilterModel.listFilterCategories != null &&
-                    searchFilterModel.listFilterCategories!.isNotEmpty)
+                    filterCategory: widget.searchFilterModel.sortItem)),
+            SizedBox(width: widget.spaceBetweenItems),
+            (widget.searchFilterModel.listFilterCategories != null &&
+                    widget.searchFilterModel.listFilterCategories!.isNotEmpty)
                 ? ListView.separated(
                     separatorBuilder: (BuildContext context, int index) {
-                      return SizedBox(width: spaceBetweenItems);
+                      return SizedBox(width: widget.spaceBetweenItems);
                     },
                     scrollDirection: Axis.horizontal,
                     itemBuilder: (context, index) {
                       return GestureDetector(
                           onTap: () {
-                            // searchFilterModel.listFilterCategories!
-                            //     .forEach((f) => f.isSelected = false);
-                            // setState(() {
-                            //   searchFilterModel.listFilterCategories![index]
-                            //       .isSelected = true;
-                            // });
-                            // itemSelection?.call(
-                            //     searchFilterModel.listFilterCategories![index]);
+
                           },
                           child: SearchFilterItem(
-                              filterCategory: searchFilterModel
+                              filterCategory: widget.searchFilterModel
                                   .listFilterCategories![index]));
                     },
                     shrinkWrap: true,
                     // physics: NeverScrollableScrollPhysics(),
-                    itemCount: searchFilterModel.listFilterCategories!.length,
+                    itemCount: widget.searchFilterModel.listFilterCategories!.length,
                   )
                 : const SizedBox(),
           ],

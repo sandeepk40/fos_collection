@@ -1,0 +1,81 @@
+import "package:dls/theme/app_theme.dart";
+import "package:flutter/material.dart";
+import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/features/account_details/presentation/ui/components/accordion_widget.dart";
+import "package:golden_toolkit/golden_toolkit.dart";
+
+void main() {
+  var builder;
+
+  setUp(
+    () => {builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 1)},
+  );
+
+  testGoldens(
+    "Accordions Golden Test",
+    (tester) async {
+      builder
+        ..addScenario(
+          "AccordionWidget - Collapsed",
+          Flexible(
+            child: SizedBox(
+              height: 700,
+              width: 320,
+              child: ListView(
+                shrinkWrap: true,
+                children: [
+                  AccordionWidget(
+                    title: "Accordion 1 Collapsed",
+                    content: const SizedBox(),
+                    isExpanded: false,
+                    isEnable: false,
+                  ),
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  AccordionWidget(
+                    title: "Accordion 2 Collapsed",
+                    content: const SizedBox(),
+                    isExpanded: false,
+                    isEnable: false,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        )
+      ..addScenario(
+        "AccordionWidget - Expanded",
+        Flexible(
+          child: SizedBox(
+            height: 700,
+            width: 320,
+            child: ListView(
+              shrinkWrap: true,
+              children: [
+                AccordionWidget(
+                  title: "Accordion 1 Expanded",
+                  contentHeight: 50,
+                  content: const Text("Accordion Content"),
+                  isExpanded: true,
+                  isEnable: true,
+                ),
+                AccordionWidget(
+                  title: "Accordion 2 Collapsed",
+                  content: const SizedBox(),
+                  isExpanded: false,
+                  isEnable: false,
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      await tester.pumpWidgetBuilder(builder.build(),
+          wrapper: materialAppWrapper(
+            theme: AppTheme.lightTheme,
+          ));
+      await screenMatchesGolden(tester, "accordion_golden_test");
+    },
+  );
+}

@@ -55,6 +55,7 @@ class _SearchWidgetState extends State<SearchWidget> {
                   children: [
                     Expanded(
                       child: TextField(
+                        key: const ValueKey(AllocatedAccountsConstants.kSearchWidgetXIconKey),
                         controller: widget.searchTextController,
                         maxLength: AllocatedAccountsConstants.kMaxLength15,
                         cursorColor: context.getColor(AppColor.primary_black),
@@ -71,6 +72,7 @@ class _SearchWidgetState extends State<SearchWidget> {
                       ),
                     ),
                     IconButton(
+                      key: const ValueKey(AllocatedAccountsConstants.kSearchWidgetSearchIconKey),
                         icon: Icon(
                           widget.isClearText! ||
                                   (widget.searchTextController?.text.isEmpty ==

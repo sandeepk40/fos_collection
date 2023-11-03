@@ -1,6 +1,8 @@
 import 'dart:collection';
 
-class BorrowerDetailsEntity {
+import 'package:equatable/equatable.dart';
+
+class BorrowerDetailsEntity with EquatableMixin {
   //Individual
   String? firstName;
   String? lastName;
@@ -59,7 +61,7 @@ class BorrowerDetailsEntity {
 
   LinkedHashMap<String, String> borrowerDetails() {
     LinkedHashMap<String, String> borrowerTableData = LinkedHashMap();
-    if (isIndividual ?? false) {
+    if(isIndividual){
       borrowerTableData['CIF/Cluster ID'] = clusterId ?? '';
       borrowerTableData['Name'] = name();
       borrowerTableData['Permanent Address'] =
@@ -71,13 +73,14 @@ class BorrowerDetailsEntity {
       borrowerTableData['Customer Segmentation'] = segment ?? '';
       borrowerTableData['Customer Segmentation Sub-type'] =
           segmentSubType ?? '';
-    } else {
+    }else{
       borrowerTableData['CIF/Cluster ID'] = clusterId ?? '';
       borrowerTableData['Entity Name'] = entityName ?? '';
       borrowerTableData['Constitution'] = constitution ?? '';
       borrowerTableData['Registered Address'] =
           registeredAddress?.address() ?? '';
-      borrowerTableData['Business Address'] = businessAddress?.address() ?? '';
+      borrowerTableData['Business Address'] =
+          businessAddress?.address() ?? '';
       borrowerTableData['Office Phone Number'] = officePhoneNo ?? '';
       borrowerTableData['Representative Name'] = representativeName ?? '';
       borrowerTableData['Representative Designation'] =
@@ -89,9 +92,36 @@ class BorrowerDetailsEntity {
     }
     return borrowerTableData;
   }
+
+  @override
+  List<Object?> get props => [
+        firstName,
+        lastName,
+        middleName,
+        fatherName,
+        permanentAddress,
+        currentAddress,
+        officeAddress,
+        mobileNumber,
+        altMobileNumber,
+        segment,
+        segmentSubType,
+        clusterId,
+        borrowerTitle,
+        isIndividual,
+        representativeEmailId,
+        representativeMobileNo,
+        representativeDesignation,
+        representativeName,
+        officePhoneNo,
+        businessAddress,
+        registeredAddress,
+        constitution,
+        entityName,
+      ];
 }
 
-class AddressEntity {
+class AddressEntity with EquatableMixin {
   String? addressLine1;
   String? addressLine2;
   String? city;
@@ -102,4 +132,7 @@ class AddressEntity {
   String address() {
     return '$addressLine1, $addressLine2, $city, $state';
   }
+
+  @override
+  List<Object?> get props => [addressLine1, addressLine2, city, state];
 }

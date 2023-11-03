@@ -61,7 +61,7 @@ class BorrowerDetailsEntity with EquatableMixin {
 
   LinkedHashMap<String, String> borrowerDetails() {
     LinkedHashMap<String, String> borrowerTableData = LinkedHashMap();
-    if(isIndividual){
+    if (isIndividual) {
       borrowerTableData['CIF/Cluster ID'] = clusterId ?? '';
       borrowerTableData['Name'] = name();
       borrowerTableData['Permanent Address'] =
@@ -73,14 +73,13 @@ class BorrowerDetailsEntity with EquatableMixin {
       borrowerTableData['Customer Segmentation'] = segment ?? '';
       borrowerTableData['Customer Segmentation Sub-type'] =
           segmentSubType ?? '';
-    }else{
+    } else {
       borrowerTableData['CIF/Cluster ID'] = clusterId ?? '';
       borrowerTableData['Entity Name'] = entityName ?? '';
       borrowerTableData['Constitution'] = constitution ?? '';
       borrowerTableData['Registered Address'] =
           registeredAddress?.address() ?? '';
-      borrowerTableData['Business Address'] =
-          businessAddress?.address() ?? '';
+      borrowerTableData['Business Address'] = businessAddress?.address() ?? '';
       borrowerTableData['Office Phone Number'] = officePhoneNo ?? '';
       borrowerTableData['Representative Name'] = representativeName ?? '';
       borrowerTableData['Representative Designation'] =

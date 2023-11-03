@@ -18,6 +18,3 @@ class ContactActionItemEntity with EquatableMixin {
   List<Object?> get props =>
       [iconData, isEnabled, label, contactActionItemType];
 }
-
-
-

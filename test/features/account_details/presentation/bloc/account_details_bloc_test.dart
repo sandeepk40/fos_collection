@@ -33,10 +33,10 @@ void main() {
         middleName: '',
         lastName: '',
         mobileNumber: '',
-        currentAddress:
-            Address(addressLine1: '', addressLine2: '', city: '', state: ''),
-        permanentAddress:
-            Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+        currentAddress: AddressEntity(
+            addressLine1: '', addressLine2: '', city: '', state: ''),
+        permanentAddress: AddressEntity(
+            addressLine1: '', addressLine2: '', city: '', state: ''),
       ),
       CoBorrowerGuarantorEntity(
         title: title,
@@ -44,10 +44,10 @@ void main() {
         middleName: '',
         lastName: '',
         mobileNumber: '',
-        currentAddress:
-            Address(addressLine1: '', addressLine2: '', city: '', state: ''),
-        permanentAddress:
-            Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+        currentAddress: AddressEntity(
+            addressLine1: '', addressLine2: '', city: '', state: ''),
+        permanentAddress: AddressEntity(
+            addressLine1: '', addressLine2: '', city: '', state: ''),
       ),
       CoBorrowerGuarantorEntity(
         title: title,
@@ -55,10 +55,10 @@ void main() {
         middleName: '',
         lastName: '',
         mobileNumber: '',
-        currentAddress:
-            Address(addressLine1: '', addressLine2: '', city: '', state: ''),
-        permanentAddress:
-            Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+        currentAddress: AddressEntity(
+            addressLine1: '', addressLine2: '', city: '', state: ''),
+        permanentAddress: AddressEntity(
+            addressLine1: '', addressLine2: '', city: '', state: ''),
       ),
     ];
     return coBorrowers;
@@ -77,12 +77,12 @@ void main() {
           fatherName: '',
           mobileNumber: '',
           altMobileNumber: '',
-          currentAddress:
-              Address(addressLine1: '', addressLine2: '', city: '', state: ''),
-          permanentAddress:
-              Address(addressLine1: '', addressLine2: '', city: '', state: ''),
-          officeAddress:
-              Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+          currentAddress: AddressEntity(
+              addressLine1: '', addressLine2: '', city: '', state: ''),
+          permanentAddress: AddressEntity(
+              addressLine1: '', addressLine2: '', city: '', state: ''),
+          officeAddress: AddressEntity(
+              addressLine1: '', addressLine2: '', city: '', state: ''),
           segment: '',
           segmentSubType: '');
     } else {
@@ -92,10 +92,10 @@ void main() {
         clusterId: '',
         entityName: '',
         constitution: '',
-        registeredAddress:
-            Address(addressLine1: '', addressLine2: '', city: '', state: ''),
-        businessAddress:
-            Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+        registeredAddress: AddressEntity(
+            addressLine1: '', addressLine2: '', city: '', state: ''),
+        businessAddress: AddressEntity(
+            addressLine1: '', addressLine2: '', city: '', state: ''),
         officePhoneNo: '',
         representativeName: '',
         representativeDesignation: '',

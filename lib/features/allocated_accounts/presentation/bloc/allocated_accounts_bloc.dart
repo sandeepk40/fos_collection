@@ -149,7 +149,7 @@ class AllocatedAccountsBloc
     ));
   }
 
-  resetAllocatedAccountList() {
+  void resetAllocatedAccountList() {
     listAccounts = [];
     currentPage = 1;
     totalAllocatedAccounts = 0;

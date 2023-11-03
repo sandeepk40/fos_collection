@@ -54,7 +54,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
             CustomerDetailsEntity()); //TODO get details from db source
   }
 
-  mapAccountDetailsEntity(AccountDetailsData accountDetailsData) {
+  AccountDetailsEntity mapAccountDetailsEntity(AccountDetailsData accountDetailsData) {
     return AccountDetailsEntity(
         isOffline: false,
         customerDetailsEntity: CustomerDetailsEntity(

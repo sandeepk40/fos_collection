@@ -4,7 +4,7 @@ import '../../model/allocated_accounts_filters_db.dart';
 
 
 abstract class AllocatedAccountsFiltersDbDataSource {
-  saveFilters(List<AllocatedAccountsFilterDB> filterData);
+  bool saveFilters(List<AllocatedAccountsFilterDB> filterData);
   List<AllocatedAccountsFilterDB> fetchFilters();
 }
 
@@ -22,7 +22,7 @@ class AllocatedAccountsFiltersDbDataSourceImpl extends AllocatedAccountsFiltersD
   }
 
   @override
-  saveFilters(List<AllocatedAccountsFilterDB> filterData) {
+  bool saveFilters(List<AllocatedAccountsFilterDB> filterData) {
     if (filterData.isNotEmpty) {
       try {
         realm.write(() {
@@ -34,6 +34,7 @@ class AllocatedAccountsFiltersDbDataSourceImpl extends AllocatedAccountsFiltersD
         return false;
       }
     }
+    return false;
   }
 
   @override

@@ -32,14 +32,14 @@ class SearchFilterWidget extends StatefulWidget {
 
 class _SearchFilterWidgetState extends State<SearchFilterWidget> {
 
-  updateCounter(int count){
+  void updateCounter(int count){
     setState(() {
 
       widget.searchFilterModel.filterItem.isSelected = count >0;
       widget.searchFilterModel.filterItem.count = count;
     });
-
   }
+
   @override
   Widget build(BuildContext context) {
     return SizedBox(

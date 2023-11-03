@@ -9,7 +9,7 @@ import 'package:fos_collection/features/account_details/domain/entities/borrower
 as borrower_details;
 
 class CallCustomerScenario{
-  checkForSingleContact(BorrowerDetailsEntity? borrowerDetailsEntity) {
+  int checkForSingleContact(BorrowerDetailsEntity? borrowerDetailsEntity) {
     int isSingleContact = 0;
     if(borrowerDetailsEntity!.mobileNumber.toString().isEmpty){
       isSingleContact++;
@@ -20,7 +20,7 @@ class CallCustomerScenario{
     return isSingleContact;
   }
 
-  validMobilenumber(String number){
+  bool validMobilenumber(String number){
     try{
         int.parse(number.replaceAll("+", ""));
         return true;

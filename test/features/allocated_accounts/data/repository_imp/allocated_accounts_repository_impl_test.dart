@@ -65,7 +65,7 @@ void main() {
     );
     listAllocatedAccounts.add(allocatedAccountEntity);
 
-    getSuccessResponseAccordingCaseType(String caseType,
+    AllocatedAccountRespModel getSuccessResponseAccordingCaseType(String caseType,
         {String bdDate = '', String lastEmiDate = '', String dlDate = ''}) {
       var resModel1 = AllocatedAccountModel(
           loanAccountNumber: '',

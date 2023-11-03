@@ -22,6 +22,9 @@ class AllocatedAccountsBloc
   int totalAllocatedAccounts = 0;
   bool isApiCall = false;
   List<AllocatedAccountEntity> listAccounts = [];
+  AllocatedAccountsReqEntity? accountsReqEntity;
+  bool isSearchEnabled = false;
+  String? searchText;
 
   AllocatedAccountsBloc([AllocatedAccountsRepository? accountListingRepo])
       : super(AllocatedAccountsInitialState()) {
@@ -32,6 +35,8 @@ class AllocatedAccountsBloc
             allocatedAccountApi: AllocatedAccountApi(DioClient().dio));
     on<GetAllocatedAccountsEvent>(_fetchAccountListing);
     on<ResetAllocatedAccountListEvent>(_resetAccountListing);
+    on<OnSearchWidgetTapEvent>(_onTapSearchIcon);
+    on<OnSearchIconTapEvent>(_fetchAccountListingOnSearch);
   }
 
   FutureOr<void> _resetAccountListing(ResetAllocatedAccountListEvent event,
@@ -39,8 +44,45 @@ class AllocatedAccountsBloc
     resetAllocatedAccountList();
   }
 
+  FutureOr<void> _onTapSearchIcon(OnSearchWidgetTapEvent event,
+      Emitter<AllocatedAccountsState> emit) async {
+    isSearchEnabled = event.isSearchWidgetEnabled!;
+    if (event.isSearchWidgetEnabled!) {
+      emit(SearchTapState());
+    } else {
+      final Result<AllocatedAccountDataEntity> result =
+      await accountListingRepository
+          .fetchAllocatedAccounts(accountsReqEntity);
+      if (result is Success<AllocatedAccountDataEntity>) {
+        listAccounts.clear();
+        handleAllocatedAccountsSuccess(emit, result.data);
+      } else if (result is Fail) {
+        handleAllocatedAccountsFailure(emit, result as Fail);
+      }
+    }
+  }
+
   bool shouldMakeAPICall() {
     return currentPage == 1 || listAccounts.length < totalAllocatedAccounts;
+  }
+
+  FutureOr<void> _fetchAccountListingOnSearch(
+      OnSearchIconTapEvent event, Emitter<AllocatedAccountsState> emit) async {
+    searchText = event.searchText?.toUpperCase();
+    AllocatedAccountsReqEntity accountsReqEntity = AllocatedAccountsReqEntity(
+        pageNumber: currentPage,
+        pageSize: 10,
+        searchText: searchText);
+    final Result<AllocatedAccountDataEntity> result =
+    await accountListingRepository
+        .fetchAllocatedAccounts(accountsReqEntity);
+    if (result is Success<AllocatedAccountDataEntity>) {
+      listAccounts.clear();
+      emit(const AllocatedAccountsInitialState());
+      handleAllocatedAccountsSuccess(emit, result.data);
+    } else if (result is Fail) {
+      handleAllocatedAccountsFailure(emit, result as Fail);
+    }
   }
 
   FutureOr<void> _fetchAccountListing(GetAllocatedAccountsEvent event,
@@ -54,8 +96,9 @@ class AllocatedAccountsBloc
     if (shouldMakeAPICall()) {
       isApiCall = true;
       isInitial
-          ? emit(AllocatedAccountsInitialState())
+          ? emit(AllocatedAccountsInitialState(isSearched: isSearchEnabled))
           : emit(AllocatedAccountsLoadedState(
+          isSearched: isSearchEnabled,
               listAccounts: listAccounts,
               loadMore: true,
               totalAllocatedAccounts: totalAllocatedAccounts));

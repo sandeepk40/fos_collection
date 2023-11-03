@@ -8,7 +8,25 @@ abstract class AllocatedAccountsEvent extends Equatable {
   List<Object> get props => [];
 }
 
-class GetAllocatedAccountsEvent extends AllocatedAccountsEvent {}
+class GetAllocatedAccountsEvent extends AllocatedAccountsEvent {
+  GetAllocatedAccountsEvent({this.accountListingReqModel});
+
+  final AllocatedAccountsReqEntity? accountListingReqModel;
+
+  @override
+  List<Object> get props {
+    return [accountListingReqModel ?? 'default_value']; // Use a default value if it's null
+  }
+}
 
 class ResetAllocatedAccountListEvent extends AllocatedAccountsEvent {}
 
+class OnSearchWidgetTapEvent extends AllocatedAccountsEvent{
+  final bool? isSearchWidgetEnabled;
+  const OnSearchWidgetTapEvent({this.isSearchWidgetEnabled});
+}
+
+class OnSearchIconTapEvent extends AllocatedAccountsEvent{
+  final String? searchText;
+  const OnSearchIconTapEvent({this.searchText});
+}

@@ -8,7 +8,7 @@ import 'package:fos_collection/features/account_details/domain/entities/account_
 import 'package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart';
 import 'package:fos_collection/features/account_details/presentation/ui/components/borrower_contact_widget.dart';
 import 'package:fos_collection/features/account_details/presentation/ui/components/contact_action_item_widget.dart';
-import "package:url_launcher/url_launcher.dart";
+//import "package:url_launcher/url_launcher.dart";
 
 class CustomerDetailsWidget extends StatelessWidget {
   final AccountDetailsEntity accountDetailsEntity;

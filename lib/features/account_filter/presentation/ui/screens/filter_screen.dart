@@ -42,18 +42,20 @@ class _FilterScreenState extends State<FilterScreen> {
       body: SafeArea(
         child: Column(
           children: [
-             Container(
-                height: Constants.kPadding26,
-                child: const Expanded(
-                    child: Center(
-                        child: SizedBox(
-                            height: 3,
-                            width: 80,
-                            child: DecoratedBox(
-                              decoration: BoxDecoration(
-                                  color: AppColors.primaryBackgroundGrey),
-                            ))))),
-            Container(
+            const SizedBox(
+              height: Constants.kPadding26,
+              child: Center(
+                child: SizedBox(
+                  height: 3,
+                  width: 80,
+                  child: DecoratedBox(
+                    decoration:
+                        BoxDecoration(color: AppColors.primaryBackgroundGrey),
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(
               height: Constants.kPadding48,
               child: Row(
                 children: [
@@ -74,10 +76,10 @@ class _FilterScreenState extends State<FilterScreen> {
                 ],
               ),
             ),
-            Container(
+            const SizedBox(
               height: Constants.kSize1_2,
               width: double.infinity,
-              child: const DecoratedBox(
+              child: DecoratedBox(
                 decoration: BoxDecoration(color: Colors.grey),
               ),
             ),
@@ -136,6 +138,5 @@ class _FilterScreenState extends State<FilterScreen> {
     Future.delayed(Duration.zero, () {
       Navigator.pop(context, widget.listOfFilterData);
     });
-
   }
 }

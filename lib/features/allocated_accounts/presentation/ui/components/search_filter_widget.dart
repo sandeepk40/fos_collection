@@ -73,8 +73,7 @@ class _SearchFilterWidgetState extends State<SearchFilterWidget> {
                                   create: (BuildContext context) {
                                     AllocatedAccountsFilterBloc filterBloc = AllocatedAccountsFilterBloc();
                                     filterBloc.selectedFilterList = widget.selectedFilterList;
-                                        filterBloc.add(FetchAllocatedAccountsFilterDataEvent());
-                                        return filterBloc;
+                                    return filterBloc;
                                   },
                                   child: FilterScreen(updateCounter )
                             )
@@ -113,7 +112,6 @@ class _SearchFilterWidgetState extends State<SearchFilterWidget> {
                                 create: (BuildContext context) {
                                   AllocatedAccountsFilterBloc filterBloc = AllocatedAccountsFilterBloc();
                                   filterBloc.selectedFilterList = widget.selectedFilterList;
-                                  filterBloc.add(FetchAllocatedAccountsFilterDataEvent());
                                   return filterBloc;
                                 },
                                 child: FilterScreen(updateCounter )

@@ -21,7 +21,7 @@ class AllocatedAccountsFilterBloc extends Bloc<AllocatedAccountsFilterEvent, All
   List<CategoryEntity>? selectedFilterList =[];
   AllocatedAccountsFilterBloc([AllocatedAccountsFiltersRepository? filterRepositoryObject]) : super(FilterInitial()) {
     filterRepository = filterRepositoryObject ?? AllocatedAccountsFiltersRepositoryImpl(AllocatedAccountsFiltersDataSourceImpl(), AllocatedAccountsFiltersDbDataSourceImpl());
-    on<AllocatedAccountsFilterEvent>(_fetchAllocatedAccountsFilters);
+    on<FetchAllocatedAccountsFilterDataEvent>(_fetchAllocatedAccountsFilters);
     on<ClearAllAllocatedAccountsFilterDataEvent>(_clearAllocatedAccountsFilters);
   }
 

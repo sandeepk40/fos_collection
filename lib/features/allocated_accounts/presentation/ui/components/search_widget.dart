@@ -56,12 +56,12 @@ class _SearchWidgetState extends State<SearchWidget> {
                     Expanded(
                       child: TextField(
                         controller: widget.searchTextController,
-                        maxLength: 15,
+                        maxLength: Constants.kMaxChars15,
                         cursorColor: context.getColor(AppColor.primary_black),
                         keyboardType: TextInputType.text,
                         inputFormatters: [
-                          FilteringTextInputFormatter.allow(
-                              RegExp("[0-9a-zA-Z]"))
+                          FilteringTextInputFormatter.allow(RegExp(
+                              AllocatedAccountsConstants.kSearchRegXText))
                         ],
                         decoration: const InputDecoration(
                             counterText: "",

@@ -150,6 +150,47 @@ void main() {
       expect(result.status, Status.Success);
     });
 
+    test("Allocated Account Search Success Response", () async {
+      var resModel1 = AllocatedAccountModel(
+          loanAccountNumber: 'LOREM123456354',
+          firstName: '',
+          middleName: '',
+          fatherName: '',
+          lastName: '',
+          accountStatus: 'PD',
+          overdueDemand: 0,
+          currentDemand: 0,
+          riskRating: '',
+          openingDPD: '',
+          currentDPD: '',
+          isCCReferred: false,
+          dueDate: '',
+          badDebtDate: '',
+          lastEMIDate: '',
+          dlDate: '',
+          disposalLossAmount: 0,
+          disposalLossDate: '');
+      var response = AllocatedAccountRespModel(
+          status: 'success',
+          data: AllocatedAccountDataResp(
+              allocatedAccounts: [resModel1], totalCount: 1));
+      AllocatedAccountsReqEntity allocatedAccountsReqEntity =
+          AllocatedAccountsReqEntity(
+              pageNumber: 1, pageSize: 10, searchText: 'LOREM123456354');
+      // Stub the `sound` method.
+      when(() => mockNetworkConnectivityInfo.isConnected())
+          .thenAnswer((_) => Future.value(true));
+      when(() => mockAllocatedAccountApi.fetchAllocatedAccounts(
+              searchText: 'LOREM123456354',pageNumber: 1, pageSize: 10,))
+          .thenAnswer((_) => Future.value(response));
+
+      Result<AllocatedAccountDataEntity> result =
+          await allocatedAccountsRepositoryImpl
+              .fetchAllocatedAccounts(allocatedAccountsReqEntity);
+      //Assert
+      expect(result.status, Status.Success);
+    });
+
     test("Allocated Account Failure Status", () async {
       var expectedResponse = AllocatedAccountRespModel(
           status: 'failure',

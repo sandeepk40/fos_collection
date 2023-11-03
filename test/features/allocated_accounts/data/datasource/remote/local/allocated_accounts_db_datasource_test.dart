@@ -202,6 +202,37 @@ void main() {
           expect(result, isEmpty);
         });
 
+    test(
+      'fetchAccountListing with Search Data',
+          () {
+        // Arrange
+        const currentPage = 1;
+        const itemsPerPage = 10;
+
+        AllocatedAccountsReqEntity allocatedAccountsReqEntity =
+        AllocatedAccountsReqEntity();
+        allocatedAccountsReqEntity.searchText = 'LOREM123456354';
+
+        when(() => mockResults.toList()).thenReturn([]);
+        // Mocking the query method to return mockResults
+        when(() => mockRealm.query<AllocatedAccountDB>(
+            'hpaNumber == \$0 OR vehicleRegNumber == \$0 LIMIT(1)',
+            [allocatedAccountsReqEntity.searchText]))
+            .thenAnswer((_) => mockResults);
+        // Act
+        final result = dataSource.fetchAccountListing(
+          currentPage,
+          itemsPerPage,
+          null,
+          searchText: allocatedAccountsReqEntity.searchText,
+        );
+
+        // Assert
+        expect(result, isA<List<AllocatedAccountDB>>());
+        expect(result, isEmpty);
+      },
+    );
+
 
   });
 

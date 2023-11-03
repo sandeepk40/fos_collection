@@ -115,6 +115,7 @@ class AllocatedAccountOfflineEntityMapper {
         // lastRecieptDate: lastRecieptDate,
         // totalOutstanding: e.totalOutstanding,
         // ccReferredDate: ccReferredDate,
+        vehicleRegNumber: e.vehicleRegNumber,
       );
     }).toList();
   }

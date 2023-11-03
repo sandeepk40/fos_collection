@@ -78,6 +78,45 @@ void main() {
     });
 
     test(
+        'emits AllocatedAccountsLoadedState when OnSearchIconTapEvent is added',
+        () async {
+      // Arrange
+      when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
+          .thenAnswer(
+        (_) => Future.value(
+          Success(AllocatedAccountDataEntity(
+            listAllocatedAccounts,
+            10,
+          )),
+        ),
+      );
+      // Act
+      allocatedAccountsBloc
+          .add(const OnSearchIconTapEvent(searchText: 'LOREM123456354'));
+      await untilCalled(
+          () => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()));
+      // Assert
+      verify(
+          () => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()));
+    });
+
+    test('Emit Error States Verify when OnSearchIconTapEvent is added',
+        () async {
+      when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
+          .thenAnswer((_) => Future.value(
+                Fail(ErrorResponse("", [""])),
+              ));
+      // Act
+      allocatedAccountsBloc
+          .add(const OnSearchIconTapEvent(searchText: 'LOREM123456354'));
+      // Create an instance of Failure with the same message.
+      final expectedStates = [
+        const AllocatedAccountsErrorState(""),
+      ];
+      expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
         'emits AllocatedAccountsLoadedState with Allocated Accounts List Empty when GetAllocatedAccountsEvent is added',
         () async {
       // Arrange
@@ -185,6 +224,88 @@ void main() {
       expect(allocatedAccountsBloc.totalAllocatedAccounts, 0);
       expect(allocatedAccountsBloc.isApiCall, false);
       expect(allocatedAccountsBloc.listAccounts, isEmpty);
+    });
+
+    test('Reset AllocatedAccountList Event should reset bloc properties', () {
+      // Arrange
+      allocatedAccountsBloc.currentPage = 2;
+      allocatedAccountsBloc.totalAllocatedAccounts = 20;
+      allocatedAccountsBloc.isApiCall = true;
+      allocatedAccountsBloc.listAccounts = [/* some data */];
+
+      allocatedAccountsBloc.add(ResetAllocatedAccountListEvent());
+
+      // Act
+      allocatedAccountsBloc.resetAllocatedAccountList();
+
+      // Assert
+      expect(allocatedAccountsBloc.currentPage, 1);
+      expect(allocatedAccountsBloc.totalAllocatedAccounts, 0);
+      expect(allocatedAccountsBloc.isApiCall, false);
+      expect(allocatedAccountsBloc.listAccounts, isEmpty);
+    });
+
+    test('Emit States Verify when OnSearchWidgetTapEvent is added', () async {
+      // Arrange
+      when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
+          .thenAnswer(
+        (_) => Future.value(
+          Success(AllocatedAccountDataEntity(
+            listAllocatedAccounts,
+            10,
+          )),
+        ),
+      );
+      // Act
+      allocatedAccountsBloc
+          .add(OnSearchWidgetTapEvent(isSearchWidgetEnabled: false));
+      final expectedStates = [
+        AllocatedAccountsLoadedState(
+            listAccounts: listAllocatedAccounts,
+            loadMore: false,
+            totalAllocatedAccounts: 10)
+      ];
+      expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test('Emit States Verify when OnSearchWidgetTapEvent is added', () async {
+      // Arrange
+      when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
+          .thenAnswer(
+        (_) => Future.value(
+          Success(AllocatedAccountDataEntity(
+            listAllocatedAccounts,
+            10,
+          )),
+        ),
+      );
+      // Act
+      allocatedAccountsBloc
+          .add(OnSearchWidgetTapEvent(isSearchWidgetEnabled: true));
+      final expectedStates = [
+        SearchTapState(),
+        AllocatedAccountsLoadedState(
+            listAccounts: listAllocatedAccounts,
+            loadMore: false,
+            totalAllocatedAccounts: 10)
+      ];
+      expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test('Emit Error States Verify when OnSearchWidgetTapEvent is added',
+        () async {
+      when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
+          .thenAnswer((_) => Future.value(
+                Fail(ErrorResponse("", [""])),
+              ));
+      // Act
+      allocatedAccountsBloc
+          .add(OnSearchWidgetTapEvent(isSearchWidgetEnabled: false));
+      // Create an instance of Failure with the same message.
+      final expectedStates = [
+         const AllocatedAccountsErrorState(""),
+      ];
+      expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
     });
   });
 }

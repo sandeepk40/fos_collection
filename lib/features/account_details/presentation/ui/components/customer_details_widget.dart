@@ -3,6 +3,7 @@ import 'package:dls/colors/app_color.dart';
 import 'package:dls/colors/app_theme_context_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:fos_collection/core/constants/app_colors.dart';
+import 'package:fos_collection/core/constants/app_strings.dart';
 import 'package:fos_collection/features/account_details/domain/entities/account_details_entity.dart';
 import 'package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart';
 import 'package:fos_collection/features/account_details/presentation/ui/components/borrower_contact_widget.dart';
@@ -33,13 +34,15 @@ class CustomerDetailsWidget extends StatelessWidget {
             tileColor: kLightGreyColor,
             leading: const CircleAvatar(child: Icon(Icons.person)),
             title: Text(
-              "${accountDetailsEntity.customerDetailsEntity?.name()}",
+              accountDetailsEntity.borrowerDetailsEntity?.isIndividual ?? false
+                  ? "${accountDetailsEntity.customerDetailsEntity?.name()}"
+                  : "${accountDetailsEntity.borrowerDetailsEntity?.representativeName}",
               style: Theme.of(context).textTheme.displayLarge?.copyWith(
                   fontWeight: FontWeight.w600,
-                  fontSize: 16,
+                  fontSize: Constants.kSize16,
                   color: context.getColor(AppColor.primary_shadow_black)),
             ),
-            subtitle: Text('HPA: $hpaNumber',
+            subtitle: Text('$kHpa $hpaNumber',
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: context.getColor(AppColor.primary_shadow_black))),
           ),

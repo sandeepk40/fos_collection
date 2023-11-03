@@ -2,6 +2,7 @@ import 'package:dls/assets/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:fos_collection/features/account_details/domain/entities/co_borrower_guarantor_entity.dart';
 import 'package:fos_collection/features/account_details/presentation/ui/components/blue_nudge.dart';
+import 'package:fos_collection/features/account_details/presentation/ui/components/no_data_found_widget.dart';
 import 'package:fos_collection/features/account_details/presentation/ui/components/table_widget.dart';
 
 class CoBorrowerGuarantorWidget extends StatelessWidget {
@@ -13,9 +14,7 @@ class CoBorrowerGuarantorWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return coBorrowerGuarantorTableData!.isNotEmpty
         ? coBorrowerGuarantorListWidget()
-        : const Center(
-            child: Text('No Data Found!'),
-          );
+        : const NoDataFoundWidget();
   }
 
   Widget coBorrowerGuarantorListWidget() {

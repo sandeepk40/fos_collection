@@ -66,11 +66,11 @@ class AccountDetailsEntity with EquatableMixin {
         accordionsEntity: accordionsEntity ?? this.accordionsEntity);
   }
 
-  List<AccordionEntity>? getAccordions({bool isExpanded = false}) {
+  List<AccordionEntity>? getAccordions() {
     accordionsEntity = [
       AccordionEntity(
           isEnable: true,
-          isExpanded: isExpanded,
+          isExpanded: false,
           title: 'Borrower/Co-Borrower/Guarantor',
           accordionType: AccAccordionType.borrorwerCoborrower),
       AccordionEntity(

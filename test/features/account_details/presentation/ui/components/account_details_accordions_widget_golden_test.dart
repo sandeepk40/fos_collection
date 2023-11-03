@@ -56,7 +56,7 @@ void main() {
         AccountDetailsEntity(borrowerDetailsEntity: borrwerEntity);
     entity = entity.copyWith(
         borrowerCoBorrowerTabs: entity.getBorrowerCoBorrowerTabs(),
-        accordionsEntity: entity.getAccordions(isExpanded: isExpanded));
+        accordionsEntity: entity.getAccordions());
     return entity;
   }
 

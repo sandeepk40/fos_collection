@@ -116,7 +116,7 @@ void main() {
         isOffline: false,
         customerDetailsEntity: customerDetailsEntity,
         borrowerCoBorrowerTabs: entity.getBorrowerCoBorrowerTabs(),
-        accordionsEntity: entity.getAccordions(isExpanded: isExpanded));
+        accordionsEntity: entity.getAccordions());
     return entity;
   }
 

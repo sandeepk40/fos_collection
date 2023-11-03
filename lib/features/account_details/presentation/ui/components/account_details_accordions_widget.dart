@@ -1,6 +1,7 @@
 import 'package:dls/assets/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fos_collection/core/collection_enums.dart';
 import 'package:fos_collection/features/account_details/domain/entities/accordion_entity.dart';
 import 'package:fos_collection/features/account_details/domain/entities/account_details_entity.dart';
 import 'package:fos_collection/features/account_details/presentation/bloc/account_details_bloc.dart';

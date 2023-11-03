@@ -6,8 +6,8 @@ class CoBorrowerGuarantorEntity {
   String? firstName;
   String? lastName;
   String? middleName;
-  Address? permanentAddress;
-  Address? currentAddress;
+  AddressEntity? permanentAddress;
+  AddressEntity? currentAddress;
   String? mobileNumber;
   String? title;
 

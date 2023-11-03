@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:fos_collection/core/collection_enums.dart';
 
 class ContactActionItemEntity {
   IconData iconData;
@@ -14,14 +15,5 @@ class ContactActionItemEntity {
   });
 }
 
-enum ContactActionItemType{
-  call,
-  whatsApp,
-  sms,
-  location,
-  viewStatCard,
-  recordPTPMOM,
-  collectPayment,
-  paymentLink
-}
+
 

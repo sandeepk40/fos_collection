@@ -1,4 +1,6 @@
 import 'package:dls/assets/f_o_s_icons_icons.dart';
+import 'package:fos_collection/core/collection_enums.dart';
+import 'package:fos_collection/core/constants/app_strings.dart';
 import 'package:fos_collection/features/account_details/domain/entities/contact_action_item_entity.dart';
 
 class CustomerDetailsEntity {
@@ -26,42 +28,42 @@ class CustomerDetailsEntity {
     contactActionItemModelList = [
       ContactActionItemEntity(
           iconData: FOSIcons.phone_icon,
-          label: "Call",
+          label: kCall,
           isEnabled: true,
           contactActionItemType: ContactActionItemType.call),
       ContactActionItemEntity(
           iconData: FOSIcons.whatsapp_icon,
-          label: "WhatsApp",
+          label: kWhatsapp,
           isEnabled: !isOffline,
           contactActionItemType: ContactActionItemType.whatsApp),
       ContactActionItemEntity(
           iconData: FOSIcons.sms,
-          label: "SMS",
+          label: kSms,
           isEnabled: !isOffline,
           contactActionItemType: ContactActionItemType.sms),
       ContactActionItemEntity(
           iconData: FOSIcons.navigation,
-          label: "Location",
+          label: kLocation,
           isEnabled: !isOffline,
           contactActionItemType: ContactActionItemType.location),
       ContactActionItemEntity(
           iconData: FOSIcons.assignment,
-          label: "View Stat\nCard",
+          label: kViewStatCard,
           isEnabled: !isOffline,
           contactActionItemType: ContactActionItemType.viewStatCard),
       ContactActionItemEntity(
           iconData: FOSIcons.do_insurance_icon,
-          label: "Record PTP/MOM",
+          label: kRecordPtp,
           isEnabled: !isOffline,
           contactActionItemType: ContactActionItemType.recordPTPMOM),
       ContactActionItemEntity(
           iconData: FOSIcons.collect_payment,
-          label: "Collect payment",
+          label: kCollectPayment,
           isEnabled: !isOffline,
           contactActionItemType: ContactActionItemType.collectPayment),
       ContactActionItemEntity(
           iconData: FOSIcons.link,
-          label: "Payment link",
+          label: kPaymentLink,
           isEnabled: !isOffline,
           contactActionItemType: ContactActionItemType.paymentLink),
     ];

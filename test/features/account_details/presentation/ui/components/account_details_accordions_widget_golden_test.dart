@@ -27,11 +27,11 @@ void main() {
           mobileNumber: '',
           altMobileNumber: '',
           currentAddress:
-              Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+              AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
           permanentAddress:
-              Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+              AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
           officeAddress:
-              Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+              AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
           segment: '',
           segmentSubType: '');
     } else {
@@ -42,9 +42,9 @@ void main() {
         entityName: '',
         constitution: '',
         registeredAddress:
-            Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+            AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
         businessAddress:
-            Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+            AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
         officePhoneNo: '',
         representativeName: '',
         representativeDesignation: '',

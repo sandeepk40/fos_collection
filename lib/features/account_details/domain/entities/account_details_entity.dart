@@ -1,4 +1,6 @@
 import 'dart:core';
+import 'package:fos_collection/core/collection_enums.dart';
+import 'package:fos_collection/core/constants/app_strings.dart';
 import 'package:fos_collection/features/account_details/domain/entities/accordion_entity.dart';
 import 'package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart';
 import 'package:fos_collection/features/account_details/domain/entities/bureau_history_entity.dart';
@@ -65,47 +67,47 @@ class AccountDetailsEntity {
         accordionsEntity: accordionsEntity ?? this.accordionsEntity);
   }
 
-  List<AccordionEntity>? getAccordions({bool isExpanded=false}) {
+  List<AccordionEntity>? getAccordions({bool isExpanded = false}) {
     accordionsEntity = [
       AccordionEntity(
           isEnable: true,
           isExpanded: isExpanded,
-          title: 'Borrower/Co-Borrower/Guarantor',
+          title: kBorrowerLabel,
           accordionType: AccAccordionType.borrorwerCoborrower),
       AccordionEntity(
           isEnable: false,
           isExpanded: false,
-          title: 'Payment Details',
+          title: kPaymentDetailsLabel,
           accordionType: AccAccordionType.paymentDetails),
       AccordionEntity(
           isEnable: false,
           isExpanded: false,
-          title: 'Vehicle/Collateral Details',
+          title: kVehicleDetailsLabel,
           accordionType: AccAccordionType.vehicleCollateralDetails),
       AccordionEntity(
           isEnable: false,
           isExpanded: false,
-          title: 'Linked Loan Details',
+          title: kLinkedLoanDetailsLabel,
           accordionType: AccAccordionType.linkedLoanDetails),
       AccordionEntity(
           isEnable: false,
           isExpanded: false,
-          title: 'Legal History',
+          title: kLegalHistoryLabel,
           accordionType: AccAccordionType.legalHistory),
       AccordionEntity(
           isEnable: false,
           isExpanded: false,
-          title: 'Payment History',
+          title: kPaymentHistoryLabel,
           accordionType: AccAccordionType.paymentHistory),
       AccordionEntity(
           isEnable: false,
           isExpanded: false,
-          title: 'Location History',
+          title: kLocationHistoryLabel,
           accordionType: AccAccordionType.locationHistory),
       AccordionEntity(
           isEnable: false,
           isExpanded: false,
-          title: 'Bureau History',
+          title: kBureauHistoryLabel,
           accordionType: AccAccordionType.bureauHistory),
     ];
     return accordionsEntity;

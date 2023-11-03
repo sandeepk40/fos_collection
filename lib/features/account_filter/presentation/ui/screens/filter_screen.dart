@@ -120,7 +120,7 @@ class _FilterScreenState extends State<FilterScreen> {
   Expanded _buildExpanded() {
     return Expanded(
       flex: 1,
-      child: MainFilterView(widget.listOfFilterData!, (value) {
+      child: MainFilterView(widget.listOfFilterData ?? [], (value) {
         setState(() {
           widget.listOfFilterData = value;
         });

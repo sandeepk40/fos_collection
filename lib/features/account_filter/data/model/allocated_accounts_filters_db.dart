@@ -1,9 +1,9 @@
 import 'package:realm/realm.dart';
 
-part 'master_allocated_accounts_filter_db.g.dart';
+part 'allocated_accounts_filters_db.g.dart';
 
 @RealmModel()
-class _MasterAllocatedAccountsFilterDB {
+class _AllocatedAccountsFilterDB {
   @PrimaryKey()
   late String type;
 

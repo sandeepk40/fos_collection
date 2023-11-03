@@ -1,16 +1,17 @@
 import 'package:dls/colors/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:fos_collection/features/account_filter/presentation/ui/widgets/sub_filter_screen.dart';
-
-import '../../../domain/entities/mainfiltercategory.dart';
-import '../screens/filter_screen.dart';
+import 'package:fos_collection/features/account_filter/domain/entities/category_entity.dart';
+import 'package:fos_collection/features/account_filter/presentation/ui/screens/filter_screen.dart';
 import 'filter_main_list_tile.dart';
+
 class MainFilterView extends StatefulWidget {
-Function(List<MainFilterCategory>) updateData;
-Function(int) updateCounter;
-List<MainFilterCategory> listOfFilterData;
-int currentSelectedMainIndex= 0;
-  MainFilterView(this.listOfFilterData,this.updateData, this.updateCounter);
+  final Function(List<CategoryEntity>) updateData;
+  final Function(int) updateCounter;
+  final List<CategoryEntity> listOfFilterData;
+  int currentSelectedMainIndex= 0;
+
+  MainFilterView(this.listOfFilterData,this.updateData, this.updateCounter, {super.key});
 
   @override
   State<MainFilterView> createState() => _MainFilterViewState();
@@ -28,23 +29,23 @@ class _MainFilterViewState extends State<MainFilterView> {
           color: AppColors.primaryBackgroundGrey,
           width: 150,
           child: ListView.builder(
-            itemCount: widget.listOfFilterData?.length ?? 0,
+            itemCount: widget.listOfFilterData.length,
             itemBuilder: (context, index) {
               return FilterMainTileItem(
-                filterItem: widget.listOfFilterData?[index],
+                filterItem: widget.listOfFilterData[index],
                 isSelected: widget.currentSelectedMainIndex == index,
                 onSelect: () {
                   setState(() {
 
-                    widget.listOfFilterData?[widget.currentSelectedMainIndex]
+                    widget.listOfFilterData[widget.currentSelectedMainIndex]
                         .filterSelectedCount = widget
-                        .listOfFilterData?[widget.currentSelectedMainIndex]
+                        .listOfFilterData[widget.currentSelectedMainIndex]
                         .subCategories
                         ?.where((item) => item.isSelected)
                         .length ??
                         0;
                     widget.currentSelectedMainIndex = index;
-                    switch (widget.listOfFilterData?[widget.currentSelectedMainIndex].viewType) {
+                    switch (widget.listOfFilterData[widget.currentSelectedMainIndex].viewType) {
                       case 0:
                         viewTypeEnum =
                             SubFilterTypeEnum.checkBoxMultiSelectView;
@@ -74,7 +75,7 @@ class _MainFilterViewState extends State<MainFilterView> {
           // Right sublist container
           child: SubFilterWidget(
               viewTypeEnum,
-              widget.listOfFilterData?[widget.currentSelectedMainIndex].subCategories,
+              widget.listOfFilterData[widget.currentSelectedMainIndex].subCategories,
               _onSubFilterUpdated
 
           ),
@@ -82,19 +83,17 @@ class _MainFilterViewState extends State<MainFilterView> {
       ],
     );
   }
-  void _onSubFilterUpdated(List<SubFilterCategory> list){
+  void _onSubFilterUpdated(List<SubCategoryEntity> list){
     setState(() {
-      widget.listOfFilterData?[widget.currentSelectedMainIndex].subCategories = list;
+      widget.listOfFilterData[widget.currentSelectedMainIndex].subCategories = list;
       int counter = 0;
-      if (widget.listOfFilterData != null) {
-        widget.listOfFilterData?.forEach((element) {
-          element.filterSelectedCount = 0;
-          element.subCategories?.forEach((element2) {
-            if (element2.isSelected) {
-              counter++;
-              element.filterSelectedCount = element.filterSelectedCount + 1;
-            }
-          });
+      for (var element in widget.listOfFilterData) {
+        element.filterSelectedCount = 0;
+        element.subCategories?.forEach((element2) {
+          if (element2.isSelected) {
+            counter++;
+            element.filterSelectedCount = element.filterSelectedCount + 1;
+          }
         });
       }
       widget.updateCounter(counter);

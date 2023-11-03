@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:dls/fonts/app_fonts.dart';
 import 'package:dls/colors/app_colors.dart';
-import '../../../domain/entities/mainfiltercategory.dart';
+import 'package:fos_collection/features/account_filter/domain/entities/category_entity.dart';
 
 class FilterMainTileItem extends StatefulWidget {
-  final MainFilterCategory? filterItem;
+  final CategoryEntity? filterItem;
   final bool isSelected;
   final Function onSelect;
 

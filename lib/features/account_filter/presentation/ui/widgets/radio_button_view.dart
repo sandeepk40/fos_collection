@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:dls/fonts/app_fonts.dart';
 import 'package:dls/colors/app_colors.dart';
-
-import '../../../domain/entities/mainfiltercategory.dart';
+import 'package:fos_collection/features/account_filter/domain/entities/category_entity.dart';
 
 class RadioButtonView extends StatefulWidget {
-  final List<SubFilterCategory>? subfilterCategory;
+  final List<SubCategoryEntity>? subfilterCategory;
   final Function onRadioSelected;
 
   const RadioButtonView(this.subfilterCategory, this.onRadioSelected,

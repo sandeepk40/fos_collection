@@ -4,11 +4,11 @@ import 'package:dls/widgets/buttons/outlined_buttons/outlined_button_widget.dart
 import 'package:flutter/material.dart';
 
 class FilterBottomView extends StatelessWidget{
-  Function() clearAll;
-  Function() applyFilters;
-  String strApply ;
-  String strClearAll ;
-  FilterBottomView({required this.clearAll, required this.applyFilters, required this.strApply, required this.strClearAll,});
+  final Function() clearAll;
+  final Function() applyFilters;
+  final String strApply ;
+  final String strClearAll ;
+  const FilterBottomView({super.key, required this.clearAll, required this.applyFilters, required this.strApply, required this.strClearAll,});
 
   @override
   Widget build(BuildContext context) {

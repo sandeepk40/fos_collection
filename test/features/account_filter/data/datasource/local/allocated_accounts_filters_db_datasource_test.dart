@@ -1,8 +1,8 @@
-import 'package:fos_collection/features/account_filter/data/model/master_allocated_accounts_filter_db.dart';
+import 'package:fos_collection/features/account_filter/data/model/allocated_accounts_filters_db.dart';
 import 'package:test/test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:realm/realm.dart';
-import 'package:fos_collection/features/account_filter/data/datasource/local/filters_db_datasource.dart';
+import 'package:fos_collection/features/account_filter/data/datasource/local/allocated_accounts_filters_db_datasource.dart';
 
 class MockRealm extends Mock implements Realm {}
 
@@ -10,11 +10,11 @@ class MockRealmResults<T> extends Mock implements RealmResults<T> {}
 
 void main() {
   late MockRealm mockRealm;
-  late FiltersDbDataSource dbDataSource;
+  late AllocatedAccountsFiltersDbDataSource dbDataSource;
 
   setUp(() {
     mockRealm = MockRealm();
-    dbDataSource = FiltersDbDataSourceImpl(mockRealm);
+    dbDataSource = AllocatedAccountsFiltersDbDataSourceImpl(mockRealm);
   });
 
   tearDown(() {
@@ -33,7 +33,7 @@ void main() {
   test('saveFilters: non empty list pass then going to save', () {
     // Arrange
     var params = [
-      MasterAllocatedAccountsFilterDB('', '', false, 0, values: [])
+      AllocatedAccountsFilterDB('', '', false, 0, values: [])
     ];
     when(() => mockRealm.write(any())).thenAnswer((_) => null);
     // Act
@@ -45,10 +45,10 @@ void main() {
   test('saveFilters: non empty list pass then going to Delete and save', () {
     // Arrange
     var params = [
-      MasterAllocatedAccountsFilterDB('', '', false, 0, values: [])
+      AllocatedAccountsFilterDB('', '', false, 0, values: [])
     ];
     when(() => mockRealm
-            .write(mockRealm.deleteAll<MasterAllocatedAccountsFilterDB>))
+            .write(mockRealm.deleteAll<AllocatedAccountsFilterDB>))
         .thenAnswer((_) => null);
     // Act
     var result = dbDataSource.saveFilters(params);
@@ -71,12 +71,12 @@ void main() {
 
   test('fetchFilters: non empty data get from fetch filters', () {
     // Arrange
-    MockRealmResults<MasterAllocatedAccountsFilterDB> mockResults =
-        MockRealmResults<MasterAllocatedAccountsFilterDB>();
-    when(() => mockRealm.all<MasterAllocatedAccountsFilterDB>())
+    MockRealmResults<AllocatedAccountsFilterDB> mockResults =
+        MockRealmResults<AllocatedAccountsFilterDB>();
+    when(() => mockRealm.all<AllocatedAccountsFilterDB>())
         .thenAnswer((_) => mockResults);
-    List<MasterAllocatedAccountsFilterDB> stubData = [
-      MasterAllocatedAccountsFilterDB(
+    List<AllocatedAccountsFilterDB> stubData = [
+      AllocatedAccountsFilterDB(
           'CollectionStatus', 'Collection Status', false, 1,
           values: [])
     ];

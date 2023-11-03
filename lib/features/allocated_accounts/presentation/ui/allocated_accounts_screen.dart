@@ -4,13 +4,10 @@ import 'package:dls/colors/app_color.dart';
 import 'package:dls/colors/app_theme_context_extension.dart';
 import 'package:dls/fonts/app_fonts.dart';
 import 'package:dls/widgets/appbar/appbar_widget_fullscreen.dart';
-import 'package:dls/widgets/bottom_sheet/bottom_sheet_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:fos_collection/core/constants/app_colors.dart';
 import 'package:fos_collection/core/constants/app_constants.dart';
 import 'package:fos_collection/core/extensions/context_extensions.dart';
-import 'package:fos_collection/features/account_filter/domain/entities/mainfiltercategory.dart';
 import 'package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_request_entity.dart';
@@ -21,7 +18,6 @@ import 'package:fos_collection/features/allocated_accounts/presentation/ui/compo
 import 'package:fos_collection/features/allocated_accounts/presentation/ui/components/search_filter_widget.dart';
 import 'package:fos_collection/features/widgets/offline_widget.dart';
 import 'package:intl/intl.dart';
-import 'package:localization/localization.dart';
 import 'package:network/utils/connectivity_info.dart';
 import 'package:storage/storage.dart';
 

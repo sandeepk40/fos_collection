@@ -1,14 +1,14 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'master_allocated_accounts_filter_db.dart';
+part of 'allocated_accounts_filters_db.dart';
 
 // **************************************************************************
 // RealmObjectGenerator
 // **************************************************************************
 
-class MasterAllocatedAccountsFilterDB extends _MasterAllocatedAccountsFilterDB
+class AllocatedAccountsFilterDB extends _AllocatedAccountsFilterDB
     with RealmEntity, RealmObjectBase, RealmObject {
-  MasterAllocatedAccountsFilterDB(
+  AllocatedAccountsFilterDB(
     String type,
     String typeDisplayName,
     bool multiSelect,
@@ -23,7 +23,7 @@ class MasterAllocatedAccountsFilterDB extends _MasterAllocatedAccountsFilterDB
         this, 'values', RealmList<String>(values));
   }
 
-  MasterAllocatedAccountsFilterDB._();
+  AllocatedAccountsFilterDB._();
 
   @override
   String get type => RealmObjectBase.get<String>(this, 'type') as String;
@@ -58,19 +58,19 @@ class MasterAllocatedAccountsFilterDB extends _MasterAllocatedAccountsFilterDB
       RealmObjectBase.set(this, 'displayOrder', value);
 
   @override
-  Stream<RealmObjectChanges<MasterAllocatedAccountsFilterDB>> get changes =>
-      RealmObjectBase.getChanges<MasterAllocatedAccountsFilterDB>(this);
+  Stream<RealmObjectChanges<AllocatedAccountsFilterDB>> get changes =>
+      RealmObjectBase.getChanges<AllocatedAccountsFilterDB>(this);
 
   @override
-  MasterAllocatedAccountsFilterDB freeze() =>
-      RealmObjectBase.freezeObject<MasterAllocatedAccountsFilterDB>(this);
+  AllocatedAccountsFilterDB freeze() =>
+      RealmObjectBase.freezeObject<AllocatedAccountsFilterDB>(this);
 
   static SchemaObject get schema => _schema ??= _initSchema();
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
-    RealmObjectBase.registerFactory(MasterAllocatedAccountsFilterDB._);
-    return const SchemaObject(ObjectType.realmObject,
-        MasterAllocatedAccountsFilterDB, 'MasterAllocatedAccountsFilterDB', [
+    RealmObjectBase.registerFactory(AllocatedAccountsFilterDB._);
+    return const SchemaObject(ObjectType.realmObject, AllocatedAccountsFilterDB,
+        'AllocatedAccountsFilterDB', [
       SchemaProperty('type', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('values', RealmPropertyType.string,
           collectionType: RealmCollectionType.list),

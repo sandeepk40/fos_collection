@@ -5,17 +5,17 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/search_filter_entity.dart';
 import 'package:fos_collection/features/allocated_accounts//presentation/ui/components/item_search_filter_widget.dart';
 
-import '../../../../account_filter/domain/entities/mainfiltercategory.dart';
-import '../../../../account_filter/presentation/bloc/filter_bloc.dart';
+import 'package:fos_collection/features/account_filter/domain/entities/category_entity.dart';
+import 'package:fos_collection/features/account_filter/presentation/bloc/allocated_accounts_filter_bloc.dart';
 import '../../../../account_filter/presentation/ui/screens/filter_screen.dart';
 
 class SearchFilterWidget extends StatefulWidget {
   final SearchFilterEntity searchFilterModel;
   final Function? itemSelection;
-  final Function(List<MainFilterCategory>)? selectedFilterClosure;
+  final Function(List<CategoryEntity>)? selectedFilterClosure;
   final double borderWidth;
   final double spaceBetweenItems;
-  List<MainFilterCategory> selectedFilterList = [];
+  List<CategoryEntity> selectedFilterList = [];
 
    SearchFilterWidget({
     super.key,
@@ -55,8 +55,8 @@ class _SearchFilterWidgetState extends State<SearchFilterWidget> {
                 onTap: () async {
                   // Display bottom sheet for filters
 
-                  Future<List<MainFilterCategory>?> future =
-                      showModalBottomSheet<List<MainFilterCategory>>(
+                  Future<List<CategoryEntity>?> future =
+                      showModalBottomSheet<List<CategoryEntity>>(
                           context: context,
                           isScrollControlled: true,
                           shape: const RoundedRectangleBorder(
@@ -71,9 +71,9 @@ class _SearchFilterWidgetState extends State<SearchFilterWidget> {
                               height: MediaQuery.of(context).size.height * 0.75,
                               child: BlocProvider(
                                   create: (BuildContext context) {
-                                    FilterBloc filterBloc = FilterBloc();
+                                    AllocatedAccountsFilterBloc filterBloc = AllocatedAccountsFilterBloc();
                                     filterBloc.selectedFilterList = widget.selectedFilterList;
-                                        filterBloc.add(FetchFilterDataEvent());
+                                        filterBloc.add(FetchAllocatedAccountsFilterDataEvent());
                                         return filterBloc;
                                   },
                                   child: FilterScreen(updateCounter )
@@ -82,7 +82,7 @@ class _SearchFilterWidgetState extends State<SearchFilterWidget> {
 
                           });
                   // get response from filter bottom sheet
-                  future.then((List<MainFilterCategory>? list)
+                  future.then((List<CategoryEntity>? list)
                   {
                     widget.selectedFilterList = list ?? [];
                     widget.selectedFilterClosure?.call(list ?? []);
@@ -95,8 +95,8 @@ class _SearchFilterWidgetState extends State<SearchFilterWidget> {
             SizedBox(width: widget.spaceBetweenItems),
             GestureDetector(
                 onTap: () {
-                  Future<List<MainFilterCategory>?> future =
-                  showModalBottomSheet<List<MainFilterCategory>>(
+                  Future<List<CategoryEntity>?> future =
+                  showModalBottomSheet<List<CategoryEntity>>(
                       context: context,
                       isScrollControlled: true,
                       shape: const RoundedRectangleBorder(
@@ -111,9 +111,9 @@ class _SearchFilterWidgetState extends State<SearchFilterWidget> {
                             height: MediaQuery.of(context).size.height * 0.75,
                             child: BlocProvider(
                                 create: (BuildContext context) {
-                                  FilterBloc filterBloc = FilterBloc();
+                                  AllocatedAccountsFilterBloc filterBloc = AllocatedAccountsFilterBloc();
                                   filterBloc.selectedFilterList = widget.selectedFilterList;
-                                  filterBloc.add(FetchFilterDataEvent());
+                                  filterBloc.add(FetchAllocatedAccountsFilterDataEvent());
                                   return filterBloc;
                                 },
                                 child: FilterScreen(updateCounter )
@@ -122,7 +122,7 @@ class _SearchFilterWidgetState extends State<SearchFilterWidget> {
 
                       });
                   // get response from filter bottom sheet
-                  future.then((List<MainFilterCategory>? list)
+                  future.then((List<CategoryEntity>? list)
                   {
                     widget.selectedFilterList = list!;
                     widget.selectedFilterClosure!(list!);

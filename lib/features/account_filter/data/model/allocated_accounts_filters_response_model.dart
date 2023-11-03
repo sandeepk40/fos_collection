@@ -1,10 +1,10 @@
-class MasterFilterResponseModel {
+class AllocatedAccountsFiltersResponseModel {
   String? status;
   Data? data;
 
-  MasterFilterResponseModel({this.status, this.data});
+  AllocatedAccountsFiltersResponseModel({this.status, this.data});
 
-  MasterFilterResponseModel.fromJson(Map<String, dynamic> json) {
+  AllocatedAccountsFiltersResponseModel.fromJson(Map<String, dynamic> json) {
     status = json['status'];
     data = json['data'] != null ? Data.fromJson(json['data']) : null;
   }

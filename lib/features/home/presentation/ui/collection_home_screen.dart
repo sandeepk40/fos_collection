@@ -35,6 +35,7 @@ class _CollectionHomeScreenState extends State<CollectionHomeScreen> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
       home: BlocProvider(
         create: (context) => CollectionHomeBloc(
             connectivityInfo: NetworkConnectivityInfo(),

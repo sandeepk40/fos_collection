@@ -8,6 +8,7 @@ import 'package:fos_collection/features/allocated_accounts/data/repository_imp/a
 import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_request_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/repositories/allocated_accounts_repository.dart';
+import 'package:fos_collection/network/network_client.dart';
 import 'package:network/networkmanager/dio_network_manager.dart';
 import 'package:network/repository/models/result.dart';
 import 'package:network/utils/connectivity_info.dart';
@@ -33,7 +34,7 @@ class AllocatedAccountsBloc
         AllocatedAccountsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
             accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
-            allocatedAccountApi: AllocatedAccountApi(DioClient().dio));
+            allocatedAccountApi: AllocatedAccountApi(CollectionNetworkClient().dio));
     on<GetAllocatedAccountsEvent>(_fetchAccountListing);
     on<ResetAllocatedAccountListEvent>(_resetAccountListing);
     on<OnSearchWidgetTapEvent>(_onTapSearchIcon);

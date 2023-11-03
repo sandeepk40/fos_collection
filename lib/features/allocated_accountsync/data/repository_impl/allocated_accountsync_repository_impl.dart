@@ -1,6 +1,5 @@
-import 'package:dio/dio.dart';
+import 'package:fos_collection/network/network_client.dart';
 import 'package:intl/intl.dart';
-import 'package:network/networkmanager/dio_network_manager.dart';
 import 'package:network/repository/models/result.dart';
 
 import 'package:fos_collection/features/allocated_accountsync/data/datasource/allocated_accountsync_api.dart';
@@ -22,7 +21,7 @@ class AllocatedAccountSyncRepositoryImpl implements AllocatedAccountSyncReposito
     //     responseType: ResponseType.json,
     //   ),
     // );
-    _accountSyncApi = accountSyncApi ?? AllocatedAccountSyncApi(DioClient().dio);
+    _accountSyncApi = accountSyncApi ?? AllocatedAccountSyncApi(CollectionNetworkClient().dio);
     _accountSyncDb = accountSyncDb ?? AllocatedAccountSyncDBSourceImpl();
   }
 

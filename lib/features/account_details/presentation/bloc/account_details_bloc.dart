@@ -8,8 +8,8 @@ import 'package:fos_collection/features/account_details/data/repository_imp/acco
 import 'package:fos_collection/features/account_details/domain/entities/accordion_entity.dart';
 import 'package:fos_collection/features/account_details/domain/entities/account_details_entity.dart';
 import 'package:fos_collection/features/account_details/domain/repositories/account_details_repository.dart';
+import 'package:fos_collection/network/network_client.dart';
 import 'package:meta/meta.dart';
-import 'package:network/networkmanager/dio_network_manager.dart';
 import 'package:network/repository/models/result.dart';
 import 'package:network/utils/connectivity_info.dart';
 
@@ -26,7 +26,7 @@ class AccountDetailsBloc
     accountDetailsRepository = accountDetailsRepo ??
         AccountDetailsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
-            accountDetailsApi: AccountDetailsApi(DioClient().dio));
+            accountDetailsApi: AccountDetailsApi(CollectionNetworkClient().dio));
     on<GetAccountDetailsEvent>(_getAccountDetails);
     on<AccountAccordionExpandEvent>(_onExpansionChanged);
   }

@@ -10,8 +10,8 @@ import 'package:fos_collection/features/allocated_accounts/domain/entities/alloc
 import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_request_entity.dart';
 import 'package:fos_collection/features/allocated_accounts/domain/repositories/allocated_accounts_repository.dart';
 import 'package:fos_collection/features/allocated_accountsync/data/models/allocated_account_db.dart';
+import 'package:fos_collection/network/network_client.dart';
 import 'package:intl/intl.dart';
-import 'package:network/networkmanager/dio_network_manager.dart';
 import 'package:network/repository/models/result.dart';
 import 'package:network/utils/connectivity_info.dart';
 
@@ -25,7 +25,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
       required this.accountListingDbDataSource,
       AllocatedAccountApi? allocatedAccountApi}) {
     _allocatedAccountApi =
-        allocatedAccountApi ?? AllocatedAccountApi(DioClient().dio);
+        allocatedAccountApi ?? AllocatedAccountApi(CollectionNetworkClient().dio);
   }
 
   AllocatedAccountDataEntity fetchAllocatedAccountListingOffline(

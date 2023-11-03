@@ -8,7 +8,7 @@ import 'package:fos_collection/features/account_details/domain/entities/borrower
 import 'package:fos_collection/features/account_details/domain/entities/co_borrower_guarantor_entity.dart';
 import 'package:fos_collection/features/account_details/domain/entities/customer_details_entity.dart';
 import 'package:fos_collection/features/account_details/domain/repositories/account_details_repository.dart';
-import 'package:network/networkmanager/dio_network_manager.dart';
+import 'package:fos_collection/network/network_client.dart';
 import 'package:network/repository/models/result.dart';
 import 'package:network/utils/connectivity_info.dart';
 
@@ -19,7 +19,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
   AccountDetailsRepositoryImpl(
       {required this.networkInfo, AccountDetailsApi? accountDetailsApi}) {
     _accountDetailsApi =
-        accountDetailsApi ?? AccountDetailsApi(DioClient().dio);
+        accountDetailsApi ?? AccountDetailsApi(CollectionNetworkClient().dio);
   }
 
   @override

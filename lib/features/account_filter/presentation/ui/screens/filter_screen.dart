@@ -63,7 +63,7 @@ class _FilterScreenState extends State<FilterScreen> {
                   const Expanded(
                       child: Center(
                           child: Text(
-                           FILTER_AND_SORT,
+                            FILTER_AND_SORT,
                     style: AppFonts.georamaSemiBold16,
                   ))),
                   IconButton(

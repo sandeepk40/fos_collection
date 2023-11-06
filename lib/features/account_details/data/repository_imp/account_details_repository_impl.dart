@@ -1,16 +1,16 @@
-import 'package:fos_collection/core/constants/app_strings.dart';
-import 'package:fos_collection/features/account_details/data/datasource/remote/account_details_api.dart';
-import 'package:fos_collection/features/account_details/data/model/account_details_request_model.dart';
-import 'package:fos_collection/features/account_details/data/model/account_details_response_model.dart';
-import 'package:fos_collection/features/account_details/domain/entities/account_details_entity.dart';
-import 'package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart'
+import "../../../../core/constants/app_strings.dart";
+import "../datasource/remote/account_details_api.dart";
+import "../model/account_details_request_model.dart";
+import "../model/account_details_response_model.dart";
+import "../../domain/entities/account_details_entity.dart";
+import "../../domain/entities/borrower_details_entity.dart"
     as borrower_details;
-import 'package:fos_collection/features/account_details/domain/entities/co_borrower_guarantor_entity.dart';
-import 'package:fos_collection/features/account_details/domain/entities/customer_details_entity.dart';
-import 'package:fos_collection/features/account_details/domain/repositories/account_details_repository.dart';
-import 'package:fos_collection/network/network_client.dart';
-import 'package:network/repository/models/result.dart';
-import 'package:network/utils/connectivity_info.dart';
+import "../../domain/entities/co_borrower_guarantor_entity.dart";
+import "../../domain/entities/customer_details_entity.dart";
+import "../../domain/repositories/account_details_repository.dart";
+import "../../../../network/network_client.dart";
+import "package:network/repository/models/result.dart";
+import "package:network/utils/connectivity_info.dart";
 
 class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
   final NetworkConnectivityInfo networkInfo;
@@ -32,7 +32,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
     try {
       AccountDetailsResponseModel response =
           await _accountDetailsApi.fetchAccountDetails(
-              hpaNumber: accountDetailsRequestModel?.hpaNumber ?? '');
+              hpaNumber: accountDetailsRequestModel?.hpaNumber ?? "");
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
           return Result.success(mapAccountDetailsEntity(
@@ -58,58 +58,58 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
     return AccountDetailsEntity(
         isOffline: false,
         customerDetailsEntity: CustomerDetailsEntity(
-            photo: accountDetailsData.primaryBorrower?.photo ?? '',
-            clusterId: accountDetailsData.primaryBorrower?.clusterId ?? '',
-            firstName: accountDetailsData.primaryBorrower?.fatherName ?? '',
-            lastName: accountDetailsData.primaryBorrower?.lastName ?? '',
-            middleName: accountDetailsData.primaryBorrower?.middleName ?? ''),
+            photo: accountDetailsData.primaryBorrower?.photo ?? "",
+            clusterId: accountDetailsData.primaryBorrower?.clusterId ?? "",
+            firstName: accountDetailsData.primaryBorrower?.fatherName ?? "",
+            lastName: accountDetailsData.primaryBorrower?.lastName ?? "",
+            middleName: accountDetailsData.primaryBorrower?.middleName ?? ""),
         borrowerDetailsEntity: borrower_details.BorrowerDetailsEntity(
           isIndividual:
               accountDetailsData.primaryBorrower?.isIndividual ?? false,
           borrowerTitle: kBorrowerTitle,
-          firstName: accountDetailsData.primaryBorrower?.firstName ?? '',
-          middleName: accountDetailsData.primaryBorrower?.middleName ?? '',
-          lastName: accountDetailsData.primaryBorrower?.lastName ?? '',
-          fatherName: accountDetailsData.primaryBorrower?.fatherName ?? '',
-          mobileNumber: accountDetailsData.primaryBorrower?.mobileNumber ?? '',
+          firstName: accountDetailsData.primaryBorrower?.firstName ?? "",
+          middleName: accountDetailsData.primaryBorrower?.middleName ?? "",
+          lastName: accountDetailsData.primaryBorrower?.lastName ?? "",
+          fatherName: accountDetailsData.primaryBorrower?.fatherName ?? "",
+          mobileNumber: accountDetailsData.primaryBorrower?.mobileNumber ?? "",
           altMobileNumber:
-              accountDetailsData.primaryBorrower?.altMobileNumber ?? '',
+              accountDetailsData.primaryBorrower?.altMobileNumber ?? "",
           currentAddress: borrower_details.AddressEntity(
               addressLine1: accountDetailsData
                       .primaryBorrower?.currentAddress?.addressLine1 ??
-                  '',
+                  "",
               addressLine2: accountDetailsData
                       .primaryBorrower?.currentAddress?.addressLine2 ??
-                  '',
+                  "",
               city: accountDetailsData.primaryBorrower?.currentAddress?.city ??
-                  '',
+                  "",
               state:
                   accountDetailsData.primaryBorrower?.currentAddress?.state ??
-                      ''),
+                      ""),
           permanentAddress: borrower_details.AddressEntity(
               addressLine1: accountDetailsData
                       .primaryBorrower?.permanentAddress?.addressLine1 ??
-                  '',
+                  "",
               addressLine2: accountDetailsData
                       .primaryBorrower?.permanentAddress?.addressLine2 ??
-                  '',
+                  "",
               city:
                   accountDetailsData.primaryBorrower?.permanentAddress?.city ??
-                      '',
+                      "",
               state:
                   accountDetailsData.primaryBorrower?.permanentAddress?.state ??
-                      ''),
+                      ""),
           officeAddress: borrower_details.AddressEntity(
               addressLine1: accountDetailsData
                       .primaryBorrower?.officeAddress?.addressLine1 ??
-                  '',
+                  "",
               addressLine2: accountDetailsData
                       .primaryBorrower?.officeAddress?.addressLine2 ??
-                  '',
+                  "",
               city:
-                  accountDetailsData.primaryBorrower?.officeAddress?.city ?? '',
+                  accountDetailsData.primaryBorrower?.officeAddress?.city ?? "",
               state: accountDetailsData.primaryBorrower?.officeAddress?.state ??
-                  ''),
+                  ""),
           segment: accountDetailsData.primaryBorrower?.segment,
           segmentSubType: accountDetailsData.primaryBorrower?.segmentSubType,
           officePhoneNo: accountDetailsData.primaryBorrower?.officePhoneNo,
@@ -117,29 +117,29 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
           businessAddress: borrower_details.AddressEntity(
               addressLine1: accountDetailsData
                       .primaryBorrower?.placeOfBusinessAddress?.addressLine1 ??
-                  '',
+                  "",
               addressLine2: accountDetailsData
                       .primaryBorrower?.placeOfBusinessAddress?.addressLine2 ??
-                  '',
+                  "",
               city: accountDetailsData
                       .primaryBorrower?.placeOfBusinessAddress?.city ??
-                  '',
+                  "",
               state: accountDetailsData
                       .primaryBorrower?.placeOfBusinessAddress?.state ??
-                  ''),
+                  ""),
           registeredAddress: borrower_details.AddressEntity(
               addressLine1: accountDetailsData
                       .primaryBorrower?.registeredAddress?.addressLine1 ??
-                  '',
+                  "",
               addressLine2: accountDetailsData
                       .primaryBorrower?.registeredAddress?.addressLine2 ??
-                  '',
+                  "",
               city:
                   accountDetailsData.primaryBorrower?.registeredAddress?.city ??
-                      '',
+                      "",
               state: accountDetailsData
                       .primaryBorrower?.registeredAddress?.state ??
-                  ''),
+                  ""),
           constitution: accountDetailsData.primaryBorrower?.constitution,
           entityName: accountDetailsData.primaryBorrower?.entityName,
           representativeDesignation:

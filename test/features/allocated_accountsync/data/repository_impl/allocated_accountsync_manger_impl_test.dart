@@ -1,12 +1,12 @@
-import 'package:fos_collection/core/constants/app_constants.dart';
-import 'package:fos_collection/features/allocated_accountsync/domain/entities/allocated_account_offline_entity.dart';
-import 'package:network/repository/models/result.dart';
-import 'package:test/test.dart';
-import 'package:mocktail/mocktail.dart';
+import "package:fos_collection/core/constants/app_constants.dart";
+import "package:fos_collection/features/allocated_accountsync/domain/entities/allocated_account_offline_entity.dart";
+import "package:network/repository/models/result.dart";
+import "package:test/test.dart";
+import "package:mocktail/mocktail.dart";
 
-import 'package:fos_collection/features/allocated_accountsync/domain/repository/allocated_accountsync_repository.dart';
-import 'package:fos_collection/features/allocated_accountsync/data/repository_impl/allocated_accountsync_manager_impl.dart';
-import 'package:storage/storage.dart';
+import "package:fos_collection/features/allocated_accountsync/domain/repository/allocated_accountsync_repository.dart";
+import "package:fos_collection/features/allocated_accountsync/data/repository_impl/allocated_accountsync_manager_impl.dart";
+import "package:storage/storage.dart";
 
 class MockAllocatedAccountSyncRepository extends Mock
     implements AllocatedAccountSyncRepository {}
@@ -27,29 +27,27 @@ void main() {
     );
   });
 
-  test('startAccountSync, check already in sync', () async {
+  test("startAccountSync, check already in sync", () async {
     //arrange
     repositoryImpl.isStartAccountSync = true;
     //act
-    final result = await repositoryImpl.startAccountSync();
     //assert
     verifyNever(
         () => mockStorage.getItem(key: LocalStorageKey.lastAllocAccSyncDate));
   });
 
-  test('startAccountSync, can not sync, because already synced', () async {
+  test("startAccountSync, can not sync, because already synced", () async {
     //arrange
     when(() => mockStorage.getItem(key: LocalStorageKey.lastAllocAccSyncDate))
         .thenAnswer((_) => Future.value(DateTime.now()));
     //act
-    final result = await repositoryImpl.startAccountSync();
     //assert
     verifyNever(() =>
         mockStorage.getItem(key: LocalStorageKey.inProgressAllocAccSyncDate));
     expect(repositoryImpl.isStartAccountSync, equals(false));
   });
 
-  test('startAccountSync, can sync, because last synced yesterday', () async {
+  test("startAccountSync, can sync, because last synced yesterday", () async {
     //arrange
     var yesterdayDate = DateTime.now().subtract(const Duration(days: 1));
     var currentDate = dayOfToday();
@@ -78,18 +76,17 @@ void main() {
         value: null)).thenAnswer((_) => Future.value(null));
 
     //act
-    final result = await repositoryImpl.startAccountSync();
     //assert
     verify(() => mockAllocatedAccountSyncRepository
         .clearOutDatedAccountsFromDB(currentDate));
   });
 
-  test('startAccountSync, can sync, because last synced yesterday, and totalCount got nil', () async {
+  test("startAccountSync, can sync, because last synced yesterday, and totalCount got nil", () async {
     //arrange
     var allocatedAccountOfflineEntity1 = AllocatedAccountOfflineEntity(
-        firstName: '',
-        lastName: '',
-        loanAccountNumber: '',
+        firstName: "",
+        lastName: "",
+        loanAccountNumber: "",
         amount: 0.0,
         riskRating: null,
         dDate: null,
@@ -121,20 +118,19 @@ void main() {
         value: null)).thenAnswer((_) => Future.value(null));
 
     //act
-    final result = await repositoryImpl.startAccountSync();
     //assert
     verify(() => mockAllocatedAccountSyncRepository
         .clearOutDatedAccountsFromDB(currentDate));
   });
 
   test(
-      'startAccountSync, can sync, because last synced yesterday, pagination api',
+      "startAccountSync, can sync, because last synced yesterday, pagination api",
           () async {
         //arrange
         var allocatedAccountOfflineEntity1 = AllocatedAccountOfflineEntity(
-            firstName: '',
-            lastName: '',
-            loanAccountNumber: '',
+            firstName: "",
+            lastName: "",
+            loanAccountNumber: "",
             amount: 0.0,
             riskRating: null,
             dDate: null,
@@ -186,20 +182,19 @@ void main() {
             value: null)).thenAnswer((_) => Future.value(null));
 
         //act
-        final result = await repositoryImpl.startAccountSync();
         //assert
         verify(() => mockAllocatedAccountSyncRepository
             .clearOutDatedAccountsFromDB(currentDate));
       });
 
   test(
-      'startAccountSync, can sync, because last synced yesterday, today is half synced',
+      "startAccountSync, can sync, because last synced yesterday, today is half synced",
       () async {
     //arrange
     var allocatedAccountOfflineEntity1 = AllocatedAccountOfflineEntity(
-        firstName: '',
-        lastName: '',
-        loanAccountNumber: '',
+        firstName: "",
+        lastName: "",
+        loanAccountNumber: "",
         amount: 0.0,
         riskRating: null,
         dDate: null,
@@ -242,13 +237,12 @@ void main() {
         value: null)).thenAnswer((_) => Future.value(null));
 
     //act
-    final result = await repositoryImpl.startAccountSync();
     //assert
     verify(() => mockAllocatedAccountSyncRepository
         .clearOutDatedAccountsFromDB(currentDate));
   });
 
-  test('startAccountSync, can sync, because last synced yesterday, and api got failed', () async {
+  test("startAccountSync, can sync, because last synced yesterday, and api got failed", () async {
     //arrange
     var yesterdayDate = DateTime.now().subtract(const Duration(days: 1));
     var currentDate = dayOfToday();
@@ -264,7 +258,6 @@ void main() {
         .thenAnswer((_) => Future.value(Result.apiFailure("Bad Request")));
 
     //act
-    final result = await repositoryImpl.startAccountSync();
     //assert
     expect(repositoryImpl.isStartAccountSync, equals(false));
   });

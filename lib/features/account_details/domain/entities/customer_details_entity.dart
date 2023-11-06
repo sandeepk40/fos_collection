@@ -1,7 +1,7 @@
-import 'package:dls/assets/f_o_s_icons_icons.dart';
-import 'package:fos_collection/core/collection_enums.dart';
-import 'package:fos_collection/core/constants/app_strings.dart';
-import 'package:fos_collection/features/account_details/domain/entities/contact_action_item_entity.dart';
+import "package:dls/assets/f_o_s_icons_icons.dart";
+import "../../../../core/collection_enums.dart";
+import "../../../../core/constants/app_strings.dart";
+import "contact_action_item_entity.dart";
 
 class CustomerDetailsEntity {
   String? photo;
@@ -71,7 +71,7 @@ class CustomerDetailsEntity {
   }
 
   String name() {
-    return '$firstName $middleName $lastName';
+    return "$firstName $middleName $lastName";
   }
 
   CustomerDetailsEntity(

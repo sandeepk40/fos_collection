@@ -1,6 +1,6 @@
-import 'package:equatable/equatable.dart';
+import "package:equatable/equatable.dart";
 
-import 'package:fos_collection/core/collection_enums.dart';
+import "../../../../core/collection_enums.dart";
 
 class AllocatedAccountOfflineDataEntity with EquatableMixin {
   final List<AllocatedAccountOfflineEntity> allocatedAccounts;

@@ -1,12 +1,12 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:fos_collection/core/collection_enums.dart';
-import 'package:fos_collection/core/constants/app_colors.dart';
-import 'package:fos_collection/core/extensions/enum_extensions.dart';
-import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart';
-import 'package:fos_collection/features/allocated_accounts/presentation/ui/components/allocated_account_card.dart';
-import 'package:golden_toolkit/golden_toolkit.dart';
-import 'package:dls/theme/app_theme.dart';
+import "package:flutter/cupertino.dart";
+import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/core/collection_enums.dart";
+import "package:fos_collection/core/constants/app_colors.dart";
+import "package:fos_collection/core/extensions/enum_extensions.dart";
+import "package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart";
+import "package:fos_collection/features/allocated_accounts/presentation/ui/components/allocated_account_card.dart";
+import "package:golden_toolkit/golden_toolkit.dart";
+import "package:dls/theme/app_theme.dart";
 
 void main() {
   var builder;
@@ -21,17 +21,17 @@ void main() {
       required CaseType caseType}) {
     AllocatedAccountEntity accountListingEntity = AllocatedAccountEntity(
         accountName: "Rakesh Nair",
-        loanAccountNumber: 'LOREM123456354',
-        amount: '10000.0',
-        currentDemand: '10000.0',
+        loanAccountNumber: "LOREM123456354",
+        amount: "10000.0",
+        currentDemand: "10000.0",
         riskType: RiskType.mediumRisk,
         riskRatingText: risktype.riskTypeText,
         riskRatingColor: risktype.riskTypeColor,
         ccReferred: isCCReferred,
-        openingDPD: '10',
-        currentDPD: '10',
-        dDate: '05 Jun 23',
-        lastEmiDate: '05 Jun 23',
+        openingDPD: "10",
+        currentDPD: "10",
+        dDate: "05 Jun 23",
+        lastEmiDate: "05 Jun 23",
         caseType: caseType);
     return AllocatedAccountCard(accountListingEntity: accountListingEntity);
   }
@@ -41,14 +41,14 @@ void main() {
     (tester) async {
       builder
         ..addScenario(
-          'NPC Card CCReferred',
+          "NPC Card CCReferred",
           accountListingNPCBDDLCard(
               isCCReferred: true,
               risktype: RiskType.mediumRisk,
               caseType: CaseType.NPC),
         )
         ..addScenario(
-          'NPC Card',
+          "NPC Card",
           accountListingNPCBDDLCard(
               risktype: RiskType.veryLowRisk, caseType: CaseType.NPC),
         );
@@ -66,11 +66,11 @@ void main() {
     (tester) async {
       builder
         ..addScenario(
-          'BD Card CCReferred',
+          "BD Card CCReferred",
           accountListingNPCBDDLCard(isCCReferred: true, caseType: CaseType.BD),
         )
         ..addScenario(
-          'BD Card With RiskType and CCReferred',
+          "BD Card With RiskType and CCReferred",
           accountListingNPCBDDLCard(
               isCCReferred: true,
               risktype: RiskType.lowRisk,
@@ -91,11 +91,11 @@ void main() {
     (tester) async {
       builder
         ..addScenario(
-          'BD Card',
+          "BD Card",
           accountListingNPCBDDLCard(caseType: CaseType.BD),
         )
         ..addScenario(
-          'BD Card With RiskType',
+          "BD Card With RiskType",
           accountListingNPCBDDLCard(
               risktype: RiskType.lowRisk, caseType: CaseType.BD),
         );
@@ -114,11 +114,11 @@ void main() {
     (tester) async {
       builder
         ..addScenario(
-          'DL Card CCReferred',
+          "DL Card CCReferred",
           accountListingNPCBDDLCard(isCCReferred: true, caseType: CaseType.DL),
         )
         ..addScenario(
-          'DL Card With RiskType and CCReferred',
+          "DL Card With RiskType and CCReferred",
           accountListingNPCBDDLCard(
               isCCReferred: true,
               risktype: RiskType.veryHighRisk,
@@ -139,11 +139,11 @@ void main() {
     (tester) async {
       builder
         ..addScenario(
-          'DL Card',
+          "DL Card",
           accountListingNPCBDDLCard(caseType: CaseType.DL),
         )
         ..addScenario(
-          'DL Card With RiskType',
+          "DL Card With RiskType",
           accountListingNPCBDDLCard(
               risktype: RiskType.highRisk, caseType: CaseType.DL),
         );
@@ -163,16 +163,16 @@ void main() {
       required CaseType caseType}) {
     AllocatedAccountEntity accountListingEntity = AllocatedAccountEntity(
         accountName: "Rakesh Nair",
-        loanAccountNumber: 'LOREM123456354',
-        amount: '10000.0',
-        currentDemand: '10000.0',
+        loanAccountNumber: "LOREM123456354",
+        amount: "10000.0",
+        currentDemand: "10000.0",
         riskType: risktype,
-        riskRatingText: 'Medium Risk',
+        riskRatingText: "Medium Risk",
         riskRatingColor: kMediumRiskColor,
         ccReferred: isCCReferred,
-        openingDPD: '10',
-        currentDPD: '10',
-        dDate: '05 Jun 23',
+        openingDPD: "10",
+        currentDPD: "10",
+        dDate: "05 Jun 23",
         caseType: CaseType.PD);
     return AllocatedAccountCard(accountListingEntity: accountListingEntity);
   }
@@ -182,11 +182,11 @@ void main() {
     (tester) async {
       builder
         ..addScenario(
-          'Pd Card With CCReferral Only',
+          "Pd Card With CCReferral Only",
           accountListingCard(isCCReferred: true, caseType: CaseType.PD),
         )
         ..addScenario(
-          'Pd Card With CCReferred',
+          "Pd Card With CCReferred",
           accountListingCard(
               isCCReferred: true,
               risktype: RiskType.highRisk,
@@ -206,11 +206,11 @@ void main() {
     (tester) async {
       builder
         ..addScenario(
-          'SBC Card',
+          "SBC Card",
           accountListingCard(caseType: CaseType.SBC),
         )
         ..addScenario(
-          'SBC Card With CCReferred',
+          "SBC Card With CCReferred",
           accountListingCard(
               isCCReferred: true,
               risktype: RiskType.highRisk,
@@ -230,11 +230,11 @@ void main() {
     (tester) async {
       builder
         ..addScenario(
-          'HBC Card',
+          "HBC Card",
           accountListingCard(isCCReferred: true, caseType: CaseType.HBC),
         )
         ..addScenario(
-          'HBC Card With CCReferred',
+          "HBC Card With CCReferred",
           accountListingCard(
               isCCReferred: true,
               risktype: RiskType.highRisk,

@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
-import 'package:dls/fonts/app_fonts.dart';
-import 'package:dls/colors/app_colors.dart';
-import 'package:fos_collection/features/account_filter/domain/entities/category_entity.dart';
+import "package:flutter/material.dart";
+import "package:dls/fonts/app_fonts.dart";
+import "package:dls/colors/app_colors.dart";
+import "../../../domain/entities/category_entity.dart";
 
 class RadioButtonView extends StatefulWidget {
   final List<SubCategoryEntity>? subfilterCategory;
@@ -27,7 +27,7 @@ class _RadioButtonViewState extends State<RadioButtonView> {
         itemBuilder: (context, index) {
           return ListTile(
             title: Text(
-              widget.subfilterCategory?[index]?.name ?? "",
+              widget.subfilterCategory?[index].name ?? "",
               style: AppFonts.georamaRegular14,
             ),
             trailing: Radio<int>(

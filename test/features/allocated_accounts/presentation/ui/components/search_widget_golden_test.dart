@@ -1,9 +1,9 @@
-import 'package:dls/assets/constants.dart';
-import 'package:dls/theme/app_theme.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:fos_collection/features/allocated_accounts/presentation/ui/components/search_widget.dart';
-import 'package:golden_toolkit/golden_toolkit.dart';
+import "package:dls/assets/constants.dart";
+import "package:dls/theme/app_theme.dart";
+import "package:flutter/material.dart";
+import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/features/allocated_accounts/presentation/ui/components/search_widget.dart";
+import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {
   var builder;

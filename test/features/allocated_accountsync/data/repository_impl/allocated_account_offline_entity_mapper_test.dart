@@ -1,10 +1,9 @@
-import 'package:test/test.dart';
-import 'package:mocktail/mocktail.dart';
-import 'dart:convert';
-import 'package:fos_collection/features/allocated_accountsync/data/repository_impl/allocated_account_offline_entity_mapper.dart';
-import 'package:fos_collection/features/allocated_accountsync/data/models/allocated_account_offline_resp.dart';
-import 'package:fos_collection/features/allocated_accountsync/domain/entities/allocated_account_offline_entity.dart';
-import 'package:fos_collection/features/allocated_accountsync/data/models/allocated_account_db.dart';
+import "package:test/test.dart";
+import "dart:convert";
+import "package:fos_collection/features/allocated_accountsync/data/repository_impl/allocated_account_offline_entity_mapper.dart";
+import "package:fos_collection/features/allocated_accountsync/data/models/allocated_account_offline_resp.dart";
+import "package:fos_collection/features/allocated_accountsync/domain/entities/allocated_account_offline_entity.dart";
+import "package:fos_collection/features/allocated_accountsync/data/models/allocated_account_db.dart";
 
 void main() {
   String jsonString = """
@@ -257,7 +256,7 @@ void main() {
   }
 }
     """;
-  test('models mapping', () {
+  test("models mapping", () {
     // json string to models
     Map<String, dynamic> jsonMap = json.decode(jsonString);
 
@@ -265,7 +264,7 @@ void main() {
         AllocatedAccountOfflineResp.fromJson(jsonMap);
 
     List<AllocatedAccountOfflineModel> models =
-        response?.data?.allocatedAccounts ?? [];
+        response.data?.allocatedAccounts ?? [];
 
     List<AllocatedAccountOfflineEntity> entities =
         AllocatedAccountOfflineEntityMapper.mapToEntity(models);
@@ -278,9 +277,9 @@ void main() {
 
     // models to json string
     expect(response.toJson()["status"], "success");
-    expect(response?.data?.toJson()["totalCount"], 200);
+    expect(response.data?.toJson()["totalCount"], 200);
     expect(
-        response?.data?.allocatedAccounts.first.toJson()["loanAccountNumber"],
+        response.data?.allocatedAccounts.first.toJson()["loanAccountNumber"],
         "LOREM123456354");
   });
 
@@ -294,7 +293,7 @@ void main() {
     }
    """;
 
-  test('models mapping: failure', () {
+  test("models mapping: failure", () {
     // json string to models
     Map<String, dynamic> jsonMap = json.decode(jsonStringFailure);
 

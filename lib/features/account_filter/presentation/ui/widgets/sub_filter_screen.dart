@@ -1,9 +1,9 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-import '../../../domain/entities/category_entity.dart';
-import '../screens/filter_screen.dart';
-import 'check_box_item.dart';
-import 'radio_button_view.dart';
+import "package:flutter/cupertino.dart";
+import "package:flutter/material.dart";
+import "../../../domain/entities/category_entity.dart";
+import "../screens/filter_screen.dart";
+import "check_box_item.dart";
+import "radio_button_view.dart";
 
 class SubFilterWidget extends StatelessWidget {
   final SubFilterTypeEnum viewTypeEnum;

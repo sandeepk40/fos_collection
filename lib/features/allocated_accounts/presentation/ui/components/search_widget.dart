@@ -1,10 +1,10 @@
-import 'package:dls/assets/constants.dart';
-import 'package:dls/assets/f_o_s_icons_icons.dart';
-import 'package:dls/colors/app_theme_context_extension.dart';
-import 'package:dls/colors/app_color.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart';
+import "package:dls/assets/constants.dart";
+import "package:dls/assets/f_o_s_icons_icons.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
+import "package:dls/colors/app_color.dart";
+import "package:flutter/material.dart";
+import "package:flutter/services.dart";
+import "../../../allocated_accounts_constants.dart";
 
 class SearchWidget extends StatefulWidget {
   final Function? onClickSearchIcon;

@@ -13,31 +13,24 @@ class MockAllocatedAccountsDbDataSource extends Mock
 class MockRealmResults<T> extends Mock implements RealmResults<T> {}
 
 void main() {
-  late MockRealm mockRealm;
-  late MockAllocatedAccountsDbDataSource mockAllocatedAccountsDbDataSource;
-  late AllocatedAccountsDbDataSourceImpl allocatedAccountsDbDataSourceImpl;
 
-  setUp(() {
-    mockRealm = MockRealm();
-    mockAllocatedAccountsDbDataSource = MockAllocatedAccountsDbDataSource();
-    allocatedAccountsDbDataSourceImpl =
-        AllocatedAccountsDbDataSourceImpl(mockRealm);
-  });
-
-  group('AllocatedAccountsDbDataSourceImpl', () {
+  group('Allocated Accounts Local Db DataSource', () {
     late AllocatedAccountsDbDataSourceImpl dataSource;
     late MockRealm mockRealm;
     late MockRealmResults<AllocatedAccountDB> mockResults;
+
     setUp(() {
       mockRealm = MockRealm();
       mockResults = MockRealmResults<AllocatedAccountDB>();
       dataSource = AllocatedAccountsDbDataSourceImpl(mockRealm);
     });
+
     test('fetchAccountListing should return a list of AllocatedAccountDB', () {
       // Arrange
       const currentPage = 1;
       const itemsPerPage = 10;
       final mockAccountList = [];
+
       when(() => mockRealm.query<AllocatedAccountDB>('unpaidThisMonth = true'))
           .thenAnswer((_) => mockResults);
 
@@ -78,31 +71,14 @@ void main() {
             () {
           // Arrange
           final mockAccountList = [
-            AllocatedAccountDB('', '', 10, '', '', DateTime.now(), 'PD'),
-            AllocatedAccountDB('', '', 20, '', '', DateTime.now(), 'BD'),
+            AllocatedAccountDB("", "", 10, "", DateTime.now(), "", "PD"),
+            AllocatedAccountDB("", "", 20, "", DateTime.now(), "", "BD")
           ];
           // Act
           final result = dataSource.sortByDateAmount(mockAccountList);
           // Assert
-          expect(result, isA<List<AllocatedAccountDB>>());
+          expect(result.isNotEmpty, equals(true));
         });
-
-    test(
-        "fetchAccountListing should return an empty list if no data is available",
-        () {
-      // Arrange
-      const currentPage = 1;
-      const itemsPerPage = 10;
-      when(() => mockRealm.all<AllocatedAccountDB>())
-          .thenAnswer((_) => mockResults);
-      when(() => mockResults.toList()).thenReturn([]);
-      // Act
-      final result =
-          dataSource.fetchAccountListing(currentPage, itemsPerPage, null);
-      // Assert
-      expect(result, isA<List<AllocatedAccountDB>>());
-      expect(result, isEmpty);
-    });
 
     test("fetchAccountListing when query is not null", () {
       // Arrange

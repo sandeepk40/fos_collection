@@ -13,18 +13,17 @@ class AllocatedAccountDB extends _AllocatedAccountDB
     String lastName,
     double amount,
     String riskRating,
-    String hpaNumber,
     DateTime syncDate,
+    String hpaNumber,
     String accountStatus, {
-    bool? afc,
+    bool? monthOnBook36,
     String? middleName,
     double? currentDemand,
     DateTime? dDate,
     int? openingDpd,
     int? currentDpd,
     bool? ccReferred,
-    DateTime? lastEmiDate,
-    bool? rollBack,
+    bool? forwardFlow,
     int? ageing,
     int? dDay,
     bool? openPTP,
@@ -32,24 +31,26 @@ class AllocatedAccountDB extends _AllocatedAccountDB
     bool? newAllocation,
     bool? followUp,
     bool? nbd,
-    bool? fullyPaid,
-    bool? forwardFlow,
-    bool? unpaidThisMonth,
-    bool? normalised,
+    bool? afc,
+    bool? partiallyPaid,
+    bool? rollBack,
+    bool? stabilised,
+    String? vehicleRegNumber,
     bool? supervisorVisitNeeded,
     bool? preApprovedSettlementOffer,
     bool? approvedSettlement,
     bool? legalInitiated,
     bool? nachActive,
     bool? nonStarter,
-    bool? monthOnBook36,
-    bool? stabilised,
-    bool? partiallyPaid,
+    bool? normalised,
+    bool? fullyPaid,
+    DateTime? lastEmiDate,
+    bool? unpaidThisMonth,
     bool? lastTwoMonthNoMovement,
     String? frequency,
     bool? lastThreeMonthNoMovement,
   }) {
-    RealmObjectBase.set(this, 'afc', afc);
+    RealmObjectBase.set(this, 'monthOnBook36', monthOnBook36);
     RealmObjectBase.set(this, 'firstName', firstName);
     RealmObjectBase.set(this, 'middleName', middleName);
     RealmObjectBase.set(this, 'lastName', lastName);
@@ -60,8 +61,8 @@ class AllocatedAccountDB extends _AllocatedAccountDB
     RealmObjectBase.set(this, 'openingDpd', openingDpd);
     RealmObjectBase.set(this, 'currentDpd', currentDpd);
     RealmObjectBase.set(this, 'ccReferred', ccReferred);
-    RealmObjectBase.set(this, 'lastEmiDate', lastEmiDate);
-    RealmObjectBase.set(this, 'rollBack', rollBack);
+    RealmObjectBase.set(this, 'forwardFlow', forwardFlow);
+    RealmObjectBase.set(this, 'syncDate', syncDate);
     RealmObjectBase.set(this, 'hpaNumber', hpaNumber);
     RealmObjectBase.set(this, 'ageing', ageing);
     RealmObjectBase.set(this, 'dDay', dDay);
@@ -70,11 +71,11 @@ class AllocatedAccountDB extends _AllocatedAccountDB
     RealmObjectBase.set(this, 'newAllocation', newAllocation);
     RealmObjectBase.set(this, 'followUp', followUp);
     RealmObjectBase.set(this, 'nbd', nbd);
-    RealmObjectBase.set(this, 'fullyPaid', fullyPaid);
-    RealmObjectBase.set(this, 'forwardFlow', forwardFlow);
-    RealmObjectBase.set(this, 'unpaidThisMonth', unpaidThisMonth);
-    RealmObjectBase.set(this, 'normalised', normalised);
-    RealmObjectBase.set(this, 'syncDate', syncDate);
+    RealmObjectBase.set(this, 'afc', afc);
+    RealmObjectBase.set(this, 'partiallyPaid', partiallyPaid);
+    RealmObjectBase.set(this, 'rollBack', rollBack);
+    RealmObjectBase.set(this, 'stabilised', stabilised);
+    RealmObjectBase.set(this, 'vehicleRegNumber', vehicleRegNumber);
     RealmObjectBase.set(this, 'supervisorVisitNeeded', supervisorVisitNeeded);
     RealmObjectBase.set(
         this, 'preApprovedSettlementOffer', preApprovedSettlementOffer);
@@ -82,9 +83,10 @@ class AllocatedAccountDB extends _AllocatedAccountDB
     RealmObjectBase.set(this, 'legalInitiated', legalInitiated);
     RealmObjectBase.set(this, 'nachActive', nachActive);
     RealmObjectBase.set(this, 'nonStarter', nonStarter);
-    RealmObjectBase.set(this, 'monthOnBook36', monthOnBook36);
-    RealmObjectBase.set(this, 'stabilised', stabilised);
-    RealmObjectBase.set(this, 'partiallyPaid', partiallyPaid);
+    RealmObjectBase.set(this, 'normalised', normalised);
+    RealmObjectBase.set(this, 'fullyPaid', fullyPaid);
+    RealmObjectBase.set(this, 'lastEmiDate', lastEmiDate);
+    RealmObjectBase.set(this, 'unpaidThisMonth', unpaidThisMonth);
     RealmObjectBase.set(this, 'accountStatus', accountStatus);
     RealmObjectBase.set(this, 'lastTwoMonthNoMovement', lastTwoMonthNoMovement);
     RealmObjectBase.set(this, 'frequency', frequency);
@@ -95,9 +97,11 @@ class AllocatedAccountDB extends _AllocatedAccountDB
   AllocatedAccountDB._();
 
   @override
-  bool? get afc => RealmObjectBase.get<bool>(this, 'afc') as bool?;
+  bool? get monthOnBook36 =>
+      RealmObjectBase.get<bool>(this, 'monthOnBook36') as bool?;
   @override
-  set afc(bool? value) => RealmObjectBase.set(this, 'afc', value);
+  set monthOnBook36(bool? value) =>
+      RealmObjectBase.set(this, 'monthOnBook36', value);
 
   @override
   String get firstName =>
@@ -160,16 +164,17 @@ class AllocatedAccountDB extends _AllocatedAccountDB
   set ccReferred(bool? value) => RealmObjectBase.set(this, 'ccReferred', value);
 
   @override
-  DateTime? get lastEmiDate =>
-      RealmObjectBase.get<DateTime>(this, 'lastEmiDate') as DateTime?;
+  bool? get forwardFlow =>
+      RealmObjectBase.get<bool>(this, 'forwardFlow') as bool?;
   @override
-  set lastEmiDate(DateTime? value) =>
-      RealmObjectBase.set(this, 'lastEmiDate', value);
+  set forwardFlow(bool? value) =>
+      RealmObjectBase.set(this, 'forwardFlow', value);
 
   @override
-  bool? get rollBack => RealmObjectBase.get<bool>(this, 'rollBack') as bool?;
+  DateTime get syncDate =>
+      RealmObjectBase.get<DateTime>(this, 'syncDate') as DateTime;
   @override
-  set rollBack(bool? value) => RealmObjectBase.set(this, 'rollBack', value);
+  set syncDate(DateTime value) => RealmObjectBase.set(this, 'syncDate', value);
 
   @override
   String get hpaNumber =>
@@ -215,35 +220,34 @@ class AllocatedAccountDB extends _AllocatedAccountDB
   set nbd(bool? value) => RealmObjectBase.set(this, 'nbd', value);
 
   @override
-  bool? get fullyPaid => RealmObjectBase.get<bool>(this, 'fullyPaid') as bool?;
+  bool? get afc => RealmObjectBase.get<bool>(this, 'afc') as bool?;
   @override
-  set fullyPaid(bool? value) => RealmObjectBase.set(this, 'fullyPaid', value);
+  set afc(bool? value) => RealmObjectBase.set(this, 'afc', value);
 
   @override
-  bool? get forwardFlow =>
-      RealmObjectBase.get<bool>(this, 'forwardFlow') as bool?;
+  bool? get partiallyPaid =>
+      RealmObjectBase.get<bool>(this, 'partiallyPaid') as bool?;
   @override
-  set forwardFlow(bool? value) =>
-      RealmObjectBase.set(this, 'forwardFlow', value);
+  set partiallyPaid(bool? value) =>
+      RealmObjectBase.set(this, 'partiallyPaid', value);
 
   @override
-  bool? get unpaidThisMonth =>
-      RealmObjectBase.get<bool>(this, 'unpaidThisMonth') as bool?;
+  bool? get rollBack => RealmObjectBase.get<bool>(this, 'rollBack') as bool?;
   @override
-  set unpaidThisMonth(bool? value) =>
-      RealmObjectBase.set(this, 'unpaidThisMonth', value);
+  set rollBack(bool? value) => RealmObjectBase.set(this, 'rollBack', value);
 
   @override
-  bool? get normalised =>
-      RealmObjectBase.get<bool>(this, 'normalised') as bool?;
+  bool? get stabilised =>
+      RealmObjectBase.get<bool>(this, 'stabilised') as bool?;
   @override
-  set normalised(bool? value) => RealmObjectBase.set(this, 'normalised', value);
+  set stabilised(bool? value) => RealmObjectBase.set(this, 'stabilised', value);
 
   @override
-  DateTime get syncDate =>
-      RealmObjectBase.get<DateTime>(this, 'syncDate') as DateTime;
+  String? get vehicleRegNumber =>
+      RealmObjectBase.get<String>(this, 'vehicleRegNumber') as String?;
   @override
-  set syncDate(DateTime value) => RealmObjectBase.set(this, 'syncDate', value);
+  set vehicleRegNumber(String? value) =>
+      RealmObjectBase.set(this, 'vehicleRegNumber', value);
 
   @override
   bool? get supervisorVisitNeeded =>
@@ -286,24 +290,29 @@ class AllocatedAccountDB extends _AllocatedAccountDB
   set nonStarter(bool? value) => RealmObjectBase.set(this, 'nonStarter', value);
 
   @override
-  bool? get monthOnBook36 =>
-      RealmObjectBase.get<bool>(this, 'monthOnBook36') as bool?;
+  bool? get normalised =>
+      RealmObjectBase.get<bool>(this, 'normalised') as bool?;
   @override
-  set monthOnBook36(bool? value) =>
-      RealmObjectBase.set(this, 'monthOnBook36', value);
+  set normalised(bool? value) => RealmObjectBase.set(this, 'normalised', value);
 
   @override
-  bool? get stabilised =>
-      RealmObjectBase.get<bool>(this, 'stabilised') as bool?;
+  bool? get fullyPaid => RealmObjectBase.get<bool>(this, 'fullyPaid') as bool?;
   @override
-  set stabilised(bool? value) => RealmObjectBase.set(this, 'stabilised', value);
+  set fullyPaid(bool? value) => RealmObjectBase.set(this, 'fullyPaid', value);
 
   @override
-  bool? get partiallyPaid =>
-      RealmObjectBase.get<bool>(this, 'partiallyPaid') as bool?;
+  DateTime? get lastEmiDate =>
+      RealmObjectBase.get<DateTime>(this, 'lastEmiDate') as DateTime?;
   @override
-  set partiallyPaid(bool? value) =>
-      RealmObjectBase.set(this, 'partiallyPaid', value);
+  set lastEmiDate(DateTime? value) =>
+      RealmObjectBase.set(this, 'lastEmiDate', value);
+
+  @override
+  bool? get unpaidThisMonth =>
+      RealmObjectBase.get<bool>(this, 'unpaidThisMonth') as bool?;
+  @override
+  set unpaidThisMonth(bool? value) =>
+      RealmObjectBase.set(this, 'unpaidThisMonth', value);
 
   @override
   String get accountStatus =>
@@ -346,7 +355,7 @@ class AllocatedAccountDB extends _AllocatedAccountDB
     RealmObjectBase.registerFactory(AllocatedAccountDB._);
     return const SchemaObject(
         ObjectType.realmObject, AllocatedAccountDB, 'AllocatedAccountDB', [
-      SchemaProperty('afc', RealmPropertyType.bool, optional: true),
+      SchemaProperty('monthOnBook36', RealmPropertyType.bool, optional: true),
       SchemaProperty('firstName', RealmPropertyType.string),
       SchemaProperty('middleName', RealmPropertyType.string, optional: true),
       SchemaProperty('lastName', RealmPropertyType.string),
@@ -357,9 +366,8 @@ class AllocatedAccountDB extends _AllocatedAccountDB
       SchemaProperty('openingDpd', RealmPropertyType.int, optional: true),
       SchemaProperty('currentDpd', RealmPropertyType.int, optional: true),
       SchemaProperty('ccReferred', RealmPropertyType.bool, optional: true),
-      SchemaProperty('lastEmiDate', RealmPropertyType.timestamp,
-          optional: true),
-      SchemaProperty('rollBack', RealmPropertyType.bool, optional: true),
+      SchemaProperty('forwardFlow', RealmPropertyType.bool, optional: true),
+      SchemaProperty('syncDate', RealmPropertyType.timestamp),
       SchemaProperty('hpaNumber', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('ageing', RealmPropertyType.int, optional: true),
       SchemaProperty('dDay', RealmPropertyType.int, optional: true),
@@ -368,11 +376,12 @@ class AllocatedAccountDB extends _AllocatedAccountDB
       SchemaProperty('newAllocation', RealmPropertyType.bool, optional: true),
       SchemaProperty('followUp', RealmPropertyType.bool, optional: true),
       SchemaProperty('nbd', RealmPropertyType.bool, optional: true),
-      SchemaProperty('fullyPaid', RealmPropertyType.bool, optional: true),
-      SchemaProperty('forwardFlow', RealmPropertyType.bool, optional: true),
-      SchemaProperty('unpaidThisMonth', RealmPropertyType.bool, optional: true),
-      SchemaProperty('normalised', RealmPropertyType.bool, optional: true),
-      SchemaProperty('syncDate', RealmPropertyType.timestamp),
+      SchemaProperty('afc', RealmPropertyType.bool, optional: true),
+      SchemaProperty('partiallyPaid', RealmPropertyType.bool, optional: true),
+      SchemaProperty('rollBack', RealmPropertyType.bool, optional: true),
+      SchemaProperty('stabilised', RealmPropertyType.bool, optional: true),
+      SchemaProperty('vehicleRegNumber', RealmPropertyType.string,
+          optional: true),
       SchemaProperty('supervisorVisitNeeded', RealmPropertyType.bool,
           optional: true),
       SchemaProperty('preApprovedSettlementOffer', RealmPropertyType.bool,
@@ -382,9 +391,11 @@ class AllocatedAccountDB extends _AllocatedAccountDB
       SchemaProperty('legalInitiated', RealmPropertyType.bool, optional: true),
       SchemaProperty('nachActive', RealmPropertyType.bool, optional: true),
       SchemaProperty('nonStarter', RealmPropertyType.bool, optional: true),
-      SchemaProperty('monthOnBook36', RealmPropertyType.bool, optional: true),
-      SchemaProperty('stabilised', RealmPropertyType.bool, optional: true),
-      SchemaProperty('partiallyPaid', RealmPropertyType.bool, optional: true),
+      SchemaProperty('normalised', RealmPropertyType.bool, optional: true),
+      SchemaProperty('fullyPaid', RealmPropertyType.bool, optional: true),
+      SchemaProperty('lastEmiDate', RealmPropertyType.timestamp,
+          optional: true),
+      SchemaProperty('unpaidThisMonth', RealmPropertyType.bool, optional: true),
       SchemaProperty('accountStatus', RealmPropertyType.string),
       SchemaProperty('lastTwoMonthNoMovement', RealmPropertyType.bool,
           optional: true),

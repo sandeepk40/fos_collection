@@ -1,1 +1,1 @@
-class LoanDetailsEntity{}
+class LoanDetailsEntity {}

@@ -96,6 +96,7 @@ AllocatedAccountOfflineModel _$AllocatedAccountOfflineModelFromJson(
       newAllocation: json['newAllocation'] as bool?,
       legalInitiated: json['legalInitiated'] as bool?,
       afc: json['afc'] as bool?,
+      vehicleRegNumber: json['vehicleRegNumber'] as String?,
     );
 
 Map<String, dynamic> _$AllocatedAccountOfflineModelToJson(
@@ -147,4 +148,5 @@ Map<String, dynamic> _$AllocatedAccountOfflineModelToJson(
       'newAllocation': instance.newAllocation,
       'legalInitiated': instance.legalInitiated,
       'afc': instance.afc,
+      'vehicleRegNumber': instance.vehicleRegNumber,
     };

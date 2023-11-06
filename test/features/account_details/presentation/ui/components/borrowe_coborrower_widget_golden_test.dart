@@ -23,9 +23,9 @@ void main() {
         lastName: '',
         mobileNumber: '',
         currentAddress:
-            Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+            AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
         permanentAddress:
-            Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+            AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
       ),
       CoBorrowerGuarantorEntity(
         title: title,
@@ -34,9 +34,9 @@ void main() {
         lastName: '',
         mobileNumber: '',
         currentAddress:
-            Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+            AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
         permanentAddress:
-            Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+            AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
       ),
       CoBorrowerGuarantorEntity(
         title: title,
@@ -45,9 +45,9 @@ void main() {
         lastName: '',
         mobileNumber: '',
         currentAddress:
-            Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+            AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
         permanentAddress:
-            Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+            AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
       ),
     ];
     return coBorrowers;
@@ -67,11 +67,11 @@ void main() {
           mobileNumber: '',
           altMobileNumber: '',
           currentAddress:
-              Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+              AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
           permanentAddress:
-              Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+              AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
           officeAddress:
-              Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+              AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
           segment: '',
           segmentSubType: '');
     } else {
@@ -82,9 +82,9 @@ void main() {
         entityName: '',
         constitution: '',
         registeredAddress:
-            Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+            AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
         businessAddress:
-            Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+            AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
         officePhoneNo: '',
         representativeName: '',
         representativeDesignation: '',
@@ -99,7 +99,7 @@ void main() {
         guarantorEntity: coBorrowerDetails(title: 'Guarantor'));
     entity = entity.copyWith(
         borrowerCoBorrowerTabs: entity.getBorrowerCoBorrowerTabs(),
-        accordionsEntity: entity.getAccordions(isExpanded: isExpanded));
+        accordionsEntity: entity.getAccordions());
     return entity;
   }
 
@@ -110,8 +110,7 @@ void main() {
           'Borrower/CoBorrower/Guarantor',
           SizedBox(
             height: 520,
-            child: BorrowerCoBorrowerWidget(
-                entity: getAccountDetails()),
+            child: BorrowerCoBorrowerWidget(entity: getAccountDetails()),
           ));
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: materialAppWrapper(

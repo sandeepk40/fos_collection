@@ -8,18 +8,34 @@ void main() {
   var builder;
 
   setUp(
-    () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},
+    () => {builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 1)},
   );
+
+  void onTap() {}
 
   testGoldens(
     "Blue Nudge Golden Test",
     (tester) async {
-      builder.addScenario(
-          "Blue Nudge",
-          SizedBox(
-              height: 50,
-              width: 340,
-              child: const BlueNudge(description: 'Sample1')));
+      builder
+        ..addScenario(
+            "Blue Nudge",
+            const SizedBox(
+                height: 50,
+                width: 340,
+                child: BlueNudge(
+                  description: 'Sample1',
+                  linkText: '',
+                )))
+        ..addScenario(
+            'Blue Nudge with non empty link',
+            SizedBox(
+                height: 64,
+                width: 200,
+                child: BlueNudge(
+                  description: 'Sample1',
+                  linkText: 'link sample Text',
+                  onTap: onTap,
+                )));
 
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: materialAppWrapper(

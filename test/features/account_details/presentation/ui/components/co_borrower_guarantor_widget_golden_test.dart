@@ -23,9 +23,9 @@ void main() {
         lastName: '',
         mobileNumber: '',
         currentAddress:
-            Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+            AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
         permanentAddress:
-            Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+            AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
       ),
     ];
     return coBorrowers;

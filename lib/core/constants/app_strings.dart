@@ -22,3 +22,13 @@ const String kBureauHistoryLabel = "Bureau History";
 const String kFailedText = "Something went wrong !...";
 const String kNoDataFound = "No Data Found!";
 const String kHpa = "HPA:";
+const String kSelectAContact = "Select one contact number";
+const String kPrimaryContact = "Primary contact no.";
+const String kAlternateContact = "Alternate contact no.";
+
+// Action for launcher
+
+const String kCallNow = "Call Now";
+const String kSMSNow = "SMS Now";
+const String kWhatsappNow = "Whatsapp Now";
+const String kPhoneCallAction = "tel://";

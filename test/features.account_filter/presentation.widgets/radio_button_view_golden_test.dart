@@ -1,10 +1,10 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:fos_collection/features/account_filter/domain/entities/category_entity.dart';
-import 'package:fos_collection/features/account_filter/presentation/ui/screens/filter_screen.dart';
-import 'package:fos_collection/features/account_filter/presentation/ui/widgets/radio_button_view.dart';
-import 'package:golden_toolkit/golden_toolkit.dart';
-import 'package:dls/theme/app_theme.dart';
+import "package:flutter/cupertino.dart";
+import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/features/account_filter/domain/entities/category_entity.dart";
+import "package:fos_collection/features/account_filter/presentation/ui/screens/filter_screen.dart";
+import "package:fos_collection/features/account_filter/presentation/ui/widgets/radio_button_view.dart";
+import "package:golden_toolkit/golden_toolkit.dart";
+import "package:dls/theme/app_theme.dart";
 
 void main() {
   var builder;
@@ -25,7 +25,7 @@ void main() {
     ];
 
     List<CategoryEntity>? listOfFilter = [
-      CategoryEntity(name: 'Collection Status',type:'CollectionStatus',subCategories: items,  viewType: 0, order: 0, isSelected: true),
+      CategoryEntity(name: "Collection Status",type:"CollectionStatus",subCategories: items,  viewType: 0, order: 0, isSelected: true),
     ];
     return Container(
         width: 300,
@@ -38,12 +38,12 @@ void main() {
         (tester) async {
       builder
         ..addScenario(
-          'Filter Main Listing Card selected',
+          "Filter Main Listing Card selected",
           mainFilterCard(viewType:  SubFilterTypeEnum.radioSingleSelectView
           ),
         )
       ..addScenario(
-        'Filter Main Listing Card selected',
+        "Filter Main Listing Card selected",
         mainFilterCard(viewType:  SubFilterTypeEnum.checkBoxMultiSelectView
         ),
       );

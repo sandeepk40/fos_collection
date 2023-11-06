@@ -1,10 +1,8 @@
-import 'package:dio/dio.dart';
-import 'package:fos_collection/core/error/exception_to_failure_mapper.dart';
-import 'package:network/networkmanager/dio_network_manager.dart';
-
-import 'package:fos_collection/core/constants/api_config.dart';
-import 'package:fos_collection/features/account_filter/domain/entities/category_entity.dart';
-import 'package:fos_collection/features/account_filter/data/model/allocated_accounts_filters_response_model.dart';
+import "package:dio/dio.dart";
+import "../../../../../network/network_client.dart";
+import "../../../../../core/constants/api_config.dart";
+import "../../../domain/entities/category_entity.dart";
+import "../../model/allocated_accounts_filters_response_model.dart";
 
 abstract class AllocatedAccountsFiltersRemoteDataSource {
   Future<List<CategoryEntity>> fetchFilterMap();
@@ -14,7 +12,7 @@ class AllocatedAccountsFiltersDataSourceImpl implements AllocatedAccountsFilters
   late Dio dio;
 
   AllocatedAccountsFiltersDataSourceImpl([Dio? dioObject]) {
-    dio = dioObject ?? DioClient().dio;
+    dio = dioObject ?? CollectionNetworkClient().dio;
   }
 
   @override

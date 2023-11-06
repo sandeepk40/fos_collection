@@ -1,6 +1,6 @@
-import 'package:dio/dio.dart';
+import "package:dio/dio.dart";
 
-import 'collection_exception.dart';
+import "collection_exception.dart";
 
 CollectionException exceptionToFailure(int? responseCode) {
   switch(responseCode){

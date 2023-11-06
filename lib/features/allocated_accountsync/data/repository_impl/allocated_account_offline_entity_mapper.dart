@@ -1,23 +1,23 @@
-import 'package:intl/intl.dart';
-
-import 'package:fos_collection/core/collection_enums.dart';
-import 'package:fos_collection/features/allocated_accountsync/data/models/allocated_account_db.dart';
-import 'package:fos_collection/features/allocated_accountsync/domain/entities/allocated_account_offline_entity.dart';
-import 'package:fos_collection/features/allocated_accountsync/data/models/allocated_account_offline_resp.dart';
+import "package:intl/intl.dart";
+import "../../../../core/collection_enums.dart";
+import "../models/allocated_account_db.dart";
+import "../../domain/entities/allocated_account_offline_entity.dart";
+import "../models/allocated_account_offline_resp.dart";
 
 class AllocatedAccountOfflineEntityMapper {
   static List<AllocatedAccountDB> mapToDbModel(
       List<AllocatedAccountOfflineEntity> accounts) {
     DateTime currentDate = DateTime.now();
-    currentDate = DateTime(currentDate.year, currentDate.month, currentDate.day);
+    currentDate =
+        DateTime(currentDate.year, currentDate.month, currentDate.day);
     return accounts
         .map((e) => AllocatedAccountDB(
               e.firstName,
               e.lastName,
               e.amount,
               e.riskRating?.dbValue ?? "",
-              e.loanAccountNumber,
               currentDate,
+              e.loanAccountNumber,
               e.accountStatus?.dbValue ?? "",
               middleName: e.middleName,
               currentDemand: e.currentDemand,
@@ -51,6 +51,7 @@ class AllocatedAccountOfflineEntityMapper {
               rollBack: e.rollBack,
               normalised: e.normalised,
               stabilised: e.stabilised,
+              vehicleRegNumber: e.vehicleRegNumber,
             ))
         .toList();
   }
@@ -115,17 +116,19 @@ class AllocatedAccountOfflineEntityMapper {
         // lastRecieptDate: lastRecieptDate,
         // totalOutstanding: e.totalOutstanding,
         // ccReferredDate: ccReferredDate,
+        vehicleRegNumber: e.vehicleRegNumber,
       );
     }).toList();
   }
 
-  static DateTime? parseDateFromString(String date) {
+  static DateTime? parseDateFromString(String dateString) {
+    String date = dateString;
     try {
       if (date.length >= 11) {
         date =
             "${date.substring(0, 4).toUpperCase()}${date.substring(4).toLowerCase()}";
       }
-      return DateFormat('dd MMM yyyy').parse(date);
+      return DateFormat("dd MMM yyyy").parse(date);
     } on FormatException {
       return null;
     } catch (error) {
@@ -187,15 +190,15 @@ extension RiskTypeExt on RiskType {
   String? get dbValue {
     switch (this) {
       case RiskType.veryLowRisk:
-        return 'Very Low Risk';
+        return "Very Low Risk";
       case RiskType.lowRisk:
-        return 'Low Risk';
+        return "Low Risk";
       case RiskType.mediumRisk:
-        return 'Medium Risk';
+        return "Medium Risk";
       case RiskType.highRisk:
-        return 'High Risk';
+        return "High Risk";
       case RiskType.veryHighRisk:
-        return 'Very High Risk';
+        return "Very High Risk";
       default:
         return null;
     }
@@ -206,17 +209,17 @@ extension CaseTypeExt on CaseType {
   String? get dbValue {
     switch (this) {
       case CaseType.PD:
-        return 'PD';
+        return "PD";
       case CaseType.SBC:
-        return 'SBC';
+        return "SBC";
       case CaseType.HBC:
-        return 'HBC';
+        return "HBC";
       case CaseType.NPC:
-        return 'NPC';
+        return "NPC";
       case CaseType.BD:
-        return 'BD';
+        return "BD";
       case CaseType.DL:
-        return 'DL';
+        return "DL";
       default:
         return null;
     }
@@ -227,11 +230,11 @@ extension PaymentFrequencyEnumExt on PaymentFrequencyEnum {
   String? get dbValue {
     switch (this) {
       case PaymentFrequencyEnum.monthly:
-        return 'Monthly';
+        return "Monthly";
       case PaymentFrequencyEnum.quarterly:
-        return 'Quarterly';
+        return "Quarterly";
       case PaymentFrequencyEnum.halfYearly:
-        return 'Half-yearly';
+        return "Half-yearly";
       default:
         return null;
     }

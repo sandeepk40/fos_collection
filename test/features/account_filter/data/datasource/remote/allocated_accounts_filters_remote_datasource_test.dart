@@ -1,12 +1,11 @@
-import 'dart:convert';
-import 'dart:math';
+import "dart:convert";
 
-import 'package:fos_collection/core/error/collection_exception.dart';
-import 'package:fos_collection/features/account_filter/data/model/allocated_accounts_filters_response_model.dart';
-import 'package:test/test.dart';
-import 'package:mocktail/mocktail.dart';
-import 'package:dio/dio.dart';
-import 'package:fos_collection/features/account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart';
+import "package:fos_collection/core/error/collection_exception.dart";
+import "package:fos_collection/features/account_filter/data/model/allocated_accounts_filters_response_model.dart";
+import "package:test/test.dart";
+import "package:mocktail/mocktail.dart";
+import "package:dio/dio.dart";
+import "package:fos_collection/features/account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
 
 class MockDio extends Mock implements Dio {}
 
@@ -125,7 +124,7 @@ void main() {
 }
   """;
 
-  test('fetchFilterMap: success', () async {
+  test("fetchFilterMap: success", () async {
     // Arrange
     final data = json.decode(jsonString);
     final mockResponse =
@@ -146,7 +145,7 @@ void main() {
     expect(result[6].type, "sortBy");
   });
 
-  test('fetchFilterMap: failure case', () async {
+  test("fetchFilterMap: failure case", () async {
     // Arrange
     final data = json.decode(jsonString);
     final mockResponse =
@@ -162,15 +161,15 @@ void main() {
     }
   });
 
-  test('model to map', () {
+  test("model to map", () {
     // Arrange
     var object = AllocatedAccountsFiltersResponseModel(
-        status: 'success',
+        status: "success",
         data: Data(filterData: [
           FilterData(
-            type: 'CollectionStatus',
+            type: "CollectionStatus",
             values: [],
-            typeDisplayName: '',
+            typeDisplayName: "",
             multiSelect: false,
             displayOrder: 1,
           )
@@ -178,8 +177,8 @@ void main() {
     // Act
     Map response = object.toJson();
     // Expect
-    expect(response['status'], 'success');
-    expect((response['data']['filterData'] as List<dynamic>).length, 1);
-    expect((response['data']['filterData'] as List<dynamic>).first['Type'], 'CollectionStatus');
+    expect(response["status"], "success");
+    expect((response["data"]["filterData"] as List<dynamic>).length, 1);
+    expect((response["data"]["filterData"] as List<dynamic>).first["Type"], "CollectionStatus");
   });
 }

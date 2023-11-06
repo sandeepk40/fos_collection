@@ -1,23 +1,22 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:fos_collection/features/account_filter/domain/entities/category_entity.dart';
-import 'package:fos_collection/features/account_filter/presentation/ui/widgets/main_filter_view.dart';
-import 'package:fos_collection/features/account_filter/presentation/ui/widgets/radio_button_view.dart';
+import "package:flutter/material.dart";
+import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/features/account_filter/domain/entities/category_entity.dart";
+import "package:fos_collection/features/account_filter/presentation/ui/widgets/main_filter_view.dart";
 
 void main() {
-  testWidgets('Main filter view widget view type 0', (tester) async {
+  testWidgets("Main filter view widget view type 0", (tester) async {
     List<SubCategoryEntity>? items = [
       SubCategoryEntity(name: "High")..isSelected=true,
       SubCategoryEntity(name: "Medium"),
       SubCategoryEntity(name: "Low"),
     ];
     List<CategoryEntity>? listOfFilter = [
-      CategoryEntity(name: 'Collection Status',type:'CollectionStatus',subCategories: items,  viewType: 0, order: 0, isSelected: true),
+      CategoryEntity(name: "Collection Status",type:"CollectionStatus",subCategories: items,  viewType: 0, order: 0, isSelected: true),
     ];
 
-    Widget testWidget = new MediaQuery(
-        data: new MediaQueryData(),
-        child: new MaterialApp(home: Scaffold(body: MainFilterView(listOfFilter, (a){},(p0) {
+    Widget testWidget = MediaQuery(
+        data: MediaQueryData(),
+        child: MaterialApp(home: Scaffold(body: MainFilterView(listOfFilter, (a){},(p0) {
 
         },)))
     );
@@ -32,22 +31,22 @@ void main() {
     await tester.pump();
 
     // Ensure that the item is no longer on screen.
-    expect(find.text('hi'), findsNothing);
+    expect(find.text("hi"), findsNothing);
   });
 
-  testWidgets('Main filter view widget view type 1', (tester) async {
+  testWidgets("Main filter view widget view type 1", (tester) async {
     List<SubCategoryEntity>? items = [
       SubCategoryEntity(name: "High")..isSelected=true,
       SubCategoryEntity(name: "Medium"),
       SubCategoryEntity(name: "Low"),
     ];
     List<CategoryEntity>? listOfFilter = [
-      CategoryEntity(name: 'Collection Status',type:'CollectionStatus',subCategories: items,  viewType: 1, order: 0, isSelected: true),
+      CategoryEntity(name: "Collection Status",type:"CollectionStatus",subCategories: items,  viewType: 1, order: 0, isSelected: true),
     ];
 
-    Widget testWidget = new MediaQuery(
-        data: new MediaQueryData(),
-        child: new MaterialApp(home: Scaffold(body: MainFilterView(listOfFilter, (a){},(p0) {
+    Widget testWidget = MediaQuery(
+        data: MediaQueryData(),
+        child: MaterialApp(home: Scaffold(body: MainFilterView(listOfFilter, (a){},(p0) {
 
         },)))
     );
@@ -62,22 +61,22 @@ void main() {
     await tester.pump();
 
     // Ensure that the item is no longer on screen.
-    expect(find.text('hi'), findsNothing);
+    expect(find.text("hi"), findsNothing);
   });
 
-  testWidgets('Main filter view widget view type 2', (tester) async {
+  testWidgets("Main filter view widget view type 2", (tester) async {
     List<SubCategoryEntity>? items = [
       SubCategoryEntity(name: "High")..isSelected=true,
       SubCategoryEntity(name: "Medium"),
       SubCategoryEntity(name: "Low"),
     ];
     List<CategoryEntity>? listOfFilter = [
-      CategoryEntity(name: 'Collection Status',type:'CollectionStatus',subCategories: items,  viewType: 2, order: 0, isSelected: true),
+      CategoryEntity(name: "Collection Status",type:"CollectionStatus",subCategories: items,  viewType: 2, order: 0, isSelected: true),
     ];
 
-    Widget testWidget = new MediaQuery(
-        data: new MediaQueryData(),
-        child: new MaterialApp(home: Scaffold(body: MainFilterView(listOfFilter, (a){},(p0) {
+    Widget testWidget = MediaQuery(
+        data: MediaQueryData(),
+        child: MaterialApp(home: Scaffold(body: MainFilterView(listOfFilter, (a){},(p0) {
 
         },)))
     );
@@ -92,6 +91,6 @@ void main() {
     await tester.pump();
 
     // Ensure that the item is no longer on screen.
-    expect(find.text('hi'), findsNothing);
+    expect(find.text("hi"), findsNothing);
   });
 }

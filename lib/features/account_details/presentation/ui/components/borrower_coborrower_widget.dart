@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
-import 'package:fos_collection/features/account_details/domain/entities/account_details_entity.dart';
-import 'package:fos_collection/features/account_details/presentation/ui/components/borrower_widget.dart';
-import 'package:fos_collection/features/account_details/presentation/ui/components/co_borrower_guarantor_widget.dart';
-import 'package:fos_collection/features/account_details/presentation/ui/components/tab_widget.dart';
+import "package:flutter/material.dart";
+import "../../../domain/entities/account_details_entity.dart";
+import "borrower_widget.dart";
+import "co_borrower_guarantor_widget.dart";
+import "tab_widget.dart";
 
 class BorrowerCoBorrowerWidget extends StatefulWidget {
   final AccountDetailsEntity entity;
@@ -28,7 +28,7 @@ class _BorrowerCoBorrowerWidgetState extends State<BorrowerCoBorrowerWidget>
               borrowerTableData:
                   widget.entity.borrowerDetailsEntity?.borrowerDetails(),
               tableHeading:
-                  widget.entity.borrowerDetailsEntity?.borrowerTitle ?? ''),
+                  widget.entity.borrowerDetailsEntity?.borrowerTitle ?? ""),
           CoBorrowerGuarantorWidget(
               coBorrowerGuarantorTableData:
                   widget.entity.coBorrowerEntity ?? []),

@@ -22,7 +22,7 @@ class _AccountDetailsApi implements AccountDetailsApi {
   Future<AccountDetailsResponseModel> fetchAccountDetails(
       {String? hpaNumber}) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'hpaNumber': hpaNumber};
+    final queryParameters = <String, dynamic>{r'hpaNo': hpaNumber};
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
@@ -34,7 +34,7 @@ class _AccountDetailsApi implements AccountDetailsApi {
     )
             .compose(
               _dio.options,
-              'collections/v1/account/allocatedetails',
+              'collections/v1/account/accountdetails',
               queryParameters: queryParameters,
               data: _data,
             )

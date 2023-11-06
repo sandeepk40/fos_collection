@@ -1,10 +1,10 @@
-import 'package:dls/assets/constants.dart';
-import 'package:dls/assets/f_o_s_icons_icons.dart';
-import 'package:dls/colors/app_color.dart';
-import 'package:dls/colors/app_theme_context_extension.dart';
-import 'package:dls/fonts/app_fonts.dart';
-import 'package:flutter/material.dart';
-import 'package:fos_collection/features/allocated_accounts/domain/entities/filter_category_entity.dart';
+import "package:dls/assets/constants.dart";
+import "package:dls/assets/f_o_s_icons_icons.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
+import "package:dls/fonts/app_fonts.dart";
+import "package:flutter/material.dart";
+import "../../../domain/entities/filter_category_entity.dart";
 
 class SearchFilterItem extends StatelessWidget {
   final FilterCategoryEntity filterCategory;
@@ -63,7 +63,7 @@ class SearchFilterItem extends StatelessWidget {
                             FilterCategoryType.none
                         ? Center(
                             child: Text(
-                              '(${filterCategory.count})',
+                              "(${filterCategory.count})",
                               style: AppFonts.georamaMedium14.copyWith(
                                 color:
                                     context.getColor(AppColor.secondary_blue),

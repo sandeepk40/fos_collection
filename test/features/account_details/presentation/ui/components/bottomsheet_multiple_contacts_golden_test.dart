@@ -1,0 +1,54 @@
+import "package:dls/theme/app_theme.dart";
+import "package:flutter/material.dart";
+import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
+import "package:fos_collection/features/account_details/presentation/ui/components/borrower_contact_widget.dart";
+import "package:golden_toolkit/golden_toolkit.dart";
+
+void main() {
+  var builder;
+
+  setUp(
+        () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},
+  );
+
+    var entity = BorrowerDetailsEntity(
+          isIndividual: true,
+          firstName: "",
+          middleName: "",
+          lastName: "",
+          fatherName: "",
+          mobileNumber: "9999999999",
+          altMobileNumber: "8888888888",
+          currentAddress:
+          AddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
+          permanentAddress:
+          AddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
+          officeAddress:
+          AddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
+          segment: "",
+          segmentSubType: "");
+
+
+  testGoldens(
+    "Bottom Sheet for Multiple contacts",
+        (tester) async {
+      builder
+        ..addScenario(
+          "Bottom Sheet for Multiple contacts",
+          Container(
+            width: 450,
+            height: 500,
+            child: BorrowerContactWidget(
+                entity,
+                0),
+          ),
+        );
+      await tester.pumpWidgetBuilder(builder.build(),
+          wrapper: materialAppWrapper(
+            theme: AppTheme.lightTheme,
+          ));
+      await screenMatchesGolden(tester, "bottomsheet_multiple_contacts_golden");
+    },
+  );
+}

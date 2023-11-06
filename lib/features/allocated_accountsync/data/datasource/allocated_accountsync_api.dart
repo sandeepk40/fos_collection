@@ -1,9 +1,9 @@
 import "package:dio/dio.dart";
 import "package:retrofit/retrofit.dart";
 
-import "package:fos_collection/features/allocated_accountsync/data/models/allocated_account_offline_resp.dart";
+import "../models/allocated_account_offline_resp.dart";
 
-part 'allocated_accountsync_api.g.dart';
+part "allocated_accountsync_api.g.dart";
 
 @RestApi()
 abstract class AllocatedAccountSyncApi {
@@ -11,8 +11,8 @@ abstract class AllocatedAccountSyncApi {
 
   @GET("collections/v1/account/allocatedaccountsforoffline")
   Future<AllocatedAccountOfflineResp> fetchAllocatedAccountsForOffline(
-    @Query('lastSynchDate') String? lastSyncDate,
-    @Query('pageNumber') int? pageNumber,
-    @Query('pageSize') int? pageSize,
+    @Query("lastSynchDate") String? lastSyncDate,
+    @Query("pageNumber") int? pageNumber,
+    @Query("pageSize") int? pageSize,
   );
 }

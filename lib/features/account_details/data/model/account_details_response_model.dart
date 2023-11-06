@@ -1,6 +1,6 @@
-import 'package:json_annotation/json_annotation.dart';
-import 'package:network/endpoints/common/error_response.dart';
-part 'account_details_response_model.g.dart';
+import "package:json_annotation/json_annotation.dart";
+import "package:network/endpoints/common/error_response.dart";
+part "account_details_response_model.g.dart";
 
 @JsonSerializable()
 class AccountDetailsResponseModel {
@@ -8,7 +8,7 @@ class AccountDetailsResponseModel {
   late String status;
 
   @JsonKey(name: "data")
-  late AccountDetailsData data;
+  late AccountData accountData;
 
   @JsonKey(name: "errorCode")
   late String? errorCode;
@@ -18,7 +18,7 @@ class AccountDetailsResponseModel {
 
   AccountDetailsResponseModel({
     required this.status,
-    required this.data,
+    required this.accountData,
     this.errorCode = "",
     this.errorResponse,
   });
@@ -27,6 +27,19 @@ class AccountDetailsResponseModel {
       _$AccountDetailsResponseModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$AccountDetailsResponseModelToJson(this);
+}
+
+@JsonSerializable()
+class AccountData {
+  @JsonKey(name: "accountdetails")
+  List<AccountDetailsData>? accountDetails;
+
+  AccountData({this.accountDetails});
+
+  factory AccountData.fromJson(Map<String, dynamic> json) =>
+      _$AccountDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$AccountDataToJson(this);
 }
 
 @JsonSerializable()
@@ -72,6 +85,12 @@ class PrimaryBorrower {
   @JsonKey(name: "representativeName")
   late String? representativeName;
 
+  @JsonKey(name: "constitution")
+  late String? constitution;
+
+  @JsonKey(name: "entityName")
+  late String? entityName;
+
   @JsonKey(name: "representativeDesignation")
   late String? representativeDesignation;
 
@@ -114,28 +133,31 @@ class PrimaryBorrower {
   @JsonKey(name: "segmentSubType")
   late String? segmentSubType;
 
-  PrimaryBorrower(
-      {this.photo = '',
-      this.firstName = '',
-      this.lastName = '',
-      this.middleName = '',
-      this.clusterId = '',
-      this.fatherName = '',
-      this.permanentAddress,
-      this.currentAddress,
-      this.officeAddress,
-      this.mobileNumber = '',
-      this.altMobileNumber = '',
-      this.segment = '',
-      this.segmentSubType = '',
-      this.isIndividual = false,
-      this.representativeDesignation = '',
-      this.officePhoneNo = '',
-      this.representativeEmail = '',
-      this.representativeMobileNo = '',
-      this.representativeName = '',
-      this.placeOfBusinessAddress,
-      this.registeredAddress});
+  PrimaryBorrower({
+    this.photo = "",
+    this.firstName = "",
+    this.lastName = "",
+    this.middleName = "",
+    this.clusterId = "",
+    this.fatherName = "",
+    this.permanentAddress,
+    this.currentAddress,
+    this.officeAddress,
+    this.mobileNumber = "",
+    this.altMobileNumber = "",
+    this.segment = "",
+    this.segmentSubType = "",
+    this.isIndividual = false,
+    this.constitution = "",
+    this.representativeDesignation = "",
+    this.officePhoneNo = "",
+    this.representativeEmail = "",
+    this.representativeMobileNo = "",
+    this.representativeName = "",
+    this.entityName = "",
+    this.placeOfBusinessAddress,
+    this.registeredAddress,
+  });
   factory PrimaryBorrower.fromJson(Map<String, dynamic> json) =>
       _$PrimaryBorrowerFromJson(json);
 
@@ -157,10 +179,10 @@ class Address {
   late String? state;
 
   Address(
-      {this.addressLine1 = '',
-      this.addressLine2 = '',
-      this.city = '',
-      this.state = ''});
+      {this.addressLine1 = "",
+      this.addressLine2 = "",
+      this.city = "",
+      this.state = ""});
 
   factory Address.fromJson(Map<String, dynamic> json) =>
       _$AddressFromJson(json);
@@ -184,12 +206,12 @@ class CoBorrowers {
   late String? mobileNumber;
 
   CoBorrowers(
-      {this.firstName = '',
-      this.lastName = '',
-      this.middleName = '',
+      {this.firstName = "",
+      this.lastName = "",
+      this.middleName = "",
       this.permanentAddress,
       this.currentAddress,
-      this.mobileNumber = ''});
+      this.mobileNumber = ""});
 
   factory CoBorrowers.fromJson(Map<String, dynamic> json) =>
       _$CoBorrowersFromJson(json);

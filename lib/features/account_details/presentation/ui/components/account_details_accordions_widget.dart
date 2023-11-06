@@ -1,11 +1,12 @@
-import 'package:dls/assets/constants.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:fos_collection/features/account_details/domain/entities/accordion_entity.dart';
-import 'package:fos_collection/features/account_details/domain/entities/account_details_entity.dart';
-import 'package:fos_collection/features/account_details/presentation/bloc/account_details_bloc.dart';
-import 'package:fos_collection/features/account_details/presentation/ui/components/accordion_widget.dart';
-import 'package:fos_collection/features/account_details/presentation/ui/components/borrower_coborrower_widget.dart';
+import "package:dls/assets/constants.dart";
+import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../../core/collection_enums.dart";
+import "../../../domain/entities/accordion_entity.dart";
+import "../../../domain/entities/account_details_entity.dart";
+import "../../bloc/account_details_bloc.dart";
+import "accordion_widget.dart";
+import "borrower_coborrower_widget.dart";
 
 class AccountDetailsAccordionsWidget extends StatelessWidget {
   final AccountDetailsEntity entity;

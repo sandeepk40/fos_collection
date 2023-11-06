@@ -1,11 +1,11 @@
-import 'package:equatable/equatable.dart';
+import "package:equatable/equatable.dart";
 
-import 'package:fos_collection/core/collection_enums.dart';
+import "../../../../core/collection_enums.dart";
 
 class AllocatedAccountOfflineDataEntity with EquatableMixin {
-   final List<AllocatedAccountOfflineEntity> allocatedAccounts;
-   final int? totalCount;
-   AllocatedAccountOfflineDataEntity(this.allocatedAccounts, this.totalCount);
+  final List<AllocatedAccountOfflineEntity> allocatedAccounts;
+  final int? totalCount;
+  AllocatedAccountOfflineDataEntity(this.allocatedAccounts, this.totalCount);
 
   @override
   List<Object?> get props => [allocatedAccounts, totalCount];
@@ -80,6 +80,7 @@ class AllocatedAccountOfflineEntity with EquatableMixin {
   // final DateTime? lastRecieptDate;
   // final double? totalOutstanding;
   // final DateTime? ccReferredDate;
+  final String? vehicleRegNumber;
 
   AllocatedAccountOfflineEntity({
     required this.firstName,
@@ -125,12 +126,11 @@ class AllocatedAccountOfflineEntity with EquatableMixin {
     // required this.lastRecieptDate,
     // required this.totalOutstanding,
     // required this.ccReferredDate,
+    this.vehicleRegNumber,
   });
 
   @override
   List<Object?> get props => [loanAccountNumber];
 }
 
-enum PaymentFrequencyEnum {
-  monthly, quarterly, halfYearly
-}
+enum PaymentFrequencyEnum { monthly, quarterly, halfYearly }

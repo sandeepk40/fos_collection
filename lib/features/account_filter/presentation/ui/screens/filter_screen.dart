@@ -1,14 +1,13 @@
-import 'package:dls/assets/constants.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:fos_collection/core/constants/app_strings.dart';
-import 'package:fos_collection/features/account_filter/presentation/ui/widgets/main_filter_view.dart';
-import 'package:fos_collection/features/account_filter/domain/entities/category_entity.dart';
-import 'package:dls/colors/app_colors.dart';
-import 'package:dls/fonts/app_fonts.dart';
+import "package:dls/assets/constants.dart";
+import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
+import "../widgets/main_filter_view.dart";
+import "../../../domain/entities/category_entity.dart";
+import "package:dls/colors/app_colors.dart";
+import "package:dls/fonts/app_fonts.dart";
 import "package:localization/localization.dart";
-import 'package:fos_collection/features/account_filter/presentation/bloc/allocated_accounts_filter_bloc.dart';
-import 'package:fos_collection/features/account_filter/presentation/ui/widgets/filter_bottom_view.dart';
+import "../../bloc/allocated_accounts_filter_bloc.dart";
+import "../widgets/filter_bottom_view.dart";
 
 enum SubFilterTypeEnum {
   checkBoxMultiSelectView,
@@ -18,7 +17,7 @@ enum SubFilterTypeEnum {
 
 class FilterScreen extends StatefulWidget {
   List<CategoryEntity>? listOfFilterData;
-  final Function(int count) updateCounter;
+  Function(int count) updateCounter;
   FilterScreen(this.updateCounter, {super.key});
 
   @override
@@ -38,6 +37,7 @@ class _FilterScreenState extends State<FilterScreen> {
 
   @override
   Widget build(BuildContext context) {
+    debugPrint("Build called");
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -120,7 +120,7 @@ class _FilterScreenState extends State<FilterScreen> {
   Expanded _buildExpanded() {
     return Expanded(
       flex: 1,
-      child: MainFilterView(widget.listOfFilterData!, (value) {
+      child: MainFilterView(widget.listOfFilterData ?? [], (value) {
         setState(() {
           widget.listOfFilterData = value;
         });

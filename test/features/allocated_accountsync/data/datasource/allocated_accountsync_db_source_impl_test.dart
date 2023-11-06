@@ -1,8 +1,8 @@
-import 'package:test/test.dart';
-import 'package:mocktail/mocktail.dart';
-import 'package:realm/realm.dart';
-import 'package:fos_collection/features/allocated_accountsync/data/datasource/allocated_accountsync_db_source_impl.dart';
-import 'package:fos_collection/features/allocated_accountsync/data/models/allocated_account_db.dart';
+import "package:test/test.dart";
+import "package:mocktail/mocktail.dart";
+import "package:realm/realm.dart";
+import "package:fos_collection/features/allocated_accountsync/data/datasource/allocated_accountsync_db_source_impl.dart";
+import "package:fos_collection/features/allocated_accountsync/data/models/allocated_account_db.dart";
 
 class MockRealm extends Mock implements Realm {}
 
@@ -19,16 +19,16 @@ void main() {
     mockRealm.close();
   });
 
-  test('storeAllocatedAccounts', () {
+  test("storeAllocatedAccounts", () {
     List<AllocatedAccountDB> accounts = [];
     var result = dbSourceImpl.storeAllocatedAccounts(accounts);
     expect(result, true);
   });
 
-  test('clearAllocatedAccountsOldThan', () {
+  test("clearAllocatedAccountsOldThan", () {
     DateTime date = DateTime.now();
     MockRealmResults<AllocatedAccountDB> mockResults = MockRealmResults<AllocatedAccountDB>();
-    when(() => mockRealm.query<AllocatedAccountDB>(r'syncDate < $0', [date]))
+    when(() => mockRealm.query<AllocatedAccountDB>(r"syncDate < $0", [date]))
         .thenAnswer((_) => mockResults);
     when(() => mockResults.toList()).thenReturn([]);
 

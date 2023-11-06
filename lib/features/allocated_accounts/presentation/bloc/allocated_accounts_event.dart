@@ -1,4 +1,4 @@
-part of 'allocated_accounts_bloc.dart';
+part of "allocated_accounts_bloc.dart";
 
 
 abstract class AllocatedAccountsEvent extends Equatable {
@@ -15,8 +15,19 @@ class GetAllocatedAccountsEvent extends AllocatedAccountsEvent {
 
   @override
   List<Object> get props {
-    return [accountListingReqModel ?? 'default_value']; // Use a default value if it's null
+    return [accountListingReqModel ?? "default_value"]; // Use a default value if it's null
   }
 }
 
 class ResetAllocatedAccountListEvent extends AllocatedAccountsEvent {}
+
+class OnSearchWidgetTapEvent extends AllocatedAccountsEvent{
+  final bool? isSearchWidgetEnabled;
+  const OnSearchWidgetTapEvent({this.isSearchWidgetEnabled});
+}
+
+class OnSearchIconTapEvent extends AllocatedAccountsEvent{
+  final String? searchText;
+  const OnSearchIconTapEvent({this.searchText});
+}
+

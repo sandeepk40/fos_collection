@@ -1,39 +1,40 @@
 
-import 'package:fos_collection/core/constants/app_constants.dart';
-import 'package:fos_collection/features/allocated_accountsync/data/models/allocated_account_db.dart';
-import 'package:realm/realm.dart';
+import "../../../../../core/constants/app_constants.dart";
+import "../../../../allocated_accountsync/data/models/allocated_account_db.dart";
+import "package:realm/realm.dart";
 
 abstract class AllocatedAccountsDbDataSource {
   List<AllocatedAccountDB> fetchAccountListing(
-      int currentPage, int itemsPerPage, Map? filterSortSearch);
+      int currentPage, int itemsPerPage, Map? filterSortSearch,
+      {String? searchText});
 }
 
 class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
   late Realm realm;
   final Map<String, String> mapFilterFieldAndValues = {
-    'afc':'AFC',
-    'rollBack': 'Rollback',
-    'openPTP' :'Open PTP',
-    'brokenPTP': 'Broken PTP',
-    'newAllocation':'New Allocations',
-    'followUp':'Follow Up',
-    'nbd': 'NPA by Definition (NBD)',
-    'fullyPaid':'Fully Paid',
-    'forwardFlow': 'Forward flow',
-    'unpaidThisMonth': 'Unpaid for this month',
-    'normalised':  'Normal flow',
-    'supervisorVisitNeeded': 'Supervisor Visit Needed',
-    'preApprovedSettlementOffer':'Pre-Approved settlement offer',
-    'approvedSettlement': 'Settlement approved',
-    'legalInitiated':   'Legal initiated',
-    'nachActive': 'NACH Active',
-    'nonStarter': 'Non Starter',
-    'monthOnBook36':'30+6 Month on Book',
-    'stabilised':'Stabilized',
-    'partiallyPaid':'Partially Paid',
-    'lastTwoMonthNoMovement': 'Last 2 months no movement',
-    'frequency': 'Frequency of payments',
-    'lastThreeMonthNoMovement': 'Last 3 months no movement'
+    "afc":"AFC",
+    "rollBack": "Rollback",
+    "openPTP" :"Open PTP",
+    "brokenPTP": "Broken PTP",
+    "newAllocation":"New Allocations",
+    "followUp":"Follow Up",
+    "nbd": "NPA by Definition (NBD)",
+    "fullyPaid":"Fully Paid",
+    "forwardFlow": "Forward flow",
+    "unpaidThisMonth": "Unpaid for this month",
+    "normalised":  "Normal flow",
+    "supervisorVisitNeeded": "Supervisor Visit Needed",
+    "preApprovedSettlementOffer":"Pre-Approved settlement offer",
+    "approvedSettlement": "Settlement approved",
+    "legalInitiated":   "Legal initiated",
+    "nachActive": "NACH Active",
+    "nonStarter": "Non Starter",
+    "monthOnBook36":"30+6 Month on Book",
+    "stabilised":"Stabilized",
+    "partiallyPaid":"Partially Paid",
+    "lastTwoMonthNoMovement": "Last 2 months no movement",
+    "frequency": "Frequency of payments",
+    "lastThreeMonthNoMovement": "Last 3 months no movement"
   };
 
   AllocatedAccountsDbDataSourceImpl([Realm? realmObject]) {
@@ -48,8 +49,8 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
 
   @override
   List<AllocatedAccountDB> fetchAccountListing(int currentPage,
-      int itemsPerPage, Map? query) {
-    if (query!= null && query.isNotEmpty ?? true) {
+      int itemsPerPage, Map? query,{String? searchText}) {
+    if (query!= null && query.isNotEmpty) {
       var formedQuery = buildQuery(query);
       if(formedQuery?.isNotEmpty ?? false) {
         final filteredResult = realm
@@ -57,6 +58,13 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
             .toList();
         return filteredResult;
       }
+    }
+    if (searchText != null && searchText.isNotEmpty) {
+      final filteredResult = realm.query<AllocatedAccountDB>(
+        "hpaNumber == \$0 OR vehicleRegNumber == \$0 LIMIT(1)",
+        [searchText],
+      ).toList();
+      return filteredResult;
     }
     var accountList = realm
         .all<AllocatedAccountDB>()
@@ -67,7 +75,6 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
 
   String? buildQuery(Map? query) {
     String buildQuery ="";
-    var queryEntries = query?.values;
     var dbEntries = mapFilterFieldAndValues.values;
     query?.forEach((key, value) {
       if(value != null) {
@@ -117,7 +124,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
 
   String formRange( columnName, value) {
     if(value.toString().contains("-")){
-      var range = value.toString().split('-');
+      var range = value.toString().split("-");
       var startRange = int.parse(range[0]);
       var endRange = int.parse(range[1]);
       var list = [for (var i = startRange; i <= endRange; i++) i];

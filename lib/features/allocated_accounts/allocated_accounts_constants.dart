@@ -1,9 +1,9 @@
 class AllocatedAccountsConstants {
-  static const String kRiskRatingVeryHigh = 'Very High Risk';
-  static const String kRiskRatingHigh = 'High Risk';
-  static const String kRiskRatingMedium = 'Medium Risk';
-  static const String kRiskRatingVeryLow = 'Very Low Risk';
-  static const String kRiskRatingLow = 'Low Risk';
+  static const String kRiskRatingVeryHigh = "Very High Risk";
+  static const String kRiskRatingHigh = "High Risk";
+  static const String kRiskRatingMedium = "Medium Risk";
+  static const String kRiskRatingVeryLow = "Very Low Risk";
+  static const String kRiskRatingLow = "Low Risk";
   static const String kPackageName = "fos_collection";
   static const String kAllocatedAccounts = "Allocated Accounts";
   static const String kDisposalLossAmount = "DL Amount:";
@@ -16,22 +16,29 @@ class AllocatedAccountsConstants {
   static const String kDlDate = "DL Date";
   static const String kLastEmiDate = "Last EMI Date";
   static const String kHpa = "HPA:";
-  static const String kCcReffered = 'CC Referred';
-  static const String kCases = 'Cases';
-  static const String kSortBy = 'Sort by';
-  static const String kFilter = 'Filter';
+  static const String kCcReffered = "CC Referred";
+  static const String kCases = "Cases";
+  static const String kSortBy = "Sort by";
+  static const String kFilter = "Filter";
   static const int kPageSize = 10;
-  static const String kVeryLowRisk = 'very low risk';
-  static const String kLowRisk = 'low risk';
-  static const String kMediumRisk = 'medium risk';
-  static const String kHighRisk = 'high risk';
-  static const String kVeryHighRisk = 'very high risk';
+  static const String kVeryLowRisk = "very low risk";
+  static const String kLowRisk = "low risk";
+  static const String kMediumRisk = "medium risk";
+  static const String kHighRisk = "high risk";
+  static const String kVeryHighRisk = "very high risk";
   static const int kDefaultCaseValue = 0;
   static const int kDefaultValueOne = 1;
-  static const String kNodataFound = 'No Data Found';
+  static const String kNodataFound = "No Data Found";
   static const String kBackButtonLabel = "backButton";
   static const String kSearchIconLabel = "searchIcon";
   static const String kMenuIconLabel = "menuIcon";
   static const String kLastSyncOn = "Last Sync on :";
-  static const String kCurrentlyYouAreOffline = "Currently you are in an Offline Mode.";
+  static const String kCurrentlyYouAreOffline =
+      "Currently you are in an Offline Mode.";
+  static const String kSearchFieldHintText = "Search using HPA & Vehicle no.";
+  static const String kSearchRegXText = "[0-9a-zA-Z]";
+  static const String kSearchWidgetSearchIconKey = "search_widget_search_icon";
+  static const String kSearchWidgetXIconKey = "search_widget_x_icon";
+  static const double kSize50 = 50;
+  static const int kMaxLength15 = 15;
 }

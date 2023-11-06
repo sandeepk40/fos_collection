@@ -1,16 +1,20 @@
-import 'package:dls/assets/constants.dart';
-import 'package:dls/colors/app_color.dart';
-import 'package:dls/colors/app_theme_context_extension.dart';
-import 'package:flutter/material.dart';
-import 'package:fos_collection/core/constants/app_colors.dart';
-import 'package:fos_collection/features/account_details/domain/entities/account_details_entity.dart';
-import 'package:fos_collection/features/account_details/presentation/ui/components/contact_action_item_widget.dart';
+import "package:dls/assets/constants.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
+import "package:flutter/material.dart";
+import "../../../../../core/constants/app_colors.dart";
+import "../../../../../core/constants/app_strings.dart";
+import "../../../domain/entities/account_details_entity.dart";
+import "../../../domain/entities/borrower_details_entity.dart";
+import "borrower_contact_widget.dart";
+import "contact_action_item_widget.dart";
+//import "package:url_launcher/url_launcher.dart";
 
 class CustomerDetailsWidget extends StatelessWidget {
   final AccountDetailsEntity accountDetailsEntity;
   final String? hpaNumber;
   const CustomerDetailsWidget(
-      {Key? key, required this.accountDetailsEntity, this.hpaNumber = ''})
+      {Key? key, required this.accountDetailsEntity, this.hpaNumber = ""})
       : super(key: key);
 
   @override
@@ -30,13 +34,15 @@ class CustomerDetailsWidget extends StatelessWidget {
             tileColor: kLightGreyColor,
             leading: const CircleAvatar(child: Icon(Icons.person)),
             title: Text(
-              "${accountDetailsEntity.customerDetailsEntity?.name()}",
+              accountDetailsEntity.borrowerDetailsEntity?.isIndividual ?? false
+                  ? "${accountDetailsEntity.customerDetailsEntity?.name()}"
+                  : "${accountDetailsEntity.borrowerDetailsEntity?.representativeName}",
               style: Theme.of(context).textTheme.displayLarge?.copyWith(
                   fontWeight: FontWeight.w600,
-                  fontSize: 16,
+                  fontSize: Constants.kSize16,
                   color: context.getColor(AppColor.primary_shadow_black)),
             ),
-            subtitle: Text('HPA: $hpaNumber',
+            subtitle: Text("$kHpa $hpaNumber",
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: context.getColor(AppColor.primary_shadow_black))),
           ),
@@ -62,11 +68,23 @@ class CustomerDetailsWidget extends StatelessWidget {
                           ?.contactActionItemModelList![index].iconData ??
                       Icons.filter_none,
                   onTap: (contactActionItemType) {
-                    //TODO: Handle tap event for icon
+                    if(index == 0 && checkForSingleContact(accountDetailsEntity.borrowerDetailsEntity)){
+                      var selectedValue;
+                      if(accountDetailsEntity.borrowerDetailsEntity!.mobileNumber.toString().isNotEmpty){
+                        selectedValue = accountDetailsEntity.borrowerDetailsEntity!.mobileNumber.toString();
+                      }
+                      if(accountDetailsEntity.borrowerDetailsEntity!.altMobileNumber.toString().isNotEmpty){
+                        selectedValue = accountDetailsEntity.borrowerDetailsEntity!.altMobileNumber.toString();
+                      }
+                      var parsedUrl = Uri.parse("tel://"+selectedValue);
+                      //await launchUrl(parsedUrl); TODO: Resolve the compilation issue
+                    }else{
+                      performActionOnClick(index, context, accountDetailsEntity);
+                    }
                   },
                   label: accountDetailsEntity.customerDetailsEntity
                           ?.contactActionItemModelList![index].label ??
-                      '',
+                      "",
                 ),
               );
             }),
@@ -78,4 +96,33 @@ class CustomerDetailsWidget extends StatelessWidget {
       ),
     );
   }
+}
+
+
+Future? performActionOnClick(int index, BuildContext context, AccountDetailsEntity accountDetailsEntity) {
+  switch(index){
+    case 0: {
+      return showModalBottomSheet(
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(topLeft: Radius.circular(15), topRight: Radius.circular(15)),
+        ),
+        context: context,
+        builder: (context) {
+          return BorrowerContactWidget(accountDetailsEntity.borrowerDetailsEntity!,index);
+        },
+      );
+    }
+    default: return null;
+  }
+}
+
+bool checkForSingleContact(BorrowerDetailsEntity? borrowerDetailsEntity) {
+  int isSingleContact = 0;
+  if(borrowerDetailsEntity!.mobileNumber.toString().isEmpty){
+    isSingleContact++;
+  }
+  if(borrowerDetailsEntity.altMobileNumber.toString().isEmpty){
+    isSingleContact++;
+  }
+  return isSingleContact==1?true:false;
 }

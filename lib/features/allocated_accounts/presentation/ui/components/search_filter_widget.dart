@@ -1,13 +1,12 @@
-import 'package:dls/assets/constants.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:fos_collection/features/allocated_accounts/domain/entities/search_filter_entity.dart';
-import 'package:fos_collection/features/allocated_accounts//presentation/ui/components/item_search_filter_widget.dart';
+import "package:dls/assets/constants.dart";
+import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../domain/entities/search_filter_entity.dart";
+import "item_search_filter_widget.dart";
 
-import 'package:fos_collection/features/account_filter/domain/entities/category_entity.dart';
-import 'package:fos_collection/features/account_filter/presentation/bloc/allocated_accounts_filter_bloc.dart';
-import '../../../../account_filter/presentation/ui/screens/filter_screen.dart';
+import "../../../../account_filter/domain/entities/category_entity.dart";
+import "../../../../account_filter/presentation/bloc/allocated_accounts_filter_bloc.dart";
+import "../../../../account_filter/presentation/ui/screens/filter_screen.dart";
 
 class SearchFilterWidget extends StatefulWidget {
   final SearchFilterEntity searchFilterModel;
@@ -32,14 +31,14 @@ class SearchFilterWidget extends StatefulWidget {
 
 class _SearchFilterWidgetState extends State<SearchFilterWidget> {
 
-  updateCounter(int count){
+  void updateCounter(int count){
     setState(() {
 
       widget.searchFilterModel.filterItem.isSelected = count >0;
       widget.searchFilterModel.filterItem.count = count;
     });
-
   }
+
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -49,7 +48,6 @@ class _SearchFilterWidgetState extends State<SearchFilterWidget> {
         scrollDirection: Axis.horizontal,
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.start,
           children: [
             GestureDetector(
                 onTap: () async {
@@ -123,7 +121,7 @@ class _SearchFilterWidgetState extends State<SearchFilterWidget> {
                   future.then((List<CategoryEntity>? list)
                   {
                     widget.selectedFilterList = list!;
-                    widget.selectedFilterClosure!(list!);
+                    widget.selectedFilterClosure!(list);
                   }
                   );
                 },

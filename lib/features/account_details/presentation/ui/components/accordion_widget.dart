@@ -1,10 +1,10 @@
-import 'package:dls/assets/constants.dart';
-import 'package:dls/assets/f_o_s_icons_icons.dart';
-import 'package:dls/assets/json_key.dart';
-import 'package:dls/colors/app_color.dart';
-import 'package:dls/colors/app_theme_context_extension.dart';
-import 'package:flutter/material.dart';
-import 'package:fnc/notification_center.dart';
+import "package:dls/assets/constants.dart";
+import "package:dls/assets/f_o_s_icons_icons.dart";
+import "package:dls/assets/json_key.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
+import "package:flutter/material.dart";
+import "package:fnc/notification_center.dart";
 
 class AccordionWidget extends StatefulWidget {
   final String title;
@@ -180,7 +180,7 @@ class _HeaderWidgetState extends State<HeaderWidget> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Padding(
-                  padding: EdgeInsets.only(
+                  padding:const EdgeInsets.only(
                       left: Constants.kPadding8,
                       top: Constants.kPadding20,
                       bottom: Constants.kPadding20),
@@ -236,7 +236,7 @@ class ContentWidget extends StatefulWidget {
   final Widget content;
   final double? height;
 
-  ContentWidget({Key? key, required this.content, this.height})
+  const ContentWidget({Key? key, required this.content, this.height})
       : super(key: key);
 
   @override

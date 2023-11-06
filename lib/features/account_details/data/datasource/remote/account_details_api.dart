@@ -1,7 +1,7 @@
-import 'package:dio/dio.dart';
-import 'package:fos_collection/features/account_details/data/model/account_details_response_model.dart';
-import 'package:retrofit/retrofit.dart';
-part 'account_details_api.g.dart';
+import "package:dio/dio.dart";
+import "../../model/account_details_response_model.dart";
+import "package:retrofit/retrofit.dart";
+part "account_details_api.g.dart";
 
 @RestApi()
 abstract class AccountDetailsApi {
@@ -9,6 +9,6 @@ abstract class AccountDetailsApi {
 
   @GET("collections/v1/account/accountdetails")
   Future<AccountDetailsResponseModel> fetchAccountDetails({
-    @Query('hpaNo') String? hpaNumber,
+    @Query("hpaNo") String? hpaNumber,
   });
 }

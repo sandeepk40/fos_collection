@@ -1,27 +1,27 @@
-import 'package:dls/assets/constants.dart';
-import 'package:dls/assets/f_o_s_icons_icons.dart';
-import 'package:dls/colors/app_color.dart';
-import 'package:dls/colors/app_theme_context_extension.dart';
-import 'package:dls/fonts/app_fonts.dart';
-import 'package:dls/widgets/appbar/appbar_widget_fullscreen.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:fos_collection/core/constants/app_constants.dart';
-import 'package:fos_collection/core/extensions/context_extensions.dart';
-import 'package:fos_collection/features/account_details/presentation/ui/accounts_details_screen.dart';
-import 'package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart';
-import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart';
-import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_request_entity.dart';
-import 'package:fos_collection/features/allocated_accounts/domain/entities/filter_category_entity.dart';
-import 'package:fos_collection/features/allocated_accounts/domain/entities/search_filter_entity.dart';
-import 'package:fos_collection/features/allocated_accounts/presentation/bloc/allocated_accounts_bloc.dart';
-import 'package:fos_collection/features/allocated_accounts/presentation/ui/components/allocated_account_card.dart';
-import 'package:fos_collection/features/allocated_accounts/presentation/ui/components/search_filter_widget.dart';
-import 'package:fos_collection/features/allocated_accounts/presentation/ui/components/search_widget.dart';
-import 'package:fos_collection/features/widgets/offline_widget.dart';
-import 'package:intl/intl.dart';
-import 'package:network/utils/connectivity_info.dart';
-import 'package:storage/storage.dart';
+import "package:dls/assets/constants.dart";
+import "package:dls/assets/f_o_s_icons_icons.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
+import "package:dls/fonts/app_fonts.dart";
+import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
+import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../core/constants/app_constants.dart";
+import "../../../../core/extensions/context_extensions.dart";
+import "../../../account_details/presentation/ui/accounts_details_screen.dart";
+import "../../allocated_accounts_constants.dart";
+import "../../domain/entities/allocated_account_entity.dart";
+import "../../domain/entities/allocated_account_request_entity.dart";
+import "../../domain/entities/filter_category_entity.dart";
+import "../../domain/entities/search_filter_entity.dart";
+import "../bloc/allocated_accounts_bloc.dart";
+import "components/allocated_account_card.dart";
+import "components/search_filter_widget.dart";
+import "components/search_widget.dart";
+import "../../../widgets/offline_widget.dart";
+import "package:intl/intl.dart";
+import "package:network/utils/connectivity_info.dart";
+import "package:storage/storage.dart";
 
 class AllocatedAccountsPage extends StatelessWidget {
   const AllocatedAccountsPage({super.key});
@@ -71,7 +71,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
         ),
         casesCount != AllocatedAccountsConstants.kDefaultCaseValue
             ? Text(
-                '$casesCount ${AllocatedAccountsConstants.kCases}',
+                "$casesCount ${AllocatedAccountsConstants.kCases}",
                 style: AppFonts.georamaRegular14,
               )
             : const SizedBox()
@@ -252,7 +252,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
   }
 
   Future<bool> getNetworkStatus() async {
-    return await NetworkConnectivityInfo().isConnected();
+    return  NetworkConnectivityInfo().isConnected();
   }
 }
 
@@ -307,7 +307,7 @@ class _NoDataFoundWidget extends StatelessWidget {
     return Expanded(
       child: Center(
         child: Text(
-          '${AllocatedAccountsConstants.kNodataFound} $searchText',
+          "${AllocatedAccountsConstants.kNodataFound} $searchText",
           style: Theme.of(context).textTheme.titleMedium,
         ),
       ),
@@ -349,7 +349,7 @@ class FilterWidget extends StatelessWidget {
               .map((e) => e.name)
               .toList();
           if (subCategory?.isNotEmpty ?? false) {
-            var options = subCategory?.join(', ');
+            var options = subCategory?.join(", ");
             mapFilter[element.type] = options;
           } else {
             mapFilter[element.type] = null;
@@ -363,7 +363,7 @@ class FilterWidget extends StatelessWidget {
                 pageNumber: 1,
                 pageSize: 20,
                 filterSortAttributes: mapFilter,
-                sortOrder: 'asc',
+                sortOrder: "asc",
                 searchText: null)));
       },
     );
@@ -375,7 +375,7 @@ class FilterWidget extends StatelessWidget {
     DateTime? lastSyncDate = Storage.localManager
         .getItem(key: LocalStorageKey.lastAllocAccSyncDate) as DateTime?;
     if (lastSyncDate != null) {
-      return DateFormat('dd MMM yyyy').format(lastSyncDate);
+      return DateFormat("dd MMM yyyy").format(lastSyncDate);
     } else {
       return null;
     }

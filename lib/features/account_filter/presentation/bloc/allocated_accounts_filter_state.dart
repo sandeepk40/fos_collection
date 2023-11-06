@@ -1,4 +1,4 @@
-part of 'allocated_accounts_filter_bloc.dart';
+part of "allocated_accounts_filter_bloc.dart";
 
 @immutable
 abstract class AllocatedAccountsFilterState extends Equatable{}

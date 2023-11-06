@@ -1,24 +1,17 @@
-import 'package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart';
-import 'package:dls/widgets/buttons/outlined_buttons/outlined_button_widget.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:fos_collection/features/account_filter/domain/entities/category_entity.dart';
-import 'package:fos_collection/features/account_filter/presentation/ui/widgets/filter_bottom_view.dart';
-import 'package:fos_collection/features/account_filter/presentation/ui/widgets/radio_button_view.dart';
+import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
+import "package:dls/widgets/buttons/outlined_buttons/outlined_button_widget.dart";
+import "package:flutter/material.dart";
+import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/features/account_filter/presentation/ui/widgets/filter_bottom_view.dart";
 
 void main() {
-  testWidgets('Add and remove a todo', (tester) async {
-     List<SubCategoryEntity>? items = [
-      SubCategoryEntity(name: "High")..isSelected=true,
-      SubCategoryEntity(name: "Medium"),
-      SubCategoryEntity(name: "Low"),
-    ];
+  testWidgets("Add and remove a todo", (tester) async {
 
      Widget testWidget = MediaQuery(
-         data: new MediaQueryData(),
-         child: new MaterialApp(home: Scaffold(body:
+         data: MediaQueryData(),
+         child: MaterialApp(home: Scaffold(body:
          FilterBottomView(clearAll: () {  },
-             applyFilters: (){}, strApply: '', strClearAll: '',
+             applyFilters: (){}, strApply: "", strClearAll: "",
          )))
      );
 
@@ -32,6 +25,6 @@ void main() {
     await tester.pump();
 
     // Ensure that the item is no longer on screen.
-    expect(find.text('hi'), findsNothing);
+    expect(find.text("hi"), findsNothing);
   });
 }

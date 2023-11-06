@@ -1,7 +1,7 @@
-import 'package:dls/colors/app_colors.dart';
-import 'package:flutter/material.dart';
-import 'package:dls/fonts/app_fonts.dart';
-import 'package:fos_collection/features/account_filter/domain/entities/category_entity.dart';
+import "package:dls/colors/app_colors.dart";
+import "package:flutter/material.dart";
+import "package:dls/fonts/app_fonts.dart";
+import "../../../domain/entities/category_entity.dart";
 
 
 class CheckBoxItem extends StatefulWidget {

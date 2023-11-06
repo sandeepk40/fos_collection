@@ -1,16 +1,15 @@
-import 'package:dls/assets/constants.dart';
-import 'package:dls/assets/f_o_s_icons_icons.dart';
-import 'package:dls/colors/app_color.dart';
-import 'package:dls/colors/app_colors.dart';
-import 'package:dls/colors/app_theme_context_extension.dart';
-import 'package:dls/fonts/app_fonts.dart';
-import 'package:flutter/material.dart';
-import 'package:fos_collection/core/collection_enums.dart';
-import 'package:fos_collection/core/constants/app_colors.dart';
-import 'package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart';
-import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart';
-import 'package:fos_collection/features/allocated_accounts/presentation/ui/components/risk_type_widget.dart';
-import 'package:fos_collection/features/widgets/key_value_widget.dart';
+import "package:dls/assets/constants.dart";
+import "package:dls/assets/f_o_s_icons_icons.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
+import "package:dls/fonts/app_fonts.dart";
+import "package:flutter/material.dart";
+import "../../../../../core/collection_enums.dart";
+import "../../../../../core/constants/app_colors.dart";
+import "../../../allocated_accounts_constants.dart";
+import "../../../domain/entities/allocated_account_entity.dart";
+import "risk_type_widget.dart";
+import "../../../../widgets/key_value_widget.dart";
 
 class AllocatedAccountCard extends StatelessWidget {
   const AllocatedAccountCard(
@@ -40,7 +39,6 @@ class AllocatedAccountCard extends StatelessWidget {
             decoration: _getCardDecoration(context),
             child: Column(
               mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
@@ -53,7 +51,7 @@ class AllocatedAccountCard extends StatelessWidget {
                           : context.getColor(AppColor.primary_dark_grey)),
                 ),
                 const SizedBox(height: Constants.kPadding4),
-                KeyValueWidget('${AllocatedAccountsConstants.kHpa} ',
+                KeyValueWidget("${AllocatedAccountsConstants.kHpa} ",
                     accountListingEntity.loanAccountNumber),
                 const SizedBox(height: Constants.kPadding8),
                 Row(
@@ -63,8 +61,8 @@ class AllocatedAccountCard extends StatelessWidget {
                       children: [
                         KeyValueWidget(
                             accountListingEntity.caseType == CaseType.DL
-                                ? '${AllocatedAccountsConstants.kDisposalLossAmount} '
-                                : '${AllocatedAccountsConstants.kOverdueDemand} ',
+                                ? "${AllocatedAccountsConstants.kDisposalLossAmount} "
+                                : "${AllocatedAccountsConstants.kOverdueDemand} ",
                             accountListingEntity.amount.toString(),
                             isBold: true),
                         const SizedBox(height: Constants.kPadding4),
@@ -72,7 +70,7 @@ class AllocatedAccountCard extends StatelessWidget {
                                 accountListingEntity.caseType == CaseType.BD
                             ? const SizedBox()
                             : KeyValueWidget(
-                                '${AllocatedAccountsConstants.kCurrentDemand} ',
+                                "${AllocatedAccountsConstants.kCurrentDemand} ",
                                 accountListingEntity.currentDemand.toString(),
                                 isBold: true),
                       ],
@@ -151,7 +149,6 @@ class AllocatedAccountCard extends StatelessWidget {
         BoxShadow(
           color: kShadowColor,
           blurRadius: Constants.kBorderRadius10,
-          spreadRadius: Constants.kPadding0,
         )
       ],
     );
@@ -181,7 +178,6 @@ class _KeyValueColumn extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       mainAxisSize: MainAxisSize.min,
-      mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
@@ -206,7 +202,6 @@ class _BottomDueDateSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
-      mainAxisSize: MainAxisSize.max,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -232,7 +227,6 @@ class _BottomBadDebtSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
-      mainAxisSize: MainAxisSize.max,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

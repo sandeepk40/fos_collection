@@ -1,6 +1,6 @@
-import 'package:fos_collection/core/constants/app_constants.dart';
-import 'package:realm/realm.dart';
-import '../../model/allocated_accounts_filters_db.dart';
+import "../../../../../core/constants/app_constants.dart";
+import "package:realm/realm.dart";
+import "../../model/allocated_accounts_filters_db.dart";
 
 
 abstract class AllocatedAccountsFiltersDbDataSource {

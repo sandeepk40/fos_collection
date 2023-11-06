@@ -1,20 +1,19 @@
-import 'dart:async';
-import 'package:equatable/equatable.dart';
-import 'package:bloc/bloc.dart';
-import 'package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart';
-import 'package:fos_collection/features/allocated_accounts/data/datasource/local/allocated_accounts_db_datasource.dart';
-import 'package:fos_collection/features/allocated_accounts/data/datasource/remote/allocated_account_api.dart';
-import 'package:fos_collection/features/allocated_accounts/data/repository_imp/allocated_accounts_repository_impl.dart';
-import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart';
-import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_request_entity.dart';
-import 'package:fos_collection/features/allocated_accounts/domain/repositories/allocated_accounts_repository.dart';
-import 'package:fos_collection/network/network_client.dart';
-import 'package:network/networkmanager/dio_network_manager.dart';
-import 'package:network/repository/models/result.dart';
-import 'package:network/utils/connectivity_info.dart';
+import "dart:async";
+import "package:equatable/equatable.dart";
+import "package:bloc/bloc.dart";
+import "../../allocated_accounts_constants.dart";
+import "../../data/datasource/local/allocated_accounts_db_datasource.dart";
+import "../../data/datasource/remote/allocated_account_api.dart";
+import "../../data/repository_imp/allocated_accounts_repository_impl.dart";
+import "../../domain/entities/allocated_account_entity.dart";
+import "../../domain/entities/allocated_account_request_entity.dart";
+import "../../domain/repositories/allocated_accounts_repository.dart";
+import "../../../../network/network_client.dart";
+import "package:network/repository/models/result.dart";
+import "package:network/utils/connectivity_info.dart";
 
-part 'allocated_accounts_event.dart';
-part 'allocated_accounts_state.dart';
+part "allocated_accounts_event.dart";
+part "allocated_accounts_state.dart";
 
 class AllocatedAccountsBloc
     extends Bloc<AllocatedAccountsEvent, AllocatedAccountsState> {

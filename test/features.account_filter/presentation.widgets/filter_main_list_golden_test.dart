@@ -1,9 +1,9 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:fos_collection/features/account_filter/domain/entities/category_entity.dart';
-import 'package:fos_collection/features/account_filter/presentation/ui/widgets/filter_main_list_tile.dart';
-import 'package:golden_toolkit/golden_toolkit.dart';
-import 'package:dls/theme/app_theme.dart';
+import "package:flutter/cupertino.dart";
+import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/features/account_filter/domain/entities/category_entity.dart";
+import "package:fos_collection/features/account_filter/presentation/ui/widgets/filter_main_list_tile.dart";
+import "package:golden_toolkit/golden_toolkit.dart";
+import "package:dls/theme/app_theme.dart";
 
 void main() {
   var builder;
@@ -22,7 +22,7 @@ void main() {
     ];
 
     List<CategoryEntity>? listOfFilter = [
-      CategoryEntity(name: 'Collection Status',type:'CollectionStatus',subCategories: items,  viewType: 0, order: 0, isSelected: true)
+      CategoryEntity(name: "Collection Status",type:"CollectionStatus",subCategories: items,  viewType: 0, order: 0, isSelected: true)
     ];
     return FilterMainTileItem(isSelected: isSelected,onSelect: (){},filterItem: listOfFilter.first,);
   }
@@ -32,15 +32,15 @@ void main() {
     (tester) async {
       builder
         ..addScenario(
-          'Filter Main Listing Card selected',
+          "Filter Main Listing Card selected",
           mainFilterCard(
               isSelected: true,
              ),
         )
         ..addScenario(
-          'Filter Main Listing Card not selected',
+          "Filter Main Listing Card not selected",
             mainFilterCard(
-              isSelected: false,
+
             ),
         );
       await tester.pumpWidgetBuilder(builder.build(),

@@ -1,9 +1,9 @@
-import 'package:dls/fonts/app_fonts.dart';
-import 'package:flutter/material.dart';
-import 'package:dls/colors/app_color.dart';
-import 'package:dls/widgets/tags/offer_tag_widget.dart';
-import 'package:fos_collection/core/collection_enums.dart';
-import 'package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart';
+import "package:dls/fonts/app_fonts.dart";
+import "package:flutter/material.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/widgets/tags/offer_tag_widget.dart";
+import "../../../../../core/collection_enums.dart";
+import "../../../allocated_accounts_constants.dart";
 
 class RiskTypeWidget extends StatelessWidget {
   const RiskTypeWidget({
@@ -30,12 +30,12 @@ class RiskTypeWidget extends StatelessWidget {
                 TextSpan(
                   children: [
                     TextSpan(
-                        text: '•',
+                        text: "•",
                         style: Theme.of(context)
                             .textTheme
                             .titleMedium
                             ?.copyWith(color: color)),
-                    const TextSpan(text: ' '),
+                    const TextSpan(text: " "),
                     TextSpan(
                       text: title,
                       style: AppFonts.georamaMedium12

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:fos_collection/core/constants/app_strings.dart';
+import "package:flutter/material.dart";
+import "../../../../../core/constants/app_strings.dart";
 
 class NoDataFoundWidget extends StatelessWidget {
   const NoDataFoundWidget({Key? key}) : super(key: key);

@@ -1,11 +1,11 @@
-import 'package:dio/dio.dart';
-import 'package:fos_collection/features/account_details/domain/entities/account_details_entity.dart';
-import 'package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart';
-import 'package:fos_collection/features/account_details/domain/entities/customer_details_entity.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:mocktail/mocktail.dart';
-import 'package:network/utils/connectivity_info.dart';
-import 'package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart'
+import "package:dio/dio.dart";
+import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/customer_details_entity.dart";
+import "package:flutter_test/flutter_test.dart";
+import "package:mocktail/mocktail.dart";
+import "package:network/utils/connectivity_info.dart";
+import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart"
 as borrower_details;
 
 class CallCustomerScenario{
@@ -47,42 +47,42 @@ void main() {
   });
 
 
-  group('Call Customer', () {
+  group("Call Customer", () {
 
     AccountDetailsEntity accountDetailsEntity = AccountDetailsEntity(
       isOffline: false,
       customerDetailsEntity: CustomerDetailsEntity(
-          photo: '',
-          clusterId: 'CI001',
-          firstName: 'Sachin',
-          lastName: 'Saxena',
-          middleName: ''),
+          photo: "",
+          clusterId: "CI001",
+          firstName: "Sachin",
+          lastName: "Saxena",
+          middleName: ""),
       borrowerDetailsEntity: borrower_details.BorrowerDetailsEntity(
           isIndividual: true,
-          borrowerTitle: 'Basic Profile',
-          firstName: 'Sachin',
-          middleName: '',
-          lastName: 'Saxena',
-          fatherName: '',
-          mobileNumber: '9067588345',
-          altMobileNumber: '',
+          borrowerTitle: "Basic Profile",
+          firstName: "Sachin",
+          middleName: "",
+          lastName: "Saxena",
+          fatherName: "",
+          mobileNumber: "9067588345",
+          altMobileNumber: "",
           currentAddress: borrower_details.AddressEntity(
-              addressLine1: 'Aastha heights, B1-501, Near Wagheswar temple',
-              addressLine2: 'Wagholi',
-              city: 'Pune',
-              state: 'Maharashtra'),
+              addressLine1: "Aastha heights, B1-501, Near Wagheswar temple",
+              addressLine2: "Wagholi",
+              city: "Pune",
+              state: "Maharashtra"),
           permanentAddress: borrower_details.AddressEntity(
-              addressLine1: 'Aastha heights, B1-501, Near Wagheswar temple',
-              addressLine2: 'Wagholi',
-              city: 'Pune',
-              state: 'Maharashtra'),
+              addressLine1: "Aastha heights, B1-501, Near Wagheswar temple",
+              addressLine2: "Wagholi",
+              city: "Pune",
+              state: "Maharashtra"),
           officeAddress: borrower_details.AddressEntity(
-              addressLine1: 'Hinjewadi Block-3',
-              addressLine2: 'HInjewadi',
-              city: 'Pune',
-              state: 'Maharashtra'),
-          segment: '',
-          segmentSubType: ''),
+              addressLine1: "Hinjewadi Block-3",
+              addressLine2: "HInjewadi",
+              city: "Pune",
+              state: "Maharashtra"),
+          segment: "",
+          segmentSubType: ""),
       coBorrowerEntity: [],
       guarantorEntity: [],
     );
@@ -90,37 +90,37 @@ void main() {
     AccountDetailsEntity accountDetailsEntity1 = AccountDetailsEntity(
       isOffline: false,
       customerDetailsEntity: CustomerDetailsEntity(
-          photo: '',
-          clusterId: 'CI001',
-          firstName: 'Sachin',
-          lastName: 'Saxena',
-          middleName: ''),
+          photo: "",
+          clusterId: "CI001",
+          firstName: "Sachin",
+          lastName: "Saxena",
+          middleName: ""),
       borrowerDetailsEntity: borrower_details.BorrowerDetailsEntity(
           isIndividual: true,
-          borrowerTitle: 'Basic Profile',
-          firstName: 'Sachin',
-          middleName: '',
-          lastName: 'Saxena',
-          fatherName: '',
-          mobileNumber: '9067588345',
-          altMobileNumber: '7786745673',
+          borrowerTitle: "Basic Profile",
+          firstName: "Sachin",
+          middleName: "",
+          lastName: "Saxena",
+          fatherName: "",
+          mobileNumber: "9067588345",
+          altMobileNumber: "7786745673",
           currentAddress: borrower_details.AddressEntity(
-              addressLine1: 'Aastha heights, B1-501, Near Wagheswar temple',
-              addressLine2: 'Wagholi',
-              city: 'Pune',
-              state: 'Maharashtra'),
+              addressLine1: "Aastha heights, B1-501, Near Wagheswar temple",
+              addressLine2: "Wagholi",
+              city: "Pune",
+              state: "Maharashtra"),
           permanentAddress: borrower_details.AddressEntity(
-              addressLine1: 'Aastha heights, B1-501, Near Wagheswar temple',
-              addressLine2: 'Wagholi',
-              city: 'Pune',
-              state: 'Maharashtra'),
+              addressLine1: "Aastha heights, B1-501, Near Wagheswar temple",
+              addressLine2: "Wagholi",
+              city: "Pune",
+              state: "Maharashtra"),
           officeAddress: borrower_details.AddressEntity(
-              addressLine1: 'Hinjewadi Block-3',
-              addressLine2: 'HInjewadi',
-              city: 'Pune',
-              state: 'Maharashtra'),
-          segment: '',
-          segmentSubType: ''),
+              addressLine1: "Hinjewadi Block-3",
+              addressLine2: "HInjewadi",
+              city: "Pune",
+              state: "Maharashtra"),
+          segment: "",
+          segmentSubType: ""),
       coBorrowerEntity: [],
       guarantorEntity: [],
     );
@@ -128,37 +128,37 @@ void main() {
     AccountDetailsEntity accountDetailsEntity2 = AccountDetailsEntity(
       isOffline: false,
       customerDetailsEntity: CustomerDetailsEntity(
-          photo: '',
-          clusterId: 'CI001',
-          firstName: 'Sachin',
-          lastName: 'Saxena',
-          middleName: ''),
+          photo: "",
+          clusterId: "CI001",
+          firstName: "Sachin",
+          lastName: "Saxena",
+          middleName: ""),
       borrowerDetailsEntity: borrower_details.BorrowerDetailsEntity(
           isIndividual: true,
-          borrowerTitle: 'Basic Profile',
-          firstName: 'Sachin',
-          middleName: '',
-          lastName: 'Saxena',
-          fatherName: '',
-          mobileNumber: '',
-          altMobileNumber: '7786745673',
+          borrowerTitle: "Basic Profile",
+          firstName: "Sachin",
+          middleName: "",
+          lastName: "Saxena",
+          fatherName: "",
+          mobileNumber: "",
+          altMobileNumber: "7786745673",
           currentAddress: borrower_details.AddressEntity(
-              addressLine1: 'Aastha heights, B1-501, Near Wagheswar temple',
-              addressLine2: 'Wagholi',
-              city: 'Pune',
-              state: 'Maharashtra'),
+              addressLine1: "Aastha heights, B1-501, Near Wagheswar temple",
+              addressLine2: "Wagholi",
+              city: "Pune",
+              state: "Maharashtra"),
           permanentAddress: borrower_details.AddressEntity(
-              addressLine1: 'Aastha heights, B1-501, Near Wagheswar temple',
-              addressLine2: 'Wagholi',
-              city: 'Pune',
-              state: 'Maharashtra'),
+              addressLine1: "Aastha heights, B1-501, Near Wagheswar temple",
+              addressLine2: "Wagholi",
+              city: "Pune",
+              state: "Maharashtra"),
           officeAddress: borrower_details.AddressEntity(
-              addressLine1: 'Hinjewadi Block-3',
-              addressLine2: 'HInjewadi',
-              city: 'Pune',
-              state: 'Maharashtra'),
-          segment: '',
-          segmentSubType: ''),
+              addressLine1: "Hinjewadi Block-3",
+              addressLine2: "HInjewadi",
+              city: "Pune",
+              state: "Maharashtra"),
+          segment: "",
+          segmentSubType: ""),
       coBorrowerEntity: [],
       guarantorEntity: [],
     );
@@ -182,38 +182,38 @@ void main() {
       expect(result, equals(false));
     });
 
-    test('SingleContact', () async{
+    test("SingleContact", () async{
       dynamic mocked = MockCallCustomer();
       when(() =>  mocked.checkForSingleContact(accountDetailsEntity.borrowerDetailsEntity)).thenAnswer((_)=>1);
       final result = await mocked.checkForSingleContact(accountDetailsEntity.borrowerDetailsEntity);
       expect(result, 1);
     });
 
-    test('MultipleContact', () async{
+    test("MultipleContact", () async{
       dynamic mocked = MockCallCustomer();
       when(() =>  mocked.checkForSingleContact(accountDetailsEntity1.borrowerDetailsEntity)).thenAnswer((_)=>2);
       final result = await mocked.checkForSingleContact(accountDetailsEntity1.borrowerDetailsEntity);
       expect(result, 2);
     });
-    test('Vaild Mobile Number', () async{
+    test("Vaild Mobile Number", () async{
       dynamic mocked = MockCallCustomer();
       when(() =>  mocked.validMobilenumber(accountDetailsEntity.borrowerDetailsEntity?.mobileNumber)).thenAnswer((_)=>true);
       final result = await mocked.validMobilenumber(accountDetailsEntity1.borrowerDetailsEntity?.mobileNumber);
       expect(result, true);
     });
-    test('Vaild Alt Mobile Number', () async{
+    test("Vaild Alt Mobile Number", () async{
       dynamic mocked = MockCallCustomer();
       when(() =>  mocked.validMobilenumber(accountDetailsEntity1.borrowerDetailsEntity?.altMobileNumber)).thenAnswer((_)=>true);
       final result = await mocked.validMobilenumber(accountDetailsEntity1.borrowerDetailsEntity?.altMobileNumber);
       expect(result, true);
     });
-    test('InVaild Mobile Number', () async{
+    test("InVaild Mobile Number", () async{
       dynamic mocked = MockCallCustomer();
       when(() =>  mocked.validMobilenumber(accountDetailsEntity2.borrowerDetailsEntity?.mobileNumber)).thenAnswer((_)=>false);
       final result = await mocked.validMobilenumber(accountDetailsEntity2.borrowerDetailsEntity?.mobileNumber);
       expect(result, false);
     });
-    test('InVaild Alt Mobile Number', () async{
+    test("InVaild Alt Mobile Number", () async{
       dynamic mocked = MockCallCustomer();
       when(() =>  mocked.validMobilenumber(accountDetailsEntity.borrowerDetailsEntity?.altMobileNumber)).thenAnswer((_)=>false);
       final result = await mocked.validMobilenumber(accountDetailsEntity.borrowerDetailsEntity?.altMobileNumber);

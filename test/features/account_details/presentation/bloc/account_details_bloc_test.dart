@@ -1,15 +1,15 @@
-import 'package:flutter_test/flutter_test.dart';
-import 'package:fos_collection/features/account_details/data/model/account_details_request_model.dart';
-import 'package:fos_collection/features/account_details/domain/entities/account_details_entity.dart';
-import 'package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart';
-import 'package:fos_collection/features/account_details/domain/entities/co_borrower_guarantor_entity.dart';
-import 'package:fos_collection/features/account_details/domain/entities/customer_details_entity.dart';
-import 'package:fos_collection/features/account_details/domain/repositories/account_details_repository.dart';
-import 'package:fos_collection/features/account_details/presentation/bloc/account_details_bloc.dart';
-import 'package:mocktail/mocktail.dart';
-import 'package:network/endpoints/common/error_response.dart';
-import 'package:network/repository/models/result.dart';
-import 'package:network/utils/connectivity_info.dart';
+import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/features/account_details/data/model/account_details_request_model.dart";
+import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/co_borrower_guarantor_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/customer_details_entity.dart";
+import "package:fos_collection/features/account_details/domain/repositories/account_details_repository.dart";
+import "package:fos_collection/features/account_details/presentation/bloc/account_details_bloc.dart";
+import "package:mocktail/mocktail.dart";
+import "package:network/endpoints/common/error_response.dart";
+import "package:network/repository/models/result.dart";
+import "package:network/utils/connectivity_info.dart";
 
 class MockAccountDetailsRepository extends Mock
     implements AccountDetailsRepository {}
@@ -23,42 +23,42 @@ void main() {
   late AccountDetailsEntity accountDetailsEntity;
 
   AccountDetailsRequestModel accountDetailsRequestModel =
-      AccountDetailsRequestModel(hpaNumber: '12345');
+      AccountDetailsRequestModel(hpaNumber: "12345");
 
-  List<CoBorrowerGuarantorEntity> coBorrowerDetails({String title = ''}) {
+  List<CoBorrowerGuarantorEntity> coBorrowerDetails({String title = ""}) {
     List<CoBorrowerGuarantorEntity> coBorrowers = [
       CoBorrowerGuarantorEntity(
         title: title,
-        firstName: '',
-        middleName: '',
-        lastName: '',
-        mobileNumber: '',
+        firstName: "",
+        middleName: "",
+        lastName: "",
+        mobileNumber: "",
         currentAddress: AddressEntity(
-            addressLine1: '', addressLine2: '', city: '', state: ''),
+            addressLine1: "", addressLine2: "", city: "", state: ""),
         permanentAddress: AddressEntity(
-            addressLine1: '', addressLine2: '', city: '', state: ''),
+            addressLine1: "", addressLine2: "", city: "", state: ""),
       ),
       CoBorrowerGuarantorEntity(
         title: title,
-        firstName: '',
-        middleName: '',
-        lastName: '',
-        mobileNumber: '',
+        firstName: "",
+        middleName: "",
+        lastName: "",
+        mobileNumber: "",
         currentAddress: AddressEntity(
-            addressLine1: '', addressLine2: '', city: '', state: ''),
+            addressLine1: "", addressLine2: "", city: "", state: ""),
         permanentAddress: AddressEntity(
-            addressLine1: '', addressLine2: '', city: '', state: ''),
+            addressLine1: "", addressLine2: "", city: "", state: ""),
       ),
       CoBorrowerGuarantorEntity(
         title: title,
-        firstName: '',
-        middleName: '',
-        lastName: '',
-        mobileNumber: '',
+        firstName: "",
+        middleName: "",
+        lastName: "",
+        mobileNumber: "",
         currentAddress: AddressEntity(
-            addressLine1: '', addressLine2: '', city: '', state: ''),
+            addressLine1: "", addressLine2: "", city: "", state: ""),
         permanentAddress: AddressEntity(
-            addressLine1: '', addressLine2: '', city: '', state: ''),
+            addressLine1: "", addressLine2: "", city: "", state: ""),
       ),
     ];
     return coBorrowers;
@@ -69,45 +69,45 @@ void main() {
     BorrowerDetailsEntity borrowerEntity;
     if (isIndividual) {
       borrowerEntity = BorrowerDetailsEntity(
-          borrowerTitle: 'Basic Profile',
+          borrowerTitle: "Basic Profile",
           isIndividual: true,
-          firstName: '',
-          middleName: '',
-          lastName: '',
-          fatherName: '',
-          mobileNumber: '',
-          altMobileNumber: '',
+          firstName: "",
+          middleName: "",
+          lastName: "",
+          fatherName: "",
+          mobileNumber: "",
+          altMobileNumber: "",
           currentAddress: AddressEntity(
-              addressLine1: '', addressLine2: '', city: '', state: ''),
+              addressLine1: "", addressLine2: "", city: "", state: ""),
           permanentAddress: AddressEntity(
-              addressLine1: '', addressLine2: '', city: '', state: ''),
+              addressLine1: "", addressLine2: "", city: "", state: ""),
           officeAddress: AddressEntity(
-              addressLine1: '', addressLine2: '', city: '', state: ''),
-          segment: '',
-          segmentSubType: '');
+              addressLine1: "", addressLine2: "", city: "", state: ""),
+          segment: "",
+          segmentSubType: "");
     } else {
       borrowerEntity = BorrowerDetailsEntity(
-        borrowerTitle: 'Basic Profile',
+        borrowerTitle: "Basic Profile",
         isIndividual: false,
-        clusterId: '',
-        entityName: '',
-        constitution: '',
+        clusterId: "",
+        entityName: "",
+        constitution: "",
         registeredAddress: AddressEntity(
-            addressLine1: '', addressLine2: '', city: '', state: ''),
+            addressLine1: "", addressLine2: "", city: "", state: ""),
         businessAddress: AddressEntity(
-            addressLine1: '', addressLine2: '', city: '', state: ''),
-        officePhoneNo: '',
-        representativeName: '',
-        representativeDesignation: '',
-        representativeMobileNo: '',
-        representativeEmailId: '',
+            addressLine1: "", addressLine2: "", city: "", state: ""),
+        officePhoneNo: "",
+        representativeName: "",
+        representativeDesignation: "",
+        representativeMobileNo: "",
+        representativeEmailId: "",
       );
     }
 
     AccountDetailsEntity entity = AccountDetailsEntity(
         borrowerDetailsEntity: borrowerEntity,
-        coBorrowerEntity: coBorrowerDetails(title: 'CoBorrower'),
-        guarantorEntity: coBorrowerDetails(title: 'Guarantor'));
+        coBorrowerEntity: coBorrowerDetails(title: "CoBorrower"),
+        guarantorEntity: coBorrowerDetails(title: "Guarantor"));
     CustomerDetailsEntity customerDetailsEntity = CustomerDetailsEntity();
     customerDetailsEntity = customerDetailsEntity.copyWith(
         contactActionItemModelList:
@@ -130,8 +130,8 @@ void main() {
     accountDetailsBloc.close();
   });
 
-  group('AccountDetailsBloc', () {
-    test('Verify when GetAccountDetailsEvent is added', () async {
+  group("AccountDetailsBloc", () {
+    test("Verify when GetAccountDetailsEvent is added", () async {
       when(() => mockAccountDetailsRepository.fetchAccountDetails(
               accountDetailsRequestModel: accountDetailsRequestModel))
           .thenAnswer((_) => Future.value(
@@ -164,19 +164,19 @@ void main() {
     //   expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
     // });
 
-    test('emits AccountDetailsFailedState when GetAccountDetailsEvent is added',
+    test("emits AccountDetailsFailedState when GetAccountDetailsEvent is added",
         () async {
       when(() => mockAccountDetailsRepository.fetchAccountDetails(
               accountDetailsRequestModel: accountDetailsRequestModel))
           .thenAnswer((_) => Future.value(
-                Fail(ErrorResponse('failure', [''])),
+                Fail(ErrorResponse("failure", [""])),
               ));
 
       accountDetailsBloc.add(GetAccountDetailsEvent(
           accountDetailsRequestModel: accountDetailsRequestModel));
       final expectedStates = [
         AccountDetailsInitialState(),
-        const AccountDetailsFailedState(''),
+        const AccountDetailsFailedState(""),
       ];
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
     });

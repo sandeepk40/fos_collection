@@ -1,4 +1,4 @@
-import 'package:dio/dio.dart';
+import "package:dio/dio.dart";
 
 class DioHelper {
   static Dio getDioClientMockoon() {
@@ -19,6 +19,6 @@ class DioHelper {
         responseType: ResponseType.json,
       ),
     );
-    ;
+
   }
 }

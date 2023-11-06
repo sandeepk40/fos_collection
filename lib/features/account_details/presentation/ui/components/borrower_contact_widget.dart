@@ -1,9 +1,8 @@
-import 'package:dls/colors/app_color.dart';
-import 'package:dls/colors/app_theme_context_extension.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-import 'package:fos_collection/core/constants/app_colors.dart';
-import 'package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart';
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
+import "package:flutter/material.dart";
+import "../../../../../core/constants/app_colors.dart";
+import "../../../domain/entities/borrower_details_entity.dart";
 //import "package:url_launcher/url_launcher.dart"; // TODO: resolve
 
 class BorrowerContactWidget extends StatefulWidget{

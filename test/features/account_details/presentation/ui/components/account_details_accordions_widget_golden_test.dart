@@ -1,10 +1,10 @@
-import 'package:dls/theme/app_theme.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:fos_collection/features/account_details/domain/entities/account_details_entity.dart';
-import 'package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart';
-import 'package:fos_collection/features/account_details/presentation/ui/components/account_details_accordions_widget.dart';
-import 'package:golden_toolkit/golden_toolkit.dart';
+import "package:dls/theme/app_theme.dart";
+import "package:flutter/material.dart";
+import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
+import "package:fos_collection/features/account_details/presentation/ui/components/account_details_accordions_widget.dart";
+import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {
   var builder;
@@ -18,38 +18,38 @@ void main() {
     var borrwerEntity;
     if (isIndividual) {
       borrwerEntity = BorrowerDetailsEntity(
-          borrowerTitle: 'Basic Profile',
+          borrowerTitle: "Basic Profile",
           isIndividual: true,
-          firstName: '',
-          middleName: '',
-          lastName: '',
-          fatherName: '',
-          mobileNumber: '',
-          altMobileNumber: '',
+          firstName: "",
+          middleName: "",
+          lastName: "",
+          fatherName: "",
+          mobileNumber: "",
+          altMobileNumber: "",
           currentAddress:
-              AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
+              AddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
           permanentAddress:
-              AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
+              AddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
           officeAddress:
-              AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
-          segment: '',
-          segmentSubType: '');
+              AddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
+          segment: "",
+          segmentSubType: "");
     } else {
       borrwerEntity = BorrowerDetailsEntity(
-        borrowerTitle: 'Basic Profile',
+        borrowerTitle: "Basic Profile",
         isIndividual: false,
-        clusterId: '',
-        entityName: '',
-        constitution: '',
+        clusterId: "",
+        entityName: "",
+        constitution: "",
         registeredAddress:
-            AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
+            AddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
         businessAddress:
-            AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
-        officePhoneNo: '',
-        representativeName: '',
-        representativeDesignation: '',
-        representativeMobileNo: '',
-        representativeEmailId: '',
+            AddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
+        officePhoneNo: "",
+        representativeName: "",
+        representativeDesignation: "",
+        representativeMobileNo: "",
+        representativeEmailId: "",
       );
     }
     AccountDetailsEntity entity =
@@ -61,16 +61,16 @@ void main() {
   }
 
   testGoldens(
-    'Account Details Accordions',
+    "Account Details Accordions",
     (tester) async {
       builder
         ..addScenario(
-            'Accordions List',
+            "Accordions List",
             Expanded(
                 child: AccountDetailsAccordionsWidget(
                     entity: getAccountDetails())))
         ..addScenario(
-            'Borrower/CoBorrower/Guarantor',
+            "Borrower/CoBorrower/Guarantor",
             Expanded(
               child: AccountDetailsAccordionsWidget(
                   entity: getAccountDetails(isExpanded: true)),
@@ -80,7 +80,7 @@ void main() {
             theme: AppTheme.lightTheme,
           ));
       await screenMatchesGolden(
-          tester, 'account_details_accordions_golden_test');
+          tester, "account_details_accordions_golden_test");
     },
   );
 }

@@ -1,20 +1,20 @@
-import 'package:dls/assets/constants.dart';
-import 'package:dls/colors/app_color.dart';
-import 'package:dls/colors/app_theme_context_extension.dart';
-import 'package:flutter/material.dart';
-import 'package:fos_collection/core/constants/app_colors.dart';
-import 'package:fos_collection/core/constants/app_strings.dart';
-import 'package:fos_collection/features/account_details/domain/entities/account_details_entity.dart';
-import 'package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart';
-import 'package:fos_collection/features/account_details/presentation/ui/components/borrower_contact_widget.dart';
-import 'package:fos_collection/features/account_details/presentation/ui/components/contact_action_item_widget.dart';
+import "package:dls/assets/constants.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
+import "package:flutter/material.dart";
+import "../../../../../core/constants/app_colors.dart";
+import "../../../../../core/constants/app_strings.dart";
+import "../../../domain/entities/account_details_entity.dart";
+import "../../../domain/entities/borrower_details_entity.dart";
+import "borrower_contact_widget.dart";
+import "contact_action_item_widget.dart";
 //import "package:url_launcher/url_launcher.dart";
 
 class CustomerDetailsWidget extends StatelessWidget {
   final AccountDetailsEntity accountDetailsEntity;
   final String? hpaNumber;
   const CustomerDetailsWidget(
-      {Key? key, required this.accountDetailsEntity, this.hpaNumber = ''})
+      {Key? key, required this.accountDetailsEntity, this.hpaNumber = ""})
       : super(key: key);
 
   @override
@@ -42,7 +42,7 @@ class CustomerDetailsWidget extends StatelessWidget {
                   fontSize: Constants.kSize16,
                   color: context.getColor(AppColor.primary_shadow_black)),
             ),
-            subtitle: Text('$kHpa $hpaNumber',
+            subtitle: Text("$kHpa $hpaNumber",
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: context.getColor(AppColor.primary_shadow_black))),
           ),
@@ -84,7 +84,7 @@ class CustomerDetailsWidget extends StatelessWidget {
                   },
                   label: accountDetailsEntity.customerDetailsEntity
                           ?.contactActionItemModelList![index].label ??
-                      '',
+                      "",
                 ),
               );
             }),

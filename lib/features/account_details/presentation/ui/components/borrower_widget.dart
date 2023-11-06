@@ -1,10 +1,10 @@
-import 'dart:collection';
+import "dart:collection";
 
-import 'package:dls/assets/constants.dart';
-import 'package:flutter/material.dart';
-import 'package:fos_collection/features/account_details/presentation/ui/components/blue_nudge.dart';
-import 'package:fos_collection/features/account_details/presentation/ui/components/no_data_found_widget.dart';
-import 'package:fos_collection/features/account_details/presentation/ui/components/table_widget.dart';
+import "package:dls/assets/constants.dart";
+import "package:flutter/material.dart";
+import "blue_nudge.dart";
+import "no_data_found_widget.dart";
+import "table_widget.dart";
 
 class BorrowerWidget extends StatelessWidget {
   const BorrowerWidget(

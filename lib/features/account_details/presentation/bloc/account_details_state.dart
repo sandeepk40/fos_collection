@@ -1,4 +1,4 @@
-part of 'account_details_bloc.dart';
+part of "account_details_bloc.dart";
 
 @immutable
 abstract class AccountDetailsState extends Equatable {

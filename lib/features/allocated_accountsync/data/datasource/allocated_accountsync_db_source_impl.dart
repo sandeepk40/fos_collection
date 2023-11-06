@@ -1,8 +1,8 @@
-import 'package:realm/realm.dart';
+import "package:realm/realm.dart";
 
-import 'package:fos_collection/features/allocated_accountsync/data/models/allocated_account_db.dart';
+import "../models/allocated_account_db.dart";
 
-import 'package:fos_collection/core/constants/app_constants.dart';
+import "../../../../core/constants/app_constants.dart";
 
 abstract class AllocatedAccountSyncDBSource {
   bool storeAllocatedAccounts(List<AllocatedAccountDB> accounts);
@@ -37,7 +37,7 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
   @override
   bool clearAllocatedAccountsOldThan(DateTime date) {
     try {
-      List<AllocatedAccountDB> oldAccounts = realm.query<AllocatedAccountDB>(r'syncDate < $0', [date]).toList();
+      List<AllocatedAccountDB> oldAccounts = realm.query<AllocatedAccountDB>(r"syncDate < $0", [date]).toList();
       // print("Deleted: ${oldAccounts.map((e) => "${e.hpaNumber}=>${e.accountStatus}")}");
       realm.write(() {
         realm.deleteMany(oldAccounts);

@@ -1,6 +1,7 @@
 import "package:dls/assets/constants.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:fos_collection/core/constants/app_strings.dart";
 import "../widgets/main_filter_view.dart";
 import "../../../domain/entities/category_entity.dart";
 import "package:dls/colors/app_colors.dart";
@@ -62,7 +63,7 @@ class _FilterScreenState extends State<FilterScreen> {
                   const Expanded(
                       child: Center(
                           child: Text(
-                            AppStrings.FILTER_AND_SORT,
+                           FILTER_AND_SORT,
                     style: AppFonts.georamaSemiBold16,
                   ))),
                   IconButton(
@@ -108,8 +109,8 @@ class _FilterScreenState extends State<FilterScreen> {
             FilterBottomView(
               applyFilters: _applyFilter,
               clearAll: _clearAll,
-              strApply: AppStrings.APPLY,
-              strClearAll: AppStrings.CLEAR_ALL,
+              strApply: APPLY,
+              strClearAll: CLEAR_ALL,
             )
           ],
         ),

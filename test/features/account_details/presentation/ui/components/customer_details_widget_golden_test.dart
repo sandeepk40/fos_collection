@@ -1,11 +1,11 @@
-import 'package:dls/theme/app_theme.dart';
-import 'package:flutter/src/widgets/basic.dart';
-import 'package:flutter/src/widgets/container.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:fos_collection/features/account_details/domain/entities/account_details_entity.dart';
-import 'package:fos_collection/features/account_details/domain/entities/customer_details_entity.dart';
-import 'package:fos_collection/features/account_details/presentation/ui/components/customer_details_widget.dart';
-import 'package:golden_toolkit/golden_toolkit.dart';
+import "package:dls/theme/app_theme.dart";
+import "package:flutter/src/widgets/basic.dart";
+import "package:flutter/src/widgets/container.dart";
+import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/customer_details_entity.dart";
+import "package:fos_collection/features/account_details/presentation/ui/components/customer_details_widget.dart";
+import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {
   var builder;
@@ -15,11 +15,11 @@ void main() {
   );
   AccountDetailsEntity getCustomerDetails() {
     CustomerDetailsEntity customerDetails = CustomerDetailsEntity(
-      firstName: 'Sachin',
-      clusterId: 'CI001',
-      lastName: 'Saxena',
-      middleName: '',
-      photo: '',
+      firstName: "Sachin",
+      clusterId: "CI001",
+      lastName: "Saxena",
+      middleName: "",
+      photo: "",
     );
 
     customerDetails = customerDetails.copyWith(
@@ -30,12 +30,12 @@ void main() {
 
     entity = entity.copyWith(
         borrowerCoBorrowerTabs: entity.getBorrowerCoBorrowerTabs(),
-        accordionsEntity: entity.getAccordions(isExpanded: false));
+        accordionsEntity: entity.getAccordions());
     return entity;
   }
 
   testGoldens(
-    'Customer Details',
+    "Customer Details",
     (tester) async {
       builder.addScenario(
         "Customer details Card",
@@ -51,7 +51,7 @@ void main() {
           wrapper: materialAppWrapper(
             theme: AppTheme.lightTheme,
           ));
-      await screenMatchesGolden(tester, 'customer_details_golden_test');
+      await screenMatchesGolden(tester, "customer_details_golden_test");
     },
   );
 }

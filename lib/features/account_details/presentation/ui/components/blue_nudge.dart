@@ -1,13 +1,13 @@
-import 'package:dls/assets/constants.dart';
-import 'package:dls/colors/app_color.dart';
-import 'package:dls/colors/app_theme_context_extension.dart';
-import 'package:flutter/material.dart';
+import "package:dls/assets/constants.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
+import "package:flutter/material.dart";
 
 class BlueNudge extends StatelessWidget {
   const BlueNudge({
     super.key,
-    this.description = '',
-    this.linkText = '',
+    this.description = "",
+    this.linkText = "",
     this.onTap,
   });
 
@@ -42,7 +42,7 @@ class BlueNudge extends StatelessWidget {
               Constants.kPadding12,
             ),
             child: Text(
-              description ?? '',
+              description ?? "",
               style: theme.textTheme.labelMedium?.copyWith(
                 color: context.getColor(AppColor.primary_shadow_black),
               ),

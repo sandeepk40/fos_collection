@@ -1,4 +1,5 @@
-import 'package:flutter/cupertino.dart';
+import "package:flutter/cupertino.dart";
+import "../../../../core/collection_enums.dart";
 
 class ContactActionItemEntity {
   IconData iconData;
@@ -6,22 +7,9 @@ class ContactActionItemEntity {
   String label;
   ContactActionItemType contactActionItemType;
 
-  ContactActionItemEntity({
-    required this.iconData,
-    this.isEnabled = true,
-    required this.label,
-    required this.contactActionItemType
-  });
+  ContactActionItemEntity(
+      {required this.iconData,
+      this.isEnabled = true,
+      required this.label,
+      required this.contactActionItemType});
 }
-
-enum ContactActionItemType{
-  call,
-  whatsApp,
-  sms,
-  location,
-  viewStatCard,
-  recordPTPMOM,
-  collectPayment,
-  paymentLink
-}
-

@@ -1,4 +1,4 @@
-part of 'collection_home_bloc.dart';
+part of "collection_home_bloc.dart";
 
 abstract class CollectionHomeEvent extends Equatable {
   const CollectionHomeEvent();

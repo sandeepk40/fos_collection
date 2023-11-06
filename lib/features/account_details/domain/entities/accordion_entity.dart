@@ -1,3 +1,5 @@
+import "../../../../core/collection_enums.dart";
+
 class AccordionEntity {
   bool isEnable;
   bool isExpanded;
@@ -9,15 +11,4 @@ class AccordionEntity {
       required this.isExpanded,
       required this.title,
       required this.accordionType});
-}
-
-enum AccAccordionType {
-  borrorwerCoborrower,
-  paymentDetails,
-  vehicleCollateralDetails,
-  linkedLoanDetails,
-  legalHistory,
-  paymentHistory,
-  locationHistory,
-  bureauHistory
 }

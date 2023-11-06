@@ -1,5 +1,5 @@
 
-import 'package:equatable/equatable.dart';
+import "package:equatable/equatable.dart";
 
 abstract class CollectionException extends Equatable {
   // Override this method from the Equatable and give it list of the props

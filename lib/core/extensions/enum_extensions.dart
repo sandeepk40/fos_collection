@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
-import 'package:fos_collection/core/collection_enums.dart';
-import 'package:fos_collection/core/constants/app_colors.dart';
-import 'package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart';
+import "package:flutter/material.dart";
+import "../collection_enums.dart";
+import "../constants/app_colors.dart";
+import "../../features/allocated_accounts/allocated_accounts_constants.dart";
 
 extension RiskTypeExtension on RiskType {
   String get riskTypeText {
@@ -17,7 +17,7 @@ extension RiskTypeExtension on RiskType {
       case RiskType.veryHighRisk:
         return AllocatedAccountsConstants.kRiskRatingVeryHigh;
       default:
-        return '';
+        return "";
     }
   }
 

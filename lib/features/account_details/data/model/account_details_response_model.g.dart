@@ -10,7 +10,7 @@ AccountDetailsResponseModel _$AccountDetailsResponseModelFromJson(
         Map<String, dynamic> json) =>
     AccountDetailsResponseModel(
       status: json['status'] as String,
-      data: AccountDetailsData.fromJson(json['data'] as Map<String, dynamic>),
+      accountData: AccountData.fromJson(json['data'] as Map<String, dynamic>),
       errorCode: json['errorCode'] as String? ?? "",
       errorResponse: json['errorMessages'] == null
           ? null
@@ -22,9 +22,20 @@ Map<String, dynamic> _$AccountDetailsResponseModelToJson(
         AccountDetailsResponseModel instance) =>
     <String, dynamic>{
       'status': instance.status,
-      'data': instance.data,
+      'data': instance.accountData,
       'errorCode': instance.errorCode,
       'errorMessages': instance.errorResponse,
+    };
+
+AccountData _$AccountDataFromJson(Map<String, dynamic> json) => AccountData(
+      accountDetails: (json['accountdetails'] as List<dynamic>?)
+          ?.map((e) => AccountDetailsData.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+
+Map<String, dynamic> _$AccountDataToJson(AccountData instance) =>
+    <String, dynamic>{
+      'accountdetails': instance.accountDetails,
     };
 
 AccountDetailsData _$AccountDetailsDataFromJson(Map<String, dynamic> json) =>
@@ -68,12 +79,14 @@ PrimaryBorrower _$PrimaryBorrowerFromJson(Map<String, dynamic> json) =>
       segment: json['segment'] as String? ?? '',
       segmentSubType: json['segmentSubType'] as String? ?? '',
       isIndividual: json['isIndividual'] as bool? ?? false,
+      constitution: json['constitution'] as String? ?? '',
       representativeDesignation:
           json['representativeDesignation'] as String? ?? '',
       officePhoneNo: json['officePhoneNo'] as String? ?? '',
       representativeEmail: json['representativeEmail'] as String? ?? '',
       representativeMobileNo: json['representativeMobileNo'] as String? ?? '',
       representativeName: json['representativeName'] as String? ?? '',
+      entityName: json['entityName'] as String? ?? '',
       placeOfBusinessAddress: json['placeOfBusinessAddress'] == null
           ? null
           : Address.fromJson(
@@ -92,6 +105,8 @@ Map<String, dynamic> _$PrimaryBorrowerToJson(PrimaryBorrower instance) =>
       'clusterId': instance.clusterId,
       'isIndividual': instance.isIndividual,
       'representativeName': instance.representativeName,
+      'constitution': instance.constitution,
+      'entityName': instance.entityName,
       'representativeDesignation': instance.representativeDesignation,
       'representativeMobileNo': instance.representativeMobileNo,
       'representativeEmail': instance.representativeEmail,

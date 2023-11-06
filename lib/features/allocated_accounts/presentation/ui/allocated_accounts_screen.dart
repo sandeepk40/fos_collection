@@ -1,23 +1,27 @@
-import 'package:dls/assets/constants.dart';
-import 'package:dls/assets/f_o_s_icons_icons.dart';
-import 'package:dls/colors/app_color.dart';
-import 'package:dls/colors/app_theme_context_extension.dart';
-import 'package:dls/fonts/app_fonts.dart';
-import 'package:dls/widgets/appbar/appbar_widget_fullscreen.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:fos_collection/core/extensions/context_extensions.dart';
-import 'package:fos_collection/features/account_details/presentation/ui/accounts_details_screen.dart';
-import 'package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart';
-import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart';
-import 'package:fos_collection/features/allocated_accounts/domain/entities/filter_category_entity.dart';
-import 'package:fos_collection/features/allocated_accounts/domain/entities/search_filter_entity.dart';
-import 'package:fos_collection/features/allocated_accounts/presentation/bloc/allocated_accounts_bloc.dart';
-import 'package:fos_collection/features/allocated_accounts/presentation/ui/components/allocated_account_card.dart';
-import 'package:fos_collection/features/allocated_accounts/presentation/ui/components/search_filter_widget.dart';
-import 'package:fos_collection/features/widgets/offline_widget.dart';
-import 'package:network/utils/connectivity_info.dart';
-import 'package:storage/storage.dart';
+import "package:dls/assets/constants.dart";
+import "package:dls/assets/f_o_s_icons_icons.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
+import "package:dls/fonts/app_fonts.dart";
+import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
+import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../core/constants/app_constants.dart";
+import "../../../../core/extensions/context_extensions.dart";
+import "../../../account_details/presentation/ui/accounts_details_screen.dart";
+import "../../allocated_accounts_constants.dart";
+import "../../domain/entities/allocated_account_entity.dart";
+import "../../domain/entities/allocated_account_request_entity.dart";
+import "../../domain/entities/filter_category_entity.dart";
+import "../../domain/entities/search_filter_entity.dart";
+import "../bloc/allocated_accounts_bloc.dart";
+import "components/allocated_account_card.dart";
+import "components/search_filter_widget.dart";
+import "components/search_widget.dart";
+import "../../../widgets/offline_widget.dart";
+import "package:intl/intl.dart";
+import "package:network/utils/connectivity_info.dart";
+import "package:storage/storage.dart";
 
 class AllocatedAccountsPage extends StatelessWidget {
   const AllocatedAccountsPage({super.key});
@@ -41,6 +45,7 @@ class AllocatedAccountsView extends StatefulWidget {
 
 class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
   final ScrollController _scrollController = ScrollController();
+  final TextEditingController searchTextController = TextEditingController();
 
   @override
   void initState() {
@@ -66,11 +71,22 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
         ),
         casesCount != AllocatedAccountsConstants.kDefaultCaseValue
             ? Text(
-                '$casesCount ${AllocatedAccountsConstants.kCases}',
+                "$casesCount ${AllocatedAccountsConstants.kCases}",
                 style: AppFonts.georamaRegular14,
               )
             : const SizedBox()
       ],
+    );
+  }
+
+  Widget showSearchWidget() {
+    return SearchWidget(
+      searchTextController: searchTextController,
+      onClickSearchIcon: () {
+        context
+            .read<AllocatedAccountsBloc>()
+            .add(OnSearchIconTapEvent(searchText: searchTextController.text));
+      },
     );
   }
 
@@ -80,9 +96,22 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
       backgroundColor: context.getColor(AppColor.primary_background_white),
       appBar: AppBarFullScreenWidget(
         titleWidget: BlocBuilder<AllocatedAccountsBloc, AllocatedAccountsState>(
+          buildWhen: (previousState, currentState) =>
+              previousState != currentState && currentState is SearchTapState ||
+              (currentState is AllocatedAccountsLoadedState &&
+                  !currentState.isSearched),
           builder: (context, state) {
             if (state is AllocatedAccountsLoadedState) {
-              return allocatedAccountsCountWidget(state.totalAllocatedAccounts);
+              if (state.isSearched) {
+                return showSearchWidget();
+              } else {
+                return allocatedAccountsCountWidget(
+                    state.totalAllocatedAccounts);
+              }
+            } else if (state is SearchTapState ||
+                (state is AllocatedAccountsErrorState && state.isSearched) ||
+                (state is AllocatedAccountsInitialState && state.isSearched)) {
+              return showSearchWidget();
             } else {
               return allocatedAccountsCountWidget();
             }
@@ -91,14 +120,30 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
         centerTitle: false,
         automaticallyImplyLeading: false,
         trailingIcons: <Widget>[
-          IconButton(
-            icon: Icon(
-              FOSIcons.search_icon,
-              size: Constants.kSize16,
-              color: context.getColor(AppColor.primary_dark_grey),
-              semanticLabel: AllocatedAccountsConstants.kSearchIconLabel,
-            ),
-            onPressed: () {},
+          BlocBuilder<AllocatedAccountsBloc, AllocatedAccountsState>(
+            builder: (context, state) {
+              if (state is SearchTapState ||
+                  (state is AllocatedAccountsErrorState && state.isSearched) ||
+                  (state is AllocatedAccountsInitialState &&
+                      state.isSearched) ||
+                  (state is AllocatedAccountsLoadedState && state.isSearched)) {
+                return const SizedBox();
+              } else {
+                return IconButton(
+                  icon: Icon(
+                    FOSIcons.search_icon,
+                    size: Constants.kSize16,
+                    color: context.getColor(AppColor.primary_dark_grey),
+                    semanticLabel: AllocatedAccountsConstants.kSearchIconLabel,
+                  ),
+                  onPressed: () {
+                    context.read<AllocatedAccountsBloc>().add(
+                        const OnSearchWidgetTapEvent(
+                            isSearchWidgetEnabled: true));
+                  },
+                );
+              }
+            },
           ),
           IconButton(
             icon: Icon(
@@ -110,15 +155,32 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
             onPressed: () {},
           ),
         ],
-        leadingIcon: IconButton(
-          icon: Icon(
-            FOSIcons.back_icon,
-            size: Constants.kSize16,
-            color: context.getColor(AppColor.primary_dark_grey),
-            semanticLabel: AllocatedAccountsConstants.kBackButtonLabel,
-          ),
-          onPressed: () {
-            Navigator.pop(context);
+        leadingIcon: BlocBuilder<AllocatedAccountsBloc, AllocatedAccountsState>(
+          builder: (context, state) {
+            return IconButton(
+              icon: Icon(
+                FOSIcons.back_icon,
+                size: Constants.kSize16,
+                color: context.getColor(AppColor.primary_dark_grey),
+                semanticLabel: AllocatedAccountsConstants.kBackButtonLabel,
+              ),
+              onPressed: () {
+                if (state is SearchTapState ||
+                    (state is AllocatedAccountsErrorState &&
+                        state.isSearched) ||
+                    (state is AllocatedAccountsInitialState &&
+                        state.isSearched) ||
+                    (state is AllocatedAccountsLoadedState &&
+                        state.isSearched)) {
+                  context.read<AllocatedAccountsBloc>().add(
+                      const OnSearchWidgetTapEvent(
+                          isSearchWidgetEnabled: false));
+                  searchTextController.clear();
+                } else {
+                  Navigator.pop(context);
+                }
+              },
+            );
           },
         ),
       ),
@@ -152,14 +214,18 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
               }
             },
             builder: (context, state) {
-              if (state is AllocatedAccountsLoadedState) {
+              if (state is SearchTapState) {
+                return const SizedBox();
+              } else if (state is AllocatedAccountsLoadedState) {
                 if (state.listAccounts.isNotEmpty) {
                   return AllocatedAccountsListWidget(
                       listAccounts: state.listAccounts,
                       scrollController: _scrollController,
                       loadMore: state.loadMore);
                 } else {
-                  return const _NoDataFoundWidget();
+                  return _NoDataFoundWidget(
+                    searchText: searchTextController.text,
+                  );
                 }
               } else if (state is AllocatedAccountsInitialState) {
                 return const Expanded(
@@ -186,7 +252,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
   }
 
   Future<bool> getNetworkStatus() async {
-    return await NetworkConnectivityInfo().isConnected();
+    return  NetworkConnectivityInfo().isConnected();
   }
 }
 
@@ -233,14 +299,15 @@ class AllocatedAccountsListWidget extends StatelessWidget {
 }
 
 class _NoDataFoundWidget extends StatelessWidget {
-  const _NoDataFoundWidget();
+  final String? searchText;
+  const _NoDataFoundWidget({this.searchText});
 
   @override
   Widget build(BuildContext context) {
     return Expanded(
       child: Center(
         child: Text(
-          AllocatedAccountsConstants.kNodataFound,
+          "${AllocatedAccountsConstants.kNodataFound} $searchText",
           style: Theme.of(context).textTheme.titleMedium,
         ),
       ),
@@ -261,18 +328,56 @@ class FilterWidget extends StatelessWidget {
         filterCategoryType: FilterCategoryType.filter,
         isSelected: true,
         count: AllocatedAccountsConstants.kDefaultCaseValue);
+    List<FilterCategoryEntity> listFilterCategories = [];
+
     SearchFilterEntity filterModel =
         SearchFilterEntity(filterItem: listItemFilter, sortItem: listItemSort);
+    filterModel.listFilterCategories = listFilterCategories;
+
     return SearchFilterWidget(
       searchFilterModel: filterModel,
       itemSelection: onFilterItemSelected,
       selectedFilterClosure: (value) {
-        //AllocatedAccountsBloc bloc =
-        //BlocProvider.of<AllocatedAccountsBloc>(context);
-        // bloc.add(ApplyFilterStatAccountEvent(value));
+        AllocatedAccountsBloc bloc =
+            BlocProvider.of<AllocatedAccountsBloc>(context);
+
+        var mapFilter = <String, String?>{};
+        value.forEach((element) {
+          final List<String>? subCategory = element.subCategories
+              ?.where((element) => element.isSelected)
+              .toList()
+              .map((e) => e.name)
+              .toList();
+          if (subCategory?.isNotEmpty ?? false) {
+            var options = subCategory?.join(", ");
+            mapFilter[element.type] = options;
+          } else {
+            mapFilter[element.type] = null;
+          }
+        });
+
+        bloc.add(ResetAllocatedAccountListEvent());
+        bloc.add(GetAllocatedAccountsEvent(
+            accountListingReqModel: AllocatedAccountsReqEntity(
+                lastSynchDate: 20231031,
+                pageNumber: 1,
+                pageSize: 20,
+                filterSortAttributes: mapFilter,
+                sortOrder: "asc",
+                searchText: null)));
       },
     );
   }
 
   void onFilterItemSelected(FilterCategoryEntity filterCategory) {}
+
+  String? getLastSyncDate() {
+    DateTime? lastSyncDate = Storage.localManager
+        .getItem(key: LocalStorageKey.lastAllocAccSyncDate) as DateTime?;
+    if (lastSyncDate != null) {
+      return DateFormat("dd MMM yyyy").format(lastSyncDate);
+    } else {
+      return null;
+    }
+  }
 }

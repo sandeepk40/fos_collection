@@ -1,8 +1,9 @@
-import 'package:dls/assets/constants.dart';
-import 'package:flutter/material.dart';
-import 'package:fos_collection/features/account_details/domain/entities/co_borrower_guarantor_entity.dart';
-import 'package:fos_collection/features/account_details/presentation/ui/components/blue_nudge.dart';
-import 'package:fos_collection/features/account_details/presentation/ui/components/table_widget.dart';
+import "package:dls/assets/constants.dart";
+import "package:flutter/material.dart";
+import "../../../domain/entities/co_borrower_guarantor_entity.dart";
+import "blue_nudge.dart";
+import "no_data_found_widget.dart";
+import "table_widget.dart";
 
 class CoBorrowerGuarantorWidget extends StatelessWidget {
   final List<CoBorrowerGuarantorEntity>? coBorrowerGuarantorTableData;
@@ -13,9 +14,7 @@ class CoBorrowerGuarantorWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return coBorrowerGuarantorTableData!.isNotEmpty
         ? coBorrowerGuarantorListWidget()
-        : const Center(
-            child: Text('No Data Found!'),
-          );
+        : const NoDataFoundWidget();
   }
 
   Widget coBorrowerGuarantorListWidget() {
@@ -29,7 +28,7 @@ class CoBorrowerGuarantorWidget extends StatelessWidget {
             children: [
               BlueNudge(
                   description:
-                      '${coBorrowerGuarantorTableData![index].title} ${index + 1}'),
+                      "${coBorrowerGuarantorTableData![index].title} ${index + 1}"),
               const SizedBox(
                 height: Constants.kPadding4,
               ),

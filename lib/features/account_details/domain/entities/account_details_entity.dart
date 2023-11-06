@@ -1,14 +1,16 @@
-import 'dart:core';
-import 'package:fos_collection/features/account_details/domain/entities/accordion_entity.dart';
-import 'package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart';
-import 'package:fos_collection/features/account_details/domain/entities/bureau_history_entity.dart';
-import 'package:fos_collection/features/account_details/domain/entities/co_borrower_guarantor_entity.dart';
-import 'package:fos_collection/features/account_details/domain/entities/collateral_details_entity.dart';
-import 'package:fos_collection/features/account_details/domain/entities/customer_details_entity.dart';
-import 'package:fos_collection/features/account_details/domain/entities/legal_history_entity.dart';
-import 'package:fos_collection/features/account_details/domain/entities/linked_loan_entity.dart';
-import 'package:fos_collection/features/account_details/domain/entities/loan_details_entity.dart';
-import 'package:fos_collection/features/account_details/domain/entities/payment_history_entity.dart';
+import "dart:core";
+import "../../../../core/collection_enums.dart";
+import "../../../../core/constants/app_strings.dart";
+import "accordion_entity.dart";
+import "borrower_details_entity.dart";
+import "bureau_history_entity.dart";
+import "co_borrower_guarantor_entity.dart";
+import "collateral_details_entity.dart";
+import "customer_details_entity.dart";
+import "legal_history_entity.dart";
+import "linked_loan_entity.dart";
+import "loan_details_entity.dart";
+import "payment_history_entity.dart";
 
 class AccountDetailsEntity {
   CustomerDetailsEntity? customerDetailsEntity;
@@ -65,54 +67,54 @@ class AccountDetailsEntity {
         accordionsEntity: accordionsEntity ?? this.accordionsEntity);
   }
 
-  List<AccordionEntity>? getAccordions({bool isExpanded=false}) {
+  List<AccordionEntity>? getAccordions() {
     accordionsEntity = [
       AccordionEntity(
           isEnable: true,
-          isExpanded: isExpanded,
-          title: 'Borrower/Co-Borrower/Guarantor',
+          isExpanded: false,
+          title: kBorrowerLabel,
           accordionType: AccAccordionType.borrorwerCoborrower),
       AccordionEntity(
           isEnable: false,
           isExpanded: false,
-          title: 'Payment Details',
+          title: kPaymentDetailsLabel,
           accordionType: AccAccordionType.paymentDetails),
       AccordionEntity(
           isEnable: false,
           isExpanded: false,
-          title: 'Vehicle/Collateral Details',
+          title: kVehicleDetailsLabel,
           accordionType: AccAccordionType.vehicleCollateralDetails),
       AccordionEntity(
           isEnable: false,
           isExpanded: false,
-          title: 'Linked Loan Details',
+          title: kLinkedLoanDetailsLabel,
           accordionType: AccAccordionType.linkedLoanDetails),
       AccordionEntity(
           isEnable: false,
           isExpanded: false,
-          title: 'Legal History',
+          title: kLegalHistoryLabel,
           accordionType: AccAccordionType.legalHistory),
       AccordionEntity(
           isEnable: false,
           isExpanded: false,
-          title: 'Payment History',
+          title: kPaymentHistoryLabel,
           accordionType: AccAccordionType.paymentHistory),
       AccordionEntity(
           isEnable: false,
           isExpanded: false,
-          title: 'Location History',
+          title: kLocationHistoryLabel,
           accordionType: AccAccordionType.locationHistory),
       AccordionEntity(
           isEnable: false,
           isExpanded: false,
-          title: 'Bureau History',
+          title: kBureauHistoryLabel,
           accordionType: AccAccordionType.bureauHistory),
     ];
     return accordionsEntity;
   }
 
   List<String>? getBorrowerCoBorrowerTabs() {
-    borrowerCoBorrowerTabs = ['Borrower', 'Co-Borrower', 'Guarantor'];
+    borrowerCoBorrowerTabs = ["Borrower", "Co-Borrower", "Guarantor"];
     return borrowerCoBorrowerTabs;
   }
 }

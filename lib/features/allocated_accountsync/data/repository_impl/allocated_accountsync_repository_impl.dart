@@ -1,14 +1,13 @@
-import 'package:dio/dio.dart';
-import 'package:intl/intl.dart';
-import 'package:network/networkmanager/dio_network_manager.dart';
-import 'package:network/repository/models/result.dart';
+import "../../../../network/network_client.dart";
+import "package:intl/intl.dart";
+import "package:network/repository/models/result.dart";
 
-import 'package:fos_collection/features/allocated_accountsync/data/datasource/allocated_accountsync_api.dart';
-import 'package:fos_collection/features/allocated_accountsync/data/models/allocated_account_offline_resp.dart';
-import 'package:fos_collection/features/allocated_accountsync/domain/entities/allocated_account_offline_entity.dart';
-import 'package:fos_collection/features/allocated_accountsync/data/datasource/allocated_accountsync_db_source_impl.dart';
-import 'package:fos_collection/features/allocated_accountsync/data/repository_impl/allocated_account_offline_entity_mapper.dart';
-import 'package:fos_collection/features/allocated_accountsync/domain/repository/allocated_accountsync_repository.dart';
+import "../datasource/allocated_accountsync_api.dart";
+import "../models/allocated_account_offline_resp.dart";
+import "../../domain/entities/allocated_account_offline_entity.dart";
+import "../datasource/allocated_accountsync_db_source_impl.dart";
+import "allocated_account_offline_entity_mapper.dart";
+import "../../domain/repository/allocated_accountsync_repository.dart";
 
 class AllocatedAccountSyncRepositoryImpl implements AllocatedAccountSyncRepository {
   late final AllocatedAccountSyncApi _accountSyncApi;
@@ -22,7 +21,7 @@ class AllocatedAccountSyncRepositoryImpl implements AllocatedAccountSyncReposito
     //     responseType: ResponseType.json,
     //   ),
     // );
-    _accountSyncApi = accountSyncApi ?? AllocatedAccountSyncApi(DioClient().dio);
+    _accountSyncApi = accountSyncApi ?? AllocatedAccountSyncApi(CollectionNetworkClient().dio);
     _accountSyncDb = accountSyncDb ?? AllocatedAccountSyncDBSourceImpl();
   }
 

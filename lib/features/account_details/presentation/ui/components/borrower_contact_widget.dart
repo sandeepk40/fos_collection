@@ -104,7 +104,7 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
     );
   }
 
-  void doAction() async {
+  Future<void> doAction() async {
     if (selectedValue == "") {
       return;
     }

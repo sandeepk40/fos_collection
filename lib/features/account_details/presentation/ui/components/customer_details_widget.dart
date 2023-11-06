@@ -14,6 +14,7 @@ import "package:url_launcher/url_launcher.dart";
 class CustomerDetailsWidget extends StatelessWidget {
   final AccountDetailsEntity accountDetailsEntity;
   final String? hpaNumber;
+
   const CustomerDetailsWidget(
       {Key? key, required this.accountDetailsEntity, this.hpaNumber = ""})
       : super(key: key);
@@ -91,7 +92,7 @@ class CustomerDetailsWidget extends StatelessWidget {
                                   .borrowerDetailsEntity!.altMobileNumber
                                   .toString();
                             }
-                            var parsedUrl = Uri.parse(kCallNow+ selectedValue);
+                            var parsedUrl = Uri.parse(kCallNow + selectedValue);
                             await launchUrl(parsedUrl);
                           } else {
                             performActionOnClick(contactActionItemType!,

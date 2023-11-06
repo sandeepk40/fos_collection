@@ -1,10 +1,10 @@
-import 'package:network/repository/models/result.dart';
+import "package:network/repository/models/result.dart";
 import "package:storage/storage_manager.dart";
 
-import 'package:fos_collection/core/constants/app_constants.dart';
-import 'package:fos_collection/features/allocated_accountsync/domain/entities/allocated_account_offline_entity.dart';
-import 'package:fos_collection/features/allocated_accountsync/domain/repository/allocated_accountsync_manager.dart';
-import 'package:fos_collection/features/allocated_accountsync/domain/repository/allocated_accountsync_repository.dart';
+import "../../../../core/constants/app_constants.dart";
+import "../../domain/entities/allocated_account_offline_entity.dart";
+import "../../domain/repository/allocated_accountsync_manager.dart";
+import "../../domain/repository/allocated_accountsync_repository.dart";
 
 class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
   late AllocatedAccountSyncRepository accountSyncRepository;

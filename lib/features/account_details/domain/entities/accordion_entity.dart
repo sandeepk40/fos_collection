@@ -1,4 +1,4 @@
-import 'package:fos_collection/core/collection_enums.dart';
+import "../../../../core/collection_enums.dart";
 
 class AccordionEntity {
   bool isEnable;

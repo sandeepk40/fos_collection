@@ -1,8 +1,8 @@
-import 'package:flutter_test/flutter_test.dart';
-import 'package:fos_collection/features/account_filter/domain/entities/category_entity.dart';
-import 'package:fos_collection/features/account_filter/domain/repositories/allocated_accounts_filters_repository.dart';
-import 'package:fos_collection/features/account_filter/presentation/bloc/allocated_accounts_filter_bloc.dart';
-import 'package:mocktail/mocktail.dart';
+import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/features/account_filter/domain/entities/category_entity.dart";
+import "package:fos_collection/features/account_filter/domain/repositories/allocated_accounts_filters_repository.dart";
+import "package:fos_collection/features/account_filter/presentation/bloc/allocated_accounts_filter_bloc.dart";
+import "package:mocktail/mocktail.dart";
 
 class MockFilterRepository extends Mock implements AllocatedAccountsFiltersRepository {}
 
@@ -18,7 +18,7 @@ void main() {
   List<CategoryEntity> getListMainCategories() {
     List<CategoryEntity> listMainFilterCategory = [];
     CategoryEntity mainFilterCategory = CategoryEntity(
-        name: '', type: '', subCategories: [], viewType: 0, order: 1);
+        name: "", type: "", subCategories: [], viewType: 0, order: 1);
     listMainFilterCategory.add(mainFilterCategory);
     return listMainFilterCategory;
   }
@@ -26,10 +26,10 @@ void main() {
   List<CategoryEntity> getListWithSubCategories() {
     List<CategoryEntity> listMainFilterCategory = [];
     List<SubCategoryEntity> listSubCategories = [];
-    SubCategoryEntity subFilterCategory = SubCategoryEntity(name: '');
+    SubCategoryEntity subFilterCategory = SubCategoryEntity(name: "");
     CategoryEntity mainFilterCategory = CategoryEntity(
-        name: '',
-        type: '',
+        name: "",
+        type: "",
         subCategories: listSubCategories,
         viewType: 0,
         order: 1);
@@ -41,15 +41,15 @@ void main() {
     filterBloc.close();
   });
 
-  group('AllocatedAccountsBloc', () {
-    test('Initial State is FilterInitial', () {
+  group("AllocatedAccountsBloc", () {
+    test("Initial State is FilterInitial", () {
       // Arrange & Act (No need to arrange or act for the initial state)
 
       // Assert
       expect(filterBloc.state, isA<FilterInitial>());
     });
 
-    test('emits FetchedFilterDataState when FetchFilterDataEvent is added',
+    test("emits FetchedFilterDataState when FetchFilterDataEvent is added",
         () async {
       // Arrange
       when(() => mockFilterRepository.fetchFilterData()).thenAnswer(
@@ -63,7 +63,7 @@ void main() {
     });
 
     test(
-        'emits FetchedFilterDataState with List Empty when FetchFilterDataEvent is added',
+        "emits FetchedFilterDataState with List Empty when FetchFilterDataEvent is added",
         () async {
       // Arrange
       List<CategoryEntity> listMainFilterCategory = [];
@@ -78,7 +78,7 @@ void main() {
     });
 
     test(
-        'emits FetchedFilterDataState when FetchFilterDataEvent is added and list is not empty',
+        "emits FetchedFilterDataState when FetchFilterDataEvent is added and list is not empty",
         () async {
       // Arrange
       when(() => mockFilterRepository.fetchFilterData()).thenAnswer(
@@ -96,7 +96,7 @@ void main() {
     });
 
     test(
-        'ClearAllFilterDataEvent test case',
+        "ClearAllFilterDataEvent test case",
             () async {
           // Arrange
           when(() => mockFilterRepository.fetchFilterData()).thenAnswer(

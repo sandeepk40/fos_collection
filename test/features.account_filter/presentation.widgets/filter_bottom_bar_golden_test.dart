@@ -1,11 +1,9 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:fos_collection/features/account_filter/domain/entities/category_entity.dart';
-import 'package:fos_collection/features/account_filter/presentation/ui/screens/filter_screen.dart';
-import 'package:fos_collection/features/account_filter/presentation/ui/widgets/filter_bottom_view.dart';
-import 'package:fos_collection/features/account_filter/presentation/ui/widgets/sub_filter_screen.dart';
-import 'package:golden_toolkit/golden_toolkit.dart';
-import 'package:dls/theme/app_theme.dart';
+import "package:flutter/cupertino.dart";
+import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/features/account_filter/presentation/ui/screens/filter_screen.dart";
+import "package:fos_collection/features/account_filter/presentation/ui/widgets/filter_bottom_view.dart";
+import "package:golden_toolkit/golden_toolkit.dart";
+import "package:dls/theme/app_theme.dart";
 
 void main() {
   var builder;
@@ -27,7 +25,7 @@ void main() {
         (tester) async {
       builder
           .addScenario(
-        'Filter Main Listing Card selected',
+        "Filter Main Listing Card selected",
         mainFilterCard(viewType:  SubFilterTypeEnum.radioSingleSelectView
         ),
       );

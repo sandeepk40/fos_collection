@@ -15,7 +15,7 @@ class CustomerDetailsWidget extends StatelessWidget {
   final AccountDetailsEntity accountDetailsEntity;
   final String? hpaNumber;
   const CustomerDetailsWidget(
-      {Key? key, required this.accountDetailsEntity, this.hpaNumber = ''})
+      {Key? key, required this.accountDetailsEntity, this.hpaNumber = ""})
       : super(key: key);
 
   @override
@@ -43,7 +43,7 @@ class CustomerDetailsWidget extends StatelessWidget {
                   fontSize: Constants.kSize16,
                   color: context.getColor(AppColor.primary_shadow_black)),
             ),
-            subtitle: Text('$kHpa $hpaNumber',
+            subtitle: Text("$kHpa $hpaNumber",
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: context.getColor(AppColor.primary_shadow_black))),
           ),
@@ -102,7 +102,7 @@ class CustomerDetailsWidget extends StatelessWidget {
                   },
                   label: accountDetailsEntity.customerDetailsEntity
                           ?.contactActionItemModelList![index].label ??
-                      '',
+                      "",
                 ),
               );
             }),

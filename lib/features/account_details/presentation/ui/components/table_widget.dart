@@ -1,8 +1,8 @@
-import 'dart:collection';
-import 'package:dls/assets/constants.dart';
-import 'package:dls/colors/app_color.dart';
-import 'package:dls/colors/app_theme_context_extension.dart';
-import 'package:flutter/material.dart';
+import "dart:collection";
+import "package:dls/assets/constants.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
+import "package:flutter/material.dart";
 
 class TableWidget extends StatefulWidget {
   final LinkedHashMap<String, String> keyValueHash;

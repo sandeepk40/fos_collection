@@ -1,9 +1,9 @@
-import 'package:dls/colors/app_colors.dart';
-import 'package:flutter/material.dart';
-import 'package:fos_collection/features/account_filter/presentation/ui/widgets/sub_filter_screen.dart';
-import 'package:fos_collection/features/account_filter/domain/entities/category_entity.dart';
-import 'package:fos_collection/features/account_filter/presentation/ui/screens/filter_screen.dart';
-import 'filter_main_list_tile.dart';
+import "package:dls/colors/app_colors.dart";
+import "package:flutter/material.dart";
+import "sub_filter_screen.dart";
+import "../../../domain/entities/category_entity.dart";
+import "../screens/filter_screen.dart";
+import "filter_main_list_tile.dart";
 
 class MainFilterView extends StatefulWidget {
   final Function(List<CategoryEntity>) updateData;

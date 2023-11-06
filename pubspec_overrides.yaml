@@ -18,7 +18,5 @@ dependency_overrides:
     path: ../packages/fnc
   logger:
     path: ../packages/logger
-  mastersync:
-    path: ../packages/mastersync
 
 

@@ -1,5 +1,5 @@
-import 'package:flutter/cupertino.dart';
-import 'package:fos_collection/core/collection_enums.dart';
+import "package:flutter/cupertino.dart";
+import "../../../../core/collection_enums.dart";
 
 class ContactActionItemEntity {
   IconData iconData;

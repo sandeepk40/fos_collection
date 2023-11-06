@@ -1,19 +1,19 @@
-import 'package:fos_collection/core/collection_enums.dart';
-import 'package:fos_collection/core/extensions/enum_extensions.dart';
-import 'package:fos_collection/core/utils/common_utils.dart';
-import 'package:fos_collection/core/utils/date_time_helper.dart';
-import 'package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart';
-import 'package:fos_collection/features/allocated_accounts/data/datasource/local/allocated_accounts_db_datasource.dart';
-import 'package:fos_collection/features/allocated_accounts/data/datasource/remote/allocated_account_api.dart';
-import 'package:fos_collection/features/allocated_accounts/data/model/allocated_account_resp_model.dart';
-import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart';
-import 'package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_request_entity.dart';
-import 'package:fos_collection/features/allocated_accounts/domain/repositories/allocated_accounts_repository.dart';
-import 'package:fos_collection/features/allocated_accountsync/data/models/allocated_account_db.dart';
-import 'package:intl/intl.dart';
-import 'package:network/networkmanager/dio_network_manager.dart';
-import 'package:network/repository/models/result.dart';
-import 'package:network/utils/connectivity_info.dart';
+import "../../../../core/collection_enums.dart";
+import "../../../../core/extensions/enum_extensions.dart";
+import "../../../../core/utils/common_utils.dart";
+import "../../../../core/utils/date_time_helper.dart";
+import "../../allocated_accounts_constants.dart";
+import "../datasource/local/allocated_accounts_db_datasource.dart";
+import "../datasource/remote/allocated_account_api.dart";
+import "../model/allocated_account_resp_model.dart";
+import "../../domain/entities/allocated_account_entity.dart";
+import "../../domain/entities/allocated_account_request_entity.dart";
+import "../../domain/repositories/allocated_accounts_repository.dart";
+import "../../../allocated_accountsync/data/models/allocated_account_db.dart";
+import "../../../../network/network_client.dart";
+import "package:intl/intl.dart";
+import "package:network/repository/models/result.dart";
+import "package:network/utils/connectivity_info.dart";
 
 class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
   final NetworkConnectivityInfo networkInfo;
@@ -25,7 +25,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
       required this.accountListingDbDataSource,
       AllocatedAccountApi? allocatedAccountApi}) {
     _allocatedAccountApi =
-        allocatedAccountApi ?? AllocatedAccountApi(DioClient().dio);
+        allocatedAccountApi ?? AllocatedAccountApi(CollectionNetworkClient().dio);
   }
 
   AllocatedAccountDataEntity fetchAllocatedAccountListingOffline(
@@ -54,13 +54,13 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
           accountListingReqModel: accountListingReqModel));
     }
     try {
-          var valueCollectionStatus = accountListingReqModel?.filterSortAttributes?['CollectionStatus'];
-          var valueAgeing = accountListingReqModel?.filterSortAttributes?['Ageing'];
-          var valueRollRate = accountListingReqModel?.filterSortAttributes?['Rollrate'];
-          var valueActions = accountListingReqModel?.filterSortAttributes?['Actions'];
-          var valueFrequencyOfPayments = accountListingReqModel?.filterSortAttributes?['frequencyOfPayments'];
-          var valueSortBy = accountListingReqModel?.filterSortAttributes?['sortBy'];
-          var valueRiskRating = accountListingReqModel?.filterSortAttributes?['RiskRating'];
+          var valueCollectionStatus = accountListingReqModel?.filterSortAttributes?["CollectionStatus"];
+          var valueAgeing = accountListingReqModel?.filterSortAttributes?["Ageing"];
+          var valueRollRate = accountListingReqModel?.filterSortAttributes?["Rollrate"];
+          var valueActions = accountListingReqModel?.filterSortAttributes?["Actions"];
+          var valueFrequencyOfPayments = accountListingReqModel?.filterSortAttributes?["frequencyOfPayments"];
+          var valueSortBy = accountListingReqModel?.filterSortAttributes?["sortBy"];
+          var valueRiskRating = accountListingReqModel?.filterSortAttributes?["RiskRating"];
 
         AllocatedAccountRespModel response =
         await _allocatedAccountApi.fetchAllocatedAccounts(
@@ -103,14 +103,14 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             dDate: account.dDate != null
                 ? DateFormat(DateTimeHelper.dateFormat_ddMMMyyyy)
                     .format(account.dDate!)
-                : '',
+                : "",
             ccReferred: account.ccReferred ?? false,
             openingDPD: account.openingDpd.toString(),
             currentDPD: account.currentDpd.toString(),
             lastEmiDate: account.lastEmiDate != null
                 ? DateFormat(DateTimeHelper.dateFormat_ddMMMyyyy)
                     .format(account.lastEmiDate!)
-                : '',
+                : "",
             caseType: CaseType.values.byName(account.accountStatus.toString()),
             riskRatingText:
                 CommonUtils.getRiskType(account.riskRating).riskTypeText,
@@ -138,20 +138,20 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             riskType: CommonUtils.getRiskType(account.riskRating),
             dDate: (account.accountStatus == CaseType.DL.name)
                 ? account.disposalLossDate != null
-                    ? account.disposalLossDate ?? ''
-                    : ''
+                    ? account.disposalLossDate ?? ""
+                    : ""
                 : account.accountStatus == CaseType.BD.name
                     ? account.badDebtDate != null
-                        ? account.badDebtDate ?? ''
-                        : ''
+                        ? account.badDebtDate ?? ""
+                        : ""
                     : account.dueDate != null
-                        ? account.dueDate ?? ''
-                        : '',
+                        ? account.dueDate ?? ""
+                        : "",
             ccReferred: account.isCCReferred ?? false,
             openingDPD: account.openingDPD,
             currentDPD: account.currentDPD,
             lastEmiDate:
-                account.lastEMIDate != null ? account.lastEMIDate ?? '' : "",
+                account.lastEMIDate != null ? account.lastEMIDate ?? "" : "",
             caseType: CaseType.values.byName(account.accountStatus.toString()),
             riskRatingText:
                 CommonUtils.getRiskType(account.riskRating).riskTypeText,

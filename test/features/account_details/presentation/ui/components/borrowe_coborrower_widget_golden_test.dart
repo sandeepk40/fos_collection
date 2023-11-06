@@ -1,11 +1,11 @@
-import 'package:dls/theme/app_theme.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:fos_collection/features/account_details/domain/entities/account_details_entity.dart';
-import 'package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart';
-import 'package:fos_collection/features/account_details/domain/entities/co_borrower_guarantor_entity.dart';
-import 'package:fos_collection/features/account_details/presentation/ui/components/borrower_coborrower_widget.dart';
-import 'package:golden_toolkit/golden_toolkit.dart';
+import "package:dls/theme/app_theme.dart";
+import "package:flutter/material.dart";
+import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/co_borrower_guarantor_entity.dart";
+import "package:fos_collection/features/account_details/presentation/ui/components/borrower_coborrower_widget.dart";
+import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {
   var builder;
@@ -14,40 +14,40 @@ void main() {
     () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},
   );
 
-  List<CoBorrowerGuarantorEntity> coBorrowerDetails({String title = ''}) {
+  List<CoBorrowerGuarantorEntity> coBorrowerDetails({String title = ""}) {
     List<CoBorrowerGuarantorEntity> coBorrowers = [
       CoBorrowerGuarantorEntity(
         title: title,
-        firstName: '',
-        middleName: '',
-        lastName: '',
-        mobileNumber: '',
+        firstName: "",
+        middleName: "",
+        lastName: "",
+        mobileNumber: "",
         currentAddress:
-            AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
+            AddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
         permanentAddress:
-            AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
+            AddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
       ),
       CoBorrowerGuarantorEntity(
         title: title,
-        firstName: '',
-        middleName: '',
-        lastName: '',
-        mobileNumber: '',
+        firstName: "",
+        middleName: "",
+        lastName: "",
+        mobileNumber: "",
         currentAddress:
-            AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
+            AddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
         permanentAddress:
-            AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
+            AddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
       ),
       CoBorrowerGuarantorEntity(
         title: title,
-        firstName: '',
-        middleName: '',
-        lastName: '',
-        mobileNumber: '',
+        firstName: "",
+        middleName: "",
+        lastName: "",
+        mobileNumber: "",
         currentAddress:
-            AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
+            AddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
         permanentAddress:
-            AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
+            AddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
       ),
     ];
     return coBorrowers;
@@ -58,45 +58,45 @@ void main() {
     var borrwerEntity;
     if (isIndividual) {
       borrwerEntity = BorrowerDetailsEntity(
-          borrowerTitle: 'Basic Profile',
+          borrowerTitle: "Basic Profile",
           isIndividual: true,
-          firstName: '',
-          middleName: '',
-          lastName: '',
-          fatherName: '',
-          mobileNumber: '',
-          altMobileNumber: '',
+          firstName: "",
+          middleName: "",
+          lastName: "",
+          fatherName: "",
+          mobileNumber: "",
+          altMobileNumber: "",
           currentAddress:
-              AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
+              AddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
           permanentAddress:
-              AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
+              AddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
           officeAddress:
-              AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
-          segment: '',
-          segmentSubType: '');
+              AddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
+          segment: "",
+          segmentSubType: "");
     } else {
       borrwerEntity = BorrowerDetailsEntity(
-        borrowerTitle: 'Basic Profile',
+        borrowerTitle: "Basic Profile",
         isIndividual: false,
-        clusterId: '',
-        entityName: '',
-        constitution: '',
+        clusterId: "",
+        entityName: "",
+        constitution: "",
         registeredAddress:
-            AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
+            AddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
         businessAddress:
-            AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
-        officePhoneNo: '',
-        representativeName: '',
-        representativeDesignation: '',
-        representativeMobileNo: '',
-        representativeEmailId: '',
+            AddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
+        officePhoneNo: "",
+        representativeName: "",
+        representativeDesignation: "",
+        representativeMobileNo: "",
+        representativeEmailId: "",
       );
     }
 
     AccountDetailsEntity entity = AccountDetailsEntity(
         borrowerDetailsEntity: borrwerEntity,
-        coBorrowerEntity: coBorrowerDetails(title: 'CoBorrower'),
-        guarantorEntity: coBorrowerDetails(title: 'Guarantor'));
+        coBorrowerEntity: coBorrowerDetails(title: "CoBorrower"),
+        guarantorEntity: coBorrowerDetails(title: "Guarantor"));
     entity = entity.copyWith(
         borrowerCoBorrowerTabs: entity.getBorrowerCoBorrowerTabs(),
         accordionsEntity: entity.getAccordions());
@@ -104,10 +104,10 @@ void main() {
   }
 
   testGoldens(
-    'Borrower CoBorrower Guarantor',
+    "Borrower CoBorrower Guarantor",
     (tester) async {
       builder.addScenario(
-          'Borrower/CoBorrower/Guarantor',
+          "Borrower/CoBorrower/Guarantor",
           SizedBox(
             height: 520,
             child: BorrowerCoBorrowerWidget(entity: getAccountDetails()),
@@ -116,7 +116,7 @@ void main() {
           wrapper: materialAppWrapper(
             theme: AppTheme.lightTheme,
           ));
-      await screenMatchesGolden(tester, 'borrower_co_borrower_golden_test');
+      await screenMatchesGolden(tester, "borrower_co_borrower_golden_test");
     },
   );
 }

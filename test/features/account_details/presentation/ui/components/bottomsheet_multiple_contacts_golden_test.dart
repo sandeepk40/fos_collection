@@ -1,9 +1,9 @@
-import 'package:dls/theme/app_theme.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart';
-import 'package:fos_collection/features/account_details/presentation/ui/components/borrower_contact_widget.dart';
-import 'package:golden_toolkit/golden_toolkit.dart';
+import "package:dls/theme/app_theme.dart";
+import "package:flutter/material.dart";
+import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
+import "package:fos_collection/features/account_details/presentation/ui/components/borrower_contact_widget.dart";
+import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {
   var builder;
@@ -14,28 +14,28 @@ void main() {
 
     var entity = BorrowerDetailsEntity(
           isIndividual: true,
-          firstName: '',
-          middleName: '',
-          lastName: '',
-          fatherName: '',
-          mobileNumber: '9999999999',
-          altMobileNumber: '8888888888',
+          firstName: "",
+          middleName: "",
+          lastName: "",
+          fatherName: "",
+          mobileNumber: "9999999999",
+          altMobileNumber: "8888888888",
           currentAddress:
-          Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+          AddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
           permanentAddress:
-          Address(addressLine1: '', addressLine2: '', city: '', state: ''),
+          AddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
           officeAddress:
-          Address(addressLine1: '', addressLine2: '', city: '', state: ''),
-          segment: '',
-          segmentSubType: '');
+          AddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
+          segment: "",
+          segmentSubType: "");
 
 
   testGoldens(
-    'Bottom Sheet for Multiple contacts',
+    "Bottom Sheet for Multiple contacts",
         (tester) async {
       builder
         ..addScenario(
-          'Bottom Sheet for Multiple contacts',
+          "Bottom Sheet for Multiple contacts",
           Container(
             width: 450,
             height: 500,
@@ -48,7 +48,7 @@ void main() {
           wrapper: materialAppWrapper(
             theme: AppTheme.lightTheme,
           ));
-      await screenMatchesGolden(tester, 'bottomsheet_multiple_contacts_golden');
+      await screenMatchesGolden(tester, "bottomsheet_multiple_contacts_golden");
     },
   );
 }

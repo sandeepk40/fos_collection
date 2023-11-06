@@ -1,4 +1,4 @@
-part of 'allocated_accounts_bloc.dart';
+part of "allocated_accounts_bloc.dart";
 
 abstract class AllocatedAccountsState extends Equatable {
   const AllocatedAccountsState();

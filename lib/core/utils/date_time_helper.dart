@@ -1,8 +1,8 @@
-import 'package:intl/intl.dart';
+import "package:intl/intl.dart";
 
 class DateTimeHelper {
 
-  static const String dateFormat_ddMMMyyyy = 'dd MMM yyyy';
+  static const String dateFormat_ddMMMyyyy = "dd MMM yyyy";
 
   static String changeDateFormatAllocatedAccount(String inputDate) {
     final inputFormat = DateFormat("ddMMyyyy");

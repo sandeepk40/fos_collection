@@ -1,5 +1,5 @@
-import 'package:dls/fonts/app_fonts.dart';
-import 'package:flutter/material.dart';
+import "package:dls/fonts/app_fonts.dart";
+import "package:flutter/material.dart";
 
 class KeyValueWidget extends StatelessWidget {
   const KeyValueWidget(

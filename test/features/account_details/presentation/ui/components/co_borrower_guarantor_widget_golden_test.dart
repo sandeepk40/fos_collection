@@ -1,11 +1,10 @@
-import 'dart:collection';
-import 'package:dls/theme/app_theme.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart';
-import 'package:fos_collection/features/account_details/domain/entities/co_borrower_guarantor_entity.dart';
-import 'package:fos_collection/features/account_details/presentation/ui/components/co_borrower_guarantor_widget.dart';
-import 'package:golden_toolkit/golden_toolkit.dart';
+import "package:dls/theme/app_theme.dart";
+import "package:flutter/material.dart";
+import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/co_borrower_guarantor_entity.dart";
+import "package:fos_collection/features/account_details/presentation/ui/components/co_borrower_guarantor_widget.dart";
+import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {
   var builder;
@@ -14,42 +13,42 @@ void main() {
     () => {builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 1)},
   );
 
-  List<CoBorrowerGuarantorEntity> coBorrowerDetails({String title = ''}) {
+  List<CoBorrowerGuarantorEntity> coBorrowerDetails({String title = ""}) {
     List<CoBorrowerGuarantorEntity> coBorrowers = [
       CoBorrowerGuarantorEntity(
         title: title,
-        firstName: '',
-        middleName: '',
-        lastName: '',
-        mobileNumber: '',
+        firstName: "",
+        middleName: "",
+        lastName: "",
+        mobileNumber: "",
         currentAddress:
-            AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
+            AddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
         permanentAddress:
-            AddressEntity(addressLine1: '', addressLine2: '', city: '', state: ''),
+            AddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
       ),
     ];
     return coBorrowers;
   }
 
   testGoldens(
-    'Borrower Details',
+    "Borrower Details",
     (tester) async {
       builder
         ..addScenario(
-          'CoBorrowers',
+          "CoBorrowers",
           Expanded(
             child: CoBorrowerGuarantorWidget(
               coBorrowerGuarantorTableData:
-                  coBorrowerDetails(title: 'CoBorrower'),
+                  coBorrowerDetails(title: "CoBorrower"),
             ),
           ),
         )
         ..addScenario(
-          'Guarantors',
+          "Guarantors",
           Expanded(
             child: CoBorrowerGuarantorWidget(
               coBorrowerGuarantorTableData:
-                  coBorrowerDetails(title: 'Guarantor'),
+                  coBorrowerDetails(title: "Guarantor"),
             ),
           ),
         );
@@ -57,7 +56,7 @@ void main() {
           wrapper: materialAppWrapper(
             theme: AppTheme.lightTheme,
           ));
-      await screenMatchesGolden(tester, 'co_borrower_guarantor_golden_test');
+      await screenMatchesGolden(tester, "co_borrower_guarantor_golden_test");
     },
   );
 }

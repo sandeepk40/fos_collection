@@ -1,12 +1,12 @@
-import 'package:dls/assets/constants.dart';
-import 'package:dls/fonts/app_fonts.dart';
-import 'package:flutter/material.dart';
-import 'package:fos_collection/core/constants/app_colors.dart';
-import 'package:fos_collection/core/constants/app_constants.dart';
-import 'package:fos_collection/core/utils/date_time_helper.dart';
-import 'package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart';
-import 'package:intl/intl.dart';
-import 'package:storage/storage_manager.dart';
+import "package:dls/assets/constants.dart";
+import "package:dls/fonts/app_fonts.dart";
+import "package:flutter/material.dart";
+import "../../core/constants/app_colors.dart";
+import "../../core/constants/app_constants.dart";
+import "../../core/utils/date_time_helper.dart";
+import "../allocated_accounts/allocated_accounts_constants.dart";
+import "package:intl/intl.dart";
+import "package:storage/storage_manager.dart";
 
 class OfflineWidget extends StatelessWidget {
   const OfflineWidget({super.key, required this.localStorage});
@@ -38,7 +38,7 @@ class OfflineWidget extends StatelessWidget {
                   return const SizedBox();
                 } else {
                   return Text(
-                    '${AllocatedAccountsConstants.kLastSyncOn} ${snapshot.requireData}',
+                    "${AllocatedAccountsConstants.kLastSyncOn} ${snapshot.requireData}",
                     style: AppFonts.georamaMedium12,
                   );
                 }
@@ -55,6 +55,6 @@ class OfflineWidget extends StatelessWidget {
         await localStorage.getItem(key: LocalStorageKey.lastAllocAccSyncDate);
     return lastSyncDate != null
         ? DateFormat(DateTimeHelper.dateFormat_ddMMMyyyy).format(lastSyncDate)
-        : '';
+        : "";
   }
 }

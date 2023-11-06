@@ -1,20 +1,20 @@
-import 'dart:async';
+import "dart:async";
 
-import 'package:bloc/bloc.dart';
-import 'package:equatable/equatable.dart';
-import 'package:fos_collection/features/account_details/data/datasource/remote/account_details_api.dart';
-import 'package:fos_collection/features/account_details/data/model/account_details_request_model.dart';
-import 'package:fos_collection/features/account_details/data/repository_imp/account_details_repository_impl.dart';
-import 'package:fos_collection/features/account_details/domain/entities/accordion_entity.dart';
-import 'package:fos_collection/features/account_details/domain/entities/account_details_entity.dart';
-import 'package:fos_collection/features/account_details/domain/repositories/account_details_repository.dart';
-import 'package:meta/meta.dart';
-import 'package:network/networkmanager/dio_network_manager.dart';
-import 'package:network/repository/models/result.dart';
-import 'package:network/utils/connectivity_info.dart';
+import "package:bloc/bloc.dart";
+import "package:equatable/equatable.dart";
+import "../../data/datasource/remote/account_details_api.dart";
+import "../../data/model/account_details_request_model.dart";
+import "../../data/repository_imp/account_details_repository_impl.dart";
+import "../../domain/entities/accordion_entity.dart";
+import "../../domain/entities/account_details_entity.dart";
+import "../../domain/repositories/account_details_repository.dart";
+import "../../../../network/network_client.dart";
+import "package:meta/meta.dart";
+import "package:network/repository/models/result.dart";
+import "package:network/utils/connectivity_info.dart";
 
-part 'account_details_event.dart';
-part 'account_details_state.dart';
+part "account_details_event.dart";
+part "account_details_state.dart";
 
 class AccountDetailsBloc
     extends Bloc<AccountDetailsEvent, AccountDetailsState> {
@@ -26,7 +26,7 @@ class AccountDetailsBloc
     accountDetailsRepository = accountDetailsRepo ??
         AccountDetailsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
-            accountDetailsApi: AccountDetailsApi(DioClient().dio));
+            accountDetailsApi: AccountDetailsApi(CollectionNetworkClient().dio));
     on<GetAccountDetailsEvent>(_getAccountDetails);
     on<AccountAccordionExpandEvent>(_onExpansionChanged);
   }
@@ -62,7 +62,8 @@ class AccountDetailsBloc
   }
 
   void handleAccountDetailsSuccess(
-      Emitter<AccountDetailsState> emit, AccountDetailsEntity entity) {
+      Emitter<AccountDetailsState> emit, AccountDetailsEntity accEntity) {
+    AccountDetailsEntity entity = accEntity;
     var customerDetailsEntity = entity.customerDetailsEntity;
     customerDetailsEntity = customerDetailsEntity?.copyWith(
         contactActionItemModelList: customerDetailsEntity.getContactActionItems(

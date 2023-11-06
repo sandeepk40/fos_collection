@@ -1,9 +1,9 @@
-import 'package:dls/theme/app_theme.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:fos_collection/features/allocated_accounts/domain/entities/filter_category_entity.dart';
-import 'package:fos_collection/features/allocated_accounts/presentation/ui/components/item_search_filter_widget.dart';
-import 'package:golden_toolkit/golden_toolkit.dart';
+import "package:dls/theme/app_theme.dart";
+import "package:flutter/material.dart";
+import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/features/allocated_accounts/domain/entities/filter_category_entity.dart";
+import "package:fos_collection/features/allocated_accounts/presentation/ui/components/item_search_filter_widget.dart";
+import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {
   var builder;
@@ -14,7 +14,7 @@ void main() {
 
   Widget buildFilterWidget() {
     FilterCategoryEntity filterCategoryEntity = FilterCategoryEntity(
-        categoryName: 'Filter',
+        categoryName: "Filter",
         isSelected: true,
         count: 2,
         filterCategoryType: FilterCategoryType.filter);
@@ -27,7 +27,7 @@ void main() {
 
   Widget buildFilterWidgetNoSelection() {
     FilterCategoryEntity filterCategoryEntity = FilterCategoryEntity(
-        categoryName: 'Filter', filterCategoryType: FilterCategoryType.filter);
+        categoryName: "Filter", filterCategoryType: FilterCategoryType.filter);
     return SizedBox(
       width: 100.0,
       height: 40.0,
@@ -37,7 +37,7 @@ void main() {
 
   Widget buildFilterCategoryWidget() {
     FilterCategoryEntity filterCategoryEntity =
-        FilterCategoryEntity(categoryName: 'New Allocation');
+        FilterCategoryEntity(categoryName: "New Allocation");
     return SizedBox(
       width: 150.0,
       height: 40.0,
@@ -47,7 +47,7 @@ void main() {
 
   Widget buildFilterCategoryWidgetWithCount() {
     FilterCategoryEntity filterCategoryEntity =
-    FilterCategoryEntity(categoryName: 'New Allocation',count: 10);
+    FilterCategoryEntity(categoryName: "New Allocation",count: 10);
     return SizedBox(
       width: 150.0,
       height: 40.0,
@@ -57,7 +57,7 @@ void main() {
 
   Widget buildSortWidget() {
     FilterCategoryEntity filterCategoryEntity = FilterCategoryEntity(
-        categoryName: 'Sort',
+        categoryName: "Sort",
         isSelected: false,
         filterCategoryType: FilterCategoryType.sort);
     return SizedBox(

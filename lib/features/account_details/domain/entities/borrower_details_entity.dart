@@ -1,4 +1,4 @@
-import 'dart:collection';
+import "dart:collection";
 
 class BorrowerDetailsEntity {
   //Individual
@@ -55,37 +55,37 @@ class BorrowerDetailsEntity {
     this.entityName,
   });
 
-  String name() => '$firstName $middleName $lastName';
+  String name() => "$firstName $middleName $lastName";
 
   LinkedHashMap<String, String> borrowerDetails() {
     LinkedHashMap<String, String> borrowerTableData = LinkedHashMap();
     if (isIndividual) {
-      borrowerTableData['CIF/Cluster ID'] = clusterId ?? '';
-      borrowerTableData['Name'] = name();
-      borrowerTableData['Permanent Address'] =
-          permanentAddress?.address() ?? '';
-      borrowerTableData['Current Address'] = currentAddress?.address() ?? '';
-      borrowerTableData['Office Address'] = officeAddress?.address() ?? '';
-      borrowerTableData['Mobile Number'] = mobileNumber ?? '';
-      borrowerTableData['Alternate Mobile Number'] = altMobileNumber ?? '';
-      borrowerTableData['Customer Segmentation'] = segment ?? '';
-      borrowerTableData['Customer Segmentation Sub-type'] =
-          segmentSubType ?? '';
+      borrowerTableData["CIF/Cluster ID"] = clusterId ?? "";
+      borrowerTableData["Name"] = name();
+      borrowerTableData["Permanent Address"] =
+          permanentAddress?.address() ?? "";
+      borrowerTableData["Current Address"] = currentAddress?.address() ?? "";
+      borrowerTableData["Office Address"] = officeAddress?.address() ?? "";
+      borrowerTableData["Mobile Number"] = mobileNumber ?? "";
+      borrowerTableData["Alternate Mobile Number"] = altMobileNumber ?? "";
+      borrowerTableData["Customer Segmentation"] = segment ?? "";
+      borrowerTableData["Customer Segmentation Sub-type"] =
+          segmentSubType ?? "";
     } else {
-      borrowerTableData['CIF/Cluster ID'] = clusterId ?? '';
-      borrowerTableData['Entity Name'] = entityName ?? '';
-      borrowerTableData['Constitution'] = constitution ?? '';
-      borrowerTableData['Registered Address'] =
-          registeredAddress?.address() ?? '';
-      borrowerTableData['Business Address'] = businessAddress?.address() ?? '';
-      borrowerTableData['Office Phone Number'] = officePhoneNo ?? '';
-      borrowerTableData['Representative Name'] = representativeName ?? '';
-      borrowerTableData['Representative Designation'] =
-          representativeDesignation ?? '';
-      borrowerTableData['Representative Mobile No'] =
-          representativeMobileNo ?? '';
-      borrowerTableData['Representative Email-ID'] =
-          representativeEmailId ?? '';
+      borrowerTableData["CIF/Cluster ID"] = clusterId ?? "";
+      borrowerTableData["Entity Name"] = entityName ?? "";
+      borrowerTableData["Constitution"] = constitution ?? "";
+      borrowerTableData["Registered Address"] =
+          registeredAddress?.address() ?? "";
+      borrowerTableData["Business Address"] = businessAddress?.address() ?? "";
+      borrowerTableData["Office Phone Number"] = officePhoneNo ?? "";
+      borrowerTableData["Representative Name"] = representativeName ?? "";
+      borrowerTableData["Representative Designation"] =
+          representativeDesignation ?? "";
+      borrowerTableData["Representative Mobile No"] =
+          representativeMobileNo ?? "";
+      borrowerTableData["Representative Email-ID"] =
+          representativeEmailId ?? "";
     }
     return borrowerTableData;
   }
@@ -100,6 +100,6 @@ class AddressEntity {
   AddressEntity({this.addressLine1, this.addressLine2, this.city, this.state});
 
   String address() {
-    return '$addressLine1, $addressLine2, $city, $state';
+    return "$addressLine1, $addressLine2, $city, $state";
   }
 }

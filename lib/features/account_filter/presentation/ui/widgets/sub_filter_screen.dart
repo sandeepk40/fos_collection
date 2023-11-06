@@ -19,7 +19,6 @@ class SubFilterWidget extends StatelessWidget {
     switch (viewTypeEnum) {
       case SubFilterTypeEnum.checkBoxMultiSelectView:
         return CheckBoxItem(subFilterCategory, (index) {
-          debugPrint("OnCheckbox Selected $index");
           subFilterCategory?[index].isSelected = !(subFilterCategory?[index].isSelected ?? false);
           onFilterModified(subFilterCategory!);
         });

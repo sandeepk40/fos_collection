@@ -1,6 +1,7 @@
 import 'package:dls/assets/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fos_collection/core/constants/app_strings.dart';
 import 'package:fos_collection/features/account_filter/presentation/ui/widgets/main_filter_view.dart';
 import 'package:fos_collection/features/account_filter/domain/entities/category_entity.dart';
 import 'package:dls/colors/app_colors.dart';
@@ -17,7 +18,7 @@ enum SubFilterTypeEnum {
 
 class FilterScreen extends StatefulWidget {
   List<CategoryEntity>? listOfFilterData;
-  Function(int count) updateCounter;
+  final Function(int count) updateCounter;
   FilterScreen(this.updateCounter, {super.key});
 
   @override
@@ -27,17 +28,16 @@ class FilterScreen extends StatefulWidget {
 class _FilterScreenState extends State<FilterScreen> {
   SubFilterTypeEnum viewTypeEnum = SubFilterTypeEnum.checkBoxMultiSelectView;
   late Future<List<CategoryEntity>> futureListOfFilterData;
-  late AllocatedAccountsFilterBloc filteBloc;
+  late AllocatedAccountsFilterBloc filterBloc;
   @override
   void initState() {
-    filteBloc = BlocProvider.of<AllocatedAccountsFilterBloc>(context);
-    filteBloc.add(FetchAllocatedAccountsFilterDataEvent());
+    filterBloc = BlocProvider.of<AllocatedAccountsFilterBloc>(context);
+    filterBloc.add(FetchAllocatedAccountsFilterDataEvent());
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
-    debugPrint("Build called");
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -46,8 +46,8 @@ class _FilterScreenState extends State<FilterScreen> {
               height: Constants.kPadding26,
               child: Center(
                 child: SizedBox(
-                  height: 3,
-                  width: 80,
+                  height: Constants.kSize3,
+                  width: Constants.kSize80,
                   child: DecoratedBox(
                     decoration:
                         BoxDecoration(color: AppColors.primaryBackgroundGrey),
@@ -62,7 +62,7 @@ class _FilterScreenState extends State<FilterScreen> {
                   const Expanded(
                       child: Center(
                           child: Text(
-                    "Filter & Sort",
+                            AppStrings.FILTER_AND_SORT,
                     style: AppFonts.georamaSemiBold16,
                   ))),
                   IconButton(
@@ -96,9 +96,9 @@ class _FilterScreenState extends State<FilterScreen> {
                       )));
             }),
             const Padding(
-              padding: EdgeInsets.only(left: 16.0, right: 16.0),
+              padding: EdgeInsets.only(left: Constants.kBorderRadius16, right: Constants.kBorderRadius16),
               child: SizedBox(
-                height: 1,
+                height: Constants.kSize1_2,
                 width: double.infinity,
                 child: DecoratedBox(
                   decoration: BoxDecoration(color: Colors.grey),
@@ -108,8 +108,8 @@ class _FilterScreenState extends State<FilterScreen> {
             FilterBottomView(
               applyFilters: _applyFilter,
               clearAll: _clearAll,
-              strApply: getTranslated(context, "apply"),
-              strClearAll: getTranslated(context, "clear_all"),
+              strApply: AppStrings.APPLY,
+              strClearAll: AppStrings.CLEAR_ALL,
             )
           ],
         ),

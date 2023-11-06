@@ -1,3 +1,4 @@
+import 'package:dls/assets/constants.dart';
 import 'package:dls/colors/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:fos_collection/features/account_filter/presentation/ui/widgets/sub_filter_screen.dart';
@@ -27,7 +28,7 @@ class _MainFilterViewState extends State<MainFilterView> {
         Container(
           //left main filter container
           color: AppColors.primaryBackgroundGrey,
-          width: 150,
+          width: Constants.kSize152,
           child: ListView.builder(
             itemCount: widget.listOfFilterData.length,
             itemBuilder: (context, index) {
@@ -65,7 +66,7 @@ class _MainFilterViewState extends State<MainFilterView> {
           ),
         ),
         const SizedBox(
-          width: 0.5,
+          width: Constants.kSize1_2,
           height: double.infinity,
           child: DecoratedBox(
             decoration: BoxDecoration(color: Colors.grey),

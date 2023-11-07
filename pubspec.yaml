@@ -54,14 +54,14 @@ flutter:
   fonts:
     - family: Georama
       fonts:
-        - asset: ../assets/fonts/Georama/Georama-Regular.ttf
-        - asset: ../assets/fonts/Georama/Georama-Medium.ttf
-        - asset: ../assets/fonts/Georama/Georama-Bold.ttf
-        - asset: ../assets/fonts/Georama/Georama-SemiBold.ttf
-        - asset: ../assets/fonts/Georama/Georama-Black.ttf
+        - asset: ../packages/dls/assets/fonts/Georama/Georama-Regular.ttf
+        - asset: ../packages/dls/assets/fonts/Georama/Georama-Medium.ttf
+        - asset: ../packages/dls/assets/fonts/Georama/Georama-Bold.ttf
+        - asset: ../packages/dls/assets/fonts/Georama/Georama-SemiBold.ttf
+        - asset: ../packages/dls/assets/fonts/Georama/Georama-Black.ttf
     - family: FOSIcons
       fonts:
-        - asset: ../assets/fonts/FOSIcons.ttf
+        - asset: ../packages/dls/assets/fonts/FOSIcons.ttf
   plugin:
     platforms:
       android:

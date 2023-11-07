@@ -353,10 +353,7 @@ class FilterWidget extends StatelessWidget {
         filterCategoryType: FilterCategoryType.sort);
     FilterCategoryEntity listItemFilter = FilterCategoryEntity(
         categoryName: AllocatedAccountsConstants.kFilter,
-        filterCategoryType: FilterCategoryType.filter,
-        isSelected: true,
-        count: AllocatedAccountsConstants.kDefaultCaseValue);
-    List<CategoryEntity> listFilterCategories = [];
+        filterCategoryType: FilterCategoryType.filter,);
 
     SearchFilterEntity filterModel =
         SearchFilterEntity(filterItem: listItemFilter, sortItem: listItemSort);

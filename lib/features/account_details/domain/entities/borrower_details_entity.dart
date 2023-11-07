@@ -1,5 +1,7 @@
 import "dart:collection";
 
+import "package:fos_collection/features/account_details/presentation/ui/components/table_widget.dart";
+
 class BorrowerDetailsEntity {
   //Individual
   String? firstName;
@@ -57,35 +59,68 @@ class BorrowerDetailsEntity {
 
   String name() => "$firstName $middleName $lastName";
 
-  LinkedHashMap<String, String> borrowerDetails() {
-    LinkedHashMap<String, String> borrowerTableData = LinkedHashMap();
+  LinkedHashMap<String, List<TableCell>> borrowerDetails() {
+    LinkedHashMap<String, List<TableCell>> borrowerTableData = LinkedHashMap();
+    borrowerTableData["Basic Profile"] = [
+      TableCell(cellText: "", isHeader: true)
+    ];
     if (isIndividual) {
-      borrowerTableData["CIF/Cluster ID"] = clusterId ?? "";
-      borrowerTableData["Name"] = name();
-      borrowerTableData["Permanent Address"] =
-          permanentAddress?.address() ?? "";
-      borrowerTableData["Current Address"] = currentAddress?.address() ?? "";
-      borrowerTableData["Office Address"] = officeAddress?.address() ?? "";
-      borrowerTableData["Mobile Number"] = mobileNumber ?? "";
-      borrowerTableData["Alternate Mobile Number"] = altMobileNumber ?? "";
-      borrowerTableData["Customer Segmentation"] = segment ?? "";
-      borrowerTableData["Customer Segmentation Sub-type"] =
-          segmentSubType ?? "";
+      borrowerTableData["CIF/Cluster ID"] = [
+        TableCell(cellText: clusterId ?? "")
+      ];
+      borrowerTableData["Name"] = [TableCell(cellText: name())];
+      borrowerTableData["Permanent Address"] = [
+        TableCell(cellText: permanentAddress?.address() ?? "")
+      ];
+      borrowerTableData["Current Address"] = [
+        TableCell(cellText: currentAddress?.address() ?? "")
+      ];
+      borrowerTableData["Office Address"] = [
+        TableCell(cellText: officeAddress?.address() ?? "")
+      ];
+      borrowerTableData["Mobile Number"] = [
+        TableCell(cellText: mobileNumber ?? "")
+      ];
+      borrowerTableData["Alternate Mobile Number"] = [
+        TableCell(cellText: altMobileNumber ?? "")
+      ];
+      borrowerTableData["Customer Segmentation"] = [
+        TableCell(cellText: segment ?? "")
+      ];
+      borrowerTableData["Customer Segmentation Sub-type"] = [
+        TableCell(cellText: segmentSubType ?? "")
+      ];
     } else {
-      borrowerTableData["CIF/Cluster ID"] = clusterId ?? "";
-      borrowerTableData["Entity Name"] = entityName ?? "";
-      borrowerTableData["Constitution"] = constitution ?? "";
-      borrowerTableData["Registered Address"] =
-          registeredAddress?.address() ?? "";
-      borrowerTableData["Business Address"] = businessAddress?.address() ?? "";
-      borrowerTableData["Office Phone Number"] = officePhoneNo ?? "";
-      borrowerTableData["Representative Name"] = representativeName ?? "";
-      borrowerTableData["Representative Designation"] =
-          representativeDesignation ?? "";
-      borrowerTableData["Representative Mobile No"] =
-          representativeMobileNo ?? "";
-      borrowerTableData["Representative Email-ID"] =
-          representativeEmailId ?? "";
+      borrowerTableData["CIF/Cluster ID"] = [
+        TableCell(cellText: clusterId ?? "")
+      ];
+      borrowerTableData["Entity Name"] = [
+        TableCell(cellText: entityName ?? "")
+      ];
+      borrowerTableData["Constitution"] = [
+        TableCell(cellText: constitution ?? "")
+      ];
+      borrowerTableData["Registered Address"] = [
+        TableCell(cellText: registeredAddress?.address() ?? "")
+      ];
+      borrowerTableData["Business Address"] = [
+        TableCell(cellText: businessAddress?.address() ?? "")
+      ];
+      borrowerTableData["Office Phone Number"] = [
+        TableCell(cellText: officePhoneNo ?? "")
+      ];
+      borrowerTableData["Representative Name"] = [
+        TableCell(cellText: representativeName ?? "")
+      ];
+      borrowerTableData["Representative Designation"] = [
+        TableCell(cellText: representativeDesignation ?? "")
+      ];
+      borrowerTableData["Representative Mobile No"] = [
+        TableCell(cellText: representativeMobileNo ?? "")
+      ];
+      borrowerTableData["Representative Email-ID"] = [
+        TableCell(cellText: representativeEmailId ?? "")
+      ];
     }
     return borrowerTableData;
   }

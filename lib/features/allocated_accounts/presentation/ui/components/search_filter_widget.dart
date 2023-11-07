@@ -7,6 +7,7 @@ import "item_search_filter_widget.dart";
 import "../../../../account_filter/domain/entities/category_entity.dart";
 import "../../../../account_filter/presentation/bloc/allocated_accounts_filter_bloc.dart";
 import "../../../../account_filter/presentation/ui/screens/filter_screen.dart";
+import "../../../../account_filter/presentation/ui/widgets/filter_chip.dart";
 
 class SearchFilterWidget extends StatefulWidget {
   final SearchFilterEntity searchFilterModel;
@@ -15,12 +16,14 @@ class SearchFilterWidget extends StatefulWidget {
   final double borderWidth;
   final double spaceBetweenItems;
   List<CategoryEntity> selectedFilterList = [];
+  List<CategoryEntity>? filterList;
 
    SearchFilterWidget({
     super.key,
     required this.searchFilterModel,
     this.itemSelection,
     this.selectedFilterClosure,
+     this.filterList,
     this.borderWidth = Constants.kSize1_2,
     this.spaceBetweenItems = Constants.kSize10,
   });
@@ -30,6 +33,15 @@ class SearchFilterWidget extends StatefulWidget {
 }
 
 class _SearchFilterWidgetState extends State<SearchFilterWidget> {
+
+  late Future<List<CategoryEntity>> futureListOfFilterData;
+  late AllocatedAccountsFilterBloc filteBloc;
+  @override
+  void initState() {
+    filteBloc = BlocProvider.of<AllocatedAccountsFilterBloc>(context);
+    filteBloc.add(FetchAllocatedAccountsFilterDataEvent());
+    super.initState();
+  }
 
   void updateCounter(int count){
     setState(() {
@@ -73,7 +85,7 @@ class _SearchFilterWidgetState extends State<SearchFilterWidget> {
                                     filterBloc.selectedFilterList = widget.selectedFilterList;
                                     return filterBloc;
                                   },
-                                  child: FilterScreen(updateCounter )
+                                  child: FilterScreen(updateCounter, widget.filterList )
                             )
                             );
 
@@ -112,7 +124,7 @@ class _SearchFilterWidgetState extends State<SearchFilterWidget> {
                                   filterBloc.selectedFilterList = widget.selectedFilterList;
                                   return filterBloc;
                                 },
-                                child: FilterScreen(updateCounter )
+                                child: FilterScreen(updateCounter, widget.filterList)
                             )
                         );
 
@@ -129,27 +141,7 @@ class _SearchFilterWidgetState extends State<SearchFilterWidget> {
                 child: SearchFilterItem(
                     filterCategory: widget.searchFilterModel.sortItem)),
             SizedBox(width: widget.spaceBetweenItems),
-            (widget.searchFilterModel.listFilterCategories != null &&
-                    widget.searchFilterModel.listFilterCategories!.isNotEmpty)
-                ? ListView.separated(
-                    separatorBuilder: (BuildContext context, int index) {
-                      return SizedBox(width: widget.spaceBetweenItems);
-                    },
-                    scrollDirection: Axis.horizontal,
-                    itemBuilder: (context, index) {
-                      return GestureDetector(
-                          onTap: () {
-
-                          },
-                          child: SearchFilterItem(
-                              filterCategory: widget.searchFilterModel
-                                  .listFilterCategories![index]));
-                    },
-                    shrinkWrap: true,
-                    // physics: NeverScrollableScrollPhysics(),
-                    itemCount: widget.searchFilterModel.listFilterCategories!.length,
-                  )
-                : const SizedBox(),
+            FilterChipWidget(widget.filterList,updateCounter)
           ],
         ),
       ),

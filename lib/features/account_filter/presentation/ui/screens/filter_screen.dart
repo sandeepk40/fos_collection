@@ -18,7 +18,7 @@ enum SubFilterTypeEnum {
 class FilterScreen extends StatefulWidget {
   List<CategoryEntity>? listOfFilterData;
   Function(int count) updateCounter;
-  FilterScreen(this.updateCounter, {super.key});
+  FilterScreen(this.updateCounter,this.listOfFilterData, {Key? key}) : super(key: key);
 
   @override
   _FilterScreenState createState() => _FilterScreenState();
@@ -83,18 +83,13 @@ class _FilterScreenState extends State<FilterScreen> {
                 decoration: BoxDecoration(color: Colors.grey),
               ),
             ),
-            BlocBuilder<AllocatedAccountsFilterBloc, AllocatedAccountsFilterState>(builder: (context, state) {
-              if (state is FetchedAllocatedAccountsFilterDataState) {
-                widget.listOfFilterData = state.filterData;
-                return _buildExpanded();
-              }
-              return const Expanded(
-                  child: Align(
-                      alignment: FractionalOffset.center,
-                      child: CircularProgressIndicator(
-                        color: AppColors.secondaryBlue,
-                      )));
-            }),
+            widget.listOfFilterData?.length == 0 ? const Expanded(
+                child: Align(
+                    alignment: FractionalOffset.center,
+                    child: CircularProgressIndicator(
+                      color: AppColors.secondaryBlue,
+                    )))
+            : _buildExpanded(),
             const Padding(
               padding: EdgeInsets.only(left: 16.0, right: 16.0),
               child: SizedBox(
@@ -124,7 +119,7 @@ class _FilterScreenState extends State<FilterScreen> {
         setState(() {
           widget.listOfFilterData = value;
         });
-      }, widget.updateCounter),
+      }),
     );
   }
 
@@ -135,8 +130,26 @@ class _FilterScreenState extends State<FilterScreen> {
   }
 
   void _applyFilter() {
+    _onSubFilterUpdated();
     Future.delayed(Duration.zero, () {
       Navigator.pop(context, widget.listOfFilterData);
     });
+  }
+
+  void _onSubFilterUpdated(){
+    setState(() {
+      int counter = 0;
+      for (var element in widget.listOfFilterData ?? []) {
+        element.filterSelectedCount = 0;
+        element.subCategories?.forEach((element2) {
+          if (element2.isSelected) {
+            counter++;
+            element.filterSelectedCount = element.filterSelectedCount + 1;
+          }
+        });
+      }
+      widget.updateCounter(counter);
+    });
+
   }
 }

@@ -16,13 +16,11 @@ void main() {
     (tester) async {
       builder
         ..addScenario(
-          '',
-          RecordPtpDateComponentWidget(
-            selectedIndex: -1,
-          ),
+          "",
+          RecordPtpDateComponentWidget(),
         )
         ..addScenario(
-          '',
+          "",
           RecordPtpDateComponentWidget(
             selectedIndex: 0,
           ),
@@ -41,17 +39,16 @@ void main() {
     (tester) async {
       builder
         ..addScenario(
-          'Date Component Selected State',
+          "Date Component Selected State",
           DateComponentCircleWidget(
             dateTime: DateTime.now(),
             isSelected: true,
           ),
         )
         ..addScenario(
-          'Date Component Not Selected State',
+          "Date Component Not Selected State",
           DateComponentCircleWidget(
             dateTime: DateTime.now(),
-            isSelected: false,
           ),
         );
       await tester.pumpWidgetBuilder(builder.build(),
@@ -63,7 +60,7 @@ void main() {
     },
   );
 
-  testGoldens('Record PTP Date Component On Tap', (tester) async {
+  testGoldens("Record PTP Date Component On Tap", (tester) async {
     bool isSelected = false;
     final builder = DeviceBuilder()
       ..overrideDevicesForAllScenarios(devices: [
@@ -71,7 +68,7 @@ void main() {
       ])
       ..addScenario(
         widget: InkWell(
-          key: ValueKey('on_tap'),
+          key: ValueKey("on_tap"),
           onTap: () {
             isSelected = true;
           },
@@ -83,7 +80,7 @@ void main() {
         onCreate: (scenarioWidgetKey) async {
           final finder = find.descendant(
             of: find.byKey(scenarioWidgetKey),
-            matching: find.byKey(const Key('on_tap')),
+            matching: find.byKey(const Key("on_tap")),
           );
           expect(finder, findsOneWidget);
           await tester.tap(finder);

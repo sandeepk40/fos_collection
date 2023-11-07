@@ -7,6 +7,7 @@ import "package:dls/assets/app_asset.dart";
 
 import "../../../allocated_accountsync/data/repository_impl/allocated_accountsync_manager_impl.dart";
 import "../../../allocated_accountsync/data/repository_impl/allocated_accountsync_repository_impl.dart";
+import "../../../record_ptp_mom/presentation/ui/record_ptp_mom_screen.dart";
 import "../bloc/collection_home_bloc.dart";
 import "../../../allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
 import "../../../../core/constants/app_constants.dart";
@@ -15,7 +16,8 @@ class CollectionHomeScreen extends StatefulWidget {
   final int appBuildNumber;
   final Function? onSwitchBack;
 
-  const CollectionHomeScreen({super.key, required this.appBuildNumber, this.onSwitchBack});
+  const CollectionHomeScreen(
+      {super.key, required this.appBuildNumber, this.onSwitchBack});
 
   @override
   State<CollectionHomeScreen> createState() => _CollectionHomeScreenState();
@@ -70,7 +72,7 @@ class _CollectionHomeScreenState extends State<CollectionHomeScreen> {
                           onPressed: () {
                             Navigator.push(context,
                                 MaterialPageRoute(builder: (context) {
-                              return AllocatedAccountsPage();
+                              return RecordPtpMomScreen();
                             }));
                           },
                           child: const Text("Account Listing Page"))

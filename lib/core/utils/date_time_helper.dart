@@ -11,13 +11,11 @@ class DateTimeHelper {
     return formattedDate;
   }
 
-  static List<DateTime> getNextSevenDays() {
+  static List<DateTime> getNextDays(int numberOfDays, DateTime dateTime) {
     List<DateTime> nextSevenDays = [];
-    DateTime now = DateTime.now();
-
-    for (int i = 0; i < 8; i++) {
-      DateTime nextDay = now.add(Duration(days: i));
-      if (now.month == nextDay.month) {
+    for (int i = 0; i < numberOfDays; i++) {
+      DateTime nextDay = dateTime.add(Duration(days: i));
+      if (dateTime.month == nextDay.month) {
         nextSevenDays.add(nextDay);
       }
     }

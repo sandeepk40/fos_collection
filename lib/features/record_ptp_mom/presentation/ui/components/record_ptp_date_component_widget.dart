@@ -3,8 +3,9 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
+import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
-import "../../../../../core/utils/date_time_helper.dart";
+import "package:fos_collection/core/utils/date_time_helper.dart";
 
 class RecordPtpDateComponentWidget extends StatefulWidget {
   RecordPtpDateComponentWidget({super.key, this.selectedIndex = -1});
@@ -45,7 +46,9 @@ class _RecordPtpDateComponentWidgetState
           child: ListView.builder(
             shrinkWrap: true,
             scrollDirection: Axis.horizontal,
-            itemCount: DateTimeHelper.getNextSevenDays().length,
+            itemCount:
+                DateTimeHelper.getNextDays(kNextEightDays, DateTime.now())
+                    .length,
             itemBuilder: (context, index) {
               return Padding(
                 padding: const EdgeInsets.only(right: Constants.kPadding10),
@@ -56,7 +59,8 @@ class _RecordPtpDateComponentWidgetState
                     });
                   },
                   child: DateComponentCircleWidget(
-                    dateTime: DateTimeHelper.getNextSevenDays()[index],
+                    dateTime: DateTimeHelper.getNextDays(
+                        kNextEightDays, DateTime.now())[index],
                     isSelected: index == widget.selectedIndex ? true : false,
                   ),
                 ),

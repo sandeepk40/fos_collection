@@ -22,3 +22,6 @@ const String kBureauHistoryLabel = "Bureau History";
 const String kFailedText = "Something went wrong !...";
 const String kNoDataFound = "No Data Found!";
 const String kHpa = "HPA:";
+const String FILTER_AND_SORT =   "Filter & Sort";
+const String APPLY =   "Apply";
+const String CLEAR_ALL =   "Clear all";

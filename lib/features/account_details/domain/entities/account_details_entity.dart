@@ -75,10 +75,10 @@ class AccountDetailsEntity {
           title: kBorrowerLabel,
           accordionType: AccAccordionType.borrorwerCoborrower),
       AccordionEntity(
-          isEnable: false,
+          isEnable: true,
           isExpanded: false,
           title: kPaymentDetailsLabel,
-          accordionType: AccAccordionType.paymentDetails),
+          accordionType: AccAccordionType.loanDetails),
       AccordionEntity(
           isEnable: false,
           isExpanded: false,

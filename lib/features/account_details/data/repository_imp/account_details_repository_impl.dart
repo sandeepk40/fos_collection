@@ -1,4 +1,5 @@
 import "../../../../core/constants/app_strings.dart";
+import "../../domain/entities/loan_details_entity.dart";
 import "../datasource/remote/account_details_api.dart";
 import "../model/account_details_request_model.dart";
 import "../model/account_details_response_model.dart";
@@ -186,7 +187,8 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                     addressLine2: e.permanentAddress?.addressLine2,
                     city: e.permanentAddress?.city,
                     state: e.permanentAddress?.state)))
-            .toList()
+            .toList(),
+        loanDetailsEntity: LoanDetailsEntity()
         //TODO: add other details
         );
   }

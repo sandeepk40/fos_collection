@@ -22,3 +22,6 @@ const String kBureauHistoryLabel = "Bureau History";
 const String kFailedText = "Something went wrong !...";
 const String kNoDataFound = "No Data Found!";
 const String kHpa = "HPA:";
+const String kRecordPtpMomTitle = 'Record PTP/MOM';
+const String kSelectPTPDate = 'Select PTP date';
+const String kStar = '*';

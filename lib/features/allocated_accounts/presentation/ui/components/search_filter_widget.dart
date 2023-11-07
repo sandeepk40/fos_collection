@@ -141,7 +141,7 @@ class _SearchFilterWidgetState extends State<SearchFilterWidget> {
                 child: SearchFilterItem(
                     filterCategory: widget.searchFilterModel.sortItem)),
             SizedBox(width: widget.spaceBetweenItems),
-            FilterChipWidget(widget.filterList,updateCounter)
+            FilterChipWidget(widget.filterList,updateCounter,widget.selectedFilterClosure)
           ],
         ),
       ),

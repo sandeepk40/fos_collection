@@ -1,4 +1,5 @@
 import "package:dls/assets/constants.dart";
+import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../widgets/main_filter_view.dart";
@@ -18,7 +19,9 @@ enum SubFilterTypeEnum {
 class FilterScreen extends StatefulWidget {
   List<CategoryEntity>? listOfFilterData;
   Function(int count) updateCounter;
-  FilterScreen(this.updateCounter,this.listOfFilterData, {Key? key}) : super(key: key);
+
+  FilterScreen(this.updateCounter, this.listOfFilterData, {Key? key})
+      : super(key: key);
 
   @override
   _FilterScreenState createState() => _FilterScreenState();
@@ -28,6 +31,7 @@ class _FilterScreenState extends State<FilterScreen> {
   SubFilterTypeEnum viewTypeEnum = SubFilterTypeEnum.checkBoxMultiSelectView;
   late Future<List<CategoryEntity>> futureListOfFilterData;
   late AllocatedAccountsFilterBloc filteBloc;
+
   @override
   void initState() {
     filteBloc = BlocProvider.of<AllocatedAccountsFilterBloc>(context);
@@ -83,13 +87,14 @@ class _FilterScreenState extends State<FilterScreen> {
                 decoration: BoxDecoration(color: Colors.grey),
               ),
             ),
-            widget.listOfFilterData?.length == 0 ? const Expanded(
-                child: Align(
-                    alignment: FractionalOffset.center,
-                    child: CircularProgressIndicator(
-                      color: AppColors.secondaryBlue,
-                    )))
-            : _buildExpanded(),
+            widget.listOfFilterData?.length == 0
+                ? const Expanded(
+                    child: Align(
+                        alignment: FractionalOffset.center,
+                        child: CircularProgressIndicator(
+                          color: AppColors.secondaryBlue,
+                        )))
+                : _buildExpanded(),
             const Padding(
               padding: EdgeInsets.only(left: 16.0, right: 16.0),
               child: SizedBox(
@@ -103,6 +108,7 @@ class _FilterScreenState extends State<FilterScreen> {
             FilterBottomView(
               applyFilters: _applyFilter,
               clearAll: _clearAll,
+              disabled: getSelectedFIlterCount() == 0 ? true : false,
               strApply: getTranslated(context, "apply"),
               strClearAll: getTranslated(context, "clear_all"),
             )
@@ -125,8 +131,18 @@ class _FilterScreenState extends State<FilterScreen> {
 
   void _clearAll() {
     widget.updateCounter(0);
+
     //call the api to get to refresh complete screen
-    BlocProvider.of<AllocatedAccountsFilterBloc>(context).add(ClearAllAllocatedAccountsFilterDataEvent());
+    BlocProvider.of<AllocatedAccountsFilterBloc>(context)
+        .add(ClearAllAllocatedAccountsFilterDataEvent());
+    setState(() {
+      for (var element in widget.listOfFilterData ?? []) {
+        element.subCategories?.forEach((element2) {
+          element2.isSelected = false;
+          element.filterSelectedCount = 0;
+        });
+      }
+    });
   }
 
   void _applyFilter() {
@@ -136,20 +152,23 @@ class _FilterScreenState extends State<FilterScreen> {
     });
   }
 
-  void _onSubFilterUpdated(){
+  void _onSubFilterUpdated() {
     setState(() {
-      int counter = 0;
-      for (var element in widget.listOfFilterData ?? []) {
-        element.filterSelectedCount = 0;
-        element.subCategories?.forEach((element2) {
-          if (element2.isSelected) {
-            counter++;
-            element.filterSelectedCount = element.filterSelectedCount + 1;
-          }
-        });
-      }
-      widget.updateCounter(counter);
+      widget.updateCounter(getSelectedFIlterCount());
     });
+  }
 
+  int getSelectedFIlterCount(){
+    int counter = 0;
+    for (var element in widget.listOfFilterData ?? []) {
+      element.filterSelectedCount = 0;
+      element.subCategories?.forEach((element2) {
+        if (element2.isSelected) {
+          counter++;
+          element.filterSelectedCount = element.filterSelectedCount + 1;
+        }
+      });
+    }
+    return counter;
   }
 }

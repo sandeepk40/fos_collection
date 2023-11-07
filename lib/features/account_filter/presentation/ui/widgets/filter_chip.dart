@@ -7,9 +7,10 @@ import "../../../domain/entities/category_entity.dart";
 
 class FilterChipWidget extends StatefulWidget {
   Function(int count) updateCounter;
+  final Function(List<CategoryEntity>)? selectedFilterClosure;
   final List<CategoryEntity>? filterCategory;
 
-  FilterChipWidget(this.filterCategory,this.updateCounter, {Key? key}) : super(key: key);
+  FilterChipWidget(this.filterCategory,this.updateCounter, this.selectedFilterClosure, {Key? key}) : super(key: key);
 
   @override
   State<FilterChipWidget> createState() => FilterChipState();
@@ -48,6 +49,7 @@ class FilterChipState extends State<FilterChipWidget> {
                     AllocatedAccountsFilterBloc bloc = AllocatedAccountsFilterBloc();
                     bloc.selectedFilterList = widget.filterCategory;
                     widget.updateCounter(counter);
+                    widget.selectedFilterClosure?.call(widget.filterCategory ?? []);
                   });
                 },
                 child: Container(

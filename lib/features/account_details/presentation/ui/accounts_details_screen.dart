@@ -32,15 +32,62 @@ class AccountDetailsScreen extends StatelessWidget {
   }
 }
 
-class AccountDetailsView extends StatelessWidget {
+class AccountDetailsView extends StatefulWidget {
   final String hpaNumber;
   const AccountDetailsView({Key? key, required this.hpaNumber})
       : super(key: key);
 
   @override
+  State<AccountDetailsView> createState() => _AccountDetailsViewState();
+}
+
+class _AccountDetailsViewState extends State<AccountDetailsView> {
+  bool showBackToTopButton = false;
+  late ScrollController _scrollController;
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController = ScrollController()
+      ..addListener(() {
+        double maxHeight = _scrollController.position.maxScrollExtent >= 100
+            ? 100
+            : _scrollController.position.maxScrollExtent;
+        setState(() {
+          if (_scrollController.offset >= maxHeight) {
+            showBackToTopButton = true; // show the back-to-top button
+          } else {
+            showBackToTopButton = false; // hide the back-to-top button
+          }
+        });
+      });
+  }
+
+// This function is triggered when the user presses the back-to-top button
+  void scrollToTop() {
+    _scrollController.animateTo(0,
+        duration: Duration(milliseconds: 500), curve: Curves.linear);
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: context.getColor(AppColor.primary_background_white),
+      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
+      floatingActionButton: showBackToTopButton
+          ? Container(
+              margin: EdgeInsets.only(right: Constants.kSize8),
+              child: FloatingActionButton(
+                onPressed: scrollToTop,
+                backgroundColor: context.getColor(AppColor.primary_white),
+                foregroundColor: context.getColor(AppColor.secondary_blue),
+                child: Icon(
+                  FOSIcons.arrow_icon,
+                  size: Constants.kSize14,
+                ),
+              ),
+            )
+          : SizedBox(),
       appBar: AppBarFullScreenWidget(
         titleWidget: Text(
           kAccountDetailsTitle,
@@ -72,6 +119,7 @@ class AccountDetailsView extends StatelessWidget {
         ),
       ),
       body: SingleChildScrollView(
+        controller: _scrollController,
         child: Column(
           children: [
             Stack(
@@ -104,13 +152,16 @@ class AccountDetailsView extends StatelessWidget {
                             CustomerDetailsWidget(
                                 accountDetailsEntity:
                                     state.accountDetailsEntity,
-                                hpaNumber: hpaNumber),
+                                hpaNumber: widget.hpaNumber),
                             const SizedBox(
                               height: Constants.kPadding24,
                             ),
                             AccountDetailsAccordionsWidget(
                               entity: state.accountDetailsEntity,
-                            )
+                            ),
+                            const SizedBox(
+                              height: Constants.kSize48,
+                            ),
                           ],
                         ),
                       );
@@ -136,5 +187,11 @@ class AccountDetailsView extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
   }
 }

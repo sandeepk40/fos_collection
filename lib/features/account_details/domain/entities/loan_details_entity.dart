@@ -1,6 +1,7 @@
 import "dart:collection";
 
 import "package:fos_collection/core/constants/app_colors.dart";
+import "package:fos_collection/features/account_details/domain/entities/repayment_schedule_entity.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/table_widget.dart";
 import "../../../../core/constants/app_strings.dart";
 
@@ -31,6 +32,7 @@ class LoanDetailsEntity {
   String? disposalLossDate;
   String? deliquencyString;
   String? collectionPropensity;
+  List<RepaymentScheduleEntity>? repaymentScheduleEntity;
 
   LoanDetailsEntity(
       {this.hpa,
@@ -58,7 +60,8 @@ class LoanDetailsEntity {
       this.npaCategory,
       this.disposalLossDate,
       this.deliquencyString,
-      this.collectionPropensity});
+      this.collectionPropensity,
+      this.repaymentScheduleEntity});
 
   LinkedHashMap<String, List<TableCell>> loanDetails() {
     LinkedHashMap<String, List<TableCell>> data = LinkedHashMap();
@@ -107,6 +110,21 @@ class LoanDetailsEntity {
     data[kRepaymentScheduleView] = [
       TableCell(cellText: kView, isHyperLink: true)
     ];
+    return data;
+  }
+
+  LinkedHashMap<String, List<TableCell>> getRepaymentScheduleDetails() {
+    LinkedHashMap<String, List<TableCell>> data = LinkedHashMap();
+    data["Instalment No"] = [
+      TableCell(cellText: "Instalment Date", isHeader: true),
+      TableCell(cellText: "Instalment Amount", isHeader: true)
+    ];
+    repaymentScheduleEntity?.forEach((repaymentData) {
+      data["${repaymentData.installmentNo}"] = [
+        TableCell(cellText: "${repaymentData.installmentDate}"),
+        TableCell(cellText: "${repaymentData.installmentAmount}")
+      ];
+    });
     return data;
   }
 }

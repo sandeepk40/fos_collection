@@ -54,7 +54,7 @@ class AccountDetailsAccordionsWidget extends StatelessWidget {
         return BorrowerCoBorrowerWidget(entity: entity);
       case AccAccordionType.loanDetails:
         return LoanDetailsWidget(
-          loanDetailsTableData: entity.loanDetailsEntity?.loanDetails(),
+          accountDetailsEntity: entity,
         );
       case AccAccordionType.vehicleCollateralDetails:
         // TODO: Handle this case.

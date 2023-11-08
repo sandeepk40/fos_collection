@@ -49,6 +49,8 @@ const String kDeliquencyString = "Deliquency string\n(last 6 months)";
 const String kCollectionPropensity = "Collection propensity";
 const String kRepaymentScheduleView = "Repayment schedule";
 const String kView = "View";
+const String kRepaymentScheduleTitle = "Repayment Schedule";
+const String kBackButton = "backButton";
 
 const String FILTER_AND_SORT = "Filter & Sort";
 const String APPLY = "Apply";

@@ -1,11 +1,12 @@
+import "package:fos_collection/features/account_details/domain/entities/repayment_schedule_entity.dart";
+
 import "../../../../core/constants/app_strings.dart";
 import "../../domain/entities/loan_details_entity.dart";
 import "../datasource/remote/account_details_api.dart";
 import "../model/account_details_request_model.dart";
 import "../model/account_details_response_model.dart";
 import "../../domain/entities/account_details_entity.dart";
-import "../../domain/entities/borrower_details_entity.dart"
-    as borrower_details;
+import "../../domain/entities/borrower_details_entity.dart" as borrower_details;
 import "../../domain/entities/co_borrower_guarantor_entity.dart";
 import "../../domain/entities/customer_details_entity.dart";
 import "../../domain/repositories/account_details_repository.dart";
@@ -55,7 +56,8 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
             CustomerDetailsEntity()); //TODO get details from db source
   }
 
-  AccountDetailsEntity mapAccountDetailsEntity(AccountDetailsData accountDetailsData) {
+  AccountDetailsEntity mapAccountDetailsEntity(
+      AccountDetailsData accountDetailsData) {
     return AccountDetailsEntity(
         isOffline: false,
         customerDetailsEntity: CustomerDetailsEntity(
@@ -188,7 +190,12 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                     city: e.permanentAddress?.city,
                     state: e.permanentAddress?.state)))
             .toList(),
-        loanDetailsEntity: LoanDetailsEntity()
+        loanDetailsEntity: LoanDetailsEntity(repaymentScheduleEntity: [
+          RepaymentScheduleEntity(
+              installmentNo: 1,
+              installmentDate: "25 Oct 2022",
+              installmentAmount: 1001)
+        ])
         //TODO: add other details
         );
   }

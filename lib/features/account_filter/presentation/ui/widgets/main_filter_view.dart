@@ -1,3 +1,4 @@
+import 'package:dls/assets/constants.dart';
 import "package:dls/colors/app_colors.dart";
 import "package:flutter/material.dart";
 import "sub_filter_screen.dart";
@@ -7,6 +8,7 @@ import "filter_main_list_tile.dart";
 
 class MainFilterView extends StatefulWidget {
   final Function(List<CategoryEntity>) updateData;
+  final Function(int) updateCounter;
   final List<CategoryEntity> listOfFilterData;
   int currentSelectedMainIndex= 0;
 
@@ -26,7 +28,7 @@ class _MainFilterViewState extends State<MainFilterView> {
         Container(
           //left main filter container
           color: AppColors.primaryBackgroundGrey,
-          width: 150,
+          width: Constants.kSize152,
           child: ListView.builder(
             itemCount: widget.listOfFilterData.length,
             itemBuilder: (context, index) {
@@ -64,7 +66,7 @@ class _MainFilterViewState extends State<MainFilterView> {
           ),
         ),
         const SizedBox(
-          width: 0.5,
+          width: Constants.kSize1_2,
           height: double.infinity,
           child: DecoratedBox(
             decoration: BoxDecoration(color: Colors.grey),
@@ -82,5 +84,4 @@ class _MainFilterViewState extends State<MainFilterView> {
       ],
     );
   }
-
 }

@@ -325,7 +325,6 @@ class AllocatedAccountsListWidget extends StatelessWidget {
 
 class _NoDataFoundWidget extends StatelessWidget {
   final String? searchText;
-
   const _NoDataFoundWidget({this.searchText});
 
   @override

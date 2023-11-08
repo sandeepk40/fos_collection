@@ -25,3 +25,4 @@ const String kHpa = "HPA:";
 const String kRecordPtpMomTitle = 'Record PTP/MOM';
 const String kSelectPTPDate = 'Select PTP date';
 const String kStar = '*';
+const String kTime = 'Time';

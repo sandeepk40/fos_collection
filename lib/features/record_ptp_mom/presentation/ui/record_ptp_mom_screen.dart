@@ -8,6 +8,8 @@ import 'package:flutter/material.dart';
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/record_ptp_mom/presentation/ui/components/record_ptp_date_component_widget.dart";
 
+import "components/record_ptp_time_component_widget.dart";
+
 class RecordPtpMomScreen extends StatefulWidget {
   const RecordPtpMomScreen({super.key});
 
@@ -50,7 +52,12 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
           },
         ),
       ),
-      body: RecordPtpDateComponentWidget(),
+      body: Column(
+        children: [
+          RecordPtpDateComponentWidget(),
+          RecordPtpTimeComponentWidget(),
+        ],
+      ),
     );
   }
 }

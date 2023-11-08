@@ -1,5 +1,7 @@
 int databaseSchemaVersion = 7;
 int kNextEightDays = 8;
+int kStartTimeHour = 8;
+int kEndTimeHour = 19;
 
 class LocalStorageKey {
   static const String lastAllocAccSyncDate = "fe_lastAllocAccSyncDate";

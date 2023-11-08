@@ -1,4 +1,7 @@
+import "package:flutter/material.dart";
 import "package:intl/intl.dart";
+
+import "../constants/app_constants.dart";
 
 class DateTimeHelper {
   static const String dateFormat_ddMMMyyyy = "dd MMM yyyy";
@@ -25,5 +28,30 @@ class DateTimeHelper {
   static String getDayName(DateTime dateTime) {
     String dayName = DateFormat('EE').format(dateTime);
     return dayName.toUpperCase();
+  }
+
+  static List<String> generateTimeSlots(int startingHour, int endingHour) {
+    List<String> timeSlots = [];
+    int startingHour = kStartTimeHour;
+    TimeOfDay startTime = TimeOfDay.fromDateTime(roundToNearestHour());
+    if (startTime.hour >= kStartTimeHour) {
+      startingHour = startTime.hour;
+    }
+    while (startTime.hour < endingHour ||
+        (startTime.hour == endingHour && startTime.minute == 0)) {
+      String period = startTime.period == DayPeriod.am ? 'AM' : 'PM';
+      String formattedTime =
+          '${startTime.hourOfPeriod}:${startTime.minute.toString().padLeft(2, '0')} $period';
+      timeSlots.add(formattedTime);
+      startTime = startTime.replacing(
+          hour: startTime.hour + 1, minute: startTime.minute);
+    }
+    return timeSlots;
+  }
+
+  static DateTime roundToNearestHour() {
+    DateTime now = DateTime.now();
+    int remainingMinutes = 60 - now.minute;
+    return now.add(Duration(minutes: remainingMinutes));
   }
 }

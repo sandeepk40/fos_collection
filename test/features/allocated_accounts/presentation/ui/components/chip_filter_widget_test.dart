@@ -33,12 +33,12 @@ var subCategoryList = [ "New Allocations",
     List<CategoryEntity>? filterCategory = [];
     List<SubCategoryEntity>? filterSubCategory = [];
     for(var item in subCategoryList){
-    SubCategoryEntity sce = new SubCategoryEntity(name: item);
+    SubCategoryEntity sce = SubCategoryEntity(name: item);
     var boolList = [true,false];
     sce.isSelected = (boolList..shuffle()).first;
     filterSubCategory.add(sce);
     }
-    CategoryEntity ce = new CategoryEntity(name: "Collection Status", type: "CollectionStatus", subCategories: filterSubCategory, viewType: 0, order: 0);
+    CategoryEntity ce = CategoryEntity(name: "Collection Status", type: "CollectionStatus", subCategories: filterSubCategory, viewType: 0, order: 0);
     filterCategory.add(ce);
     return SizedBox(
       width: 700.0,
@@ -59,7 +59,6 @@ var subCategoryList = [ "New Allocations",
         wrapper: materialAppWrapper(
           theme: AppTheme.lightTheme,
         ));
-    // await Future.delayed(const Duration(seconds: 1));
     await screenMatchesGolden(
         tester, "chip_filter_widget_golden_test");
   },

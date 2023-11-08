@@ -7,11 +7,11 @@ import "../screens/filter_screen.dart";
 import "filter_main_list_tile.dart";
 
 class MainFilterView extends StatefulWidget {
-  final Function(List<CategoryEntity>) updateData;
+  final Function(List<CategoryEntity>,int) updateData;
   final List<CategoryEntity> listOfFilterData;
-  int currentSelectedMainIndex= 0;
+  int currentSelectedMainIndex;
 
-  MainFilterView(this.listOfFilterData,this.updateData, {super.key});
+  MainFilterView(this.listOfFilterData,this.updateData,this.currentSelectedMainIndex, {super.key});
 
   @override
   State<MainFilterView> createState() => _MainFilterViewState();
@@ -85,18 +85,18 @@ class _MainFilterViewState extends State<MainFilterView> {
   void _onSubFilterUpdated(List<SubCategoryEntity> list){
     setState(() {
       widget.listOfFilterData[widget.currentSelectedMainIndex].subCategories = list;
-      widget.updateData.call(widget.listOfFilterData);
+     // widget.updateData.call(widget.listOfFilterData, widget.currentSelectedMainIndex);
       for (var element in widget.listOfFilterData) {
         element.filterSelectedCount = 0;
         element.subCategories?.forEach((element2) {
-          // if(element.type.toLowerCase() != "sortby"){
+           if(element.type.toLowerCase() != "sortby"){
             if (element2.isSelected) {
               element.filterSelectedCount = element.filterSelectedCount + 1;
             }
-          // }
+           }
         });
       }
-      // widget.updateCounter(counter);
+      widget.updateData.call(widget.listOfFilterData, widget.currentSelectedMainIndex);
     });
 
   }

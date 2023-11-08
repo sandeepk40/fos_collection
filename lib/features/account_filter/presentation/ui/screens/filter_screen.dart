@@ -32,6 +32,8 @@ class _FilterScreenState extends State<FilterScreen> {
   SubFilterTypeEnum viewTypeEnum = SubFilterTypeEnum.checkBoxMultiSelectView;
   late Future<List<CategoryEntity>> futureListOfFilterData;
   late AllocatedAccountsFilterBloc filterBloc;
+  int selectedCategoryIndex = 0;
+
   @override
   void initState() {
     filterBloc = BlocProvider.of<AllocatedAccountsFilterBloc>(context);
@@ -108,7 +110,7 @@ class _FilterScreenState extends State<FilterScreen> {
             FilterBottomView(
               applyFilters: _applyFilter,
               clearAll: _clearAll,
-              disabled: getSelectedFIlterCount() == 0 ? true : false,
+              disabled: checkClearAllEnabled(),
               strApply: APPLY,
               strClearAll: CLEAR_ALL,
             )
@@ -121,11 +123,12 @@ class _FilterScreenState extends State<FilterScreen> {
   Expanded _buildExpanded() {
     return Expanded(
       flex: 1,
-      child: MainFilterView(widget.listOfFilterData ?? [], (value) {
+      child: MainFilterView(widget.listOfFilterData ?? [], (value, index) {
+        selectedCategoryIndex = index;
         setState(() {
           widget.listOfFilterData = value;
         });
-      }),
+      }, selectedCategoryIndex),
     );
   }
 
@@ -162,12 +165,27 @@ class _FilterScreenState extends State<FilterScreen> {
     for (var element in widget.listOfFilterData ?? []) {
       element.filterSelectedCount = 0;
       element.subCategories?.forEach((element2) {
-        if (element2.isSelected) {
-          counter++;
-          element.filterSelectedCount = element.filterSelectedCount + 1;
+        if(element.type.toLowerCase() != "sortby") {
+          if (element2.isSelected) {
+            counter++;
+            element.filterSelectedCount = element.filterSelectedCount + 1;
+          }
         }
       });
     }
     return counter;
+  }
+
+  bool checkClearAllEnabled(){
+    var isClearAllEnabled = false;
+    for (var element in widget.listOfFilterData ?? []) {
+     // element.filterSelectedCount = 0;
+      element.subCategories?.forEach((element2) {
+          if (element2.isSelected) {
+            isClearAllEnabled = true;
+          }
+      });
+    }
+    return !isClearAllEnabled;
   }
 }

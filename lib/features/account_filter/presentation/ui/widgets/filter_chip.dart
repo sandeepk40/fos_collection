@@ -40,9 +40,12 @@ class FilterChipState extends State<FilterChipWidget> {
                     for (var element in widget.filterCategory ?? []) {
                       element.filterSelectedCount = 0;
                       element.subCategories?.forEach((element2) {
-                        if (element2.isSelected) {
-                          counter++;
-                          element.filterSelectedCount = element.filterSelectedCount + 1;
+                        if(element.type.toLowerCase() != "sortby") {
+                          if (element2.isSelected) {
+                            counter++;
+                            element.filterSelectedCount =
+                                element.filterSelectedCount + 1;
+                          }
                         }
                       });
                     }

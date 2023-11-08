@@ -69,7 +69,7 @@ class LoanDetailsEntity {
     data[kLoanAmount] = [TableCell(cellText: "${loanAmount ?? 0}")];
     data[kNoOfInstallments] = [TableCell(cellText: "${noOfInstallments ?? 0}")];
     data[kFrequency] = [TableCell(cellText: frequency ?? "")];
-    data[kNextInstallmentAmout] = [
+    data[kNextInstallmentAmount] = [
       TableCell(cellText: "${nextInstallmentAmout ?? 0}")
     ];
     data[kNextInstallmentDate] = [

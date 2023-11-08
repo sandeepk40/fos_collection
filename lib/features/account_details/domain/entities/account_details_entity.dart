@@ -85,7 +85,7 @@ class AccountDetailsEntity {
           title: kVehicleDetailsLabel,
           accordionType: AccAccordionType.vehicleCollateralDetails),
       AccordionEntity(
-          isEnable: false,
+          isEnable: true,
           isExpanded: false,
           title: kLinkedLoanDetailsLabel,
           accordionType: AccAccordionType.linkedLoanDetails),

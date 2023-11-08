@@ -1,6 +1,7 @@
 import "package:dls/assets/constants.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:fos_collection/features/account_details/presentation/ui/components/linked_loan_details_widget.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/loan_details_widget.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../domain/entities/accordion_entity.dart";
@@ -59,8 +60,7 @@ class AccountDetailsAccordionsWidget extends StatelessWidget {
         // TODO: Handle this case.
         break;
       case AccAccordionType.linkedLoanDetails:
-        // TODO: Handle this case.
-        break;
+        return LinkedLoanDetailsWidget();
       case AccAccordionType.legalHistory:
         // TODO: Handle this case.
         break;

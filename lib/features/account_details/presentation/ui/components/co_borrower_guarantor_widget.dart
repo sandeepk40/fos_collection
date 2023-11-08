@@ -1,7 +1,6 @@
 import "package:dls/assets/constants.dart";
 import "package:flutter/material.dart";
 import "../../../domain/entities/co_borrower_guarantor_entity.dart";
-import "blue_nudge.dart";
 import "no_data_found_widget.dart";
 import "table_widget.dart";
 

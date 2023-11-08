@@ -5,7 +5,7 @@ part "ptp_mom_master_data_offline_resp.g.dart";
 @JsonSerializable()
 class PTPMOMMasterDataOfflineResp {
   @JsonKey(name: "status")
-  late String status;
+  late String? status;
 
   @JsonKey(name: "data")
   late PTPMOMMasterDataOfflineDataResp? data;
@@ -32,13 +32,13 @@ class PTPMOMMasterDataOfflineResp {
 @JsonSerializable()
 class PTPMOMMasterDataOfflineDataResp {
   @JsonKey(name: "disposition")
-  late List<DispositionDataOfflineModelResp> dispositionData;
+  late List<DispositionDataOfflineModelResp>? dispositionData;
 
   @JsonKey(name: "personContacted")
-  late List<PersonContactedDataOfflineModelResp> personContactedData;
+  late List<PersonContactedDataOfflineModelResp>? personContactedData;
 
   @JsonKey(name: "vehicleWith")
-  late List<PersonContactedDataOfflineModelResp> vehicleWithData;
+  late List<PersonContactedDataOfflineModelResp>? vehicleWithData;
 
   PTPMOMMasterDataOfflineDataResp(
       {required this.dispositionData,
@@ -55,10 +55,10 @@ class PTPMOMMasterDataOfflineDataResp {
 @JsonSerializable()
 class DispositionDataOfflineModelResp {
   @JsonKey(name: "name")
-  late String name;
+  late String? name;
 
   @JsonKey(name: "subDisposition")
-  late List<SubDispositionDataOfflineModelResp> subDispositionData;
+  late List<SubDispositionDataOfflineModelResp>? subDispositionData;
 
   DispositionDataOfflineModelResp({
     required this.name,
@@ -75,10 +75,10 @@ class DispositionDataOfflineModelResp {
 @JsonSerializable()
 class SubDispositionDataOfflineModelResp {
   @JsonKey(name: "name")
-  late String name;
+  late String? name;
 
   @JsonKey(name: "contactMode")
-  late String contactMode;
+  late String? contactMode;
 
   SubDispositionDataOfflineModelResp({
     required this.name,
@@ -96,7 +96,7 @@ class SubDispositionDataOfflineModelResp {
 @JsonSerializable()
 class PersonContactedDataOfflineModelResp {
   @JsonKey(name: "name")
-  late String name;
+  late String? name;
 
   PersonContactedDataOfflineModelResp({
     required this.name,

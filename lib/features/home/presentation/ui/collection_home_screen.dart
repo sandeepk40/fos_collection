@@ -1,5 +1,7 @@
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:fos_collection/features/allocated_accountsync/data/repository_impl/ptp_mom_master_data_manager_impl.dart";
+import "package:fos_collection/features/allocated_accountsync/data/repository_impl/ptp_mom_master_data_repository_impl.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
@@ -15,7 +17,8 @@ class CollectionHomeScreen extends StatefulWidget {
   final int appBuildNumber;
   final Function? onSwitchBack;
 
-  const CollectionHomeScreen({super.key, required this.appBuildNumber, this.onSwitchBack});
+  const CollectionHomeScreen(
+      {super.key, required this.appBuildNumber, this.onSwitchBack});
 
   @override
   State<CollectionHomeScreen> createState() => _CollectionHomeScreenState();
@@ -38,11 +41,13 @@ class _CollectionHomeScreenState extends State<CollectionHomeScreen> {
       debugShowCheckedModeBanner: false,
       home: BlocProvider(
         create: (context) => CollectionHomeBloc(
-            connectivityInfo: NetworkConnectivityInfo(),
-            accountSyncManager: AllocatedAccountSyncManagerImpl(
-                accountSyncRepository: AllocatedAccountSyncRepositoryImpl(),
-                storage: Storage.localManager))
-          ..add(StartAccountSyncEvent()),
+          connectivityInfo: NetworkConnectivityInfo(),
+          accountSyncManager: AllocatedAccountSyncManagerImpl(
+              accountSyncRepository: AllocatedAccountSyncRepositoryImpl(),
+              storage: Storage.localManager),
+          ptpMOMMasterDataManager: PTPMOMMasterDataManagerImpl(
+              ptpMomMasterDataRepository: PTPMOMMasterDataRepositoryImpl()),
+        )..add(StartAccountSyncEvent()),
         child: Scaffold(
           appBar: AppBar(
             title: const Text("Collection App"),

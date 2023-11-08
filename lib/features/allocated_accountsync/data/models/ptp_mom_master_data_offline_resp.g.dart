@@ -9,7 +9,7 @@ part of 'ptp_mom_master_data_offline_resp.dart';
 PTPMOMMasterDataOfflineResp _$PTPMOMMasterDataOfflineRespFromJson(
         Map<String, dynamic> json) =>
     PTPMOMMasterDataOfflineResp(
-      status: json['status'] as String,
+      status: json['status'] as String?,
       data: json['data'] == null
           ? null
           : PTPMOMMasterDataOfflineDataResp.fromJson(
@@ -33,16 +33,16 @@ Map<String, dynamic> _$PTPMOMMasterDataOfflineRespToJson(
 PTPMOMMasterDataOfflineDataResp _$PTPMOMMasterDataOfflineDataRespFromJson(
         Map<String, dynamic> json) =>
     PTPMOMMasterDataOfflineDataResp(
-      dispositionData: (json['disposition'] as List<dynamic>)
-          .map((e) => DispositionDataOfflineModelResp.fromJson(
+      dispositionData: (json['disposition'] as List<dynamic>?)
+          ?.map((e) => DispositionDataOfflineModelResp.fromJson(
               e as Map<String, dynamic>))
           .toList(),
-      personContactedData: (json['personContacted'] as List<dynamic>)
-          .map((e) => PersonContactedDataOfflineModelResp.fromJson(
+      personContactedData: (json['personContacted'] as List<dynamic>?)
+          ?.map((e) => PersonContactedDataOfflineModelResp.fromJson(
               e as Map<String, dynamic>))
           .toList(),
-      vehicleWithData: (json['vehicleWith'] as List<dynamic>)
-          .map((e) => PersonContactedDataOfflineModelResp.fromJson(
+      vehicleWithData: (json['vehicleWith'] as List<dynamic>?)
+          ?.map((e) => PersonContactedDataOfflineModelResp.fromJson(
               e as Map<String, dynamic>))
           .toList(),
     );
@@ -58,9 +58,9 @@ Map<String, dynamic> _$PTPMOMMasterDataOfflineDataRespToJson(
 DispositionDataOfflineModelResp _$DispositionDataOfflineModelRespFromJson(
         Map<String, dynamic> json) =>
     DispositionDataOfflineModelResp(
-      name: json['name'] as String,
-      subDispositionData: (json['subDisposition'] as List<dynamic>)
-          .map((e) => SubDispositionDataOfflineModelResp.fromJson(
+      name: json['name'] as String?,
+      subDispositionData: (json['subDisposition'] as List<dynamic>?)
+          ?.map((e) => SubDispositionDataOfflineModelResp.fromJson(
               e as Map<String, dynamic>))
           .toList(),
     );
@@ -75,8 +75,8 @@ Map<String, dynamic> _$DispositionDataOfflineModelRespToJson(
 SubDispositionDataOfflineModelResp _$SubDispositionDataOfflineModelRespFromJson(
         Map<String, dynamic> json) =>
     SubDispositionDataOfflineModelResp(
-      name: json['name'] as String,
-      contactMode: json['contactMode'] as String,
+      name: json['name'] as String?,
+      contactMode: json['contactMode'] as String?,
     );
 
 Map<String, dynamic> _$SubDispositionDataOfflineModelRespToJson(
@@ -89,7 +89,7 @@ Map<String, dynamic> _$SubDispositionDataOfflineModelRespToJson(
 PersonContactedDataOfflineModelResp
     _$PersonContactedDataOfflineModelRespFromJson(Map<String, dynamic> json) =>
         PersonContactedDataOfflineModelResp(
-          name: json['name'] as String,
+          name: json['name'] as String?,
         );
 
 Map<String, dynamic> _$PersonContactedDataOfflineModelRespToJson(

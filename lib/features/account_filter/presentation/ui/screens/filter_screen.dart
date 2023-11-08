@@ -7,7 +7,6 @@ import "../widgets/main_filter_view.dart";
 import "../../../domain/entities/category_entity.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:dls/fonts/app_fonts.dart";
-import "package:localization/localization.dart";
 import "../../bloc/allocated_accounts_filter_bloc.dart";
 import "../widgets/filter_bottom_view.dart";
 
@@ -68,7 +67,7 @@ class _FilterScreenState extends State<FilterScreen> {
                   const Expanded(
                       child: Center(
                           child: Text(
-                            kFilterAndSort,
+                            FILTER_AND_SORT,
                     style: AppFonts.georamaSemiBold16,
                   ))),
                   IconButton(
@@ -111,8 +110,8 @@ class _FilterScreenState extends State<FilterScreen> {
               applyFilters: _applyFilter,
               clearAll: _clearAll,
               disabled: checkClearAllEnabled(),
-              strApply: kApply,
-              strClearAll: kClearAll,
+              strApply: APPLY,
+              strClearAll: CLEAR_ALL,
             )
           ],
         ),

@@ -59,12 +59,12 @@ Map<String, dynamic> _$AccountDetailsDataToJson(AccountDetailsData instance) =>
 
 PrimaryBorrower _$PrimaryBorrowerFromJson(Map<String, dynamic> json) =>
     PrimaryBorrower(
-      photo: json['photo'] as String? ?? '',
-      firstName: json['firstName'] as String? ?? '',
-      lastName: json['lastName'] as String? ?? '',
-      middleName: json['middleName'] as String? ?? '',
-      clusterId: json['clusterId'] as String? ?? '',
-      fatherName: json['fatherName'] as String? ?? '',
+      photo: json['photo'] as String? ?? "",
+      firstName: json['firstName'] as String? ?? "",
+      lastName: json['lastName'] as String? ?? "",
+      middleName: json['middleName'] as String? ?? "",
+      clusterId: json['clusterId'] as String? ?? "",
+      fatherName: json['fatherName'] as String? ?? "",
       permanentAddress: json['permanentAddress'] == null
           ? null
           : Address.fromJson(json['permanentAddress'] as Map<String, dynamic>),
@@ -74,19 +74,19 @@ PrimaryBorrower _$PrimaryBorrowerFromJson(Map<String, dynamic> json) =>
       officeAddress: json['officeAddress'] == null
           ? null
           : Address.fromJson(json['officeAddress'] as Map<String, dynamic>),
-      mobileNumber: json['mobileNumber'] as String? ?? '',
-      altMobileNumber: json['altMobileNumber'] as String? ?? '',
-      segment: json['segment'] as String? ?? '',
-      segmentSubType: json['segmentSubType'] as String? ?? '',
+      mobileNumber: json['mobileNumber'] as String? ?? "",
+      altMobileNumber: json['altMobileNumber'] as String? ?? "",
+      segment: json['segment'] as String? ?? "",
+      segmentSubType: json['segmentSubType'] as String? ?? "",
       isIndividual: json['isIndividual'] as bool? ?? false,
-      constitution: json['constitution'] as String? ?? '',
+      constitution: json['constitution'] as String? ?? "",
       representativeDesignation:
-          json['representativeDesignation'] as String? ?? '',
-      officePhoneNo: json['officePhoneNo'] as String? ?? '',
-      representativeEmail: json['representativeEmail'] as String? ?? '',
-      representativeMobileNo: json['representativeMobileNo'] as String? ?? '',
-      representativeName: json['representativeName'] as String? ?? '',
-      entityName: json['entityName'] as String? ?? '',
+          json['representativeDesignation'] as String? ?? "",
+      officePhoneNo: json['officePhoneNo'] as String? ?? "",
+      representativeEmail: json['representativeEmail'] as String? ?? "",
+      representativeMobileNo: json['representativeMobileNo'] as String? ?? "",
+      representativeName: json['representativeName'] as String? ?? "",
+      entityName: json['entityName'] as String? ?? "",
       placeOfBusinessAddress: json['placeOfBusinessAddress'] == null
           ? null
           : Address.fromJson(
@@ -124,10 +124,10 @@ Map<String, dynamic> _$PrimaryBorrowerToJson(PrimaryBorrower instance) =>
     };
 
 Address _$AddressFromJson(Map<String, dynamic> json) => Address(
-      addressLine1: json['addressLine1'] as String? ?? '',
-      addressLine2: json['addressLine2'] as String? ?? '',
-      city: json['city'] as String? ?? '',
-      state: json['state'] as String? ?? '',
+      addressLine1: json['addressLine1'] as String? ?? "",
+      addressLine2: json['addressLine2'] as String? ?? "",
+      city: json['city'] as String? ?? "",
+      state: json['state'] as String? ?? "",
     );
 
 Map<String, dynamic> _$AddressToJson(Address instance) => <String, dynamic>{
@@ -138,16 +138,16 @@ Map<String, dynamic> _$AddressToJson(Address instance) => <String, dynamic>{
     };
 
 CoBorrowers _$CoBorrowersFromJson(Map<String, dynamic> json) => CoBorrowers(
-      firstName: json['firstName'] as String? ?? '',
-      lastName: json['lastName'] as String? ?? '',
-      middleName: json['middleName'] as String? ?? '',
+      firstName: json['firstName'] as String? ?? "",
+      lastName: json['lastName'] as String? ?? "",
+      middleName: json['middleName'] as String? ?? "",
       permanentAddress: json['permanentAddress'] == null
           ? null
           : Address.fromJson(json['permanentAddress'] as Map<String, dynamic>),
       currentAddress: json['currentAddress'] == null
           ? null
           : Address.fromJson(json['currentAddress'] as Map<String, dynamic>),
-      mobileNumber: json['mobilenumber'] as String? ?? '',
+      mobileNumber: json['mobilenumber'] as String? ?? "",
     );
 
 Map<String, dynamic> _$CoBorrowersToJson(CoBorrowers instance) =>

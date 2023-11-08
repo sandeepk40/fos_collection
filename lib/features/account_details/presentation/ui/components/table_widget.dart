@@ -6,7 +6,7 @@ import "package:flutter/material.dart";
 
 class TableWidget extends StatefulWidget {
   final LinkedHashMap<String, List<TableCell>> keyValueHash;
-  final Map<String, Map<int, void Function()>?>? callBacksMap;
+  final Map<String, Map<int, void Function(BuildContext)>?>? callBacksMap;
 
   const TableWidget({super.key, required this.keyValueHash, this.callBacksMap});
 
@@ -72,7 +72,9 @@ TableRow _buildTableRow(
     tableCells.add(Padding(
       padding: const EdgeInsets.all(Constants.kPadding12),
       child: InkWell(
-        onTap: value.onTap,
+        onTap: (){
+          value.onTap!(context);
+        },
         child: Text(value.cellText,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   fontWeight:
@@ -123,7 +125,7 @@ TableRow _buildTableRow(
 
 class TableCell {
   final Color? textColor;
-  final void Function()? onTap;
+  final void Function(BuildContext)? onTap;
   final bool? isHyperLink;
   final String cellText;
   final bool? isBoldText;
@@ -137,7 +139,7 @@ class TableCell {
       this.isBoldText,
       this.isHeader});
 
-  TableCell copyWith({void Function()? onTap}) {
+  TableCell copyWith({void Function(BuildContext)? onTap}) {
     return TableCell(
         cellText: cellText,
         isHyperLink: isHyperLink,

@@ -19,11 +19,12 @@ class LoanDetailsWidget extends StatelessWidget {
       child: SingleChildScrollView(
         child: Column(
           children: [
-            tableWidget.TableWidget(
-              keyValueHash:
-                  accountDetailsEntity.loanDetailsEntity!.loanDetails(),
-              callBacksMap: getCallBacksMap(),
-            ),
+            if (accountDetailsEntity.loanDetailsEntity != null)
+              tableWidget.TableWidget(
+                keyValueHash:
+                    accountDetailsEntity.loanDetailsEntity!.loanDetails(),
+                callBacksMap: getCallBacksMap(),
+              ),
           ],
         ),
       ),

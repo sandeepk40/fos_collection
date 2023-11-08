@@ -9,6 +9,7 @@ import "../../../domain/entities/account_details_entity.dart";
 import "../../bloc/account_details_bloc.dart";
 import "accordion_widget.dart";
 import "borrower_coborrower_widget.dart";
+import "bureau_history_widget.dart";
 
 class AccountDetailsAccordionsWidget extends StatelessWidget {
   final AccountDetailsEntity entity;
@@ -71,8 +72,9 @@ class AccountDetailsAccordionsWidget extends StatelessWidget {
         // TODO: Handle this case.
         break;
       case AccAccordionType.bureauHistory:
-        // TODO: Handle this case.
-        break;
+        return BureauHistoryWidget(
+          accountDetailsEntity: entity,
+        );
     }
     return const SizedBox();
   }

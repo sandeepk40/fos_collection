@@ -17,10 +17,9 @@ class LinkedLoanDetailsWidget extends StatelessWidget {
         child: Column(
           children: [
             Padding(
-              padding: EdgeInsets.fromLTRB(
-                  Constants.kSize24, 0, Constants.kSize24, Constants.kSize24),
+              padding: EdgeInsets.only(bottom: Constants.kSize24),
               child: Text(
-                  'Cluster ID (Total # of Accounts): ${accountDetailsEntity.borrowerDetailsEntity?.clusterId}'),
+                  "Cluster ID (Total # of Accounts): ${accountDetailsEntity.borrowerDetailsEntity?.clusterId}"),
             ),
             TableWidget(
                 keyValueHash: accountDetailsEntity.getLinkedLoanDetails()),

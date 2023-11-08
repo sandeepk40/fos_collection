@@ -108,7 +108,7 @@ class AccountDetailsEntity {
           title: kLocationHistoryLabel,
           accordionType: AccAccordionType.locationHistory),
       AccordionEntity(
-          isEnable: false,
+          isEnable: true,
           isExpanded: false,
           title: kBureauHistoryLabel,
           accordionType: AccAccordionType.bureauHistory),

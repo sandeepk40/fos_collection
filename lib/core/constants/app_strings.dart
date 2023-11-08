@@ -34,7 +34,7 @@ const String kSMSNow = "SMS Now";
 const String kWhatsappNow = "Whatsapp Now";
 const String kPhoneCallAction = "tel://";
 
-const String FILTER_AND_SORT =   "Filter & Sort";
-const String APPLY =   "Apply";
-const String CLEAR_ALL =   "Clear all";
+const String kFilterAndSort =   "Filter & Sort";
+const String kApply =   "Apply";
+const String kClearAll =   "Clear all";
 

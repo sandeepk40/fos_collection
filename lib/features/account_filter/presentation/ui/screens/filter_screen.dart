@@ -68,7 +68,7 @@ class _FilterScreenState extends State<FilterScreen> {
                   const Expanded(
                       child: Center(
                           child: Text(
-                            FILTER_AND_SORT,
+                            kFilterAndSort,
                     style: AppFonts.georamaSemiBold16,
                   ))),
                   IconButton(
@@ -111,8 +111,8 @@ class _FilterScreenState extends State<FilterScreen> {
               applyFilters: _applyFilter,
               clearAll: _clearAll,
               disabled: checkClearAllEnabled(),
-              strApply: APPLY,
-              strClearAll: CLEAR_ALL,
+              strApply: kApply,
+              strClearAll: kClearAll,
             )
           ],
         ),

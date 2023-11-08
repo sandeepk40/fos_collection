@@ -72,15 +72,15 @@ TableRow _buildTableRow(
     tableCells.add(Padding(
       padding: const EdgeInsets.all(Constants.kPadding12),
       child: InkWell(
-        onTap: (){
+        onTap: () {
           value.onTap!(context);
         },
         child: Text(value.cellText,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   fontWeight:
                       (value.isBoldText ?? false) || (value.isHeader ?? false)
-                          ? FontWeight.bold
-                          : FontWeight.normal,
+                          ? FontWeight.w500
+                          : FontWeight.w400,
                   decoration: value.isHyperLink ?? false
                       ? TextDecoration.underline
                       : TextDecoration.none,

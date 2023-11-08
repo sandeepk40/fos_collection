@@ -22,7 +22,7 @@ class CoBorrowerGuarantorWidget extends StatelessWidget {
       itemCount: coBorrowerGuarantorTableData?.length,
       itemBuilder: (BuildContext context, int index) {
         return Padding(
-          padding: const EdgeInsets.all(Constants.kSize12),
+          padding: const EdgeInsets.all(Constants.kSize16),
           child: Column(
             children: [
               TableWidget(

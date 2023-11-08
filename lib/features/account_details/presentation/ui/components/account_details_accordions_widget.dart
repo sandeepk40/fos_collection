@@ -60,7 +60,7 @@ class AccountDetailsAccordionsWidget extends StatelessWidget {
         // TODO: Handle this case.
         break;
       case AccAccordionType.linkedLoanDetails:
-        return LinkedLoanDetailsWidget();
+        return LinkedLoanDetailsWidget(accountDetailsEntity: entity);
       case AccAccordionType.legalHistory:
         // TODO: Handle this case.
         break;

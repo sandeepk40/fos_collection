@@ -43,7 +43,7 @@ class RepaymentScheduleView extends StatelessWidget {
         ),
       ),
       body: Container(
-        padding: const EdgeInsets.all(Constants.kSize24),
+        padding: const EdgeInsets.all(Constants.kSize16),
         child: SingleChildScrollView(
           child: Column(
             children: [

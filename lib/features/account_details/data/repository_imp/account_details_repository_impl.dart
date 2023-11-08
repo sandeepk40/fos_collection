@@ -1,6 +1,7 @@
 import "package:fos_collection/features/account_details/domain/entities/repayment_schedule_entity.dart";
 
 import "../../../../core/constants/app_strings.dart";
+import "../../domain/entities/linked_loan_entity.dart";
 import "../../domain/entities/loan_details_entity.dart";
 import "../datasource/remote/account_details_api.dart";
 import "../model/account_details_request_model.dart";
@@ -195,7 +196,16 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
               installmentNo: 1,
               installmentDate: "25 Oct 2022",
               installmentAmount: 1001)
-        ])
+        ]),
+        linkedLoanEntity: [
+          //TODO: add data from response
+          LinkedLoanEntity(amountOverdue: 0.0,businessLine: "tc",caseCount: 2,noOfAccounts: 1),
+          LinkedLoanEntity(amountOverdue: 0.0,businessLine: "tcd",caseCount: 2,noOfAccounts: 3),
+          LinkedLoanEntity(amountOverdue: 0.0,businessLine: "abc",caseCount: 2,noOfAccounts: 3),
+          LinkedLoanEntity(amountOverdue: 0.0,businessLine: "xyz",caseCount: 2,noOfAccounts: 3),
+          LinkedLoanEntity(amountOverdue: 0.0,businessLine: "yyy",caseCount: 2,noOfAccounts: 3),
+          LinkedLoanEntity(amountOverdue: 0.0,businessLine: "Total",caseCount: 10,noOfAccounts: 13),
+        ]
         //TODO: add other details
         );
   }

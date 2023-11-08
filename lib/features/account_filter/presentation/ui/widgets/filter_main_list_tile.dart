@@ -2,6 +2,7 @@ import "package:dls/assets/constants.dart";
 import "package:flutter/material.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/colors/app_colors.dart";
+import "../../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../../domain/entities/category_entity.dart";
 
 class FilterMainTileItem extends StatefulWidget {
@@ -44,7 +45,7 @@ class _FilterMainTileItemState extends State<FilterMainTileItem> {
               widget.onSelect();
             },
             trailing: Visibility(
-                visible: (widget.filterItem?.filterSelectedCount ?? 0) > 0,
+                visible: ((widget.filterItem?.filterSelectedCount ?? 0) > 0 && widget.filterItem?.name != AllocatedAccountsConstants.kSortBy),
                 child: Text("${widget.filterItem?.filterSelectedCount}",
                     style: widget.isSelected ?  AppFonts.georamaRegular14.copyWith(
                       color: AppColors.secondaryBlue

@@ -13,3 +13,8 @@ class OnSearchIconTapEvent extends RecordPtpMomEvent {
   @override
   List<Object?> get props => [accountDetailsRequestModel];
 }
+
+class FieldChangeEvent extends RecordPtpMomEvent {
+  @override
+  List<Object?> get props => [];
+}

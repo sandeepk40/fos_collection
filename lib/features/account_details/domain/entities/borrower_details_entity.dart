@@ -96,6 +96,10 @@ class AddressEntity {
   String? addressLine2;
   String? city;
   String? state;
+  bool isSelected = false;
+  bool isAddressValid = false;
+  bool showOptionMenu = false;
+  String type = "";
 
   AddressEntity({this.addressLine1, this.addressLine2, this.city, this.state});
 
@@ -103,3 +107,12 @@ class AddressEntity {
     return "$addressLine1, $addressLine2, $city, $state";
   }
 }
+
+class ContactEntity {
+  String? phoneNumber;
+  String? type;
+  bool isNumberValid = false;
+  bool isSelected = false;
+  bool showOptionMenu = false;
+}
+

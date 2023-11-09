@@ -2,6 +2,7 @@ import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
+import "package:fos_collection/features/record_ptp_mom/presentation/ui/record_ptp_mom_screen.dart";
 import "../../../../../core/constants/app_colors.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../domain/entities/account_details_entity.dart";
@@ -13,6 +14,7 @@ import "contact_action_item_widget.dart";
 class CustomerDetailsWidget extends StatelessWidget {
   final AccountDetailsEntity accountDetailsEntity;
   final String? hpaNumber;
+
   const CustomerDetailsWidget(
       {Key? key, required this.accountDetailsEntity, this.hpaNumber = ""})
       : super(key: key);
@@ -68,18 +70,31 @@ class CustomerDetailsWidget extends StatelessWidget {
                           ?.contactActionItemModelList![index].iconData ??
                       Icons.filter_none,
                   onTap: (contactActionItemType) {
-                    if(index == 0 && checkForSingleContact(accountDetailsEntity.borrowerDetailsEntity)){
+                    if (index == 0 &&
+                        checkForSingleContact(
+                            accountDetailsEntity.borrowerDetailsEntity)) {
                       var selectedValue;
-                      if(accountDetailsEntity.borrowerDetailsEntity!.mobileNumber.toString().isNotEmpty){
-                        selectedValue = accountDetailsEntity.borrowerDetailsEntity!.mobileNumber.toString();
+                      if (accountDetailsEntity
+                          .borrowerDetailsEntity!.mobileNumber
+                          .toString()
+                          .isNotEmpty) {
+                        selectedValue = accountDetailsEntity
+                            .borrowerDetailsEntity!.mobileNumber
+                            .toString();
                       }
-                      if(accountDetailsEntity.borrowerDetailsEntity!.altMobileNumber.toString().isNotEmpty){
-                        selectedValue = accountDetailsEntity.borrowerDetailsEntity!.altMobileNumber.toString();
+                      if (accountDetailsEntity
+                          .borrowerDetailsEntity!.altMobileNumber
+                          .toString()
+                          .isNotEmpty) {
+                        selectedValue = accountDetailsEntity
+                            .borrowerDetailsEntity!.altMobileNumber
+                            .toString();
                       }
-                      var parsedUrl = Uri.parse("tel://"+selectedValue);
+                      var parsedUrl = Uri.parse("tel://" + selectedValue);
                       //await launchUrl(parsedUrl); TODO: Resolve the compilation issue
-                    }else{
-                      performActionOnClick(index, context, accountDetailsEntity);
+                    } else {
+                      performActionOnClick(
+                          index, context, accountDetailsEntity);
                     }
                   },
                   label: accountDetailsEntity.customerDetailsEntity
@@ -98,31 +113,44 @@ class CustomerDetailsWidget extends StatelessWidget {
   }
 }
 
-
-Future? performActionOnClick(int index, BuildContext context, AccountDetailsEntity accountDetailsEntity) {
-  switch(index){
-    case 0: {
-      return showModalBottomSheet(
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.only(topLeft: Radius.circular(15), topRight: Radius.circular(15)),
-        ),
-        context: context,
-        builder: (context) {
-          return BorrowerContactWidget(accountDetailsEntity.borrowerDetailsEntity!,index);
-        },
-      );
-    }
-    default: return null;
+Future? performActionOnClick(int index, BuildContext context,
+    AccountDetailsEntity accountDetailsEntity) {
+  switch (index) {
+    case 0:
+      {
+        return showModalBottomSheet(
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(15), topRight: Radius.circular(15)),
+          ),
+          context: context,
+          builder: (context) {
+            return BorrowerContactWidget(
+                accountDetailsEntity.borrowerDetailsEntity!, index);
+          },
+        );
+      }
+    case 5:
+      {
+        Navigator.push(context, MaterialPageRoute(builder: (context) {
+          return RecordPtpMomScreen(
+            accountDetailsEntity: accountDetailsEntity,
+          );
+        }));
+        break;
+      }
+    default:
+      return null;
   }
 }
 
 bool checkForSingleContact(BorrowerDetailsEntity? borrowerDetailsEntity) {
   int isSingleContact = 0;
-  if(borrowerDetailsEntity!.mobileNumber.toString().isEmpty){
+  if (borrowerDetailsEntity!.mobileNumber.toString().isEmpty) {
     isSingleContact++;
   }
-  if(borrowerDetailsEntity.altMobileNumber.toString().isEmpty){
+  if (borrowerDetailsEntity.altMobileNumber.toString().isEmpty) {
     isSingleContact++;
   }
-  return isSingleContact==1?true:false;
+  return isSingleContact == 1 ? true : false;
 }

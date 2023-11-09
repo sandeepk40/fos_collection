@@ -25,9 +25,9 @@ void main() {
   AccountDetailsRequestModel accountDetailsRequestModel =
       AccountDetailsRequestModel(hpaNumber: "12345");
 
-  List<CoBorrowerGuarantorEntity> coBorrowerDetails({String title = ""}) {
-    List<CoBorrowerGuarantorEntity> coBorrowers = [
-      CoBorrowerGuarantorEntity(
+  List<CoBorrowerEntity> coBorrowerDetails({String title = ""}) {
+    List<CoBorrowerEntity> coBorrowers = [
+      CoBorrowerEntity(
         title: title,
         firstName: "",
         middleName: "",
@@ -38,7 +38,7 @@ void main() {
         permanentAddress: AddressEntity(
             addressLine1: "", addressLine2: "", city: "", state: ""),
       ),
-      CoBorrowerGuarantorEntity(
+      CoBorrowerEntity(
         title: title,
         firstName: "",
         middleName: "",
@@ -49,7 +49,7 @@ void main() {
         permanentAddress: AddressEntity(
             addressLine1: "", addressLine2: "", city: "", state: ""),
       ),
-      CoBorrowerGuarantorEntity(
+      CoBorrowerEntity(
         title: title,
         firstName: "",
         middleName: "",

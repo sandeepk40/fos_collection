@@ -46,7 +46,7 @@ class CustomerDetailsWidget extends StatelessWidget {
                   fontSize: Constants.kSize16,
                   color: context.getColor(AppColor.primary_shadow_black)),
             ),
-            subtitle: Text("$kHpa $hpaNumber",
+            subtitle: Text("$kHpa: $hpaNumber",
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: context.getColor(AppColor.primary_shadow_black))),
           ),

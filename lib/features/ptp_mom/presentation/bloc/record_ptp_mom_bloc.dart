@@ -11,7 +11,8 @@ import "package:fos_collection/network/network_client.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
-import "../../../account_details/domain/entities/borrower_details_entity.dart";
+import "../../../account_details/domain/entities/address_entity.dart";
+import "../../../account_details/domain/entities/contact_number_entity.dart";
 
 part 'record_ptp_mom_event.dart';
 
@@ -102,8 +103,8 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
       recordPtpMomAddressEntity.addressLine1 = "345-B, 2/7, Shanti Mahal Bldg.";
       recordPtpMomAddressEntity.addressLine2 =
           "S.K Marg,Palghar, Maharashtra 401404";
-      recordPtpMomAddressEntity.isSelected = true;
-      recordPtpMomAddressEntity.isAddressValid = true;
+      // recordPtpMomAddressEntity.isSelected = true;
+      // recordPtpMomAddressEntity.isAddressValid = true;
       listRecordPtpAddressEntity.add(recordPtpMomAddressEntity);
 
       recordPtpMomAddressEntity = AddressEntity();
@@ -111,8 +112,8 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
       recordPtpMomAddressEntity.addressLine1 = "345-B, 2/7, Shanti Mahal Bldg.";
       recordPtpMomAddressEntity.addressLine2 =
           "S.K Marg,Palghar, Maharashtra 401404";
-      recordPtpMomAddressEntity.isSelected = false;
-      recordPtpMomAddressEntity.isAddressValid = true;
+      // recordPtpMomAddressEntity.isSelected = false;
+      // recordPtpMomAddressEntity.isAddressValid = true;
       listRecordPtpAddressEntity.add(recordPtpMomAddressEntity);
 
       recordPtpMomAddressEntity = AddressEntity();
@@ -120,9 +121,9 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
       recordPtpMomAddressEntity.addressLine1 = "345-B, 2/7, Shanti Mahal Bldg.";
       recordPtpMomAddressEntity.addressLine2 =
           "S.K Marg,Palghar, Maharashtra 401404";
-      recordPtpMomAddressEntity.isSelected = false;
-      recordPtpMomAddressEntity.isAddressValid = false;
-      recordPtpMomAddressEntity.showOptionMenu = true;
+      // recordPtpMomAddressEntity.isSelected = false;
+      // recordPtpMomAddressEntity.isAddressValid = false;
+      // recordPtpMomAddressEntity.showOptionMenu = true;
       listRecordPtpAddressEntity.add(recordPtpMomAddressEntity);
 
       recordPtpMomAddressEntity = AddressEntity();
@@ -130,8 +131,8 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
       recordPtpMomAddressEntity.addressLine1 = "345-B, 2/7, Shanti Mahal Bldg.";
       recordPtpMomAddressEntity.addressLine2 =
           "S.K Marg,Palghar, Maharashtra 401404";
-      recordPtpMomAddressEntity.isSelected = false;
-      recordPtpMomAddressEntity.isAddressValid = true;
+      // recordPtpMomAddressEntity.isSelected = false;
+      // recordPtpMomAddressEntity.isAddressValid = true;
       listRecordPtpAddressEntity.add(recordPtpMomAddressEntity);
     }
     return listRecordPtpAddressEntity;
@@ -143,22 +144,22 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
       contactEntity = ContactNumberEntity();
       contactEntity.type = "Mobile number";
       contactEntity.phoneNumber = "9769576841";
-      contactEntity.isSelected = false;
-      contactEntity.isNumberValid = true;
+      // contactEntity.isSelected = false;
+      // contactEntity.isNumberValid = true;
       listContacts.add(contactEntity);
 
       contactEntity = ContactNumberEntity();
       contactEntity.type = "Alternate mobile no.";
       contactEntity.phoneNumber = "9769576841";
-      contactEntity.isSelected = false;
-      contactEntity.isNumberValid = true;
+      // contactEntity.isSelected = false;
+      // contactEntity.isNumberValid = true;
       listContacts.add(contactEntity);
 
       contactEntity = ContactNumberEntity();
       contactEntity.type = "Office landline";
       contactEntity.phoneNumber = "9769576841";
-      contactEntity.isSelected = false;
-      contactEntity.isNumberValid = false;
+      // contactEntity.isSelected = false;
+      // contactEntity.isNumberValid = false;
       listContacts.add(contactEntity);
     }
     return listContacts;

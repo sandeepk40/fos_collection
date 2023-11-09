@@ -5,21 +5,37 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 
 class TableWidget extends StatefulWidget {
-  final LinkedHashMap<String, String> keyValueHash;
+  final LinkedHashMap<String, List<TableCell>> keyValueHash;
+  final Map<String, Map<int, void Function(BuildContext)>?>? callBacksMap;
 
-  const TableWidget({super.key, required this.keyValueHash});
+  const TableWidget({super.key, required this.keyValueHash, this.callBacksMap});
 
   @override
   _TableWidgetState createState() => _TableWidgetState();
 }
 
 class _TableWidgetState extends State<TableWidget> {
-  LinkedHashMap<String, String> dataRows = LinkedHashMap();
+  LinkedHashMap<String, List<TableCell>> dataRows = LinkedHashMap();
 
   @override
   void initState() {
     dataRows = widget.keyValueHash;
+    setupCallbacks();
     super.initState();
+  }
+
+  void setupCallbacks() {
+    try {
+      widget.callBacksMap?.forEach((rowKey, valueMap) {
+        List<TableCell>? tableCells = dataRows[rowKey];
+        valueMap?.forEach((key, value) {
+          var tableCell = tableCells![key].copyWith(onTap: value);
+          tableCells.removeAt(key);
+          tableCells.insert(key, tableCell);
+          dataRows[rowKey] = tableCells;
+        });
+      });
+    } on Exception catch (_) {}
   }
 
   @override
@@ -27,7 +43,12 @@ class _TableWidgetState extends State<TableWidget> {
     late List<TableRow> tableRows = [];
     dataRows.forEach((key, value) {
       tableRows.add(_buildTableRow(context, key, value));
-      tableRows.add(TableRow(children: [verticalDivider(), verticalDivider()]));
+      List<Widget> dividers = [];
+      dividers.add(verticalDivider());
+      for (var element in value) {
+        dividers.add(verticalDivider());
+      }
+      tableRows.add(TableRow(children: dividers));
     });
     return Table(
         textBaseline: TextBaseline.alphabetic,
@@ -42,15 +63,45 @@ class _TableWidgetState extends State<TableWidget> {
   }
 }
 
-TableRow _buildTableRow(BuildContext context, String key, String value) {
+TableRow _buildTableRow(
+    BuildContext context, String key, List<TableCell> values) {
+  List<Widget> tableCells = [];
+  bool isHeader = false;
+  for (var value in values) {
+    isHeader = value.isHeader ?? false;
+    tableCells.add(Padding(
+      padding: const EdgeInsets.all(Constants.kPadding12),
+      child: InkWell(
+        onTap: () {
+          value.onTap!(context);
+        },
+        child: Text(value.cellText,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  fontWeight:
+                      (value.isBoldText ?? false) || (value.isHeader ?? false)
+                          ? FontWeight.w500
+                          : FontWeight.w400,
+                  decoration: value.isHyperLink ?? false
+                      ? TextDecoration.underline
+                      : TextDecoration.none,
+                  color: value.textColor ??
+                      context.getColor(value.isHyperLink ?? false
+                          ? AppColor.secondary_blue
+                          : AppColor.primary_dark_grey),
+                )),
+      ),
+    ));
+  }
   return TableRow(
     decoration: BoxDecoration(
       borderRadius: BorderRadius.circular(Constants.kBorderRadius4),
       boxShadow: [
         BoxShadow(
           color: context
-              .getColor(AppColor.primary_background_white)
-              .withOpacity(0.1),
+              .getColor(isHeader
+                  ? AppColor.secondary_light_blue2
+                  : AppColor.primary_background_white)
+              .withOpacity(isHeader ? 1 : 0.1),
           blurRadius: Constants.kBorderRadius10,
         ),
       ],
@@ -67,13 +118,34 @@ TableRow _buildTableRow(BuildContext context, String key, String value) {
                   color: context.getColor(AppColor.primary_shadow_black),
                 )),
       ),
-      Padding(
-        padding: const EdgeInsets.all(Constants.kPadding12),
-        child: Text(value,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: context.getColor(AppColor.primary_dark_grey),
-                )),
-      ),
+      ...tableCells
     ],
   );
+}
+
+class TableCell {
+  final Color? textColor;
+  final void Function(BuildContext)? onTap;
+  final bool? isHyperLink;
+  final String cellText;
+  final bool? isBoldText;
+  final bool? isHeader;
+
+  TableCell(
+      {this.textColor,
+      this.onTap,
+      this.isHyperLink,
+      required this.cellText,
+      this.isBoldText,
+      this.isHeader});
+
+  TableCell copyWith({void Function(BuildContext)? onTap}) {
+    return TableCell(
+        cellText: cellText,
+        isHyperLink: isHyperLink,
+        textColor: textColor,
+        isBoldText: isBoldText,
+        isHeader: isHeader,
+        onTap: onTap ?? this.onTap);
+  }
 }

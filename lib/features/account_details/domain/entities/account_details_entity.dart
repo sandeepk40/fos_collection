@@ -1,4 +1,7 @@
+import "dart:collection";
 import "dart:core";
+import "package:fos_collection/features/account_details/presentation/ui/components/table_widget.dart";
+
 import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_strings.dart";
 import "accordion_entity.dart";
@@ -16,8 +19,8 @@ class AccountDetailsEntity {
   CustomerDetailsEntity? customerDetailsEntity;
   List<PaymentHistoryEntity>? paymentHistoryEntity;
   BorrowerDetailsEntity? borrowerDetailsEntity;
-  List<CoBorrowerGuarantorEntity>? coBorrowerEntity;
-  List<CoBorrowerGuarantorEntity>? guarantorEntity;
+  List<CoBorrowerEntity>? coBorrowerEntity;
+  List<CoBorrowerEntity>? guarantorEntity;
   LoanDetailsEntity? loanDetailsEntity;
   CollateralDetailsEntity? collateralDetailsEntity;
   List<LinkedLoanEntity>? linkedLoanEntity;
@@ -46,8 +49,8 @@ class AccountDetailsEntity {
       {CustomerDetailsEntity? customerDetailsEntity,
       List<AccordionEntity>? accordionsEntity,
       List<String>? borrowerCoBorrowerTabs,
-      List<CoBorrowerGuarantorEntity>? coBorrowerEntity,
-      List<CoBorrowerGuarantorEntity>? guarantorEntity,
+      List<CoBorrowerEntity>? coBorrowerEntity,
+      List<CoBorrowerEntity>? guarantorEntity,
       bool? isOffline}) {
     return AccountDetailsEntity(
         isOffline: isOffline ?? this.isOffline,
@@ -75,17 +78,17 @@ class AccountDetailsEntity {
           title: kBorrowerLabel,
           accordionType: AccAccordionType.borrorwerCoborrower),
       AccordionEntity(
-          isEnable: false,
+          isEnable: true,
           isExpanded: false,
           title: kPaymentDetailsLabel,
-          accordionType: AccAccordionType.paymentDetails),
+          accordionType: AccAccordionType.loanDetails),
       AccordionEntity(
           isEnable: false,
           isExpanded: false,
           title: kVehicleDetailsLabel,
           accordionType: AccAccordionType.vehicleCollateralDetails),
       AccordionEntity(
-          isEnable: false,
+          isEnable: true,
           isExpanded: false,
           title: kLinkedLoanDetailsLabel,
           accordionType: AccAccordionType.linkedLoanDetails),
@@ -105,7 +108,7 @@ class AccountDetailsEntity {
           title: kLocationHistoryLabel,
           accordionType: AccAccordionType.locationHistory),
       AccordionEntity(
-          isEnable: false,
+          isEnable: true,
           isExpanded: false,
           title: kBureauHistoryLabel,
           accordionType: AccAccordionType.bureauHistory),
@@ -116,5 +119,22 @@ class AccountDetailsEntity {
   List<String>? getBorrowerCoBorrowerTabs() {
     borrowerCoBorrowerTabs = ["Borrower", "Co-Borrower", "Guarantor"];
     return borrowerCoBorrowerTabs;
+  }
+
+  LinkedHashMap<String, List<TableCell>> getLinkedLoanDetails() {
+    LinkedHashMap<String, List<TableCell>> data = LinkedHashMap();
+    data["Business\nline"] = [
+      TableCell(cellText: "No. of\naccounts", isHeader: true),
+      TableCell(cellText: "NPC/BD/DL case count", isHeader: true),
+      TableCell(cellText: "Amount overdue", isHeader: true)
+    ];
+    linkedLoanEntity?.forEach((linkedLoanData) {
+      data["${linkedLoanData.businessLine}"] = [
+        TableCell(cellText: "${linkedLoanData.noOfAccounts}"),
+        TableCell(cellText: "${linkedLoanData.caseCount}"),
+        TableCell(cellText: "₹${linkedLoanData.amountOverdue}")
+      ];
+    });
+    return data;
   }
 }

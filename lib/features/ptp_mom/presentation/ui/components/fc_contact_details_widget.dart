@@ -7,7 +7,7 @@ import "package:flutter/cupertino.dart";
 import "package:flutter/material.dart";
 import "package:fos_collection/core/constants/app_colors.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
-import '../../../../account_details/domain/entities/borrower_details_entity.dart';
+import "../../../../account_details/domain/entities/contact_number_entity.dart";
 
 class FcContactDetailsWidget extends StatelessWidget {
   ContactNumberEntity contactEntity;
@@ -52,6 +52,7 @@ class FcContactDetailsWidget extends StatelessWidget {
                       style: AppFonts.georamaSemiBold16,
                     ),
                     SizedBox(height: Constants.kSize5),
+                    /* NOTE: Uncomment it
                     !contactEntity.isNumberValid
                         ? Row(
                             children: [
@@ -68,15 +69,17 @@ class FcContactDetailsWidget extends StatelessWidget {
                             ],
                           )
                         : SizedBox(),
+                     */
                   ],
                 ),
               ),
             ),
-            contactEntity.showOptionMenu
-                ? Icon(FOSIcons.kebab_menu,
-                    size: Constants.kSize16,
-                    color: context.getColor(AppColor.primary_dark_black))
-                : SizedBox(),
+            // NOTE: Uncomment it
+            // contactEntity.showOptionMenu
+            //     ? Icon(FOSIcons.kebab_menu,
+            //         size: Constants.kSize16,
+            //         color: context.getColor(AppColor.primary_dark_black))
+            //     : SizedBox(),
           ],
         ),
         Padding(

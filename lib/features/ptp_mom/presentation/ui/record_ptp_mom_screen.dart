@@ -18,15 +18,15 @@ import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/account_details/data/model/account_details_request_model.dart";
 import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
-import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
 import "package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart";
 import "package:fos_collection/features/ptp_mom/presentation/bloc/record_ptp_mom_bloc.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_contact_address_widget.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_contact_mobile_widget.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_date_component_widget.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_time_component_widget.dart";
-import "package:fos_collection/features/ptp_mom/record_ptp_mom_constants.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_text_field_widget.dart";
+import "../../../account_details/domain/entities/address_entity.dart";
+import "../../../account_details/domain/entities/contact_number_entity.dart";
 import "components/fc_card.dart";
 
 class RecordPtpMomScreen extends StatefulWidget {
@@ -52,7 +52,7 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
     return Scaffold(
       appBar: AppBarFullScreenWidget(
         titleWidget: Text(
-          RecordPtpMomConstants.kRecordPTPMOM,
+          kRecordPtpMom,
           style: AppFonts.georamaMedium16,
         ),
         centerTitle: false,
@@ -123,7 +123,7 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
                   bottom: Constants.kPadding20),
               child: FilledButtonWidget(
                 onButtonPress: null,
-                title: RecordPtpMomConstants.kSubmit,
+                title: kSubmit,
               ),
             ),
           ],

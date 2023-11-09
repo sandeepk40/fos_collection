@@ -7,9 +7,9 @@ import "package:flutter/cupertino.dart";
 import "package:flutter/material.dart";
 import "package:fos_collection/core/constants/app_colors.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
-import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
-import "package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_contact_details_widget.dart";
+
+import "../../../../account_details/domain/entities/contact_number_entity.dart";
 
 class FcContactMobileWidget extends StatefulWidget {
   final List<ContactNumberEntity> listContactEntity;
@@ -57,7 +57,8 @@ class _RecordPtpMomAddressWidgetState extends State<FcContactMobileWidget> {
               ],
             ),
             Padding(
-              padding: const EdgeInsets.only(top: Constants.kSize10,bottom: Constants.kSize20),
+              padding: const EdgeInsets.only(
+                  top: Constants.kSize10, bottom: Constants.kSize20),
               child: Divider(
                 thickness: 1,
                 color: kLightGreyColor,
@@ -92,16 +93,7 @@ class _RecordPtpMomAddressWidgetState extends State<FcContactMobileWidget> {
   }
 
   void selectedAddress(int index, BuildContext buildContext) {
-    if (widget.listContactEntity[index].isNumberValid) {
-      for (var item in widget.listContactEntity) {
-        item.isSelected = false;
-      }
-      setState(() {
-        widget.listContactEntity[index].isSelected =
-        !widget.listContactEntity[index].isSelected;
-      });
-      widget.onContactSelection?.call(widget.listContactEntity[index], index);
-      Navigator.of(buildContext).pop();
-    }
+    widget.onContactSelection?.call(widget.listContactEntity[index], index);
+    Navigator.of(buildContext).pop();
   }
 }

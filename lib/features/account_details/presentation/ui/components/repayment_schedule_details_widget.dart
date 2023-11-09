@@ -15,18 +15,25 @@ class RepaymentScheduleDetailsWidget extends StatelessWidget {
     keyValueHash?.forEach((rowKey, value) {
       rows.add(Row(
         children: [
-          Text(rowKey,
-              style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                    color: context.getColor(AppColor.primary_shadow_black),
-                  )),
+          Expanded(
+            child: Text(rowKey,
+                style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                      color: context.getColor(AppColor.primary_shadow_black),
+                    )),
+          ),
           SizedBox(
             width: Constants.kPadding8,
           ),
-          Text(value,
-              style: Theme.of(context).textTheme.labelMedium?.copyWith(
+          Expanded(
+            child: Text(value,
+                style: Theme.of(context).textTheme.labelMedium?.copyWith(
                     color: context.getColor(AppColor.primary_shadow_black),
-                  )),
+                    fontWeight: FontWeight.bold)),
+          ),
         ],
+      ));
+      rows.add(SizedBox(
+        height: Constants.kPadding10,
       ));
     });
     return Center(

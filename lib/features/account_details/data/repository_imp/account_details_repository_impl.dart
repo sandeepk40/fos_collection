@@ -1,16 +1,17 @@
 import "package:fos_collection/features/account_details/domain/entities/repayment_schedule_entity.dart";
-
-import "../../../../core/constants/app_strings.dart";
-import "../../domain/entities/loan_details_entity.dart";
-import "../datasource/remote/account_details_api.dart";
-import "../model/account_details_request_model.dart";
-import "../model/account_details_response_model.dart";
-import "../../domain/entities/account_details_entity.dart";
-import "../../domain/entities/borrower_details_entity.dart" as borrower_details;
-import "../../domain/entities/co_borrower_guarantor_entity.dart";
-import "../../domain/entities/customer_details_entity.dart";
-import "../../domain/repositories/account_details_repository.dart";
-import "../../../../network/network_client.dart";
+import 'package:fos_collection/core/constants/app_strings.dart';
+import 'package:fos_collection/features/account_details/domain/entities/collateral_details_entity.dart';
+import 'package:fos_collection/features/account_details/domain/entities/loan_details_entity.dart';
+import 'package:fos_collection/features/account_details/data/datasource/remote/account_details_api.dart';
+import 'package:fos_collection/features/account_details/data/model/account_details_request_model.dart';
+import 'package:fos_collection/features/account_details/data/model/account_details_response_model.dart';
+import 'package:fos_collection/features/account_details/domain/entities/account_details_entity.dart';
+import 'package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart'
+    as borrower_details;
+import 'package:fos_collection/features/account_details/domain/entities/co_borrower_guarantor_entity.dart';
+import 'package:fos_collection/features/account_details/domain/entities/customer_details_entity.dart';
+import 'package:fos_collection/features/account_details/domain/repositories/account_details_repository.dart';
+import 'package:fos_collection/network/network_client.dart';
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
@@ -190,12 +191,66 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                     city: e.permanentAddress?.city,
                     state: e.permanentAddress?.state)))
             .toList(),
-        loanDetailsEntity: LoanDetailsEntity(repaymentScheduleEntity: [
-          RepaymentScheduleEntity(
-              installmentNo: 1,
-              installmentDate: "25 Oct 2022",
-              installmentAmount: 1001)
-        ])
+        loanDetailsEntity: LoanDetailsEntity(
+            instalmentType: "Equated",
+            amountFinanced: 600000.00,
+            tenure: 12,
+            rate: 15.00,
+            repaymentScheduleEntity: [
+              RepaymentScheduleEntity(
+                  installmentNo: 1,
+                  installmentDate: "25 Mar 2022",
+                  installmentAmount: 1001),
+              RepaymentScheduleEntity(
+                  installmentNo: 2,
+                  installmentDate: "25 Apr 2022",
+                  installmentAmount: 1001),
+              RepaymentScheduleEntity(
+                  installmentNo: 3,
+                  installmentDate: "25 May 2022",
+                  installmentAmount: 1001),
+              RepaymentScheduleEntity(
+                  installmentNo: 4,
+                  installmentDate: "25 Jun 2022",
+                  installmentAmount: 1001),
+              RepaymentScheduleEntity(
+                  installmentNo: 5,
+                  installmentDate: "25 Jul 2022",
+                  installmentAmount: 1001),
+              RepaymentScheduleEntity(
+                  installmentNo: 6,
+                  installmentDate: "25 Aug 2022",
+                  installmentAmount: 1001),
+              RepaymentScheduleEntity(
+                  installmentNo: 7,
+                  installmentDate: "25 Sep 2022",
+                  installmentAmount: 1001),
+              RepaymentScheduleEntity(
+                  installmentNo: 8,
+                  installmentDate: "25 Oct 2022",
+                  installmentAmount: 1001),
+              RepaymentScheduleEntity(
+                  installmentNo: 9,
+                  installmentDate: "25 Nov 2022",
+                  installmentAmount: 1001),
+              RepaymentScheduleEntity(
+                  installmentNo: 10,
+                  installmentDate: "25 Dec 2022",
+                  installmentAmount: 1001),
+              RepaymentScheduleEntity(
+                  installmentNo: 11,
+                  installmentDate: "25 Jan 2023",
+                  installmentAmount: 1001),
+              RepaymentScheduleEntity(
+                  installmentNo: 12,
+                  installmentDate: "25 Feb 2023",
+                  installmentAmount: 1001),
+            ]),
+        collateralDetailsEntity: CollateralDetailsEntity(
+            rcUpdated: true,
+            serialNumber: "MH04HZ7466",
+            vehicleColor: "White",
+            vehicleManufacturingYear: "2016")
         //TODO: add other details
         );
   }

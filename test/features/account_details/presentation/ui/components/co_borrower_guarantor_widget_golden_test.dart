@@ -13,9 +13,9 @@ void main() {
     () => {builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 1)},
   );
 
-  List<CoBorrowerGuarantorEntity> coBorrowerDetails({String title = ""}) {
-    List<CoBorrowerGuarantorEntity> coBorrowers = [
-      CoBorrowerGuarantorEntity(
+  List<CoBorrowerEntity> coBorrowerDetails({String title = ""}) {
+    List<CoBorrowerEntity> coBorrowers = [
+      CoBorrowerEntity(
         title: title,
         firstName: "",
         middleName: "",

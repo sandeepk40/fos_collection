@@ -1,7 +1,9 @@
+import "package:flutter/material.dart";
 import "package:intl/intl.dart";
 
-class DateTimeHelper {
+import "../constants/app_constants.dart";
 
+class DateTimeHelper {
   static const String dateFormat_ddMMMyyyy = "dd MMM yyyy";
 
   static String changeDateFormatAllocatedAccount(String inputDate) {
@@ -10,5 +12,57 @@ class DateTimeHelper {
     final parsedDate = inputFormat.parse(inputDate);
     final formattedDate = outputFormat.format(parsedDate);
     return formattedDate;
+  }
+
+  static List<DateTime> getNextCalenderDays(
+      int numberOfDays, DateTime dateTime, bool isOnlyCurrentMonth) {
+    List<DateTime> daysList = [];
+    for (int i = 0; i < numberOfDays; i++) {
+      DateTime nextDay = dateTime.add(Duration(days: i));
+      if (isOnlyCurrentMonth && dateTime.month == nextDay.month) {
+        daysList.add(nextDay);
+      } else {
+        daysList.add(nextDay);
+      }
+    }
+    return daysList;
+  }
+
+  static String getDayName(DateTime dateTime) {
+    String dayName = DateFormat('EE').format(dateTime);
+    return dayName.toUpperCase();
+  }
+
+  static List<String> generateTimeSlots(
+      int startTime, int endTime, DateTime selectedDate) {
+    List<String> timeSlots = [];
+    int startingHour = 0;
+    startingHour = startingHour;
+    TimeOfDay currentTime = TimeOfDay.fromDateTime(roundToNearestHour());
+    if (DateTime.now().day == selectedDate.day) {
+      if (currentTime.hour >= kStartTime) {
+        startingHour = currentTime.hour;
+      }
+    } else {
+      currentTime = TimeOfDay.fromDateTime(DateTime(
+          selectedDate.year, selectedDate.month, selectedDate.day, startTime));
+    }
+
+    while (currentTime.hour < endTime ||
+        (currentTime.hour == endTime && currentTime.minute == 0)) {
+      String period = currentTime.period == DayPeriod.am ? 'AM' : 'PM';
+      String formattedTime =
+          '${currentTime.hourOfPeriod}:${currentTime.minute.toString().padLeft(2, '0')} $period';
+      timeSlots.add(formattedTime);
+      currentTime = currentTime.replacing(
+          hour: currentTime.hour + 1, minute: currentTime.minute);
+    }
+    return timeSlots;
+  }
+
+  static DateTime roundToNearestHour() {
+    DateTime now = DateTime.now();
+    int remainingMinutes = 60 - now.minute;
+    return now.add(Duration(minutes: remainingMinutes));
   }
 }

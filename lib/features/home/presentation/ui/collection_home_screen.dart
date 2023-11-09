@@ -1,5 +1,6 @@
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:fos_collection/features/ptp_mom/presentation/ui/record_ptp_mom_screen.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
@@ -7,6 +8,7 @@ import "package:dls/assets/app_asset.dart";
 
 import "../../../allocated_accountsync/data/repository_impl/allocated_accountsync_manager_impl.dart";
 import "../../../allocated_accountsync/data/repository_impl/allocated_accountsync_repository_impl.dart";
+import "../../../ptp_mom/presentation/bloc/record_ptp_mom_bloc.dart";
 import "../bloc/collection_home_bloc.dart";
 import "../../../allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
 import "../../../../core/constants/app_constants.dart";
@@ -15,7 +17,8 @@ class CollectionHomeScreen extends StatefulWidget {
   final int appBuildNumber;
   final Function? onSwitchBack;
 
-  const CollectionHomeScreen({super.key, required this.appBuildNumber, this.onSwitchBack});
+  const CollectionHomeScreen(
+      {super.key, required this.appBuildNumber, this.onSwitchBack});
 
   @override
   State<CollectionHomeScreen> createState() => _CollectionHomeScreenState();
@@ -73,7 +76,20 @@ class _CollectionHomeScreenState extends State<CollectionHomeScreen> {
                               return AllocatedAccountsPage();
                             }));
                           },
-                          child: const Text("Account Listing Page"))
+                          child: const Text("Account Listing Page")),
+                      TextButton(
+                          onPressed: () {
+                            Navigator.push(context,
+                                MaterialPageRoute(builder: (context) {
+                              return BlocProvider(
+                                create: (context) => RecordPtpMomBloc(),
+                                child: RecordPtpMomScreen(
+                                  isFromLandingPage: false,
+                                ),
+                              );
+                            }));
+                          },
+                          child: const Text("Record PTP/MOM")),
                     ],
                   ),
                 );

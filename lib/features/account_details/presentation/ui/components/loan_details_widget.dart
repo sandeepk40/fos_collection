@@ -44,11 +44,11 @@ class LoanDetailsWidget extends StatelessWidget {
   void onViewTap(BuildContext context) {
     if (kDebugMode) {
       print("onViewTap clicked...");
-      Navigator.push(context, MaterialPageRoute(builder: (context) {
-        return RepaymentScheduleView(
-          loanDetailsEntity: accountDetailsEntity.loanDetailsEntity,
-        );
-      }));
     }
+    Navigator.push(context, MaterialPageRoute(builder: (context) {
+      return RepaymentScheduleView(
+        loanDetailsEntity: accountDetailsEntity.loanDetailsEntity,
+      );
+    }));
   }
 }

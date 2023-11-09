@@ -16,6 +16,7 @@ import "loan_details_entity.dart";
 import "payment_history_entity.dart";
 
 class AccountDetailsEntity {
+  String? hpaNumber;
   CustomerDetailsEntity? customerDetailsEntity;
   List<PaymentHistoryEntity>? paymentHistoryEntity;
   BorrowerDetailsEntity? borrowerDetailsEntity;
@@ -31,7 +32,8 @@ class AccountDetailsEntity {
   bool? isOffline;
 
   AccountDetailsEntity(
-      {this.customerDetailsEntity,
+      {this.hpaNumber,
+      this.customerDetailsEntity,
       this.paymentHistoryEntity,
       this.borrowerDetailsEntity,
       this.coBorrowerEntity,
@@ -53,6 +55,7 @@ class AccountDetailsEntity {
       List<CoBorrowerEntity>? guarantorEntity,
       bool? isOffline}) {
     return AccountDetailsEntity(
+        hpaNumber: hpaNumber ?? this.hpaNumber,
         isOffline: isOffline ?? this.isOffline,
         borrowerDetailsEntity: borrowerDetailsEntity,
         borrowerCoBorrowerTabs:
@@ -123,10 +126,10 @@ class AccountDetailsEntity {
 
   LinkedHashMap<String, List<TableCell>> getLinkedLoanDetails() {
     LinkedHashMap<String, List<TableCell>> data = LinkedHashMap();
-    data["Business\nline"] = [
-      TableCell(cellText: "No. of\naccounts", isHeader: true),
-      TableCell(cellText: "NPC/BD/DL case count", isHeader: true),
-      TableCell(cellText: "Amount overdue", isHeader: true)
+    data[kBusinessLine] = [
+      TableCell(cellText: kNoOfAccounts, isHeader: true),
+      TableCell(cellText: kNpcBdDlCaseCount, isHeader: true),
+      TableCell(cellText: kAmountOverdue, isHeader: true)
     ];
     linkedLoanEntity?.forEach((linkedLoanData) {
       data["${linkedLoanData.businessLine}"] = [

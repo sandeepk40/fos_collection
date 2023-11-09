@@ -9,6 +9,8 @@ import "package:dls/assets/app_asset.dart";
 
 import "../../../allocated_accountsync/data/repository_impl/allocated_accountsync_manager_impl.dart";
 import "../../../allocated_accountsync/data/repository_impl/allocated_accountsync_repository_impl.dart";
+import "../../../ptp_mom/presentation/bloc/record_ptp_mom_bloc.dart";
+import "../../../ptp_mom/presentation/ui/record_ptp_mom_screen.dart";
 import "../bloc/collection_home_bloc.dart";
 import "../../../allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
 import "../../../../core/constants/app_constants.dart";
@@ -75,10 +77,20 @@ class _CollectionHomeScreenState extends State<CollectionHomeScreen> {
                           onPressed: () {
                             Navigator.push(context,
                                 MaterialPageRoute(builder: (context) {
-                              return AllocatedAccountsPage();
-                            }));
+                                  return AllocatedAccountsPage();
+                                }));
                           },
-                          child: const Text("Account Listing Page"))
+                          child: const Text("Account Listing Page")),
+                      TextButton(
+                          onPressed: () {
+                            Navigator.push(context,
+                                MaterialPageRoute(builder: (context) {
+                                  return BlocProvider(
+                                    create: (context) => RecordPtpMomBloc(),
+                                    child: RecordPtpMomScreen(),
+                                  );
+                                }));
+                          }, child: const Text("Record PTP/MOM")),
                     ],
                   ),
                 );

@@ -6,6 +6,7 @@ import "package:fos_collection/features/allocated_accountsync/domain/repository/
 import "package:fos_collection/network/network_client.dart";
 
 import "package:network/repository/models/result.dart";
+import "../../../../core/utils/network_helper.dart";
 import "../models/ptp_mom_master_data_offline_resp.dart";
 
 class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
@@ -24,9 +25,12 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
   @override
   Future<Result<PTPMOMMasterDataOfflineEntity>> fetchPtpMomMasterData() async {
     try {
-      if (_pTPMOMMasterDataDBSource.getDispositionData().isEmpty &&
-          _pTPMOMMasterDataDBSource.getPersonContactData().isEmpty &&
-          _pTPMOMMasterDataDBSource.getVehicleWithData().isEmpty) {
+      var dispositionData = _pTPMOMMasterDataDBSource.getDispositionData();
+      var personContactData = _pTPMOMMasterDataDBSource.getPersonContactData();
+      var vehicleWithData = _pTPMOMMasterDataDBSource.getVehicleWithData();
+      if (dispositionData.isEmpty ||
+          personContactData.isEmpty ||
+          vehicleWithData.isEmpty) {
         PTPMOMMasterDataOfflineResp response =
             await _ptpMomMasterDataApi.fetchPtpMomMasterData();
         switch (checkResponseStatus(response.status!.toLowerCase())) {
@@ -72,8 +76,7 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
         }
       } else {
         List<DispositionDataOfflineModelEntity> dispositionEntity =
-            _pTPMOMMasterDataDBSource
-                .getDispositionData()
+            dispositionData
                 .map((e) => DispositionDataOfflineModelEntity(
                     e.name,
                     e.subDispositionData
@@ -83,13 +86,11 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
                 .toList();
 
         List<PersonContactedDataOfflineModelEntity> personContactedEntity =
-            _pTPMOMMasterDataDBSource
-                .getPersonContactData()
+            personContactData
                 .map((e) => PersonContactedDataOfflineModelEntity(e.name))
                 .toList();
         List<PersonContactedDataOfflineModelEntity> vehicleWithEntity =
-            _pTPMOMMasterDataDBSource
-                .getVehicleWithData()
+            vehicleWithData
                 .map((e) => PersonContactedDataOfflineModelEntity(e.name))
                 .toList();
         return Result.success(PTPMOMMasterDataOfflineEntity(

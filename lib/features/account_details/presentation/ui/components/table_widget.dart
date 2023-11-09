@@ -76,14 +76,14 @@ TableRow _buildTableRow(
           value.onTap!(context);
         },
         child: Text(value.cellText,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+            style: Theme.of(context).textTheme.labelMedium?.copyWith(
                   fontWeight:
                       (value.isBoldText ?? false) || (value.isHeader ?? false)
-                          ? FontWeight.w500
-                          : FontWeight.w400,
-                  decoration: value.isHyperLink ?? false
-                      ? TextDecoration.underline
-                      : TextDecoration.none,
+                          ? FontWeight.bold
+                          : FontWeight.normal,
+                  // decoration: value.isHyperLink ?? false
+                  //     ? TextDecoration.underline
+                  //     : TextDecoration.none,
                   color: value.textColor ??
                       context.getColor(value.isHyperLink ?? false
                           ? AppColor.secondary_blue
@@ -115,6 +115,7 @@ TableRow _buildTableRow(
         padding: const EdgeInsets.all(Constants.kPadding12),
         child: Text(key,
             style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                  fontWeight: isHeader ? FontWeight.bold : FontWeight.normal,
                   color: context.getColor(AppColor.primary_shadow_black),
                 )),
       ),

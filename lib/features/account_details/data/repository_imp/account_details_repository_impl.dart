@@ -228,6 +228,11 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
             accountDetailsData.bureauHistory?.suitFiledAndWilfulDefaulter,
         writtenOff: accountDetailsData.bureauHistory?.writtenOff,
       ),
+        collateralDetailsEntity: CollateralDetailsEntity(
+            rcUpdated: true,
+            serialNumber: "MH04HZ7466",
+            vehicleColor: "White",
+            vehicleManufacturingYear: "2016")
     );
   }
 }

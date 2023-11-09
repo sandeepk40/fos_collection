@@ -3,6 +3,7 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/linked_loan_details_widget.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/loan_details_widget.dart";
+import "package:fos_collection/features/account_details/presentation/ui/components/vehicle_collateral_details_widget.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../domain/entities/accordion_entity.dart";
 import "../../../domain/entities/account_details_entity.dart";
@@ -58,8 +59,9 @@ class AccountDetailsAccordionsWidget extends StatelessWidget {
           accountDetailsEntity: entity,
         );
       case AccAccordionType.vehicleCollateralDetails:
-        // TODO: Handle this case.
-        break;
+        return VehicleCollateralDetailsWidget(
+          accountDetailsEntity: entity,
+        );
       case AccAccordionType.linkedLoanDetails:
         return LinkedLoanDetailsWidget(accountDetailsEntity: entity);
       case AccAccordionType.legalHistory:

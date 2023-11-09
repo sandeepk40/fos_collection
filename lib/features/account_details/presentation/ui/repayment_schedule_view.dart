@@ -1,5 +1,3 @@
-import "dart:collection";
-
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
@@ -9,15 +7,12 @@ import "package:flutter/material.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/table_widget.dart"
     as tableWidget;
-
-import "../../domain/entities/loan_details_entity.dart";
+import 'package:fos_collection/features/account_details/domain/entities/loan_details_entity.dart';
 import "components/repayment_schedule_details_widget.dart";
 
 class RepaymentScheduleView extends StatelessWidget {
-  const RepaymentScheduleView(
-      {super.key, this.keyValueHash, this.loanDetailsEntity});
+  const RepaymentScheduleView({super.key, this.loanDetailsEntity});
   final LoanDetailsEntity? loanDetailsEntity;
-  final LinkedHashMap<String, String>? keyValueHash;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -43,16 +38,21 @@ class RepaymentScheduleView extends StatelessWidget {
         ),
       ),
       body: Container(
-        padding: const EdgeInsets.all(Constants.kSize16),
         child: SingleChildScrollView(
           child: Column(
             children: [
-              RepaymentScheduleDetailsWidget(keyValueHash: keyValueHash),
-              SizedBox(
-                height: Constants.kPadding8,
+              Padding(
+                padding: const EdgeInsets.all(Constants.kPadding16),
+                child: RepaymentScheduleDetailsWidget(
+                    keyValueHash:
+                        loanDetailsEntity!.getRepaymentScheduleBasicDetails()),
               ),
-              tableWidget.TableWidget(
-                keyValueHash: loanDetailsEntity!.getRepaymentScheduleDetails(),
+              Padding(
+                padding: const EdgeInsets.all(Constants.kPadding16),
+                child: tableWidget.TableWidget(
+                  keyValueHash:
+                      loanDetailsEntity!.getRepaymentScheduleDetails(),
+                ),
               )
             ],
           ),

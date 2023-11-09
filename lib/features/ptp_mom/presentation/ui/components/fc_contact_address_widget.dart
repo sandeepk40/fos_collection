@@ -8,24 +8,22 @@ import "package:flutter/material.dart";
 import "package:fos_collection/core/constants/app_colors.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart";
-import "package:fos_collection/features/record_ptp_mom/domain/entities/record_ptp_mom_address_entity.dart";
-import "package:fos_collection/features/record_ptp_mom/presentation/ui/components/address_details_widget.dart";
+import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_address_details_widget.dart";
+import '../../../../account_details/domain/entities/borrower_details_entity.dart';
 
-import "../../../../account_details/domain/entities/borrower_details_entity.dart";
-
-class ContactAddressWidget extends StatefulWidget {
+class FcContactAddressWidget extends StatefulWidget {
   final List<AddressEntity> listAdressEntity;
   final Function? onAddressSelection;
 
-  const ContactAddressWidget(
+  const FcContactAddressWidget(
       {super.key, required this.listAdressEntity, this.onAddressSelection});
 
   @override
-  State<ContactAddressWidget> createState() =>
+  State<FcContactAddressWidget> createState() =>
       _RecordPtpMomAddressWidgetState();
 }
 
-class _RecordPtpMomAddressWidgetState extends State<ContactAddressWidget> {
+class _RecordPtpMomAddressWidgetState extends State<FcContactAddressWidget> {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -109,7 +107,7 @@ class _RecordPtpMomAddressWidgetState extends State<ContactAddressWidget> {
                     onTap: () {
                       selectedAddress(index, context);
                     },
-                    child: AddressDetailsWidget(
+                    child: FcAddressDetailsWidget(
                       itemIndex: index,
                       recordPtpMomAddressEntity: widget.listAdressEntity[index],
                       onClickIcon: (index) {

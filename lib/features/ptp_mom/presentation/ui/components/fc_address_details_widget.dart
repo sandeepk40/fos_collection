@@ -6,28 +6,27 @@ import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/cupertino.dart";
 import "package:flutter/material.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
-import "package:fos_collection/features/record_ptp_mom/domain/entities/record_ptp_mom_address_entity.dart";
+import '../../../../account_details/domain/entities/borrower_details_entity.dart';
 
-import "../../../../account_details/domain/entities/borrower_details_entity.dart";
-
-class ContactDetailsWidget extends StatelessWidget {
-  ContactEntity contactEntity;
+class FcAddressDetailsWidget extends StatelessWidget {
+  AddressEntity recordPtpMomAddressEntity;
   Function? onClickIcon;
   int itemIndex = 0;
 
-  ContactDetailsWidget(
-      {required this.contactEntity, this.onClickIcon, required this.itemIndex});
+  FcAddressDetailsWidget(
+      {required this.recordPtpMomAddressEntity,
+      this.onClickIcon,
+      required this.itemIndex});
 
   @override
   Widget build(BuildContext context) {
     // TODO: implement build
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisAlignment: MainAxisAlignment.center,
       children: [
         IconButton(
           icon: Icon(
-            FOSIcons.phone_icon,
+            FOSIcons.assignee_icon,
             size: Constants.kSize16,
             color: context.getColor(AppColor.primary_dark_grey),
           ),
@@ -42,16 +41,16 @@ class ContactDetailsWidget extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  contactEntity.type.toString(),
+                  recordPtpMomAddressEntity.type,
                   style: AppFonts.georamaSemiBold16,
                 ),
                 SizedBox(height: Constants.kSize5),
                 Text(
-                  contactEntity.phoneNumber.toString(),
+                  recordPtpMomAddressEntity.address(),
                   style: AppFonts.georamaRegular12,
                 ),
                 SizedBox(height: Constants.kSize5),
-                !contactEntity.isNumberValid
+                !recordPtpMomAddressEntity.isAddressValid
                     ? Row(
                         children: [
                           Icon(FOSIcons.error_icon,
@@ -59,7 +58,7 @@ class ContactDetailsWidget extends StatelessWidget {
                               color: context.getColor(AppColor.primary_red)),
                           SizedBox(width: Constants.kSize10),
                           Text(
-                            kWrongContactNumber,
+                            kAddressNotFound,
                             style: AppFonts.georamaRegular12.copyWith(
                                 color:
                                     context.getColor(AppColor.dark_error_red)),
@@ -71,7 +70,7 @@ class ContactDetailsWidget extends StatelessWidget {
             ),
           ),
         ),
-        contactEntity.showOptionMenu
+        recordPtpMomAddressEntity.showOptionMenu
             ? Icon(FOSIcons.kebab_menu,
                 size: Constants.kSize16,
                 color: context.getColor(AppColor.primary_dark_black))

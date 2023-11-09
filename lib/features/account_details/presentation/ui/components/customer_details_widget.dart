@@ -2,9 +2,11 @@ import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
-import "package:fos_collection/features/record_ptp_mom/presentation/ui/record_ptp_mom_screen.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
+import "package:fos_collection/features/ptp_mom/presentation/ui/record_ptp_mom_screen.dart";
 import "../../../../../core/constants/app_colors.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../ptp_mom/presentation/bloc/record_ptp_mom_bloc.dart";
 import "../../../domain/entities/account_details_entity.dart";
 import "../../../domain/entities/borrower_details_entity.dart";
 import "borrower_contact_widget.dart";
@@ -133,8 +135,11 @@ Future? performActionOnClick(int index, BuildContext context,
     case 5:
       {
         Navigator.push(context, MaterialPageRoute(builder: (context) {
-          return RecordPtpMomScreen(
-            accountDetailsEntity: accountDetailsEntity,
+          return BlocProvider(
+            create: (context) => RecordPtpMomBloc(),
+            child: RecordPtpMomScreen(
+              accountDetailsEntity: accountDetailsEntity,
+            ),
           );
         }));
         break;

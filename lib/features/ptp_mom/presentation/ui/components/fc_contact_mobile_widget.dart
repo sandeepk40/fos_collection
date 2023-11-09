@@ -7,24 +7,23 @@ import "package:flutter/cupertino.dart";
 import "package:flutter/material.dart";
 import "package:fos_collection/core/constants/app_colors.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
+import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
 import "package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart";
+import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_contact_details_widget.dart";
 
-import "../../../../account_details/domain/entities/borrower_details_entity.dart";
-import "contact_details_widget.dart";
-
-class ContactMobileWidget extends StatefulWidget {
+class FcContactMobileWidget extends StatefulWidget {
   final List<ContactEntity> listContactEntity;
   final Function? onContactSelection;
 
-  const ContactMobileWidget(
+  const FcContactMobileWidget(
       {super.key, required this.listContactEntity, this.onContactSelection});
 
   @override
-  State<ContactMobileWidget> createState() =>
+  State<FcContactMobileWidget> createState() =>
       _RecordPtpMomAddressWidgetState();
 }
 
-class _RecordPtpMomAddressWidgetState extends State<ContactMobileWidget> {
+class _RecordPtpMomAddressWidgetState extends State<FcContactMobileWidget> {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -108,7 +107,7 @@ class _RecordPtpMomAddressWidgetState extends State<ContactMobileWidget> {
                     onTap: () {
                       selectedAddress(index, context);
                     },
-                    child: ContactDetailsWidget(
+                    child: FcContactDetailsWidget(
                       itemIndex: index,
                       contactEntity: widget.listContactEntity[index],
                       onClickIcon: (index) {

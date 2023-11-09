@@ -13,8 +13,7 @@ class RecordPtpTimeComponentWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DropDownSummaryWidget(
-      dropdownItems:
-          DateTimeHelper.generateTimeSlots(kStartTimeHour, kEndTimeHour),
+      dropdownItems: DateTimeHelper.generateTimeSlots(kStartTime, kEndTime),
       selectedOption: "",
       title: kTime,
       jsonKey: "",

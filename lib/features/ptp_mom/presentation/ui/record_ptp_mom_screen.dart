@@ -389,9 +389,13 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
           ),
         ),
         RecordPtpTimeComponentWidget(),
-        // RecordPtpDateComponentWidget(
-        //   numberOfNextCalenderDays: 30,
-        // ),
+        Container(
+          padding: EdgeInsets.symmetric(horizontal: Constants.kPadding20),
+          child: RecordPtpDateComponentWidget(
+            numberOfNextCalenderDays: kNextOneMonth,
+            isOnlyCurrentMonth: false,
+          ),
+        ),
         GestureDetector(
           onTap: () {
             _showBottomSheetAddress(context, getAddressList());

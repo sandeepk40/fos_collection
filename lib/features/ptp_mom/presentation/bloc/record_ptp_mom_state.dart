@@ -18,12 +18,25 @@ class RecordPtpAccountDetailsFailedState extends RecordPtpMomState {
   List<Object> get props => [errorMessage];
 }
 
-class RecordPtpAccountDetailsCompletedState extends RecordPtpMomState {
-  final AccountDetailsEntity accountDetailsEntity;
+class PtpMomFieldChangeState extends RecordPtpMomState {
+  final AccountDetailsEntity? accountDetailsEntity;
+  final bool isShowPersonContact;
+
+  final List<AddressEntity> addresses;
+  final AddressEntity? selectedAddress;
+
+  final List<ContactNumberEntity> contacts;
+  final ContactNumberEntity? selectedContact;
+
+  const PtpMomFieldChangeState({
+    this.isShowPersonContact = false,
+    this.accountDetailsEntity,
+    required this.addresses,
+    this.selectedAddress,
+    required this.contacts,
+    this.selectedContact,
+  });
 
   @override
-  List<Object> get props => [accountDetailsEntity];
-
-  const RecordPtpAccountDetailsCompletedState(
-      {required this.accountDetailsEntity});
+  List<Object?> get props => [accountDetailsEntity, addresses, selectedAddress, contacts, selectedContact];
 }

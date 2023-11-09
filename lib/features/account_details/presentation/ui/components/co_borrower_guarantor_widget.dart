@@ -1,12 +1,11 @@
 import "package:dls/assets/constants.dart";
 import "package:flutter/material.dart";
 import "../../../domain/entities/co_borrower_guarantor_entity.dart";
-import "blue_nudge.dart";
 import "no_data_found_widget.dart";
 import "table_widget.dart";
 
 class CoBorrowerGuarantorWidget extends StatelessWidget {
-  final List<CoBorrowerGuarantorEntity>? coBorrowerGuarantorTableData;
+  final List<CoBorrowerEntity>? coBorrowerGuarantorTableData;
   const CoBorrowerGuarantorWidget(
       {super.key, this.coBorrowerGuarantorTableData});
 
@@ -23,15 +22,9 @@ class CoBorrowerGuarantorWidget extends StatelessWidget {
       itemCount: coBorrowerGuarantorTableData?.length,
       itemBuilder: (BuildContext context, int index) {
         return Padding(
-          padding: const EdgeInsets.all(Constants.kSize12),
+          padding: const EdgeInsets.all(Constants.kSize16),
           child: Column(
             children: [
-              BlueNudge(
-                  description:
-                      "${coBorrowerGuarantorTableData![index].title} ${index + 1}"),
-              const SizedBox(
-                height: Constants.kPadding4,
-              ),
               TableWidget(
                   keyValueHash:
                       coBorrowerGuarantorTableData![index].coBorrowerDetails()),

@@ -1,5 +1,7 @@
+
 import "package:dls/assets/json_key.dart";
 import "package:dls/widgets/text_field/outlined_text_field_currency_widget.dart";
+import "package:dotted_border/dotted_border.dart";
 import 'package:flutter/material.dart';
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
@@ -7,13 +9,13 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
-import 'package:dls/widgets/appbar/appbar_widget.dart';
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import 'package:dls/widgets/drop_down/drop_down_summary_widget.dart';
 
 import "../../record_ptp_mom_constants.dart";
 import "components/fc_card.dart";
+import "components/image_capture_component.dart";
 
 class RecordPtpMomScreen extends StatefulWidget {
   const RecordPtpMomScreen({super.key});
@@ -99,15 +101,32 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
                         title: "Amount",
                         subtitle: "Subtitle Text",
                         isMandatory: true,
-                        isEditable: true,
+                        isEditable: false,
                         fieldLength: 12,
                         keyBoardType: TextInputType.number,
-                        value: "",
+                        value: "123",
                         jsonKey: JsonKey.requestedLoanAmount.name,
                         labelText: "Currency",
                         isError: true,
                         helperText: "Please enter amount",
                       ),
+                      Padding(
+                        padding: const EdgeInsets.all(Constants.kPadding20),
+                        child: DottedBorder(
+                            dashPattern: [6, 6],
+                            color: Colors.grey,
+                          strokeWidth: 3,
+                            borderType: BorderType.RRect,
+                            radius: Radius.circular(8),
+                            child: ClipRRect(
+                              child: Padding(
+                                padding: const EdgeInsets.all(8),
+                                child: ImageCaptureWidget("Vehicle Image",(){}),
+                              ),
+                            ),
+                        ),
+                      )
+
                     ],
                   ),
                 ),
@@ -128,4 +147,5 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
       ),
     );
   }
-}
+
+  }

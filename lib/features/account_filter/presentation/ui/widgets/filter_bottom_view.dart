@@ -27,6 +27,7 @@ class FilterBottomView extends StatelessWidget{
                 clearAll();
               },
               title: "Clear all",
+              disabled: false,
             ),
           ),
           const SizedBox(width: 15),

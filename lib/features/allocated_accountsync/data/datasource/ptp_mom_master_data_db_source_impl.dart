@@ -8,6 +8,9 @@ abstract class PTPMOMMasterDataDBSource {
   bool storeDispositionData(List<PTPMOMDispositionDataDB> dispositionDb);
   bool storePersonContactData(List<PersonContactDataDB> personContactDb);
   bool storeVehicleWithData(List<vehicleWithDataDB> vehicleWithDb);
+  List<PTPMOMDispositionDataDB> getDispositionData();
+  List<PersonContactDataDB> getPersonContactData();
+  List<vehicleWithDataDB> getVehicleWithData();
 }
 
 class PTPMOMMasterDataDBSourceImpl implements PTPMOMMasterDataDBSource {
@@ -60,5 +63,23 @@ class PTPMOMMasterDataDBSourceImpl implements PTPMOMMasterDataDBSource {
     } catch (err) {
       return false;
     }
+  }
+
+  @override
+  List<PTPMOMDispositionDataDB> getDispositionData() {
+    var dispositionList = realm.all<PTPMOMDispositionDataDB>().toList();
+    return dispositionList;
+  }
+
+  @override
+  List<PersonContactDataDB> getPersonContactData() {
+    var personContactList = realm.all<PersonContactDataDB>().toList();
+    return personContactList;
+  }
+
+  @override
+  List<vehicleWithDataDB> getVehicleWithData() {
+    var vehicleWithList = realm.all<vehicleWithDataDB>().toList();
+    return vehicleWithList;
   }
 }

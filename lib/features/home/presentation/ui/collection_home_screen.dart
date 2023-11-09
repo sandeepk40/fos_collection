@@ -1,6 +1,5 @@
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:fos_collection/features/allocated_accountsync/data/repository_impl/ptp_mom_master_data_manager_impl.dart";
 import "package:fos_collection/features/allocated_accountsync/data/repository_impl/ptp_mom_master_data_repository_impl.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";
@@ -47,8 +46,7 @@ class _CollectionHomeScreenState extends State<CollectionHomeScreen> {
           accountSyncManager: AllocatedAccountSyncManagerImpl(
               accountSyncRepository: AllocatedAccountSyncRepositoryImpl(),
               storage: Storage.localManager),
-          ptpMOMMasterDataManager: PTPMOMMasterDataManagerImpl(
-              ptpMomMasterDataRepository: PTPMOMMasterDataRepositoryImpl()),
+          ptpmomMasterDataRepositoryImpl: PTPMOMMasterDataRepositoryImpl(),
         )..add(StartAccountSyncEvent()),
         child: Scaffold(
           appBar: AppBar(
@@ -77,20 +75,21 @@ class _CollectionHomeScreenState extends State<CollectionHomeScreen> {
                           onPressed: () {
                             Navigator.push(context,
                                 MaterialPageRoute(builder: (context) {
-                                  return AllocatedAccountsPage();
-                                }));
+                              return AllocatedAccountsPage();
+                            }));
                           },
                           child: const Text("Account Listing Page")),
                       TextButton(
                           onPressed: () {
                             Navigator.push(context,
                                 MaterialPageRoute(builder: (context) {
-                                  return BlocProvider(
-                                    create: (context) => RecordPtpMomBloc(),
-                                    child: RecordPtpMomScreen(),
-                                  );
-                                }));
-                          }, child: const Text("Record PTP/MOM")),
+                              return BlocProvider(
+                                create: (context) => RecordPtpMomBloc(),
+                                child: RecordPtpMomScreen(),
+                              );
+                            }));
+                          },
+                          child: const Text("Record PTP/MOM")),
                     ],
                   ),
                 );

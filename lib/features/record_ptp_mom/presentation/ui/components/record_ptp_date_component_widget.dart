@@ -8,8 +8,12 @@ import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/utils/date_time_helper.dart";
 
 class RecordPtpDateComponentWidget extends StatefulWidget {
-  RecordPtpDateComponentWidget({super.key, this.selectedIndex = -1});
+  RecordPtpDateComponentWidget(
+      {super.key,
+      this.selectedIndex = -1,
+      required this.numberOfNextCalenderDays});
   int selectedIndex;
+  final int numberOfNextCalenderDays;
 
   @override
   State<RecordPtpDateComponentWidget> createState() =>
@@ -46,9 +50,9 @@ class _RecordPtpDateComponentWidgetState
           child: ListView.builder(
             shrinkWrap: true,
             scrollDirection: Axis.horizontal,
-            itemCount:
-                DateTimeHelper.getNextDays(kNextEightDays, DateTime.now())
-                    .length,
+            itemCount: DateTimeHelper.getNextDays(
+                    widget.numberOfNextCalenderDays, DateTime.now())
+                .length,
             itemBuilder: (context, index) {
               return Padding(
                 padding: const EdgeInsets.only(right: Constants.kPadding10),
@@ -60,7 +64,7 @@ class _RecordPtpDateComponentWidgetState
                   },
                   child: DateComponentCircleWidget(
                     dateTime: DateTimeHelper.getNextDays(
-                        kNextEightDays, DateTime.now())[index],
+                        widget.numberOfNextCalenderDays, DateTime.now())[index],
                     isSelected: index == widget.selectedIndex ? true : false,
                   ),
                 ),

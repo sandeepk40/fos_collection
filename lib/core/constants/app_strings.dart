@@ -86,3 +86,14 @@ const String kNo = "No";
 const String FILTER_AND_SORT = "Filter & Sort";
 const String APPLY = "Apply";
 const String CLEAR_ALL = "Clear all";
+
+const String kSelectAContact = "Select one contact number";
+const String kPrimaryContact = "Primary contact no.";
+const String kAlternateContact = "Alternate contact no.";
+
+// Action for launcher
+
+const String kCallNow = "Call Now";
+const String kSMSNow = "SMS Now";
+const String kWhatsappNow = "Whatsapp Now";
+const String kPhoneCallAction = "tel://";

@@ -37,17 +37,17 @@ class CustomerDetailsEntity {
           isEnabled: !isOffline,
           contactActionItemType: ContactActionItemType.whatsApp),
       ContactActionItemEntity(
-          iconData: FOSIcons.whatsapp_icon, //sms,
+          iconData: FOSIcons.sms, //sms,
           label: kSms,
           isEnabled: !isOffline,
           contactActionItemType: ContactActionItemType.sms),
       ContactActionItemEntity(
-          iconData: FOSIcons.whatsapp_icon, //navigation,
+          iconData: FOSIcons.navigation, //navigation,
           label: kLocation,
           isEnabled: !isOffline,
           contactActionItemType: ContactActionItemType.location),
       ContactActionItemEntity(
-          iconData: FOSIcons.whatsapp_icon, //assignment,
+          iconData: FOSIcons.assignment, //assignment,
           label: kViewStatCard,
           isEnabled: !isOffline,
           contactActionItemType: ContactActionItemType.viewStatCard),
@@ -57,12 +57,12 @@ class CustomerDetailsEntity {
           isEnabled: !isOffline,
           contactActionItemType: ContactActionItemType.recordPTPMOM),
       ContactActionItemEntity(
-          iconData: FOSIcons.whatsapp_icon, //collect_payment,
+          iconData: FOSIcons.collect_payment, //collect_payment,
           label: kCollectPayment,
           isEnabled: !isOffline,
           contactActionItemType: ContactActionItemType.collectPayment),
       ContactActionItemEntity(
-          iconData: FOSIcons.whatsapp_icon, //link,
+          iconData: FOSIcons.link, //link,
           label: kPaymentLink,
           isEnabled: !isOffline,
           contactActionItemType: ContactActionItemType.paymentLink),

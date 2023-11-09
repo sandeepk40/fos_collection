@@ -4,11 +4,15 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:flutter/material.dart";
+import "package:fos_collection/core/constants/app_strings.dart";
+import "package:fos_collection/features/account_details/domain/entities/contact_number_entity.dart";
 
-import "../../../../core/constants/app_strings.dart";
+import "components/bureau_contact_number_widget.dart";
 
 class BureauContactNumberView extends StatelessWidget {
-  const BureauContactNumberView({Key? key}) : super(key: key);
+  final List<ContactNumberEntity>? bureauContactDetailsEntity;
+  const BureauContactNumberView({Key? key, this.bureauContactDetailsEntity})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +20,7 @@ class BureauContactNumberView extends StatelessWidget {
       backgroundColor: context.getColor(AppColor.primary_background_white),
       appBar: AppBarFullScreenWidget(
         titleWidget: Text(
-          kkBureauContactTitle,
+          kBureauContactTitle,
           style: Theme.of(context).textTheme.titleMedium,
         ),
         centerTitle: false,
@@ -34,6 +38,8 @@ class BureauContactNumberView extends StatelessWidget {
           },
         ),
       ),
+      body: BureauContactNumberWidget(
+          contactNumberEntity: bureauContactDetailsEntity),
     );
   }
 }

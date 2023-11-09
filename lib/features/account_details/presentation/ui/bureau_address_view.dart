@@ -6,8 +6,13 @@ import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:flutter/material.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 
+import "../../domain/entities/address_entity.dart";
+import "components/bureau_address_widget.dart";
+
 class BureauAddressView extends StatelessWidget {
-  const BureauAddressView({Key? key}) : super(key: key);
+  final List<AddressEntity>? bureauAddressEntity;
+  const BureauAddressView({Key? key, this.bureauAddressEntity})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -33,6 +38,7 @@ class BureauAddressView extends StatelessWidget {
           },
         ),
       ),
+      body: BureauAddressWidget(addressEntity: bureauAddressEntity),
     );
   }
 }

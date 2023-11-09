@@ -79,8 +79,8 @@ TableRow _buildTableRow(
             style: Theme.of(context).textTheme.labelMedium?.copyWith(
                   fontWeight:
                       (value.isBoldText ?? false) || (value.isHeader ?? false)
-                          ? FontWeight.bold
-                          : FontWeight.normal,
+                          ? FontWeight.w500
+                          : FontWeight.w400,
                   // decoration: value.isHyperLink ?? false
                   //     ? TextDecoration.underline
                   //     : TextDecoration.none,

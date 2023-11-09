@@ -19,8 +19,8 @@ class AccountDetailsEntity {
   CustomerDetailsEntity? customerDetailsEntity;
   List<PaymentHistoryEntity>? paymentHistoryEntity;
   BorrowerDetailsEntity? borrowerDetailsEntity;
-  List<CoBorrowerGuarantorEntity>? coBorrowerEntity;
-  List<CoBorrowerGuarantorEntity>? guarantorEntity;
+  List<CoBorrowerEntity>? coBorrowerEntity;
+  List<CoBorrowerEntity>? guarantorEntity;
   LoanDetailsEntity? loanDetailsEntity;
   CollateralDetailsEntity? collateralDetailsEntity;
   List<LinkedLoanEntity>? linkedLoanEntity;
@@ -49,8 +49,8 @@ class AccountDetailsEntity {
       {CustomerDetailsEntity? customerDetailsEntity,
       List<AccordionEntity>? accordionsEntity,
       List<String>? borrowerCoBorrowerTabs,
-      List<CoBorrowerGuarantorEntity>? coBorrowerEntity,
-      List<CoBorrowerGuarantorEntity>? guarantorEntity,
+      List<CoBorrowerEntity>? coBorrowerEntity,
+      List<CoBorrowerEntity>? guarantorEntity,
       bool? isOffline}) {
     return AccountDetailsEntity(
         isOffline: isOffline ?? this.isOffline,

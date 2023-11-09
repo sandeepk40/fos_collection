@@ -1,5 +1,6 @@
 import "dart:collection";
 
+import "package:fos_collection/features/account_details/domain/entities/address_entity.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/table_widget.dart";
 
 class BorrowerDetailsEntity {
@@ -126,15 +127,5 @@ class BorrowerDetailsEntity {
   }
 }
 
-class AddressEntity {
-  String? addressLine1;
-  String? addressLine2;
-  String? city;
-  String? state;
 
-  AddressEntity({this.addressLine1, this.addressLine2, this.city, this.state});
 
-  String address() {
-    return "$addressLine1, $addressLine2, $city, $state";
-  }
-}

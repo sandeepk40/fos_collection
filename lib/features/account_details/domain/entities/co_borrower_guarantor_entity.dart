@@ -1,9 +1,9 @@
 import "dart:collection";
 
+import "package:fos_collection/features/account_details/domain/entities/address_entity.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/table_widget.dart";
-import "borrower_details_entity.dart";
 
-class CoBorrowerGuarantorEntity {
+class CoBorrowerEntity {
   String? firstName;
   String? lastName;
   String? middleName;
@@ -12,7 +12,7 @@ class CoBorrowerGuarantorEntity {
   String? mobileNumber;
   String? title;
 
-  CoBorrowerGuarantorEntity(
+  CoBorrowerEntity(
       {this.firstName,
       this.lastName,
       this.middleName,

@@ -5,7 +5,7 @@ import "no_data_found_widget.dart";
 import "table_widget.dart";
 
 class CoBorrowerGuarantorWidget extends StatelessWidget {
-  final List<CoBorrowerGuarantorEntity>? coBorrowerGuarantorTableData;
+  final List<CoBorrowerEntity>? coBorrowerGuarantorTableData;
   const CoBorrowerGuarantorWidget(
       {super.key, this.coBorrowerGuarantorTableData});
 

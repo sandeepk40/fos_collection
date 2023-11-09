@@ -19,7 +19,7 @@ class _PTPMOMMasterDataApi implements PTPMOMMasterDataApi {
   String? baseUrl;
 
   @override
-  Future<PTPMOMMasterDataOfflineResp> fetchAllocatedAccountsForOffline() async {
+  Future<PTPMOMMasterDataOfflineResp> fetchPtpMomMasterData() async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};

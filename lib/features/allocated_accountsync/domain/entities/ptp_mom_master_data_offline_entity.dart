@@ -37,6 +37,5 @@ class PersonContactedDataOfflineModelEntity with EquatableMixin {
 
   PersonContactedDataOfflineModelEntity(this.name);
   @override
-  // TODO: implement props
   List<Object?> get props => [name];
 }

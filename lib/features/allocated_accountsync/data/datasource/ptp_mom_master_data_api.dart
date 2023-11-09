@@ -8,5 +8,5 @@ abstract class PTPMOMMasterDataApi {
   factory PTPMOMMasterDataApi(Dio dio) = _PTPMOMMasterDataApi;
 
   @GET("collections/v1/account/getDispositions")
-  Future<PTPMOMMasterDataOfflineResp> fetchAllocatedAccountsForOffline();
+  Future<PTPMOMMasterDataOfflineResp> fetchPtpMomMasterData();
 }

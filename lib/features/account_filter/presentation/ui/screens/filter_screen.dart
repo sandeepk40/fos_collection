@@ -1,8 +1,7 @@
 import "package:dls/assets/constants.dart";
-import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:fos_collection/core/constants/app_strings.dart";
+import "../../../../../core/constants/app_strings.dart";
 import "../widgets/main_filter_view.dart";
 import "../../../domain/entities/category_entity.dart";
 import "package:dls/colors/app_colors.dart";
@@ -42,7 +41,6 @@ class _FilterScreenState extends State<FilterScreen> {
 
   @override
   Widget build(BuildContext context) {
-    debugPrint("Build called");
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -176,7 +174,7 @@ class _FilterScreenState extends State<FilterScreen> {
   }
 
   bool checkClearAllEnabled(){
-    var isClearAllEnabled = false;
+    bool isClearAllEnabled = false;
     for (var element in widget.listOfFilterData ?? []) {
      // element.filterSelectedCount = 0;
       element.subCategories?.forEach((element2) {

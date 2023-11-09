@@ -31,7 +31,7 @@ class FilterBottomView extends StatelessWidget{
                 clearAll();
               },
               title: strClearAll,
-              disabled: disabled,
+              //disabled: disabled,
               buttonColor: disabled ? context.getColor(AppColor.primary_disabled_grey) : context.getColor(AppColor.primary_red),
               buttonPressColor: disabled ? context.getColor(AppColor.primary_disabled_grey) : context.getColor(AppColor.primary_red),
             ),

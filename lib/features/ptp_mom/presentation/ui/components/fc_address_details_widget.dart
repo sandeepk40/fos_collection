@@ -6,7 +6,7 @@ import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/cupertino.dart";
 import "package:flutter/material.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
-import '../../../../account_details/domain/entities/borrower_details_entity.dart';
+import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
 
 class FcAddressDetailsWidget extends StatelessWidget {
   AddressEntity recordPtpMomAddressEntity;
@@ -77,23 +77,5 @@ class FcAddressDetailsWidget extends StatelessWidget {
             : SizedBox(),
       ],
     );
-  }
-
-  Color getButtonFillColor(
-      bool isSelected, bool isAddressValid, BuildContext context) {
-    if (isSelected) {
-      return context.getColor(AppColor.secondary_blue);
-    }
-    if (isAddressValid != null && !isAddressValid) {
-      return context.getColor(AppColor.primary_light_grey1);
-    }
-    return context.getColor(AppColor.primary_black);
-  }
-
-  Color getButtonFocusColor(bool isAddressValid, BuildContext context) {
-    if (isAddressValid != null && !isAddressValid) {
-      return context.getColor(AppColor.primary_light_grey1);
-    }
-    return context.getColor(AppColor.primary_black);
   }
 }

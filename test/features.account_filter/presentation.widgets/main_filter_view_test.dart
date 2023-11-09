@@ -12,13 +12,12 @@ void main() {
     ];
     List<CategoryEntity>? listOfFilter = [
       CategoryEntity(name: "Collection Status",type:"CollectionStatus",subCategories: items,  viewType: 0, order: 0, isSelected: true),
+      CategoryEntity(name: "Risk Rating",type:"CollectionStatus",subCategories: items,  viewType: 0, order: 0, isSelected: true),
     ];
 
     Widget testWidget = MediaQuery(
         data: MediaQueryData(),
-        child: MaterialApp(home: Scaffold(body: MainFilterView(listOfFilter, (a){},(p0) {
-
-        },)))
+        child: MaterialApp(home: Scaffold(body: MainFilterView(listOfFilter,(value,int){}, 1)))
     );
 
     // Build the widget.
@@ -46,9 +45,7 @@ void main() {
 
     Widget testWidget = MediaQuery(
         data: MediaQueryData(),
-        child: MaterialApp(home: Scaffold(body: MainFilterView(listOfFilter, (a){},(p0) {
-
-        },)))
+        child: MaterialApp(home: Scaffold(body: MainFilterView(listOfFilter,(value,int){}, 0)))
     );
 
     // Build the widget.
@@ -76,9 +73,7 @@ void main() {
 
     Widget testWidget = MediaQuery(
         data: MediaQueryData(),
-        child: MaterialApp(home: Scaffold(body: MainFilterView(listOfFilter, (a){},(p0) {
-
-        },)))
+        child: MaterialApp(home: Scaffold(body: MainFilterView(listOfFilter,(value,int){}, 0)))
     );
 
     // Build the widget.

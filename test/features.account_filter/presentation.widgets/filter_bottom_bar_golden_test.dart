@@ -17,7 +17,7 @@ void main() {
         required SubFilterTypeEnum viewType
       }) {
 
-    return FilterBottomView(clearAll: () {  },applyFilters: (){},strClearAll: "Clear All", strApply: "Apply",);
+    return FilterBottomView(clearAll: () {  },applyFilters: (){},strClearAll: "Clear All", strApply: "Apply", disabled: false,);
   }
 
   testGoldens(

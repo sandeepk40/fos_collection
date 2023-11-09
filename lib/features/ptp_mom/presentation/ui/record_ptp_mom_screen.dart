@@ -13,6 +13,7 @@ import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import 'package:dls/widgets/drop_down/drop_down_summary_widget.dart';
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/account_details/data/model/account_details_request_model.dart";
 import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
@@ -23,6 +24,10 @@ import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_co
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_contact_mobile_widget.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_text_field_widget.dart";
 import "package:fos_collection/features/ptp_mom/record_ptp_mom_constants.dart";
+import "package:fos_collection/features/ptp_mom/presentation/ui/components/record_ptp_date_component_widget.dart";
+import "package:fos_collection/features/ptp_mom/presentation/ui/components/record_ptp_time_component_widget.dart";
+
+import "../../record_ptp_mom_constants.dart";
 import "components/fc_card.dart";
 
 class RecordPtpMomScreen extends StatefulWidget {
@@ -86,7 +91,6 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
                   ),
                   padding: EdgeInsets.symmetric(vertical: Constants.kPadding12),
                   child: Wrap(
-                    runSpacing: Constants.kSize8,
                     // to apply margin in the cross axis of the wrap
                     children: [
                       HpaNumberWidget(
@@ -334,7 +338,8 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    return Wrap(
+      runSpacing: Constants.kPadding8,
       children: [
         DropDownSummaryWidget(
           dropdownItems: [
@@ -380,6 +385,16 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
           isError: true,
           helperText: "Please enter amount",
         ),
+        Container(
+          padding: EdgeInsets.symmetric(horizontal: Constants.kPadding20),
+          child: RecordPtpDateComponentWidget(
+            numberOfNextCalenderDays: kNextEightDays,
+          ),
+        ),
+        RecordPtpTimeComponentWidget(),
+        // RecordPtpDateComponentWidget(
+        //   numberOfNextCalenderDays: 30,
+        // ),
         GestureDetector(
           onTap: () {
             _showBottomSheetAddress(context, getAddressList());

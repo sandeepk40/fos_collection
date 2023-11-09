@@ -3,12 +3,18 @@ import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/buttons/outlined_buttons/outlined_button_widget.dart";
 import "package:flutter/material.dart";
 
-class FilterBottomView extends StatelessWidget{
+class FilterBottomView extends StatelessWidget {
   final Function() clearAll;
   final Function() applyFilters;
-  final String strApply ;
-  final String strClearAll ;
-  const FilterBottomView({super.key, required this.clearAll, required this.applyFilters, required this.strApply, required this.strClearAll,});
+  final String strApply;
+  final String strClearAll;
+  const FilterBottomView({
+    super.key,
+    required this.clearAll,
+    required this.applyFilters,
+    required this.strApply,
+    required this.strClearAll,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -27,6 +33,7 @@ class FilterBottomView extends StatelessWidget{
                 clearAll();
               },
               title: "Clear all",
+              disabled: false,
             ),
           ),
           const SizedBox(width: 15),

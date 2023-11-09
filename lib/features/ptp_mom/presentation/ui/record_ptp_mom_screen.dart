@@ -21,10 +21,9 @@ import "package:fos_collection/features/allocated_accounts/allocated_accounts_co
 import "package:fos_collection/features/ptp_mom/presentation/bloc/record_ptp_mom_bloc.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_contact_address_widget.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_contact_mobile_widget.dart";
-import "package:fos_collection/features/ptp_mom/presentation/ui/components/record_ptp_date_component_widget.dart";
-import "package:fos_collection/features/ptp_mom/presentation/ui/components/record_ptp_time_component_widget.dart";
-
-import "../../record_ptp_mom_constants.dart";
+import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_date_component_widget.dart";
+import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_time_component_widget.dart";
+import "package:fos_collection/features/ptp_mom/record_ptp_mom_constants.dart";
 import "components/fc_card.dart";
 
 class RecordPtpMomScreen extends StatefulWidget {
@@ -390,13 +389,6 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
         ),
         RecordPtpTimeComponentWidget(
           selectedDateTime: DateTime.now(),
-        ),
-        Container(
-          padding: EdgeInsets.symmetric(horizontal: Constants.kPadding20),
-          child: RecordPtpDateComponentWidget(
-            numberOfNextCalenderDays: kNextOneMonth,
-            isOnlyCurrentMonth: false,
-          ),
         ),
         GestureDetector(
           onTap: () {

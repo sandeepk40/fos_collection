@@ -7,7 +7,7 @@ import "package:dls/assets/app_asset.dart";
 
 import "../../../allocated_accountsync/data/repository_impl/allocated_accountsync_manager_impl.dart";
 import "../../../allocated_accountsync/data/repository_impl/allocated_accountsync_repository_impl.dart";
-import "../../../record_ptp_mom/presentation/ui/record_ptp_mom_screen.dart";
+import "../../../ptp_mom/presentation/ui/record_ptp_mom_screen.dart";
 import "../bloc/collection_home_bloc.dart";
 import "../../../allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
 import "../../../../core/constants/app_constants.dart";

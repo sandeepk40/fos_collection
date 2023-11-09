@@ -6,14 +6,19 @@ import "package:fos_collection/core/utils/date_time_helper.dart";
 
 class RecordPtpTimeComponentWidget extends StatelessWidget {
   const RecordPtpTimeComponentWidget(
-      {super.key, this.onDropDownSelection, this.onEditableChange});
+      {super.key,
+      this.onDropDownSelection,
+      this.onEditableChange,
+      required this.selectedDateTime});
   final void Function(String? val)? onDropDownSelection;
   final void Function(bool editable)? onEditableChange;
+  final DateTime selectedDateTime;
 
   @override
   Widget build(BuildContext context) {
     return DropDownSummaryWidget(
-      dropdownItems: DateTimeHelper.generateTimeSlots(kStartTime, kEndTime),
+      dropdownItems: DateTimeHelper.generateTimeSlots(
+          kStartTime, kEndTime, selectedDateTime),
       selectedOption: "",
       title: kTime,
       jsonKey: "",

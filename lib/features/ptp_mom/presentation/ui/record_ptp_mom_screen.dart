@@ -388,7 +388,9 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
             numberOfNextCalenderDays: kNextEightDays,
           ),
         ),
-        RecordPtpTimeComponentWidget(),
+        RecordPtpTimeComponentWidget(
+          selectedDateTime: DateTime.now(),
+        ),
         Container(
           padding: EdgeInsets.symmetric(horizontal: Constants.kPadding20),
           child: RecordPtpDateComponentWidget(

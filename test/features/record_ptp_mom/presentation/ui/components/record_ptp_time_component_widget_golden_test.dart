@@ -19,6 +19,7 @@ void main() {
           RecordPtpTimeComponentWidget(
             onDropDownSelection: (String? val) {},
             onEditableChange: (bool editable) {},
+            selectedDateTime: DateTime.now(),
           ),
         );
       await tester.pumpWidgetBuilder(builder.build(),

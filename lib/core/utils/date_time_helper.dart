@@ -33,14 +33,21 @@ class DateTimeHelper {
     return dayName.toUpperCase();
   }
 
-  static List<String> generateTimeSlots(int startTime, int endTime) {
+  static List<String> generateTimeSlots(
+      int startTime, int endTime, DateTime selectedDate) {
     List<String> timeSlots = [];
     int startingHour = 0;
     startingHour = startingHour;
     TimeOfDay currentTime = TimeOfDay.fromDateTime(roundToNearestHour());
-    if (currentTime.hour >= kStartTime) {
-      startingHour = currentTime.hour;
+    if (DateTime.now().day == selectedDate.day) {
+      if (currentTime.hour >= kStartTime) {
+        startingHour = currentTime.hour;
+      }
+    } else {
+      currentTime = TimeOfDay.fromDateTime(DateTime(
+          selectedDate.year, selectedDate.month, selectedDate.day, startTime));
     }
+
     while (currentTime.hour < endTime ||
         (currentTime.hour == endTime && currentTime.minute == 0)) {
       String period = currentTime.period == DayPeriod.am ? 'AM' : 'PM';

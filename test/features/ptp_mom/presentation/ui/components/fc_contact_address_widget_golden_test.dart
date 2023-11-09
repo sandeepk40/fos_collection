@@ -1,6 +1,7 @@
 import "package:dls/theme/app_theme.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/features/account_details/domain/entities/address_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_contact_address_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
@@ -20,8 +21,6 @@ void main() {
     recordPtpMomAddressEntity.addressLine1 = "345-B, 2/7, Shanti Mahal Bldg.";
     recordPtpMomAddressEntity.addressLine2 =
         "S.K Marg,Palghar, Maharashtra 401404";
-    recordPtpMomAddressEntity.isSelected = true;
-    recordPtpMomAddressEntity.isAddressValid = true;
     listRecordPtpAdressEntity.add(recordPtpMomAddressEntity);
 
     recordPtpMomAddressEntity = AddressEntity();
@@ -29,8 +28,6 @@ void main() {
     recordPtpMomAddressEntity.addressLine1 = "345-B, 2/7, Shanti Mahal Bldg.";
     recordPtpMomAddressEntity.addressLine2 =
         "S.K Marg,Palghar, Maharashtra 401404";
-    recordPtpMomAddressEntity.isSelected = false;
-    recordPtpMomAddressEntity.isAddressValid = true;
     listRecordPtpAdressEntity.add(recordPtpMomAddressEntity);
 
     recordPtpMomAddressEntity = AddressEntity();
@@ -38,9 +35,6 @@ void main() {
     recordPtpMomAddressEntity.addressLine1 = "345-B, 2/7, Shanti Mahal Bldg.";
     recordPtpMomAddressEntity.addressLine2 =
         "S.K Marg,Palghar, Maharashtra 401404";
-    recordPtpMomAddressEntity.isSelected = false;
-    recordPtpMomAddressEntity.isAddressValid = false;
-    recordPtpMomAddressEntity.showOptionMenu = true;
     listRecordPtpAdressEntity.add(recordPtpMomAddressEntity);
 
     return listRecordPtpAdressEntity;

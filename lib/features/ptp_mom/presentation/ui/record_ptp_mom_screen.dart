@@ -30,11 +30,9 @@ import "../../../account_details/domain/entities/contact_number_entity.dart";
 import "components/fc_card.dart";
 
 class RecordPtpMomScreen extends StatefulWidget {
-  final AccountDetailsEntity? accountDetailsEntity;
   final bool isFromLandingPage;
 
-  RecordPtpMomScreen(
-      {super.key, this.accountDetailsEntity, this.isFromLandingPage = false});
+  RecordPtpMomScreen({super.key, this.isFromLandingPage = false});
 
   @override
   State<RecordPtpMomScreen> createState() => _RecordPtpMomScreenState();
@@ -95,23 +93,24 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
                     bottom: Constants.kPadding40,
                   ),
                   padding: EdgeInsets.symmetric(vertical: Constants.kPadding12),
-                  child: Wrap(
-                    // to apply margin in the cross axis of the wrap
-                    children: [
-                      HpaNumberWidget(
-                          isFromLandingPage: widget.isFromLandingPage),
-                      BlocBuilder<RecordPtpMomBloc, RecordPtpMomState>(
-                        builder: (context, state) {
-                          if (state is PtpMomFieldChangeState) {
-                            return RecordPtpMomFields(
-                                bloc: context.read<RecordPtpMomBloc>(),
-                                state: state);
-                          } else {
-                            return SizedBox();
-                          }
-                        },
-                      )
-                    ],
+                  child: BlocBuilder<RecordPtpMomBloc, RecordPtpMomState>(
+                    builder: (context, state) {
+                      if (state is PtpMomFieldChangeState) {
+                        return Wrap(
+                            // to apply margin in the cross axis of the wrap
+                            children: [
+                              //TODO: Need to add hpa number
+                              HpaNumberWidget(
+                                  isFromLandingPage: widget.isFromLandingPage,
+                                  hpaNumber: "7373893939393"),
+                              RecordPtpMomFields(
+                                  bloc: context.read<RecordPtpMomBloc>(),
+                                  state: state)
+                            ]);
+                      } else {
+                        return Center(child: CircularProgressIndicator());
+                      }
+                    },
                   ),
                 ),
               ),
@@ -135,8 +134,9 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
 
 class HpaNumberWidget extends StatefulWidget {
   final bool isFromLandingPage;
+  final String hpaNumber;
 
-  HpaNumberWidget({required this.isFromLandingPage});
+  HpaNumberWidget({required this.isFromLandingPage, required this.hpaNumber});
 
   @override
   State<HpaNumberWidget> createState() => _HpaNumberWidgetState();
@@ -149,7 +149,9 @@ class _HpaNumberWidgetState extends State<HpaNumberWidget> {
 
   @override
   Widget build(BuildContext context) {
-    if (!widget.isFromLandingPage) searchHpaNumberController.text = "364674848";
+    if (!widget.isFromLandingPage) {
+      searchHpaNumberController.text = widget.hpaNumber;
+    }
 
     return OutlinedTextFieldWidget(
       isMandatory: true,

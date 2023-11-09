@@ -139,6 +139,7 @@ Future? performActionOnClick(int index, BuildContext context,
             create: (context) => RecordPtpMomBloc(),
             child: RecordPtpMomScreen(
               accountDetailsEntity: accountDetailsEntity,
+              isFromLandingPage: false,
             ),
           );
         }));

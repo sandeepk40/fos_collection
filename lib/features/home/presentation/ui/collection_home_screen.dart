@@ -83,7 +83,9 @@ class _CollectionHomeScreenState extends State<CollectionHomeScreen> {
                                 MaterialPageRoute(builder: (context) {
                               return BlocProvider(
                                 create: (context) => RecordPtpMomBloc(),
-                                child: RecordPtpMomScreen(),
+                                child: RecordPtpMomScreen(
+                                  isFromLandingPage: false,
+                                ),
                               );
                             }));
                           },

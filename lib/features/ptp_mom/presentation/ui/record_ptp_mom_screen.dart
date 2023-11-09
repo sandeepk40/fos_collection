@@ -1,5 +1,6 @@
 import "package:dls/assets/json_key.dart";
 import "package:dls/widgets/text_field/generic_text_field_widget.dart";
+import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_currency_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget.dart";
 import 'package:flutter/material.dart';
@@ -40,6 +41,12 @@ class RecordPtpMomScreen extends StatefulWidget {
 }
 
 class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
+  @override
+  void initState() {
+    context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent());
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -93,24 +100,17 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
                     children: [
                       HpaNumberWidget(
                           isFromLandingPage: widget.isFromLandingPage),
-                      widget.isFromLandingPage
-                          ? BlocBuilder<RecordPtpMomBloc, RecordPtpMomState>(
-                              builder: (context, state) {
-                                if (state
-                                    is RecordPtpAccountDetailsCompletedState) {
-                                  return RecordPtpMomFields(
-                                      accountDetailsEntity:
-                                          state.accountDetailsEntity);
-                                } else {
-                                  return Expanded(
-                                    child: SizedBox(),
-                                  );
-                                }
-                              },
-                            )
-                          : RecordPtpMomFields(
-                              accountDetailsEntity:
-                                  widget.accountDetailsEntity),
+                      BlocBuilder<RecordPtpMomBloc, RecordPtpMomState>(
+                        builder: (context, state) {
+                          if (state is PtpMomFieldChangeState) {
+                            return RecordPtpMomFields(
+                                bloc: context.read<RecordPtpMomBloc>(),
+                                state: state);
+                          } else {
+                            return SizedBox();
+                          }
+                        },
+                      )
                     ],
                   ),
                 ),
@@ -195,94 +195,33 @@ class _HpaNumberWidgetState extends State<HpaNumberWidget> {
 }
 
 class RecordPtpMomFields extends StatefulWidget {
-  final AccountDetailsEntity? accountDetailsEntity;
+  final RecordPtpMomBloc bloc;
+  final PtpMomFieldChangeState state;
 
-  RecordPtpMomFields({required this.accountDetailsEntity});
+  RecordPtpMomFields({required this.bloc, required this.state});
 
   @override
   State<RecordPtpMomFields> createState() => _RecordPtpMomFieldsState();
 }
 
 class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
-  List<AddressEntity> listRecordPtpAdressEntity = [];
-  List<ContactNumberEntity> listContacts = [];
-
   final TextEditingController chooseAddressTextController =
       TextEditingController();
   final TextEditingController chooseContactTextController =
       TextEditingController();
 
-  List<ContactNumberEntity> getContactsList() {
-    if (listContacts.isEmpty) {
-      ContactNumberEntity contactEntity;
-      contactEntity = ContactNumberEntity();
-      contactEntity.type = "Mobile number";
-      contactEntity.phoneNumber = "9769576841";
-      contactEntity.isSelected = false;
-      contactEntity.isNumberValid = true;
-      listContacts.add(contactEntity);
-
-      contactEntity = ContactNumberEntity();
-      contactEntity.type = "Alternate mobile no.";
-      contactEntity.phoneNumber = "9769576841";
-      contactEntity.isSelected = false;
-      contactEntity.isNumberValid = true;
-      listContacts.add(contactEntity);
-
-      contactEntity = ContactNumberEntity();
-      contactEntity.type = "Office landline";
-      contactEntity.phoneNumber = "9769576841";
-      contactEntity.isSelected = false;
-      contactEntity.isNumberValid = false;
-      listContacts.add(contactEntity);
-    }
-    return listContacts;
+  @override
+  void initState() {
+    super.initState();
   }
 
-  List<AddressEntity> getAddressList() {
-    if (listRecordPtpAdressEntity.isEmpty) {
-      AddressEntity recordPtpMomAddressEntity;
-      recordPtpMomAddressEntity = AddressEntity();
-      recordPtpMomAddressEntity.type = "Permanent address";
-      recordPtpMomAddressEntity.addressLine1 = "345-B, 2/7, Shanti Mahal Bldg.";
-      recordPtpMomAddressEntity.addressLine2 =
-          "S.K Marg,Palghar, Maharashtra 401404";
-      recordPtpMomAddressEntity.isSelected = true;
-      recordPtpMomAddressEntity.isAddressValid = true;
-      listRecordPtpAdressEntity.add(recordPtpMomAddressEntity);
-
-      recordPtpMomAddressEntity = AddressEntity();
-      recordPtpMomAddressEntity.type = "Current address";
-      recordPtpMomAddressEntity.addressLine1 = "345-B, 2/7, Shanti Mahal Bldg.";
-      recordPtpMomAddressEntity.addressLine2 =
-          "S.K Marg,Palghar, Maharashtra 401404";
-      recordPtpMomAddressEntity.isSelected = false;
-      recordPtpMomAddressEntity.isAddressValid = true;
-      listRecordPtpAdressEntity.add(recordPtpMomAddressEntity);
-
-      recordPtpMomAddressEntity = AddressEntity();
-      recordPtpMomAddressEntity.type = "Office address";
-      recordPtpMomAddressEntity.addressLine1 = "345-B, 2/7, Shanti Mahal Bldg.";
-      recordPtpMomAddressEntity.addressLine2 =
-          "S.K Marg,Palghar, Maharashtra 401404";
-      recordPtpMomAddressEntity.isSelected = false;
-      recordPtpMomAddressEntity.isAddressValid = false;
-      recordPtpMomAddressEntity.showOptionMenu = true;
-      listRecordPtpAdressEntity.add(recordPtpMomAddressEntity);
-
-      recordPtpMomAddressEntity = AddressEntity();
-      recordPtpMomAddressEntity.type = "Permanent address";
-      recordPtpMomAddressEntity.addressLine1 = "345-B, 2/7, Shanti Mahal Bldg.";
-      recordPtpMomAddressEntity.addressLine2 =
-          "S.K Marg,Palghar, Maharashtra 401404";
-      recordPtpMomAddressEntity.isSelected = false;
-      recordPtpMomAddressEntity.isAddressValid = true;
-      listRecordPtpAdressEntity.add(recordPtpMomAddressEntity);
-    }
-    return listRecordPtpAdressEntity;
+  @override
+  void dispose() {
+    // widget.bloc.close();
+    super.dispose();
   }
 
-  Future? _showBottomSheetAddress(
+  void _showBottomSheetAddress(
       BuildContext context, List<AddressEntity> listAdressEntity) {
     showModalBottomSheet(
       shape: const RoundedRectangleBorder(
@@ -297,18 +236,22 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
         return FcContactAddressWidget(
           listAdressEntity: listAdressEntity,
           onAddressSelection: (selectedAddress, index) {
-            listAdressEntity[index].isSelected = selectedAddress.isSelected;
-            setState(() {
-              chooseAddressTextController.text =
-                  listAdressEntity[index].type.toString();
-            });
+            widget.bloc.add(PtpMomFieldChangeEvent(
+              selectField: PtpMomFieldSelect.address,
+              addressEntity: listAdressEntity[index],
+            ));
+            // listAdressEntity[index].isSelected = selectedAddress.isSelected;
+            // setState(() {
+            //   chooseAddressTextController.text =
+            //       listAdressEntity[index].type.toString();
+            // });
           },
         );
       },
     );
   }
 
-  Future? _showBottomSheetContact(
+  void _showBottomSheetContact(
       BuildContext context, List<ContactNumberEntity> listContactsEntity) {
     showModalBottomSheet(
       shape: const RoundedRectangleBorder(
@@ -323,11 +266,15 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
         return FcContactMobileWidget(
           listContactEntity: listContactsEntity,
           onContactSelection: (selectedAddress, index) {
-            listContactsEntity[index].isSelected = selectedAddress.isSelected;
-            setState(() {
-              chooseContactTextController.text =
-                  listContactsEntity[index].type.toString();
-            });
+            widget.bloc.add(PtpMomFieldChangeEvent(
+              selectField: PtpMomFieldSelect.contact,
+              contactEntity: listContactsEntity[index],
+            ));
+            // listContactsEntity[index].isSelected = selectedAddress.isSelected;
+            // setState(() {
+            //   chooseContactTextController.text =
+            //       listContactsEntity[index].type.toString();
+            // });
           },
         );
       },
@@ -336,38 +283,52 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
 
   @override
   Widget build(BuildContext context) {
+    chooseAddressTextController.text =
+        widget.state.selectedAddress?.type.toString() ?? "";
+    chooseContactTextController.text =
+        widget.state.selectedContact?.type.toString() ?? "";
+
     return Wrap(
       runSpacing: Constants.kPadding8,
       children: [
-        DropDownSummaryWidget(
-          dropdownItems: [
-            "Customer",
-            "Customer Relative/ Friend/ Other",
-            "Office staff",
-            "Neighbour",
-            "Co-borrower"
-          ],
-          selectedOption: "",
-          title: "Person contacted",
-          jsonKey: "",
-          isEditable: true,
-          onDropDownSelection: (String? selection) {},
-          onEditableChange: (bool editable) {},
-          isMandatory: true,
-        ),
-        DropDownSummaryWidget(
+        if (widget.state.isShowPersonContact == true) ...[
+          DropdownWidget(
+            dropdownItems: [
+              "Customer",
+              "Customer Relative/ Friend/ Other",
+              "Office staff",
+              "Neighbour",
+              "Co-borrower"
+            ],
+            selectedItem: "",
+            labelText: "Person contacted",
+            jsonKey: "",
+            isEditable: true,
+            onDropDownSelection: (String? selection) {},
+            // onEditableChange: (bool editable) {},
+            isMandatory: true,
+            // isError: true,
+            // helperIconData: FOSIcons.error_icon,
+            // helperText: "Enter Person Contacted",
+          ),
+        ],
+        // DropDownSummaryWidget
+        DropdownWidget(
           dropdownItems: [
             "Promise to pay",
             "Promise to pay - Walk-in to branch",
             "Follow up"
           ],
-          selectedOption: "",
-          title: "Disposition",
+          selectedItem: "",
+          labelText: "Disposition",
           jsonKey: "",
           isEditable: true,
           onDropDownSelection: (String? selection) {},
-          onEditableChange: (bool editable) {},
+          // onEditableChange: (bool editable) {},
           isMandatory: true,
+          // isError: true,
+          // helperIconData: FOSIcons.error_icon,
+          // helperText: "Enter Person Contacted",
         ),
         OutlinedTextFieldCurrencyWidget(
           prefixText: " ₹ ",
@@ -380,8 +341,8 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
           value: "",
           jsonKey: JsonKey.requestedLoanAmount.name,
           labelText: "Currency",
-          isError: true,
-          helperText: "Please enter amount",
+          // isError: true,
+          // helperText: "Please enter amount",
         ),
         Container(
           padding: EdgeInsets.symmetric(horizontal: Constants.kPadding20),
@@ -394,7 +355,7 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
         ),
         GestureDetector(
           onTap: () {
-            _showBottomSheetAddress(context, getAddressList());
+            _showBottomSheetAddress(context, widget.state.addresses);
           },
           child: FcTextField(
             disabledBackgroundWhite: true,
@@ -417,7 +378,7 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
         ),
         GestureDetector(
           onTap: () {
-            _showBottomSheetContact(context, getContactsList());
+            _showBottomSheetContact(context, widget.state.contacts);
           },
           child: FcTextField(
             isMandatory: true,

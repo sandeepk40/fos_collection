@@ -7,14 +7,25 @@ abstract class RecordPtpMomEvent extends Equatable {
 class OnSearchIconTapEvent extends RecordPtpMomEvent {
   final AccountDetailsRequestModel? accountDetailsRequestModel;
 
-  const OnSearchIconTapEvent(
-      {this.accountDetailsRequestModel});
+  const OnSearchIconTapEvent({this.accountDetailsRequestModel});
 
   @override
   List<Object?> get props => [accountDetailsRequestModel];
 }
 
-class FieldChangeEvent extends RecordPtpMomEvent {
+enum PtpMomFieldSelect { address, contact }
+
+class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
+  final PtpMomFieldSelect? selectField;
+  final AddressEntity? addressEntity;
+  final ContactNumberEntity? contactEntity;
+
+  PtpMomFieldChangeEvent({
+    this.selectField,
+    this.addressEntity,
+    this.contactEntity
+  });
+
   @override
-  List<Object?> get props => [];
+  List<Object?> get props => [selectField, addressEntity, contactEntity];
 }

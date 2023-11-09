@@ -1,5 +1,6 @@
 import "dart:collection";
 import "dart:core";
+import "package:fos_collection/core/utils/common_utils.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/table_widget.dart";
 
 import "../../../../core/collection_enums.dart";
@@ -55,7 +56,7 @@ class AccountDetailsEntity {
       List<CoBorrowerEntity>? guarantorEntity,
       bool? isOffline}) {
     return AccountDetailsEntity(
-        hpaNumber: hpaNumber ?? this.hpaNumber,
+        hpaNumber: hpaNumber ?? "",
         isOffline: isOffline ?? this.isOffline,
         borrowerDetailsEntity: borrowerDetailsEntity,
         borrowerCoBorrowerTabs:
@@ -131,13 +132,28 @@ class AccountDetailsEntity {
       TableCell(cellText: kNpcBdDlCaseCount, isHeader: true),
       TableCell(cellText: kAmountOverdue, isHeader: true)
     ];
+    double noOfAccountsTotal = 0.00;
+    double caseCountTotal = 0.00;
+    double amountOverDueTotal = 0.00;
+
     linkedLoanEntity?.forEach((linkedLoanData) {
+      noOfAccountsTotal += (linkedLoanData.noOfAccounts ?? 0.00);
+      caseCountTotal += (linkedLoanData.caseCount ?? 0.00);
+      amountOverDueTotal += (linkedLoanData.amountOverdue ?? 0.00);
+
       data["${linkedLoanData.businessLine}"] = [
         TableCell(cellText: "${linkedLoanData.noOfAccounts}"),
         TableCell(cellText: "${linkedLoanData.caseCount}"),
         TableCell(cellText: "₹${linkedLoanData.amountOverdue}")
       ];
     });
+    data[kTotal] = [
+      TableCell(cellText: "$noOfAccountsTotal", isBoldText: true),
+      TableCell(cellText: "$caseCountTotal", isBoldText: true),
+      TableCell(
+          cellText: "${CommonUtils.formatAmountWithCommas(amountOverDueTotal)}",
+          isBoldText: true)
+    ];
     return data;
   }
 }

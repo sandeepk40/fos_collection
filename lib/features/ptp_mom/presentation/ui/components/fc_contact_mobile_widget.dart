@@ -12,7 +12,7 @@ import "package:fos_collection/features/allocated_accounts/allocated_accounts_co
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_contact_details_widget.dart";
 
 class FcContactMobileWidget extends StatefulWidget {
-  final List<ContactEntity> listContactEntity;
+  final List<ContactNumberEntity> listContactEntity;
   final Function? onContactSelection;
 
   const FcContactMobileWidget(
@@ -41,11 +41,6 @@ class _RecordPtpMomAddressWidgetState extends State<FcContactMobileWidget> {
                         kChooseContactNumber,
                         style: AppFonts.georamaSemiBold16,
                       ),
-                      SizedBox(height: Constants.kSize5),
-                      Text(
-                        kShowingAllContactDetails,
-                        style: AppFonts.georamaRegular12,
-                      ),
                     ],
                   ),
                 ),
@@ -62,44 +57,15 @@ class _RecordPtpMomAddressWidgetState extends State<FcContactMobileWidget> {
               ],
             ),
             Padding(
-              padding: const EdgeInsets.only(top: Constants.kSize10),
+              padding: const EdgeInsets.only(top: Constants.kSize10,bottom: Constants.kSize20),
               child: Divider(
                 thickness: 1,
                 color: kLightGreyColor,
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.only(
-                  top: Constants.kSize10, bottom: Constants.kSize10),
-              child: Row(
-                children: [
-                  IconButton(
-                    icon: Icon(
-                      FOSIcons.plus_icon,
-                      size: Constants.kSize16,
-                      color: context.getColor(AppColor.primary_disabled_grey),
-                      semanticLabel: AllocatedAccountsConstants.kMenuIconLabel,
-                    ),
-                    onPressed: () {},
-                  ),
-                  Text(
-                    kAddContactNumber,
-                    style: AppFonts.georamaMedium14.copyWith(
-                        color:
-                        context.getColor(AppColor.primary_disabled_grey)),
-                  ),
-                ],
-              ),
-            ),
             ListView.separated(
               separatorBuilder: (BuildContext context, int index) {
-                return Padding(
-                  padding: const EdgeInsets.all(Constants.kSize10),
-                  child: Divider(
-                    thickness: Constants.kSize1_2,
-                    color: kLightGreyColor,
-                  ),
-                );
+                return SizedBox();
               },
               physics: NeverScrollableScrollPhysics(),
               itemBuilder: (context, index) {

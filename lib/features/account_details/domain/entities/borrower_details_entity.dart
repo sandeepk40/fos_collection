@@ -108,7 +108,7 @@ class AddressEntity {
   }
 }
 
-class ContactEntity {
+class ContactNumberEntity {
   String? phoneNumber;
   String? type;
   bool isNumberValid = false;

@@ -1,4 +1,5 @@
 import "package:dls/assets/json_key.dart";
+import "package:dls/widgets/text_field/generic_text_field_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_currency_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget.dart";
 import 'package:flutter/material.dart';
@@ -20,8 +21,8 @@ import "package:fos_collection/features/allocated_accounts/allocated_accounts_co
 import "package:fos_collection/features/ptp_mom/presentation/bloc/record_ptp_mom_bloc.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_contact_address_widget.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_contact_mobile_widget.dart";
-
-import "../../record_ptp_mom_constants.dart";
+import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_text_field_widget.dart";
+import "package:fos_collection/features/ptp_mom/record_ptp_mom_constants.dart";
 import "components/fc_card.dart";
 
 class RecordPtpMomScreen extends StatefulWidget {
@@ -29,7 +30,7 @@ class RecordPtpMomScreen extends StatefulWidget {
   final bool isFromLandingPage;
 
   RecordPtpMomScreen(
-      {super.key, this.accountDetailsEntity, this.isFromLandingPage = true});
+      {super.key, this.accountDetailsEntity, this.isFromLandingPage = false});
 
   @override
   State<RecordPtpMomScreen> createState() => _RecordPtpMomScreenState();
@@ -202,31 +203,31 @@ class RecordPtpMomFields extends StatefulWidget {
 
 class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
   List<AddressEntity> listRecordPtpAdressEntity = [];
-  List<ContactEntity> listContacts = [];
+  List<ContactNumberEntity> listContacts = [];
 
   final TextEditingController chooseAddressTextController =
       TextEditingController();
   final TextEditingController chooseContactTextController =
       TextEditingController();
 
-  List<ContactEntity> getContactsList() {
+  List<ContactNumberEntity> getContactsList() {
     if (listContacts.isEmpty) {
-      ContactEntity contactEntity;
-      contactEntity = ContactEntity();
+      ContactNumberEntity contactEntity;
+      contactEntity = ContactNumberEntity();
       contactEntity.type = "Mobile number";
       contactEntity.phoneNumber = "9769576841";
       contactEntity.isSelected = false;
       contactEntity.isNumberValid = true;
       listContacts.add(contactEntity);
 
-      contactEntity = ContactEntity();
+      contactEntity = ContactNumberEntity();
       contactEntity.type = "Alternate mobile no.";
       contactEntity.phoneNumber = "9769576841";
       contactEntity.isSelected = false;
       contactEntity.isNumberValid = true;
       listContacts.add(contactEntity);
 
-      contactEntity = ContactEntity();
+      contactEntity = ContactNumberEntity();
       contactEntity.type = "Office landline";
       contactEntity.phoneNumber = "9769576841";
       contactEntity.isSelected = false;
@@ -306,7 +307,7 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
   }
 
   Future? _showBottomSheetContact(
-      BuildContext context, List<ContactEntity> listContactsEntity) {
+      BuildContext context, List<ContactNumberEntity> listContactsEntity) {
     showModalBottomSheet(
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
@@ -383,11 +384,10 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
           onTap: () {
             _showBottomSheetAddress(context, getAddressList());
           },
-          child: OutlinedTextFieldWidget(
+          child: FcTextField(
+            disabledBackgroundWhite: true,
             isMandatory: true,
-            labelText: chooseAddressTextController.text.isNotEmpty
-                ? chooseAddressTextController.text
-                : kChooseAddress,
+            labelText: kChooseAddress,
             hintText: "",
             readOnly: true,
             editEnabled: false,
@@ -407,13 +407,12 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
           onTap: () {
             _showBottomSheetContact(context, getContactsList());
           },
-          child: OutlinedTextFieldWidget(
+          child: FcTextField(
             isMandatory: true,
-            labelText: chooseContactTextController.text.isNotEmpty
-                ? chooseContactTextController.text
-                : kChooseNumberContacted,
+            labelText: kChooseNumberContacted,
             hintText: "",
             readOnly: true,
+            disabledBackgroundWhite: true,
             editEnabled: false,
             textEditingController: chooseContactTextController,
             trailingIcon: IconButton(

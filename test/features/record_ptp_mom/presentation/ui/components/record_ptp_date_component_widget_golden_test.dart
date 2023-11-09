@@ -1,7 +1,7 @@
 import "package:dls/theme/app_theme.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
-import 'package:fos_collection/features/ptp_mom/presentation/ui/components/record_ptp_date_component_widget.dart';
+import "package:fos_collection/features/ptp_mom/presentation/ui/components/record_ptp_date_component_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {
@@ -17,12 +17,15 @@ void main() {
       builder
         ..addScenario(
           "",
-          RecordPtpDateComponentWidget(),
+          RecordPtpDateComponentWidget(
+            numberOfNextCalenderDays: 8,
+          ),
         )
         ..addScenario(
           "",
           RecordPtpDateComponentWidget(
             selectedIndex: 0,
+            numberOfNextCalenderDays: 8,
           ),
         );
       await tester.pumpWidgetBuilder(builder.build(),

@@ -88,7 +88,6 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
                   ),
                   padding: EdgeInsets.symmetric(vertical: Constants.kPadding12),
                   child: Wrap(
-                    runSpacing: Constants.kSize8,
                     // to apply margin in the cross axis of the wrap
                     children: [
                       HpaNumberWidget(
@@ -336,7 +335,8 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    return Wrap(
+      runSpacing: Constants.kPadding8,
       children: [
         DropDownSummaryWidget(
           dropdownItems: [
@@ -382,13 +382,16 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
           isError: true,
           helperText: "Please enter amount",
         ),
-        RecordPtpDateComponentWidget(
-          numberOfNextCalenderDays: kNextEightDays,
+        Container(
+          padding: EdgeInsets.symmetric(horizontal: Constants.kPadding20),
+          child: RecordPtpDateComponentWidget(
+            numberOfNextCalenderDays: kNextEightDays,
+          ),
         ),
         RecordPtpTimeComponentWidget(),
-        RecordPtpDateComponentWidget(
-          numberOfNextCalenderDays: 30,
-        ),
+        // RecordPtpDateComponentWidget(
+        //   numberOfNextCalenderDays: 30,
+        // ),
         GestureDetector(
           onTap: () {
             _showBottomSheetAddress(context, getAddressList());

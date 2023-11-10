@@ -1,11 +1,11 @@
 import "dart:collection";
 
 import "package:dls/assets/constants.dart";
-import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import 'package:fos_collection/core/constants/app_strings.dart';
 import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
 import "../repayment_schedule_view.dart";
+import "no_data_found_widget.dart";
 import "table_widget.dart" as tableWidget;
 
 class LoanDetailsWidget extends StatelessWidget {
@@ -16,17 +16,19 @@ class LoanDetailsWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(Constants.kSize24),
-      child: SingleChildScrollView(
-        child: Column(
-          children: [
-            tableWidget.TableWidget(
-              keyValueHash:
-                  accountDetailsEntity.loanDetailsEntity!.loanDetails(),
-              callBacksMap: getCallBacksMap(),
-            ),
-          ],
-        ),
-      ),
+      child: accountDetailsEntity.loanDetailsEntity != null
+          ? SingleChildScrollView(
+              child: Column(
+                children: [
+                  tableWidget.TableWidget(
+                    keyValueHash:
+                        accountDetailsEntity.loanDetailsEntity!.loanDetails(),
+                    callBacksMap: getCallBacksMap(),
+                  ),
+                ],
+              ),
+            )
+          : NoDataFoundWidget(),
     );
   }
 
@@ -41,13 +43,10 @@ class LoanDetailsWidget extends StatelessWidget {
   }
 
   void onViewTap(BuildContext context) {
-    if (kDebugMode) {
-      print("onViewTap clicked...");
-      Navigator.push(context, MaterialPageRoute(builder: (context) {
-        return RepaymentScheduleView(
-          loanDetailsEntity: accountDetailsEntity.loanDetailsEntity,
-        );
-      }));
-    }
+    Navigator.push(context, MaterialPageRoute(builder: (context) {
+      return RepaymentScheduleView(
+        loanDetailsEntity: accountDetailsEntity.loanDetailsEntity,
+      );
+    }));
   }
 }

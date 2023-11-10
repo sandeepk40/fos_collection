@@ -36,7 +36,6 @@ class FilterBottomView extends StatelessWidget {
               onButtonPress: () {
                 clearAll();
               },
-              disabled: false,
               title: strClearAll,
             ),
           ),

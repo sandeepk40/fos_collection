@@ -5,8 +5,6 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/cupertino.dart";
 import "package:flutter/material.dart";
-import "package:fos_collection/core/constants/app_strings.dart";
-import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
 
 import "../../../../account_details/domain/entities/address_entity.dart";
 

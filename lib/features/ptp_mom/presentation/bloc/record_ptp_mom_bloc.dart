@@ -120,7 +120,9 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
         recordPtpMomEntity.amount = event.amount;
         break;
       case PtpMomFieldSelect.date:
-        if (event.date != null && recordPtpMomEntity.date != null && DateTimeHelper.isSameDay(event.date!, recordPtpMomEntity.date!)) {
+        if (event.date != null &&
+            recordPtpMomEntity.date != null &&
+            DateTimeHelper.isSameDay(event.date!, recordPtpMomEntity.date!)) {
           return;
         } else {
           recordPtpMomEntity.date = event.date;
@@ -141,6 +143,11 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
       case PtpMomFieldSelect.contact:
         recordPtpMomEntity.selectContactEntity = event.selectContactEntity;
         break;
+      case PtpMomFieldSelect.comments:
+        recordPtpMomEntity.comments = event.comments;
+        return;
+      default:
+        return;
     }
 
     _updateUIBasedOnFields(emit);
@@ -148,9 +155,12 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
 
   void _updateUIBasedOnFields(Emitter<RecordPtpMomState> emit) {
     // Validation for showing error below.
-    // if (recordPtpMomEntity.amount < 500) {
-    //
-    // }
+    String? amountError;
+    if (recordPtpMomEntity.amount == null) {
+      amountError = "Please Enter Amount";
+    } else if (recordPtpMomEntity.amount! > 500.0) {
+      amountError = "PTP amt. cannot be more than overdue amt.";
+    }
     emit(PtpMomFieldChangeState(
       accountDetailsEntity: recordPtpMomEntity.accountDetailsEntity,
       modeOfContact: recordPtpMomEntity.modeOfContact,
@@ -169,6 +179,8 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
       selectAddressEntity: recordPtpMomEntity.selectAddressEntity,
       contactEntities: recordPtpMomEntity.getContactsList(),
       selectContactEntity: recordPtpMomEntity.selectContactEntity,
+      comments: recordPtpMomEntity.comments,
+      amountError: amountError,
     ));
   }
 }

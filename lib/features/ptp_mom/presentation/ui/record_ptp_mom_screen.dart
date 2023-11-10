@@ -324,7 +324,7 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
                 .toList(),
             selectedItem: widget.state.selectPersonContactedEntity?.name ?? "",
             labelText: "Person contacted",
-            jsonKey: "",
+            jsonKey: "FC_Person_contacted",
             isEditable: true,
             onDropDownSelection: (String? selection) {
               PersonContactedDataOfflineModelEntity? selectedValue;
@@ -350,7 +350,7 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
               widget.state.dispositionEntities.map((e) => e.name).toList(),
           selectedItem: widget.state.selectDispositionEntity?.name ?? "",
           labelText: "Disposition",
-          jsonKey: "",
+          jsonKey: "FC_Disposition",
           isEditable: true,
           onDropDownSelection: (String? selection) {
             DispositionDataOfflineModelEntity? selectedValue;
@@ -378,7 +378,7 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
           fieldLength: 12,
           keyBoardType: TextInputType.number,
           value: "",
-          jsonKey: "",
+          jsonKey: "FC_Amount",
           labelText: "Currency",
           // isError: true,
           // helperText: "Please enter amount",
@@ -436,6 +436,9 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
               ),
               onPressed: () {},
             ),
+            // isError: true,
+            // helperIconData: FOSIcons.error_icon,
+            // helperText: "Choose Address",
           ),
         ),
         GestureDetector(
@@ -459,13 +462,21 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
               ),
               onPressed: () {},
             ),
+            // isError: true,
+            // helperIconData: FOSIcons.error_icon,
+            // helperText: "Choose Contact",
           ),
         ),
         TextAreaWithCharacterCountWidget(
           textEditingController: addCommentTextController,
           maxLength: 50,
           maxLines: 5, // set more than 1 if textarea is required
-          onSelected: (value) {},
+          onSelected: (selectedValue) {
+            widget.bloc.add(PtpMomFieldChangeEvent(
+              selectField: PtpMomFieldSelect.comments,
+              comments: selectedValue,
+            ));
+          },
         )
       ],
     );

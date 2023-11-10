@@ -28,6 +28,7 @@ enum PtpMomFieldSelect {
   time,
   address,
   contact,
+  comments,
 }
 
 class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
@@ -40,6 +41,7 @@ class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
   final String? time;
   final AddressEntity? selectAddressEntity;
   final ContactNumberEntity? selectContactEntity;
+  final String? comments;
 
   PtpMomFieldChangeEvent({
     this.selectField,
@@ -51,6 +53,7 @@ class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
     this.time,
     this.selectAddressEntity,
     this.selectContactEntity,
+    this.comments,
   });
 
   @override
@@ -59,7 +62,11 @@ class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
         selectModeOfContact,
         selectPersonContactedEntity,
         selectDispositionEntity,
+        amount,
+        date,
+        time,
         selectAddressEntity,
         selectContactEntity,
+        comments,
       ];
 }

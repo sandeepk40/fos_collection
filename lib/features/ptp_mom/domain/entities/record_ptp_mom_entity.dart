@@ -30,6 +30,8 @@ class RecordPtpMomEntity with EquatableMixin {
   List<ContactNumberEntity> contactEntities = [];
   ContactNumberEntity? selectContactEntity;
 
+  String? comments;
+
   @override
   List<Object?> get props => [
         accountDetailsEntity,
@@ -48,6 +50,7 @@ class RecordPtpMomEntity with EquatableMixin {
         selectAddressEntity,
         contactEntities,
         selectContactEntity,
+        comments,
       ];
 
   // Samples

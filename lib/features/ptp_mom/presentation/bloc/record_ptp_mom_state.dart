@@ -43,6 +43,10 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
   final List<ContactNumberEntity> contactEntities;
   final ContactNumberEntity? selectContactEntity;
 
+  final String? comments;
+
+  final String? amountError;
+
   PtpMomFieldChangeState({
     this.accountDetailsEntity,
     required this.modeOfContact,
@@ -60,25 +64,29 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
     this.selectAddressEntity,
     required this.contactEntities,
     this.selectContactEntity,
+    this.comments,
+    this.amountError,
   });
 
   @override
   List<Object?> get props => [
-    accountDetailsEntity,
-    modeOfContact,
-    selectModeOfContact,
-    personContactedEntities,
-    selectPersonContactedEntity,
-    dispositionEntities,
-    selectDispositionEntity,
-    amount,
-    date,
-    time,
-    vehicleWithEntities,
-    selectVehicleWithEntity,
-    addressEntities,
-    selectAddressEntity,
-    contactEntities,
-    selectContactEntity,
-  ];
+        accountDetailsEntity,
+        modeOfContact,
+        selectModeOfContact,
+        personContactedEntities,
+        selectPersonContactedEntity,
+        dispositionEntities,
+        selectDispositionEntity,
+        amount,
+        date,
+        time,
+        vehicleWithEntities,
+        selectVehicleWithEntity,
+        addressEntities,
+        selectAddressEntity,
+        contactEntities,
+        selectContactEntity,
+        comments,
+        amountError,
+      ];
 }

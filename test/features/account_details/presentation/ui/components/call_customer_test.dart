@@ -1,12 +1,11 @@
 import "package:dio/dio.dart";
 import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/address_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/customer_details_entity.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
-import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart"
-as borrower_details;
 
 class CallCustomerScenario{
   int checkForSingleContact(BorrowerDetailsEntity? borrowerDetailsEntity) {
@@ -57,7 +56,7 @@ void main() {
           firstName: "Sachin",
           lastName: "Saxena",
           middleName: ""),
-      borrowerDetailsEntity: borrower_details.BorrowerDetailsEntity(
+      borrowerDetailsEntity: BorrowerDetailsEntity(
           isIndividual: true,
           borrowerTitle: "Basic Profile",
           firstName: "Sachin",
@@ -66,17 +65,17 @@ void main() {
           fatherName: "",
           mobileNumber: "9067588345",
           altMobileNumber: "",
-          currentAddress: borrower_details.AddressEntity(
+          currentAddress: AddressEntity(
               addressLine1: "Aastha heights, B1-501, Near Wagheswar temple",
               addressLine2: "Wagholi",
               city: "Pune",
               state: "Maharashtra"),
-          permanentAddress: borrower_details.AddressEntity(
+          permanentAddress: AddressEntity(
               addressLine1: "Aastha heights, B1-501, Near Wagheswar temple",
               addressLine2: "Wagholi",
               city: "Pune",
               state: "Maharashtra"),
-          officeAddress: borrower_details.AddressEntity(
+          officeAddress: AddressEntity(
               addressLine1: "Hinjewadi Block-3",
               addressLine2: "HInjewadi",
               city: "Pune",
@@ -95,7 +94,7 @@ void main() {
           firstName: "Sachin",
           lastName: "Saxena",
           middleName: ""),
-      borrowerDetailsEntity: borrower_details.BorrowerDetailsEntity(
+      borrowerDetailsEntity: BorrowerDetailsEntity(
           isIndividual: true,
           borrowerTitle: "Basic Profile",
           firstName: "Sachin",
@@ -104,17 +103,17 @@ void main() {
           fatherName: "",
           mobileNumber: "9067588345",
           altMobileNumber: "7786745673",
-          currentAddress: borrower_details.AddressEntity(
+          currentAddress: AddressEntity(
               addressLine1: "Aastha heights, B1-501, Near Wagheswar temple",
               addressLine2: "Wagholi",
               city: "Pune",
               state: "Maharashtra"),
-          permanentAddress: borrower_details.AddressEntity(
+          permanentAddress: AddressEntity(
               addressLine1: "Aastha heights, B1-501, Near Wagheswar temple",
               addressLine2: "Wagholi",
               city: "Pune",
               state: "Maharashtra"),
-          officeAddress: borrower_details.AddressEntity(
+          officeAddress: AddressEntity(
               addressLine1: "Hinjewadi Block-3",
               addressLine2: "HInjewadi",
               city: "Pune",
@@ -133,7 +132,7 @@ void main() {
           firstName: "Sachin",
           lastName: "Saxena",
           middleName: ""),
-      borrowerDetailsEntity: borrower_details.BorrowerDetailsEntity(
+      borrowerDetailsEntity: BorrowerDetailsEntity(
           isIndividual: true,
           borrowerTitle: "Basic Profile",
           firstName: "Sachin",
@@ -142,17 +141,17 @@ void main() {
           fatherName: "",
           mobileNumber: "",
           altMobileNumber: "7786745673",
-          currentAddress: borrower_details.AddressEntity(
+          currentAddress: AddressEntity(
               addressLine1: "Aastha heights, B1-501, Near Wagheswar temple",
               addressLine2: "Wagholi",
               city: "Pune",
               state: "Maharashtra"),
-          permanentAddress: borrower_details.AddressEntity(
+          permanentAddress: AddressEntity(
               addressLine1: "Aastha heights, B1-501, Near Wagheswar temple",
               addressLine2: "Wagholi",
               city: "Pune",
               state: "Maharashtra"),
-          officeAddress: borrower_details.AddressEntity(
+          officeAddress: AddressEntity(
               addressLine1: "Hinjewadi Block-3",
               addressLine2: "HInjewadi",
               city: "Pune",

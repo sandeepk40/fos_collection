@@ -21,7 +21,7 @@ class LoanDetailsEntity {
   String? currentDPD;
   int? peakAgeing;
   double? amountCollectedTillDate;
-  String? noOfInstallmentsPaid;
+  int? noOfInstallmentsPaid;
   double? totalOverdue;
   double? chequeReturnCharges;
   double? aIC;
@@ -88,9 +88,7 @@ class LoanDetailsEntity {
       TableCell(
           cellText: "${CommonUtils.formatAmountWithCommas(loanAmount ?? 0.00)}")
     ];
-    data[kNoOfInstallments] = [
-      TableCell(cellText: "${noOfInstallments ?? 0}")
-    ];
+    data[kNoOfInstallments] = [TableCell(cellText: "${noOfInstallments ?? 0}")];
     data[kFrequency] = [TableCell(cellText: frequency ?? "")];
     data[kInstallmentAmount] = [
       TableCell(
@@ -98,7 +96,7 @@ class LoanDetailsEntity {
               "${CommonUtils.formatAmountWithCommas(vehicleReleaseCharges ?? 0.00)}")
     ];
     data[kDueDate] = [TableCell(cellText: dueDate ?? "")];
-    data[kNextInstallmentAmout] = [
+    data[kNextInstallmentAmount] = [
       TableCell(
           cellText:
               "${CommonUtils.formatAmountWithCommas(nextInstallmentAmount ?? 0.00)}")
@@ -120,7 +118,7 @@ class LoanDetailsEntity {
               "${CommonUtils.formatAmountWithCommas(amountCollectedTillDate ?? 0.00)}")
     ];
     data[kNoOfInstallmentsPaid] = [
-      TableCell(cellText: noOfInstallmentsPaid ?? "")
+      TableCell(cellText: "${noOfInstallmentsPaid ?? 0}")
     ];
     data[kTotalOverdue] = [
       TableCell(
@@ -165,7 +163,7 @@ class LoanDetailsEntity {
     LinkedHashMap<String, List<TableCell>> data = LinkedHashMap();
     data[kInstallmentNo] = [
       TableCell(cellText: kInstallmentDate, isHeader: true),
-      TableCell(cellText: kNextInstallmentAmout, isHeader: true)
+      TableCell(cellText: kNextInstallmentAmount, isHeader: true)
     ];
     double total = 0.00;
     repaymentScheduleEntity?.forEach((repaymentData) {

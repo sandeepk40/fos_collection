@@ -29,7 +29,7 @@ void main() {
     return Container(
         width: 300,
         height: 343,
-        child: MainFilterView(listOfFilter,(value){},(value){}));
+        child: MainFilterView(listOfFilter,(value,int){},0));
   }
 
   testGoldens(

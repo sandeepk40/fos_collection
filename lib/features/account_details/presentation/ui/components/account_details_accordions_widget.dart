@@ -1,6 +1,7 @@
 import "package:dls/assets/constants.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:fos_collection/features/account_details/presentation/ui/components/linked_loan_details_widget.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/loan_details_widget.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/vehicle_collateral_details_widget.dart";
 import "../../../../../core/collection_enums.dart";
@@ -9,6 +10,7 @@ import "../../../domain/entities/account_details_entity.dart";
 import "../../bloc/account_details_bloc.dart";
 import "accordion_widget.dart";
 import "borrower_coborrower_widget.dart";
+import "bureau_history_widget.dart";
 
 class AccountDetailsAccordionsWidget extends StatelessWidget {
   final AccountDetailsEntity entity;
@@ -61,8 +63,7 @@ class AccountDetailsAccordionsWidget extends StatelessWidget {
           accountDetailsEntity: entity,
         );
       case AccAccordionType.linkedLoanDetails:
-        // TODO: Handle this case.
-        break;
+        return LinkedLoanDetailsWidget(accountDetailsEntity: entity);
       case AccAccordionType.legalHistory:
         // TODO: Handle this case.
         break;
@@ -73,8 +74,9 @@ class AccountDetailsAccordionsWidget extends StatelessWidget {
         // TODO: Handle this case.
         break;
       case AccAccordionType.bureauHistory:
-        // TODO: Handle this case.
-        break;
+        return BureauHistoryWidget(
+          accountDetailsEntity: entity,
+        );
     }
     return const SizedBox();
   }

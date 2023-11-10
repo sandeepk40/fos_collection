@@ -1,5 +1,8 @@
 import "dart:collection";
 
+import "package:fos_collection/core/constants/app_strings.dart";
+import "package:fos_collection/features/account_details/domain/entities/address_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/contact_number_entity.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/table_widget.dart";
 
 class BorrowerDetailsEntity {
@@ -31,33 +34,39 @@ class BorrowerDetailsEntity {
   bool isIndividual;
   String? borrowerTitle;
 
-  BorrowerDetailsEntity({
-    this.firstName,
-    this.lastName,
-    this.middleName,
-    this.fatherName,
-    this.permanentAddress,
-    this.currentAddress,
-    this.officeAddress,
-    this.mobileNumber,
-    this.altMobileNumber,
-    this.segment,
-    this.segmentSubType,
-    this.clusterId,
-    this.borrowerTitle,
-    this.isIndividual = false,
-    this.representativeEmailId,
-    this.representativeMobileNo,
-    this.representativeDesignation,
-    this.representativeName,
-    this.officePhoneNo,
-    this.businessAddress,
-    this.registeredAddress,
-    this.constitution,
-    this.entityName,
-  });
+  List<AddressEntity>? contactAddress;
+  List<ContactNumberEntity>? contactNumbers;
 
-  String name() => "$firstName $middleName $lastName";
+  BorrowerDetailsEntity(
+      {this.firstName,
+      this.lastName,
+      this.middleName,
+      this.fatherName,
+      this.permanentAddress,
+      this.currentAddress,
+      this.officeAddress,
+      this.mobileNumber,
+      this.altMobileNumber,
+      this.segment,
+      this.segmentSubType,
+      this.clusterId,
+      this.borrowerTitle,
+      this.isIndividual = false,
+      this.representativeEmailId,
+      this.representativeMobileNo,
+      this.representativeDesignation,
+      this.representativeName,
+      this.officePhoneNo,
+      this.businessAddress,
+      this.registeredAddress,
+      this.constitution,
+      this.entityName,
+      this.contactNumbers,
+      this.contactAddress}) {
+    setupAddressMobile();
+  }
+
+  String name() => "${firstName ?? ""} ${middleName ?? ""} ${lastName ?? ""}";
 
   LinkedHashMap<String, List<TableCell>> borrowerDetails() {
     LinkedHashMap<String, List<TableCell>> borrowerTableData = LinkedHashMap();
@@ -124,17 +133,43 @@ class BorrowerDetailsEntity {
     }
     return borrowerTableData;
   }
-}
 
-class AddressEntity {
-  String? addressLine1;
-  String? addressLine2;
-  String? city;
-  String? state;
+  void setupAddressMobile() {
+    if (isIndividual) {
+      permanentAddress = getAddress(contactAddress ?? [], kPermanent);
+      currentAddress = getAddress(contactAddress ?? [], kCurrentAddress);
+      officeAddress = getAddress(contactAddress ?? [], kOffice);
+      mobileNumber = getMobile(contactNumbers ?? [], kMobile);
+      altMobileNumber = getMobile(contactNumbers ?? [], kAlternateNumber);
+    } else {
+      businessAddress = getAddress(contactAddress ?? [], kBusiness);
+      registeredAddress = getAddress(contactAddress ?? [], kRegistered);
+      officePhoneNo = getMobile(contactNumbers ?? [], kOfficeNumber);
+      representativeMobileNo =
+          getMobile(contactNumbers ?? [], kRepresentativeMobileNo);
+    }
+  }
 
-  AddressEntity({this.addressLine1, this.addressLine2, this.city, this.state});
+  AddressEntity getAddress(List<AddressEntity> contactAddresses, String type) {
+    for (var address in contactAddresses) {
+      if (address.type?.toLowerCase() == type.toLowerCase()) {
+        return AddressEntity(
+            addressLine1: address.addressLine1,
+            addressLine2: address.addressLine2,
+            city: address.city,
+            state: address.state,
+            type: address.type);
+      }
+    }
+    return AddressEntity();
+  }
 
-  String address() {
-    return "$addressLine1, $addressLine2, $city, $state";
+  String getMobile(List<ContactNumberEntity> contactNumbers, String type) {
+    for (var mobile in contactNumbers) {
+      if (mobile.type?.toLowerCase() == type.toLowerCase()) {
+        return mobile.phoneNumber ?? "";
+      }
+    }
+    return "";
   }
 }

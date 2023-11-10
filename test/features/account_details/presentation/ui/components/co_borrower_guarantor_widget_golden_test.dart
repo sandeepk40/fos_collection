@@ -1,8 +1,10 @@
 import "package:dls/theme/app_theme.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
+import "package:fos_collection/core/constants/app_strings.dart";
+import "package:fos_collection/features/account_details/domain/entities/address_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/co_borrower_guarantor_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/guarantor_entity.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/co_borrower_guarantor_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 
@@ -13,18 +15,35 @@ void main() {
     () => {builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 1)},
   );
 
-  List<CoBorrowerGuarantorEntity> coBorrowerDetails({String title = ""}) {
-    List<CoBorrowerGuarantorEntity> coBorrowers = [
-      CoBorrowerGuarantorEntity(
+  List<CoBorrowerEntity> coBorrowerDetails({String title = ""}) {
+    List<CoBorrowerEntity> coBorrowers = [
+      CoBorrowerEntity(
         title: title,
         firstName: "",
         middleName: "",
         lastName: "",
         mobileNumber: "",
-        currentAddress:
-            AddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
-        permanentAddress:
-            AddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
+        currentAddress: AddressEntity(
+            addressLine1: "", addressLine2: "", city: "", state: ""),
+        permanentAddress: AddressEntity(
+            addressLine1: "", addressLine2: "", city: "", state: ""),
+      ),
+    ];
+    return coBorrowers;
+  }
+
+  List<GuarantorEntity> guarantorDetails({String title = ""}) {
+    List<GuarantorEntity> coBorrowers = [
+      GuarantorEntity(
+        title: title,
+        firstName: "",
+        middleName: "",
+        lastName: "",
+        mobileNumber: "",
+        currentAddress: AddressEntity(
+            addressLine1: "", addressLine2: "", city: "", state: ""),
+        permanentAddress: AddressEntity(
+            addressLine1: "", addressLine2: "", city: "", state: ""),
       ),
     ];
     return coBorrowers;
@@ -38,8 +57,7 @@ void main() {
           "CoBorrowers",
           Expanded(
             child: CoBorrowerGuarantorWidget(
-              coBorrowerGuarantorTableData:
-                  coBorrowerDetails(title: "CoBorrower"),
+              coBorrowers: coBorrowerDetails(title: kCoBorrowerTitle),
             ),
           ),
         )
@@ -47,8 +65,7 @@ void main() {
           "Guarantors",
           Expanded(
             child: CoBorrowerGuarantorWidget(
-              coBorrowerGuarantorTableData:
-                  coBorrowerDetails(title: "Guarantor"),
+              guarantors: guarantorDetails(title: kGuarantorTitle),
             ),
           ),
         );

@@ -1,0 +1,67 @@
+import "package:dls/assets/constants.dart";
+import "package:dls/theme/app_theme.dart";
+import "package:flutter/material.dart";
+import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_card.dart";
+import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_date_component_widget.dart";
+import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_text_field_widget.dart";
+import "package:golden_toolkit/golden_toolkit.dart";
+
+void main() {
+  var builder;
+
+  setUp(
+    () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},
+  );
+
+  testGoldens(
+    "FC Card Widget",
+    (tester) async {
+      builder
+        ..addScenario(
+          "Card View With Date Component",
+          FCCard(
+            margin: EdgeInsets.only(
+              left: Constants.kPadding20,
+              right: Constants.kPadding20,
+              top: Constants.kPadding16,
+              bottom: Constants.kPadding40,
+            ),
+            padding: EdgeInsets.symmetric(
+                vertical: Constants.kPadding12,
+                horizontal: Constants.kPadding12),
+            child: FcDateComponentWidget(
+              numberOfNextCalenderDays: 8,
+            ),
+          ),
+        )
+        ..addScenario(
+          "Card View with TextField",
+          FCCard(
+              margin: EdgeInsets.only(
+                left: Constants.kPadding20,
+                right: Constants.kPadding20,
+                top: Constants.kPadding16,
+                bottom: Constants.kPadding40,
+              ),
+              padding: EdgeInsets.symmetric(
+                  vertical: Constants.kPadding12,
+                  horizontal: Constants.kPadding12),
+              child: FcTextField(
+                hintText: "I am a hint text",
+                labelText: "First Name",
+                helperText: "Supporting Text",
+                suffixHelperText: "Verify",
+                trailingIcon: Icon(Icons.close),
+                leadingIcon: Icon(Icons.search),
+                textEditingController: TextEditingController(),
+              )),
+        );
+      await tester.pumpWidgetBuilder(builder.build(),
+          wrapper: materialAppWrapper(
+            theme: AppTheme.lightTheme,
+          ));
+      await screenMatchesGolden(tester, "fc_card_golden_test");
+    },
+  );
+}

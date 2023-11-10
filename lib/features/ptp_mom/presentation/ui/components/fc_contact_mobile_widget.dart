@@ -46,8 +46,7 @@ class _RecordPtpMomAddressWidgetState extends State<FcContactMobileWidget> {
                 ),
                 IconButton(
                   icon: Icon(
-                    FOSIcons.accordion_down_arrow,
-                    size: Constants.kSize16,
+                    FOSIcons.close,
                     color: context.getColor(AppColor.primary_dark_grey),
                   ),
                   onPressed: () {

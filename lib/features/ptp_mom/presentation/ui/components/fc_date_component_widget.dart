@@ -6,8 +6,8 @@ import "package:flutter/material.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/utils/date_time_helper.dart";
 
-class RecordPtpDateComponentWidget extends StatefulWidget {
-  RecordPtpDateComponentWidget({
+class FcDateComponentWidget extends StatefulWidget {
+  FcDateComponentWidget({
     super.key,
     this.selectedDate,
     required this.numberOfNextCalenderDays,
@@ -21,12 +21,10 @@ class RecordPtpDateComponentWidget extends StatefulWidget {
   final Function(DateTime?)? onSelected;
 
   @override
-  State<RecordPtpDateComponentWidget> createState() =>
-      _RecordPtpDateComponentWidgetState();
+  State<FcDateComponentWidget> createState() => _FcDateComponentWidgetState();
 }
 
-class _RecordPtpDateComponentWidgetState
-    extends State<RecordPtpDateComponentWidget> {
+class _FcDateComponentWidgetState extends State<FcDateComponentWidget> {
   @override
   Widget build(BuildContext context) {
     List<DateTime> dateOption = DateTimeHelper.getNextCalenderDays(
@@ -72,7 +70,10 @@ class _RecordPtpDateComponentWidgetState
                   },
                   child: DateComponentCircleWidget(
                     dateTime: dateOption[index],
-                    isSelected: widget.selectedDate != null ? DateTimeHelper.isSameDay(widget.selectedDate!, dateOption[index]) : false,
+                    isSelected: widget.selectedDate != null
+                        ? DateTimeHelper.isSameDay(
+                            widget.selectedDate!, dateOption[index])
+                        : false,
                   ),
                 ),
               );

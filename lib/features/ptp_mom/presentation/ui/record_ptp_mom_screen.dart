@@ -217,6 +217,8 @@ class RecordPtpMomFields extends StatefulWidget {
 }
 
 class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
+  List<String> modeOfContact = [kCall, kVisit];
+
   final TextEditingController chooseAddressTextController =
       TextEditingController();
   final TextEditingController chooseContactTextController =
@@ -392,7 +394,7 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
         ),
         Container(
           padding: EdgeInsets.symmetric(horizontal: Constants.kPadding20),
-          child: RecordPtpDateComponentWidget(
+          child: FcDateComponentWidget(
             selectedDate: widget.state.date,
             numberOfNextCalenderDays: kNextEightDays,
             onSelected: (selectedValue) {
@@ -404,7 +406,7 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
           ),
         ),
         if (widget.state.date != null) ...[
-          RecordPtpTimeComponentWidget(
+          FcTimeComponentWidget(
             selectedDateTime: widget.state.date!,
             selectedTime: widget.state.time,
             onDropDownSelection: (selectedValue) {

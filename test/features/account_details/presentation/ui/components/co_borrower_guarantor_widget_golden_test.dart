@@ -12,7 +12,7 @@ void main() {
   var builder;
 
   setUp(
-    () => {builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 1)},
+    () => {builder = GoldenBuilder.grid(columns: 3, widthToHeightRatio: 1)},
   );
 
   List<CoBorrowerEntity> coBorrowerDetails({String title = ""}) {
@@ -67,6 +67,14 @@ void main() {
           Expanded(
             child: CoBorrowerGuarantorWidget(
               guarantors: guarantorDetails(title: kGuarantorTitle),
+              type: kGuarantorTitle,
+            ),
+          ),
+        )
+        ..addScenario(
+          "No data",
+          Expanded(
+            child: CoBorrowerGuarantorWidget(
               type: kGuarantorTitle,
             ),
           ),

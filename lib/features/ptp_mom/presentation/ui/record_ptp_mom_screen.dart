@@ -22,6 +22,7 @@ import "package:fos_collection/features/allocated_accounts/allocated_accounts_co
 import "package:fos_collection/features/ptp_mom/presentation/bloc/record_ptp_mom_bloc.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_contact_address_widget.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_contact_mobile_widget.dart";
+import "package:fos_collection/features/ptp_mom/presentation/ui/components/mode_of_contact_widget.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_date_component_widget.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_time_component_widget.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_text_field_widget.dart";
@@ -31,6 +32,8 @@ import "package:fos_collection/features/ptp_mom/presentation/ui/components/mode_
 import "../../../allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "components/fc_card.dart";
 import "components/mode_of_contact_widget.dart";
+import "components/fc_card.dart";
+import "components/textarea_with_character_count.dart";
 
 class RecordPtpMomScreen extends StatefulWidget {
   final bool isFromLandingPage;
@@ -106,7 +109,8 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
                               HpaNumberWidget(
                                   isFromLandingPage: widget.isFromLandingPage,
                                   hpaNumber: "7373893939393"),
-                              if (state.selectModeOfContact != null) ...[ //state.accountDetailsEntity != null
+                              if (state.selectModeOfContact != null) ...[
+                                //state.accountDetailsEntity != null
                                 RecordPtpMomFields(
                                   bloc: context.read<RecordPtpMomBloc>(),
                                   state: state,
@@ -213,7 +217,6 @@ class RecordPtpMomFields extends StatefulWidget {
 }
 
 class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
-
   final TextEditingController chooseAddressTextController =
       TextEditingController();
   final TextEditingController chooseContactTextController =
@@ -316,7 +319,9 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
         ),
         if (widget.state.selectModeOfContact == kVisit) ...[
           DropdownWidget(
-            dropdownItems: widget.state.personContactedEntities.map((e) => e.name).toList(),
+            dropdownItems: widget.state.personContactedEntities
+                .map((e) => e.name)
+                .toList(),
             selectedItem: widget.state.selectPersonContactedEntity?.name ?? "",
             labelText: "Person contacted",
             jsonKey: "",
@@ -324,7 +329,8 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
             onDropDownSelection: (String? selection) {
               PersonContactedDataOfflineModelEntity? selectedValue;
               try {
-                selectedValue = widget.state.personContactedEntities.firstWhere((element) => element.name == selection);
+                selectedValue = widget.state.personContactedEntities
+                    .firstWhere((element) => element.name == selection);
               } catch (_) {}
               widget.bloc.add(PtpMomFieldChangeEvent(
                 selectField: PtpMomFieldSelect.personContacted,
@@ -340,7 +346,8 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
         ],
         // DropDownSummaryWidget
         DropdownWidget(
-          dropdownItems: widget.state.dispositionEntities.map((e) => e.name).toList(),
+          dropdownItems:
+              widget.state.dispositionEntities.map((e) => e.name).toList(),
           selectedItem: widget.state.selectDispositionEntity?.name ?? "",
           labelText: "Disposition",
           jsonKey: "",
@@ -348,7 +355,8 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
           onDropDownSelection: (String? selection) {
             DispositionDataOfflineModelEntity? selectedValue;
             try {
-              selectedValue = widget.state.dispositionEntities.firstWhere((element) => element.name == selection);
+              selectedValue = widget.state.dispositionEntities
+                  .firstWhere((element) => element.name == selection);
             } catch (_) {}
             widget.bloc.add(PtpMomFieldChangeEvent(
               selectField: PtpMomFieldSelect.disposition,
@@ -453,15 +461,12 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
             ),
           ),
         ),
-        OutlinedTextFieldWidget(
-          isMandatory: false,
-          maxLines: 5,
-          maxChars: 500,
-          labelText: "Add Comments",
-          hintText: "",
-          editEnabled: true,
+        TextAreaWithCharacterCountWidget(
           textEditingController: addCommentTextController,
-        ),
+          maxLength: 50,
+          maxLines: 5, // set more than 1 if textarea is required
+          onSelected: (value) {},
+        )
       ],
     );
   }

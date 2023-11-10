@@ -27,6 +27,7 @@ import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_ti
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_text_field_widget.dart";
 import "../../../account_details/domain/entities/address_entity.dart";
 import "../../../account_details/domain/entities/contact_number_entity.dart";
+import "package:fos_collection/features/ptp_mom/presentation/ui/components/mode_of_contact_widget.dart";
 import "components/fc_card.dart";
 
 class RecordPtpMomScreen extends StatefulWidget {
@@ -207,9 +208,14 @@ class RecordPtpMomFields extends StatefulWidget {
 }
 
 class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
+
+  List<String> modeOfContact = [kCall, kVisit];
+
   final TextEditingController chooseAddressTextController =
       TextEditingController();
   final TextEditingController chooseContactTextController =
+      TextEditingController();
+  final TextEditingController addCommentTextController =
       TextEditingController();
 
   @override
@@ -315,6 +321,14 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
           ),
         ],
         // DropDownSummaryWidget
+        ModeOfContactWidget(
+          title: "Mode Of Contact",
+          isMandatory: true,
+          onSelected: (value){
+
+          },
+          radioOptions: modeOfContact,
+        ),
         DropdownWidget(
           dropdownItems: [
             "Promise to pay",
@@ -400,6 +414,15 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
               onPressed: () {},
             ),
           ),
+        ),
+        OutlinedTextFieldWidget(
+          isMandatory: false,
+          maxLines: 5,
+          maxChars: 500,
+          labelText: "Add Comments",
+          hintText: "",
+          editEnabled: true,
+          textEditingController: addCommentTextController,
         ),
       ],
     );

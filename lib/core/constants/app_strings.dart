@@ -22,3 +22,5 @@ const String kBureauHistoryLabel = "Bureau History";
 const String kFailedText = "Something went wrong !...";
 const String kNoDataFound = "No Data Found!";
 const String kHpa = "HPA:";
+const String kCaptureAdditionalImages = "Capture Additional Vehicle images";
+const String kUploadMax4Images = "You can upload max. 4 images. Delete to add more";

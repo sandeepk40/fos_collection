@@ -28,8 +28,7 @@ class FcAddressDetailsWidget extends StatelessWidget {
       children: [
         IconButton(
           icon: Icon(
-            FOSIcons.assignee_icon,
-            size: Constants.kSize16,
+            FOSIcons.place_black_24dp,
             color: context.getColor(AppColor.primary_dark_grey),
           ),
           onPressed: () {

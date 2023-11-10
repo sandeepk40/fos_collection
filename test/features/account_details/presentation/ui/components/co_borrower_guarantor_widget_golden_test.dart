@@ -58,6 +58,7 @@ void main() {
           Expanded(
             child: CoBorrowerGuarantorWidget(
               coBorrowers: coBorrowerDetails(title: kCoBorrowerTitle),
+              type: kCoBorrowerTitle,
             ),
           ),
         )
@@ -66,6 +67,7 @@ void main() {
           Expanded(
             child: CoBorrowerGuarantorWidget(
               guarantors: guarantorDetails(title: kGuarantorTitle),
+              type: kGuarantorTitle,
             ),
           ),
         );

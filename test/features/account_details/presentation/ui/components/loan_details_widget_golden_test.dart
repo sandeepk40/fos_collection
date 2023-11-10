@@ -10,7 +10,7 @@ void main() {
   var builder;
 
   setUp(
-    () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},
+    () => {builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 1)},
   );
   AccountDetailsEntity getLoanDetails() {
     AccountDetailsEntity entity =
@@ -21,12 +21,22 @@ void main() {
   testGoldens(
     "Loan Details",
     (tester) async {
-      builder.addScenario(
-        "Loan Details",
+      builder
+        ..addScenario(
+        "Loan Details with data",
         SizedBox(
           height: 350,
           child: LoanDetailsWidget(
             accountDetailsEntity: getLoanDetails(),
+          ),
+        ),
+      )
+        ..addScenario(
+        "Loan Details without data",
+        SizedBox(
+          height: 350,
+          child: LoanDetailsWidget(
+            accountDetailsEntity: AccountDetailsEntity(),
           ),
         ),
       );

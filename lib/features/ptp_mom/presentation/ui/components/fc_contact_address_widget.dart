@@ -9,7 +9,7 @@ import "package:fos_collection/core/constants/app_colors.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_address_details_widget.dart";
-import '../../../../account_details/domain/entities/borrower_details_entity.dart';
+import "../../../../account_details/domain/entities/address_entity.dart";
 
 class FcContactAddressWidget extends StatefulWidget {
   final List<AddressEntity> listAdressEntity;
@@ -126,16 +126,7 @@ class _RecordPtpMomAddressWidgetState extends State<FcContactAddressWidget> {
   }
 
   void selectedAddress(int index, BuildContext buildContext) {
-    if (widget.listAdressEntity[index].isAddressValid) {
-      for (var item in widget.listAdressEntity) {
-        item.isSelected = false;
-      }
-      setState(() {
-        widget.listAdressEntity[index].isSelected =
-            !widget.listAdressEntity[index].isSelected;
-      });
-      widget.onAddressSelection?.call(widget.listAdressEntity[index], index);
-      Navigator.of(buildContext).pop();
-    }
+    widget.onAddressSelection?.call(widget.listAdressEntity[index], index);
+    Navigator.of(buildContext).pop();
   }
 }

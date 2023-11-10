@@ -14,15 +14,18 @@ class DateTimeHelper {
     return formattedDate;
   }
 
-  static List<DateTime> getNextDays(int numberOfDays, DateTime dateTime) {
-    List<DateTime> nextSevenDays = [];
+  static List<DateTime> getNextCalenderDays(
+      int numberOfDays, DateTime dateTime, bool isOnlyCurrentMonth) {
+    List<DateTime> daysList = [];
     for (int i = 0; i < numberOfDays; i++) {
       DateTime nextDay = dateTime.add(Duration(days: i));
-      if (dateTime.month == nextDay.month) {
-        nextSevenDays.add(nextDay);
+      if (isOnlyCurrentMonth && dateTime.month == nextDay.month) {
+        daysList.add(nextDay);
+      } else {
+        daysList.add(nextDay);
       }
     }
-    return nextSevenDays;
+    return daysList;
   }
 
   static String getDayName(DateTime dateTime) {
@@ -30,21 +33,29 @@ class DateTimeHelper {
     return dayName.toUpperCase();
   }
 
-  static List<String> generateTimeSlots(int startingHour, int endingHour) {
+  static List<String> generateTimeSlots(
+      int startTime, int endTime, DateTime selectedDate) {
     List<String> timeSlots = [];
-    int startingHour = kStartTimeHour;
-    TimeOfDay startTime = TimeOfDay.fromDateTime(roundToNearestHour());
-    if (startTime.hour >= kStartTimeHour) {
-      startingHour = startTime.hour;
+    int startingHour = 0;
+    startingHour = startingHour;
+    TimeOfDay currentTime = TimeOfDay.fromDateTime(roundToNearestHour());
+    if (DateTime.now().day == selectedDate.day) {
+      if (currentTime.hour >= kStartTime) {
+        startingHour = currentTime.hour;
+      }
+    } else {
+      currentTime = TimeOfDay.fromDateTime(DateTime(
+          selectedDate.year, selectedDate.month, selectedDate.day, startTime));
     }
-    while (startTime.hour < endingHour ||
-        (startTime.hour == endingHour && startTime.minute == 0)) {
-      String period = startTime.period == DayPeriod.am ? 'AM' : 'PM';
+
+    while (currentTime.hour < endTime ||
+        (currentTime.hour == endTime && currentTime.minute == 0)) {
+      String period = currentTime.period == DayPeriod.am ? 'AM' : 'PM';
       String formattedTime =
-          '${startTime.hourOfPeriod}:${startTime.minute.toString().padLeft(2, '0')} $period';
+          '${currentTime.hourOfPeriod}:${currentTime.minute.toString().padLeft(2, '0')} $period';
       timeSlots.add(formattedTime);
-      startTime = startTime.replacing(
-          hour: startTime.hour + 1, minute: startTime.minute);
+      currentTime = currentTime.replacing(
+          hour: currentTime.hour + 1, minute: currentTime.minute);
     }
     return timeSlots;
   }

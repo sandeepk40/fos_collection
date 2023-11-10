@@ -1,5 +1,6 @@
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:fos_collection/features/allocated_accountsync/data/repository_impl/ptp_mom_master_data_repository_impl.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/record_ptp_mom_screen.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";
@@ -41,11 +42,12 @@ class _CollectionHomeScreenState extends State<CollectionHomeScreen> {
       debugShowCheckedModeBanner: false,
       home: BlocProvider(
         create: (context) => CollectionHomeBloc(
-            connectivityInfo: NetworkConnectivityInfo(),
-            accountSyncManager: AllocatedAccountSyncManagerImpl(
-                accountSyncRepository: AllocatedAccountSyncRepositoryImpl(),
-                storage: Storage.localManager))
-          ..add(StartAccountSyncEvent()),
+          connectivityInfo: NetworkConnectivityInfo(),
+          accountSyncManager: AllocatedAccountSyncManagerImpl(
+              accountSyncRepository: AllocatedAccountSyncRepositoryImpl(),
+              storage: Storage.localManager),
+          ptpmomMasterDataRepositoryImpl: PTPMOMMasterDataRepositoryImpl(),
+        )..add(StartAccountSyncEvent()),
         child: Scaffold(
           appBar: AppBar(
             title: const Text("Collection App"),
@@ -83,7 +85,9 @@ class _CollectionHomeScreenState extends State<CollectionHomeScreen> {
                                 MaterialPageRoute(builder: (context) {
                               return BlocProvider(
                                 create: (context) => RecordPtpMomBloc(),
-                                child: RecordPtpMomScreen(),
+                                child: RecordPtpMomScreen(
+                                  isFromLandingPage: false,
+                                ),
                               );
                             }));
                           },

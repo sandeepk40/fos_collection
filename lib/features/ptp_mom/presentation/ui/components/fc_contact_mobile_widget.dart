@@ -7,12 +7,12 @@ import "package:flutter/cupertino.dart";
 import "package:flutter/material.dart";
 import "package:fos_collection/core/constants/app_colors.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
-import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
-import "package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_contact_details_widget.dart";
 
+import "../../../../account_details/domain/entities/contact_number_entity.dart";
+
 class FcContactMobileWidget extends StatefulWidget {
-  final List<ContactEntity> listContactEntity;
+  final List<ContactNumberEntity> listContactEntity;
   final Function? onContactSelection;
 
   const FcContactMobileWidget(
@@ -41,11 +41,6 @@ class _RecordPtpMomAddressWidgetState extends State<FcContactMobileWidget> {
                         kChooseContactNumber,
                         style: AppFonts.georamaSemiBold16,
                       ),
-                      SizedBox(height: Constants.kSize5),
-                      Text(
-                        kShowingAllContactDetails,
-                        style: AppFonts.georamaRegular12,
-                      ),
                     ],
                   ),
                 ),
@@ -62,44 +57,16 @@ class _RecordPtpMomAddressWidgetState extends State<FcContactMobileWidget> {
               ],
             ),
             Padding(
-              padding: const EdgeInsets.only(top: Constants.kSize10),
+              padding: const EdgeInsets.only(
+                  top: Constants.kSize10, bottom: Constants.kSize20),
               child: Divider(
                 thickness: 1,
                 color: kLightGreyColor,
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.only(
-                  top: Constants.kSize10, bottom: Constants.kSize10),
-              child: Row(
-                children: [
-                  IconButton(
-                    icon: Icon(
-                      FOSIcons.plus_icon,
-                      size: Constants.kSize16,
-                      color: context.getColor(AppColor.primary_disabled_grey),
-                      semanticLabel: AllocatedAccountsConstants.kMenuIconLabel,
-                    ),
-                    onPressed: () {},
-                  ),
-                  Text(
-                    kAddContactNumber,
-                    style: AppFonts.georamaMedium14.copyWith(
-                        color:
-                        context.getColor(AppColor.primary_disabled_grey)),
-                  ),
-                ],
-              ),
-            ),
             ListView.separated(
               separatorBuilder: (BuildContext context, int index) {
-                return Padding(
-                  padding: const EdgeInsets.all(Constants.kSize10),
-                  child: Divider(
-                    thickness: Constants.kSize1_2,
-                    color: kLightGreyColor,
-                  ),
-                );
+                return SizedBox();
               },
               physics: NeverScrollableScrollPhysics(),
               itemBuilder: (context, index) {
@@ -126,16 +93,7 @@ class _RecordPtpMomAddressWidgetState extends State<FcContactMobileWidget> {
   }
 
   void selectedAddress(int index, BuildContext buildContext) {
-    if (widget.listContactEntity[index].isNumberValid) {
-      for (var item in widget.listContactEntity) {
-        item.isSelected = false;
-      }
-      setState(() {
-        widget.listContactEntity[index].isSelected =
-        !widget.listContactEntity[index].isSelected;
-      });
-      widget.onContactSelection?.call(widget.listContactEntity[index], index);
-      Navigator.of(buildContext).pop();
-    }
+    widget.onContactSelection?.call(widget.listContactEntity[index], index);
+    Navigator.of(buildContext).pop();
   }
 }

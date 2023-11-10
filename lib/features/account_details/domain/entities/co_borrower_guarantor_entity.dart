@@ -1,8 +1,9 @@
 import "dart:collection";
 
-import "borrower_details_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/address_entity.dart";
+import "package:fos_collection/features/account_details/presentation/ui/components/table_widget.dart";
 
-class CoBorrowerGuarantorEntity {
+class CoBorrowerEntity {
   String? firstName;
   String? lastName;
   String? middleName;
@@ -11,7 +12,7 @@ class CoBorrowerGuarantorEntity {
   String? mobileNumber;
   String? title;
 
-  CoBorrowerGuarantorEntity(
+  CoBorrowerEntity(
       {this.firstName,
       this.lastName,
       this.middleName,
@@ -22,12 +23,19 @@ class CoBorrowerGuarantorEntity {
 
   String name() => "$firstName $middleName $lastName";
 
-  LinkedHashMap<String, String> coBorrowerDetails() {
-    LinkedHashMap<String, String> borrowerTableData = LinkedHashMap();
-    borrowerTableData["Name"] = name();
-    borrowerTableData["Permanent Address"] = permanentAddress?.address() ?? "";
-    borrowerTableData["Current Address"] = currentAddress?.address() ?? "";
-    borrowerTableData["Mobile Number"] = mobileNumber ?? "";
+  LinkedHashMap<String, List<TableCell>> coBorrowerDetails() {
+    LinkedHashMap<String, List<TableCell>> borrowerTableData = LinkedHashMap();
+    borrowerTableData[title ?? ""] = [TableCell(cellText: "", isHeader: true)];
+    borrowerTableData["Name"] = [TableCell(cellText: name())];
+    borrowerTableData["Permanent Address"] = [
+      TableCell(cellText: permanentAddress?.address() ?? "")
+    ];
+    borrowerTableData["Current Address"] = [
+      TableCell(cellText: currentAddress?.address() ?? "")
+    ];
+    borrowerTableData["Mobile Number"] = [
+      TableCell(cellText: mobileNumber ?? "")
+    ];
     return borrowerTableData;
   }
 }

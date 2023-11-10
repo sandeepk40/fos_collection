@@ -1,4 +1,6 @@
 import "package:dls/assets/json_key.dart";
+import "package:dls/widgets/text_field/generic_text_field_widget.dart";
+import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_currency_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget.dart";
 import 'package:flutter/material.dart';
@@ -16,24 +18,22 @@ import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/account_details/data/model/account_details_request_model.dart";
 import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
-import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
 import "package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart";
 import "package:fos_collection/features/ptp_mom/presentation/bloc/record_ptp_mom_bloc.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_contact_address_widget.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_contact_mobile_widget.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/mode_of_contact_widget.dart";
-import "package:fos_collection/features/ptp_mom/presentation/ui/components/record_ptp_date_component_widget.dart";
-import "package:fos_collection/features/ptp_mom/presentation/ui/components/record_ptp_time_component_widget.dart";
-
-import "../../record_ptp_mom_constants.dart";
+import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_date_component_widget.dart";
+import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_time_component_widget.dart";
+import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_text_field_widget.dart";
+import "../../../account_details/domain/entities/address_entity.dart";
+import "../../../account_details/domain/entities/contact_number_entity.dart";
 import "components/fc_card.dart";
 
 class RecordPtpMomScreen extends StatefulWidget {
-  final AccountDetailsEntity? accountDetailsEntity;
   final bool isFromLandingPage;
 
-  RecordPtpMomScreen(
-      {super.key, this.accountDetailsEntity, this.isFromLandingPage = true});
+  RecordPtpMomScreen({super.key, this.isFromLandingPage = false});
 
   @override
   State<RecordPtpMomScreen> createState() => _RecordPtpMomScreenState();
@@ -41,11 +41,17 @@ class RecordPtpMomScreen extends StatefulWidget {
 
 class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
   @override
+  void initState() {
+    context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent());
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBarFullScreenWidget(
         titleWidget: Text(
-          RecordPtpMomConstants.kRecordPTPMOM,
+          kRecordPtpMom,
           style: AppFonts.georamaMedium16,
         ),
         centerTitle: false,
@@ -88,30 +94,24 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
                     bottom: Constants.kPadding40,
                   ),
                   padding: EdgeInsets.symmetric(vertical: Constants.kPadding12),
-                  child: Wrap(
-                    // to apply margin in the cross axis of the wrap
-                    children: [
-                      HpaNumberWidget(
-                          isFromLandingPage: widget.isFromLandingPage),
-                      widget.isFromLandingPage
-                          ? BlocBuilder<RecordPtpMomBloc, RecordPtpMomState>(
-                              builder: (context, state) {
-                                if (state
-                                    is RecordPtpAccountDetailsCompletedState) {
-                                  return RecordPtpMomFields(
-                                      accountDetailsEntity:
-                                          state.accountDetailsEntity);
-                                } else {
-                                  return Expanded(
-                                    child: SizedBox(),
-                                  );
-                                }
-                              },
-                            )
-                          : RecordPtpMomFields(
-                              accountDetailsEntity:
-                                  widget.accountDetailsEntity),
-                    ],
+                  child: BlocBuilder<RecordPtpMomBloc, RecordPtpMomState>(
+                    builder: (context, state) {
+                      if (state is PtpMomFieldChangeState) {
+                        return Wrap(
+                            // to apply margin in the cross axis of the wrap
+                            children: [
+                              //TODO: Need to add hpa number
+                              HpaNumberWidget(
+                                  isFromLandingPage: widget.isFromLandingPage,
+                                  hpaNumber: "7373893939393"),
+                              RecordPtpMomFields(
+                                  bloc: context.read<RecordPtpMomBloc>(),
+                                  state: state)
+                            ]);
+                      } else {
+                        return Center(child: CircularProgressIndicator());
+                      }
+                    },
                   ),
                 ),
               ),
@@ -123,7 +123,7 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
                   bottom: Constants.kPadding20),
               child: FilledButtonWidget(
                 onButtonPress: null,
-                title: RecordPtpMomConstants.kSubmit,
+                title: kSubmit,
               ),
             ),
           ],
@@ -135,8 +135,9 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
 
 class HpaNumberWidget extends StatefulWidget {
   final bool isFromLandingPage;
+  final String hpaNumber;
 
-  HpaNumberWidget({required this.isFromLandingPage});
+  HpaNumberWidget({required this.isFromLandingPage, required this.hpaNumber});
 
   @override
   State<HpaNumberWidget> createState() => _HpaNumberWidgetState();
@@ -149,7 +150,9 @@ class _HpaNumberWidgetState extends State<HpaNumberWidget> {
 
   @override
   Widget build(BuildContext context) {
-    if (!widget.isFromLandingPage) searchHpaNumberController.text = "364674848";
+    if (!widget.isFromLandingPage) {
+      searchHpaNumberController.text = widget.hpaNumber;
+    }
 
     return OutlinedTextFieldWidget(
       isMandatory: true,
@@ -195,17 +198,17 @@ class _HpaNumberWidgetState extends State<HpaNumberWidget> {
 }
 
 class RecordPtpMomFields extends StatefulWidget {
-  final AccountDetailsEntity? accountDetailsEntity;
+  final RecordPtpMomBloc bloc;
+  final PtpMomFieldChangeState state;
 
-  RecordPtpMomFields({required this.accountDetailsEntity});
+  RecordPtpMomFields({required this.bloc, required this.state});
 
   @override
   State<RecordPtpMomFields> createState() => _RecordPtpMomFieldsState();
 }
 
 class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
-  List<AddressEntity> listRecordPtpAdressEntity = [];
-  List<ContactEntity> listContacts = [];
+
   List<String> modeOfContact = [kCall, kVisit];
 
   final TextEditingController chooseAddressTextController =
@@ -215,77 +218,18 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
   final TextEditingController addCommentTextController =
       TextEditingController();
 
-  List<ContactEntity> getContactsList() {
-    if (listContacts.isEmpty) {
-      ContactEntity contactEntity;
-      contactEntity = ContactEntity();
-      contactEntity.type = "Mobile number";
-      contactEntity.phoneNumber = "9769576841";
-      contactEntity.isSelected = false;
-      contactEntity.isNumberValid = true;
-      listContacts.add(contactEntity);
-
-      contactEntity = ContactEntity();
-      contactEntity.type = "Alternate mobile no.";
-      contactEntity.phoneNumber = "9769576841";
-      contactEntity.isSelected = false;
-      contactEntity.isNumberValid = true;
-      listContacts.add(contactEntity);
-
-      contactEntity = ContactEntity();
-      contactEntity.type = "Office landline";
-      contactEntity.phoneNumber = "9769576841";
-      contactEntity.isSelected = false;
-      contactEntity.isNumberValid = false;
-      listContacts.add(contactEntity);
-    }
-    return listContacts;
+  @override
+  void initState() {
+    super.initState();
   }
 
-  List<AddressEntity> getAddressList() {
-    if (listRecordPtpAdressEntity.isEmpty) {
-      AddressEntity recordPtpMomAddressEntity;
-      recordPtpMomAddressEntity = AddressEntity();
-      recordPtpMomAddressEntity.type = "Permanent address";
-      recordPtpMomAddressEntity.addressLine1 = "345-B, 2/7, Shanti Mahal Bldg.";
-      recordPtpMomAddressEntity.addressLine2 =
-          "S.K Marg,Palghar, Maharashtra 401404";
-      recordPtpMomAddressEntity.isSelected = true;
-      recordPtpMomAddressEntity.isAddressValid = true;
-      listRecordPtpAdressEntity.add(recordPtpMomAddressEntity);
-
-      recordPtpMomAddressEntity = AddressEntity();
-      recordPtpMomAddressEntity.type = "Current address";
-      recordPtpMomAddressEntity.addressLine1 = "345-B, 2/7, Shanti Mahal Bldg.";
-      recordPtpMomAddressEntity.addressLine2 =
-          "S.K Marg,Palghar, Maharashtra 401404";
-      recordPtpMomAddressEntity.isSelected = false;
-      recordPtpMomAddressEntity.isAddressValid = true;
-      listRecordPtpAdressEntity.add(recordPtpMomAddressEntity);
-
-      recordPtpMomAddressEntity = AddressEntity();
-      recordPtpMomAddressEntity.type = "Office address";
-      recordPtpMomAddressEntity.addressLine1 = "345-B, 2/7, Shanti Mahal Bldg.";
-      recordPtpMomAddressEntity.addressLine2 =
-          "S.K Marg,Palghar, Maharashtra 401404";
-      recordPtpMomAddressEntity.isSelected = false;
-      recordPtpMomAddressEntity.isAddressValid = false;
-      recordPtpMomAddressEntity.showOptionMenu = true;
-      listRecordPtpAdressEntity.add(recordPtpMomAddressEntity);
-
-      recordPtpMomAddressEntity = AddressEntity();
-      recordPtpMomAddressEntity.type = "Permanent address";
-      recordPtpMomAddressEntity.addressLine1 = "345-B, 2/7, Shanti Mahal Bldg.";
-      recordPtpMomAddressEntity.addressLine2 =
-          "S.K Marg,Palghar, Maharashtra 401404";
-      recordPtpMomAddressEntity.isSelected = false;
-      recordPtpMomAddressEntity.isAddressValid = true;
-      listRecordPtpAdressEntity.add(recordPtpMomAddressEntity);
-    }
-    return listRecordPtpAdressEntity;
+  @override
+  void dispose() {
+    // widget.bloc.close();
+    super.dispose();
   }
 
-  Future? _showBottomSheetAddress(
+  void _showBottomSheetAddress(
       BuildContext context, List<AddressEntity> listAdressEntity) {
     showModalBottomSheet(
       shape: const RoundedRectangleBorder(
@@ -300,19 +244,23 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
         return FcContactAddressWidget(
           listAdressEntity: listAdressEntity,
           onAddressSelection: (selectedAddress, index) {
-            listAdressEntity[index].isSelected = selectedAddress.isSelected;
-            setState(() {
-              chooseAddressTextController.text =
-                  listAdressEntity[index].type.toString();
-            });
+            widget.bloc.add(PtpMomFieldChangeEvent(
+              selectField: PtpMomFieldSelect.address,
+              addressEntity: listAdressEntity[index],
+            ));
+            // listAdressEntity[index].isSelected = selectedAddress.isSelected;
+            // setState(() {
+            //   chooseAddressTextController.text =
+            //       listAdressEntity[index].type.toString();
+            // });
           },
         );
       },
     );
   }
 
-  Future? _showBottomSheetContact(
-      BuildContext context, List<ContactEntity> listContactsEntity) {
+  void _showBottomSheetContact(
+      BuildContext context, List<ContactNumberEntity> listContactsEntity) {
     showModalBottomSheet(
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
@@ -326,11 +274,15 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
         return FcContactMobileWidget(
           listContactEntity: listContactsEntity,
           onContactSelection: (selectedAddress, index) {
-            listContactsEntity[index].isSelected = selectedAddress.isSelected;
-            setState(() {
-              chooseContactTextController.text =
-                  listContactsEntity[index].type.toString();
-            });
+            widget.bloc.add(PtpMomFieldChangeEvent(
+              selectField: PtpMomFieldSelect.contact,
+              contactEntity: listContactsEntity[index],
+            ));
+            // listContactsEntity[index].isSelected = selectedAddress.isSelected;
+            // setState(() {
+            //   chooseContactTextController.text =
+            //       listContactsEntity[index].type.toString();
+            // });
           },
         );
       },
@@ -339,9 +291,36 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
 
   @override
   Widget build(BuildContext context) {
+    chooseAddressTextController.text =
+        widget.state.selectedAddress?.type.toString() ?? "";
+    chooseContactTextController.text =
+        widget.state.selectedContact?.type.toString() ?? "";
+
     return Wrap(
       runSpacing: Constants.kPadding8,
       children: [
+        if (widget.state.isShowPersonContact == true) ...[
+          DropdownWidget(
+            dropdownItems: [
+              "Customer",
+              "Customer Relative/ Friend/ Other",
+              "Office staff",
+              "Neighbour",
+              "Co-borrower"
+            ],
+            selectedItem: "",
+            labelText: "Person contacted",
+            jsonKey: "",
+            isEditable: true,
+            onDropDownSelection: (String? selection) {},
+            // onEditableChange: (bool editable) {},
+            isMandatory: true,
+            // isError: true,
+            // helperIconData: FOSIcons.error_icon,
+            // helperText: "Enter Person Contacted",
+          ),
+        ],
+        // DropDownSummaryWidget
         ModeOfContactWidget(
           title: "Mode Of Contact",
           isMandatory: true,
@@ -350,35 +329,22 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
           },
           radioOptions: modeOfContact,
         ),
-        DropDownSummaryWidget(
-          dropdownItems: [
-            "Customer",
-            "Customer Relative/ Friend/ Other",
-            "Office staff",
-            "Neighbour",
-            "Co-borrower"
-          ],
-          selectedOption: "",
-          title: "Person contacted",
-          jsonKey: "",
-          isEditable: true,
-          onDropDownSelection: (String? selection) {},
-          onEditableChange: (bool editable) {},
-          isMandatory: true,
-        ),
-        DropDownSummaryWidget(
+        DropdownWidget(
           dropdownItems: [
             "Promise to pay",
             "Promise to pay - Walk-in to branch",
             "Follow up"
           ],
-          selectedOption: "",
-          title: "Disposition",
+          selectedItem: "",
+          labelText: "Disposition",
           jsonKey: "",
           isEditable: true,
           onDropDownSelection: (String? selection) {},
-          onEditableChange: (bool editable) {},
+          // onEditableChange: (bool editable) {},
           isMandatory: true,
+          // isError: true,
+          // helperIconData: FOSIcons.error_icon,
+          // helperText: "Enter Person Contacted",
         ),
         OutlinedTextFieldCurrencyWidget(
           prefixText: " ₹ ",
@@ -391,8 +357,8 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
           value: "",
           jsonKey: JsonKey.requestedLoanAmount.name,
           labelText: "Currency",
-          isError: true,
-          helperText: "Please enter amount",
+          // isError: true,
+          // helperText: "Please enter amount",
         ),
         Container(
           padding: EdgeInsets.symmetric(horizontal: Constants.kPadding20),
@@ -400,19 +366,17 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
             numberOfNextCalenderDays: kNextEightDays,
           ),
         ),
-        RecordPtpTimeComponentWidget(),
-        // RecordPtpDateComponentWidget(
-        //   numberOfNextCalenderDays: 30,
-        // ),
+        RecordPtpTimeComponentWidget(
+          selectedDateTime: DateTime.now(),
+        ),
         GestureDetector(
           onTap: () {
-            _showBottomSheetAddress(context, getAddressList());
+            _showBottomSheetAddress(context, widget.state.addresses);
           },
-          child: OutlinedTextFieldWidget(
+          child: FcTextField(
+            disabledBackgroundWhite: true,
             isMandatory: true,
-            labelText: chooseAddressTextController.text.isNotEmpty
-                ? chooseAddressTextController.text
-                : kChooseAddress,
+            labelText: kChooseAddress,
             hintText: "",
             readOnly: true,
             editEnabled: false,
@@ -430,15 +394,14 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
         ),
         GestureDetector(
           onTap: () {
-            _showBottomSheetContact(context, getContactsList());
+            _showBottomSheetContact(context, widget.state.contacts);
           },
-          child: OutlinedTextFieldWidget(
+          child: FcTextField(
             isMandatory: true,
-            labelText: chooseContactTextController.text.isNotEmpty
-                ? chooseContactTextController.text
-                : kChooseNumberContacted,
+            labelText: kChooseNumberContacted,
             hintText: "",
             readOnly: true,
+            disabledBackgroundWhite: true,
             editEnabled: false,
             textEditingController: chooseContactTextController,
             trailingIcon: IconButton(

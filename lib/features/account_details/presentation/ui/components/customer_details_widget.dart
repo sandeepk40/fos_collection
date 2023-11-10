@@ -136,9 +136,11 @@ Future? performActionOnClick(int index, BuildContext context,
       {
         Navigator.push(context, MaterialPageRoute(builder: (context) {
           return BlocProvider(
-            create: (context) => RecordPtpMomBloc(),
+            create: (context) {
+              return RecordPtpMomBloc(
+                  accountDetailsEntityObj: accountDetailsEntity);
+            },
             child: RecordPtpMomScreen(
-              accountDetailsEntity: accountDetailsEntity,
               isFromLandingPage: false,
             ),
           );

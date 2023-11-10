@@ -2,6 +2,7 @@ import "package:dls/theme/app_theme.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/contact_number_entity.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_contact_details_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 
@@ -16,9 +17,6 @@ void main() {
     ContactNumberEntity contactEntity = ContactNumberEntity();
     contactEntity.type = "Mobile number";
     contactEntity.phoneNumber = "9769576841";
-    contactEntity.isSelected = false;
-    contactEntity.isNumberValid = isNumberValid;
-    contactEntity.showOptionMenu = showOptionMenu;
     return SizedBox(
       width: 300.0,
       height: 100.0,

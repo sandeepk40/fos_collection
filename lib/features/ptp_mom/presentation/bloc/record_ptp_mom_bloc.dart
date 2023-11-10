@@ -27,8 +27,9 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
   List<ContactNumberEntity> listContacts = [];
   ContactNumberEntity? selectContactEntity;
 
-  RecordPtpMomBloc([AccountDetailsRepository? accountDetailsRepo])
+  RecordPtpMomBloc({AccountDetailsRepository? accountDetailsRepo,AccountDetailsEntity? accountDetailsEntityObj})
       : super(RecordPtpMomInitial()) {
+    accountDetailsEntity = accountDetailsEntityObj;
     accountDetailsRepository = accountDetailsRepo ??
         AccountDetailsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),

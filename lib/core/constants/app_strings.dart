@@ -73,3 +73,6 @@ const String kSubmit = "Submit";
 const String kVisit = "Visit";
 const String kCaptureAdditionalImages = "Capture Additional Vehicle images";
 const String kUploadMax4Images = "You can upload max. 4 images. Delete to add more";
+
+const String kAdd = "Add";
+const String kDelete = "Delete";

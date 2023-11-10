@@ -1,5 +1,3 @@
-import "package:dls/assets/json_key.dart";
-import "package:dls/widgets/text_field/generic_text_field_widget.dart";
 import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_currency_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget.dart";
@@ -17,7 +15,6 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/account_details/data/model/account_details_request_model.dart";
-import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
 import "package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart";
 import "package:fos_collection/features/ptp_mom/presentation/bloc/record_ptp_mom_bloc.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_contact_address_widget.dart";
@@ -28,14 +25,9 @@ import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_ti
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_text_field_widget.dart";
 import "../../../account_details/domain/entities/address_entity.dart";
 import "../../../account_details/domain/entities/contact_number_entity.dart";
-import "package:fos_collection/features/ptp_mom/presentation/ui/components/mode_of_contact_widget.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "components/fc_card.dart";
-import "components/mode_of_contact_widget.dart";
 import "package:image_picker/image_picker.dart";
-
-import "../../record_ptp_mom_constants.dart";
-import "components/fc_card.dart";
 import "components/textarea_with_character_count.dart";
 import "components/image_capture_component.dart";
 
@@ -483,7 +475,7 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
               comments: selectedValue,
             ));
           },
-        )
+        ),
         Padding(
           padding: const EdgeInsets.all(Constants.kPadding20),
           child: ImageCaptureWidget("Vehicle Image",(){},ImageSource.gallery),

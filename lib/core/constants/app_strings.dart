@@ -37,3 +37,4 @@ const String kAddNewAddress = "Add new address";
 const String kAddContactNumber = "Add contact number";
 const String kSelectHpa = "Select HPA";
 const String kRecordPtpMom = "Record PTP/MOM";
+const String kVisit = "Visit";

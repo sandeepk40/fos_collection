@@ -21,6 +21,7 @@ import "package:fos_collection/features/allocated_accounts/allocated_accounts_co
 import "package:fos_collection/features/ptp_mom/presentation/bloc/record_ptp_mom_bloc.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_contact_address_widget.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_contact_mobile_widget.dart";
+import "package:fos_collection/features/ptp_mom/presentation/ui/components/mode_of_contact_widget.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/record_ptp_date_component_widget.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/record_ptp_time_component_widget.dart";
 
@@ -205,10 +206,13 @@ class RecordPtpMomFields extends StatefulWidget {
 class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
   List<AddressEntity> listRecordPtpAdressEntity = [];
   List<ContactEntity> listContacts = [];
+  List<String> modeOfContact = [kCall, kVisit];
 
   final TextEditingController chooseAddressTextController =
       TextEditingController();
   final TextEditingController chooseContactTextController =
+      TextEditingController();
+  final TextEditingController addCommentTextController =
       TextEditingController();
 
   List<ContactEntity> getContactsList() {
@@ -338,6 +342,14 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
     return Wrap(
       runSpacing: Constants.kPadding8,
       children: [
+        ModeOfContactWidget(
+          title: "Mode Of Contact",
+          isMandatory: true,
+          onSelected: (value){
+
+          },
+          radioOptions: modeOfContact,
+        ),
         DropDownSummaryWidget(
           dropdownItems: [
             "Customer",
@@ -439,6 +451,15 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
               onPressed: () {},
             ),
           ),
+        ),
+        OutlinedTextFieldWidget(
+          isMandatory: false,
+          maxLines: 5,
+          maxChars: 500,
+          labelText: "Add Comments",
+          hintText: "",
+          editEnabled: true,
+          textEditingController: addCommentTextController,
         ),
       ],
     );

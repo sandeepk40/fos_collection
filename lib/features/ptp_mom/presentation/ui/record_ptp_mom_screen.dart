@@ -29,6 +29,7 @@ import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_te
 import "../../../account_details/domain/entities/address_entity.dart";
 import "../../../account_details/domain/entities/contact_number_entity.dart";
 import "components/fc_card.dart";
+import "components/textarea_with_character_count.dart";
 
 class RecordPtpMomScreen extends StatefulWidget {
   final bool isFromLandingPage;
@@ -208,7 +209,6 @@ class RecordPtpMomFields extends StatefulWidget {
 }
 
 class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
-
   List<String> modeOfContact = [kCall, kVisit];
 
   final TextEditingController chooseAddressTextController =
@@ -324,9 +324,7 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
         ModeOfContactWidget(
           title: "Mode Of Contact",
           isMandatory: true,
-          onSelected: (value){
-
-          },
+          onSelected: (value) {},
           radioOptions: modeOfContact,
         ),
         DropdownWidget(
@@ -415,15 +413,13 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
             ),
           ),
         ),
-        OutlinedTextFieldWidget(
-          isMandatory: false,
-          maxLines: 5,
-          maxChars: 500,
-          labelText: "Add Comments",
-          hintText: "",
-          editEnabled: true,
+        TextAreaWithCharacterCountWidget(
           textEditingController: addCommentTextController,
-        ),
+          maxLength: 50,
+          maxLines: 5, // set more than 1 if textarea is required
+          onSelected: (value){
+          },
+        )
       ],
     );
   }

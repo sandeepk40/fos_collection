@@ -17,6 +17,7 @@ void main() {
         ..addScenario(
           "Time Component DropDown",
           FcTimeComponentWidget(
+            selectedTime: "8:00 AM",
             onDropDownSelection: (String? val) {},
             onEditableChange: (bool editable) {},
             selectedDateTime: DateTime.now(),

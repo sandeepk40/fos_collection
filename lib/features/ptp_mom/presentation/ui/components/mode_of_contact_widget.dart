@@ -7,6 +7,7 @@ class ModeOfContactWidget extends StatefulWidget {
   String title;
   bool isMandatory;
   List<String>? radioOptions;
+  final selectedOption;
   TextStyle? titleTextStyle;
   Function(String)? onSelected;
 
@@ -15,6 +16,7 @@ class ModeOfContactWidget extends StatefulWidget {
     required this.title,
     this.isMandatory = false,
     this.radioOptions,
+    this.selectedOption,
     this.onSelected,
     this.titleTextStyle = const TextStyle(),
   }) : super(key: key);
@@ -37,9 +39,9 @@ class ModeOfContactWidgetState extends State<ModeOfContactWidget> {
               children: <InlineSpan>[
                 WidgetSpan(
                     child: Text(
-                  widget.title,
-                  style: widget.titleTextStyle,
-                )),
+                      widget.title,
+                      style: widget.titleTextStyle,
+                    )),
                 WidgetSpan(
                   child: Visibility(
                     visible: widget.isMandatory,
@@ -56,11 +58,12 @@ class ModeOfContactWidgetState extends State<ModeOfContactWidget> {
           ),
         ),
         RadioButtonWidget(
-            optionsList: widget.radioOptions??[],
-            onOptionSelected: (p0) => {
+            optionsList: widget.radioOptions ?? [],
+            onOptionSelected: (p0) =>
+            {
               widget.onSelected?.call(p0)
             },
-            selectedOption: "")
+            selectedOption: widget.selectedOption)
       ],
     );
   }

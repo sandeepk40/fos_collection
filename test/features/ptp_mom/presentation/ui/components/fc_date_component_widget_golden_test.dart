@@ -24,7 +24,7 @@ void main() {
         ..addScenario(
           "",
           FcDateComponentWidget(
-            selectedIndex: 0,
+            selectedDate: DateTime.now(),
             numberOfNextCalenderDays: 8,
           ),
         );

@@ -5,21 +5,25 @@ import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/utils/date_time_helper.dart";
 
 class FcTimeComponentWidget extends StatelessWidget {
-  const FcTimeComponentWidget(
-      {super.key,
-      this.onDropDownSelection,
-      this.onEditableChange,
-      required this.selectedDateTime});
+  const FcTimeComponentWidget({
+    super.key,
+    this.onDropDownSelection,
+    this.onEditableChange,
+    required this.selectedDateTime,
+    required this.selectedTime,
+  });
+
   final void Function(String? val)? onDropDownSelection;
   final void Function(bool editable)? onEditableChange;
   final DateTime selectedDateTime;
+  final String? selectedTime;
 
   @override
   Widget build(BuildContext context) {
     return DropDownSummaryWidget(
       dropdownItems: DateTimeHelper.generateTimeSlots(
           kStartTime, kEndTime, selectedDateTime),
-      selectedOption: "",
+      selectedOption: selectedTime ?? "",
       title: kTime,
       jsonKey: "",
       isEditable: true,

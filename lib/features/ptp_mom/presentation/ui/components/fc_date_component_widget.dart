@@ -6,8 +6,8 @@ import "package:flutter/material.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/utils/date_time_helper.dart";
 
-class RecordPtpDateComponentWidget extends StatefulWidget {
-  RecordPtpDateComponentWidget(
+class FcDateComponentWidget extends StatefulWidget {
+  FcDateComponentWidget(
       {super.key,
       this.selectedIndex = -1,
       required this.numberOfNextCalenderDays,
@@ -17,12 +17,10 @@ class RecordPtpDateComponentWidget extends StatefulWidget {
   final bool isOnlyCurrentMonth;
 
   @override
-  State<RecordPtpDateComponentWidget> createState() =>
-      _RecordPtpDateComponentWidgetState();
+  State<FcDateComponentWidget> createState() => _FcDateComponentWidgetState();
 }
 
-class _RecordPtpDateComponentWidgetState
-    extends State<RecordPtpDateComponentWidget> {
+class _FcDateComponentWidgetState extends State<FcDateComponentWidget> {
   @override
   Widget build(BuildContext context) {
     return Column(

@@ -208,7 +208,6 @@ class RecordPtpMomFields extends StatefulWidget {
 }
 
 class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
-
   List<String> modeOfContact = [kCall, kVisit];
 
   final TextEditingController chooseAddressTextController =
@@ -324,9 +323,7 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
         ModeOfContactWidget(
           title: "Mode Of Contact",
           isMandatory: true,
-          onSelected: (value){
-
-          },
+          onSelected: (value) {},
           radioOptions: modeOfContact,
         ),
         DropdownWidget(
@@ -362,11 +359,11 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
         ),
         Container(
           padding: EdgeInsets.symmetric(horizontal: Constants.kPadding20),
-          child: RecordPtpDateComponentWidget(
+          child: FcDateComponentWidget(
             numberOfNextCalenderDays: kNextEightDays,
           ),
         ),
-        RecordPtpTimeComponentWidget(
+        FcTimeComponentWidget(
           selectedDateTime: DateTime.now(),
         ),
         GestureDetector(

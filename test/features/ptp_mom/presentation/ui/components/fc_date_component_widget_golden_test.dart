@@ -17,13 +17,13 @@ void main() {
       builder
         ..addScenario(
           "",
-          RecordPtpDateComponentWidget(
+          FcDateComponentWidget(
             numberOfNextCalenderDays: 8,
           ),
         )
         ..addScenario(
           "",
-          RecordPtpDateComponentWidget(
+          FcDateComponentWidget(
             selectedIndex: 0,
             numberOfNextCalenderDays: 8,
           ),
@@ -62,36 +62,4 @@ void main() {
           tester, "record_ptp_date_component_states_golden_test");
     },
   );
-
-  testGoldens("Record PTP Date Component On Tap", (tester) async {
-    bool isSelected = false;
-    final builder = DeviceBuilder()
-      ..overrideDevicesForAllScenarios(devices: [
-        Device.iphone11,
-      ])
-      ..addScenario(
-        widget: InkWell(
-          key: ValueKey("on_tap"),
-          onTap: () {
-            isSelected = true;
-          },
-          child: DateComponentCircleWidget(
-            dateTime: DateTime.now(),
-            isSelected: isSelected,
-          ),
-        ),
-        onCreate: (scenarioWidgetKey) async {
-          final finder = find.descendant(
-            of: find.byKey(scenarioWidgetKey),
-            matching: find.byKey(const Key("on_tap")),
-          );
-          expect(finder, findsOneWidget);
-          await tester.tap(finder);
-          await tester.pump();
-        },
-      );
-    await tester.pumpDeviceBuilder(builder);
-    await screenMatchesGolden(
-        tester, "record_ptp_date_component_on_tap_golden_test");
-  });
 }

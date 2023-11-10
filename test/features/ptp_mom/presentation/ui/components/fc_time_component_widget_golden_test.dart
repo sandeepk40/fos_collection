@@ -16,7 +16,7 @@ void main() {
       builder
         ..addScenario(
           "Time Component DropDown",
-          RecordPtpTimeComponentWidget(
+          FcTimeComponentWidget(
             onDropDownSelection: (String? val) {},
             onEditableChange: (bool editable) {},
             selectedDateTime: DateTime.now(),

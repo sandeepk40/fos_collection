@@ -72,7 +72,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
     List<AllocatedAccountDB> listAllocatedAccounts = [];
     String buildQuery = "";
 
-    var accountListAll =  realm.all<AllocatedAccountDB>().toList();
+    var accountListAll = realm.all<AllocatedAccountDB>().toList();
 
     buildQuery = "unpaidThisMonth = true";
     var accountListUnpaid =
@@ -84,7 +84,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
         realm.query<AllocatedAccountDB>(buildQuery).toList();
     listAllocatedAccounts.addAll(sortByDateAmount(accountListPartially));
 
-    buildQuery = 'partiallyPaid = true AND frequency = "Quartely"';
+    buildQuery = 'partiallyPaid = true AND frequency = "Quarterly"';
     var accountListPartiallyQuartely =
         realm.query<AllocatedAccountDB>(buildQuery).toList();
     listAllocatedAccounts
@@ -101,7 +101,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
         realm.query<AllocatedAccountDB>(buildQuery).toList();
     listAllocatedAccounts.addAll(sortByDateAmount(accountListFullyPaid));
 
-    buildQuery = 'fullyPaid = true AND frequency = "Quartely"';
+    buildQuery = 'fullyPaid = true AND frequency = "Quarterly"';
     var accountListFullyPaidQuartely =
         realm.query<AllocatedAccountDB>(buildQuery).toList();
     listAllocatedAccounts

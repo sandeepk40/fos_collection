@@ -70,4 +70,5 @@ const String FILTER_AND_SORT = "Filter & Sort";
 const String APPLY = "Apply";
 const String CLEAR_ALL = "Clear all";
 const String kSubmit = "Submit";
+const String kVisit = "Visit";
 

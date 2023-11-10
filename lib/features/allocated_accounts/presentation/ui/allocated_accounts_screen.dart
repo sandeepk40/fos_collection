@@ -326,7 +326,7 @@ class FilterWidget extends StatelessWidget {
     FilterCategoryEntity listItemFilter = FilterCategoryEntity(
         categoryName: AllocatedAccountsConstants.kFilter,
         filterCategoryType: FilterCategoryType.filter,
-        isSelected: true,
+        isSelected: false,
         count: AllocatedAccountsConstants.kDefaultCaseValue);
     List<FilterCategoryEntity> listFilterCategories = [];
 

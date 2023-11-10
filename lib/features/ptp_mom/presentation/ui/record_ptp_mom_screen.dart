@@ -18,23 +18,22 @@ import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/account_details/data/model/account_details_request_model.dart";
 import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
-import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
 import "package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart";
 import "package:fos_collection/features/ptp_mom/presentation/bloc/record_ptp_mom_bloc.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_contact_address_widget.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_contact_mobile_widget.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_date_component_widget.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_time_component_widget.dart";
-import "package:fos_collection/features/ptp_mom/record_ptp_mom_constants.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_text_field_widget.dart";
+import "../../../account_details/domain/entities/address_entity.dart";
+import "../../../account_details/domain/entities/contact_number_entity.dart";
+import "package:fos_collection/features/ptp_mom/presentation/ui/components/mode_of_contact_widget.dart";
 import "components/fc_card.dart";
 
 class RecordPtpMomScreen extends StatefulWidget {
-  final AccountDetailsEntity? accountDetailsEntity;
   final bool isFromLandingPage;
 
-  RecordPtpMomScreen(
-      {super.key, this.accountDetailsEntity, this.isFromLandingPage = false});
+  RecordPtpMomScreen({super.key, this.isFromLandingPage = false});
 
   @override
   State<RecordPtpMomScreen> createState() => _RecordPtpMomScreenState();
@@ -52,7 +51,7 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
     return Scaffold(
       appBar: AppBarFullScreenWidget(
         titleWidget: Text(
-          RecordPtpMomConstants.kRecordPTPMOM,
+          kRecordPtpMom,
           style: AppFonts.georamaMedium16,
         ),
         centerTitle: false,
@@ -95,23 +94,24 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
                     bottom: Constants.kPadding40,
                   ),
                   padding: EdgeInsets.symmetric(vertical: Constants.kPadding12),
-                  child: Wrap(
-                    // to apply margin in the cross axis of the wrap
-                    children: [
-                      HpaNumberWidget(
-                          isFromLandingPage: widget.isFromLandingPage),
-                      BlocBuilder<RecordPtpMomBloc, RecordPtpMomState>(
-                        builder: (context, state) {
-                          if (state is PtpMomFieldChangeState) {
-                            return RecordPtpMomFields(
-                                bloc: context.read<RecordPtpMomBloc>(),
-                                state: state);
-                          } else {
-                            return SizedBox();
-                          }
-                        },
-                      )
-                    ],
+                  child: BlocBuilder<RecordPtpMomBloc, RecordPtpMomState>(
+                    builder: (context, state) {
+                      if (state is PtpMomFieldChangeState) {
+                        return Wrap(
+                            // to apply margin in the cross axis of the wrap
+                            children: [
+                              //TODO: Need to add hpa number
+                              HpaNumberWidget(
+                                  isFromLandingPage: widget.isFromLandingPage,
+                                  hpaNumber: "7373893939393"),
+                              RecordPtpMomFields(
+                                  bloc: context.read<RecordPtpMomBloc>(),
+                                  state: state)
+                            ]);
+                      } else {
+                        return Center(child: CircularProgressIndicator());
+                      }
+                    },
                   ),
                 ),
               ),
@@ -123,7 +123,7 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
                   bottom: Constants.kPadding20),
               child: FilledButtonWidget(
                 onButtonPress: null,
-                title: RecordPtpMomConstants.kSubmit,
+                title: kSubmit,
               ),
             ),
           ],
@@ -135,8 +135,9 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
 
 class HpaNumberWidget extends StatefulWidget {
   final bool isFromLandingPage;
+  final String hpaNumber;
 
-  HpaNumberWidget({required this.isFromLandingPage});
+  HpaNumberWidget({required this.isFromLandingPage, required this.hpaNumber});
 
   @override
   State<HpaNumberWidget> createState() => _HpaNumberWidgetState();
@@ -149,7 +150,9 @@ class _HpaNumberWidgetState extends State<HpaNumberWidget> {
 
   @override
   Widget build(BuildContext context) {
-    if (!widget.isFromLandingPage) searchHpaNumberController.text = "364674848";
+    if (!widget.isFromLandingPage) {
+      searchHpaNumberController.text = widget.hpaNumber;
+    }
 
     return OutlinedTextFieldWidget(
       isMandatory: true,
@@ -205,9 +208,14 @@ class RecordPtpMomFields extends StatefulWidget {
 }
 
 class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
+
+  List<String> modeOfContact = [kCall, kVisit];
+
   final TextEditingController chooseAddressTextController =
       TextEditingController();
   final TextEditingController chooseContactTextController =
+      TextEditingController();
+  final TextEditingController addCommentTextController =
       TextEditingController();
 
   @override
@@ -313,6 +321,14 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
           ),
         ],
         // DropDownSummaryWidget
+        ModeOfContactWidget(
+          title: "Mode Of Contact",
+          isMandatory: true,
+          onSelected: (value){
+
+          },
+          radioOptions: modeOfContact,
+        ),
         DropdownWidget(
           dropdownItems: [
             "Promise to pay",
@@ -398,6 +414,15 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
               onPressed: () {},
             ),
           ),
+        ),
+        OutlinedTextFieldWidget(
+          isMandatory: false,
+          maxLines: 5,
+          maxChars: 500,
+          labelText: "Add Comments",
+          hintText: "",
+          editEnabled: true,
+          textEditingController: addCommentTextController,
         ),
       ],
     );

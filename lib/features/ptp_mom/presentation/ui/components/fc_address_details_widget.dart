@@ -8,6 +8,8 @@ import "package:flutter/material.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
 
+import "../../../../account_details/domain/entities/address_entity.dart";
+
 class FcAddressDetailsWidget extends StatelessWidget {
   AddressEntity recordPtpMomAddressEntity;
   Function? onClickIcon;
@@ -41,7 +43,7 @@ class FcAddressDetailsWidget extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  recordPtpMomAddressEntity.type,
+                  recordPtpMomAddressEntity.type ?? "",
                   style: AppFonts.georamaSemiBold16,
                 ),
                 SizedBox(height: Constants.kSize5),
@@ -50,6 +52,7 @@ class FcAddressDetailsWidget extends StatelessWidget {
                   style: AppFonts.georamaRegular12,
                 ),
                 SizedBox(height: Constants.kSize5),
+                /* NOTE: Uncomment it
                 !recordPtpMomAddressEntity.isAddressValid
                     ? Row(
                         children: [
@@ -66,15 +69,17 @@ class FcAddressDetailsWidget extends StatelessWidget {
                         ],
                       )
                     : SizedBox()
+                 */
               ],
             ),
           ),
         ),
-        recordPtpMomAddressEntity.showOptionMenu
-            ? Icon(FOSIcons.kebab_menu,
-                size: Constants.kSize16,
-                color: context.getColor(AppColor.primary_dark_black))
-            : SizedBox(),
+        // NOTE: Use it later
+        // recordPtpMomAddressEntity.showOptionMenu
+        //     ? Icon(FOSIcons.kebab_menu,
+        //         size: Constants.kSize16,
+        //         color: context.getColor(AppColor.primary_dark_black))
+        //     : SizedBox(),
       ],
     );
   }

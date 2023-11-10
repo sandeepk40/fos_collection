@@ -38,9 +38,9 @@ void main() {
       });
 
   group("Account Details", () {
-    List<CoBorrowerGuarantorEntity> listOfCoBorrower = [];
-    CoBorrowerGuarantorEntity coBorrowerGuarantorEntity =
-        CoBorrowerGuarantorEntity(
+    List<CoBorrowerEntity> listOfCoBorrower = [];
+    CoBorrowerEntity coBorrowerGuarantorEntity =
+        CoBorrowerEntity(
       firstName: "Vipin",
       middleName: "",
       lastName: "Patel",

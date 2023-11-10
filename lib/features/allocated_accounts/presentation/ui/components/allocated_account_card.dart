@@ -163,7 +163,7 @@ class _DividerLineWidget extends StatelessWidget {
     return Container(
       width: double.infinity,
       height: AllocatedAccountsConstants.kDefaultValueOne.toDouble(),
-      color: kDividerColor,
+      color: context.getColor(AppColor.primary_light_grey1),
     );
   }
 }

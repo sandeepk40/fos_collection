@@ -1,4 +1,7 @@
 import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/features/allocated_accountsync/data/datasource/ptp_mom_master_data_api.dart";
+import "package:fos_collection/features/allocated_accountsync/data/datasource/ptp_mom_master_data_db_source_impl.dart";
+import "package:fos_collection/features/allocated_accountsync/data/repository_impl/ptp_mom_master_data_repository_impl.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:fos_collection/features/home/presentation/bloc/collection_home_bloc.dart";
@@ -10,16 +13,29 @@ class MockNetworkConnectivityInfo extends Mock
 class MockAllocatedAccountSyncManager extends Mock
     implements AllocatedAccountSyncManager {}
 
+class MockPTPMOMMasterDataApi extends Mock implements PTPMOMMasterDataApi {}
+
+class MockPTPMOMMasterDataDBSource extends Mock
+    implements PTPMOMMasterDataDBSource {}
+
 void main() {
   late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
   late MockAllocatedAccountSyncManager mockAllocatedAccountSyncManager;
+  late PTPMOMMasterDataRepositoryImpl mockPTPMOMMasterDataRepositoryImpl;
+  late MockPTPMOMMasterDataApi mockApi;
+  late MockPTPMOMMasterDataDBSource mockDBSource;
   late CollectionHomeBloc bloc;
   setUp(() {
     mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
     mockAllocatedAccountSyncManager = MockAllocatedAccountSyncManager();
+    mockApi = MockPTPMOMMasterDataApi();
+    mockDBSource = MockPTPMOMMasterDataDBSource();
+    mockPTPMOMMasterDataRepositoryImpl =
+        PTPMOMMasterDataRepositoryImpl(mockApi, mockDBSource);
     bloc = CollectionHomeBloc(
         connectivityInfo: mockNetworkConnectivityInfo,
-        accountSyncManager: mockAllocatedAccountSyncManager);
+        accountSyncManager: mockAllocatedAccountSyncManager,
+        ptpmomMasterDataRepositoryImpl: mockPTPMOMMasterDataRepositoryImpl);
   });
 
   tearDown(() {
@@ -38,13 +54,18 @@ void main() {
         .thenAnswer((_) => Future.value(true));
     when(() => mockAllocatedAccountSyncManager.startAccountSync())
         .thenAnswer((_) => Future.value(null));
+    when(() => mockPTPMOMMasterDataRepositoryImpl.fetchPtpMomMasterData())
+        .thenAnswer((_) => Future.value(null));
 
     //action
     bloc.add(StartAccountSyncEvent());
     await untilCalled(() => mockAllocatedAccountSyncManager.startAccountSync());
+    await untilCalled(
+        () => mockPTPMOMMasterDataRepositoryImpl.fetchPtpMomMasterData());
 
     //assert
     verify(() => mockAllocatedAccountSyncManager.startAccountSync());
+    verify(() => mockPTPMOMMasterDataRepositoryImpl.fetchPtpMomMasterData());
   });
 
   test(
@@ -54,6 +75,8 @@ void main() {
     when(() => mockNetworkConnectivityInfo.isConnected())
         .thenAnswer((_) => Future.value(true));
     when(() => mockAllocatedAccountSyncManager.startAccountSync())
+        .thenAnswer((_) => Future.value(null));
+    when(() => mockPTPMOMMasterDataRepositoryImpl.fetchPtpMomMasterData())
         .thenAnswer((_) => Future.value(null));
 
     //assert Later

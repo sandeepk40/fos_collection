@@ -1,0 +1,90 @@
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
+import "package:dls/widgets/radiobutton/radio_button_widget.dart";
+import "package:dls/widgets/text_field/outlined_text_field_widget.dart";
+import "package:flutter/cupertino.dart";
+
+class TextAreaWithCharacterCountWidget extends StatefulWidget {
+  Function(String)? onSelected;
+  TextEditingController? textEditingController;
+  int? maxLength;
+  int maxLines;
+
+  TextAreaWithCharacterCountWidget({
+    Key? key,
+    this.onSelected,
+    this.maxLength,
+    this.maxLines=0,
+    this.textEditingController,
+  }) : super(key: key);
+
+  @override
+  State<TextAreaWithCharacterCountWidget> createState() =>
+      TextAreaWithCharacterCountWidgetState();
+}
+
+class TextAreaWithCharacterCountWidgetState
+    extends State<TextAreaWithCharacterCountWidget> {
+  int count = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        OutlinedTextFieldWidget(
+          isMandatory: false,
+          maxLines: widget.maxLines,
+          maxChars: widget.maxLength,
+          onChanged: (value) {
+            setState(() {
+            count = value.length;
+            widget.onSelected?.call(value);
+            });
+          },
+          labelText: "Add Comments",
+          hintText: "",
+          editEnabled: true,
+          textEditingController: widget.textEditingController!,
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(0, 0, 20, 0),
+          child: Align(
+            alignment: Alignment.bottomRight,
+            child: Text.rich(
+              TextSpan(
+                children: <InlineSpan>[
+                  WidgetSpan(
+                    child: Text(
+                      count.toString(),
+                      style: TextStyle(
+                        color: Color(0xff79747E),
+                      ),
+                    ),
+                  ),
+                  WidgetSpan(
+                    child: Text(
+                      "/",
+                      style: TextStyle(
+                        color: Color(0xff79747E),
+                      ),
+                    ),
+                  ),
+                  WidgetSpan(
+                    child: Text(
+                      widget.maxLength.toString(),
+                      style: TextStyle(
+                        color: Color(0xff79747E),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        )
+      ],
+    );
+  }
+}

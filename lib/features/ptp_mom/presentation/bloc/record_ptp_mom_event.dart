@@ -4,6 +4,11 @@ abstract class RecordPtpMomEvent extends Equatable {
   const RecordPtpMomEvent();
 }
 
+class PtpMomMasterDataEvent extends RecordPtpMomEvent {
+  @override
+  List<Object?> get props => [];
+}
+
 class OnSearchIconTapEvent extends RecordPtpMomEvent {
   final AccountDetailsRequestModel? accountDetailsRequestModel;
 
@@ -13,19 +18,48 @@ class OnSearchIconTapEvent extends RecordPtpMomEvent {
   List<Object?> get props => [accountDetailsRequestModel];
 }
 
-enum PtpMomFieldSelect { address, contact }
+enum PtpMomFieldSelect {
+  modeOfContact,
+  personContacted,
+  disposition,
+  subDisposition,
+  amount,
+  date,
+  time,
+  address,
+  contact,
+}
 
 class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
   final PtpMomFieldSelect? selectField;
-  final AddressEntity? addressEntity;
-  final ContactNumberEntity? contactEntity;
+  final String? selectModeOfContact;
+  final PersonContactedDataOfflineModelEntity? selectPersonContactedEntity;
+  final DispositionDataOfflineModelEntity? selectDispositionEntity;
+  final double? amount;
+  final DateTime? date;
+  final String? time;
+  final AddressEntity? selectAddressEntity;
+  final ContactNumberEntity? selectContactEntity;
 
   PtpMomFieldChangeEvent({
     this.selectField,
-    this.addressEntity,
-    this.contactEntity
+    this.selectModeOfContact,
+    this.selectPersonContactedEntity,
+    this.selectDispositionEntity,
+    this.amount,
+    this.date,
+    this.time,
+    this.selectAddressEntity,
+    this.selectContactEntity,
   });
 
   @override
-  List<Object?> get props => [selectField, addressEntity, contactEntity];
+  List<Object?> get props => [
+        selectField,
+        selectModeOfContact,
+        selectPersonContactedEntity,
+        selectDispositionEntity,
+        selectAddressEntity,
+        selectContactEntity,
+      ];
 }

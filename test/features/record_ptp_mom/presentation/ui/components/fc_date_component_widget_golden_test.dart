@@ -24,7 +24,7 @@ void main() {
         ..addScenario(
           "",
           RecordPtpDateComponentWidget(
-            selectedIndex: 0,
+            selectedDate: 0,
             numberOfNextCalenderDays: 8,
           ),
         );

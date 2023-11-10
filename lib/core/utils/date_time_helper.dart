@@ -65,4 +65,16 @@ class DateTimeHelper {
     int remainingMinutes = 60 - now.minute;
     return now.add(Duration(minutes: remainingMinutes));
   }
+
+
+  static DateTime dayOfToday() {
+    DateTime currentDate = DateTime.now();
+    return DateTime(currentDate.year, currentDate.month, currentDate.day);
+  }
+
+  static bool isSameDay(DateTime date1, DateTime date2) {
+    return date1.year == date2.year &&
+        date1.month == date2.month &&
+        date1.day == date2.day;
+  }
 }

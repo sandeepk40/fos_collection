@@ -16,10 +16,10 @@ enum SubFilterTypeEnum {
 }
 
 class FilterScreen extends StatefulWidget {
-  List<CategoryEntity>? listOfFilterData;
-  Function(int count) updateCounter;
+  late final List<CategoryEntity>? listOfFilterData;
+  final Function(int count) updateCounter;
 
-  FilterScreen(this.updateCounter, this.listOfFilterData, {Key? key})
+ const FilterScreen(this.updateCounter, this.listOfFilterData, {Key? key})
       : super(key: key);
 
   @override
@@ -34,9 +34,9 @@ class _FilterScreenState extends State<FilterScreen> {
 
   @override
   void initState() {
+    super.initState();
     filterBloc = BlocProvider.of<AllocatedAccountsFilterBloc>(context);
     filterBloc.add(FetchAllocatedAccountsFilterDataEvent());
-    super.initState();
   }
 
   @override
@@ -86,7 +86,7 @@ class _FilterScreenState extends State<FilterScreen> {
                 decoration: BoxDecoration(color: Colors.grey),
               ),
             ),
-            widget.listOfFilterData.isEmpty
+            widget.listOfFilterData!.isEmpty
                 ? const Expanded(
                     child: Align(
                         alignment: FractionalOffset.center,

@@ -28,8 +28,6 @@ class CustomerDetailsWidget extends StatelessWidget {
       color: context
           .getColor(AppColor.primary_white), // Set the card to transparent
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        mainAxisSize: MainAxisSize.max,
         children: [
           ListTile(
             tileColor: kLightGreyColor,
@@ -98,6 +96,7 @@ class CustomerDetailsWidget extends StatelessWidget {
                                 context, accountDetailsEntity);
                           }
                         }
+                        break;
                       case ContactActionItemType.whatsApp:
                         // TODO: Handle this case.
                         break;

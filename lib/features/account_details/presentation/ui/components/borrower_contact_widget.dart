@@ -129,6 +129,7 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
           var parsedUrl = Uri.parse(kPhoneCallAction + selectedValue);
           await launchUrl(parsedUrl);
         }
+        break;
       case ContactActionItemType.whatsApp:
         // TODO: Handle this case.
         break;

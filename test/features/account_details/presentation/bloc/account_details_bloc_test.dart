@@ -1,9 +1,11 @@
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/account_details/data/model/account_details_request_model.dart";
 import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/co_borrower_guarantor_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/customer_details_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/guarantor_entity.dart";
 import "package:fos_collection/features/account_details/domain/repositories/account_details_repository.dart";
 import "package:fos_collection/features/account_details/presentation/bloc/account_details_bloc.dart";
 import "package:mocktail/mocktail.dart";
@@ -33,20 +35,9 @@ void main() {
         middleName: "",
         lastName: "",
         mobileNumber: "",
-        currentAddress: AddressEntity(
+        currentAddress: ContactAddressEntity(
             addressLine1: "", addressLine2: "", city: "", state: ""),
-        permanentAddress: AddressEntity(
-            addressLine1: "", addressLine2: "", city: "", state: ""),
-      ),
-      CoBorrowerEntity(
-        title: title,
-        firstName: "",
-        middleName: "",
-        lastName: "",
-        mobileNumber: "",
-        currentAddress: AddressEntity(
-            addressLine1: "", addressLine2: "", city: "", state: ""),
-        permanentAddress: AddressEntity(
+        permanentAddress: ContactAddressEntity(
             addressLine1: "", addressLine2: "", city: "", state: ""),
       ),
       CoBorrowerEntity(
@@ -55,15 +46,63 @@ void main() {
         middleName: "",
         lastName: "",
         mobileNumber: "",
-        currentAddress: AddressEntity(
+        currentAddress: ContactAddressEntity(
             addressLine1: "", addressLine2: "", city: "", state: ""),
-        permanentAddress: AddressEntity(
+        permanentAddress: ContactAddressEntity(
+            addressLine1: "", addressLine2: "", city: "", state: ""),
+      ),
+      CoBorrowerEntity(
+        title: title,
+        firstName: "",
+        middleName: "",
+        lastName: "",
+        mobileNumber: "",
+        currentAddress: ContactAddressEntity(
+            addressLine1: "", addressLine2: "", city: "", state: ""),
+        permanentAddress: ContactAddressEntity(
             addressLine1: "", addressLine2: "", city: "", state: ""),
       ),
     ];
     return coBorrowers;
   }
-
+  List<GuarantorEntity> guarantorDetails({String title = ""}) {
+    List<GuarantorEntity> guarantor = [
+      GuarantorEntity(
+        title: title,
+        firstName: "",
+        middleName: "",
+        lastName: "",
+        mobileNumber: "",
+        currentAddress: ContactAddressEntity(
+            addressLine1: "", addressLine2: "", city: "", state: ""),
+        permanentAddress: ContactAddressEntity(
+            addressLine1: "", addressLine2: "", city: "", state: ""),
+      ),
+      GuarantorEntity(
+        title: title,
+        firstName: "",
+        middleName: "",
+        lastName: "",
+        mobileNumber: "",
+        currentAddress: ContactAddressEntity(
+            addressLine1: "", addressLine2: "", city: "", state: ""),
+        permanentAddress: ContactAddressEntity(
+            addressLine1: "", addressLine2: "", city: "", state: ""),
+      ),
+      GuarantorEntity(
+        title: title,
+        firstName: "",
+        middleName: "",
+        lastName: "",
+        mobileNumber: "",
+        currentAddress: ContactAddressEntity(
+            addressLine1: "", addressLine2: "", city: "", state: ""),
+        permanentAddress: ContactAddressEntity(
+            addressLine1: "", addressLine2: "", city: "", state: ""),
+      ),
+    ];
+    return guarantor;
+  }
   AccountDetailsEntity getAccountDetails(
       {bool isIndividual = false, bool isExpanded = false}) {
     BorrowerDetailsEntity borrowerEntity;
@@ -77,11 +116,11 @@ void main() {
           fatherName: "",
           mobileNumber: "",
           altMobileNumber: "",
-          currentAddress: AddressEntity(
+          currentAddress: ContactAddressEntity(
               addressLine1: "", addressLine2: "", city: "", state: ""),
-          permanentAddress: AddressEntity(
+          permanentAddress: ContactAddressEntity(
               addressLine1: "", addressLine2: "", city: "", state: ""),
-          officeAddress: AddressEntity(
+          officeAddress: ContactAddressEntity(
               addressLine1: "", addressLine2: "", city: "", state: ""),
           segment: "",
           segmentSubType: "");
@@ -92,9 +131,9 @@ void main() {
         clusterId: "",
         entityName: "",
         constitution: "",
-        registeredAddress: AddressEntity(
+        registeredAddress: ContactAddressEntity(
             addressLine1: "", addressLine2: "", city: "", state: ""),
-        businessAddress: AddressEntity(
+        businessAddress: ContactAddressEntity(
             addressLine1: "", addressLine2: "", city: "", state: ""),
         officePhoneNo: "",
         representativeName: "",
@@ -107,7 +146,7 @@ void main() {
     AccountDetailsEntity entity = AccountDetailsEntity(
         borrowerDetailsEntity: borrowerEntity,
         coBorrowerEntity: coBorrowerDetails(title: "CoBorrower"),
-        guarantorEntity: coBorrowerDetails(title: "Guarantor"));
+        guarantorEntity: guarantorDetails(title: "Guarantor"));
     CustomerDetailsEntity customerDetailsEntity = CustomerDetailsEntity();
     customerDetailsEntity = customerDetailsEntity.copyWith(
         contactActionItemModelList:

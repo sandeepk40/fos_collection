@@ -23,7 +23,7 @@ import "package:fos_collection/features/ptp_mom/presentation/ui/components/mode_
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_date_component_widget.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_time_component_widget.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_text_field_widget.dart";
-import "../../../account_details/domain/entities/address_entity.dart";
+import "../../../account_details/domain/entities/contact_address_entity.dart";
 import "../../../account_details/domain/entities/contact_number_entity.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "components/fc_card.dart";
@@ -234,7 +234,7 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
   }
 
   void _showBottomSheetAddress(
-      BuildContext context, List<AddressEntity> listAdressEntity) {
+      BuildContext context, List<ContactAddressEntity> listAdressEntity) {
     showModalBottomSheet(
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(

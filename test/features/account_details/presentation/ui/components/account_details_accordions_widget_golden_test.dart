@@ -2,6 +2,7 @@ import "package:dls/theme/app_theme.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/account_details_accordions_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
@@ -27,11 +28,11 @@ void main() {
           mobileNumber: "",
           altMobileNumber: "",
           currentAddress:
-              AddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
+              ContactAddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
           permanentAddress:
-              AddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
+              ContactAddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
           officeAddress:
-              AddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
+              ContactAddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
           segment: "",
           segmentSubType: "");
     } else {
@@ -42,9 +43,9 @@ void main() {
         entityName: "",
         constitution: "",
         registeredAddress:
-            AddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
+            ContactAddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
         businessAddress:
-            AddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
+            ContactAddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
         officePhoneNo: "",
         representativeName: "",
         representativeDesignation: "",

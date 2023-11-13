@@ -1,12 +1,11 @@
 import "package:dls/assets/constants.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:fos_collection/core/constants/app_strings.dart";
+import "../../../../../core/constants/app_strings.dart";
 import "../widgets/main_filter_view.dart";
 import "../../../domain/entities/category_entity.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:dls/fonts/app_fonts.dart";
-import "package:localization/localization.dart";
 import "../../bloc/allocated_accounts_filter_bloc.dart";
 import "../widgets/filter_bottom_view.dart";
 
@@ -19,7 +18,9 @@ enum SubFilterTypeEnum {
 class FilterScreen extends StatefulWidget {
   List<CategoryEntity>? listOfFilterData;
   Function(int count) updateCounter;
-  FilterScreen(this.updateCounter, {super.key});
+
+  FilterScreen(this.updateCounter, this.listOfFilterData, {Key? key})
+      : super(key: key);
 
   @override
   _FilterScreenState createState() => _FilterScreenState();
@@ -29,6 +30,8 @@ class _FilterScreenState extends State<FilterScreen> {
   SubFilterTypeEnum viewTypeEnum = SubFilterTypeEnum.checkBoxMultiSelectView;
   late Future<List<CategoryEntity>> futureListOfFilterData;
   late AllocatedAccountsFilterBloc filterBloc;
+  int selectedCategoryIndex = 0;
+
   @override
   void initState() {
     filterBloc = BlocProvider.of<AllocatedAccountsFilterBloc>(context);
@@ -38,7 +41,6 @@ class _FilterScreenState extends State<FilterScreen> {
 
   @override
   Widget build(BuildContext context) {
-    debugPrint("Build called");
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -84,18 +86,14 @@ class _FilterScreenState extends State<FilterScreen> {
                 decoration: BoxDecoration(color: Colors.grey),
               ),
             ),
-            BlocBuilder<AllocatedAccountsFilterBloc, AllocatedAccountsFilterState>(builder: (context, state) {
-              if (state is FetchedAllocatedAccountsFilterDataState) {
-                widget.listOfFilterData = state.filterData;
-                return _buildExpanded();
-              }
-              return const Expanded(
-                  child: Align(
-                      alignment: FractionalOffset.center,
-                      child: CircularProgressIndicator(
-                        color: AppColors.secondaryBlue,
-                      )));
-            }),
+            widget.listOfFilterData?.length == 0
+                ? const Expanded(
+                    child: Align(
+                        alignment: FractionalOffset.center,
+                        child: CircularProgressIndicator(
+                          color: AppColors.secondaryBlue,
+                        )))
+                : _buildExpanded(),
             const Padding(
               padding: EdgeInsets.only(left: Constants.kBorderRadius16, right: Constants.kBorderRadius16),
               child: SizedBox(
@@ -109,6 +107,7 @@ class _FilterScreenState extends State<FilterScreen> {
             FilterBottomView(
               applyFilters: _applyFilter,
               clearAll: _clearAll,
+              disabled: checkClearAllEnabled(),
               strApply: APPLY,
               strClearAll: CLEAR_ALL,
             )
@@ -121,23 +120,69 @@ class _FilterScreenState extends State<FilterScreen> {
   Expanded _buildExpanded() {
     return Expanded(
       flex: 1,
-      child: MainFilterView(widget.listOfFilterData ?? [], (value) {
+      child: MainFilterView(widget.listOfFilterData ?? [], (value, index) {
+        selectedCategoryIndex = index;
         setState(() {
           widget.listOfFilterData = value;
         });
-      }, widget.updateCounter),
+      }, selectedCategoryIndex),
     );
   }
 
   void _clearAll() {
     widget.updateCounter(0);
     //call the api to get to refresh complete screen
-    BlocProvider.of<AllocatedAccountsFilterBloc>(context).add(ClearAllAllocatedAccountsFilterDataEvent());
+    BlocProvider.of<AllocatedAccountsFilterBloc>(context)
+        .add(ClearAllAllocatedAccountsFilterDataEvent());
+    setState(() {
+      for (var element in widget.listOfFilterData ?? []) {
+        element.subCategories?.forEach((element2) {
+          element2.isSelected = false;
+          element.filterSelectedCount = 0;
+        });
+      }
+    });
   }
 
   void _applyFilter() {
+    _onSubFilterUpdated();
     Future.delayed(Duration.zero, () {
       Navigator.pop(context, widget.listOfFilterData);
     });
+  }
+
+  void _onSubFilterUpdated() {
+    setState(() {
+      widget.updateCounter(getSelectedFIlterCount());
+    });
+  }
+
+  int getSelectedFIlterCount(){
+    int counter = 0;
+    for (var element in widget.listOfFilterData ?? []) {
+      element.filterSelectedCount = 0;
+      element.subCategories?.forEach((element2) {
+        if(element.type.toLowerCase() != "sortby") {
+          if (element2.isSelected) {
+            counter++;
+            element.filterSelectedCount = element.filterSelectedCount + 1;
+          }
+        }
+      });
+    }
+    return counter;
+  }
+
+  bool checkClearAllEnabled(){
+    bool isClearAllEnabled = false;
+    for (var element in widget.listOfFilterData ?? []) {
+     // element.filterSelectedCount = 0;
+      element.subCategories?.forEach((element2) {
+          if (element2.isSelected) {
+            isClearAllEnabled = true;
+          }
+      });
+    }
+    return !isClearAllEnabled;
   }
 }

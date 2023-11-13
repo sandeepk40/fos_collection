@@ -1,7 +1,7 @@
 class RepaymentScheduleEntity {
   int? installmentNo;
   String? installmentDate;
-  int? installmentAmount;
+  double? installmentAmount;
 
   RepaymentScheduleEntity(
       {this.installmentNo, this.installmentDate, this.installmentAmount});

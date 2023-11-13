@@ -1,14 +1,16 @@
-import 'package:dls/assets/constants.dart';
+import "package:dls/colors/app_color.dart";
+import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_colors.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/buttons/outlined_buttons/outlined_button_widget.dart";
 import "package:flutter/material.dart";
-import 'package:fos_collection/core/constants/app_strings.dart';
 
 class FilterBottomView extends StatelessWidget {
   final Function() clearAll;
   final Function() applyFilters;
   final String strApply;
+  final bool disabled;
   final String strClearAll;
   const FilterBottomView({
     super.key,
@@ -16,6 +18,7 @@ class FilterBottomView extends StatelessWidget {
     required this.applyFilters,
     required this.strApply,
     required this.strClearAll,
+    required this.disabled,
   });
 
   @override
@@ -37,6 +40,13 @@ class FilterBottomView extends StatelessWidget {
                 clearAll();
               },
               title: strClearAll,
+              //disabled: disabled,
+              buttonColor: disabled
+                  ? context.getColor(AppColor.primary_disabled_grey)
+                  : context.getColor(AppColor.primary_red),
+              buttonPressColor: disabled
+                  ? context.getColor(AppColor.primary_disabled_grey)
+                  : context.getColor(AppColor.primary_red),
             ),
           ),
           const SizedBox(width: Constants.kBorderRadius16),

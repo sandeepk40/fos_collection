@@ -1,7 +1,7 @@
 import "package:dls/theme/app_theme.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/account_details/domain/entities/address_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_address_details_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 
@@ -14,7 +14,7 @@ void main() {
 
   Widget buildAddressDetailsWidget(
       bool isValidAddress, bool isSelected, bool showOptionMenu) {
-    AddressEntity recordPtpMomAddressEntity = AddressEntity();
+    ContactAddressEntity recordPtpMomAddressEntity = ContactAddressEntity();
     recordPtpMomAddressEntity.type = "Permanent address";
     recordPtpMomAddressEntity.addressLine1 = "345-B, 2/7, Shanti Mahal Bldg.";
     recordPtpMomAddressEntity.addressLine2 =

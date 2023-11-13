@@ -1,37 +1,45 @@
 import "dart:collection";
-
-import "package:fos_collection/core/constants/app_colors.dart";
+import "package:fos_collection/core/utils/common_utils.dart";
 import "package:fos_collection/features/account_details/domain/entities/repayment_schedule_entity.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/table_widget.dart";
-import "../../../../core/constants/app_strings.dart";
+import 'package:fos_collection/core/constants/app_strings.dart';
+import 'package:fos_collection/core/extensions/enum_extensions.dart';
 
 class LoanDetailsEntity {
   String? hpa;
   String? lineOfBusiness;
   String? contractType;
   String? loanDate;
-  int? loanAmount;
+  double? loanAmount;
   int? noOfInstallments;
   String? frequency;
-  int? nextInstallmentAmout;
+  double? nextInstallmentAmount;
   String? nextInstallmentDate;
-  String? futureSOH;
+  double? futureSOH;
   String? contractStatus;
   String? openingDPD;
   String? currentDPD;
-  String? peakAgeing;
-  String? amountCollectedTillDate;
-  String? noOfInstallmentsPaid;
-  int? totalOverdue;
-  int? chequeReturnCharges;
-  int? aFC;
-  int? legalCharges;
-  int? vehicleReleaseCharges;
-  int? cashHandlingCharges;
+  int? peakAgeing;
+  double? amountCollectedTillDate;
+  int? noOfInstallmentsPaid;
+  double? totalOverdue;
+  double? chequeReturnCharges;
+  double? aIC;
+  double? legalCharges;
+  double? vehicleReleaseCharges;
+  double? cashHandlingCharges;
+  double? installmentAmount;
   String? npaCategory;
   String? disposalLossDate;
   String? deliquencyString;
   String? collectionPropensity;
+
+  String? dueDay;
+  String? dueDate;
+  String? instalmentType;
+  double? amountFinanced;
+  int? tenure;
+  double? rate;
   List<RepaymentScheduleEntity>? repaymentScheduleEntity;
 
   LoanDetailsEntity(
@@ -42,7 +50,7 @@ class LoanDetailsEntity {
       this.loanAmount,
       this.noOfInstallments,
       this.frequency,
-      this.nextInstallmentAmout,
+      this.nextInstallmentAmount,
       this.nextInstallmentDate,
       this.futureSOH,
       this.contractStatus,
@@ -53,7 +61,7 @@ class LoanDetailsEntity {
       this.noOfInstallmentsPaid,
       this.totalOverdue,
       this.chequeReturnCharges,
-      this.aFC,
+      this.aIC,
       this.legalCharges,
       this.vehicleReleaseCharges,
       this.cashHandlingCharges,
@@ -61,7 +69,14 @@ class LoanDetailsEntity {
       this.disposalLossDate,
       this.deliquencyString,
       this.collectionPropensity,
-      this.repaymentScheduleEntity});
+      this.repaymentScheduleEntity,
+      this.amountFinanced,
+      this.dueDate,
+      this.dueDay,
+      this.instalmentType,
+      this.installmentAmount,
+      this.rate,
+      this.tenure});
 
   LinkedHashMap<String, List<TableCell>> loanDetails() {
     LinkedHashMap<String, List<TableCell>> data = LinkedHashMap();
@@ -69,43 +84,74 @@ class LoanDetailsEntity {
     data[kLineOfBusiness] = [TableCell(cellText: lineOfBusiness ?? "")];
     data[kContractType] = [TableCell(cellText: contractType ?? "")];
     data[kLoanDate] = [TableCell(cellText: loanDate ?? "")];
-    data[kLoanAmount] = [TableCell(cellText: "${loanAmount ?? 0}")];
+    data[kLoanAmount] = [
+      TableCell(
+          cellText: "${CommonUtils.formatAmountWithCommas(loanAmount ?? 0.00)}")
+    ];
     data[kNoOfInstallments] = [TableCell(cellText: "${noOfInstallments ?? 0}")];
     data[kFrequency] = [TableCell(cellText: frequency ?? "")];
+    data[kInstallmentAmount] = [
+      TableCell(
+          cellText:
+              "${CommonUtils.formatAmountWithCommas(vehicleReleaseCharges ?? 0.00)}")
+    ];
+    data[kDueDate] = [TableCell(cellText: dueDate ?? "")];
     data[kNextInstallmentAmount] = [
-      TableCell(cellText: "${nextInstallmentAmout ?? 0}")
+      TableCell(
+          cellText:
+              "${CommonUtils.formatAmountWithCommas(nextInstallmentAmount ?? 0.00)}")
     ];
     data[kNextInstallmentDate] = [
       TableCell(cellText: nextInstallmentDate ?? "")
     ];
-    data[kFutureSOH] = [TableCell(cellText: futureSOH ?? "")];
+    data[kFutureSOH] = [
+      TableCell(
+          cellText: "${CommonUtils.formatAmountWithCommas(futureSOH ?? 0.00)}")
+    ];
     data[kContractStatus] = [TableCell(cellText: contractStatus ?? "")];
     data[kOpeningDPD] = [TableCell(cellText: openingDPD ?? "")];
     data[kCurrentDPD] = [TableCell(cellText: currentDPD ?? "")];
-    data[kPeakAgeing] = [TableCell(cellText: peakAgeing ?? "")];
+    data[kPeakAgeing] = [TableCell(cellText: "${peakAgeing ?? 0}")];
     data[kAmountCollectedTillDate] = [
-      TableCell(cellText: amountCollectedTillDate ?? "")
+      TableCell(
+          cellText:
+              "${CommonUtils.formatAmountWithCommas(amountCollectedTillDate ?? 0.00)}")
     ];
     data[kNoOfInstallmentsPaid] = [
-      TableCell(cellText: noOfInstallmentsPaid ?? "")
+      TableCell(cellText: "${noOfInstallmentsPaid ?? 0}")
     ];
-    data[kTotalOverdue] = [TableCell(cellText: "${totalOverdue ?? 0}")];
+    data[kTotalOverdue] = [
+      TableCell(
+          cellText:
+              "${CommonUtils.formatAmountWithCommas(totalOverdue ?? 0.00)}")
+    ];
     data[kChequeReturnCharges] = [
-      TableCell(cellText: "${chequeReturnCharges ?? 0}")
+      TableCell(
+          cellText:
+              "${CommonUtils.formatAmountWithCommas(chequeReturnCharges ?? 0.00)}")
     ];
-    data[kAFC] = [TableCell(cellText: "${aFC ?? 0}")];
-    data[kLegalCharges] = [TableCell(cellText: "${legalCharges ?? 0}")];
+    data[kAIC] = [
+      TableCell(cellText: "${CommonUtils.formatAmountWithCommas(aIC ?? 0.00)}")
+    ];
+    data[kLegalCharges] = [
+      TableCell(
+          cellText:
+              "${CommonUtils.formatAmountWithCommas(legalCharges ?? 0.00)}")
+    ];
     data[kVehicleReleaseCharges] = [
-      TableCell(cellText: "${vehicleReleaseCharges ?? 0}")
+      TableCell(
+          cellText:
+              "${CommonUtils.formatAmountWithCommas(vehicleReleaseCharges ?? 0.00)}")
     ];
-    data[kCashHandlingCharges] = [
-      TableCell(cellText: "${cashHandlingCharges ?? 0}")
-    ];
+    data[kDueDay] = [TableCell(cellText: dueDay ?? "")];
     data[kNPACategory] = [TableCell(cellText: npaCategory ?? "")];
     data[kDisposalLossDate] = [TableCell(cellText: disposalLossDate ?? "")];
     data[kDeliquencyString] = [TableCell(cellText: deliquencyString ?? "")];
     data[kCollectionPropensity] = [
-      TableCell(cellText: collectionPropensity ?? "", textColor: kHighRiskColor)
+      TableCell(
+          cellText: collectionPropensity ?? "",
+          textColor:
+              CommonUtils.getRiskType(collectionPropensity ?? "").riskTypeColor)
     ];
     data[kRepaymentScheduleView] = [
       TableCell(cellText: kView, isHyperLink: true)
@@ -115,16 +161,36 @@ class LoanDetailsEntity {
 
   LinkedHashMap<String, List<TableCell>> getRepaymentScheduleDetails() {
     LinkedHashMap<String, List<TableCell>> data = LinkedHashMap();
-    data["Instalment No"] = [
-      TableCell(cellText: "Instalment Date", isHeader: true),
-      TableCell(cellText: "Instalment Amount", isHeader: true)
+    data[kInstallmentNo] = [
+      TableCell(cellText: kInstallmentDate, isHeader: true),
+      TableCell(cellText: kNextInstallmentAmount, isHeader: true)
     ];
+    double total = 0.00;
     repaymentScheduleEntity?.forEach((repaymentData) {
+      total += (repaymentData.installmentAmount ?? 0.00);
       data["${repaymentData.installmentNo}"] = [
         TableCell(cellText: "${repaymentData.installmentDate}"),
-        TableCell(cellText: "${repaymentData.installmentAmount}")
+        TableCell(
+            cellText:
+                "${CommonUtils.formatAmountWithCommas(repaymentData.installmentAmount ?? 0.0)}")
       ];
     });
+    data[kTotal] = [
+      TableCell(cellText: ""),
+      TableCell(
+          cellText: "${CommonUtils.formatAmountWithCommas(total)}",
+          isBoldText: true)
+    ];
+    return data;
+  }
+
+  LinkedHashMap<String, String> getRepaymentScheduleBasicDetails() {
+    LinkedHashMap<String, String> data = LinkedHashMap();
+    data[kInstallmentType] = instalmentType ?? "";
+    data[kAmountFinanced] =
+        "${CommonUtils.formatAmountWithCommas(amountFinanced ?? 0.00)}";
+    data[kTenure] = "${tenure ?? ""}";
+    data[kRate] = "${rate ?? "0.0"}";
     return data;
   }
 }

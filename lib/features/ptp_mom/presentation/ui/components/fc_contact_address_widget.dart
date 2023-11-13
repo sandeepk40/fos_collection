@@ -9,10 +9,10 @@ import "package:fos_collection/core/constants/app_colors.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_address_details_widget.dart";
-import "../../../../account_details/domain/entities/address_entity.dart";
+import "../../../../account_details/domain/entities/contact_address_entity.dart";
 
 class FcContactAddressWidget extends StatefulWidget {
-  final List<AddressEntity> listAdressEntity;
+  final List<ContactAddressEntity> listAdressEntity;
   final Function? onAddressSelection;
 
   const FcContactAddressWidget(
@@ -51,7 +51,7 @@ class _RecordPtpMomAddressWidgetState extends State<FcContactAddressWidget> {
                 ),
                 IconButton(
                   icon: Icon(
-                    FOSIcons.close,
+                    FOSIcons.cross_icon, //TODO Fix close
                     color: context.getColor(AppColor.primary_dark_grey),
                   ),
                   onPressed: () {

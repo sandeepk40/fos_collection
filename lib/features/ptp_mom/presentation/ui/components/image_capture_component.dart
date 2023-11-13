@@ -13,14 +13,14 @@ import 'package:flutter/material.dart';
 import "package:image_picker/image_picker.dart";
 
 import "../../../../../core/constants/app_strings.dart";
+import "fc_capture_options.dart";
 
 class ImageCaptureWidget extends StatefulWidget {
   final String title;
   List<XFile> imageList = [];
-  Function() onCaptureImageClicked;
-  ImageSource imageSource;
-
-  ImageCaptureWidget(this.title, this.onCaptureImageClicked,this.imageSource, {super.key});
+  Function(List<XFile>) onCaptureSuccess;
+  late ImageSource imageSource;
+  ImageCaptureWidget(this.title, this.onCaptureSuccess, {super.key});
 
   @override
   State<ImageCaptureWidget> createState() => _ImageCaptureWidgetState();
@@ -31,6 +31,7 @@ class _ImageCaptureWidgetState extends State<ImageCaptureWidget> {
 
   void _setImageFileListFromFile(XFile? value) {
     _mediaFileList?.add(value!);
+    widget.onCaptureSuccess(_mediaFileList!);
   }
 
   final ImagePicker _picker = ImagePicker();
@@ -47,7 +48,7 @@ class _ImageCaptureWidgetState extends State<ImageCaptureWidget> {
       children: [
         _mediaFileList?.isNotEmpty == true
             ? ImageGalleryWidget(
-                _mediaFileList!, widget.title, _onImageButtonPressed)
+                _mediaFileList!, widget.title, _showBottomSheet)
             : DottedBorder(
                 dashPattern: [6, 6],
                 color: AppColors.primaryBackgroundGrey,
@@ -56,17 +57,47 @@ class _ImageCaptureWidgetState extends State<ImageCaptureWidget> {
                 radius: Radius.circular(Constants.kPadding8),
                 child: ClipRRect(
                     child: EmptyCaptureWidget(
-                        widget.title, _onImageButtonPressed)),
+                        widget.title, _showBottomSheet)),
               ),
       ],
     );
   }
 
-  Future<void> _onImageButtonPressed(BuildContext context) async {
+  Future<String?> _showBottomSheet(BuildContext context) async {
+    List<String> options = ["Camera", "Gallery"];
+    String? result = await showModalBottomSheet(
+      context: context,
+
+      isScrollControlled: true,
+      isDismissible: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(15)),
+      ),
+      builder: (context) => DraggableScrollableSheet(
+        initialChildSize: 0.3,
+        minChildSize: 0.2,
+        maxChildSize: 0.9,
+        expand: false,
+        builder: (context, scrollController) => SafeArea(
+          child:FcCaptureOptionsWidget(listOptions: options,onOptionSelection: (option){
+            widget.imageSource = option.contains("Camera") ? ImageSource.camera : ImageSource.gallery;
+            _onImageButtonPressed(context,
+                widget.imageSource);
+          })
+
+        ),
+      ),
+    );
+
+    return result;
+  }
+
+  Future<void> _onImageButtonPressed(
+      BuildContext context, ImageSource imageSource) async {
     if (context.mounted) {
       try {
         final XFile? pickedFile = await _picker.pickImage(
-          source: widget.imageSource,
+          source: imageSource,
           maxWidth: Constants.kSize500,
           maxHeight: Constants.kSize500,
           imageQuality: Constants.kSize80.ceil(),
@@ -74,7 +105,6 @@ class _ImageCaptureWidgetState extends State<ImageCaptureWidget> {
         if (kDebugMode) {
           print(
               'After comppressed ${(await pickedFile?.length())! / 1000 ?? 0}');
-          // print('After comppressed ${  Utils().getFileSizeString( await pickedFile?.length() as int )}');
         }
         setState(() {
           _setImageFileListFromFile(pickedFile);
@@ -110,7 +140,10 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                 child: Column(
                   children: [
                     ListTile(
-                      title: Text(widget.title,style: AppFonts.georamaRegular14,),
+                      title: Text(
+                        widget.title,
+                        style: AppFonts.georamaRegular14,
+                      ),
                       trailing: kebabMenuButton(
                           key: GlobalKey(),
                           popList: ["delete"],
@@ -130,14 +163,14 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                           ),
                         ),
                         child: SizedBox()),
-
-                        SizedBox( height: Constants.kPadding40,
-                            child: Center(
-                              child: Text( widget.imageList[0].name,
-                              style: AppFonts.georamaRegular16,),
-                            )
-                        ),
-
+                    SizedBox(
+                        height: Constants.kPadding40,
+                        child: Center(
+                          child: Text(
+                            widget.imageList[0].name,
+                            style: AppFonts.georamaRegular16,
+                          ),
+                        )),
                   ],
                 ))
             : GridView.builder(
@@ -152,35 +185,42 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                       elevation: Constants.kElevation4,
                       child: Wrap(
                         children: [
-                          Row(
-                            children: [Padding(
+                          Row(children: [
+                            Padding(
                               padding: const EdgeInsets.all(8.0),
-                              child: Text(widget.title,style: AppFonts.georamaRegular12,),
+                              child: Text(
+                                widget.title,
+                                style: AppFonts.georamaRegular12,
+                              ),
                             ),
-                              kebabMenuButton(key: GlobalKey(),
-                                  popList: ["delete"],
-                                  onItemSelected: (value){
-                                setState(() {
-                                  widget.imageList.removeAt(index);
-                                });
-
-                                  })
-                            ,]
-                          ),
+                            kebabMenuButton(
+                                key: GlobalKey(),
+                                popList: ["delete"],
+                                onItemSelected: (value) {
+                                  setState(() {
+                                    widget.imageList.removeAt(index);
+                                  });
+                                }),
+                          ]),
                           Container(
                               width: double.infinity,
                               height: Constants.kSize70,
                               decoration: BoxDecoration(
-                                image:  DecorationImage(
-                                  image:  FileImage(File(widget.imageList[index].path),),
+                                image: DecorationImage(
+                                  image: FileImage(
+                                    File(widget.imageList[index].path),
+                                  ),
                                   fit: BoxFit.cover,
                                 ),
                               ),
-                              child: SizedBox()
-                          ),
+                              child: SizedBox()),
                           ButtonBar(
                             children: [
-                              Expanded(child: Text(widget.imageList[index].name, overflow: TextOverflow.ellipsis,)),
+                              Expanded(
+                                  child: Text(
+                                widget.imageList[index].name,
+                                overflow: TextOverflow.ellipsis,
+                              )),
                             ],
                           )
                         ],
@@ -193,50 +233,51 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
           onTap: () {
             widget.onCaptureImageCLicked(context);
           },
-          child: widget.imageList.length < 4 ? Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(Constants.kPadding8),
-                child: Icon(
-                  FOSIcons.camera_icon,
-                  size: Constants.kPadding18,
-                  color: AppColors.secondaryBlue,
+          child: widget.imageList.length < 4
+              ? Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.all(Constants.kPadding8),
+                      child: Icon(
+                        FOSIcons.camera_icon,
+                        size: Constants.kPadding18,
+                        color: AppColors.secondaryBlue,
+                      ),
+                    ),
+                    Text(
+                      kCaptureAdditionalImages,
+                      style: TextStyle(
+                          color: Colors.lightBlue,
+                          fontFamily: AppFonts.georamaMedium12.fontFamily,
+                          fontSize: AppFonts.georamaRegular16.fontSize),
+                    )
+                  ],
+                )
+              : Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.all(4.0),
+                      child: Icon(
+                        FOSIcons.whatsapp_icon,
+                        size: Constants.kPadding18,
+                        color: AppColors.darkErrorRed,
+                      ),
+                    ),
+                    Expanded(
+                      child: Text(
+                        kUploadMax4Images,
+                        style: TextStyle(
+                            color: AppColors.darkErrorRed,
+                            fontFamily: AppFonts.georamaMedium12.fontFamily,
+                            fontSize: AppFonts.georamaRegular16.fontSize),
+                      ),
+                    )
+                  ],
                 ),
-              ),
-              Text(
-                kCaptureAdditionalImages,
-                style: TextStyle(
-                    color: Colors.lightBlue,
-                    fontFamily: AppFonts.georamaMedium12.fontFamily,
-                    fontSize: AppFonts.georamaRegular16.fontSize),
-              )
-            ],
-          ):
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-               Padding(
-                 padding: const EdgeInsets.all(4.0),
-                 child: Icon(
-                  FOSIcons.whatsapp_icon,
-                  size: Constants.kPadding18,
-                  color: AppColors.darkErrorRed,
-              ),
-               ),
-              Expanded(
-                child: Text(
-                  kUploadMax4Images,
-                  style: TextStyle(
-                      color: AppColors.darkErrorRed,
-                      fontFamily: AppFonts.georamaMedium12.fontFamily,
-                      fontSize: AppFonts.georamaRegular16.fontSize),
-                ),
-              )
-            ],
-          ),
         )
       ],
     );

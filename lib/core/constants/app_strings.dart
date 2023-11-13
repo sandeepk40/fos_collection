@@ -29,6 +29,7 @@ const String kAddressNotFound = "This address was not found";
 const String kWrongContactNumber = "Wrong contact no.";
 const String kChooseAddress = "Choose Address";
 const String kChooseContactNumber = "Select one contact number";
+const String kChooseImageSourceNumber = "Select image source";
 const String kChooseNumberContacted = "Choose Number Contacted";
 const String kShowingAllAddressDetails = "Showing all address details";
 const String kAddNewAddress = "Add new address";

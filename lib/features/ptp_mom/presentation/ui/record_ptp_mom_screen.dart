@@ -478,7 +478,10 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
         ),
         Padding(
           padding: const EdgeInsets.all(Constants.kPadding20),
-          child: ImageCaptureWidget("Vehicle Image",(){},ImageSource.gallery),
+          child: ImageCaptureWidget("Vehicle Image",(imageList){
+            // use this list for getting selected images
+            debugPrint(imageList.toString());
+          }),
         )
       ],
     );

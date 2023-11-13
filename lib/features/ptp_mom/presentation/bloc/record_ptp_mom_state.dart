@@ -37,8 +37,8 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
   final List<PersonContactedDataOfflineModelEntity> vehicleWithEntities;
   final PersonContactedDataOfflineModelEntity? selectVehicleWithEntity;
 
-  final List<AddressEntity> addressEntities;
-  final AddressEntity? selectAddressEntity;
+  final List<ContactAddressEntity> addressEntities;
+  final ContactAddressEntity? selectAddressEntity;
 
   final List<ContactNumberEntity> contactEntities;
   final ContactNumberEntity? selectContactEntity;

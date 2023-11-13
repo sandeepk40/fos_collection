@@ -14,7 +14,7 @@ import "package:network/utils/connectivity_info.dart";
 
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/utils/date_time_helper.dart";
-import "../../../account_details/domain/entities/address_entity.dart";
+import "../../../account_details/domain/entities/contact_address_entity.dart";
 import "../../../account_details/domain/entities/contact_number_entity.dart";
 import "../../../allocated_accountsync/data/repository_impl/ptp_mom_master_data_repository_impl.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";

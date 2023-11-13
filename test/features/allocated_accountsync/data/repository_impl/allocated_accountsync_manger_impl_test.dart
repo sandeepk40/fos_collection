@@ -1,4 +1,5 @@
 import "package:fos_collection/core/constants/app_constants.dart";
+import "package:fos_collection/core/utils/date_time_helper.dart";
 import "package:fos_collection/features/allocated_accountsync/domain/entities/allocated_account_offline_entity.dart";
 import "package:network/repository/models/result.dart";
 import "package:test/test.dart";
@@ -249,7 +250,7 @@ void main() {
   test("startAccountSync, can sync, because last synced yesterday, and api got failed", () async {
     //arrange
     var yesterdayDate = DateTime.now().subtract(const Duration(days: 1));
-    var currentDate = dayOfToday();
+    var currentDate = DateTimeHelper.dayOfToday();
 
     when(() => mockStorage.getItem(key: LocalStorageKey.lastAllocAccSyncDate))
         .thenAnswer((_) => Future.value(yesterdayDate));

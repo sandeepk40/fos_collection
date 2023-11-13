@@ -39,7 +39,7 @@ class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
   final double? amount;
   final DateTime? date;
   final String? time;
-  final AddressEntity? selectAddressEntity;
+  final ContactAddressEntity? selectAddressEntity;
   final ContactNumberEntity? selectContactEntity;
   final String? comments;
 

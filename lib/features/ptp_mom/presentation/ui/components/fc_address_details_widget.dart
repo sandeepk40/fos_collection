@@ -5,11 +5,11 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/cupertino.dart";
 import "package:flutter/material.dart";
-import "package:fos_collection/features/account_details/domain/entities/address_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
 
 
 class FcAddressDetailsWidget extends StatelessWidget {
-  AddressEntity recordPtpMomAddressEntity;
+  ContactAddressEntity recordPtpMomAddressEntity;
   Function? onClickIcon;
   int itemIndex = 0;
 
@@ -26,7 +26,7 @@ class FcAddressDetailsWidget extends StatelessWidget {
       children: [
         IconButton(
           icon: Icon(
-            FOSIcons.place_black_24dp,
+            FOSIcons.bell_icon, //TODO fix it place_black_24dp
             color: context.getColor(AppColor.primary_dark_grey),
           ),
           onPressed: () {

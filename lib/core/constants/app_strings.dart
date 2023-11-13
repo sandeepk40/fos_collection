@@ -21,7 +21,6 @@ const String kLocationHistoryLabel = "Location History";
 const String kBureauHistoryLabel = "Bureau History";
 const String kFailedText = "Something went wrong !...";
 const String kNoDataFound = "No Data Found!";
-<<<<<<< HEAD
 const String kRecordPtpMomTitle = 'Record PTP/MOM';
 const String kSelectPTPDate = 'Select PTP date';
 const String kStar = '*';
@@ -72,22 +71,12 @@ const String APPLY = "Apply";
 const String CLEAR_ALL = "Clear all";
 const String kSubmit = "Submit";
 const String kVisit = "Visit";
-=======
-const String kHpa = "HPA:";
-
 const String kSelectAContact = "Select one contact number";
 const String kPrimaryContact = "Primary contact no.";
 const String kAlternateContact = "Alternate contact no.";
 
 // Action for launcher
-
 const String kCallNow = "Call Now";
 const String kSMSNow = "SMS Now";
 const String kWhatsappNow = "Whatsapp Now";
 const String kPhoneCallAction = "tel://";
-
-const String FILTER_AND_SORT =   "Filter & Sort";
-const String APPLY =   "Apply";
-const String CLEAR_ALL =   "Clear all";
-
->>>>>>> 085e7610790029fa35a4206a8a652d54535d439e

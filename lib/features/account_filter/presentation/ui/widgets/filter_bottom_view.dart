@@ -9,8 +9,8 @@ import "package:flutter/material.dart";
 class FilterBottomView extends StatelessWidget {
   final Function() clearAll;
   final Function() applyFilters;
-<<<<<<< HEAD
   final String strApply;
+  final bool disabled;
   final String strClearAll;
   const FilterBottomView({
     super.key,
@@ -18,13 +18,8 @@ class FilterBottomView extends StatelessWidget {
     required this.applyFilters,
     required this.strApply,
     required this.strClearAll,
+    required this.disabled,
   });
-=======
-  final String strApply ;
-  final bool disabled ;
-  final String strClearAll ;
-  const FilterBottomView({super.key, required this.clearAll, required this.applyFilters, required this.strApply, required this.strClearAll,required this.disabled,});
->>>>>>> 085e7610790029fa35a4206a8a652d54535d439e
 
   @override
   Widget build(BuildContext context) {
@@ -46,8 +41,12 @@ class FilterBottomView extends StatelessWidget {
               },
               title: strClearAll,
               //disabled: disabled,
-              buttonColor: disabled ? context.getColor(AppColor.primary_disabled_grey) : context.getColor(AppColor.primary_red),
-              buttonPressColor: disabled ? context.getColor(AppColor.primary_disabled_grey) : context.getColor(AppColor.primary_red),
+              buttonColor: disabled
+                  ? context.getColor(AppColor.primary_disabled_grey)
+                  : context.getColor(AppColor.primary_red),
+              buttonPressColor: disabled
+                  ? context.getColor(AppColor.primary_disabled_grey)
+                  : context.getColor(AppColor.primary_red),
             ),
           ),
           const SizedBox(width: Constants.kBorderRadius16),

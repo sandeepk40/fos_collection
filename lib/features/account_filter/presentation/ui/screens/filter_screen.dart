@@ -16,10 +16,10 @@ enum SubFilterTypeEnum {
 }
 
 class FilterScreen extends StatefulWidget {
-  late final List<CategoryEntity>? listOfFilterData;
+    List<CategoryEntity>? listOfFilterData;
   final Function(int count) updateCounter;
 
- const FilterScreen(this.updateCounter, this.listOfFilterData, {Key? key})
+  FilterScreen(this.updateCounter, this.listOfFilterData, {Key? key})
       : super(key: key);
 
   @override

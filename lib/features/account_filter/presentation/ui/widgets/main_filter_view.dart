@@ -9,9 +9,9 @@ import "filter_main_list_tile.dart";
 class MainFilterView extends StatefulWidget {
   final Function(List<CategoryEntity>,int) updateData;
   final List<CategoryEntity> listOfFilterData;
-  final int currentSelectedMainIndex;
+   int currentSelectedMainIndex;
 
-  const MainFilterView(this.listOfFilterData,this.updateData,this.currentSelectedMainIndex, {super.key});
+   MainFilterView(this.listOfFilterData,this.updateData,this.currentSelectedMainIndex, {super.key});
 
   @override
   State<MainFilterView> createState() => _MainFilterViewState();

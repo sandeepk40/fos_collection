@@ -26,6 +26,9 @@ import "package:fos_collection/features/ptp_mom/presentation/ui/components/mode_
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_date_component_widget.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_time_component_widget.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_text_field_widget.dart";
+import "../../../../core/collection_enums.dart";
+import "../../../../core/extensions/enum_extensions.dart";
+import "../../../../core/utils/common_utils.dart";
 import "../../../account_details/domain/entities/address_entity.dart";
 import "../../../account_details/domain/entities/contact_number_entity.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/mode_of_contact_widget.dart";
@@ -237,73 +240,8 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
     super.dispose();
   }
 
-  void _showBottomSheetAddress(
-      BuildContext context, List<AddressEntity> listAdressEntity) {
-    showModalBottomSheet(
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(Constants.kSize16),
-            topRight: Radius.circular(Constants.kSize16)),
-      ),
-      useSafeArea: true,
-      isScrollControlled: true,
-      context: context,
-      builder: (context) {
-        return FcContactAddressWidget(
-          listAdressEntity: listAdressEntity,
-          onAddressSelection: (selectedAddress, index) {
-            widget.bloc.add(PtpMomFieldChangeEvent(
-              selectField: PtpMomFieldSelect.address,
-              selectAddressEntity: listAdressEntity[index],
-            ));
-            // listAdressEntity[index].isSelected = selectedAddress.isSelected;
-            // setState(() {
-            //   chooseAddressTextController.text =
-            //       listAdressEntity[index].type.toString();
-            // });
-          },
-        );
-      },
-    );
-  }
-
-  void _showBottomSheetContact(
-      BuildContext context, List<ContactNumberEntity> listContactsEntity) {
-    showModalBottomSheet(
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(Constants.kSize16),
-            topRight: Radius.circular(Constants.kSize16)),
-      ),
-      useSafeArea: true,
-      isScrollControlled: true,
-      context: context,
-      builder: (context) {
-        return FcContactMobileWidget(
-          listContactEntity: listContactsEntity,
-          onContactSelection: (selectedAddress, index) {
-            widget.bloc.add(PtpMomFieldChangeEvent(
-              selectField: PtpMomFieldSelect.contact,
-              selectContactEntity: listContactsEntity[index],
-            ));
-            // listContactsEntity[index].isSelected = selectedAddress.isSelected;
-            // setState(() {
-            //   chooseContactTextController.text =
-            //       listContactsEntity[index].type.toString();
-            // });
-          },
-        );
-      },
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
-    chooseAddressTextController.text =
-        widget.state.selectAddressEntity?.type.toString() ?? "";
-    chooseContactTextController.text =
-        widget.state.selectContactEntity?.type.toString() ?? "";
-
     return Wrap(
       runSpacing: Constants.kPadding8,
       children: [
@@ -371,116 +309,378 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
           // helperIconData: FOSIcons.error_icon,
           // helperText: "Enter Person Contacted",
         ),
-        OutlinedTextFieldCurrencyWidget(
-          prefixText: " ₹ ",
-          title: "Amount",
-          subtitle: "Subtitle Text",
-          isMandatory: true,
-          isEditable: true,
-          fieldLength: 12,
-          keyBoardType: TextInputType.number,
-          value: "",
-          jsonKey: "FC_Amount",
-          labelText: "Currency",
-          // isError: true,
-          // helperText: "Please enter amount",
-          onChanged: (value, isError, helperText) {
-            double? selectedValue = double.tryParse(value.replaceAll(",", ""));
-            widget.bloc.add(PtpMomFieldChangeEvent(
+        PTPWidgetList(
+          listOfControls: getControlsList(promiseToPay + callText),
+          state: widget.state,
+        ),
+      ],
+    );
+  }
+
+  Map<String, dynamic> recordPTPUIControlsList() {
+    final Map<String, dynamic> uiControls = Map<String, dynamic>();
+    uiControls[promiseToPay + callText] = [
+      "Amount",
+      "PTP Date",
+      "Time",
+      "Choose address",
+    ];
+    uiControls[promiseToPay + visitText] = [
+      "Person Contacted",
+      "Amount",
+      "PTP Date",
+      "Time",
+      "Choose address",
+      "Add comments",
+      "Have you Seen Vehicle",
+      "Vehicle With",
+      "Vehicle Image"
+    ];
+    uiControls[promiseToPayBranch + callText] = [
+      "Amount",
+      "PTP Date",
+      "Add comments"
+    ];
+    uiControls[promiseToPayBranch + visitText] = [
+      "Person Contacted",
+      "Amount",
+      "PTP Date",
+      "Add comments",
+      "Have you Seen Vehicle",
+      "Vehicle With",
+      "Vehicle Image"
+    ];
+
+    uiControls[followUp + callText] = [
+      "PTP Date",
+      "Contact Number",
+      "Add comments"
+    ];
+    uiControls[followUp + visitText] = [
+      "Person Contacted",
+      "Choose address",
+      "PTP Date",
+      "Add comments",
+      "Have you Seen Vehicle",
+      "Vehicle With",
+      "Vehicle Image"
+    ];
+
+    return uiControls;
+  }
+
+  List<String> getControlsList(String key) {
+    Map<String, dynamic> uiControls = recordPTPUIControlsList();
+    return uiControls[key]?.cast<String>() ?? [];
+  }
+}
+
+class PTPWidgetList extends StatelessWidget {
+  PTPWidgetList({required this.listOfControls, required this.state});
+  final List<String> listOfControls;
+  final PtpMomFieldChangeState state;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: getListOfWidgets(listOfControls),
+    );
+  }
+
+  List<Widget> getListOfWidgets(List<String> listOfControls) {
+    List<Widget> widgetList = [];
+
+    for (String control in listOfControls) {
+      switch (CommonUtils.getPtpMomFieldNames(control)) {
+        case PTPMoMFields.amount:
+          widgetList.add(AmountFieldWidget(
+            state: state,
+          ));
+          break;
+        case PTPMoMFields.ptpDate:
+          widgetList.add(PTPDateWidget(
+            state: state,
+          ));
+          break;
+        case PTPMoMFields.time:
+          widgetList.add(TimeWidget(
+            state: state,
+          ));
+          break;
+        case PTPMoMFields.chooseAddress:
+          widgetList.add(AddressWidget(
+            state: state,
+          ));
+          break;
+        case PTPMoMFields.addComment:
+          widgetList.add(AddCommentWidget());
+          break;
+        case PTPMoMFields.personContacted:
+          widgetList.add(AddressWidget(
+            state: state,
+          ));
+          break;
+        case PTPMoMFields.haveYouSeenVehicle:
+          widgetList.add(AddressWidget(
+            state: state,
+          ));
+          break;
+        case PTPMoMFields.vehicleWith:
+          widgetList.add(AddressWidget(
+            state: state,
+          ));
+          break;
+        case PTPMoMFields.vehicleImage:
+          widgetList.add(AddressWidget(
+            state: state,
+          ));
+          break;
+        case PTPMoMFields.contactNumber:
+          widgetList.add(ContactNumberWidget(
+            state: state,
+          ));
+          break;
+        default:
+          // Handle unknown control type or add more cases
+          break;
+      }
+    }
+    return widgetList;
+  }
+}
+
+class AmountFieldWidget extends StatelessWidget {
+  const AmountFieldWidget({super.key, required this.state});
+  final PtpMomFieldChangeState state;
+
+  @override
+  Widget build(BuildContext context) {
+    return OutlinedTextFieldCurrencyWidget(
+      prefixText: " ₹ ",
+      title: "Amount",
+      subtitle: "Subtitle Text",
+      isMandatory: true,
+      isEditable: true,
+      fieldLength: 12,
+      keyBoardType: TextInputType.number,
+      value: "",
+      jsonKey: "FC_Amount",
+      labelText: "Currency",
+      // isError: true,
+      // helperText: "Please enter amount",
+      onChanged: (value, isError, helperText) {
+        double? selectedValue = double.tryParse(value.replaceAll(",", ""));
+        context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
               selectField: PtpMomFieldSelect.amount,
               amount: selectedValue,
             ));
-          },
-        ),
-        Container(
-          padding: EdgeInsets.symmetric(horizontal: Constants.kPadding20),
-          child: FcDateComponentWidget(
-            selectedDate: widget.state.date,
-            numberOfNextCalenderDays: kNextEightDays,
-            onSelected: (selectedValue) {
-              widget.bloc.add(PtpMomFieldChangeEvent(
+      },
+    );
+  }
+}
+
+class PTPDateWidget extends StatelessWidget {
+  const PTPDateWidget({super.key, required this.state});
+  final PtpMomFieldChangeState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final bloc = context.watch<RecordPtpMomBloc>().state;
+
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: Constants.kPadding20),
+      child: FcDateComponentWidget(
+        selectedDate: state.date,
+        numberOfNextCalenderDays: kNextEightDays,
+        onSelected: (selectedValue) {
+          context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
                 selectField: PtpMomFieldSelect.date,
                 date: selectedValue,
               ));
-            },
+        },
+      ),
+    );
+  }
+}
+
+class AddressWidget extends StatelessWidget {
+  AddressWidget({super.key, required this.state});
+  final TextEditingController chooseAddressTextController =
+      TextEditingController();
+  final PtpMomFieldChangeState state;
+
+  @override
+  Widget build(BuildContext context) {
+    chooseAddressTextController.text =
+        state.selectAddressEntity?.type.toString() ?? "";
+
+    return GestureDetector(
+      onTap: () {
+        _showBottomSheetAddress(context, state.addressEntities);
+      },
+      child: FcTextField(
+        disabledBackgroundWhite: true,
+        isMandatory: true,
+        labelText: kChooseAddress,
+        hintText: "",
+        readOnly: true,
+        editEnabled: false,
+        textEditingController: chooseAddressTextController,
+        trailingIcon: IconButton(
+          icon: Icon(
+            FOSIcons.drop_down_down_arrow,
+            size: Constants.kSize16,
+            color: context.getColor(AppColor.primary_dark_grey),
+            semanticLabel: AllocatedAccountsConstants.kMenuIconLabel,
           ),
+          onPressed: () {},
         ),
-        if (widget.state.date != null) ...[
-          FcTimeComponentWidget(
-            selectedDateTime: widget.state.date!,
-            selectedTime: widget.state.time,
-            onDropDownSelection: (selectedValue) {
-              widget.bloc.add(PtpMomFieldChangeEvent(
-                selectField: PtpMomFieldSelect.time,
-                time: selectedValue,
-              ));
-            },
-          ),
-        ],
-        GestureDetector(
-          onTap: () {
-            _showBottomSheetAddress(context, widget.state.addressEntities);
+        // isError: true,
+        // helperIconData: FOSIcons.error_icon,
+        // helperText: "Choose Address",
+      ),
+    );
+  }
+
+  void _showBottomSheetAddress(
+      BuildContext context, List<AddressEntity> listAdressEntity) {
+    showModalBottomSheet(
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(Constants.kSize16),
+            topRight: Radius.circular(Constants.kSize16)),
+      ),
+      useSafeArea: true,
+      isScrollControlled: true,
+      context: context,
+      builder: (context) {
+        return FcContactAddressWidget(
+          listAdressEntity: listAdressEntity,
+          onAddressSelection: (selectedAddress, index) {
+            context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
+                  selectField: PtpMomFieldSelect.address,
+                  selectAddressEntity: listAdressEntity[index],
+                ));
+            // listAdressEntity[index].isSelected = selectedAddress.isSelected;
+            // setState(() {
+            //   chooseAddressTextController.text =
+            //       listAdressEntity[index].type.toString();
+            // });
           },
-          child: FcTextField(
-            disabledBackgroundWhite: true,
-            isMandatory: true,
-            labelText: kChooseAddress,
-            hintText: "",
-            readOnly: true,
-            editEnabled: false,
-            textEditingController: chooseAddressTextController,
-            trailingIcon: IconButton(
-              icon: Icon(
-                FOSIcons.drop_down_down_arrow,
-                size: Constants.kSize16,
-                color: context.getColor(AppColor.primary_dark_grey),
-                semanticLabel: AllocatedAccountsConstants.kMenuIconLabel,
-              ),
-              onPressed: () {},
-            ),
-            // isError: true,
-            // helperIconData: FOSIcons.error_icon,
-            // helperText: "Choose Address",
+        );
+      },
+    );
+  }
+}
+
+class ContactNumberWidget extends StatelessWidget {
+  ContactNumberWidget({super.key, required this.state});
+  final TextEditingController chooseContactTextController =
+      TextEditingController();
+  final PtpMomFieldChangeState state;
+
+  @override
+  Widget build(BuildContext context) {
+    chooseContactTextController.text =
+        state.selectContactEntity?.type.toString() ?? "";
+
+    return GestureDetector(
+      onTap: () {
+        _showBottomSheetContact(context, state.contactEntities);
+      },
+      child: FcTextField(
+        isMandatory: true,
+        labelText: kChooseNumberContacted,
+        hintText: "",
+        readOnly: true,
+        disabledBackgroundWhite: true,
+        editEnabled: false,
+        textEditingController: chooseContactTextController,
+        trailingIcon: IconButton(
+          icon: Icon(
+            FOSIcons.drop_down_down_arrow,
+            size: Constants.kSize16,
+            color: context.getColor(AppColor.primary_dark_grey),
+            semanticLabel: AllocatedAccountsConstants.kMenuIconLabel,
           ),
+          onPressed: () {},
         ),
-        GestureDetector(
-          onTap: () {
-            _showBottomSheetContact(context, widget.state.contactEntities);
+        // isError: true,
+        // helperIconData: FOSIcons.error_icon,
+        // helperText: "Choose Contact",
+      ),
+    );
+  }
+
+  void _showBottomSheetContact(
+      BuildContext context, List<ContactNumberEntity> listContactsEntity) {
+    showModalBottomSheet(
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(Constants.kSize16),
+            topRight: Radius.circular(Constants.kSize16)),
+      ),
+      useSafeArea: true,
+      isScrollControlled: true,
+      context: context,
+      builder: (context) {
+        return FcContactMobileWidget(
+          listContactEntity: listContactsEntity,
+          onContactSelection: (selectedAddress, index) {
+            context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
+                  selectField: PtpMomFieldSelect.contact,
+                  selectContactEntity: listContactsEntity[index],
+                ));
+            // listContactsEntity[index].isSelected = selectedAddress.isSelected;
+            // setState(() {
+            //   chooseContactTextController.text =
+            //       listContactsEntity[index].type.toString();
+            // });
           },
-          child: FcTextField(
-            isMandatory: true,
-            labelText: kChooseNumberContacted,
-            hintText: "",
-            readOnly: true,
-            disabledBackgroundWhite: true,
-            editEnabled: false,
-            textEditingController: chooseContactTextController,
-            trailingIcon: IconButton(
-              icon: Icon(
-                FOSIcons.drop_down_down_arrow,
-                size: Constants.kSize16,
-                color: context.getColor(AppColor.primary_dark_grey),
-                semanticLabel: AllocatedAccountsConstants.kMenuIconLabel,
-              ),
-              onPressed: () {},
-            ),
-            // isError: true,
-            // helperIconData: FOSIcons.error_icon,
-            // helperText: "Choose Contact",
-          ),
-        ),
-        TextAreaWithCharacterCountWidget(
-          textEditingController: addCommentTextController,
-          maxLength: 50,
-          maxLines: 5, // set more than 1 if textarea is required
-          onSelected: (selectedValue) {
-            widget.bloc.add(PtpMomFieldChangeEvent(
-              selectField: PtpMomFieldSelect.comments,
-              comments: selectedValue,
+        );
+      },
+    );
+  }
+}
+
+class TimeWidget extends StatelessWidget {
+  const TimeWidget({super.key, required this.state});
+  final PtpMomFieldChangeState state;
+
+  @override
+  Widget build(BuildContext context) {
+    return FcTimeComponentWidget(
+      selectedDateTime: state.date ?? DateTime.now(),
+      selectedTime: state.time,
+      onDropDownSelection: (selectedValue) {
+        context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
+              selectField: PtpMomFieldSelect.time,
+              time: selectedValue,
             ));
-          },
-        )
-      ],
+      },
+    );
+  }
+}
+
+class AddCommentWidget extends StatelessWidget {
+  AddCommentWidget({super.key});
+  final TextEditingController addCommentTextController =
+      TextEditingController();
+
+  @override
+  Widget build(BuildContext context) {
+    return TextAreaWithCharacterCountWidget(
+      textEditingController: addCommentTextController,
+      maxLength: 50,
+      maxLines: 5, // set more than 1 if textarea is required
+      onSelected: (selectedValue) {
+        context.read<RecordPtpMomBloc>().add(
+              PtpMomFieldChangeEvent(
+                selectField: PtpMomFieldSelect.comments,
+                comments: selectedValue,
+              ),
+            );
+      },
     );
   }
 }

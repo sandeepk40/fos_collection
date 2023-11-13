@@ -80,3 +80,14 @@ const String kCallNow = "Call Now";
 const String kSMSNow = "SMS Now";
 const String kWhatsappNow = "Whatsapp Now";
 const String kPhoneCallAction = "tel://";
+
+const String promiseToPay = "Promise to Pay";
+const String promiseToPayBranch = "Promise to Pay - Walk-in to Branch";
+const String followUp = "Follow Up";
+const String canNotPay = "Cannot Pay";
+const String willNotPay = "Will not Up";
+const String customerNonContactble = "Customer non-contactable";
+const String sendPaymentLink = "Send Payment link";
+const String paymentDoneByCustomer = "Payment done by customer";
+const String callText = "C";
+const String visitText = "V";

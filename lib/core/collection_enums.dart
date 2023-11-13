@@ -23,3 +23,17 @@ enum AccAccordionType {
   locationHistory,
   bureauHistory
 }
+
+enum PTPMoMFields {
+  amount,
+  personContacted,
+  ptpDate,
+  time,
+  chooseAddress,
+  haveYouSeenVehicle,
+  vehicleImage,
+  vehicleWith,
+  contactNumber,
+  addComment,
+  none
+}

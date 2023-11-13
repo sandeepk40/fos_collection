@@ -1,7 +1,7 @@
 import "dart:collection";
 
 import "package:fos_collection/core/constants/app_strings.dart";
-import "package:fos_collection/features/account_details/domain/entities/address_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/contact_number_entity.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/table_widget.dart";
 
@@ -11,9 +11,9 @@ class BorrowerDetailsEntity {
   String? lastName;
   String? middleName;
   String? fatherName;
-  AddressEntity? permanentAddress;
-  AddressEntity? currentAddress;
-  AddressEntity? officeAddress;
+  ContactAddressEntity? permanentAddress;
+  ContactAddressEntity? currentAddress;
+  ContactAddressEntity? officeAddress;
   String? mobileNumber;
   String? altMobileNumber;
   String? segment;
@@ -23,8 +23,8 @@ class BorrowerDetailsEntity {
   //Non-Individual
   String? entityName;
   String? constitution;
-  AddressEntity? registeredAddress;
-  AddressEntity? businessAddress;
+  ContactAddressEntity? registeredAddress;
+  ContactAddressEntity? businessAddress;
   String? officePhoneNo;
   String? representativeName;
   String? representativeDesignation;
@@ -34,7 +34,7 @@ class BorrowerDetailsEntity {
   bool isIndividual;
   String? borrowerTitle;
 
-  List<AddressEntity>? contactAddress;
+  List<ContactAddressEntity>? contactAddress;
   List<ContactNumberEntity>? contactNumbers;
 
   BorrowerDetailsEntity(
@@ -150,10 +150,10 @@ class BorrowerDetailsEntity {
     }
   }
 
-  AddressEntity getAddress(List<AddressEntity> contactAddresses, String type) {
+  ContactAddressEntity getAddress(List<ContactAddressEntity> contactAddresses, String type) {
     for (var address in contactAddresses) {
       if (address.type?.toLowerCase() == type.toLowerCase()) {
-        return AddressEntity(
+        return ContactAddressEntity(
             addressLine1: address.addressLine1,
             addressLine2: address.addressLine2,
             city: address.city,
@@ -161,7 +161,7 @@ class BorrowerDetailsEntity {
             type: address.type);
       }
     }
-    return AddressEntity();
+    return ContactAddressEntity();
   }
 
   String getMobile(List<ContactNumberEntity> contactNumbers, String type) {

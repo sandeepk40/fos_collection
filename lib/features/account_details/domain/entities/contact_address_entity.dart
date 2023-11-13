@@ -1,11 +1,11 @@
-class AddressEntity {
+class ContactAddressEntity {
   String? addressLine1;
   String? addressLine2;
   String? city;
   String? state;
   String? type;
 
-  AddressEntity(
+  ContactAddressEntity(
       {this.addressLine1, this.addressLine2, this.city, this.state, this.type});
 
   String address() {

@@ -2,7 +2,7 @@ import "package:dls/theme/app_theme.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
-import "package:fos_collection/features/account_details/domain/entities/address_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/co_borrower_guarantor_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/guarantor_entity.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/co_borrower_guarantor_widget.dart";
@@ -23,9 +23,9 @@ void main() {
         middleName: "",
         lastName: "",
         mobileNumber: "",
-        currentAddress: AddressEntity(
+        currentAddress: ContactAddressEntity(
             addressLine1: "", addressLine2: "", city: "", state: ""),
-        permanentAddress: AddressEntity(
+        permanentAddress: ContactAddressEntity(
             addressLine1: "", addressLine2: "", city: "", state: ""),
       ),
     ];
@@ -40,9 +40,9 @@ void main() {
         middleName: "",
         lastName: "",
         mobileNumber: "",
-        currentAddress: AddressEntity(
+        currentAddress: ContactAddressEntity(
             addressLine1: "", addressLine2: "", city: "", state: ""),
-        permanentAddress: AddressEntity(
+        permanentAddress: ContactAddressEntity(
             addressLine1: "", addressLine2: "", city: "", state: ""),
       ),
     ];

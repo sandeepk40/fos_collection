@@ -1,10 +1,10 @@
 import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:flutter/material.dart";
-import "package:fos_collection/features/account_details/domain/entities/address_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
 
 class BureauAddressWidget extends StatelessWidget {
-  final List<AddressEntity>? addressEntity;
+  final List<ContactAddressEntity>? addressEntity;
   const BureauAddressWidget({Key? key, this.addressEntity}) : super(key: key);
 
   @override

@@ -1,4 +1,4 @@
-import "package:fos_collection/features/account_details/domain/entities/address_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/collateral_details_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/repayment_schedule_entity.dart";
 import 'package:fos_collection/core/constants/app_strings.dart';
@@ -74,7 +74,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
             middleName: accountDetailsData.primaryBorrower?.middleName ?? ""),
         borrowerDetailsEntity: borrower_details.BorrowerDetailsEntity(
           contactAddress: accountDetailsData.primaryBorrower?.contactAddress
-              ?.map((e) => AddressEntity(
+              ?.map((e) => ContactAddressEntity(
                   type: e.type,
                   state: e.state,
                   city: e.city,
@@ -113,7 +113,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                 middleName: e.middleName,
                 title: kCoBorrowerTitle,
                 contactAddresses: e.contactAddress
-                    ?.map((e) => AddressEntity(
+                    ?.map((e) => ContactAddressEntity(
                         type: e.type,
                         state: e.state,
                         city: e.city,
@@ -130,7 +130,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                 title: kGuarantorTitle,
                 firstName: e.firstName,
                 contactAddresses: e.contactAddress
-                    ?.map((e) => AddressEntity(
+                    ?.map((e) => ContactAddressEntity(
                         type: e.type,
                         state: e.state,
                         city: e.city,
@@ -200,7 +200,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
         bureauHistoryEntity: BureauHistoryEntity(
           productType: accountDetailsData.bureauHistory?.productType,
           bureauAddress: accountDetailsData.bureauHistory?.bureauAddress
-              ?.map((e) => AddressEntity(
+              ?.map((e) => ContactAddressEntity(
                     city: e.city,
                     addressLine1: e.addressLine1,
                     addressLine2: e.addressLine2,

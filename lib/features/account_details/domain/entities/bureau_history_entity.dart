@@ -2,7 +2,7 @@ import "dart:collection";
 import "package:fos_collection/features/account_details/presentation/ui/components/table_widget.dart";
 
 import "../../../../core/constants/app_strings.dart";
-import "address_entity.dart";
+import "contact_address_entity.dart";
 import "contact_number_entity.dart";
 
 class BureauHistoryEntity {
@@ -23,7 +23,7 @@ class BureauHistoryEntity {
   String? productType;
   String? writtenOff;
   String? suitFiledAndWilfulDefaulter;
-  List<AddressEntity>? bureauAddress;
+  List<ContactAddressEntity>? bureauAddress;
   List<ContactNumberEntity>? bureauContactDetails;
 
   LinkedHashMap<String, List<TableCell>> getBureauHistoryData() {

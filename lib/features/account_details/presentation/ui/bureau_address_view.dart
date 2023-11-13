@@ -6,11 +6,11 @@ import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:flutter/material.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 
-import "../../domain/entities/address_entity.dart";
+import "../../domain/entities/contact_address_entity.dart";
 import "components/bureau_address_widget.dart";
 
 class BureauAddressView extends StatelessWidget {
-  final List<AddressEntity>? bureauAddressEntity;
+  final List<ContactAddressEntity>? bureauAddressEntity;
   const BureauAddressView({Key? key, this.bureauAddressEntity})
       : super(key: key);
 

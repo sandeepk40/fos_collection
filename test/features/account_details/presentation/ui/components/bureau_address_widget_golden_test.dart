@@ -1,6 +1,6 @@
 import "package:dls/theme/app_theme.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/account_details/domain/entities/address_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/bureau_address_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 
@@ -10,14 +10,14 @@ void main() {
   setUp(
     () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},
   );
-  List<AddressEntity> getAddressDetails() {
-    List<AddressEntity> addressEntity = [
-      AddressEntity(
+  List<ContactAddressEntity> getAddressDetails() {
+    List<ContactAddressEntity> addressEntity = [
+      ContactAddressEntity(
           addressLine1: "33, Chakan MIDC",
           addressLine2: "Pimpri-chinchwad",
           state: "Maharashtra",
           city: "Pune"),
-      AddressEntity(
+      ContactAddressEntity(
           addressLine1: "Hinjewadi Phase 1",
           addressLine2: "Hinjewadi",
           state: "Maharashtra",

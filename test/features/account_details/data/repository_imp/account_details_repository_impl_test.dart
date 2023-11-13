@@ -4,7 +4,7 @@ import "package:fos_collection/features/account_details/data/model/account_detai
 import "package:fos_collection/features/account_details/data/model/account_details_response_model.dart";
 import "package:fos_collection/features/account_details/data/repository_imp/account_details_repository_impl.dart";
 import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
-import "package:fos_collection/features/account_details/domain/entities/address_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/co_borrower_guarantor_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/customer_details_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/guarantor_entity.dart";
@@ -78,17 +78,17 @@ void main() {
           fatherName: "",
           mobileNumber: "9067588345",
           altMobileNumber: "7786745673",
-          currentAddress: AddressEntity(
+          currentAddress: ContactAddressEntity(
               addressLine1: "Aastha heights, B1-501, Near Wagheswar temple",
               addressLine2: "Wagholi",
               city: "Pune",
               state: "Maharashtra"),
-          permanentAddress: AddressEntity(
+          permanentAddress: ContactAddressEntity(
               addressLine1: "Aastha heights, B1-501, Near Wagheswar temple",
               addressLine2: "Wagholi",
               city: "Pune",
               state: "Maharashtra"),
-          officeAddress: AddressEntity(
+          officeAddress: ContactAddressEntity(
               addressLine1: "Hinjewadi Block-3",
               addressLine2: "HInjewadi",
               city: "Pune",

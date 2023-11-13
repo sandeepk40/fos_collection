@@ -86,7 +86,7 @@ class _FilterScreenState extends State<FilterScreen> {
                 decoration: BoxDecoration(color: Colors.grey),
               ),
             ),
-            widget.listOfFilterData?.length == 0
+            widget.listOfFilterData.isEmpty
                 ? const Expanded(
                     child: Align(
                         alignment: FractionalOffset.center,

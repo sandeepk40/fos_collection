@@ -1,7 +1,7 @@
 import "package:dls/assets/constants.dart";
 import "package:flutter/material.dart";
-import "package:fos_collection/features/account_details/domain/entities/co_borrower_guarantor_entity.dart";
-import "package:fos_collection/features/account_details/domain/entities/guarantor_entity.dart";
+import "../../../domain/entities/co_borrower_guarantor_entity.dart";
+import "../../../domain/entities/guarantor_entity.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "no_data_found_widget.dart";
 import "table_widget.dart" as tableWidget;

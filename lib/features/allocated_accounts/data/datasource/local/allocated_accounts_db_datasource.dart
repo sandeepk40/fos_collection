@@ -1,5 +1,5 @@
-import "package:fos_collection/core/constants/app_constants.dart";
-import "package:fos_collection/features/allocated_accountsync/data/models/allocated_account_db.dart";
+import "../../../../../core/constants/app_constants.dart";
+import "../../../../allocated_accountsync/data/models/allocated_account_db.dart";
 import "package:realm/realm.dart";
 
 abstract class AllocatedAccountsDbDataSource {
@@ -138,7 +138,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
     query?.forEach((key, value) {
       if (value != null) {
         var valueList = value.toString().split(",");
-        valueList.forEach((element) {
+        for (var element in valueList) {
           var elementValue = element.trim();
           if (key.toString().toLowerCase() == "riskRating".toLowerCase()) {
             buildQuery += "riskRating = '$elementValue' OR ";
@@ -155,7 +155,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
               buildQuery += "$columName = true OR ";
             }
           }
-        });
+        }
       }
     });
 

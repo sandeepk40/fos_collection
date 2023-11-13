@@ -103,8 +103,12 @@ const String APPLY = "Apply";
 const String CLEAR_ALL = "Clear all";
 const String kSubmit = "Submit";
 const String kVisit = "Visit";
+const String kVehicleImage = "Vehicle Image";
 const String kCaptureAdditionalImages = "Capture Additional Vehicle images";
 const String kUploadMax4Images = "You can upload max. 4 images. Delete to add more";
+const String kCamera = "Camera";
+const String kGallery = "Gallery";
+
 
 const String kAdd = "Add";
 const String kDelete = "Delete";

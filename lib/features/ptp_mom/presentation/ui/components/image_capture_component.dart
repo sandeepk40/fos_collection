@@ -64,14 +64,14 @@ class _ImageCaptureWidgetState extends State<ImageCaptureWidget> {
   }
 
   Future<String?> _showBottomSheet(BuildContext context) async {
-    List<String> options = ["Camera", "Gallery"];
+    List<String> options = [kCamera, kGallery];
     String? result = await showModalBottomSheet(
       context: context,
 
       isScrollControlled: true,
       isDismissible: true,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(15)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(Constants.kPadding14)),
       ),
       builder: (context) => DraggableScrollableSheet(
         initialChildSize: 0.3,
@@ -80,7 +80,7 @@ class _ImageCaptureWidgetState extends State<ImageCaptureWidget> {
         expand: false,
         builder: (context, scrollController) => SafeArea(
           child:FcCaptureOptionsWidget(listOptions: options,onOptionSelection: (option){
-            widget.imageSource = option.contains("Camera") ? ImageSource.camera : ImageSource.gallery;
+            widget.imageSource = option.contains(kCamera) ? ImageSource.camera : ImageSource.gallery;
             _onImageButtonPressed(context,
                 widget.imageSource);
           })
@@ -146,7 +146,7 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                       ),
                       trailing: kebabMenuButton(
                           key: GlobalKey(),
-                          popList: ["delete"],
+                          popList: [kDelete],
                           onItemSelected: (value) {
                             widget.imageList.removeAt(0);
                           }),
@@ -187,7 +187,7 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                         children: [
                           Row(children: [
                             Padding(
-                              padding: const EdgeInsets.all(8.0),
+                              padding: const EdgeInsets.all(Constants.kPadding8),
                               child: Text(
                                 widget.title,
                                 style: AppFonts.georamaRegular12,
@@ -195,7 +195,7 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                             ),
                             kebabMenuButton(
                                 key: GlobalKey(),
-                                popList: ["delete"],
+                                popList: [kDelete],
                                 onItemSelected: (value) {
                                   setState(() {
                                     widget.imageList.removeAt(index);
@@ -260,7 +260,7 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Padding(
-                      padding: const EdgeInsets.all(4.0),
+                      padding: const EdgeInsets.all(Constants.kPadding4),
                       child: Icon(
                         FOSIcons.whatsapp_icon,
                         size: Constants.kPadding18,
@@ -304,7 +304,7 @@ class EmptyCaptureWidget extends StatelessWidget {
             ),
             Icon(
               FOSIcons.whatsapp_icon,
-              size: 20,
+              size: Constants.kElevation20,
             )
           ],
         ),
@@ -327,7 +327,7 @@ class EmptyCaptureWidget extends StatelessWidget {
             onCaptureImageCLicked(context);
           },
           child: Text(
-            "Add",
+            kAdd,
             style: TextStyle(
                 color: Colors.lightBlue,
                 fontFamily: AppFonts.georamaMedium12.fontFamily,

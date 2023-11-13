@@ -11,7 +11,7 @@ void main() {
          data: MediaQueryData(),
          child: MaterialApp(home: Scaffold(body:
          FilterBottomView(clearAll: () {  },
-             applyFilters: (){}, strApply: "", strClearAll: "",
+             applyFilters: (){}, strApply: "", strClearAll: "", disabled: false,
          )))
      );
 

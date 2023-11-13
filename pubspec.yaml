@@ -20,7 +20,7 @@ dependencies:
   flutter_svg:
   retrofit: 4.0.1
   json_annotation: 4.8.1
-
+  url_launcher: 6.1.11
   # Internal plugins
   storage: 0.0.1
   network: 0.0.1

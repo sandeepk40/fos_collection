@@ -2,7 +2,7 @@ import "dart:collection";
 import "package:dls/theme/app_theme.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/account_details/domain/entities/address_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/borrower_widget.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/table_widget.dart"
@@ -28,11 +28,11 @@ void main() {
           fatherName: "",
           mobileNumber: "",
           altMobileNumber: "",
-          currentAddress: AddressEntity(
+          currentAddress: ContactAddressEntity(
               addressLine1: "", addressLine2: "", city: "", state: ""),
-          permanentAddress: AddressEntity(
+          permanentAddress: ContactAddressEntity(
               addressLine1: "", addressLine2: "", city: "", state: ""),
-          officeAddress: AddressEntity(
+          officeAddress: ContactAddressEntity(
               addressLine1: "", addressLine2: "", city: "", state: ""),
           segment: "",
           segmentSubType: "");
@@ -42,9 +42,9 @@ void main() {
         clusterId: "",
         entityName: "",
         constitution: "",
-        registeredAddress: AddressEntity(
+        registeredAddress: ContactAddressEntity(
             addressLine1: "", addressLine2: "", city: "", state: ""),
-        businessAddress: AddressEntity(
+        businessAddress: ContactAddressEntity(
             addressLine1: "", addressLine2: "", city: "", state: ""),
         officePhoneNo: "",
         representativeName: "",

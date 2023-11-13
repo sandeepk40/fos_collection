@@ -1,18 +1,21 @@
+import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/collateral_details_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/repayment_schedule_entity.dart";
-
-import "../../../../core/constants/app_strings.dart";
-import "../../domain/entities/bureau_history_entity.dart";
-import "../../domain/entities/linked_loan_entity.dart";
-import "../../domain/entities/loan_details_entity.dart";
-import "../datasource/remote/account_details_api.dart";
-import "../model/account_details_request_model.dart";
-import "../model/account_details_response_model.dart";
-import "../../domain/entities/account_details_entity.dart";
-import "../../domain/entities/borrower_details_entity.dart" as borrower_details;
-import "../../domain/entities/co_borrower_guarantor_entity.dart";
-import "../../domain/entities/customer_details_entity.dart";
-import "../../domain/repositories/account_details_repository.dart";
-import "../../../../network/network_client.dart";
+import 'package:fos_collection/core/constants/app_strings.dart';
+import 'package:fos_collection/features/account_details/domain/entities/bureau_history_entity.dart';
+import 'package:fos_collection/features/account_details/domain/entities/contact_number_entity.dart';
+import 'package:fos_collection/features/account_details/domain/entities/guarantor_entity.dart';
+import 'package:fos_collection/features/account_details/domain/entities/linked_loan_entity.dart';
+import 'package:fos_collection/features/account_details/domain/entities/loan_details_entity.dart';
+import 'package:fos_collection/features/account_details/data/datasource/remote/account_details_api.dart';
+import 'package:fos_collection/features/account_details/data/model/account_details_request_model.dart';
+import 'package:fos_collection/features/account_details/data/model/account_details_response_model.dart';
+import 'package:fos_collection/features/account_details/domain/entities/account_details_entity.dart';
+import 'package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart' as borrower_details;
+import 'package:fos_collection/features/account_details/domain/entities/co_borrower_guarantor_entity.dart';
+import 'package:fos_collection/features/account_details/domain/entities/customer_details_entity.dart';
+import 'package:fos_collection/features/account_details/domain/repositories/account_details_repository.dart';
+import 'package:fos_collection/network/network_client.dart';
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
@@ -60,176 +63,170 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
 
   AccountDetailsEntity mapAccountDetailsEntity(
       AccountDetailsData accountDetailsData) {
-    // return AccountDetailsEntity(
-    //   isOffline: false,
-    //   customerDetailsEntity: CustomerDetailsEntity(
-    //       photo: accountDetailsData.primaryBorrower?.photo ?? "",
-    //       clusterId: accountDetailsData.primaryBorrower?.clusterId ?? "",
-    //       firstName: accountDetailsData.primaryBorrower?.fatherName ?? "",
-    //       lastName: accountDetailsData.primaryBorrower?.lastName ?? "",
-    //       middleName: accountDetailsData.primaryBorrower?.middleName ?? ""),
-    //   borrowerDetailsEntity: borrower_details.BorrowerDetailsEntity(
-    //     isIndividual: accountDetailsData.primaryBorrower?.isIndividual ?? false,
-    //     borrowerTitle: kBorrowerTitle,
-    //     firstName: accountDetailsData.primaryBorrower?.firstName ?? "",
-    //     middleName: accountDetailsData.primaryBorrower?.middleName ?? "",
-    //     lastName: accountDetailsData.primaryBorrower?.lastName ?? "",
-    //     fatherName: accountDetailsData.primaryBorrower?.fatherName ?? "",
-    //     mobileNumber: accountDetailsData.primaryBorrower?.mobileNumber ?? "",
-    //     altMobileNumber:
-    //         accountDetailsData.primaryBorrower?.altMobileNumber ?? "",
-    //     currentAddress: borrower_details.AddressEntity(
-    //         addressLine1: accountDetailsData
-    //                 .primaryBorrower?.currentAddress?.addressLine1 ??
-    //             "",
-    //         addressLine2: accountDetailsData
-    //                 .primaryBorrower?.currentAddress?.addressLine2 ??
-    //             "",
-    //         city:
-    //             accountDetailsData.primaryBorrower?.currentAddress?.city ?? "",
-    //         state: accountDetailsData.primaryBorrower?.currentAddress?.state ??
-    //             ""),
-    //     permanentAddress: borrower_details.AddressEntity(
-    //         addressLine1: accountDetailsData
-    //                 .primaryBorrower?.permanentAddress?.addressLine1 ??
-    //             "",
-    //         addressLine2: accountDetailsData
-    //                 .primaryBorrower?.permanentAddress?.addressLine2 ??
-    //             "",
-    //         city: accountDetailsData.primaryBorrower?.permanentAddress?.city ??
-    //             "",
-    //         state:
-    //             accountDetailsData.primaryBorrower?.permanentAddress?.state ??
-    //                 ""),
-    //     officeAddress: borrower_details.AddressEntity(
-    //         addressLine1: accountDetailsData
-    //                 .primaryBorrower?.officeAddress?.addressLine1 ??
-    //             "",
-    //         addressLine2: accountDetailsData
-    //                 .primaryBorrower?.officeAddress?.addressLine2 ??
-    //             "",
-    //         city: accountDetailsData.primaryBorrower?.officeAddress?.city ?? "",
-    //         state:
-    //             accountDetailsData.primaryBorrower?.officeAddress?.state ?? ""),
-    //     segment: accountDetailsData.primaryBorrower?.segment,
-    //     segmentSubType: accountDetailsData.primaryBorrower?.segmentSubType,
-    //     officePhoneNo: accountDetailsData.primaryBorrower?.officePhoneNo,
-    //     clusterId: accountDetailsData.primaryBorrower?.clusterId,
-    //     businessAddress: borrower_details.AddressEntity(
-    //         addressLine1: accountDetailsData
-    //                 .primaryBorrower?.placeOfBusinessAddress?.addressLine1 ??
-    //             "",
-    //         addressLine2: accountDetailsData
-    //                 .primaryBorrower?.placeOfBusinessAddress?.addressLine2 ??
-    //             "",
-    //         city: accountDetailsData
-    //                 .primaryBorrower?.placeOfBusinessAddress?.city ??
-    //             "",
-    //         state: accountDetailsData
-    //                 .primaryBorrower?.placeOfBusinessAddress?.state ??
-    //             ""),
-    //     registeredAddress: borrower_details.AddressEntity(
-    //         addressLine1: accountDetailsData
-    //                 .primaryBorrower?.registeredAddress?.addressLine1 ??
-    //             "",
-    //         addressLine2: accountDetailsData
-    //                 .primaryBorrower?.registeredAddress?.addressLine2 ??
-    //             "",
-    //         city: accountDetailsData.primaryBorrower?.registeredAddress?.city ??
-    //             "",
-    //         state:
-    //             accountDetailsData.primaryBorrower?.registeredAddress?.state ??
-    //                 ""),
-    //     constitution: accountDetailsData.primaryBorrower?.constitution,
-    //     entityName: accountDetailsData.primaryBorrower?.entityName,
-    //     representativeDesignation:
-    //         accountDetailsData.primaryBorrower?.representativeDesignation,
-    //     representativeEmailId:
-    //         accountDetailsData.primaryBorrower?.representativeEmail,
-    //     representativeMobileNo:
-    //         accountDetailsData.primaryBorrower?.representativeMobileNo,
-    //     representativeName:
-    //         accountDetailsData.primaryBorrower?.representativeName,
-    //   ),
-    //   coBorrowerEntity: accountDetailsData.coBorrowers
-    //       ?.map((e) => CoBorrowerGuarantorEntity(
-    //           title: kCoBorrowerTitle,
-    //           firstName: e.firstName,
-    //           middleName: e.middleName,
-    //           lastName: e.lastName,
-    //           mobileNumber: e.mobileNumber,
-    //           currentAddress: borrower_details.AddressEntity(
-    //               addressLine1: e.currentAddress?.addressLine1,
-    //               addressLine2: e.currentAddress?.addressLine2,
-    //               city: e.currentAddress?.city,
-    //               state: e.currentAddress?.state),
-    //           permanentAddress: borrower_details.AddressEntity(
-    //               addressLine1: e.permanentAddress?.addressLine1,
-    //               addressLine2: e.permanentAddress?.addressLine2,
-    //               city: e.permanentAddress?.city,
-    //               state: e.permanentAddress?.state)))
-    //       .toList(),
-    //   guarantorEntity: accountDetailsData.coBorrowers
-    //       ?.map((e) => CoBorrowerGuarantorEntity(
-    //           title: kGuarantorTitle,
-    //           firstName: e.firstName,
-    //           middleName: e.middleName,
-    //           lastName: e.lastName,
-    //           mobileNumber: e.mobileNumber,
-    //           currentAddress: borrower_details.AddressEntity(
-    //               addressLine1: e.currentAddress?.addressLine1,
-    //               addressLine2: e.currentAddress?.addressLine2,
-    //               city: e.currentAddress?.city,
-    //               state: e.currentAddress?.state),
-    //           permanentAddress: borrower_details.AddressEntity(
-    //               addressLine1: e.permanentAddress?.addressLine1,
-    //               addressLine2: e.permanentAddress?.addressLine2,
-    //               city: e.permanentAddress?.city,
-    //               state: e.permanentAddress?.state)))
-    //       .toList(),
-    //   loanDetailsEntity: LoanDetailsEntity(repaymentScheduleEntity: [
-    //     RepaymentScheduleEntity(
-    //         installmentNo: 1,
-    //         installmentDate: "25 Oct 2022",
-    //         installmentAmount: 1001)
-    //   ]),
-    //   linkedLoanEntity: [
-    //     //TODO: add data from response
-    //     LinkedLoanEntity(
-    //         amountOverdue: 0.0,
-    //         businessLine: "tc",
-    //         caseCount: 2,
-    //         noOfAccounts: 1),
-    //     LinkedLoanEntity(
-    //         amountOverdue: 0.0,
-    //         businessLine: "tcd",
-    //         caseCount: 2,
-    //         noOfAccounts: 3),
-    //     LinkedLoanEntity(
-    //         amountOverdue: 0.0,
-    //         businessLine: "abc",
-    //         caseCount: 2,
-    //         noOfAccounts: 3),
-    //     LinkedLoanEntity(
-    //         amountOverdue: 0.0,
-    //         businessLine: "xyz",
-    //         caseCount: 2,
-    //         noOfAccounts: 3),
-    //     LinkedLoanEntity(
-    //         amountOverdue: 0.0,
-    //         businessLine: "yyy",
-    //         caseCount: 2,
-    //         noOfAccounts: 3),
-    //     LinkedLoanEntity(
-    //         amountOverdue: 0.0,
-    //         businessLine: "Total",
-    //         caseCount: 10,
-    //         noOfAccounts: 13),
-    //   ],
-    //   bureauHistoryEntity: BureauHistoryEntity(),
-    //   //TODO: add other details
-    // );
-
-    return AccountDetailsEntity();
+    return AccountDetailsEntity(
+        hpaNumber: accountDetailsData.loanAccountNumber,
+        isOffline: false,
+        customerDetailsEntity: CustomerDetailsEntity(
+            photo: accountDetailsData.primaryBorrower?.photo ?? "",
+            clusterId: accountDetailsData.primaryBorrower?.clusterId ?? "",
+            firstName: accountDetailsData.primaryBorrower?.fatherName ?? "",
+            lastName: accountDetailsData.primaryBorrower?.lastName ?? "",
+            middleName: accountDetailsData.primaryBorrower?.middleName ?? ""),
+        borrowerDetailsEntity: borrower_details.BorrowerDetailsEntity(
+          contactAddress: accountDetailsData.primaryBorrower?.contactAddress
+              ?.map((e) => ContactAddressEntity(
+                  type: e.type,
+                  state: e.state,
+                  city: e.city,
+                  addressLine2: e.addressLine2,
+                  addressLine1: e.addressLine1))
+              .toList(),
+          contactNumbers: accountDetailsData.primaryBorrower?.contactNumber
+              ?.map((e) =>
+                  ContactNumberEntity(type: e.type, phoneNumber: e.phoneNumber))
+              .toList(),
+          isIndividual:
+              accountDetailsData.primaryBorrower?.isIndividual ?? false,
+          borrowerTitle: kBorrowerTitle,
+          firstName: accountDetailsData.primaryBorrower?.firstName ?? "",
+          middleName: accountDetailsData.primaryBorrower?.middleName ?? "",
+          lastName: accountDetailsData.primaryBorrower?.lastName ?? "",
+          fatherName: accountDetailsData.primaryBorrower?.fatherName ?? "",
+          segment: accountDetailsData.primaryBorrower?.segment,
+          segmentSubType: accountDetailsData.primaryBorrower?.segmentSubType,
+          clusterId: accountDetailsData.primaryBorrower?.clusterId,
+          constitution: accountDetailsData.primaryBorrower?.constitution,
+          entityName: accountDetailsData.primaryBorrower?.entityName,
+          representativeDesignation:
+              accountDetailsData.primaryBorrower?.representativeDesignation,
+          representativeEmailId:
+              accountDetailsData.primaryBorrower?.representativeEmail,
+          representativeMobileNo:
+              accountDetailsData.primaryBorrower?.representativeMobileNo,
+          representativeName:
+              accountDetailsData.primaryBorrower?.representativeName,
+        ),
+        coBorrowerEntity: accountDetailsData.coBorrowers
+            ?.map((e) => CoBorrowerEntity(
+                firstName: e.firstName,
+                lastName: e.lastName,
+                middleName: e.middleName,
+                title: kCoBorrowerTitle,
+                contactAddresses: e.contactAddress
+                    ?.map((e) => ContactAddressEntity(
+                        type: e.type,
+                        state: e.state,
+                        city: e.city,
+                        addressLine2: e.addressLine2,
+                        addressLine1: e.addressLine1))
+                    .toList(),
+                contactNumbers: e.contactNumber
+                    ?.map((e) => ContactNumberEntity(
+                        type: e.type, phoneNumber: e.phoneNumber))
+                    .toList()))
+            .toList(),
+        guarantorEntity: accountDetailsData.guarantors
+            ?.map((e) => GuarantorEntity(
+                title: kGuarantorTitle,
+                firstName: e.firstName,
+                contactAddresses: e.contactAddress
+                    ?.map((e) => ContactAddressEntity(
+                        type: e.type,
+                        state: e.state,
+                        city: e.city,
+                        addressLine2: e.addressLine2,
+                        addressLine1: e.addressLine1))
+                    .toList(),
+                contactNumbers: e.contactNumber
+                    ?.map((e) => ContactNumberEntity(
+                        type: e.type, phoneNumber: e.phoneNumber))
+                    .toList()))
+            .toList(),
+        loanDetailsEntity: LoanDetailsEntity(
+            repaymentScheduleEntity: accountDetailsData
+                .loanDetails?.repaymentSchedule
+                ?.map((e) => RepaymentScheduleEntity(
+                    installmentNo: e.installmentNo,
+                    installmentDate: e.installmentDate,
+                    installmentAmount: e.installmentAmount))
+                .toList(),
+            amountCollectedTillDate:
+                accountDetailsData.loanDetails?.amountCollectedTillDate,
+            // amountFinanced: accountDetailsData.loanDetails?.amountFinanced,
+            // aIC: accountDetailsData.loanDetails?.aic,
+            cashHandlingCharges:
+                accountDetailsData.loanDetails?.cashHandlingCharges,
+            chequeReturnCharges:
+                accountDetailsData.loanDetails?.chequeReturnCharges,
+            collectionPropensity:
+                accountDetailsData.loanDetails?.collectionPropensity,
+            contractStatus: accountDetailsData.loanDetails?.contractStatus,
+            contractType: accountDetailsData.loanDetails?.contractType,
+            currentDPD: accountDetailsData.loanDetails?.currentDPD,
+            deliquencyString: accountDetailsData.loanDetails?.deliquencyString,
+            disposalLossDate: accountDetailsData.loanDetails?.disposalLossDate,
+            dueDate: accountDetailsData.loanDetails?.dueDate,
+            dueDay: accountDetailsData.loanDetails?.dueDay,
+            frequency: accountDetailsData.loanDetails?.frequency,
+            futureSOH: accountDetailsData.loanDetails?.futureSOH,
+            instalmentType: accountDetailsData.loanDetails?.instalmentType,
+            legalCharges: accountDetailsData.loanDetails?.legalCharges,
+            lineOfBusiness: accountDetailsData.loanDetails?.lineOfBusiness,
+            loanAmount: accountDetailsData.loanDetails?.loanAmount,
+            loanDate: accountDetailsData.loanDetails?.loanDate,
+            nextInstallmentAmount:
+                accountDetailsData.loanDetails?.nextInstallmentAmount,
+            nextInstallmentDate:
+                accountDetailsData.loanDetails?.nextInstallmentDate,
+            noOfInstallments: accountDetailsData.loanDetails?.noOfInstallments,
+            noOfInstallmentsPaid:
+                accountDetailsData.loanDetails?.noOfInstallmentsPaid,
+            //npaCategory: accountDetailsData.loanDetails?.npaCategory,
+            openingDPD: accountDetailsData.loanDetails?.openingDPD,
+            rate: accountDetailsData.loanDetails?.loanRate,
+            tenure: accountDetailsData.loanDetails?.loanTenure,
+            totalOverdue: accountDetailsData.loanDetails?.totalOverdue,
+            vehicleReleaseCharges:
+                accountDetailsData.loanDetails?.vehicleReleaseCharges,
+            hpa: accountDetailsData.loanAccountNumber,
+            installmentAmount: 0.00),
+        linkedLoanEntity: accountDetailsData.linkedLoanDetails
+            ?.map((e) => LinkedLoanEntity(
+                noOfAccounts: e.noOfAccounts,
+                caseCount: e.npcBdDlCaseCount,
+                businessLine: e.businessLine,
+                amountOverdue: e.amountOverdue))
+            .toList(),
+        bureauHistoryEntity: BureauHistoryEntity(
+          productType: accountDetailsData.bureauHistory?.productType,
+          bureauAddress: accountDetailsData.bureauHistory?.bureauAddress
+              ?.map((e) => ContactAddressEntity(
+                    city: e.city,
+                    addressLine1: e.addressLine1,
+                    addressLine2: e.addressLine2,
+                    state: e.state,
+                  ))
+              .toList(),
+          bureauContactDetails: accountDetailsData
+              .bureauHistory?.bureauContactDetails
+              ?.map((e) =>
+                  ContactNumberEntity(type: e.type, phoneNumber: e.phoneNumber))
+              .toList(),
+          offUsDefaultDate: accountDetailsData.bureauHistory?.offUsDefaultDate,
+          offUsDefaultDPD: accountDetailsData.bureauHistory?.offUsDefaultDPD,
+          offUsLastPaymentAmount:
+              accountDetailsData.bureauHistory?.offUsLastPaymentAmount,
+          offUsLastPaymentDate:
+              accountDetailsData.bureauHistory?.offUsLastPaymentDate,
+          suitFiledAndWilfulDefaulter:
+              accountDetailsData.bureauHistory?.suitFiledAndWilfulDefaulter,
+          writtenOff: accountDetailsData.bureauHistory?.writtenOff,
+        ),
+        collateralDetailsEntity: CollateralDetailsEntity(
+            rcUpdated: accountDetailsData.vehicleDetails?.rcUpdated,
+            serialNumber: accountDetailsData.vehicleDetails?.serialNumber,
+            vehicleColor: accountDetailsData.vehicleDetails?.vehicleColour,
+            vehicleManufacturingYear:
+                accountDetailsData.vehicleDetails?.vehicleManufacturingYear));
   }
 }

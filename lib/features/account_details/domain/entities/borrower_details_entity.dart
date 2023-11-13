@@ -1,6 +1,8 @@
 import "dart:collection";
 
-import "package:fos_collection/features/account_details/domain/entities/address_entity.dart";
+import "package:fos_collection/core/constants/app_strings.dart";
+import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/contact_number_entity.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/table_widget.dart";
 
 class BorrowerDetailsEntity {
@@ -9,9 +11,9 @@ class BorrowerDetailsEntity {
   String? lastName;
   String? middleName;
   String? fatherName;
-  AddressEntity? permanentAddress;
-  AddressEntity? currentAddress;
-  AddressEntity? officeAddress;
+  ContactAddressEntity? permanentAddress;
+  ContactAddressEntity? currentAddress;
+  ContactAddressEntity? officeAddress;
   String? mobileNumber;
   String? altMobileNumber;
   String? segment;
@@ -21,8 +23,8 @@ class BorrowerDetailsEntity {
   //Non-Individual
   String? entityName;
   String? constitution;
-  AddressEntity? registeredAddress;
-  AddressEntity? businessAddress;
+  ContactAddressEntity? registeredAddress;
+  ContactAddressEntity? businessAddress;
   String? officePhoneNo;
   String? representativeName;
   String? representativeDesignation;
@@ -32,33 +34,39 @@ class BorrowerDetailsEntity {
   bool isIndividual;
   String? borrowerTitle;
 
-  BorrowerDetailsEntity({
-    this.firstName,
-    this.lastName,
-    this.middleName,
-    this.fatherName,
-    this.permanentAddress,
-    this.currentAddress,
-    this.officeAddress,
-    this.mobileNumber,
-    this.altMobileNumber,
-    this.segment,
-    this.segmentSubType,
-    this.clusterId,
-    this.borrowerTitle,
-    this.isIndividual = false,
-    this.representativeEmailId,
-    this.representativeMobileNo,
-    this.representativeDesignation,
-    this.representativeName,
-    this.officePhoneNo,
-    this.businessAddress,
-    this.registeredAddress,
-    this.constitution,
-    this.entityName,
-  });
+  List<ContactAddressEntity>? contactAddress;
+  List<ContactNumberEntity>? contactNumbers;
 
-  String name() => "$firstName $middleName $lastName";
+  BorrowerDetailsEntity(
+      {this.firstName,
+      this.lastName,
+      this.middleName,
+      this.fatherName,
+      this.permanentAddress,
+      this.currentAddress,
+      this.officeAddress,
+      this.mobileNumber,
+      this.altMobileNumber,
+      this.segment,
+      this.segmentSubType,
+      this.clusterId,
+      this.borrowerTitle,
+      this.isIndividual = false,
+      this.representativeEmailId,
+      this.representativeMobileNo,
+      this.representativeDesignation,
+      this.representativeName,
+      this.officePhoneNo,
+      this.businessAddress,
+      this.registeredAddress,
+      this.constitution,
+      this.entityName,
+      this.contactNumbers,
+      this.contactAddress}) {
+    setupAddressMobile();
+  }
+
+  String name() => "${firstName ?? ""} ${middleName ?? ""} ${lastName ?? ""}";
 
   LinkedHashMap<String, List<TableCell>> borrowerDetails() {
     LinkedHashMap<String, List<TableCell>> borrowerTableData = LinkedHashMap();
@@ -124,5 +132,44 @@ class BorrowerDetailsEntity {
       ];
     }
     return borrowerTableData;
+  }
+
+  void setupAddressMobile() {
+    if (isIndividual) {
+      permanentAddress = getAddress(contactAddress ?? [], kPermanent);
+      currentAddress = getAddress(contactAddress ?? [], kCurrentAddress);
+      officeAddress = getAddress(contactAddress ?? [], kOffice);
+      mobileNumber = getMobile(contactNumbers ?? [], kMobile);
+      altMobileNumber = getMobile(contactNumbers ?? [], kAlternateNumber);
+    } else {
+      businessAddress = getAddress(contactAddress ?? [], kBusiness);
+      registeredAddress = getAddress(contactAddress ?? [], kRegistered);
+      officePhoneNo = getMobile(contactNumbers ?? [], kOfficeNumber);
+      representativeMobileNo =
+          getMobile(contactNumbers ?? [], kRepresentativeMobileNo);
+    }
+  }
+
+  ContactAddressEntity getAddress(List<ContactAddressEntity> contactAddresses, String type) {
+    for (var address in contactAddresses) {
+      if (address.type?.toLowerCase() == type.toLowerCase()) {
+        return ContactAddressEntity(
+            addressLine1: address.addressLine1,
+            addressLine2: address.addressLine2,
+            city: address.city,
+            state: address.state,
+            type: address.type);
+      }
+    }
+    return ContactAddressEntity();
+  }
+
+  String getMobile(List<ContactNumberEntity> contactNumbers, String type) {
+    for (var mobile in contactNumbers) {
+      if (mobile.type?.toLowerCase() == type.toLowerCase()) {
+        return mobile.phoneNumber ?? "";
+      }
+    }
+    return "";
   }
 }

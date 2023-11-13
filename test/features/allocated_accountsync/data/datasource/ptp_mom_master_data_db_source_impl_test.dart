@@ -13,9 +13,15 @@ class MockRealmResults<T> extends Mock implements RealmResults<T> {}
 void main() {
   late MockRealm mockRealm;
   late PTPMOMMasterDataDBSourceImpl dbSourceImpl;
+  late MockRealmResults<PTPMOMDispositionDataDB> dispositionMockResults;
+  late MockRealmResults<PersonContactDataDB> personContactMockResults;
+  late MockRealmResults<vehicleWithDataDB> vehicleWithMockResults;
   setUp(() {
     mockRealm = MockRealm();
     dbSourceImpl = PTPMOMMasterDataDBSourceImpl(mockRealm);
+    dispositionMockResults = MockRealmResults<PTPMOMDispositionDataDB>();
+    personContactMockResults = MockRealmResults<PersonContactDataDB>();
+    vehicleWithMockResults = MockRealmResults<vehicleWithDataDB>();
   });
   tearDown(() {
     mockRealm.close();
@@ -37,5 +43,29 @@ void main() {
     List<vehicleWithDataDB> accounts = [];
     var result = dbSourceImpl.storeVehicleWithData(accounts);
     expect(result, true);
+  });
+
+  test("getDispositionData", () {
+    when(() => mockRealm.all<PTPMOMDispositionDataDB>())
+        .thenAnswer((_) => dispositionMockResults);
+    when(() => dispositionMockResults.toList()).thenReturn([]);
+    final result = dbSourceImpl.getDispositionData();
+    expect(result, isA<List<PTPMOMDispositionDataDB>>());
+  });
+
+  test("getPersonContactData", () {
+    when(() => mockRealm.all<PersonContactDataDB>())
+        .thenAnswer((_) => personContactMockResults);
+    when(() => personContactMockResults.toList()).thenReturn([]);
+    final result = dbSourceImpl.getPersonContactData();
+    expect(result, isA<List<PersonContactDataDB>>());
+  });
+
+  test("getStoreVehicleWithData", () {
+    when(() => mockRealm.all<vehicleWithDataDB>())
+        .thenAnswer((_) => vehicleWithMockResults);
+    when(() => vehicleWithMockResults.toList()).thenReturn([]);
+    final result = dbSourceImpl.getVehicleWithData();
+    expect(result, isA<List<vehicleWithDataDB>>());
   });
 }

@@ -20,23 +20,73 @@ class RecordPtpAccountDetailsFailedState extends RecordPtpMomState {
 
 class PtpMomFieldChangeState extends RecordPtpMomState {
   final AccountDetailsEntity? accountDetailsEntity;
-  final bool isShowPersonContact;
 
-  final List<AddressEntity> addresses;
-  final AddressEntity? selectedAddress;
+  final List<String> modeOfContact;
+  final String? selectModeOfContact;
 
-  final List<ContactNumberEntity> contacts;
-  final ContactNumberEntity? selectedContact;
+  final List<PersonContactedDataOfflineModelEntity> personContactedEntities;
+  final PersonContactedDataOfflineModelEntity? selectPersonContactedEntity;
 
-  const PtpMomFieldChangeState({
-    this.isShowPersonContact = false,
+  final List<DispositionDataOfflineModelEntity> dispositionEntities;
+  final DispositionDataOfflineModelEntity? selectDispositionEntity;
+
+  final double? amount;
+  final DateTime? date;
+  final String? time;
+
+  final List<PersonContactedDataOfflineModelEntity> vehicleWithEntities;
+  final PersonContactedDataOfflineModelEntity? selectVehicleWithEntity;
+
+  final List<AddressEntity> addressEntities;
+  final AddressEntity? selectAddressEntity;
+
+  final List<ContactNumberEntity> contactEntities;
+  final ContactNumberEntity? selectContactEntity;
+
+  final String? comments;
+
+  final String? amountError;
+
+  PtpMomFieldChangeState({
     this.accountDetailsEntity,
-    required this.addresses,
-    this.selectedAddress,
-    required this.contacts,
-    this.selectedContact,
+    required this.modeOfContact,
+    this.selectModeOfContact,
+    required this.personContactedEntities,
+    this.selectPersonContactedEntity,
+    required this.dispositionEntities,
+    this.selectDispositionEntity,
+    this.amount,
+    this.date,
+    this.time,
+    required this.vehicleWithEntities,
+    this.selectVehicleWithEntity,
+    required this.addressEntities,
+    this.selectAddressEntity,
+    required this.contactEntities,
+    this.selectContactEntity,
+    this.comments,
+    this.amountError,
   });
 
   @override
-  List<Object?> get props => [accountDetailsEntity, addresses, selectedAddress, contacts, selectedContact];
+  List<Object?> get props => [
+        accountDetailsEntity,
+        modeOfContact,
+        selectModeOfContact,
+        personContactedEntities,
+        selectPersonContactedEntity,
+        dispositionEntities,
+        selectDispositionEntity,
+        amount,
+        date,
+        time,
+        vehicleWithEntities,
+        selectVehicleWithEntity,
+        addressEntities,
+        selectAddressEntity,
+        contactEntities,
+        selectContactEntity,
+        comments,
+        amountError,
+      ];
 }

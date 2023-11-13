@@ -6,25 +6,31 @@ import "package:flutter/material.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/utils/date_time_helper.dart";
 
-class RecordPtpDateComponentWidget extends StatefulWidget {
-  RecordPtpDateComponentWidget(
-      {super.key,
-      this.selectedIndex = -1,
-      required this.numberOfNextCalenderDays,
-      this.isOnlyCurrentMonth = true});
-  int selectedIndex;
+class FcDateComponentWidget extends StatefulWidget {
+  FcDateComponentWidget({
+    super.key,
+    this.selectedDate,
+    required this.numberOfNextCalenderDays,
+    this.isOnlyCurrentMonth = true,
+    this.onSelected,
+  });
+
+  DateTime? selectedDate;
   final int numberOfNextCalenderDays;
   final bool isOnlyCurrentMonth;
+  final Function(DateTime?)? onSelected;
 
   @override
-  State<RecordPtpDateComponentWidget> createState() =>
-      _RecordPtpDateComponentWidgetState();
+  State<FcDateComponentWidget> createState() => _FcDateComponentWidgetState();
 }
 
-class _RecordPtpDateComponentWidgetState
-    extends State<RecordPtpDateComponentWidget> {
+class _FcDateComponentWidgetState extends State<FcDateComponentWidget> {
   @override
   Widget build(BuildContext context) {
+    List<DateTime> dateOption = DateTimeHelper.getNextCalenderDays(
+        widget.numberOfNextCalenderDays,
+        DateTime.now(),
+        widget.isOnlyCurrentMonth);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -51,26 +57,23 @@ class _RecordPtpDateComponentWidgetState
           child: ListView.builder(
             shrinkWrap: true,
             scrollDirection: Axis.horizontal,
-            itemCount: DateTimeHelper.getNextCalenderDays(
-                    widget.numberOfNextCalenderDays,
-                    DateTime.now(),
-                    widget.isOnlyCurrentMonth)
-                .length,
+            itemCount: dateOption.length,
             itemBuilder: (context, index) {
               return Padding(
                 padding: const EdgeInsets.only(right: Constants.kPadding10),
                 child: InkWell(
                   onTap: () {
                     setState(() {
-                      widget.selectedIndex = index;
+                      widget.selectedDate = dateOption[index];
                     });
+                    widget.onSelected?.call(dateOption[index]);
                   },
                   child: DateComponentCircleWidget(
-                    dateTime: DateTimeHelper.getNextCalenderDays(
-                        widget.numberOfNextCalenderDays,
-                        DateTime.now(),
-                        widget.isOnlyCurrentMonth)[index],
-                    isSelected: index == widget.selectedIndex ? true : false,
+                    dateTime: dateOption[index],
+                    isSelected: widget.selectedDate != null
+                        ? DateTimeHelper.isSameDay(
+                            widget.selectedDate!, dateOption[index])
+                        : false,
                   ),
                 ),
               );
@@ -85,6 +88,7 @@ class _RecordPtpDateComponentWidgetState
 class DateComponentCircleWidget extends StatelessWidget {
   DateComponentCircleWidget(
       {super.key, required this.dateTime, this.isSelected = false});
+
   final DateTime dateTime;
   final bool isSelected;
 

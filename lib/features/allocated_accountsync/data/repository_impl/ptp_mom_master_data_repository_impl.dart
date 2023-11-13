@@ -1,3 +1,4 @@
+import "package:dio/dio.dart";
 import "package:fos_collection/features/allocated_accountsync/data/datasource/ptp_mom_master_data_api.dart";
 import "package:fos_collection/features/allocated_accountsync/data/datasource/ptp_mom_master_data_db_source_impl.dart";
 import "package:fos_collection/features/allocated_accountsync/data/repository_impl/ptp_mom_master_data_entity_mapper.dart";
@@ -17,7 +18,7 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
       [PTPMOMMasterDataApi? ptpMomMasterDataApi,
       PTPMOMMasterDataDBSource? pTPMOMMasterDataDBSource]) {
     _ptpMomMasterDataApi = ptpMomMasterDataApi ??
-        PTPMOMMasterDataApi(CollectionNetworkClient().dio);
+        PTPMOMMasterDataApi(DioHelper.getDioClientMockoon()); //CollectionNetworkClient().dio
     _pTPMOMMasterDataDBSource =
         pTPMOMMasterDataDBSource ?? PTPMOMMasterDataDBSourceImpl();
   }

@@ -1,7 +1,7 @@
 import "package:dls/theme/app_theme.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/address_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/co_borrower_guarantor_entity.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/co_borrower_guarantor_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";

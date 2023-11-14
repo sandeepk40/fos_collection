@@ -56,7 +56,7 @@ AllocatedAccountModel _$AllocatedAccountModelFromJson(
       accountStatus: json['accountStatus'] as String?,
       overdueDemand: (json['overdueDemand'] as num?)?.toDouble(),
       currentDemand: (json['currentDemand'] as num?)?.toDouble(),
-      riskRating: json['riskRating'] as String,
+      riskRating: json['riskRating'] as String?,
       openingDPD: json['openingDPD'] as String?,
       currentDPD: json['currentDPD'] as String?,
       isCCReferred: json['isCCReferred'] as bool?,

@@ -74,7 +74,7 @@ class AllocatedAccountModel {
   final double? currentDemand;
 
   @JsonKey(name: "riskRating")
-  final String riskRating;
+  final String? riskRating;
 
   @JsonKey(name: "openingDPD")
   final String? openingDPD;

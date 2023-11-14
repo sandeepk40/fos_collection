@@ -1,12 +1,12 @@
-import 'package:dls/colors/app_color.dart';
-import 'package:dls/colors/app_theme_context_extension.dart';
-import 'package:flutter/material.dart';
-import 'package:fos_collection/core/collection_enums.dart';
-import 'package:fos_collection/core/constants/app_colors.dart';
-import 'package:fos_collection/core/constants/app_strings.dart';
-import 'package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart';
-import 'package:fos_collection/features/account_details/presentation/ui/components/custom_button.dart';
-import 'package:fos_collection/features/account_details/presentation/ui/components/custom_radio_button.dart';
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
+import "package:flutter/material.dart";
+import "../../../../../core/collection_enums.dart";
+import "../../../../../core/constants/app_colors.dart";
+import "../../../../../core/constants/app_strings.dart";
+import "../../../domain/entities/borrower_details_entity.dart";
+import "custom_button.dart";
+import "custom_radio_button.dart";
 import "package:url_launcher/url_launcher.dart";
 
 class BorrowerContactWidget extends StatefulWidget {
@@ -40,6 +40,21 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
         break;
       case ContactActionItemType.whatsApp:
         buttonText = kSMSNow;
+        break;
+      case ContactActionItemType.location:
+        // TODO: Handle this case.
+        break;
+      case ContactActionItemType.viewStatCard:
+        // TODO: Handle this case.
+        break;
+      case ContactActionItemType.recordPTPMOM:
+        // TODO: Handle this case.
+        break;
+      case ContactActionItemType.collectPayment:
+        // TODO: Handle this case.
+        break;
+      case ContactActionItemType.paymentLink:
+        // TODO: Handle this case.
         break;
     }
     return Wrap(
@@ -114,6 +129,28 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
           var parsedUrl = Uri.parse(kPhoneCallAction + selectedValue);
           await launchUrl(parsedUrl);
         }
+        break;
+      case ContactActionItemType.whatsApp:
+        // TODO: Handle this case.
+        break;
+      case ContactActionItemType.sms:
+        // TODO: Handle this case.
+        break;
+      case ContactActionItemType.location:
+        // TODO: Handle this case.
+        break;
+      case ContactActionItemType.viewStatCard:
+        // TODO: Handle this case.
+        break;
+      case ContactActionItemType.recordPTPMOM:
+        // TODO: Handle this case.
+        break;
+      case ContactActionItemType.collectPayment:
+        // TODO: Handle this case.
+        break;
+      case ContactActionItemType.paymentLink:
+        // TODO: Handle this case.
+        break;
     }
   }
 }

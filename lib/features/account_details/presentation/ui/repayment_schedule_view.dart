@@ -4,10 +4,10 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:flutter/material.dart";
-import "package:fos_collection/core/constants/app_strings.dart";
-import "package:fos_collection/features/account_details/presentation/ui/components/table_widget.dart"
+import "../../../../core/constants/app_strings.dart";
+import "components/table_widget.dart"
     as tableWidget;
-import 'package:fos_collection/features/account_details/domain/entities/loan_details_entity.dart';
+import "../../domain/entities/loan_details_entity.dart";
 import "components/repayment_schedule_details_widget.dart";
 
 class RepaymentScheduleView extends StatelessWidget {

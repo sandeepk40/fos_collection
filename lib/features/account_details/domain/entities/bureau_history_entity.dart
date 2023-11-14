@@ -1,5 +1,5 @@
 import "dart:collection";
-import "package:fos_collection/features/account_details/presentation/ui/components/table_widget.dart";
+import "../../presentation/ui/components/table_widget.dart";
 
 import "../../../../core/constants/app_strings.dart";
 import "contact_address_entity.dart";

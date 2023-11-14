@@ -1,6 +1,6 @@
 import "package:dls/assets/constants.dart";
 import "package:flutter/material.dart";
-import "package:fos_collection/features/account_details/presentation/ui/components/no_data_found_widget.dart";
+import "no_data_found_widget.dart";
 
 import "../../../domain/entities/account_details_entity.dart";
 import "table_widget.dart";

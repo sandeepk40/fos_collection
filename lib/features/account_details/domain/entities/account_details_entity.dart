@@ -1,7 +1,7 @@
 import "dart:collection";
 import "dart:core";
-import "package:fos_collection/core/utils/common_utils.dart";
-import "package:fos_collection/features/account_details/presentation/ui/components/table_widget.dart";
+import "../../../../core/utils/common_utils.dart";
+import "../../presentation/ui/components/table_widget.dart";
 
 import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_strings.dart";
@@ -81,7 +81,7 @@ class AccountDetailsEntity {
           isEnable: true,
           isExpanded: false,
           title: kBorrowerLabel,
-          accordionType: AccAccordionType.borrorwerCoborrower),
+          accordionType: AccAccordionType.borrowerDetails),
       AccordionEntity(
           isEnable: true,
           isExpanded: false,

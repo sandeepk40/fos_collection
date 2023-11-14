@@ -4,8 +4,8 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:flutter/material.dart";
-import "package:fos_collection/core/constants/app_strings.dart";
-import "package:fos_collection/features/account_details/domain/entities/contact_number_entity.dart";
+import "../../../../core/constants/app_strings.dart";
+import "../../domain/entities/contact_number_entity.dart";
 
 import "components/bureau_contact_number_widget.dart";
 

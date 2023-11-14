@@ -1,6 +1,5 @@
 part of "allocated_accounts_filter_bloc.dart";
 
-@immutable
 abstract class AllocatedAccountsFilterState extends Equatable{}
 
 class FilterInitial extends AllocatedAccountsFilterState {
@@ -9,7 +8,7 @@ class FilterInitial extends AllocatedAccountsFilterState {
 }
 
 class FetchedAllocatedAccountsFilterDataState extends AllocatedAccountsFilterState{
-  List<CategoryEntity> filterData;
+  final List<CategoryEntity> filterData;
   FetchedAllocatedAccountsFilterDataState(this.filterData);
 
   @override

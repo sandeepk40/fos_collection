@@ -1,9 +1,8 @@
 import "package:dls/assets/constants.dart";
-import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
-import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
-import "package:fos_collection/features/account_details/presentation/ui/components/no_data_found_widget.dart";
-import "package:fos_collection/features/account_details/presentation/ui/components/table_widget.dart";
+import "../../../domain/entities/account_details_entity.dart";
+import "no_data_found_widget.dart";
+import "table_widget.dart";
 
 import "../../../../../core/constants/app_strings.dart";
 import "../bureau_address_view.dart";

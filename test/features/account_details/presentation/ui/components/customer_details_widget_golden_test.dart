@@ -1,11 +1,16 @@
+import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/theme/app_theme.dart";
+import "package:flutter/material.dart";
 import "package:flutter/src/widgets/basic.dart";
 import "package:flutter/src/widgets/container.dart";
 import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/contact_action_item_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/customer_details_entity.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/customer_details_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
+
 
 void main() {
   var builder;
@@ -20,11 +25,16 @@ void main() {
       lastName: "Saxena",
       middleName: "",
       photo: "",
+      contactActionItemModelList: [
+        ContactActionItemEntity(
+            contactActionItemType: ContactActionItemType.call,
+            iconData: FOSIcons.phone_icon,
+            label: "Call")
+      ],
     );
 
     customerDetails = customerDetails.copyWith(
-        contactActionItemModelList:
-            customerDetails.getContactActionItems(isOffline: false));
+        contactActionItemModelList: customerDetails.getContactActionItems());
     AccountDetailsEntity entity =
         AccountDetailsEntity(customerDetailsEntity: customerDetails);
 
@@ -51,6 +61,11 @@ void main() {
           wrapper: materialAppWrapper(
             theme: AppTheme.lightTheme,
           ));
+      // await tester.runAsync(() async {
+      //   performActionOnClick(ContactActionItemType.call,,
+      //       getCustomerDetails());
+      //   await tester.pump();
+      // });
       await screenMatchesGolden(tester, "customer_details_golden_test");
     },
   );

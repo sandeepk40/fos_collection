@@ -46,7 +46,7 @@ class AccountDetailsBloc
     }
   }
 
-  void _onExpansionChanged(
+  FutureOr<void> _onExpansionChanged(
       AccountAccordionExpandEvent event, Emitter<AccountDetailsState> emit) {
     List<AccordionEntity> accordions = [];
     accordions.addAll(accountDetailsEntity?.accordionsEntity ?? []);

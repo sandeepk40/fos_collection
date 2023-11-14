@@ -302,9 +302,19 @@ class EmptyCaptureWidget extends StatelessWidget {
                 style: AppFonts.georamaRegular14,
               ),
             ),
-            Icon(
-              FOSIcons.info_blue,
-              size: Constants.kElevation20,
+            Tooltip(
+              textStyle: AppFonts.georamaRegular16,
+              decoration: BoxDecoration(color: AppColors.primaryBackgroundWhite),
+              message: kVehicleTooltip ,
+              triggerMode: TooltipTriggerMode.tap,
+              height: 60.0,
+              padding: EdgeInsets.all(20.0),
+              verticalOffset: 5,
+              preferBelow: false,
+              child: Icon(
+                FOSIcons.info_blue,
+                size: Constants.kPadding26,
+              ),
             )
           ],
         ),

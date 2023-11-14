@@ -65,6 +65,10 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
 
       _updateUIBasedOnFields(emit);
     } else if (result is Fail) {}
+    recordPtpMomEntity.modeOfContact = [kCall, kVisit];
+    recordPtpMomEntity.selectModeOfContact = kCall;
+    _updateUIBasedOnFields(emit);
+
   }
 
   FutureOr<void> _getAccountDetails(

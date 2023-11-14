@@ -11,7 +11,6 @@ import "package:fos_collection/features/account_details/domain/entities/customer
 import "package:fos_collection/features/account_details/presentation/ui/components/customer_details_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 
-
 void main() {
   var builder;
 
@@ -61,11 +60,6 @@ void main() {
           wrapper: materialAppWrapper(
             theme: AppTheme.lightTheme,
           ));
-      // await tester.runAsync(() async {
-      //   performActionOnClick(ContactActionItemType.call,,
-      //       getCustomerDetails());
-      //   await tester.pump();
-      // });
       await screenMatchesGolden(tester, "customer_details_golden_test");
     },
   );

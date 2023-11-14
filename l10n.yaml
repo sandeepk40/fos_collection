@@ -1,0 +1,7 @@
+arb-dir: lib/l10n
+template-arb-file: collection_en.arb
+output-class: CollectionLocalization
+output-localization-file: collection_localization.dart
+untranslated-messages-file: desiredFileName.txt
+synthetic-package: false
+nullable-getter: false

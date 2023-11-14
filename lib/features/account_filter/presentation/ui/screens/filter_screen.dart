@@ -16,7 +16,7 @@ enum SubFilterTypeEnum {
 }
 
 class FilterScreen extends StatefulWidget {
-    List<CategoryEntity>? listOfFilterData;
+  List<CategoryEntity>? listOfFilterData;
   final Function(int count) updateCounter;
 
   FilterScreen(this.updateCounter, this.listOfFilterData, {Key? key})
@@ -65,7 +65,7 @@ class _FilterScreenState extends State<FilterScreen> {
                   const Expanded(
                       child: Center(
                           child: Text(
-                            FILTER_AND_SORT,
+                    FILTER_AND_SORT,
                     style: AppFonts.georamaSemiBold16,
                   ))),
                   IconButton(
@@ -95,7 +95,9 @@ class _FilterScreenState extends State<FilterScreen> {
                         )))
                 : _buildExpanded(),
             const Padding(
-              padding: EdgeInsets.only(left: Constants.kBorderRadius16, right: Constants.kBorderRadius16),
+              padding: EdgeInsets.only(
+                  left: Constants.kBorderRadius16,
+                  right: Constants.kBorderRadius16),
               child: SizedBox(
                 height: Constants.kSize1_2,
                 width: double.infinity,
@@ -145,7 +147,7 @@ class _FilterScreenState extends State<FilterScreen> {
   }
 
   void _applyFilter() {
-    _onSubFilterUpdated();
+   // _onSubFilterUpdated();
     Future.delayed(Duration.zero, () {
       Navigator.pop(context, widget.listOfFilterData);
     });
@@ -153,16 +155,16 @@ class _FilterScreenState extends State<FilterScreen> {
 
   void _onSubFilterUpdated() {
     setState(() {
-      widget.updateCounter(getSelectedFIlterCount());
+      widget.updateCounter(getSelectedFilterCount());
     });
   }
 
-  int getSelectedFIlterCount(){
+  int getSelectedFilterCount() {
     int counter = 0;
     for (var element in widget.listOfFilterData ?? []) {
       element.filterSelectedCount = 0;
       element.subCategories?.forEach((element2) {
-        if(element.type.toLowerCase() != "sortby") {
+        if (element.type.toLowerCase() != "sortby") {
           if (element2.isSelected) {
             counter++;
             element.filterSelectedCount = element.filterSelectedCount + 1;
@@ -173,15 +175,13 @@ class _FilterScreenState extends State<FilterScreen> {
     return counter;
   }
 
-  bool checkClearAllEnabled(){
+  bool checkClearAllEnabled() {
     bool isClearAllEnabled = false;
     for (var element in widget.listOfFilterData ?? []) {
-     // element.filterSelectedCount = 0;
-      element.subCategories?.forEach((element2) {
-          if (element2.isSelected) {
-            isClearAllEnabled = true;
-          }
-      });
+      if (element.filterSelectedCount > 0) {
+        isClearAllEnabled = true;
+        break;
+      }
     }
     return !isClearAllEnabled;
   }

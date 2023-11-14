@@ -1,5 +1,3 @@
-# include: package:flutter_lints/flutter.yaml
-
 analyzer:
   errors:
     missing_required_param: error
@@ -39,7 +37,7 @@ analyzer:
     avoid_positional_boolean_parameters: warning
     avoid_escaping_inner_quotes: warning
     unnecessary_statements: warning
-  #    depend_on_referenced_packages: error // Will be enabled soon
+    implementation_imports: warning
   exclude:
     - "**.g.dart"
 
@@ -81,4 +79,4 @@ linter:
     - avoid_positional_boolean_parameters
     - avoid_escaping_inner_quotes
     - unnecessary_statements
-#    - depend_on_referenced_packages
+    - implementation_imports

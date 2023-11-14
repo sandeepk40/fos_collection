@@ -47,6 +47,9 @@ CollectionException getServiceError(DioException exception) {
       errCode = "1007";
       errMsg = "Unknown Error";
       break;
+    default:
+      errCode = "1007";
+      errMsg = "Unknown Error";
   }
 
   return ServiceError(errCode, errMsg);

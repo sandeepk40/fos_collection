@@ -1,7 +1,7 @@
 import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:flutter/material.dart";
-import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
+import "../../../domain/entities/contact_address_entity.dart";
 
 class BureauAddressWidget extends StatelessWidget {
   final List<ContactAddressEntity>? addressEntity;

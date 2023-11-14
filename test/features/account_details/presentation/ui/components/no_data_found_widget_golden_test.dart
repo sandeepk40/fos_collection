@@ -10,8 +10,6 @@ void main() {
     () => {builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 1)},
   );
 
-  void onTap() {}
-
   testGoldens(
     "No data found widget Golden Test",
     (tester) async {

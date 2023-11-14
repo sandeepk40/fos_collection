@@ -2,11 +2,11 @@ import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
-import "package:fos_collection/features/account_filter/presentation/bloc/allocated_accounts_filter_bloc.dart";
+import "../../bloc/allocated_accounts_filter_bloc.dart";
 import "../../../domain/entities/category_entity.dart";
 
 class FilterChipWidget extends StatefulWidget {
-  Function(int count) updateCounter;
+  final Function(int count) updateCounter;
   final Function(List<CategoryEntity>)? selectedFilterClosure;
   final List<CategoryEntity>? filterCategory;
 
@@ -34,8 +34,8 @@ class FilterChipState extends State<FilterChipWidget> {
               child: GestureDetector(
                 onTap: () {
                   setState(() {
-                    var status = item?.isSelected;
-                    item?.isSelected = !status!;
+                    var status = item.isSelected;
+                    item.isSelected = !status;
                     int counter = 0;
                     for (var element in widget.filterCategory ?? []) {
                       element.filterSelectedCount = 0;
@@ -70,7 +70,7 @@ class FilterChipState extends State<FilterChipWidget> {
                   height: 40,
                   // color: item.isSelected == true ? context.getColor(AppColor.primary_black) : context.getColor(AppColor.primary_white),
                   decoration: ShapeDecoration(
-                      color: item?.isSelected == true
+                      color: item.isSelected == true
                           ? context.getColor(AppColor.secondary_blue)
                           : context.getColor(AppColor.primary_white),
                       shape: RoundedRectangleBorder(

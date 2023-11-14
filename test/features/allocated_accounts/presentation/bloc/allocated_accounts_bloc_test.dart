@@ -271,7 +271,7 @@ void main() {
       expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
     });
 
-    test('Emit States Verify when OnSearchWidgetTapEvent is added', () async {
+    test("Emit States Verify when OnSearchWidgetTapEvent is added", () async {
       // Arrange
       when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
           .thenAnswer(

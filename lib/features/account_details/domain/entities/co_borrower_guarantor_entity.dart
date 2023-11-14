@@ -1,9 +1,9 @@
 import "dart:collection";
 
-import "package:fos_collection/core/constants/app_strings.dart";
-import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
-import "package:fos_collection/features/account_details/domain/entities/contact_number_entity.dart";
-import "package:fos_collection/features/account_details/presentation/ui/components/table_widget.dart";
+import "../../../../core/constants/app_strings.dart";
+import "contact_address_entity.dart";
+import "contact_number_entity.dart";
+import "../../presentation/ui/components/table_widget.dart";
 
 class CoBorrowerEntity {
   String? firstName;

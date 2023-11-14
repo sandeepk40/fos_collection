@@ -303,7 +303,7 @@ class EmptyCaptureWidget extends StatelessWidget {
               ),
             ),
             Icon(
-              FOSIcons.whatsapp_icon,
+              FOSIcons.info_blue,
               size: Constants.kElevation20,
             )
           ],

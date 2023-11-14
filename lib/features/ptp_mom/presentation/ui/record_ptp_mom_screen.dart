@@ -1,5 +1,3 @@
-import "package:dls/assets/json_key.dart";
-import "package:dls/widgets/text_field/generic_text_field_widget.dart";
 import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_currency_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget.dart";
@@ -14,29 +12,25 @@ import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import 'package:dls/widgets/drop_down/drop_down_summary_widget.dart';
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
+import "package:fos_collection/core/utils/common_utils.dart";
 import "package:fos_collection/features/account_details/data/model/account_details_request_model.dart";
-import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/contact_number_entity.dart";
 import "package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart";
+import "package:fos_collection/features/allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "package:fos_collection/features/ptp_mom/presentation/bloc/record_ptp_mom_bloc.dart";
+import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_card.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_contact_address_widget.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_contact_mobile_widget.dart";
+import "package:fos_collection/features/ptp_mom/presentation/ui/components/image_capture_component.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/mode_of_contact_widget.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_date_component_widget.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_time_component_widget.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_text_field_widget.dart";
-import "../../../../core/collection_enums.dart";
-import "../../../../core/extensions/enum_extensions.dart";
-import "../../../../core/utils/common_utils.dart";
-import "../../../account_details/domain/entities/address_entity.dart";
-import "../../../account_details/domain/entities/contact_number_entity.dart";
-import "package:fos_collection/features/ptp_mom/presentation/ui/components/mode_of_contact_widget.dart";
-import "../../../allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
-import "components/fc_card.dart";
-import "components/mode_of_contact_widget.dart";
-import "components/fc_card.dart";
-import "components/textarea_with_character_count.dart";
+import "package:fos_collection/features/ptp_mom/presentation/ui/components/textarea_with_character_count.dart";
 
 class RecordPtpMomScreen extends StatefulWidget {
   final bool isFromLandingPage;
@@ -113,8 +107,9 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
                                   isFromLandingPage: widget.isFromLandingPage,
                                   hpaNumber: "7373893939393"),
                               ModeOfContactWidget(
-                                title: "Mode of contact",
+                                title: kModeOfContact,
                                 isMandatory: true,
+                                titleTextStyle: AppFonts.georamaRegular14,
                                 radioOptions: state.modeOfContact,
                                 selectedOption: state.selectModeOfContact,
                                 onSelected: (selectedValue) {
@@ -320,7 +315,7 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
           // helperText: "Enter Person Contacted",
         ),
         PTPWidgetList(
-          listOfControls: getControlsList(handleDispositionChange(
+          listOfControls: CommonUtils.getControlsList(handleDispositionChange(
               widget.state.selectDispositionEntity?.name ?? "",
               widget.state.selectModeOfContact ?? kCall)),
           state: widget.state,
@@ -331,68 +326,7 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
 
   String handleDispositionChange(
       String selectedDisposition, String selectedContactMode) {
-    String key = "";
-    switch (selectedDisposition) {
-      case promiseToPay:
-        key = promiseToPay;
-        break;
-      case promiseToPayBranch:
-        key = promiseToPayBranch;
-        break;
-      case followUp:
-        key = followUp;
-        break;
-      default:
-        break;
-    }
-    return "${key}${(selectedContactMode.contains(callText) ? callText : visitText)}";
-  }
-
-  Map<String, dynamic> recordPTPUIControlsList() {
-    final Map<String, dynamic> uiControls = Map<String, dynamic>();
-    uiControls[promiseToPay + callText] = [
-      amount,
-      ptpDate,
-      time,
-      chooseAddress,
-      addComments
-    ];
-    uiControls[promiseToPay + visitText] = [
-      amount,
-      ptpDate,
-      time,
-      chooseAddress,
-      addComments,
-      haveYouSeenVehicle,
-      vehicleWith,
-      vehicleImage
-    ];
-    uiControls[promiseToPayBranch + callText] = [amount, ptpDate, addComments];
-    uiControls[promiseToPayBranch + visitText] = [
-      amount,
-      ptpDate,
-      addComments,
-      haveYouSeenVehicle,
-      vehicleWith,
-      vehicleImage
-    ];
-
-    uiControls[followUp + callText] = [ptpDate, conatctNumber, addComments];
-    uiControls[followUp + visitText] = [
-      chooseAddress,
-      ptpDate,
-      addComments,
-      haveYouSeenVehicle,
-      vehicleWith,
-      vehicleImage
-    ];
-
-    return uiControls;
-  }
-
-  List<String> getControlsList(String key) {
-    Map<String, dynamic> uiControls = recordPTPUIControlsList();
-    return uiControls[key]?.cast<String>() ?? [];
+    return "${selectedDisposition}${(selectedContactMode.contains(kCallText) ? kCallText : kVisitText)}";
   }
 }
 
@@ -437,31 +371,15 @@ class PTPWidgetList extends StatelessWidget {
           widgetList.add(AddCommentWidget());
           break;
         case PTPMoMFields.haveYouSeenVehicle:
-          widgetList.add(Container(
-            padding: EdgeInsets.all(20),
-            color: Colors.lightBlueAccent,
-            child: Center(
-              child: Text('Have You Seen Vehicle'),
-            ),
-          ));
+          widgetList.add(
+            HaveYouSeenVehicleWidget(state: state),
+          );
           break;
         case PTPMoMFields.vehicleWith:
-          widgetList.add(Container(
-            padding: EdgeInsets.all(20),
-            color: Colors.lightBlueAccent,
-            child: Center(
-              child: Text('Vehicle With'),
-            ),
-          ));
+          widgetList.add(VehicleWithWidget());
           break;
         case PTPMoMFields.vehicleImage:
-          widgetList.add(Container(
-            padding: EdgeInsets.all(20),
-            color: Colors.lightBlueAccent,
-            child: Center(
-              child: Text('Vehicle Image'),
-            ),
-          ));
+          widgetList.add(VehicleImageWidget());
           break;
         case PTPMoMFields.contactNumber:
           widgetList.add(ContactNumberWidget(
@@ -518,6 +436,9 @@ class PTPDateWidget extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: Constants.kPadding20),
       child: FcDateComponentWidget(
+        title: ((state.selectDispositionEntity?.name ?? "") == kFollowUp)
+            ? kSelectFollowUpDate
+            : kSelectPTPDate,
         selectedDate: state.date,
         numberOfNextCalenderDays: kNextEightDays,
         onSelected: (selectedValue) {
@@ -571,7 +492,7 @@ class AddressWidget extends StatelessWidget {
   }
 
   void _showBottomSheetAddress(
-      BuildContext context, List<AddressEntity> listAdressEntity) {
+      BuildContext context, List<ContactAddressEntity> listAdressEntity) {
     showModalBottomSheet(
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
@@ -709,6 +630,76 @@ class AddCommentWidget extends StatelessWidget {
               ),
             );
       },
+    );
+  }
+}
+
+class HaveYouSeenVehicleWidget extends StatelessWidget {
+  const HaveYouSeenVehicleWidget({super.key, required this.state});
+  final PtpMomFieldChangeState state;
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: Constants.kPadding16),
+          child: Divider(
+            thickness: kValueOne,
+            color: context.getColor(AppColor.primary_light_grey1),
+          ),
+        ),
+        SizedBox(
+          height: Constants.kPadding30,
+        ),
+        ModeOfContactWidget(
+          title: kVehicleSeenTitle,
+          titleTextStyle: AppFonts.georamaRegular14,
+          isMandatory: true,
+          radioOptions: [kYes, kNo],
+          selectedOption: state.selectedVehicleSeenOption,
+          onSelected: (selectedValue) {
+            context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
+                  selectField: PtpMomFieldSelect.haveYouSeen,
+                  selectHaveSeenOption: selectedValue,
+                ));
+          },
+        ),
+      ],
+    );
+  }
+}
+
+class VehicleWithWidget extends StatelessWidget {
+  const VehicleWithWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return DropDownSummaryWidget(
+      dropdownItems: [],
+      selectedOption: "",
+      title: kVehicleWith,
+      jsonKey: "",
+      isEditable: true,
+      onDropDownSelection: (String? val) {},
+      onEditableChange: (bool value) {},
+      isMandatory: true,
+    );
+    ;
+  }
+}
+
+class VehicleImageWidget extends StatelessWidget {
+  const VehicleImageWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(Constants.kPadding20),
+      child: ImageCaptureWidget(kVehicleImage, (imageList) {
+        // use this list for getting selected images
+        debugPrint(imageList[0].path.toString());
+      }),
     );
   }
 }

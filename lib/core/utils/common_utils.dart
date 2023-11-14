@@ -1,3 +1,5 @@
+import "package:fos_collection/core/constants/app_strings.dart";
+
 import "../collection_enums.dart";
 import "../../features/allocated_accounts/allocated_accounts_constants.dart";
 import "package:intl/intl.dart";
@@ -27,26 +29,81 @@ class CommonUtils {
 
   static PTPMoMFields getPtpMomFieldNames(String name) {
     switch (name) {
-      case "Amount":
+      case kAmount:
         return PTPMoMFields.amount;
-      case "PTP Date":
+      case kPtpDate:
         return PTPMoMFields.ptpDate;
-      case "Time":
+      case kTime:
         return PTPMoMFields.time;
-      case "Choose address":
+      case kChooseAddress:
         return PTPMoMFields.chooseAddress;
-      case "Add comments":
+      case kAddComments:
         return PTPMoMFields.addComment;
-      case "Have you Seen Vehicle":
+      case kHaveYouSeenVehicle:
         return PTPMoMFields.haveYouSeenVehicle;
-      case "Vehicle With":
+      case kVehicleWith:
         return PTPMoMFields.vehicleWith;
-      case "Vehicle Image":
+      case kVehicleImage:
         return PTPMoMFields.vehicleImage;
-      case "Contact Number":
+      case kConatctNumber:
         return PTPMoMFields.contactNumber;
       default:
         return PTPMoMFields.none;
     }
+  }
+
+  static Map<String, dynamic> recordPTPUIControlsList() {
+    final Map<String, dynamic> uiControls = Map<String, dynamic>();
+    uiControls[kPromiseToPay + kCallText] = [
+      kAmount,
+      kPtpDate,
+      kTime,
+      kChooseAddress,
+      kAddComments
+    ];
+    uiControls[kPromiseToPay + kVisitText] = [
+      kAmount,
+      kPtpDate,
+      kTime,
+      kChooseAddress,
+      kAddComments,
+      kHaveYouSeenVehicle,
+      kVehicleWith,
+      kVehicleImage
+    ];
+    uiControls[kPromiseToPayBranch + kCallText] = [
+      kAmount,
+      kPtpDate,
+      kAddComments
+    ];
+    uiControls[kPromiseToPayBranch + kVisitText] = [
+      kAmount,
+      kPtpDate,
+      kAddComments,
+      kHaveYouSeenVehicle,
+      kVehicleWith,
+      kVehicleImage
+    ];
+
+    uiControls[kFollowUp + kCallText] = [
+      kPtpDate,
+      kConatctNumber,
+      kAddComments
+    ];
+    uiControls[kFollowUp + kVisitText] = [
+      kChooseAddress,
+      kPtpDate,
+      kAddComments,
+      kHaveYouSeenVehicle,
+      kVehicleWith,
+      kVehicleImage
+    ];
+
+    return uiControls;
+  }
+
+  static List<String> getControlsList(String key) {
+    Map<String, dynamic> uiControls = recordPTPUIControlsList();
+    return uiControls[key]?.cast<String>() ?? [];
   }
 }

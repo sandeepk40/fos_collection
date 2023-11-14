@@ -7,18 +7,19 @@ import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/utils/date_time_helper.dart";
 
 class FcDateComponentWidget extends StatefulWidget {
-  FcDateComponentWidget({
-    super.key,
-    this.selectedDate,
-    required this.numberOfNextCalenderDays,
-    this.isOnlyCurrentMonth = true,
-    this.onSelected,
-  });
+  FcDateComponentWidget(
+      {super.key,
+      this.selectedDate,
+      required this.numberOfNextCalenderDays,
+      this.isOnlyCurrentMonth = true,
+      this.onSelected,
+      required this.title});
 
   DateTime? selectedDate;
   final int numberOfNextCalenderDays;
   final bool isOnlyCurrentMonth;
   final Function(DateTime?)? onSelected;
+  final String title;
 
   @override
   State<FcDateComponentWidget> createState() => _FcDateComponentWidgetState();
@@ -38,7 +39,7 @@ class _FcDateComponentWidgetState extends State<FcDateComponentWidget> {
           text: TextSpan(
             children: [
               TextSpan(
-                text: kSelectPTPDate,
+                text: widget.title,
                 style: AppFonts.georamaRegular12,
               ),
               TextSpan(

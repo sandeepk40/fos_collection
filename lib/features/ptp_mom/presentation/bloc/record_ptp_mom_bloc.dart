@@ -14,7 +14,7 @@ import "package:network/utils/connectivity_info.dart";
 
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/utils/date_time_helper.dart";
-import "../../../account_details/domain/entities/address_entity.dart";
+import "../../../account_details/domain/entities/contact_address_entity.dart";
 import "../../../account_details/domain/entities/contact_number_entity.dart";
 import "../../../allocated_accountsync/data/repository_impl/ptp_mom_master_data_repository_impl.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
@@ -56,6 +56,8 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
     if (result is Success<PTPMOMMasterDataOfflineEntity>) {
       recordPtpMomEntity.modeOfContact = [kCall, kVisit];
       recordPtpMomEntity.selectModeOfContact = "";
+      recordPtpMomEntity.haveYouSeenVehicleOptions = [kYes, kNo];
+      recordPtpMomEntity.selectedVehicleSeenOption = "";
       recordPtpMomEntity.personContactedEntities =
           result.data?.personContactedDataEntity ?? [];
       recordPtpMomEntity.dispositionEntities =
@@ -142,6 +144,10 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
         break;
       case PtpMomFieldSelect.contact:
         recordPtpMomEntity.selectContactEntity = event.selectContactEntity;
+        break;
+      case PtpMomFieldSelect.haveYouSeen:
+        recordPtpMomEntity.selectedVehicleSeenOption =
+            event.selectHaveSeenOption;
         break;
       case PtpMomFieldSelect.comments:
         recordPtpMomEntity.comments = event.comments;

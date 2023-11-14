@@ -29,6 +29,7 @@ enum PtpMomFieldSelect {
   address,
   contact,
   comments,
+  haveYouSeen,
 }
 
 class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
@@ -39,22 +40,23 @@ class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
   final double? amount;
   final DateTime? date;
   final String? time;
-  final AddressEntity? selectAddressEntity;
+  final ContactAddressEntity? selectAddressEntity;
   final ContactNumberEntity? selectContactEntity;
   final String? comments;
+  final String? selectHaveSeenOption;
 
-  PtpMomFieldChangeEvent({
-    this.selectField,
-    this.selectModeOfContact,
-    this.selectPersonContactedEntity,
-    this.selectDispositionEntity,
-    this.amount,
-    this.date,
-    this.time,
-    this.selectAddressEntity,
-    this.selectContactEntity,
-    this.comments,
-  });
+  PtpMomFieldChangeEvent(
+      {this.selectField,
+      this.selectModeOfContact,
+      this.selectPersonContactedEntity,
+      this.selectDispositionEntity,
+      this.amount,
+      this.date,
+      this.time,
+      this.selectAddressEntity,
+      this.selectContactEntity,
+      this.comments,
+      this.selectHaveSeenOption});
 
   @override
   List<Object?> get props => [
@@ -68,5 +70,6 @@ class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
         selectAddressEntity,
         selectContactEntity,
         comments,
+        selectHaveSeenOption,
       ];
 }

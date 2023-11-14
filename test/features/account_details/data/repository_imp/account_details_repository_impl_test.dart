@@ -4,9 +4,10 @@ import "package:fos_collection/features/account_details/data/model/account_detai
 import "package:fos_collection/features/account_details/data/model/account_details_response_model.dart";
 import "package:fos_collection/features/account_details/data/repository_imp/account_details_repository_impl.dart";
 import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
-import "package:fos_collection/features/account_details/domain/entities/address_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/co_borrower_guarantor_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/customer_details_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/guarantor_entity.dart";
 import "package:network/repository/models/result.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:mocktail/mocktail.dart";
@@ -40,15 +41,25 @@ void main() {
 
   group("Account Details", () {
     List<CoBorrowerEntity> listOfCoBorrower = [];
-    CoBorrowerEntity coBorrowerGuarantorEntity =
-        CoBorrowerEntity(
+    List<GuarantorEntity> listOfGuarantor = [];
+    CoBorrowerEntity coBorrowerGuarantorEntity = CoBorrowerEntity(
       firstName: "Vipin",
       middleName: "",
       lastName: "Patel",
       mobileNumber: "9056784234",
       title: "CoBorrower/Guarantor",
     );
+
+    GuarantorEntity guarantorEntity = GuarantorEntity(
+      firstName: "Vipin",
+      middleName: "",
+      lastName: "Patel",
+      mobileNumber: "9056784234",
+      title: "CoBorrower/Guarantor",
+    );
+
     listOfCoBorrower.add(coBorrowerGuarantorEntity);
+    listOfGuarantor.add(guarantorEntity);
 
     AccountDetailsEntity accountDetailsEntity = AccountDetailsEntity(
       isOffline: false,
@@ -67,17 +78,17 @@ void main() {
           fatherName: "",
           mobileNumber: "9067588345",
           altMobileNumber: "7786745673",
-          currentAddress: AddressEntity(
+          currentAddress: ContactAddressEntity(
               addressLine1: "Aastha heights, B1-501, Near Wagheswar temple",
               addressLine2: "Wagholi",
               city: "Pune",
               state: "Maharashtra"),
-          permanentAddress: AddressEntity(
+          permanentAddress: ContactAddressEntity(
               addressLine1: "Aastha heights, B1-501, Near Wagheswar temple",
               addressLine2: "Wagholi",
               city: "Pune",
               state: "Maharashtra"),
-          officeAddress: AddressEntity(
+          officeAddress: ContactAddressEntity(
               addressLine1: "Hinjewadi Block-3",
               addressLine2: "HInjewadi",
               city: "Pune",
@@ -85,7 +96,7 @@ void main() {
           segment: "",
           segmentSubType: ""),
       coBorrowerEntity: listOfCoBorrower,
-      guarantorEntity: listOfCoBorrower,
+      guarantorEntity: listOfGuarantor,
     );
 
     test("Network Status when connected", () async {
@@ -114,40 +125,22 @@ void main() {
           CoBorrowers(
             firstName: "",
             middleName: "",
-            mobileNumber: "",
             lastName: "",
-            currentAddress: Address(
-                state: "", addressLine2: "", addressLine1: "", city: ""),
-            permanentAddress: Address(
-                state: "", addressLine2: "", addressLine1: "", city: ""),
           )
         ],
         primaryBorrower: PrimaryBorrower(
             firstName: "",
-            mobileNumber: "",
             middleName: "",
-            altMobileNumber: "",
             lastName: "",
             clusterId: "",
-            permanentAddress: Address(
-                state: "", addressLine2: "", addressLine1: "", city: ""),
             segmentSubType: "",
             segment: "",
-            officeAddress: Address(
-                state: "", addressLine2: "", addressLine1: "", city: ""),
             isIndividual: true,
             photo: "",
-            currentAddress: Address(
-                state: "", addressLine2: "", addressLine1: "", city: ""),
             fatherName: "",
             representativeName: "",
             representativeMobileNo: "",
             representativeDesignation: "",
-            officePhoneNo: "",
-            placeOfBusinessAddress: Address(
-                state: "", addressLine2: "", addressLine1: "", city: ""),
-            registeredAddress: Address(
-                state: "", addressLine2: "", addressLine1: "", city: ""),
             representativeEmail: "",
             constitution: "",
             entityName: ""),

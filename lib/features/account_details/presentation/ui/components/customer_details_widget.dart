@@ -15,7 +15,6 @@ import "package:url_launcher/url_launcher.dart";
 class CustomerDetailsWidget extends StatelessWidget {
   final AccountDetailsEntity accountDetailsEntity;
   final String? hpaNumber;
-
   const CustomerDetailsWidget(
       {Key? key, required this.accountDetailsEntity, this.hpaNumber = ""})
       : super(key: key);

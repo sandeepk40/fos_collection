@@ -1,7 +1,7 @@
 import "package:equatable/equatable.dart";
 
 import "../../../account_details/domain/entities/account_details_entity.dart";
-import "../../../account_details/domain/entities/address_entity.dart";
+import "../../../account_details/domain/entities/contact_address_entity.dart";
 import "../../../account_details/domain/entities/contact_number_entity.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
 
@@ -24,13 +24,16 @@ class RecordPtpMomEntity with EquatableMixin {
   List<PersonContactedDataOfflineModelEntity> vehicleWithEntities = [];
   PersonContactedDataOfflineModelEntity? selectVehicleWithEntity;
 
-  List<AddressEntity> addressEntities = [];
-  AddressEntity? selectAddressEntity;
+  List<ContactAddressEntity> addressEntities = [];
+  ContactAddressEntity? selectAddressEntity;
 
   List<ContactNumberEntity> contactEntities = [];
   ContactNumberEntity? selectContactEntity;
 
   String? comments;
+
+  List<String> haveYouSeenVehicleOptions = [];
+  String? selectedVehicleSeenOption;
 
   @override
   List<Object?> get props => [
@@ -51,14 +54,16 @@ class RecordPtpMomEntity with EquatableMixin {
         contactEntities,
         selectContactEntity,
         comments,
+        haveYouSeenVehicleOptions,
+        selectedVehicleSeenOption,
       ];
 
   // Samples
 
-  List<AddressEntity> getAddressList() {
+  List<ContactAddressEntity> getAddressList() {
     if (addressEntities.isEmpty) {
-      AddressEntity recordPtpMomAddressEntity;
-      recordPtpMomAddressEntity = AddressEntity();
+      ContactAddressEntity recordPtpMomAddressEntity;
+      recordPtpMomAddressEntity = ContactAddressEntity();
       recordPtpMomAddressEntity.type = "Permanent address";
       recordPtpMomAddressEntity.addressLine1 = "345-B, 2/7, Shanti Mahal Bldg.";
       recordPtpMomAddressEntity.addressLine2 =
@@ -67,7 +72,7 @@ class RecordPtpMomEntity with EquatableMixin {
       // recordPtpMomAddressEntity.isAddressValid = true;
       addressEntities.add(recordPtpMomAddressEntity);
 
-      recordPtpMomAddressEntity = AddressEntity();
+      recordPtpMomAddressEntity = ContactAddressEntity();
       recordPtpMomAddressEntity.type = "Current address";
       recordPtpMomAddressEntity.addressLine1 = "345-B, 2/7, Shanti Mahal Bldg.";
       recordPtpMomAddressEntity.addressLine2 =
@@ -76,7 +81,7 @@ class RecordPtpMomEntity with EquatableMixin {
       // recordPtpMomAddressEntity.isAddressValid = true;
       addressEntities.add(recordPtpMomAddressEntity);
 
-      recordPtpMomAddressEntity = AddressEntity();
+      recordPtpMomAddressEntity = ContactAddressEntity();
       recordPtpMomAddressEntity.type = "Office address";
       recordPtpMomAddressEntity.addressLine1 = "345-B, 2/7, Shanti Mahal Bldg.";
       recordPtpMomAddressEntity.addressLine2 =
@@ -86,7 +91,7 @@ class RecordPtpMomEntity with EquatableMixin {
       // recordPtpMomAddressEntity.showOptionMenu = true;
       addressEntities.add(recordPtpMomAddressEntity);
 
-      recordPtpMomAddressEntity = AddressEntity();
+      recordPtpMomAddressEntity = ContactAddressEntity();
       recordPtpMomAddressEntity.type = "Permanent address";
       recordPtpMomAddressEntity.addressLine1 = "345-B, 2/7, Shanti Mahal Bldg.";
       recordPtpMomAddressEntity.addressLine2 =

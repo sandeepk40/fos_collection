@@ -1,5 +1,6 @@
 import "dart:collection";
 import "dart:core";
+import "package:equatable/equatable.dart";
 import "package:fos_collection/core/utils/common_utils.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/table_widget.dart";
 
@@ -17,7 +18,9 @@ import "linked_loan_entity.dart";
 import "loan_details_entity.dart";
 import "payment_history_entity.dart";
 
-class AccountDetailsEntity {
+class AccountDetailsEntity
+   extends  Equatable
+{
   String? hpaNumber;
   CustomerDetailsEntity? customerDetailsEntity;
   List<PaymentHistoryEntity>? paymentHistoryEntity;
@@ -157,4 +160,7 @@ class AccountDetailsEntity {
     ];
     return data;
   }
+
+  @override
+  List<Object?> get props => [accordionsEntity];
 }

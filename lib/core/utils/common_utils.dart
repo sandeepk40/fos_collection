@@ -29,8 +29,6 @@ class CommonUtils {
     switch (name) {
       case "Amount":
         return PTPMoMFields.amount;
-      case "Person Contacted":
-        return PTPMoMFields.personContacted;
       case "PTP Date":
         return PTPMoMFields.ptpDate;
       case "Time":

@@ -112,12 +112,34 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
                               HpaNumberWidget(
                                   isFromLandingPage: widget.isFromLandingPage,
                                   hpaNumber: "7373893939393"),
-                              if (state.selectModeOfContact != null) ...[
-                                //state.accountDetailsEntity != null
+                              ModeOfContactWidget(
+                                title: "Mode of contact",
+                                isMandatory: true,
+                                radioOptions: state.modeOfContact,
+                                selectedOption: state.selectModeOfContact,
+                                onSelected: (selectedValue) {
+                                  context
+                                      .read<RecordPtpMomBloc>()
+                                      .add(PtpMomFieldChangeEvent(
+                                        selectField:
+                                            PtpMomFieldSelect.modeOfContact,
+                                        selectModeOfContact: selectedValue,
+                                      ));
+                                  context
+                                      .read<RecordPtpMomBloc>()
+                                      .add(PtpMomFieldChangeEvent(
+                                        selectField:
+                                            PtpMomFieldSelect.disposition,
+                                        selectDispositionEntity: null,
+                                      ));
+                                },
+                              ),
+                              if (state.selectModeOfContact != null &&
+                                  state.selectModeOfContact!.isNotEmpty) ...[
                                 RecordPtpMomFields(
                                   bloc: context.read<RecordPtpMomBloc>(),
                                   state: state,
-                                )
+                                ),
                               ],
                             ]);
                       } else {
@@ -245,18 +267,6 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
     return Wrap(
       runSpacing: Constants.kPadding8,
       children: [
-        ModeOfContactWidget(
-          title: "Mode of contact",
-          isMandatory: true,
-          radioOptions: widget.state.modeOfContact,
-          selectedOption: widget.state.selectModeOfContact,
-          onSelected: (selectedValue) {
-            widget.bloc.add(PtpMomFieldChangeEvent(
-              selectField: PtpMomFieldSelect.modeOfContact,
-              selectModeOfContact: selectedValue,
-            ));
-          },
-        ),
         if (widget.state.selectModeOfContact == kVisit) ...[
           DropdownWidget(
             dropdownItems: widget.state.personContactedEntities
@@ -310,60 +320,71 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
           // helperText: "Enter Person Contacted",
         ),
         PTPWidgetList(
-          listOfControls: getControlsList(promiseToPay + callText),
+          listOfControls: getControlsList(handleDispositionChange(
+              widget.state.selectDispositionEntity?.name ?? "",
+              widget.state.selectModeOfContact ?? kCall)),
           state: widget.state,
         ),
       ],
     );
   }
 
+  String handleDispositionChange(
+      String selectedDisposition, String selectedContactMode) {
+    String key = "";
+    switch (selectedDisposition) {
+      case promiseToPay:
+        key = promiseToPay;
+        break;
+      case promiseToPayBranch:
+        key = promiseToPayBranch;
+        break;
+      case followUp:
+        key = followUp;
+        break;
+      default:
+        break;
+    }
+    return "${key}${(selectedContactMode.contains(callText) ? callText : visitText)}";
+  }
+
   Map<String, dynamic> recordPTPUIControlsList() {
     final Map<String, dynamic> uiControls = Map<String, dynamic>();
     uiControls[promiseToPay + callText] = [
-      "Amount",
-      "PTP Date",
-      "Time",
-      "Choose address",
+      amount,
+      ptpDate,
+      time,
+      chooseAddress,
+      addComments
     ];
     uiControls[promiseToPay + visitText] = [
-      "Person Contacted",
-      "Amount",
-      "PTP Date",
-      "Time",
-      "Choose address",
-      "Add comments",
-      "Have you Seen Vehicle",
-      "Vehicle With",
-      "Vehicle Image"
+      amount,
+      ptpDate,
+      time,
+      chooseAddress,
+      addComments,
+      haveYouSeenVehicle,
+      vehicleWith,
+      vehicleImage
     ];
-    uiControls[promiseToPayBranch + callText] = [
-      "Amount",
-      "PTP Date",
-      "Add comments"
-    ];
+    uiControls[promiseToPayBranch + callText] = [amount, ptpDate, addComments];
     uiControls[promiseToPayBranch + visitText] = [
-      "Person Contacted",
-      "Amount",
-      "PTP Date",
-      "Add comments",
-      "Have you Seen Vehicle",
-      "Vehicle With",
-      "Vehicle Image"
+      amount,
+      ptpDate,
+      addComments,
+      haveYouSeenVehicle,
+      vehicleWith,
+      vehicleImage
     ];
 
-    uiControls[followUp + callText] = [
-      "PTP Date",
-      "Contact Number",
-      "Add comments"
-    ];
+    uiControls[followUp + callText] = [ptpDate, conatctNumber, addComments];
     uiControls[followUp + visitText] = [
-      "Person Contacted",
-      "Choose address",
-      "PTP Date",
-      "Add comments",
-      "Have you Seen Vehicle",
-      "Vehicle With",
-      "Vehicle Image"
+      chooseAddress,
+      ptpDate,
+      addComments,
+      haveYouSeenVehicle,
+      vehicleWith,
+      vehicleImage
     ];
 
     return uiControls;
@@ -415,24 +436,31 @@ class PTPWidgetList extends StatelessWidget {
         case PTPMoMFields.addComment:
           widgetList.add(AddCommentWidget());
           break;
-        case PTPMoMFields.personContacted:
-          widgetList.add(AddressWidget(
-            state: state,
-          ));
-          break;
         case PTPMoMFields.haveYouSeenVehicle:
-          widgetList.add(AddressWidget(
-            state: state,
+          widgetList.add(Container(
+            padding: EdgeInsets.all(20),
+            color: Colors.lightBlueAccent,
+            child: Center(
+              child: Text('Have You Seen Vehicle'),
+            ),
           ));
           break;
         case PTPMoMFields.vehicleWith:
-          widgetList.add(AddressWidget(
-            state: state,
+          widgetList.add(Container(
+            padding: EdgeInsets.all(20),
+            color: Colors.lightBlueAccent,
+            child: Center(
+              child: Text('Vehicle With'),
+            ),
           ));
           break;
         case PTPMoMFields.vehicleImage:
-          widgetList.add(AddressWidget(
-            state: state,
+          widgetList.add(Container(
+            padding: EdgeInsets.all(20),
+            color: Colors.lightBlueAccent,
+            child: Center(
+              child: Text('Vehicle Image'),
+            ),
           ));
           break;
         case PTPMoMFields.contactNumber:

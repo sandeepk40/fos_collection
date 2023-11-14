@@ -55,7 +55,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
     Result<dynamic> result = await masterDataRepository.fetchPtpMomMasterData();
     if (result is Success<PTPMOMMasterDataOfflineEntity>) {
       recordPtpMomEntity.modeOfContact = [kCall, kVisit];
-      recordPtpMomEntity.selectModeOfContact = kCall;
+      recordPtpMomEntity.selectModeOfContact = "";
       recordPtpMomEntity.personContactedEntities =
           result.data?.personContactedDataEntity ?? [];
       recordPtpMomEntity.dispositionEntities =

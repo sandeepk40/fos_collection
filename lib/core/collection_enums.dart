@@ -26,7 +26,6 @@ enum AccAccordionType {
 
 enum PTPMoMFields {
   amount,
-  personContacted,
   ptpDate,
   time,
   chooseAddress,

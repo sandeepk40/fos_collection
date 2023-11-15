@@ -21,7 +21,6 @@ class AllocatedAccountsFilterBloc extends Bloc<AllocatedAccountsFilterEvent, All
   AllocatedAccountsFilterBloc([AllocatedAccountsFiltersRepository? filterRepositoryObject]) : super(FilterInitial()) {
     filterRepository = filterRepositoryObject ?? AllocatedAccountsFiltersRepositoryImpl(AllocatedAccountsFiltersDataSourceImpl(), AllocatedAccountsFiltersDbDataSourceImpl());
     on<FetchAllocatedAccountsFilterDataEvent>(_fetchAllocatedAccountsFilters);
-    on<ClearAllAllocatedAccountsFilterDataEvent>(_clearAllocatedAccountsFilters);
   }
 
   FutureOr<void> _fetchAllocatedAccountsFilters(AllocatedAccountsFilterEvent event,
@@ -34,15 +33,6 @@ class AllocatedAccountsFilterBloc extends Bloc<AllocatedAccountsFilterEvent, All
           .fetchFilterData();
       emit(FetchedAllocatedAccountsFilterDataState(result));
     }
-  }
-
-  FutureOr<void> _clearAllocatedAccountsFilters(ClearAllAllocatedAccountsFilterDataEvent event,
-      Emitter<AllocatedAccountsFilterState> emit) async {
-    emit(FilterLoadingState());
-    selectedFilterList = [];
-    List<CategoryEntity> result = await filterRepository
-        .fetchFilterData();
-    emit(FetchedAllocatedAccountsFilterDataState(result));
   }
 
 }

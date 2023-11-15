@@ -132,10 +132,6 @@ class _FilterScreenState extends State<FilterScreen> {
   }
 
   void _clearAll() {
-    widget.updateCounter(0);
-    //call the api to get to refresh complete screen
-    BlocProvider.of<AllocatedAccountsFilterBloc>(context)
-        .add(ClearAllAllocatedAccountsFilterDataEvent());
     setState(() {
       for (var element in widget.listOfFilterData ?? []) {
         element.subCategories?.forEach((element2) {

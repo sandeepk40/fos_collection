@@ -127,7 +127,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             loanAccountNumber: account.loanAccountNumber,
             accountName: account.firstName.toString() +
                 (account.middleName ?? "") +
-                account.lastName,
+                account.lastName! ?? "",
             amount: CommonUtils.formatAmountWithCommas(
                 (account.accountStatus.toString() == CaseType.DL.name)
                     ? account.disposalLossAmount != null

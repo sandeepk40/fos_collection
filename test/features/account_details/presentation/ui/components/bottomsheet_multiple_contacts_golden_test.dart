@@ -5,51 +5,104 @@ import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/borrower_contact_widget.dart";
+import "package:fos_collection/features/account_details/presentation/ui/components/custom_button.dart";
+import "package:fos_collection/features/account_details/presentation/ui/components/custom_radio_button.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {
   var builder;
-
+  final deviceBuilder = DeviceBuilder()
+    ..overrideDevicesForAllScenarios(devices: [
+      Device.phone,
+      Device.iphone11,
+    ]);
   setUp(
-        () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},
+    () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},
   );
 
-    var entity = BorrowerDetailsEntity(
-          isIndividual: true,
-          firstName: "",
-          middleName: "",
-          lastName: "",
-          fatherName: "",
-          mobileNumber: "9999999999",
-          altMobileNumber: "8888888888",
-          currentAddress:
-          ContactAddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
-          permanentAddress:
-          ContactAddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
-          officeAddress:
-          ContactAddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
-          segment: "",
-          segmentSubType: "");
-
+  var entity = BorrowerDetailsEntity(
+      isIndividual: true,
+      firstName: "",
+      middleName: "",
+      lastName: "",
+      fatherName: "",
+      mobileNumber: "9999999999",
+      altMobileNumber: "8888888888",
+      currentAddress: ContactAddressEntity(
+          addressLine1: "", addressLine2: "", city: "", state: ""),
+      permanentAddress: ContactAddressEntity(
+          addressLine1: "", addressLine2: "", city: "", state: ""),
+      officeAddress: ContactAddressEntity(
+          addressLine1: "", addressLine2: "", city: "", state: ""),
+      segment: "",
+      segmentSubType: "");
 
   testGoldens(
     "Bottom Sheet for Multiple contacts",
-        (tester) async {
+    (tester) async {
       builder
         ..addScenario(
           "Bottom Sheet for Multiple contacts",
           Container(
             width: 450,
             height: 500,
-            child: BorrowerContactWidget(
-                entity,
-                ContactActionItemType.call),
+            child: BorrowerContactWidget(entity, ContactActionItemType.call),
           ),
         );
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: materialAppWrapper(
             theme: AppTheme.lightTheme,
           ));
+
+      deviceBuilder
+        ..addScenario(
+            widget: Container(
+              width: 450,
+              height: 500,
+              child: BorrowerContactWidget(entity, ContactActionItemType.call),
+            ),
+            name: "Bottom Sheet for Multiple contacts onTap",
+            onCreate: (scenarioWidgetKey) async {
+              final finder = find.descendant(
+                  of: find.byKey(scenarioWidgetKey),
+                  matching: find.byType(CustomButton),
+                  skipOffstage: true);
+              expect(finder, findsOneWidget);
+              await tester.tap(finder);
+            })
+        ..addScenario(
+            widget: Container(
+              width: 450,
+              height: 500,
+              child: BorrowerContactWidget(entity, ContactActionItemType.call),
+            ),
+            name: "Bottom Sheet for radio button onTap mobile number",
+            onCreate: (scenarioWidgetKey) async {
+              final finder = find.descendant(
+                  of: find.byKey(scenarioWidgetKey),
+                  matching: find.byType(CustomRadioButton),
+                  skipOffstage: true);
+              expect(finder, findsWidgets);
+              await tester.tap(finder.first);
+            })
+        ..addScenario(
+            widget: Container(
+              width: 450,
+              height: 500,
+              child: BorrowerContactWidget(entity, ContactActionItemType.call),
+            ),
+            name: "Bottom Sheet for radio button onTap alternate mobile number",
+            onCreate: (scenarioWidgetKey) async {
+              final finder = find.descendant(
+                  of: find.byKey(scenarioWidgetKey),
+                  matching: find.byType(CustomRadioButton),
+                  skipOffstage: true);
+              expect(finder, findsWidgets);
+              await tester.tap(finder.last);
+            });
+
+      await tester.pumpDeviceBuilder(deviceBuilder);
+
       await screenMatchesGolden(tester, "bottomsheet_multiple_contacts_golden");
     },
   );

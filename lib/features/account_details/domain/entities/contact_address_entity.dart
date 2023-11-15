@@ -9,6 +9,10 @@ class ContactAddressEntity {
       {this.addressLine1, this.addressLine2, this.city, this.state, this.type});
 
   String address() {
-    return "${addressLine1 ?? ""}, ${addressLine2 ?? ""}, ${city ?? ""}, ${state ?? ""}";
+    return "${addressString(addressLine1)} ${addressString(addressLine2)} ${addressString(city)} ${addressString(state, delimiter: "")}";
+  }
+
+  String addressString(String? text, {String delimiter = ","}) {
+    return text != null && text.isNotEmpty ? "$text$delimiter" : "";
   }
 }

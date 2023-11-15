@@ -147,7 +147,7 @@ class _FilterScreenState extends State<FilterScreen> {
   }
 
   void _applyFilter() {
-   // _onSubFilterUpdated();
+    _onSubFilterUpdated();
     Future.delayed(Duration.zero, () {
       Navigator.pop(context, widget.listOfFilterData);
     });

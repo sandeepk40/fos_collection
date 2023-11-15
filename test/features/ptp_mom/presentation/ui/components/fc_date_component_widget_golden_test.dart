@@ -1,6 +1,7 @@
 import "package:dls/theme/app_theme.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_date_component_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 
@@ -18,12 +19,14 @@ void main() {
         ..addScenario(
           "",
           FcDateComponentWidget(
+            title: kSelectPTPDate,
             numberOfNextCalenderDays: 8,
           ),
         )
         ..addScenario(
           "",
           FcDateComponentWidget(
+            title: kSelectFollowUpDate,
             selectedDate: DateTime.now(),
             numberOfNextCalenderDays: 8,
           ),
@@ -32,8 +35,7 @@ void main() {
           wrapper: materialAppWrapper(
             theme: AppTheme.lightTheme,
           ));
-      await screenMatchesGolden(
-          tester, "record_ptp_date_component_golden_test");
+      await screenMatchesGolden(tester, "fc_date_component_golden_test");
     },
   );
 
@@ -58,8 +60,7 @@ void main() {
           wrapper: materialAppWrapper(
             theme: AppTheme.lightTheme,
           ));
-      await screenMatchesGolden(
-          tester, "record_ptp_date_component_states_golden_test");
+      await screenMatchesGolden(tester, "fc_date_component_states_golden_test");
     },
   );
 }

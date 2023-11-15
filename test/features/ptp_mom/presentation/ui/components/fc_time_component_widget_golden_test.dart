@@ -27,8 +27,7 @@ void main() {
           wrapper: materialAppWrapper(
             theme: AppTheme.lightTheme,
           ));
-      await screenMatchesGolden(
-          tester, "record_ptp_time_component_golden_test");
+      await screenMatchesGolden(tester, "fc_time_component_golden_test");
     },
   );
 }

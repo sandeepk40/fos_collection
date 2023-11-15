@@ -2,6 +2,7 @@ import "package:dls/assets/constants.dart";
 import "package:dls/theme/app_theme.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_card.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_date_component_widget.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_text_field_widget.dart";
@@ -31,6 +32,7 @@ void main() {
                 vertical: Constants.kPadding12,
                 horizontal: Constants.kPadding12),
             child: FcDateComponentWidget(
+              title: kSelectPTPDate,
               numberOfNextCalenderDays: 8,
             ),
           ),

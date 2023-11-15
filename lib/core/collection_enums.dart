@@ -14,8 +14,8 @@ enum ContactActionItemType {
 }
 
 enum AccAccordionType {
-  borrorwerCoborrower,
-  paymentDetails,
+  borrowerDetails,
+  loanDetails,
   vehicleCollateralDetails,
   linkedLoanDetails,
   legalHistory,

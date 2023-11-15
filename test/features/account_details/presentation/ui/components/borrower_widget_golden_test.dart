@@ -2,8 +2,11 @@ import "dart:collection";
 import "package:dls/theme/app_theme.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/borrower_widget.dart";
+import "package:fos_collection/features/account_details/presentation/ui/components/table_widget.dart"
+    as tableWidget;
 import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {
@@ -13,7 +16,8 @@ void main() {
     () => {builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 1)},
   );
 
-  LinkedHashMap<String, String>? borrowerDetails({bool isIndividual = false}) {
+  LinkedHashMap<String, List<tableWidget.TableCell>>? borrowerDetails(
+      {bool isIndividual = false}) {
     var entity;
     if (isIndividual) {
       entity = BorrowerDetailsEntity(
@@ -24,12 +28,12 @@ void main() {
           fatherName: "",
           mobileNumber: "",
           altMobileNumber: "",
-          currentAddress:
-              AddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
-          permanentAddress:
-              AddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
-          officeAddress:
-              AddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
+          currentAddress: ContactAddressEntity(
+              addressLine1: "", addressLine2: "", city: "", state: ""),
+          permanentAddress: ContactAddressEntity(
+              addressLine1: "", addressLine2: "", city: "", state: ""),
+          officeAddress: ContactAddressEntity(
+              addressLine1: "", addressLine2: "", city: "", state: ""),
           segment: "",
           segmentSubType: "");
     } else {
@@ -38,10 +42,10 @@ void main() {
         clusterId: "",
         entityName: "",
         constitution: "",
-        registeredAddress:
-            AddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
-        businessAddress:
-            AddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
+        registeredAddress: ContactAddressEntity(
+            addressLine1: "", addressLine2: "", city: "", state: ""),
+        businessAddress: ContactAddressEntity(
+            addressLine1: "", addressLine2: "", city: "", state: ""),
         officePhoneNo: "",
         representativeName: "",
         representativeDesignation: "",

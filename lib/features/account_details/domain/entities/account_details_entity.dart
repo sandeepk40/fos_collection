@@ -1,4 +1,8 @@
+import "dart:collection";
 import "dart:core";
+import "../../../../core/utils/common_utils.dart";
+import "../../presentation/ui/components/table_widget.dart";
+
 import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_strings.dart";
 import "accordion_entity.dart";
@@ -7,17 +11,19 @@ import "bureau_history_entity.dart";
 import "co_borrower_guarantor_entity.dart";
 import "collateral_details_entity.dart";
 import "customer_details_entity.dart";
+import "guarantor_entity.dart";
 import "legal_history_entity.dart";
 import "linked_loan_entity.dart";
 import "loan_details_entity.dart";
 import "payment_history_entity.dart";
 
 class AccountDetailsEntity {
+  String? hpaNumber;
   CustomerDetailsEntity? customerDetailsEntity;
   List<PaymentHistoryEntity>? paymentHistoryEntity;
   BorrowerDetailsEntity? borrowerDetailsEntity;
-  List<CoBorrowerGuarantorEntity>? coBorrowerEntity;
-  List<CoBorrowerGuarantorEntity>? guarantorEntity;
+  List<CoBorrowerEntity>? coBorrowerEntity;
+  List<GuarantorEntity>? guarantorEntity;
   LoanDetailsEntity? loanDetailsEntity;
   CollateralDetailsEntity? collateralDetailsEntity;
   List<LinkedLoanEntity>? linkedLoanEntity;
@@ -28,7 +34,8 @@ class AccountDetailsEntity {
   bool? isOffline;
 
   AccountDetailsEntity(
-      {this.customerDetailsEntity,
+      {this.hpaNumber,
+      this.customerDetailsEntity,
       this.paymentHistoryEntity,
       this.borrowerDetailsEntity,
       this.coBorrowerEntity,
@@ -46,10 +53,11 @@ class AccountDetailsEntity {
       {CustomerDetailsEntity? customerDetailsEntity,
       List<AccordionEntity>? accordionsEntity,
       List<String>? borrowerCoBorrowerTabs,
-      List<CoBorrowerGuarantorEntity>? coBorrowerEntity,
-      List<CoBorrowerGuarantorEntity>? guarantorEntity,
+      List<CoBorrowerEntity>? coBorrowerEntity,
+      List<GuarantorEntity>? guarantorEntity,
       bool? isOffline}) {
     return AccountDetailsEntity(
+        hpaNumber: hpaNumber ?? "",
         isOffline: isOffline ?? this.isOffline,
         borrowerDetailsEntity: borrowerDetailsEntity,
         borrowerCoBorrowerTabs:
@@ -73,19 +81,19 @@ class AccountDetailsEntity {
           isEnable: true,
           isExpanded: false,
           title: kBorrowerLabel,
-          accordionType: AccAccordionType.borrorwerCoborrower),
+          accordionType: AccAccordionType.borrowerDetails),
       AccordionEntity(
-          isEnable: false,
+          isEnable: true,
           isExpanded: false,
           title: kPaymentDetailsLabel,
-          accordionType: AccAccordionType.paymentDetails),
+          accordionType: AccAccordionType.loanDetails),
       AccordionEntity(
-          isEnable: false,
+          isEnable: true,
           isExpanded: false,
           title: kVehicleDetailsLabel,
           accordionType: AccAccordionType.vehicleCollateralDetails),
       AccordionEntity(
-          isEnable: false,
+          isEnable: true,
           isExpanded: false,
           title: kLinkedLoanDetailsLabel,
           accordionType: AccAccordionType.linkedLoanDetails),
@@ -105,7 +113,7 @@ class AccountDetailsEntity {
           title: kLocationHistoryLabel,
           accordionType: AccAccordionType.locationHistory),
       AccordionEntity(
-          isEnable: false,
+          isEnable: true,
           isExpanded: false,
           title: kBureauHistoryLabel,
           accordionType: AccAccordionType.bureauHistory),
@@ -116,5 +124,37 @@ class AccountDetailsEntity {
   List<String>? getBorrowerCoBorrowerTabs() {
     borrowerCoBorrowerTabs = ["Borrower", "Co-Borrower", "Guarantor"];
     return borrowerCoBorrowerTabs;
+  }
+
+  LinkedHashMap<String, List<TableCell>> getLinkedLoanDetails() {
+    LinkedHashMap<String, List<TableCell>> data = LinkedHashMap();
+    data[kBusinessLine] = [
+      TableCell(cellText: kNoOfAccounts, isHeader: true),
+      TableCell(cellText: kNpcBdDlCaseCount, isHeader: true),
+      TableCell(cellText: kAmountOverdue, isHeader: true)
+    ];
+    double noOfAccountsTotal = 0.00;
+    double caseCountTotal = 0.00;
+    double amountOverDueTotal = 0.00;
+
+    linkedLoanEntity?.forEach((linkedLoanData) {
+      noOfAccountsTotal += (linkedLoanData.noOfAccounts ?? 0.00);
+      caseCountTotal += (linkedLoanData.caseCount ?? 0.00);
+      amountOverDueTotal += (linkedLoanData.amountOverdue ?? 0.00);
+
+      data["${linkedLoanData.businessLine}"] = [
+        TableCell(cellText: "${linkedLoanData.noOfAccounts}"),
+        TableCell(cellText: "${linkedLoanData.caseCount}"),
+        TableCell(cellText: "₹${linkedLoanData.amountOverdue}")
+      ];
+    });
+    data[kTotal] = [
+      TableCell(cellText: "$noOfAccountsTotal", isBoldText: true),
+      TableCell(cellText: "$caseCountTotal", isBoldText: true),
+      TableCell(
+          cellText: "${CommonUtils.formatAmountWithCommas(amountOverDueTotal)}",
+          isBoldText: true)
+    ];
+    return data;
   }
 }

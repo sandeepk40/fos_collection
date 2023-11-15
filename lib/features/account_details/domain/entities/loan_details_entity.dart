@@ -1,1 +1,196 @@
-class LoanDetailsEntity {}
+import "dart:collection";
+import "../../../../core/utils/common_utils.dart";
+import "repayment_schedule_entity.dart";
+import "../../presentation/ui/components/table_widget.dart";
+import "../../../../core/constants/app_strings.dart";
+import "../../../../core/extensions/enum_extensions.dart";
+
+class LoanDetailsEntity {
+  String? hpa;
+  String? lineOfBusiness;
+  String? contractType;
+  String? loanDate;
+  double? loanAmount;
+  int? noOfInstallments;
+  String? frequency;
+  double? nextInstallmentAmount;
+  String? nextInstallmentDate;
+  double? futureSOH;
+  String? contractStatus;
+  String? openingDPD;
+  String? currentDPD;
+  int? peakAgeing;
+  double? amountCollectedTillDate;
+  int? noOfInstallmentsPaid;
+  double? totalOverdue;
+  double? chequeReturnCharges;
+  double? aIC;
+  double? legalCharges;
+  double? vehicleReleaseCharges;
+  double? cashHandlingCharges;
+  double? installmentAmount;
+  String? npaCategory;
+  String? disposalLossDate;
+  String? deliquencyString;
+  String? collectionPropensity;
+
+  String? dueDay;
+  String? dueDate;
+  String? instalmentType;
+  double? amountFinanced;
+  int? tenure;
+  double? rate;
+  List<RepaymentScheduleEntity>? repaymentScheduleEntity;
+
+  LoanDetailsEntity(
+      {this.hpa,
+      this.lineOfBusiness,
+      this.contractType,
+      this.loanDate,
+      this.loanAmount,
+      this.noOfInstallments,
+      this.frequency,
+      this.nextInstallmentAmount,
+      this.nextInstallmentDate,
+      this.futureSOH,
+      this.contractStatus,
+      this.openingDPD,
+      this.currentDPD,
+      this.peakAgeing,
+      this.amountCollectedTillDate,
+      this.noOfInstallmentsPaid,
+      this.totalOverdue,
+      this.chequeReturnCharges,
+      this.aIC,
+      this.legalCharges,
+      this.vehicleReleaseCharges,
+      this.cashHandlingCharges,
+      this.npaCategory,
+      this.disposalLossDate,
+      this.deliquencyString,
+      this.collectionPropensity,
+      this.repaymentScheduleEntity,
+      this.amountFinanced,
+      this.dueDate,
+      this.dueDay,
+      this.instalmentType,
+      this.installmentAmount,
+      this.rate,
+      this.tenure});
+
+  LinkedHashMap<String, List<TableCell>> loanDetails() {
+    LinkedHashMap<String, List<TableCell>> data = LinkedHashMap();
+    data[kHpa] = [TableCell(cellText: hpa ?? "")];
+    data[kLineOfBusiness] = [TableCell(cellText: lineOfBusiness ?? "")];
+    data[kContractType] = [TableCell(cellText: contractType ?? "")];
+    data[kLoanDate] = [TableCell(cellText: loanDate ?? "")];
+    data[kLoanAmount] = [
+      TableCell(
+          cellText: "${CommonUtils.formatAmountWithCommas(loanAmount ?? 0.00)}")
+    ];
+    data[kNoOfInstallments] = [TableCell(cellText: "${noOfInstallments ?? 0}")];
+    data[kFrequency] = [TableCell(cellText: frequency ?? "")];
+    data[kInstallmentAmount] = [
+      TableCell(
+          cellText:
+              "${CommonUtils.formatAmountWithCommas(vehicleReleaseCharges ?? 0.00)}")
+    ];
+    data[kDueDate] = [TableCell(cellText: dueDate ?? "")];
+    data[kNextInstallmentAmount] = [
+      TableCell(
+          cellText:
+              "${CommonUtils.formatAmountWithCommas(nextInstallmentAmount ?? 0.00)}")
+    ];
+    data[kNextInstallmentDate] = [
+      TableCell(cellText: nextInstallmentDate ?? "")
+    ];
+    data[kFutureSOH] = [
+      TableCell(
+          cellText: "${CommonUtils.formatAmountWithCommas(futureSOH ?? 0.00)}")
+    ];
+    data[kContractStatus] = [TableCell(cellText: contractStatus ?? "")];
+    data[kOpeningDPD] = [TableCell(cellText: openingDPD ?? "")];
+    data[kCurrentDPD] = [TableCell(cellText: currentDPD ?? "")];
+    data[kPeakAgeing] = [TableCell(cellText: "${peakAgeing ?? 0}")];
+    data[kAmountCollectedTillDate] = [
+      TableCell(
+          cellText:
+              "${CommonUtils.formatAmountWithCommas(amountCollectedTillDate ?? 0.00)}")
+    ];
+    data[kNoOfInstallmentsPaid] = [
+      TableCell(cellText: "${noOfInstallmentsPaid ?? 0}")
+    ];
+    data[kTotalOverdue] = [
+      TableCell(
+          cellText:
+              "${CommonUtils.formatAmountWithCommas(totalOverdue ?? 0.00)}")
+    ];
+    data[kChequeReturnCharges] = [
+      TableCell(
+          cellText:
+              "${CommonUtils.formatAmountWithCommas(chequeReturnCharges ?? 0.00)}")
+    ];
+    data[kAIC] = [
+      TableCell(cellText: "${CommonUtils.formatAmountWithCommas(aIC ?? 0.00)}")
+    ];
+    data[kLegalCharges] = [
+      TableCell(
+          cellText:
+              "${CommonUtils.formatAmountWithCommas(legalCharges ?? 0.00)}")
+    ];
+    data[kVehicleReleaseCharges] = [
+      TableCell(
+          cellText:
+              "${CommonUtils.formatAmountWithCommas(vehicleReleaseCharges ?? 0.00)}")
+    ];
+    data[kDueDay] = [TableCell(cellText: dueDay ?? "")];
+    data[kNPACategory] = [TableCell(cellText: npaCategory ?? "")];
+    data[kDisposalLossDate] = [TableCell(cellText: disposalLossDate ?? "")];
+    data[kDeliquencyString] = [TableCell(cellText: deliquencyString ?? "")];
+    data[kCollectionPropensity] = [
+      TableCell(
+          cellText: collectionPropensity ?? "",
+          textColor:
+              CommonUtils.getRiskType(collectionPropensity ?? "").riskTypeColor)
+    ];
+    data[kRepaymentScheduleView] = [
+      TableCell(cellText: kView, isHyperLink: true)
+    ];
+    return data;
+  }
+
+  LinkedHashMap<String, List<TableCell>> getRepaymentScheduleDetails() {
+    LinkedHashMap<String, List<TableCell>> data = LinkedHashMap();
+    data[kInstallmentNo] = [
+      TableCell(cellText: kInstallmentDate, isHeader: true),
+      TableCell(cellText: kNextInstallmentAmount, isHeader: true)
+    ];
+    double total = 0.00;
+    repaymentScheduleEntity?.forEach((repaymentData) {
+      total += (repaymentData.installmentAmount ?? 0.00);
+      data["${repaymentData.installmentNo}"] = [
+        TableCell(cellText: "${repaymentData.installmentDate}"),
+        TableCell(
+            cellText:
+                "${CommonUtils.formatAmountWithCommas(repaymentData.installmentAmount ?? 0.0)}")
+      ];
+    });
+    data[kTotal] = [
+      TableCell(cellText: ""),
+      TableCell(
+          cellText: "${CommonUtils.formatAmountWithCommas(total)}",
+          isBoldText: true)
+    ];
+    return data;
+  }
+
+  LinkedHashMap<String, String> getRepaymentScheduleBasicDetails() {
+    LinkedHashMap<String, String> data = LinkedHashMap();
+    data[kInstallmentType] = instalmentType ?? "";
+    data[kAmountFinanced] =
+        "${CommonUtils.formatAmountWithCommas(amountFinanced ?? 0.00)}";
+    data[kTenure] = "${tenure ?? ""}";
+    data[kRate] = "${rate ?? "0.0"}";
+    return data;
+  }
+}

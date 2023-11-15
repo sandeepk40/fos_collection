@@ -1,5 +1,4 @@
 import "package:fos_collection/core/constants/app_constants.dart";
-import "package:fos_collection/features/allocated_accountsync/domain/entities/allocated_account_offline_entity.dart";
 import "package:network/repository/models/result.dart";
 import "package:test/test.dart";
 import "package:mocktail/mocktail.dart";

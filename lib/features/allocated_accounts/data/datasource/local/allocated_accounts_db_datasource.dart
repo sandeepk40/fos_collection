@@ -1,5 +1,5 @@
-import "package:fos_collection/core/constants/app_constants.dart";
-import "package:fos_collection/features/allocated_accountsync/data/models/allocated_account_db.dart";
+import "../../../../../core/constants/app_constants.dart";
+import "../../../../allocated_accountsync/data/models/allocated_account_db.dart";
 import "package:realm/realm.dart";
 
 import "../../../../../core/constants/app_strings.dart";
@@ -70,6 +70,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
     return buildSortDefaultQuery();
   }
 
+  //tODO - RAMPAL - REVISIT US
   List<AllocatedAccountDB> buildSortDefaultQuery() {
     List<AllocatedAccountDB> listAllocatedAccounts = [];
     String buildQuery = "";
@@ -138,7 +139,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
     query?.forEach((key, value) {
       if (value != null) {
         var valueList = value.toString().split(",");
-        valueList.forEach((element) {
+        for (var element in valueList) {
           var elementValue = element.trim();
           if (key.toString().toLowerCase() == "$kColumnRiskRating".toLowerCase()) {
             buildQuery += "$kColumnRiskRating = '$elementValue' OR ";
@@ -155,7 +156,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
               buildQuery += "$columName = true OR ";
             }
           }
-        });
+        }
       }
     });
 

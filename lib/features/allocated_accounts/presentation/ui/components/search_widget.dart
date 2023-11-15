@@ -42,7 +42,6 @@ class _SearchWidgetState extends State<SearchWidget> {
       height: AllocatedAccountsConstants.kSize50,
       child: Center(
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Expanded(

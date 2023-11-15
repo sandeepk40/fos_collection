@@ -1,4 +1,5 @@
 import "package:flutter/material.dart";
+import "../../../../../core/constants/app_strings.dart";
 import "../../../domain/entities/account_details_entity.dart";
 import "borrower_widget.dart";
 import "co_borrower_guarantor_widget.dart";
@@ -30,11 +31,13 @@ class _BorrowerCoBorrowerWidgetState extends State<BorrowerCoBorrowerWidget>
               tableHeading:
                   widget.entity.borrowerDetailsEntity?.borrowerTitle ?? ""),
           CoBorrowerGuarantorWidget(
-              coBorrowerGuarantorTableData:
-                  widget.entity.coBorrowerEntity ?? []),
+            type: kCoBorrowerTitle,
+            coBorrowers: widget.entity.coBorrowerEntity,
+          ),
           CoBorrowerGuarantorWidget(
-              coBorrowerGuarantorTableData:
-                  widget.entity.guarantorEntity ?? []),
+            type: kGuarantorTitle,
+            guarantors: widget.entity.guarantorEntity,
+          ),
         ]);
   }
 }

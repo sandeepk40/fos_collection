@@ -2,15 +2,14 @@ import "dart:collection";
 
 import "package:dls/assets/constants.dart";
 import "package:flutter/material.dart";
-import "blue_nudge.dart";
 import "no_data_found_widget.dart";
-import "table_widget.dart";
+import "table_widget.dart" as tableWidget;
 
 class BorrowerWidget extends StatelessWidget {
   const BorrowerWidget(
       {super.key, required this.borrowerTableData, required this.tableHeading});
   final String tableHeading;
-  final LinkedHashMap<String, String>? borrowerTableData;
+  final LinkedHashMap<String, List<tableWidget.TableCell>>? borrowerTableData;
 
   @override
   Widget build(BuildContext context) {
@@ -28,20 +27,16 @@ class BorrowerTableWidget extends StatelessWidget {
       {Key? key, required this.borrowerTableData, required this.tableHeading})
       : super(key: key);
   final String tableHeading;
-  final LinkedHashMap<String, String>? borrowerTableData;
+  final LinkedHashMap<String, List<tableWidget.TableCell>>? borrowerTableData;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(Constants.kSize24),
+      padding: const EdgeInsets.all(Constants.kSize16),
       child: SingleChildScrollView(
         child: Column(
           children: [
-            BlueNudge(description: tableHeading),
-            const SizedBox(
-              height: Constants.kPadding4,
-            ),
-            TableWidget(keyValueHash: borrowerTableData!),
+            tableWidget.TableWidget(keyValueHash: borrowerTableData!),
           ],
         ),
       ),

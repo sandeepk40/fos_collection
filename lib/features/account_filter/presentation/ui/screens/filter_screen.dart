@@ -17,7 +17,7 @@ enum SubFilterTypeEnum {
 
 class FilterScreen extends StatefulWidget {
   List<CategoryEntity>? listOfFilterData;
-  Function(int count) updateCounter;
+  final Function(int count) updateCounter;
 
   FilterScreen(this.updateCounter, this.listOfFilterData, {Key? key})
       : super(key: key);
@@ -34,9 +34,9 @@ class _FilterScreenState extends State<FilterScreen> {
 
   @override
   void initState() {
+    super.initState();
     filterBloc = BlocProvider.of<AllocatedAccountsFilterBloc>(context);
     filterBloc.add(FetchAllocatedAccountsFilterDataEvent());
-    super.initState();
   }
 
   @override
@@ -86,7 +86,7 @@ class _FilterScreenState extends State<FilterScreen> {
                 decoration: BoxDecoration(color: Colors.grey),
               ),
             ),
-            widget.listOfFilterData?.length == 0
+            widget.listOfFilterData!.isEmpty
                 ? const Expanded(
                     child: Align(
                         alignment: FractionalOffset.center,
@@ -95,7 +95,9 @@ class _FilterScreenState extends State<FilterScreen> {
                         )))
                 : _buildExpanded(),
             const Padding(
-              padding: EdgeInsets.only(left: Constants.kBorderRadius16, right: Constants.kBorderRadius16),
+              padding: EdgeInsets.only(
+                  left: Constants.kBorderRadius16,
+                  right: Constants.kBorderRadius16),
               child: SizedBox(
                 height: Constants.kSize1_2,
                 width: double.infinity,
@@ -145,7 +147,7 @@ class _FilterScreenState extends State<FilterScreen> {
   }
 
   void _applyFilter() {
-    _onSubFilterUpdated();
+   // _onSubFilterUpdated();
     Future.delayed(Duration.zero, () {
       Navigator.pop(context, widget.listOfFilterData);
     });
@@ -173,15 +175,13 @@ class _FilterScreenState extends State<FilterScreen> {
     return counter;
   }
 
-  bool checkClearAllEnabled(){
+  bool checkClearAllEnabled() {
     bool isClearAllEnabled = false;
     for (var element in widget.listOfFilterData ?? []) {
-     // element.filterSelectedCount = 0;
-      element.subCategories?.forEach((element2) {
-          if (element2.isSelected) {
-            isClearAllEnabled = true;
-          }
-      });
+      if (element.filterSelectedCount > 0) {
+        isClearAllEnabled = true;
+        break;
+      }
     }
     return !isClearAllEnabled;
   }

@@ -65,7 +65,7 @@ class AllocatedAccountModel {
   final String? fatherName;
 
   @JsonKey(name: "lastName")
-  final String lastName;
+  final String? lastName;
 
   @JsonKey(name: "overdueDemand")
   final double? overdueDemand;

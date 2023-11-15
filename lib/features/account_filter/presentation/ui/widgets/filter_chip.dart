@@ -3,6 +3,7 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import "package:fos_collection/features/account_filter/presentation/bloc/allocated_accounts_filter_bloc.dart";
+import 'package:fos_collection/core/constants/app_strings.dart';
 import "../../../domain/entities/category_entity.dart";
 
 class FilterChipWidget extends StatefulWidget {
@@ -40,7 +41,7 @@ class FilterChipState extends State<FilterChipWidget> {
                     for (var element in widget.filterCategory ?? []) {
                       element.filterSelectedCount = 0;
                       element.subCategories?.forEach((element2) {
-                        if(element.type.toLowerCase() != "sortby") {
+                        if(element.type.toLowerCase() != kSortByKey) {
                           if (element2.isSelected) {
                             counter++;
                             element.filterSelectedCount =

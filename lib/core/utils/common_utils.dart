@@ -145,6 +145,12 @@ class CommonUtils {
         kVehicleImage
       ];
     }
+
+    uiControls[kCustomerNonContactble + kVisitText] = [
+      kChooseAddress,
+      kAddComments,
+      kRequestSuperVisorVisit,
+    ];
     return uiControls;
   }
 

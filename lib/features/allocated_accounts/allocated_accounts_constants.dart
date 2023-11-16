@@ -29,6 +29,8 @@ class AllocatedAccountsConstants {
   static const int kDefaultCaseValue = 0;
   static const int kDefaultValueOne = 1;
   static const String kNoDataFound = "No Data Found";
+  static const String kNoRecordFound = "No records found";
+  static const String kNoResultFound = "No result found for ";
   static const String kBackButtonLabel = "backButton";
   static const String kSearchIconLabel = "searchIcon";
   static const String kMenuIconLabel = "menuIcon";

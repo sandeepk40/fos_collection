@@ -10,7 +10,7 @@ AllocatedAccountRespModel _$AllocatedAccountRespModelFromJson(
         Map<String, dynamic> json) =>
     AllocatedAccountRespModel(
       status: json['status'] as String,
-      data: AllocatedAccountDataResp.fromJson(
+      data: json['data'] == null? null:AllocatedAccountDataResp.fromJson(
           json['data'] as Map<String, dynamic>),
       errorCode: json['errorCode'] as String? ?? "",
       errorResponse: json['errorMessages'] == null

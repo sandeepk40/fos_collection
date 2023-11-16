@@ -329,10 +329,11 @@ class _NoDataFoundWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final noRecFoundMsg = (searchText != null && searchText!.isNotEmpty) ?  "${AllocatedAccountsConstants.kNoResultFound} $searchText": "${AllocatedAccountsConstants.kNoRecordFound}";
     return Expanded(
       child: Center(
         child: Text(
-          "${AllocatedAccountsConstants.kNoDataFound} $searchText",
+          noRecFoundMsg,
           style: Theme.of(context).textTheme.titleMedium,
         ),
       ),

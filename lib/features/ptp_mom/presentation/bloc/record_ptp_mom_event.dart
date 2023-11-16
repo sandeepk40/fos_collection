@@ -80,3 +80,8 @@ class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
         selectSubDispositionEntity
       ];
 }
+
+class PtpMomSubmitFieldEvent extends RecordPtpMomEvent {
+  @override
+  List<Object?> get props => [];
+}

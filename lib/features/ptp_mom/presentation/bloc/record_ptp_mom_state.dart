@@ -48,9 +48,13 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
 
   final String? comments;
 
-  final String? amountError;
   final List<String>? haveYouSeenVehicleOptions;
   final String? selectedVehicleSeenOption;
+
+  final PtpMomFieldError? fieldError;
+  final bool isSubmitEnable;
+
+  final String? showMessage;
 
   PtpMomFieldChangeState({
     this.accountDetailsEntity,
@@ -70,11 +74,13 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
     required this.contactEntities,
     this.selectContactEntity,
     this.comments,
-    this.amountError,
     this.haveYouSeenVehicleOptions,
     this.selectedVehicleSeenOption,
     required this.subDispositionEntities,
     this.selectSubDispositionEntity,
+    this.fieldError,
+    this.isSubmitEnable = false,
+    this.showMessage,
   });
 
   @override
@@ -96,10 +102,19 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
         contactEntities,
         selectContactEntity,
         comments,
-        amountError,
         haveYouSeenVehicleOptions,
         selectedVehicleSeenOption,
         subDispositionEntities,
-        selectSubDispositionEntity
+        selectSubDispositionEntity,
+        fieldError,
+        isSubmitEnable,
+        showMessage,
       ];
 }
+
+// class PtpMomShowSnackBarState extends RecordPtpMomState {
+//   final String message;
+//   const PtpMomShowSnackBarState(this.message);
+//   @override
+//   List<Object> get props => [message];
+// }

@@ -9,8 +9,8 @@ class AllocatedAccountRespModel {
   @JsonKey(name: "status")
   late String status;
 
-  @JsonKey(name: "data")
-  late AllocatedAccountDataResp data;
+  @JsonKey(name: "data",defaultValue: List<dynamic>)
+  late AllocatedAccountDataResp? data;
 
   @JsonKey(name: "errorCode")
   late String? errorCode;
@@ -55,43 +55,43 @@ class AllocatedAccountModel {
   @JsonKey(name: "loanAccountNumber")
   final String loanAccountNumber;
 
-  @JsonKey(name: "firstName")
+  @JsonKey(name: "firstName",defaultValue: "")
   final String? firstName;
 
-  @JsonKey(name: "middleName")
+  @JsonKey(name: "middleName",defaultValue: "")
   final String? middleName;
 
-  @JsonKey(name: "fatherName")
+  @JsonKey(name: "fatherName",defaultValue: "")
   final String? fatherName;
 
-  @JsonKey(name: "lastName")
+  @JsonKey(name: "lastName",defaultValue: "")
   final String? lastName;
 
-  @JsonKey(name: "overdueDemand")
+  @JsonKey(name: "overdueDemand",defaultValue: 0.0)
   final double? overdueDemand;
 
-  @JsonKey(name: "currentDemand")
+  @JsonKey(name: "currentDemand",defaultValue: 0.0)
   final double? currentDemand;
 
-  @JsonKey(name: "riskRating")
+  @JsonKey(name: "riskRating",defaultValue: "")
   final String? riskRating;
 
-  @JsonKey(name: "openingDPD")
+  @JsonKey(name: "openingDPD",defaultValue: "")
   final String? openingDPD;
 
-  @JsonKey(name: "isCCReferred")
+  @JsonKey(name: "isCCReferred",defaultValue:false)
   final bool? isCCReferred;
 
-  @JsonKey(name: "dueDate")
+  @JsonKey(name: "dueDate",defaultValue: "")
   final String? dueDate;
 
-  @JsonKey(name: "badDebtDate")
+  @JsonKey(name: "badDebtDate",defaultValue: "")
   final String? badDebtDate;
 
-  @JsonKey(name: "lastEMIDate")
+  @JsonKey(name: "lastEMIDate",defaultValue: "")
   final String? lastEMIDate;
 
-  @JsonKey(name: "disposalLossAmount")
+  @JsonKey(name: "disposalLossAmount",defaultValue: 0.0)
   final double? disposalLossAmount;
 
   @JsonKey(name: "dlDate")

@@ -17,7 +17,7 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
   int pageSize = 50;
   int? totalCount;
 
-  int currentPageNumber = 0;
+  int currentPageNumber = 1;
 
   @override
   Future<void> startAccountSync() async {

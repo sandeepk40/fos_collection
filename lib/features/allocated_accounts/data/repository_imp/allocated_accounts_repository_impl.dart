@@ -79,9 +79,9 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
       switch (checkResponseStatus(response.status)) {
         case APIStatus.success:
           List<AllocatedAccountEntity> accounts =
-              mapAccountListingEntity(response.data.allocatedAccounts ?? []);
+              mapAccountListingEntity(response.data?.allocatedAccounts ?? []);
           return Result.success(
-              AllocatedAccountDataEntity(accounts, response.data.totalCount));
+              AllocatedAccountDataEntity(accounts, response.data?.totalCount));
         case APIStatus.failure:
           return Result.failure(response.errorResponse);
       }

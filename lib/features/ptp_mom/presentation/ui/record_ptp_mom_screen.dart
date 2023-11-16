@@ -215,7 +215,6 @@ class _HpaNumberWidgetState extends State<HpaNumberWidget> {
       textEditingController: searchHpaNumberController,
       trailingIcon: widget.isFromLandingPage
           ? Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.end,
               mainAxisSize: MainAxisSize.min,
               children: [

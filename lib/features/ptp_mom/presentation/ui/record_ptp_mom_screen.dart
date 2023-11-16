@@ -310,6 +310,10 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
               selectField: PtpMomFieldSelect.disposition,
               selectDispositionEntity: selectedValue,
             ));
+            widget.bloc.add(PtpMomFieldChangeEvent(
+              selectField: PtpMomFieldSelect.subDisposition,
+              selectDispositionEntity: null,
+            ));
           },
           // onEditableChange: (bool editable) {},
           isMandatory: true,

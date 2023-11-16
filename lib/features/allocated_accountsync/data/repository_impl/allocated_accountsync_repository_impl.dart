@@ -1,4 +1,4 @@
-import "../../../../network/network_client.dart";
+import "../../../../network/network_service.dart";
 import "package:intl/intl.dart";
 import "package:network/repository/models/result.dart";
 

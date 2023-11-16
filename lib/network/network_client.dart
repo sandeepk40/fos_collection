@@ -7,8 +7,6 @@ import "package:network/networkmanager/firebase_performance_interceptor.dart";
 import "package:firebase_analytics/firebase_analytics.dart";
 
 int DEVELOPER_CLICK_COUNT_VALUE = 0;
-
-/// this is used for sapId comparison during SSO login
 String USER_ID = "";
 
 class CollectionNetworkClient {
@@ -50,7 +48,6 @@ class CollectionNetworkClient {
   }
 
   Dio get dio => _dio;
-
   void dispose() {
     _dio.close();
   }

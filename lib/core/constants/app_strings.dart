@@ -83,10 +83,6 @@ const String kManufacturingYear = "Manufacturing year";
 const String kYes = "Yes";
 const String kNo = "No";
 
-const String FILTER_AND_SORT = "Filter & Sort";
-const String APPLY = "Apply";
-const String CLEAR_ALL = "Clear all";
-
 const String kSelectAContact = "Select one contact number";
 const String kPrimaryContact = "Primary contact no.";
 const String kAlternateContact = "Alternate contact no.";
@@ -140,6 +136,7 @@ const String kColumnRiskRating = "riskRating";
 const String kColumnDueDate = "dDate";
 const String kColumnDueDay = "dDay";
 const String kColumnAmount = "amount";
+const String kColumnCcReferred = "ccReferred";
 
 const String kAFC = "AFC";
 const String kRollback = "Rollback";
@@ -164,6 +161,7 @@ const String kPartiallyPaid = "Partially Paid";
 const String kLast2MonthsNoMovement = "Last 2 months no movement";
 const String kFrequencyOfPayments = "Frequency of payments";
 const String kLast3MonthsNoMovement = "Last 3 months no movement";
+const String kCcReferred = "CC Referred";
 
 const String kKeyFrequencyOfPayments ="frequencyOfPayments";
 const String kKeyAgeing = "ageing";

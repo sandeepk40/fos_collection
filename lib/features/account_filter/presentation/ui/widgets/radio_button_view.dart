@@ -34,7 +34,7 @@ class _RadioButtonViewState extends State<RadioButtonView> {
               value: index,
               activeColor: AppColors.secondaryBlue,
               groupValue: widget.subFilterCategory
-                  ?.indexWhere((item) => item.isSelected),
+                  ?.indexWhere((item) => item.isOptionSelected),
               onChanged: (value) {
                 _handleItemSelection(
                   index,
@@ -52,7 +52,7 @@ class _RadioButtonViewState extends State<RadioButtonView> {
 
   void _handleItemSelection(int index) {
     for (int i = 0; i < widget.subFilterCategory!.length; i++) {
-      widget.subFilterCategory?[i].isSelected = (i == index);
+      widget.subFilterCategory?[i].isOptionSelected = (i == index);
     }
     setState(() {
       widget.onRadioSelected(widget.subFilterCategory);

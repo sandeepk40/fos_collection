@@ -36,14 +36,15 @@ class FilterChipState extends State<FilterChipWidget> {
               child: GestureDetector(
                 onTap: () {
                   setState(() {
-                    var status = item.isSelected;
-                    item.isSelected = !status;
+                    var status = item.isApplied;
+                    item.isApplied = !status;
                     int counter = 0;
                     for (var element in widget.filterCategory ?? []) {
                       element.filterSelectedCount = 0;
                       element.subCategories?.forEach((element2) {
                         if(element.type.toLowerCase() != kSortByKey) {
-                          if (element2.isSelected) {
+                          element2.isOptionSelected = element2.isApplied;
+                          if (element2.isApplied) {
                             counter++;
                             element.filterSelectedCount =
                                 element.filterSelectedCount + 1;
@@ -64,7 +65,7 @@ class FilterChipState extends State<FilterChipWidget> {
                     child: Text(
                       item!.name,
                       style: TextStyle(
-                          color: item?.isSelected == true
+                          color: item?.isApplied == true
                               ? context.getColor(AppColor.primary_white)
                               : context.getColor(AppColor.secondary_blue)),
                     ),
@@ -72,7 +73,7 @@ class FilterChipState extends State<FilterChipWidget> {
                   height: 40,
                   // color: item.isSelected == true ? context.getColor(AppColor.primary_black) : context.getColor(AppColor.primary_white),
                   decoration: ShapeDecoration(
-                      color: item.isSelected == true
+                      color: item.isApplied == true
                           ? context.getColor(AppColor.secondary_blue)
                           : context.getColor(AppColor.primary_white),
                       shape: RoundedRectangleBorder(

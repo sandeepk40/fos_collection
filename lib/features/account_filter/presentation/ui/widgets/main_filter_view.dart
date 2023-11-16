@@ -41,7 +41,7 @@ class _MainFilterViewState extends State<MainFilterView> {
                         .filterSelectedCount = widget
                         .listOfFilterData[widget.currentSelectedMainIndex]
                         .subCategories
-                        ?.where((item) => item.isSelected)
+                        ?.where((item) => item.isApplied)
                         .length ??
                         0;
                     widget.currentSelectedMainIndex = index;
@@ -91,7 +91,7 @@ class _MainFilterViewState extends State<MainFilterView> {
         element.filterSelectedCount = 0;
         element.subCategories?.forEach((element2) {
            if(element.type.toLowerCase() != kSortByKey ){
-            if (element2.isSelected) {
+            if (element2.isOptionSelected) {
               element.filterSelectedCount = element.filterSelectedCount + 1;
             }
            }

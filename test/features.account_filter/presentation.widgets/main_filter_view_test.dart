@@ -6,7 +6,7 @@ import "package:fos_collection/features/account_filter/presentation/ui/widgets/m
 void main() {
   testWidgets("Main filter view widget view type 0", (tester) async {
     List<SubCategoryEntity>? items = [
-      SubCategoryEntity(name: "High")..isSelected=true,
+      SubCategoryEntity(name: "High")..isApplied=true,
       SubCategoryEntity(name: "Medium"),
       SubCategoryEntity(name: "Low"),
     ];
@@ -35,7 +35,7 @@ void main() {
 
   testWidgets("Main filter view widget view type 1", (tester) async {
     List<SubCategoryEntity>? items = [
-      SubCategoryEntity(name: "High")..isSelected=true,
+      SubCategoryEntity(name: "High")..isApplied=true,
       SubCategoryEntity(name: "Medium"),
       SubCategoryEntity(name: "Low"),
     ];
@@ -63,7 +63,7 @@ void main() {
 
   testWidgets("Main filter view widget view type 2", (tester) async {
     List<SubCategoryEntity>? items = [
-      SubCategoryEntity(name: "High")..isSelected=true,
+      SubCategoryEntity(name: "High")..isApplied=true,
       SubCategoryEntity(name: "Medium"),
       SubCategoryEntity(name: "Low"),
     ];

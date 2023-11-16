@@ -86,7 +86,7 @@ class _CollectionHomeScreenState extends State<CollectionHomeScreen> {
                               return BlocProvider(
                                 create: (context) => RecordPtpMomBloc(),
                                 child: RecordPtpMomScreen(
-                                  isFromLandingPage: false,
+                                  isFromLandingPage: true,
                                 ),
                               );
                             }));

@@ -19,7 +19,7 @@ class RecordPtpAccountDetailsFailedState extends RecordPtpMomState {
 }
 
 class PtpMomFieldChangeState extends RecordPtpMomState {
-  final AccountDetailsEntity? accountDetailsEntity;
+  final HpaNumberSearchEntity? accountDetailsEntity;
 
   final List<String> modeOfContact;
   final String? selectModeOfContact;

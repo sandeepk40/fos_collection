@@ -41,41 +41,24 @@ void main() {
       ],
     );
     var borrowerDetailsEntity;
-    if (isSingleContact) {
-      borrowerDetailsEntity = BorrowerDetailsEntity(
-          isIndividual: true,
-          firstName: "",
-          middleName: "",
-          lastName: "",
-          fatherName: "",
-          mobileNumber: "9999999999",
-          altMobileNumber: "",
-          currentAddress: ContactAddressEntity(
-              addressLine1: "", addressLine2: "", city: "", state: ""),
-          permanentAddress: ContactAddressEntity(
-              addressLine1: "", addressLine2: "", city: "", state: ""),
-          officeAddress: ContactAddressEntity(
-              addressLine1: "", addressLine2: "", city: "", state: ""),
-          segment: "",
-          segmentSubType: "");
-    } else {
-      borrowerDetailsEntity = BorrowerDetailsEntity(
-          isIndividual: true,
-          firstName: "",
-          middleName: "",
-          lastName: "",
-          fatherName: "",
-          mobileNumber: "9999999999",
-          altMobileNumber: "8888888888",
-          currentAddress: ContactAddressEntity(
-              addressLine1: "", addressLine2: "", city: "", state: ""),
-          permanentAddress: ContactAddressEntity(
-              addressLine1: "", addressLine2: "", city: "", state: ""),
-          officeAddress: ContactAddressEntity(
-              addressLine1: "", addressLine2: "", city: "", state: ""),
-          segment: "",
-          segmentSubType: "");
-    }
+    String altMobileNumber = isSingleContact?"":"8888888888";
+    borrowerDetailsEntity = BorrowerDetailsEntity(
+        isIndividual: true,
+        firstName: "",
+        middleName: "",
+        lastName: "",
+        fatherName: "",
+        mobileNumber: "9999999999",
+        altMobileNumber: altMobileNumber,
+        currentAddress: ContactAddressEntity(
+            addressLine1: "", addressLine2: "", city: "", state: ""),
+        permanentAddress: ContactAddressEntity(
+            addressLine1: "", addressLine2: "", city: "", state: ""),
+        officeAddress: ContactAddressEntity(
+            addressLine1: "", addressLine2: "", city: "", state: ""),
+        segment: "",
+        segmentSubType: "");
+
     customerDetails = customerDetails.copyWith(
         contactActionItemModelList: customerDetails.getContactActionItems());
     AccountDetailsEntity entity = AccountDetailsEntity(

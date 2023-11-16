@@ -30,6 +30,9 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
   final List<DispositionDataOfflineModelEntity> dispositionEntities;
   final DispositionDataOfflineModelEntity? selectDispositionEntity;
 
+  final List<SubDispositionDataOfflineModelEntity> subDispositionEntities;
+  final SubDispositionDataOfflineModelEntity? selectSubDispositionEntity;
+
   final double? amount;
   final DateTime? date;
   final String? time;
@@ -49,27 +52,30 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
   final List<String>? haveYouSeenVehicleOptions;
   final String? selectedVehicleSeenOption;
 
-  PtpMomFieldChangeState(
-      {this.accountDetailsEntity,
-      required this.modeOfContact,
-      this.selectModeOfContact,
-      required this.personContactedEntities,
-      this.selectPersonContactedEntity,
-      required this.dispositionEntities,
-      this.selectDispositionEntity,
-      this.amount,
-      this.date,
-      this.time,
-      required this.vehicleWithEntities,
-      this.selectVehicleWithEntity,
-      required this.addressEntities,
-      this.selectAddressEntity,
-      required this.contactEntities,
-      this.selectContactEntity,
-      this.comments,
-      this.amountError,
-      this.haveYouSeenVehicleOptions,
-      this.selectedVehicleSeenOption});
+  PtpMomFieldChangeState({
+    this.accountDetailsEntity,
+    required this.modeOfContact,
+    this.selectModeOfContact,
+    required this.personContactedEntities,
+    this.selectPersonContactedEntity,
+    required this.dispositionEntities,
+    this.selectDispositionEntity,
+    this.amount,
+    this.date,
+    this.time,
+    required this.vehicleWithEntities,
+    this.selectVehicleWithEntity,
+    required this.addressEntities,
+    this.selectAddressEntity,
+    required this.contactEntities,
+    this.selectContactEntity,
+    this.comments,
+    this.amountError,
+    this.haveYouSeenVehicleOptions,
+    this.selectedVehicleSeenOption,
+    required this.subDispositionEntities,
+    this.selectSubDispositionEntity,
+  });
 
   @override
   List<Object?> get props => [
@@ -92,6 +98,8 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
         comments,
         amountError,
         haveYouSeenVehicleOptions,
-        selectedVehicleSeenOption
+        selectedVehicleSeenOption,
+        subDispositionEntities,
+        selectSubDispositionEntity
       ];
 }

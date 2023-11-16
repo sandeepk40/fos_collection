@@ -112,11 +112,16 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
         recordPtpMomEntity.selectPersonContactedEntity =
             event.selectPersonContactedEntity;
         break;
+      case PtpMomFieldSelect.vehicleWith:
+        recordPtpMomEntity.selectVehicleWithEntity = event.selectVehicleEntity;
+        break;
       case PtpMomFieldSelect.disposition:
         recordPtpMomEntity.selectDispositionEntity =
             event.selectDispositionEntity;
         break;
       case PtpMomFieldSelect.subDisposition:
+        recordPtpMomEntity.selectSubDispositionEntity =
+            event.selectSubDispositionEntity;
         break;
       case PtpMomFieldSelect.amount:
         recordPtpMomEntity.amount = event.amount;
@@ -175,7 +180,20 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
       selectPersonContactedEntity:
           recordPtpMomEntity.selectPersonContactedEntity,
       dispositionEntities: recordPtpMomEntity.dispositionEntities,
-      selectDispositionEntity: recordPtpMomEntity.selectDispositionEntity,
+      selectDispositionEntity:
+          (recordPtpMomEntity.selectPersonContactedEntity?.name == kNoContact)
+              ? DispositionDataOfflineModelEntity(
+                  kCustomerNonContactble,
+                  recordPtpMomEntity.dispositionEntities
+                      .map((e) => e.subDispositionDataEntity)
+                      .expand((list) => list)
+                      .toList())
+              : recordPtpMomEntity.selectDispositionEntity,
+      subDispositionEntities: recordPtpMomEntity.dispositionEntities
+          .map((e) => e.subDispositionDataEntity)
+          .expand((list) => list)
+          .toList(),
+      selectSubDispositionEntity: recordPtpMomEntity.selectSubDispositionEntity,
       amount: recordPtpMomEntity.amount,
       date: recordPtpMomEntity.date,
       time: recordPtpMomEntity.time,

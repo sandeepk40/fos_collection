@@ -142,9 +142,21 @@ const String kPtpDate = "PTP Date";
 const String kAddComments = "Add comments";
 const String kHaveYouSeenVehicle = "Have you Seen Vehicle";
 const String kVehicleWith = "Vehicle With";
+const String kProofOfVisitType = "Proof of visit type";
 const String kConatctNumber = "Contact Number";
 const String kVehicleSeenTitle = "Have you seen the vehicle?";
 const String kModeOfContact = "Mode of contact";
+const String kSubDisposition = "Sub disposition";
+const String kNoContact = "No Contact";
+const String kRequestSuperVisorVisit = "Request for supervisor visit";
+const String kImageProof = "Image proof";
+const String kPleaseMention = "Please mention";
+const String kCustomerNotAvailableAddress =
+    "Customer is not available at address";
+const String kCustomerOutOFStation = "Customer is out of station";
+const String kCustomerNotTrackableAndVehicleTraceable =
+    "Customer not trackable and vehicle traceable";
+const String kDoorLocked = "Door locked";
 
 //Address Types:
 const String kRegistered = "Registered";

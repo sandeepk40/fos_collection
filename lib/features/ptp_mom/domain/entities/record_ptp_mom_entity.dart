@@ -17,6 +17,9 @@ class RecordPtpMomEntity with EquatableMixin {
   List<DispositionDataOfflineModelEntity> dispositionEntities = [];
   DispositionDataOfflineModelEntity? selectDispositionEntity;
 
+  List<SubDispositionDataOfflineModelEntity> subDispositionEntities = [];
+  SubDispositionDataOfflineModelEntity? selectSubDispositionEntity;
+
   double? amount;
   DateTime? date;
   String? time;
@@ -56,6 +59,8 @@ class RecordPtpMomEntity with EquatableMixin {
         comments,
         haveYouSeenVehicleOptions,
         selectedVehicleSeenOption,
+        subDispositionEntities,
+        selectSubDispositionEntity,
       ];
 
   // Samples

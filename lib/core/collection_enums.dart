@@ -34,5 +34,10 @@ enum PTPMoMFields {
   vehicleWith,
   contactNumber,
   addComment,
+  subDisposition,
+  superVisorVisit,
+  pleaseMention,
+  proofOfVisitType,
+  imageProof,
   none
 }

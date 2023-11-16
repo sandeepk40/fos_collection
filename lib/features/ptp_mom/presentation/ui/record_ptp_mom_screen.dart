@@ -296,7 +296,10 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
           selectedItem: widget.state.selectDispositionEntity?.name ?? "",
           labelText: "Disposition",
           jsonKey: "FC_Disposition",
-          isEditable: true,
+          isEditable:
+              (widget.state.selectPersonContactedEntity?.name == kNoContact)
+                  ? false
+                  : true,
           onDropDownSelection: (String? selection) {
             DispositionDataOfflineModelEntity? selectedValue;
             try {
@@ -314,10 +317,22 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
           // helperIconData: FOSIcons.error_icon,
           // helperText: "Enter Person Contacted",
         ),
+        if (widget.state.selectModeOfContact == kVisit &&
+            widget.state.selectDispositionEntity?.name ==
+                kCustomerNonContactble) ...[
+          SubDispositionWidget(state: widget.state),
+        ],
         PTPWidgetList(
-          listOfControls: CommonUtils.getControlsList(handleDispositionChange(
-              widget.state.selectDispositionEntity?.name ?? "",
-              widget.state.selectModeOfContact ?? kCall)),
+          listOfControls:
+              (widget.state.selectSubDispositionEntity?.name ?? "").isNotEmpty
+                  ? CommonUtils.getControllerListWithSubDisposition(
+                      handleDispositionChange(
+                          widget.state.selectDispositionEntity?.name ?? "",
+                          widget.state.selectModeOfContact ?? kCall),
+                      widget.state.selectSubDispositionEntity?.name ?? "")
+                  : CommonUtils.getControlsList(handleDispositionChange(
+                      widget.state.selectDispositionEntity?.name ?? "",
+                      widget.state.selectModeOfContact ?? kCall)),
           state: widget.state,
         ),
       ],
@@ -370,16 +385,33 @@ class PTPWidgetList extends StatelessWidget {
         case PTPMoMFields.addComment:
           widgetList.add(AddCommentWidget());
           break;
+        case PTPMoMFields.pleaseMention:
+          widgetList.add(PleaseMentionWidget());
+          break;
+        case PTPMoMFields.proofOfVisitType:
+          widgetList.add(ProofOfVisitTypeWidget(state: state));
+          break;
+        case PTPMoMFields.imageProof:
+          widgetList.add(ImageProofVisitTypeWidget());
+          break;
         case PTPMoMFields.haveYouSeenVehicle:
           widgetList.add(
             HaveYouSeenVehicleWidget(state: state),
           );
           break;
         case PTPMoMFields.vehicleWith:
-          widgetList.add(VehicleWithWidget());
+          widgetList.add(VehicleWithWidget(
+            state: state,
+          ));
           break;
         case PTPMoMFields.vehicleImage:
           widgetList.add(VehicleImageWidget());
+          break;
+        case PTPMoMFields.superVisorVisit:
+          widgetList.add(SuperVisorVisitWidget());
+          break;
+        case PTPMoMFields.subDisposition:
+          widgetList.add(SubDispositionWidget(state: state));
           break;
         case PTPMoMFields.contactNumber:
           widgetList.add(ContactNumberWidget(
@@ -671,21 +703,34 @@ class HaveYouSeenVehicleWidget extends StatelessWidget {
 }
 
 class VehicleWithWidget extends StatelessWidget {
-  const VehicleWithWidget({super.key});
+  const VehicleWithWidget({super.key, required this.state});
+  final PtpMomFieldChangeState state;
 
   @override
   Widget build(BuildContext context) {
-    return DropDownSummaryWidget(
-      dropdownItems: [],
-      selectedOption: "",
-      title: kVehicleWith,
-      jsonKey: "",
+    return DropdownWidget(
+      dropdownItems: state.vehicleWithEntities.map((e) => e.name).toList(),
+      selectedItem: state.selectVehicleWithEntity?.name ?? "",
+      labelText: kVehicleWith,
+      jsonKey: "FC_VehicleWith",
       isEditable: true,
-      onDropDownSelection: (String? val) {},
-      onEditableChange: (bool value) {},
+      onDropDownSelection: (String? selection) {
+        PersonContactedDataOfflineModelEntity? selectedValue;
+        try {
+          selectedValue = state.vehicleWithEntities
+              .firstWhere((element) => element.name == selection);
+        } catch (_) {}
+        context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
+              selectField: PtpMomFieldSelect.vehicleWith,
+              selectVehicleEntity: selectedValue,
+            ));
+      },
+      // onEditableChange: (bool editable) {},
       isMandatory: true,
+      // isError: true,
+      // helperIconData: FOSIcons.error_icon,
+      // helperText: "Enter Person Contacted",
     );
-    ;
   }
 }
 
@@ -700,6 +745,132 @@ class VehicleImageWidget extends StatelessWidget {
         // use this list for getting selected images
         debugPrint(imageList[0].path.toString());
       }),
+    );
+  }
+}
+
+class SubDispositionWidget extends StatelessWidget {
+  const SubDispositionWidget({super.key, required this.state});
+  final PtpMomFieldChangeState state;
+
+  @override
+  Widget build(BuildContext context) {
+    List<SubDispositionDataOfflineModelEntity> subDispositionList = state
+        .dispositionEntities
+        .map((e) => e.subDispositionDataEntity)
+        .expand((list) => list)
+        .toList();
+    List<String> nameList = subDispositionList
+        .where((element) =>
+            element.contactMode == state.selectModeOfContact ||
+            element.contactMode == "Both")
+        .map((e) => e.name)
+        .toList();
+    return DropdownWidget(
+      dropdownItems: nameList,
+      selectedItem: state.selectSubDispositionEntity?.name ?? "",
+      labelText: kSubDisposition,
+      jsonKey: "FC_Disposition",
+      isEditable: true,
+      onDropDownSelection: (String? selection) {
+        SubDispositionDataOfflineModelEntity? selectedValue;
+        try {
+          selectedValue = state.subDispositionEntities
+              .firstWhere((element) => element.name == selection);
+        } catch (_) {}
+        context.read<RecordPtpMomBloc>().add(
+              PtpMomFieldChangeEvent(
+                selectField: PtpMomFieldSelect.subDisposition,
+                selectSubDispositionEntity: selectedValue,
+              ),
+            );
+      },
+      // onEditableChange: (bool editable) {},
+      isMandatory: true,
+      // isError: true,
+      // helperIconData: FOSIcons.error_icon,
+      // helperText: "Enter Person Contacted",
+    );
+  }
+}
+
+class SuperVisorVisitWidget extends StatelessWidget {
+  const SuperVisorVisitWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      leading: Checkbox(
+        value: false,
+        activeColor: AppColors.secondaryBlue,
+        onChanged: (value) {},
+      ),
+      title: Text(
+        kRequestSuperVisorVisit,
+        style: AppFonts.georamaRegular14,
+      ),
+    );
+  }
+}
+
+class ProofOfVisitTypeWidget extends StatelessWidget {
+  const ProofOfVisitTypeWidget({super.key, required this.state});
+  final PtpMomFieldChangeState state;
+
+  @override
+  Widget build(BuildContext context) {
+    return DropdownWidget(
+      dropdownItems: state.vehicleWithEntities.map((e) => e.name).toList(),
+      selectedItem: state.selectVehicleWithEntity?.name ?? "",
+      labelText: kProofOfVisitType,
+      jsonKey: "FC_VisitTypeProof",
+      isEditable: true,
+      onDropDownSelection: (String? selection) {
+        PersonContactedDataOfflineModelEntity? selectedValue;
+        try {
+          selectedValue = state.vehicleWithEntities
+              .firstWhere((element) => element.name == selection);
+        } catch (_) {}
+        context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
+              selectField: PtpMomFieldSelect.vehicleWith,
+              selectVehicleEntity: selectedValue,
+            ));
+      },
+      // onEditableChange: (bool editable) {},
+      isMandatory: true,
+      // isError: true,
+      // helperIconData: FOSIcons.error_icon,
+      // helperText: "Enter Person Contacted",
+    );
+    ;
+  }
+}
+
+class ImageProofVisitTypeWidget extends StatelessWidget {
+  const ImageProofVisitTypeWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(Constants.kPadding20),
+      child: ImageCaptureWidget(kImageProof, (imageList) {
+        // use this list for getting selected images
+        debugPrint(imageList[0].path.toString());
+      }),
+    );
+  }
+}
+
+class PleaseMentionWidget extends StatelessWidget {
+  const PleaseMentionWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return OutlinedTextFieldWidget(
+      hintText: "I am a hint text",
+      labelText: kPleaseMention,
+      isMandatory: true,
+      textEditingController: TextEditingController(),
     );
   }
 }

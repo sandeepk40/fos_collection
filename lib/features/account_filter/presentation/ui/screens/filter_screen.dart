@@ -160,12 +160,10 @@ class _FilterScreenState extends State<FilterScreen> {
     for (var element in widget.listOfFilterData ?? []) {
       element.filterSelectedCount = 0;
       element.subCategories?.forEach((element2) {
-        if(element.type.toLowerCase() != kSortByKey) {
           if (element2.isOptionSelected) {
             counter++;
             element.filterSelectedCount = element.filterSelectedCount + 1;
           }
-        }
       });
     }
     return counter;

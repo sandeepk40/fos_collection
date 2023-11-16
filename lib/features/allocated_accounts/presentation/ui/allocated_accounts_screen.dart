@@ -385,12 +385,10 @@ class FilterWidget extends StatelessWidget {
         bloc.add(ResetAllocatedAccountListEvent());
         bloc.add(GetAllocatedAccountsEvent(
             accountListingReqModel: AllocatedAccountsReqEntity(
-                lastSynchDate: 20231031,//TOD - FIX it
-                pageNumber: 1,
-                pageSize: 20,
+                pageNumber:AllocatedAccountsConstants.kDefaultCaseValue,
+                pageSize: AllocatedAccountsConstants.kPageSize,
                 filterSortAttributes: mapFilter,
-                sortOrder: "asc",
-                searchText: null)));
+                sortOrder: "asc")));
       },
     );
   }

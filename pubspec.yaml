@@ -54,6 +54,8 @@ flutter:
   generate: true
   assets:
     - ../assets/lang/en.json
+    - ../packages/dls/assets/images/
+    - ../packages/dls/assets/fonts/
   fonts:
     - family: Georama
       fonts:

@@ -506,7 +506,9 @@ class AddressWidget extends StatelessWidget {
       child: FcTextField(
         disabledBackgroundWhite: true,
         isMandatory: true,
-        labelText: kChooseAddress,
+        labelText: (state.selectAddressEntity?.type ?? "").isNotEmpty
+            ? state.selectAddressEntity?.type ?? kChooseAddress
+            : kChooseAddress,
         hintText: "",
         readOnly: true,
         editEnabled: false,
@@ -528,7 +530,7 @@ class AddressWidget extends StatelessWidget {
   }
 
   void _showBottomSheetAddress(
-      BuildContext context, List<ContactAddressEntity> listAdressEntity) {
+      BuildContext buildContext, List<ContactAddressEntity> listAdressEntity) {
     showModalBottomSheet(
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
@@ -537,20 +539,17 @@ class AddressWidget extends StatelessWidget {
       ),
       useSafeArea: true,
       isScrollControlled: true,
-      context: context,
+      context: buildContext,
       builder: (context) {
         return FcContactAddressWidget(
           listAdressEntity: listAdressEntity,
           onAddressSelection: (selectedAddress, index) {
-            context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
-                  selectField: PtpMomFieldSelect.address,
-                  selectAddressEntity: listAdressEntity[index],
-                ));
-            // listAdressEntity[index].isSelected = selectedAddress.isSelected;
-            // setState(() {
-            //   chooseAddressTextController.text =
-            //       listAdressEntity[index].type.toString();
-            // });
+            buildContext.read<RecordPtpMomBloc>().add(
+                  PtpMomFieldChangeEvent(
+                    selectField: PtpMomFieldSelect.address,
+                    selectAddressEntity: listAdressEntity[index],
+                  ),
+                );
           },
         );
       },
@@ -575,7 +574,9 @@ class ContactNumberWidget extends StatelessWidget {
       },
       child: FcTextField(
         isMandatory: true,
-        labelText: kChooseNumberContacted,
+        labelText: (state.selectContactEntity?.type ?? "").isNotEmpty
+            ? state.selectContactEntity?.type ?? kChooseContactNumber
+            : kChooseContactNumber,
         hintText: "",
         readOnly: true,
         disabledBackgroundWhite: true,
@@ -598,7 +599,7 @@ class ContactNumberWidget extends StatelessWidget {
   }
 
   void _showBottomSheetContact(
-      BuildContext context, List<ContactNumberEntity> listContactsEntity) {
+      BuildContext buildContext, List<ContactNumberEntity> listContactsEntity) {
     showModalBottomSheet(
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
@@ -607,20 +608,17 @@ class ContactNumberWidget extends StatelessWidget {
       ),
       useSafeArea: true,
       isScrollControlled: true,
-      context: context,
+      context: buildContext,
       builder: (context) {
         return FcContactMobileWidget(
           listContactEntity: listContactsEntity,
           onContactSelection: (selectedAddress, index) {
-            context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
-                  selectField: PtpMomFieldSelect.contact,
-                  selectContactEntity: listContactsEntity[index],
-                ));
-            // listContactsEntity[index].isSelected = selectedAddress.isSelected;
-            // setState(() {
-            //   chooseContactTextController.text =
-            //       listContactsEntity[index].type.toString();
-            // });
+            buildContext.read<RecordPtpMomBloc>().add(
+                  PtpMomFieldChangeEvent(
+                    selectField: PtpMomFieldSelect.contact,
+                    selectContactEntity: listContactsEntity[index],
+                  ),
+                );
           },
         );
       },

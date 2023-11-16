@@ -31,6 +31,7 @@ dependencies:
   notifications: 0.0.1
   fnc: 0.0.1
   logger: 0.0.1
+  firebase_analytics: 10.4.5
   flutter_localizations:
     sdk: flutter
 

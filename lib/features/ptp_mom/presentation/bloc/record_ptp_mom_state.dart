@@ -36,6 +36,7 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
   final double? amount;
   final DateTime? date;
   final String? time;
+  final bool isSearchCompletedHpaNumber = false;
 
   final List<PersonContactedDataOfflineModelEntity> vehicleWithEntities;
   final PersonContactedDataOfflineModelEntity? selectVehicleWithEntity;

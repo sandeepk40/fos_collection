@@ -34,7 +34,11 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
       PTPMOMMasterDataRepository? masterDataRepositoryObj})
       : super(RecordPtpMomInitial()) {
     recordPtpMomEntity = RecordPtpMomEntity();
-    recordPtpMomEntity.hpaNumberEntity = hpaNumberSearchEntity;
+    if(hpaNumberSearchEntity!= null){
+      recordPtpMomEntity.hpaNumberEntity = hpaNumberSearchEntity;
+      recordPtpMomEntity.contactEntities = hpaNumberSearchEntity.contactNumberEntity ?? [];
+      recordPtpMomEntity.addressEntities = hpaNumberSearchEntity.contactAddressEntity ?? [];
+    }
     masterDataRepository =
         masterDataRepositoryObj ?? PTPMOMMasterDataRepositoryImpl();
     // recordPtpMomRepository = recordPtpMomRepository ??

@@ -385,7 +385,7 @@ class FilterWidget extends StatelessWidget {
         bloc.add(ResetAllocatedAccountListEvent());
         bloc.add(GetAllocatedAccountsEvent(
             accountListingReqModel: AllocatedAccountsReqEntity(
-                pageNumber:AllocatedAccountsConstants.kDefaultCaseValue,
+                pageNumber:AllocatedAccountsConstants.kDefaultValueOne,
                 pageSize: AllocatedAccountsConstants.kPageSize,
                 filterSortAttributes: mapFilter,
                 sortOrder: "asc")));

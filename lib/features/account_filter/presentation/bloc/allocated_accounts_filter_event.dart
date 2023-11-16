@@ -5,7 +5,5 @@ abstract class AllocatedAccountsFilterEvent {}
 
 class FetchAllocatedAccountsFilterDataEvent extends AllocatedAccountsFilterEvent{}
 
-class ClearAllAllocatedAccountsFilterDataEvent extends AllocatedAccountsFilterEvent{}
-
 
 

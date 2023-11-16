@@ -332,7 +332,7 @@ class _NoDataFoundWidget extends StatelessWidget {
     return Expanded(
       child: Center(
         child: Text(
-          "${AllocatedAccountsConstants.kNodataFound} $searchText",
+          "${AllocatedAccountsConstants.kNoDataFound} $searchText",
           style: Theme.of(context).textTheme.titleMedium,
         ),
       ),

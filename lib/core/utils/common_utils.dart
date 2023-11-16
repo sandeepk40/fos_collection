@@ -119,6 +119,13 @@ class CommonUtils {
 
   static Map<String, dynamic> getMappingValues(String subDisposition) {
     final Map<String, dynamic> uiControls = Map<String, dynamic>();
+
+    uiControls[kCustomerNonContactble + kVisitText] = [
+      kChooseAddress,
+      kAddComments,
+      kRequestSuperVisorVisit,
+    ];
+
     if (subDisposition == kCustomerOutOFStation ||
         subDisposition == kCustomerNotAvailableAddress ||
         subDisposition == kCustomerNotTrackableAndVehicleTraceable) {
@@ -145,12 +152,6 @@ class CommonUtils {
         kVehicleImage
       ];
     }
-
-    uiControls[kCustomerNonContactble + kVisitText] = [
-      kChooseAddress,
-      kAddComments,
-      kRequestSuperVisorVisit,
-    ];
     return uiControls;
   }
 

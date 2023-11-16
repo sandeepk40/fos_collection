@@ -5,10 +5,12 @@ import "package:flutter/src/widgets/basic.dart";
 import "package:flutter/src/widgets/container.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
+import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/contact_action_item_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/contact_number_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/customer_details_entity.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/contact_action_item_widget.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/customer_details_widget.dart";
@@ -26,7 +28,8 @@ void main() {
     () => {builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 0.5)},
   );
 
-  AccountDetailsEntity getCustomerDetails({bool isSingleContact = false}) {
+  AccountDetailsEntity getCustomerDetails(
+      {bool isSingleContact = false, bool isAltContactOnly = false}) {
     CustomerDetailsEntity customerDetails = CustomerDetailsEntity(
       firstName: "Sachin",
       clusterId: "CI001",
@@ -40,16 +43,24 @@ void main() {
             label: "Call")
       ],
     );
-    var borrowerDetailsEntity;
-    String altMobileNumber = isSingleContact?"":"8888888888";
+    BorrowerDetailsEntity borrowerDetailsEntity;
+    List<ContactNumberEntity> numbers = [];
+    if (!isAltContactOnly) {
+      numbers
+          .add(ContactNumberEntity(phoneNumber: "9999999999", type: kMobile));
+    }
+    if (!isSingleContact) {
+      numbers.add(ContactNumberEntity(
+          phoneNumber: "8888888888", type: kAlternateNumber));
+    }
     borrowerDetailsEntity = BorrowerDetailsEntity(
         isIndividual: true,
         firstName: "",
         middleName: "",
         lastName: "",
         fatherName: "",
-        mobileNumber: "9999999999",
-        altMobileNumber: altMobileNumber,
+        mobileNumber: "",
+        altMobileNumber: "",
         currentAddress: ContactAddressEntity(
             addressLine1: "", addressLine2: "", city: "", state: ""),
         permanentAddress: ContactAddressEntity(
@@ -57,7 +68,8 @@ void main() {
         officeAddress: ContactAddressEntity(
             addressLine1: "", addressLine2: "", city: "", state: ""),
         segment: "",
-        segmentSubType: "");
+        segmentSubType: "",
+        contactNumbers: numbers);
 
     customerDetails = customerDetails.copyWith(
         contactActionItemModelList: customerDetails.getContactActionItems());
@@ -100,6 +112,25 @@ void main() {
             ),
             name:
                 "Customer details Card onTap Call ActionItem and single contact",
+            onCreate: (scenarioWidgetKey) async {
+              final finder = find.descendant(
+                  of: find.byKey(scenarioWidgetKey),
+                  matching: find.byType(ContactActionItemWidget),
+                  skipOffstage: true);
+              expect(finder, findsWidgets);
+              await tester.tap(finder.first, warnIfMissed: false);
+            })
+        ..addScenario(
+            widget: Container(
+              padding: const EdgeInsets.all(24),
+              child: CustomerDetailsWidget(
+                accountDetailsEntity:
+                    getCustomerDetails(isAltContactOnly: true),
+                hpaNumber: "LOREM123456354",
+              ),
+            ),
+            name:
+                "Customer details Card onTap Call ActionItem and single alt contact only",
             onCreate: (scenarioWidgetKey) async {
               final finder = find.descendant(
                   of: find.byKey(scenarioWidgetKey),

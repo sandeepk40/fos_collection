@@ -2,8 +2,10 @@ import "package:dls/theme/app_theme.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
+import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/contact_number_entity.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/borrower_contact_widget.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/custom_button.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/custom_radio_button.dart";
@@ -20,14 +22,18 @@ void main() {
     () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},
   );
 
+  List<ContactNumberEntity> numbers = [];
+  numbers.add(ContactNumberEntity(phoneNumber: "9999999999", type: kMobile));
+  numbers.add(
+      ContactNumberEntity(phoneNumber: "8888888888", type: kAlternateNumber));
   var entity = BorrowerDetailsEntity(
       isIndividual: true,
       firstName: "",
       middleName: "",
       lastName: "",
       fatherName: "",
-      mobileNumber: "9999999999",
-      altMobileNumber: "8888888888",
+      mobileNumber: "",
+      altMobileNumber: "",
       currentAddress: ContactAddressEntity(
           addressLine1: "", addressLine2: "", city: "", state: ""),
       permanentAddress: ContactAddressEntity(
@@ -35,7 +41,8 @@ void main() {
       officeAddress: ContactAddressEntity(
           addressLine1: "", addressLine2: "", city: "", state: ""),
       segment: "",
-      segmentSubType: "");
+      segmentSubType: "",
+      contactNumbers: numbers);
 
   testGoldens(
     "Bottom Sheet for Multiple contacts",
@@ -61,29 +68,14 @@ void main() {
               height: 500,
               child: BorrowerContactWidget(entity, ContactActionItemType.call),
             ),
-            name: "Bottom Sheet for Multiple contacts onTap",
-            onCreate: (scenarioWidgetKey) async {
-              final finder = find.descendant(
-                  of: find.byKey(scenarioWidgetKey),
-                  matching: find.byType(CustomButton),
-                  skipOffstage: true);
-              expect(finder, findsOneWidget);
-              await tester.tap(finder);
-            })
-        ..addScenario(
-            widget: Container(
-              width: 450,
-              height: 500,
-              child: BorrowerContactWidget(entity, ContactActionItemType.call),
-            ),
             name: "Bottom Sheet for radio button onTap mobile number",
             onCreate: (scenarioWidgetKey) async {
               final finder = find.descendant(
                   of: find.byKey(scenarioWidgetKey),
-                  matching: find.byType(CustomRadioButton),
-                  skipOffstage: true);
-              expect(finder, findsWidgets);
+                  matching: find.byType(CustomRadioButton));
               await tester.tap(finder.first);
+              await tester.pump();
+              expect(finder, findsWidgets);
             })
         ..addScenario(
             widget: Container(
@@ -95,10 +87,25 @@ void main() {
             onCreate: (scenarioWidgetKey) async {
               final finder = find.descendant(
                   of: find.byKey(scenarioWidgetKey),
-                  matching: find.byType(CustomRadioButton),
-                  skipOffstage: true);
-              expect(finder, findsWidgets);
+                  matching: find.byType(CustomRadioButton));
               await tester.tap(finder.last);
+              await tester.pump();
+              expect(finder, findsWidgets);
+            })
+        ..addScenario(
+            widget: Container(
+              width: 450,
+              height: 500,
+              child: BorrowerContactWidget(entity, ContactActionItemType.call),
+            ),
+            name: "Bottom Sheet for Multiple contacts onTap",
+            onCreate: (scenarioWidgetKey) async {
+              final finder = find.descendant(
+                  of: find.byKey(scenarioWidgetKey),
+                  matching: find.byType(CustomButton),
+                  skipOffstage: true);
+              expect(finder, findsOneWidget);
+              await tester.tap(finder);
             });
 
       await tester.pumpDeviceBuilder(deviceBuilder);

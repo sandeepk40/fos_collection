@@ -4,13 +4,13 @@ part "account_details_response_model.g.dart";
 
 @JsonSerializable()
 class AccountDetailsResponseModel {
-  @JsonKey(name: "status")
+  @JsonKey(name: "status",defaultValue: "")
   late String status;
 
   @JsonKey(name: "data")
   late AccountData accountData;
 
-  @JsonKey(name: "errorCode")
+  @JsonKey(name: "errorCode",defaultValue: "")
   late String? errorCode;
 
   @JsonKey(name: "errorMessages")
@@ -31,7 +31,7 @@ class AccountDetailsResponseModel {
 
 @JsonSerializable()
 class AccountData {
-  @JsonKey(name: "accountdetails")
+  @JsonKey(name: "accountdetails",defaultValue: [])
   List<AccountDetailsData>? accountDetails;
 
   AccountData({this.accountDetails});
@@ -44,22 +44,22 @@ class AccountData {
 
 @JsonSerializable()
 class AccountDetailsData {
-  @JsonKey(name: "loanAccountNumber")
+  @JsonKey(name: "loanAccountNumber",defaultValue: "")
   String? loanAccountNumber;
 
   @JsonKey(name: "primaryBorrower")
   PrimaryBorrower? primaryBorrower;
 
-  @JsonKey(name: "coborrowers")
+  @JsonKey(name: "coborrowers",defaultValue: [])
   List<CoBorrowers>? coBorrowers;
 
   @JsonKey(name: "loanDetails")
   LoanDetails? loanDetails;
 
-  @JsonKey(name: "guarantors")
+  @JsonKey(name: "guarantors",defaultValue: [])
   List<Guarantors>? guarantors;
 
-  @JsonKey(name: "linkedLoans")
+  @JsonKey(name: "linkedLoans",defaultValue: [])
   List<LinkedLoanDetails>? linkedLoanDetails;
 
   @JsonKey(name: "bureau")
@@ -86,58 +86,58 @@ class AccountDetailsData {
 
 @JsonSerializable()
 class PrimaryBorrower {
-  @JsonKey(name: "photo")
+  @JsonKey(name: "photo",defaultValue: "")
   late String? photo;
 
-  @JsonKey(name: "firstName")
+  @JsonKey(name: "firstName",defaultValue: "")
   late String? firstName;
 
-  @JsonKey(name: "lastName")
+  @JsonKey(name: "lastName",defaultValue: "")
   late String? lastName;
 
-  @JsonKey(name: "middleName")
+  @JsonKey(name: "middleName",defaultValue: "")
   late String? middleName;
 
-  @JsonKey(name: "clusterId")
+  @JsonKey(name: "clusterId",defaultValue: "")
   late String? clusterId;
 
-  @JsonKey(name: "isIndividual")
+  @JsonKey(name: "isIndividual",defaultValue: false)
   late bool isIndividual;
 
-  @JsonKey(name: "representativeName")
+  @JsonKey(name: "representativeName",defaultValue: "")
   late String? representativeName;
 
-  @JsonKey(name: "constitution")
+  @JsonKey(name: "constitution",defaultValue: "")
   late String? constitution;
 
-  @JsonKey(name: "entityName")
+  @JsonKey(name: "entityName",defaultValue: "")
   late String? entityName;
 
-  @JsonKey(name: "representativeDesignation")
+  @JsonKey(name: "representativeDesignation",defaultValue: "")
   late String? representativeDesignation;
 
-  @JsonKey(name: "representativeMobileNo")
+  @JsonKey(name: "representativeMobileNo",defaultValue: "")
   late String? representativeMobileNo;
 
-  @JsonKey(name: "representativeEmail")
+  @JsonKey(name: "representativeEmail",defaultValue: "")
   late String? representativeEmail;
 
-  @JsonKey(name: "fatherName")
+  @JsonKey(name: "fatherName",defaultValue: "")
   late String? fatherName;
 
-  @JsonKey(name: "segment")
+  @JsonKey(name: "segment",defaultValue: "")
   late String? segment;
 
-  @JsonKey(name: "segmentSubType")
+  @JsonKey(name: "segmentSubType",defaultValue: "")
   late String? segmentSubType;
 
-  @JsonKey(name: "ucic")
+  @JsonKey(name: "ucic",defaultValue: "")
   late String? uCic;
 
-  @JsonKey(name: "contactAddress")
+  @JsonKey(name: "contactAddress",defaultValue: [])
   late List<Address>? contactAddress;
 
-  @JsonKey(name: "contactNumber")
+  @JsonKey(name: "contactNumber",defaultValue: [])
   late List<ContactNumber>? contactNumber;
 
   PrimaryBorrower(
@@ -167,10 +167,10 @@ class PrimaryBorrower {
 
 @JsonSerializable()
 class ContactNumber {
-  @JsonKey(name: "phoneNumber")
+  @JsonKey(name: "phoneNumber",defaultValue: "")
   late String? phoneNumber;
 
-  @JsonKey(name: "type")
+  @JsonKey(name: "type",defaultValue: "")
   late String? type;
 
   ContactNumber({this.phoneNumber = "", this.type = ""});
@@ -182,19 +182,19 @@ class ContactNumber {
 
 @JsonSerializable()
 class Address {
-  @JsonKey(name: "addressLine1")
+  @JsonKey(name: "addressLine1",defaultValue: "")
   late String? addressLine1;
 
-  @JsonKey(name: "addressLine2")
+  @JsonKey(name: "addressLine2",defaultValue: "")
   late String? addressLine2;
 
-  @JsonKey(name: "city")
+  @JsonKey(name: "city",defaultValue: "")
   late String? city;
 
-  @JsonKey(name: "state")
+  @JsonKey(name: "state",defaultValue: "")
   late String? state;
 
-  @JsonKey(name: "type")
+  @JsonKey(name: "type",defaultValue: "")
   late String? type;
 
   Address(
@@ -212,15 +212,15 @@ class Address {
 
 @JsonSerializable()
 class CoBorrowers {
-  @JsonKey(name: "firstName")
+  @JsonKey(name: "firstName",defaultValue: "")
   late String? firstName;
-  @JsonKey(name: "lastName")
+  @JsonKey(name: "lastName",defaultValue: "")
   late String? lastName;
-  @JsonKey(name: "middleName")
+  @JsonKey(name: "middleName",defaultValue: "")
   late String? middleName;
-  @JsonKey(name: "contactAddress")
+  @JsonKey(name: "contactAddress",defaultValue: [])
   late List<Address>? contactAddress;
-  @JsonKey(name: "contactNumber")
+  @JsonKey(name: "contactNumber",defaultValue: [])
   late List<ContactNumber>? contactNumber;
 
   CoBorrowers(
@@ -238,103 +238,103 @@ class CoBorrowers {
 
 @JsonSerializable()
 class LoanDetails {
-  @JsonKey(name: "loanAccountNumber")
+  @JsonKey(name: "loanAccountNumber",defaultValue: "")
   late String? loanAccountNumber;
 
-  @JsonKey(name: "lineOfBusiness")
+  @JsonKey(name: "lineOfBusiness",defaultValue: "")
   late String? lineOfBusiness;
 
-  @JsonKey(name: "contractType")
+  @JsonKey(name: "contractType",defaultValue: "")
   late String? contractType;
 
-  @JsonKey(name: "loanDate")
+  @JsonKey(name: "loanDate",defaultValue: "")
   late String? loanDate;
 
-  @JsonKey(name: "loanAmount")
+  @JsonKey(name: "loanAmount",defaultValue: 0.00)
   late double? loanAmount;
 
-  @JsonKey(name: "noOfInstallments")
+  @JsonKey(name: "noOfInstallments",defaultValue: 0)
   late int? noOfInstallments;
 
-  @JsonKey(name: "frequency")
+  @JsonKey(name: "frequency",defaultValue: "")
   late String? frequency;
 
-  @JsonKey(name: "nextInstallmentAmout")
+  @JsonKey(name: "nextInstallmentAmout",defaultValue: 0.00)
   late double? nextInstallmentAmount;
 
-  @JsonKey(name: "nextInstallmentDate")
+  @JsonKey(name: "nextInstallmentDate",defaultValue: "")
   late String? nextInstallmentDate;
 
-  @JsonKey(name: "futureSOH")
+  @JsonKey(name: "futureSOH",defaultValue: 0.00)
   late double? futureSOH;
 
-  @JsonKey(name: "contractStatus")
+  @JsonKey(name: "contractStatus",defaultValue: "")
   late String? contractStatus;
 
-  @JsonKey(name: "openingDPD")
+  @JsonKey(name: "openingDPD",defaultValue: "")
   late String? openingDPD;
 
-  @JsonKey(name: "currentDPD")
+  @JsonKey(name: "currentDPD",defaultValue: "")
   late String? currentDPD;
 
-  @JsonKey(name: "peakAgeing")
+  @JsonKey(name: "peakAgeing",defaultValue: "")
   late String? peakAgeing;
 
-  @JsonKey(name: "amountCollectedTillDate")
+  @JsonKey(name: "amountCollectedTillDate",defaultValue: 0.00)
   late double? amountCollectedTillDate;
 
-  @JsonKey(name: "noOfInstallmentsPaid")
+  @JsonKey(name: "noOfInstallmentsPaid",defaultValue: 0)
   late int? noOfInstallmentsPaid;
 
-  @JsonKey(name: "totalOverdue")
+  @JsonKey(name: "totalOverdue",defaultValue: 0.00)
   late double? totalOverdue;
 
-  @JsonKey(name: "chequeReturnCharges")
+  @JsonKey(name: "chequeReturnCharges",defaultValue: 0.00)
   late double? chequeReturnCharges;
 
-  @JsonKey(name: "afc")
+  @JsonKey(name: "afc",defaultValue: "")
   late String? aic;
 
-  @JsonKey(name: "legalCharges")
+  @JsonKey(name: "legalCharges",defaultValue: 0.00)
   late double? legalCharges;
 
-  @JsonKey(name: "vehicleReleaseCharges")
+  @JsonKey(name: "vehicleReleaseCharges",defaultValue: 0.00)
   late double? vehicleReleaseCharges;
 
-  @JsonKey(name: "cashHandlingCharges")
+  @JsonKey(name: "cashHandlingCharges",defaultValue: 0.00)
   late double? cashHandlingCharges;
 
-  @JsonKey(name: "npaCategory")
+  @JsonKey(name: "npaCategory",defaultValue: "")
   late dynamic npaCategory;
 
-  @JsonKey(name: "disposalLossDate")
+  @JsonKey(name: "disposalLossDate",defaultValue: "")
   late String? disposalLossDate;
 
-  @JsonKey(name: "deliquencyString")
+  @JsonKey(name: "deliquencyString",defaultValue: "")
   late String? deliquencyString;
 
-  @JsonKey(name: "collectionPropensity")
+  @JsonKey(name: "collectionPropensity",defaultValue: "")
   late String? collectionPropensity;
 
-  @JsonKey(name: "dueDay")
+  @JsonKey(name: "dueDay",defaultValue: "")
   late String? dueDay;
 
-  @JsonKey(name: "dueDate")
+  @JsonKey(name: "dueDate",defaultValue: "")
   late String? dueDate;
 
-  @JsonKey(name: "instalmentType")
+  @JsonKey(name: "instalmentType",defaultValue: "")
   late String? instalmentType;
 
-  @JsonKey(name: "amountFinanced")
+  @JsonKey(name: "amountFinanced",defaultValue: "")
   late String? amountFinanced;
 
-  @JsonKey(name: "loanTenure")
+  @JsonKey(name: "loanTenure",defaultValue: 0)
   late int? loanTenure;
 
-  @JsonKey(name: "loanRate")
+  @JsonKey(name: "loanRate",defaultValue: 0.0)
   late double? loanRate;
 
-  @JsonKey(name: "repaymentSchedule")
+  @JsonKey(name: "repaymentSchedule",defaultValue: [])
   late List<RepaymentSchedule>? repaymentSchedule;
 
   LoanDetails({
@@ -380,13 +380,13 @@ class LoanDetails {
 
 @JsonSerializable()
 class RepaymentSchedule {
-  @JsonKey(name: "installmentNo")
+  @JsonKey(name: "installmentNo",defaultValue: 0)
   late int? installmentNo;
 
-  @JsonKey(name: "installmentDate")
+  @JsonKey(name: "installmentDate",defaultValue: "")
   late String? installmentDate;
 
-  @JsonKey(name: "installmentAmout")
+  @JsonKey(name: "installmentAmout",defaultValue: 0.00)
   late double? installmentAmount;
 
   RepaymentSchedule(
@@ -401,16 +401,16 @@ class RepaymentSchedule {
 
 @JsonSerializable()
 class Guarantors {
-  @JsonKey(name: "firstName")
+  @JsonKey(name: "firstName",defaultValue: "")
   late String? firstName;
 
   @JsonKey(name: "permanentAddress")
   late Address? permanentAddress;
 
-  @JsonKey(name: "contactAddress")
+  @JsonKey(name: "contactAddress",defaultValue: [])
   late List<Address>? contactAddress;
 
-  @JsonKey(name: "contactNumber")
+  @JsonKey(name: "contactNumber",defaultValue: [])
   late List<ContactNumber>? contactNumber;
 
   Guarantors(
@@ -427,16 +427,16 @@ class Guarantors {
 
 @JsonSerializable()
 class LinkedLoanDetails {
-  @JsonKey(name: "businessLine")
+  @JsonKey(name: "businessLine",defaultValue: "")
   late String? businessLine;
 
-  @JsonKey(name: "noOfAccounts")
+  @JsonKey(name: "noOfAccounts",defaultValue: 0)
   late int? noOfAccounts;
 
-  @JsonKey(name: "npc/bd/dl")
+  @JsonKey(name: "npc/bd/dl",defaultValue: 0)
   late int? npcBdDlCaseCount;
 
-  @JsonKey(name: "amountOverdue")
+  @JsonKey(name: "amountOverdue",defaultValue: 0.00)
   late double? amountOverdue;
 
   LinkedLoanDetails(
@@ -453,31 +453,31 @@ class LinkedLoanDetails {
 
 @JsonSerializable()
 class BureauHistory {
-  @JsonKey(name: "offusLastPaymentDate")
+  @JsonKey(name: "offusLastPaymentDate",defaultValue: "")
   late String? offUsLastPaymentDate;
 
-  @JsonKey(name: "offusLastPaymentAmount")
+  @JsonKey(name: "offusLastPaymentAmount",defaultValue: 0.00)
   late double? offUsLastPaymentAmount;
 
-  @JsonKey(name: "offusDefaultDate")
+  @JsonKey(name: "offusDefaultDate",defaultValue: "")
   late String? offUsDefaultDate;
 
-  @JsonKey(name: "offusDefaultDPD")
+  @JsonKey(name: "offusDefaultDPD",defaultValue: "")
   late String? offUsDefaultDPD;
 
-  @JsonKey(name: "productType")
+  @JsonKey(name: "productType",defaultValue: "")
   late String? productType;
 
-  @JsonKey(name: "writtenoff")
+  @JsonKey(name: "writtenoff",defaultValue: "")
   late String? writtenOff;
 
-  @JsonKey(name: "SuitfiledandWilfulDefaulter")
+  @JsonKey(name: "SuitfiledandWilfulDefaulter",defaultValue: "")
   late String? suitFiledAndWilfulDefaulter;
 
-  @JsonKey(name: "bureauAddress")
+  @JsonKey(name: "bureauAddress",defaultValue: [])
   late List<Address>? bureauAddress;
 
-  @JsonKey(name: "bureauContactDetails")
+  @JsonKey(name: "bureauContactDetails",defaultValue: [])
   late List<ContactNumber>? bureauContactDetails;
 
   BureauHistory(
@@ -499,16 +499,16 @@ class BureauHistory {
 
 @JsonSerializable()
 class VehicleDetails {
-  @JsonKey(name: "serialNumber")
+  @JsonKey(name: "serialNumber",defaultValue: "")
   late String? serialNumber;
 
-  @JsonKey(name: "rcUpdated")
+  @JsonKey(name: "rcUpdated",defaultValue: false)
   late bool? rcUpdated;
 
-  @JsonKey(name: "vehicleColour")
+  @JsonKey(name: "vehicleColour",defaultValue: "")
   late String? vehicleColour;
 
-  @JsonKey(name: "vehicleManufacturingYear")
+  @JsonKey(name: "vehicleManufacturingYear",defaultValue: "")
   late String? vehicleManufacturingYear;
 
   VehicleDetails(
@@ -516,6 +516,7 @@ class VehicleDetails {
       this.rcUpdated = false,
       this.vehicleColour = "",
       this.vehicleManufacturingYear = ""});
+
 
   factory VehicleDetails.fromJson(Map<String, dynamic> json) =>
       _$VehicleDetailsFromJson(json);

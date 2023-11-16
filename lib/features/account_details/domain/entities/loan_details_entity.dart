@@ -1,9 +1,9 @@
 import "dart:collection";
-import "package:fos_collection/core/utils/common_utils.dart";
-import "package:fos_collection/features/account_details/domain/entities/repayment_schedule_entity.dart";
-import "package:fos_collection/features/account_details/presentation/ui/components/table_widget.dart";
-import 'package:fos_collection/core/constants/app_strings.dart';
-import 'package:fos_collection/core/extensions/enum_extensions.dart';
+import "../../../../core/utils/common_utils.dart";
+import "repayment_schedule_entity.dart";
+import "../../presentation/ui/components/table_widget.dart";
+import "../../../../core/constants/app_strings.dart";
+import "../../../../core/extensions/enum_extensions.dart";
 
 class LoanDetailsEntity {
   String? hpa;

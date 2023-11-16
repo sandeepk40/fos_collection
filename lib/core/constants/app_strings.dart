@@ -165,9 +165,112 @@ const String kOffice = "Office";
 const String kPermanent = "Permanent";
 const String kCurrentAddress = "Current";
 
+const String kFilterAndSort = "Filter & Sort";
+const String kApply = "Apply";
+const String kClearAll = "Clear all";
+const String kSortByKey = "sortby";
+
+const String kColumnAFC = "afc";
+const String kColumnRollBack = "rollBack";
+const String kColumnOpenPTP = "openPTP";
+const String kColumnBrokenPTP = "brokenPTP";
+const String kColumnNewAllocation = "newAllocation";
+const String kColumnFollowUp = "followUp";
+const String kColumnNBD = "nbd";
+const String kColumnFullyPaid = "fullyPaid";
+const String kColumnForwardFlow = "forwardFlow";
+const String kColumnUnpaidMonth = "unpaidThisMonth";
+const String kColumnNormalised = "normalised";
+const String kColumnSupervisorVisitNeeded = "supervisorVisitNeeded";
+const String kColumnPreApprovedSettlementOffer = "preApprovedSettlementOffer";
+const String kColumnApprovedSettlement = "approvedSettlement";
+const String kColumnLegalInitiated = "legalInitiated";
+const String kColumnNACHActive = "nachActive";
+const String kColumnNonStarter = "nonStarter";
+const String kColumnMonthOnBook36 = "monthOnBook36";
+const String kColumnStabilised = "stabilised";
+const String kColumnPartiallyPaid = "partiallyPaid";
+const String kColumnLastTwoMonthNoMovement = "lastTwoMonthNoMovement";
+const String kColumnFrequency = "frequency";
+const String kColumnLastThreeMonthNoMovement = "lastThreeMonthNoMovement";
+const String kColumnHPANumber = "hpaNumber";
+const String kColumnVehicleRegNumber = "vehicleRegNumber";
+const String kColumnRiskRating = "riskRating";
+const String kColumnDueDate = "dDate";
+const String kColumnDueDay = "dDay";
+const String kColumnAmount = "amount";
+
+const String kAFC = "AFC";
+const String kRollback = "Rollback";
+const String kOpenPTP = "Open PTP";
+const String kBrokenPTP = "Broken PTP";
+const String kNewAllocations = "New Allocations";
+const String kNBD = "NPA by Definition (NBD)";
+const String kFullyPaid = "Fully Paid";
+const String kForwardFlow = "Forward flow";
+const String kUnPaidForThisMonth = "Unpaid for this month";
+const String kNormalFlow = "Normal flow";
+const String kSuperVisorVisitNeeded = "Supervisor Visit Needed";
+const String kPreApprovedSettlementOffer = "Pre-Approved settlement offer";
+const String kSettlementApproved = "Settlement approved";
+const String kLegalInitiated = "Legal initiated";
+const String kNACHActive = "NACH Active";
+const String kNonStarter = "Non Starter";
+const String k30PlusMonthOnBook = "30+6 Month on Book";
+const String kStabilized = "Stabilized";
+const String kPartiallyPaid = "Partially Paid";
+const String kLast2MonthsNoMovement = "Last 2 months no movement";
+const String kFrequencyOfPayments = "Frequency of payments";
+const String kLast3MonthsNoMovement = "Last 3 months no movement";
+
+const String kKeyFrequencyOfPayments = "frequencyOfPayments";
+const String kKeyAgeing = "ageing";
+
+const String kMonthly = "Monthly";
+const String kQuarterly = "Quarterly";
+const String kHalfYearly = "Half-yearly";
+
+const String kDueDateAscending = "Due date (Ascending)";
+const String kDueDayAscending = "Due day (Ascending)";
+const String kAgeingHighToLow = "Ageing (High to low)";
+const String kTotalOverdueAmountHighToLow =
+    "Total Overdue Amount (High to low)";
+
+const String kMapKeyCollectionStatus = "CollectionStatus";
+const String kMapKeyAgeing = "Ageing";
+const String kMapKeyRollRate = "Rollrate";
+const String kMapKeyActions = "Actions";
+const String kMapKeyFrequencyOfPayments = "frequencyOfPayments";
+const String kMapKeySortBy = "sortBy";
+const String kMapKeyRiskRating = "RiskRating";
 //Contact Number Types:
 const String kPrimary = "Primary";
 const String kAlternateNumber = "Alternate Number";
 const String kOfficeNumber = "Office Number";
 const String kRepresentativeMobileNo = "Representative Number";
 const String kMobile = "Mobile";
+
+//Filters
+const String afcText = "AFC";
+const String rollBackText = "Rollback";
+const String openPTPText = "Open PTP";
+const String brokenPTPText = "Broken PTP";
+const String newAllocationText = "New Allocations";
+const String followUpText = "Follow Up";
+const String nbdText = "NPA by Definition (NBD)";
+const String fullyPaidText = "Fully Paid";
+const String forwardFlowText = "Forward flow";
+const String unpaidThisMonthText = "Unpaid for this month";
+const String normalisedText = "Normal flow";
+const String supervisorVisitNeededText = "Supervisor Visit Needed";
+const String preApprovedSettlementOfferText = "Pre-Approved settlement offer";
+const String approvedSettlementText = "Settlement approved";
+const String legalInitiatedText = "Legal initiated";
+const String nachActiveText = "NACH Active";
+const String nonStarterText = "Non Starter";
+const String monthOnBook36Text = "30+6 Month on Book";
+const String stabilisedText = "Stabilized";
+const String partiallyPaidText = "Partially Paid";
+const String lastTwoMonthNoMovementText = "Last 2 months no movement";
+const String frequencyText = "Frequency of payments";
+const String lastThreeMonthNoMovementText = "Last 3 months no movement";

@@ -14,7 +14,7 @@ class MockRealmResults<T> extends Mock implements RealmResults<T> {}
 
 void main() {
 
-  group('Allocated Accounts Local Db DataSource', () {
+  group("Allocated Accounts Local Db DataSource", () {
     late AllocatedAccountsDbDataSourceImpl dataSource;
     late MockRealm mockRealm;
     late MockRealmResults<AllocatedAccountDB> mockResults;
@@ -25,13 +25,13 @@ void main() {
       dataSource = AllocatedAccountsDbDataSourceImpl(mockRealm);
     });
 
-    test('fetchAccountListing should return a list of AllocatedAccountDB', () {
+    test("fetchAccountListing should return a list of AllocatedAccountDB", () {
       // Arrange
       const currentPage = 1;
       const itemsPerPage = 10;
       final mockAccountList = [];
 
-      when(() => mockRealm.query<AllocatedAccountDB>('unpaidThisMonth = true'))
+      when(() => mockRealm.query<AllocatedAccountDB>("unpaidThisMonth = true"))
           .thenAnswer((_) => mockResults);
 
       when(() => mockRealm.query<AllocatedAccountDB>(
@@ -67,7 +67,7 @@ void main() {
     });
 
     test(
-        'fetchAccountListing should return an empty list if no data is available',
+        "fetchAccountListing should return an empty list if no data is available",
             () {
           // Arrange
           final mockAccountList = [

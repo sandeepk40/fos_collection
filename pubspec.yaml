@@ -33,6 +33,8 @@ dependencies:
   logger: 0.0.1
   dotted_border: ^2.1.0
   image_picker:
+  flutter_localizations:
+    sdk: flutter
 
 dev_dependencies:
   golden_toolkit: 0.15.0
@@ -51,6 +53,7 @@ dev_dependencies:
 # The following section is specific to Flutter packages.
 flutter:
   uses-material-design: true
+  generate: true
   assets:
     - ../assets/lang/en.json
   fonts:

@@ -14,6 +14,7 @@ import "../../../../network/network_client.dart";
 import "package:intl/intl.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
+import "../../../../../core/constants/app_strings.dart";
 
 class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
   final NetworkConnectivityInfo networkInfo;
@@ -24,22 +25,22 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
       {required this.networkInfo,
       required this.accountListingDbDataSource,
       AllocatedAccountApi? allocatedAccountApi}) {
-    _allocatedAccountApi =
-        allocatedAccountApi ?? AllocatedAccountApi(CollectionNetworkClient().dio);
+    _allocatedAccountApi = allocatedAccountApi ??
+        AllocatedAccountApi(CollectionNetworkClient().dio);
   }
 
   AllocatedAccountDataEntity fetchAllocatedAccountListingOffline(
       {AllocatedAccountsReqEntity? accountListingReqModel}) {
-
-    Map<String, String?>? query = accountListingReqModel?.filterSortAttributes?.cast<String, String?>();
+    Map<String, String?>? query =
+        accountListingReqModel?.filterSortAttributes?.cast<String, String?>();
 
     List<AllocatedAccountDB> accountList =
         accountListingDbDataSource.fetchAccountListing(
             accountListingReqModel?.pageNumber ?? 0,
-            accountListingReqModel?.pageSize ?? AllocatedAccountsConstants.kPageSize,
+            accountListingReqModel?.pageSize ??
+                AllocatedAccountsConstants.kPageSize,
             query,
-            searchText: accountListingReqModel?.searchText
-        );
+            searchText: accountListingReqModel?.searchText);
 
     List<AllocatedAccountEntity> accountListEntity =
         mapAccountListingOfflineEntity(accountList);
@@ -54,27 +55,26 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
           accountListingReqModel: accountListingReqModel));
     }
     try {
-          var valueCollectionStatus = accountListingReqModel?.filterSortAttributes?["CollectionStatus"];
-          var valueAgeing = accountListingReqModel?.filterSortAttributes?["Ageing"];
-          var valueRollRate = accountListingReqModel?.filterSortAttributes?["Rollrate"];
-          var valueActions = accountListingReqModel?.filterSortAttributes?["Actions"];
-          var valueFrequencyOfPayments = accountListingReqModel?.filterSortAttributes?["frequencyOfPayments"];
-          var valueSortBy = accountListingReqModel?.filterSortAttributes?["sortBy"];
-          var valueRiskRating = accountListingReqModel?.filterSortAttributes?["RiskRating"];
+          var valueCollectionStatus = accountListingReqModel?.filterSortAttributes?[kMapKeyCollectionStatus];
+          var valueAgeing = accountListingReqModel?.filterSortAttributes?[kMapKeyAgeing];
+          var valueRollRate = accountListingReqModel?.filterSortAttributes?[kMapKeyRollRate];
+          var valueActions = accountListingReqModel?.filterSortAttributes?[kMapKeyActions];
+          var valueFrequencyOfPayments = accountListingReqModel?.filterSortAttributes?[kMapKeyFrequencyOfPayments];
+          var valueSortBy = accountListingReqModel?.filterSortAttributes?[kMapKeySortBy];
+          var valueRiskRating = accountListingReqModel?.filterSortAttributes?[kMapKeyRiskRating];
 
-        AllocatedAccountRespModel response =
-        await _allocatedAccountApi.fetchAllocatedAccounts(
-            pageNumber: accountListingReqModel?.pageNumber,
-            pageSize: accountListingReqModel?.pageSize,
-            collectionStatus: valueCollectionStatus,
-            ageing: valueAgeing,
-            rollRate: valueRollRate,
-            actions: valueActions,
-            frequencyOfPayments:valueFrequencyOfPayments,
-            riskRating:valueRiskRating,
-            sortBy: valueSortBy,
-            searchText: accountListingReqModel?.searchText
-        );
+      AllocatedAccountRespModel response =
+          await _allocatedAccountApi.fetchAllocatedAccounts(
+              pageNumber: accountListingReqModel?.pageNumber,
+              pageSize: accountListingReqModel?.pageSize,
+              collectionStatus: valueCollectionStatus,
+              ageing: valueAgeing,
+              rollRate: valueRollRate,
+              actions: valueActions,
+              frequencyOfPayments: valueFrequencyOfPayments,
+              riskRating: valueRiskRating,
+              sortBy: valueSortBy,
+              searchText: accountListingReqModel?.searchText);
 
       switch (checkResponseStatus(response.status)) {
         case APIStatus.success:
@@ -98,7 +98,8 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             accountName:
                 '${account.firstName.toString()} ${(account.middleName ?? "")} ${account.lastName}',
             amount: CommonUtils.formatAmountWithCommas(account.amount),
-            currentDemand: CommonUtils.formatAmountWithCommas(account.currentDemand ?? 0),
+            currentDemand:
+                CommonUtils.formatAmountWithCommas(account.currentDemand ?? 0),
             riskType: CommonUtils.getRiskType(account.riskRating),
             dDate: account.dDate != null
                 ? DateFormat(DateTimeHelper.dateFormat_ddMMMyyyy)
@@ -126,16 +127,18 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             loanAccountNumber: account.loanAccountNumber,
             accountName: account.firstName.toString() +
                 (account.middleName ?? "") +
-                account.lastName,
-            amount: CommonUtils.formatAmountWithCommas((account.accountStatus.toString() == CaseType.DL.name)
-                ? account.disposalLossAmount != null
-                    ? account.disposalLossAmount ?? 0
-                    : 0
-                : account.overdueDemand != null
-                    ? account.overdueDemand ?? 0
-                    : 0),
-            currentDemand: CommonUtils.formatAmountWithCommas(account.currentDemand ?? 0),
-            riskType: CommonUtils.getRiskType(account.riskRating),
+                account.lastName! ?? "",
+            amount: CommonUtils.formatAmountWithCommas(
+                (account.accountStatus.toString() == CaseType.DL.name)
+                    ? account.disposalLossAmount != null
+                        ? account.disposalLossAmount ?? 0
+                        : 0
+                    : account.overdueDemand != null
+                        ? account.overdueDemand ?? 0
+                        : 0),
+            currentDemand:
+                CommonUtils.formatAmountWithCommas(account.currentDemand ?? 0),
+            riskType: CommonUtils.getRiskType(account.riskRating ?? ""),
             dDate: (account.accountStatus == CaseType.DL.name)
                 ? account.disposalLossDate != null
                     ? account.disposalLossDate ?? ""
@@ -154,9 +157,9 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                 account.lastEMIDate != null ? account.lastEMIDate ?? "" : "",
             caseType: CaseType.values.byName(account.accountStatus.toString()),
             riskRatingText:
-                CommonUtils.getRiskType(account.riskRating).riskTypeText,
-            riskRatingColor:
-                CommonUtils.getRiskType(account.riskRating).riskTypeColor))
+                CommonUtils.getRiskType(account.riskRating ?? "").riskTypeText,
+            riskRatingColor: CommonUtils.getRiskType(account.riskRating ?? "")
+                .riskTypeColor))
         .toList();
   }
 }

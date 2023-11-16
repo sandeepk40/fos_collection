@@ -2,6 +2,7 @@ import "dart:async";
 
 import "package:bloc/bloc.dart";
 import "package:equatable/equatable.dart";
+import "package:flutter/foundation.dart";
 import "../../data/datasource/remote/account_details_api.dart";
 import "../../data/model/account_details_request_model.dart";
 import "../../data/repository_imp/account_details_repository_impl.dart";
@@ -26,7 +27,8 @@ class AccountDetailsBloc
     accountDetailsRepository = accountDetailsRepo ??
         AccountDetailsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
-            accountDetailsApi: AccountDetailsApi(CollectionNetworkClient().dio));
+            accountDetailsApi:
+                AccountDetailsApi(CollectionNetworkClient().dio));
     on<GetAccountDetailsEvent>(_getAccountDetails);
     on<AccountAccordionExpandEvent>(_onExpansionChanged);
   }
@@ -44,11 +46,12 @@ class AccountDetailsBloc
     }
   }
 
-  void _onExpansionChanged(
+  FutureOr<void> _onExpansionChanged(
       AccountAccordionExpandEvent event, Emitter<AccountDetailsState> emit) {
     List<AccordionEntity> accordions = [];
     accordions.addAll(accountDetailsEntity?.accordionsEntity ?? []);
-    accordions[event.accordionIndex].isExpanded = event.isExpanded;
+    accordions[event.accordionIndex] =
+        accordions[event.accordionIndex].copyWith(isExpanded: event.isExpanded);
     accountDetailsEntity =
         accountDetailsEntity?.copyWith(accordionsEntity: accordions);
     emit(AccountDetailsCompletedState(

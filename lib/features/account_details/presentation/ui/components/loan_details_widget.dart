@@ -1,9 +1,8 @@
-import "dart:collection";
 
 import "package:dls/assets/constants.dart";
 import "package:flutter/material.dart";
-import 'package:fos_collection/core/constants/app_strings.dart';
-import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
+import "../../../../../core/constants/app_strings.dart";
+import "../../../domain/entities/account_details_entity.dart";
 import "../repayment_schedule_view.dart";
 import "no_data_found_widget.dart";
 import "table_widget.dart" as tableWidget;

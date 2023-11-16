@@ -163,6 +163,8 @@ void main() {
     mockAccountDetailsRepository = MockAccountDetailsRepository();
     accountDetailsBloc = AccountDetailsBloc(mockAccountDetailsRepository);
     accountDetailsEntity = getAccountDetails();
+    accountDetailsEntity = accountDetailsEntity.copyWith(
+        accordionsEntity: accountDetailsEntity.getAccordions());
   });
 
   tearDown(() {
@@ -184,24 +186,23 @@ void main() {
           accountDetailsRequestModel: accountDetailsRequestModel));
     });
 
-    // NOTE:Fix It
-    // test(
-    //     'emits AccountDetailsCompletedState when GetAccountDetailsEvent is added',
-    //     () async {
-    //   when(() => mockAccountDetailsRepository.fetchAccountDetails(
-    //           accountDetailsRequestModel: accountDetailsRequestModel))
-    //       .thenAnswer((_) => Future.value(
-    //             Success(accountDetailsEntity),
-    //           ));
-    //   accountDetailsBloc.add(GetAccountDetailsEvent(
-    //       accountDetailsRequestModel: accountDetailsRequestModel));
-    //   final expectedStates = [
-    //     AccountDetailsInitialState(),
-    //     AccountDetailsCompletedState(
-    //         accountDetailsEntity: accountDetailsEntity),
-    //   ];
-    //   expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
-    // });
+    test(
+        'emits AccountDetailsCompletedState when GetAccountDetailsEvent is added',
+        () async {
+      when(() => mockAccountDetailsRepository.fetchAccountDetails(
+              accountDetailsRequestModel: accountDetailsRequestModel))
+          .thenAnswer((_) => Future.value(
+                Success(accountDetailsEntity),
+              ));
+      accountDetailsBloc.add(GetAccountDetailsEvent(
+          accountDetailsRequestModel: accountDetailsRequestModel));
+      final expectedStates = [
+        AccountDetailsInitialState(),
+        AccountDetailsCompletedState(
+            accountDetailsEntity: accountDetailsEntity),
+      ];
+      expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
+    });
 
     test("emits AccountDetailsFailedState when GetAccountDetailsEvent is added",
         () async {
@@ -220,34 +221,35 @@ void main() {
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
     });
 
-    // NOTE:Fix It
-    // test(
-    //     'emits AccountDetailsCompletedState when AccountAccordionExpandEvent '
-    //     ' with is Expanded true is added', () async {
-    //   accountDetailsEntity = getAccountDetails(isExpanded: true);
-    //   accountDetailsBloc.accountDetailsEntity = accountDetailsEntity;
-    //   accountDetailsBloc.add(const AccountAccordionExpandEvent(
-    //       isExpanded: true, accordionIndex: 0));
-    //   final expectedStates = [
-    //     AccountDetailsCompletedState(
-    //         accountDetailsEntity: accountDetailsEntity),
-    //   ];
-    //   expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
-    // });
+    test(
+        'emits AccountDetailsCompletedState when AccountAccordionExpandEvent '
+        ' with is Expanded true is added', () async {
+      accountDetailsEntity.accordionsEntity![0] =
+          accountDetailsEntity.accordionsEntity![0].copyWith(isExpanded: true);
+      accountDetailsBloc.accountDetailsEntity = accountDetailsEntity;
+      accountDetailsBloc.add(const AccountAccordionExpandEvent(
+          isExpanded: true, accordionIndex: 0));
 
-    // NOTE:Fix It
-    // test(
-    //     'emits AccountDetailsCompletedState when AccountAccordionExpandEvent '
-    //     ' with is Expanded false is added', () {
-    //   accountDetailsEntity = getAccountDetails(isExpanded: false);
-    //   accountDetailsBloc.accountDetailsEntity = accountDetailsEntity;
-    //   accountDetailsBloc.add(const AccountAccordionExpandEvent(
-    //       isExpanded: false, accordionIndex: 0));
-    //   final expectedStates = [
-    //     AccountDetailsCompletedState(
-    //         accountDetailsEntity: accountDetailsEntity),
-    //   ];
-    //   expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
-    // });
+      final expectedStates = [
+        AccountDetailsCompletedState(
+            accountDetailsEntity: accountDetailsEntity),
+      ];
+      expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        'emits AccountDetailsCompletedState when AccountAccordionExpandEvent '
+        ' with is Expanded false is added', () {
+      accountDetailsEntity.accordionsEntity![0] =
+          accountDetailsEntity.accordionsEntity![0].copyWith(isExpanded: false);
+      accountDetailsBloc.accountDetailsEntity = accountDetailsEntity;
+      accountDetailsBloc.add(const AccountAccordionExpandEvent(
+          isExpanded: false, accordionIndex: 0));
+      final expectedStates = [
+        AccountDetailsCompletedState(
+            accountDetailsEntity: accountDetailsEntity),
+      ];
+      expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
+    });
   });
 }

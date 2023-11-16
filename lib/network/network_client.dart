@@ -22,21 +22,21 @@ class CollectionNetworkClient {
   }
 
   CollectionNetworkClient._internal() {
-    var cfg = Config.manager;
+    var config = Config.manager;
     late String baseUrl;
 
-    baseUrl = "https://api-dev.mmfsl.com/";
-    _rsaKey = cfg.get(ConfigKeys.rsaKey);
+    baseUrl = "https://api-dev.mmfsl.com/"; //TODO config.get(ConfigKeys.collectionBaseUrl);.
+    _rsaKey = config.get(ConfigKeys.rsaKey);
     isEncryptionEnabled =
-        cfg.get(ConfigKeys.isEncryptionEnabled) == "false" ? false : true;
+    config.get(ConfigKeys.isEncryptionEnabled) == "false" ? false : true;
 
     _dio = Dio(
       BaseOptions(
         baseUrl: baseUrl,
         connectTimeout: Duration(
-            milliseconds: int.parse(cfg.get(ConfigKeys.connectTimeOut))),
+            milliseconds: int.parse(config.get(ConfigKeys.connectTimeOut))),
         receiveTimeout: Duration(
-            milliseconds: int.parse(cfg.get(ConfigKeys.receiveTimeOut))),
+            milliseconds: int.parse(config.get(ConfigKeys.receiveTimeOut))),
       ),
     );
 

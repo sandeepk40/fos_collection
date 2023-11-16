@@ -6,8 +6,8 @@ import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:fos_collection/features/account_filter/domain/entities/category_entity.dart";
-import "package:fos_collection/features/account_filter/presentation/bloc/allocated_accounts_filter_bloc.dart";
+import "../../../account_filter/domain/entities/category_entity.dart";
+import "../../../account_filter/presentation/bloc/allocated_accounts_filter_bloc.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/extensions/context_extensions.dart";
 import "../../../account_details/presentation/ui/accounts_details_screen.dart";
@@ -332,7 +332,7 @@ class _NoDataFoundWidget extends StatelessWidget {
     return Expanded(
       child: Center(
         child: Text(
-          "${AllocatedAccountsConstants.kNodataFound} $searchText",
+          "${AllocatedAccountsConstants.kNoDataFound} $searchText",
           style: Theme.of(context).textTheme.titleMedium,
         ),
       ),
@@ -341,9 +341,9 @@ class _NoDataFoundWidget extends StatelessWidget {
 }
 
 class FilterWidget extends StatelessWidget {
-  List<CategoryEntity> filterList;
+  final List<CategoryEntity> filterList;
 
-  FilterWidget(this.filterList, {super.key});
+  const FilterWidget(this.filterList, {super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -366,7 +366,7 @@ class FilterWidget extends StatelessWidget {
             BlocProvider.of<AllocatedAccountsBloc>(context);
 
         var mapFilter = <String, String?>{};
-        value.forEach((element) {
+        for (var element in value) {
           final List<String>? subCategory = element.subCategories
               ?.where((element) => element.isSelected)
               .toList()
@@ -378,12 +378,12 @@ class FilterWidget extends StatelessWidget {
           } else {
             mapFilter[element.type] = null;
           }
-        });
+        }
 
         bloc.add(ResetAllocatedAccountListEvent());
         bloc.add(GetAllocatedAccountsEvent(
             accountListingReqModel: AllocatedAccountsReqEntity(
-                lastSynchDate: 20231031,
+                lastSynchDate: 20231031,//TOD - FIX it
                 pageNumber: 1,
                 pageSize: 20,
                 filterSortAttributes: mapFilter,

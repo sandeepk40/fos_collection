@@ -2,7 +2,6 @@ import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
-import "package:fos_collection/features/ptp_mom/presentation/ui/record_ptp_mom_screen.dart";
 import 'package:fos_collection/core/collection_enums.dart';
 import 'package:fos_collection/core/constants/app_colors.dart';
 import 'package:fos_collection/core/constants/app_strings.dart';
@@ -29,8 +28,6 @@ class CustomerDetailsWidget extends StatelessWidget {
       color: context
           .getColor(AppColor.primary_white), // Set the card to transparent
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        mainAxisSize: MainAxisSize.max,
         children: [
           ListTile(
             tileColor: kLightGreyColor,
@@ -99,6 +96,28 @@ class CustomerDetailsWidget extends StatelessWidget {
                                 context, accountDetailsEntity);
                           }
                         }
+                        break;
+                      case ContactActionItemType.whatsApp:
+                        // TODO: Handle this case.
+                        break;
+                      case ContactActionItemType.sms:
+                        // TODO: Handle this case.
+                        break;
+                      case ContactActionItemType.location:
+                        // TODO: Handle this case.
+                        break;
+                      case ContactActionItemType.viewStatCard:
+                        // TODO: Handle this case.
+                        break;
+                      case ContactActionItemType.recordPTPMOM:
+                        // TODO: Handle this case.
+                        break;
+                      case ContactActionItemType.collectPayment:
+                        // TODO: Handle this case.
+                        break;
+                      case ContactActionItemType.paymentLink:
+                        // TODO: Handle this case.
+                        break;
                     }
                   },
                   label: accountDetailsEntity.customerDetailsEntity

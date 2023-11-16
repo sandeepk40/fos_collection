@@ -17,7 +17,7 @@ enum SubFilterTypeEnum {
 
 class FilterScreen extends StatefulWidget {
   List<CategoryEntity>? listOfFilterData;
-  Function(int count) updateCounter;
+  final Function(int count) updateCounter;
 
   FilterScreen(this.updateCounter, this.listOfFilterData, {Key? key})
       : super(key: key);
@@ -34,9 +34,9 @@ class _FilterScreenState extends State<FilterScreen> {
 
   @override
   void initState() {
+    super.initState();
     filterBloc = BlocProvider.of<AllocatedAccountsFilterBloc>(context);
     filterBloc.add(FetchAllocatedAccountsFilterDataEvent());
-    super.initState();
   }
 
   @override
@@ -65,7 +65,7 @@ class _FilterScreenState extends State<FilterScreen> {
                   const Expanded(
                       child: Center(
                           child: Text(
-                            FILTER_AND_SORT,
+                            kFilterAndSort,
                     style: AppFonts.georamaSemiBold16,
                   ))),
                   IconButton(
@@ -86,7 +86,7 @@ class _FilterScreenState extends State<FilterScreen> {
                 decoration: BoxDecoration(color: Colors.grey),
               ),
             ),
-            widget.listOfFilterData?.length == 0
+            widget.listOfFilterData!.isEmpty
                 ? const Expanded(
                     child: Align(
                         alignment: FractionalOffset.center,
@@ -95,7 +95,9 @@ class _FilterScreenState extends State<FilterScreen> {
                         )))
                 : _buildExpanded(),
             const Padding(
-              padding: EdgeInsets.only(left: Constants.kBorderRadius16, right: Constants.kBorderRadius16),
+              padding: EdgeInsets.only(
+                  left: Constants.kBorderRadius16,
+                  right: Constants.kBorderRadius16),
               child: SizedBox(
                 height: Constants.kSize1_2,
                 width: double.infinity,
@@ -108,8 +110,8 @@ class _FilterScreenState extends State<FilterScreen> {
               applyFilters: _applyFilter,
               clearAll: _clearAll,
               disabled: checkClearAllEnabled(),
-              strApply: APPLY,
-              strClearAll: CLEAR_ALL,
+              strApply: kApply,
+              strClearAll: kClearAll,
             )
           ],
         ),
@@ -130,10 +132,6 @@ class _FilterScreenState extends State<FilterScreen> {
   }
 
   void _clearAll() {
-    widget.updateCounter(0);
-    //call the api to get to refresh complete screen
-    BlocProvider.of<AllocatedAccountsFilterBloc>(context)
-        .add(ClearAllAllocatedAccountsFilterDataEvent());
     setState(() {
       for (var element in widget.listOfFilterData ?? []) {
         element.subCategories?.forEach((element2) {
@@ -153,16 +151,16 @@ class _FilterScreenState extends State<FilterScreen> {
 
   void _onSubFilterUpdated() {
     setState(() {
-      widget.updateCounter(getSelectedFIlterCount());
+      widget.updateCounter(getSelectedFilterCount());
     });
   }
 
-  int getSelectedFIlterCount(){
+  int getSelectedFilterCount(){
     int counter = 0;
     for (var element in widget.listOfFilterData ?? []) {
       element.filterSelectedCount = 0;
       element.subCategories?.forEach((element2) {
-        if(element.type.toLowerCase() != "sortby") {
+        if(element.type.toLowerCase() != kSortByKey) {
           if (element2.isSelected) {
             counter++;
             element.filterSelectedCount = element.filterSelectedCount + 1;
@@ -173,15 +171,13 @@ class _FilterScreenState extends State<FilterScreen> {
     return counter;
   }
 
-  bool checkClearAllEnabled(){
+  bool checkClearAllEnabled() {
     bool isClearAllEnabled = false;
     for (var element in widget.listOfFilterData ?? []) {
-     // element.filterSelectedCount = 0;
-      element.subCategories?.forEach((element2) {
-          if (element2.isSelected) {
-            isClearAllEnabled = true;
-          }
-      });
+      if (element.filterSelectedCount > 0) {
+        isClearAllEnabled = true;
+        break;
+      }
     }
     return !isClearAllEnabled;
   }

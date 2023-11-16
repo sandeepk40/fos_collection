@@ -1,6 +1,8 @@
-import "package:fos_collection/core/constants/app_constants.dart";
-import "package:fos_collection/features/allocated_accountsync/data/models/allocated_account_db.dart";
+import "../../../../../core/constants/app_constants.dart";
+import "../../../../allocated_accountsync/data/models/allocated_account_db.dart";
 import "package:realm/realm.dart";
+
+import "../../../../../core/constants/app_strings.dart";
 
 abstract class AllocatedAccountsDbDataSource {
   List<AllocatedAccountDB> fetchAccountListing(
@@ -11,29 +13,29 @@ abstract class AllocatedAccountsDbDataSource {
 class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
   late Realm realm;
   final Map<String, String> mapFilterFieldAndValues = {
-    "afc": "AFC",
-    "rollBack": "Rollback",
-    "openPTP": "Open PTP",
-    "brokenPTP": "Broken PTP",
-    "newAllocation": "New Allocations",
-    "followUp": "Follow Up",
-    "nbd": "NPA by Definition (NBD)",
-    "fullyPaid": "Fully Paid",
-    "forwardFlow": "Forward flow",
-    "unpaidThisMonth": "Unpaid for this month",
-    "normalised": "Normal flow",
-    "supervisorVisitNeeded": "Supervisor Visit Needed",
-    "preApprovedSettlementOffer": "Pre-Approved settlement offer",
-    "approvedSettlement": "Settlement approved",
-    "legalInitiated": "Legal initiated",
-    "nachActive": "NACH Active",
-    "nonStarter": "Non Starter",
-    "monthOnBook36": "30+6 Month on Book",
-    "stabilised": "Stabilized",
-    "partiallyPaid": "Partially Paid",
-    "lastTwoMonthNoMovement": "Last 2 months no movement",
-    "frequency": "Frequency of payments",
-    "lastThreeMonthNoMovement": "Last 3 months no movement"
+    kColumnAFC: kAFC,
+    kColumnRollBack: kRollback,
+    kColumnOpenPTP: kOpenPTP,
+    kColumnBrokenPTP: kBrokenPTP,
+    kColumnNewAllocation: kNewAllocations,
+    kColumnFollowUp: kFollowUp,
+    kColumnNBD: kNBD,
+    kColumnFullyPaid: kFullyPaid,
+    kColumnForwardFlow: kForwardFlow,
+    kColumnUnpaidMonth: kUnPaidForThisMonth,
+    kColumnNormalised: kNormalFlow,
+    kColumnSupervisorVisitNeeded: kSuperVisorVisitNeeded,
+    kColumnPreApprovedSettlementOffer: kPreApprovedSettlementOffer,
+    kColumnApprovedSettlement: kSettlementApproved,
+    kColumnLegalInitiated: kLegalInitiated,
+    kColumnNACHActive: kNACHActive,
+    kColumnNonStarter: kNonStarter,
+    kColumnMonthOnBook36: k30PlusMonthOnBook,
+    kColumnStabilised: kStabilized,
+    kColumnPartiallyPaid: kPartiallyPaid,
+    kColumnLastTwoMonthNoMovement: kLast2MonthsNoMovement,
+    kColumnFrequency: kFrequencyOfPayments,
+    kColumnLastThreeMonthNoMovement: kLast3MonthsNoMovement
   };
 
   AllocatedAccountsDbDataSourceImpl([Realm? realmObject]) {
@@ -60,7 +62,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
     }
     if (searchText != null && searchText.isNotEmpty) {
       final filteredResult = realm.query<AllocatedAccountDB>(
-        "hpaNumber == \$0 OR vehicleRegNumber == \$0 LIMIT(1)",
+        "$kColumnHPANumber == \$0 OR $kColumnVehicleRegNumber == \$0 LIMIT(1)",
         [searchText],
       ).toList();
       return filteredResult;
@@ -68,46 +70,50 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
     return buildSortDefaultQuery();
   }
 
+  //tODO - RAMPAL - REVISIT US
   List<AllocatedAccountDB> buildSortDefaultQuery() {
     List<AllocatedAccountDB> listAllocatedAccounts = [];
     String buildQuery = "";
 
-    var accountListAll = realm.all<AllocatedAccountDB>().toList();
-
-    buildQuery = "unpaidThisMonth = true";
+    buildQuery = "$kColumnUnpaidMonth = true";
     var accountListUnpaid =
         realm.query<AllocatedAccountDB>(buildQuery).toList();
     listAllocatedAccounts.addAll(sortByDateAmount(accountListUnpaid));
 
-    buildQuery = 'partiallyPaid = true AND frequency = "Monthly"';
+    buildQuery =
+        '$kColumnPartiallyPaid = true AND $kColumnFrequency = "$kMonthly"';
     var accountListPartially =
         realm.query<AllocatedAccountDB>(buildQuery).toList();
     listAllocatedAccounts.addAll(sortByDateAmount(accountListPartially));
 
-    buildQuery = 'partiallyPaid = true AND frequency = "Quarterly"';
-    var accountListPartiallyQuartely =
+    buildQuery =
+        '$kColumnPartiallyPaid = true AND $kColumnFrequency = "$kQuarterly"';
+    var accountListPartiallyQuarterly =
         realm.query<AllocatedAccountDB>(buildQuery).toList();
     listAllocatedAccounts
-        .addAll(sortByDateAmount(accountListPartiallyQuartely));
+        .addAll(sortByDateAmount(accountListPartiallyQuarterly));
 
-    buildQuery = 'partiallyPaid = true AND frequency = "Half-yearly"';
+    buildQuery =
+        '$kColumnPartiallyPaid = true AND $kColumnFrequency = "$kHalfYearly"';
     var accountListPartiallyHalfYearly =
         realm.query<AllocatedAccountDB>(buildQuery).toList();
     listAllocatedAccounts
         .addAll(sortByDateAmount(accountListPartiallyHalfYearly));
 
-    buildQuery = 'fullyPaid = true AND frequency = "Monthly"';
+    buildQuery = '$kColumnFullyPaid = true AND $kColumnFrequency = "$kMonthly"';
     var accountListFullyPaid =
         realm.query<AllocatedAccountDB>(buildQuery).toList();
     listAllocatedAccounts.addAll(sortByDateAmount(accountListFullyPaid));
 
-    buildQuery = 'fullyPaid = true AND frequency = "Quarterly"';
-    var accountListFullyPaidQuartely =
+    buildQuery =
+        '$kColumnFullyPaid = true AND $kColumnFrequency = "$kQuarterly"';
+    var accountListFullyPaidQuarterly =
         realm.query<AllocatedAccountDB>(buildQuery).toList();
     listAllocatedAccounts
-        .addAll(sortByDateAmount(accountListFullyPaidQuartely));
+        .addAll(sortByDateAmount(accountListFullyPaidQuarterly));
 
-    buildQuery = 'fullyPaid = true AND frequency = "Half-yearly"';
+    buildQuery =
+        '$kColumnFullyPaid = true AND $kColumnFrequency = "$kHalfYearly"';
     var accountListFullyPaidHalfYearly =
         realm.query<AllocatedAccountDB>(buildQuery).toList();
     listAllocatedAccounts
@@ -138,16 +144,17 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
     query?.forEach((key, value) {
       if (value != null) {
         var valueList = value.toString().split(",");
-        valueList.forEach((element) {
+        for (var element in valueList) {
           var elementValue = element.trim();
-          if (key.toString().toLowerCase() == "riskRating".toLowerCase()) {
-            buildQuery += "riskRating = '$elementValue' OR ";
+          if (key.toString().toLowerCase() ==
+              "$kColumnRiskRating".toLowerCase()) {
+            buildQuery += "$kColumnRiskRating = '$elementValue' OR ";
           } else if (key.toString().toLowerCase() ==
-              "frequencyOfPayments".toLowerCase()) {
-            buildQuery += "frequency = '$elementValue' OR ";
-          } else if (key.toString().toLowerCase() == "ageing") {
-            buildQuery += formRange("ageing", elementValue);
-          } else if (key.toString().toLowerCase() == "sortby") {
+              "$kKeyFrequencyOfPayments".toLowerCase()) {
+            buildQuery += "$kColumnFrequency = '$elementValue' OR ";
+          } else if (key.toString().toLowerCase() == "$kKeyAgeing") {
+            buildQuery += formRange("$kKeyAgeing", elementValue);
+          } else if (key.toString().toLowerCase() == "$kSortByKey") {
             // ignore
           } else {
             if (dbEntries.contains(elementValue)) {
@@ -155,11 +162,11 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
               buildQuery += "$columName = true OR ";
             }
           }
-        });
+        }
       }
     });
 
-    if (buildQuery.endsWith("OR ")) {
+    if (buildQuery.trim().endsWith("OR")) {
       buildQuery = buildQuery.substring(0, buildQuery.length - 3);
     }
     var valueOfSortBy = query?["sortBy"] as String?;
@@ -184,8 +191,8 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
       var startRange = int.parse(range[0]);
       var endRange = int.parse(range[1]);
       var list = [for (var i = startRange; i <= endRange; i++) i];
-      var queryReange = list.join(",");
-      return "$columnName IN {$queryReange} OR ";
+      var queryRange = list.join(",");
+      return "$columnName IN {$queryRange} OR ";
     } else if (value.toString().contains("+")) {
       var range = value.toString().replaceAll("+", "");
       var rangeInt = int.parse(range);
@@ -198,18 +205,17 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
   }
 
   String sortBy(value) {
-    if (value.toString().toLowerCase() ==
-        "Due date (Ascending)".toLowerCase()) {
-      return " TRUEPREDICATE SORT (dDate ASC)";
+    if (value.toString().toLowerCase() == "$kDueDateAscending".toLowerCase()) {
+      return " TRUEPREDICATE SORT ($kColumnDueDate ASC)";
     } else if (value.toString().toLowerCase() ==
-        "Due day (Ascending)".toLowerCase()) {
-      return " TRUEPREDICATE SORT (dDay ASC)";
+        "$kDueDayAscending".toLowerCase()) {
+      return " TRUEPREDICATE SORT ($kColumnDueDay ASC)";
     } else if (value.toString().toLowerCase() ==
-        "Ageing (High to low)".toLowerCase()) {
-      return " TRUEPREDICATE SORT (ageing DESC)";
+        "$kAgeingHighToLow".toLowerCase()) {
+      return " TRUEPREDICATE SORT ($kKeyAgeing DESC)";
     } else if (value.toString().toLowerCase() ==
-        "Total Overdue Amount (High to low)".toLowerCase()) {
-      return " TRUEPREDICATE SORT (amount DESC)";
+        "$kTotalOverdueAmountHighToLow".toLowerCase()) {
+      return " TRUEPREDICATE SORT ($kColumnAmount DESC)";
     } else {
       return "";
     }

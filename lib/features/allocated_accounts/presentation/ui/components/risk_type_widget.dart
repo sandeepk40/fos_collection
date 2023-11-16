@@ -46,7 +46,7 @@ class RiskTypeWidget extends StatelessWidget {
               ),
         isCCReferred
             ? const CCReferredTagWidget(
-                text: AllocatedAccountsConstants.kCcReffered,
+                text: AllocatedAccountsConstants.kCcReferred,
                 statusFillColor: AppColor.primary_black,
                 isLeftClip: true,
               )

@@ -18,9 +18,7 @@ import "linked_loan_entity.dart";
 import "loan_details_entity.dart";
 import "payment_history_entity.dart";
 
-class AccountDetailsEntity
-   extends  Equatable
-{
+class AccountDetailsEntity extends Equatable {
   String? hpaNumber;
   CustomerDetailsEntity? customerDetailsEntity;
   List<PaymentHistoryEntity>? paymentHistoryEntity;

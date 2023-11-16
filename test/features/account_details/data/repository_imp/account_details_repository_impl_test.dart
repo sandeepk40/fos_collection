@@ -120,31 +120,120 @@ void main() {
     test("Account Details Success Response", () async {
       List<AccountDetailsData> dataList = [];
       var responseModel = AccountDetailsData(
-        loanAccountNumber: "",
-        coBorrowers: [
-          CoBorrowers(
-            firstName: "",
-            middleName: "",
-            lastName: "",
-          )
-        ],
-        primaryBorrower: PrimaryBorrower(
-            firstName: "",
-            middleName: "",
-            lastName: "",
-            clusterId: "",
-            segmentSubType: "",
-            segment: "",
-            isIndividual: true,
-            photo: "",
-            fatherName: "",
-            representativeName: "",
-            representativeMobileNo: "",
-            representativeDesignation: "",
-            representativeEmail: "",
-            constitution: "",
-            entityName: ""),
-      );
+          loanAccountNumber: "",
+          coBorrowers: [
+            CoBorrowers(
+              firstName: "",
+              middleName: "",
+              lastName: "",
+            )
+          ],
+          guarantors: [
+            Guarantors(
+                permanentAddress: Address(
+                    addressLine2: "",
+                    state: "",
+                    city: "",
+                    type: "",
+                    addressLine1: ""),
+                firstName: "",
+                contactAddress: [
+                  Address(
+                      type: "",
+                      city: "",
+                      state: "",
+                      addressLine2: "",
+                      addressLine1: "")
+                ],
+                contactNumber: [
+                  ContactNumber(type: "", phoneNumber: "")
+                ]),
+          ],
+          primaryBorrower: PrimaryBorrower(
+              firstName: "",
+              middleName: "",
+              lastName: "",
+              clusterId: "",
+              segmentSubType: "",
+              segment: "",
+              isIndividual: true,
+              photo: "",
+              fatherName: "",
+              representativeName: "",
+              representativeMobileNo: "",
+              representativeDesignation: "",
+              representativeEmail: "",
+              constitution: "",
+              entityName: ""),
+          bureauHistory: BureauHistory(
+              productType: "",
+              offUsDefaultDate: "",
+              offUsDefaultDPD: "",
+              offUsLastPaymentAmount: 0.0,
+              offUsLastPaymentDate: "",
+              suitFiledAndWilfulDefaulter: "",
+              writtenOff: "",
+              bureauContactDetails: [
+                ContactNumber(type: "", phoneNumber: "")
+              ],
+              bureauAddress: [
+                Address(
+                    type: "",
+                    city: "",
+                    state: "",
+                    addressLine2: "",
+                    addressLine1: "")
+              ]),
+          linkedLoanDetails: [
+            LinkedLoanDetails(
+                businessLine: "",
+                amountOverdue: 0.0,
+                noOfAccounts: 0,
+                npcBdDlCaseCount: 0)
+          ],
+          loanDetails: LoanDetails(
+            loanAccountNumber: "",
+            aic: "",
+            amountCollectedTillDate: 0.0,
+            amountFinanced: "",
+            cashHandlingCharges: 0.0,
+            chequeReturnCharges: 0.0,
+            collectionPropensity: "",
+            contractStatus: "",
+            contractType: "",
+            currentDPD: "",
+            deliquencyString: "",
+            disposalLossDate: "",
+            dueDate: "",
+            dueDay: "",
+            frequency: "",
+            futureSOH: 0.0,
+            instalmentType: "",
+            legalCharges: 0.0,
+            lineOfBusiness: "",
+            loanAmount: 0.0,
+            loanDate: "",
+            loanRate: 0.0,
+            loanTenure: 0,
+            nextInstallmentAmount: 0.0,
+            nextInstallmentDate: "",
+            noOfInstallments: 0,
+            noOfInstallmentsPaid: 0,
+            npaCategory: "",
+            openingDPD: "",
+            peakAgeing: "",
+            totalOverdue: 0.0,
+            vehicleReleaseCharges: 0.0,
+            repaymentSchedule: [
+              RepaymentSchedule(
+                  installmentAmount: 0.0, installmentDate: "", installmentNo: 0)
+            ],
+          ),
+          vehicleDetails: VehicleDetails(
+              rcUpdated: true,
+              serialNumber: "",
+              vehicleColour: "",
+              vehicleManufacturingYear: ""));
       dataList.add(responseModel);
       var response = AccountDetailsResponseModel(
           status: "success",

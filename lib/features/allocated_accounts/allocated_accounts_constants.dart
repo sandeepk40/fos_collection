@@ -16,7 +16,7 @@ class AllocatedAccountsConstants {
   static const String kDlDate = "DL Date";
   static const String kLastEmiDate = "Last EMI Date";
   static const String kHpa = "HPA:";
-  static const String kCcReffered = "CC Referred";
+  static const String kCcReferred = "CC Referred";
   static const String kCases = "Cases";
   static const String kSortBy = "Sort by";
   static const String kFilter = "Filter";
@@ -28,7 +28,7 @@ class AllocatedAccountsConstants {
   static const String kVeryHighRisk = "very high risk";
   static const int kDefaultCaseValue = 0;
   static const int kDefaultValueOne = 1;
-  static const String kNodataFound = "No Data Found";
+  static const String kNoDataFound = "No Data Found";
   static const String kBackButtonLabel = "backButton";
   static const String kSearchIconLabel = "searchIcon";
   static const String kMenuIconLabel = "menuIcon";

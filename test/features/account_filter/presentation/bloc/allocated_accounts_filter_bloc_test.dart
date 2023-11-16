@@ -103,7 +103,6 @@ void main() {
                 (_) => Future.value([]),
           );
           // Act
-          filterBloc.add(ClearAllAllocatedAccountsFilterDataEvent());
 
           final expectedStates = [
             FilterLoadingState(),

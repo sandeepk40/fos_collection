@@ -1,9 +1,12 @@
+import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/theme/app_theme.dart";
 import "package:flutter/material.dart";
 import "package:flutter/src/widgets/basic.dart";
 import "package:flutter/src/widgets/container.dart";
 import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/contact_action_item_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/customer_details_entity.dart";
@@ -30,6 +33,12 @@ void main() {
       lastName: "Saxena",
       middleName: "",
       photo: "",
+      contactActionItemModelList: [
+        ContactActionItemEntity(
+            contactActionItemType: ContactActionItemType.call,
+            iconData: FOSIcons.phone_icon,
+            label: "Call")
+      ],
     );
     var borrowerDetailsEntity;
     if (isSingleContact) {
@@ -68,8 +77,7 @@ void main() {
           segmentSubType: "");
     }
     customerDetails = customerDetails.copyWith(
-        contactActionItemModelList:
-            customerDetails.getContactActionItems(isOffline: false));
+        contactActionItemModelList: customerDetails.getContactActionItems());
     AccountDetailsEntity entity = AccountDetailsEntity(
         customerDetailsEntity: customerDetails,
         borrowerDetailsEntity: borrowerDetailsEntity);

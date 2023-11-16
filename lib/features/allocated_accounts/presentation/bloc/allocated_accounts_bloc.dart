@@ -87,6 +87,7 @@ class AllocatedAccountsBloc
   FutureOr<void> _fetchAccountListing(GetAllocatedAccountsEvent event,
       Emitter<AllocatedAccountsState> emit) async {
     bool isInitial = currentPage == 1;
+    int currPage = currentPage == 1? 0:currentPage;
     //TODO: Not call the api again if it is already calling
     if (isApiCall) {
       return;
@@ -103,7 +104,7 @@ class AllocatedAccountsBloc
               totalAllocatedAccounts: totalAllocatedAccounts));
       accountsReqEntity = accountsReqEntity ??
           (event.accountListingReqModel ?? AllocatedAccountsReqEntity());
-      accountsReqEntity?.pageNumber = currentPage;
+      accountsReqEntity?.pageNumber = currPage;//TODO FIX to currentPage ONCE API Team fix
       accountsReqEntity?.pageSize = AllocatedAccountsConstants.kPageSize;
       accountsReqEntity?.searchText = searchText;
 

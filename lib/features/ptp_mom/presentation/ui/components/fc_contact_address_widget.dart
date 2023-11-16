@@ -26,99 +26,105 @@ class FcContactAddressWidget extends StatefulWidget {
 class _RecordPtpMomAddressWidgetState extends State<FcContactAddressWidget> {
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Padding(
-        padding: const EdgeInsets.all(Constants.kPadding20),
-        child: Wrap(
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        kChooseAddress,
-                        style: AppFonts.georamaSemiBold16,
-                      ),
-                      SizedBox(height: Constants.kSize5),
-                      Text(
-                        kShowingAllAddressDetails,
-                        style: AppFonts.georamaRegular12,
-                      ),
-                    ],
-                  ),
-                ),
-                IconButton(
-                  icon: Icon(
-                    FOSIcons.cross_icon, //TODO Fix close
-                    color: context.getColor(AppColor.primary_dark_grey),
-                  ),
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                  },
-                )
-              ],
-            ),
-            Padding(
-              padding: const EdgeInsets.only(top: Constants.kSize10),
-              child: Divider(
-                thickness: 1,
-                color: kLightGreyColor,
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(
-                  top: Constants.kSize10, bottom: Constants.kSize10),
-              child: Row(
+    return Container(
+      decoration: BoxDecoration(
+          color: context.getColor(AppColor.primary_white),
+          borderRadius: BorderRadius.only(topRight: Radius.circular(10.0),topLeft: Radius.circular(10.0))
+      ),
+      child: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(Constants.kPadding20),
+          child: Wrap(
+            children: [
+              Row(
                 children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          kChooseAddress,
+                          style: AppFonts.georamaSemiBold16,
+                        ),
+                        SizedBox(height: Constants.kSize5),
+                        Text(
+                          kShowingAllAddressDetails,
+                          style: AppFonts.georamaRegular12,
+                        ),
+                      ],
+                    ),
+                  ),
                   IconButton(
                     icon: Icon(
-                      FOSIcons.plus_icon,
-                      size: Constants.kSize16,
-                      color: context.getColor(AppColor.primary_disabled_grey),
-                      semanticLabel: AllocatedAccountsConstants.kMenuIconLabel,
+                      FOSIcons.cross_icon, //TODO Fix close
+                      color: context.getColor(AppColor.primary_dark_grey),
                     ),
-                    onPressed: () {},
-                  ),
-                  Text(
-                    kAddNewAddress,
-                    style: AppFonts.georamaMedium14.copyWith(
-                        color:
-                            context.getColor(AppColor.primary_disabled_grey)),
-                  ),
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
+                  )
                 ],
               ),
-            ),
-            ListView.separated(
-              separatorBuilder: (BuildContext context, int index) {
-                return Padding(
-                  padding: const EdgeInsets.all(Constants.kSize10),
-                  child: Divider(
-                    thickness: Constants.kSize1_2,
-                    color: kLightGreyColor,
-                  ),
-                );
-              },
-              physics: NeverScrollableScrollPhysics(),
-              itemBuilder: (context, index) {
-                return GestureDetector(
-                    onTap: () {
-                      selectedAddress(index, context);
-                    },
-                    child: FcAddressDetailsWidget(
-                      itemIndex: index,
-                      recordPtpMomAddressEntity: widget.listAdressEntity[index],
-                      onClickIcon: (index) {
+              Padding(
+                padding: const EdgeInsets.only(top: Constants.kSize10),
+                child: Divider(
+                  thickness: 1,
+                  color: kLightGreyColor,
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(
+                    top: Constants.kSize10, bottom: Constants.kSize10),
+                child: Row(
+                  children: [
+                    IconButton(
+                      icon: Icon(
+                        FOSIcons.plus_icon,
+                        size: Constants.kSize16,
+                        color: context.getColor(AppColor.primary_disabled_grey),
+                        semanticLabel: AllocatedAccountsConstants.kMenuIconLabel,
+                      ),
+                      onPressed: () {},
+                    ),
+                    Text(
+                      kAddNewAddress,
+                      style: AppFonts.georamaMedium14.copyWith(
+                          color:
+                              context.getColor(AppColor.primary_disabled_grey)),
+                    ),
+                  ],
+                ),
+              ),
+              ListView.separated(
+                separatorBuilder: (BuildContext context, int index) {
+                  return Padding(
+                    padding: const EdgeInsets.all(Constants.kSize10),
+                    child: Divider(
+                      thickness: Constants.kSize1_2,
+                      color: kLightGreyColor,
+                    ),
+                  );
+                },
+                physics: NeverScrollableScrollPhysics(),
+                itemBuilder: (context, index) {
+                  return GestureDetector(
+                      onTap: () {
                         selectedAddress(index, context);
                       },
-                    ));
-              },
-              shrinkWrap: true,
-              // physics: NeverScrollableScrollPhysics(),
-              itemCount: widget.listAdressEntity.length,
-            )
-          ],
+                      child: FcAddressDetailsWidget(
+                        itemIndex: index,
+                        recordPtpMomAddressEntity: widget.listAdressEntity[index],
+                        onClickIcon: (index) {
+                          selectedAddress(index, context);
+                        },
+                      ));
+                },
+                shrinkWrap: true,
+                // physics: NeverScrollableScrollPhysics(),
+                itemCount: widget.listAdressEntity.length,
+              )
+            ],
+          ),
         ),
       ),
     );

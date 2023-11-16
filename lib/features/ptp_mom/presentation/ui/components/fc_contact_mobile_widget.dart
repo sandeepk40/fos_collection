@@ -8,6 +8,7 @@ import "package:flutter/material.dart";
 import "package:fos_collection/core/constants/app_colors.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_contact_details_widget.dart";
+import "package:realm/realm.dart";
 
 import "../../../../account_details/domain/entities/contact_number_entity.dart";
 
@@ -26,66 +27,72 @@ class FcContactMobileWidget extends StatefulWidget {
 class _RecordPtpMomAddressWidgetState extends State<FcContactMobileWidget> {
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Padding(
-        padding: const EdgeInsets.all(Constants.kPadding20),
-        child: Wrap(
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        kChooseContactNumber,
-                        style: AppFonts.georamaSemiBold16,
-                      ),
-                    ],
+    return Container(
+      decoration: BoxDecoration(
+        color: context.getColor(AppColor.primary_white),
+        borderRadius: BorderRadius.only(topRight: Radius.circular(10.0),topLeft: Radius.circular(10.0))
+      ),
+      child: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(Constants.kPadding20),
+          child: Wrap(
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          kChooseContactNumber,
+                          style: AppFonts.georamaSemiBold16,
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                IconButton(
-                  icon: Icon(
-                    FOSIcons.cross_icon,//TODO Fix it close
-                    color: context.getColor(AppColor.primary_dark_grey),
-                  ),
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                  },
-                )
-              ],
-            ),
-            Padding(
-              padding: const EdgeInsets.only(
-                  top: Constants.kSize10, bottom: Constants.kSize20),
-              child: Divider(
-                thickness: 1,
-                color: kLightGreyColor,
-              ),
-            ),
-            ListView.separated(
-              separatorBuilder: (BuildContext context, int index) {
-                return SizedBox();
-              },
-              physics: NeverScrollableScrollPhysics(),
-              itemBuilder: (context, index) {
-                return GestureDetector(
-                    onTap: () {
-                      selectedAddress(index, context);
+                  IconButton(
+                    icon: Icon(
+                      FOSIcons.cross_icon,//TODO Fix it close
+                      color: context.getColor(AppColor.primary_dark_grey),
+                    ),
+                    onPressed: () {
+                      Navigator.of(context).pop();
                     },
-                    child: FcContactDetailsWidget(
-                      itemIndex: index,
-                      contactEntity: widget.listContactEntity[index],
-                      onClickIcon: (index) {
+                  )
+                ],
+              ),
+              Padding(
+                padding: const EdgeInsets.only(
+                    top: Constants.kSize10, bottom: Constants.kSize20),
+                child: Divider(
+                  thickness: 1,
+                  color: kLightGreyColor,
+                ),
+              ),
+              ListView.separated(
+                separatorBuilder: (BuildContext context, int index) {
+                  return SizedBox();
+                },
+                physics: NeverScrollableScrollPhysics(),
+                itemBuilder: (context, index) {
+                  return GestureDetector(
+                      onTap: () {
                         selectedAddress(index, context);
                       },
-                    ));
-              },
-              shrinkWrap: true,
-              // physics: NeverScrollableScrollPhysics(),
-              itemCount: widget.listContactEntity.length,
-            )
-          ],
+                      child: FcContactDetailsWidget(
+                        itemIndex: index,
+                        contactEntity: widget.listContactEntity[index],
+                        onClickIcon: (index) {
+                          selectedAddress(index, context);
+                        },
+                      ));
+                },
+                shrinkWrap: true,
+                // physics: NeverScrollableScrollPhysics(),
+                itemCount: widget.listContactEntity.length,
+              )
+            ],
+          ),
         ),
       ),
     );

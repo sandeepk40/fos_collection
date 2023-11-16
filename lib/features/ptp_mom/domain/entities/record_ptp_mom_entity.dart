@@ -1,8 +1,7 @@
 import "package:equatable/equatable.dart";
-import "package:fos_collection/features/ptp_mom/domain/entities/hpa_number_search_enity.dart";
+import "package:fos_collection/features/ptp_mom/domain/entities/hpa_number_enity.dart";
 
 import "../../../../core/constants/app_strings.dart";
-import "../../../account_details/domain/entities/account_details_entity.dart";
 import "../../../account_details/domain/entities/contact_address_entity.dart";
 import "../../../account_details/domain/entities/contact_number_entity.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
@@ -17,7 +16,7 @@ enum PtpMomWhichForm {
 }
 
 class RecordPtpMomEntity with EquatableMixin {
-  HpaNumberSearchEntity? accountDetailsEntity;
+  HpaNumberEntity? hpaNumberEntity;
 
   List<String> modeOfContact = [];
   String? selectModeOfContact;
@@ -32,6 +31,7 @@ class RecordPtpMomEntity with EquatableMixin {
   SubDispositionDataOfflineModelEntity? selectSubDispositionEntity;
 
   double? amount;
+  double? oveDueAmount;
   DateTime? date;
   String? time;
 
@@ -52,7 +52,7 @@ class RecordPtpMomEntity with EquatableMixin {
 
   @override
   List<Object?> get props => [
-        accountDetailsEntity,
+        hpaNumberEntity,
         modeOfContact,
         selectModeOfContact,
         personContactedEntities,

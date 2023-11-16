@@ -3,9 +3,7 @@ import 'dart:async';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import "package:fos_collection/features/account_details/data/model/account_details_request_model.dart";
-import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
-import "package:fos_collection/features/ptp_mom/domain/entities/hpa_number_search_enity.dart";
-import "package:fos_collection/network/network_client.dart";
+import "package:fos_collection/features/ptp_mom/domain/entities/hpa_number_enity.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../core/constants/app_strings.dart";
@@ -20,9 +18,7 @@ import "../../data/datasource/remote/record_ptp_mom_api.dart";
 import "../../data/repository_impl/record_ptp_mom_repository_impl.dart";
 import "../../domain/entities/record_ptp_mom_entity.dart";
 import "../../domain/repositories/record_ptp_mom_repository.dart";
-
 part 'record_ptp_mom_event.dart';
-
 part 'record_ptp_mom_state.dart';
 
 class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
@@ -34,11 +30,11 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
 
   RecordPtpMomBloc(
       {RecordPtpMomRepository? recordPtpMomRepository,
-      HpaNumberSearchEntity? hpaNumberSearchEntity,
+      HpaNumberEntity? hpaNumberSearchEntity,
       PTPMOMMasterDataRepository? masterDataRepositoryObj})
       : super(RecordPtpMomInitial()) {
     recordPtpMomEntity = RecordPtpMomEntity();
-    recordPtpMomEntity.accountDetailsEntity = hpaNumberSearchEntity;
+    recordPtpMomEntity.hpaNumberEntity = hpaNumberSearchEntity;
     masterDataRepository =
         masterDataRepositoryObj ?? PTPMOMMasterDataRepositoryImpl();
     // recordPtpMomRepository = recordPtpMomRepository ??
@@ -79,10 +75,10 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
 
   FutureOr<void> _getAccountDetails(
       OnSearchIconTapEvent event, Emitter<RecordPtpMomState> emit) async {
-    final Result<HpaNumberSearchEntity> result =
+    final Result<HpaNumberEntity> result =
         await recordPtpMomRepository.searchAccountDetailsHpaNumber(
             hpaNumber: event.accountDetailsRequestModel?.hpaNumber);
-    if (result is Success<HpaNumberSearchEntity>) {
+    if (result is Success<HpaNumberEntity>) {
       handleAccountDetailsSuccess(emit, result.data);
     } else if (result is Fail) {
       handleAccountDetailsFailure(emit, result as Fail);
@@ -95,16 +91,16 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
   }
 
   void handleAccountDetailsSuccess(
-      Emitter<RecordPtpMomState> emit, HpaNumberSearchEntity accEntity) {
-    HpaNumberSearchEntity entity = accEntity;
-    recordPtpMomEntity.accountDetailsEntity = entity;
+      Emitter<RecordPtpMomState> emit, HpaNumberEntity accEntity) {
+    HpaNumberEntity entity = accEntity;
+    recordPtpMomEntity.hpaNumberEntity = entity;
     if (entity.contactAddressEntity != null) {
       recordPtpMomEntity.addressEntities = entity.contactAddressEntity!;
     }
     if (entity.contactNumberEntity != null) {
       recordPtpMomEntity.contactEntities = entity.contactNumberEntity!;
     }
-    recordPtpMomEntity.amount =
+    recordPtpMomEntity.oveDueAmount =
         (entity.overDueAmount != null && entity.overDueAmount!.isNotEmpty)
             ? double.parse(entity.overDueAmount!)
             : 0;
@@ -181,21 +177,21 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
     // _updateUIBasedOnFields(emit);
     // fieldError = null;
     // if (isValid) {
-      //invoke api
+    //invoke api
     // }
   }
 
   void _updateUIBasedOnFields(Emitter<RecordPtpMomState> emit) {
     bool isValid = validateFields();
     String? error = fieldError?.getError();
-    emit(getCurrentFieldState(
-        isSubmitEnable: isValid, showMessage: error));
+    emit(getCurrentFieldState(isSubmitEnable: isValid, showMessage: error));
   }
 
   bool validateAmount() {
     if (recordPtpMomEntity.amount == null) {
       return false;
-    } else if (recordPtpMomEntity.amount! > 500.0) {
+    } else if (recordPtpMomEntity.amount! >
+        (recordPtpMomEntity.oveDueAmount ?? 0)) {
       //TODO: remove 500.0 replace with overdueAmount
       fieldError?.amount = kAmountCanNotBeMoreThanOverdue;
       return false;
@@ -284,7 +280,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
   PtpMomFieldChangeState getCurrentFieldState(
       {bool isSubmitEnable = false, String? showMessage}) {
     return PtpMomFieldChangeState(
-      accountDetailsEntity: recordPtpMomEntity.accountDetailsEntity,
+      hpaNumberEntity: recordPtpMomEntity.hpaNumberEntity,
       modeOfContact: recordPtpMomEntity.modeOfContact,
       selectModeOfContact: recordPtpMomEntity.selectModeOfContact,
       personContactedEntities: recordPtpMomEntity.personContactedEntities,

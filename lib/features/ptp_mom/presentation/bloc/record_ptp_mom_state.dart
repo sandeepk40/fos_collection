@@ -19,7 +19,7 @@ class RecordPtpAccountDetailsFailedState extends RecordPtpMomState {
 }
 
 class PtpMomFieldChangeState extends RecordPtpMomState {
-  final HpaNumberSearchEntity? accountDetailsEntity;
+  final HpaNumberEntity? hpaNumberEntity;
 
   final List<String> modeOfContact;
   final String? selectModeOfContact;
@@ -57,7 +57,7 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
   final String? showMessage;
 
   PtpMomFieldChangeState({
-    this.accountDetailsEntity,
+    this.hpaNumberEntity,
     required this.modeOfContact,
     this.selectModeOfContact,
     required this.personContactedEntities,
@@ -85,7 +85,7 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
 
   @override
   List<Object?> get props => [
-        accountDetailsEntity,
+        hpaNumberEntity,
         modeOfContact,
         selectModeOfContact,
         personContactedEntities,

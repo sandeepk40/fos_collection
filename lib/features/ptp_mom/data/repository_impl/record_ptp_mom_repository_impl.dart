@@ -2,12 +2,11 @@ import "package:dls/assets/constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/ptp_mom/data/model/hpa_number_search_response_model.dart";
-import "package:fos_collection/features/ptp_mom/domain/entities/hpa_number_search_enity.dart";
+import "package:fos_collection/features/ptp_mom/domain/entities/hpa_number_enity.dart";
 import "package:fos_collection/network/network_client.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
-
 import "../../../account_details/domain/entities/contact_number_entity.dart";
 import "../../domain/repositories/record_ptp_mom_repository.dart";
 import "../datasource/remote/record_ptp_mom_api.dart";
@@ -23,7 +22,7 @@ class RecordPtpMomRepositoryImpl extends RecordPtpMomRepository {
   }
 
   @override
-  Future<Result<HpaNumberSearchEntity>> searchAccountDetailsHpaNumber(
+  Future<Result<HpaNumberEntity>> searchAccountDetailsHpaNumber(
       {String? hpaNumber}) async {
     if (await networkInfo.isConnected() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
@@ -43,8 +42,8 @@ class RecordPtpMomRepositoryImpl extends RecordPtpMomRepository {
     }
   }
 
-  HpaNumberSearchEntity mapAccountDetailsEntity(AccountDetails accountDetails) {
-    return HpaNumberSearchEntity(
+  HpaNumberEntity mapAccountDetailsEntity(AccountDetails accountDetails) {
+    return HpaNumberEntity(
       hpaNumber: accountDetails.loanAccountNumber,
       overDueAmount: accountDetails.overDueAmount,
       legalInitiated: accountDetails.legalInitiated,

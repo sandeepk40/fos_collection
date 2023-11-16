@@ -3,14 +3,14 @@ import "package:equatable/equatable.dart";
 import "../../../account_details/domain/entities/contact_address_entity.dart";
 import "../../../account_details/domain/entities/contact_number_entity.dart";
 
-class HpaNumberSearchEntity extends Equatable {
+class HpaNumberEntity extends Equatable {
   String? hpaNumber;
   String? overDueAmount;
   String? legalInitiated;
   List<ContactNumberEntity>? contactNumberEntity;
   List<ContactAddressEntity>? contactAddressEntity;
 
-  HpaNumberSearchEntity(
+  HpaNumberEntity(
       {this.hpaNumber,this.overDueAmount,this.legalInitiated, this.contactAddressEntity, this.contactNumberEntity});
 
   @override

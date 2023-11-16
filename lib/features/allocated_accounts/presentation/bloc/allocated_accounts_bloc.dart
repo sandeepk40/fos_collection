@@ -87,7 +87,7 @@ class AllocatedAccountsBloc
   FutureOr<void> _fetchAccountListing(GetAllocatedAccountsEvent event,
       Emitter<AllocatedAccountsState> emit) async {
     bool isInitial = currentPage == 1;
-    int currPage = currentPage == 1? 0:currentPage;
+    int currPage = currentPage;
     //TODO: Not call the api again if it is already calling
     if (isApiCall) {
       return;

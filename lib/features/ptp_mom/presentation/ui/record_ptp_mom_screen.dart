@@ -96,7 +96,16 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
                     bottom: Constants.kPadding40,
                   ),
                   padding: EdgeInsets.symmetric(vertical: Constants.kPadding12),
-                  child: BlocBuilder<RecordPtpMomBloc, RecordPtpMomState>(
+                  child: BlocConsumer<RecordPtpMomBloc, RecordPtpMomState>(
+                    listener: (context, state) {
+                      if (state is PtpMomFieldChangeState) {
+                        if (state.showMessage?.isNotEmpty ?? false) {
+                          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                            content: Text(state.showMessage ?? ""),
+                          ));
+                        }
+                      }
+                    },
                     builder: (context, state) {
                       if (state is PtpMomFieldChangeState) {
                         return Wrap(
@@ -119,13 +128,6 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
                                         selectField:
                                             PtpMomFieldSelect.modeOfContact,
                                         selectModeOfContact: selectedValue,
-                                      ));
-                                  context
-                                      .read<RecordPtpMomBloc>()
-                                      .add(PtpMomFieldChangeEvent(
-                                        selectField:
-                                            PtpMomFieldSelect.disposition,
-                                        selectDispositionEntity: null,
                                       ));
                                 },
                               ),
@@ -150,9 +152,23 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
                   left: Constants.kPadding20,
                   right: Constants.kPadding20,
                   bottom: Constants.kPadding20),
-              child: FilledButtonWidget(
-                onButtonPress: null,
-                title: kSubmit,
+              child: BlocBuilder<RecordPtpMomBloc, RecordPtpMomState>(
+                builder: (context, state) {
+                  bool? isShowSubmit;
+                  if (state is PtpMomFieldChangeState) {
+                    isShowSubmit = state.isSubmitEnable;
+                  }
+                  return FilledButtonWidget(
+                    onButtonPress: isShowSubmit == true
+                        ? () {
+                            context
+                                .read<RecordPtpMomBloc>()
+                                .add(PtpMomSubmitFieldEvent());
+                          }
+                        : null,
+                    title: kSubmit,
+                  );
+                },
               ),
             ),
           ],
@@ -310,10 +326,6 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
               selectField: PtpMomFieldSelect.disposition,
               selectDispositionEntity: selectedValue,
             ));
-            widget.bloc.add(PtpMomFieldChangeEvent(
-              selectField: PtpMomFieldSelect.subDisposition,
-              selectDispositionEntity: null,
-            ));
           },
           // onEditableChange: (bool editable) {},
           isMandatory: true,
@@ -351,6 +363,7 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
 
 class PTPWidgetList extends StatelessWidget {
   PTPWidgetList({required this.listOfControls, required this.state});
+
   final List<String> listOfControls;
   final PtpMomFieldChangeState state;
 
@@ -433,6 +446,7 @@ class PTPWidgetList extends StatelessWidget {
 
 class AmountFieldWidget extends StatelessWidget {
   const AmountFieldWidget({super.key, required this.state});
+
   final PtpMomFieldChangeState state;
 
   @override
@@ -445,7 +459,7 @@ class AmountFieldWidget extends StatelessWidget {
       isEditable: true,
       fieldLength: 12,
       keyBoardType: TextInputType.number,
-      value: "",
+      value: state.amount != null ? "${state.amount}" : "",
       jsonKey: "FC_Amount",
       labelText: "Currency",
       // isError: true,
@@ -463,6 +477,7 @@ class AmountFieldWidget extends StatelessWidget {
 
 class PTPDateWidget extends StatelessWidget {
   const PTPDateWidget({super.key, required this.state});
+
   final PtpMomFieldChangeState state;
 
   @override
@@ -490,6 +505,7 @@ class PTPDateWidget extends StatelessWidget {
 
 class AddressWidget extends StatelessWidget {
   AddressWidget({super.key, required this.state});
+
   final TextEditingController chooseAddressTextController =
       TextEditingController();
   final PtpMomFieldChangeState state;
@@ -559,6 +575,7 @@ class AddressWidget extends StatelessWidget {
 
 class ContactNumberWidget extends StatelessWidget {
   ContactNumberWidget({super.key, required this.state});
+
   final TextEditingController chooseContactTextController =
       TextEditingController();
   final PtpMomFieldChangeState state;
@@ -628,6 +645,7 @@ class ContactNumberWidget extends StatelessWidget {
 
 class TimeWidget extends StatelessWidget {
   const TimeWidget({super.key, required this.state});
+
   final PtpMomFieldChangeState state;
 
   @override
@@ -647,6 +665,7 @@ class TimeWidget extends StatelessWidget {
 
 class AddCommentWidget extends StatelessWidget {
   AddCommentWidget({super.key});
+
   final TextEditingController addCommentTextController =
       TextEditingController();
 
@@ -670,6 +689,7 @@ class AddCommentWidget extends StatelessWidget {
 
 class HaveYouSeenVehicleWidget extends StatelessWidget {
   const HaveYouSeenVehicleWidget({super.key, required this.state});
+
   final PtpMomFieldChangeState state;
 
   @override
@@ -706,6 +726,7 @@ class HaveYouSeenVehicleWidget extends StatelessWidget {
 
 class VehicleWithWidget extends StatelessWidget {
   const VehicleWithWidget({super.key, required this.state});
+
   final PtpMomFieldChangeState state;
 
   @override
@@ -753,6 +774,7 @@ class VehicleImageWidget extends StatelessWidget {
 
 class SubDispositionWidget extends StatelessWidget {
   const SubDispositionWidget({super.key, required this.state});
+
   final PtpMomFieldChangeState state;
 
   @override
@@ -817,6 +839,7 @@ class SuperVisorVisitWidget extends StatelessWidget {
 
 class ProofOfVisitTypeWidget extends StatelessWidget {
   const ProofOfVisitTypeWidget({super.key, required this.state});
+
   final PtpMomFieldChangeState state;
 
   @override

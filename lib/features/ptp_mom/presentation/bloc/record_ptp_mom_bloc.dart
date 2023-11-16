@@ -30,6 +30,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
   late PTPMOMMasterDataRepository masterDataRepository;
 
   late RecordPtpMomEntity recordPtpMomEntity;
+  PtpMomFieldError? fieldError;
 
   RecordPtpMomBloc(
       {AccountDetailsRepository? accountDetailsRepo,
@@ -48,6 +49,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
     on<PtpMomMasterDataEvent>(_getMasterData);
     on<OnSearchIconTapEvent>(_getAccountDetails);
     on<PtpMomFieldChangeEvent>(_getFieldChange);
+    on<PtpMomSubmitFieldEvent>(_submitButtonClicked);
   }
 
   FutureOr<void> _getMasterData(
@@ -107,17 +109,16 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
     switch (event.selectField) {
       case PtpMomFieldSelect.modeOfContact:
         recordPtpMomEntity.selectModeOfContact = event.selectModeOfContact;
+        recordPtpMomEntity.selectDispositionEntity = null;
         break;
       case PtpMomFieldSelect.personContacted:
         recordPtpMomEntity.selectPersonContactedEntity =
             event.selectPersonContactedEntity;
         break;
-      case PtpMomFieldSelect.vehicleWith:
-        recordPtpMomEntity.selectVehicleWithEntity = event.selectVehicleEntity;
-        break;
       case PtpMomFieldSelect.disposition:
         recordPtpMomEntity.selectDispositionEntity =
             event.selectDispositionEntity;
+        recordPtpMomEntity.selectSubDispositionEntity = null;
         break;
       case PtpMomFieldSelect.subDisposition:
         recordPtpMomEntity.selectSubDispositionEntity =
@@ -154,6 +155,9 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
         recordPtpMomEntity.selectedVehicleSeenOption =
             event.selectHaveSeenOption;
         break;
+      case PtpMomFieldSelect.vehicleWith:
+        recordPtpMomEntity.selectVehicleWithEntity = event.selectVehicleEntity;
+        break;
       case PtpMomFieldSelect.comments:
         recordPtpMomEntity.comments = event.comments;
         return;
@@ -164,15 +168,115 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
     _updateUIBasedOnFields(emit);
   }
 
+  FutureOr<void> _submitButtonClicked(
+      PtpMomSubmitFieldEvent event, Emitter<RecordPtpMomState> emit) async {
+    // bool isValid = validateFields();
+    // _updateUIBasedOnFields(emit);
+    // fieldError = null;
+    // if (isValid) {
+      //invoke api
+    // }
+  }
+
   void _updateUIBasedOnFields(Emitter<RecordPtpMomState> emit) {
-    // Validation for showing error below.
-    String? amountError;
+    bool isValid = validateFields();
+    String? error = fieldError?.getError();
+    emit(getCurrentFieldState(
+        isSubmitEnable: isValid, showMessage: error));
+  }
+
+  bool validateAmount() {
     if (recordPtpMomEntity.amount == null) {
-      amountError = "Please Enter Amount";
+      return false;
     } else if (recordPtpMomEntity.amount! > 500.0) {
-      amountError = "PTP amt. cannot be more than overdue amt.";
+      //TODO: remove 500.0 replace with overdueAmount
+      fieldError?.amount = kAmountCanNotBeMoreThanOverdue;
+      return false;
     }
-    emit(PtpMomFieldChangeState(
+    return true;
+  }
+
+  bool validatePTPDate() {
+    if (recordPtpMomEntity.date == null) {
+      return false;
+    }
+    return true;
+  }
+
+  bool validateTime() {
+    if (recordPtpMomEntity.time?.isEmpty ?? true) {
+      return false;
+    }
+    return true;
+  }
+
+  bool validateAddress() {
+    if (recordPtpMomEntity.selectAddressEntity == null) {
+      return false;
+    }
+    return true;
+  }
+
+  bool validateContact() {
+    if (recordPtpMomEntity.selectContactEntity == null) {
+      return false;
+    }
+    return true;
+  }
+
+  bool validateVehicleWith() {
+    if (recordPtpMomEntity.haveYouSeenVehicle) {
+      return false;
+    }
+    return true;
+  }
+
+  bool validateFields() {
+    // Validation for showing error below.
+    fieldError = PtpMomFieldError();
+
+    PtpMomWhichForm? whichCase = recordPtpMomEntity.whichFormCase();
+    switch (whichCase) {
+      case PtpMomWhichForm.promiseToPayCall:
+        bool isAmountValid = validateAmount();
+        bool isDateValid = validatePTPDate();
+        bool isTimeValid = validateTime();
+        bool isAddressValid = validateAddress();
+        return isAmountValid && isDateValid && isTimeValid && isAddressValid;
+      case PtpMomWhichForm.promiseToPayWalkInBranchCall:
+        bool isAmountValid = validateAmount();
+        bool isDateValid = validatePTPDate();
+        bool isTimeValid = validateTime();
+        bool isAddressValid = validateAddress();
+        return isAmountValid && isDateValid && isTimeValid && isAddressValid;
+      case PtpMomWhichForm.followupCall:
+        bool isDateValid = validatePTPDate();
+        bool isContactValid = validateContact();
+        return isDateValid && isContactValid;
+      case PtpMomWhichForm.promiseToPayVisit:
+        bool isAmountValid = validateAmount();
+        bool isDateValid = validatePTPDate();
+        bool isTimeValid = validateTime();
+        bool isAddressValid = validateAddress();
+        return isAmountValid && isDateValid && isTimeValid && isAddressValid;
+      case PtpMomWhichForm.promiseToPayWalkInBranchVisit:
+        bool isAmountValid = validateAmount();
+        bool isDateValid = validatePTPDate();
+        bool isTimeValid = validateTime();
+        bool isAddressValid = validateAddress();
+        return isAmountValid && isDateValid && isTimeValid && isAddressValid;
+      case PtpMomWhichForm.followupVisit:
+        bool isAddressValid = validateAddress();
+        return isAddressValid;
+      default:
+        break;
+    }
+    return false;
+  }
+
+  PtpMomFieldChangeState getCurrentFieldState(
+      {bool isSubmitEnable = false, String? showMessage}) {
+    return PtpMomFieldChangeState(
       accountDetailsEntity: recordPtpMomEntity.accountDetailsEntity,
       modeOfContact: recordPtpMomEntity.modeOfContact,
       selectModeOfContact: recordPtpMomEntity.selectModeOfContact,
@@ -204,7 +308,17 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
       contactEntities: recordPtpMomEntity.getContactsList(),
       selectContactEntity: recordPtpMomEntity.selectContactEntity,
       comments: recordPtpMomEntity.comments,
-      amountError: amountError,
-    ));
+      fieldError: fieldError,
+      isSubmitEnable: isSubmitEnable,
+      showMessage: showMessage,
+    );
+  }
+}
+
+class PtpMomFieldError {
+  String? amount;
+
+  String? getError() {
+    return amount;
   }
 }

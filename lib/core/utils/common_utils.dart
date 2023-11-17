@@ -63,10 +63,6 @@ class CommonUtils {
         return PTPMoMFields.addComment;
       case kHaveYouSeenVehicle:
         return PTPMoMFields.haveYouSeenVehicle;
-      case kVehicleWith:
-        return PTPMoMFields.vehicleWith;
-      case kVehicleImage:
-        return PTPMoMFields.vehicleImage;
       case kConatctNumber:
         return PTPMoMFields.contactNumber;
       case kSubDisposition:
@@ -100,8 +96,6 @@ class CommonUtils {
       kChooseAddress,
       kAddComments,
       kHaveYouSeenVehicle,
-      kVehicleWith,
-      kVehicleImage
     ];
     uiControls[kPromiseToPayBranch + kCallText] = [
       kAmount,
@@ -113,8 +107,6 @@ class CommonUtils {
       kPtpDate,
       kAddComments,
       kHaveYouSeenVehicle,
-      kVehicleWith,
-      kVehicleImage
     ];
 
     uiControls[kFollowUp + kCallText] = [
@@ -127,13 +119,6 @@ class CommonUtils {
       kPtpDate,
       kAddComments,
       kHaveYouSeenVehicle,
-      kVehicleWith,
-      kVehicleImage
-    ];
-
-    uiControls[kCustomerNonContactble + kCallText] = [
-      kConatctNumber,
-      kAddComments
     ];
 
     return uiControls;
@@ -141,6 +126,11 @@ class CommonUtils {
 
   static Map<String, dynamic> getMappingValues(String subDisposition) {
     final Map<String, dynamic> uiControls = Map<String, dynamic>();
+
+    uiControls[kCustomerNonContactble + kCallText] = [
+      kConatctNumber,
+      kAddComments
+    ];
 
     uiControls[kCustomerNonContactble + kVisitText] = [
       kChooseAddress,
@@ -156,8 +146,6 @@ class CommonUtils {
         kAddComments,
         kRequestSuperVisorVisit,
         kHaveYouSeenVehicle,
-        kVehicleWith,
-        kVehicleImage
       ];
     }
 
@@ -170,8 +158,6 @@ class CommonUtils {
         kPleaseMention,
         kImageProof,
         kHaveYouSeenVehicle,
-        kVehicleWith,
-        kVehicleImage
       ];
     }
     return uiControls;

@@ -356,15 +356,13 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
       case PtpMomWhichForm.promiseToPayCall:
         bool isAmountValid = validateAmount();
         bool isDateValid = validatePTPDate();
-        bool isTimeValid = validateTime();
         bool isAddressValid = validateAddress();
-        return isAmountValid && isDateValid && isTimeValid && isAddressValid;
+        return isAmountValid && isDateValid && isAddressValid;
       case PtpMomWhichForm.promiseToPayWalkInBranchCall:
         bool isAmountValid = validateAmount();
         bool isDateValid = validatePTPDate();
-        bool isTimeValid = validateTime();
         bool isAddressValid = validateAddress();
-        return isAmountValid && isDateValid && isTimeValid && isAddressValid;
+        return isAmountValid && isDateValid && isAddressValid;
       case PtpMomWhichForm.followupCall:
         bool isDateValid = validatePTPDate();
         bool isContactValid = validateContact();
@@ -372,23 +370,19 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
       case PtpMomWhichForm.promiseToPayVisit:
         bool isAmountValid = validateAmount();
         bool isDateValid = validatePTPDate();
-        bool isTimeValid = validateTime();
         bool isAddressValid = validateAddress();
         bool isVehicleValid = validateVehicleWith();
         return isAmountValid &&
             isDateValid &&
-            isTimeValid &&
             isAddressValid &&
             isVehicleValid;
       case PtpMomWhichForm.promiseToPayWalkInBranchVisit:
         bool isAmountValid = validateAmount();
         bool isDateValid = validatePTPDate();
-        bool isTimeValid = validateTime();
         bool isAddressValid = validateAddress();
         bool isVehicleValid = validateVehicleWith();
         return isAmountValid &&
             isDateValid &&
-            isTimeValid &&
             isAddressValid &&
             isVehicleValid;
       case PtpMomWhichForm.followupVisit:

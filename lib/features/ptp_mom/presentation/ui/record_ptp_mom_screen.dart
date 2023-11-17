@@ -386,9 +386,8 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
           // helperIconData: FOSIcons.error_icon,
           // helperText: "Enter Person Contacted",
         ),
-        if (widget.state.selectModeOfContact == kVisit &&
-            widget.state.selectDispositionEntity?.name ==
-                kCustomerNonContactble) ...[
+        if (widget.state.selectDispositionEntity?.name ==
+            kCustomerNonContactble) ...[
           SubDispositionWidget(state: widget.state),
         ],
         PTPWidgetList(
@@ -468,16 +467,6 @@ class PTPWidgetList extends StatelessWidget {
           widgetList.add(
             HaveYouSeenVehicleWidget(state: state),
           );
-          break;
-        case PTPMoMFields.vehicleWith:
-          widgetList.add(VehicleWithWidget(
-            state: state,
-          ));
-          break;
-        case PTPMoMFields.vehicleImage:
-          widgetList.add(VehicleImageWidget(
-            state: state,
-          ));
           break;
         case PTPMoMFields.superVisorVisit:
           widgetList.add(SuperVisorVisitWidget());
@@ -774,6 +763,10 @@ class HaveYouSeenVehicleWidget extends StatelessWidget {
                 ));
           },
         ),
+        if (state.selectedVehicleSeenOption == kYes) ...[
+          VehicleWithWidget(state: state),
+          VehicleImageWidget(state: state)
+        ],
       ],
     );
   }

@@ -30,8 +30,6 @@ enum PTPMoMFields {
   time,
   chooseAddress,
   haveYouSeenVehicle,
-  vehicleImage,
-  vehicleWith,
   contactNumber,
   addComment,
   subDisposition,

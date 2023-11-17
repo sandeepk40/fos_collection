@@ -113,8 +113,12 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
                             children: [
                               //TODO: Need to add hpa number
                               HpaNumberWidget(
-                                  isFromLandingPage: widget.isFromLandingPage,
-                                  hpaNumber: "7373893939393"),
+                                isFromLandingPage: widget.isFromLandingPage,
+                                hpaNumber:
+                                    state.hpaNumberEntity?.hpaNumber ?? "",
+                                isSearchHpaNumber:
+                                    state.isSearchCompletedHpaNumber,
+                              ),
                               ModeOfContactWidget(
                                 title: kModeOfContact,
                                 isMandatory: true,
@@ -181,8 +185,12 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
 class HpaNumberWidget extends StatefulWidget {
   final bool isFromLandingPage;
   final String hpaNumber;
+  bool isSearchHpaNumber;
 
-  HpaNumberWidget({required this.isFromLandingPage, required this.hpaNumber});
+  HpaNumberWidget(
+      {required this.isFromLandingPage,
+      required this.hpaNumber,
+      required this.isSearchHpaNumber});
 
   @override
   State<HpaNumberWidget> createState() => _HpaNumberWidgetState();
@@ -206,29 +214,46 @@ class _HpaNumberWidgetState extends State<HpaNumberWidget> {
       editEnabled: widget.isFromLandingPage ? true : false,
       textEditingController: searchHpaNumberController,
       trailingIcon: widget.isFromLandingPage
-          ? IconButton(
-              icon: Icon(
-                isHpaNumberCleared ? FOSIcons.search_icon : FOSIcons.cancel,
-                size: Constants.kSize16,
-                color: context.getColor(AppColor.primary_dark_grey),
-                semanticLabel: AllocatedAccountsConstants.kMenuIconLabel,
-              ),
-              onPressed: () {
-                if (isHpaNumberCleared &&
-                    searchHpaNumberController.text.isNotEmpty) {
-                  setState(() {
-                    isHpaNumberCleared = false;
-                  });
-                  context.read<RecordPtpMomBloc>().add(OnSearchIconTapEvent(
-                      accountDetailsRequestModel: AccountDetailsRequestModel(
-                          hpaNumber: searchHpaNumberController.text)));
-                } else {
-                  setState(() {
-                    isHpaNumberCleared = true;
-                    searchHpaNumberController.clear();
-                  });
-                }
-              },
+          ? Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                widget.isSearchHpaNumber
+                    ? Container(
+                    width: Constants.kSize20,
+                    height: Constants.kSize20,
+                    child: CircularProgressIndicator())
+                    : SizedBox(),
+                IconButton(
+                  icon: Icon(
+                    isHpaNumberCleared ? FOSIcons.search_icon : FOSIcons.cancel,
+                    size: Constants.kSize16,
+                    color: context.getColor(AppColor.primary_dark_grey),
+                    semanticLabel: AllocatedAccountsConstants.kMenuIconLabel,
+                  ),
+                  onPressed: () {
+                    if (isHpaNumberCleared &&
+                        searchHpaNumberController.text.isNotEmpty) {
+                      setState(() {
+                        isHpaNumberCleared = false;
+                        widget.isSearchHpaNumber = true;
+                      });
+                      context.read<RecordPtpMomBloc>().add(OnSearchIconTapEvent(
+                            accountDetailsRequestModel:
+                                AccountDetailsRequestModel(
+                              hpaNumber: searchHpaNumberController.text,
+                            ),
+                          ));
+                    } else {
+                      setState(() {
+                        isHpaNumberCleared = true;
+                        widget.isSearchHpaNumber = false;
+                        searchHpaNumberController.clear();
+                      });
+                    }
+                  },
+                ),
+              ],
             )
           : Icon(
               isHpaNumberCleared

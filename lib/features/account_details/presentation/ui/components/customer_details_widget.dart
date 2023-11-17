@@ -2,6 +2,7 @@ import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
 import 'package:fos_collection/core/collection_enums.dart';
 import 'package:fos_collection/core/constants/app_colors.dart';
 import 'package:fos_collection/core/constants/app_strings.dart';
@@ -9,11 +10,16 @@ import 'package:fos_collection/features/account_details/domain/entities/account_
 import 'package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart';
 import 'package:fos_collection/features/account_details/presentation/ui/components/borrower_contact_widget.dart';
 import 'package:fos_collection/features/account_details/presentation/ui/components/contact_action_item_widget.dart';
+import "package:fos_collection/features/ptp_mom/presentation/bloc/record_ptp_mom_bloc.dart";
+import "package:fos_collection/features/ptp_mom/presentation/ui/record_ptp_mom_screen.dart";
 import "package:url_launcher/url_launcher.dart";
+
+import "../../../../ptp_mom/domain/entities/hpa_number_enity.dart";
 
 class CustomerDetailsWidget extends StatelessWidget {
   final AccountDetailsEntity accountDetailsEntity;
   final String? hpaNumber;
+
   const CustomerDetailsWidget(
       {Key? key, required this.accountDetailsEntity, this.hpaNumber = ""})
       : super(key: key);
@@ -155,9 +161,31 @@ Future? performActionOnClick(ContactActionItemType actionItemType,
           },
         );
       }
+    case ContactActionItemType.recordPTPMOM:
+      {
+        HpaNumberEntity hpaNumberEntity =
+            mapToHpaNumberEntity(accountDetailsEntity);
+        return Navigator.push(context, MaterialPageRoute(builder: (context) {
+          return BlocProvider(
+            create: (context) =>
+                RecordPtpMomBloc(hpaNumberSearchEntity: hpaNumberEntity),
+            child: RecordPtpMomScreen(),
+          );
+        }));
+      }
     default:
       return null;
   }
+}
+
+HpaNumberEntity mapToHpaNumberEntity(
+    AccountDetailsEntity accountDetailsEntity) {
+  return HpaNumberEntity(
+      hpaNumber: accountDetailsEntity.hpaNumber,
+      contactNumberEntity:
+          accountDetailsEntity.borrowerDetailsEntity?.contactNumbers,
+      contactAddressEntity:
+          accountDetailsEntity.borrowerDetailsEntity?.contactAddress);
 }
 
 bool checkForSingleContact(BorrowerDetailsEntity? borrowerDetailsEntity) {

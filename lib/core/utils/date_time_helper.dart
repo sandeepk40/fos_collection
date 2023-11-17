@@ -14,6 +14,15 @@ class DateTimeHelper {
     return formattedDate;
   }
 
+  static String changeDateFormatRecordPtp(DateTime? dateTime) {
+    if(dateTime == null){
+      return "";
+    }
+    final outputFormat = DateFormat("dd/MM/yyyy");
+    final formattedDate = outputFormat.format(dateTime);
+    return formattedDate;
+  }
+
   static List<DateTime> getNextCalenderDays(
       int numberOfDays, DateTime dateTime, bool isOnlyCurrentMonth) {
     List<DateTime> daysList = [];

@@ -23,6 +23,7 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
 
   final List<String> modeOfContact;
   final String? selectModeOfContact;
+  bool? showLoader;
 
   final List<PersonContactedDataOfflineModelEntity> personContactedEntities;
   final PersonContactedDataOfflineModelEntity? selectPersonContactedEntity;
@@ -85,6 +86,7 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
     this.fieldError,
     this.isSubmitEnable = false,
     this.showMessage,
+    this.showLoader
   });
 
   @override

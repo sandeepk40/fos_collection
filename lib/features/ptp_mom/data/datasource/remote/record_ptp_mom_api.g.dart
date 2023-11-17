@@ -34,7 +34,7 @@ class _RecordPtpMomApi implements RecordPtpMomApi {
     )
             .compose(
               _dio.options,
-              'collections/v1//account/accountdetailsforrecordptp',
+              'collections/v1/account/accountdetailsforrecordptp',
               queryParameters: queryParameters,
               data: _data,
             )
@@ -44,6 +44,36 @@ class _RecordPtpMomApi implements RecordPtpMomApi {
               baseUrl,
             ))));
     final value = HpaNumberSearchResponseModel.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<RecordPtpMomResponseModel> recordPtpMom(
+      {RecordPtpMomRequestModel? recordPtpMomRequestModel}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    queryParameters.removeWhere((k, v) => v == null);
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(recordPtpMomRequestModel?.toJson() ?? <String, dynamic>{});
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<RecordPtpMomResponseModel>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'collections/v1/account/recordptpmom',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
+    final value = RecordPtpMomResponseModel.fromJson(_result.data!);
     return value;
   }
 

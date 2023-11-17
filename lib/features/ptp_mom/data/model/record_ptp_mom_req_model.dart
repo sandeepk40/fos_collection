@@ -1,0 +1,106 @@
+import "package:equatable/equatable.dart";
+
+class RecordPtpMomRequestModel with EquatableMixin {
+  String modeOfContact;
+  String? personContacted;
+  String disposition;
+  String? subDisposition;
+  int? ptpAmount;
+  String? ptpDate;
+  String? followUpDate;
+  String? time;
+  String? contactNo;
+  String? address;
+  String? comments;
+  bool? isVehicleSeen;
+  String? vehicleIsWith;
+  List<String>? vehicleImage;
+  String? numberContacted;
+  String? addressVisitied;
+  String? visitTypeProof;
+  List<String>? imageProof;
+  List<String>? insuranceClaimFormImage;
+  List<String>? deathCertificateImage;
+  List<String>? fir;
+  bool? isFIRSeen;
+  bool? isInsuranceClaimSeen;
+
+  RecordPtpMomRequestModel({
+    required this.modeOfContact,
+    required this.disposition,
+    this.personContacted,
+    this.subDisposition,
+    this.ptpAmount,
+    this.ptpDate,
+    this.followUpDate,
+    this.time,
+    this.contactNo,
+    this.address,
+    this.comments,
+    this.isVehicleSeen,
+    this.vehicleIsWith,
+    this.vehicleImage,
+    this.numberContacted,
+    this.addressVisitied,
+    this.visitTypeProof,
+    this.imageProof,
+    this.insuranceClaimFormImage,
+    this.deathCertificateImage,
+    this.fir,
+    this.isFIRSeen,
+    this.isInsuranceClaimSeen,
+  });
+
+  // Convert the model to a JSON Map
+  Map<String, dynamic> toJson() {
+    return {
+      'modeOfContact': modeOfContact,
+      'disposition': disposition,
+      'personContacted': personContacted,
+      'subDisposition': subDisposition,
+      'ptpAmount': ptpAmount,
+      'ptpDate': ptpDate,
+      'followUpDate': followUpDate,
+      'time': time,
+      'contactNo': contactNo,
+      'address': address,
+      'isVehicleSeen': isVehicleSeen,
+      'vehicleIsWith': vehicleIsWith,
+      'vehicleImage': vehicleImage,
+      'numberContacted': numberContacted,
+      'addressVisitied': addressVisitied,
+      'imageProof': imageProof,
+      'insuranceClaimFormImage': insuranceClaimFormImage,
+      'deathCertificateImage': deathCertificateImage,
+      'fir': fir,
+      'isFIRSeen': isFIRSeen,
+      'isInsuranceClaimSeen': isInsuranceClaimSeen,
+    };
+  }
+
+  @override
+  List<Object?> get props => [
+        modeOfContact,
+        disposition,
+        personContacted,
+        subDisposition,
+        ptpAmount,
+        ptpDate,
+        followUpDate,
+        time,
+        contactNo,
+        address,
+        comments,
+        isVehicleSeen,
+        vehicleIsWith,
+        vehicleImage,
+        numberContacted,
+        addressVisitied,
+        imageProof,
+        insuranceClaimFormImage,
+        deathCertificateImage,
+        fir,
+        isFIRSeen,
+        isInsuranceClaimSeen,
+      ];
+}

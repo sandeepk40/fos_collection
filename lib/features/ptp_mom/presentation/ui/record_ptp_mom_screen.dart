@@ -119,7 +119,7 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
                                 isSearchHpaNumber:
                                     state.isSearchCompletedHpaNumber,
                               ),
-                              if (state.addressEntities.isNotEmpty) ...[
+                              if (state.hpaNumberEntity != null) ...[
                                 ModeOfContactWidget(
                                   title: kModeOfContact,
                                   isMandatory: true,

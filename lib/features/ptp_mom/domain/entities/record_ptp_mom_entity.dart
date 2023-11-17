@@ -1,5 +1,6 @@
 import "package:equatable/equatable.dart";
 import "package:fos_collection/features/ptp_mom/domain/entities/hpa_number_enity.dart";
+import "package:image_picker/image_picker.dart";
 
 import "../../../../core/constants/app_strings.dart";
 import "../../../account_details/domain/entities/contact_address_entity.dart";
@@ -31,7 +32,6 @@ class RecordPtpMomEntity with EquatableMixin {
   SubDispositionDataOfflineModelEntity? selectSubDispositionEntity;
 
   double? amount;
-  double? oveDueAmount;
   DateTime? date;
   String? time;
 
@@ -46,9 +46,9 @@ class RecordPtpMomEntity with EquatableMixin {
 
   String? comments;
 
-  bool haveYouSeenVehicle = false;
   List<String> haveYouSeenVehicleOptions = [];
   String? selectedVehicleSeenOption;
+  List<XFile?>? selectedVehicleImages = [];
 
   @override
   List<Object?> get props => [
@@ -59,6 +59,8 @@ class RecordPtpMomEntity with EquatableMixin {
         selectPersonContactedEntity,
         dispositionEntities,
         selectDispositionEntity,
+        subDispositionEntities,
+        selectSubDispositionEntity,
         amount,
         date,
         time,
@@ -71,8 +73,7 @@ class RecordPtpMomEntity with EquatableMixin {
         comments,
         haveYouSeenVehicleOptions,
         selectedVehicleSeenOption,
-        subDispositionEntities,
-        selectSubDispositionEntity,
+        selectedVehicleImages,
       ];
 
   PtpMomWhichForm? whichFormCase() {

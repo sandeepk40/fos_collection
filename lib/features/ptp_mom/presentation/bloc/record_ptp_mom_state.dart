@@ -38,9 +38,6 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
   final String? time;
   final bool isSearchCompletedHpaNumber = false;
 
-  final List<PersonContactedDataOfflineModelEntity> vehicleWithEntities;
-  final PersonContactedDataOfflineModelEntity? selectVehicleWithEntity;
-
   final List<ContactAddressEntity> addressEntities;
   final ContactAddressEntity? selectAddressEntity;
 
@@ -51,6 +48,9 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
 
   final List<String>? haveYouSeenVehicleOptions;
   final String? selectedVehicleSeenOption;
+
+  final List<PersonContactedDataOfflineModelEntity> vehicleWithEntities;
+  final PersonContactedDataOfflineModelEntity? selectVehicleWithEntity;
 
   final PtpMomFieldError? fieldError;
   final bool isSubmitEnable;
@@ -65,11 +65,11 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
     this.selectPersonContactedEntity,
     required this.dispositionEntities,
     this.selectDispositionEntity,
+    required this.subDispositionEntities,
+    this.selectSubDispositionEntity,
     this.amount,
     this.date,
     this.time,
-    required this.vehicleWithEntities,
-    this.selectVehicleWithEntity,
     required this.addressEntities,
     this.selectAddressEntity,
     required this.contactEntities,
@@ -77,8 +77,8 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
     this.comments,
     this.haveYouSeenVehicleOptions,
     this.selectedVehicleSeenOption,
-    required this.subDispositionEntities,
-    this.selectSubDispositionEntity,
+    required this.vehicleWithEntities,
+    this.selectVehicleWithEntity,
     this.fieldError,
     this.isSubmitEnable = false,
     this.showMessage,

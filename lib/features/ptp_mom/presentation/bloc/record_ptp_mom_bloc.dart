@@ -5,6 +5,7 @@ import 'package:equatable/equatable.dart';
 import "package:fos_collection/features/account_details/data/model/account_details_request_model.dart";
 import "package:fos_collection/features/ptp_mom/data/model/record_ptp_mom_req_model.dart";
 import "package:fos_collection/features/ptp_mom/domain/entities/hpa_number_enity.dart";
+import "package:image_picker/image_picker.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../core/constants/app_strings.dart";
@@ -110,10 +111,6 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
     if (entity.contactNumberEntity != null) {
       recordPtpMomEntity.contactEntities = entity.contactNumberEntity!;
     }
-    recordPtpMomEntity.oveDueAmount =
-        (entity.overDueAmount != null && entity.overDueAmount!.isNotEmpty)
-            ? double.parse(entity.overDueAmount!)
-            : 0;
     _updateUIBasedOnFields(emit);
   }
 
@@ -170,6 +167,9 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
         break;
       case PtpMomFieldSelect.vehicleWith:
         recordPtpMomEntity.selectVehicleWithEntity = event.selectVehicleEntity;
+        break;
+      case PtpMomFieldSelect.vehicleImages:
+        recordPtpMomEntity.selectedVehicleImages = event.selectedVehicleImages;
         break;
       case PtpMomFieldSelect.comments:
         recordPtpMomEntity.comments = event.comments;
@@ -244,12 +244,12 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
   }
 
   bool validateAmount() {
+    var oveDueAmount =
+    (recordPtpMomEntity.hpaNumberEntity?.oveDueAmountInDouble() ?? 0);
     if (recordPtpMomEntity.amount == null) {
       return false;
-    } else if (recordPtpMomEntity.amount! >
-        (recordPtpMomEntity.oveDueAmount ?? 0)) {
-      //TODO: remove 500.0 replace with overdueAmount
-      fieldError?.amount = kAmountCanNotBeMoreThanOverdue;
+    } else if (recordPtpMomEntity.amount! > oveDueAmount) {
+      fieldError?.amount = "$kAmountCanNotBeMoreThanOverdue ${recordPtpMomEntity.hpaNumberEntity?.overDueAmount ?? ""}";
       return false;
     }
     return true;
@@ -284,7 +284,10 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
   }
 
   bool validateVehicleWith() {
-    if (recordPtpMomEntity.haveYouSeenVehicle) {
+    if (recordPtpMomEntity.selectedVehicleSeenOption?.isEmpty ?? true) {
+      return false;
+    } else if (recordPtpMomEntity.selectedVehicleSeenOption == kYes &&
+        recordPtpMomEntity.selectVehicleWithEntity == null) {
       return false;
     }
     return true;
@@ -317,16 +320,27 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
         bool isDateValid = validatePTPDate();
         bool isTimeValid = validateTime();
         bool isAddressValid = validateAddress();
-        return isAmountValid && isDateValid && isTimeValid && isAddressValid;
+        bool isVehicleValid = validateVehicleWith();
+        return isAmountValid &&
+            isDateValid &&
+            isTimeValid &&
+            isAddressValid &&
+            isVehicleValid;
       case PtpMomWhichForm.promiseToPayWalkInBranchVisit:
         bool isAmountValid = validateAmount();
         bool isDateValid = validatePTPDate();
         bool isTimeValid = validateTime();
         bool isAddressValid = validateAddress();
-        return isAmountValid && isDateValid && isTimeValid && isAddressValid;
+        bool isVehicleValid = validateVehicleWith();
+        return isAmountValid &&
+            isDateValid &&
+            isTimeValid &&
+            isAddressValid &&
+            isVehicleValid;
       case PtpMomWhichForm.followupVisit:
         bool isAddressValid = validateAddress();
-        return isAddressValid;
+        bool isVehicleValid = validateVehicleWith();
+        return isAddressValid && isVehicleValid;
       default:
         break;
     }
@@ -360,13 +374,15 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
       amount: recordPtpMomEntity.amount,
       date: recordPtpMomEntity.date,
       time: recordPtpMomEntity.time,
-      vehicleWithEntities: recordPtpMomEntity.vehicleWithEntities,
-      selectVehicleWithEntity: recordPtpMomEntity.selectVehicleWithEntity,
       addressEntities: recordPtpMomEntity.addressEntities,
       selectAddressEntity: recordPtpMomEntity.selectAddressEntity,
       contactEntities: recordPtpMomEntity.contactEntities,
       selectContactEntity: recordPtpMomEntity.selectContactEntity,
       comments: recordPtpMomEntity.comments,
+      haveYouSeenVehicleOptions: recordPtpMomEntity.haveYouSeenVehicleOptions,
+      selectedVehicleSeenOption: recordPtpMomEntity.selectedVehicleSeenOption,
+      vehicleWithEntities: recordPtpMomEntity.vehicleWithEntities,
+      selectVehicleWithEntity: recordPtpMomEntity.selectVehicleWithEntity,
       fieldError: fieldError,
       isSubmitEnable: isSubmitEnable,
       showMessage: showMessage,

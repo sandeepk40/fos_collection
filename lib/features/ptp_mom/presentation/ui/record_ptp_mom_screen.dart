@@ -442,16 +442,6 @@ class PTPWidgetList extends StatelessWidget {
             HaveYouSeenVehicleWidget(state: state),
           );
           break;
-        case PTPMoMFields.vehicleWith:
-          widgetList.add(VehicleWithWidget(
-            state: state,
-          ));
-          break;
-        case PTPMoMFields.vehicleImage:
-          widgetList.add(VehicleImageWidget(
-            state: state,
-          ));
-          break;
         case PTPMoMFields.superVisorVisit:
           widgetList.add(SuperVisorVisitWidget());
           break;
@@ -747,6 +737,10 @@ class HaveYouSeenVehicleWidget extends StatelessWidget {
                 ));
           },
         ),
+        if (state.selectedVehicleSeenOption == kYes) ...[
+          VehicleWithWidget(state: state),
+          VehicleImageWidget(state: state)
+        ],
       ],
     );
   }

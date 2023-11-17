@@ -32,7 +32,6 @@ class RecordPtpMomEntity with EquatableMixin {
   SubDispositionDataOfflineModelEntity? selectSubDispositionEntity;
 
   double? amount;
-  double? oveDueAmount;
   DateTime? date;
   String? time;
 

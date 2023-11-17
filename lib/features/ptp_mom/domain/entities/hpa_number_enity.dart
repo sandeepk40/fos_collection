@@ -10,10 +10,21 @@ class HpaNumberEntity extends Equatable {
   List<ContactNumberEntity>? contactNumberEntity;
   List<ContactAddressEntity>? contactAddressEntity;
 
-  HpaNumberEntity(
-      {this.hpaNumber,this.overDueAmount,this.legalInitiated, this.contactAddressEntity, this.contactNumberEntity});
+  HpaNumberEntity({
+    this.hpaNumber,
+    this.overDueAmount,
+    this.legalInitiated,
+    this.contactAddressEntity,
+    this.contactNumberEntity,
+  });
 
   @override
   List<Object?> get props =>
       [hpaNumber, overDueAmount, contactNumberEntity, contactAddressEntity];
+
+  double oveDueAmountInDouble() {
+    return (overDueAmount?.isNotEmpty ?? false)
+        ? double.parse(overDueAmount!)
+        : 0;
+  }
 }

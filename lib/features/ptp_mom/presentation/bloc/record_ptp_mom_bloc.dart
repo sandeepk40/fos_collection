@@ -19,7 +19,9 @@ import "../../data/datasource/remote/record_ptp_mom_api.dart";
 import "../../data/repository_impl/record_ptp_mom_repository_impl.dart";
 import "../../domain/entities/record_ptp_mom_entity.dart";
 import "../../domain/repositories/record_ptp_mom_repository.dart";
+
 part 'record_ptp_mom_event.dart';
+
 part 'record_ptp_mom_state.dart';
 
 class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
@@ -107,10 +109,6 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
     if (entity.contactNumberEntity != null) {
       recordPtpMomEntity.contactEntities = entity.contactNumberEntity!;
     }
-    recordPtpMomEntity.oveDueAmount =
-        (entity.overDueAmount != null && entity.overDueAmount!.isNotEmpty)
-            ? double.parse(entity.overDueAmount!)
-            : 0;
     _updateUIBasedOnFields(emit);
   }
 
@@ -198,12 +196,12 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
   }
 
   bool validateAmount() {
+    var oveDueAmount =
+    (recordPtpMomEntity.hpaNumberEntity?.oveDueAmountInDouble() ?? 0);
     if (recordPtpMomEntity.amount == null) {
       return false;
-    } else if (recordPtpMomEntity.amount! >
-        (recordPtpMomEntity.oveDueAmount ?? 0)) {
-      //TODO: remove 500.0 replace with overdueAmount
-      fieldError?.amount = kAmountCanNotBeMoreThanOverdue;
+    } else if (recordPtpMomEntity.amount! > oveDueAmount) {
+      fieldError?.amount = "$kAmountCanNotBeMoreThanOverdue ${recordPtpMomEntity.hpaNumberEntity?.overDueAmount ?? ""}";
       return false;
     }
     return true;

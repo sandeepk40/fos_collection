@@ -8,7 +8,6 @@ import "package:fos_collection/features/account_details/domain/entities/borrower
 import "package:fos_collection/features/account_details/domain/entities/contact_number_entity.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/borrower_contact_widget.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/custom_button.dart";
-import "package:fos_collection/features/account_details/presentation/ui/components/custom_radio_button.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {
@@ -72,7 +71,7 @@ void main() {
             onCreate: (scenarioWidgetKey) async {
               final finder = find.descendant(
                   of: find.byKey(scenarioWidgetKey),
-                  matching: find.byType(CustomRadioButton));
+                  matching: find.byType(Radio<String>));
               await tester.tap(finder.first);
               await tester.pump();
               expect(finder, findsWidgets);
@@ -87,7 +86,7 @@ void main() {
             onCreate: (scenarioWidgetKey) async {
               final finder = find.descendant(
                   of: find.byKey(scenarioWidgetKey),
-                  matching: find.byType(CustomRadioButton));
+                  matching: find.byType(Radio<String>));
               await tester.tap(finder.last);
               await tester.pump();
               expect(finder, findsWidgets);
@@ -100,12 +99,20 @@ void main() {
             ),
             name: "Bottom Sheet for Multiple contacts onTap",
             onCreate: (scenarioWidgetKey) async {
+
               final finder = find.descendant(
+                  of: find.byKey(scenarioWidgetKey),
+                  matching: find.byType(Radio<String>));
+              await tester.tap(finder.first);
+              await tester.pump();
+
+              final finder1 = find.descendant(
                   of: find.byKey(scenarioWidgetKey),
                   matching: find.byType(CustomButton),
                   skipOffstage: true);
-              expect(finder, findsOneWidget);
-              await tester.tap(finder);
+              await tester.tap(finder1);
+              expect(finder1, findsOneWidget);
+              expect(finder, findsWidgets);
             });
 
       await tester.pumpDeviceBuilder(deviceBuilder);

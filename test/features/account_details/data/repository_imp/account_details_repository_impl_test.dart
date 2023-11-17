@@ -193,9 +193,9 @@ void main() {
           ],
           loanDetails: LoanDetails(
             loanAccountNumber: "",
-            aic: "",
+            aic: 0.0,
             amountCollectedTillDate: 0.0,
-            amountFinanced: "",
+            amountFinanced: 0.0,
             cashHandlingCharges: 0.0,
             chequeReturnCharges: 0.0,
             collectionPropensity: "",
@@ -221,7 +221,7 @@ void main() {
             noOfInstallmentsPaid: 0,
             npaCategory: "",
             openingDPD: "",
-            peakAgeing: "",
+            peakAgeing: 0,
             totalOverdue: 0.0,
             vehicleReleaseCharges: 0.0,
             repaymentSchedule: [

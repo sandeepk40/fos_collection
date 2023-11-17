@@ -102,7 +102,7 @@ class PrimaryBorrower {
   late String? clusterId;
 
   @JsonKey(name: "isIndividual", defaultValue: false)
-  late bool isIndividual;
+  late bool? isIndividual;
 
   @JsonKey(name: "representativeName", defaultValue: "")
   late String? representativeName;
@@ -141,24 +141,24 @@ class PrimaryBorrower {
   late List<ContactNumber>? contactNumber;
 
   PrimaryBorrower(
-      {this.photo = "",
-      this.firstName = "",
-      this.lastName = "",
-      this.middleName = "",
-      this.clusterId = "",
-      this.fatherName = "",
-      this.segment = "",
-      this.segmentSubType = "",
-      this.isIndividual = false,
-      this.constitution = "",
-      this.representativeDesignation = "",
-      this.representativeEmail = "",
-      this.representativeMobileNo = "",
-      this.representativeName = "",
-      this.entityName = "",
+      {this.photo,
+      this.firstName,
+      this.lastName,
+      this.middleName,
+      this.clusterId,
+      this.fatherName,
+      this.segment,
+      this.segmentSubType,
+      this.isIndividual,
+      this.constitution,
+      this.representativeDesignation,
+      this.representativeEmail,
+      this.representativeMobileNo,
+      this.representativeName,
+      this.entityName,
       this.contactAddress,
       this.contactNumber,
-      this.uCic = ""});
+      this.uCic});
   factory PrimaryBorrower.fromJson(Map<String, dynamic> json) =>
       _$PrimaryBorrowerFromJson(json);
 
@@ -173,7 +173,10 @@ class ContactNumber {
   @JsonKey(name: "type", defaultValue: "")
   late String? type;
 
-  ContactNumber({this.phoneNumber = "", this.type = ""});
+  @JsonKey(name: "isContactNumberValid", defaultValue: false)
+  late bool? isContactNumberValid;
+
+  ContactNumber({this.phoneNumber, this.type, this.isContactNumberValid});
   factory ContactNumber.fromJson(Map<String, dynamic> json) =>
       _$ContactNumberFromJson(json);
 
@@ -197,12 +200,16 @@ class Address {
   @JsonKey(name: "type", defaultValue: "")
   late String? type;
 
+  @JsonKey(name: "isAddressValid", defaultValue: false)
+  late bool? isAddressValid;
+
   Address(
-      {this.addressLine1 = "",
-      this.addressLine2 = "",
-      this.city = "",
-      this.state = "",
-      this.type = ""});
+      {this.addressLine1,
+      this.addressLine2,
+      this.city,
+      this.state,
+      this.type,
+      this.isAddressValid});
 
   factory Address.fromJson(Map<String, dynamic> json) =>
       _$AddressFromJson(json);
@@ -224,9 +231,9 @@ class CoBorrowers {
   late List<ContactNumber>? contactNumber;
 
   CoBorrowers(
-      {this.firstName = "",
-      this.lastName = "",
-      this.middleName = "",
+      {this.firstName,
+      this.lastName,
+      this.middleName,
       this.contactNumber,
       this.contactAddress});
 
@@ -259,6 +266,9 @@ class LoanDetails {
   @JsonKey(name: "frequency", defaultValue: "")
   late String? frequency;
 
+  @JsonKey(name: "installmentAmout", defaultValue: 0.0)
+  late double? installmentAmount;
+
   @JsonKey(name: "nextInstallmentAmout", defaultValue: 0.00)
   late double? nextInstallmentAmount;
 
@@ -277,8 +287,8 @@ class LoanDetails {
   @JsonKey(name: "currentDPD", defaultValue: "")
   late String? currentDPD;
 
-  @JsonKey(name: "peakAgeing", defaultValue: "")
-  late String? peakAgeing;
+  @JsonKey(name: "peakAgeing", defaultValue: 0)
+  late int? peakAgeing;
 
   @JsonKey(name: "amountCollectedTillDate", defaultValue: 0.00)
   late double? amountCollectedTillDate;
@@ -292,8 +302,8 @@ class LoanDetails {
   @JsonKey(name: "chequeReturnCharges", defaultValue: 0.00)
   late double? chequeReturnCharges;
 
-  @JsonKey(name: "afc", defaultValue: "")
-  late String? aic;
+  @JsonKey(name: "aic", defaultValue: 0.0)
+  late double? aic;
 
   @JsonKey(name: "legalCharges", defaultValue: 0.00)
   late double? legalCharges;
@@ -305,7 +315,7 @@ class LoanDetails {
   late double? cashHandlingCharges;
 
   @JsonKey(name: "npaCategory", defaultValue: "")
-  late dynamic npaCategory;
+  late String? npaCategory;
 
   @JsonKey(name: "disposalLossDate", defaultValue: "")
   late String? disposalLossDate;
@@ -325,8 +335,8 @@ class LoanDetails {
   @JsonKey(name: "instalmentType", defaultValue: "")
   late String? instalmentType;
 
-  @JsonKey(name: "amountFinanced", defaultValue: "")
-  late String? amountFinanced;
+  @JsonKey(name: "amountFinanced", defaultValue: 0.0)
+  late double? amountFinanced;
 
   @JsonKey(name: "loanTenure", defaultValue: 0)
   late int? loanTenure;
@@ -338,39 +348,40 @@ class LoanDetails {
   late List<RepaymentSchedule>? repaymentSchedule;
 
   LoanDetails({
-    this.loanAccountNumber = "",
-    this.aic = "",
-    this.amountCollectedTillDate = 0.0,
-    this.amountFinanced = "",
-    this.cashHandlingCharges = 0.0,
-    this.chequeReturnCharges = 0.0,
-    this.collectionPropensity = "",
-    this.contractStatus = "",
-    this.contractType = "",
-    this.currentDPD = "",
-    this.deliquencyString = "",
-    this.disposalLossDate = "",
-    this.dueDate = "",
-    this.dueDay = "",
-    this.frequency = "",
-    this.futureSOH = 0.0,
-    this.instalmentType = "",
-    this.legalCharges = 0.0,
-    this.lineOfBusiness = "",
-    this.loanAmount = 0.0,
-    this.loanDate = "",
-    this.loanRate = 0.0,
-    this.loanTenure = 0,
-    this.nextInstallmentAmount = 0.0,
-    this.nextInstallmentDate = "",
-    this.noOfInstallments = 0,
-    this.noOfInstallmentsPaid = 0,
+    this.loanAccountNumber,
+    this.aic,
+    this.amountCollectedTillDate,
+    this.amountFinanced,
+    this.cashHandlingCharges,
+    this.chequeReturnCharges,
+    this.collectionPropensity,
+    this.contractStatus,
+    this.contractType,
+    this.currentDPD,
+    this.installmentAmount,
+    this.deliquencyString,
+    this.disposalLossDate,
+    this.dueDate,
+    this.dueDay,
+    this.frequency,
+    this.futureSOH,
+    this.instalmentType,
+    this.legalCharges,
+    this.lineOfBusiness,
+    this.loanAmount,
+    this.loanDate,
+    this.loanRate,
+    this.loanTenure,
+    this.nextInstallmentAmount,
+    this.nextInstallmentDate,
+    this.noOfInstallments,
+    this.noOfInstallmentsPaid,
     this.npaCategory,
-    this.openingDPD = "",
-    this.peakAgeing = "",
+    this.openingDPD,
+    this.peakAgeing,
     this.repaymentSchedule,
-    this.totalOverdue = 0.0,
-    this.vehicleReleaseCharges = 0.0,
+    this.totalOverdue,
+    this.vehicleReleaseCharges,
   });
   factory LoanDetails.fromJson(Map<String, dynamic> json) =>
       _$LoanDetailsFromJson(json);
@@ -404,6 +415,12 @@ class Guarantors {
   @JsonKey(name: "firstName", defaultValue: "")
   late String? firstName;
 
+  @JsonKey(name: "lastName", defaultValue: "")
+  late String? lastName;
+
+  @JsonKey(name: "middleName", defaultValue: "")
+  late String? middleName;
+
   @JsonKey(name: "permanentAddress")
   late Address? permanentAddress;
 
@@ -414,7 +431,9 @@ class Guarantors {
   late List<ContactNumber>? contactNumber;
 
   Guarantors(
-      {this.firstName = "",
+      {this.firstName,
+      this.middleName,
+      this.lastName,
       this.permanentAddress,
       this.contactAddress,
       this.contactNumber});
@@ -481,13 +500,13 @@ class BureauHistory {
   late List<ContactNumber>? bureauContactDetails;
 
   BureauHistory(
-      {this.offUsLastPaymentDate = "",
-      this.offUsLastPaymentAmount = 0.0,
-      this.offUsDefaultDate = "",
-      this.offUsDefaultDPD = "",
-      this.productType = "",
-      this.writtenOff = "",
-      this.suitFiledAndWilfulDefaulter = "",
+      {this.offUsLastPaymentDate,
+      this.offUsLastPaymentAmount,
+      this.offUsDefaultDate,
+      this.offUsDefaultDPD,
+      this.productType,
+      this.writtenOff,
+      this.suitFiledAndWilfulDefaulter,
       this.bureauAddress,
       this.bureauContactDetails});
 
@@ -512,10 +531,10 @@ class VehicleDetails {
   late String? vehicleManufacturingYear;
 
   VehicleDetails(
-      {this.serialNumber = "",
-      this.rcUpdated = false,
-      this.vehicleColour = "",
-      this.vehicleManufacturingYear = ""});
+      {this.serialNumber,
+      this.rcUpdated,
+      this.vehicleColour,
+      this.vehicleManufacturingYear});
 
   factory VehicleDetails.fromJson(Map<String, dynamic> json) =>
       _$VehicleDetailsFromJson(json);

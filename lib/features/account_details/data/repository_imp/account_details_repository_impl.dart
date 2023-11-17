@@ -79,11 +79,14 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                   state: e.state,
                   city: e.city,
                   addressLine2: e.addressLine2,
-                  addressLine1: e.addressLine1))
+                  addressLine1: e.addressLine1,
+                  isAddressValid: e.isAddressValid))
               .toList(),
           contactNumbers: accountDetailsData.primaryBorrower?.contactNumber
-              ?.map((e) =>
-                  ContactNumberEntity(type: e.type, phoneNumber: e.phoneNumber))
+              ?.map((e) => ContactNumberEntity(
+                  type: e.type,
+                  phoneNumber: e.phoneNumber,
+                  isContactNumberValid: e.isContactNumberValid))
               .toList(),
           isIndividual:
               accountDetailsData.primaryBorrower?.isIndividual ?? false,
@@ -152,8 +155,10 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                 .toList(),
             amountCollectedTillDate:
                 accountDetailsData.loanDetails?.amountCollectedTillDate,
-            // amountFinanced: accountDetailsData.loanDetails?.amountFinanced,
-            // aIC: accountDetailsData.loanDetails?.aic,
+            amountFinanced: accountDetailsData.loanDetails?.amountFinanced,
+            aIC: accountDetailsData.loanDetails?.aic,
+            npaCategory: accountDetailsData.loanDetails?.npaCategory,
+            peakAgeing: accountDetailsData.loanDetails?.peakAgeing,
             cashHandlingCharges:
                 accountDetailsData.loanDetails?.cashHandlingCharges,
             chequeReturnCharges:

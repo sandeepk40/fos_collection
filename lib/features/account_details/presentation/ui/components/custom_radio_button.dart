@@ -9,17 +9,16 @@ class CustomRadioButton extends StatefulWidget {
   final Color? textColor;
   final VoidCallback? onPressed;
 
-  const CustomRadioButton(
-      {Key? key,
-      this.label,
-      this.actualValue,
-      this.fontSize,
-      this.group,
-      this.onPressed,
-      this.radioColor,
-      this.textColor,
-      })
-      : super(key: key);
+  const CustomRadioButton({
+    Key? key,
+    this.label,
+    this.actualValue,
+    this.fontSize,
+    this.group,
+    this.onPressed,
+    this.radioColor,
+    this.textColor,
+  }) : super(key: key);
 
   @override
   State<CustomRadioButton> createState() => CustomRadioButtonState();
@@ -29,19 +28,22 @@ class CustomRadioButtonState extends State<CustomRadioButton> {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-        title: Text(widget.label!,
+        title: Text(
+          widget.label!,
           style: TextStyle(
               color: widget.textColor,
               fontWeight: FontWeight.w600,
               fontSize: widget.fontSize!),
         ),
         leading: Radio<String>(
-          fillColor: MaterialStateColor.resolveWith(
-              (states) => widget.radioColor!),
+          fillColor:
+              MaterialStateColor.resolveWith((states) => widget.radioColor!),
           value: widget.actualValue!,
           groupValue: widget.group!,
           onChanged: (value) {
-            widget.onPressed;
+            if (widget.onPressed != null) {
+              widget.onPressed!();
+            }
           },
         ));
   }

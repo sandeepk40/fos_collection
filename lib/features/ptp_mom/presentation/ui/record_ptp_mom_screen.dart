@@ -360,9 +360,8 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
           // helperIconData: FOSIcons.error_icon,
           // helperText: "Enter Person Contacted",
         ),
-        if (widget.state.selectModeOfContact == kVisit &&
-            widget.state.selectDispositionEntity?.name ==
-                kCustomerNonContactble) ...[
+        if (widget.state.selectDispositionEntity?.name ==
+            kCustomerNonContactble) ...[
           SubDispositionWidget(state: widget.state),
         ],
         PTPWidgetList(

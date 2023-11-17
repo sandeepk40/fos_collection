@@ -119,9 +119,11 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
                                     // to apply margin in the cross axis of the wrap
                                     children: [
                                       HpaNumberWidget(
-                                        isFromLandingPage: widget.isFromLandingPage,
+                                        isFromLandingPage:
+                                            widget.isFromLandingPage,
                                         hpaNumber:
-                                            state.hpaNumberEntity?.hpaNumber ?? "",
+                                            state.hpaNumberEntity?.hpaNumber ??
+                                                "",
                                         isSearchHpaNumber:
                                             state.isSearchCompletedHpaNumber,
                                       ),
@@ -129,9 +131,11 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
                                         ModeOfContactWidget(
                                           title: kModeOfContact,
                                           isMandatory: true,
-                                          titleTextStyle: AppFonts.georamaRegular14,
+                                          titleTextStyle:
+                                              AppFonts.georamaRegular14,
                                           radioOptions: state.modeOfContact,
-                                          selectedOption: state.selectModeOfContact,
+                                          selectedOption:
+                                              state.selectModeOfContact,
                                           onSelected: (selectedValue) {
                                             context
                                                 .read<RecordPtpMomBloc>()
@@ -145,10 +149,11 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
                                         ),
                                       ],
                                       if (state.selectModeOfContact != null &&
-                                          state
-                                              .selectModeOfContact!.isNotEmpty) ...[
+                                          state.selectModeOfContact!
+                                              .isNotEmpty) ...[
                                         RecordPtpMomFields(
-                                          bloc: context.read<RecordPtpMomBloc>(),
+                                          bloc:
+                                              context.read<RecordPtpMomBloc>(),
                                           state: state,
                                         ),
                                       ],
@@ -184,7 +189,7 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
                       ),
                     ],
                   ),
-                  if(state.showLoader == true) ...[
+                  if (state.showLoader == true) ...[
                     Expanded(
                       child: Container(
                         color: Colors.transparent,
@@ -452,7 +457,9 @@ class PTPWidgetList extends StatelessWidget {
           ));
           break;
         case PTPMoMFields.addComment:
-          widgetList.add(AddCommentWidget());
+          widgetList.add(AddCommentWidget(
+            state: state,
+          ));
           break;
         case PTPMoMFields.pleaseMention:
           widgetList.add(PleaseMentionWidget());
@@ -708,13 +715,17 @@ class TimeWidget extends StatelessWidget {
 }
 
 class AddCommentWidget extends StatelessWidget {
-  AddCommentWidget({super.key});
+  final PtpMomFieldChangeState state;
+
+  AddCommentWidget({super.key, required this.state});
 
   final TextEditingController addCommentTextController =
       TextEditingController();
 
   @override
   Widget build(BuildContext context) {
+    addCommentTextController.text = state.comments ?? "";
+
     return TextAreaWithCharacterCountWidget(
       textEditingController: addCommentTextController,
       maxLength: 50,

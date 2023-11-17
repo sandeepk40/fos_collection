@@ -46,7 +46,6 @@ class RecordPtpMomEntity with EquatableMixin {
 
   String? comments;
 
-  bool haveYouSeenVehicle = false;
   List<String> haveYouSeenVehicleOptions = [];
   String? selectedVehicleSeenOption;
 
@@ -59,6 +58,8 @@ class RecordPtpMomEntity with EquatableMixin {
         selectPersonContactedEntity,
         dispositionEntities,
         selectDispositionEntity,
+        subDispositionEntities,
+        selectSubDispositionEntity,
         amount,
         date,
         time,
@@ -71,8 +72,6 @@ class RecordPtpMomEntity with EquatableMixin {
         comments,
         haveYouSeenVehicleOptions,
         selectedVehicleSeenOption,
-        subDispositionEntities,
-        selectSubDispositionEntity,
       ];
 
   PtpMomWhichForm? whichFormCase() {

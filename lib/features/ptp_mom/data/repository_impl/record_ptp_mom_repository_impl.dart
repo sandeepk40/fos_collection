@@ -10,6 +10,8 @@ import "package:network/utils/connectivity_info.dart";
 import "../../../account_details/domain/entities/contact_number_entity.dart";
 import "../../domain/repositories/record_ptp_mom_repository.dart";
 import "../datasource/remote/record_ptp_mom_api.dart";
+import "../model/record_ptp_mom_req_model.dart";
+import "../model/record_ptp_mom_response_model.dart";
 
 class RecordPtpMomRepositoryImpl extends RecordPtpMomRepository {
   final NetworkConnectivityInfo networkInfo;
@@ -60,5 +62,25 @@ class RecordPtpMomRepositoryImpl extends RecordPtpMomRepository {
               ContactNumberEntity(type: e.type, phoneNumber: e.phoneNumber))
           .toList(),
     );
+  }
+
+  @override
+  Future<Result<RecordPtpMomResponseModel>> recordPtpMom(
+      {RecordPtpMomRequestModel? recordPtpMomRequestModel}) async {
+    if (await networkInfo.isConnected() == false) {
+      return Result.failure(ErrorResponse("", [noInternetConnection]));
+    }
+    try {
+      RecordPtpMomResponseModel response = await _recordPtpMomApi
+          .recordPtpMom(recordPtpMomRequestModel: recordPtpMomRequestModel);
+      switch (checkResponseStatus(response.status.toLowerCase())) {
+        case APIStatus.success:
+          return Result.success(response);
+        case APIStatus.failure:
+          return Result.failure(response.errorResponse);
+      }
+    } catch (e) {
+      return Result.apiFailure(e);
+    }
   }
 }

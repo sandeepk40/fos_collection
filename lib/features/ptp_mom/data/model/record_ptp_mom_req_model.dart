@@ -51,6 +51,33 @@ class RecordPtpMomRequestModel with EquatableMixin {
     this.isInsuranceClaimSeen,
   });
 
+  // Convert the model to a JSON Map
+  Map<String, dynamic> toJson() {
+    return {
+      'modeOfContact': modeOfContact,
+      'disposition': disposition,
+      'personContacted': personContacted,
+      'subDisposition': subDisposition,
+      'ptpAmount': ptpAmount,
+      'ptpDate': ptpDate,
+      'followUpDate': followUpDate,
+      'time': time,
+      'contactNo': contactNo,
+      'address': address,
+      'isVehicleSeen': isVehicleSeen,
+      'vehicleIsWith': vehicleIsWith,
+      'vehicleImage': vehicleImage,
+      'numberContacted': numberContacted,
+      'addressVisitied': addressVisitied,
+      'imageProof': imageProof,
+      'insuranceClaimFormImage': insuranceClaimFormImage,
+      'deathCertificateImage': deathCertificateImage,
+      'fir': fir,
+      'isFIRSeen': isFIRSeen,
+      'isInsuranceClaimSeen': isInsuranceClaimSeen,
+    };
+  }
+
   @override
   List<Object?> get props => [
         modeOfContact,

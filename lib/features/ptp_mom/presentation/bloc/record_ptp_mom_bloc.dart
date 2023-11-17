@@ -1,7 +1,10 @@
 import 'dart:async';
+import "dart:convert";
+import "dart:io";
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
+import "package:flutter/cupertino.dart";
 import "package:fos_collection/features/account_details/data/model/account_details_request_model.dart";
 import "package:fos_collection/features/ptp_mom/data/model/record_ptp_mom_req_model.dart";
 import "package:fos_collection/features/ptp_mom/domain/entities/hpa_number_enity.dart";
@@ -18,6 +21,7 @@ import "../../../allocated_accountsync/data/repository_impl/ptp_mom_master_data_
 import "../../../allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "../../../allocated_accountsync/domain/repository/ptp_mom_master_data_repository.dart";
 import "../../data/datasource/remote/record_ptp_mom_api.dart";
+import "../../data/model/record_ptp_mom_response_model.dart";
 import "../../data/repository_impl/record_ptp_mom_repository_impl.dart";
 import "../../domain/entities/record_ptp_mom_entity.dart";
 import "../../domain/repositories/record_ptp_mom_repository.dart";
@@ -184,57 +188,106 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
   FutureOr<void> _submitButtonClicked(
       PtpMomSubmitFieldEvent event, Emitter<RecordPtpMomState> emit) async {
     PtpMomWhichForm? whichCase = recordPtpMomEntity.whichFormCase();
-    RecordPtpMomRequestModel recordPtpMomRequestModel = RecordPtpMomRequestModel(
-        modeOfContact: recordPtpMomEntity.selectModeOfContact.toString(),
-        disposition:
-        recordPtpMomEntity.selectDispositionEntity?.name ?? "");
+    RecordPtpMomRequestModel recordPtpMomRequestModel =
+        RecordPtpMomRequestModel(
+            modeOfContact: recordPtpMomEntity.selectModeOfContact.toString(),
+            disposition:
+                recordPtpMomEntity.selectDispositionEntity?.name ?? "");
     switch (whichCase) {
       case PtpMomWhichForm.promiseToPayCall:
         recordPtpMomRequestModel.ptpAmount = recordPtpMomEntity.amount?.toInt();
-        recordPtpMomRequestModel.ptpDate = DateTimeHelper.changeDateFormatRecordPtp(recordPtpMomEntity.date);
+        recordPtpMomRequestModel.ptpDate =
+            DateTimeHelper.changeDateFormatRecordPtp(recordPtpMomEntity.date);
         recordPtpMomRequestModel.time = recordPtpMomEntity.time;
-        recordPtpMomRequestModel.address = recordPtpMomEntity.selectAddressEntity?.address().toString();
+        recordPtpMomRequestModel.address =
+            recordPtpMomEntity.selectAddressEntity?.address().toString();
         recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
         break;
       case PtpMomWhichForm.promiseToPayWalkInBranchCall:
         recordPtpMomRequestModel.ptpAmount = recordPtpMomEntity.amount?.toInt();
-        recordPtpMomRequestModel.ptpDate = DateTimeHelper.changeDateFormatRecordPtp(recordPtpMomEntity.date);
+        recordPtpMomRequestModel.ptpDate =
+            DateTimeHelper.changeDateFormatRecordPtp(recordPtpMomEntity.date);
         recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
         break;
       case PtpMomWhichForm.followupCall:
-        recordPtpMomRequestModel.ptpDate = DateTimeHelper.changeDateFormatRecordPtp(recordPtpMomEntity.date);
+        recordPtpMomRequestModel.ptpDate =
+            DateTimeHelper.changeDateFormatRecordPtp(recordPtpMomEntity.date);
         recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
-        recordPtpMomRequestModel.contactNo = recordPtpMomEntity.selectContactEntity?.phoneNumber;
+        recordPtpMomRequestModel.contactNo =
+            recordPtpMomEntity.selectContactEntity?.phoneNumber;
         break;
       case PtpMomWhichForm.promiseToPayVisit:
-        recordPtpMomRequestModel.personContacted = recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
+        recordPtpMomRequestModel.personContacted =
+            recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
         recordPtpMomRequestModel.ptpAmount = recordPtpMomEntity.amount?.toInt();
-        recordPtpMomRequestModel.ptpDate = DateTimeHelper.changeDateFormatRecordPtp(recordPtpMomEntity.date);
+        recordPtpMomRequestModel.ptpDate =
+            DateTimeHelper.changeDateFormatRecordPtp(recordPtpMomEntity.date);
         recordPtpMomRequestModel.time = recordPtpMomEntity.time;
-        recordPtpMomRequestModel.address = recordPtpMomEntity.selectAddressEntity?.address().toString();
+        recordPtpMomRequestModel.address =
+            recordPtpMomEntity.selectAddressEntity?.address().toString();
         recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
-        recordPtpMomRequestModel.isVehicleSeen = recordPtpMomEntity.selectedVehicleSeenOption == kYes ? true : false;
-        recordPtpMomRequestModel.vehicleIsWith = recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
+        recordPtpMomRequestModel.isVehicleSeen =
+            recordPtpMomEntity.selectedVehicleSeenOption == kYes ? true : false;
+        recordPtpMomRequestModel.vehicleIsWith =
+            recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
+        recordPtpMomRequestModel.vehicleImage =
+            CommonUtils.convertImagesToBase64(
+                recordPtpMomEntity.selectedVehicleImages);
         break;
       case PtpMomWhichForm.promiseToPayWalkInBranchVisit:
-        recordPtpMomRequestModel.personContacted = recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
+        recordPtpMomRequestModel.personContacted =
+            recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
         recordPtpMomRequestModel.ptpAmount = recordPtpMomEntity.amount?.toInt();
-        recordPtpMomRequestModel.ptpDate = DateTimeHelper.changeDateFormatRecordPtp(recordPtpMomEntity.date);
+        recordPtpMomRequestModel.ptpDate =
+            DateTimeHelper.changeDateFormatRecordPtp(recordPtpMomEntity.date);
         recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
-        recordPtpMomRequestModel.isVehicleSeen = recordPtpMomEntity.selectedVehicleSeenOption == kYes ? true : false;
-        recordPtpMomRequestModel.vehicleIsWith = recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
+        recordPtpMomRequestModel.isVehicleSeen =
+            recordPtpMomEntity.selectedVehicleSeenOption == kYes ? true : false;
+        recordPtpMomRequestModel.vehicleIsWith =
+            recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
+        recordPtpMomRequestModel.vehicleImage =
+            CommonUtils.convertImagesToBase64(
+                recordPtpMomEntity.selectedVehicleImages);
         break;
       case PtpMomWhichForm.followupVisit:
-        recordPtpMomRequestModel.personContacted = recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
-        recordPtpMomRequestModel.address = recordPtpMomEntity.selectAddressEntity?.address().toString();
-        recordPtpMomRequestModel.ptpDate = DateTimeHelper.changeDateFormatRecordPtp(recordPtpMomEntity.date);
+        recordPtpMomRequestModel.personContacted =
+            recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
+        recordPtpMomRequestModel.address =
+            recordPtpMomEntity.selectAddressEntity?.address().toString();
+        recordPtpMomRequestModel.ptpDate =
+            DateTimeHelper.changeDateFormatRecordPtp(recordPtpMomEntity.date);
         recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
-        recordPtpMomRequestModel.isVehicleSeen = recordPtpMomEntity.selectedVehicleSeenOption == kYes ? true : false;
-        recordPtpMomRequestModel.vehicleIsWith = recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
+        recordPtpMomRequestModel.isVehicleSeen =
+            recordPtpMomEntity.selectedVehicleSeenOption == kYes ? true : false;
+        recordPtpMomRequestModel.vehicleIsWith =
+            recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
+        recordPtpMomRequestModel.vehicleImage =
+            CommonUtils.convertImagesToBase64(
+                recordPtpMomEntity.selectedVehicleImages);
         break;
       default:
         break;
     }
+    debugPrint(jsonEncode(recordPtpMomRequestModel.toJson()));
+
+    emit(getCurrentFieldState(showLoader: true));
+    final Result<RecordPtpMomResponseModel> result =
+        await recordPtpMomRepository.recordPtpMom(
+            recordPtpMomRequestModel: recordPtpMomRequestModel);
+    if (result is Success<RecordPtpMomResponseModel>) {
+      handleRecordPtpSuccess(emit, result);
+    } else if (result is Fail) {
+      handleRecordPtpMomFailure(emit, result as Fail);
+    }
+  }
+
+  void handleRecordPtpMomFailure(Emitter<RecordPtpMomState> emit, Fail result) {
+    emit(getCurrentFieldState(showLoader: false));
+  }
+
+  void handleRecordPtpSuccess(Emitter<RecordPtpMomState> emit,
+      Success<RecordPtpMomResponseModel> result) {
+    emit(getCurrentFieldState(showLoader: false));
   }
 
   void _updateUIBasedOnFields(Emitter<RecordPtpMomState> emit) {
@@ -245,11 +298,12 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
 
   bool validateAmount() {
     var oveDueAmount =
-    (recordPtpMomEntity.hpaNumberEntity?.oveDueAmountInDouble() ?? 0);
+        (recordPtpMomEntity.hpaNumberEntity?.oveDueAmountInDouble() ?? 0);
     if (recordPtpMomEntity.amount == null) {
       return false;
     } else if (recordPtpMomEntity.amount! > oveDueAmount) {
-      fieldError?.amount = "$kAmountCanNotBeMoreThanOverdue ${recordPtpMomEntity.hpaNumberEntity?.overDueAmount ?? ""}";
+      fieldError?.amount =
+          "$kAmountCanNotBeMoreThanOverdue ${recordPtpMomEntity.hpaNumberEntity?.overDueAmount ?? ""}";
       return false;
     }
     return true;
@@ -348,7 +402,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
   }
 
   PtpMomFieldChangeState getCurrentFieldState(
-      {bool isSubmitEnable = false, String? showMessage}) {
+      {bool isSubmitEnable = false, String? showMessage, bool? showLoader = false}) {
     return PtpMomFieldChangeState(
       hpaNumberEntity: recordPtpMomEntity.hpaNumberEntity,
       modeOfContact: recordPtpMomEntity.modeOfContact,
@@ -386,6 +440,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
       fieldError: fieldError,
       isSubmitEnable: isSubmitEnable,
       showMessage: showMessage,
+      showLoader: showLoader
     );
   }
 }

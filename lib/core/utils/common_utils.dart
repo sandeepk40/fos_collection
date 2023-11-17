@@ -1,4 +1,8 @@
+import "dart:convert";
+import "dart:io";
+
 import "package:fos_collection/core/constants/app_strings.dart";
+import "package:image_picker/image_picker.dart";
 
 import "../collection_enums.dart";
 import "../../features/allocated_accounts/allocated_accounts_constants.dart";
@@ -20,6 +24,24 @@ class CommonUtils {
       default:
         return RiskType.none;
     }
+  }
+
+  static List<String> convertImagesToBase64(List<XFile?>? listXFiles){
+    List<String> listImages = [];
+    if(listXFiles != null && listXFiles.isNotEmpty) {
+      for (var xfile in listXFiles) {
+        if(xfile!=null) {
+          try {
+            List<int> imageBytes = File(xfile.path).readAsBytesSync();
+            String base64String = base64Encode(imageBytes);
+            listImages.add(base64String);
+          } catch(e){
+            listImages.add("");
+          }
+        }
+      }
+    }
+    return listImages;
   }
 
   static String formatAmountWithCommas(double amount) {

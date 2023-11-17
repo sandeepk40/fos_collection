@@ -167,7 +167,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
         recordPtpMomEntity.selectVehicleWithEntity = event.selectVehicleEntity;
         break;
       case PtpMomFieldSelect.vehicleImages:
-        recordPtpMomEntity.selectedVehicleImages = event.selectedVehicleImages;
+        recordPtpMomEntity.selectedVehicleImages = event.selectedVehicleImages ?? [];
         break;
       case PtpMomFieldSelect.comments:
         recordPtpMomEntity.comments = event.comments;
@@ -239,7 +239,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
     if (recordPtpMomEntity.selectedVehicleSeenOption?.isEmpty ?? true) {
       return false;
     } else if (recordPtpMomEntity.selectedVehicleSeenOption == kYes &&
-        recordPtpMomEntity.selectVehicleWithEntity == null) {
+        (recordPtpMomEntity.selectVehicleWithEntity == null || recordPtpMomEntity.selectedVehicleImages.length == 0)) {
       return false;
     }
     return true;
@@ -329,6 +329,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
       selectedVehicleSeenOption: recordPtpMomEntity.selectedVehicleSeenOption,
       vehicleWithEntities: recordPtpMomEntity.vehicleWithEntities,
       selectVehicleWithEntity: recordPtpMomEntity.selectVehicleWithEntity,
+      selectedVehicleImages: recordPtpMomEntity.selectedVehicleImages,
       fieldError: fieldError,
       isSubmitEnable: isSubmitEnable,
       showMessage: showMessage,

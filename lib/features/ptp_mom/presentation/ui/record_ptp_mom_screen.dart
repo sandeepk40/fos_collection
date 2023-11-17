@@ -781,20 +781,24 @@ class VehicleWithWidget extends StatelessWidget {
 
 class VehicleImageWidget extends StatelessWidget {
   const VehicleImageWidget({super.key, required this.state});
+
   final PtpMomFieldChangeState state;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(Constants.kPadding20),
-      child: ImageCaptureWidget(kVehicleImage, (imageList) {
-        // use this list for getting selected images
-        debugPrint(imageList[0].path.toString());
-        context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
-              selectField: PtpMomFieldSelect.vehicleImages,
-              selectedVehicleImages: imageList,
-            ));
-      }),
+      child: ImageCaptureWidget(
+          title: kVehicleImage,
+          imageList: state.selectedVehicleImages,
+          onCaptureSuccess: (imageList) {
+            // use this list for getting selected images
+            debugPrint(imageList[0].path.toString());
+            context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
+                  selectField: PtpMomFieldSelect.vehicleImages,
+                  selectedVehicleImages: imageList,
+                ));
+          }),
     );
   }
 }
@@ -905,10 +909,14 @@ class ImageProofVisitTypeWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(Constants.kPadding20),
-      child: ImageCaptureWidget(kImageProof, (imageList) {
-        // use this list for getting selected images
-        debugPrint(imageList[0].path.toString());
-      }),
+      child: ImageCaptureWidget(
+        title: kImageProof,
+        imageList: [],
+        onCaptureSuccess: (imageList) {
+          // use this list for getting selected images
+          debugPrint(imageList[0].path.toString());
+        },
+      ),
     );
   }
 }

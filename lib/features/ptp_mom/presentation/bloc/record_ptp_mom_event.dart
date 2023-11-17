@@ -48,7 +48,7 @@ class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
   final String? comments;
   final String? selectHaveSeenOption;
   final PersonContactedDataOfflineModelEntity? selectVehicleEntity;
-  final List<XFile?>? selectedVehicleImages;
+  final List<XFile>? selectedVehicleImages;
 
   PtpMomFieldChangeEvent({
     this.selectField,

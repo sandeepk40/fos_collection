@@ -109,16 +109,16 @@ class CommonUtils {
       kVehicleImage
     ];
 
-    uiControls[kCustomerNonContactble + kCallText] = [
-      kConatctNumber,
-      kAddComments
-    ];
-
     return uiControls;
   }
 
   static Map<String, dynamic> getMappingValues(String subDisposition) {
     final Map<String, dynamic> uiControls = Map<String, dynamic>();
+
+    uiControls[kCustomerNonContactble + kCallText] = [
+      kConatctNumber,
+      kAddComments
+    ];
 
     uiControls[kCustomerNonContactble + kVisitText] = [
       kChooseAddress,

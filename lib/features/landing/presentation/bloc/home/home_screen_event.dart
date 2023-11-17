@@ -6,13 +6,6 @@ abstract class HomeScreenEvent extends Equatable {
 }
 
 
-class onQuickLinkClick extends HomeScreenEvent {
-  int index;
-  onQuickLinkClick({required this.index});
-  @override
-  List<Object?> get props => [index];
-}
-
 class GetNetworkStatus extends HomeScreenEvent {
   final bool? isOffline;
   const GetNetworkStatus({this.isOffline});

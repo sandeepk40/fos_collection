@@ -29,11 +29,11 @@ class QuickUtilitiesDetails extends StatelessWidget {
   final Function onPressedTile;
   final List<QuickUtilitiesModel> list = [
     QuickUtilitiesModel(
-        title: "lisOfAccounts", imageName: ""),
+        title: "FE Tracking", imageName: "location"),
     QuickUtilitiesModel(
-        title: "lisOfAccounts", imageName: ""),
+        title: "My list of accounts", imageName: "note"),
     QuickUtilitiesModel(
-        title: "lisOfAccounts", imageName: ""),
+        title: "My Calender", imageName: "calender", badgeCount: "5"),
   ];
 
   @override
@@ -92,27 +92,42 @@ class ImageTextWithColumnWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var icon;
+    switch(imageName){
+      case "location": {
+        icon = Icon(Icons.location_on);
+        break;
+      }
+      case "note": {
+        icon = Icon(Icons.list_alt);
+        break;
+      }
+      case "calender":{
+        icon = Icon(Icons.calendar_month);
+        break;
+      }
+    }
+    var container = Container(
+      width: 60,
+      height: 60,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color:AppColors.primaryLightGrey1
+      ),
+      child: icon,
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         const SizedBox(height: 10,),
-        if ((badgeCount ?? '').isNotEmpty) ...[
           SizedBox(
             width: imageWidth,
             height: imageHeight,
-            child: Badge(
+            child:(badgeCount ?? '').isNotEmpty ? Badge(
               label: Text(badgeCount!),
-              child: Icon(Icons.ac_unit_outlined),
-            ),
+              child: container,
+            ) : container,
           ),
-        ],
-        if ((badgeCount ?? '').isEmpty) ...[
-          Container(
-            width: imageWidth,
-            height: imageHeight,
-            child: Icon(Icons.calendar_month),
-          ),
-        ],
         const SizedBox(height: 10,),
         Text(
           title,

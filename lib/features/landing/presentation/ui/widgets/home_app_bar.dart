@@ -42,6 +42,7 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
           ]
         ],
       ),
+      leadingWidth: 0.0,
       actions: actions,
       leading: leading,
       backgroundColor: backgroundColour,

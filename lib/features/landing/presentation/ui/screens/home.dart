@@ -4,6 +4,7 @@ import "package:fos_collection/core/constants/app_strings.dart";
 import "package:dls/colors/app_colors.dart";
 import 'package:flutter/material.dart';
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:fos_collection/features/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
 import "package:fos_collection/features/landing/presentation/ui/widgets/header_title_widget.dart";
 import "package:fos_collection/features/landing/presentation/ui/widgets/home_app_bar.dart";
 import "package:fos_collection/features/landing/presentation/ui/widgets/home_my_activity.dart";
@@ -40,25 +41,35 @@ class _HomeState extends State<Home> {
   Widget build(BuildContext context) {
     return Scaffold(
           backgroundColor: Colors.grey.shade100,
-          appBar: HomeAppBar(
-            title: "One Mahindra",
+          appBar: AppBar(
+            title:BlocBuilder<HomeScreenBloc, HomeScreenState>(
+                builder: (context, state) {
+                  if (state is HomeScreenCompletedState) {
+                    return Text(state.homeScreenEntity.title!,style: TextStyle(
+                        fontSize: Constants.kSize24, color: AppColors.primaryDarkGrey));
+                  }
+                  return Text("One Mahindra",style: TextStyle(
+                      fontSize: Constants.kSize24, color: AppColors.primaryDarkGrey));
+                }),
             actions: <Widget>[
               IconButton(
                 icon: const Icon(Icons.search),
+                color: AppColors.homePageTextColor,
                 onPressed: () {},
               ),
               IconButton(
-                icon: const Icon(Icons.notifications_on),
+                icon: const Icon(Icons.notifications_none_outlined),
+                color: AppColors.homePageTextColor,
                 onPressed: () {
                   Navigator.push(
                       context, MaterialPageRoute(builder: (context) => Home()));
                 },
               ),
             ],
-            backgroundColour: Colors.white,
-            titleStyle: TextStyle(
-                fontSize: Constants.kSize24, color: AppColors.primaryDarkGrey),
-          ),
+            backgroundColor: AppColors.primaryBackgroundWhite,
+            centerTitle: false,
+            leadingWidth: 0.0,
+            ),
           body: SingleChildScrollView(
             child: Column(
               children: [
@@ -122,8 +133,10 @@ class _HomeState extends State<Home> {
                       const SizedBox(height: 12),
                       QuickUtilitiesDetails(
                         onPressedTile: (index) {
-                          BlocProvider.of<HomeScreenBloc>(context)
-                              .add(onQuickLinkClick(index: index));
+                          Navigator.push(context,
+                              MaterialPageRoute(builder: (context) {
+                                return AllocatedAccountsPage();
+                              }));
                         },
                       ),
                       const SizedBox(height: 30),
@@ -391,7 +404,7 @@ class HomeSecondHeader extends StatelessWidget {
           Expanded(
             flex: 1,
             child: Row(children: [
-              Icon(Icons.person_2_outlined),
+              Icon(Icons.person_2_outlined, color: AppColors.homePageTextColor,),
               const SizedBox(width: Constants.kSize4),
               Text(
                 title,

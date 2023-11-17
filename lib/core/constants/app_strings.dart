@@ -162,6 +162,7 @@ const String kLast2MonthsNoMovement = "Last 2 months no movement";
 const String kFrequencyOfPayments = "Frequency of payments";
 const String kLast3MonthsNoMovement = "Last 3 months no movement";
 const String kCcReferred = "CC Referred";
+const String kCollectionDashboard = "Collection Dashboard";
 
 const String kKeyFrequencyOfPayments ="frequencyOfPayments";
 const String kKeyAgeing = "ageing";

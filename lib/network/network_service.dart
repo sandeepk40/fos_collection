@@ -4,10 +4,9 @@ import "package:network/authorization/authorization_interceptor.dart";
 import "package:network/encryption/encryption_interceptor.dart";
 import "package:network/error_handler/error_interceptor.dart";
 import "package:network/networkmanager/firebase_performance_interceptor.dart";
+import "package:firebase_analytics/firebase_analytics.dart";
 
 int DEVELOPER_CLICK_COUNT_VALUE = 0;
-
-/// this is used for sapId comparison during SSO login
 String USER_ID = "";
 
 class CollectionNetworkClient {
@@ -42,8 +41,9 @@ class CollectionNetworkClient {
 
     _dio.interceptors.add(AuthorizationInterceptor());
     _dio.interceptors.add(EncryptionInterceptor(
-        isEncryptionEnabled: isEncryptionEnabled, rsaKey: _rsaKey));
-    _dio.interceptors.add(ErrorInterceptor());
+        isEncryptionEnabled: isEncryptionEnabled, rsaKey: _rsaKey, analytics: FirebaseAnalytics.instance));
+    _dio.interceptors
+        .add(ErrorInterceptor(analytics: FirebaseAnalytics.instance));
     _dio.interceptors.add(FirebasePerformanceInterceptor());
   }
 

@@ -1,5 +1,5 @@
 import "package:dio/dio.dart";
-import "../../../../../network/network_client.dart";
+import "../../../../../network/network_service.dart";
 import "../../../../../core/constants/api_config.dart";
 import "../../../domain/entities/category_entity.dart";
 import "../../model/allocated_accounts_filters_response_model.dart";

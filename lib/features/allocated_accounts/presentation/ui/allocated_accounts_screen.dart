@@ -368,8 +368,9 @@ class FilterWidget extends StatelessWidget {
 
         var mapFilter = <String, String?>{};
         for (var element in value) {
+          element.subCategories?.forEach((element) { element.isApplied = element.isOptionSelected;});
           final List<String>? subCategory = element.subCategories
-              ?.where((element) => element.isSelected)
+              ?.where((element) => element.isApplied)
               .toList()
               .map((e) => e.name)
               .toList();
@@ -384,12 +385,10 @@ class FilterWidget extends StatelessWidget {
         bloc.add(ResetAllocatedAccountListEvent());
         bloc.add(GetAllocatedAccountsEvent(
             accountListingReqModel: AllocatedAccountsReqEntity(
-                lastSynchDate: 20231031,//TOD - FIX it
-                pageNumber: 1,
-                pageSize: 20,
+                pageNumber:AllocatedAccountsConstants.kDefaultValueOne,
+                pageSize: AllocatedAccountsConstants.kPageSize,
                 filterSortAttributes: mapFilter,
-                sortOrder: "asc",
-                searchText: null)));
+                sortOrder: "asc")));
       },
     );
   }

@@ -15,7 +15,7 @@ import "../../domain/entities/borrower_details_entity.dart" as borrower_details;
 import "../../domain/entities/co_borrower_guarantor_entity.dart";
 import "../../domain/entities/customer_details_entity.dart";
 import "../../domain/repositories/account_details_repository.dart";
-import "../../../../network/network_client.dart";
+import "../../../../network/network_service.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 

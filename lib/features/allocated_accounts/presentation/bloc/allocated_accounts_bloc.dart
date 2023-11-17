@@ -8,7 +8,7 @@ import "../../data/repository_imp/allocated_accounts_repository_impl.dart";
 import "../../domain/entities/allocated_account_entity.dart";
 import "../../domain/entities/allocated_account_request_entity.dart";
 import "../../domain/repositories/allocated_accounts_repository.dart";
-import "../../../../network/network_client.dart";
+import "../../../../network/network_service.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 

@@ -119,22 +119,24 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
                                 isSearchHpaNumber:
                                     state.isSearchCompletedHpaNumber,
                               ),
-                              ModeOfContactWidget(
-                                title: kModeOfContact,
-                                isMandatory: true,
-                                titleTextStyle: AppFonts.georamaRegular14,
-                                radioOptions: state.modeOfContact,
-                                selectedOption: state.selectModeOfContact,
-                                onSelected: (selectedValue) {
-                                  context
-                                      .read<RecordPtpMomBloc>()
-                                      .add(PtpMomFieldChangeEvent(
-                                        selectField:
-                                            PtpMomFieldSelect.modeOfContact,
-                                        selectModeOfContact: selectedValue,
-                                      ));
-                                },
-                              ),
+                              if (state.addressEntities.isNotEmpty) ...[
+                                ModeOfContactWidget(
+                                  title: kModeOfContact,
+                                  isMandatory: true,
+                                  titleTextStyle: AppFonts.georamaRegular14,
+                                  radioOptions: state.modeOfContact,
+                                  selectedOption: state.selectModeOfContact,
+                                  onSelected: (selectedValue) {
+                                    context
+                                        .read<RecordPtpMomBloc>()
+                                        .add(PtpMomFieldChangeEvent(
+                                          selectField:
+                                              PtpMomFieldSelect.modeOfContact,
+                                          selectModeOfContact: selectedValue,
+                                        ));
+                                  },
+                                ),
+                              ],
                               if (state.selectModeOfContact != null &&
                                   state.selectModeOfContact!.isNotEmpty) ...[
                                 RecordPtpMomFields(

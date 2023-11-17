@@ -43,7 +43,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
           return Result.success(mapAccountDetailsEntity(
-              response.accountData.accountDetails?.first ??
+              response.accountData?.accountDetails?.first ??
                   AccountDetailsData()));
         case APIStatus.failure:
           return Result.failure(response.errorResponse);

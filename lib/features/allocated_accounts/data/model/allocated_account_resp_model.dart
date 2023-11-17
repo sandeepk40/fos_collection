@@ -9,7 +9,7 @@ class AllocatedAccountRespModel {
   @JsonKey(name: "status", defaultValue: "")
   late String status;
 
-  @JsonKey(name: "data", defaultValue: List<dynamic>)
+  @JsonKey(name: "data")
   late AllocatedAccountDataResp? data;
 
   @JsonKey(name: "errorCode", defaultValue: "")

@@ -8,7 +8,8 @@ abstract class AllocatedAccountsFiltersRemoteDataSource {
   Future<List<CategoryEntity>> fetchFilterMap();
 }
 
-class AllocatedAccountsFiltersDataSourceImpl implements AllocatedAccountsFiltersRemoteDataSource {
+class AllocatedAccountsFiltersDataSourceImpl
+    implements AllocatedAccountsFiltersRemoteDataSource {
   late Dio dio;
 
   AllocatedAccountsFiltersDataSourceImpl([Dio? dioObject]) {
@@ -22,7 +23,7 @@ class AllocatedAccountsFiltersDataSourceImpl implements AllocatedAccountsFilters
       if (response.statusCode == 200) {
         List<CategoryEntity> mainFilterList = <CategoryEntity>[];
         AllocatedAccountsFiltersResponseModel.fromJson(response.data)
-            .data
+            .accountFilterData
             ?.filterData
             ?.forEach((element) {
           List<SubCategoryEntity> subCategories = <SubCategoryEntity>[];

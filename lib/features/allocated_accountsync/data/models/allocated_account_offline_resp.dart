@@ -9,8 +9,8 @@ class AllocatedAccountOfflineResp {
   @JsonKey(name: "status", defaultValue: "")
   late String status;
 
-  @JsonKey(name: "data", defaultValue: AllocatedAccountOfflineDataResp)
-  late AllocatedAccountOfflineDataResp? data;
+  @JsonKey(name: "data")
+  late AllocatedAccountOfflineData? offlineData;
 
   @JsonKey(name: "errorCode", defaultValue: "")
   late String? errorCode;
@@ -20,7 +20,7 @@ class AllocatedAccountOfflineResp {
 
   AllocatedAccountOfflineResp({
     required this.status,
-    required this.data,
+    required this.offlineData,
     this.errorCode = "",
     this.errorResponse,
   });
@@ -32,23 +32,22 @@ class AllocatedAccountOfflineResp {
 }
 
 @JsonSerializable()
-class AllocatedAccountOfflineDataResp {
+class AllocatedAccountOfflineData {
   @JsonKey(name: "allocatedAccounts", defaultValue: [])
   late List<AllocatedAccountOfflineModel> allocatedAccounts;
 
   @JsonKey(name: "totalCount", defaultValue: 0)
   late int? totalCount;
 
-  AllocatedAccountOfflineDataResp({
+  AllocatedAccountOfflineData({
     required this.allocatedAccounts,
     required this.totalCount,
   });
 
-  factory AllocatedAccountOfflineDataResp.fromJson(Map<String, dynamic> json) =>
-      _$AllocatedAccountOfflineDataRespFromJson(json);
+  factory AllocatedAccountOfflineData.fromJson(Map<String, dynamic> json) =>
+      _$AllocatedAccountOfflineDataFromJson(json);
 
-  Map<String, dynamic> toJson() =>
-      _$AllocatedAccountOfflineDataRespToJson(this);
+  Map<String, dynamic> toJson() => _$AllocatedAccountOfflineDataToJson(this);
 }
 
 @JsonSerializable()

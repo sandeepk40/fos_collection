@@ -7,8 +7,8 @@ class AccountDetailsResponseModel {
   @JsonKey(name: "status", defaultValue: "")
   late String status;
 
-  @JsonKey(name: "data", defaultValue: AccountData)
-  late AccountData accountData;
+  @JsonKey(name: "data")
+  late AccountData? accountData;
 
   @JsonKey(name: "errorCode", defaultValue: "")
   late String? errorCode;
@@ -47,13 +47,13 @@ class AccountDetailsData {
   @JsonKey(name: "loanAccountNumber", defaultValue: "")
   String? loanAccountNumber;
 
-  @JsonKey(name: "primaryBorrower", defaultValue: PrimaryBorrower)
+  @JsonKey(name: "primaryBorrower")
   PrimaryBorrower? primaryBorrower;
 
   @JsonKey(name: "coborrowers", defaultValue: [])
   List<CoBorrowers>? coBorrowers;
 
-  @JsonKey(name: "loanDetails", defaultValue: LoanDetails)
+  @JsonKey(name: "loanDetails")
   LoanDetails? loanDetails;
 
   @JsonKey(name: "guarantors", defaultValue: [])
@@ -62,10 +62,10 @@ class AccountDetailsData {
   @JsonKey(name: "linkedLoans", defaultValue: [])
   List<LinkedLoanDetails>? linkedLoanDetails;
 
-  @JsonKey(name: "bureau", defaultValue: BureauHistory)
+  @JsonKey(name: "bureau")
   BureauHistory? bureauHistory;
 
-  @JsonKey(name: "vehicleDetails", defaultValue: VehicleDetails)
+  @JsonKey(name: "vehicleDetails")
   VehicleDetails? vehicleDetails;
 
   AccountDetailsData(
@@ -404,7 +404,7 @@ class Guarantors {
   @JsonKey(name: "firstName", defaultValue: "")
   late String? firstName;
 
-  @JsonKey(name: "permanentAddress", defaultValue: Address)
+  @JsonKey(name: "permanentAddress")
   late Address? permanentAddress;
 
   @JsonKey(name: "contactAddress", defaultValue: [])

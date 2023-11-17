@@ -220,9 +220,9 @@ class _HpaNumberWidgetState extends State<HpaNumberWidget> {
               children: [
                 widget.isSearchHpaNumber
                     ? Container(
-                    width: Constants.kSize20,
-                    height: Constants.kSize20,
-                    child: CircularProgressIndicator())
+                        width: Constants.kSize20,
+                        height: Constants.kSize20,
+                        child: CircularProgressIndicator())
                     : SizedBox(),
                 IconButton(
                   icon: Icon(
@@ -447,7 +447,9 @@ class PTPWidgetList extends StatelessWidget {
           ));
           break;
         case PTPMoMFields.vehicleImage:
-          widgetList.add(VehicleImageWidget());
+          widgetList.add(VehicleImageWidget(
+            state: state,
+          ));
           break;
         case PTPMoMFields.superVisorVisit:
           widgetList.add(SuperVisorVisitWidget());
@@ -783,7 +785,8 @@ class VehicleWithWidget extends StatelessWidget {
 }
 
 class VehicleImageWidget extends StatelessWidget {
-  const VehicleImageWidget({super.key});
+  const VehicleImageWidget({super.key, required this.state});
+  final PtpMomFieldChangeState state;
 
   @override
   Widget build(BuildContext context) {
@@ -792,6 +795,10 @@ class VehicleImageWidget extends StatelessWidget {
       child: ImageCaptureWidget(kVehicleImage, (imageList) {
         // use this list for getting selected images
         debugPrint(imageList[0].path.toString());
+        context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
+              selectField: PtpMomFieldSelect.vehicleImages,
+              selectedVehicleImages: imageList,
+            ));
       }),
     );
   }

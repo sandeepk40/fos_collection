@@ -4,6 +4,7 @@ import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import "package:fos_collection/features/account_details/data/model/account_details_request_model.dart";
 import "package:fos_collection/features/ptp_mom/domain/entities/hpa_number_enity.dart";
+import "package:image_picker/image_picker.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../core/constants/app_strings.dart";
@@ -34,10 +35,12 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
       PTPMOMMasterDataRepository? masterDataRepositoryObj})
       : super(RecordPtpMomInitial()) {
     recordPtpMomEntity = RecordPtpMomEntity();
-    if(hpaNumberSearchEntity!= null){
+    if (hpaNumberSearchEntity != null) {
       recordPtpMomEntity.hpaNumberEntity = hpaNumberSearchEntity;
-      recordPtpMomEntity.contactEntities = hpaNumberSearchEntity.contactNumberEntity ?? [];
-      recordPtpMomEntity.addressEntities = hpaNumberSearchEntity.contactAddressEntity ?? [];
+      recordPtpMomEntity.contactEntities =
+          hpaNumberSearchEntity.contactNumberEntity ?? [];
+      recordPtpMomEntity.addressEntities =
+          hpaNumberSearchEntity.contactAddressEntity ?? [];
     }
     masterDataRepository =
         masterDataRepositoryObj ?? PTPMOMMasterDataRepositoryImpl();
@@ -165,6 +168,9 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
       case PtpMomFieldSelect.vehicleWith:
         recordPtpMomEntity.selectVehicleWithEntity = event.selectVehicleEntity;
         break;
+      case PtpMomFieldSelect.vehicleImages:
+        recordPtpMomEntity.selectedVehicleImages = event.selectedVehicleImages;
+        break;
       case PtpMomFieldSelect.comments:
         recordPtpMomEntity.comments = event.comments;
         return;
@@ -234,7 +240,8 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
   bool validateVehicleWith() {
     if (recordPtpMomEntity.selectedVehicleSeenOption?.isEmpty ?? true) {
       return false;
-    } else if (recordPtpMomEntity.selectedVehicleSeenOption == kYes && recordPtpMomEntity.selectVehicleWithEntity == null) {
+    } else if (recordPtpMomEntity.selectedVehicleSeenOption == kYes &&
+        recordPtpMomEntity.selectVehicleWithEntity == null) {
       return false;
     }
     return true;
@@ -268,14 +275,22 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
         bool isTimeValid = validateTime();
         bool isAddressValid = validateAddress();
         bool isVehicleValid = validateVehicleWith();
-        return isAmountValid && isDateValid && isTimeValid && isAddressValid && isVehicleValid;
+        return isAmountValid &&
+            isDateValid &&
+            isTimeValid &&
+            isAddressValid &&
+            isVehicleValid;
       case PtpMomWhichForm.promiseToPayWalkInBranchVisit:
         bool isAmountValid = validateAmount();
         bool isDateValid = validatePTPDate();
         bool isTimeValid = validateTime();
         bool isAddressValid = validateAddress();
         bool isVehicleValid = validateVehicleWith();
-        return isAmountValid && isDateValid && isTimeValid && isAddressValid && isVehicleValid;
+        return isAmountValid &&
+            isDateValid &&
+            isTimeValid &&
+            isAddressValid &&
+            isVehicleValid;
       case PtpMomWhichForm.followupVisit:
         bool isAddressValid = validateAddress();
         bool isVehicleValid = validateVehicleWith();

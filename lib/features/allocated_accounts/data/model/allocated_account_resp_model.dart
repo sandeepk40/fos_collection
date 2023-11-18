@@ -6,13 +6,13 @@ part "allocated_account_resp_model.g.dart";
 
 @JsonSerializable()
 class AllocatedAccountRespModel {
-  @JsonKey(name: "status")
+  @JsonKey(name: "status", defaultValue: "")
   late String status;
 
-  @JsonKey(name: "data",defaultValue: List<dynamic>)
+  @JsonKey(name: "data")
   late AllocatedAccountDataResp? data;
 
-  @JsonKey(name: "errorCode")
+  @JsonKey(name: "errorCode", defaultValue: "")
   late String? errorCode;
 
   @JsonKey(name: "errorMessages")
@@ -33,10 +33,10 @@ class AllocatedAccountRespModel {
 
 @JsonSerializable()
 class AllocatedAccountDataResp {
-  @JsonKey(name: "allocatedAccounts")
+  @JsonKey(name: "allocatedAccounts", defaultValue: [])
   late List<AllocatedAccountModel>? allocatedAccounts;
 
-  @JsonKey(name: "totalCount")
+  @JsonKey(name: "totalCount", defaultValue: 0)
   late int? totalCount;
 
   AllocatedAccountDataResp({
@@ -52,79 +52,79 @@ class AllocatedAccountDataResp {
 
 @JsonSerializable()
 class AllocatedAccountModel {
-  @JsonKey(name: "loanAccountNumber")
+  @JsonKey(name: "loanAccountNumber", defaultValue: "")
   final String loanAccountNumber;
 
-  @JsonKey(name: "firstName",defaultValue: "")
+  @JsonKey(name: "firstName", defaultValue: "")
   final String? firstName;
 
-  @JsonKey(name: "middleName",defaultValue: "")
+  @JsonKey(name: "middleName", defaultValue: "")
   final String? middleName;
 
-  @JsonKey(name: "fatherName",defaultValue: "")
+  @JsonKey(name: "fatherName", defaultValue: "")
   final String? fatherName;
 
-  @JsonKey(name: "lastName",defaultValue: "")
+  @JsonKey(name: "lastName", defaultValue: "")
   final String? lastName;
 
-  @JsonKey(name: "overdueDemand",defaultValue: 0.0)
+  @JsonKey(name: "overdueDemand", defaultValue: 0.0)
   final double? overdueDemand;
 
-  @JsonKey(name: "currentDemand",defaultValue: 0.0)
+  @JsonKey(name: "currentDemand", defaultValue: 0.0)
   final double? currentDemand;
 
-  @JsonKey(name: "riskRating",defaultValue: "")
+  @JsonKey(name: "riskRating", defaultValue: "")
   final String? riskRating;
 
-  @JsonKey(name: "openingDPD",defaultValue: "")
+  @JsonKey(name: "openingDPD", defaultValue: "")
   final String? openingDPD;
 
-  @JsonKey(name: "isCCReferred",defaultValue:false)
+  @JsonKey(name: "isCCReferred", defaultValue: false)
   final bool? isCCReferred;
 
-  @JsonKey(name: "dueDate",defaultValue: "")
+  @JsonKey(name: "dueDate", defaultValue: "")
   final String? dueDate;
 
-  @JsonKey(name: "badDebtDate",defaultValue: "")
+  @JsonKey(name: "badDebtDate", defaultValue: "")
   final String? badDebtDate;
 
-  @JsonKey(name: "lastEMIDate",defaultValue: "")
+  @JsonKey(name: "lastEMIDate", defaultValue: "")
   final String? lastEMIDate;
 
-  @JsonKey(name: "disposalLossAmount",defaultValue: 0.0)
+  @JsonKey(name: "disposalLossAmount", defaultValue: 0.0)
   final double? disposalLossAmount;
 
-  @JsonKey(name: "dlDate")
+  @JsonKey(name: "dlDate", defaultValue: "")
   final String? dlDate;
 
-  @JsonKey(name: "currentDPD")
+  @JsonKey(name: "currentDPD", defaultValue: "")
   final String? currentDPD;
 
-  @JsonKey(name: "accountStatus")
+  @JsonKey(name: "accountStatus", defaultValue: "")
   final String? accountStatus;
 
-  @JsonKey(name: "disposalLossDate")
+  @JsonKey(name: "disposalLossDate", defaultValue: "")
   final String? disposalLossDate;
 
   AllocatedAccountModel({
     required this.loanAccountNumber,
-    required this.firstName,
-    required this.middleName,
-    required this.fatherName,
-    required this.lastName,
-    required this.accountStatus,
-    required this.overdueDemand,
-    required this.currentDemand,
-    required this.riskRating,
-    required this.openingDPD,
-    required this.currentDPD,
-    required this.isCCReferred,
-    required this.dueDate,
-    required this.badDebtDate,
-    required this.lastEMIDate,
-    required this.dlDate,
-    required this.disposalLossAmount,
-    required this.disposalLossDate,
+    this.firstName,
+    this.middleName,
+    this.fatherName,
+    this.lastName,
+    this.accountStatus,
+    this.overdueDemand,
+    this.currentDemand,
+    this.riskRating,
+    this.openingDPD,
+    this.currentDPD,
+    this.isCCReferred,
+    this.dueDate,
+    this.badDebtDate,
+    this.lastEMIDate,
+    this.dlDate,
+    this.disposalLossAmount,
+    this.disposalLossDate,
   });
 
   factory AllocatedAccountModel.fromJson(Map<String, dynamic> json) =>

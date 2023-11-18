@@ -150,7 +150,8 @@ class BorrowerDetailsEntity {
     }
   }
 
-  ContactAddressEntity getAddress(List<ContactAddressEntity> contactAddresses, String type) {
+  ContactAddressEntity getAddress(
+      List<ContactAddressEntity> contactAddresses, String type) {
     for (var address in contactAddresses) {
       if (address.type?.toLowerCase() == type.toLowerCase()) {
         return ContactAddressEntity(

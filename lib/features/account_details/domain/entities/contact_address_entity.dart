@@ -4,11 +4,21 @@ class ContactAddressEntity {
   String? city;
   String? state;
   String? type;
+  bool? isAddressValid;
 
   ContactAddressEntity(
-      {this.addressLine1, this.addressLine2, this.city, this.state, this.type});
+      {this.addressLine1,
+      this.addressLine2,
+      this.city,
+      this.state,
+      this.type,
+      this.isAddressValid});
 
   String address() {
-    return "${addressLine1 ?? ""}, ${addressLine2 ?? ""}, ${city ?? ""}, ${state ?? ""}";
+    return "${addressString(addressLine1)} ${addressString(addressLine2)} ${addressString(city)} ${addressString(state, delimiter: "")}";
+  }
+
+  String addressString(String? text, {String delimiter = ","}) {
+    return text != null && text.isNotEmpty ? "$text$delimiter" : "";
   }
 }

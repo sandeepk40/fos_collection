@@ -292,6 +292,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
         recordPtpMomRequestModel.vehicleImage =
             CommonUtils.convertImagesToBase64(
                 recordPtpMomEntity.selectedVehicleImages);
+        //TODO: Need to add Request for Supervisor Value
         break;
       default:
         break;

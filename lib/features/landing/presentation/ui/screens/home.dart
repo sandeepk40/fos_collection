@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_collection/features/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
 import "package:fos_collection/features/landing/presentation/ui/widgets/header_title_widget.dart";
-import "package:fos_collection/features/landing/presentation/ui/widgets/home_app_bar.dart";
 import "package:fos_collection/features/landing/presentation/ui/widgets/home_my_activity.dart";
 import "package:fos_collection/features/landing/presentation/ui/widgets/home_quick_utilities.dart";
 import "package:fos_collection/features/landing/presentation/ui/widgets/my_task_tile_widget.dart";
@@ -26,9 +25,9 @@ class Home extends StatefulWidget {
 class _HomeState extends State<Home> {
   bool isSwitched = true;
   final tileColors = [
-    Color(0xffD97383),
-    Color(0xffE29FAC),
-    Color(0xffFFD6DE),
+    AppColors.primaryLightRed1,
+    AppColors.primaryLightRed2,
+    AppColors.primaryRedBackground1,
   ];
 
   @override
@@ -40,131 +39,112 @@ class _HomeState extends State<Home> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-          backgroundColor: Colors.grey.shade100,
-          appBar: AppBar(
-            title:BlocBuilder<HomeScreenBloc, HomeScreenState>(
-                builder: (context, state) {
-                  if (state is HomeScreenCompletedState) {
-                    return Text(state.homeScreenEntity.title!,style: TextStyle(
-                        fontSize: Constants.kSize24, color: AppColors.primaryDarkGrey));
-                  }
-                  return Text("One Mahindra",style: TextStyle(
-                      fontSize: Constants.kSize24, color: AppColors.primaryDarkGrey));
-                }),
-            actions: <Widget>[
-              IconButton(
-                icon: const Icon(Icons.search),
-                color: AppColors.homePageTextColor,
-                onPressed: () {},
-              ),
-              IconButton(
-                icon: const Icon(Icons.notifications_none_outlined),
-                color: AppColors.homePageTextColor,
-                onPressed: () {
-                  Navigator.push(
-                      context, MaterialPageRoute(builder: (context) => Home()));
-                },
-              ),
-            ],
-            backgroundColor: AppColors.primaryBackgroundWhite,
-            centerTitle: false,
-            leadingWidth: 0.0,
-            ),
-          body: SingleChildScrollView(
-            child: Column(
-              children: [
-                BlocBuilder<HomeScreenBloc, HomeScreenState>(
-                    builder: (context, state) {
-                  if (state is HomeScreenCompletedState) {
-                    return HomeSecondHeader(
-                      title: "Hi, Swapnil",
-                      isOffline: !state.homeScreenEntity.isOffline!,
-                      roleCount: state.homeScreenEntity.roleCount!,
-                    );
-                  }
-                  return HomeSecondHeader(
-                    title: "Hi, Swapnil",
-                    isOffline: false,
-                    roleCount: 1,
-                  );
-                }),
-                const HomePerformanceHeader(
-                  incentive: '₹ 10,000',
-                  collectionEfficiency: 2.0,
-                  cdEfficiency: 2.0,
-                  forwardFlow: 2.0,
-                  mobValue: 2.0,
-                ),
-                HomePerformanceCard(),
-                Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                  child: Column(
-                    children: [
-                      const HeaderTitleWidget(),
-                      const SizedBox(height: 12),
-                      LayoutBuilder(
-                        builder: (context, constraints) {
-                          return SizedBox(
-                            height: 90,
-                            child: ListView.builder(
-                              scrollDirection: Axis.horizontal,
-                              itemCount: 8,
-                              itemBuilder: (context, index) {
-                                final tileColor =
-                                    index < (tileColors.length - 1)
-                                        ? tileColors[index]
-                                        : AppColors.primaryBlack;
-                                return MyTaskTileWidget(
-                                  constraints: constraints,
-                                  tileColor: tileColor,
-                                );
-                              },
-                            ),
-                          );
-                        },
-                      ),
-                      const SizedBox(height: 12),
-                      const MyActivityHeader(),
-                      const SizedBox(height: 12),
-                      MyActivityDetails(),
-                      const SizedBox(height: 12),
-                      const QuickUtilitiesHeader(),
-                      const SizedBox(height: 12),
-                      QuickUtilitiesDetails(
-                        onPressedTile: (index) {
-                          Navigator.push(context,
-                              MaterialPageRoute(builder: (context) {
-                                return AllocatedAccountsPage();
-                              }));
-                        },
-                      ),
-                      const SizedBox(height: 30),
-                      // const CollectionInHandCard(),
-
-                      // const MyEarningsDetails(),
-                      // ElevatedButton(
-                      //   child: const Text('show dialogue'),
-                      //   onPressed: () {
-                      //     showDialog(
-                      //       context: context,
-                      //       builder: (context) => const UCMPinPopupDialog(
-                      //         title: 'Your MPIN has expired!',
-                      //         description:
-                      //             'Set new MPIN to avoid beinglocked out of the app.',
-                      //       ),
-                      //     );
-                      //   },
-                      // ),
-                      const SizedBox(height: 10),
-                    ],
-                  ),
-                ),
-                const Text("Note: This tab shall be shown as sticky tab ONLY on certain screens", style: TextStyle(fontSize: Constants.kSize8, color: AppColors.primaryDarkGrey),),
-              ],
-            ),
+      backgroundColor: Colors.grey.shade100,
+      appBar: AppBar(
+        title: BlocBuilder<HomeScreenBloc, HomeScreenState>(
+            builder: (context, state) {
+          if (state is HomeScreenCompletedState) {
+            return Text(state.homeScreenEntity.title!,
+                style: TextStyle(
+                    fontSize: Constants.kSize24,
+                    color: AppColors.primaryDarkGrey));
+          }
+          return Text("One Mahindra",
+              style: TextStyle(
+                  fontSize: Constants.kSize24,
+                  color: AppColors.primaryDarkGrey));
+        }),
+        actions: <Widget>[
+          IconButton(
+            icon: const Icon(Icons.search),
+            color: AppColors.homePageTextColor,
+            onPressed: () {},
           ),
-        );
+          IconButton(
+            icon: const Icon(Icons.notifications_none_outlined),
+            color: AppColors.homePageTextColor,
+            onPressed: () {
+              Navigator.push(
+                  context, MaterialPageRoute(builder: (context) => Home()));
+            },
+          ),
+        ],
+        backgroundColor: AppColors.primaryBackgroundWhite,
+        centerTitle: false,
+        leadingWidth: 0.0,
+      ),
+      body: SingleChildScrollView(
+        child: Wrap(
+          spacing: Constants.kSize15,
+          children: [
+            BlocBuilder<HomeScreenBloc, HomeScreenState>(
+                builder: (context, state) {
+              if (state is HomeScreenCompletedState) {
+                return HomeSecondHeader(
+                  title: "Hi, Swapnil",
+                  isOffline: !state.homeScreenEntity.isOffline!,
+                  roleCount: state.homeScreenEntity.roleCount!,
+                );
+              }
+              return HomeSecondHeader(
+                title: "Hi, Swapnil",
+                isOffline: false,
+                roleCount: 1,
+              );
+            }),
+            const HomePerformanceHeader(
+              incentive: '₹ 10,000',
+              collectionEfficiency: 2.0,
+              cdEfficiency: 2.0,
+              forwardFlow: 2.0,
+              mobValue: 2.0,
+            ),
+            HomePerformanceCard(),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+              child: Wrap(
+                runSpacing: Constants.kSize15,
+                children: [
+                  const HeaderTitleWidget(),
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      return SizedBox(
+                        height: 90,
+                        child: ListView.builder(
+                          scrollDirection: Axis.horizontal,
+                          itemCount: 8,
+                          itemBuilder: (context, index) {
+                            final tileColor = index < (tileColors.length - 1)
+                                ? tileColors[index]
+                                : AppColors.primaryBlack;
+                            return MyTaskTileWidget(
+                              constraints: constraints,
+                              tileColor: tileColor,
+                            );
+                          },
+                        ),
+                      );
+                    },
+                  ),
+                  const MyActivityHeader(),
+                  MyActivityDetails(),
+                  const QuickUtilitiesHeader(),
+                  QuickUtilitiesDetails(
+                    onPressedTile: (index) {
+                      Navigator.push(context,
+                          MaterialPageRoute(builder: (context) {
+                        return AllocatedAccountsPage();
+                      }));
+                    },
+                  ),
+                  const SizedBox(height: 30),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
 
@@ -385,13 +365,12 @@ class HomeSecondHeader extends StatelessWidget {
   final int roleCount;
   int? selectedRole;
 
-  HomeSecondHeader({
-    super.key,
-    required this.title,
-    this.isOffline = false,
-    this.roleCount = 0,
-    this.selectedRole = 0
-  });
+  HomeSecondHeader(
+      {super.key,
+      required this.title,
+      this.isOffline = false,
+      this.roleCount = 0,
+      this.selectedRole = 0});
 
   @override
   Widget build(BuildContext context) {
@@ -404,7 +383,10 @@ class HomeSecondHeader extends StatelessWidget {
           Expanded(
             flex: 1,
             child: Row(children: [
-              Icon(Icons.person_2_outlined, color: AppColors.homePageTextColor,),
+              Icon(
+                Icons.person_2_outlined,
+                color: AppColors.homePageTextColor,
+              ),
               const SizedBox(width: Constants.kSize4),
               Text(
                 title,
@@ -425,23 +407,24 @@ class HomeSecondHeader extends StatelessWidget {
               ),
             ]),
           ),
-          Visibility(visible: roleCount > 1, child: CupertinoSegmentedControl(
-              padding: const EdgeInsets.all(10),
-              groupValue: selectedRole,
-              selectedColor: AppColors.primaryLightRed1,
-              unselectedColor: AppColors.primaryWhite,
-              borderColor: Colors.black,
-              children: const {
-                0: SegmentTextWidget(title: 'Business'),
-                1: SegmentTextWidget(title: 'Collection'),
-              },
-              onValueChanged: (groupValue) {
-                // setState(() {
-                //   selectedRole = groupValue;
-                // }
-                // );
-              }))
-
+          Visibility(
+              visible: roleCount > 1,
+              child: CupertinoSegmentedControl(
+                  padding: const EdgeInsets.all(10),
+                  groupValue: selectedRole,
+                  selectedColor: AppColors.primaryLightRed1,
+                  unselectedColor: AppColors.primaryWhite,
+                  borderColor: Colors.black,
+                  children: const {
+                    0: SegmentTextWidget(title: 'Business'),
+                    1: SegmentTextWidget(title: 'Collection'),
+                  },
+                  onValueChanged: (groupValue) {
+                    // setState(() {
+                    //   selectedRole = groupValue;
+                    // }
+                    // );
+                  }))
         ],
       ),
     );

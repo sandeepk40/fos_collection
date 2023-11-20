@@ -84,7 +84,7 @@ class AllocatedAccountsBloc
     }
     //Move to function
     List<SubCategoryEntity> collectionStatusMasterList = getCollectionStatus();
-    if (selectedCollectionStatusList.isEmpty) {
+    if (selectedCollectionStatusList.isNotEmpty) {
       for (var collectionMasterData in collectionStatusMasterList) {
         for (var element in selectedCollectionStatusList) {
           if (collectionMasterData.name == element.name) {

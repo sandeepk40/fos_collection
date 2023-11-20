@@ -26,16 +26,16 @@ class CommonUtils {
     }
   }
 
-  static List<String> convertImagesToBase64(List<XFile?>? listXFiles){
+  static List<String> convertImagesToBase64(List<XFile?>? listXFiles) {
     List<String> listImages = [];
-    if(listXFiles != null && listXFiles.isNotEmpty) {
+    if (listXFiles != null && listXFiles.isNotEmpty) {
       for (var xfile in listXFiles) {
-        if(xfile!=null) {
+        if (xfile != null) {
           try {
             List<int> imageBytes = File(xfile.path).readAsBytesSync();
             String base64String = base64Encode(imageBytes);
             listImages.add(base64String);
-          } catch(e){
+          } catch (e) {
             listImages.add("");
           }
         }
@@ -126,6 +126,9 @@ class CommonUtils {
 
   static Map<String, dynamic> getMappingValues(String subDisposition) {
     final Map<String, dynamic> uiControls = Map<String, dynamic>();
+
+    uiControls[kCanNotPay + kCallText] = [kAddComments];
+    uiControls[kWillNotPay + kCallText] = [kAddComments];
 
     uiControls[kCustomerNonContactble + kCallText] = [
       kConatctNumber,

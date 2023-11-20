@@ -4,6 +4,8 @@ int kStartTime = 8;
 int kEndTime = 19;
 int kNextOneMonth = 31;
 double kValueOne = 1;
+int kAddCommentsMaxLength = 500;
+int kAddCommentsMinLength = 5;
 
 class LocalStorageKey {
   static const String lastAllocAccSyncDate = "fe_lastAllocAccSyncDate";

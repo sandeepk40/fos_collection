@@ -391,8 +391,10 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
           // helperIconData: FOSIcons.error_icon,
           // helperText: "Enter Person Contacted",
         ),
-        if (widget.state.selectDispositionEntity?.name ==
-            kCustomerNonContactble) ...[
+        if (widget.state.selectDispositionEntity?.name != null &&
+            widget.state.selectDispositionEntity?.name != kPromiseToPay &&
+            widget.state.selectDispositionEntity?.name != kPromiseToPayBranch &&
+            widget.state.selectDispositionEntity?.name != kFollowUp) ...[
           SubDispositionWidget(state: widget.state),
         ],
         PTPWidgetList(
@@ -728,8 +730,9 @@ class AddCommentWidget extends StatelessWidget {
 
     return TextAreaWithCharacterCountWidget(
       textEditingController: addCommentTextController,
-      maxLength: 50,
-      maxLines: 5, // set more than 1 if textarea is required
+      maxLength: kAddCommentsMaxLength,
+      maxLines:
+          kAddCommentsMinLength, // set more than 1 if textarea is required
       onSelected: (selectedValue) {
         context.read<RecordPtpMomBloc>().add(
               PtpMomFieldChangeEvent(
@@ -849,6 +852,7 @@ class SubDispositionWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     List<SubDispositionDataOfflineModelEntity> subDispositionList = state
         .dispositionEntities
+        .where((element) => element.name == state.selectDispositionEntity?.name)
         .map((e) => e.subDispositionDataEntity)
         .expand((list) => list)
         .toList();

@@ -16,7 +16,9 @@ enum PtpMomWhichForm {
   followupVisit,
   customerNonContactableCall,
   customerNonContactableVisit,
-  customerNonContactableDoorLockedVisit
+  customerNonContactableDoorLockedVisit,
+  willNotPayCall,
+  canNotPayCall
 }
 
 class RecordPtpMomEntity with EquatableMixin {

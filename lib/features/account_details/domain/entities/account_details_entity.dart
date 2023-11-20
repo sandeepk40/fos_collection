@@ -146,7 +146,9 @@ class AccountDetailsEntity extends Equatable {
       data["${linkedLoanData.businessLine}"] = [
         TableCell(cellText: "${linkedLoanData.noOfAccounts}"),
         TableCell(cellText: "${linkedLoanData.caseCount}"),
-        TableCell(cellText: "₹${linkedLoanData.amountOverdue}")
+        TableCell(
+            cellText:
+                "${CommonUtils.formatAmountWithCommas(linkedLoanData.amountOverdue ?? 0.0)}")
       ];
     });
     data[kTotal] = [

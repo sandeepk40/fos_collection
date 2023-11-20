@@ -9,12 +9,12 @@ part of 'allocated_account_offline_resp.dart';
 AllocatedAccountOfflineResp _$AllocatedAccountOfflineRespFromJson(
         Map<String, dynamic> json) =>
     AllocatedAccountOfflineResp(
-      status: json['status'] as String,
-      data: json['data'] == null
+      status: json['status'] as String? ?? '',
+      offlineData: json['data'] == null
           ? null
-          : AllocatedAccountOfflineDataResp.fromJson(
+          : AllocatedAccountOfflineData.fromJson(
               json['data'] as Map<String, dynamic>),
-      errorCode: json['errorCode'] as String? ?? "",
+      errorCode: json['errorCode'] as String? ?? '',
       errorResponse: json['errorMessages'] == null
           ? null
           : ErrorResponse.fromJson(
@@ -25,23 +25,24 @@ Map<String, dynamic> _$AllocatedAccountOfflineRespToJson(
         AllocatedAccountOfflineResp instance) =>
     <String, dynamic>{
       'status': instance.status,
-      'data': instance.data,
+      'data': instance.offlineData,
       'errorCode': instance.errorCode,
       'errorMessages': instance.errorResponse,
     };
 
-AllocatedAccountOfflineDataResp _$AllocatedAccountOfflineDataRespFromJson(
+AllocatedAccountOfflineData _$AllocatedAccountOfflineDataFromJson(
         Map<String, dynamic> json) =>
-    AllocatedAccountOfflineDataResp(
-      allocatedAccounts: (json['allocatedAccounts'] as List<dynamic>)
-          .map((e) =>
-              AllocatedAccountOfflineModel.fromJson(e as Map<String, dynamic>))
-          .toList(),
-      totalCount: json['totalCount'] as int?,
+    AllocatedAccountOfflineData(
+      allocatedAccounts: (json['allocatedAccounts'] as List<dynamic>?)
+              ?.map((e) => AllocatedAccountOfflineModel.fromJson(
+                  e as Map<String, dynamic>))
+              .toList() ??
+          [],
+      totalCount: json['totalCount'] as int? ?? 0,
     );
 
-Map<String, dynamic> _$AllocatedAccountOfflineDataRespToJson(
-        AllocatedAccountOfflineDataResp instance) =>
+Map<String, dynamic> _$AllocatedAccountOfflineDataToJson(
+        AllocatedAccountOfflineData instance) =>
     <String, dynamic>{
       'allocatedAccounts': instance.allocatedAccounts,
       'totalCount': instance.totalCount,
@@ -50,53 +51,56 @@ Map<String, dynamic> _$AllocatedAccountOfflineDataRespToJson(
 AllocatedAccountOfflineModel _$AllocatedAccountOfflineModelFromJson(
         Map<String, dynamic> json) =>
     AllocatedAccountOfflineModel(
-      firstName: json['firstName'] as String,
-      middleName: json['middleName'] as String?,
-      fatherName: json['fatherName'] as String?,
-      lastName: json['lastName'] as String,
-      loanAccountNumber: json['loanAccountNumber'] as String,
-      overdueDemand: (json['overdueDemand'] as num?)?.toDouble(),
-      currentDemand: (json['currentDemand'] as num?)?.toDouble(),
-      riskRating: json['riskRating'] as String,
-      dueDate: json['dueDate'] as String?,
-      openingDPD: json['openingDPD'] as String?,
-      currentDPD: json['currentDPD'] as String?,
-      badDebtDate: json['badDebtDate'] as String?,
-      lastEMIDate: json['lastEMIDate'] as String?,
-      accountStatus: json['accountStatus'] as String,
-      openPTP: json['openPTP'] as bool?,
-      brokenPTP: json['brokenPTP'] as bool?,
-      allocationDate: json['allocationDate'] as String?,
-      assetClassificationNPA: json['assetClassification-NPA'] as bool?,
-      partiallyPaid: json['partiallyPaid'] as bool?,
-      unpaidForThisMonth: json['unpaidForThisMonth'] as bool?,
-      lastRecieptDate: json['lastRecieptDate'] as String?,
-      nextDueDay: json['nextDueDay'] as int?,
-      ageing: json['ageing'] as int?,
-      paymentFrequency: json['paymentFrequency'] as String?,
-      disposalLossDate: json['disposalLossDate'] as String?,
-      totalOutstanding: (json['TotalOutstanding'] as num?)?.toDouble(),
-      nachStatus: json['nachStatus'] as bool?,
-      nonStarter: json['nonStarter'] as bool?,
-      supervisorVisit: json['supervisorVisit'] as bool?,
-      isPresettlementApproved: json['isPresettlementApproved'] as bool?,
-      isSettlementApproved: json['isSettlementApproved'] as bool?,
-      isCCReferred: json['isCCReferred'] as bool?,
-      ccReferredDate: json['ccReferredDate'] as String?,
-      thirtyPlusSixOnBooks: json['30+6onBooks'] as bool?,
-      isFollowup: json['isFollowup'] as bool?,
-      forwardFlow: json['forwardFlow'] as bool?,
-      rollBack: json['rollBack'] as bool?,
-      normalised: json['normalised'] as bool?,
-      stabilised: json['stabilised'] as bool?,
-      fullyPaid: json['fullyPaid'] as bool?,
-      lastTwoMonthNoMovement: json['lastTwoMonthNoMovement'] as bool?,
-      lastThreeMonthNoMovement: json['lastThreeMonthNoMovement'] as bool?,
-      disposalLossAmount: (json['disposalLossAmount'] as num?)?.toDouble(),
-      newAllocation: json['newAllocation'] as bool?,
-      legalInitiated: json['legalInitiated'] as bool?,
-      afc: json['afc'] as bool?,
-      vehicleRegNumber: json['vehicleRegNumber'] as String?,
+      firstName: json['firstName'] as String? ?? '',
+      middleName: json['middleName'] as String? ?? '',
+      fatherName: json['fatherName'] as String? ?? '',
+      lastName: json['lastName'] as String? ?? '',
+      loanAccountNumber: json['loanAccountNumber'] as String? ?? '',
+      overdueDemand: (json['overdueDemand'] as num?)?.toDouble() ?? 0.0,
+      currentDemand: (json['currentDemand'] as num?)?.toDouble() ?? 0.0,
+      riskRating: json['riskRating'] as String? ?? '',
+      dueDate: json['dueDate'] as String? ?? '',
+      openingDPD: json['openingDPD'] as String? ?? '',
+      currentDPD: json['currentDPD'] as String? ?? '',
+      badDebtDate: json['badDebtDate'] as String? ?? '',
+      lastEMIDate: json['lastEMIDate'] as String? ?? '',
+      accountStatus: json['accountStatus'] as String? ?? '',
+      openPTP: json['openPTP'] as bool? ?? false,
+      brokenPTP: json['brokenPTP'] as bool? ?? false,
+      allocationDate: json['allocationDate'] as String? ?? '',
+      assetClassificationNPA: json['assetClassification-NPA'] as bool? ?? false,
+      partiallyPaid: json['partiallyPaid'] as bool? ?? false,
+      unpaidForThisMonth: json['unpaidForThisMonth'] as bool? ?? false,
+      lastRecieptDate: json['lastRecieptDate'] as String? ?? '',
+      nextDueDay: json['nextDueDay'] as int? ?? 0,
+      ageing: json['ageing'] as int? ?? 0,
+      paymentFrequency: json['paymentFrequency'] as String? ?? '',
+      disposalLossDate: json['disposalLossDate'] as String? ?? '',
+      totalOutstanding: (json['TotalOutstanding'] as num?)?.toDouble() ?? 0.0,
+      nachStatus: json['nachStatus'] as bool? ?? false,
+      nonStarter: json['nonStarter'] as bool? ?? false,
+      supervisorVisit: json['supervisorVisit'] as bool? ?? false,
+      isPresettlementApproved:
+          json['isPresettlementApproved'] as bool? ?? false,
+      isSettlementApproved: json['isSettlementApproved'] as bool? ?? false,
+      isCCReferred: json['isCCReferred'] as bool? ?? false,
+      ccReferredDate: json['ccReferredDate'] as String? ?? '',
+      thirtyPlusSixOnBooks: json['30+6onBooks'] as bool? ?? false,
+      isFollowup: json['isFollowup'] as bool? ?? false,
+      forwardFlow: json['forwardFlow'] as bool? ?? false,
+      rollBack: json['rollBack'] as bool? ?? false,
+      normalised: json['normalised'] as bool? ?? false,
+      stabilised: json['stabilised'] as bool? ?? false,
+      fullyPaid: json['fullyPaid'] as bool? ?? false,
+      lastTwoMonthNoMovement: json['lastTwoMonthNoMovement'] as bool? ?? false,
+      lastThreeMonthNoMovement:
+          json['lastThreeMonthNoMovement'] as bool? ?? false,
+      disposalLossAmount:
+          (json['disposalLossAmount'] as num?)?.toDouble() ?? 0.0,
+      newAllocation: json['newAllocation'] as bool? ?? false,
+      legalInitiated: json['legalInitiated'] as bool? ?? false,
+      afc: json['afc'] as bool? ?? false,
+      vehicleRegNumber: json['vehicleRegNumber'] as String? ?? '',
     );
 
 Map<String, dynamic> _$AllocatedAccountOfflineModelToJson(

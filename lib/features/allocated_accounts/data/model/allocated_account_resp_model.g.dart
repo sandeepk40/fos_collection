@@ -9,10 +9,12 @@ part of 'allocated_account_resp_model.dart';
 AllocatedAccountRespModel _$AllocatedAccountRespModelFromJson(
         Map<String, dynamic> json) =>
     AllocatedAccountRespModel(
-      status: json['status'] as String,
-      data: json['data'] == null? null:AllocatedAccountDataResp.fromJson(
-          json['data'] as Map<String, dynamic>),
-      errorCode: json['errorCode'] as String? ?? "",
+      status: json['status'] as String? ?? '',
+      data: json['data'] == null
+          ? null
+          : AllocatedAccountDataResp.fromJson(
+              json['data'] as Map<String, dynamic>),
+      errorCode: json['errorCode'] as String? ?? '',
       errorResponse: json['errorMessages'] == null
           ? null
           : ErrorResponse.fromJson(
@@ -32,10 +34,11 @@ AllocatedAccountDataResp _$AllocatedAccountDataRespFromJson(
         Map<String, dynamic> json) =>
     AllocatedAccountDataResp(
       allocatedAccounts: (json['allocatedAccounts'] as List<dynamic>?)
-          ?.map(
-              (e) => AllocatedAccountModel.fromJson(e as Map<String, dynamic>))
-          .toList(),
-      totalCount: json['totalCount'] as int?,
+              ?.map((e) =>
+                  AllocatedAccountModel.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          [],
+      totalCount: json['totalCount'] as int? ?? 0,
     );
 
 Map<String, dynamic> _$AllocatedAccountDataRespToJson(
@@ -48,24 +51,25 @@ Map<String, dynamic> _$AllocatedAccountDataRespToJson(
 AllocatedAccountModel _$AllocatedAccountModelFromJson(
         Map<String, dynamic> json) =>
     AllocatedAccountModel(
-      loanAccountNumber: json['loanAccountNumber'] as String,
-      firstName: json['firstName'] as String?,
-      middleName: json['middleName'] as String?,
-      fatherName: json['fatherName'] as String?,
-      lastName: json['lastName'] as String? ?? "",
-      accountStatus: json['accountStatus'] as String?,
-      overdueDemand: (json['overdueDemand'] as num?)?.toDouble(),
-      currentDemand: (json['currentDemand'] as num?)?.toDouble(),
-      riskRating: json['riskRating'] as String?,
-      openingDPD: json['openingDPD'] as String? ?? "",
-      currentDPD: json['currentDPD'] as String? ?? "",
-      isCCReferred: json['isCCReferred'] as bool?,
-      dueDate: json['dueDate'] as String?,
-      badDebtDate: json['badDebtDate'] as String?,
-      lastEMIDate: json['lastEMIDate'] as String?,
-      dlDate: json['dlDate'] as String?,
-      disposalLossAmount: (json['disposalLossAmount'] as num?)?.toDouble(),
-      disposalLossDate: json['disposalLossDate'] as String?,
+      loanAccountNumber: json['loanAccountNumber'] as String? ?? '',
+      firstName: json['firstName'] as String? ?? '',
+      middleName: json['middleName'] as String? ?? '',
+      fatherName: json['fatherName'] as String? ?? '',
+      lastName: json['lastName'] as String? ?? '',
+      accountStatus: json['accountStatus'] as String? ?? '',
+      overdueDemand: (json['overdueDemand'] as num?)?.toDouble() ?? 0.0,
+      currentDemand: (json['currentDemand'] as num?)?.toDouble() ?? 0.0,
+      riskRating: json['riskRating'] as String? ?? '',
+      openingDPD: json['openingDPD'] as String? ?? '',
+      currentDPD: json['currentDPD'] as String? ?? '',
+      isCCReferred: json['isCCReferred'] as bool? ?? false,
+      dueDate: json['dueDate'] as String? ?? '',
+      badDebtDate: json['badDebtDate'] as String? ?? '',
+      lastEMIDate: json['lastEMIDate'] as String? ?? '',
+      dlDate: json['dlDate'] as String? ?? '',
+      disposalLossAmount:
+          (json['disposalLossAmount'] as num?)?.toDouble() ?? 0.0,
+      disposalLossDate: json['disposalLossDate'] as String? ?? '',
     );
 
 Map<String, dynamic> _$AllocatedAccountModelToJson(

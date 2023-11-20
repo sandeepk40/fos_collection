@@ -267,6 +267,15 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
                 recordPtpMomEntity.selectedVehicleImages);
         break;
       case PtpMomWhichForm.willNotPayCall:
+        recordPtpMomRequestModel.subDisposition =
+            recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
+        recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
+        break;
+      case PtpMomWhichForm.canNotPayCall:
+        recordPtpMomRequestModel.subDisposition =
+            recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
+        recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
+        break;
       default:
         break;
     }

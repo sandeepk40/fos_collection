@@ -4,6 +4,7 @@ import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/allocated_accountsync/data/models/ptp_mom_disposition_data_db.dart";
 import "package:fos_collection/features/allocated_accountsync/data/models/ptp_mom_master_data_offline_resp.dart";
 import "package:fos_collection/features/allocated_accountsync/data/models/ptp_mom_person_contact_data_db.dart";
+import "package:fos_collection/features/allocated_accountsync/data/models/ptp_mom_proof_of_visit_data_db.dart";
 import "package:fos_collection/features/allocated_accountsync/data/models/ptp_mom_vehicle_with_data_db.dart";
 import "package:fos_collection/features/allocated_accountsync/data/repository_impl/ptp_mom_master_data_entity_mapper.dart";
 import "package:fos_collection/features/allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
@@ -314,7 +315,23 @@ void main() {
     {
       "name": "Abandon/ Road Side"
     }
-  ]
+  ],
+  "proofOfVisit": [
+            {
+                "name": "Aadhaar card"
+            },
+            {
+                "name": "Pan card"
+            },
+            {
+                "name": "Driving License"
+            },
+            {
+                "name": "Other"
+            }
+          
+        ]
+      
   }
   
 }""";
@@ -326,22 +343,29 @@ void main() {
 
     List<DispositionDataOfflineModelResp> dispositionDataResponse =
         response.data?.dispositionData ?? [];
-    List<PersonContactedDataOfflineModelResp> personContactDataResponse =
+    List<PTPMOMCommonDataOfflineModelResp> personContactDataResponse =
         response.data?.personContactedData ?? [];
-    List<PersonContactedDataOfflineModelResp> vehicleWithDataResponse =
+    List<PTPMOMCommonDataOfflineModelResp> vehicleWithDataResponse =
         response.data?.vehicleWithData ?? [];
+    List<PTPMOMCommonDataOfflineModelResp> proofOfVisitDataResponse =
+        response.data?.proofOfVisitData ?? [];
 
     List<DispositionDataOfflineModelEntity> dispositionDataEntities =
         PTPMOMMasterDataEntityMapper.mapToDispositionEntity(
             dispositionDataResponse);
 
-    List<PersonContactedDataOfflineModelEntity> personContactDataEntities =
+    List<PTPMOMCommonDataOfflineModelEntity> personContactDataEntities =
         PTPMOMMasterDataEntityMapper.mapToPersonContactEntity(
             personContactDataResponse);
 
-    List<PersonContactedDataOfflineModelEntity> vehicleWithDataEntities =
+    List<PTPMOMCommonDataOfflineModelEntity> vehicleWithDataEntities =
         PTPMOMMasterDataEntityMapper.mapToVehicleWithEntity(
             vehicleWithDataResponse);
+
+    List<PTPMOMCommonDataOfflineModelEntity> proofOfVisitDataEntities =
+    PTPMOMMasterDataEntityMapper.mapToProofOfVisitEntity(
+        proofOfVisitDataResponse);
+
 
     List<PTPMOMDispositionDataDB> dispositionDataDb =
         PTPMOMMasterDataEntityMapper.mapToDispositionDbModel(
@@ -355,6 +379,10 @@ void main() {
         PTPMOMMasterDataEntityMapper.mapToVehicleWithDbModel(
             vehicleWithDataEntities);
 
+    List<ProofOfVisitDataDB> proofOfVisitDataDb =
+    PTPMOMMasterDataEntityMapper.mapToProofOfVisitDbModel(
+        proofOfVisitDataEntities);
+
     expect(dispositionDataResponse.length, dispositionDataEntities.length);
     expect(dispositionDataResponse.length, dispositionDataDb.length);
 
@@ -363,6 +391,9 @@ void main() {
 
     expect(vehicleWithDataResponse.length, vehicleWithDataEntities.length);
     expect(vehicleWithDataResponse.length, vehicleWithDataDb.length);
+
+    expect(proofOfVisitDataResponse.length, proofOfVisitDataEntities.length);
+    expect(proofOfVisitDataResponse.length, proofOfVisitDataDb.length);
 
     expect(response.toJson()["status"], "success");
     expect(response.data?.dispositionData?.first.toJson()["name"],
@@ -374,6 +405,7 @@ void main() {
     expect(
         response.data?.personContactedData?.first.toJson()["name"], "Customer");
     expect(response.data?.vehicleWithData?.first.toJson()["name"], "Customer");
+    expect(response.data?.proofOfVisitData?.first.toJson()["name"], "Aadhaar card");
   });
 
   String jsonStringFailure = """

@@ -346,7 +346,7 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
             jsonKey: "FC_Person_contacted",
             isEditable: true,
             onDropDownSelection: (String? selection) {
-              PersonContactedDataOfflineModelEntity? selectedValue;
+              PTPMOMCommonDataOfflineModelEntity? selectedValue;
               try {
                 selectedValue = widget.state.personContactedEntities
                     .firstWhere((element) => element.name == selection);
@@ -800,7 +800,7 @@ class VehicleWithWidget extends StatelessWidget {
       jsonKey: "FC_VehicleWith",
       isEditable: true,
       onDropDownSelection: (String? selection) {
-        PersonContactedDataOfflineModelEntity? selectedValue;
+        PTPMOMCommonDataOfflineModelEntity? selectedValue;
         try {
           selectedValue = state.vehicleWithEntities
               .firstWhere((element) => element.name == selection);
@@ -923,7 +923,7 @@ class ProofOfVisitTypeWidget extends StatelessWidget {
       jsonKey: "FC_VisitTypeProof",
       isEditable: true,
       onDropDownSelection: (String? selection) {
-        PersonContactedDataOfflineModelEntity? selectedValue;
+        PTPMOMCommonDataOfflineModelEntity? selectedValue;
         try {
           selectedValue = state.vehicleWithEntities
               .firstWhere((element) => element.name == selection);

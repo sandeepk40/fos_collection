@@ -2,6 +2,7 @@ import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/allocated_accountsync/data/datasource/ptp_mom_master_data_db_source_impl.dart";
 import "package:fos_collection/features/allocated_accountsync/data/models/ptp_mom_disposition_data_db.dart";
 import "package:fos_collection/features/allocated_accountsync/data/models/ptp_mom_person_contact_data_db.dart";
+import "package:fos_collection/features/allocated_accountsync/data/models/ptp_mom_proof_of_visit_data_db.dart";
 import "package:fos_collection/features/allocated_accountsync/data/models/ptp_mom_vehicle_with_data_db.dart";
 import "package:mocktail/mocktail.dart";
 import "package:realm/realm.dart";
@@ -16,12 +17,14 @@ void main() {
   late MockRealmResults<PTPMOMDispositionDataDB> dispositionMockResults;
   late MockRealmResults<PersonContactDataDB> personContactMockResults;
   late MockRealmResults<vehicleWithDataDB> vehicleWithMockResults;
+  late MockRealmResults<ProofOfVisitDataDB> proofOfVisitMockResults;
   setUp(() {
     mockRealm = MockRealm();
     dbSourceImpl = PTPMOMMasterDataDBSourceImpl(mockRealm);
     dispositionMockResults = MockRealmResults<PTPMOMDispositionDataDB>();
     personContactMockResults = MockRealmResults<PersonContactDataDB>();
     vehicleWithMockResults = MockRealmResults<vehicleWithDataDB>();
+    proofOfVisitMockResults = MockRealmResults<ProofOfVisitDataDB>();
   });
   tearDown(() {
     mockRealm.close();
@@ -42,6 +45,12 @@ void main() {
   test("StoreVehicleWithData", () {
     List<vehicleWithDataDB> accounts = [];
     var result = dbSourceImpl.storeVehicleWithData(accounts);
+    expect(result, true);
+  });
+
+  test("StoreProofOfVisitData", () {
+    List<ProofOfVisitDataDB> accounts = [];
+    var result = dbSourceImpl.storeProofOfVisitData(accounts);
     expect(result, true);
   });
 
@@ -67,5 +76,12 @@ void main() {
     when(() => vehicleWithMockResults.toList()).thenReturn([]);
     final result = dbSourceImpl.getVehicleWithData();
     expect(result, isA<List<vehicleWithDataDB>>());
+  });
+  test("getProofOfVisitData", () {
+    when(() => mockRealm.all<ProofOfVisitDataDB>())
+        .thenAnswer((_) => proofOfVisitMockResults);
+    when(() => proofOfVisitMockResults.toList()).thenReturn([]);
+    final result = dbSourceImpl.getProofOfVisitData();
+    expect(result, isA<List<ProofOfVisitDataDB>>());
   });
 }

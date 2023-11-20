@@ -25,8 +25,8 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
   final String? selectModeOfContact;
   bool? showLoader;
 
-  final List<PersonContactedDataOfflineModelEntity> personContactedEntities;
-  final PersonContactedDataOfflineModelEntity? selectPersonContactedEntity;
+  final List<PTPMOMCommonDataOfflineModelEntity> personContactedEntities;
+  final PTPMOMCommonDataOfflineModelEntity? selectPersonContactedEntity;
 
   final List<DispositionDataOfflineModelEntity> dispositionEntities;
   final DispositionDataOfflineModelEntity? selectDispositionEntity;
@@ -50,8 +50,8 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
   final List<String>? haveYouSeenVehicleOptions;
   final String? selectedVehicleSeenOption;
 
-  final List<PersonContactedDataOfflineModelEntity> vehicleWithEntities;
-  final PersonContactedDataOfflineModelEntity? selectVehicleWithEntity;
+  final List<PTPMOMCommonDataOfflineModelEntity> vehicleWithEntities;
+  final PTPMOMCommonDataOfflineModelEntity? selectVehicleWithEntity;
 
   final List<XFile> selectedVehicleImages;
 

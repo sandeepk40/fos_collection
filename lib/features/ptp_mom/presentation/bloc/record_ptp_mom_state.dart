@@ -23,6 +23,7 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
 
   final List<String> modeOfContact;
   final String? selectModeOfContact;
+  bool? showLoader;
 
   final List<PersonContactedDataOfflineModelEntity> personContactedEntities;
   final PersonContactedDataOfflineModelEntity? selectPersonContactedEntity;
@@ -52,6 +53,8 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
   final List<PersonContactedDataOfflineModelEntity> vehicleWithEntities;
   final PersonContactedDataOfflineModelEntity? selectVehicleWithEntity;
 
+  final List<XFile> selectedVehicleImages;
+
   final PtpMomFieldError? fieldError;
   final bool isSubmitEnable;
 
@@ -79,9 +82,11 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
     this.selectedVehicleSeenOption,
     required this.vehicleWithEntities,
     this.selectVehicleWithEntity,
+    required this.selectedVehicleImages,
     this.fieldError,
     this.isSubmitEnable = false,
     this.showMessage,
+    this.showLoader
   });
 
   @override
@@ -107,6 +112,7 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
         selectedVehicleSeenOption,
         subDispositionEntities,
         selectSubDispositionEntity,
+        selectedVehicleImages,
         fieldError,
         isSubmitEnable,
         showMessage,

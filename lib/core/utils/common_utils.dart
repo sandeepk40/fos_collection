@@ -1,4 +1,8 @@
+import "dart:convert";
+import "dart:io";
+
 import "package:fos_collection/core/constants/app_strings.dart";
+import "package:image_picker/image_picker.dart";
 
 import "../collection_enums.dart";
 import "../../features/allocated_accounts/allocated_accounts_constants.dart";
@@ -22,6 +26,24 @@ class CommonUtils {
     }
   }
 
+  static List<String> convertImagesToBase64(List<XFile?>? listXFiles){
+    List<String> listImages = [];
+    if(listXFiles != null && listXFiles.isNotEmpty) {
+      for (var xfile in listXFiles) {
+        if(xfile!=null) {
+          try {
+            List<int> imageBytes = File(xfile.path).readAsBytesSync();
+            String base64String = base64Encode(imageBytes);
+            listImages.add(base64String);
+          } catch(e){
+            listImages.add("");
+          }
+        }
+      }
+    }
+    return listImages;
+  }
+
   static String formatAmountWithCommas(double amount) {
     return (NumberFormat.currency(locale: "en_IN", symbol: "₹").format(amount))
         .replaceAll(".00", "");
@@ -41,10 +63,6 @@ class CommonUtils {
         return PTPMoMFields.addComment;
       case kHaveYouSeenVehicle:
         return PTPMoMFields.haveYouSeenVehicle;
-      case kVehicleWith:
-        return PTPMoMFields.vehicleWith;
-      case kVehicleImage:
-        return PTPMoMFields.vehicleImage;
       case kConatctNumber:
         return PTPMoMFields.contactNumber;
       case kSubDisposition:
@@ -78,8 +96,6 @@ class CommonUtils {
       kChooseAddress,
       kAddComments,
       kHaveYouSeenVehicle,
-      kVehicleWith,
-      kVehicleImage
     ];
     uiControls[kPromiseToPayBranch + kCallText] = [
       kAmount,
@@ -91,8 +107,6 @@ class CommonUtils {
       kPtpDate,
       kAddComments,
       kHaveYouSeenVehicle,
-      kVehicleWith,
-      kVehicleImage
     ];
 
     uiControls[kFollowUp + kCallText] = [
@@ -105,8 +119,6 @@ class CommonUtils {
       kPtpDate,
       kAddComments,
       kHaveYouSeenVehicle,
-      kVehicleWith,
-      kVehicleImage
     ];
 
     return uiControls;
@@ -134,8 +146,6 @@ class CommonUtils {
         kAddComments,
         kRequestSuperVisorVisit,
         kHaveYouSeenVehicle,
-        kVehicleWith,
-        kVehicleImage
       ];
     }
 
@@ -148,8 +158,6 @@ class CommonUtils {
         kPleaseMention,
         kImageProof,
         kHaveYouSeenVehicle,
-        kVehicleWith,
-        kVehicleImage
       ];
     }
     return uiControls;

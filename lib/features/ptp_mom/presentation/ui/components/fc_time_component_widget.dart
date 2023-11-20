@@ -29,7 +29,7 @@ class FcTimeComponentWidget extends StatelessWidget {
       isEditable: true,
       onDropDownSelection: onDropDownSelection ?? (String? val) {},
       onEditableChange: onEditableChange ?? (bool value) {},
-      isMandatory: true,
+      isMandatory: false,
     );
   }
 }

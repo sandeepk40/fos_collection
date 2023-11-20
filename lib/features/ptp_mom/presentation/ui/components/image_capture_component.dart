@@ -17,21 +17,27 @@ import "fc_capture_options.dart";
 
 class ImageCaptureWidget extends StatefulWidget {
   final String title;
-  List<XFile> imageList = [];
-  Function(List<XFile>) onCaptureSuccess;
+  final List<XFile> imageList;
+  Function(List<XFile>)? onCaptureSuccess;
   late ImageSource imageSource;
-  ImageCaptureWidget(this.title, this.onCaptureSuccess, {super.key});
+
+  ImageCaptureWidget(
+      {Key? key,
+      required this.title,
+      required this.imageList,
+      this.onCaptureSuccess})
+      : super(key: key);
 
   @override
   State<ImageCaptureWidget> createState() => _ImageCaptureWidgetState();
 }
 
 class _ImageCaptureWidgetState extends State<ImageCaptureWidget> {
-  List<XFile>? _mediaFileList = [];
-
   void _setImageFileListFromFile(XFile? value) {
-    _mediaFileList?.add(value!);
-    widget.onCaptureSuccess(_mediaFileList!);
+    if (value != null) {
+      widget.imageList.add(value);
+      widget.onCaptureSuccess?.call(widget.imageList);
+    }
   }
 
   final ImagePicker _picker = ImagePicker();
@@ -46,9 +52,9 @@ class _ImageCaptureWidgetState extends State<ImageCaptureWidget> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _mediaFileList?.isNotEmpty == true
+        widget.imageList.isNotEmpty == true
             ? ImageGalleryWidget(
-                _mediaFileList!, widget.title, _showBottomSheet)
+                widget.imageList, widget.title, _showBottomSheet)
             : DottedBorder(
                 dashPattern: [6, 6],
                 color: AppColors.primaryBackgroundGrey,
@@ -56,8 +62,7 @@ class _ImageCaptureWidgetState extends State<ImageCaptureWidget> {
                 borderType: BorderType.RRect,
                 radius: Radius.circular(Constants.kPadding8),
                 child: ClipRRect(
-                    child: EmptyCaptureWidget(
-                        widget.title, _showBottomSheet)),
+                    child: EmptyCaptureWidget(widget.title, _showBottomSheet)),
               ),
       ],
     );
@@ -67,11 +72,11 @@ class _ImageCaptureWidgetState extends State<ImageCaptureWidget> {
     List<String> options = [kCamera, kGallery];
     String? result = await showModalBottomSheet(
       context: context,
-
       isScrollControlled: true,
       isDismissible: true,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(Constants.kPadding14)),
+        borderRadius:
+            BorderRadius.vertical(top: Radius.circular(Constants.kPadding14)),
       ),
       builder: (context) => DraggableScrollableSheet(
         initialChildSize: 0.3,
@@ -79,13 +84,14 @@ class _ImageCaptureWidgetState extends State<ImageCaptureWidget> {
         maxChildSize: 0.9,
         expand: false,
         builder: (context, scrollController) => SafeArea(
-          child:FcCaptureOptionsWidget(listOptions: options,onOptionSelection: (option){
-            widget.imageSource = option.contains(kCamera) ? ImageSource.camera : ImageSource.gallery;
-            _onImageButtonPressed(context,
-                widget.imageSource);
-          })
-
-        ),
+            child: FcCaptureOptionsWidget(
+                listOptions: options,
+                onOptionSelection: (option) {
+                  widget.imageSource = option.contains(kCamera)
+                      ? ImageSource.camera
+                      : ImageSource.gallery;
+                  _onImageButtonPressed(context, widget.imageSource);
+                })),
       ),
     );
 
@@ -122,6 +128,7 @@ class ImageGalleryWidget extends StatefulWidget {
   final List<XFile> imageList;
   final String title;
   final Function(BuildContext) onCaptureImageCLicked;
+
   ImageGalleryWidget(this.imageList, this.title, this.onCaptureImageCLicked,
       {super.key});
 
@@ -148,7 +155,9 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                           key: GlobalKey(),
                           popList: [kDelete],
                           onItemSelected: (value) {
-                            widget.imageList.removeAt(0);
+                            if (widget.imageList.isNotEmpty) {
+                              widget.imageList.removeAt(0);
+                            }
                           }),
                     ),
                     Container(
@@ -187,7 +196,8 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                         children: [
                           Row(children: [
                             Padding(
-                              padding: const EdgeInsets.all(Constants.kPadding8),
+                              padding:
+                                  const EdgeInsets.all(Constants.kPadding8),
                               child: Text(
                                 widget.title,
                                 style: AppFonts.georamaRegular12,
@@ -287,6 +297,7 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
 class EmptyCaptureWidget extends StatelessWidget {
   final String title;
   final Function(BuildContext) onCaptureImageCLicked;
+
   EmptyCaptureWidget(this.title, this.onCaptureImageCLicked, {super.key});
 
   @override
@@ -304,8 +315,9 @@ class EmptyCaptureWidget extends StatelessWidget {
             ),
             Tooltip(
               textStyle: AppFonts.georamaRegular16,
-              decoration: BoxDecoration(color: AppColors.primaryBackgroundWhite),
-              message: kVehicleTooltip ,
+              decoration:
+                  BoxDecoration(color: AppColors.primaryBackgroundWhite),
+              message: kVehicleTooltip,
               triggerMode: TooltipTriggerMode.tap,
               height: 60.0,
               padding: EdgeInsets.all(20.0),

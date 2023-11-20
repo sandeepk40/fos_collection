@@ -1,4 +1,6 @@
+import "package:dls/assets/app_asset.dart";
 import "package:dls/widgets/drop_down/drop_down_widget.dart";
+import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_currency_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget.dart";
 import 'package:flutter/material.dart';
@@ -81,104 +83,133 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
           )
         ],
       ),
-      body: Container(
-        color: AppColors.primaryBackgroundWhite,
-        child: Column(
-          children: [
-            Expanded(
-              child: SingleChildScrollView(
-                child: FCCard(
-                  color: AppColors.primaryWhite,
-                  margin: EdgeInsets.only(
-                    left: Constants.kPadding20,
-                    right: Constants.kPadding20,
-                    top: Constants.kPadding16,
-                    bottom: Constants.kPadding40,
-                  ),
-                  padding: EdgeInsets.symmetric(vertical: Constants.kPadding12),
-                  child: BlocConsumer<RecordPtpMomBloc, RecordPtpMomState>(
-                    listener: (context, state) {
-                      if (state is PtpMomFieldChangeState) {
-                        if (state.showMessage?.isNotEmpty ?? false) {
-                          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                            content: Text(state.showMessage ?? ""),
-                          ));
-                        }
-                      }
-                    },
-                    builder: (context, state) {
-                      if (state is PtpMomFieldChangeState) {
-                        return Wrap(
-                            // to apply margin in the cross axis of the wrap
-                            children: [
-                              //TODO: Need to add hpa number
-                              HpaNumberWidget(
-                                isFromLandingPage: widget.isFromLandingPage,
-                                hpaNumber:
-                                    state.hpaNumberEntity?.hpaNumber ?? "",
-                                isSearchHpaNumber:
-                                    state.isSearchCompletedHpaNumber,
-                              ),
-                              if (state.hpaNumberEntity != null) ...[
-                                ModeOfContactWidget(
-                                  title: kModeOfContact,
-                                  isMandatory: true,
-                                  titleTextStyle: AppFonts.georamaRegular14,
-                                  radioOptions: state.modeOfContact,
-                                  selectedOption: state.selectModeOfContact,
-                                  onSelected: (selectedValue) {
-                                    context
-                                        .read<RecordPtpMomBloc>()
-                                        .add(PtpMomFieldChangeEvent(
-                                          selectField:
-                                              PtpMomFieldSelect.modeOfContact,
-                                          selectModeOfContact: selectedValue,
-                                        ));
-                                  },
-                                ),
+      body: BlocConsumer<RecordPtpMomBloc, RecordPtpMomState>(
+        listener: (context, state) {
+          if (state is PtpMomFieldChangeState) {
+            if (state.showMessage?.isNotEmpty ?? false) {
+              ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                content: Text(state.showMessage ?? ""),
+              ));
+            }
+          }
+        },
+        builder: (context, state) {
+          if (state is PtpMomFieldChangeState) {
+            return Container(
+              color: AppColors.primaryBackgroundWhite,
+              child: Stack(
+                children: [
+                  Column(
+                    children: [
+                      Expanded(
+                        child: SingleChildScrollView(
+                          child: FCCard(
+                            color: AppColors.primaryWhite,
+                            margin: EdgeInsets.only(
+                              left: Constants.kPadding20,
+                              right: Constants.kPadding20,
+                              top: Constants.kPadding16,
+                              bottom: Constants.kPadding40,
+                            ),
+                            padding: EdgeInsets.symmetric(
+                                vertical: Constants.kPadding12),
+                            child: Stack(
+                              children: [
+                                Wrap(
+                                    // to apply margin in the cross axis of the wrap
+                                    children: [
+                                      HpaNumberWidget(
+                                        isFromLandingPage:
+                                            widget.isFromLandingPage,
+                                        hpaNumber:
+                                            state.hpaNumberEntity?.hpaNumber ??
+                                                "",
+                                        isSearchHpaNumber:
+                                            state.isSearchCompletedHpaNumber,
+                                      ),
+                                      if (state.hpaNumberEntity != null) ...[
+                                        ModeOfContactWidget(
+                                          title: kModeOfContact,
+                                          isMandatory: true,
+                                          titleTextStyle:
+                                              AppFonts.georamaRegular14,
+                                          radioOptions: state.modeOfContact,
+                                          selectedOption:
+                                              state.selectModeOfContact,
+                                          onSelected: (selectedValue) {
+                                            context
+                                                .read<RecordPtpMomBloc>()
+                                                .add(PtpMomFieldChangeEvent(
+                                                  selectField: PtpMomFieldSelect
+                                                      .modeOfContact,
+                                                  selectModeOfContact:
+                                                      selectedValue,
+                                                ));
+                                          },
+                                        ),
+                                      ],
+                                      if (state.selectModeOfContact != null &&
+                                          state.selectModeOfContact!
+                                              .isNotEmpty) ...[
+                                        RecordPtpMomFields(
+                                          bloc:
+                                              context.read<RecordPtpMomBloc>(),
+                                          state: state,
+                                        ),
+                                      ],
+                                    ]),
                               ],
-                              if (state.selectModeOfContact != null &&
-                                  state.selectModeOfContact!.isNotEmpty) ...[
-                                RecordPtpMomFields(
-                                  bloc: context.read<RecordPtpMomBloc>(),
-                                  state: state,
-                                ),
-                              ],
-                            ]);
-                      } else {
-                        return Center(child: CircularProgressIndicator());
-                      }
-                    },
+                            ),
+                          ),
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.only(
+                            left: Constants.kPadding20,
+                            right: Constants.kPadding20,
+                            bottom: Constants.kPadding20),
+                        child: BlocBuilder<RecordPtpMomBloc, RecordPtpMomState>(
+                          builder: (context, state) {
+                            bool? isShowSubmit;
+                            if (state is PtpMomFieldChangeState) {
+                              isShowSubmit = state.isSubmitEnable;
+                            }
+                            return FilledButtonWidget(
+                              onButtonPress: isShowSubmit == true
+                                  ? () {
+                                      context
+                                          .read<RecordPtpMomBloc>()
+                                          .add(PtpMomSubmitFieldEvent());
+                                    }
+                                  : null,
+                              title: kSubmit,
+                            );
+                          },
+                        ),
+                      ),
+                    ],
                   ),
-                ),
+                  if (state.showLoader == true) ...[
+                    Expanded(
+                      child: Container(
+                        color: Colors.transparent,
+                        child: Center(
+                          child: ImageViewWidget(
+                            asset: AppAsset.circular_loader,
+                            height: 60,
+                            width: 60,
+                          ),
+                        ),
+                      ),
+                    )
+                  ],
+                ],
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(
-                  left: Constants.kPadding20,
-                  right: Constants.kPadding20,
-                  bottom: Constants.kPadding20),
-              child: BlocBuilder<RecordPtpMomBloc, RecordPtpMomState>(
-                builder: (context, state) {
-                  bool? isShowSubmit;
-                  if (state is PtpMomFieldChangeState) {
-                    isShowSubmit = state.isSubmitEnable;
-                  }
-                  return FilledButtonWidget(
-                    onButtonPress: isShowSubmit == true
-                        ? () {
-                            context
-                                .read<RecordPtpMomBloc>()
-                                .add(PtpMomSubmitFieldEvent());
-                          }
-                        : null,
-                    title: kSubmit,
-                  );
-                },
-              ),
-            ),
-          ],
-        ),
+            );
+          } else {
+            return Center(child: CircularProgressIndicator());
+          }
+        },
       ),
     );
   }
@@ -426,7 +457,9 @@ class PTPWidgetList extends StatelessWidget {
           ));
           break;
         case PTPMoMFields.addComment:
-          widgetList.add(AddCommentWidget());
+          widgetList.add(AddCommentWidget(
+            state: state,
+          ));
           break;
         case PTPMoMFields.pleaseMention:
           widgetList.add(PleaseMentionWidget());
@@ -441,16 +474,6 @@ class PTPWidgetList extends StatelessWidget {
           widgetList.add(
             HaveYouSeenVehicleWidget(state: state),
           );
-          break;
-        case PTPMoMFields.vehicleWith:
-          widgetList.add(VehicleWithWidget(
-            state: state,
-          ));
-          break;
-        case PTPMoMFields.vehicleImage:
-          widgetList.add(VehicleImageWidget(
-            state: state,
-          ));
           break;
         case PTPMoMFields.superVisorVisit:
           widgetList.add(SuperVisorVisitWidget());
@@ -692,13 +715,17 @@ class TimeWidget extends StatelessWidget {
 }
 
 class AddCommentWidget extends StatelessWidget {
-  AddCommentWidget({super.key});
+  final PtpMomFieldChangeState state;
+
+  AddCommentWidget({super.key, required this.state});
 
   final TextEditingController addCommentTextController =
       TextEditingController();
 
   @override
   Widget build(BuildContext context) {
+    addCommentTextController.text = state.comments ?? "";
+
     return TextAreaWithCharacterCountWidget(
       textEditingController: addCommentTextController,
       maxLength: 50,
@@ -747,6 +774,10 @@ class HaveYouSeenVehicleWidget extends StatelessWidget {
                 ));
           },
         ),
+        if (state.selectedVehicleSeenOption == kYes) ...[
+          VehicleWithWidget(state: state),
+          VehicleImageWidget(state: state)
+        ],
       ],
     );
   }
@@ -787,20 +818,24 @@ class VehicleWithWidget extends StatelessWidget {
 
 class VehicleImageWidget extends StatelessWidget {
   const VehicleImageWidget({super.key, required this.state});
+
   final PtpMomFieldChangeState state;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(Constants.kPadding20),
-      child: ImageCaptureWidget(kVehicleImage, (imageList) {
-        // use this list for getting selected images
-        debugPrint(imageList[0].path.toString());
-        context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
-              selectField: PtpMomFieldSelect.vehicleImages,
-              selectedVehicleImages: imageList,
-            ));
-      }),
+      child: ImageCaptureWidget(
+          title: kVehicleImage,
+          imageList: state.selectedVehicleImages,
+          onCaptureSuccess: (imageList) {
+            // use this list for getting selected images
+            debugPrint(imageList[0].path.toString());
+            context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
+                  selectField: PtpMomFieldSelect.vehicleImages,
+                  selectedVehicleImages: imageList,
+                ));
+          }),
     );
   }
 }
@@ -911,10 +946,14 @@ class ImageProofVisitTypeWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(Constants.kPadding20),
-      child: ImageCaptureWidget(kImageProof, (imageList) {
-        // use this list for getting selected images
-        debugPrint(imageList[0].path.toString());
-      }),
+      child: ImageCaptureWidget(
+        title: kImageProof,
+        imageList: [],
+        onCaptureSuccess: (imageList) {
+          // use this list for getting selected images
+          debugPrint(imageList[0].path.toString());
+        },
+      ),
     );
   }
 }

@@ -51,7 +51,7 @@ class RecordPtpMomEntity with EquatableMixin {
 
   List<String> haveYouSeenVehicleOptions = [];
   String? selectedVehicleSeenOption;
-  List<XFile?>? selectedVehicleImages = [];
+  List<XFile> selectedVehicleImages = [];
 
   @override
   List<Object?> get props => [

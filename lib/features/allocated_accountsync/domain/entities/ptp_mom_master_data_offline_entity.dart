@@ -4,13 +4,21 @@ class PTPMOMMasterDataOfflineEntity with EquatableMixin {
   final List<DispositionDataOfflineModelEntity> dispositionDataEntity;
   final List<PTPMOMCommonDataOfflineModelEntity> personContactedDataEntity;
   final List<PTPMOMCommonDataOfflineModelEntity> vehicleWithDataEntity;
+  final List<PTPMOMCommonDataOfflineModelEntity> proofOfVisitDataEntity;
 
-  PTPMOMMasterDataOfflineEntity(this.dispositionDataEntity,
-      this.personContactedDataEntity, this.vehicleWithDataEntity);
+  PTPMOMMasterDataOfflineEntity(
+      this.dispositionDataEntity,
+      this.personContactedDataEntity,
+      this.vehicleWithDataEntity,
+      this.proofOfVisitDataEntity);
 
   @override
-  List<Object?> get props =>
-      [dispositionDataEntity, personContactedDataEntity, vehicleWithDataEntity];
+  List<Object?> get props => [
+        dispositionDataEntity,
+        personContactedDataEntity,
+        vehicleWithDataEntity,
+        proofOfVisitDataEntity
+      ];
 }
 
 class DispositionDataOfflineModelEntity with EquatableMixin {

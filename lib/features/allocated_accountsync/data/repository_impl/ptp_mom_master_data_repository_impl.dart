@@ -18,7 +18,8 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
       [PTPMOMMasterDataApi? ptpMomMasterDataApi,
       PTPMOMMasterDataDBSource? pTPMOMMasterDataDBSource]) {
     _ptpMomMasterDataApi = ptpMomMasterDataApi ??
-        PTPMOMMasterDataApi(DioHelper.getDioClientMockoon()); //CollectionNetworkClient().dio
+        PTPMOMMasterDataApi(
+            DioHelper.getDioClientMockoon()); //CollectionNetworkClient().dio
     _pTPMOMMasterDataDBSource =
         pTPMOMMasterDataDBSource ?? PTPMOMMasterDataDBSourceImpl();
   }
@@ -29,9 +30,11 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
       var dispositionData = _pTPMOMMasterDataDBSource.getDispositionData();
       var personContactData = _pTPMOMMasterDataDBSource.getPersonContactData();
       var vehicleWithData = _pTPMOMMasterDataDBSource.getVehicleWithData();
+      var proofOfVisitData = _pTPMOMMasterDataDBSource.getProofOfVisitData();
       if (dispositionData.isEmpty ||
           personContactData.isEmpty ||
-          vehicleWithData.isEmpty) {
+          vehicleWithData.isEmpty ||
+          proofOfVisitData.isEmpty) {
         PTPMOMMasterDataOfflineResp response =
             await _ptpMomMasterDataApi.fetchPtpMomMasterData();
         switch (checkResponseStatus(response.status!.toLowerCase())) {
@@ -45,6 +48,9 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
             List<PTPMOMCommonDataOfflineModelEntity> vehicleWithEntity =
                 PTPMOMMasterDataEntityMapper.mapToVehicleWithEntity(
                     response.data?.vehicleWithData);
+            List<PTPMOMCommonDataOfflineModelEntity> proofOfVisitEntity =
+                PTPMOMMasterDataEntityMapper.mapToProofOfVisitEntity(
+                    response.data?.proofOfVisitData);
             // Save into database
             final dispositionDbModel =
                 PTPMOMMasterDataEntityMapper.mapToDispositionDbModel(
@@ -52,24 +58,37 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
             final personContactDbModel =
                 PTPMOMMasterDataEntityMapper.mapToPersonContactDbModel(
                     personContactedEntity);
-            final VehicleWithDbModel =
+            final vehicleWithDbModel =
                 PTPMOMMasterDataEntityMapper.mapToVehicleWithDbModel(
                     vehicleWithEntity);
+            final proofOfVisitDbModel =
+                PTPMOMMasterDataEntityMapper.mapToProofOfVisitDbModel(
+                    proofOfVisitEntity);
             final dispositionDataResult = _pTPMOMMasterDataDBSource
                 .storeDispositionData(dispositionDbModel);
             final personContactedDataResult = _pTPMOMMasterDataDBSource
                 .storePersonContactData(personContactDbModel);
             final vehicleWithDataResult = _pTPMOMMasterDataDBSource
-                .storeVehicleWithData(VehicleWithDbModel);
-            if (!dispositionDataResult || !personContactedDataResult || !vehicleWithDataResult) {
-              String masterData="";
-              masterData += !dispositionDataResult ? "Disposition ":"";
-              masterData += !personContactedDataResult ? "PersonContacted ":"";
-              masterData += !vehicleWithDataResult ? "VehicleWith ":"";
+                .storeVehicleWithData(vehicleWithDbModel);
+            final proofOfVisitDataResult = _pTPMOMMasterDataDBSource
+                .storeProofOfVisitData(proofOfVisitDbModel);
+            if (!dispositionDataResult ||
+                !personContactedDataResult ||
+                !vehicleWithDataResult ||
+                !proofOfVisitDataResult) {
+              String masterData = "";
+              masterData += !dispositionDataResult ? "Disposition " : "";
+              masterData +=
+                  !personContactedDataResult ? "PersonContacted " : "";
+              masterData += !vehicleWithDataResult ? "VehicleWith " : "";
+              masterData += !proofOfVisitDataResult ? "ProofOfVisit " : "";
               return Result.apiFailure("$masterData Data Storage Failure");
             }
             return Result.success(PTPMOMMasterDataOfflineEntity(
-                dispositionEntity, personContactedEntity, vehicleWithEntity));
+                dispositionEntity,
+                personContactedEntity,
+                vehicleWithEntity,
+                proofOfVisitEntity));
           case APIStatus.failure:
             return Result.failure(response.errorResponse);
         }
@@ -92,8 +111,12 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
             vehicleWithData
                 .map((e) => PTPMOMCommonDataOfflineModelEntity(e.name))
                 .toList();
-        return Result.success(PTPMOMMasterDataOfflineEntity(
-            dispositionEntity, personContactedEntity, vehicleWithEntity));
+        List<PTPMOMCommonDataOfflineModelEntity> proofOfVisitEntity =
+            proofOfVisitData
+                .map((e) => PTPMOMCommonDataOfflineModelEntity(e.name))
+                .toList();
+        return Result.success(PTPMOMMasterDataOfflineEntity(dispositionEntity,
+            personContactedEntity, vehicleWithEntity, proofOfVisitEntity));
       }
     } on Exception catch (e) {
       return Result.apiFailure(e);

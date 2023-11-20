@@ -1,6 +1,7 @@
 import "package:fos_collection/features/allocated_accountsync/data/models/ptp_mom_disposition_data_db.dart";
 import "package:fos_collection/features/allocated_accountsync/data/models/ptp_mom_master_data_offline_resp.dart";
 import "package:fos_collection/features/allocated_accountsync/data/models/ptp_mom_person_contact_data_db.dart";
+import "package:fos_collection/features/allocated_accountsync/data/models/ptp_mom_proof_of_visit_data_db.dart";
 import "package:fos_collection/features/allocated_accountsync/data/models/ptp_mom_vehicle_with_data_db.dart";
 import "package:fos_collection/features/allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
 
@@ -33,14 +34,22 @@ class PTPMOMMasterDataEntityMapper {
         .toList();
   }
 
+  static List<ProofOfVisitDataDB> mapToProofOfVisitDbModel(
+      List<PTPMOMCommonDataOfflineModelEntity>? proofOfVisitModel) {
+    id = 0;
+    return proofOfVisitModel!
+        .map((e) => ProofOfVisitDataDB('${id++}', e.name))
+        .toList();
+  }
+
   static List<DispositionDataOfflineModelEntity> mapToDispositionEntity(
       List<DispositionDataOfflineModelResp>? dispositionModel) {
     return dispositionModel!
         .map((e) => DispositionDataOfflineModelEntity(
             e.name!,
             e.subDispositionData!
-                .map((e) =>
-                    SubDispositionDataOfflineModelEntity(e.name!, e.contactMode!))
+                .map((e) => SubDispositionDataOfflineModelEntity(
+                    e.name!, e.contactMode!))
                 .toList()))
         .toList();
   }
@@ -55,6 +64,13 @@ class PTPMOMMasterDataEntityMapper {
   static List<PTPMOMCommonDataOfflineModelEntity> mapToVehicleWithEntity(
       List<PTPMOMCommonDataOfflineModelResp>? vehicleWithModel) {
     return vehicleWithModel!
+        .map((e) => PTPMOMCommonDataOfflineModelEntity(e.name!))
+        .toList();
+  }
+
+  static List<PTPMOMCommonDataOfflineModelEntity> mapToProofOfVisitEntity(
+      List<PTPMOMCommonDataOfflineModelResp>? proofOfVisitModel) {
+    return proofOfVisitModel!
         .map((e) => PTPMOMCommonDataOfflineModelEntity(e.name!))
         .toList();
   }

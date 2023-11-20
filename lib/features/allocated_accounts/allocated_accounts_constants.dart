@@ -21,11 +21,11 @@ class AllocatedAccountsConstants {
   static const String kSortBy = "Sort by";
   static const String kFilter = "Filter";
   static const int kPageSize = 10;
-  static const String kVeryLowRisk = "very low";
-  static const String kLowRisk = "low";
-  static const String kMediumRisk = "medium";
-  static const String kHighRisk = "high";
-  static const String kVeryHighRisk = "very high";
+  static const String kVeryLowRisk = "very low risk";
+  static const String kLowRisk = "low risk";
+  static const String kMediumRisk = "medium risk";
+  static const String kHighRisk = "high risk";
+  static const String kVeryHighRisk = "very high risk";
   static const int kDefaultCaseValue = 0;
   static const int kDefaultValueOne = 1;
   static const String kNoDataFound = "No Data Found";

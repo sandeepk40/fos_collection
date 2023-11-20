@@ -367,18 +367,18 @@ class FilterWidget extends StatelessWidget {
             BlocProvider.of<AllocatedAccountsBloc>(context);
 
         var mapFilter = <String, String?>{};
-        for (var element in value) {
-          element.subCategories?.forEach((element) { element.isApplied = element.isOptionSelected;});
-          final List<String>? subCategory = element.subCategories
+        for (var category in value) {
+          category.subCategories?.forEach((element) { element.isApplied = element.isOptionSelected;});
+          final List<String>? subCategory = category.subCategories
               ?.where((element) => element.isApplied)
               .toList()
-              .map((e) => e.name)
+              .map((e) => transformMap(category,e))
               .toList();
           if (subCategory?.isNotEmpty ?? false) {
             var options = subCategory?.join(", ");
-            mapFilter[element.type] = options;
+            mapFilter[category.type] = options;
           } else {
-            mapFilter[element.type] = null;
+            mapFilter[category.type] = null;
           }
         }
 
@@ -404,4 +404,27 @@ class FilterWidget extends StatelessWidget {
       return null;
     }
   }
+
+  String transformMap(CategoryEntity category, SubCategoryEntity subCategoryEntity) {
+    if(category.type == "sortBy"){
+      switch(subCategoryEntity.name){
+        case "Due date (Ascending)": return "Duedate";
+        case "Due day (Ascending)": return "Dueday";
+        case "Ageing (High to low)": return "Ageing";
+        case "Total Overdue Amount (High to low)": return "TotalOverdueAmt";
+      }
+    } /*else if (category.type == "RiskRating"){
+      switch(subCategoryEntity.name){
+        case "Very Low": return "Very Low Risk";
+        case "Low": return "Low Risk";
+        case "Medium": return "Medium Risk";
+        case "High": return "High Risk";
+        case "Very High": return "Very High Risk";
+      }
+    }*/ else {
+      return subCategoryEntity.name;
+    }
+    return "";
+  }
+
 }

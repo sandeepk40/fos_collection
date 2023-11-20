@@ -402,7 +402,8 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
                       handleDispositionChange(
                           widget.state.selectDispositionEntity?.name ?? "",
                           widget.state.selectModeOfContact ?? kCall),
-                      widget.state.selectSubDispositionEntity?.name ?? "")
+                      widget.state.selectSubDispositionEntity?.name ?? "",
+                      widget.state.selectProofOfVisitEntity?.name ?? "")
                   : CommonUtils.getControlsList(handleDispositionChange(
                       widget.state.selectDispositionEntity?.name ?? "",
                       widget.state.selectModeOfContact ?? kCall)),
@@ -913,20 +914,20 @@ class ProofOfVisitTypeWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DropdownWidget(
-      dropdownItems: state.vehicleWithEntities.map((e) => e.name).toList(),
-      selectedItem: state.selectVehicleWithEntity?.name ?? "",
+      dropdownItems: state.proofOfVisitEntities.map((e) => e.name).toList(),
+      selectedItem: state.selectProofOfVisitEntity?.name ?? "",
       labelText: kProofOfVisitType,
       jsonKey: "FC_VisitTypeProof",
       isEditable: true,
       onDropDownSelection: (String? selection) {
         PTPMOMCommonDataOfflineModelEntity? selectedValue;
         try {
-          selectedValue = state.vehicleWithEntities
+          selectedValue = state.proofOfVisitEntities
               .firstWhere((element) => element.name == selection);
         } catch (_) {}
         context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
-              selectField: PtpMomFieldSelect.vehicleWith,
-              selectVehicleEntity: selectedValue,
+              selectField: PtpMomFieldSelect.proofOfVisit,
+              selectProofOfVisitEntity: selectedValue,
             ));
       },
       // onEditableChange: (bool editable) {},

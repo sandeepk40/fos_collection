@@ -31,7 +31,8 @@ enum PtpMomFieldSelect {
   comments,
   haveYouSeen,
   vehicleWith,
-  vehicleImages
+  vehicleImages,
+  proofOfVisit
 }
 
 class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
@@ -48,24 +49,25 @@ class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
   final String? comments;
   final String? selectHaveSeenOption;
   final PTPMOMCommonDataOfflineModelEntity? selectVehicleEntity;
+  final PTPMOMCommonDataOfflineModelEntity? selectProofOfVisitEntity;
   final List<XFile>? selectedVehicleImages;
 
-  PtpMomFieldChangeEvent({
-    this.selectField,
-    this.selectModeOfContact,
-    this.selectPersonContactedEntity,
-    this.selectDispositionEntity,
-    this.amount,
-    this.date,
-    this.time,
-    this.selectAddressEntity,
-    this.selectContactEntity,
-    this.comments,
-    this.selectHaveSeenOption,
-    this.selectVehicleEntity,
-    this.selectSubDispositionEntity,
-    this.selectedVehicleImages,
-  });
+  PtpMomFieldChangeEvent(
+      {this.selectField,
+      this.selectModeOfContact,
+      this.selectPersonContactedEntity,
+      this.selectDispositionEntity,
+      this.amount,
+      this.date,
+      this.time,
+      this.selectAddressEntity,
+      this.selectContactEntity,
+      this.comments,
+      this.selectHaveSeenOption,
+      this.selectVehicleEntity,
+      this.selectSubDispositionEntity,
+      this.selectedVehicleImages,
+      this.selectProofOfVisitEntity});
 
   @override
   List<Object?> get props => [
@@ -82,7 +84,8 @@ class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
         selectHaveSeenOption,
         selectVehicleEntity,
         selectSubDispositionEntity,
-        selectedVehicleImages
+        selectedVehicleImages,
+        selectProofOfVisitEntity
       ];
 }
 

@@ -26,16 +26,16 @@ class CommonUtils {
     }
   }
 
-  static List<String> convertImagesToBase64(List<XFile?>? listXFiles){
+  static List<String> convertImagesToBase64(List<XFile?>? listXFiles) {
     List<String> listImages = [];
-    if(listXFiles != null && listXFiles.isNotEmpty) {
+    if (listXFiles != null && listXFiles.isNotEmpty) {
       for (var xfile in listXFiles) {
-        if(xfile!=null) {
+        if (xfile != null) {
           try {
             List<int> imageBytes = File(xfile.path).readAsBytesSync();
             String base64String = base64Encode(imageBytes);
             listImages.add(base64String);
-          } catch(e){
+          } catch (e) {
             listImages.add("");
           }
         }
@@ -124,7 +124,8 @@ class CommonUtils {
     return uiControls;
   }
 
-  static Map<String, dynamic> getMappingValues(String subDisposition) {
+  static Map<String, dynamic> getMappingValues(
+      String subDisposition, String proofOfVisit) {
     final Map<String, dynamic> uiControls = Map<String, dynamic>();
 
     uiControls[kCustomerNonContactble + kCallText] = [
@@ -155,6 +156,16 @@ class CommonUtils {
         kAddComments,
         kRequestSuperVisorVisit,
         kProofOfVisitType,
+        kImageProof,
+        kHaveYouSeenVehicle,
+      ];
+    }
+    if (subDisposition == kDoorLocked && proofOfVisit == kOther) {
+      uiControls[kCustomerNonContactble + kVisitText] = [
+        kChooseAddress,
+        kAddComments,
+        kRequestSuperVisorVisit,
+        kProofOfVisitType,
         kPleaseMention,
         kImageProof,
         kHaveYouSeenVehicle,
@@ -169,8 +180,9 @@ class CommonUtils {
   }
 
   static List<String> getControllerListWithSubDisposition(
-      String key, String subDisposition) {
-    Map<String, dynamic> uiControls = getMappingValues(subDisposition);
+      String key, String subDisposition, String proofOfVisit) {
+    Map<String, dynamic> uiControls =
+        getMappingValues(subDisposition, proofOfVisit);
     return uiControls[key]?.cast<String>() ?? [];
   }
 }

@@ -82,7 +82,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                 backgroundColor: context.getColor(AppColor.primary_white),
                 foregroundColor: context.getColor(AppColor.secondary_blue),
                 child: Icon(
-                  FOSIcons.up_arrow_vector,
+                  FOSIcons.cross_icon,
                   size: Constants.kSize14,
                 ),
               ),

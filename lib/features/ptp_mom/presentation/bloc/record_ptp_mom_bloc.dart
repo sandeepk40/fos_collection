@@ -197,11 +197,12 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
 
   bool validateAmount() {
     var oveDueAmount =
-    (recordPtpMomEntity.hpaNumberEntity?.oveDueAmountInDouble() ?? 0);
+        (recordPtpMomEntity.hpaNumberEntity?.oveDueAmountInDouble() ?? 0);
     if (recordPtpMomEntity.amount == null) {
       return false;
     } else if (recordPtpMomEntity.amount! > oveDueAmount) {
-      fieldError?.amount = "$kAmountCanNotBeMoreThanOverdue ${recordPtpMomEntity.hpaNumberEntity?.overDueAmount ?? ""}";
+      fieldError?.amount =
+          "$kAmountCanNotBeMoreThanOverdue ${recordPtpMomEntity.hpaNumberEntity?.overDueAmount ?? ""}";
       return false;
     }
     return true;
@@ -230,6 +231,20 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
 
   bool validateContact() {
     if (recordPtpMomEntity.selectContactEntity == null) {
+      return false;
+    }
+    return true;
+  }
+
+  bool validateSubDisposition() {
+    if (recordPtpMomEntity.selectDispositionEntity == null) {
+      return false;
+    }
+    return true;
+  }
+
+  bool validateHaveYouSeenTheVehicle() {
+    if (recordPtpMomEntity.selectedVehicleSeenOption == null) {
       return false;
     }
     return true;
@@ -293,6 +308,19 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
         bool isAddressValid = validateAddress();
         bool isVehicleValid = validateVehicleWith();
         return isAddressValid && isVehicleValid;
+      case PtpMomWhichForm.customerNonContactableCall:
+        bool isSubDispositionValid = validateSubDisposition();
+        bool isContactValid = validateContact();
+        return isSubDispositionValid && isContactValid;
+      case PtpMomWhichForm.customerNonContactableVisit:
+        bool isSubDispositionValid = validateSubDisposition();
+        bool isAddressValid = validateAddress();
+        bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
+        bool isVehicleValid = validateVehicleWith();
+        return isSubDispositionValid &&
+            isAddressValid &&
+            isHaveYouSeenTheVehicleValid &&
+            isVehicleValid;
       default:
         break;
     }

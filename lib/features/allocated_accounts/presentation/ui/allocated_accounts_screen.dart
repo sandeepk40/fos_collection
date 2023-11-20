@@ -6,6 +6,7 @@ import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../core/constants/app_strings.dart";
 import "../../../account_filter/domain/entities/category_entity.dart";
 import "../../../account_filter/presentation/bloc/allocated_accounts_filter_bloc.dart";
 import "../../../../core/constants/app_constants.dart";
@@ -406,25 +407,12 @@ class FilterWidget extends StatelessWidget {
   }
 
   String transformMap(CategoryEntity category, SubCategoryEntity subCategoryEntity) {
-    if(category.type == "sortBy"){
-      switch(subCategoryEntity.name){
-        case "Due date (Ascending)": return "Duedate";
-        case "Due day (Ascending)": return "Dueday";
-        case "Ageing (High to low)": return "Ageing";
-        case "Total Overdue Amount (High to low)": return "TotalOverdueAmt";
-      }
-    } /*else if (category.type == "RiskRating"){
-      switch(subCategoryEntity.name){
-        case "Very Low": return "Very Low Risk";
-        case "Low": return "Low Risk";
-        case "Medium": return "Medium Risk";
-        case "High": return "High Risk";
-        case "Very High": return "Very High Risk";
-      }
-    }*/ else {
+    if(category.type.toLowerCase() == kSortByKey.toLowerCase()){
+      return AllocatedAccountsConstants.sortQueryMap[subCategoryEntity.name] ?? "";
+    }
+    else {
       return subCategoryEntity.name;
     }
-    return "";
   }
 
 }

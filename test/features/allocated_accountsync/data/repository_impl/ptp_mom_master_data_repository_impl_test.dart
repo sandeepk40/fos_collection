@@ -38,12 +38,12 @@ void main() {
           subDispositionData: subDispositionData)
     ];
 
-    List<PersonContactedDataOfflineModelResp>? personContactedData = [
-      PersonContactedDataOfflineModelResp(name: 'Customer')
+    List<PTPMOMCommonDataOfflineModelResp>? personContactedData = [
+      PTPMOMCommonDataOfflineModelResp(name: 'Customer')
     ];
 
-    List<PersonContactedDataOfflineModelResp>? vehicleWithData = [
-      PersonContactedDataOfflineModelResp(name: 'Customer')
+    List<PTPMOMCommonDataOfflineModelResp>? vehicleWithData = [
+      PTPMOMCommonDataOfflineModelResp(name: 'Customer')
     ];
 
     List<SubDispositionDataOfflineModelEntity> subDispositionDataEntity = [
@@ -56,12 +56,12 @@ void main() {
           'Customer Non Contactable', subDispositionDataEntity)
     ];
 
-    List<PersonContactedDataOfflineModelEntity> personContactedDataEntity = [
-      PersonContactedDataOfflineModelEntity('Customer')
+    List<PTPMOMCommonDataOfflineModelEntity> personContactedDataEntity = [
+      PTPMOMCommonDataOfflineModelEntity('Customer')
     ];
 
-    List<PersonContactedDataOfflineModelEntity> vehicleWithDataEntity = [
-      PersonContactedDataOfflineModelEntity('Customer')
+    List<PTPMOMCommonDataOfflineModelEntity> vehicleWithDataEntity = [
+      PTPMOMCommonDataOfflineModelEntity('Customer')
     ];
 
     var responseModel = PTPMOMMasterDataOfflineDataResp(
@@ -109,12 +109,12 @@ void main() {
           'Customer Non Contactable', subDispositionDataEntity)
     ];
 
-    List<PersonContactedDataOfflineModelEntity> personContactedDataEntity = [
-      PersonContactedDataOfflineModelEntity('Customer')
+    List<PTPMOMCommonDataOfflineModelEntity> personContactedDataEntity = [
+      PTPMOMCommonDataOfflineModelEntity('Customer')
     ];
 
-    List<PersonContactedDataOfflineModelEntity> vehicleWithDataEntity = [
-      PersonContactedDataOfflineModelEntity('Customer')
+    List<PTPMOMCommonDataOfflineModelEntity> vehicleWithDataEntity = [
+      PTPMOMCommonDataOfflineModelEntity('Customer')
     ];
 
     var responseEntity = PTPMOMMasterDataOfflineEntity(dispositionDataEntity,
@@ -164,12 +164,12 @@ void main() {
           subDispositionData: subDispositionData)
     ];
 
-    List<PersonContactedDataOfflineModelResp>? personContactedData = [
-      PersonContactedDataOfflineModelResp(name: 'Customer')
+    List<PTPMOMCommonDataOfflineModelResp>? personContactedData = [
+      PTPMOMCommonDataOfflineModelResp(name: 'Customer')
     ];
 
-    List<PersonContactedDataOfflineModelResp>? vehicleWithData = [
-      PersonContactedDataOfflineModelResp(name: 'Customer')
+    List<PTPMOMCommonDataOfflineModelResp>? vehicleWithData = [
+      PTPMOMCommonDataOfflineModelResp(name: 'Customer')
     ];
 
     var responseModel = PTPMOMMasterDataOfflineDataResp(

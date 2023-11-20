@@ -326,20 +326,20 @@ void main() {
 
     List<DispositionDataOfflineModelResp> dispositionDataResponse =
         response.data?.dispositionData ?? [];
-    List<PersonContactedDataOfflineModelResp> personContactDataResponse =
+    List<PTPMOMCommonDataOfflineModelResp> personContactDataResponse =
         response.data?.personContactedData ?? [];
-    List<PersonContactedDataOfflineModelResp> vehicleWithDataResponse =
+    List<PTPMOMCommonDataOfflineModelResp> vehicleWithDataResponse =
         response.data?.vehicleWithData ?? [];
 
     List<DispositionDataOfflineModelEntity> dispositionDataEntities =
         PTPMOMMasterDataEntityMapper.mapToDispositionEntity(
             dispositionDataResponse);
 
-    List<PersonContactedDataOfflineModelEntity> personContactDataEntities =
+    List<PTPMOMCommonDataOfflineModelEntity> personContactDataEntities =
         PTPMOMMasterDataEntityMapper.mapToPersonContactEntity(
             personContactDataResponse);
 
-    List<PersonContactedDataOfflineModelEntity> vehicleWithDataEntities =
+    List<PTPMOMCommonDataOfflineModelEntity> vehicleWithDataEntities =
         PTPMOMMasterDataEntityMapper.mapToVehicleWithEntity(
             vehicleWithDataResponse);
 

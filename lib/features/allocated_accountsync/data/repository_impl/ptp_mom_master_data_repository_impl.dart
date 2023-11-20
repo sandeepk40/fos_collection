@@ -39,10 +39,10 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
             List<DispositionDataOfflineModelEntity> dispositionEntity =
                 PTPMOMMasterDataEntityMapper.mapToDispositionEntity(
                     response.data?.dispositionData);
-            List<PersonContactedDataOfflineModelEntity> personContactedEntity =
+            List<PTPMOMCommonDataOfflineModelEntity> personContactedEntity =
                 PTPMOMMasterDataEntityMapper.mapToPersonContactEntity(
                     response.data?.personContactedData);
-            List<PersonContactedDataOfflineModelEntity> vehicleWithEntity =
+            List<PTPMOMCommonDataOfflineModelEntity> vehicleWithEntity =
                 PTPMOMMasterDataEntityMapper.mapToVehicleWithEntity(
                     response.data?.vehicleWithData);
             // Save into database
@@ -86,13 +86,13 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
                         .toList()))
                 .toList();
 
-        List<PersonContactedDataOfflineModelEntity> personContactedEntity =
+        List<PTPMOMCommonDataOfflineModelEntity> personContactedEntity =
             personContactData
-                .map((e) => PersonContactedDataOfflineModelEntity(e.name))
+                .map((e) => PTPMOMCommonDataOfflineModelEntity(e.name))
                 .toList();
-        List<PersonContactedDataOfflineModelEntity> vehicleWithEntity =
+        List<PTPMOMCommonDataOfflineModelEntity> vehicleWithEntity =
             vehicleWithData
-                .map((e) => PersonContactedDataOfflineModelEntity(e.name))
+                .map((e) => PTPMOMCommonDataOfflineModelEntity(e.name))
                 .toList();
         return Result.success(PTPMOMMasterDataOfflineEntity(
             dispositionEntity, personContactedEntity, vehicleWithEntity));

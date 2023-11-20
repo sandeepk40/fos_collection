@@ -18,7 +18,7 @@ class PTPMOMMasterDataEntityMapper {
   }
 
   static List<PersonContactDataDB> mapToPersonContactDbModel(
-      List<PersonContactedDataOfflineModelEntity>? personContactModel) {
+      List<PTPMOMCommonDataOfflineModelEntity>? personContactModel) {
     id = 0;
     return personContactModel!
         .map((e) => PersonContactDataDB('${id++}', e.name))
@@ -26,7 +26,7 @@ class PTPMOMMasterDataEntityMapper {
   }
 
   static List<vehicleWithDataDB> mapToVehicleWithDbModel(
-      List<PersonContactedDataOfflineModelEntity>? vehicleWithModel) {
+      List<PTPMOMCommonDataOfflineModelEntity>? vehicleWithModel) {
     id = 0;
     return vehicleWithModel!
         .map((e) => vehicleWithDataDB('${id++}', e.name))
@@ -45,17 +45,17 @@ class PTPMOMMasterDataEntityMapper {
         .toList();
   }
 
-  static List<PersonContactedDataOfflineModelEntity> mapToPersonContactEntity(
-      List<PersonContactedDataOfflineModelResp>? personContactModel) {
+  static List<PTPMOMCommonDataOfflineModelEntity> mapToPersonContactEntity(
+      List<PTPMOMCommonDataOfflineModelResp>? personContactModel) {
     return personContactModel!
-        .map((e) => PersonContactedDataOfflineModelEntity(e.name!))
+        .map((e) => PTPMOMCommonDataOfflineModelEntity(e.name!))
         .toList();
   }
 
-  static List<PersonContactedDataOfflineModelEntity> mapToVehicleWithEntity(
-      List<PersonContactedDataOfflineModelResp>? vehicleWithModel) {
+  static List<PTPMOMCommonDataOfflineModelEntity> mapToVehicleWithEntity(
+      List<PTPMOMCommonDataOfflineModelResp>? vehicleWithModel) {
     return vehicleWithModel!
-        .map((e) => PersonContactedDataOfflineModelEntity(e.name!))
+        .map((e) => PTPMOMCommonDataOfflineModelEntity(e.name!))
         .toList();
   }
 }

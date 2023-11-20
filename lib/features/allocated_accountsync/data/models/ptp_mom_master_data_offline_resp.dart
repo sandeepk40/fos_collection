@@ -35,15 +35,19 @@ class PTPMOMMasterDataOfflineDataResp {
   late List<DispositionDataOfflineModelResp>? dispositionData;
 
   @JsonKey(name: "personContacted")
-  late List<PersonContactedDataOfflineModelResp>? personContactedData;
+  late List<PTPMOMCommonDataOfflineModelResp>? personContactedData;
 
   @JsonKey(name: "vehicleWith")
-  late List<PersonContactedDataOfflineModelResp>? vehicleWithData;
+  late List<PTPMOMCommonDataOfflineModelResp>? vehicleWithData;
+
+  @JsonKey(name: "proofOfVisit")
+  late List<PTPMOMCommonDataOfflineModelResp>? proofOfVisitData;
 
   PTPMOMMasterDataOfflineDataResp(
       {required this.dispositionData,
       required this.personContactedData,
-      required this.vehicleWithData});
+      required this.vehicleWithData,
+      this.proofOfVisitData});
 
   factory PTPMOMMasterDataOfflineDataResp.fromJson(Map<String, dynamic> json) =>
       _$PTPMOMMasterDataOfflineDataRespFromJson(json);
@@ -94,18 +98,18 @@ class SubDispositionDataOfflineModelResp {
 }
 
 @JsonSerializable()
-class PersonContactedDataOfflineModelResp {
+class PTPMOMCommonDataOfflineModelResp {
   @JsonKey(name: "name")
   late String? name;
 
-  PersonContactedDataOfflineModelResp({
+  PTPMOMCommonDataOfflineModelResp({
     required this.name,
   });
 
-  factory PersonContactedDataOfflineModelResp.fromJson(
+  factory PTPMOMCommonDataOfflineModelResp.fromJson(
           Map<String, dynamic> json) =>
-      _$PersonContactedDataOfflineModelRespFromJson(json);
+      _$PTPMOMCommonDataOfflineModelRespFromJson(json);
 
   Map<String, dynamic> toJson() =>
-      _$PersonContactedDataOfflineModelRespToJson(this);
+      _$PTPMOMCommonDataOfflineModelRespToJson(this);
 }

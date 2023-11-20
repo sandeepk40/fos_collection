@@ -57,18 +57,16 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
                     vehicleWithEntity);
             final dispositionDataResult = _pTPMOMMasterDataDBSource
                 .storeDispositionData(dispositionDbModel);
-            if (!dispositionDataResult) {
-              return Result.apiFailure("Disposition Data Storage Failure");
-            }
             final personContactedDataResult = _pTPMOMMasterDataDBSource
                 .storePersonContactData(personContactDbModel);
-            if (!personContactedDataResult) {
-              return Result.apiFailure("PersonContacted Data Storage Failure");
-            }
             final vehicleWithDataResult = _pTPMOMMasterDataDBSource
                 .storeVehicleWithData(VehicleWithDbModel);
-            if (!vehicleWithDataResult) {
-              return Result.apiFailure("VehicleWith Data Storage Failure");
+            if (!dispositionDataResult || !personContactedDataResult || !vehicleWithDataResult) {
+              String masterData="";
+              masterData += !dispositionDataResult ? "Disposition ":"";
+              masterData += !personContactedDataResult ? "PersonContacted ":"";
+              masterData += !vehicleWithDataResult ? "VehicleWith ":"";
+              return Result.apiFailure("$masterData Data Storage Failure");
             }
             return Result.success(PTPMOMMasterDataOfflineEntity(
                 dispositionEntity, personContactedEntity, vehicleWithEntity));

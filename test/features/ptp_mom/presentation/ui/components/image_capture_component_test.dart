@@ -22,9 +22,11 @@ void main() {
     return Padding(
       padding: EdgeInsets.all(Constants.kPadding20),
       child: ImageCaptureWidget(
-          title: kVehicleImage,
-          imageList: selectedVehicleImages,
-          onCaptureSuccess: (imageList) {}),
+        title: kVehicleImage,
+        imageList: selectedVehicleImages,
+        onCaptureSuccess: (imageList) {},
+        onImageDeleted: (imageList) {},
+      ),
     );
   }
 
@@ -58,6 +60,23 @@ void main() {
           ));
       await screenMatchesGolden(
           tester, "image_capture_component_list_golden_test");
+    },
+  );
+
+  testGoldens(
+    "Image Captures Component With Single Image",
+    (tester) async {
+      builderGrid
+        ..addScenario(
+          "Image Capture With Single Image",
+          buildImageCaptureComponent([xFile]),
+        );
+      await tester.pumpWidgetBuilder(builderGrid.build(),
+          wrapper: materialAppWrapper(
+            theme: AppTheme.lightTheme,
+          ));
+      await screenMatchesGolden(
+          tester, "image_capture_component_single_image_golden_test");
     },
   );
 }

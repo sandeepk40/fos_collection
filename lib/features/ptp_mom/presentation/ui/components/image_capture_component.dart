@@ -18,15 +18,17 @@ import "fc_capture_options.dart";
 class ImageCaptureWidget extends StatefulWidget {
   final String title;
   final List<XFile> imageList;
-  Function(List<XFile>)? onCaptureSuccess;
+  final Function(List<XFile>) onCaptureSuccess;
+  final Function(List<XFile>) onImageDeleted;
   late ImageSource imageSource;
 
-  ImageCaptureWidget(
-      {Key? key,
-      required this.title,
-      required this.imageList,
-      this.onCaptureSuccess})
-      : super(key: key);
+  ImageCaptureWidget({
+    Key? key,
+    required this.title,
+    required this.imageList,
+    required this.onCaptureSuccess,
+    required this.onImageDeleted,
+  }) : super(key: key);
 
   @override
   State<ImageCaptureWidget> createState() => _ImageCaptureWidgetState();
@@ -54,7 +56,10 @@ class _ImageCaptureWidgetState extends State<ImageCaptureWidget> {
       children: [
         widget.imageList.isNotEmpty == true
             ? ImageGalleryWidget(
-                widget.imageList, widget.title, _showBottomSheet)
+                widget.imageList, widget.title, _showBottomSheet, (index) {
+                widget.imageList.removeAt(index);
+                widget.onImageDeleted(widget.imageList);
+              })
             : DottedBorder(
                 dashPattern: [6, 6],
                 color: AppColors.primaryBackgroundGrey,
@@ -128,8 +133,10 @@ class ImageGalleryWidget extends StatefulWidget {
   final List<XFile> imageList;
   final String title;
   final Function(BuildContext) onCaptureImageCLicked;
+  final Function(int index) onImageDeleted;
 
   ImageGalleryWidget(this.imageList, this.title, this.onCaptureImageCLicked,
+      this.onImageDeleted,
       {super.key});
 
   @override
@@ -156,7 +163,7 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                           popList: [kDelete],
                           onItemSelected: (value) {
                             if (widget.imageList.isNotEmpty) {
-                              widget.imageList.removeAt(0);
+                              widget.onImageDeleted(0);
                             }
                           }),
                     ),
@@ -217,7 +224,7 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                                 popList: [kDelete],
                                 onItemSelected: (value) {
                                   setState(() {
-                                    widget.imageList.removeAt(index);
+                                    widget.onImageDeleted(index);
                                   });
                                 }),
                           ]),
@@ -338,8 +345,7 @@ class EmptyCaptureWidget extends StatelessWidget {
               verticalOffset: 5,
               preferBelow: false,
               child: Icon(
-                // FOSIcons.info_blue,
-                FOSIcons.whatsapp_icon,
+                FOSIcons.error_icon,
                 size: Constants.kPadding26,
               ),
             )

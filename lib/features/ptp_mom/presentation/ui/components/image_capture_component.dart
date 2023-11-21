@@ -161,17 +161,26 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                           }),
                     ),
                     Container(
-                        width: double.infinity,
-                        height: Constants.kSize128,
-                        decoration: BoxDecoration(
-                          image: DecorationImage(
-                            image: FileImage(
-                              File(widget.imageList[0].path),
-                            ),
-                            fit: BoxFit.cover,
-                          ),
+                      width: double.infinity,
+                      height: Constants.kSize128,
+                      // decoration: BoxDecoration(
+                      //   image: DecorationImage(
+                      //     image: FileImage(
+                      //       File(widget.imageList[0].path),
+                      //     ),
+                      //     fit: BoxFit.cover,
+                      //   ),
+                      // ),
+                      child: ClipRRect(
+                        child: Image.memory(
+                          File(widget.imageList[0].path).readAsBytesSync() ??
+                              Uint8List(0),
+                          width: double.infinity,
+                          height: double.infinity,
+                          fit: BoxFit.cover,
                         ),
-                        child: SizedBox()),
+                      ),
+                    ),
                     SizedBox(
                         height: Constants.kPadding40,
                         child: Center(
@@ -215,22 +224,29 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                           Container(
                               width: double.infinity,
                               height: Constants.kSize70,
-                              decoration: BoxDecoration(
-                                image: DecorationImage(
-                                  image: FileImage(
-                                    File(widget.imageList[index].path),
-                                  ),
+                              // decoration: BoxDecoration(
+                              //   image: DecorationImage(
+                              //     image: FileImage(
+                              //       File(widget.imageList[index].path),
+                              //     ),
+                              //     fit: BoxFit.cover,
+                              //   ),
+                              // ),
+                              child:  ClipRRect(
+                                child: Image.memory(
+                                  File(widget.imageList[index].path).readAsBytesSync() ??
+                                      Uint8List(0),
+                                  width: double.infinity,
+                                  height: double.infinity,
                                   fit: BoxFit.cover,
                                 ),
-                              ),
-                              child: SizedBox()),
+                              ),),
                           ButtonBar(
                             children: [
-                              Expanded(
-                                  child: Text(
+                              Text(
                                 widget.imageList[index].name,
                                 overflow: TextOverflow.ellipsis,
-                              )),
+                              ),
                             ],
                           )
                         ],
@@ -277,14 +293,12 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                         color: AppColors.darkErrorRed,
                       ),
                     ),
-                    Expanded(
-                      child: Text(
-                        kUploadMax4Images,
-                        style: TextStyle(
-                            color: AppColors.darkErrorRed,
-                            fontFamily: AppFonts.georamaMedium12.fontFamily,
-                            fontSize: AppFonts.georamaRegular16.fontSize),
-                      ),
+                    Text(
+                      kUploadMax4Images,
+                      style: TextStyle(
+                          color: AppColors.darkErrorRed,
+                          fontFamily: AppFonts.georamaMedium12.fontFamily,
+                          fontSize: AppFonts.georamaRegular16.fontSize),
                     )
                   ],
                 ),
@@ -324,7 +338,8 @@ class EmptyCaptureWidget extends StatelessWidget {
               verticalOffset: 5,
               preferBelow: false,
               child: Icon(
-                FOSIcons.info_blue,
+                // FOSIcons.info_blue,
+                FOSIcons.whatsapp_icon,
                 size: Constants.kPadding26,
               ),
             )

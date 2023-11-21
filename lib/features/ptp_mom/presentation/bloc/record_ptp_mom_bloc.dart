@@ -281,6 +281,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
         recordPtpMomRequestModel.subDisposition =
             recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
         recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
+        break;
       case PtpMomWhichForm.customerNonContactableCall:
         recordPtpMomRequestModel.subDisposition =
             recordPtpMomEntity.selectDispositionEntity?.name ?? "";

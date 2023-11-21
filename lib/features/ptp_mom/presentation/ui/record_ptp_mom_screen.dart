@@ -235,6 +235,7 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
           onPrimaryButtonClick: () {
             //appRouter.popUntilRoot();
             Navigator.of(context).pop();
+            Navigator.of(context).pop();
           },
           secondaryButtonTitle: getTranslated(context, "cancel"),
           onSecondaryButtonClick: () {

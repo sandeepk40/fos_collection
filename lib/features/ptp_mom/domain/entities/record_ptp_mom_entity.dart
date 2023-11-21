@@ -16,7 +16,9 @@ enum PtpMomWhichForm {
   followupVisit,
   customerNonContactableCall,
   customerNonContactableVisit,
-  customerNonContactableDoorLockedVisit
+  customerNonContactableDoorLockedVisit,
+  willNotPayCall,
+  canNotPayCall
 }
 
 class RecordPtpMomEntity with EquatableMixin {
@@ -25,8 +27,8 @@ class RecordPtpMomEntity with EquatableMixin {
   List<String> modeOfContact = [];
   String? selectModeOfContact;
 
-  List<PersonContactedDataOfflineModelEntity> personContactedEntities = [];
-  PersonContactedDataOfflineModelEntity? selectPersonContactedEntity;
+  List<PTPMOMCommonDataOfflineModelEntity> personContactedEntities = [];
+  PTPMOMCommonDataOfflineModelEntity? selectPersonContactedEntity;
 
   List<DispositionDataOfflineModelEntity> dispositionEntities = [];
   DispositionDataOfflineModelEntity? selectDispositionEntity;
@@ -38,8 +40,11 @@ class RecordPtpMomEntity with EquatableMixin {
   DateTime? date;
   String? time;
 
-  List<PersonContactedDataOfflineModelEntity> vehicleWithEntities = [];
-  PersonContactedDataOfflineModelEntity? selectVehicleWithEntity;
+  List<PTPMOMCommonDataOfflineModelEntity> vehicleWithEntities = [];
+  PTPMOMCommonDataOfflineModelEntity? selectVehicleWithEntity;
+
+  List<PTPMOMCommonDataOfflineModelEntity> proofOfVisitEntities = [];
+  PTPMOMCommonDataOfflineModelEntity? selectProofOfVisitEntity;
 
   List<ContactAddressEntity> addressEntities = [];
   ContactAddressEntity? selectAddressEntity;
@@ -77,6 +82,8 @@ class RecordPtpMomEntity with EquatableMixin {
         haveYouSeenVehicleOptions,
         selectedVehicleSeenOption,
         selectedVehicleImages,
+        proofOfVisitEntities,
+        selectProofOfVisitEntity
       ];
 
   PtpMomWhichForm? whichFormCase() {

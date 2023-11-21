@@ -2,15 +2,23 @@ import "package:equatable/equatable.dart";
 
 class PTPMOMMasterDataOfflineEntity with EquatableMixin {
   final List<DispositionDataOfflineModelEntity> dispositionDataEntity;
-  final List<PersonContactedDataOfflineModelEntity> personContactedDataEntity;
-  final List<PersonContactedDataOfflineModelEntity> vehicleWithDataEntity;
+  final List<PTPMOMCommonDataOfflineModelEntity> personContactedDataEntity;
+  final List<PTPMOMCommonDataOfflineModelEntity> vehicleWithDataEntity;
+  final List<PTPMOMCommonDataOfflineModelEntity> proofOfVisitDataEntity;
 
-  PTPMOMMasterDataOfflineEntity(this.dispositionDataEntity,
-      this.personContactedDataEntity, this.vehicleWithDataEntity);
+  PTPMOMMasterDataOfflineEntity(
+      this.dispositionDataEntity,
+      this.personContactedDataEntity,
+      this.vehicleWithDataEntity,
+      this.proofOfVisitDataEntity);
 
   @override
-  List<Object?> get props =>
-      [dispositionDataEntity, personContactedDataEntity, vehicleWithDataEntity];
+  List<Object?> get props => [
+        dispositionDataEntity,
+        personContactedDataEntity,
+        vehicleWithDataEntity,
+        proofOfVisitDataEntity
+      ];
 }
 
 class DispositionDataOfflineModelEntity with EquatableMixin {
@@ -32,10 +40,10 @@ class SubDispositionDataOfflineModelEntity with EquatableMixin {
   List<Object?> get props => [name, contactMode];
 }
 
-class PersonContactedDataOfflineModelEntity with EquatableMixin {
+class PTPMOMCommonDataOfflineModelEntity with EquatableMixin {
   final String name;
 
-  PersonContactedDataOfflineModelEntity(this.name);
+  PTPMOMCommonDataOfflineModelEntity(this.name);
   @override
   List<Object?> get props => [name];
 }

@@ -173,8 +173,13 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
                         child: BlocBuilder<RecordPtpMomBloc, RecordPtpMomState>(
                           builder: (context, state) {
                             bool? isShowSubmit;
+                            String? selectedDispostion;
+                            DateTime? selectedDate;
                             if (state is PtpMomFieldChangeState) {
                               isShowSubmit = state.isSubmitEnable;
+                              selectedDispostion =
+                                  state.selectDispositionEntity?.name ?? "";
+                              selectedDate = state.date;
                             }
                             return FilledButtonWidget(
                               onButtonPress: isShowSubmit == true
@@ -182,7 +187,8 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
                                       context
                                           .read<RecordPtpMomBloc>()
                                           .add(PtpMomSubmitFieldEvent());
-                                      _successDialogPopup();
+                                      _successDialogPopup(
+                                          selectedDispostion, selectedDate);
                                     }
                                   : null,
                               title: kSubmit,
@@ -217,7 +223,7 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
     );
   }
 
-  void _successDialogPopup() {
+  void _successDialogPopup(String? dispositionName, DateTime? selectedDate) {
     showDialog(
       context: context,
       builder: (BuildContext context) {

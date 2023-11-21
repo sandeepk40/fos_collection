@@ -1,4 +1,5 @@
 import "package:dls/assets/app_asset.dart";
+import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_currency_widget.dart";
@@ -33,6 +34,7 @@ import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_da
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_time_component_widget.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_text_field_widget.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/textarea_with_character_count.dart";
+import "package:localization/localization.dart";
 
 class RecordPtpMomScreen extends StatefulWidget {
   final bool isFromLandingPage;
@@ -180,6 +182,7 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
                                       context
                                           .read<RecordPtpMomBloc>()
                                           .add(PtpMomSubmitFieldEvent());
+                                      _successDialogPopup();
                                     }
                                   : null,
                               title: kSubmit,
@@ -211,6 +214,31 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
           }
         },
       ),
+    );
+  }
+
+  void _successDialogPopup() {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return DialogBoxWidget(
+            image: AppAsset.document_success,
+            title: "Follow up scheduled successfully",
+            subTitle: RichText(
+              textAlign: TextAlign.center,
+              text: TextSpan(
+                  text: "Follow up scheduled for 24 June 2023, Wednesday",
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      fontSize: Constants.kSize16,
+                      color: context.getColor(AppColor.primary_dark_grey))),
+            ),
+            primaryButtonTitle: getTranslated(context, "ok_text"),
+            onPrimaryButtonClick: () {
+              //appRouter.popUntilRoot();
+              Navigator.pop(context);
+            });
+      },
+      barrierDismissible: false,
     );
   }
 }

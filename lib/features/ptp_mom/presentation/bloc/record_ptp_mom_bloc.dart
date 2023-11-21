@@ -277,6 +277,18 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
             recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
         recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
         break;
+      case PtpMomWhichForm.willNotPayVisit:
+        recordPtpMomRequestModel.subDisposition =
+            recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
+        recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
+        recordPtpMomRequestModel.isVehicleSeen =
+            recordPtpMomEntity.selectedVehicleSeenOption == kYes ? true : false;
+        recordPtpMomRequestModel.vehicleIsWith =
+            recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
+        recordPtpMomRequestModel.vehicleImage =
+            CommonUtils.convertImagesToBase64(
+                recordPtpMomEntity.selectedVehicleImages);
+        break;
       case PtpMomWhichForm.canNotPayCall:
         recordPtpMomRequestModel.subDisposition =
             recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
@@ -394,8 +406,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
     if (recordPtpMomEntity.selectedVehicleSeenOption?.isEmpty ?? true) {
       return false;
     } else if (recordPtpMomEntity.selectedVehicleSeenOption == kYes &&
-        (recordPtpMomEntity.selectVehicleWithEntity == null ||
-            recordPtpMomEntity.selectedVehicleImages.length == 0)) {
+        (recordPtpMomEntity.selectVehicleWithEntity == null)) {
       return false;
     }
     return true;
@@ -445,17 +456,32 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
         bool isSubDispositionValid = validateSubDisposition();
         bool isAddressValid = validateAddress();
         bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
-        bool isVehicleValid = validateVehicleWith();
+        if (isHaveYouSeenTheVehicleValid) {
+          bool isVehicleValid = validateVehicleWith();
+          return isSubDispositionValid &&
+              isAddressValid &&
+              isHaveYouSeenTheVehicleValid &&
+              isVehicleValid;
+        }
         return isSubDispositionValid &&
             isAddressValid &&
-            isHaveYouSeenTheVehicleValid &&
-            isVehicleValid;
+            isHaveYouSeenTheVehicleValid;
       case PtpMomWhichForm.canNotPayCall:
         bool isSubDispositionValid = validateSubDisposition();
         return isSubDispositionValid;
       case PtpMomWhichForm.willNotPayCall:
         bool isSubDispositionValid = validateSubDisposition();
         return isSubDispositionValid;
+      case PtpMomWhichForm.willNotPayVisit:
+        bool isSubDispositionValid = validateSubDisposition();
+        bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
+        if (isHaveYouSeenTheVehicleValid) {
+          bool isVehicleValid = validateVehicleWith();
+          return isSubDispositionValid &&
+              isHaveYouSeenTheVehicleValid &&
+              isVehicleValid;
+        }
+        return isSubDispositionValid && isHaveYouSeenTheVehicleValid;
       default:
         break;
     }

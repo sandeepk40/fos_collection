@@ -18,7 +18,8 @@ enum PtpMomWhichForm {
   customerNonContactableVisit,
   customerNonContactableDoorLockedVisit,
   willNotPayCall,
-  canNotPayCall
+  canNotPayCall,
+  willNotPayVisit,
 }
 
 class RecordPtpMomEntity with EquatableMixin {
@@ -126,6 +127,22 @@ class RecordPtpMomEntity with EquatableMixin {
         selectSubDispositionEntity != null &&
         selectedVehicleSeenOption != null) {
       return PtpMomWhichForm.customerNonContactableVisit;
+    } else if (selectModeOfContact == kCall &&
+        selectDispositionEntity != null &&
+        selectDispositionEntity!.name == kWillNotPay &&
+        selectSubDispositionEntity != null) {
+      return PtpMomWhichForm.willNotPayCall;
+    } else if (selectModeOfContact == kCall &&
+        selectDispositionEntity != null &&
+        selectDispositionEntity!.name == kCanNotPay &&
+        selectSubDispositionEntity != null) {
+      return PtpMomWhichForm.canNotPayCall;
+    } else if (selectModeOfContact == kVisit &&
+        selectDispositionEntity != null &&
+        selectDispositionEntity!.name == kWillNotPay &&
+        selectPersonContactedEntity != null &&
+        selectSubDispositionEntity != null) {
+      return PtpMomWhichForm.willNotPayVisit;
     }
     return null;
   }

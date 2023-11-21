@@ -130,6 +130,10 @@ class CommonUtils {
 
     uiControls[kCanNotPay + kCallText] = [kAddComments];
     uiControls[kWillNotPay + kCallText] = [kAddComments];
+    uiControls[kWillNotPay + kVisitText] = [
+      kAddComments,
+      kHaveYouSeenVehicle,
+    ];
 
     uiControls[kCustomerNonContactble + kCallText] = [
       kConatctNumber,

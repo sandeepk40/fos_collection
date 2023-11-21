@@ -43,6 +43,9 @@ class RecordPtpMomEntity with EquatableMixin {
   List<PTPMOMCommonDataOfflineModelEntity> vehicleWithEntities = [];
   PTPMOMCommonDataOfflineModelEntity? selectVehicleWithEntity;
 
+  List<PTPMOMCommonDataOfflineModelEntity> proofOfVisitEntities = [];
+  PTPMOMCommonDataOfflineModelEntity? selectProofOfVisitEntity;
+
   List<ContactAddressEntity> addressEntities = [];
   ContactAddressEntity? selectAddressEntity;
 
@@ -79,6 +82,8 @@ class RecordPtpMomEntity with EquatableMixin {
         haveYouSeenVehicleOptions,
         selectedVehicleSeenOption,
         selectedVehicleImages,
+        proofOfVisitEntities,
+        selectProofOfVisitEntity
       ];
 
   PtpMomWhichForm? whichFormCase() {

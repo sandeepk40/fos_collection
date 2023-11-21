@@ -124,7 +124,8 @@ class CommonUtils {
     return uiControls;
   }
 
-  static Map<String, dynamic> getMappingValues(String subDisposition) {
+  static Map<String, dynamic> getMappingValues(
+      String subDisposition, String proofOfVisit) {
     final Map<String, dynamic> uiControls = Map<String, dynamic>();
 
     uiControls[kCanNotPay + kCallText] = [kAddComments];
@@ -158,6 +159,16 @@ class CommonUtils {
         kAddComments,
         kRequestSuperVisorVisit,
         kProofOfVisitType,
+        kImageProof,
+        kHaveYouSeenVehicle,
+      ];
+    }
+    if (subDisposition == kDoorLocked && proofOfVisit == kOther) {
+      uiControls[kCustomerNonContactble + kVisitText] = [
+        kChooseAddress,
+        kAddComments,
+        kRequestSuperVisorVisit,
+        kProofOfVisitType,
         kPleaseMention,
         kImageProof,
         kHaveYouSeenVehicle,
@@ -172,8 +183,9 @@ class CommonUtils {
   }
 
   static List<String> getControllerListWithSubDisposition(
-      String key, String subDisposition) {
-    Map<String, dynamic> uiControls = getMappingValues(subDisposition);
+      String key, String subDisposition, String proofOfVisit) {
+    Map<String, dynamic> uiControls =
+        getMappingValues(subDisposition, proofOfVisit);
     return uiControls[key]?.cast<String>() ?? [];
   }
 }

@@ -83,6 +83,8 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
           result.data.dispositionDataEntity ?? [];
       recordPtpMomEntity.vehicleWithEntities =
           result.data.vehicleWithDataEntity ?? [];
+      recordPtpMomEntity.proofOfVisitEntities =
+          result.data.proofOfVisitDataEntity ?? [];
 
       _updateUIBasedOnFields(emit);
     } else if (result is Fail) {}
@@ -175,6 +177,10 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
       case PtpMomFieldSelect.vehicleImages:
         recordPtpMomEntity.selectedVehicleImages =
             event.selectedVehicleImages ?? [];
+        break;
+      case PtpMomFieldSelect.proofOfVisit:
+        recordPtpMomEntity.selectProofOfVisitEntity =
+            event.selectProofOfVisitEntity;
         break;
       case PtpMomFieldSelect.comments:
         recordPtpMomEntity.comments = event.comments;
@@ -275,6 +281,27 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
         recordPtpMomRequestModel.subDisposition =
             recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
         recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
+      case PtpMomWhichForm.customerNonContactableCall:
+        recordPtpMomRequestModel.subDisposition =
+            recordPtpMomEntity.selectDispositionEntity?.name ?? "";
+        recordPtpMomRequestModel.contactNo =
+            recordPtpMomEntity.selectContactEntity?.phoneNumber;
+        recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
+        break;
+      case PtpMomWhichForm.customerNonContactableVisit:
+        recordPtpMomRequestModel.subDisposition =
+            recordPtpMomEntity.selectDispositionEntity?.name ?? "";
+        recordPtpMomRequestModel.address =
+            recordPtpMomEntity.selectAddressEntity?.address().toString();
+        recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
+        recordPtpMomRequestModel.isVehicleSeen =
+            recordPtpMomEntity.selectedVehicleSeenOption == kYes ? true : false;
+        recordPtpMomRequestModel.vehicleIsWith =
+            recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
+        recordPtpMomRequestModel.vehicleImage =
+            CommonUtils.convertImagesToBase64(
+                recordPtpMomEntity.selectedVehicleImages);
+        //TODO: Need to add Request for Supervisor Value
         break;
       default:
         break;
@@ -473,6 +500,8 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
         selectedVehicleSeenOption: recordPtpMomEntity.selectedVehicleSeenOption,
         vehicleWithEntities: recordPtpMomEntity.vehicleWithEntities,
         selectVehicleWithEntity: recordPtpMomEntity.selectVehicleWithEntity,
+        proofOfVisitEntities: recordPtpMomEntity.proofOfVisitEntities,
+        selectProofOfVisitEntity: recordPtpMomEntity.selectProofOfVisitEntity,
         selectedVehicleImages: recordPtpMomEntity.selectedVehicleImages,
         fieldError: fieldError,
         isSubmitEnable: isSubmitEnable,

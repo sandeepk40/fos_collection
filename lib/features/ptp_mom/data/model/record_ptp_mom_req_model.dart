@@ -12,6 +12,7 @@ class RecordPtpMomRequestModel with EquatableMixin {
   String? contactNo;
   String? address;
   String? comments;
+  String? mentionText;
   bool? isVehicleSeen;
   String? vehicleIsWith;
   List<String>? vehicleImage;
@@ -37,6 +38,7 @@ class RecordPtpMomRequestModel with EquatableMixin {
     this.contactNo,
     this.address,
     this.comments,
+    this.mentionText,
     this.isVehicleSeen,
     this.vehicleIsWith,
     this.vehicleImage,
@@ -75,6 +77,7 @@ class RecordPtpMomRequestModel with EquatableMixin {
       'fir': fir,
       'isFIRSeen': isFIRSeen,
       'isInsuranceClaimSeen': isInsuranceClaimSeen,
+      'mentionText': mentionText
     };
   }
 
@@ -91,6 +94,7 @@ class RecordPtpMomRequestModel with EquatableMixin {
         contactNo,
         address,
         comments,
+        mentionText,
         isVehicleSeen,
         vehicleIsWith,
         vehicleImage,

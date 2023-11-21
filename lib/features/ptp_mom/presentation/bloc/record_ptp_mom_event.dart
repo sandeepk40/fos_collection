@@ -32,7 +32,9 @@ enum PtpMomFieldSelect {
   haveYouSeen,
   vehicleWith,
   vehicleImages,
-  proofOfVisit
+  proofIfImages,
+  proofOfVisit,
+  mentionText
 }
 
 class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
@@ -47,10 +49,12 @@ class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
   final ContactAddressEntity? selectAddressEntity;
   final ContactNumberEntity? selectContactEntity;
   final String? comments;
+  final String? mentionText;
   final String? selectHaveSeenOption;
   final PTPMOMCommonDataOfflineModelEntity? selectVehicleEntity;
   final PTPMOMCommonDataOfflineModelEntity? selectProofOfVisitEntity;
   final List<XFile>? selectedVehicleImages;
+  final List<XFile>? selectedProofOfImages;
 
   PtpMomFieldChangeEvent(
       {this.selectField,
@@ -63,10 +67,12 @@ class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
       this.selectAddressEntity,
       this.selectContactEntity,
       this.comments,
+      this.mentionText,
       this.selectHaveSeenOption,
       this.selectVehicleEntity,
       this.selectSubDispositionEntity,
       this.selectedVehicleImages,
+      this.selectedProofOfImages,
       this.selectProofOfVisitEntity});
 
   @override
@@ -81,10 +87,12 @@ class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
         selectAddressEntity,
         selectContactEntity,
         comments,
+        mentionText,
         selectHaveSeenOption,
         selectVehicleEntity,
         selectSubDispositionEntity,
         selectedVehicleImages,
+        selectedProofOfImages,
         selectProofOfVisitEntity
       ];
 }

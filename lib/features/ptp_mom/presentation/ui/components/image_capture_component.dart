@@ -300,12 +300,14 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                         color: AppColors.darkErrorRed,
                       ),
                     ),
-                    Text(
-                      kUploadMax4Images,
-                      style: TextStyle(
-                          color: AppColors.darkErrorRed,
-                          fontFamily: AppFonts.georamaMedium12.fontFamily,
-                          fontSize: AppFonts.georamaRegular16.fontSize),
+                    Expanded(
+                      child: Text(
+                        kUploadMax4Images,
+                        style: TextStyle(
+                            color: AppColors.darkErrorRed,
+                            fontFamily: AppFonts.georamaMedium12.fontFamily,
+                            fontSize: AppFonts.georamaRegular16.fontSize),
+                      ),
                     )
                   ],
                 ),
@@ -364,9 +366,8 @@ class EmptyCaptureWidget extends StatelessWidget {
           ),
         ),
         TextButton(
+          key: ValueKey('onEmptyImageCapture'),
           onPressed: () {
-            debugPrint("on click ");
-
             onCaptureImageCLicked(context);
           },
           child: Text(

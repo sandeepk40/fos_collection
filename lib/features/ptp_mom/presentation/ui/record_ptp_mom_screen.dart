@@ -484,6 +484,9 @@ class PTPWidgetList extends StatelessWidget {
         case PTPMoMFields.subDisposition:
           widgetList.add(SubDispositionWidget(state: state));
           break;
+        case PTPMoMFields.haveYouSeenInsuranceClaimForm:
+          widgetList.add(HaveYouSeenInsuranceClaimFormWidget(state: state));
+          break;
         case PTPMoMFields.contactNumber:
           widgetList.add(ContactNumberWidget(
             state: state,
@@ -783,6 +786,71 @@ class HaveYouSeenVehicleWidget extends StatelessWidget {
           VehicleImageWidget(state: state)
         ],
       ],
+    );
+  }
+}
+
+class HaveYouSeenInsuranceClaimFormWidget extends StatelessWidget {
+  const HaveYouSeenInsuranceClaimFormWidget({super.key, required this.state});
+  final PtpMomFieldChangeState state;
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: Constants.kPadding16),
+          child: Divider(
+            thickness: kValueOne,
+            color: context.getColor(AppColor.primary_light_grey1),
+          ),
+        ),
+        SizedBox(
+          height: Constants.kPadding30,
+        ),
+        ModeOfContactWidget(
+          title: kSeenInsuranceClaimForm,
+          titleTextStyle: AppFonts.georamaRegular14,
+          isMandatory: true,
+          radioOptions: [kYes, kNo],
+          selectedOption: state.selectedSeenInsuranceClaimOption,
+          onSelected: (selectedValue) {
+            context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
+                  selectField: PtpMomFieldSelect.haveSeenInsuranceClaimForm,
+                  selectHaveSeenInsuranceFormOption: selectedValue,
+                ));
+          },
+        ),
+        if (state.selectedSeenInsuranceClaimOption == kYes) ...[
+          InsuranceClaimFormImageWidget(
+            state: state,
+          )
+        ],
+      ],
+    );
+  }
+}
+
+class InsuranceClaimFormImageWidget extends StatelessWidget {
+  const InsuranceClaimFormImageWidget({super.key, required this.state});
+
+  final PtpMomFieldChangeState state;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(Constants.kPadding20),
+      child: ImageCaptureWidget(
+          title: kInsuranceClaimForm,
+          imageList: state.selectedInsuranceClaimFormImages,
+          onCaptureSuccess: (imageList) {
+            // use this list for getting selected images
+            debugPrint(imageList[0].path.toString());
+            context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
+                  selectField: PtpMomFieldSelect.insuranceClaimFormImages,
+                  selectedInsuranceClaimFormImages: imageList,
+                ));
+          }),
     );
   }
 }

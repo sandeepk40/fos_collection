@@ -75,6 +75,8 @@ class CommonUtils {
         return PTPMoMFields.superVisorVisit;
       case kProofOfVisitType:
         return PTPMoMFields.proofOfVisitType;
+      case kSeenInsuranceClaimForm:
+        return PTPMoMFields.haveYouSeenInsuranceClaimForm;
       default:
         return PTPMoMFields.none;
     }
@@ -132,6 +134,12 @@ class CommonUtils {
     uiControls[kWillNotPay + kCallText] = [kAddComments];
     uiControls[kWillNotPay + kVisitText] = [
       kAddComments,
+      kRequestSuperVisorVisit,
+      kHaveYouSeenVehicle,
+    ];
+    uiControls[kCanNotPay + kVisitText] = [
+      kAddComments,
+      kRequestSuperVisorVisit,
       kHaveYouSeenVehicle,
     ];
 
@@ -145,6 +153,21 @@ class CommonUtils {
       kAddComments,
       kRequestSuperVisorVisit,
     ];
+
+    if (subDisposition == kInsuranceClaimPending) {
+      uiControls[kWillNotPay + kVisitText] = [
+        kAddComments,
+        kRequestSuperVisorVisit,
+        kSeenInsuranceClaimForm,
+        kHaveYouSeenVehicle,
+      ];
+      uiControls[kCanNotPay + kVisitText] = [
+        kAddComments,
+        kRequestSuperVisorVisit,
+        kSeenInsuranceClaimForm,
+        kHaveYouSeenVehicle,
+      ];
+    }
 
     if (subDisposition == kCustomerOutOFStation ||
         subDisposition == kCustomerNotAvailableAddress ||

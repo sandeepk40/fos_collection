@@ -143,6 +143,10 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
       case PtpMomFieldSelect.amount:
         recordPtpMomEntity.amount = event.amount;
         break;
+      case PtpMomFieldSelect.haveSeenInsuranceClaimForm:
+        recordPtpMomEntity.selectedInsuranceClaimFormOption =
+            event.selectHaveSeenInsuranceFormOption;
+        break;
       case PtpMomFieldSelect.date:
         if (event.date != null &&
             recordPtpMomEntity.date != null &&
@@ -402,6 +406,23 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
     return true;
   }
 
+  bool validateHaveInsuranceClaimForm() {
+    if (recordPtpMomEntity.selectedInsuranceClaimFormOption == null) {
+      return false;
+    }
+    return true;
+  }
+
+  bool validateInsuranceClaimFormImagesWith() {
+    if (recordPtpMomEntity.selectedInsuranceClaimFormOption?.isEmpty ?? true) {
+      return false;
+    } else if (recordPtpMomEntity.selectedInsuranceClaimFormOption == kYes &&
+        (recordPtpMomEntity.selectedInsuranceClaimFormImages.isEmpty)) {
+      return false;
+    }
+    return true;
+  }
+
   bool validateVehicleWith() {
     if (recordPtpMomEntity.selectedVehicleSeenOption?.isEmpty ?? true) {
       return false;
@@ -410,6 +431,44 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
       return false;
     }
     return true;
+  }
+
+  bool validateInsurancePending() {
+    //TODO: Super Visor Visit need to implement
+    bool isSubDispositionValid = validateSubDisposition();
+    bool isHaveYouSeenInsuranceClaimFormValid =
+        validateHaveInsuranceClaimForm();
+    bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
+    if (!isHaveYouSeenInsuranceClaimFormValid &&
+        !isHaveYouSeenTheVehicleValid) {
+      return isSubDispositionValid &&
+          isHaveYouSeenInsuranceClaimFormValid &&
+          isHaveYouSeenTheVehicleValid;
+    } else if (isHaveYouSeenInsuranceClaimFormValid &&
+        !isHaveYouSeenTheVehicleValid) {
+      bool isInsuranceClaimImagesValid = validateInsuranceClaimFormImagesWith();
+      return isSubDispositionValid &&
+          isHaveYouSeenInsuranceClaimFormValid &&
+          isInsuranceClaimImagesValid &&
+          isHaveYouSeenTheVehicleValid;
+    } else if (!isHaveYouSeenInsuranceClaimFormValid &&
+        isHaveYouSeenTheVehicleValid) {
+      bool isVehicleValid = validateVehicleWith();
+      return isSubDispositionValid &&
+          isHaveYouSeenInsuranceClaimFormValid &&
+          isHaveYouSeenTheVehicleValid &&
+          isVehicleValid;
+    } else if (isHaveYouSeenInsuranceClaimFormValid &&
+        isHaveYouSeenTheVehicleValid) {
+      bool isInsuranceClaimImagesValid = validateInsuranceClaimFormImagesWith();
+      bool isVehicleValid = validateVehicleWith();
+      return isSubDispositionValid &&
+          isHaveYouSeenInsuranceClaimFormValid &&
+          isHaveYouSeenTheVehicleValid &&
+          isVehicleValid &&
+          isInsuranceClaimImagesValid;
+    }
+    return false;
   }
 
   bool validateFields() {
@@ -472,16 +531,38 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
       case PtpMomWhichForm.willNotPayCall:
         bool isSubDispositionValid = validateSubDisposition();
         return isSubDispositionValid;
-      case PtpMomWhichForm.willNotPayVisit:
-        bool isSubDispositionValid = validateSubDisposition();
-        bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
-        if (isHaveYouSeenTheVehicleValid) {
-          bool isVehicleValid = validateVehicleWith();
-          return isSubDispositionValid &&
-              isHaveYouSeenTheVehicleValid &&
-              isVehicleValid;
+      case PtpMomWhichForm.canNotPayVisit:
+        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+            kInsuranceClaimPending) {
+          return validateInsurancePending();
+        } else {
+          //TODO: Super Visor Visit need to implement
+          bool isSubDispositionValid = validateSubDisposition();
+          bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
+          if (isHaveYouSeenTheVehicleValid) {
+            bool isVehicleValid = validateVehicleWith();
+            return isSubDispositionValid &&
+                isHaveYouSeenTheVehicleValid &&
+                isVehicleValid;
+          }
+          return isSubDispositionValid && isHaveYouSeenTheVehicleValid;
         }
-        return isSubDispositionValid && isHaveYouSeenTheVehicleValid;
+      case PtpMomWhichForm.willNotPayVisit:
+        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+            kInsuranceClaimPending) {
+          return validateInsurancePending();
+        } else {
+          //TODO: Super Visor Visit need to implement
+          bool isSubDispositionValid = validateSubDisposition();
+          bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
+          if (isHaveYouSeenTheVehicleValid) {
+            bool isVehicleValid = validateVehicleWith();
+            return isSubDispositionValid &&
+                isHaveYouSeenTheVehicleValid &&
+                isVehicleValid;
+          }
+          return isSubDispositionValid && isHaveYouSeenTheVehicleValid;
+        }
       default:
         break;
     }
@@ -524,12 +605,16 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
         selectContactEntity: recordPtpMomEntity.selectContactEntity,
         comments: recordPtpMomEntity.comments,
         haveYouSeenVehicleOptions: recordPtpMomEntity.haveYouSeenVehicleOptions,
+        selectedSeenInsuranceClaimOption:
+            recordPtpMomEntity.selectedInsuranceClaimFormOption,
         selectedVehicleSeenOption: recordPtpMomEntity.selectedVehicleSeenOption,
         vehicleWithEntities: recordPtpMomEntity.vehicleWithEntities,
         selectVehicleWithEntity: recordPtpMomEntity.selectVehicleWithEntity,
         proofOfVisitEntities: recordPtpMomEntity.proofOfVisitEntities,
         selectProofOfVisitEntity: recordPtpMomEntity.selectProofOfVisitEntity,
         selectedVehicleImages: recordPtpMomEntity.selectedVehicleImages,
+        selectedInsuranceClaimFormImages:
+            recordPtpMomEntity.selectedInsuranceClaimFormImages,
         fieldError: fieldError,
         isSubmitEnable: isSubmitEnable,
         showMessage: showMessage,

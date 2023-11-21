@@ -32,7 +32,9 @@ enum PtpMomFieldSelect {
   haveYouSeen,
   vehicleWith,
   vehicleImages,
-  proofOfVisit
+  insuranceClaimFormImages,
+  proofOfVisit,
+  haveSeenInsuranceClaimForm,
 }
 
 class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
@@ -48,9 +50,11 @@ class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
   final ContactNumberEntity? selectContactEntity;
   final String? comments;
   final String? selectHaveSeenOption;
+  final String? selectHaveSeenInsuranceFormOption;
   final PTPMOMCommonDataOfflineModelEntity? selectVehicleEntity;
   final PTPMOMCommonDataOfflineModelEntity? selectProofOfVisitEntity;
   final List<XFile>? selectedVehicleImages;
+  final List<XFile>? selectedInsuranceClaimFormImages;
 
   PtpMomFieldChangeEvent(
       {this.selectField,
@@ -67,7 +71,9 @@ class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
       this.selectVehicleEntity,
       this.selectSubDispositionEntity,
       this.selectedVehicleImages,
-      this.selectProofOfVisitEntity});
+      this.selectProofOfVisitEntity,
+      this.selectHaveSeenInsuranceFormOption,
+      this.selectedInsuranceClaimFormImages});
 
   @override
   List<Object?> get props => [
@@ -85,7 +91,9 @@ class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
         selectVehicleEntity,
         selectSubDispositionEntity,
         selectedVehicleImages,
-        selectProofOfVisitEntity
+        selectProofOfVisitEntity,
+        selectHaveSeenInsuranceFormOption,
+        selectedInsuranceClaimFormImages
       ];
 }
 

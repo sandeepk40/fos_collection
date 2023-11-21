@@ -20,6 +20,7 @@ enum PtpMomWhichForm {
   willNotPayCall,
   canNotPayCall,
   willNotPayVisit,
+  canNotPayVisit,
 }
 
 class RecordPtpMomEntity with EquatableMixin {
@@ -57,7 +58,9 @@ class RecordPtpMomEntity with EquatableMixin {
 
   List<String> haveYouSeenVehicleOptions = [];
   String? selectedVehicleSeenOption;
+  String? selectedInsuranceClaimFormOption;
   List<XFile> selectedVehicleImages = [];
+  List<XFile> selectedInsuranceClaimFormImages = [];
 
   @override
   List<Object?> get props => [
@@ -84,7 +87,9 @@ class RecordPtpMomEntity with EquatableMixin {
         selectedVehicleSeenOption,
         selectedVehicleImages,
         proofOfVisitEntities,
-        selectProofOfVisitEntity
+        selectProofOfVisitEntity,
+        selectedInsuranceClaimFormOption,
+        selectedInsuranceClaimFormImages
       ];
 
   PtpMomWhichForm? whichFormCase() {
@@ -143,6 +148,12 @@ class RecordPtpMomEntity with EquatableMixin {
         selectPersonContactedEntity != null &&
         selectSubDispositionEntity != null) {
       return PtpMomWhichForm.willNotPayVisit;
+    } else if (selectModeOfContact == kCall &&
+        selectDispositionEntity != null &&
+        selectDispositionEntity!.name == kCanNotPay &&
+        selectPersonContactedEntity != null &&
+        selectSubDispositionEntity != null) {
+      return PtpMomWhichForm.canNotPayVisit;
     }
     return null;
   }

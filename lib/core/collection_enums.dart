@@ -37,5 +37,6 @@ enum PTPMoMFields {
   pleaseMention,
   proofOfVisitType,
   imageProof,
+  haveYouSeenInsuranceClaimForm,
   none
 }

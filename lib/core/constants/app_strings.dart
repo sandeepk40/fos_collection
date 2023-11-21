@@ -160,6 +160,9 @@ const String kDoorLocked = "Door locked";
 const String kAmountCanNotBeMoreThanOverdue =
     "PTP amt. cannot be more than overdue amt.";
 const String kOther = "Other";
+const String kInsuranceClaimPending = "Insurance claim pending";
+const String kSeenInsuranceClaimForm = "Have you seen insurance claim form?";
+const String kInsuranceClaimForm = "Insurance claim form";
 
 //Address Types:
 const String kRegistered = "Registered";

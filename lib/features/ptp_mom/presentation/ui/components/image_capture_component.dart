@@ -54,7 +54,12 @@ class _ImageCaptureWidgetState extends State<ImageCaptureWidget> {
       children: [
         widget.imageList.isNotEmpty == true
             ? ImageGalleryWidget(
-                widget.imageList, widget.title, _showBottomSheet)
+                widget.imageList, widget.title, _showBottomSheet,
+                (index) {
+              setState(() {
+                widget.imageList.removeAt(index);
+              });
+            })
             : DottedBorder(
                 dashPattern: [6, 6],
                 color: AppColors.primaryBackgroundGrey,
@@ -128,8 +133,10 @@ class ImageGalleryWidget extends StatefulWidget {
   final List<XFile> imageList;
   final String title;
   final Function(BuildContext) onCaptureImageCLicked;
+  final Function(int index) onImageDeleted;
 
   ImageGalleryWidget(this.imageList, this.title, this.onCaptureImageCLicked,
+      this.onImageDeleted,
       {super.key});
 
   @override
@@ -209,6 +216,7 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                                 onItemSelected: (value) {
                                   setState(() {
                                     widget.imageList.removeAt(index);
+                                    widget.onImageDeleted(index);
                                   });
                                 }),
                           ]),
@@ -324,7 +332,7 @@ class EmptyCaptureWidget extends StatelessWidget {
               verticalOffset: 5,
               preferBelow: false,
               child: Icon(
-                FOSIcons.info_blue,
+                FOSIcons.error_icon,
                 size: Constants.kPadding26,
               ),
             )

@@ -8,18 +8,14 @@ import "package:flutter/material.dart";
 import "../../../../../core/constants/app_colors.dart";
 import "../../../../../core/constants/app_strings.dart";
 
-class FcCaptureOptionsWidget extends StatefulWidget {
+class FcCaptureOptionsWidget extends StatelessWidget {
   final List<String> listOptions;
   final Function(String) onOptionSelection;
 
   const FcCaptureOptionsWidget(
       {super.key, required this.listOptions, required this.onOptionSelection});
 
-  @override
-  State<FcCaptureOptionsWidget> createState() => _CaptureOptionsWidgetState();
-}
-
-class _CaptureOptionsWidgetState extends State<FcCaptureOptionsWidget> {
+ 
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -69,11 +65,11 @@ class _CaptureOptionsWidgetState extends State<FcCaptureOptionsWidget> {
                     onTap: () {
                       selectedOption(index, context);
                     },
-                    child: ListTile(title: Text(widget.listOptions[index])));
+                    child: ListTile(title: Text(listOptions[index])));
               },
               shrinkWrap: true,
               // physics: NeverScrollableScrollPhysics(),
-              itemCount: widget.listOptions.length,
+              itemCount: listOptions.length,
             )
           ],
         ),
@@ -82,7 +78,7 @@ class _CaptureOptionsWidgetState extends State<FcCaptureOptionsWidget> {
   }
 
   void selectedOption(int index, BuildContext buildContext) {
-    widget.onOptionSelection.call(widget.listOptions[index]);
+    onOptionSelection.call(listOptions[index]);
     Navigator.of(buildContext).pop();
   }
 }

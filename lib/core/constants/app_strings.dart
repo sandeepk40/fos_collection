@@ -160,6 +160,13 @@ const String kDoorLocked = "Door locked";
 const String kAmountCanNotBeMoreThanOverdue =
     "PTP amt. cannot be more than overdue amt.";
 const String kOther = "Other";
+const String kTitle = "title";
+const String kDesc = "description";
+const String kMomSuccessMsgTitle = "MOM recorded successfully.";
+const String kFollowUpSuccessMsgTitle = "Follow up scheduled successfully.";
+const String kPtpBranchSuccessMsgTitle =
+    "Branch location link sent and PTP recorded successfully.";
+const String kPtpSuccessMsgTitle = "PTP recorded successfully.";
 
 //Address Types:
 const String kRegistered = "Registered";

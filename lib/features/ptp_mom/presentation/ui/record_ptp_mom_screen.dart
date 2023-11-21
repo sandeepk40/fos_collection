@@ -236,8 +236,8 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
               text: TextSpan(
                   text: map[kDesc] ?? "",
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      fontSize: Constants.kSize16,
-                      color: context.getColor(AppColor.primary_dark_grey))),
+                      fontSize: Constants.kSize14,
+                      color: context.getColor(AppColor.primary_black))),
             ),
             primaryButtonTitle: getTranslated(context, "ok_text"),
             onPrimaryButtonClick: () {

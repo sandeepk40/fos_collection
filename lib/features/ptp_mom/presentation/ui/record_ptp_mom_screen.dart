@@ -231,7 +231,7 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
       builder: (BuildContext context) {
         return CustomDialogBoxWidget(
           image: AppAsset.document_success,
-          title: map[kTitle],
+          title: map[kTitle] ?? "",
           subTitle: RichText(
             textAlign: TextAlign.center,
             text: TextSpan(
@@ -262,10 +262,7 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
 
   Map<String, dynamic> _getDialogData(
       String? dispositionName, DateTime? selectedDate) {
-    Map<String, dynamic> dialogDetailsMap = {
-      kTitle: kPtpSuccessMsgTitle,
-      kDesc: "PTP scheduled for DAte"
-    };
+    Map<String, dynamic> dialogDetailsMap = {};
     switch (dispositionName) {
       case kPromiseToPay:
         dialogDetailsMap = {

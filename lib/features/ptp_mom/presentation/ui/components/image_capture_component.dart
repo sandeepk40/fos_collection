@@ -164,6 +164,7 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                           onItemSelected: (value) {
                             if (widget.imageList.isNotEmpty) {
                               widget.imageList.removeAt(0);
+                              widget.onImageDeleted(0);
                             }
                           }),
                     ),

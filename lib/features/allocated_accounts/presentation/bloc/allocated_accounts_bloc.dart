@@ -28,6 +28,7 @@ class AllocatedAccountsBloc
   late AllocatedAccountsFiltersRepository filterRepository;
 
   int currentPage = 1;
+  int pageSize = 25; //Move this to Const/Config
   int totalAllocatedAccounts = 0;
   bool isApiCall = false;
   List<AllocatedAccountEntity> listAccounts = [];
@@ -57,9 +58,10 @@ class AllocatedAccountsBloc
     on<ResetAllocatedAccountListEvent>(_resetAccountListing);
     on<OnSearchWidgetTapEvent>(_onTapSearchIcon);
      on<OnSearchIconTapEvent>(_fetchAccountListingOnSearch);
-    on<UpdateSelectedCollectionChipEvent>(_onCollectionChioTapped);
+    on<UpdateSelectedCollectionChipEvent>(_onCollectionChipTapped);
   }
-  FutureOr<void> _onCollectionChioTapped(
+  //NEW
+  FutureOr<void> _onCollectionChipTapped(
       UpdateSelectedCollectionChipEvent event,
       Emitter<AllocatedAccountsWithFilterDataState> emit) async {
     int selectedIndex = -1;
@@ -82,7 +84,36 @@ class AllocatedAccountsBloc
       collectionChip.isOptionSelected = true;
       selectedCollectionStatusList.add(collectionChip);
     }
-    //Move to function
+     List<SubCategoryEntity> collectionStatusList = getUpdatedCollectionStatus(collectionChip);
+    var selectedChips = getSelectedChips();
+    AllocatedAccountsReqEntity reqEntity = AllocatedAccountsReqEntity();
+    if (selectedChips.isNotEmpty){
+      reqEntity.filterSortAttributes = selectedChips;
+    }
+    listAccounts.clear();
+    currentPage=1;
+    await _fetchAllocatedAccounts(emit,reqEntity);
+    _updateFilterAndAllocatedAccountsData(
+        emit, false, "", collectionStatusList,AllocatedAccountsStatus.success, false);
+  }
+  //NEW
+  Map<String, String?> getSelectedChips(){
+    var selectedChips = <String, String?>{};
+    final List<String> selectedChipList = [];
+    if (selectedCollectionStatusList.isNotEmpty) {
+      selectedCollectionStatusList.forEach((element) {
+        selectedChipList.add(element.name);
+      });
+    }
+    if (selectedChipList.isNotEmpty){
+      var encodedChipParams = Uri.encodeComponent(selectedChipList.join(", "));
+      //TODO CollectionStatus move to const
+      selectedChips["CollectionStatus"] = encodedChipParams;
+    }
+    return selectedChips;
+  }
+  //NEW
+  List<SubCategoryEntity> getUpdatedCollectionStatus(SubCategoryEntity collectionChip){
     List<SubCategoryEntity> collectionStatusMasterList = getCollectionStatus();
     if (selectedCollectionStatusList.isNotEmpty) {
       for (var collectionMasterData in collectionStatusMasterList) {
@@ -95,9 +126,23 @@ class AllocatedAccountsBloc
         }
       }
     }
-    //
-    _updateFilterAndAllocatedAccountsData(
-        emit, false, "", collectionStatusMasterList,AllocatedAccountsStatus.success, false);
+    return collectionStatusMasterList;
+  }
+  //NEW API Calls
+  FutureOr<void> _fetchAllocatedAccounts(Emitter<AllocatedAccountsWithFilterDataState> emit,AllocatedAccountsReqEntity reqEntity) async{
+    reqEntity.pageNumber = currentPage;
+    reqEntity.pageSize = pageSize;
+    final Result<AllocatedAccountDataEntity> result =
+        await accountListingRepository
+        .fetchAllocatedAccounts(reqEntity);
+    if (result is Success<AllocatedAccountDataEntity>) {
+      //TODO listAccounts.clear();
+      listAccounts.addAll(result.data.allocatedAccounts);
+
+    } else if (result is Fail) {
+      //TODO Handle exceptions
+      //  handleAllocatedAccountsFailure(emit, result as Fail);
+    }
   }
 
   FutureOr<void> _resetAccountListing(ResetAllocatedAccountListEvent event,
@@ -180,7 +225,7 @@ class AllocatedAccountsBloc
      // handleAllocatedAccountsFailure(emit, result as Fail);
     }
   }
-
+//NEW
   List<SubCategoryEntity> getCollectionStatus() {
     List<SubCategoryEntity> collectionStatusMasterList = [];
     List<SubCategoryEntity> collectionStatusMasterData = filterMasterList

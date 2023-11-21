@@ -224,16 +224,17 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
   }
 
   void _successDialogPopup(String? dispositionName, DateTime? selectedDate) {
+    Map<String, dynamic> map = _getDialogData(dispositionName, selectedDate);
     showDialog(
       context: context,
       builder: (BuildContext context) {
         return DialogBoxWidget(
             image: AppAsset.document_success,
-            title: "Follow up scheduled successfully",
+            title: map[kTitle],
             subTitle: RichText(
               textAlign: TextAlign.center,
               text: TextSpan(
-                  text: "Follow up scheduled for 24 June 2023, Wednesday",
+                  text: map[kDesc] ?? "",
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       fontSize: Constants.kSize16,
                       color: context.getColor(AppColor.primary_dark_grey))),
@@ -246,6 +247,42 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
       },
       barrierDismissible: false,
     );
+  }
+
+  Map<String, dynamic> _getDialogData(
+      String? dispositionName, DateTime? selectedDate) {
+    Map<String, dynamic> dialogDetailsMap = {};
+    switch (dispositionName) {
+      case kPromiseToPay:
+        dialogDetailsMap = {
+          kTitle: kPtpSuccessMsgTitle,
+          kDesc: "PTP scheduled for\n$selectedDate"
+        };
+        return dialogDetailsMap;
+      case kPromiseToPayBranch:
+        dialogDetailsMap = {
+          kTitle: kPtpBranchSuccessMsgTitle,
+          kDesc: "PTP scheduled for\n$selectedDate"
+        };
+        return dialogDetailsMap;
+      case kFollowUp:
+        dialogDetailsMap = {
+          kTitle: kFollowUpSuccessMsgTitle,
+          kDesc: "Follow up scheduled for\n$selectedDate"
+        };
+        return dialogDetailsMap;
+      case kCanNotPay:
+        dialogDetailsMap = {kTitle: kMomSuccessMsgTitle};
+        return dialogDetailsMap;
+      case kWillNotPay:
+        dialogDetailsMap = {kTitle: kMomSuccessMsgTitle};
+        return dialogDetailsMap;
+      case kCustomerNonContactble:
+        dialogDetailsMap = {kTitle: kMomSuccessMsgTitle};
+        return dialogDetailsMap;
+      default:
+        return dialogDetailsMap;
+    }
   }
 }
 

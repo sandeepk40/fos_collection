@@ -24,15 +24,15 @@ class ImageCaptureWidget extends StatefulWidget {
   late ImageSource imageSource;
   final bool isCameraOnly;
 
-  ImageCaptureWidget({
-    Key? key,
-    required this.title,
-    required this.subTitle,
-    required this.imageList,
-    required this.onCaptureSuccess,
-    required this.onImageDeleted,
-    this.isCameraOnly = false
-  }) : super(key: key);
+  ImageCaptureWidget(
+      {Key? key,
+      required this.title,
+      required this.subTitle,
+      required this.imageList,
+      required this.onCaptureSuccess,
+      required this.onImageDeleted,
+      this.isCameraOnly = false})
+      : super(key: key);
 
   @override
   State<ImageCaptureWidget> createState() => _ImageCaptureWidgetState();
@@ -60,16 +60,16 @@ class _ImageCaptureWidgetState extends State<ImageCaptureWidget> {
       children: [
         widget.imageList.isNotEmpty == true
             ? ImageGalleryWidget(
-            widget.imageList,
-            widget.title,
-            widget.subTitle,
-        isCameraOnly: widget.isCameraOnly,
-        onImageButtonPressed: (context, imageSource) =>
-            _onImageButtonPressed(context, imageSource!))
-            _showBottomSheet, (index) {
-          widget.imageList.removeAt(index);
-          widget.onImageDeleted(widget.imageList);
-        })
+                widget.imageList,
+                widget.title,
+                widget.subTitle,
+                isCameraOnly: widget.isCameraOnly,
+                onImageButtonPressed: (context, imageSource) =>
+                    _onImageButtonPressed(context, imageSource!),
+                _showBottomSheet, (index) {
+                widget.imageList.removeAt(index);
+                widget.onImageDeleted(widget.imageList);
+              })
             : DottedBorder(
                 dashPattern: [6, 6],
                 color: AppColors.primaryBackgroundGrey,
@@ -151,8 +151,8 @@ class ImageGalleryWidget extends StatefulWidget {
   final Function(BuildContext) onCaptureImageCLicked;
   final Function(int index) onImageDeleted;
 
-  ImageGalleryWidget(this.imageList, this.title, this.subTitle, this.onCaptureImageCLicked,
-      this.onImageDeleted,
+  ImageGalleryWidget(this.imageList, this.title, this.subTitle,
+      this.onCaptureImageCLicked, this.onImageDeleted,
       {super.key, this.isCameraOnly, this.onImageButtonPressed});
 
   @override

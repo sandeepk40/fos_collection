@@ -504,7 +504,9 @@ class PTPWidgetList extends StatelessWidget {
           widgetList.add(ProofOfVisitTypeWidget(state: state));
           break;
         case PTPMoMFields.imageProof:
-          widgetList.add(ImageProofVisitTypeWidget(state: state,));
+          widgetList.add(ImageProofVisitTypeWidget(
+            state: state,
+          ));
           break;
         case PTPMoMFields.haveYouSeenVehicle:
           widgetList.add(
@@ -766,8 +768,8 @@ class AddCommentWidget extends StatelessWidget {
       textEditingController: addCommentTextController,
       maxLength: kAddCommentsMaxLength,
       maxLines: kAddCommentsMinLength,
-        isMandatory: false,
-        labelText: "Add Comments",// set more than 1 if textarea is required
+      isMandatory: false,
+      labelText: kAddComments, // set more than 1 if textarea is required
       onSelected: (selectedValue) {
         context.read<RecordPtpMomBloc>().add(
               PtpMomFieldChangeEvent(
@@ -987,7 +989,7 @@ class ProofOfVisitTypeWidget extends StatelessWidget {
 }
 
 class ImageProofVisitTypeWidget extends StatelessWidget {
-  const ImageProofVisitTypeWidget({super.key,required this.state});
+  const ImageProofVisitTypeWidget({super.key, required this.state});
 
   final PtpMomFieldChangeState state;
 
@@ -1004,11 +1006,16 @@ class ImageProofVisitTypeWidget extends StatelessWidget {
           // use this list for getting selected images
           debugPrint(imageList[0].path.toString());
           context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
+                selectField: PtpMomFieldSelect.proofIfImages,
+                selectedProofOfImages: imageList,
+              ));
+        },
+        onImageDeleted: (imageList) {
+          context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
             selectField: PtpMomFieldSelect.proofIfImages,
-            selectedProofOfImages: imageList,
+            selectedVehicleImages: imageList,
           ));
         },
-        onImageDeleted: (imageList) {},
       ),
     );
   }
@@ -1027,8 +1034,8 @@ class PleaseMentionWidget extends StatelessWidget {
     pleaseMentionTextController.text = state.mentionText ?? "";
     return TextAreaWithCharacterCountWidget(
       textEditingController: pleaseMentionTextController,
-      maxLength: 50,
-      maxLines: 1,
+      maxLength: kAddCommentsMaxLength,
+      maxLines: kAddMentionTextMinLength,
       isMandatory: true,
       labelText: kPleaseMention, // set more than 1 if textarea is required
       onSelected: (selectedValue) {

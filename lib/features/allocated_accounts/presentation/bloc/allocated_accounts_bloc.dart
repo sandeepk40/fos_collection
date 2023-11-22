@@ -28,7 +28,6 @@ class AllocatedAccountsBloc
   late AllocatedAccountsFiltersRepository filterRepository;
 
   int currentPage = 1;
-  int pageSize = 25; //Move this to Const/Config
   int totalAllocatedAccounts = 0;
   bool isApiCall = false;
   List<AllocatedAccountEntity> listAccounts = [];
@@ -54,18 +53,52 @@ class AllocatedAccountsBloc
         AllocatedAccountsFiltersRepositoryImpl(
             AllocatedAccountsFiltersDataSourceImpl(),
             AllocatedAccountsFiltersDbDataSourceImpl());
-    on<GetAllocatedAccountsEvent>(_fetchAccountListing);
-    on<ResetAllocatedAccountListEvent>(_resetAccountListing);
+    on<GetAllocatedAccountsEvent>(_fetchAllocatedAccountsWithFilter);
+    on<LoadMoreAllocatedAccountsEvent>(_fetchLoadMoreAllocatedAccounts);
     on<OnSearchWidgetTapEvent>(_onTapSearchIcon);
-     on<OnSearchIconTapEvent>(_fetchAccountListingOnSearch);
+    on<OnSearchIconTapEvent>(_fetchAllocatedAccountsOnSearch);
     on<UpdateSelectedCollectionChipEvent>(_onCollectionChipTapped);
   }
-  //NEW
+
+  FutureOr<void> _fetchLoadMoreAllocatedAccounts(
+      LoadMoreAllocatedAccountsEvent event,
+      Emitter<AllocatedAccountsWithFilterDataState> emit) async {
+    currentPage = currentPage + 1;
+    AllocatedAccountsReqEntity reqEntity = AllocatedAccountsReqEntity();
+    await _fetchAllocatedAccounts(emit, reqEntity);
+
+    List<SubCategoryEntity> collectionStatusMasterList = getCollectionStatus();
+    _updateFilterAndAllocatedAccountsData(emit, false, "",
+        collectionStatusMasterList, AllocatedAccountsStatus.success, false);
+  }
+
+  FutureOr<void> _fetchAllocatedAccountsWithFilter(
+      GetAllocatedAccountsEvent event,
+      Emitter<AllocatedAccountsWithFilterDataState> emit) async {
+    emit(state.copyWith(status: AllocatedAccountsStatus.loading));
+    if (filterMasterList.isEmpty) {
+      currentPage = 1;
+      listAccounts.clear();
+      List<CategoryEntity> filterList =
+          await filterRepository.fetchFilterData();
+      //TODO Check Success/Failure
+      if (filterList.isNotEmpty) {
+        filterMasterList = filterList;
+      }
+    }
+    AllocatedAccountsReqEntity reqEntity = AllocatedAccountsReqEntity();
+    await _fetchAllocatedAccounts(emit, reqEntity);
+
+    List<SubCategoryEntity> collectionStatusMasterList = getCollectionStatus();
+    _updateFilterAndAllocatedAccountsData(emit, false, "",
+        collectionStatusMasterList, AllocatedAccountsStatus.success, false);
+  }
+
   FutureOr<void> _onCollectionChipTapped(
       UpdateSelectedCollectionChipEvent event,
       Emitter<AllocatedAccountsWithFilterDataState> emit) async {
+    emit(state.copyWith(status: AllocatedAccountsStatus.filterSearchLoading));
     int selectedIndex = -1;
-
     SubCategoryEntity collectionChip = event.selectedCollectionChip;
     if (selectedCollectionStatusList.isNotEmpty) {
       for (var index = 0;
@@ -84,20 +117,23 @@ class AllocatedAccountsBloc
       collectionChip.isOptionSelected = true;
       selectedCollectionStatusList.add(collectionChip);
     }
-     List<SubCategoryEntity> collectionStatusList = getUpdatedCollectionStatus(collectionChip);
+    List<SubCategoryEntity> collectionStatusList =
+        getUpdatedCollectionStatus(collectionChip);
     var selectedChips = getSelectedChips();
     AllocatedAccountsReqEntity reqEntity = AllocatedAccountsReqEntity();
-    if (selectedChips.isNotEmpty){
+    if (selectedChips.isNotEmpty) {
       reqEntity.filterSortAttributes = selectedChips;
     }
     listAccounts.clear();
-    currentPage=1;
-    await _fetchAllocatedAccounts(emit,reqEntity);
-    _updateFilterAndAllocatedAccountsData(
-        emit, false, "", collectionStatusList,AllocatedAccountsStatus.success, false);
+    currentPage = 1;
+    await _fetchAllocatedAccounts(emit, reqEntity);
+    int selectedFilterCount = selectedCollectionStatusList.length;
+    _updateFilterAndAllocatedAccountsData(emit, false, "", collectionStatusList,
+        AllocatedAccountsStatus.success, false,
+        selectedFilterCount: selectedFilterCount);
   }
-  //NEW
-  Map<String, String?> getSelectedChips(){
+
+  Map<String, String?> getSelectedChips() {
     var selectedChips = <String, String?>{};
     final List<String> selectedChipList = [];
     if (selectedCollectionStatusList.isNotEmpty) {
@@ -105,15 +141,16 @@ class AllocatedAccountsBloc
         selectedChipList.add(element.name);
       });
     }
-    if (selectedChipList.isNotEmpty){
+    if (selectedChipList.isNotEmpty) {
       var encodedChipParams = Uri.encodeComponent(selectedChipList.join(", "));
-      //TODO CollectionStatus move to const
-      selectedChips["CollectionStatus"] = encodedChipParams;
+      selectedChips[AllocatedAccountsConstants.CollectionStatusText] =
+          encodedChipParams;
     }
     return selectedChips;
   }
-  //NEW
-  List<SubCategoryEntity> getUpdatedCollectionStatus(SubCategoryEntity collectionChip){
+
+  List<SubCategoryEntity> getUpdatedCollectionStatus(
+      SubCategoryEntity collectionChip) {
     List<SubCategoryEntity> collectionStatusMasterList = getCollectionStatus();
     if (selectedCollectionStatusList.isNotEmpty) {
       for (var collectionMasterData in collectionStatusMasterList) {
@@ -128,104 +165,46 @@ class AllocatedAccountsBloc
     }
     return collectionStatusMasterList;
   }
-  //NEW API Calls
-  FutureOr<void> _fetchAllocatedAccounts(Emitter<AllocatedAccountsWithFilterDataState> emit,AllocatedAccountsReqEntity reqEntity) async{
-    reqEntity.pageNumber = currentPage;
-    reqEntity.pageSize = pageSize;
-    final Result<AllocatedAccountDataEntity> result =
-        await accountListingRepository
-        .fetchAllocatedAccounts(reqEntity);
-    if (result is Success<AllocatedAccountDataEntity>) {
-      //TODO listAccounts.clear();
-      listAccounts.addAll(result.data.allocatedAccounts);
 
+  //Allocated Accounts API Calls
+  FutureOr<void> _fetchAllocatedAccounts(
+      Emitter<AllocatedAccountsWithFilterDataState> emit,
+      AllocatedAccountsReqEntity reqEntity) async {
+    reqEntity.pageNumber = currentPage;
+    reqEntity.pageSize = AllocatedAccountsConstants.kPageSize;
+    final Result<AllocatedAccountDataEntity> result =
+        await accountListingRepository.fetchAllocatedAccounts(reqEntity);
+    if (result is Success<AllocatedAccountDataEntity>) {
+      totalAllocatedAccounts = result.data.totalCount ?? 0;
+      listAccounts.addAll(result.data.allocatedAccounts);
     } else if (result is Fail) {
       //TODO Handle exceptions
       //  handleAllocatedAccountsFailure(emit, result as Fail);
     }
   }
 
-  FutureOr<void> _resetAccountListing(ResetAllocatedAccountListEvent event,
-      Emitter<AllocatedAccountsWithFilterDataState> emit) async {
-    resetAllocatedAccountList();
-  }
-
+  //Search Started
   FutureOr<void> _onTapSearchIcon(OnSearchWidgetTapEvent event,
       Emitter<AllocatedAccountsWithFilterDataState> emit) async {
     isSearchEnabled = event.isSearchWidgetEnabled!;
-    if (event.isSearchWidgetEnabled!) {
-      emit(state.copyWith(isSearched: !state.isSearched,listAccounts: []));
-    } else {
-      final Result<AllocatedAccountDataEntity> result =
-          await accountListingRepository
-              .fetchAllocatedAccounts(accountsReqEntity);
-      if (result is Success<AllocatedAccountDataEntity>) {
-        listAccounts.clear();
-        handleAllocatedAccountsSuccess(emit, result.data,isSearchEnabled: false);
-      } else if (result is Fail) {
-        //  handleAllocatedAccountsFailure(emit, result as Fail);
-      }
-    }
+    listAccounts.clear();
+    emit(state.copyWith(isSearched: !state.isSearched, listAccounts: []));
   }
 
-  bool shouldMakeAPICall() {
-    return currentPage == 1 || listAccounts.length < totalAllocatedAccounts;
-  }
-
-  FutureOr<void> _fetchAccountListingOnSearch(
-      OnSearchIconTapEvent event, Emitter<AllocatedAccountsWithFilterDataState> emit) async {
-    searchText = event.searchText?.toUpperCase();
-
-    AllocatedAccountsReqEntity accountsReqEntity = AllocatedAccountsReqEntity(
-        pageNumber: 1, pageSize: 10, searchText: searchText);
-    final Result<AllocatedAccountDataEntity> result =
-        await accountListingRepository
-            .fetchAllocatedAccounts(accountsReqEntity);
-    if (result is Success<AllocatedAccountDataEntity>) {
-      listAccounts.clear();
-     //TODO emit(const AllocatedAccountsInitialState());
-      handleAllocatedAccountsSuccess(emit, result.data,
-          searchText: searchText!, isSearchEnabled: true);
-    } else if (result is Fail) {
-     // handleAllocatedAccountsFailure(emit, result as Fail);
-    }
-  }
-
-  //RAMPAL
-  FutureOr<void> _fetchAccountListing(GetAllocatedAccountsEvent event,
+  //ON Search
+  FutureOr<void> _fetchAllocatedAccountsOnSearch(OnSearchIconTapEvent event,
       Emitter<AllocatedAccountsWithFilterDataState> emit) async {
-    int currPage = currentPage;
-
-    emit(state.copyWith(status: AllocatedAccountsStatus.loading));
-    accountsReqEntity = accountsReqEntity ??
-        (event.accountListingReqModel ?? AllocatedAccountsReqEntity());
-    accountsReqEntity?.pageNumber =
-        currPage; //TODO FIX to currentPage ONCE API Team fix
-    accountsReqEntity?.pageSize = AllocatedAccountsConstants.kPageSize;
-    accountsReqEntity?.searchText = searchText;
-
-    final Result<AllocatedAccountDataEntity> result =
-        await accountListingRepository
-            .fetchAllocatedAccounts(accountsReqEntity);
-    if (result is Success<AllocatedAccountDataEntity>) {
-      totalAllocatedAccounts = result.data.totalCount ?? 0;
-      listAccounts.addAll(result.data.allocatedAccounts);
-      List<CategoryEntity> filterList =
-          await filterRepository.fetchFilterData();
-      //TODO Check Success/Failure
-      if (filterList.isNotEmpty) {
-        filterMasterList = filterList;
-        List<SubCategoryEntity> collectionStatusMasterList =
-            getCollectionStatus();
-        _updateFilterAndAllocatedAccountsData(
-            emit, false, "", collectionStatusMasterList,AllocatedAccountsStatus.success, false);
-      }
-      handleAllocatedAccountsSuccess(emit, result.data);
-    } else if (result is Fail) {
-     // handleAllocatedAccountsFailure(emit, result as Fail);
-    }
+    searchText = event.searchText?.toUpperCase();
+    emit(state.copyWith(status: AllocatedAccountsStatus.filterSearchLoading));
+    AllocatedAccountsReqEntity reqEntity = AllocatedAccountsReqEntity();
+    reqEntity.searchText = event.searchText?.toUpperCase();
+    currentPage = 1;
+    listAccounts.clear();
+    await _fetchAllocatedAccounts(emit, reqEntity);
+    _updateFilterAndAllocatedAccountsData(emit, false, searchText!,
+        collectionStatusList, AllocatedAccountsStatus.success, true);
   }
-//NEW
+
   List<SubCategoryEntity> getCollectionStatus() {
     List<SubCategoryEntity> collectionStatusMasterList = [];
     List<SubCategoryEntity> collectionStatusMasterData = filterMasterList
@@ -234,87 +213,20 @@ class AllocatedAccountsBloc
 
     collectionStatusMasterData.forEach((element) {
       element.isApplied = false;
-      element.isOptionSelected= false;
+      element.isOptionSelected = false;
       collectionStatusMasterList.add(element);
     });
     return collectionStatusMasterList;
   }
-  // FutureOr<void> _fetchAccountListing1(GetAllocatedAccountsEvent event,
-  //     Emitter<AllocatedAccountsWithFilterDataState> emit) async {
-  //   bool isInitial = currentPage == 1;
-  //   int currPage = currentPage;
-  //   //TODO: Not call the api again if it is already calling
-  //   if (isApiCall) {
-  //     return;
-  //   }
-  //
-  //   if (shouldMakeAPICall()) {
-  //     isApiCall = true;
-  //     isInitial
-  //         ? emit(AllocatedAccountsInitialState(isSearched: isSearchEnabled))
-  //         : emit(AllocatedAccountsLoadedState(
-  //             isSearched: isSearchEnabled,
-  //             listAccounts: listAccounts,
-  //             loadMore: true,
-  //             totalAllocatedAccounts: totalAllocatedAccounts));
-  //     accountsReqEntity = accountsReqEntity ??
-  //         (event.accountListingReqModel ?? AllocatedAccountsReqEntity());
-  //     accountsReqEntity?.pageNumber =
-  //         currPage; //TODO FIX to currentPage ONCE API Team fix
-  //     accountsReqEntity?.pageSize = AllocatedAccountsConstants.kPageSize;
-  //     accountsReqEntity?.searchText = searchText;
-  //
-  //     final Result<AllocatedAccountDataEntity> result =
-  //         await accountListingRepository
-  //             .fetchAllocatedAccounts(accountsReqEntity);
-  //     if (result is Success<AllocatedAccountDataEntity>) {
-  //       handleAllocatedAccountsSuccess(emit, result.data);
-  //     } else if (result is Fail) {
-  //       handleAllocatedAccountsFailure(emit, result as Fail);
-  //     }
-  //   }
-  // }
-
-  void handleAllocatedAccountsSuccess(
-      Emitter<AllocatedAccountsWithFilterDataState> emit,
-      AllocatedAccountDataEntity accounts,
-  {bool isSearchEnabled =false,
-      String searchText = ""}) {
-    isApiCall = false;
-    totalAllocatedAccounts = accounts.totalCount ?? 0;
-    List<SubCategoryEntity> collectionStatusMasterList = getCollectionStatus();
-    if (accounts.allocatedAccounts.isEmpty) {
-      _updateFilterAndAllocatedAccountsData(
-          emit, false, searchText, collectionStatusMasterList,AllocatedAccountsStatus.success,isSearchEnabled);
-    } else {
-      currentPage++;
-      listAccounts.addAll(accounts.allocatedAccounts);
-      _updateFilterAndAllocatedAccountsData(
-          emit, false, searchText, collectionStatusMasterList,AllocatedAccountsStatus.success, isSearchEnabled);
-      // emit(AllocatedAccountsLoadedState(
-      //     isSearched: isSearchEnabled,
-      //     listAccounts: listAccounts,
-      //     loadMore: false,
-      //     totalAllocatedAccounts: totalAllocatedAccounts,searchText:searchText));
-    }
-  }
-
-  // void handleAllocatedAccountsFailure(
-  //     Emitter<AllocatedAccountsWithFilterDataState> emit, Fail failure) {
-  //   isApiCall = false;
-  //   emit(AllocatedAccountsErrorState(
-  //     failure.errorMessage ?? "",
-  //     isSearched: isSearchEnabled,
-  //   ));
-  // }
-
-
 
   FutureOr<void> _updateFilterAndAllocatedAccountsData(
       Emitter<AllocatedAccountsWithFilterDataState> emit,
       bool loadMore,
       String searchText,
-      List<SubCategoryEntity> collectionStatusMasterList, AllocatedAccountsStatus status, bool isSearchEnabled) async {
+      List<SubCategoryEntity> collectionStatusMasterList,
+      AllocatedAccountsStatus status,
+      bool isSearchEnabled,
+      {int selectedFilterCount = 0}) async {
     FilterCategoryEntity listItemSort = FilterCategoryEntity(
         categoryName: AllocatedAccountsConstants.kSortBy,
         filterCategoryType: FilterCategoryType.sort);
@@ -325,23 +237,27 @@ class AllocatedAccountsBloc
 
     SearchFilterEntity filterModel =
         SearchFilterEntity(filterItem: listItemFilter, sortItem: listItemSort);
-
+    //load more check
+    bool loadMoreStatus = (listAccounts.length < totalAllocatedAccounts);
     emit(state.copyWith(
         listAccounts: listAccounts,
         filterListWithSelectedItems: filterMasterList,
         collectionStatusList: collectionStatusMasterList,
-        selectedFilterCount: 0,
+        selectedFilterCount: selectedFilterCount,
         searchFilterModel: filterModel,
         totalAllocatedAccounts: totalAllocatedAccounts,
-    isSearched: isSearchEnabled,
-    status: status));
+        isSearched: isSearchEnabled,
+        status: status,
+        loadMore: loadMoreStatus,
+        searchText: searchText));
   }
 
-  void resetAllocatedAccountList() {
-    listAccounts = [];
-    currentPage = 1;
-    totalAllocatedAccounts = 0;
-    isApiCall = false;
-    accountsReqEntity = null;
-  }
+  // void handleAllocatedAccountsFailure(
+  //     Emitter<AllocatedAccountsWithFilterDataState> emit, Fail failure) {
+  //   isApiCall = false;
+  //   emit(AllocatedAccountsErrorState(
+  //     failure.errorMessage ?? "",
+  //     isSearched: isSearchEnabled,
+  //   ));
+  // }
 }

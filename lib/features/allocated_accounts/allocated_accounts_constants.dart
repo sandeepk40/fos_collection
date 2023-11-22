@@ -43,4 +43,7 @@ class AllocatedAccountsConstants {
   static const String kSearchWidgetXIconKey = "search_widget_x_icon";
   static const double kSize50 = 50;
   static const int kMaxLength15 = 15;
+  static const String CollectionStatusText ="CollectionStatus";
+  static const String AllocatedAccountSearchResultText1 ="results";
+  static const String AllocatedAccountSearchResultText2 ="found for";
 }

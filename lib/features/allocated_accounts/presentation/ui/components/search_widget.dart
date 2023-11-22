@@ -84,7 +84,7 @@ class _SearchWidgetState extends State<SearchWidget> {
                                     searchController?.text.trim());
                                 isShowSearchIcon.value = !isSearchVisible;
                               } else {
-                                isShowSearchIcon.value = isSearchVisible;
+                                isShowSearchIcon.value = !isSearchVisible;
                                 searchController?.clear();
                               }
                             });

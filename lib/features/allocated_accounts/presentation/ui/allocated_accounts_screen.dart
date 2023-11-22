@@ -8,20 +8,15 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../core/components/custom_loading_indicator.dart";
 import "../../../account_filter/domain/entities/category_entity.dart";
-import "../../../../core/constants/app_constants.dart";
 import "../../../../core/extensions/context_extensions.dart";
 import "../../../account_details/presentation/ui/accounts_details_screen.dart";
 import "../../allocated_accounts_constants.dart";
 import "../../domain/entities/allocated_account_entity.dart";
-import "../../domain/entities/filter_category_entity.dart";
-import "../../domain/entities/search_filter_entity.dart";
 import "../bloc/allocated_accounts_bloc.dart";
 import "components/allocated_account_card.dart";
 import "components/chip_filter_widget.dart";
-import "components/search_filter_widget.dart";
 import "components/search_widget.dart";
 import "../../../widgets/offline_widget.dart";
-import "package:intl/intl.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage.dart";
 
@@ -205,15 +200,17 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                   child: Padding(
                     padding: EdgeInsets.only(
                         top: Constants.kPadding20,
-                       // left: Constants.kPadding10,
+                        // left: Constants.kPadding10,
                         bottom: Constants.kPadding10),
                     child: Text.rich(
                       TextSpan(
-                        text: "${state.totalAllocatedAccounts} ${AllocatedAccountsConstants.AllocatedAccountSearchResultText1} ",
+                        text:
+                            "${state.totalAllocatedAccounts} ${AllocatedAccountsConstants.AllocatedAccountSearchResultText1} ",
                         style: Theme.of(context).textTheme.bodyLarge,
                         children: <InlineSpan>[
                           TextSpan(
-                            text: "${AllocatedAccountsConstants.AllocatedAccountSearchResultText2} ${state.searchText}",
+                            text:
+                                "${AllocatedAccountsConstants.AllocatedAccountSearchResultText2} ${state.searchText}",
                             style: Theme.of(context).textTheme.labelLarge,
                           ),
                         ],
@@ -309,48 +306,5 @@ class _NoDataFoundWidget extends StatelessWidget {
         ),
       ),
     );
-  }
-}
-
-class FilterWidget extends StatelessWidget {
-  const FilterWidget(this.filterList, this.selectedFilterCount, {super.key});
-  final List<CategoryEntity> filterList;
-  final selectedFilterCount;
-
-  @override
-  Widget build(BuildContext context) {
-    FilterCategoryEntity listItemSort = FilterCategoryEntity(
-        categoryName: AllocatedAccountsConstants.kSortBy,
-        filterCategoryType: FilterCategoryType.sort);
-    FilterCategoryEntity listItemFilter = FilterCategoryEntity(
-      categoryName: AllocatedAccountsConstants.kFilter,
-      filterCategoryType: FilterCategoryType.filter,
-    );
-
-    SearchFilterEntity filterModel =
-        SearchFilterEntity(filterItem: listItemFilter, sortItem: listItemSort);
-    // filterModel.listFilterCategories = filterList;
-    return SearchFilterWidget(
-      searchFilterModel: filterModel,
-      itemSelection: onFilterItemSelected,
-      filterList: filterList,
-      selectedFilterClosure: (value) {
-        AllocatedAccountsBloc bloc =
-            BlocProvider.of<AllocatedAccountsBloc>(context);
-        //TODO Pass filter data to BLOC
-      },
-    );
-  }
-
-  void onFilterItemSelected(FilterCategoryEntity filterCategory) {}
-
-  String? getLastSyncDate() {
-    DateTime? lastSyncDate = Storage.localManager
-        .getItem(key: LocalStorageKey.lastAllocAccSyncDate) as DateTime?;
-    if (lastSyncDate != null) {
-      return DateFormat("dd MMM yyyy").format(lastSyncDate);
-    } else {
-      return null;
-    }
   }
 }

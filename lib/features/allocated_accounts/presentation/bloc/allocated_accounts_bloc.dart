@@ -137,9 +137,9 @@ class AllocatedAccountsBloc
     var selectedChips = <String, String?>{};
     final List<String> selectedChipList = [];
     if (selectedCollectionStatusList.isNotEmpty) {
-      selectedCollectionStatusList.forEach((element) {
+      for (var element in selectedCollectionStatusList) {
         selectedChipList.add(element.name);
-      });
+      }
     }
     if (selectedChipList.isNotEmpty) {
       var encodedChipParams = Uri.encodeComponent(selectedChipList.join(", "));
@@ -211,11 +211,11 @@ class AllocatedAccountsBloc
         .firstWhere((element) => element.type == "CollectionStatus")
         .subCategories!;
 
-    collectionStatusMasterData.forEach((element) {
+    for (var element in collectionStatusMasterData) {
       element.isApplied = false;
       element.isOptionSelected = false;
       collectionStatusMasterList.add(element);
-    });
+    }
     return collectionStatusMasterList;
   }
 

@@ -100,8 +100,7 @@ class ChipFilterWidget extends StatelessWidget {
 
 class _CollectionFilterChipsWidget extends StatelessWidget {
   const _CollectionFilterChipsWidget(
-      this.collectionStatusList, this.collectionChipTapped,
-      {super.key});
+      this.collectionStatusList, this.collectionChipTapped);
 
   final List<SubCategoryEntity>? collectionStatusList;
   final Function(SubCategoryEntity)? collectionChipTapped;
@@ -141,7 +140,7 @@ class _CollectionFilterChipsWidget extends StatelessWidget {
                       child: Padding(
                     padding: const EdgeInsets.fromLTRB(8.0, 0, 8, 0),
                     child: Text(
-                      item!.name,
+                      item.name,
                       style: TextStyle(
                           color: item.isApplied == true
                               ? context.getColor(AppColor.primary_white)

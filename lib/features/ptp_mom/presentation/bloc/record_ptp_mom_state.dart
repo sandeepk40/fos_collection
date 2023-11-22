@@ -51,6 +51,7 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
   final List<String>? haveYouSeenVehicleOptions;
   final String? selectedVehicleSeenOption;
   final String? selectedSeenInsuranceClaimOption;
+  final String? selectedSeenFIROption;
 
   final List<PTPMOMCommonDataOfflineModelEntity> vehicleWithEntities;
   final PTPMOMCommonDataOfflineModelEntity? selectVehicleWithEntity;
@@ -60,44 +61,48 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
 
   final List<XFile> selectedVehicleImages;
   final List<XFile> selectedInsuranceClaimFormImages;
+  final List<XFile> selectedFIRImages;
   final List<XFile> selectedProofOfImages;
   final PtpMomFieldError? fieldError;
   final bool isSubmitEnable;
   final String? showMessage;
 
-  PtpMomFieldChangeState(
-      {this.hpaNumberEntity,
-      required this.modeOfContact,
-      this.selectModeOfContact,
-      required this.personContactedEntities,
-      this.selectPersonContactedEntity,
-      required this.dispositionEntities,
-      this.selectDispositionEntity,
-      required this.subDispositionEntities,
-      this.selectSubDispositionEntity,
-      this.amount,
-      this.date,
-      this.time,
-      required this.addressEntities,
-      this.selectAddressEntity,
-      required this.contactEntities,
-      this.selectContactEntity,
-      this.comments,
-      this.haveYouSeenVehicleOptions,
-      this.selectedVehicleSeenOption,
-      required this.vehicleWithEntities,
-      this.selectVehicleWithEntity,
-      required this.selectedVehicleImages,
-      this.fieldError,
-      this.isSubmitEnable = false,
-      this.showMessage,
-      this.showLoader,
-      required this.proofOfVisitEntities,
-      this.selectProofOfVisitEntity,
-      this.selectedSeenInsuranceClaimOption,
-      this.mentionText,
-      required this.selectedInsuranceClaimFormImages,
-      required this.selectedProofOfImages});
+  PtpMomFieldChangeState({
+    this.hpaNumberEntity,
+    required this.modeOfContact,
+    this.selectModeOfContact,
+    required this.personContactedEntities,
+    this.selectPersonContactedEntity,
+    required this.dispositionEntities,
+    this.selectDispositionEntity,
+    required this.subDispositionEntities,
+    this.selectSubDispositionEntity,
+    this.amount,
+    this.date,
+    this.time,
+    required this.addressEntities,
+    this.selectAddressEntity,
+    required this.contactEntities,
+    this.selectContactEntity,
+    this.comments,
+    this.haveYouSeenVehicleOptions,
+    this.selectedVehicleSeenOption,
+    required this.vehicleWithEntities,
+    this.selectVehicleWithEntity,
+    required this.selectedVehicleImages,
+    this.fieldError,
+    this.isSubmitEnable = false,
+    this.showMessage,
+    this.showLoader,
+    required this.proofOfVisitEntities,
+    this.selectProofOfVisitEntity,
+    this.selectedSeenInsuranceClaimOption,
+    this.selectedSeenFIROption,
+    this.mentionText,
+    required this.selectedInsuranceClaimFormImages,
+    required this.selectedProofOfImages,
+    required this.selectedFIRImages,
+  });
 
   @override
   List<Object?> get props => [
@@ -131,7 +136,9 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
         proofOfVisitEntities,
         selectProofOfVisitEntity,
         selectedSeenInsuranceClaimOption,
-        selectedInsuranceClaimFormImages
+        selectedSeenFIROption,
+        selectedInsuranceClaimFormImages,
+        selectedFIRImages
       ];
 }
 

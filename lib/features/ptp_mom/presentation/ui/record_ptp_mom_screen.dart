@@ -517,11 +517,11 @@ class PTPWidgetList extends StatelessWidget {
         case PTPMoMFields.superVisorVisit:
           widgetList.add(SuperVisorVisitWidget());
           break;
-        case PTPMoMFields.subDisposition:
-          widgetList.add(SubDispositionWidget(state: state));
-          break;
         case PTPMoMFields.haveYouSeenInsuranceClaimForm:
           widgetList.add(HaveYouSeenInsuranceClaimFormWidget(state: state));
+          break;
+        case PTPMoMFields.haveYouSeenFIR:
+          widgetList.add(HaveYouSeenFIRWidget(state: state));
           break;
         case PTPMoMFields.contactNumber:
           widgetList.add(ContactNumberWidget(
@@ -827,6 +827,45 @@ class HaveYouSeenVehicleWidget extends StatelessWidget {
   }
 }
 
+class HaveYouSeenFIRWidget extends StatelessWidget {
+  const HaveYouSeenFIRWidget({super.key, required this.state});
+  final PtpMomFieldChangeState state;
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: Constants.kPadding16),
+          child: Divider(
+            thickness: kValueOne,
+            color: context.getColor(AppColor.primary_light_grey1),
+          ),
+        ),
+        SizedBox(
+          height: Constants.kPadding30,
+        ),
+        ModeOfContactWidget(
+          title: kHaveYouSeenFIR,
+          titleTextStyle: AppFonts.georamaRegular14,
+          isMandatory: true,
+          radioOptions: [kYes, kNo],
+          selectedOption: state.selectedSeenFIROption,
+          onSelected: (selectedValue) {
+            context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
+                  selectField: PtpMomFieldSelect.haveYouSeenFIR,
+                  selectHaveYouSeenFIROption: selectedValue,
+                ));
+          },
+        ),
+        if (state.selectedSeenFIROption == kYes) ...[
+          FIRImageWidget(state: state),
+        ],
+      ],
+    );
+  }
+}
+
 class HaveYouSeenInsuranceClaimFormWidget extends StatelessWidget {
   const HaveYouSeenInsuranceClaimFormWidget({super.key, required this.state});
   final PtpMomFieldChangeState state;
@@ -868,6 +907,38 @@ class HaveYouSeenInsuranceClaimFormWidget extends StatelessWidget {
   }
 }
 
+class FIRImageWidget extends StatelessWidget {
+  const FIRImageWidget({super.key, required this.state});
+  final PtpMomFieldChangeState state;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(Constants.kPadding20),
+      child: ImageCaptureWidget(
+        title: kFIR,
+        toolTiptext: kInsuranceImageToolTip,
+        subTitle: kCaptureAdditionalImages,
+        imageList: state.selectedFIRImages,
+        onCaptureSuccess: (imageList) {
+          // use this list for getting selected images
+          debugPrint(imageList[0].path.toString());
+          context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
+                selectField: PtpMomFieldSelect.firImages,
+                selectedFIRImages: imageList,
+              ));
+        },
+        onImageDeleted: (imageList) {
+          context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
+                selectField: PtpMomFieldSelect.firImages,
+                selectedFIRImages: imageList,
+              ));
+        },
+      ),
+    );
+  }
+}
+
 class InsuranceClaimFormImageWidget extends StatelessWidget {
   const InsuranceClaimFormImageWidget({super.key, required this.state});
 
@@ -879,7 +950,8 @@ class InsuranceClaimFormImageWidget extends StatelessWidget {
       padding: const EdgeInsets.all(Constants.kPadding20),
       child: ImageCaptureWidget(
         title: kInsuranceClaimForm,
-        subTitle: "",
+        toolTiptext: kInsuranceImageToolTip,
+        subTitle: kCaptureAdditionalImages,
         imageList: state.selectedInsuranceClaimFormImages,
         onCaptureSuccess: (imageList) {
           // use this list for getting selected images

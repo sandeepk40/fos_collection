@@ -33,8 +33,10 @@ enum PtpMomFieldSelect {
   vehicleWith,
   vehicleImages,
   insuranceClaimFormImages,
+  firImages,
   proofOfVisit,
   haveSeenInsuranceClaimForm,
+  haveYouSeenFIR,
   proofIfImages,
   mentionText
 }
@@ -54,11 +56,13 @@ class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
   final String? mentionText;
   final String? selectHaveSeenOption;
   final String? selectHaveSeenInsuranceFormOption;
+  final String? selectHaveYouSeenFIROption;
   final PTPMOMCommonDataOfflineModelEntity? selectVehicleEntity;
   final PTPMOMCommonDataOfflineModelEntity? selectProofOfVisitEntity;
   final List<XFile>? selectedVehicleImages;
   final List<XFile>? selectedInsuranceClaimFormImages;
   final List<XFile>? selectedProofOfImages;
+  final List<XFile>? selectedFIRImages;
 
   PtpMomFieldChangeEvent({
     this.selectField,
@@ -73,6 +77,7 @@ class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
     this.comments,
     this.mentionText,
     this.selectHaveSeenOption,
+    this.selectHaveYouSeenFIROption,
     this.selectVehicleEntity,
     this.selectSubDispositionEntity,
     this.selectedVehicleImages,
@@ -80,6 +85,7 @@ class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
     this.selectHaveSeenInsuranceFormOption,
     this.selectedInsuranceClaimFormImages,
     this.selectedProofOfImages,
+    this.selectedFIRImages,
   });
 
   @override
@@ -103,7 +109,9 @@ class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
         selectHaveSeenInsuranceFormOption,
         selectedInsuranceClaimFormImages,
         selectedProofOfImages,
-        selectProofOfVisitEntity
+        selectProofOfVisitEntity,
+        selectHaveYouSeenFIROption,
+        selectedFIRImages
       ];
 }
 

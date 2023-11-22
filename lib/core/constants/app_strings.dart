@@ -105,7 +105,8 @@ const String CLEAR_ALL = "Clear all";
 const String kSubmit = "Submit";
 const String kVisit = "Visit";
 const String kVehicleImage = "Vehicle Image";
-const String kCaptureAdditionalVehicleImages = "Capture Additional Vehicle images";
+const String kCaptureAdditionalVehicleImages =
+    "Capture Additional Vehicle images";
 const String kCaptureAdditionalImages = "Capture additional images";
 const String kUploadMax4Images =
     "You can upload max. 4 images. Delete to add more";
@@ -164,6 +165,12 @@ const String kOther = "Other";
 const String kInsuranceClaimPending = "Insurance claim pending";
 const String kSeenInsuranceClaimForm = "Have you seen insurance claim form?";
 const String kInsuranceClaimForm = "Insurance claim form";
+const String kVehicleTheftStolen = "Vehicle theft/Stolen";
+const String kVehicleSeized = "Vehicle seized by government authority";
+const String kHaveYouSeenFIR = "Have you seen the FIR?";
+const String kFIR = "FIR";
+const String kInsuranceImageToolTip =
+    "Acceptable file formats: .jpeg, .png. Maximum size per image: 2 MB";
 
 //Address Types:
 const String kRegistered = "Registered";

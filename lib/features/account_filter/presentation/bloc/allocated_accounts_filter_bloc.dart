@@ -14,13 +14,20 @@ part "allocated_accounts_filter_state.dart";
 class AllocatedAccountsFilterBloc extends Bloc<AllocatedAccountsFilterEvent, FilterDataState> {
 
   List<CategoryEntity>? selectedFilterList =[];
+  int currentSelectedFilterIndex = 0;
   AllocatedAccountsFilterBloc() : super(FilterDataState(status: FilterDataStatus.initial)) {
     on<UpdateFilterDateEvent>(_updateFilterData);
+    on<UpdateSelectedMainFilterDateEvent>(_updateSelectedFilterData);
   }
 
   FutureOr<void> _updateFilterData(UpdateFilterDateEvent event, Emitter<FilterDataState> emit) async {
     selectedFilterList = event.filterList;
-    emit(state.copyWith(filterList:selectedFilterList,status: FilterDataStatus.loaded ));
+    emit(state.copyWith(filterList:selectedFilterList,status: FilterDataStatus.loaded ,currentSelectedFilterIndex: currentSelectedFilterIndex));
+  }
+
+  FutureOr<void> _updateSelectedFilterData(UpdateSelectedMainFilterDateEvent event, Emitter<FilterDataState> emit) async {
+    selectedFilterList = event.selectedFilter;
+    emit(state.copyWith(filterList:selectedFilterList,status: FilterDataStatus.valueUpdated ,currentSelectedFilterIndex: currentSelectedFilterIndex));
   }
 
 

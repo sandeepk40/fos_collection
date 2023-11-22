@@ -4,21 +4,15 @@ import "package:dls/fonts/app_fonts.dart";
 import "../../../domain/entities/category_entity.dart";
 
 
-class CheckBoxItem extends StatefulWidget {
+class CheckBoxItem extends StatelessWidget {
   final List<SubCategoryEntity>? subFilterCategory;
   final Function onCheckedItem;
 
-  const CheckBoxItem(this.subFilterCategory,this.onCheckedItem,{Key? key}) : super(key: key);
-
-  @override
-  State<CheckBoxItem> createState() => _CheckBoxItemState();
-}
-
-class _CheckBoxItemState extends State<CheckBoxItem> {
+  CheckBoxItem(this.subFilterCategory,this.onCheckedItem,{Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    List<SubCategoryEntity>? subFilterItems = widget.subFilterCategory;
+    List<SubCategoryEntity>? subFilterItems = this.subFilterCategory;
     return Container(
       color: Colors.white,
       child: ListView.builder(
@@ -34,9 +28,8 @@ class _CheckBoxItemState extends State<CheckBoxItem> {
               activeColor: AppColors.secondaryBlue,
 
               onChanged: (value) {
-                setState(() {
-                  widget.onCheckedItem(index);
-                });
+                  this.onCheckedItem(index);
+
               },
             ),
           );

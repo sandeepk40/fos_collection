@@ -7,18 +7,13 @@ import "../../../domain/entities/category_entity.dart";
 import "../screens/filter_screen.dart";
 import "filter_main_list_tile.dart";
 
-class MainFilterView extends StatefulWidget {
+class MainFilterView extends StatelessWidget {
   final Function(List<CategoryEntity>,int) updateData;
-  final List<CategoryEntity> listOfFilterData;
+  List<CategoryEntity> filterDataList;
    int currentSelectedMainIndex;
 
-   MainFilterView(this.listOfFilterData,this.updateData,this.currentSelectedMainIndex, {super.key});
+   MainFilterView({super.key, required this.filterDataList, required this.updateData, required this.currentSelectedMainIndex});
 
-  @override
-  State<MainFilterView> createState() => _MainFilterViewState();
-}
-
-class _MainFilterViewState extends State<MainFilterView> {
   SubFilterTypeEnum viewTypeEnum = SubFilterTypeEnum.checkBoxMultiSelectView;
 
   @override
@@ -30,22 +25,21 @@ class _MainFilterViewState extends State<MainFilterView> {
           color: AppColors.primaryBackgroundGrey,
           width: Constants.kSize152,
           child: ListView.builder(
-            itemCount: widget.listOfFilterData.length,
+            itemCount: this.filterDataList.length,
             itemBuilder: (context, index) {
               return FilterMainTileItem(
-                filterItem: widget.listOfFilterData[index],
-                isSelected: widget.currentSelectedMainIndex == index,
+                filterItem: this.filterDataList[index],
+                isSelected: this.currentSelectedMainIndex == index,
                 onSelect: () {
-                  setState(() {
-                    widget.listOfFilterData[widget.currentSelectedMainIndex]
-                        .filterSelectedCount = widget
-                        .listOfFilterData[widget.currentSelectedMainIndex]
+                    this.filterDataList[this.currentSelectedMainIndex]
+                        .filterSelectedCount = this.
+                        filterDataList[this.currentSelectedMainIndex]
                         .subCategories
                         ?.where((item) => item.isApplied)
                         .length ??
                         0;
-                    widget.currentSelectedMainIndex = index;
-                    switch (widget.listOfFilterData[widget.currentSelectedMainIndex].viewType) {
+                    this.currentSelectedMainIndex = index;
+                    switch (this.filterDataList[this.currentSelectedMainIndex].viewType) {
                       case 0:
                         viewTypeEnum =
                             SubFilterTypeEnum.checkBoxMultiSelectView;
@@ -58,7 +52,7 @@ class _MainFilterViewState extends State<MainFilterView> {
                         viewTypeEnum =
                             SubFilterTypeEnum.radioSingleSelectView;
                     }
-                  });
+                    this.updateData(this.filterDataList,currentSelectedMainIndex);
                 },
               );
             },
@@ -75,7 +69,7 @@ class _MainFilterViewState extends State<MainFilterView> {
           // Right sublist container
           child: SubFilterWidget(
               viewTypeEnum,
-              widget.listOfFilterData[widget.currentSelectedMainIndex].subCategories,
+              this.filterDataList[this.currentSelectedMainIndex].subCategories,
               _onSubFilterUpdated
 
           ),
@@ -85,9 +79,9 @@ class _MainFilterViewState extends State<MainFilterView> {
   }
 
   void _onSubFilterUpdated(List<SubCategoryEntity> list) {
-    setState(() {
-      widget.listOfFilterData[widget.currentSelectedMainIndex].subCategories = list;
-      for (var element in widget.listOfFilterData) {
+
+      this.filterDataList[this.currentSelectedMainIndex].subCategories = list;
+      for (var element in this.filterDataList) {
         element.filterSelectedCount = 0;
         element.subCategories?.forEach((element2) {
           if (element2.isOptionSelected) {
@@ -95,7 +89,7 @@ class _MainFilterViewState extends State<MainFilterView> {
           }
         });
       }
-      widget.updateData.call(widget.listOfFilterData, widget.currentSelectedMainIndex);
-    });
+      this.updateData.call(this.filterDataList, this.currentSelectedMainIndex);
+
   }
 }

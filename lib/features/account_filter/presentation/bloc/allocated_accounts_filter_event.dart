@@ -9,16 +9,18 @@ class FetchAllocatedAccountsFilterDataEvent extends AllocatedAccountsFilterEvent
 class UpdateFilterDateEvent extends AllocatedAccountsFilterEvent {
   const UpdateFilterDateEvent({
     this.filterList = const [],
-
   });
   final List<CategoryEntity> filterList;
 
 }
 class UpdateSelectedMainFilterDateEvent extends AllocatedAccountsFilterEvent {
   const UpdateSelectedMainFilterDateEvent({
-    this.selectedFilter
+    required this.selectedFilter,
+    this.currentSelectedFilterIndex = 0
   });
-  final CategoryEntity? selectedFilter;
+  final List<CategoryEntity> selectedFilter;
+  final int currentSelectedFilterIndex;
+
 }
 class UpdateSelectedSubFilterDateEvent extends AllocatedAccountsFilterEvent {
   const UpdateSelectedSubFilterDateEvent({

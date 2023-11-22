@@ -23,20 +23,20 @@ class FilterScreen extends StatelessWidget {
   final List<CategoryEntity>? filterData;
   final Function(int count, List<CategoryEntity> selectedFilters)
       updateSelectedFilters;
-
+  int currentSelectedMainIndex = 0 ;
   @override
   Widget build(BuildContext context) {
+    AllocatedAccountsFilterBloc bloc = AllocatedAccountsFilterBloc();
     return BlocConsumer<AllocatedAccountsFilterBloc, FilterDataState>(
         listener: (context, state) {
       if (state.status == FilterDataStatus.failure) {
         context.showSnackBarView("Error");
       }
     }, builder: (context, state) {
-      if (state.status == FilterDataStatus.initial ||
-          state.status == FilterDataStatus.loading) {
-        return Center(child: CircularProgressIndicator());
-      } else if (state.status == FilterDataStatus.loaded ||
+      if (state.status == FilterDataStatus.loaded ||
           state.status == FilterDataStatus.valueUpdated) {
+        currentSelectedMainIndex = state.currentSelectedFilterIndex;
+
         return Scaffold(
           body: SafeArea(
             child: Column(
@@ -91,13 +91,10 @@ class FilterScreen extends StatelessWidget {
                             )))
                     : Expanded(
                         flex: 1,
-                        child: MainFilterView(state.filterList ?? [],
-                            (value, index) {
-                          // selectedCategoryIndex = index;
-                          // setState(() {
-                          //   widget.listOfFilterData = value;
-                          // });
-                        }, 0), //TODO replace 0
+                        child: MainFilterView(filterDataList: state.filterList ?? [],
+                            updateData:  (value, index) {
+                              bloc..add(UpdateFilterDateEvent(filterList:value,));
+                        }, currentSelectedMainIndex:state.currentSelectedFilterIndex,), //TODO replace 0
                       ),
                 const Padding(
                   padding: EdgeInsets.only(

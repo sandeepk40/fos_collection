@@ -18,19 +18,22 @@ abstract class AllocatedAccountsFilterState extends Equatable {
 
 class FilterDataState extends AllocatedAccountsFilterState {
   const FilterDataState(
-      {this.filterList = const [], this.status = FilterDataStatus.none});
+      {this.filterList = const [], this.status = FilterDataStatus.none,
+      this.currentSelectedFilterIndex = 0});
   final List<CategoryEntity> filterList;
   final FilterDataStatus status;
+  final int currentSelectedFilterIndex;
 
   FilterDataState copyWith(
-      {List<CategoryEntity>? filterList, FilterDataStatus? status}) {
+      {List<CategoryEntity>? filterList, FilterDataStatus? status, int? currentSelectedFilterIndex}) {
     return FilterDataState(
         filterList: filterList ?? this.filterList,
-        status: status ?? this.status);
+        status: status ?? this.status,
+        currentSelectedFilterIndex: currentSelectedFilterIndex?? this.currentSelectedFilterIndex);
   }
 
   @override
-  List<Object?> get props => <Object?>[filterList, status];
+  List<Object?> get props => <Object?>[filterList, status,currentSelectedFilterIndex];
 }
 
 class FetchedAllocatedAccountsFilterDataState
@@ -41,7 +44,6 @@ class FetchedAllocatedAccountsFilterDataState
   @override
   List<Object?> get props => [filterData];
 }
-
 
 class FilterDataState1 extends AllocatedAccountsFilterState {
   FilterDataState1(this.filterListWithSelectedItems, this.collectionStatusList,

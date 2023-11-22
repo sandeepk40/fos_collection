@@ -128,6 +128,9 @@ class CommonUtils {
       String subDisposition, String proofOfVisit) {
     final Map<String, dynamic> uiControls = Map<String, dynamic>();
 
+    uiControls[kCanNotPay + kCallText] = [kAddComments];
+    uiControls[kWillNotPay + kCallText] = [kAddComments];
+
     uiControls[kCustomerNonContactble + kCallText] = [
       kConatctNumber,
       kAddComments

@@ -1,4 +1,5 @@
 import "package:dls/assets/app_asset.dart";
+import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_currency_widget.dart";
@@ -33,6 +34,7 @@ import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_da
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_time_component_widget.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_text_field_widget.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/textarea_with_character_count.dart";
+import "package:localization/localization.dart";
 
 class RecordPtpMomScreen extends StatefulWidget {
   final bool isFromLandingPage;
@@ -68,7 +70,7 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
             semanticLabel: "backButton",
           ),
           onPressed: () {
-            Navigator.of(context).pop();
+            _onBackButtonPopup();
           },
         ),
         trailingIcons: [
@@ -211,6 +213,37 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
           }
         },
       ),
+    );
+  }
+
+  void _onBackButtonPopup() {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return DialogBoxWidget(
+          title: "Alert",
+          subTitle: RichText(
+            textAlign: TextAlign.center,
+            text: TextSpan(
+                text:
+                    "You have unsaved information. Are you sure you want to go back?",
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontSize: Constants.kSize16,
+                    color: context.getColor(AppColor.primary_dark_grey))),
+          ),
+          primaryButtonTitle: getTranslated(context, "ok_text"),
+          onPrimaryButtonClick: () {
+            //appRouter.popUntilRoot();
+            Navigator.of(context).pop();
+            Navigator.of(context).pop();
+          },
+          secondaryButtonTitle: getTranslated(context, "cancel"),
+          onSecondaryButtonClick: () {
+            Navigator.of(context).pop();
+          },
+        );
+      },
+      barrierDismissible: false,
     );
   }
 }
@@ -391,8 +424,10 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
           // helperIconData: FOSIcons.error_icon,
           // helperText: "Enter Person Contacted",
         ),
-        if (widget.state.selectDispositionEntity?.name ==
-            kCustomerNonContactble) ...[
+        if (widget.state.selectDispositionEntity?.name != null &&
+            widget.state.selectDispositionEntity?.name != kPromiseToPay &&
+            widget.state.selectDispositionEntity?.name != kPromiseToPayBranch &&
+            widget.state.selectDispositionEntity?.name != kFollowUp) ...[
           SubDispositionWidget(state: widget.state),
         ],
         PTPWidgetList(
@@ -729,10 +764,10 @@ class AddCommentWidget extends StatelessWidget {
 
     return TextAreaWithCharacterCountWidget(
       textEditingController: addCommentTextController,
-      maxLength: 50,
-      maxLines: 5,
-      isMandatory: false,
-      labelText: "Add Comments", // set more than 1 if textarea is required
+      maxLength: kAddCommentsMaxLength,
+      maxLines: kAddCommentsMinLength,
+        isMandatory: false,
+        labelText: "Add Comments",// set more than 1 if textarea is required
       onSelected: (selectedValue) {
         context.read<RecordPtpMomBloc>().add(
               PtpMomFieldChangeEvent(
@@ -829,17 +864,24 @@ class VehicleImageWidget extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.all(Constants.kPadding20),
       child: ImageCaptureWidget(
-          title: kVehicleImage,
-          subTitle: kCaptureAdditionalVehicleImages,
-          imageList: state.selectedVehicleImages,
-          onCaptureSuccess: (imageList) {
-            // use this list for getting selected images
-            debugPrint(imageList[0].path.toString());
-            context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
-                  selectField: PtpMomFieldSelect.vehicleImages,
-                  selectedVehicleImages: imageList,
-                ));
-          }),
+        title: kVehicleImage,
+        subTitle: kCaptureAdditionalVehicleImages,
+        imageList: state.selectedVehicleImages,
+        onCaptureSuccess: (imageList) {
+          // use this list for getting selected images
+          debugPrint(imageList[0].path.toString());
+          context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
+                selectField: PtpMomFieldSelect.vehicleImages,
+                selectedVehicleImages: imageList,
+              ));
+        },
+        onImageDeleted: (imageList) {
+          context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
+                selectField: PtpMomFieldSelect.vehicleImages,
+                selectedVehicleImages: imageList,
+              ));
+        },
+      ),
     );
   }
 }
@@ -853,6 +895,7 @@ class SubDispositionWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     List<SubDispositionDataOfflineModelEntity> subDispositionList = state
         .dispositionEntities
+        .where((element) => element.name == state.selectDispositionEntity?.name)
         .map((e) => e.subDispositionDataEntity)
         .expand((list) => list)
         .toList();
@@ -965,6 +1008,7 @@ class ImageProofVisitTypeWidget extends StatelessWidget {
             selectedProofOfImages: imageList,
           ));
         },
+        onImageDeleted: (imageList) {},
       ),
     );
   }

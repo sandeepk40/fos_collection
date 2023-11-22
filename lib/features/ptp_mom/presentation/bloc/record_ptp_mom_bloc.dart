@@ -279,6 +279,16 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
             CommonUtils.convertImagesToBase64(
                 recordPtpMomEntity.selectedVehicleImages);
         break;
+      case PtpMomWhichForm.willNotPayCall:
+        recordPtpMomRequestModel.subDisposition =
+            recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
+        recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
+        break;
+      case PtpMomWhichForm.canNotPayCall:
+        recordPtpMomRequestModel.subDisposition =
+            recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
+        recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
+        break;
       case PtpMomWhichForm.customerNonContactableCall:
         recordPtpMomRequestModel.subDisposition =
             recordPtpMomEntity.selectDispositionEntity?.name ?? "";
@@ -507,6 +517,12 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
             isValidMentionText &&
             isValidImageProof &&
             isVehicleValid;
+      case PtpMomWhichForm.canNotPayCall:
+        bool isSubDispositionValid = validateSubDisposition();
+        return isSubDispositionValid;
+      case PtpMomWhichForm.willNotPayCall:
+        bool isSubDispositionValid = validateSubDisposition();
+        return isSubDispositionValid;
       default:
         break;
     }

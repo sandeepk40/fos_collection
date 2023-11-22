@@ -17,6 +17,8 @@ enum PtpMomWhichForm {
   customerNonContactableCall,
   customerNonContactableVisit,
   customerNonContactableDoorLockedVisit,
+  willNotPayCall,
+  canNotPayCall
 }
 
 class RecordPtpMomEntity with EquatableMixin {

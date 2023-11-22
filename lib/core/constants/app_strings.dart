@@ -158,8 +158,9 @@ const String kCustomerOutOFStation = "Customer is out of station";
 const String kCustomerNotTrackableAndVehicleTraceable =
     "Customer not trackable and vehicle traceable";
 const String kDoorLocked = "Door locked";
+const String kAmountCanNotBeMoreThanOverdue =
+    "PTP amt. cannot be more than overdue amt.";
 const String kOther = "Other";
-const String kAmountCanNotBeMoreThanOverdue = "PTP amt. cannot be more than overdue amt.";
 
 //Address Types:
 const String kRegistered = "Registered";

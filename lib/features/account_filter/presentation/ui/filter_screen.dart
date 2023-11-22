@@ -24,9 +24,51 @@ class FilterScreen extends StatelessWidget {
   final Function(int count, List<CategoryEntity> selectedFilters)
       updateSelectedFilters;
   int currentSelectedMainIndex = 0 ;
+
   @override
   Widget build(BuildContext context) {
-    AllocatedAccountsFilterBloc bloc = AllocatedAccountsFilterBloc();
+    return BlocConsumer<AllocatedAccountsFilterBloc, FilterDataState>(
+        listener: (context, state) {
+      if (state.status == FilterDataStatus.failure) {
+        context.showSnackBarView("Error");
+      }
+    }, builder: (context, state) {
+    if (state.status == FilterDataStatus.loaded ||
+    state.status == FilterDataStatus.valueUpdated) {
+    currentSelectedMainIndex = state.currentSelectedFilterIndex;
+    return Scaffold(
+        body: SafeArea(
+        child: Column(
+        children: [
+          Container(
+            child: Text("First TIME"),
+          ),
+          const Expanded(
+              child: Center(
+                  child: Text(
+                    kFilterAndSort,
+                    style: AppFonts.georamaSemiBold16,
+                  ))),
+          IconButton(
+              onPressed: () {
+                context
+                    .read<AllocatedAccountsFilterBloc>()
+                    .add(UpdateFilterDateEvent(filterList:[]));
+                dismissFilterDialog(context);
+              },
+              icon: const Icon(
+                Icons.close,
+                color: AppColors.primaryBlack,
+              ))
+        ],),),);
+    }
+    return IgnorePointer();
+    });
+
+  }
+  @override
+  Widget build1111(BuildContext context) {
+   // AllocatedAccountsFilterBloc bloc = AllocatedAccountsFilterBloc();
     return BlocConsumer<AllocatedAccountsFilterBloc, FilterDataState>(
         listener: (context, state) {
       if (state.status == FilterDataStatus.failure) {
@@ -93,7 +135,10 @@ class FilterScreen extends StatelessWidget {
                         flex: 1,
                         child: MainFilterView(filterDataList: state.filterList ?? [],
                             updateData:  (value, index) {
-                              bloc..add(UpdateFilterDateEvent(filterList:value,));
+                              context
+                                  .read<AllocatedAccountsFilterBloc>()
+                                  .add(UpdateFilterDateEvent(filterList:value));
+
                         }, currentSelectedMainIndex:state.currentSelectedFilterIndex,), //TODO replace 0
                       ),
                 const Padding(

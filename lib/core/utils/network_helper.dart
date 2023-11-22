@@ -8,7 +8,6 @@ class DioHelper {
         responseType: ResponseType.json,
       ),
     );
-    dio.options.baseUrl = "http://localhost:3001/";
     return dio;
   }
 

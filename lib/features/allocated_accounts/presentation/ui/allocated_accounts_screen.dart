@@ -6,6 +6,7 @@ import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../core/constants/app_strings.dart";
 import "../../../account_filter/domain/entities/category_entity.dart";
 import "../../../account_filter/presentation/bloc/allocated_accounts_filter_bloc.dart";
 import "../../../../core/constants/app_constants.dart";
@@ -367,18 +368,18 @@ class FilterWidget extends StatelessWidget {
             BlocProvider.of<AllocatedAccountsBloc>(context);
 
         var mapFilter = <String, String?>{};
-        for (var element in value) {
-          element.subCategories?.forEach((element) { element.isApplied = element.isOptionSelected;});
-          final List<String>? subCategory = element.subCategories
+        for (var category in value) {
+          category.subCategories?.forEach((element) { element.isApplied = element.isOptionSelected;});
+          final List<String>? subCategory = category.subCategories
               ?.where((element) => element.isApplied)
               .toList()
-              .map((e) => e.name)
+              .map((e) => transformMap(category,e))
               .toList();
           if (subCategory?.isNotEmpty ?? false) {
             var options = subCategory?.join(", ");
-            mapFilter[element.type] = options;
+            mapFilter[category.type] = options;
           } else {
-            mapFilter[element.type] = null;
+            mapFilter[category.type] = null;
           }
         }
 
@@ -404,4 +405,14 @@ class FilterWidget extends StatelessWidget {
       return null;
     }
   }
+
+  String transformMap(CategoryEntity category, SubCategoryEntity subCategoryEntity) {
+    if(category.type.toLowerCase() == kSortByKey.toLowerCase()){
+      return AllocatedAccountsConstants.sortQueryMap[subCategoryEntity.name] ?? "";
+    }
+    else {
+      return subCategoryEntity.name;
+    }
+  }
+
 }

@@ -43,4 +43,12 @@ class AllocatedAccountsConstants {
   static const String kSearchWidgetXIconKey = "search_widget_x_icon";
   static const double kSize50 = 50;
   static const int kMaxLength15 = 15;
+
+  static const Map<String,String> sortQueryMap = {
+    "Due date (Ascending)":"Duedate",
+    "Due day (Ascending)":"Dueday",
+    "Ageing (High to low)":"Ageing",
+    "Total Overdue Amount (High to low)":"TotalOverdueAmt"
+  };
+
 }

@@ -17,18 +17,22 @@ import "fc_capture_options.dart";
 
 class ImageCaptureWidget extends StatefulWidget {
   final String title;
+  final String subTitle;
   final List<XFile> imageList;
   final Function(List<XFile>) onCaptureSuccess;
   final Function(List<XFile>) onImageDeleted;
   late ImageSource imageSource;
+  final bool isCameraOnly;
 
-  ImageCaptureWidget({
-    Key? key,
-    required this.title,
-    required this.imageList,
-    required this.onCaptureSuccess,
-    required this.onImageDeleted,
-  }) : super(key: key);
+  ImageCaptureWidget(
+      {Key? key,
+      required this.title,
+      required this.subTitle,
+      required this.imageList,
+      required this.onCaptureSuccess,
+      required this.onImageDeleted,
+      this.isCameraOnly = false})
+      : super(key: key);
 
   @override
   State<ImageCaptureWidget> createState() => _ImageCaptureWidgetState();
@@ -56,7 +60,13 @@ class _ImageCaptureWidgetState extends State<ImageCaptureWidget> {
       children: [
         widget.imageList.isNotEmpty == true
             ? ImageGalleryWidget(
-                widget.imageList, widget.title, _showBottomSheet, (index) {
+                widget.imageList,
+                widget.title,
+                widget.subTitle,
+                isCameraOnly: widget.isCameraOnly,
+                onImageButtonPressed: (context, imageSource) =>
+                    _onImageButtonPressed(context, imageSource!),
+                _showBottomSheet, (index) {
                 widget.imageList.removeAt(index);
                 widget.onImageDeleted(widget.imageList);
               })
@@ -67,7 +77,10 @@ class _ImageCaptureWidgetState extends State<ImageCaptureWidget> {
                 borderType: BorderType.RRect,
                 radius: Radius.circular(Constants.kPadding8),
                 child: ClipRRect(
-                    child: EmptyCaptureWidget(widget.title, _showBottomSheet)),
+                    child: EmptyCaptureWidget(widget.title, _showBottomSheet,
+                        isCameraOnly: widget.isCameraOnly,
+                        onImageButtonPressed: (context, imageSource) =>
+                            _onImageButtonPressed(context, imageSource!))),
               ),
       ],
     );
@@ -132,12 +145,15 @@ class _ImageCaptureWidgetState extends State<ImageCaptureWidget> {
 class ImageGalleryWidget extends StatefulWidget {
   final List<XFile> imageList;
   final String title;
+  final String subTitle;
+  final bool? isCameraOnly;
+  final Function(BuildContext, ImageSource? imageSource)? onImageButtonPressed;
   final Function(BuildContext) onCaptureImageCLicked;
   final Function(int index) onImageDeleted;
 
-  ImageGalleryWidget(this.imageList, this.title, this.onCaptureImageCLicked,
-      this.onImageDeleted,
-      {super.key});
+  ImageGalleryWidget(this.imageList, this.title, this.subTitle,
+      this.onCaptureImageCLicked, this.onImageDeleted,
+      {super.key, this.isCameraOnly, this.onImageButtonPressed});
 
   @override
   State<ImageGalleryWidget> createState() => _ImageGalleryWidgetState();
@@ -264,7 +280,11 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
         ),
         GestureDetector(
           onTap: () {
-            widget.onCaptureImageCLicked(context);
+            if (widget.isCameraOnly!) {
+              widget.onImageButtonPressed!(context, ImageSource.camera);
+            } else {
+              widget.onCaptureImageCLicked(context);
+            }
           },
           child: widget.imageList.length < 4
               ? Row(
@@ -280,7 +300,7 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                       ),
                     ),
                     Text(
-                      kCaptureAdditionalImages,
+                      widget.subTitle,
                       style: TextStyle(
                           color: Colors.lightBlue,
                           fontFamily: AppFonts.georamaMedium12.fontFamily,
@@ -319,9 +339,12 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
 
 class EmptyCaptureWidget extends StatelessWidget {
   final String title;
+  final bool? isCameraOnly;
   final Function(BuildContext) onCaptureImageCLicked;
+  final Function(BuildContext, ImageSource? imageSource)? onImageButtonPressed;
 
-  EmptyCaptureWidget(this.title, this.onCaptureImageCLicked, {super.key});
+  EmptyCaptureWidget(this.title, this.onCaptureImageCLicked,
+      {super.key, this.isCameraOnly, this.onImageButtonPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -369,7 +392,11 @@ class EmptyCaptureWidget extends StatelessWidget {
         TextButton(
           key: ValueKey('onEmptyImageCapture'),
           onPressed: () {
-            onCaptureImageCLicked(context);
+            if (isCameraOnly!) {
+              onImageButtonPressed!(context, ImageSource.camera);
+            } else {
+              onCaptureImageCLicked(context);
+            }
           },
           child: Text(
             kAdd,

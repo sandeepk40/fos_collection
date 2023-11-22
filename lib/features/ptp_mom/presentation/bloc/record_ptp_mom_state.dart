@@ -44,6 +44,7 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
   final ContactNumberEntity? selectContactEntity;
 
   final String? comments;
+  final String? mentionText;
 
   final List<String>? haveYouSeenVehicleOptions;
   final String? selectedVehicleSeenOption;
@@ -55,6 +56,7 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
   final PTPMOMCommonDataOfflineModelEntity? selectProofOfVisitEntity;
 
   final List<XFile> selectedVehicleImages;
+  final List<XFile> selectedProofOfImages;
 
   final bool? showLoader;
   final bool isSubmitEnable;
@@ -79,6 +81,7 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
     required this.contactEntities,
     this.selectContactEntity,
     this.comments,
+    this.mentionText,
     required this.haveYouSeenVehicleOptions,
     this.selectedVehicleSeenOption,
     required this.vehicleWithEntities,
@@ -86,6 +89,7 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
     required this.selectedVehicleImages,
     required this.proofOfVisitEntities,
     this.selectProofOfVisitEntity,
+    required this.selectedProofOfImages,
     this.isSubmitEnable = false,
     this.showMessage,
     this.showLoader,
@@ -111,6 +115,7 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
         contactEntities,
         selectContactEntity,
         comments,
+        mentionText,
         haveYouSeenVehicleOptions,
         selectedVehicleSeenOption,
         subDispositionEntities,
@@ -118,6 +123,7 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
         selectedVehicleImages,
         proofOfVisitEntities,
         selectProofOfVisitEntity,
+        selectedProofOfImages,
         isSubmitEnable,
         showMessage,
         showLoader,

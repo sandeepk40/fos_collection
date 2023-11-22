@@ -65,6 +65,7 @@ void main() {
             vehicleWithEntities: [],
             selectedVehicleImages: [],
             proofOfVisitEntities: [],
+            selectedProofOfImages: [],
           ));
       //act
       await tester.pumpWidget(makeTestableWidget(
@@ -98,6 +99,7 @@ void main() {
             vehicleWithEntities: [],
             selectedVehicleImages: [],
             proofOfVisitEntities: [],
+            selectedProofOfImages: [],
           ));
       //act
       await tester.pumpWidget(makeTestableWidget(
@@ -133,6 +135,7 @@ void main() {
             vehicleWithEntities: [],
             selectedVehicleImages: [],
             proofOfVisitEntities: [],
+            selectedProofOfImages: [],
           ));
       bloc_test.whenListen(
           bloc,
@@ -148,6 +151,7 @@ void main() {
               vehicleWithEntities: [],
               selectedVehicleImages: [],
               proofOfVisitEntities: [],
+              selectedProofOfImages: [],
               recordPtpMomAlert: RecordPtpMomAlert(true, "", ""),
             )
           ]));
@@ -183,6 +187,7 @@ void main() {
             vehicleWithEntities: [],
             selectedVehicleImages: [],
             proofOfVisitEntities: [],
+            selectedProofOfImages: [],
           ));
       //act
       await tester.pumpWidget(makeTestableWidget(
@@ -215,6 +220,7 @@ void main() {
             vehicleWithEntities: [],
             selectedVehicleImages: [],
             proofOfVisitEntities: [],
+            selectedProofOfImages: [],
             showLoader: true,
           ));
       //act
@@ -250,6 +256,7 @@ void main() {
             vehicleWithEntities: [],
             selectedVehicleImages: [],
             proofOfVisitEntities: [],
+            selectedProofOfImages: [],
           ));
       //act
       await tester.pumpWidget(makeTestableWidget(
@@ -294,6 +301,7 @@ void main() {
                 PTPMOMCommonDataOfflineModelEntity("Customer"),
             selectedVehicleImages: [XFile("test/resources/test_image.png")],
             proofOfVisitEntities: [],
+            selectedProofOfImages: [],
           ));
       //act
       await tester.pumpWidget(makeTestableWidget(
@@ -336,6 +344,7 @@ void main() {
             vehicleWithEntities: [],
             selectedVehicleImages: [],
             proofOfVisitEntities: [],
+            selectedProofOfImages: [],
           ));
       //act
       await tester.pumpWidget(makeTestableWidget(
@@ -382,6 +391,7 @@ void main() {
             proofOfVisitEntities: [],
             selectProofOfVisitEntity:
                 PTPMOMCommonDataOfflineModelEntity(kOther),
+            selectedProofOfImages: [],
           ));
       //act
       await tester.pumpWidget(makeTestableWidget(

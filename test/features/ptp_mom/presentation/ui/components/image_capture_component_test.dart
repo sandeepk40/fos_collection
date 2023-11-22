@@ -26,6 +26,7 @@ void main() {
         imageList: selectedVehicleImages,
         onCaptureSuccess: (imageList) {},
         onImageDeleted: (imageList) {},
+        subTitle: "",
       ),
     );
   }

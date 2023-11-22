@@ -541,13 +541,15 @@ class PTPWidgetList extends StatelessWidget {
           ));
           break;
         case PTPMoMFields.pleaseMention:
-          widgetList.add(PleaseMentionWidget());
+          widgetList.add(PleaseMentionWidget(state: state));
           break;
         case PTPMoMFields.proofOfVisitType:
           widgetList.add(ProofOfVisitTypeWidget(state: state));
           break;
         case PTPMoMFields.imageProof:
-          widgetList.add(ImageProofVisitTypeWidget());
+          widgetList.add(ImageProofVisitTypeWidget(
+            state: state,
+          ));
           break;
         case PTPMoMFields.haveYouSeenVehicle:
           widgetList.add(
@@ -808,8 +810,9 @@ class AddCommentWidget extends StatelessWidget {
     return TextAreaWithCharacterCountWidget(
       textEditingController: addCommentTextController,
       maxLength: kAddCommentsMaxLength,
-      maxLines:
-          kAddCommentsMinLength, // set more than 1 if textarea is required
+      maxLines: kAddCommentsMinLength,
+      isMandatory: false,
+      labelText: kAddComments, // set more than 1 if textarea is required
       onSelected: (selectedValue) {
         context.read<RecordPtpMomBloc>().add(
               PtpMomFieldChangeEvent(
@@ -907,6 +910,7 @@ class VehicleImageWidget extends StatelessWidget {
       padding: const EdgeInsets.all(Constants.kPadding20),
       child: ImageCaptureWidget(
         title: kVehicleImage,
+        subTitle: kCaptureAdditionalVehicleImages,
         imageList: state.selectedVehicleImages,
         onCaptureSuccess: (imageList) {
           // use this list for getting selected images
@@ -1028,7 +1032,9 @@ class ProofOfVisitTypeWidget extends StatelessWidget {
 }
 
 class ImageProofVisitTypeWidget extends StatelessWidget {
-  const ImageProofVisitTypeWidget({super.key});
+  const ImageProofVisitTypeWidget({super.key, required this.state});
+
+  final PtpMomFieldChangeState state;
 
   @override
   Widget build(BuildContext context) {
@@ -1036,27 +1042,53 @@ class ImageProofVisitTypeWidget extends StatelessWidget {
       padding: const EdgeInsets.all(Constants.kPadding20),
       child: ImageCaptureWidget(
         title: kImageProof,
-        imageList: [],
+        subTitle: kCaptureAdditionalImages,
+        isCameraOnly: true,
+        imageList: state.selectedProofOfImages,
         onCaptureSuccess: (imageList) {
           // use this list for getting selected images
           debugPrint(imageList[0].path.toString());
+          context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
+                selectField: PtpMomFieldSelect.proofIfImages,
+                selectedProofOfImages: imageList,
+              ));
         },
-        onImageDeleted: (imageList) {},
+        onImageDeleted: (imageList) {
+          context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
+            selectField: PtpMomFieldSelect.proofIfImages,
+            selectedVehicleImages: imageList,
+          ));
+        },
       ),
     );
   }
 }
 
 class PleaseMentionWidget extends StatelessWidget {
-  const PleaseMentionWidget({super.key});
+  final PtpMomFieldChangeState state;
+
+  PleaseMentionWidget({super.key, required this.state});
+
+  final TextEditingController pleaseMentionTextController =
+      TextEditingController();
 
   @override
   Widget build(BuildContext context) {
-    return OutlinedTextFieldWidget(
-      hintText: "I am a hint text",
-      labelText: kPleaseMention,
+    pleaseMentionTextController.text = state.mentionText ?? "";
+    return TextAreaWithCharacterCountWidget(
+      textEditingController: pleaseMentionTextController,
+      maxLength: kAddCommentsMaxLength,
+      maxLines: kAddMentionTextMinLength,
       isMandatory: true,
-      textEditingController: TextEditingController(),
+      labelText: kPleaseMention, // set more than 1 if textarea is required
+      onSelected: (selectedValue) {
+        context.read<RecordPtpMomBloc>().add(
+              PtpMomFieldChangeEvent(
+                selectField: PtpMomFieldSelect.mentionText,
+                mentionText: selectedValue,
+              ),
+            );
+      },
     );
   }
 }

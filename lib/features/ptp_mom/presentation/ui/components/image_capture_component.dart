@@ -31,7 +31,7 @@ class ImageCaptureWidget extends StatefulWidget {
       required this.imageList,
       required this.onCaptureSuccess,
       required this.onImageDeleted,
-      this.toolTiptext,
+      this.toolTiptext = "",
       this.isCameraOnly = false})
       : super(key: key);
 

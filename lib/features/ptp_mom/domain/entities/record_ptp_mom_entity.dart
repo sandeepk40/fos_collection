@@ -16,8 +16,6 @@ enum PtpMomWhichForm {
   followupVisit,
   customerNonContactableCall,
   customerNonContactableVisit,
-  customerNonContactableWithVehicleVisit,
-  customerNonContactableDoorLockedVisit,
   willNotPayCall,
   canNotPayCall,
   willNotPayVisit,
@@ -139,26 +137,7 @@ class RecordPtpMomEntity with EquatableMixin {
         selectPersonContactedEntity != null &&
         selectDispositionEntity != null &&
         selectDispositionEntity!.name == kCustomerNonContactble &&
-        selectSubDispositionEntity != null &&
-        selectSubDispositionEntity!.name == kDoorLocked &&
-        selectProofOfVisitEntity != null) {
-      return PtpMomWhichForm.customerNonContactableDoorLockedVisit;
-    } else if (selectModeOfContact == kVisit &&
-        selectPersonContactedEntity != null &&
-        selectDispositionEntity != null &&
-        selectDispositionEntity!.name == kCustomerNonContactble &&
-        selectSubDispositionEntity != null &&
-        (selectSubDispositionEntity!.name == kCustomerShifted ||
-            selectSubDispositionEntity!.name == kAddressNotFoundText ||
-            selectSubDispositionEntity!.name ==
-                kCustomerAndVehicleNotTraceable)) {
-      return PtpMomWhichForm.customerNonContactableVisit;
-    } else if (selectModeOfContact == kVisit &&
-        selectPersonContactedEntity != null &&
-        selectDispositionEntity != null &&
-        selectDispositionEntity!.name == kCustomerNonContactble &&
-        selectSubDispositionEntity != null &&
-        selectedVehicleSeenOption != null) {
+        selectSubDispositionEntity != null) {
       return PtpMomWhichForm.customerNonContactableVisit;
     } else if (selectModeOfContact == kCall &&
         selectDispositionEntity != null &&
@@ -182,7 +161,6 @@ class RecordPtpMomEntity with EquatableMixin {
         selectPersonContactedEntity != null &&
         selectSubDispositionEntity != null) {
       return PtpMomWhichForm.canNotPayVisit;
-      return PtpMomWhichForm.customerNonContactableWithVehicleVisit;
     }
 
     return null;

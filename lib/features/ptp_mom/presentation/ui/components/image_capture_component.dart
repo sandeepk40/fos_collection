@@ -347,7 +347,8 @@ class EmptyCaptureWidget extends StatelessWidget {
               verticalOffset: 5,
               preferBelow: false,
               child: Icon(
-                FOSIcons.error_icon,
+                color: context.getColor(AppColor.secondary_blue),
+                FOSIcons.info_blue,
                 size: Constants.kPadding26,
               ),
             )

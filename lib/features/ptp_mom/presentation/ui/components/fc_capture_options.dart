@@ -8,7 +8,6 @@ import 'package:flutter/material.dart';
 import "../../../../../core/constants/app_colors.dart";
 import "../../../../../core/constants/app_strings.dart";
 
-
 class FcCaptureOptionsWidget extends StatefulWidget {
   final List<String> listOptions;
   final Function(String) onOptionSelection;
@@ -17,8 +16,7 @@ class FcCaptureOptionsWidget extends StatefulWidget {
       {super.key, required this.listOptions, required this.onOptionSelection});
 
   @override
-  State<FcCaptureOptionsWidget> createState() =>
-      _CaptureOptionsWidgetState();
+  State<FcCaptureOptionsWidget> createState() => _CaptureOptionsWidgetState();
 }
 
 class _CaptureOptionsWidgetState extends State<FcCaptureOptionsWidget> {
@@ -26,7 +24,7 @@ class _CaptureOptionsWidgetState extends State<FcCaptureOptionsWidget> {
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: Padding(
-        padding:  EdgeInsets.all(Constants.kPadding20),
+        padding: EdgeInsets.all(Constants.kPadding20),
         child: Wrap(
           children: [
             Row(
@@ -44,11 +42,11 @@ class _CaptureOptionsWidgetState extends State<FcCaptureOptionsWidget> {
                 ),
                 IconButton(
                   icon: Icon(
-                    FOSIcons.close,
+                    //FOSIcons.close,
+                    FOSIcons.cancel,
                     color: context.getColor(AppColor.primary_dark_grey),
                   ),
                   onPressed: () {
-
                     Navigator.of(context).pop();
                   },
                 )
@@ -72,8 +70,7 @@ class _CaptureOptionsWidgetState extends State<FcCaptureOptionsWidget> {
                     onTap: () {
                       selectedOption(index, context);
                     },
-                    child: ListTile(title: Text(widget.listOptions[index]))
-                );
+                    child: ListTile(title: Text(widget.listOptions[index])));
               },
               shrinkWrap: true,
               // physics: NeverScrollableScrollPhysics(),

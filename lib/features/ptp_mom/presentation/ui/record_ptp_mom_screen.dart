@@ -1,4 +1,5 @@
 import "package:dls/assets/app_asset.dart";
+import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_currency_widget.dart";
@@ -33,6 +34,7 @@ import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_da
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_time_component_widget.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_text_field_widget.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/textarea_with_character_count.dart";
+import "package:localization/localization.dart";
 
 class RecordPtpMomScreen extends StatefulWidget {
   final bool isFromLandingPage;
@@ -68,7 +70,7 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
             semanticLabel: "backButton",
           ),
           onPressed: () {
-            Navigator.of(context).pop();
+            _onBackButtonPopup();
           },
         ),
         trailingIcons: [
@@ -211,6 +213,38 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
           }
         },
       ),
+    );
+  }
+
+  void _onBackButtonPopup() {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return DialogBoxWidget(
+          image: AppAsset.generic_loader,
+          title: "Alert",
+          subTitle: RichText(
+            textAlign: TextAlign.center,
+            text: TextSpan(
+                text:
+                    "You have unsaved information. Are you sure you want to go back?",
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontSize: Constants.kSize16,
+                    color: context.getColor(AppColor.primary_dark_grey))),
+          ),
+          primaryButtonTitle: getTranslated(context, "ok_text"),
+          onPrimaryButtonClick: () {
+            //appRouter.popUntilRoot();
+            Navigator.of(context).pop();
+            Navigator.of(context).pop();
+          },
+          secondaryButtonTitle: getTranslated(context, "cancel"),
+          onSecondaryButtonClick: () {
+            Navigator.of(context).pop();
+          },
+        );
+      },
+      barrierDismissible: false,
     );
   }
 }
@@ -465,13 +499,15 @@ class PTPWidgetList extends StatelessWidget {
           ));
           break;
         case PTPMoMFields.pleaseMention:
-          widgetList.add(PleaseMentionWidget());
+          widgetList.add(PleaseMentionWidget(state: state));
           break;
         case PTPMoMFields.proofOfVisitType:
           widgetList.add(ProofOfVisitTypeWidget(state: state));
           break;
         case PTPMoMFields.imageProof:
-          widgetList.add(ImageProofVisitTypeWidget());
+          widgetList.add(ImageProofVisitTypeWidget(
+            state: state,
+          ));
           break;
         case PTPMoMFields.haveYouSeenVehicle:
           widgetList.add(
@@ -735,8 +771,9 @@ class AddCommentWidget extends StatelessWidget {
     return TextAreaWithCharacterCountWidget(
       textEditingController: addCommentTextController,
       maxLength: kAddCommentsMaxLength,
-      maxLines:
-          kAddCommentsMinLength, // set more than 1 if textarea is required
+      maxLines: kAddCommentsMinLength,
+      isMandatory: false,
+      labelText: kAddComments, // set more than 1 if textarea is required
       onSelected: (selectedValue) {
         context.read<RecordPtpMomBloc>().add(
               PtpMomFieldChangeEvent(
@@ -841,16 +878,24 @@ class InsuranceClaimFormImageWidget extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.all(Constants.kPadding20),
       child: ImageCaptureWidget(
-          title: kInsuranceClaimForm,
-          imageList: state.selectedInsuranceClaimFormImages,
-          onCaptureSuccess: (imageList) {
-            // use this list for getting selected images
-            debugPrint(imageList[0].path.toString());
-            context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
-                  selectField: PtpMomFieldSelect.insuranceClaimFormImages,
-                  selectedInsuranceClaimFormImages: imageList,
-                ));
-          }),
+        title: kInsuranceClaimForm,
+        subTitle: "",
+        imageList: state.selectedInsuranceClaimFormImages,
+        onCaptureSuccess: (imageList) {
+          // use this list for getting selected images
+          debugPrint(imageList[0].path.toString());
+          context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
+                selectField: PtpMomFieldSelect.insuranceClaimFormImages,
+                selectedInsuranceClaimFormImages: imageList,
+              ));
+        },
+        onImageDeleted: (imageList) {
+          context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
+                selectField: PtpMomFieldSelect.insuranceClaimFormImages,
+                selectedInsuranceClaimFormImages: imageList,
+              ));
+        },
+      ),
     );
   }
 }
@@ -898,16 +943,24 @@ class VehicleImageWidget extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.all(Constants.kPadding20),
       child: ImageCaptureWidget(
-          title: kVehicleImage,
-          imageList: state.selectedVehicleImages,
-          onCaptureSuccess: (imageList) {
-            // use this list for getting selected images
-            debugPrint(imageList[0].path.toString());
-            context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
-                  selectField: PtpMomFieldSelect.vehicleImages,
-                  selectedVehicleImages: imageList,
-                ));
-          }),
+        title: kVehicleImage,
+        subTitle: kCaptureAdditionalVehicleImages,
+        imageList: state.selectedVehicleImages,
+        onCaptureSuccess: (imageList) {
+          // use this list for getting selected images
+          debugPrint(imageList[0].path.toString());
+          context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
+                selectField: PtpMomFieldSelect.vehicleImages,
+                selectedVehicleImages: imageList,
+              ));
+        },
+        onImageDeleted: (imageList) {
+          context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
+                selectField: PtpMomFieldSelect.vehicleImages,
+                selectedVehicleImages: imageList,
+              ));
+        },
+      ),
     );
   }
 }
@@ -1013,7 +1066,9 @@ class ProofOfVisitTypeWidget extends StatelessWidget {
 }
 
 class ImageProofVisitTypeWidget extends StatelessWidget {
-  const ImageProofVisitTypeWidget({super.key});
+  const ImageProofVisitTypeWidget({super.key, required this.state});
+
+  final PtpMomFieldChangeState state;
 
   @override
   Widget build(BuildContext context) {
@@ -1021,10 +1076,22 @@ class ImageProofVisitTypeWidget extends StatelessWidget {
       padding: const EdgeInsets.all(Constants.kPadding20),
       child: ImageCaptureWidget(
         title: kImageProof,
-        imageList: [],
+        subTitle: kCaptureAdditionalImages,
+        isCameraOnly: true,
+        imageList: state.selectedProofOfImages,
         onCaptureSuccess: (imageList) {
           // use this list for getting selected images
           debugPrint(imageList[0].path.toString());
+          context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
+                selectField: PtpMomFieldSelect.proofIfImages,
+                selectedProofOfImages: imageList,
+              ));
+        },
+        onImageDeleted: (imageList) {
+          context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
+                selectField: PtpMomFieldSelect.proofIfImages,
+                selectedVehicleImages: imageList,
+              ));
         },
       ),
     );
@@ -1032,15 +1099,30 @@ class ImageProofVisitTypeWidget extends StatelessWidget {
 }
 
 class PleaseMentionWidget extends StatelessWidget {
-  const PleaseMentionWidget({super.key});
+  final PtpMomFieldChangeState state;
+
+  PleaseMentionWidget({super.key, required this.state});
+
+  final TextEditingController pleaseMentionTextController =
+      TextEditingController();
 
   @override
   Widget build(BuildContext context) {
-    return OutlinedTextFieldWidget(
-      hintText: "I am a hint text",
-      labelText: kPleaseMention,
+    pleaseMentionTextController.text = state.mentionText ?? "";
+    return TextAreaWithCharacterCountWidget(
+      textEditingController: pleaseMentionTextController,
+      maxLength: kAddCommentsMaxLength,
+      maxLines: kAddMentionTextMinLength,
       isMandatory: true,
-      textEditingController: TextEditingController(),
+      labelText: kPleaseMention, // set more than 1 if textarea is required
+      onSelected: (selectedValue) {
+        context.read<RecordPtpMomBloc>().add(
+              PtpMomFieldChangeEvent(
+                selectField: PtpMomFieldSelect.mentionText,
+                mentionText: selectedValue,
+              ),
+            );
+      },
     );
   }
 }

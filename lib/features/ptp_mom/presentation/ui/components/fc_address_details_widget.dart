@@ -27,7 +27,8 @@ class FcAddressDetailsWidget extends StatelessWidget {
         children: [
           IconButton(
             icon: Icon(
-              FOSIcons.place_black_24dp,
+              //FOSIcons.place_black_24dp,
+              FOSIcons.whatsapp_icon,
               color: context.getColor(AppColor.primary_dark_grey),
             ),
             onPressed: () {

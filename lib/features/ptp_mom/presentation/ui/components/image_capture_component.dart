@@ -17,15 +17,21 @@ import "fc_capture_options.dart";
 
 class ImageCaptureWidget extends StatefulWidget {
   final String title;
+  final String subTitle;
   final List<XFile> imageList;
-  Function(List<XFile>)? onCaptureSuccess;
+  final Function(List<XFile>) onCaptureSuccess;
+  final Function(List<XFile>) onImageDeleted;
   late ImageSource imageSource;
+  final bool isCameraOnly;
 
   ImageCaptureWidget(
       {Key? key,
       required this.title,
+      required this.subTitle,
       required this.imageList,
-      this.onCaptureSuccess})
+      required this.onCaptureSuccess,
+      required this.onImageDeleted,
+      this.isCameraOnly = false})
       : super(key: key);
 
   @override
@@ -54,7 +60,16 @@ class _ImageCaptureWidgetState extends State<ImageCaptureWidget> {
       children: [
         widget.imageList.isNotEmpty == true
             ? ImageGalleryWidget(
-                widget.imageList, widget.title, _showBottomSheet)
+                widget.imageList,
+                widget.title,
+                widget.subTitle,
+                isCameraOnly: widget.isCameraOnly,
+                onImageButtonPressed: (context, imageSource) =>
+                    _onImageButtonPressed(context, imageSource!),
+                _showBottomSheet, (index) {
+                widget.imageList.removeAt(index);
+                widget.onImageDeleted(widget.imageList);
+              })
             : DottedBorder(
                 dashPattern: [6, 6],
                 color: AppColors.primaryBackgroundGrey,
@@ -62,7 +77,10 @@ class _ImageCaptureWidgetState extends State<ImageCaptureWidget> {
                 borderType: BorderType.RRect,
                 radius: Radius.circular(Constants.kPadding8),
                 child: ClipRRect(
-                    child: EmptyCaptureWidget(widget.title, _showBottomSheet)),
+                    child: EmptyCaptureWidget(widget.title, _showBottomSheet,
+                        isCameraOnly: widget.isCameraOnly,
+                        onImageButtonPressed: (context, imageSource) =>
+                            _onImageButtonPressed(context, imageSource!))),
               ),
       ],
     );
@@ -127,10 +145,15 @@ class _ImageCaptureWidgetState extends State<ImageCaptureWidget> {
 class ImageGalleryWidget extends StatefulWidget {
   final List<XFile> imageList;
   final String title;
+  final String subTitle;
+  final bool? isCameraOnly;
+  final Function(BuildContext, ImageSource? imageSource)? onImageButtonPressed;
   final Function(BuildContext) onCaptureImageCLicked;
+  final Function(int index) onImageDeleted;
 
-  ImageGalleryWidget(this.imageList, this.title, this.onCaptureImageCLicked,
-      {super.key});
+  ImageGalleryWidget(this.imageList, this.title, this.subTitle,
+      this.onCaptureImageCLicked, this.onImageDeleted,
+      {super.key, this.isCameraOnly, this.onImageButtonPressed});
 
   @override
   State<ImageGalleryWidget> createState() => _ImageGalleryWidgetState();
@@ -156,22 +179,31 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                           popList: [kDelete],
                           onItemSelected: (value) {
                             if (widget.imageList.isNotEmpty) {
-                              widget.imageList.removeAt(0);
+                              widget.onImageDeleted(0);
                             }
                           }),
                     ),
                     Container(
-                        width: double.infinity,
-                        height: Constants.kSize128,
-                        decoration: BoxDecoration(
-                          image: DecorationImage(
-                            image: FileImage(
-                              File(widget.imageList[0].path),
-                            ),
-                            fit: BoxFit.cover,
-                          ),
+                      width: double.infinity,
+                      height: Constants.kSize128,
+                      // decoration: BoxDecoration(
+                      //   image: DecorationImage(
+                      //     image: FileImage(
+                      //       File(widget.imageList[0].path),
+                      //     ),
+                      //     fit: BoxFit.cover,
+                      //   ),
+                      // ),
+                      child: ClipRRect(
+                        child: Image.memory(
+                          File(widget.imageList[0].path).readAsBytesSync() ??
+                              Uint8List(0),
+                          width: double.infinity,
+                          height: double.infinity,
+                          fit: BoxFit.cover,
                         ),
-                        child: SizedBox()),
+                      ),
+                    ),
                     SizedBox(
                         height: Constants.kPadding40,
                         child: Center(
@@ -208,29 +240,36 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                                 popList: [kDelete],
                                 onItemSelected: (value) {
                                   setState(() {
-                                    widget.imageList.removeAt(index);
+                                    widget.onImageDeleted(index);
                                   });
                                 }),
                           ]),
                           Container(
                               width: double.infinity,
                               height: Constants.kSize70,
-                              decoration: BoxDecoration(
-                                image: DecorationImage(
-                                  image: FileImage(
-                                    File(widget.imageList[index].path),
-                                  ),
+                              // decoration: BoxDecoration(
+                              //   image: DecorationImage(
+                              //     image: FileImage(
+                              //       File(widget.imageList[index].path),
+                              //     ),
+                              //     fit: BoxFit.cover,
+                              //   ),
+                              // ),
+                              child:  ClipRRect(
+                                child: Image.memory(
+                                  File(widget.imageList[index].path).readAsBytesSync() ??
+                                      Uint8List(0),
+                                  width: double.infinity,
+                                  height: double.infinity,
                                   fit: BoxFit.cover,
                                 ),
-                              ),
-                              child: SizedBox()),
+                              ),),
                           ButtonBar(
                             children: [
-                              Expanded(
-                                  child: Text(
+                              Text(
                                 widget.imageList[index].name,
                                 overflow: TextOverflow.ellipsis,
-                              )),
+                              ),
                             ],
                           )
                         ],
@@ -241,7 +280,11 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
         ),
         GestureDetector(
           onTap: () {
-            widget.onCaptureImageCLicked(context);
+            if (widget.isCameraOnly!) {
+              widget.onImageButtonPressed!(context, ImageSource.camera);
+            } else {
+              widget.onCaptureImageCLicked(context);
+            }
           },
           child: widget.imageList.length < 4
               ? Row(
@@ -257,7 +300,7 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                       ),
                     ),
                     Text(
-                      kCaptureAdditionalImages,
+                      widget.subTitle,
                       style: TextStyle(
                           color: Colors.lightBlue,
                           fontFamily: AppFonts.georamaMedium12.fontFamily,
@@ -296,9 +339,12 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
 
 class EmptyCaptureWidget extends StatelessWidget {
   final String title;
+  final bool? isCameraOnly;
   final Function(BuildContext) onCaptureImageCLicked;
+  final Function(BuildContext, ImageSource? imageSource)? onImageButtonPressed;
 
-  EmptyCaptureWidget(this.title, this.onCaptureImageCLicked, {super.key});
+  EmptyCaptureWidget(this.title, this.onCaptureImageCLicked,
+      {super.key, this.isCameraOnly, this.onImageButtonPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -324,7 +370,7 @@ class EmptyCaptureWidget extends StatelessWidget {
               verticalOffset: 5,
               preferBelow: false,
               child: Icon(
-                FOSIcons.info_blue,
+                FOSIcons.error_icon,
                 size: Constants.kPadding26,
               ),
             )
@@ -343,10 +389,13 @@ class EmptyCaptureWidget extends StatelessWidget {
           ),
         ),
         TextButton(
+          key: ValueKey('onEmptyImageCapture'),
           onPressed: () {
-            debugPrint("on click ");
-
-            onCaptureImageCLicked(context);
+            if (isCameraOnly!) {
+              onImageButtonPressed!(context, ImageSource.camera);
+            } else {
+              onCaptureImageCLicked(context);
+            }
           },
           child: Text(
             kAdd,

@@ -9,14 +9,18 @@ class TextAreaWithCharacterCountWidget extends StatefulWidget {
   TextEditingController? textEditingController;
   int? maxLength;
   int maxLines;
+  String? labelText;
+  bool? isMandatory;
 
-  TextAreaWithCharacterCountWidget({
-    Key? key,
-    this.onSelected,
-    this.maxLength,
-    this.maxLines=0,
-    this.textEditingController,
-  }) : super(key: key);
+  TextAreaWithCharacterCountWidget(
+      {Key? key,
+      this.onSelected,
+      this.maxLength,
+      this.maxLines = 0,
+      this.textEditingController,
+      this.labelText,
+      this.isMandatory})
+      : super(key: key);
 
   @override
   State<TextAreaWithCharacterCountWidget> createState() =>
@@ -34,16 +38,16 @@ class TextAreaWithCharacterCountWidgetState
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         OutlinedTextFieldWidget(
-          isMandatory: false,
+          isMandatory: widget.isMandatory!,
           maxLines: widget.maxLines,
           maxChars: widget.maxLength,
           onChanged: (value) {
             setState(() {
-            count = value.length;
-            widget.onSelected?.call(value);
+              count = value.length;
+              widget.onSelected?.call(value);
             });
           },
-          labelText: "Add Comments",
+          labelText: widget.labelText!,
           hintText: "",
           editEnabled: true,
           textEditingController: widget.textEditingController!,

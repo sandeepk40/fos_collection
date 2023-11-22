@@ -7,6 +7,7 @@ class _PTPMOMDispositionDataDB {
   late String id;
 
   late String name;
+  late String actionCode;
   late List<_PTPMOMSubDispositionDataDB> subDispositionData;
 }
 
@@ -16,5 +17,6 @@ class _PTPMOMSubDispositionDataDB {
   late String id;
 
   late String name;
+  late String actionCode;
   late String contactMode;
 }

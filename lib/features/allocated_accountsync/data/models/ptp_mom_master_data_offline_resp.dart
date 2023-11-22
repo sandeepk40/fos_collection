@@ -61,11 +61,15 @@ class DispositionDataOfflineModelResp {
   @JsonKey(name: "name")
   late String? name;
 
+  @JsonKey(name: "actionCode")
+  late String? actionCode;
+
   @JsonKey(name: "subDisposition")
   late List<SubDispositionDataOfflineModelResp>? subDispositionData;
 
   DispositionDataOfflineModelResp({
     required this.name,
+    required this.actionCode,
     required this.subDispositionData,
   });
 
@@ -81,11 +85,15 @@ class SubDispositionDataOfflineModelResp {
   @JsonKey(name: "name")
   late String? name;
 
+  @JsonKey(name: "actionCode")
+  late String? actionCode;
+
   @JsonKey(name: "contactMode")
   late String? contactMode;
 
   SubDispositionDataOfflineModelResp({
     required this.name,
+    required this.actionCode,
     required this.contactMode,
   });
 

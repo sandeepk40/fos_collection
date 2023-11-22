@@ -10,11 +10,13 @@ class PTPMOMDispositionDataDB extends _PTPMOMDispositionDataDB
     with RealmEntity, RealmObjectBase, RealmObject {
   PTPMOMDispositionDataDB(
     String id,
-    String name, {
+    String name,
+    String actionCode, {
     Iterable<PTPMOMSubDispositionDataDB> subDispositionData = const [],
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'name', name);
+    RealmObjectBase.set(this, 'actionCode', actionCode);
     RealmObjectBase.set<RealmList<PTPMOMSubDispositionDataDB>>(
         this,
         'subDispositionData',
@@ -32,6 +34,13 @@ class PTPMOMDispositionDataDB extends _PTPMOMDispositionDataDB
   String get name => RealmObjectBase.get<String>(this, 'name') as String;
   @override
   set name(String value) => RealmObjectBase.set(this, 'name', value);
+
+  @override
+  String get actionCode =>
+      RealmObjectBase.get<String>(this, 'actionCode') as String;
+  @override
+  set actionCode(String value) =>
+      RealmObjectBase.set(this, 'actionCode', value);
 
   @override
   RealmList<PTPMOMSubDispositionDataDB> get subDispositionData =>
@@ -58,6 +67,7 @@ class PTPMOMDispositionDataDB extends _PTPMOMDispositionDataDB
         'PTPMOMDispositionDataDB', [
       SchemaProperty('id', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('name', RealmPropertyType.string),
+      SchemaProperty('actionCode', RealmPropertyType.string),
       SchemaProperty('subDispositionData', RealmPropertyType.object,
           linkTarget: 'PTPMOMSubDispositionDataDB',
           collectionType: RealmCollectionType.list),
@@ -70,10 +80,12 @@ class PTPMOMSubDispositionDataDB extends _PTPMOMSubDispositionDataDB
   PTPMOMSubDispositionDataDB(
     String id,
     String name,
+    String actionCode,
     String contactMode,
   ) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'name', name);
+    RealmObjectBase.set(this, 'actionCode', actionCode);
     RealmObjectBase.set(this, 'contactMode', contactMode);
   }
 
@@ -88,6 +100,13 @@ class PTPMOMSubDispositionDataDB extends _PTPMOMSubDispositionDataDB
   String get name => RealmObjectBase.get<String>(this, 'name') as String;
   @override
   set name(String value) => RealmObjectBase.set(this, 'name', value);
+
+  @override
+  String get actionCode =>
+      RealmObjectBase.get<String>(this, 'actionCode') as String;
+  @override
+  set actionCode(String value) =>
+      RealmObjectBase.set(this, 'actionCode', value);
 
   @override
   String get contactMode =>
@@ -112,6 +131,7 @@ class PTPMOMSubDispositionDataDB extends _PTPMOMSubDispositionDataDB
         PTPMOMSubDispositionDataDB, 'PTPMOMSubDispositionDataDB', [
       SchemaProperty('id', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('name', RealmPropertyType.string),
+      SchemaProperty('actionCode', RealmPropertyType.string),
       SchemaProperty('contactMode', RealmPropertyType.string),
     ]);
   }

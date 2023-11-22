@@ -64,6 +64,7 @@ DispositionDataOfflineModelResp _$DispositionDataOfflineModelRespFromJson(
         Map<String, dynamic> json) =>
     DispositionDataOfflineModelResp(
       name: json['name'] as String?,
+      actionCode: json['actionCode'] as String?,
       subDispositionData: (json['subDisposition'] as List<dynamic>?)
           ?.map((e) => SubDispositionDataOfflineModelResp.fromJson(
               e as Map<String, dynamic>))
@@ -74,6 +75,7 @@ Map<String, dynamic> _$DispositionDataOfflineModelRespToJson(
         DispositionDataOfflineModelResp instance) =>
     <String, dynamic>{
       'name': instance.name,
+      'actionCode': instance.actionCode,
       'subDisposition': instance.subDispositionData,
     };
 
@@ -81,6 +83,7 @@ SubDispositionDataOfflineModelResp _$SubDispositionDataOfflineModelRespFromJson(
         Map<String, dynamic> json) =>
     SubDispositionDataOfflineModelResp(
       name: json['name'] as String?,
+      actionCode: json['actionCode'] as String?,
       contactMode: json['contactMode'] as String?,
     );
 
@@ -88,6 +91,7 @@ Map<String, dynamic> _$SubDispositionDataOfflineModelRespToJson(
         SubDispositionDataOfflineModelResp instance) =>
     <String, dynamic>{
       'name': instance.name,
+      'actionCode': instance.actionCode,
       'contactMode': instance.contactMode,
     };
 

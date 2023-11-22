@@ -70,7 +70,11 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
             semanticLabel: "backButton",
           ),
           onPressed: () {
-            _onBackButtonPopup();
+            if (context.read<RecordPtpMomBloc>().recordPtpMomEntity.hpaNumberEntity != null) {
+              _onBackButtonPopup();
+            } else {
+              Navigator.of(context).pop();
+            }
           },
         ),
         trailingIcons: [

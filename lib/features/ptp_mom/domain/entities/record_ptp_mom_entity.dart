@@ -19,7 +19,9 @@ enum PtpMomWhichForm {
   customerNonContactableWithVehicleVisit,
   customerNonContactableDoorLockedVisit,
   willNotPayCall,
-  canNotPayCall
+  canNotPayCall,
+  willNotPayVisit,
+  canNotPayVisit,
 }
 
 class RecordPtpMomEntity with EquatableMixin {
@@ -58,8 +60,12 @@ class RecordPtpMomEntity with EquatableMixin {
 
   List<String> haveYouSeenVehicleOptions = [];
   String? selectedVehicleSeenOption;
+  String? selectedHaveSeenFIROption;
+  String? selectedInsuranceClaimFormOption;
   List<XFile> selectedVehicleImages = [];
+  List<XFile> selectedInsuranceClaimFormImages = [];
   List<XFile> selectedProofOfImages = [];
+  List<XFile> selectedFIRImages = [];
   bool? isRequestForSupervisorVisit;
   @override
   List<Object?> get props => [
@@ -89,6 +95,10 @@ class RecordPtpMomEntity with EquatableMixin {
         selectedProofOfImages,
         proofOfVisitEntities,
         selectProofOfVisitEntity,
+        selectedInsuranceClaimFormOption,
+        selectedInsuranceClaimFormImages,
+        selectedHaveSeenFIROption,
+        selectedFIRImages,
         isRequestForSupervisorVisit
       ];
 
@@ -149,6 +159,29 @@ class RecordPtpMomEntity with EquatableMixin {
         selectDispositionEntity!.name == kCustomerNonContactble &&
         selectSubDispositionEntity != null &&
         selectedVehicleSeenOption != null) {
+      return PtpMomWhichForm.customerNonContactableVisit;
+    } else if (selectModeOfContact == kCall &&
+        selectDispositionEntity != null &&
+        selectDispositionEntity!.name == kWillNotPay &&
+        selectSubDispositionEntity != null) {
+      return PtpMomWhichForm.willNotPayCall;
+    } else if (selectModeOfContact == kCall &&
+        selectDispositionEntity != null &&
+        selectDispositionEntity!.name == kCanNotPay &&
+        selectSubDispositionEntity != null) {
+      return PtpMomWhichForm.canNotPayCall;
+    } else if (selectModeOfContact == kVisit &&
+        selectDispositionEntity != null &&
+        selectDispositionEntity!.name == kWillNotPay &&
+        selectPersonContactedEntity != null &&
+        selectSubDispositionEntity != null) {
+      return PtpMomWhichForm.willNotPayVisit;
+    } else if (selectModeOfContact == kVisit &&
+        selectDispositionEntity != null &&
+        selectDispositionEntity!.name == kCanNotPay &&
+        selectPersonContactedEntity != null &&
+        selectSubDispositionEntity != null) {
+      return PtpMomWhichForm.canNotPayVisit;
       return PtpMomWhichForm.customerNonContactableWithVehicleVisit;
     }
 

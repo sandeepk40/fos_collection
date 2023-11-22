@@ -11,7 +11,6 @@ import "package:dotted_border/dotted_border.dart";
 import "package:flutter/foundation.dart";
 import 'package:flutter/material.dart';
 import "package:image_picker/image_picker.dart";
-
 import "../../../../../core/constants/app_strings.dart";
 import "fc_capture_options.dart";
 
@@ -23,6 +22,7 @@ class ImageCaptureWidget extends StatefulWidget {
   final Function(List<XFile>) onImageDeleted;
   late ImageSource imageSource;
   final bool isCameraOnly;
+  final String? toolTiptext;
 
   ImageCaptureWidget(
       {Key? key,
@@ -31,6 +31,7 @@ class ImageCaptureWidget extends StatefulWidget {
       required this.imageList,
       required this.onCaptureSuccess,
       required this.onImageDeleted,
+      this.toolTiptext,
       this.isCameraOnly = false})
       : super(key: key);
 
@@ -77,7 +78,8 @@ class _ImageCaptureWidgetState extends State<ImageCaptureWidget> {
                 borderType: BorderType.RRect,
                 radius: Radius.circular(Constants.kPadding8),
                 child: ClipRRect(
-                    child: EmptyCaptureWidget(widget.title, _showBottomSheet,
+                    child: EmptyCaptureWidget(
+                        widget.title, _showBottomSheet, widget.toolTiptext,
                         isCameraOnly: widget.isCameraOnly,
                         onImageButtonPressed: (context, imageSource) =>
                             _onImageButtonPressed(context, imageSource!))),
@@ -227,12 +229,14 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                       child: Wrap(
                         children: [
                           Row(children: [
-                            Padding(
-                              padding:
-                                  const EdgeInsets.all(Constants.kPadding8),
-                              child: Text(
-                                widget.title,
-                                style: AppFonts.georamaRegular12,
+                            Expanded(
+                              child: Padding(
+                                padding:
+                                    const EdgeInsets.all(Constants.kPadding8),
+                                child: Text(
+                                  widget.title,
+                                  style: AppFonts.georamaRegular12,
+                                ),
                               ),
                             ),
                             kebabMenuButton(
@@ -245,25 +249,27 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                                 }),
                           ]),
                           Container(
-                              width: double.infinity,
-                              height: Constants.kSize70,
-                              // decoration: BoxDecoration(
-                              //   image: DecorationImage(
-                              //     image: FileImage(
-                              //       File(widget.imageList[index].path),
-                              //     ),
-                              //     fit: BoxFit.cover,
-                              //   ),
-                              // ),
-                              child:  ClipRRect(
-                                child: Image.memory(
-                                  File(widget.imageList[index].path).readAsBytesSync() ??
-                                      Uint8List(0),
-                                  width: double.infinity,
-                                  height: double.infinity,
-                                  fit: BoxFit.cover,
-                                ),
-                              ),),
+                            width: double.infinity,
+                            height: Constants.kSize70,
+                            // decoration: BoxDecoration(
+                            //   image: DecorationImage(
+                            //     image: FileImage(
+                            //       File(widget.imageList[index].path),
+                            //     ),
+                            //     fit: BoxFit.cover,
+                            //   ),
+                            // ),
+                            child: ClipRRect(
+                              child: Image.memory(
+                                File(widget.imageList[index].path)
+                                        .readAsBytesSync() ??
+                                    Uint8List(0),
+                                width: double.infinity,
+                                height: double.infinity,
+                                fit: BoxFit.cover,
+                              ),
+                            ),
+                          ),
                           ButtonBar(
                             children: [
                               Text(
@@ -339,11 +345,12 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
 
 class EmptyCaptureWidget extends StatelessWidget {
   final String title;
+  final String? toolTipText;
   final bool? isCameraOnly;
   final Function(BuildContext) onCaptureImageCLicked;
   final Function(BuildContext, ImageSource? imageSource)? onImageButtonPressed;
 
-  EmptyCaptureWidget(this.title, this.onCaptureImageCLicked,
+  EmptyCaptureWidget(this.title, this.onCaptureImageCLicked, this.toolTipText,
       {super.key, this.isCameraOnly, this.onImageButtonPressed});
 
   @override
@@ -363,13 +370,15 @@ class EmptyCaptureWidget extends StatelessWidget {
               textStyle: AppFonts.georamaRegular16,
               decoration:
                   BoxDecoration(color: AppColors.primaryBackgroundWhite),
-              message: kVehicleTooltip,
+              message: toolTipText,
               triggerMode: TooltipTriggerMode.tap,
-              height: 60.0,
-              padding: EdgeInsets.all(20.0),
-              verticalOffset: 5,
+              height: Constants.kSize60,
+              padding: EdgeInsets.all(Constants.kPadding20),
+              verticalOffset: Constants.kSize5,
               preferBelow: false,
               child: Icon(
+                color: context.getColor(AppColor.secondary_blue),
+                //TODO: - FOSIcons.info_blue,
                 FOSIcons.error_icon,
                 size: Constants.kPadding26,
               ),

@@ -55,6 +55,7 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      key: const ValueKey("k_record_ptp_mom_scaffold"),
       appBar: AppBarFullScreenWidget(
         titleWidget: Text(
           kRecordPtpMom,
@@ -63,6 +64,7 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
         centerTitle: false,
         automaticallyImplyLeading: false,
         leadingIcon: IconButton(
+          key: ValueKey("k_back_button"),
           icon: Icon(
             FOSIcons.back_icon,
             size: Constants.kSize16,
@@ -70,7 +72,13 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
             semanticLabel: "backButton",
           ),
           onPressed: () {
-            _onBackButtonPopup();
+            var state = context.read<RecordPtpMomBloc>().state;
+            if ((state is PtpMomFieldChangeState) &&
+                state.hpaNumberEntity != null) {
+              _onBackButtonPopup();
+            } else {
+              Navigator.of(context).pop();
+            }
           },
         ),
         trailingIcons: [
@@ -88,10 +96,8 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
       body: BlocConsumer<RecordPtpMomBloc, RecordPtpMomState>(
         listener: (context, state) {
           if (state is PtpMomFieldChangeState) {
-            if (state.showMessage?.isNotEmpty ?? false) {
-              ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                content: Text(state.showMessage ?? ""),
-              ));
+            if (state.recordPtpMomAlert != null) {
+              _recordDialogPopup(state.recordPtpMomAlert!);
             }
           }
         },
@@ -121,16 +127,18 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
                                     // to apply margin in the cross axis of the wrap
                                     children: [
                                       HpaNumberWidget(
+                                        key: ValueKey("k_HpaNumberWidget"),
                                         isFromLandingPage:
                                             widget.isFromLandingPage,
                                         hpaNumber:
                                             state.hpaNumberEntity?.hpaNumber ??
                                                 "",
-                                        isSearchHpaNumber:
-                                            state.isSearchCompletedHpaNumber,
+                                        isSearchHpaNumber: false,
                                       ),
                                       if (state.hpaNumberEntity != null) ...[
                                         ModeOfContactWidget(
+                                          key:
+                                              ValueKey("k_ModeOfContactWidget"),
                                           title: kModeOfContact,
                                           isMandatory: true,
                                           titleTextStyle:
@@ -154,6 +162,7 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
                                           state.selectModeOfContact!
                                               .isNotEmpty) ...[
                                         RecordPtpMomFields(
+                                          key: ValueKey("k_RecordPtpMomFields"),
                                           bloc:
                                               context.read<RecordPtpMomBloc>(),
                                           state: state,
@@ -192,15 +201,14 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
                     ],
                   ),
                   if (state.showLoader == true) ...[
-                    Expanded(
-                      child: Container(
-                        color: Colors.transparent,
-                        child: Center(
-                          child: ImageViewWidget(
-                            asset: AppAsset.circular_loader,
-                            height: 60,
-                            width: 60,
-                          ),
+                    Container(
+                      key: ValueKey("k_showLoader_ImageViewWidget"),
+                      color: Colors.transparent,
+                      child: Center(
+                        child: ImageViewWidget(
+                          asset: AppAsset.circular_loader,
+                          height: 60,
+                          width: 60,
                         ),
                       ),
                     )
@@ -209,10 +217,41 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
               ),
             );
           } else {
-            return Center(child: CircularProgressIndicator());
+            return Center(
+                key: ValueKey("k_CircularProgressIndicator"),
+                child: CircularProgressIndicator());
           }
         },
       ),
+    );
+  }
+
+  void _recordDialogPopup(RecordPtpMomAlert alert) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return DialogBoxWidget(
+          key: ValueKey("k_DialogBoxWidget_OnSubmit"),
+          image: alert.isSuccess
+              ? AppAsset.document_success
+              : AppAsset.document_failed,
+          title: alert.title,
+          subTitle: RichText(
+            textAlign: TextAlign.center,
+            text: TextSpan(
+                text: alert.description,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontSize: Constants.kSize16,
+                    color: context.getColor(AppColor.primary_dark_grey))),
+          ),
+          primaryButtonTitle: getTranslated(context, "ok_text"),
+          onPrimaryButtonClick: () {
+            //appRouter.popUntilRoot();
+            Navigator.of(context).pop();
+          },
+        );
+      },
+      barrierDismissible: false,
     );
   }
 
@@ -221,6 +260,7 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
       context: context,
       builder: (BuildContext context) {
         return DialogBoxWidget(
+          key: ValueKey("k_DialogBoxWidget_OnBackPress"),
           title: "Alert",
           subTitle: RichText(
             textAlign: TextAlign.center,
@@ -253,10 +293,12 @@ class HpaNumberWidget extends StatefulWidget {
   final String hpaNumber;
   bool isSearchHpaNumber;
 
-  HpaNumberWidget(
-      {required this.isFromLandingPage,
-      required this.hpaNumber,
-      required this.isSearchHpaNumber});
+  HpaNumberWidget({
+    Key? key,
+    required this.isFromLandingPage,
+    required this.hpaNumber,
+    required this.isSearchHpaNumber,
+  }) : super(key: key);
 
   @override
   State<HpaNumberWidget> createState() => _HpaNumberWidgetState();
@@ -284,12 +326,12 @@ class _HpaNumberWidgetState extends State<HpaNumberWidget> {
               mainAxisAlignment: MainAxisAlignment.end,
               mainAxisSize: MainAxisSize.min,
               children: [
-                widget.isSearchHpaNumber
-                    ? Container(
-                        width: Constants.kSize20,
-                        height: Constants.kSize20,
-                        child: CircularProgressIndicator())
-                    : SizedBox(),
+                if (widget.isSearchHpaNumber) ...[
+                  Container(
+                      width: Constants.kSize20,
+                      height: Constants.kSize20,
+                      child: CircularProgressIndicator())
+                ],
                 IconButton(
                   icon: Icon(
                     isHpaNumberCleared ? FOSIcons.search_icon : FOSIcons.cancel,
@@ -337,7 +379,8 @@ class RecordPtpMomFields extends StatefulWidget {
   final RecordPtpMomBloc bloc;
   final PtpMomFieldChangeState state;
 
-  RecordPtpMomFields({required this.bloc, required this.state});
+  RecordPtpMomFields({Key? key, required this.bloc, required this.state})
+      : super(key: key);
 
   @override
   State<RecordPtpMomFields> createState() => _RecordPtpMomFieldsState();
@@ -516,8 +559,11 @@ class PTPWidgetList extends StatelessWidget {
         case PTPMoMFields.superVisorVisit:
           widgetList.add(SuperVisorVisitWidget(state: state));
           break;
-        case PTPMoMFields.subDisposition:
-          widgetList.add(SubDispositionWidget(state: state));
+        case PTPMoMFields.haveYouSeenInsuranceClaimForm:
+          widgetList.add(HaveYouSeenInsuranceClaimFormWidget(state: state));
+          break;
+        case PTPMoMFields.haveYouSeenFIR:
+          widgetList.add(HaveYouSeenFIRWidget(state: state));
           break;
         case PTPMoMFields.contactNumber:
           widgetList.add(ContactNumberWidget(
@@ -823,6 +869,151 @@ class HaveYouSeenVehicleWidget extends StatelessWidget {
   }
 }
 
+class HaveYouSeenFIRWidget extends StatelessWidget {
+  const HaveYouSeenFIRWidget({super.key, required this.state});
+  final PtpMomFieldChangeState state;
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: Constants.kPadding16),
+          child: Divider(
+            thickness: kValueOne,
+            color: context.getColor(AppColor.primary_light_grey1),
+          ),
+        ),
+        SizedBox(
+          height: Constants.kPadding30,
+        ),
+        ModeOfContactWidget(
+          title: kHaveYouSeenFIR,
+          titleTextStyle: AppFonts.georamaRegular14,
+          isMandatory: true,
+          radioOptions: [kYes, kNo],
+          selectedOption: state.selectedSeenFIROption,
+          onSelected: (selectedValue) {
+            context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
+                  selectField: PtpMomFieldSelect.haveYouSeenFIR,
+                  selectHaveYouSeenFIROption: selectedValue,
+                ));
+          },
+        ),
+        if (state.selectedSeenFIROption == kYes) ...[
+          FIRImageWidget(state: state),
+        ],
+      ],
+    );
+  }
+}
+
+class HaveYouSeenInsuranceClaimFormWidget extends StatelessWidget {
+  const HaveYouSeenInsuranceClaimFormWidget({super.key, required this.state});
+  final PtpMomFieldChangeState state;
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: Constants.kPadding16),
+          child: Divider(
+            thickness: kValueOne,
+            color: context.getColor(AppColor.primary_light_grey1),
+          ),
+        ),
+        SizedBox(
+          height: Constants.kPadding30,
+        ),
+        ModeOfContactWidget(
+          title: kSeenInsuranceClaimForm,
+          titleTextStyle: AppFonts.georamaRegular14,
+          isMandatory: true,
+          radioOptions: [kYes, kNo],
+          selectedOption: state.selectedSeenInsuranceClaimOption,
+          onSelected: (selectedValue) {
+            context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
+                  selectField: PtpMomFieldSelect.haveSeenInsuranceClaimForm,
+                  selectHaveSeenInsuranceFormOption: selectedValue,
+                ));
+          },
+        ),
+        if (state.selectedSeenInsuranceClaimOption == kYes) ...[
+          InsuranceClaimFormImageWidget(
+            state: state,
+          )
+        ],
+      ],
+    );
+  }
+}
+
+class FIRImageWidget extends StatelessWidget {
+  const FIRImageWidget({super.key, required this.state});
+  final PtpMomFieldChangeState state;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(Constants.kPadding20),
+      child: ImageCaptureWidget(
+        title: kFIR,
+        toolTiptext: kInsuranceImageToolTip,
+        subTitle: kCaptureAdditionalImages,
+        imageList: state.selectedFIRImages,
+        onCaptureSuccess: (imageList) {
+          // use this list for getting selected images
+          debugPrint(imageList[0].path.toString());
+          context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
+                selectField: PtpMomFieldSelect.firImages,
+                selectedFIRImages: imageList,
+              ));
+        },
+        onImageDeleted: (imageList) {
+          context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
+                selectField: PtpMomFieldSelect.firImages,
+                selectedFIRImages: imageList,
+              ));
+        },
+      ),
+    );
+  }
+}
+
+class InsuranceClaimFormImageWidget extends StatelessWidget {
+  const InsuranceClaimFormImageWidget({super.key, required this.state});
+
+  final PtpMomFieldChangeState state;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(Constants.kPadding20),
+      child: ImageCaptureWidget(
+        title: kInsuranceClaimForm,
+        toolTiptext: kInsuranceImageToolTip,
+        subTitle: kCaptureAdditionalImages,
+        imageList: state.selectedInsuranceClaimFormImages,
+        onCaptureSuccess: (imageList) {
+          // use this list for getting selected images
+          debugPrint(imageList[0].path.toString());
+          context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
+                selectField: PtpMomFieldSelect.insuranceClaimFormImages,
+                selectedInsuranceClaimFormImages: imageList,
+              ));
+        },
+        onImageDeleted: (imageList) {
+          context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
+                selectField: PtpMomFieldSelect.insuranceClaimFormImages,
+                selectedInsuranceClaimFormImages: imageList,
+              ));
+        },
+      ),
+    );
+  }
+}
+
 class VehicleWithWidget extends StatelessWidget {
   const VehicleWithWidget({super.key, required this.state});
 
@@ -904,7 +1095,7 @@ class SubDispositionWidget extends StatelessWidget {
     List<String> nameList = subDispositionList
         .where((element) =>
             element.contactMode == state.selectModeOfContact ||
-            element.contactMode == "Both")
+            element.contactMode == kBoth)
         .map((e) => e.name)
         .toList();
     return DropdownWidget(

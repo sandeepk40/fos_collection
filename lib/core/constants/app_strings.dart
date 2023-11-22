@@ -1,6 +1,7 @@
 //Account Details constants
 const String kAccountDetailsTitle = "Account Details";
 const String kCall = "Call";
+const String kBoth = "Both";
 const String kWhatsapp = "WhatsApp";
 const String kSms = "SMS";
 const String kLocation = "Location";
@@ -105,7 +106,8 @@ const String CLEAR_ALL = "Clear all";
 const String kSubmit = "Submit";
 const String kVisit = "Visit";
 const String kVehicleImage = "Vehicle Image";
-const String kCaptureAdditionalVehicleImages = "Capture Additional Vehicle images";
+const String kCaptureAdditionalVehicleImages =
+    "Capture Additional Vehicle images";
 const String kCaptureAdditionalImages = "Capture additional images";
 const String kUploadMax4Images =
     "You can upload max. 4 images. Delete to add more";
@@ -161,6 +163,15 @@ const String kDoorLocked = "Door locked";
 const String kAmountCanNotBeMoreThanOverdue =
     "PTP amt. cannot be more than overdue amt.";
 const String kOther = "Other";
+const String kInsuranceClaimPending = "Insurance claim pending";
+const String kSeenInsuranceClaimForm = "Have you seen insurance claim form?";
+const String kInsuranceClaimForm = "Insurance claim form";
+const String kVehicleTheftStolen = "Vehicle theft/Stolen";
+const String kVehicleSeized = "Vehicle seized by government authority";
+const String kHaveYouSeenFIR = "Have you seen the FIR?";
+const String kFIR = "FIR";
+const String kInsuranceImageToolTip =
+    "Acceptable file formats: .jpeg, .png. Maximum size per image: 2 MB";
 const String kCustomerShifted = "Customer shifted";
 const String kAddressNotFoundText = "Address not found";
 const String kCustomerAndVehicleNotTraceable = "Customer and Vehicle not traceable";

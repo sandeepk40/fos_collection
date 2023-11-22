@@ -16,6 +16,7 @@ enum PtpMomWhichForm {
   followupVisit,
   customerNonContactableCall,
   customerNonContactableVisit,
+  customerNonContactableWithVehicleVisit,
   customerNonContactableDoorLockedVisit,
   willNotPayCall,
   canNotPayCall
@@ -59,7 +60,7 @@ class RecordPtpMomEntity with EquatableMixin {
   String? selectedVehicleSeenOption;
   List<XFile> selectedVehicleImages = [];
   List<XFile> selectedProofOfImages = [];
-
+  bool? isRequestForSupervisorVisit;
   @override
   List<Object?> get props => [
         hpaNumberEntity,
@@ -87,7 +88,8 @@ class RecordPtpMomEntity with EquatableMixin {
         selectedVehicleImages,
         selectedProofOfImages,
         proofOfVisitEntities,
-        selectProofOfVisitEntity
+        selectProofOfVisitEntity,
+        isRequestForSupervisorVisit
       ];
 
   PtpMomWhichForm? whichFormCase() {
@@ -136,8 +138,18 @@ class RecordPtpMomEntity with EquatableMixin {
         selectDispositionEntity != null &&
         selectDispositionEntity!.name == kCustomerNonContactble &&
         selectSubDispositionEntity != null &&
-        selectedVehicleSeenOption != null) {
+        (selectSubDispositionEntity!.name == kCustomerShifted ||
+            selectSubDispositionEntity!.name == kAddressNotFoundText ||
+            selectSubDispositionEntity!.name ==
+                kCustomerAndVehicleNotTraceable)) {
       return PtpMomWhichForm.customerNonContactableVisit;
+    } else if (selectModeOfContact == kVisit &&
+        selectPersonContactedEntity != null &&
+        selectDispositionEntity != null &&
+        selectDispositionEntity!.name == kCustomerNonContactble &&
+        selectSubDispositionEntity != null &&
+        selectedVehicleSeenOption != null) {
+      return PtpMomWhichForm.customerNonContactableWithVehicleVisit;
     }
 
     return null;

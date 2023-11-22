@@ -514,7 +514,7 @@ class PTPWidgetList extends StatelessWidget {
           );
           break;
         case PTPMoMFields.superVisorVisit:
-          widgetList.add(SuperVisorVisitWidget());
+          widgetList.add(SuperVisorVisitWidget(state: state));
           break;
         case PTPMoMFields.subDisposition:
           widgetList.add(SubDispositionWidget(state: state));
@@ -936,15 +936,20 @@ class SubDispositionWidget extends StatelessWidget {
 }
 
 class SuperVisorVisitWidget extends StatelessWidget {
-  const SuperVisorVisitWidget({super.key});
-
+  const SuperVisorVisitWidget({super.key,required this.state});
+  final PtpMomFieldChangeState state;
   @override
   Widget build(BuildContext context) {
     return ListTile(
       leading: Checkbox(
-        value: false,
+        value: state.isRequestForSupervisorVisit ?? false,
         activeColor: AppColors.secondaryBlue,
-        onChanged: (value) {},
+        onChanged: (selectedValue) {
+          context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
+            selectField: PtpMomFieldSelect.supervisorVisit,
+            isSupervisorVisit: selectedValue,
+          ));
+        },
       ),
       title: Text(
         kRequestSuperVisorVisit,
@@ -1013,7 +1018,7 @@ class ImageProofVisitTypeWidget extends StatelessWidget {
         onImageDeleted: (imageList) {
           context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
             selectField: PtpMomFieldSelect.proofIfImages,
-            selectedVehicleImages: imageList,
+            selectedProofOfImages: imageList,
           ));
         },
       ),

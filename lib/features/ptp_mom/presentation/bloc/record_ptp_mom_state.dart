@@ -64,6 +64,7 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
   final bool isSubmitEnable;
 
   final String? showMessage;
+  final bool? isRequestForSupervisorVisit;
 
   PtpMomFieldChangeState(
       {this.hpaNumberEntity,
@@ -95,7 +96,8 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
       this.showMessage,
       this.showLoader,
       required this.proofOfVisitEntities,
-      this.selectProofOfVisitEntity});
+      this.selectProofOfVisitEntity,
+      this.isRequestForSupervisorVisit});
 
   @override
   List<Object?> get props => [
@@ -127,7 +129,8 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
         isSubmitEnable,
         showMessage,
         proofOfVisitEntities,
-        selectProofOfVisitEntity
+        selectProofOfVisitEntity,
+        isRequestForSupervisorVisit
       ];
 }
 

@@ -34,7 +34,8 @@ enum PtpMomFieldSelect {
   vehicleImages,
   proofIfImages,
   proofOfVisit,
-  mentionText
+  mentionText,
+  supervisorVisit
 }
 
 class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
@@ -55,6 +56,7 @@ class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
   final PTPMOMCommonDataOfflineModelEntity? selectProofOfVisitEntity;
   final List<XFile>? selectedVehicleImages;
   final List<XFile>? selectedProofOfImages;
+  final bool? isSupervisorVisit;
 
   PtpMomFieldChangeEvent(
       {this.selectField,
@@ -73,7 +75,8 @@ class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
       this.selectSubDispositionEntity,
       this.selectedVehicleImages,
       this.selectedProofOfImages,
-      this.selectProofOfVisitEntity});
+      this.selectProofOfVisitEntity,
+      this.isSupervisorVisit});
 
   @override
   List<Object?> get props => [
@@ -93,7 +96,8 @@ class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
         selectSubDispositionEntity,
         selectedVehicleImages,
         selectedProofOfImages,
-        selectProofOfVisitEntity
+        selectProofOfVisitEntity,
+        isSupervisorVisit
       ];
 }
 

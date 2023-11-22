@@ -161,6 +161,9 @@ const String kDoorLocked = "Door locked";
 const String kAmountCanNotBeMoreThanOverdue =
     "PTP amt. cannot be more than overdue amt.";
 const String kOther = "Other";
+const String kCustomerShifted = "Customer shifted";
+const String kAddressNotFoundText = "Address not found";
+const String kCustomerAndVehicleNotTraceable = "Customer and Vehicle not traceable";
 
 //Address Types:
 const String kRegistered = "Registered";

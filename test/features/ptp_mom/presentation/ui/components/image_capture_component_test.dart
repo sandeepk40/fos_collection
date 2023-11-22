@@ -23,6 +23,7 @@ void main() {
       padding: EdgeInsets.all(Constants.kPadding20),
       child: ImageCaptureWidget(
         title: kVehicleImage,
+        subTitle: kCaptureAdditionalVehicleImages,
         imageList: selectedVehicleImages,
         onCaptureSuccess: (imageList) {},
         onImageDeleted: (imageList) {},

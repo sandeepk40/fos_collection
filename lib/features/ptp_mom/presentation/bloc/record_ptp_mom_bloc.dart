@@ -192,6 +192,10 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
         recordPtpMomEntity.selectedProofOfImages =
             event.selectedProofOfImages ?? [];
         break;
+      case PtpMomFieldSelect.supervisorVisit:
+        recordPtpMomEntity.isRequestForSupervisorVisit =
+            event.isSupervisorVisit;
+        break;
       default:
         return;
     }
@@ -297,6 +301,16 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
         recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
         break;
       case PtpMomWhichForm.customerNonContactableVisit:
+        recordPtpMomRequestModel.personContacted =
+            recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
+        recordPtpMomRequestModel.subDisposition =
+            recordPtpMomEntity.selectDispositionEntity?.name ?? "";
+        recordPtpMomRequestModel.address =
+            recordPtpMomEntity.selectAddressEntity?.address().toString();
+        recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
+        //TODO: Need to add Request for Supervisor Value
+        break;
+      case PtpMomWhichForm.customerNonContactableWithVehicleVisit:
         recordPtpMomRequestModel.personContacted =
             recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
         recordPtpMomRequestModel.subDisposition =
@@ -499,11 +513,15 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
         bool isSubDispositionValid = validateSubDisposition();
         bool isContactValid = validateContact();
         return isSubDispositionValid && isContactValid;
-      case PtpMomWhichForm.customerNonContactableVisit:
+      case PtpMomWhichForm.customerNonContactableWithVehicleVisit:
         bool isSubDispositionValid = validateSubDisposition();
         bool isAddressValid = validateAddress();
         bool isVehicleValid = validateVehicleWith();
         return isSubDispositionValid && isAddressValid && isVehicleValid;
+      case PtpMomWhichForm.customerNonContactableVisit:
+        bool isSubDispositionValid = validateSubDisposition();
+        bool isAddressValid = validateAddress();
+        return isSubDispositionValid && isAddressValid;
       case PtpMomWhichForm.customerNonContactableDoorLockedVisit:
         bool isSubDispositionValid = validateSubDisposition();
         bool isAddressValid = validateAddress();
@@ -545,6 +563,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
             (recordPtpMomEntity.selectPersonContactedEntity?.name == kNoContact)
                 ? DispositionDataOfflineModelEntity(
                     kCustomerNonContactble,
+                    "",
                     recordPtpMomEntity.dispositionEntities
                         .map((e) => e.subDispositionDataEntity)
                         .expand((list) => list)
@@ -574,6 +593,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
         selectedVehicleImages: recordPtpMomEntity.selectedVehicleImages,
         selectedProofOfImages: recordPtpMomEntity.selectedProofOfImages,
         fieldError: fieldError,
+        isRequestForSupervisorVisit: recordPtpMomEntity.isRequestForSupervisorVisit,
         isSubmitEnable: isSubmitEnable,
         showMessage: showMessage,
         showLoader: showLoader);

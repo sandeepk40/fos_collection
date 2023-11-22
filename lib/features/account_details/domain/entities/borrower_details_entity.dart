@@ -78,6 +78,9 @@ class BorrowerDetailsEntity {
         TableCell(cellText: clusterId ?? "")
       ];
       borrowerTableData["Name"] = [TableCell(cellText: name())];
+      borrowerTableData["Father’s name"] = [
+        TableCell(cellText: fatherName ?? "")
+      ];
       borrowerTableData["Permanent Address"] = [
         TableCell(cellText: permanentAddress?.address() ?? "")
       ];
@@ -145,8 +148,7 @@ class BorrowerDetailsEntity {
       businessAddress = getAddress(contactAddress ?? [], kOffice);
       registeredAddress = getAddress(contactAddress ?? [], kPermanent);
       officePhoneNo = getMobile(contactNumbers ?? [], kAlternateNumber);
-      representativeMobileNo =
-          getMobile(contactNumbers ?? [], kPrimary);
+      representativeMobileNo = getMobile(contactNumbers ?? [], kPrimary);
     }
   }
 

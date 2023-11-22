@@ -23,7 +23,6 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
 
   final List<String> modeOfContact;
   final String? selectModeOfContact;
-  bool? showLoader;
 
   final List<PTPMOMCommonDataOfflineModelEntity> personContactedEntities;
   final PTPMOMCommonDataOfflineModelEntity? selectPersonContactedEntity;
@@ -37,7 +36,6 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
   final double? amount;
   final DateTime? date;
   final String? time;
-  final bool isSearchCompletedHpaNumber = false;
 
   final List<ContactAddressEntity> addressEntities;
   final ContactAddressEntity? selectAddressEntity;
@@ -64,8 +62,10 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
   final List<XFile> selectedFIRImages;
   final List<XFile> selectedProofOfImages;
   final PtpMomFieldError? fieldError;
+  final bool? showLoader;
   final bool isSubmitEnable;
   final String? showMessage;
+  final RecordPtpMomAlert? recordPtpMomAlert;
 
   PtpMomFieldChangeState({
     this.hpaNumberEntity,
@@ -85,7 +85,8 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
     required this.contactEntities,
     this.selectContactEntity,
     this.comments,
-    this.haveYouSeenVehicleOptions,
+    this.mentionText,
+    required this.haveYouSeenVehicleOptions,
     this.selectedVehicleSeenOption,
     required this.vehicleWithEntities,
     this.selectVehicleWithEntity,
@@ -98,10 +99,10 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
     this.selectProofOfVisitEntity,
     this.selectedSeenInsuranceClaimOption,
     this.selectedSeenFIROption,
-    this.mentionText,
     required this.selectedInsuranceClaimFormImages,
     required this.selectedProofOfImages,
     required this.selectedFIRImages,
+    this.recordPtpMomAlert,
   });
 
   @override
@@ -129,8 +130,9 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
         subDispositionEntities,
         selectSubDispositionEntity,
         selectedVehicleImages,
+        proofOfVisitEntities,
+        selectProofOfVisitEntity,
         selectedProofOfImages,
-        fieldError,
         isSubmitEnable,
         showMessage,
         proofOfVisitEntities,
@@ -138,7 +140,9 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
         selectedSeenInsuranceClaimOption,
         selectedSeenFIROption,
         selectedInsuranceClaimFormImages,
-        selectedFIRImages
+        selectedFIRImages,
+        showLoader,
+        recordPtpMomAlert,
       ];
 }
 

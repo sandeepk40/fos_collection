@@ -1,6 +1,7 @@
 //Account Details constants
 const String kAccountDetailsTitle = "Account Details";
 const String kCall = "Call";
+const String kBoth = "Both";
 const String kWhatsapp = "WhatsApp";
 const String kSms = "SMS";
 const String kLocation = "Location";

@@ -1,7 +1,5 @@
 import 'dart:async';
 import "dart:convert";
-import "dart:io";
-
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import "package:flutter/cupertino.dart";
@@ -27,22 +25,28 @@ import "../../domain/entities/record_ptp_mom_entity.dart";
 import "../../domain/repositories/record_ptp_mom_repository.dart";
 
 part 'record_ptp_mom_event.dart';
-
 part 'record_ptp_mom_state.dart';
+
+class RecordPtpMomAlert {
+  final bool isSuccess;
+  final String title;
+  final String description;
+  const RecordPtpMomAlert(this.isSuccess, this.title, this.description);
+}
 
 class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
   late RecordPtpMomRepository recordPtpMomRepository;
   late PTPMOMMasterDataRepository masterDataRepository;
 
-  late RecordPtpMomEntity recordPtpMomEntity;
+  RecordPtpMomEntity recordPtpMomEntity = RecordPtpMomEntity();
   PtpMomFieldError? fieldError;
+  bool isSubmitEnable = false;
 
-  RecordPtpMomBloc(
-      {RecordPtpMomRepository? recordPtpMomRepository,
-      HpaNumberEntity? hpaNumberSearchEntity,
-      PTPMOMMasterDataRepository? masterDataRepositoryObj})
-      : super(RecordPtpMomInitial()) {
-    recordPtpMomEntity = RecordPtpMomEntity();
+  RecordPtpMomBloc({
+    RecordPtpMomRepository? recordPtpMomRepository,
+    HpaNumberEntity? hpaNumberSearchEntity,
+    PTPMOMMasterDataRepository? masterDataRepositoryObj,
+  }) : super(RecordPtpMomInitial()) {
     if (hpaNumberSearchEntity != null) {
       recordPtpMomEntity.hpaNumberEntity = hpaNumberSearchEntity;
       recordPtpMomEntity.contactEntities =
@@ -446,18 +450,27 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
   }
 
   void handleRecordPtpMomFailure(Emitter<RecordPtpMomState> emit, Fail result) {
-    emit(getCurrentFieldState(showLoader: false));
+    emit(getCurrentFieldState(
+      showLoader: false,
+      recordPtpMomAlert: RecordPtpMomAlert(false, "PTP Failure.",
+          "PTP scheduled for SEP 24 Jun 2023, Wednesday is Failure"),
+    ));
   }
 
   void handleRecordPtpSuccess(Emitter<RecordPtpMomState> emit,
       Success<RecordPtpMomResponseModel> result) {
-    emit(getCurrentFieldState(showLoader: false));
+    emit(getCurrentFieldState(
+      showLoader: false,
+      recordPtpMomAlert: RecordPtpMomAlert(true, "PTP recorded successfully.",
+          "PTP scheduled for SEP 24 Jun 2023, Wednesday"),
+    ));
   }
 
   void _updateUIBasedOnFields(Emitter<RecordPtpMomState> emit) {
     bool isValid = validateFields();
     String? error = fieldError?.getError();
-    emit(getCurrentFieldState(isSubmitEnable: isValid, showMessage: error));
+    isSubmitEnable = isValid;
+    emit(getCurrentFieldState(showMessage: error));
   }
 
   bool validateAmount() {
@@ -746,60 +759,62 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
     return false;
   }
 
-  PtpMomFieldChangeState getCurrentFieldState(
-      {bool isSubmitEnable = false,
-      String? showMessage,
-      bool? showLoader = false}) {
+  PtpMomFieldChangeState getCurrentFieldState({
+    String? showMessage,
+    bool? showLoader = false,
+    RecordPtpMomAlert? recordPtpMomAlert,
+  }) {
     return PtpMomFieldChangeState(
-        hpaNumberEntity: recordPtpMomEntity.hpaNumberEntity,
-        modeOfContact: recordPtpMomEntity.modeOfContact,
-        selectModeOfContact: recordPtpMomEntity.selectModeOfContact,
-        personContactedEntities: recordPtpMomEntity.personContactedEntities,
-        selectPersonContactedEntity:
-            recordPtpMomEntity.selectPersonContactedEntity,
-        dispositionEntities: recordPtpMomEntity.dispositionEntities,
-        selectDispositionEntity:
-            (recordPtpMomEntity.selectPersonContactedEntity?.name == kNoContact)
-                ? DispositionDataOfflineModelEntity(
-                    kCustomerNonContactble,
-                    recordPtpMomEntity.dispositionEntities
-                        .map((e) => e.subDispositionDataEntity)
-                        .expand((list) => list)
-                        .toList())
-                : recordPtpMomEntity.selectDispositionEntity,
-        subDispositionEntities: recordPtpMomEntity.dispositionEntities
-            .map((e) => e.subDispositionDataEntity)
-            .expand((list) => list)
-            .toList(),
-        selectSubDispositionEntity:
-            recordPtpMomEntity.selectSubDispositionEntity,
-        amount: recordPtpMomEntity.amount,
-        date: recordPtpMomEntity.date,
-        time: recordPtpMomEntity.time,
-        addressEntities: recordPtpMomEntity.addressEntities,
-        selectAddressEntity: recordPtpMomEntity.selectAddressEntity,
-        contactEntities: recordPtpMomEntity.contactEntities,
-        selectContactEntity: recordPtpMomEntity.selectContactEntity,
-        comments: recordPtpMomEntity.comments,
-        mentionText: recordPtpMomEntity.mentionText,
-        haveYouSeenVehicleOptions: recordPtpMomEntity.haveYouSeenVehicleOptions,
-        selectedSeenInsuranceClaimOption:
-            recordPtpMomEntity.selectedInsuranceClaimFormOption,
-        selectedVehicleSeenOption: recordPtpMomEntity.selectedVehicleSeenOption,
-        selectedSeenFIROption: recordPtpMomEntity.selectedHaveSeenFIROption,
-        vehicleWithEntities: recordPtpMomEntity.vehicleWithEntities,
-        selectVehicleWithEntity: recordPtpMomEntity.selectVehicleWithEntity,
-        proofOfVisitEntities: recordPtpMomEntity.proofOfVisitEntities,
-        selectProofOfVisitEntity: recordPtpMomEntity.selectProofOfVisitEntity,
-        selectedVehicleImages: recordPtpMomEntity.selectedVehicleImages,
-        selectedInsuranceClaimFormImages:
-            recordPtpMomEntity.selectedInsuranceClaimFormImages,
-        selectedProofOfImages: recordPtpMomEntity.selectedProofOfImages,
-        selectedFIRImages: recordPtpMomEntity.selectedFIRImages,
-        fieldError: fieldError,
-        isSubmitEnable: isSubmitEnable,
-        showMessage: showMessage,
-        showLoader: showLoader);
+      hpaNumberEntity: recordPtpMomEntity.hpaNumberEntity,
+      modeOfContact: recordPtpMomEntity.modeOfContact,
+      selectModeOfContact: recordPtpMomEntity.selectModeOfContact,
+      personContactedEntities: recordPtpMomEntity.personContactedEntities,
+      selectPersonContactedEntity:
+          recordPtpMomEntity.selectPersonContactedEntity,
+      dispositionEntities: recordPtpMomEntity.dispositionEntities,
+      selectDispositionEntity:
+          (recordPtpMomEntity.selectPersonContactedEntity?.name == kNoContact)
+              ? DispositionDataOfflineModelEntity(
+                  kCustomerNonContactble,
+                  recordPtpMomEntity.dispositionEntities
+                      .map((e) => e.subDispositionDataEntity)
+                      .expand((list) => list)
+                      .toList())
+              : recordPtpMomEntity.selectDispositionEntity,
+      subDispositionEntities: recordPtpMomEntity.dispositionEntities
+          .map((e) => e.subDispositionDataEntity)
+          .expand((list) => list)
+          .toList(),
+      selectSubDispositionEntity: recordPtpMomEntity.selectSubDispositionEntity,
+      amount: recordPtpMomEntity.amount,
+      date: recordPtpMomEntity.date,
+      time: recordPtpMomEntity.time,
+      addressEntities: recordPtpMomEntity.addressEntities,
+      selectAddressEntity: recordPtpMomEntity.selectAddressEntity,
+      contactEntities: recordPtpMomEntity.contactEntities,
+      selectContactEntity: recordPtpMomEntity.selectContactEntity,
+      comments: recordPtpMomEntity.comments,
+      mentionText: recordPtpMomEntity.mentionText,
+      haveYouSeenVehicleOptions: recordPtpMomEntity.haveYouSeenVehicleOptions,
+      selectedSeenInsuranceClaimOption:
+          recordPtpMomEntity.selectedInsuranceClaimFormOption,
+      selectedVehicleSeenOption: recordPtpMomEntity.selectedVehicleSeenOption,
+      selectedSeenFIROption: recordPtpMomEntity.selectedHaveSeenFIROption,
+      vehicleWithEntities: recordPtpMomEntity.vehicleWithEntities,
+      selectVehicleWithEntity: recordPtpMomEntity.selectVehicleWithEntity,
+      proofOfVisitEntities: recordPtpMomEntity.proofOfVisitEntities,
+      selectProofOfVisitEntity: recordPtpMomEntity.selectProofOfVisitEntity,
+      selectedVehicleImages: recordPtpMomEntity.selectedVehicleImages,
+      selectedInsuranceClaimFormImages:
+          recordPtpMomEntity.selectedInsuranceClaimFormImages,
+      selectedProofOfImages: recordPtpMomEntity.selectedProofOfImages,
+      selectedFIRImages: recordPtpMomEntity.selectedFIRImages,
+      fieldError: fieldError,
+      isSubmitEnable: isSubmitEnable,
+      showMessage: showMessage,
+      showLoader: showLoader,
+      recordPtpMomAlert: recordPtpMomAlert,
+    );
   }
 }
 

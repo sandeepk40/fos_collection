@@ -1,76 +1,71 @@
+import "package:json_annotation/json_annotation.dart";
+import "package:network/endpoints/common/error_response.dart";
+part "allocated_accounts_filters_response_model.g.dart";
+
+@JsonSerializable()
 class AllocatedAccountsFiltersResponseModel {
-  String? status;
-  Data? data;
+  @JsonKey(name: "status", defaultValue: "")
+  late String status;
 
-  AllocatedAccountsFiltersResponseModel({this.status, this.data});
+  @JsonKey(name: "data")
+  late AllocatedAccountFilterData? accountFilterData;
 
-  AllocatedAccountsFiltersResponseModel.fromJson(Map<String, dynamic> json) {
-    status = json["status"];
-    data = json["data"] != null ? Data.fromJson(json["data"]) : null;
-  }
+  @JsonKey(name: "errorCode", defaultValue: "")
+  late String? errorCode;
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data["status"] = status;
-    if (this.data != null) {
-      data["data"] = this.data!.toJson();
-    }
-    return data;
-  }
+  @JsonKey(name: "errorMessages")
+  ErrorResponse? errorResponse;
+
+  AllocatedAccountsFiltersResponseModel({
+    required this.status,
+    required this.accountFilterData,
+    this.errorCode = "",
+    this.errorResponse,
+  });
+
+  factory AllocatedAccountsFiltersResponseModel.fromJson(
+          Map<String, dynamic> json) =>
+      _$AllocatedAccountsFiltersResponseModelFromJson(json);
+
+  Map<String, dynamic> toJson() =>
+      _$AllocatedAccountsFiltersResponseModelToJson(this);
 }
 
-class Data {
-  List<FilterData>? filterData;
-  Data({this.filterData});
+@JsonSerializable()
+class AllocatedAccountFilterData {
+  @JsonKey(name: "filterData", defaultValue: [])
+  late List<FilterData>? filterData;
 
-  Data.fromJson(Map<String, dynamic> json) {
-    if (json["filterData"] != null) {
-      filterData = <FilterData>[];
-      json["filterData"].forEach((v) {
-        filterData!.add(FilterData.fromJson(v));
-      });
-    }
-  }
+  AllocatedAccountFilterData({this.filterData});
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    if (filterData != null) {
-      data["filterData"] = filterData!.map((v) => v.toJson()).toList();
-    }
-    return data;
-  }
+  factory AllocatedAccountFilterData.fromJson(Map<String, dynamic> json) =>
+      _$AllocatedAccountFilterDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$AllocatedAccountFilterDataToJson(this);
 }
 
+@JsonSerializable()
 class FilterData {
-  String? type;
-  List<String>? values;
-  String? typeDisplayName;
-  bool? multiSelect;
-  int? displayOrder;
+  @JsonKey(name: "Type", defaultValue: "")
+  late String? type;
+  @JsonKey(name: "values", defaultValue: [])
+  late List<String>? values;
+  @JsonKey(name: "TypeDisplayName", defaultValue: "")
+  late String? typeDisplayName;
+  @JsonKey(name: "multiSelect", defaultValue: false)
+  late bool? multiSelect;
+  @JsonKey(name: "DisplayOrder", defaultValue: 0)
+  late int? displayOrder;
 
   FilterData(
       {this.type,
-        this.values,
-        this.typeDisplayName,
-        this.multiSelect,
-        this.displayOrder});
+      this.values,
+      this.typeDisplayName,
+      this.multiSelect,
+      this.displayOrder});
 
-  FilterData.fromJson(Map<String, dynamic> json) {
-    type = json["Type"];
-    values = json["values"].cast<String>();
-    typeDisplayName = json["TypeDisplayName"];
-    multiSelect = json["multiSelect"];
-    displayOrder = json["DisplayOrder"];
-  }
+  factory FilterData.fromJson(Map<String, dynamic> json) =>
+      _$FilterDataFromJson(json);
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data["Type"] = type;
-    data["values"] = values;
-    data["TypeDisplayName"] = typeDisplayName;
-    data["multiSelect"] = multiSelect;
-    data["DisplayOrder"] = displayOrder;
-    return data;
-  }
+  Map<String, dynamic> toJson() => _$FilterDataToJson(this);
 }
-

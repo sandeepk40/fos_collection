@@ -310,6 +310,9 @@ class AllocatedAccountsListWidget extends StatelessWidget {
                       hpaNumber: listAccounts[index].loanAccountNumber);
                 }));
               },
+              onRowTap: (){
+                // checkForSingleContact(listAccounts[index].);
+              },
             );
           } else if (loadMore) {
             return const Center(

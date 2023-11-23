@@ -13,6 +13,11 @@ class GetAccountDetailsEvent extends AccountDetailsEvent {
   const GetAccountDetailsEvent({required this.accountDetailsRequestModel});
 }
 
+class onlineCallClickEvent extends AccountDetailsEvent {
+  final OnlineCallRequestModel onlineCallRequestModel;
+  const onlineCallClickEvent({required this.onlineCallRequestModel});
+}
+
 class AccountAccordionExpandEvent extends AccountDetailsEvent {
   final bool isExpanded;
   final int accordionIndex;

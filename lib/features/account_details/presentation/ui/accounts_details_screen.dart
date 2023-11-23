@@ -151,7 +151,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                           children: [
                             CustomerDetailsWidget(
                                 accountDetailsEntity:
-                                    state.accountDetailsEntity,
+                                state.accountDetailsEntity,
                                 hpaNumber: widget.hpaNumber),
                             const SizedBox(
                               height: Constants.kPadding24,

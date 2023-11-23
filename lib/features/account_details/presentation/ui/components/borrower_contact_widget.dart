@@ -1,6 +1,10 @@
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
+import "package:fos_collection/features/account_details/data/model/online_call_request_model.dart";
+import "package:fos_collection/features/account_details/presentation/bloc/account_details_bloc.dart";
+import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_colors.dart";
 import "../../../../../core/constants/app_strings.dart";
@@ -75,7 +79,7 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
           group: selectedValue,
           radioColor: context.getColor(AppColor.primary_black),
           textColor: context.getColor(AppColor.primary_black),
-          onPressed:()=>{
+          onPressed: () => {
             setState(() {
               selectedValue = borrowerDetailsEntity.mobileNumber.toString();
             })
@@ -96,7 +100,7 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
           group: selectedValue,
           radioColor: context.getColor(AppColor.primary_black),
           textColor: context.getColor(AppColor.primary_black),
-          onPressed:()=>{
+          onPressed: () => {
             setState(() {
               selectedValue = borrowerDetailsEntity.altMobileNumber.toString();
             })
@@ -127,8 +131,19 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
     switch (actionItemType) {
       case ContactActionItemType.call:
         {
-          var parsedUrl = Uri.parse(kPhoneCallAction + selectedValue);
-          await launchUrl(parsedUrl);
+          var connectivity = NetworkConnectivityInfo();
+          if (await connectivity.isConnected()) {
+            context.read<AccountDetailsBloc>().add(onlineCallClickEvent(
+                onlineCallRequestModel: OnlineCallRequestModel(
+                  k_number: "9600506097",
+                  agent_number: "9600506097",
+                  caller_id: "9600506097",
+                  customer_number: "9791580355",
+                )));
+          } else {
+            var parsedUrl = Uri.parse(kPhoneCallAction + selectedValue);
+            await launchUrl(parsedUrl);
+          }
         }
         break;
       case ContactActionItemType.whatsApp:

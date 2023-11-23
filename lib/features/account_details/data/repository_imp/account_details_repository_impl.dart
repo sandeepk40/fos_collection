@@ -19,6 +19,8 @@ import "../../../../network/network_service.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
+import "../model/online_call_request_model.dart";
+
 class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
   final NetworkConnectivityInfo networkInfo;
   late final AccountDetailsApi _accountDetailsApi;
@@ -233,5 +235,26 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
             vehicleColor: accountDetailsData.vehicleDetails?.vehicleColour,
             vehicleManufacturingYear:
                 accountDetailsData.vehicleDetails?.vehicleManufacturingYear));
+  }
+
+  @override
+  Future<Result<AccountDetailsEntity>> requestOnlineCall(
+      {OnlineCallRequestModel? onlineCallRequestModel}) async {
+    if (await networkInfo.isConnected() == false) {
+      return Result.success(AccountDetailsEntity());
+    }
+    try {
+      AccountDetailsResponseModel response = await _accountDetailsApi.requestOnlineCall(onlineCallRequestModel: onlineCallRequestModel);
+      switch (checkResponseStatus(response.status.toLowerCase())) {
+        case APIStatus.success:
+          return Result.success(mapAccountDetailsEntity(
+              response.accountData?.accountDetails?.first ??
+                  AccountDetailsData()));
+        case APIStatus.failure:
+          return Result.failure(response.errorResponse);
+      }
+    } catch (e) {
+      return Result.apiFailure(e);
+    }
   }
 }

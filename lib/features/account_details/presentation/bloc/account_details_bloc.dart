@@ -5,6 +5,7 @@ import "package:equatable/equatable.dart";
 import "package:flutter/foundation.dart";
 import "../../data/datasource/remote/account_details_api.dart";
 import "../../data/model/account_details_request_model.dart";
+import "../../data/model/online_call_request_model.dart";
 import "../../data/repository_imp/account_details_repository_impl.dart";
 import "../../domain/entities/accordion_entity.dart";
 import "../../domain/entities/account_details_entity.dart";
@@ -31,6 +32,7 @@ class AccountDetailsBloc
                 AccountDetailsApi(CollectionNetworkClient().dio));
     on<GetAccountDetailsEvent>(_getAccountDetails);
     on<AccountAccordionExpandEvent>(_onExpansionChanged);
+    // on<onlineCallClickEvent>(_onlineCallClick);
   }
 
   FutureOr<void> _getAccountDetails(
@@ -39,6 +41,18 @@ class AccountDetailsBloc
     final Result<AccountDetailsEntity> result =
         await accountDetailsRepository.fetchAccountDetails(
             accountDetailsRequestModel: event.accountDetailsRequestModel);
+    if (result is Success<AccountDetailsEntity>) {
+      handleAccountDetailsSuccess(emit, result.data);
+    } else if (result is Fail) {
+      handleAccountDetailsFailure(emit, result as Fail);
+    }
+  }
+
+  FutureOr<void> _onlineCallClick(
+      onlineCallClickEvent event, Emitter<AccountDetailsState> emit) async {
+    emit(AccountDetailsInitialState());
+    final Result<AccountDetailsEntity> result =
+        await accountDetailsRepository.requestOnlineCall(onlineCallRequestModel: event.onlineCallRequestModel);
     if (result is Success<AccountDetailsEntity>) {
       handleAccountDetailsSuccess(emit, result.data);
     } else if (result is Fail) {

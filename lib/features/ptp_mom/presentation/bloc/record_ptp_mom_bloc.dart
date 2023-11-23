@@ -3,9 +3,11 @@ import "dart:convert";
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import "package:flutter/cupertino.dart";
+import "package:fos_collection/features/account_details/data/datasource/remote/account_details_api.dart";
 import "package:fos_collection/features/account_details/data/model/account_details_request_model.dart";
 import "package:fos_collection/features/ptp_mom/data/model/record_ptp_mom_req_model.dart";
 import "package:fos_collection/features/ptp_mom/domain/entities/hpa_number_enity.dart";
+import "package:fos_collection/network/network_service.dart";
 import "package:image_picker/image_picker.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
@@ -25,16 +27,18 @@ import "../../domain/entities/record_ptp_mom_entity.dart";
 import "../../domain/repositories/record_ptp_mom_repository.dart";
 
 part 'record_ptp_mom_event.dart';
+
 part 'record_ptp_mom_state.dart';
 
 class RecordPtpMomAlert {
   final bool isSuccess;
   final String title;
   final String description;
+
   const RecordPtpMomAlert(this.isSuccess, this.title, this.description);
 }
 
-class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
+class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
   late RecordPtpMomRepository recordPtpMomRepository;
   late PTPMOMMasterDataRepository masterDataRepository;
 
@@ -46,7 +50,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
     RecordPtpMomRepository? recordPtpMomRepository,
     HpaNumberEntity? hpaNumberSearchEntity,
     PTPMOMMasterDataRepository? masterDataRepositoryObj,
-  }) : super(RecordPtpMomInitial()) {
+  }) : super(PtpMomFieldChangeState()) {
     if (hpaNumberSearchEntity != null) {
       recordPtpMomEntity.hpaNumberEntity = hpaNumberSearchEntity;
       recordPtpMomEntity.contactEntities =
@@ -64,8 +68,9 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
     this.recordPtpMomRepository = recordPtpMomRepository ??
         RecordPtpMomRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
+            recordPtpMomApi: RecordPtpMomApi(DioHelper.getDioClientMockoon()),
             accountDetailsApi:
-                RecordPtpMomApi(DioHelper.getDioClientMockoon()));
+                AccountDetailsApi(CollectionNetworkClient().dio));
 
     on<PtpMomMasterDataEvent>(_getMasterData);
     on<OnSearchIconTapEvent>(_getAccountDetails);
@@ -74,7 +79,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
   }
 
   FutureOr<void> _getMasterData(
-      PtpMomMasterDataEvent event, Emitter<RecordPtpMomState> emit) async {
+      PtpMomMasterDataEvent event, Emitter<PtpMomFieldChangeState> emit) async {
     Result<dynamic> result = await masterDataRepository.fetchPtpMomMasterData();
     if (result is Success<PTPMOMMasterDataOfflineEntity>) {
       recordPtpMomEntity.modeOfContact = [kCall, kVisit];
@@ -95,7 +100,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
   }
 
   FutureOr<void> _getAccountDetails(
-      OnSearchIconTapEvent event, Emitter<RecordPtpMomState> emit) async {
+      OnSearchIconTapEvent event, Emitter<PtpMomFieldChangeState> emit) async {
     final Result<HpaNumberEntity> result =
         await recordPtpMomRepository.searchAccountDetailsHpaNumber(
             hpaNumber: event.accountDetailsRequestModel?.hpaNumber);
@@ -107,12 +112,14 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
   }
 
   void handleAccountDetailsFailure(
-      Emitter<RecordPtpMomState> emit, Fail failure) {
-    emit(RecordPtpAccountDetailsFailedState(failure.errorMessage ?? ""));
+      Emitter<PtpMomFieldChangeState> emit, Fail failure) {
+    var counter = state.showMessageCounter;
+    emit(state.copyWith(
+        showMessage: failure.errorMessage, showMessageCounter: (counter + 1)));
   }
 
   void handleAccountDetailsSuccess(
-      Emitter<RecordPtpMomState> emit, HpaNumberEntity accEntity) {
+      Emitter<PtpMomFieldChangeState> emit, HpaNumberEntity accEntity) {
     HpaNumberEntity entity = accEntity;
     recordPtpMomEntity.hpaNumberEntity = entity;
     if (entity.contactAddressEntity != null) {
@@ -124,8 +131,8 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
     _updateUIBasedOnFields(emit);
   }
 
-  FutureOr<void> _getFieldChange(
-      PtpMomFieldChangeEvent event, Emitter<RecordPtpMomState> emit) async {
+  FutureOr<void> _getFieldChange(PtpMomFieldChangeEvent event,
+      Emitter<PtpMomFieldChangeState> emit) async {
     switch (event.selectField) {
       case PtpMomFieldSelect.modeOfContact:
         recordPtpMomEntity.selectModeOfContact = event.selectModeOfContact;
@@ -222,8 +229,8 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
     _updateUIBasedOnFields(emit);
   }
 
-  FutureOr<void> _submitButtonClicked(
-      PtpMomSubmitFieldEvent event, Emitter<RecordPtpMomState> emit) async {
+  FutureOr<void> _submitButtonClicked(PtpMomSubmitFieldEvent event,
+      Emitter<PtpMomFieldChangeState> emit) async {
     PtpMomWhichForm? whichCase = recordPtpMomEntity.whichFormCase();
     RecordPtpMomRequestModel recordPtpMomRequestModel =
         RecordPtpMomRequestModel(
@@ -464,7 +471,8 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
     }
   }
 
-  void handleRecordPtpMomFailure(Emitter<RecordPtpMomState> emit, Fail result) {
+  void handleRecordPtpMomFailure(
+      Emitter<PtpMomFieldChangeState> emit, Fail result) {
     emit(getCurrentFieldState(
       showLoader: false,
       recordPtpMomAlert: RecordPtpMomAlert(false, "PTP Failure.",
@@ -472,7 +480,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
     ));
   }
 
-  void handleRecordPtpSuccess(Emitter<RecordPtpMomState> emit,
+  void handleRecordPtpSuccess(Emitter<PtpMomFieldChangeState> emit,
       Success<RecordPtpMomResponseModel> result) {
     emit(getCurrentFieldState(
       showLoader: false,
@@ -481,7 +489,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
     ));
   }
 
-  void _updateUIBasedOnFields(Emitter<RecordPtpMomState> emit) {
+  void _updateUIBasedOnFields(Emitter<PtpMomFieldChangeState> emit) {
     bool isValid = validateFields();
     String? error = fieldError?.getError();
     isSubmitEnable = isValid;

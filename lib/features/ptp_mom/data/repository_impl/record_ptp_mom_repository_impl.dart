@@ -1,7 +1,7 @@
-import "package:dls/assets/constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
+import "package:fos_collection/features/account_details/data/datasource/remote/account_details_api.dart";
+import "package:fos_collection/features/account_details/data/model/account_details_response_model.dart";
 import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
-import "package:fos_collection/features/ptp_mom/data/model/hpa_number_search_response_model.dart";
 import "package:fos_collection/features/ptp_mom/domain/entities/hpa_number_enity.dart";
 import "package:fos_collection/network/network_service.dart";
 import "package:network/endpoints/common/error_response.dart";
@@ -16,11 +16,16 @@ import "../model/record_ptp_mom_response_model.dart";
 class RecordPtpMomRepositoryImpl extends RecordPtpMomRepository {
   final NetworkConnectivityInfo networkInfo;
   late final RecordPtpMomApi _recordPtpMomApi;
+  late final AccountDetailsApi _accountDetailsApi;
 
   RecordPtpMomRepositoryImpl(
-      {required this.networkInfo, RecordPtpMomApi? accountDetailsApi}) {
+      {required this.networkInfo,
+      RecordPtpMomApi? recordPtpMomApi,
+      AccountDetailsApi? accountDetailsApi}) {
     _recordPtpMomApi =
-        accountDetailsApi ?? RecordPtpMomApi(CollectionNetworkClient().dio);
+        recordPtpMomApi ?? RecordPtpMomApi(CollectionNetworkClient().dio);
+    _accountDetailsApi =
+        accountDetailsApi ?? AccountDetailsApi(CollectionNetworkClient().dio);
   }
 
   @override
@@ -30,12 +35,13 @@ class RecordPtpMomRepositoryImpl extends RecordPtpMomRepository {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
-      HpaNumberSearchResponseModel response = await _recordPtpMomApi
-          .searchAccountDetailsUsingHpaNumber(hpaNumber: hpaNumber ?? "");
+      AccountDetailsResponseModel response = await _accountDetailsApi
+          .fetchAccountDetails(hpaNumber: hpaNumber ?? "");
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
-          return Result.success(
-              mapAccountDetailsEntity(response.accountDetails));
+          return Result.success(mapAccountDetailsEntity(
+              response.accountData?.accountDetails?.first ??
+                  AccountDetailsData()));
         case APIStatus.failure:
           return Result.failure(response.errorResponse);
       }
@@ -44,12 +50,14 @@ class RecordPtpMomRepositoryImpl extends RecordPtpMomRepository {
     }
   }
 
-  HpaNumberEntity mapAccountDetailsEntity(AccountDetails accountDetails) {
+  HpaNumberEntity mapAccountDetailsEntity(AccountDetailsData? accountData) {
     return HpaNumberEntity(
-      hpaNumber: accountDetails.loanAccountNumber,
-      overDueAmount: accountDetails.overDueAmount,
-      legalInitiated: accountDetails.legalInitiated,
-      contactAddressEntity: accountDetails.contactAddress
+      hpaNumber: accountData?.loanAccountNumber,
+      overDueAmount: accountData?.loanDetails?.totalOverdue.toString(),
+      lineOfBusiness: accountData?.loanDetails?.lineOfBusiness,
+      contractStatus: accountData?.loanDetails?.contractStatus,
+      repoStatus: accountData?.loanDetails?.repoStatus,
+      contactAddressEntity: accountData?.primaryBorrower?.contactAddress
           ?.map((e) => ContactAddressEntity(
               type: e.type,
               state: e.state,
@@ -57,7 +65,7 @@ class RecordPtpMomRepositoryImpl extends RecordPtpMomRepository {
               addressLine2: e.addressLine2,
               addressLine1: e.addressLine1))
           .toList(),
-      contactNumberEntity: accountDetails.contactNumber
+      contactNumberEntity: accountData?.primaryBorrower?.contactNumber
           ?.map((e) =>
               ContactNumberEntity(type: e.type, phoneNumber: e.phoneNumber))
           .toList(),
@@ -71,8 +79,8 @@ class RecordPtpMomRepositoryImpl extends RecordPtpMomRepository {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
-      RecordPtpMomResponseModel response = await _recordPtpMomApi
-          .recordPtpMom(recordPtpMomRequestModel: recordPtpMomRequestModel);
+      RecordPtpMomResponseModel response = await _recordPtpMomApi.recordPtpMom(
+          recordPtpMomRequestModel: recordPtpMomRequestModel);
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
           return Result.success(response);

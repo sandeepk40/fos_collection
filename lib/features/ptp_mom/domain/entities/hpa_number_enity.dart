@@ -6,6 +6,9 @@ import "../../../account_details/domain/entities/contact_number_entity.dart";
 class HpaNumberEntity extends Equatable {
   String? hpaNumber;
   String? overDueAmount;
+  String? contractStatus;
+  String? lineOfBusiness;
+  String? repoStatus;
   String? legalInitiated;
   List<ContactNumberEntity>? contactNumberEntity;
   List<ContactAddressEntity>? contactAddressEntity;
@@ -14,6 +17,9 @@ class HpaNumberEntity extends Equatable {
     this.hpaNumber,
     this.overDueAmount,
     this.legalInitiated,
+    this.contractStatus,
+    this.repoStatus,
+    this.lineOfBusiness,
     this.contactAddressEntity,
     this.contactNumberEntity,
   });

@@ -183,6 +183,12 @@ const String kCurrentAddress = "CURRENT";
 const String kRegistered = "Registered";
 const String kBusiness = "Business";
 
+const String kOfficeCaption = "Office Address";
+const String kPermanentCaption = "Permanent Address";
+const String kCurrentAddressCaption = "Current Address";
+const String kRegisteredCaption = "Registered Address";
+const String kBusinessCaption = "Business Address";
+
 const String kFilterAndSort = "Filter & Sort";
 const String kApply = "Apply";
 const String kClearAll = "Clear all";
@@ -270,6 +276,12 @@ const String kRepresentativeMobileNo = "Representative Number";
 const String kPrimary = "PRIMARYMOBILENO";
 const String kAlternateNumber = "ALTERNATEMOBILENO";
 const String kMobile = "Mobile";
+
+const String kPrimaryCaption = "Primary mobile number";
+const String kAlternateNumberCaption = "Alternate Mobile number";
+const String kMobileCaption = "Mobile number";
+const String kOfficeNumberCaption = "Office Number";
+const String kRepresentativeMobileNoCaption = "Representative Number";
 
 //Filters
 const String afcText = "AFC";

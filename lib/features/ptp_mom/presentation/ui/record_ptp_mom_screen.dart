@@ -99,6 +99,9 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
             if (state.recordPtpMomAlert != null) {
               _recordDialogPopup(state.recordPtpMomAlert!);
             }
+            if (state.showMessage != null) {
+              CommonUtils.showSnackBar(state.showMessage.toString(), context);
+            }
           }
         },
         builder: (context, state) {
@@ -815,7 +818,8 @@ class AddCommentWidget extends StatelessWidget {
       maxLength: kAddCommentsMaxLength,
       maxLines: kAddCommentsMinLength,
       isMandatory: false,
-      labelText: kAddComments, // set more than 1 if textarea is required
+      labelText: kAddComments,
+      // set more than 1 if textarea is required
       onSelected: (selectedValue) {
         context.read<RecordPtpMomBloc>().add(
               PtpMomFieldChangeEvent(
@@ -871,6 +875,7 @@ class HaveYouSeenVehicleWidget extends StatelessWidget {
 
 class HaveYouSeenFIRWidget extends StatelessWidget {
   const HaveYouSeenFIRWidget({super.key, required this.state});
+
   final PtpMomFieldChangeState state;
 
   @override
@@ -910,6 +915,7 @@ class HaveYouSeenFIRWidget extends StatelessWidget {
 
 class HaveYouSeenInsuranceClaimFormWidget extends StatelessWidget {
   const HaveYouSeenInsuranceClaimFormWidget({super.key, required this.state});
+
   final PtpMomFieldChangeState state;
 
   @override
@@ -951,6 +957,7 @@ class HaveYouSeenInsuranceClaimFormWidget extends StatelessWidget {
 
 class FIRImageWidget extends StatelessWidget {
   const FIRImageWidget({super.key, required this.state});
+
   final PtpMomFieldChangeState state;
 
   @override
@@ -1127,8 +1134,10 @@ class SubDispositionWidget extends StatelessWidget {
 }
 
 class SuperVisorVisitWidget extends StatelessWidget {
-  const SuperVisorVisitWidget({super.key,required this.state});
+  const SuperVisorVisitWidget({super.key, required this.state});
+
   final PtpMomFieldChangeState state;
+
   @override
   Widget build(BuildContext context) {
     return ListTile(
@@ -1137,9 +1146,9 @@ class SuperVisorVisitWidget extends StatelessWidget {
         activeColor: AppColors.secondaryBlue,
         onChanged: (selectedValue) {
           context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
-            selectField: PtpMomFieldSelect.supervisorVisit,
-            isSupervisorVisit: selectedValue,
-          ));
+                selectField: PtpMomFieldSelect.supervisorVisit,
+                isSupervisorVisit: selectedValue,
+              ));
         },
       ),
       title: Text(
@@ -1208,9 +1217,9 @@ class ImageProofVisitTypeWidget extends StatelessWidget {
         },
         onImageDeleted: (imageList) {
           context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
-            selectField: PtpMomFieldSelect.proofIfImages,
-            selectedProofOfImages: imageList,
-          ));
+                selectField: PtpMomFieldSelect.proofIfImages,
+                selectedProofOfImages: imageList,
+              ));
         },
       ),
     );
@@ -1233,7 +1242,8 @@ class PleaseMentionWidget extends StatelessWidget {
       maxLength: kAddCommentsMaxLength,
       maxLines: kAddMentionTextMinLength,
       isMandatory: true,
-      labelText: kPleaseMention, // set more than 1 if textarea is required
+      labelText: kPleaseMention,
+      // set more than 1 if textarea is required
       onSelected: (selectedValue) {
         context.read<RecordPtpMomBloc>().add(
               PtpMomFieldChangeEvent(

@@ -4,10 +4,7 @@ abstract class RecordPtpMomState extends Equatable {
   const RecordPtpMomState();
 }
 
-class RecordPtpMomInitial extends RecordPtpMomState {
-  @override
-  List<Object> get props => [];
-}
+enum PtpMomState { intial, fieldUpdate, loading }
 
 class PtpMomFieldChangeState extends RecordPtpMomState {
   PtpMomFieldChangeState copyWith({
@@ -49,8 +46,10 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
     RecordPtpMomAlert? recordPtpMomAlert,
     bool? isRequestForSupervisorVisit,
     List<XFile>? selectedDeathCertificateImages,
+    PtpMomState? ptpMomState
   }) {
     return PtpMomFieldChangeState(
+      ptpMomState: ptpMomState ?? this.ptpMomState,
       hpaNumberEntity: hpaNumberEntity ?? this.hpaNumberEntity,
       modeOfContact: modeOfContact ?? this.modeOfContact,
       selectModeOfContact: selectModeOfContact ?? this.selectModeOfContact,
@@ -108,6 +107,8 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
     );
   }
 
+  final PtpMomState ptpMomState;
+
   final HpaNumberEntity? hpaNumberEntity;
 
   final List<String> modeOfContact;
@@ -160,7 +161,8 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
   final bool? isRequestForSupervisorVisit;
 
   PtpMomFieldChangeState(
-      {this.hpaNumberEntity,
+      {this.ptpMomState = PtpMomState.intial,
+      this.hpaNumberEntity,
       this.modeOfContact = const [],
       this.selectModeOfContact,
       this.personContactedEntities = const [],
@@ -201,6 +203,7 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
 
   @override
   List<Object?> get props => [
+        ptpMomState,
         hpaNumberEntity,
         modeOfContact,
         selectModeOfContact,

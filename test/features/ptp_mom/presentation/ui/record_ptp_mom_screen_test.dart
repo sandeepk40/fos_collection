@@ -13,7 +13,7 @@ import 'package:mocktail/mocktail.dart' as mocktail;
 import 'package:bloc_test/bloc_test.dart' as bloc_test;
 
 class RecordPtpMomBlocMock
-    extends bloc_test.MockBloc<RecordPtpMomEvent, RecordPtpMomState>
+    extends bloc_test.MockBloc<RecordPtpMomEvent, PtpMomFieldChangeState>
     implements RecordPtpMomBloc {}
 
 void main() {
@@ -33,7 +33,7 @@ void main() {
     final bloc = RecordPtpMomBlocMock();
     try {
       // arrange
-      mocktail.when(() => bloc.state).thenReturn(RecordPtpMomInitial());
+      mocktail.when(() => bloc.state).thenReturn(PtpMomFieldChangeState());
       //act
       await tester.pumpWidget(makeTestableWidget(
         child: page,
@@ -44,8 +44,6 @@ void main() {
     }
     // assert
     expect(find.byKey(const Key("k_record_ptp_mom_scaffold")), findsOneWidget);
-    expect(
-        find.byKey(const Key("k_CircularProgressIndicator")), findsOneWidget);
   });
 
   testWidgets("renders PtpMomFieldChangeState State",
@@ -301,7 +299,7 @@ void main() {
             personContactedEntities: [],
             dispositionEntities: [],
             selectDispositionEntity:
-                DispositionDataOfflineModelEntity(kPromiseToPay, []),
+                DispositionDataOfflineModelEntity(kPromiseToPay,"",[]),
             amount: 45.0,
             date: DateTime.now(),
             subDispositionEntities: [],
@@ -348,11 +346,11 @@ void main() {
             personContactedEntities: [],
             dispositionEntities: [],
             selectDispositionEntity:
-                DispositionDataOfflineModelEntity(kCustomerNonContactble, []),
+                DispositionDataOfflineModelEntity(kCustomerNonContactble,"", []),
             date: DateTime.now(),
             subDispositionEntities: [],
             selectSubDispositionEntity:
-                SubDispositionDataOfflineModelEntity("Wrong number", kCall),
+                SubDispositionDataOfflineModelEntity("Wrong number","", kCall),
             addressEntities: [],
             contactEntities: [],
             selectContactEntity: ContactNumberEntity(phoneNumber: ""),
@@ -393,13 +391,13 @@ void main() {
             personContactedEntities: [],
             dispositionEntities: [],
             selectDispositionEntity:
-                DispositionDataOfflineModelEntity(kCustomerNonContactble, []),
+                DispositionDataOfflineModelEntity(kCustomerNonContactble,"", []),
             date: DateTime.now(),
             subDispositionEntities: [
-              SubDispositionDataOfflineModelEntity(kDoorLocked, kBoth)
+              SubDispositionDataOfflineModelEntity(kDoorLocked,"", kBoth)
             ],
             selectSubDispositionEntity:
-                SubDispositionDataOfflineModelEntity(kDoorLocked, kBoth),
+                SubDispositionDataOfflineModelEntity(kDoorLocked,"", kBoth),
             addressEntities: [],
             selectAddressEntity: ContactAddressEntity(addressLine1: ""),
             contactEntities: [],

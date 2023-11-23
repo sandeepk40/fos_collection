@@ -90,7 +90,6 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
           result.data.vehicleWithDataEntity ?? [];
       recordPtpMomEntity.proofOfVisitEntities =
           result.data.proofOfVisitDataEntity ?? [];
-
       _updateUIBasedOnFields(emit);
     } else if (result is Fail) {}
   }
@@ -234,7 +233,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
     PtpMomWhichForm? whichCase = recordPtpMomEntity.whichFormCase();
     RecordPtpMomRequestModel recordPtpMomRequestModel =
         RecordPtpMomRequestModel(
-            modeOfContact: recordPtpMomEntity.selectModeOfContact.toString(),
+            contactMode: recordPtpMomEntity.selectModeOfContact.toString(),
             disposition:
                 recordPtpMomEntity.selectDispositionEntity?.name ?? "");
     switch (whichCase) {
@@ -339,7 +338,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
           recordPtpMomEntity.selectedHaveSeenFIROption == kYes ? true : false;
           if (recordPtpMomEntity.selectedHaveSeenFIROption == kYes &&
               recordPtpMomEntity.selectedFIRImages.isNotEmpty) {
-            recordPtpMomRequestModel.firImage =
+            recordPtpMomRequestModel.fir =
                 CommonUtils.convertImagesToBase64(
                     recordPtpMomEntity.selectedFIRImages);
           }
@@ -379,7 +378,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
           recordPtpMomEntity.selectedHaveSeenFIROption == kYes ? true : false;
           if (recordPtpMomEntity.selectedHaveSeenFIROption == kYes &&
               recordPtpMomEntity.selectedFIRImages.isNotEmpty) {
-            recordPtpMomRequestModel.firImage =
+            recordPtpMomRequestModel.fir =
                 CommonUtils.convertImagesToBase64(
                     recordPtpMomEntity.selectedFIRImages);
           }

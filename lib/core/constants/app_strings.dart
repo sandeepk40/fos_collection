@@ -179,6 +179,13 @@ const String kAddressNotFoundText = "Address not found";
 const String kCustomerAndVehicleNotTraceable =
     "Customer and Vehicle not traceable";
 const String kBFE = "BFE";
+const String kTitle = "title";
+const String kDesc = "description";
+const String kMomSuccessMsgTitle = "MOM recorded successfully.";
+const String kFollowUpSuccessMsgTitle = "Follow up scheduled successfully.";
+const String kPtpBranchSuccessMsgTitle =
+    "Branch location link sent and PTP recorded successfully.";
+const String kPtpSuccessMsgTitle = "PTP recorded successfully.";
 
 //Address Types:
 const String kOffice = "OFFICE";

@@ -513,7 +513,8 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
 
   Map<String, dynamic> _getDialogData(
       String? dispositionName, DateTime? selectedDate) {
-    String? selectedDateString = DateTimeHelper.changeDateFormatRecordPtpPopup(selectedDate);
+    String? selectedDateString =
+        DateTimeHelper.changeDateFormatRecordPtpPopup(selectedDate);
     Map<String, dynamic> dialogDetailsMap = {};
     switch (dispositionName) {
       case kPromiseToPay:
@@ -813,7 +814,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
         }
         if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
             kDoorLocked) {
-          validationsForDoorLocked();
+          return validationsForDoorLocked();
         }
         if (isHaveYouSeenTheVehicleValid) {
           bool isVehicleValid = validateVehicleWith();

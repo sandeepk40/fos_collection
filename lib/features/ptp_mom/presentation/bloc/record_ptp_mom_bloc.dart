@@ -308,12 +308,12 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
         break;
       case PtpMomWhichForm.willNotPayCall:
         recordPtpMomRequestModel.subDisposition =
-            recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
+            recordPtpMomEntity.selectSubDispositionEntity?.actionCode ?? "";
         recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
         break;
       case PtpMomWhichForm.willNotPayVisit:
         recordPtpMomRequestModel.subDisposition =
-            recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
+            recordPtpMomEntity.selectSubDispositionEntity?.actionCode ?? "";
         recordPtpMomRequestModel.personContacted =
             recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
         recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
@@ -353,7 +353,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
         break;
       case PtpMomWhichForm.canNotPayVisit:
         recordPtpMomRequestModel.subDisposition =
-            recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
+            recordPtpMomEntity.selectSubDispositionEntity?.actionCode ?? "";
         recordPtpMomRequestModel.personContacted =
             recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
         recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
@@ -399,7 +399,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
         break;
       case PtpMomWhichForm.canNotPayCall:
         recordPtpMomRequestModel.subDisposition =
-            recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
+            recordPtpMomEntity.selectSubDispositionEntity?.actionCode ?? "";
         recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
         if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
             kCustomerExpired) {
@@ -412,7 +412,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
         break;
       case PtpMomWhichForm.customerNonContactableCall:
         recordPtpMomRequestModel.subDisposition =
-            recordPtpMomEntity.selectDispositionEntity?.name ?? "";
+            recordPtpMomEntity.selectSubDispositionEntity?.actionCode ?? "";
         recordPtpMomRequestModel.contactNo =
             recordPtpMomEntity.selectContactEntity?.phoneNumber;
         recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
@@ -421,7 +421,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
         recordPtpMomRequestModel.personContacted =
             recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
         recordPtpMomRequestModel.subDisposition =
-            recordPtpMomEntity.selectDispositionEntity?.name ?? "";
+            recordPtpMomEntity.selectSubDispositionEntity?.actionCode ?? "";
         recordPtpMomRequestModel.address =
             recordPtpMomEntity.selectAddressEntity?.address().toString();
         recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";

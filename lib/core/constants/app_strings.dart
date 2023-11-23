@@ -311,3 +311,5 @@ const String lastTwoMonthNoMovementText = "Last 2 months no movement";
 const String frequencyText = "Frequency of payments";
 const String lastThreeMonthNoMovementText = "Last 3 months no movement";
 const String noInternetConnection = "No Internet Connection";
+const String kPtpFailure = "PTP Failure.";
+const String kPtpRecordedSuccessfully = "PTP recorded successfully.";

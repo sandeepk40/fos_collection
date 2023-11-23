@@ -13,18 +13,18 @@ class RecordPtpMomRequestModel with EquatableMixin {
   String? address;
   String? comments;
   String? mentionText;
-  bool? isVehicleSeen;
+  bool isVehicleSeen;
   String? vehicleIsWith;
-  List<String>? vehicleImage;
+  List<String> vehicleImage;
   String? numberContacted;
   String? addressVisitied;
   String? visitTypeProof;
-  List<String>? imageProof;
-  List<String>? insuranceClaimFormImage;
-  List<String>? deathCertificateImage;
-  List<String>? firImage;
-  bool? isFIRSeen;
-  bool? isInsuranceClaimSeen;
+  List<String> imageProof;
+  List<String> insuranceClaimFormImage;
+  List<String> deathCertificateImage;
+  List<String> firImage;
+  bool isFIRSeen;
+  bool isInsuranceClaimSeen;
 
   RecordPtpMomRequestModel({
     required this.modeOfContact,
@@ -39,18 +39,18 @@ class RecordPtpMomRequestModel with EquatableMixin {
     this.address,
     this.comments,
     this.mentionText,
-    this.isVehicleSeen,
+    this.isVehicleSeen = false,
     this.vehicleIsWith,
-    this.vehicleImage,
+    this.vehicleImage = const [],
     this.numberContacted,
     this.addressVisitied,
     this.visitTypeProof,
-    this.imageProof,
-    this.insuranceClaimFormImage,
-    this.deathCertificateImage,
-    this.firImage,
-    this.isFIRSeen,
-    this.isInsuranceClaimSeen,
+    this.imageProof = const [],
+    this.insuranceClaimFormImage = const [],
+    this.deathCertificateImage = const [],
+    this.firImage = const [],
+    this.isFIRSeen = false,
+    this.isInsuranceClaimSeen = false,
   });
 
   // Convert the model to a JSON Map

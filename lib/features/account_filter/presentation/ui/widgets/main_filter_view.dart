@@ -41,7 +41,7 @@ class _MainFilterViewState extends State<MainFilterView> {
                         .filterSelectedCount = widget
                         .listOfFilterData[widget.currentSelectedMainIndex]
                         .subCategories
-                        ?.where((item) => item.isSelected)
+                        ?.where((item) => item.isApplied)
                         .length ??
                         0;
                     widget.currentSelectedMainIndex = index;
@@ -83,22 +83,19 @@ class _MainFilterViewState extends State<MainFilterView> {
       ],
     );
   }
-  void _onSubFilterUpdated(List<SubCategoryEntity> list){
+
+  void _onSubFilterUpdated(List<SubCategoryEntity> list) {
     setState(() {
       widget.listOfFilterData[widget.currentSelectedMainIndex].subCategories = list;
-     // widget.updateData.call(widget.listOfFilterData, widget.currentSelectedMainIndex);
       for (var element in widget.listOfFilterData) {
         element.filterSelectedCount = 0;
         element.subCategories?.forEach((element2) {
-           if(element.type.toLowerCase() != kSortByKey ){
-            if (element2.isSelected) {
-              element.filterSelectedCount = element.filterSelectedCount + 1;
-            }
-           }
+          if (element2.isOptionSelected) {
+            element.filterSelectedCount = element.filterSelectedCount + 1;
+          }
         });
       }
       widget.updateData.call(widget.listOfFilterData, widget.currentSelectedMainIndex);
     });
-
   }
 }

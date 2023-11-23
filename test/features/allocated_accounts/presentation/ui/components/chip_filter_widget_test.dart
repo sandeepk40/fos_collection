@@ -36,7 +36,7 @@ void main() {
     for (var item in subCategoryList) {
       SubCategoryEntity sce = SubCategoryEntity(name: item);
       var boolList = [true, false];
-      sce.isSelected = (boolList..shuffle()).first;
+      sce.isApplied = (boolList..shuffle()).first;
       filterSubCategory.add(sce);
     }
     CategoryEntity ce = CategoryEntity(

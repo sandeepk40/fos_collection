@@ -6,13 +6,13 @@ part "allocated_account_offline_resp.g.dart";
 
 @JsonSerializable()
 class AllocatedAccountOfflineResp {
-  @JsonKey(name: "status")
+  @JsonKey(name: "status", defaultValue: "")
   late String status;
 
   @JsonKey(name: "data")
-  late AllocatedAccountOfflineDataResp? data;
+  late AllocatedAccountOfflineData? offlineData;
 
-  @JsonKey(name: "errorCode")
+  @JsonKey(name: "errorCode", defaultValue: "")
   late String? errorCode;
 
   @JsonKey(name: "errorMessages")
@@ -20,7 +20,7 @@ class AllocatedAccountOfflineResp {
 
   AllocatedAccountOfflineResp({
     required this.status,
-    required this.data,
+    required this.offlineData,
     this.errorCode = "",
     this.errorResponse,
   });
@@ -32,216 +32,215 @@ class AllocatedAccountOfflineResp {
 }
 
 @JsonSerializable()
-class AllocatedAccountOfflineDataResp {
-  @JsonKey(name: "allocatedAccounts")
+class AllocatedAccountOfflineData {
+  @JsonKey(name: "allocatedAccounts", defaultValue: [])
   late List<AllocatedAccountOfflineModel> allocatedAccounts;
 
-  @JsonKey(name: "totalCount")
+  @JsonKey(name: "totalCount", defaultValue: 0)
   late int? totalCount;
 
-  AllocatedAccountOfflineDataResp({
+  AllocatedAccountOfflineData({
     required this.allocatedAccounts,
     required this.totalCount,
   });
 
-  factory AllocatedAccountOfflineDataResp.fromJson(Map<String, dynamic> json) =>
-      _$AllocatedAccountOfflineDataRespFromJson(json);
+  factory AllocatedAccountOfflineData.fromJson(Map<String, dynamic> json) =>
+      _$AllocatedAccountOfflineDataFromJson(json);
 
-  Map<String, dynamic> toJson() => _$AllocatedAccountOfflineDataRespToJson(this);
+  Map<String, dynamic> toJson() => _$AllocatedAccountOfflineDataToJson(this);
 }
 
 @JsonSerializable()
 class AllocatedAccountOfflineModel {
-  @JsonKey(name: "firstName")
+  @JsonKey(name: "firstName", defaultValue: "")
   final String firstName;
 
-  @JsonKey(name: "middleName")
+  @JsonKey(name: "middleName", defaultValue: "")
   final String? middleName;
 
-  @JsonKey(name: "fatherName")
+  @JsonKey(name: "fatherName", defaultValue: "")
   final String? fatherName;
 
-  @JsonKey(name: "lastName")
+  @JsonKey(name: "lastName", defaultValue: "")
   final String lastName;
 
-  @JsonKey(name: "loanAccountNumber")
+  @JsonKey(name: "loanAccountNumber", defaultValue: "")
   final String loanAccountNumber;
 
-  @JsonKey(name: "overdueDemand")
+  @JsonKey(name: "overdueDemand", defaultValue: 0.0)
   final double? overdueDemand;
 
-  @JsonKey(name: "currentDemand")
+  @JsonKey(name: "currentDemand", defaultValue: 0.0)
   final double? currentDemand;
 
-  @JsonKey(name: "riskRating")
+  @JsonKey(name: "riskRating", defaultValue: "")
   final String riskRating;
 
-  @JsonKey(name: "dueDate")
+  @JsonKey(name: "dueDate", defaultValue: "")
   final String? dueDate;
 
-  @JsonKey(name: "openingDPD")
+  @JsonKey(name: "openingDPD", defaultValue: "")
   final String? openingDPD;
 
-  @JsonKey(name: "currentDPD")
+  @JsonKey(name: "currentDPD", defaultValue: "")
   final String? currentDPD;
 
-  @JsonKey(name: "badDebtDate")
+  @JsonKey(name: "badDebtDate", defaultValue: "")
   final String? badDebtDate;
 
-  @JsonKey(name: "lastEMIDate")
+  @JsonKey(name: "lastEMIDate", defaultValue: "")
   final String? lastEMIDate;
 
-  @JsonKey(name: "accountStatus")
+  @JsonKey(name: "accountStatus", defaultValue: "")
   final String accountStatus;
 
-  @JsonKey(name: "openPTP")
+  @JsonKey(name: "openPTP", defaultValue: false)
   final bool? openPTP;
 
-  @JsonKey(name: "brokenPTP")
+  @JsonKey(name: "brokenPTP", defaultValue: false)
   final bool? brokenPTP;
 
-  @JsonKey(name: "allocationDate")
+  @JsonKey(name: "allocationDate", defaultValue: "")
   final String? allocationDate;
 
-  @JsonKey(name: "assetClassification-NPA")
+  @JsonKey(name: "assetClassification-NPA", defaultValue: false)
   final bool? assetClassificationNPA;
 
-  @JsonKey(name: "partiallyPaid")
+  @JsonKey(name: "partiallyPaid", defaultValue: false)
   final bool? partiallyPaid;
 
-  @JsonKey(name: "unpaidForThisMonth")
+  @JsonKey(name: "unpaidForThisMonth", defaultValue: false)
   final bool? unpaidForThisMonth;
 
-  @JsonKey(name: "lastRecieptDate")
+  @JsonKey(name: "lastRecieptDate", defaultValue: "")
   final String? lastRecieptDate;
 
-  @JsonKey(name: "nextDueDay")
+  @JsonKey(name: "nextDueDay", defaultValue: 0)
   final int? nextDueDay;
 
-  @JsonKey(name: "ageing")
+  @JsonKey(name: "ageing", defaultValue: 0)
   final int? ageing;
 
-  @JsonKey(name: "paymentFrequency")
+  @JsonKey(name: "paymentFrequency", defaultValue: "")
   final String? paymentFrequency;
 
-  @JsonKey(name: "disposalLossDate")
+  @JsonKey(name: "disposalLossDate", defaultValue: "")
   final String? disposalLossDate;
 
-  @JsonKey(name: "TotalOutstanding")
+  @JsonKey(name: "TotalOutstanding", defaultValue: 0.0)
   final double? totalOutstanding;
 
-  @JsonKey(name: "nachStatus")
+  @JsonKey(name: "nachStatus", defaultValue: false)
   final bool? nachStatus;
 
-  @JsonKey(name: "nonStarter")
+  @JsonKey(name: "nonStarter", defaultValue: false)
   final bool? nonStarter;
 
-  @JsonKey(name: "supervisorVisit")
+  @JsonKey(name: "supervisorVisit", defaultValue: false)
   final bool? supervisorVisit;
 
-  @JsonKey(name: "isPresettlementApproved")
+  @JsonKey(name: "isPresettlementApproved", defaultValue: false)
   final bool? isPresettlementApproved;
 
-  @JsonKey(name: "isSettlementApproved")
+  @JsonKey(name: "isSettlementApproved", defaultValue: false)
   final bool? isSettlementApproved;
 
-  @JsonKey(name: "isCCReferred")
+  @JsonKey(name: "isCCReferred", defaultValue: false)
   final bool? isCCReferred;
 
-  @JsonKey(name: "ccReferredDate")
+  @JsonKey(name: "ccReferredDate", defaultValue: "")
   final String? ccReferredDate;
 
-  @JsonKey(name: "30+6onBooks")
+  @JsonKey(name: "30+6onBooks", defaultValue: false)
   final bool? thirtyPlusSixOnBooks;
 
-  @JsonKey(name: "isFollowup")
+  @JsonKey(name: "isFollowup", defaultValue: false)
   final bool? isFollowup;
 
-  @JsonKey(name: "forwardFlow")
+  @JsonKey(name: "forwardFlow", defaultValue: false)
   final bool? forwardFlow;
 
-  @JsonKey(name: "rollBack")
+  @JsonKey(name: "rollBack", defaultValue: false)
   final bool? rollBack;
 
-  @JsonKey(name: "normalised")
+  @JsonKey(name: "normalised", defaultValue: false)
   final bool? normalised;
 
-  @JsonKey(name: "stabilised")
+  @JsonKey(name: "stabilised", defaultValue: false)
   final bool? stabilised;
 
-  @JsonKey(name: "fullyPaid")
+  @JsonKey(name: "fullyPaid", defaultValue: false)
   final bool? fullyPaid;
 
-  @JsonKey(name: "lastTwoMonthNoMovement")
+  @JsonKey(name: "lastTwoMonthNoMovement", defaultValue: false)
   final bool? lastTwoMonthNoMovement;
 
-  @JsonKey(name: "lastThreeMonthNoMovement")
+  @JsonKey(name: "lastThreeMonthNoMovement", defaultValue: false)
   final bool? lastThreeMonthNoMovement;
 
-  @JsonKey(name: "disposalLossAmount")
+  @JsonKey(name: "disposalLossAmount", defaultValue: 0.0)
   final double? disposalLossAmount;
 
-  @JsonKey(name: "newAllocation")
+  @JsonKey(name: "newAllocation", defaultValue: false)
   final bool? newAllocation;
 
-  @JsonKey(name: "legalInitiated")
+  @JsonKey(name: "legalInitiated", defaultValue: false)
   final bool? legalInitiated;
 
-  @JsonKey(name: "afc")
+  @JsonKey(name: "afc", defaultValue: false)
   final bool? afc;
 
-  @JsonKey(name: "vehicleRegNumber")
+  @JsonKey(name: "vehicleRegNumber", defaultValue: "")
   final String? vehicleRegNumber;
 
-  AllocatedAccountOfflineModel({
-    required this.firstName,
-    this.middleName,
-    this.fatherName,
-    required this.lastName,
-    required this.loanAccountNumber,
-    this.overdueDemand,
-    this.currentDemand,
-    required this.riskRating,
-    this.dueDate,
-    this.openingDPD,
-    this.currentDPD,
-    this.badDebtDate,
-    this.lastEMIDate,
-    required this.accountStatus,
-    this.openPTP,
-    this.brokenPTP,
-    this.allocationDate,
-    this.assetClassificationNPA,
-    this.partiallyPaid,
-    this.unpaidForThisMonth,
-    this.lastRecieptDate,
-    this.nextDueDay,
-    this.ageing,
-    this.paymentFrequency,
-    this.disposalLossDate,
-    this.totalOutstanding,
-    this.nachStatus,
-    this.nonStarter,
-    this.supervisorVisit,
-    this.isPresettlementApproved,
-    this.isSettlementApproved,
-    this.isCCReferred,
-    this.ccReferredDate,
-    this.thirtyPlusSixOnBooks,
-    this.isFollowup,
-    this.forwardFlow,
-    this.rollBack,
-    this.normalised,
-    this.stabilised,
-    this.fullyPaid,
-    this.lastTwoMonthNoMovement,
-    this.lastThreeMonthNoMovement,
-    this.disposalLossAmount,
-    this.newAllocation,
-    this.legalInitiated,
-    this.afc,
-    this.vehicleRegNumber
-  });
+  AllocatedAccountOfflineModel(
+      {required this.firstName,
+      this.middleName,
+      this.fatherName,
+      required this.lastName,
+      required this.loanAccountNumber,
+      this.overdueDemand,
+      this.currentDemand,
+      required this.riskRating,
+      this.dueDate,
+      this.openingDPD,
+      this.currentDPD,
+      this.badDebtDate,
+      this.lastEMIDate,
+      required this.accountStatus,
+      this.openPTP,
+      this.brokenPTP,
+      this.allocationDate,
+      this.assetClassificationNPA,
+      this.partiallyPaid,
+      this.unpaidForThisMonth,
+      this.lastRecieptDate,
+      this.nextDueDay,
+      this.ageing,
+      this.paymentFrequency,
+      this.disposalLossDate,
+      this.totalOutstanding,
+      this.nachStatus,
+      this.nonStarter,
+      this.supervisorVisit,
+      this.isPresettlementApproved,
+      this.isSettlementApproved,
+      this.isCCReferred,
+      this.ccReferredDate,
+      this.thirtyPlusSixOnBooks,
+      this.isFollowup,
+      this.forwardFlow,
+      this.rollBack,
+      this.normalised,
+      this.stabilised,
+      this.fullyPaid,
+      this.lastTwoMonthNoMovement,
+      this.lastThreeMonthNoMovement,
+      this.disposalLossAmount,
+      this.newAllocation,
+      this.legalInitiated,
+      this.afc,
+      this.vehicleRegNumber});
 
   factory AllocatedAccountOfflineModel.fromJson(Map<String, dynamic> json) =>
       _$AllocatedAccountOfflineModelFromJson(json);

@@ -70,7 +70,7 @@ class _FilterScreenState extends State<FilterScreen> {
                   ))),
                   IconButton(
                       onPressed: () {
-                        Navigator.pop(context);
+                        dismissFilterDialog();
                       },
                       icon: const Icon(
                         Icons.close,
@@ -135,7 +135,7 @@ class _FilterScreenState extends State<FilterScreen> {
     setState(() {
       for (var element in widget.listOfFilterData ?? []) {
         element.subCategories?.forEach((element2) {
-          element2.isSelected = false;
+          element2.isOptionSelected = false;
           element.filterSelectedCount = 0;
         });
       }
@@ -160,12 +160,10 @@ class _FilterScreenState extends State<FilterScreen> {
     for (var element in widget.listOfFilterData ?? []) {
       element.filterSelectedCount = 0;
       element.subCategories?.forEach((element2) {
-        if(element.type.toLowerCase() != kSortByKey) {
-          if (element2.isSelected) {
+          if (element2.isOptionSelected) {
             counter++;
             element.filterSelectedCount = element.filterSelectedCount + 1;
           }
-        }
       });
     }
     return counter;
@@ -173,12 +171,27 @@ class _FilterScreenState extends State<FilterScreen> {
 
   bool checkClearAllEnabled() {
     bool isClearAllEnabled = false;
-    for (var element in widget.listOfFilterData ?? []) {
-      if (element.filterSelectedCount > 0) {
-        isClearAllEnabled = true;
-        break;
-      }
-    }
+    widget.listOfFilterData?.forEach((element) {
+      element.subCategories?.forEach((element) {
+        if (element.isOptionSelected) {
+          isClearAllEnabled = true;
+        }}
+        );
+      });
     return !isClearAllEnabled;
+  }
+
+  void dismissFilterDialog(){
+    Future.delayed(Duration.zero, () {
+      widget.listOfFilterData?.forEach((element) {
+        element.filterSelectedCount = 0;
+        element.subCategories?.forEach((element1) {
+        element1.isOptionSelected = element1.isApplied;
+        if(element1.isApplied){
+          element.filterSelectedCount++;
+        }
+      });});
+      Navigator.pop(context, widget.listOfFilterData );
+    });
   }
 }

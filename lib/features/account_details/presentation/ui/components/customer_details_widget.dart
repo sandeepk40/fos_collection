@@ -95,7 +95,7 @@ class CustomerDetailsWidget extends StatelessWidget {
                                   .borrowerDetailsEntity!.altMobileNumber
                                   .toString();
                             }
-                            var parsedUrl = Uri.parse(kCallNow + selectedValue);
+                            var parsedUrl = Uri.parse(kPhoneCallAction + selectedValue);
                             await launchUrl(parsedUrl);
                           } else {
                             performActionOnClick(contactActionItemType!,

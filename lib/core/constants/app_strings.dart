@@ -177,11 +177,11 @@ const String kAddressNotFoundText = "Address not found";
 const String kCustomerAndVehicleNotTraceable = "Customer and Vehicle not traceable";
 
 //Address Types:
+const String kOffice = "OFFICE";
+const String kPermanent = "PERMANENT";
+const String kCurrentAddress = "CURRENT";
 const String kRegistered = "Registered";
 const String kBusiness = "Business";
-const String kOffice = "Office";
-const String kPermanent = "Permanent";
-const String kCurrentAddress = "Current";
 
 const String kFilterAndSort = "Filter & Sort";
 const String kApply = "Apply";
@@ -217,6 +217,7 @@ const String kColumnRiskRating = "riskRating";
 const String kColumnDueDate = "dDate";
 const String kColumnDueDay = "dDay";
 const String kColumnAmount = "amount";
+const String kColumnCcReferred = "ccReferred";
 
 const String kAFC = "AFC";
 const String kRollback = "Rollback";
@@ -240,6 +241,7 @@ const String kPartiallyPaid = "Partially Paid";
 const String kLast2MonthsNoMovement = "Last 2 months no movement";
 const String kFrequencyOfPayments = "Frequency of payments";
 const String kLast3MonthsNoMovement = "Last 3 months no movement";
+const String kCcReferred = "CC Referred";
 
 const String kKeyFrequencyOfPayments = "frequencyOfPayments";
 const String kKeyAgeing = "ageing";
@@ -261,11 +263,12 @@ const String kMapKeyActions = "Actions";
 const String kMapKeyFrequencyOfPayments = "frequencyOfPayments";
 const String kMapKeySortBy = "sortBy";
 const String kMapKeyRiskRating = "RiskRating";
+
 //Contact Number Types:
-const String kPrimary = "Primary";
-const String kAlternateNumber = "Alternate Number";
 const String kOfficeNumber = "Office Number";
 const String kRepresentativeMobileNo = "Representative Number";
+const String kPrimary = "PRIMARYMOBILENO";
+const String kAlternateNumber = "ALTERNATEMOBILENO";
 const String kMobile = "Mobile";
 
 //Filters

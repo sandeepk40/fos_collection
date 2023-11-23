@@ -30,7 +30,7 @@ class _CheckBoxItemState extends State<CheckBoxItem> {
               style: AppFonts.georamaRegular14,
             ),
             trailing: Checkbox(
-              value: subFilterItems?[index].isSelected,
+              value: subFilterItems?[index].isOptionSelected,
               activeColor: AppColors.secondaryBlue,
 
               onChanged: (value) {

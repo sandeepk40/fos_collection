@@ -301,7 +301,7 @@ void main() {
             personContactedEntities: [],
             dispositionEntities: [],
             selectDispositionEntity:
-                DispositionDataOfflineModelEntity(kPromiseToPay, []),
+                DispositionDataOfflineModelEntity(kPromiseToPay, "",[]),
             amount: 45.0,
             date: DateTime.now(),
             subDispositionEntities: [],
@@ -348,11 +348,11 @@ void main() {
             personContactedEntities: [],
             dispositionEntities: [],
             selectDispositionEntity:
-                DispositionDataOfflineModelEntity(kCustomerNonContactble, []),
+                DispositionDataOfflineModelEntity(kCustomerNonContactble, "",[]),
             date: DateTime.now(),
             subDispositionEntities: [],
             selectSubDispositionEntity:
-                SubDispositionDataOfflineModelEntity("Wrong number", kCall),
+                SubDispositionDataOfflineModelEntity("Wrong number", "",kCall),
             addressEntities: [],
             contactEntities: [],
             selectContactEntity: ContactNumberEntity(phoneNumber: ""),
@@ -393,13 +393,13 @@ void main() {
             personContactedEntities: [],
             dispositionEntities: [],
             selectDispositionEntity:
-                DispositionDataOfflineModelEntity(kCustomerNonContactble, []),
+                DispositionDataOfflineModelEntity(kCustomerNonContactble, "",[]),
             date: DateTime.now(),
             subDispositionEntities: [
-              SubDispositionDataOfflineModelEntity(kDoorLocked, kBoth)
+              SubDispositionDataOfflineModelEntity(kDoorLocked, kBoth,"")
             ],
             selectSubDispositionEntity:
-                SubDispositionDataOfflineModelEntity(kDoorLocked, kBoth),
+                SubDispositionDataOfflineModelEntity(kDoorLocked, kBoth,""),
             addressEntities: [],
             selectAddressEntity: ContactAddressEntity(addressLine1: ""),
             contactEntities: [],

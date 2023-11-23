@@ -1,5 +1,6 @@
 import "package:json_annotation/json_annotation.dart";
 import "package:network/endpoints/common/error_response.dart";
+part "ptp_mom_config_collections_data_response.g.dart";
 
 @JsonSerializable()
 class PTPMOMConfigCollectionsDataResp {

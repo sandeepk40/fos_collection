@@ -7,7 +7,7 @@ class _PTPMOMConfigCollectionsDataDB {
   @PrimaryKey()
   late String id;
 
-  late List<_ConfigurationsResponseListDataDB>? configListData;
+  late List<_ConfigurationsResponseListDataDB> configListData;
 }
 @RealmModel()
 class _ConfigurationsResponseListDataDB {
@@ -15,5 +15,5 @@ class _ConfigurationsResponseListDataDB {
   late String id;
 
   late String configName;
-  late List<String>? configValues;
+  late List<String> configValues;
 }

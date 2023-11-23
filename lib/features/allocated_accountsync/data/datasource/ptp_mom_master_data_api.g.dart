@@ -32,7 +32,7 @@ class _PTPMOMMasterDataApi implements PTPMOMMasterDataApi {
     )
             .compose(
               _dio.options,
-              'collections/v1/account/getDispositions',
+              '/api/v1/disposition-master',
               queryParameters: queryParameters,
               data: _data,
             )
@@ -42,6 +42,33 @@ class _PTPMOMMasterDataApi implements PTPMOMMasterDataApi {
               baseUrl,
             ))));
     final value = PTPMOMMasterDataOfflineResp.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<PTPMOMConfigCollectionsDataResp> fetchPtpMomCollectionsData() async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final Map<String, dynamic>? _data = null;
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<PTPMOMConfigCollectionsDataResp>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              '/api/v1/config/collections',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
+    final value = PTPMOMConfigCollectionsDataResp.fromJson(_result.data!);
     return value;
   }
 

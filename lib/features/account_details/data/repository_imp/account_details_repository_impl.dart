@@ -71,7 +71,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
         customerDetailsEntity: CustomerDetailsEntity(
             photo: accountDetailsData.primaryBorrower?.photo ?? "",
             clusterId: accountDetailsData.primaryBorrower?.clusterId ?? "",
-            firstName: accountDetailsData.primaryBorrower?.fatherName ?? "",
+            firstName: accountDetailsData.primaryBorrower?.firstName ?? "",
             lastName: accountDetailsData.primaryBorrower?.lastName ?? "",
             middleName: accountDetailsData.primaryBorrower?.middleName ?? ""),
         borrowerDetailsEntity: borrower_details.BorrowerDetailsEntity(
@@ -106,8 +106,6 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
               accountDetailsData.primaryBorrower?.representativeDesignation,
           representativeEmailId:
               accountDetailsData.primaryBorrower?.representativeEmail,
-          representativeMobileNo:
-              accountDetailsData.primaryBorrower?.representativeMobileNo,
           representativeName:
               accountDetailsData.primaryBorrower?.representativeName,
         ),
@@ -190,7 +188,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                 accountDetailsData.loanDetails?.noOfInstallmentsPaid,
             //npaCategory: accountDetailsData.loanDetails?.npaCategory,
             openingDPD: accountDetailsData.loanDetails?.openingDPD,
-            rate: accountDetailsData.loanDetails?.loanRate,
+            rate: double.parse(accountDetailsData.loanDetails?.loanRate ?? ""),
             tenure: accountDetailsData.loanDetails?.loanTenure,
             totalOverdue: accountDetailsData.loanDetails?.totalOverdue,
             vehicleReleaseCharges:
@@ -233,8 +231,9 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
             rcUpdated: accountDetailsData.vehicleDetails?.rcUpdated,
             serialNumber: accountDetailsData.vehicleDetails?.serialNumber,
             vehicleColor: accountDetailsData.vehicleDetails?.vehicleColour,
-            vehicleManufacturingYear:
-                accountDetailsData.vehicleDetails?.vehicleManufacturingYear));
+            vehicleManufacturingYear: accountDetailsData
+                .vehicleDetails?.vehicleManufacturingYear
+                .toString()));
   }
 
   @override

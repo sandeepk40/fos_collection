@@ -129,25 +129,16 @@ void main() {
             )
           ],
           guarantors: [
-            Guarantors(
-                permanentAddress: Address(
-                    addressLine2: "",
-                    state: "",
-                    city: "",
-                    type: "",
-                    addressLine1: ""),
-                firstName: "",
-                contactAddress: [
-                  Address(
-                      type: "",
-                      city: "",
-                      state: "",
-                      addressLine2: "",
-                      addressLine1: "")
-                ],
-                contactNumber: [
-                  ContactNumber(type: "", phoneNumber: "")
-                ]),
+            Guarantors(firstName: "", contactAddress: [
+              Address(
+                  type: "",
+                  city: "",
+                  state: "",
+                  addressLine2: "",
+                  addressLine1: "")
+            ], contactNumber: [
+              ContactNumber(type: "", phoneNumber: "")
+            ]),
           ],
           primaryBorrower: PrimaryBorrower(
               firstName: "",
@@ -160,7 +151,6 @@ void main() {
               photo: "",
               fatherName: "",
               representativeName: "",
-              representativeMobileNo: "",
               representativeDesignation: "",
               representativeEmail: "",
               constitution: "",
@@ -213,7 +203,7 @@ void main() {
             lineOfBusiness: "",
             loanAmount: 0.0,
             loanDate: "",
-            loanRate: 0.0,
+            loanRate: "",
             loanTenure: 0,
             nextInstallmentAmount: 0.0,
             nextInstallmentDate: "",
@@ -233,7 +223,7 @@ void main() {
               rcUpdated: true,
               serialNumber: "",
               vehicleColour: "",
-              vehicleManufacturingYear: ""));
+              vehicleManufacturingYear: 0));
       dataList.add(responseModel);
       var response = AccountDetailsResponseModel(
           status: "success",

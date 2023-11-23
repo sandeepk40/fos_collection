@@ -116,19 +116,16 @@ class PrimaryBorrower {
   @JsonKey(name: "representativeDesignation", defaultValue: "")
   late String? representativeDesignation;
 
-  @JsonKey(name: "representativeMobileNo", defaultValue: "")
-  late String? representativeMobileNo;
-
   @JsonKey(name: "representativeEmail", defaultValue: "")
   late String? representativeEmail;
 
   @JsonKey(name: "fatherName", defaultValue: "")
   late String? fatherName;
 
-  @JsonKey(name: "segment", defaultValue: "")
+  @JsonKey(name: "segmentName", defaultValue: "")
   late String? segment;
 
-  @JsonKey(name: "segmentSubType", defaultValue: "")
+  @JsonKey(name: "subTypeSegmentName", defaultValue: "")
   late String? segmentSubType;
 
   @JsonKey(name: "ucic", defaultValue: "")
@@ -153,7 +150,6 @@ class PrimaryBorrower {
       this.constitution,
       this.representativeDesignation,
       this.representativeEmail,
-      this.representativeMobileNo,
       this.representativeName,
       this.entityName,
       this.contactAddress,
@@ -173,7 +169,7 @@ class ContactNumber {
   @JsonKey(name: "type", defaultValue: "")
   late String? type;
 
-  @JsonKey(name: "isContactNumberValid", defaultValue: false)
+  @JsonKey(name: "contactNumberValid", defaultValue: false)
   late bool? isContactNumberValid;
 
   ContactNumber({this.phoneNumber, this.type, this.isContactNumberValid});
@@ -200,7 +196,7 @@ class Address {
   @JsonKey(name: "type", defaultValue: "")
   late String? type;
 
-  @JsonKey(name: "isAddressValid", defaultValue: false)
+  @JsonKey(name: "addressValid", defaultValue: false)
   late bool? isAddressValid;
 
   Address(
@@ -341,48 +337,51 @@ class LoanDetails {
   @JsonKey(name: "loanTenure", defaultValue: 0)
   late int? loanTenure;
 
-  @JsonKey(name: "loanRate", defaultValue: 0.0)
-  late double? loanRate;
+  @JsonKey(name: "loanRate", defaultValue: "")
+  late String? loanRate;
+
+  @JsonKey(name: "repoStatus", defaultValue: "")
+  late String? repoStatus;
 
   @JsonKey(name: "repaymentSchedule", defaultValue: [])
   late List<RepaymentSchedule>? repaymentSchedule;
 
-  LoanDetails({
-    this.loanAccountNumber,
-    this.aic,
-    this.amountCollectedTillDate,
-    this.amountFinanced,
-    this.cashHandlingCharges,
-    this.chequeReturnCharges,
-    this.collectionPropensity,
-    this.contractStatus,
-    this.contractType,
-    this.currentDPD,
-    this.installmentAmount,
-    this.deliquencyString,
-    this.disposalLossDate,
-    this.dueDate,
-    this.dueDay,
-    this.frequency,
-    this.futureSOH,
-    this.instalmentType,
-    this.legalCharges,
-    this.lineOfBusiness,
-    this.loanAmount,
-    this.loanDate,
-    this.loanRate,
-    this.loanTenure,
-    this.nextInstallmentAmount,
-    this.nextInstallmentDate,
-    this.noOfInstallments,
-    this.noOfInstallmentsPaid,
-    this.npaCategory,
-    this.openingDPD,
-    this.peakAgeing,
-    this.repaymentSchedule,
-    this.totalOverdue,
-    this.vehicleReleaseCharges,
-  });
+  LoanDetails(
+      {this.loanAccountNumber,
+      this.aic,
+      this.amountCollectedTillDate,
+      this.amountFinanced,
+      this.cashHandlingCharges,
+      this.chequeReturnCharges,
+      this.collectionPropensity,
+      this.contractStatus,
+      this.contractType,
+      this.currentDPD,
+      this.installmentAmount,
+      this.deliquencyString,
+      this.disposalLossDate,
+      this.dueDate,
+      this.dueDay,
+      this.frequency,
+      this.futureSOH,
+      this.instalmentType,
+      this.legalCharges,
+      this.lineOfBusiness,
+      this.loanAmount,
+      this.loanDate,
+      this.loanRate,
+      this.loanTenure,
+      this.nextInstallmentAmount,
+      this.nextInstallmentDate,
+      this.noOfInstallments,
+      this.noOfInstallmentsPaid,
+      this.npaCategory,
+      this.openingDPD,
+      this.peakAgeing,
+      this.repaymentSchedule,
+      this.totalOverdue,
+      this.vehicleReleaseCharges,
+      this.repoStatus});
   factory LoanDetails.fromJson(Map<String, dynamic> json) =>
       _$LoanDetailsFromJson(json);
 
@@ -397,7 +396,7 @@ class RepaymentSchedule {
   @JsonKey(name: "installmentDate", defaultValue: "")
   late String? installmentDate;
 
-  @JsonKey(name: "installmentAmout", defaultValue: 0.00)
+  @JsonKey(name: "installmentAmount", defaultValue: 0.00)
   late double? installmentAmount;
 
   RepaymentSchedule(
@@ -421,9 +420,6 @@ class Guarantors {
   @JsonKey(name: "middleName", defaultValue: "")
   late String? middleName;
 
-  @JsonKey(name: "permanentAddress")
-  late Address? permanentAddress;
-
   @JsonKey(name: "contactAddress", defaultValue: [])
   late List<Address>? contactAddress;
 
@@ -434,7 +430,6 @@ class Guarantors {
       {this.firstName,
       this.middleName,
       this.lastName,
-      this.permanentAddress,
       this.contactAddress,
       this.contactNumber});
 
@@ -452,7 +447,7 @@ class LinkedLoanDetails {
   @JsonKey(name: "noOfAccounts", defaultValue: 0)
   late int? noOfAccounts;
 
-  @JsonKey(name: "npc/bd/dl", defaultValue: 0)
+  @JsonKey(name: "npcBdDl", defaultValue: 0)
   late int? npcBdDlCaseCount;
 
   @JsonKey(name: "amountOverdue", defaultValue: 0.00)
@@ -472,6 +467,9 @@ class LinkedLoanDetails {
 
 @JsonSerializable()
 class BureauHistory {
+  @JsonKey(name: "bureauAsOnDate", defaultValue: "")
+  late String? bureauAsOnDate;
+
   @JsonKey(name: "offusLastPaymentDate", defaultValue: "")
   late String? offUsLastPaymentDate;
 
@@ -501,6 +499,7 @@ class BureauHistory {
 
   BureauHistory(
       {this.offUsLastPaymentDate,
+      this.bureauAsOnDate,
       this.offUsLastPaymentAmount,
       this.offUsDefaultDate,
       this.offUsDefaultDPD,
@@ -527,8 +526,8 @@ class VehicleDetails {
   @JsonKey(name: "vehicleColour", defaultValue: "")
   late String? vehicleColour;
 
-  @JsonKey(name: "vehicleManufacturingYear", defaultValue: "")
-  late String? vehicleManufacturingYear;
+  @JsonKey(name: "vehicleManufacturingYear", defaultValue: 0)
+  late int? vehicleManufacturingYear;
 
   VehicleDetails(
       {this.serialNumber,

@@ -94,14 +94,13 @@ PrimaryBorrower _$PrimaryBorrowerFromJson(Map<String, dynamic> json) =>
       middleName: json['middleName'] as String? ?? '',
       clusterId: json['clusterId'] as String? ?? '',
       fatherName: json['fatherName'] as String? ?? '',
-      segment: json['segment'] as String? ?? '',
-      segmentSubType: json['segmentSubType'] as String? ?? '',
+      segment: json['segmentName'] as String? ?? '',
+      segmentSubType: json['subTypeSegmentName'] as String? ?? '',
       isIndividual: json['isIndividual'] as bool? ?? false,
       constitution: json['constitution'] as String? ?? '',
       representativeDesignation:
           json['representativeDesignation'] as String? ?? '',
       representativeEmail: json['representativeEmail'] as String? ?? '',
-      representativeMobileNo: json['representativeMobileNo'] as String? ?? '',
       representativeName: json['representativeName'] as String? ?? '',
       entityName: json['entityName'] as String? ?? '',
       contactAddress: (json['contactAddress'] as List<dynamic>?)
@@ -127,11 +126,10 @@ Map<String, dynamic> _$PrimaryBorrowerToJson(PrimaryBorrower instance) =>
       'constitution': instance.constitution,
       'entityName': instance.entityName,
       'representativeDesignation': instance.representativeDesignation,
-      'representativeMobileNo': instance.representativeMobileNo,
       'representativeEmail': instance.representativeEmail,
       'fatherName': instance.fatherName,
-      'segment': instance.segment,
-      'segmentSubType': instance.segmentSubType,
+      'segmentName': instance.segment,
+      'subTypeSegmentName': instance.segmentSubType,
       'ucic': instance.uCic,
       'contactAddress': instance.contactAddress,
       'contactNumber': instance.contactNumber,
@@ -141,14 +139,14 @@ ContactNumber _$ContactNumberFromJson(Map<String, dynamic> json) =>
     ContactNumber(
       phoneNumber: json['phoneNumber'] as String? ?? '',
       type: json['type'] as String? ?? '',
-      isContactNumberValid: json['isContactNumberValid'] as bool? ?? false,
+      isContactNumberValid: json['contactNumberValid'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$ContactNumberToJson(ContactNumber instance) =>
     <String, dynamic>{
       'phoneNumber': instance.phoneNumber,
       'type': instance.type,
-      'isContactNumberValid': instance.isContactNumberValid,
+      'contactNumberValid': instance.isContactNumberValid,
     };
 
 Address _$AddressFromJson(Map<String, dynamic> json) => Address(
@@ -157,7 +155,7 @@ Address _$AddressFromJson(Map<String, dynamic> json) => Address(
       city: json['city'] as String? ?? '',
       state: json['state'] as String? ?? '',
       type: json['type'] as String? ?? '',
-      isAddressValid: json['isAddressValid'] as bool? ?? false,
+      isAddressValid: json['addressValid'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$AddressToJson(Address instance) => <String, dynamic>{
@@ -166,7 +164,7 @@ Map<String, dynamic> _$AddressToJson(Address instance) => <String, dynamic>{
       'city': instance.city,
       'state': instance.state,
       'type': instance.type,
-      'isAddressValid': instance.isAddressValid,
+      'addressValid': instance.isAddressValid,
     };
 
 CoBorrowers _$CoBorrowersFromJson(Map<String, dynamic> json) => CoBorrowers(
@@ -218,7 +216,7 @@ LoanDetails _$LoanDetailsFromJson(Map<String, dynamic> json) => LoanDetails(
       lineOfBusiness: json['lineOfBusiness'] as String? ?? '',
       loanAmount: (json['loanAmount'] as num?)?.toDouble() ?? 0.0,
       loanDate: json['loanDate'] as String? ?? '',
-      loanRate: (json['loanRate'] as num?)?.toDouble() ?? 0.0,
+      loanRate: json['loanRate'] as String? ?? '',
       loanTenure: json['loanTenure'] as int? ?? 0,
       nextInstallmentAmount:
           (json['nextInstallmentAmout'] as num?)?.toDouble() ?? 0.0,
@@ -236,6 +234,7 @@ LoanDetails _$LoanDetailsFromJson(Map<String, dynamic> json) => LoanDetails(
       totalOverdue: (json['totalOverdue'] as num?)?.toDouble() ?? 0.0,
       vehicleReleaseCharges:
           (json['vehicleReleaseCharges'] as num?)?.toDouble() ?? 0.0,
+      repoStatus: json['repoStatus'] as String? ?? '',
     );
 
 Map<String, dynamic> _$LoanDetailsToJson(LoanDetails instance) =>
@@ -273,6 +272,7 @@ Map<String, dynamic> _$LoanDetailsToJson(LoanDetails instance) =>
       'amountFinanced': instance.amountFinanced,
       'loanTenure': instance.loanTenure,
       'loanRate': instance.loanRate,
+      'repoStatus': instance.repoStatus,
       'repaymentSchedule': instance.repaymentSchedule,
     };
 
@@ -280,23 +280,20 @@ RepaymentSchedule _$RepaymentScheduleFromJson(Map<String, dynamic> json) =>
     RepaymentSchedule(
       installmentNo: json['installmentNo'] as int? ?? 0,
       installmentDate: json['installmentDate'] as String? ?? '',
-      installmentAmount: (json['installmentAmout'] as num?)?.toDouble() ?? 0.0,
+      installmentAmount: (json['installmentAmount'] as num?)?.toDouble() ?? 0.0,
     );
 
 Map<String, dynamic> _$RepaymentScheduleToJson(RepaymentSchedule instance) =>
     <String, dynamic>{
       'installmentNo': instance.installmentNo,
       'installmentDate': instance.installmentDate,
-      'installmentAmout': instance.installmentAmount,
+      'installmentAmount': instance.installmentAmount,
     };
 
 Guarantors _$GuarantorsFromJson(Map<String, dynamic> json) => Guarantors(
       firstName: json['firstName'] as String? ?? '',
       middleName: json['middleName'] as String? ?? '',
       lastName: json['lastName'] as String? ?? '',
-      permanentAddress: json['permanentAddress'] == null
-          ? null
-          : Address.fromJson(json['permanentAddress'] as Map<String, dynamic>),
       contactAddress: (json['contactAddress'] as List<dynamic>?)
               ?.map((e) => Address.fromJson(e as Map<String, dynamic>))
               .toList() ??
@@ -312,7 +309,6 @@ Map<String, dynamic> _$GuarantorsToJson(Guarantors instance) =>
       'firstName': instance.firstName,
       'lastName': instance.lastName,
       'middleName': instance.middleName,
-      'permanentAddress': instance.permanentAddress,
       'contactAddress': instance.contactAddress,
       'contactNumber': instance.contactNumber,
     };
@@ -321,7 +317,7 @@ LinkedLoanDetails _$LinkedLoanDetailsFromJson(Map<String, dynamic> json) =>
     LinkedLoanDetails(
       businessLine: json['businessLine'] as String? ?? '',
       noOfAccounts: json['noOfAccounts'] as int? ?? 0,
-      npcBdDlCaseCount: json['npc/bd/dl'] as int? ?? 0,
+      npcBdDlCaseCount: json['npcBdDl'] as int? ?? 0,
       amountOverdue: (json['amountOverdue'] as num?)?.toDouble() ?? 0.0,
     );
 
@@ -329,13 +325,14 @@ Map<String, dynamic> _$LinkedLoanDetailsToJson(LinkedLoanDetails instance) =>
     <String, dynamic>{
       'businessLine': instance.businessLine,
       'noOfAccounts': instance.noOfAccounts,
-      'npc/bd/dl': instance.npcBdDlCaseCount,
+      'npcBdDl': instance.npcBdDlCaseCount,
       'amountOverdue': instance.amountOverdue,
     };
 
 BureauHistory _$BureauHistoryFromJson(Map<String, dynamic> json) =>
     BureauHistory(
       offUsLastPaymentDate: json['offusLastPaymentDate'] as String? ?? '',
+      bureauAsOnDate: json['bureauAsOnDate'] as String? ?? '',
       offUsLastPaymentAmount:
           (json['offusLastPaymentAmount'] as num?)?.toDouble() ?? 0.0,
       offUsDefaultDate: json['offusDefaultDate'] as String? ?? '',
@@ -356,6 +353,7 @@ BureauHistory _$BureauHistoryFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$BureauHistoryToJson(BureauHistory instance) =>
     <String, dynamic>{
+      'bureauAsOnDate': instance.bureauAsOnDate,
       'offusLastPaymentDate': instance.offUsLastPaymentDate,
       'offusLastPaymentAmount': instance.offUsLastPaymentAmount,
       'offusDefaultDate': instance.offUsDefaultDate,
@@ -372,8 +370,7 @@ VehicleDetails _$VehicleDetailsFromJson(Map<String, dynamic> json) =>
       serialNumber: json['serialNumber'] as String? ?? '',
       rcUpdated: json['rcUpdated'] as bool? ?? false,
       vehicleColour: json['vehicleColour'] as String? ?? '',
-      vehicleManufacturingYear:
-          json['vehicleManufacturingYear'] as String? ?? '',
+      vehicleManufacturingYear: json['vehicleManufacturingYear'] as int? ?? 0,
     );
 
 Map<String, dynamic> _$VehicleDetailsToJson(VehicleDetails instance) =>

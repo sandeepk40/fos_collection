@@ -78,6 +78,9 @@ class BorrowerDetailsEntity {
         TableCell(cellText: clusterId ?? "")
       ];
       borrowerTableData["Name"] = [TableCell(cellText: name())];
+      borrowerTableData["Father’s name"] = [
+        TableCell(cellText: fatherName ?? "")
+      ];
       borrowerTableData["Permanent Address"] = [
         TableCell(cellText: permanentAddress?.address() ?? "")
       ];
@@ -142,11 +145,10 @@ class BorrowerDetailsEntity {
       mobileNumber = getMobile(contactNumbers ?? [], kMobile);
       altMobileNumber = getMobile(contactNumbers ?? [], kAlternateNumber);
     } else {
-      businessAddress = getAddress(contactAddress ?? [], kBusiness);
-      registeredAddress = getAddress(contactAddress ?? [], kRegistered);
-      officePhoneNo = getMobile(contactNumbers ?? [], kOfficeNumber);
-      representativeMobileNo =
-          getMobile(contactNumbers ?? [], kRepresentativeMobileNo);
+      businessAddress = getAddress(contactAddress ?? [], kOffice);
+      registeredAddress = getAddress(contactAddress ?? [], kPermanent);
+      officePhoneNo = getMobile(contactNumbers ?? [], kAlternateNumber);
+      representativeMobileNo = getMobile(contactNumbers ?? [], kPrimary);
     }
   }
 

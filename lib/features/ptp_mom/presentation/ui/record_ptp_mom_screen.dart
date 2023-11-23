@@ -99,6 +99,9 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
             if (state.recordPtpMomAlert != null) {
               _recordDialogPopup(state.recordPtpMomAlert!);
             }
+            if (state.showMessage != null) {
+              CommonUtils.showSnackBar(state.showMessage.toString(), context);
+            }
           }
         },
         builder: (context, state) {
@@ -319,6 +322,14 @@ class _HpaNumberWidgetState extends State<HpaNumberWidget> {
       isMandatory: true,
       labelText: kHpa,
       hintText: kSelectHpa,
+      onChanged: (value){
+        if(value.isEmpty){
+          setState(() {
+            isHpaNumberCleared = true;
+            widget.isSearchHpaNumber = false;
+          });
+        }
+      },
       editEnabled: widget.isFromLandingPage ? true : false,
       textEditingController: searchHpaNumberController,
       trailingIcon: widget.isFromLandingPage
@@ -643,7 +654,7 @@ class AddressWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     chooseAddressTextController.text =
-        state.selectAddressEntity?.type.toString() ?? "";
+        state.selectAddressEntity?.addessTypeName().toString() ?? "";
 
     return GestureDetector(
       onTap: () {
@@ -653,7 +664,7 @@ class AddressWidget extends StatelessWidget {
         disabledBackgroundWhite: true,
         isMandatory: true,
         labelText: (state.selectAddressEntity?.type ?? "").isNotEmpty
-            ? state.selectAddressEntity?.type ?? kChooseAddress
+            ? state.selectAddressEntity?.addessTypeName() ?? kChooseAddress
             : kChooseAddress,
         hintText: "",
         readOnly: true,
@@ -710,7 +721,7 @@ class ContactNumberWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     chooseContactTextController.text =
-        state.selectContactEntity?.type.toString() ?? "";
+        state.selectContactEntity?.contactTypeName().toString() ?? "";
 
     return GestureDetector(
       onTap: () {
@@ -719,7 +730,7 @@ class ContactNumberWidget extends StatelessWidget {
       child: FcTextField(
         isMandatory: true,
         labelText: (state.selectContactEntity?.type ?? "").isNotEmpty
-            ? state.selectContactEntity?.type ?? kChooseContactNumber
+            ? state.selectContactEntity?.contactTypeName() ?? kChooseContactNumber
             : kChooseContactNumber,
         hintText: "",
         readOnly: true,
@@ -804,7 +815,8 @@ class AddCommentWidget extends StatelessWidget {
       maxLength: kAddCommentsMaxLength,
       maxLines: kAddCommentsMinLength,
       isMandatory: false,
-      labelText: kAddComments, // set more than 1 if textarea is required
+      labelText: kAddComments,
+      // set more than 1 if textarea is required
       onSelected: (selectedValue) {
         context.read<RecordPtpMomBloc>().add(
               PtpMomFieldChangeEvent(
@@ -860,6 +872,7 @@ class HaveYouSeenVehicleWidget extends StatelessWidget {
 
 class HaveYouSeenFIRWidget extends StatelessWidget {
   const HaveYouSeenFIRWidget({super.key, required this.state});
+
   final PtpMomFieldChangeState state;
 
   @override
@@ -899,6 +912,7 @@ class HaveYouSeenFIRWidget extends StatelessWidget {
 
 class HaveYouSeenInsuranceClaimFormWidget extends StatelessWidget {
   const HaveYouSeenInsuranceClaimFormWidget({super.key, required this.state});
+
   final PtpMomFieldChangeState state;
 
   @override
@@ -940,6 +954,7 @@ class HaveYouSeenInsuranceClaimFormWidget extends StatelessWidget {
 
 class FIRImageWidget extends StatelessWidget {
   const FIRImageWidget({super.key, required this.state});
+
   final PtpMomFieldChangeState state;
 
   @override
@@ -1134,6 +1149,7 @@ class SubDispositionWidget extends StatelessWidget {
 class SuperVisorVisitWidget extends StatelessWidget {
   const SuperVisorVisitWidget({super.key, required this.state});
   final PtpMomFieldChangeState state;
+
   @override
   Widget build(BuildContext context) {
     return ListTile(
@@ -1232,7 +1248,8 @@ class PleaseMentionWidget extends StatelessWidget {
       maxLength: kAddCommentsMaxLength,
       maxLines: kAddMentionTextMinLength,
       isMandatory: true,
-      labelText: kPleaseMention, // set more than 1 if textarea is required
+      labelText: kPleaseMention,
+      // set more than 1 if textarea is required
       onSelected: (selectedValue) {
         context.read<RecordPtpMomBloc>().add(
               PtpMomFieldChangeEvent(

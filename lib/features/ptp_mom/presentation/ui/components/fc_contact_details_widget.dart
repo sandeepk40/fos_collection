@@ -45,7 +45,7 @@ class FcContactDetailsWidget extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        contactEntity.type.toString(),
+                        contactEntity.contactTypeName().toString(),
                         style: AppFonts.georamaRegular12,
                       ),
                       SizedBox(height: Constants.kSize8),

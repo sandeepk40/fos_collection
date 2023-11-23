@@ -470,9 +470,11 @@ class RecordPtpMomFields extends StatelessWidget {
                           state.selectModeOfContact ?? kCall),
                       state.selectSubDispositionEntity?.name ?? "",
                       state.selectProofOfVisitEntity?.name ?? "")
-                  : CommonUtils.getControlsList(handleDispositionChange(
-                      state.selectDispositionEntity?.name ?? "",
-                      state.selectModeOfContact ?? kCall)),
+                  : CommonUtils.getControlsList(
+                      handleDispositionChange(
+                          state.selectDispositionEntity?.name ?? "",
+                          state.selectModeOfContact ?? kCall),
+                      state),
           state: state,
         ),
       ],

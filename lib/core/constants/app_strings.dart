@@ -190,6 +190,17 @@ const String kFollowUpSuccessMsgTitle = "Follow up scheduled successfully.";
 const String kPtpBranchSuccessMsgTitle =
     "Branch location link sent and PTP recorded successfully.";
 const String kPtpSuccessMsgTitle = "PTP recorded successfully.";
+const String kDL = "DL";
+const String kRepossessionAndPoliceIntimation =
+    "Repossession: Repossession and police intimation done";
+const String kRepossessionPostIntimationToCustomer =
+    "Repossession: Post intimation to customer";
+const String kRepossessionVehicleDisposed = "Repossession: Vehicle disposed";
+const String kSurrenderRepossessionAndPoliceIntimation =
+    "Surrender: Repossession and police intimation done";
+const String kSurrenderPostIntimationToCustomer =
+    "Surrender: Post intimation to customer";
+const String kSurrenderVehicleDisposed = "Surrender: Vehicle disposed";
 
 //Address Types:
 const String kOffice = "OFFICE";

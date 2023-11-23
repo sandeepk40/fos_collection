@@ -734,6 +734,34 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
     }
   }
 
+  bool validatePromisePayVisit() {
+    bool isAmountValid = validateAmount();
+    bool isDateValid = validatePTPDate();
+    bool isAddressValid = validateAddress();
+    if ((state.selectModeOfContact == kVisit &&
+            state.selectDispositionEntity?.name == kPromiseToPay &&
+            state.hpaNumberEntity?.contractStatus == kDL) ||
+        (state.selectModeOfContact == kVisit &&
+            state.selectDispositionEntity?.name == kPromiseToPay &&
+            (state.hpaNumberEntity?.repoStatus ==
+                    kRepossessionAndPoliceIntimation ||
+                state.hpaNumberEntity?.repoStatus ==
+                    kRepossessionPostIntimationToCustomer ||
+                state.hpaNumberEntity?.repoStatus ==
+                    kRepossessionVehicleDisposed ||
+                state.hpaNumberEntity?.repoStatus ==
+                    kSurrenderRepossessionAndPoliceIntimation ||
+                state.hpaNumberEntity?.repoStatus ==
+                    kSurrenderPostIntimationToCustomer ||
+                state.hpaNumberEntity?.repoStatus ==
+                    kSurrenderVehicleDisposed))) {
+      return isAmountValid && isDateValid && isAddressValid;
+    } else {
+      bool isVehicleValid = validateVehicleWith();
+      return isAmountValid && isDateValid && isAddressValid && isVehicleValid;
+    }
+  }
+
   bool validateFields() {
     // Validation for showing error below.
     fieldError = PtpMomFieldError();
@@ -755,11 +783,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
         bool isContactValid = validateContact();
         return isDateValid && isContactValid;
       case PtpMomWhichForm.promiseToPayVisit:
-        bool isAmountValid = validateAmount();
-        bool isDateValid = validatePTPDate();
-        bool isAddressValid = validateAddress();
-        bool isVehicleValid = validateVehicleWith();
-        return isAmountValid && isDateValid && isAddressValid && isVehicleValid;
+        return validatePromisePayVisit();
       case PtpMomWhichForm.promiseToPayWalkInBranchVisit:
         bool isAmountValid = validateAmount();
         bool isDateValid = validatePTPDate();

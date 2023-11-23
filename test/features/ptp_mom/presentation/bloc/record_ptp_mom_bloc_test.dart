@@ -54,6 +54,8 @@ void main() {
 
   PTPMOMCommonDataOfflineModelEntity personContactedEntity =
       PTPMOMCommonDataOfflineModelEntity("");
+  PTPMOMCommonDataOfflineModelEntity selectProofOfVisitEntity =
+      PTPMOMCommonDataOfflineModelEntity("");
   dispositionDataEntity.add(dispositionEntity);
   personContactedDataEntity.add(personContactedEntity);
   vehicleWithDataEntity.add(personContactedEntity);
@@ -75,10 +77,13 @@ void main() {
   List<String> haveYouSeenVehicleOptions = [kYes, kNo];
   PtpMomFieldError fieldError = PtpMomFieldError();
   late RecordPtpMomRequestModel recordPtpMomRequestModel;
-  String success = "success";
-  String failure = "failure";
-  String hpaNumber = "123";
-  String mentionText = "";
+  final String success = "success";
+  final String failure = "failure";
+  final String hpaNumber = "123";
+  final String mentionText = "";
+  final String selectHaveSeenInsuranceFormOption = "";
+  final String selectedHaveSeenFIROption = "";
+  final bool isRequestForSupervisorVisit = false;
   HpaNumberEntity hpaNumberEntity = HpaNumberEntity();
   AccountDetailsRequestModel accountDetailsRequestModel =
       AccountDetailsRequestModel(hpaNumber: hpaNumber);
@@ -858,6 +863,251 @@ void main() {
       final expectedStates = [
         PtpMomFieldChangeState(
             comments: comments,
+            fieldError: fieldError,
+            modeOfContact: modeOfContact,
+            selectModeOfContact: selectModeOfContact,
+            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
+            selectedVehicleSeenOption: selectedVehicleSeenOption,
+            addressEntities: addressEntities,
+            personContactedEntities: personContactedDataEntity,
+            dispositionEntities: dispositionDataEntity,
+            subDispositionEntities: subDispositionDataEntity,
+            contactEntities: contactEntities,
+            vehicleWithEntities: vehicleWithDataEntity,
+            selectedVehicleImages: vehicleImages,
+            proofOfVisitEntities: proofOfVisitDataEntity,
+            showLoader: false,
+            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
+            selectedProofOfImages: selectedProofOfImages,
+            selectedFIRImages: selectedFIRImages),
+      ];
+      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "with selectField as haveSeenInsuranceClaimForm", () async {
+      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
+        selectField: PtpMomFieldSelect.haveSeenInsuranceClaimForm,
+        selectHaveSeenInsuranceFormOption: selectHaveSeenInsuranceFormOption,
+      ));
+      final expectedStates = [
+        PtpMomFieldChangeState(
+            selectedSeenInsuranceClaimOption: selectHaveSeenInsuranceFormOption,
+            fieldError: fieldError,
+            modeOfContact: modeOfContact,
+            selectModeOfContact: selectModeOfContact,
+            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
+            selectedVehicleSeenOption: selectedVehicleSeenOption,
+            addressEntities: addressEntities,
+            personContactedEntities: personContactedDataEntity,
+            dispositionEntities: dispositionDataEntity,
+            subDispositionEntities: subDispositionDataEntity,
+            contactEntities: contactEntities,
+            vehicleWithEntities: vehicleWithDataEntity,
+            selectedVehicleImages: vehicleImages,
+            proofOfVisitEntities: proofOfVisitDataEntity,
+            showLoader: false,
+            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
+            selectedProofOfImages: selectedProofOfImages,
+            selectedFIRImages: selectedFIRImages),
+      ];
+      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "with selectField as insuranceClaimFormImages", () async {
+      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
+        selectField: PtpMomFieldSelect.insuranceClaimFormImages,
+        selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
+      ));
+      final expectedStates = [
+        PtpMomFieldChangeState(
+            fieldError: fieldError,
+            modeOfContact: modeOfContact,
+            selectModeOfContact: selectModeOfContact,
+            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
+            selectedVehicleSeenOption: selectedVehicleSeenOption,
+            addressEntities: addressEntities,
+            personContactedEntities: personContactedDataEntity,
+            dispositionEntities: dispositionDataEntity,
+            subDispositionEntities: subDispositionDataEntity,
+            contactEntities: contactEntities,
+            vehicleWithEntities: vehicleWithDataEntity,
+            selectedVehicleImages: vehicleImages,
+            proofOfVisitEntities: proofOfVisitDataEntity,
+            showLoader: false,
+            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
+            selectedProofOfImages: selectedProofOfImages,
+            selectedFIRImages: selectedFIRImages),
+      ];
+      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "with selectField as haveYouSeenFIR", () async {
+      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
+        selectField: PtpMomFieldSelect.haveYouSeenFIR,
+        selectHaveYouSeenFIROption: selectedHaveSeenFIROption,
+      ));
+      final expectedStates = [
+        PtpMomFieldChangeState(
+            selectedSeenFIROption: selectedHaveSeenFIROption,
+            fieldError: fieldError,
+            modeOfContact: modeOfContact,
+            selectModeOfContact: selectModeOfContact,
+            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
+            selectedVehicleSeenOption: selectedVehicleSeenOption,
+            addressEntities: addressEntities,
+            personContactedEntities: personContactedDataEntity,
+            dispositionEntities: dispositionDataEntity,
+            subDispositionEntities: subDispositionDataEntity,
+            contactEntities: contactEntities,
+            vehicleWithEntities: vehicleWithDataEntity,
+            selectedVehicleImages: vehicleImages,
+            proofOfVisitEntities: proofOfVisitDataEntity,
+            showLoader: false,
+            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
+            selectedProofOfImages: selectedProofOfImages,
+            selectedFIRImages: selectedFIRImages),
+      ];
+      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "with selectField as firImages", () async {
+      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
+        selectField: PtpMomFieldSelect.firImages,
+        selectedFIRImages: selectedFIRImages,
+      ));
+      final expectedStates = [
+        PtpMomFieldChangeState(
+            fieldError: fieldError,
+            modeOfContact: modeOfContact,
+            selectModeOfContact: selectModeOfContact,
+            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
+            selectedVehicleSeenOption: selectedVehicleSeenOption,
+            addressEntities: addressEntities,
+            personContactedEntities: personContactedDataEntity,
+            dispositionEntities: dispositionDataEntity,
+            subDispositionEntities: subDispositionDataEntity,
+            contactEntities: contactEntities,
+            vehicleWithEntities: vehicleWithDataEntity,
+            selectedVehicleImages: vehicleImages,
+            proofOfVisitEntities: proofOfVisitDataEntity,
+            showLoader: false,
+            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
+            selectedProofOfImages: selectedProofOfImages,
+            selectedFIRImages: selectedFIRImages),
+      ];
+      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "with selectField as proofOfVisit", () async {
+      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
+        selectField: PtpMomFieldSelect.proofOfVisit,
+        selectProofOfVisitEntity: selectProofOfVisitEntity,
+      ));
+      final expectedStates = [
+        PtpMomFieldChangeState(
+            selectProofOfVisitEntity: selectProofOfVisitEntity,
+            fieldError: fieldError,
+            modeOfContact: modeOfContact,
+            selectModeOfContact: selectModeOfContact,
+            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
+            selectedVehicleSeenOption: selectedVehicleSeenOption,
+            addressEntities: addressEntities,
+            personContactedEntities: personContactedDataEntity,
+            dispositionEntities: dispositionDataEntity,
+            subDispositionEntities: subDispositionDataEntity,
+            contactEntities: contactEntities,
+            vehicleWithEntities: vehicleWithDataEntity,
+            selectedVehicleImages: vehicleImages,
+            proofOfVisitEntities: proofOfVisitDataEntity,
+            showLoader: false,
+            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
+            selectedProofOfImages: selectedProofOfImages,
+            selectedFIRImages: selectedFIRImages),
+      ];
+      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "with selectField as mentionText", () async {
+      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
+        selectField: PtpMomFieldSelect.mentionText,
+        mentionText: mentionText,
+      ));
+      final expectedStates = [
+        PtpMomFieldChangeState(
+            mentionText: mentionText,
+            fieldError: fieldError,
+            modeOfContact: modeOfContact,
+            selectModeOfContact: selectModeOfContact,
+            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
+            selectedVehicleSeenOption: selectedVehicleSeenOption,
+            addressEntities: addressEntities,
+            personContactedEntities: personContactedDataEntity,
+            dispositionEntities: dispositionDataEntity,
+            subDispositionEntities: subDispositionDataEntity,
+            contactEntities: contactEntities,
+            vehicleWithEntities: vehicleWithDataEntity,
+            selectedVehicleImages: vehicleImages,
+            proofOfVisitEntities: proofOfVisitDataEntity,
+            showLoader: false,
+            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
+            selectedProofOfImages: selectedProofOfImages,
+            selectedFIRImages: selectedFIRImages),
+      ];
+      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "with selectField as proofIfImages", () async {
+      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
+        selectField: PtpMomFieldSelect.proofIfImages,
+        selectedProofOfImages: selectedProofOfImages,
+      ));
+      final expectedStates = [
+        PtpMomFieldChangeState(
+            fieldError: fieldError,
+            modeOfContact: modeOfContact,
+            selectModeOfContact: selectModeOfContact,
+            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
+            selectedVehicleSeenOption: selectedVehicleSeenOption,
+            addressEntities: addressEntities,
+            personContactedEntities: personContactedDataEntity,
+            dispositionEntities: dispositionDataEntity,
+            subDispositionEntities: subDispositionDataEntity,
+            contactEntities: contactEntities,
+            vehicleWithEntities: vehicleWithDataEntity,
+            selectedVehicleImages: vehicleImages,
+            proofOfVisitEntities: proofOfVisitDataEntity,
+            showLoader: false,
+            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
+            selectedProofOfImages: selectedProofOfImages,
+            selectedFIRImages: selectedFIRImages),
+      ];
+      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "with selectField as supervisorVisit", () async {
+      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
+        selectField: PtpMomFieldSelect.supervisorVisit,
+        isSupervisorVisit: isRequestForSupervisorVisit,
+      ));
+      final expectedStates = [
+        PtpMomFieldChangeState(
+            isRequestForSupervisorVisit: isRequestForSupervisorVisit,
             fieldError: fieldError,
             modeOfContact: modeOfContact,
             selectModeOfContact: selectModeOfContact,

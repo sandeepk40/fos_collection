@@ -179,6 +179,9 @@ const String kAddressNotFoundText = "Address not found";
 const String kCustomerAndVehicleNotTraceable =
     "Customer and Vehicle not traceable";
 const String kBFE = "BFE";
+const String kVehicleWithKey = "VehicleWith";
+const String kProofOfVisitKey = "ProofOfVisit";
+const String kPersonContactedKey = "PersonContacted";
 const String kTitle = "title";
 const String kDesc = "description";
 const String kMomSuccessMsgTitle = "MOM recorded successfully.";

@@ -1,9 +1,10 @@
 import "package:fos_collection/features/allocated_accountsync/data/models/ptp_mom_disposition_data_db.dart";
 import "package:fos_collection/features/allocated_accountsync/data/models/ptp_mom_master_data_offline_resp.dart";
-import "package:fos_collection/features/allocated_accountsync/data/models/ptp_mom_person_contact_data_db.dart";
-import "package:fos_collection/features/allocated_accountsync/data/models/ptp_mom_proof_of_visit_data_db.dart";
-import "package:fos_collection/features/allocated_accountsync/data/models/ptp_mom_vehicle_with_data_db.dart";
 import "package:fos_collection/features/allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
+
+import "../../domain/entities/ptp_mom_config_collections_data_entity.dart";
+import "../models/ptp_mom_config_collections_data_db.dart";
+import "../models/ptp_mom_config_collections_data_response.dart";
 
 class PTPMOMMasterDataEntityMapper {
   static int id = 0;
@@ -18,28 +19,18 @@ class PTPMOMMasterDataEntityMapper {
         .toList();
   }
 
-  static List<PersonContactDataDB> mapToPersonContactDbModel(
-      List<PTPMOMCommonDataOfflineModelEntity>? personContactModel) {
+  static List<PTPMOMConfigCollectionsDataDB> mapToConfigListDbModel(
+      PTPMOMConfigCollectionsDataEntity configListModel) {
     id = 0;
-    return personContactModel!
-        .map((e) => PersonContactDataDB('${id++}', e.name))
-        .toList();
-  }
-
-  static List<vehicleWithDataDB> mapToVehicleWithDbModel(
-      List<PTPMOMCommonDataOfflineModelEntity>? vehicleWithModel) {
-    id = 0;
-    return vehicleWithModel!
-        .map((e) => vehicleWithDataDB('${id++}', e.name))
-        .toList();
-  }
-
-  static List<ProofOfVisitDataDB> mapToProofOfVisitDbModel(
-      List<PTPMOMCommonDataOfflineModelEntity>? proofOfVisitModel) {
-    id = 0;
-    return proofOfVisitModel!
-        .map((e) => ProofOfVisitDataDB('${id++}', e.name))
-        .toList();
+    return [
+      PTPMOMConfigCollectionsDataDB('${id++}',
+          configListData: configListModel.configDataEntity
+                  ?.map((e) => ConfigurationsResponseListDataDB(
+                      '${id++}', e.ConfigName,
+                      configValues: e.configListEntity!))
+                  .toList() ??
+              [])
+    ];
   }
 
   static List<DispositionDataOfflineModelEntity> mapToDispositionEntity(
@@ -55,24 +46,20 @@ class PTPMOMMasterDataEntityMapper {
         .toList();
   }
 
-  static List<PTPMOMCommonDataOfflineModelEntity> mapToPersonContactEntity(
-      List<PTPMOMCommonDataOfflineModelResp>? personContactModel) {
-    return personContactModel!
-        .map((e) => PTPMOMCommonDataOfflineModelEntity(e.name!))
+  static List<ConfigurationsDataEntity> mapToConfigListEntity(
+      List<ConfigurationsResponseList>? configListModel) {
+    return configListModel!
+        .map((e) => ConfigurationsDataEntity(e.configName!, e.configValues))
         .toList();
   }
 
-  static List<PTPMOMCommonDataOfflineModelEntity> mapToVehicleWithEntity(
-      List<PTPMOMCommonDataOfflineModelResp>? vehicleWithModel) {
-    return vehicleWithModel!
-        .map((e) => PTPMOMCommonDataOfflineModelEntity(e.name!))
-        .toList();
-  }
-
-  static List<PTPMOMCommonDataOfflineModelEntity> mapToProofOfVisitEntity(
-      List<PTPMOMCommonDataOfflineModelResp>? proofOfVisitModel) {
-    return proofOfVisitModel!
-        .map((e) => PTPMOMCommonDataOfflineModelEntity(e.name!))
-        .toList();
+  static List<ConfigurationsDataCommonEntity> mapToCommonCollectionsEntity(
+      List<ConfigurationsResponseList>? configListModel, String configName) {
+    ConfigurationsResponseList commonCollectionsList = configListModel!
+        .firstWhere((element) => element.configName == configName);
+    return commonCollectionsList.configValues
+            ?.map((e) => ConfigurationsDataCommonEntity(e))
+            .toList() ??
+        [];
   }
 }

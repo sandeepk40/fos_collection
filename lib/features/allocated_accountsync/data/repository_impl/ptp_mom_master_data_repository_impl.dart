@@ -1,7 +1,11 @@
 import "package:dio/dio.dart";
+import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/allocated_accountsync/data/datasource/ptp_mom_master_data_api.dart";
 import "package:fos_collection/features/allocated_accountsync/data/datasource/ptp_mom_master_data_db_source_impl.dart";
+import "package:fos_collection/features/allocated_accountsync/data/models/ptp_mom_config_collections_data_db.dart";
+import "package:fos_collection/features/allocated_accountsync/data/models/ptp_mom_config_collections_data_response.dart";
 import "package:fos_collection/features/allocated_accountsync/data/repository_impl/ptp_mom_master_data_entity_mapper.dart";
+import "package:fos_collection/features/allocated_accountsync/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "package:fos_collection/features/allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "package:fos_collection/features/allocated_accountsync/domain/repository/ptp_mom_master_data_repository.dart";
 import "package:network/repository/models/result.dart";
@@ -26,13 +30,7 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
   Future<Result<PTPMOMMasterDataOfflineEntity>> fetchPtpMomMasterData() async {
     try {
       var dispositionData = _pTPMOMMasterDataDBSource.getDispositionData();
-      var personContactData = _pTPMOMMasterDataDBSource.getPersonContactData();
-      var vehicleWithData = _pTPMOMMasterDataDBSource.getVehicleWithData();
-      var proofOfVisitData = _pTPMOMMasterDataDBSource.getProofOfVisitData();
-      if (dispositionData.isEmpty ||
-          personContactData.isEmpty ||
-          vehicleWithData.isEmpty ||
-          proofOfVisitData.isEmpty) {
+      if (dispositionData.isEmpty) {
         PTPMOMMasterDataOfflineResp response =
             await _ptpMomMasterDataApi.fetchPtpMomMasterData();
         switch (checkResponseStatus(response.status!.toLowerCase())) {
@@ -40,53 +38,17 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
             List<DispositionDataOfflineModelEntity> dispositionEntity =
                 PTPMOMMasterDataEntityMapper.mapToDispositionEntity(
                     response.data?.dispositionData);
-            List<PTPMOMCommonDataOfflineModelEntity> personContactedEntity =
-                PTPMOMMasterDataEntityMapper.mapToPersonContactEntity(
-                    response.data?.personContactedData);
-            List<PTPMOMCommonDataOfflineModelEntity> vehicleWithEntity =
-                PTPMOMMasterDataEntityMapper.mapToVehicleWithEntity(
-                    response.data?.vehicleWithData);
-            List<PTPMOMCommonDataOfflineModelEntity> proofOfVisitEntity =
-                PTPMOMMasterDataEntityMapper.mapToProofOfVisitEntity(
-                    response.data?.proofOfVisitData);
             // Save into database
             final dispositionDbModel =
                 PTPMOMMasterDataEntityMapper.mapToDispositionDbModel(
                     dispositionEntity);
-            final personContactDbModel =
-                PTPMOMMasterDataEntityMapper.mapToPersonContactDbModel(
-                    personContactedEntity);
-            final vehicleWithDbModel =
-                PTPMOMMasterDataEntityMapper.mapToVehicleWithDbModel(
-                    vehicleWithEntity);
-            final proofOfVisitDbModel =
-                PTPMOMMasterDataEntityMapper.mapToProofOfVisitDbModel(
-                    proofOfVisitEntity);
             final dispositionDataResult = _pTPMOMMasterDataDBSource
                 .storeDispositionData(dispositionDbModel);
-            final personContactedDataResult = _pTPMOMMasterDataDBSource
-                .storePersonContactData(personContactDbModel);
-            final vehicleWithDataResult = _pTPMOMMasterDataDBSource
-                .storeVehicleWithData(vehicleWithDbModel);
-            final proofOfVisitDataResult = _pTPMOMMasterDataDBSource
-                .storeProofOfVisitData(proofOfVisitDbModel);
-            if (!dispositionDataResult ||
-                !personContactedDataResult ||
-                !vehicleWithDataResult ||
-                !proofOfVisitDataResult) {
-              String masterData = "";
-              masterData += !dispositionDataResult ? "Disposition " : "";
-              masterData +=
-                  !personContactedDataResult ? "PersonContacted " : "";
-              masterData += !vehicleWithDataResult ? "VehicleWith " : "";
-              masterData += !proofOfVisitDataResult ? "ProofOfVisit " : "";
-              return Result.apiFailure("$masterData Data Storage Failure");
+            if (!dispositionDataResult) {
+              return Result.apiFailure("Disposition Storage Failure");
             }
-            return Result.success(PTPMOMMasterDataOfflineEntity(
-                dispositionEntity,
-                personContactedEntity,
-                vehicleWithEntity,
-                proofOfVisitEntity));
+            return Result.success(
+                PTPMOMMasterDataOfflineEntity(dispositionEntity));
           case APIStatus.failure:
             return Result.failure(response.errorResponse);
         }
@@ -102,25 +64,99 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
                         .toList()))
                 .toList();
 
-        List<PTPMOMCommonDataOfflineModelEntity> personContactedEntity =
-            personContactData
-                .map((e) => PTPMOMCommonDataOfflineModelEntity(e.name))
-                .toList();
-        List<PTPMOMCommonDataOfflineModelEntity> vehicleWithEntity =
-            vehicleWithData
-                .map((e) => PTPMOMCommonDataOfflineModelEntity(e.name))
-                .toList();
-        List<PTPMOMCommonDataOfflineModelEntity> proofOfVisitEntity =
-            proofOfVisitData
-                .map((e) => PTPMOMCommonDataOfflineModelEntity(e.name))
-                .toList();
-        return Result.success(PTPMOMMasterDataOfflineEntity(dispositionEntity,
-            personContactedEntity, vehicleWithEntity, proofOfVisitEntity));
+        return Result.success(PTPMOMMasterDataOfflineEntity(dispositionEntity));
       }
     } on Exception catch (e) {
       return Result.apiFailure(e);
     } catch (e) {
       return Result.apiFailure(e);
     }
+  }
+
+  @override
+  Future<Result<PTPMOMConfigCollectionsDataEntity>>
+      fetchPtpMomConfigurationsData() async {
+    try {
+      var configCollectionsData =
+          _pTPMOMMasterDataDBSource.getConfigCollectionsData();
+      if (configCollectionsData.isEmpty) {
+        PTPMOMConfigCollectionsDataResp response =
+            await _ptpMomMasterDataApi.fetchPtpMomCollectionsData();
+        switch (checkResponseStatus(response.status!.toLowerCase())) {
+          case APIStatus.success:
+            List<ConfigurationsDataEntity> configCollectionsEntity =
+                PTPMOMMasterDataEntityMapper.mapToConfigListEntity(
+                    response.data?.configList);
+
+            List<ConfigurationsDataCommonEntity> vehicleWithEntity =
+                PTPMOMMasterDataEntityMapper.mapToCommonCollectionsEntity(
+                    response.data?.configList, kVehicleWithKey);
+
+            List<ConfigurationsDataCommonEntity> proofOfVisitEntity =
+                PTPMOMMasterDataEntityMapper.mapToCommonCollectionsEntity(
+                    response.data?.configList, kProofOfVisitKey);
+
+            List<ConfigurationsDataCommonEntity> personContactedEntity =
+                PTPMOMMasterDataEntityMapper.mapToCommonCollectionsEntity(
+                    response.data?.configList, kPersonContactedKey);
+
+            // Save into database
+            PTPMOMConfigCollectionsDataEntity dataEntity =
+                PTPMOMConfigCollectionsDataEntity(
+                    configDataEntity: configCollectionsEntity);
+            final configCollectionsDbModel =
+                PTPMOMMasterDataEntityMapper.mapToConfigListDbModel(dataEntity);
+
+            final configCollectionsDataResult = _pTPMOMMasterDataDBSource
+                .storeConfigCollectionsData(configCollectionsDbModel);
+            if (!configCollectionsDataResult) {
+              return Result.apiFailure(
+                  "Config CollectionsData Storage Failure");
+            }
+            return Result.success(PTPMOMConfigCollectionsDataEntity(
+                configDataEntity: configCollectionsEntity,
+                vehicleWithDataEntity: vehicleWithEntity,
+                personContactedDataEntity: personContactedEntity,
+                proofOfVisitDataEntity: proofOfVisitEntity));
+          case APIStatus.failure:
+            return Result.failure(response.errorResponse);
+        }
+      }
+
+      List<ConfigurationsDataCommonEntity> vehicleWithEntity =
+          mapToDBModelCommonCollectionsEntity(
+              configCollectionsData, kVehicleWithKey);
+      List<ConfigurationsDataCommonEntity> proofOfVisitEntity =
+          mapToDBModelCommonCollectionsEntity(
+              configCollectionsData, kProofOfVisitKey);
+      List<ConfigurationsDataCommonEntity> personContactedEntity =
+          mapToDBModelCommonCollectionsEntity(
+              configCollectionsData, kPersonContactedKey);
+
+      return Result.success(PTPMOMConfigCollectionsDataEntity(
+          vehicleWithDataEntity: vehicleWithEntity,
+          personContactedDataEntity: personContactedEntity,
+          proofOfVisitDataEntity: proofOfVisitEntity));
+    } on Exception catch (e) {
+      return Result.apiFailure(e);
+    } catch (e) {
+      return Result.apiFailure(e);
+    }
+  }
+
+  static List<ConfigurationsDataCommonEntity>
+      mapToDBModelCommonCollectionsEntity(
+          List<PTPMOMConfigCollectionsDataDB>? configListModel,
+          String configName) {
+    if (configListModel != null) {
+      PTPMOMConfigCollectionsDataDB collectionDB = configListModel.first;
+      ConfigurationsResponseListDataDB configDB = collectionDB.configListData
+          .firstWhere((element) => element.configName == configName);
+      return configDB.configValues
+              .map((e) => ConfigurationsDataCommonEntity(e))
+              .toList() ??
+          [];
+    }
+    return [];
   }
 }

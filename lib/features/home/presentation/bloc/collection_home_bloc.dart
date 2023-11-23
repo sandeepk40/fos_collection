@@ -28,6 +28,7 @@ class CollectionHomeBloc
       emit(CollectionHomeLoadingState());
       await accountSyncManager.startAccountSync();
       await ptpmomMasterDataRepositoryImpl.fetchPtpMomMasterData();
+      await ptpmomMasterDataRepositoryImpl.fetchPtpMomConfigurationsData();
       emit(CollectionHomeLoadedState());
     });
   }

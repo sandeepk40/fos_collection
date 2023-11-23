@@ -6,11 +6,11 @@ class PTPMOMConfigCollectionsDataEntity with EquatableMixin {
   final List<ConfigurationsDataCommonEntity>? proofOfVisitDataEntity;
   final List<ConfigurationsDataCommonEntity>? personContactedDataEntity;
 
-  PTPMOMConfigCollectionsDataEntity(
+  PTPMOMConfigCollectionsDataEntity({
       this.configDataEntity,
       this.vehicleWithDataEntity,
       this.proofOfVisitDataEntity,
-      this.personContactedDataEntity);
+      this.personContactedDataEntity});
 
   @override
   List<Object?> get props => [

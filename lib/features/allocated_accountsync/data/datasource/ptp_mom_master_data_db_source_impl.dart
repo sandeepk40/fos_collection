@@ -1,19 +1,14 @@
 import "package:fos_collection/core/constants/app_constants.dart";
+import "package:fos_collection/features/allocated_accountsync/data/models/ptp_mom_config_collections_data_db.dart";
 import "package:fos_collection/features/allocated_accountsync/data/models/ptp_mom_disposition_data_db.dart";
-import "package:fos_collection/features/allocated_accountsync/data/models/ptp_mom_person_contact_data_db.dart";
-import "package:fos_collection/features/allocated_accountsync/data/models/ptp_mom_proof_of_visit_data_db.dart";
-import "package:fos_collection/features/allocated_accountsync/data/models/ptp_mom_vehicle_with_data_db.dart";
 import "package:realm/realm.dart";
 
 abstract class PTPMOMMasterDataDBSource {
   bool storeDispositionData(List<PTPMOMDispositionDataDB> dispositionDb);
-  bool storePersonContactData(List<PersonContactDataDB> personContactDb);
-  bool storeVehicleWithData(List<vehicleWithDataDB> vehicleWithDb);
-  bool storeProofOfVisitData(List<ProofOfVisitDataDB> proofOfVisitDb);
+  bool storeConfigCollectionsData(
+      List<PTPMOMConfigCollectionsDataDB> configCollectionsDb);
   List<PTPMOMDispositionDataDB> getDispositionData();
-  List<PersonContactDataDB> getPersonContactData();
-  List<vehicleWithDataDB> getVehicleWithData();
-  List<ProofOfVisitDataDB> getProofOfVisitData();
+  List<PTPMOMConfigCollectionsDataDB> getConfigCollectionsData();
 }
 
 class PTPMOMMasterDataDBSourceImpl implements PTPMOMMasterDataDBSource {
@@ -25,9 +20,8 @@ class PTPMOMMasterDataDBSourceImpl implements PTPMOMMasterDataDBSource {
           [
             PTPMOMDispositionDataDB.schema,
             PTPMOMSubDispositionDataDB.schema,
-            PersonContactDataDB.schema,
-            vehicleWithDataDB.schema,
-            ProofOfVisitDataDB.schema
+            PTPMOMConfigCollectionsDataDB.schema,
+            ConfigurationsResponseListDataDB.schema
           ],
           schemaVersion: databaseSchemaVersion,
         ));
@@ -46,34 +40,11 @@ class PTPMOMMasterDataDBSourceImpl implements PTPMOMMasterDataDBSource {
   }
 
   @override
-  bool storePersonContactData(List<PersonContactDataDB> personContactDb) {
+  bool storeConfigCollectionsData(
+      List<PTPMOMConfigCollectionsDataDB> configCollectionsDb) {
     try {
       realm.write(() {
-        realm.addAll(personContactDb, update: true);
-      });
-      return true;
-    } catch (err) {
-      return false;
-    }
-  }
-
-  @override
-  bool storeVehicleWithData(List<vehicleWithDataDB> vehicleWithDb) {
-    try {
-      realm.write(() {
-        realm.addAll(vehicleWithDb, update: true);
-      });
-      return true;
-    } catch (err) {
-      return false;
-    }
-  }
-
-  @override
-  bool storeProofOfVisitData(List<ProofOfVisitDataDB> proofOfVisitDb) {
-    try {
-      realm.write(() {
-        realm.addAll(proofOfVisitDb, update: true);
+        realm.addAll(configCollectionsDb, update: true);
       });
       return true;
     } catch (err) {
@@ -88,21 +59,9 @@ class PTPMOMMasterDataDBSourceImpl implements PTPMOMMasterDataDBSource {
   }
 
   @override
-  List<PersonContactDataDB> getPersonContactData() {
-    var personContactList = realm.all<PersonContactDataDB>().toList();
-    return personContactList;
+  List<PTPMOMConfigCollectionsDataDB> getConfigCollectionsData() {
+    var configCollectionsList =
+        realm.all<PTPMOMConfigCollectionsDataDB>().toList();
+    return configCollectionsList;
   }
-
-  @override
-  List<vehicleWithDataDB> getVehicleWithData() {
-    var vehicleWithList = realm.all<vehicleWithDataDB>().toList();
-    return vehicleWithList;
-  }
-
-  @override
-  List<ProofOfVisitDataDB> getProofOfVisitData() {
-    var proofOfVisitList = realm.all<ProofOfVisitDataDB>().toList();
-    return proofOfVisitList;
-  }
-
 }

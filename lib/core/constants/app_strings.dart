@@ -175,6 +175,10 @@ const String kInsuranceImageToolTip =
 const String kCustomerShifted = "Customer shifted";
 const String kAddressNotFoundText = "Address not found";
 const String kCustomerAndVehicleNotTraceable = "Customer and Vehicle not traceable";
+const String kVehicleWithKey = "VehicleWith";
+const String kProofOfVisitKey = "ProofOfVisit";
+const String kPersonContactedKey = "PersonContacted";
+
 
 //Address Types:
 const String kRegistered = "Registered";

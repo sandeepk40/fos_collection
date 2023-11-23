@@ -7,8 +7,6 @@ import "package:network/error_handler/error_interceptor.dart";
 import "package:network/networkmanager/firebase_performance_interceptor.dart";
 
 int DEVELOPER_CLICK_COUNT_VALUE = 0;
-
-/// this is used for sapId comparison during SSO login
 String USER_ID = "";
 
 class CollectionNetworkClient {

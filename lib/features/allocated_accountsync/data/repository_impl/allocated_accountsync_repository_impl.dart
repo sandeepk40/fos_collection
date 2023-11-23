@@ -1,4 +1,4 @@
-import "../../../../network/network_client.dart";
+import "../../../../network/network_service.dart";
 import "package:intl/intl.dart";
 import "package:network/repository/models/result.dart";
 
@@ -9,37 +9,40 @@ import "../datasource/allocated_accountsync_db_source_impl.dart";
 import "allocated_account_offline_entity_mapper.dart";
 import "../../domain/repository/allocated_accountsync_repository.dart";
 
-class AllocatedAccountSyncRepositoryImpl implements AllocatedAccountSyncRepository {
+class AllocatedAccountSyncRepositoryImpl
+    implements AllocatedAccountSyncRepository {
   late final AllocatedAccountSyncApi _accountSyncApi;
   late final AllocatedAccountSyncDBSource _accountSyncDb;
 
   AllocatedAccountSyncRepositoryImpl(
-      [AllocatedAccountSyncApi? accountSyncApi, AllocatedAccountSyncDBSource? accountSyncDb]) {
+      [AllocatedAccountSyncApi? accountSyncApi,
+      AllocatedAccountSyncDBSource? accountSyncDb]) {
     // Dio dio = Dio(
     //   BaseOptions(
     //     baseUrl: "https://api-dev.mmfsl.com/",
     //     responseType: ResponseType.json,
     //   ),
     // );
-    _accountSyncApi = accountSyncApi ?? AllocatedAccountSyncApi(CollectionNetworkClient().dio);
+    _accountSyncApi = accountSyncApi ??
+        AllocatedAccountSyncApi(CollectionNetworkClient().dio);
     _accountSyncDb = accountSyncDb ?? AllocatedAccountSyncDBSourceImpl();
   }
 
   @override
-  Future<Result<AllocatedAccountOfflineDataEntity>> fetchAllocatedAccountsForOffline(
-      DateTime? lastSyncDate,
-      int pageNumber,
-      int pageSize) async {
+  Future<Result<AllocatedAccountOfflineDataEntity>>
+      fetchAllocatedAccountsForOffline(
+          DateTime? lastSyncDate, int pageNumber, int pageSize) async {
     try {
-      String? dateString = lastSyncDate != null ? DateFormat("dd/MM/yyyy").format(lastSyncDate) : null;
-      AllocatedAccountOfflineResp response =
-          await _accountSyncApi.fetchAllocatedAccountsForOffline(
-              dateString, pageNumber, pageSize);
+      String? dateString = lastSyncDate != null
+          ? DateFormat("dd/MM/yyyy").format(lastSyncDate)
+          : null;
+      AllocatedAccountOfflineResp response = await _accountSyncApi
+          .fetchAllocatedAccountsForOffline(dateString, pageNumber, pageSize);
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
           List<AllocatedAccountOfflineEntity> accounts =
               AllocatedAccountOfflineEntityMapper.mapToEntity(
-                  response.data?.allocatedAccounts ?? []);
+                  response.offlineData?.allocatedAccounts ?? []);
 
           // Save into database
           final accountsForDb =
@@ -49,7 +52,7 @@ class AllocatedAccountSyncRepositoryImpl implements AllocatedAccountSyncReposito
             return Result.apiFailure("Storage Failure");
           }
           return Result.success(AllocatedAccountOfflineDataEntity(
-              accounts, response.data?.totalCount));
+              accounts, response.offlineData?.totalCount));
         case APIStatus.failure:
           return Result.failure(response.errorResponse);
       }

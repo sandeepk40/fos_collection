@@ -20,7 +20,8 @@ class CategoryEntity {
 
 class SubCategoryEntity {
   final String name;
-  bool isSelected = false;
+  bool isApplied = false;
+  bool isOptionSelected = false;
 
   SubCategoryEntity({
     required this.name

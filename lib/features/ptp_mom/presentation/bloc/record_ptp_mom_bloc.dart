@@ -1,7 +1,5 @@
 import 'dart:async';
 import "dart:convert";
-import "dart:io";
-
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import "package:flutter/cupertino.dart";
@@ -27,22 +25,28 @@ import "../../domain/entities/record_ptp_mom_entity.dart";
 import "../../domain/repositories/record_ptp_mom_repository.dart";
 
 part 'record_ptp_mom_event.dart';
-
 part 'record_ptp_mom_state.dart';
+
+class RecordPtpMomAlert {
+  final bool isSuccess;
+  final String title;
+  final String description;
+  const RecordPtpMomAlert(this.isSuccess, this.title, this.description);
+}
 
 class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
   late RecordPtpMomRepository recordPtpMomRepository;
   late PTPMOMMasterDataRepository masterDataRepository;
 
-  late RecordPtpMomEntity recordPtpMomEntity;
+  RecordPtpMomEntity recordPtpMomEntity = RecordPtpMomEntity();
   PtpMomFieldError? fieldError;
+  bool isSubmitEnable = false;
 
-  RecordPtpMomBloc(
-      {RecordPtpMomRepository? recordPtpMomRepository,
-      HpaNumberEntity? hpaNumberSearchEntity,
-      PTPMOMMasterDataRepository? masterDataRepositoryObj})
-      : super(RecordPtpMomInitial()) {
-    recordPtpMomEntity = RecordPtpMomEntity();
+  RecordPtpMomBloc({
+    RecordPtpMomRepository? recordPtpMomRepository,
+    HpaNumberEntity? hpaNumberSearchEntity,
+    PTPMOMMasterDataRepository? masterDataRepositoryObj,
+  }) : super(RecordPtpMomInitial()) {
     if (hpaNumberSearchEntity != null) {
       recordPtpMomEntity.hpaNumberEntity = hpaNumberSearchEntity;
       recordPtpMomEntity.contactEntities =
@@ -143,6 +147,21 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
       case PtpMomFieldSelect.amount:
         recordPtpMomEntity.amount = event.amount;
         break;
+      case PtpMomFieldSelect.haveSeenInsuranceClaimForm:
+        recordPtpMomEntity.selectedInsuranceClaimFormOption =
+            event.selectHaveSeenInsuranceFormOption;
+        break;
+      case PtpMomFieldSelect.insuranceClaimFormImages:
+        recordPtpMomEntity.selectedInsuranceClaimFormImages =
+            event.selectedInsuranceClaimFormImages ?? [];
+        break;
+      case PtpMomFieldSelect.haveYouSeenFIR:
+        recordPtpMomEntity.selectedHaveSeenFIROption =
+            event.selectHaveYouSeenFIROption;
+        break;
+      case PtpMomFieldSelect.firImages:
+        recordPtpMomEntity.selectedFIRImages = event.selectedFIRImages ?? [];
+        break;
       case PtpMomFieldSelect.date:
         if (event.date != null &&
             recordPtpMomEntity.date != null &&
@@ -184,7 +203,18 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
         break;
       case PtpMomFieldSelect.comments:
         recordPtpMomEntity.comments = event.comments;
-        return;
+        break;
+      case PtpMomFieldSelect.mentionText:
+        recordPtpMomEntity.mentionText = event.mentionText;
+        break;
+      case PtpMomFieldSelect.proofIfImages:
+        recordPtpMomEntity.selectedProofOfImages =
+            event.selectedProofOfImages ?? [];
+        break;
+      case PtpMomFieldSelect.supervisorVisit:
+        recordPtpMomEntity.isRequestForSupervisorVisit =
+            event.isSupervisorVisit;
+        break;
       default:
         return;
     }
@@ -277,6 +307,84 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
             recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
         recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
         break;
+      case PtpMomWhichForm.willNotPayVisit:
+        recordPtpMomRequestModel.subDisposition =
+            recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
+        recordPtpMomRequestModel.personContacted =
+            recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
+        recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
+        recordPtpMomRequestModel.isVehicleSeen =
+            recordPtpMomEntity.selectedVehicleSeenOption == kYes ? true : false;
+        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+            kInsuranceClaimPending) {
+          recordPtpMomEntity.selectedInsuranceClaimFormOption == kYes
+              ? true
+              : false;
+          if (recordPtpMomEntity.selectedInsuranceClaimFormOption == kYes &&
+              recordPtpMomEntity.selectedInsuranceClaimFormImages.isNotEmpty) {
+            recordPtpMomRequestModel.insuranceClaimFormImage =
+                CommonUtils.convertImagesToBase64(
+                    recordPtpMomEntity.selectedInsuranceClaimFormImages);
+          }
+        }
+        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+            kVehicleTheftStolen) {
+          recordPtpMomEntity.selectedHaveSeenFIROption == kYes ? true : false;
+          if (recordPtpMomEntity.selectedHaveSeenFIROption == kYes &&
+              recordPtpMomEntity.selectedFIRImages.isNotEmpty) {
+            recordPtpMomRequestModel.firImage =
+                CommonUtils.convertImagesToBase64(
+                    recordPtpMomEntity.selectedFIRImages);
+          }
+        }
+        if (recordPtpMomEntity.selectedVehicleSeenOption == kYes &&
+            recordPtpMomEntity.selectedVehicleImages.isNotEmpty) {
+          recordPtpMomRequestModel.vehicleImage =
+              CommonUtils.convertImagesToBase64(
+                  recordPtpMomEntity.selectedVehicleImages);
+        }
+        recordPtpMomRequestModel.vehicleIsWith =
+            recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
+
+        break;
+      case PtpMomWhichForm.canNotPayVisit:
+        recordPtpMomRequestModel.subDisposition =
+            recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
+        recordPtpMomRequestModel.personContacted =
+            recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
+        recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
+        recordPtpMomRequestModel.isVehicleSeen =
+            recordPtpMomEntity.selectedVehicleSeenOption == kYes ? true : false;
+        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+            kInsuranceClaimPending) {
+          recordPtpMomEntity.selectedInsuranceClaimFormOption == kYes
+              ? true
+              : false;
+          if (recordPtpMomEntity.selectedInsuranceClaimFormOption == kYes &&
+              recordPtpMomEntity.selectedInsuranceClaimFormImages.isNotEmpty) {
+            recordPtpMomRequestModel.insuranceClaimFormImage =
+                CommonUtils.convertImagesToBase64(
+                    recordPtpMomEntity.selectedInsuranceClaimFormImages);
+          }
+        }
+        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+            kVehicleTheftStolen) {
+          recordPtpMomEntity.selectedHaveSeenFIROption == kYes ? true : false;
+          if (recordPtpMomEntity.selectedHaveSeenFIROption == kYes &&
+              recordPtpMomEntity.selectedFIRImages.isNotEmpty) {
+            recordPtpMomRequestModel.firImage =
+                CommonUtils.convertImagesToBase64(
+                    recordPtpMomEntity.selectedFIRImages);
+          }
+        }
+        if (recordPtpMomEntity.selectedVehicleSeenOption == kYes) {
+          recordPtpMomRequestModel.vehicleImage =
+              CommonUtils.convertImagesToBase64(
+                  recordPtpMomEntity.selectedVehicleImages);
+          recordPtpMomRequestModel.vehicleIsWith =
+              recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
+        }
+        break;
       case PtpMomWhichForm.canNotPayCall:
         recordPtpMomRequestModel.subDisposition =
             recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
@@ -290,18 +398,54 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
         recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
         break;
       case PtpMomWhichForm.customerNonContactableVisit:
+        recordPtpMomRequestModel.personContacted =
+            recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
         recordPtpMomRequestModel.subDisposition =
             recordPtpMomEntity.selectDispositionEntity?.name ?? "";
         recordPtpMomRequestModel.address =
             recordPtpMomEntity.selectAddressEntity?.address().toString();
         recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
-        recordPtpMomRequestModel.isVehicleSeen =
-            recordPtpMomEntity.selectedVehicleSeenOption == kYes ? true : false;
-        recordPtpMomRequestModel.vehicleIsWith =
-            recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
-        recordPtpMomRequestModel.vehicleImage =
-            CommonUtils.convertImagesToBase64(
-                recordPtpMomEntity.selectedVehicleImages);
+        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+            kDoorLocked) {
+          recordPtpMomRequestModel.visitTypeProof =
+              recordPtpMomEntity.selectProofOfVisitEntity?.name ?? "";
+          if (recordPtpMomEntity.selectProofOfVisitEntity?.name == kOther) {
+            recordPtpMomRequestModel.comments =
+                recordPtpMomEntity.selectProofOfVisitEntity?.name ?? "";
+          }
+          recordPtpMomRequestModel.imageProof =
+              CommonUtils.convertImagesToBase64(
+                  recordPtpMomEntity.selectedProofOfImages);
+          recordPtpMomRequestModel.isVehicleSeen =
+              recordPtpMomEntity.selectedVehicleSeenOption == kYes
+                  ? true
+                  : false;
+          if (recordPtpMomEntity.selectedVehicleSeenOption == kYes) {
+            recordPtpMomRequestModel.vehicleIsWith =
+                recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
+            recordPtpMomRequestModel.vehicleImage =
+                CommonUtils.convertImagesToBase64(
+                    recordPtpMomEntity.selectedVehicleImages);
+          }
+        }
+        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+                kCustomerNotAvailableAddress ||
+            recordPtpMomEntity.selectSubDispositionEntity?.name ==
+                kCustomerOutOFStation ||
+            recordPtpMomEntity.selectSubDispositionEntity?.name ==
+                kCustomerNotTrackableAndVehicleTraceable) {
+          recordPtpMomRequestModel.isVehicleSeen =
+              recordPtpMomEntity.selectedVehicleSeenOption == kYes
+                  ? true
+                  : false;
+          if (recordPtpMomEntity.selectedVehicleSeenOption == kYes) {
+            recordPtpMomRequestModel.vehicleIsWith =
+                recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
+            recordPtpMomRequestModel.vehicleImage =
+                CommonUtils.convertImagesToBase64(
+                    recordPtpMomEntity.selectedVehicleImages);
+          }
+        }
         //TODO: Need to add Request for Supervisor Value
         break;
       default:
@@ -321,18 +465,27 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
   }
 
   void handleRecordPtpMomFailure(Emitter<RecordPtpMomState> emit, Fail result) {
-    emit(getCurrentFieldState(showLoader: false));
+    emit(getCurrentFieldState(
+      showLoader: false,
+      recordPtpMomAlert: RecordPtpMomAlert(false, "PTP Failure.",
+          "PTP scheduled for SEP 24 Jun 2023, Wednesday is Failure"),
+    ));
   }
 
   void handleRecordPtpSuccess(Emitter<RecordPtpMomState> emit,
       Success<RecordPtpMomResponseModel> result) {
-    emit(getCurrentFieldState(showLoader: false));
+    emit(getCurrentFieldState(
+      showLoader: false,
+      recordPtpMomAlert: RecordPtpMomAlert(true, "PTP recorded successfully.",
+          "PTP scheduled for SEP 24 Jun 2023, Wednesday"),
+    ));
   }
 
   void _updateUIBasedOnFields(Emitter<RecordPtpMomState> emit) {
     bool isValid = validateFields();
     String? error = fieldError?.getError();
-    emit(getCurrentFieldState(isSubmitEnable: isValid, showMessage: error));
+    isSubmitEnable = isValid;
+    emit(getCurrentFieldState(showMessage: error));
   }
 
   bool validateAmount() {
@@ -383,8 +536,50 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
     return true;
   }
 
+  bool validateProofOfVisit() {
+    if (recordPtpMomEntity.selectProofOfVisitEntity == null) {
+      return false;
+    }
+    return true;
+  }
+
+  bool validateMentionText() {
+    if (recordPtpMomEntity.selectProofOfVisitEntity?.name == kOther &&
+        recordPtpMomEntity.mentionText != null &&
+        recordPtpMomEntity.mentionText?.isNotEmpty == true) {
+      return true;
+    } else if (recordPtpMomEntity.selectProofOfVisitEntity?.name != kOther) {
+      return true;
+    }
+    return false;
+  }
+
   bool validateHaveYouSeenTheVehicle() {
     if (recordPtpMomEntity.selectedVehicleSeenOption == null) {
+      return false;
+    }
+    return true;
+  }
+
+  bool validateHaveInsuranceClaimForm() {
+    if (recordPtpMomEntity.selectedInsuranceClaimFormOption == null) {
+      return false;
+    }
+    return true;
+  }
+
+  bool validateHaveYouSeenFIR() {
+    if (recordPtpMomEntity.selectedHaveSeenFIROption == null) {
+      return false;
+    }
+    return true;
+  }
+
+  bool validateInsuranceClaimFormImagesWith() {
+    if (recordPtpMomEntity.selectedInsuranceClaimFormOption?.isEmpty ?? true) {
+      return false;
+    } else if (recordPtpMomEntity.selectedInsuranceClaimFormOption == kYes &&
+        (recordPtpMomEntity.selectedInsuranceClaimFormImages.isEmpty)) {
       return false;
     }
     return true;
@@ -394,11 +589,87 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
     if (recordPtpMomEntity.selectedVehicleSeenOption?.isEmpty ?? true) {
       return false;
     } else if (recordPtpMomEntity.selectedVehicleSeenOption == kYes &&
-        (recordPtpMomEntity.selectVehicleWithEntity == null ||
-            recordPtpMomEntity.selectedVehicleImages.length == 0)) {
+        (recordPtpMomEntity.selectVehicleWithEntity == null)) {
       return false;
     }
     return true;
+  }
+
+  bool validateInsurancePending() {
+    //TODO: Super Visor Visit need to implement
+    bool isSubDispositionValid = validateSubDisposition();
+    bool isHaveYouSeenInsuranceClaimFormValid =
+        validateHaveInsuranceClaimForm();
+    bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
+    if (!isHaveYouSeenInsuranceClaimFormValid &&
+        !isHaveYouSeenTheVehicleValid) {
+      return isSubDispositionValid &&
+          isHaveYouSeenInsuranceClaimFormValid &&
+          isHaveYouSeenTheVehicleValid;
+    } else if (isHaveYouSeenInsuranceClaimFormValid &&
+        !isHaveYouSeenTheVehicleValid) {
+      bool isInsuranceClaimImagesValid = validateInsuranceClaimFormImagesWith();
+      return isSubDispositionValid &&
+          isHaveYouSeenInsuranceClaimFormValid &&
+          isInsuranceClaimImagesValid &&
+          isHaveYouSeenTheVehicleValid;
+    } else if (!isHaveYouSeenInsuranceClaimFormValid &&
+        isHaveYouSeenTheVehicleValid) {
+      bool isVehicleValid = validateVehicleWith();
+      return isSubDispositionValid &&
+          isHaveYouSeenInsuranceClaimFormValid &&
+          isHaveYouSeenTheVehicleValid &&
+          isVehicleValid;
+    } else if (isHaveYouSeenInsuranceClaimFormValid &&
+        isHaveYouSeenTheVehicleValid) {
+      bool isInsuranceClaimImagesValid = validateInsuranceClaimFormImagesWith();
+      bool isVehicleValid = validateVehicleWith();
+      return isSubDispositionValid &&
+          isHaveYouSeenInsuranceClaimFormValid &&
+          isHaveYouSeenTheVehicleValid &&
+          isVehicleValid &&
+          isInsuranceClaimImagesValid;
+    }
+    return false;
+  }
+
+  bool validateVehicleTheftStolen() {
+    //TODO: Super Visor Visit need to implement
+    bool isSubDispositionValid = validateSubDisposition();
+    bool isHaveYouSeenFIRValid = validateHaveYouSeenFIR();
+    return isSubDispositionValid && isHaveYouSeenFIRValid;
+  }
+
+  bool validationsForDoorLocked() {
+    bool isSubDispositionValid = validateSubDisposition();
+    bool isAddressValid = validateAddress();
+    bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
+    bool isProofOfVisitValid = validateProofOfVisit();
+    bool isValidMentionText = validateMentionText();
+    bool isValidImageProof = validateProofOfImage();
+    if (isHaveYouSeenTheVehicleValid) {
+      bool isVehicleValid = validateVehicleWith();
+      return isSubDispositionValid &&
+          isAddressValid &&
+          isProofOfVisitValid &&
+          isValidMentionText &&
+          isValidImageProof &&
+          isVehicleValid;
+    }
+    return isSubDispositionValid &&
+        isAddressValid &&
+        isProofOfVisitValid &&
+        isValidMentionText &&
+        isValidImageProof &&
+        isHaveYouSeenTheVehicleValid;
+  }
+
+  bool validateProofOfImage() {
+    if (recordPtpMomEntity.selectedProofOfImages.isEmpty) {
+      return false;
+    } else {
+      return true;
+    }
   }
 
   bool validateFields() {
@@ -445,69 +716,141 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
         bool isSubDispositionValid = validateSubDisposition();
         bool isAddressValid = validateAddress();
         bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
-        bool isVehicleValid = validateVehicleWith();
-        return isSubDispositionValid &&
-            isAddressValid &&
-            isHaveYouSeenTheVehicleValid &&
-            isVehicleValid;
+        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+                kCustomerShifted ||
+            recordPtpMomEntity.selectSubDispositionEntity?.name ==
+                kAddressNotFoundText ||
+            recordPtpMomEntity.selectSubDispositionEntity?.name ==
+                kCustomerAndVehicleNotTraceable) {
+          return isSubDispositionValid && isAddressValid;
+        }
+        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+            kDoorLocked) {
+          validationsForDoorLocked();
+        }
+        if (isHaveYouSeenTheVehicleValid) {
+          bool isVehicleValid = validateVehicleWith();
+          return isSubDispositionValid && isAddressValid && isVehicleValid;
+        }
+        return isSubDispositionValid && isAddressValid;
       case PtpMomWhichForm.canNotPayCall:
         bool isSubDispositionValid = validateSubDisposition();
         return isSubDispositionValid;
       case PtpMomWhichForm.willNotPayCall:
         bool isSubDispositionValid = validateSubDisposition();
         return isSubDispositionValid;
+      case PtpMomWhichForm.canNotPayVisit:
+        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+            kInsuranceClaimPending) {
+          return validateInsurancePending();
+        } else if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+            kVehicleTheftStolen) {
+          return validateVehicleTheftStolen();
+        } else if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+            kVehicleSeized) {
+          bool isSubDispositionValid = validateSubDisposition();
+          return isSubDispositionValid;
+        } else {
+          //TODO: Super Visor Visit need to implement
+          bool isSubDispositionValid = validateSubDisposition();
+          bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
+          if (isHaveYouSeenTheVehicleValid) {
+            bool isVehicleValid = validateVehicleWith();
+            return isSubDispositionValid &&
+                isHaveYouSeenTheVehicleValid &&
+                isVehicleValid;
+          }
+          return isSubDispositionValid && isHaveYouSeenTheVehicleValid;
+        }
+      case PtpMomWhichForm.willNotPayVisit:
+        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+            kInsuranceClaimPending) {
+          return validateInsurancePending();
+        } else if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+            kVehicleTheftStolen) {
+          return validateVehicleTheftStolen();
+        }
+        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+            kVehicleSeized) {
+          bool isSubDispositionValid = validateSubDisposition();
+          return isSubDispositionValid;
+        } else {
+          //TODO: Super Visor Visit need to implement
+          bool isSubDispositionValid = validateSubDisposition();
+          bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
+          if (isHaveYouSeenTheVehicleValid) {
+            bool isVehicleValid = validateVehicleWith();
+            return isSubDispositionValid &&
+                isHaveYouSeenTheVehicleValid &&
+                isVehicleValid;
+          }
+          return isSubDispositionValid && isHaveYouSeenTheVehicleValid;
+        }
       default:
         break;
     }
     return false;
   }
 
-  PtpMomFieldChangeState getCurrentFieldState(
-      {bool isSubmitEnable = false,
-      String? showMessage,
-      bool? showLoader = false}) {
+  PtpMomFieldChangeState getCurrentFieldState({
+    String? showMessage,
+    bool? showLoader = false,
+    RecordPtpMomAlert? recordPtpMomAlert,
+  }) {
     return PtpMomFieldChangeState(
-        hpaNumberEntity: recordPtpMomEntity.hpaNumberEntity,
-        modeOfContact: recordPtpMomEntity.modeOfContact,
-        selectModeOfContact: recordPtpMomEntity.selectModeOfContact,
-        personContactedEntities: recordPtpMomEntity.personContactedEntities,
-        selectPersonContactedEntity:
-            recordPtpMomEntity.selectPersonContactedEntity,
-        dispositionEntities: recordPtpMomEntity.dispositionEntities,
-        selectDispositionEntity:
-            (recordPtpMomEntity.selectPersonContactedEntity?.name == kNoContact)
-                ? DispositionDataOfflineModelEntity(
-                    kCustomerNonContactble,
-                    recordPtpMomEntity.dispositionEntities
-                        .map((e) => e.subDispositionDataEntity)
-                        .expand((list) => list)
-                        .toList())
-                : recordPtpMomEntity.selectDispositionEntity,
-        subDispositionEntities: recordPtpMomEntity.dispositionEntities
-            .map((e) => e.subDispositionDataEntity)
-            .expand((list) => list)
-            .toList(),
-        selectSubDispositionEntity:
-            recordPtpMomEntity.selectSubDispositionEntity,
-        amount: recordPtpMomEntity.amount,
-        date: recordPtpMomEntity.date,
-        time: recordPtpMomEntity.time,
-        addressEntities: recordPtpMomEntity.addressEntities,
-        selectAddressEntity: recordPtpMomEntity.selectAddressEntity,
-        contactEntities: recordPtpMomEntity.contactEntities,
-        selectContactEntity: recordPtpMomEntity.selectContactEntity,
-        comments: recordPtpMomEntity.comments,
-        haveYouSeenVehicleOptions: recordPtpMomEntity.haveYouSeenVehicleOptions,
-        selectedVehicleSeenOption: recordPtpMomEntity.selectedVehicleSeenOption,
-        vehicleWithEntities: recordPtpMomEntity.vehicleWithEntities,
-        selectVehicleWithEntity: recordPtpMomEntity.selectVehicleWithEntity,
-        proofOfVisitEntities: recordPtpMomEntity.proofOfVisitEntities,
-        selectProofOfVisitEntity: recordPtpMomEntity.selectProofOfVisitEntity,
-        selectedVehicleImages: recordPtpMomEntity.selectedVehicleImages,
-        fieldError: fieldError,
-        isSubmitEnable: isSubmitEnable,
-        showMessage: showMessage,
-        showLoader: showLoader);
+      hpaNumberEntity: recordPtpMomEntity.hpaNumberEntity,
+      modeOfContact: recordPtpMomEntity.modeOfContact,
+      selectModeOfContact: recordPtpMomEntity.selectModeOfContact,
+      personContactedEntities: recordPtpMomEntity.personContactedEntities,
+      selectPersonContactedEntity:
+          recordPtpMomEntity.selectPersonContactedEntity,
+      dispositionEntities: recordPtpMomEntity.dispositionEntities,
+      selectDispositionEntity:
+          (recordPtpMomEntity.selectPersonContactedEntity?.name == kNoContact)
+              ? DispositionDataOfflineModelEntity(
+                  kCustomerNonContactble,
+                  "",
+                  recordPtpMomEntity.dispositionEntities
+                      .map((e) => e.subDispositionDataEntity)
+                      .expand((list) => list)
+                      .toList())
+              : recordPtpMomEntity.selectDispositionEntity,
+      subDispositionEntities: recordPtpMomEntity.dispositionEntities
+          .map((e) => e.subDispositionDataEntity)
+          .expand((list) => list)
+          .toList(),
+      selectSubDispositionEntity: recordPtpMomEntity.selectSubDispositionEntity,
+      amount: recordPtpMomEntity.amount,
+      date: recordPtpMomEntity.date,
+      time: recordPtpMomEntity.time,
+      addressEntities: recordPtpMomEntity.addressEntities,
+      selectAddressEntity: recordPtpMomEntity.selectAddressEntity,
+      contactEntities: recordPtpMomEntity.contactEntities,
+      selectContactEntity: recordPtpMomEntity.selectContactEntity,
+      comments: recordPtpMomEntity.comments,
+      mentionText: recordPtpMomEntity.mentionText,
+      haveYouSeenVehicleOptions: recordPtpMomEntity.haveYouSeenVehicleOptions,
+      selectedSeenInsuranceClaimOption:
+          recordPtpMomEntity.selectedInsuranceClaimFormOption,
+      selectedVehicleSeenOption: recordPtpMomEntity.selectedVehicleSeenOption,
+      selectedSeenFIROption: recordPtpMomEntity.selectedHaveSeenFIROption,
+      vehicleWithEntities: recordPtpMomEntity.vehicleWithEntities,
+      selectVehicleWithEntity: recordPtpMomEntity.selectVehicleWithEntity,
+      proofOfVisitEntities: recordPtpMomEntity.proofOfVisitEntities,
+      selectProofOfVisitEntity: recordPtpMomEntity.selectProofOfVisitEntity,
+      selectedVehicleImages: recordPtpMomEntity.selectedVehicleImages,
+      selectedInsuranceClaimFormImages:
+          recordPtpMomEntity.selectedInsuranceClaimFormImages,
+      selectedProofOfImages: recordPtpMomEntity.selectedProofOfImages,
+      selectedFIRImages: recordPtpMomEntity.selectedFIRImages,
+      fieldError: fieldError,
+      isRequestForSupervisorVisit:
+          recordPtpMomEntity.isRequestForSupervisorVisit,
+      isSubmitEnable: isSubmitEnable,
+      showMessage: showMessage,
+      showLoader: showLoader,
+      recordPtpMomAlert: recordPtpMomAlert,
+    );
   }
 }
 

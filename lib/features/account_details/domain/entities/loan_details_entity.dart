@@ -163,7 +163,7 @@ class LoanDetailsEntity {
     LinkedHashMap<String, List<TableCell>> data = LinkedHashMap();
     data[kInstallmentNo] = [
       TableCell(cellText: kInstallmentDate, isHeader: true),
-      TableCell(cellText: kNextInstallmentAmount, isHeader: true)
+      TableCell(cellText: kInstallmentAmount, isHeader: true)
     ];
     double total = 0.00;
     repaymentScheduleEntity?.forEach((repaymentData) {

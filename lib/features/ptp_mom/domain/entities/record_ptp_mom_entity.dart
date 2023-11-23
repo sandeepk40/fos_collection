@@ -16,9 +16,10 @@ enum PtpMomWhichForm {
   followupVisit,
   customerNonContactableCall,
   customerNonContactableVisit,
-  customerNonContactableDoorLockedVisit,
   willNotPayCall,
-  canNotPayCall
+  canNotPayCall,
+  willNotPayVisit,
+  canNotPayVisit,
 }
 
 class RecordPtpMomEntity with EquatableMixin {
@@ -53,11 +54,17 @@ class RecordPtpMomEntity with EquatableMixin {
   ContactNumberEntity? selectContactEntity;
 
   String? comments;
+  String? mentionText;
 
   List<String> haveYouSeenVehicleOptions = [];
   String? selectedVehicleSeenOption;
+  String? selectedHaveSeenFIROption;
+  String? selectedInsuranceClaimFormOption;
   List<XFile> selectedVehicleImages = [];
-
+  List<XFile> selectedInsuranceClaimFormImages = [];
+  List<XFile> selectedProofOfImages = [];
+  List<XFile> selectedFIRImages = [];
+  bool? isRequestForSupervisorVisit;
   @override
   List<Object?> get props => [
         hpaNumberEntity,
@@ -79,11 +86,18 @@ class RecordPtpMomEntity with EquatableMixin {
         contactEntities,
         selectContactEntity,
         comments,
+        mentionText,
         haveYouSeenVehicleOptions,
         selectedVehicleSeenOption,
         selectedVehicleImages,
+        selectedProofOfImages,
         proofOfVisitEntities,
-        selectProofOfVisitEntity
+        selectProofOfVisitEntity,
+        selectedInsuranceClaimFormOption,
+        selectedInsuranceClaimFormImages,
+        selectedHaveSeenFIROption,
+        selectedFIRImages,
+        isRequestForSupervisorVisit
       ];
 
   PtpMomWhichForm? whichFormCase() {
@@ -123,10 +137,32 @@ class RecordPtpMomEntity with EquatableMixin {
         selectPersonContactedEntity != null &&
         selectDispositionEntity != null &&
         selectDispositionEntity!.name == kCustomerNonContactble &&
-        selectSubDispositionEntity != null &&
-        selectedVehicleSeenOption != null) {
+        selectSubDispositionEntity != null) {
       return PtpMomWhichForm.customerNonContactableVisit;
+    } else if (selectModeOfContact == kCall &&
+        selectDispositionEntity != null &&
+        selectDispositionEntity!.name == kWillNotPay &&
+        selectSubDispositionEntity != null) {
+      return PtpMomWhichForm.willNotPayCall;
+    } else if (selectModeOfContact == kCall &&
+        selectDispositionEntity != null &&
+        selectDispositionEntity!.name == kCanNotPay &&
+        selectSubDispositionEntity != null) {
+      return PtpMomWhichForm.canNotPayCall;
+    } else if (selectModeOfContact == kVisit &&
+        selectDispositionEntity != null &&
+        selectDispositionEntity!.name == kWillNotPay &&
+        selectPersonContactedEntity != null &&
+        selectSubDispositionEntity != null) {
+      return PtpMomWhichForm.willNotPayVisit;
+    } else if (selectModeOfContact == kVisit &&
+        selectDispositionEntity != null &&
+        selectDispositionEntity!.name == kCanNotPay &&
+        selectPersonContactedEntity != null &&
+        selectSubDispositionEntity != null) {
+      return PtpMomWhichForm.canNotPayVisit;
     }
+
     return null;
   }
 }

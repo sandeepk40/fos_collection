@@ -65,8 +65,6 @@ class CommonUtils {
         return PTPMoMFields.haveYouSeenVehicle;
       case kConatctNumber:
         return PTPMoMFields.contactNumber;
-      case kSubDisposition:
-        return PTPMoMFields.subDisposition;
       case kPleaseMention:
         return PTPMoMFields.pleaseMention;
       case kImageProof:
@@ -75,6 +73,10 @@ class CommonUtils {
         return PTPMoMFields.superVisorVisit;
       case kProofOfVisitType:
         return PTPMoMFields.proofOfVisitType;
+      case kSeenInsuranceClaimForm:
+        return PTPMoMFields.haveYouSeenInsuranceClaimForm;
+      case kHaveYouSeenFIR:
+        return PTPMoMFields.haveYouSeenFIR;
       default:
         return PTPMoMFields.none;
     }
@@ -130,6 +132,16 @@ class CommonUtils {
 
     uiControls[kCanNotPay + kCallText] = [kAddComments];
     uiControls[kWillNotPay + kCallText] = [kAddComments];
+    uiControls[kWillNotPay + kVisitText] = [
+      kAddComments,
+      kRequestSuperVisorVisit,
+      kHaveYouSeenVehicle,
+    ];
+    uiControls[kCanNotPay + kVisitText] = [
+      kAddComments,
+      kRequestSuperVisorVisit,
+      kHaveYouSeenVehicle,
+    ];
 
     uiControls[kCustomerNonContactble + kCallText] = [
       kConatctNumber,
@@ -141,6 +153,45 @@ class CommonUtils {
       kAddComments,
       kRequestSuperVisorVisit,
     ];
+
+    if (subDisposition == kVehicleSeized) {
+      uiControls[kWillNotPay + kVisitText] = [
+        kAddComments,
+      ];
+
+      uiControls[kCanNotPay + kVisitText] = [
+        kAddComments,
+      ];
+    }
+
+    if (subDisposition == kVehicleTheftStolen) {
+      uiControls[kWillNotPay + kVisitText] = [
+        kAddComments,
+        kRequestSuperVisorVisit,
+        kHaveYouSeenFIR,
+      ];
+
+      uiControls[kCanNotPay + kVisitText] = [
+        kAddComments,
+        kRequestSuperVisorVisit,
+        kHaveYouSeenFIR,
+      ];
+    }
+
+    if (subDisposition == kInsuranceClaimPending) {
+      uiControls[kWillNotPay + kVisitText] = [
+        kAddComments,
+        kRequestSuperVisorVisit,
+        kSeenInsuranceClaimForm,
+        kHaveYouSeenVehicle,
+      ];
+      uiControls[kCanNotPay + kVisitText] = [
+        kAddComments,
+        kRequestSuperVisorVisit,
+        kSeenInsuranceClaimForm,
+        kHaveYouSeenVehicle,
+      ];
+    }
 
     if (subDisposition == kCustomerOutOFStation ||
         subDisposition == kCustomerNotAvailableAddress ||

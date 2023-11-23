@@ -165,7 +165,7 @@ void main() {
     // Arrange
     var object = AllocatedAccountsFiltersResponseModel(
         status: "success",
-        data: Data(filterData: [
+        accountFilterData: AllocatedAccountFilterData(filterData: [
           FilterData(
             type: "CollectionStatus",
             values: [],
@@ -179,6 +179,7 @@ void main() {
     // Expect
     expect(response["status"], "success");
     expect((response["data"]["filterData"] as List<dynamic>).length, 1);
-    expect((response["data"]["filterData"] as List<dynamic>).first["Type"], "CollectionStatus");
+    expect((response["data"]["filterData"] as List<dynamic>).first["Type"],
+        "CollectionStatus");
   });
 }

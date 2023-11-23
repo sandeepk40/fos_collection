@@ -1,3 +1,4 @@
+import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/radiobutton/radio_button_widget.dart";
@@ -33,15 +34,15 @@ class ModeOfContactWidgetState extends State<ModeOfContactWidget> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
+          padding: const EdgeInsets.symmetric(horizontal: Constants.kPadding20),
           child: Text.rich(
             TextSpan(
               children: <InlineSpan>[
                 WidgetSpan(
                     child: Text(
-                      widget.title,
-                      style: widget.titleTextStyle,
-                    )),
+                  widget.title,
+                  style: widget.titleTextStyle,
+                )),
                 WidgetSpan(
                   child: Visibility(
                     visible: widget.isMandatory,
@@ -59,10 +60,7 @@ class ModeOfContactWidgetState extends State<ModeOfContactWidget> {
         ),
         RadioButtonWidget(
             optionsList: widget.radioOptions ?? [],
-            onOptionSelected: (p0) =>
-            {
-              widget.onSelected?.call(p0)
-            },
+            onOptionSelected: (p0) => {widget.onSelected?.call(p0)},
             selectedOption: widget.selectedOption)
       ],
     );

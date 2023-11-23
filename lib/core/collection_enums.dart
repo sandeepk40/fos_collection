@@ -32,10 +32,12 @@ enum PTPMoMFields {
   haveYouSeenVehicle,
   contactNumber,
   addComment,
-  subDisposition,
   superVisorVisit,
   pleaseMention,
   proofOfVisitType,
   imageProof,
+  haveYouSeenInsuranceClaimForm,
+  haveYouSeenFIR,
+  vehicleSeized,
   none
 }

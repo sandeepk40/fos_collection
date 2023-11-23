@@ -85,7 +85,10 @@ class RecordPtpMomRepositoryImpl extends RecordPtpMomRepository {
         case APIStatus.success:
           return Result.success(response);
         case APIStatus.failure:
-          return Result.failure(response.errorResponse);
+          List<String> messages = [];
+          messages.add(response.recordPtpMomResponseData.message ?? "");
+          ErrorResponse errorResponse = ErrorResponse("", messages);
+          return Result.failure(errorResponse);
       }
     } catch (e) {
       return Result.apiFailure(e);

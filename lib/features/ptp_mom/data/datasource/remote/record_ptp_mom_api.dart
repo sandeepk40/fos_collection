@@ -11,12 +11,7 @@ abstract class RecordPtpMomApi {
 
   factory RecordPtpMomApi(Dio dio) = _RecordPtpMomApi;
 
-  @GET("collections/v1/account/accountdetailsforrecordptp")
-  Future<HpaNumberSearchResponseModel> searchAccountDetailsUsingHpaNumber({
-    @Query("hpaNo") String? hpaNumber,
-  });
-
-  @POST("collections/v1/account/recordptpmom")
+  @POST("bff/disposition/record-disposition")
   Future<RecordPtpMomResponseModel> recordPtpMom({
     @Body() required RecordPtpMomRequestModel? recordPtpMomRequestModel,
   });

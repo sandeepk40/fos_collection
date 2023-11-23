@@ -10,17 +10,25 @@ RecordPtpMomResponseModel _$RecordPtpMomResponseModelFromJson(
         Map<String, dynamic> json) =>
     RecordPtpMomResponseModel(
       status: json['status'] as String,
-      errorCode: json['errorCode'] as String? ?? "",
-      errorResponse: json['errorMessages'] == null
-          ? null
-          : ErrorResponse.fromJson(
-              json['errorMessages'] as Map<String, dynamic>),
+      recordPtpMomResponseData: RecordPtpMomResponseData.fromJson(
+          json['data'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$RecordPtpMomResponseModelToJson(
         RecordPtpMomResponseModel instance) =>
     <String, dynamic>{
       'status': instance.status,
-      'errorCode': instance.errorCode,
-      'errorMessages': instance.errorResponse,
+      'data': instance.recordPtpMomResponseData,
+    };
+
+RecordPtpMomResponseData _$RecordPtpMomResponseDataFromJson(
+        Map<String, dynamic> json) =>
+    RecordPtpMomResponseData(
+      message: json['message'] as String?,
+    );
+
+Map<String, dynamic> _$RecordPtpMomResponseDataToJson(
+        RecordPtpMomResponseData instance) =>
+    <String, dynamic>{
+      'message': instance.message,
     };

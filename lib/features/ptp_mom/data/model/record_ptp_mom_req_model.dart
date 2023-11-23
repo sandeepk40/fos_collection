@@ -1,7 +1,11 @@
 import "package:equatable/equatable.dart";
+import "package:json_annotation/json_annotation.dart";
 
-class RecordPtpMomRequestModel with EquatableMixin {
-  String modeOfContact;
+part "record_ptp_mom_req_model.g.dart";
+
+@JsonSerializable()
+class RecordPtpMomRequestModel {
+  String contactMode;
   String? personContacted;
   String disposition;
   String? subDisposition;
@@ -13,21 +17,23 @@ class RecordPtpMomRequestModel with EquatableMixin {
   String? address;
   String? comments;
   String? mentionText;
-  bool? isVehicleSeen;
+  bool isVehicleSeen;
   String? vehicleIsWith;
-  List<String>? vehicleImage;
+  List<String> vehicleImage;
   String? numberContacted;
   String? addressVisitied;
   String? visitTypeProof;
-  List<String>? imageProof;
-  List<String>? insuranceClaimFormImage;
-  List<String>? deathCertificateImage;
-  List<String>? firImage;
-  bool? isFIRSeen;
-  bool? isInsuranceClaimSeen;
+  String? longitude;
+  String? latitude;
+  List<String> imageProof;
+  List<String> insuranceClaimFormImage;
+  List<String> deathCertificateImage;
+  List<String> fir;
+  bool isFIRSeen;
+  bool isInsuranceClaimSeen;
 
   RecordPtpMomRequestModel({
-    required this.modeOfContact,
+    required this.contactMode,
     required this.disposition,
     this.personContacted,
     this.subDisposition,
@@ -39,72 +45,23 @@ class RecordPtpMomRequestModel with EquatableMixin {
     this.address,
     this.comments,
     this.mentionText,
-    this.isVehicleSeen,
+    this.isVehicleSeen = false,
     this.vehicleIsWith,
-    this.vehicleImage,
+    this.vehicleImage = const [],
     this.numberContacted,
     this.addressVisitied,
     this.visitTypeProof,
-    this.imageProof,
-    this.insuranceClaimFormImage,
-    this.deathCertificateImage,
-    this.firImage,
-    this.isFIRSeen,
-    this.isInsuranceClaimSeen,
+    this.imageProof = const [],
+    this.insuranceClaimFormImage = const [],
+    this.deathCertificateImage = const [],
+    this.fir = const [],
+    this.isFIRSeen = false,
+    this.isInsuranceClaimSeen = false,
   });
 
-  // Convert the model to a JSON Map
-  Map<String, dynamic> toJson() {
-    return {
-      'modeOfContact': modeOfContact,
-      'disposition': disposition,
-      'personContacted': personContacted,
-      'subDisposition': subDisposition,
-      'ptpAmount': ptpAmount,
-      'ptpDate': ptpDate,
-      'followUpDate': followUpDate,
-      'time': time,
-      'contactNo': contactNo,
-      'address': address,
-      'isVehicleSeen': isVehicleSeen,
-      'vehicleIsWith': vehicleIsWith,
-      'vehicleImage': vehicleImage,
-      'numberContacted': numberContacted,
-      'addressVisitied': addressVisitied,
-      'imageProof': imageProof,
-      'insuranceClaimFormImage': insuranceClaimFormImage,
-      'deathCertificateImage': deathCertificateImage,
-      'fir': firImage,
-      'isFIRSeen': isFIRSeen,
-      'isInsuranceClaimSeen': isInsuranceClaimSeen,
-      'mentionText': mentionText
-    };
-  }
+  factory RecordPtpMomRequestModel.fromJson(Map<String, dynamic> json) =>
+      _$RecordPtpMomRequestModelFromJson(json);
 
-  @override
-  List<Object?> get props => [
-        modeOfContact,
-        disposition,
-        personContacted,
-        subDisposition,
-        ptpAmount,
-        ptpDate,
-        followUpDate,
-        time,
-        contactNo,
-        address,
-        comments,
-        mentionText,
-        isVehicleSeen,
-        vehicleIsWith,
-        vehicleImage,
-        numberContacted,
-        addressVisitied,
-        imageProof,
-        insuranceClaimFormImage,
-        deathCertificateImage,
-        firImage,
-        isFIRSeen,
-        isInsuranceClaimSeen,
-      ];
+  Map<String, dynamic> toJson() => _$RecordPtpMomRequestModelToJson(this);
+
 }

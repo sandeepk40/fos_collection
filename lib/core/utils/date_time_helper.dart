@@ -18,7 +18,7 @@ class DateTimeHelper {
     if (dateTime == null) {
       return "";
     }
-    final outputFormat = DateFormat("dd/MM/yyyy");
+    final outputFormat = DateFormat("dd-MM-yyyy");
     final formattedDate = outputFormat.format(dateTime);
     return formattedDate;
   }

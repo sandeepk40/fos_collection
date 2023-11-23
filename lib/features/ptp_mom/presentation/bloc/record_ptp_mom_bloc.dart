@@ -61,18 +61,12 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
     }
     masterDataRepository =
         masterDataRepositoryObj ?? PTPMOMMasterDataRepositoryImpl();
-    // recordPtpMomRepository = recordPtpMomRepository ??
-    //     RecordPtpMomRepositoryImpl(
-    //         networkInfo: NetworkConnectivityInfo(),
-    //         accountDetailsApi:
-    //             RecordPtpMomApi(CollectionNetworkClient().dio));
     this.recordPtpMomRepository = recordPtpMomRepository ??
         RecordPtpMomRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
-            recordPtpMomApi: RecordPtpMomApi(DioHelper.getDioClientMockoon()),
+            recordPtpMomApi: RecordPtpMomApi(CollectionNetworkClient().dio),
             accountDetailsApi:
                 AccountDetailsApi(CollectionNetworkClient().dio));
-
     on<PtpMomMasterDataEvent>(_getMasterData);
     on<OnSearchIconTapEvent>(_getAccountDetails);
     on<PtpMomFieldChangeEvent>(_getFieldChange);
@@ -101,6 +95,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
           configurationDataResult.data.vehicleWithDataEntity ?? [];
       recordPtpMomEntity.proofOfVisitEntities =
           configurationDataResult.data.proofOfVisitDataEntity ?? [];
+      _updateUIBasedOnFields(emit);
     } else if (result is Fail) {}
   }
 
@@ -243,7 +238,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
     PtpMomWhichForm? whichCase = recordPtpMomEntity.whichFormCase();
     RecordPtpMomRequestModel recordPtpMomRequestModel =
         RecordPtpMomRequestModel(
-            modeOfContact: recordPtpMomEntity.selectModeOfContact.toString(),
+            contactMode: recordPtpMomEntity.selectModeOfContact.toString(),
             disposition:
                 recordPtpMomEntity.selectDispositionEntity?.actionCode ?? "");
     switch (whichCase) {
@@ -348,9 +343,8 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
           recordPtpMomEntity.selectedHaveSeenFIROption == kYes ? true : false;
           if (recordPtpMomEntity.selectedHaveSeenFIROption == kYes &&
               recordPtpMomEntity.selectedFIRImages.isNotEmpty) {
-            recordPtpMomRequestModel.firImage =
-                CommonUtils.convertImagesToBase64(
-                    recordPtpMomEntity.selectedFIRImages);
+            recordPtpMomRequestModel.fir = CommonUtils.convertImagesToBase64(
+                recordPtpMomEntity.selectedFIRImages);
           }
         }
         if (recordPtpMomEntity.selectedVehicleSeenOption == kYes &&
@@ -388,9 +382,8 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
           recordPtpMomEntity.selectedHaveSeenFIROption == kYes ? true : false;
           if (recordPtpMomEntity.selectedHaveSeenFIROption == kYes &&
               recordPtpMomEntity.selectedFIRImages.isNotEmpty) {
-            recordPtpMomRequestModel.firImage =
-                CommonUtils.convertImagesToBase64(
-                    recordPtpMomEntity.selectedFIRImages);
+            recordPtpMomRequestModel.fir = CommonUtils.convertImagesToBase64(
+                recordPtpMomEntity.selectedFIRImages);
           }
         }
         if (recordPtpMomEntity.selectedVehicleSeenOption == kYes) {
@@ -500,8 +493,8 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
       Emitter<PtpMomFieldChangeState> emit, Fail result) {
     emit(getCurrentFieldState(
       showLoader: false,
-      recordPtpMomAlert: RecordPtpMomAlert(false, "PTP Failure.",
-          "PTP scheduled for SEP 24 Jun 2023, Wednesday is Failure"),
+      recordPtpMomAlert:
+          RecordPtpMomAlert(false, kPtpFailure, result.errorMessage ?? ""),
     ));
   }
 
@@ -558,7 +551,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
     bool isValid = validateFields();
     String? error = fieldError?.getError();
     isSubmitEnable = isValid;
-    emit(getCurrentFieldState(showMessage: error));
+    emit(getCurrentFieldState());
   }
 
   bool validateAmount() {

@@ -8,20 +8,31 @@ class RecordPtpMomResponseModel {
   @JsonKey(name: "status")
   late String status;
 
-  @JsonKey(name: "errorCode")
-  late String? errorCode;
-
-  @JsonKey(name: "errorMessages")
-  ErrorResponse? errorResponse;
+  @JsonKey(name: "data")
+  late RecordPtpMomResponseData recordPtpMomResponseData;
 
   RecordPtpMomResponseModel({
     required this.status,
-    this.errorCode = "",
-    this.errorResponse,
+    required this.recordPtpMomResponseData
   });
 
   factory RecordPtpMomResponseModel.fromJson(Map<String, dynamic> json) =>
       _$RecordPtpMomResponseModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$RecordPtpMomResponseModelToJson(this);
+}
+
+@JsonSerializable()
+class RecordPtpMomResponseData {
+
+  @JsonKey(name: "message")
+  String? message;
+
+  RecordPtpMomResponseData({this.message});
+
+  factory RecordPtpMomResponseData.fromJson(Map<String, dynamic> json) =>
+      _$RecordPtpMomResponseDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$RecordPtpMomResponseDataToJson(this);
+
 }

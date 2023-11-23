@@ -13,7 +13,6 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
-import 'package:dls/widgets/drop_down/drop_down_summary_widget.dart';
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
@@ -24,6 +23,7 @@ import "package:fos_collection/features/account_details/domain/entities/contact_
 import "package:fos_collection/features/account_details/domain/entities/contact_number_entity.dart";
 import "package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart";
 import "package:fos_collection/features/allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
+import "package:fos_collection/features/home/presentation/ui/collection_home_screen.dart";
 import "package:fos_collection/features/ptp_mom/presentation/bloc/record_ptp_mom_bloc.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_card.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_contact_address_widget.dart";
@@ -35,6 +35,9 @@ import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_ti
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_text_field_widget.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/textarea_with_character_count.dart";
 import "package:localization/localization.dart";
+
+import "../../../widgets/custom_dialog_box_widget.dart";
+// import "package:MF_FOS/utilities/global_variables.dart";
 
 class RecordPtpMomScreen extends StatefulWidget {
   final bool isFromLandingPage;
@@ -233,24 +236,33 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
     showDialog(
       context: context,
       builder: (BuildContext context) {
-        return DialogBoxWidget(
+        return CustomDialogBoxWidget(
           key: ValueKey("k_DialogBoxWidget_OnSubmit"),
           image: alert.isSuccess
               ? AppAsset.document_success
               : AppAsset.document_failed,
-          title: alert.title,
+          title: alert.title ?? "",
           subTitle: RichText(
             textAlign: TextAlign.center,
             text: TextSpan(
-                text: alert.description,
+                text: alert.description ?? "",
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    fontSize: Constants.kSize16,
-                    color: context.getColor(AppColor.primary_dark_grey))),
+                    fontSize: Constants.kSize14,
+                    color: context.getColor(AppColor.primary_black))),
           ),
           primaryButtonTitle: getTranslated(context, "ok_text"),
           onPrimaryButtonClick: () {
-            //appRouter.popUntilRoot();
-            Navigator.of(context).pop();
+            Navigator.pushReplacement(context,
+                MaterialPageRoute(builder: (context) {
+              return CollectionHomeScreen(appBuildNumber: databaseSchemaVersion); // appBuildNumber
+            })); //TODO: should replace with where ptp mom screen starts screen
+          },
+          isCloseButtonVisible: true,
+          onCloseButtonClick: () {
+            Navigator.pushReplacement(context,
+                MaterialPageRoute(builder: (context) {
+              return CollectionHomeScreen(appBuildNumber: databaseSchemaVersion); // appBuildNumber
+            })); //TODO: should replace with where ptp mom screen starts screen
           },
         );
       },
@@ -276,9 +288,11 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
           ),
           primaryButtonTitle: getTranslated(context, "ok_text"),
           onPrimaryButtonClick: () {
-            //appRouter.popUntilRoot();
-            Navigator.of(context).pop();
-            Navigator.of(context).pop();
+            Navigator.pushReplacement(context,
+                MaterialPageRoute(builder: (context) {
+                  return CollectionHomeScreen(appBuildNumber: databaseSchemaVersion); // appBuildNumber
+                }));
+            //TODO: should replace with where ptp mom screen starts screen
           },
           secondaryButtonTitle: getTranslated(context, "cancel"),
           onSecondaryButtonClick: () {

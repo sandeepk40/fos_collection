@@ -80,17 +80,21 @@ class RecordPtpMomRepositoryImpl extends RecordPtpMomRepository {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
-      RecordPtpMomResponseModel response = await _recordPtpMomApi.recordPtpMom(
-          recordPtpMomRequestModel: recordPtpMomRequestModel);
-      switch (checkResponseStatus(response.status.toLowerCase())) {
-        case APIStatus.success:
-          return Result.success(response);
-        case APIStatus.failure:
-          List<String> messages = [];
-          messages.add(response.recordPtpMomResponseData.message ?? "");
-          ErrorResponse errorResponse = ErrorResponse("", messages);
-          return Result.failure(errorResponse);
-      }
+      await Future.delayed(const Duration(seconds: 3));
+      return Result.success(RecordPtpMomResponseModel(status: "", recordPtpMomResponseData: RecordPtpMomResponseData()));
+
+      //TODO: Uncomments it.
+      // RecordPtpMomResponseModel response = await _recordPtpMomApi.recordPtpMom(
+      //     recordPtpMomRequestModel: recordPtpMomRequestModel);
+      // switch (checkResponseStatus(response.status.toLowerCase())) {
+      //   case APIStatus.success:
+      //     return Result.success(response);
+      //   case APIStatus.failure:
+      //     List<String> messages = [];
+      //     messages.add(response.recordPtpMomResponseData.message ?? "");
+      //     ErrorResponse errorResponse = ErrorResponse("", messages);
+      //     return Result.failure(errorResponse);
+      // }
     } catch (e) {
       return Result.apiFailure(e);
     }

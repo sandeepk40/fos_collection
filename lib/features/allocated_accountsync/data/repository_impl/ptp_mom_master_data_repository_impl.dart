@@ -10,6 +10,7 @@ import "package:fos_collection/features/allocated_accountsync/domain/entities/pt
 import "package:fos_collection/features/allocated_accountsync/domain/repository/ptp_mom_master_data_repository.dart";
 import "package:network/repository/models/result.dart";
 import "../../../../core/utils/network_helper.dart";
+import "../../../../network/network_service.dart";
 import "../models/ptp_mom_master_data_offline_resp.dart";
 
 class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
@@ -21,7 +22,7 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
       PTPMOMMasterDataDBSource? pTPMOMMasterDataDBSource]) {
     _ptpMomMasterDataApi = ptpMomMasterDataApi ??
         PTPMOMMasterDataApi(
-            DioHelper.getDioClientMockoon()); //CollectionNetworkClient().dio
+            CollectionNetworkClient().dio); // CollectionNetworkClient().dio // DioHelper.getDioClientMockoon()
     _pTPMOMMasterDataDBSource =
         pTPMOMMasterDataDBSource ?? PTPMOMMasterDataDBSourceImpl();
   }

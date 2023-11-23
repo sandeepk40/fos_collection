@@ -75,6 +75,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
 
   FutureOr<void> _getMasterData(
       PtpMomMasterDataEvent event, Emitter<PtpMomFieldChangeState> emit) async {
+    emit(state.copyWith(showLoader: true));
     Result<dynamic> result = await masterDataRepository.fetchPtpMomMasterData();
     if (result is Success<PTPMOMMasterDataOfflineEntity>) {
       recordPtpMomEntity.modeOfContact = [kCall, kVisit];

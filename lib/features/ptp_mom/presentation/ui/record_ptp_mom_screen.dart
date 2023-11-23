@@ -322,8 +322,8 @@ class _HpaNumberWidgetState extends State<HpaNumberWidget> {
       isMandatory: true,
       labelText: kHpa,
       hintText: kSelectHpa,
-      onChanged: (value){
-        if(value.isEmpty){
+      onChanged: (value) {
+        if (value.isEmpty) {
           setState(() {
             isHpaNumberCleared = true;
             widget.isSearchHpaNumber = false;
@@ -632,7 +632,11 @@ class PTPDateWidget extends StatelessWidget {
             ? kSelectFollowUpDate
             : kSelectPTPDate,
         selectedDate: state.date,
-        numberOfNextCalenderDays: kNextEightDays,
+        numberOfNextCalenderDays: state.hpaNumberEntity?.lineOfBusiness == kBFE
+            ? kNextOneMonth
+            : kNextEightDays,
+        isOnlyCurrentMonth:
+            state.hpaNumberEntity?.lineOfBusiness == kBFE ? false : true,
         onSelected: (selectedValue) {
           context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
                 selectField: PtpMomFieldSelect.date,
@@ -730,7 +734,8 @@ class ContactNumberWidget extends StatelessWidget {
       child: FcTextField(
         isMandatory: true,
         labelText: (state.selectContactEntity?.type ?? "").isNotEmpty
-            ? state.selectContactEntity?.contactTypeName() ?? kChooseContactNumber
+            ? state.selectContactEntity?.contactTypeName() ??
+                kChooseContactNumber
             : kChooseContactNumber,
         hintText: "",
         readOnly: true,

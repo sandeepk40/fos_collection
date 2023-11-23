@@ -15,7 +15,7 @@ class DateTimeHelper {
   }
 
   static String changeDateFormatRecordPtp(DateTime? dateTime) {
-    if(dateTime == null){
+    if (dateTime == null) {
       return "";
     }
     final outputFormat = DateFormat("dd/MM/yyyy");
@@ -30,7 +30,7 @@ class DateTimeHelper {
       DateTime nextDay = dateTime.add(Duration(days: i));
       if (isOnlyCurrentMonth && dateTime.month == nextDay.month) {
         daysList.add(nextDay);
-      } else {
+      } else if (isOnlyCurrentMonth == false) {
         daysList.add(nextDay);
       }
     }
@@ -74,7 +74,6 @@ class DateTimeHelper {
     int remainingMinutes = 60 - now.minute;
     return now.add(Duration(minutes: remainingMinutes));
   }
-
 
   static DateTime dayOfToday() {
     DateTime currentDate = DateTime.now();

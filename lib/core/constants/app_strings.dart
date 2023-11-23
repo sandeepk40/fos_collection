@@ -178,6 +178,7 @@ const String kCustomerShifted = "Customer shifted";
 const String kAddressNotFoundText = "Address not found";
 const String kCustomerAndVehicleNotTraceable =
     "Customer and Vehicle not traceable";
+const String kBFE = "BFE";
 
 //Address Types:
 const String kOffice = "OFFICE";

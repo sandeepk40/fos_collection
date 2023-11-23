@@ -35,7 +35,8 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
     kColumnPartiallyPaid: kPartiallyPaid,
     kColumnLastTwoMonthNoMovement: kLast2MonthsNoMovement,
     kColumnFrequency: kFrequencyOfPayments,
-    kColumnLastThreeMonthNoMovement: kLast3MonthsNoMovement
+    kColumnLastThreeMonthNoMovement: kLast3MonthsNoMovement,
+    kColumnCcReferred: kCcReferred
   };
 
   AllocatedAccountsDbDataSourceImpl([Realm? realmObject]) {

@@ -1,6 +1,7 @@
 import "dart:convert";
 import "dart:io";
 
+import "package:flutter/material.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:image_picker/image_picker.dart";
 
@@ -77,6 +78,8 @@ class CommonUtils {
         return PTPMoMFields.haveYouSeenInsuranceClaimForm;
       case kHaveYouSeenFIR:
         return PTPMoMFields.haveYouSeenFIR;
+      case kDeathCertificate:
+        return PTPMoMFields.deathCertificate;
       default:
         return PTPMoMFields.none;
     }
@@ -154,6 +157,19 @@ class CommonUtils {
       kRequestSuperVisorVisit,
     ];
 
+    if (subDisposition == kCustomerExpired) {
+      uiControls[kCanNotPay + kVisitText] = [
+        kAddComments,
+        kDeathCertificate,
+        kHaveYouSeenVehicle,
+      ];
+
+      uiControls[kCanNotPay + kCallText] = [
+        kAddComments,
+        kDeathCertificate,
+      ];
+    }
+
     if (subDisposition == kVehicleSeized) {
       uiControls[kWillNotPay + kVisitText] = [
         kAddComments,
@@ -227,6 +243,28 @@ class CommonUtils {
     }
     return uiControls;
   }
+
+  static void showSnackBar(String message,BuildContext context) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Row(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(2.0),
+              child: Text(
+                message,
+                style: Theme.of(context)
+                    .textTheme
+                    .titleMedium
+                    ?.copyWith(color: Colors.white),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
 
   static List<String> getControlsList(String key) {
     Map<String, dynamic> uiControls = recordPTPUIControlsList();

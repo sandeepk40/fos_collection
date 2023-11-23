@@ -27,8 +27,7 @@ class FcAddressDetailsWidget extends StatelessWidget {
         children: [
           IconButton(
             icon: Icon(
-              //FOSIcons.place_black_24dp,
-              FOSIcons.whatsapp_icon,
+              FOSIcons.place_black_24dp,
               color: context.getColor(AppColor.primary_dark_grey),
             ),
             onPressed: () {
@@ -42,7 +41,7 @@ class FcAddressDetailsWidget extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    recordPtpMomAddressEntity.type ?? "",
+                    recordPtpMomAddressEntity.addessTypeName() ?? "",
                     style: AppFonts.georamaSemiBold16,
                   ),
                   SizedBox(height: Constants.kSize5),

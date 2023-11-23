@@ -172,20 +172,34 @@ const String kHaveYouSeenFIR = "Have you seen the FIR?";
 const String kFIR = "FIR";
 const String kInsuranceImageToolTip =
     "Acceptable file formats: .jpeg, .png. Maximum size per image: 2 MB";
+const String kCustomerExpired = "Customer expired";
+const String kDeathCertificate = "Capture death certificate";
 const String kCustomerShifted = "Customer shifted";
 const String kAddressNotFoundText = "Address not found";
 const String kCustomerAndVehicleNotTraceable = "Customer and Vehicle not traceable";
 const String kVehicleWithKey = "VehicleWith";
 const String kProofOfVisitKey = "ProofOfVisit";
 const String kPersonContactedKey = "PersonContacted";
-
+const String kTitle = "title";
+const String kDesc = "description";
+const String kMomSuccessMsgTitle = "MOM recorded successfully.";
+const String kFollowUpSuccessMsgTitle = "Follow up scheduled successfully.";
+const String kPtpBranchSuccessMsgTitle =
+    "Branch location link sent and PTP recorded successfully.";
+const String kPtpSuccessMsgTitle = "PTP recorded successfully.";
 
 //Address Types:
+const String kOffice = "OFFICE";
+const String kPermanent = "PERMANENT";
+const String kCurrentAddress = "CURRENT";
 const String kRegistered = "Registered";
 const String kBusiness = "Business";
-const String kOffice = "Office";
-const String kPermanent = "Permanent";
-const String kCurrentAddress = "Current";
+
+const String kOfficeCaption = "Office Address";
+const String kPermanentCaption = "Permanent Address";
+const String kCurrentAddressCaption = "Current Address";
+const String kRegisteredCaption = "Registered Address";
+const String kBusinessCaption = "Business Address";
 
 const String kFilterAndSort = "Filter & Sort";
 const String kApply = "Apply";
@@ -221,6 +235,7 @@ const String kColumnRiskRating = "riskRating";
 const String kColumnDueDate = "dDate";
 const String kColumnDueDay = "dDay";
 const String kColumnAmount = "amount";
+const String kColumnCcReferred = "ccReferred";
 
 const String kAFC = "AFC";
 const String kRollback = "Rollback";
@@ -244,6 +259,7 @@ const String kPartiallyPaid = "Partially Paid";
 const String kLast2MonthsNoMovement = "Last 2 months no movement";
 const String kFrequencyOfPayments = "Frequency of payments";
 const String kLast3MonthsNoMovement = "Last 3 months no movement";
+const String kCcReferred = "CC Referred";
 
 const String kKeyFrequencyOfPayments = "frequencyOfPayments";
 const String kKeyAgeing = "ageing";
@@ -265,12 +281,19 @@ const String kMapKeyActions = "Actions";
 const String kMapKeyFrequencyOfPayments = "frequencyOfPayments";
 const String kMapKeySortBy = "sortBy";
 const String kMapKeyRiskRating = "RiskRating";
+
 //Contact Number Types:
-const String kPrimary = "Primary";
-const String kAlternateNumber = "Alternate Number";
 const String kOfficeNumber = "Office Number";
 const String kRepresentativeMobileNo = "Representative Number";
+const String kPrimary = "PRIMARYMOBILENO";
+const String kAlternateNumber = "ALTERNATEMOBILENO";
 const String kMobile = "Mobile";
+
+const String kPrimaryCaption = "Primary mobile number";
+const String kAlternateNumberCaption = "Alternate Mobile number";
+const String kMobileCaption = "Mobile number";
+const String kOfficeNumberCaption = "Office Number";
+const String kRepresentativeMobileNoCaption = "Representative Number";
 
 //Filters
 const String afcText = "AFC";

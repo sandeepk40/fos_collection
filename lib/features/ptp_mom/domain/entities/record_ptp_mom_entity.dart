@@ -64,7 +64,9 @@ class RecordPtpMomEntity with EquatableMixin {
   List<XFile> selectedInsuranceClaimFormImages = [];
   List<XFile> selectedProofOfImages = [];
   List<XFile> selectedFIRImages = [];
+  List<XFile> selectedDeathCertificateImages = [];
   bool? isRequestForSupervisorVisit;
+
   @override
   List<Object?> get props => [
         hpaNumberEntity,

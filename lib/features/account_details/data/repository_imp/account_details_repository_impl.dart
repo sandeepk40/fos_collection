@@ -15,7 +15,7 @@ import "../../domain/entities/borrower_details_entity.dart" as borrower_details;
 import "../../domain/entities/co_borrower_guarantor_entity.dart";
 import "../../domain/entities/customer_details_entity.dart";
 import "../../domain/repositories/account_details_repository.dart";
-import "../../../../network/network_client.dart";
+import "../../../../network/network_service.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
@@ -43,7 +43,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
           return Result.success(mapAccountDetailsEntity(
-              response.accountData.accountDetails?.first ??
+              response.accountData?.accountDetails?.first ??
                   AccountDetailsData()));
         case APIStatus.failure:
           return Result.failure(response.errorResponse);
@@ -69,7 +69,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
         customerDetailsEntity: CustomerDetailsEntity(
             photo: accountDetailsData.primaryBorrower?.photo ?? "",
             clusterId: accountDetailsData.primaryBorrower?.clusterId ?? "",
-            firstName: accountDetailsData.primaryBorrower?.fatherName ?? "",
+            firstName: accountDetailsData.primaryBorrower?.firstName ?? "",
             lastName: accountDetailsData.primaryBorrower?.lastName ?? "",
             middleName: accountDetailsData.primaryBorrower?.middleName ?? ""),
         borrowerDetailsEntity: borrower_details.BorrowerDetailsEntity(
@@ -79,11 +79,14 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                   state: e.state,
                   city: e.city,
                   addressLine2: e.addressLine2,
-                  addressLine1: e.addressLine1))
+                  addressLine1: e.addressLine1,
+                  isAddressValid: e.isAddressValid))
               .toList(),
           contactNumbers: accountDetailsData.primaryBorrower?.contactNumber
-              ?.map((e) =>
-                  ContactNumberEntity(type: e.type, phoneNumber: e.phoneNumber))
+              ?.map((e) => ContactNumberEntity(
+                  type: e.type,
+                  phoneNumber: e.phoneNumber,
+                  isContactNumberValid: e.isContactNumberValid))
               .toList(),
           isIndividual:
               accountDetailsData.primaryBorrower?.isIndividual ?? false,
@@ -101,8 +104,6 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
               accountDetailsData.primaryBorrower?.representativeDesignation,
           representativeEmailId:
               accountDetailsData.primaryBorrower?.representativeEmail,
-          representativeMobileNo:
-              accountDetailsData.primaryBorrower?.representativeMobileNo,
           representativeName:
               accountDetailsData.primaryBorrower?.representativeName,
         ),
@@ -152,8 +153,10 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                 .toList(),
             amountCollectedTillDate:
                 accountDetailsData.loanDetails?.amountCollectedTillDate,
-            // amountFinanced: accountDetailsData.loanDetails?.amountFinanced,
-            // aIC: accountDetailsData.loanDetails?.aic,
+            amountFinanced: accountDetailsData.loanDetails?.amountFinanced,
+            aIC: accountDetailsData.loanDetails?.aic,
+            npaCategory: accountDetailsData.loanDetails?.npaCategory,
+            peakAgeing: accountDetailsData.loanDetails?.peakAgeing,
             cashHandlingCharges:
                 accountDetailsData.loanDetails?.cashHandlingCharges,
             chequeReturnCharges:
@@ -183,7 +186,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                 accountDetailsData.loanDetails?.noOfInstallmentsPaid,
             //npaCategory: accountDetailsData.loanDetails?.npaCategory,
             openingDPD: accountDetailsData.loanDetails?.openingDPD,
-            rate: accountDetailsData.loanDetails?.loanRate,
+            rate: double.parse(accountDetailsData.loanDetails?.loanRate ?? ""),
             tenure: accountDetailsData.loanDetails?.loanTenure,
             totalOverdue: accountDetailsData.loanDetails?.totalOverdue,
             vehicleReleaseCharges:
@@ -226,7 +229,8 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
             rcUpdated: accountDetailsData.vehicleDetails?.rcUpdated,
             serialNumber: accountDetailsData.vehicleDetails?.serialNumber,
             vehicleColor: accountDetailsData.vehicleDetails?.vehicleColour,
-            vehicleManufacturingYear:
-                accountDetailsData.vehicleDetails?.vehicleManufacturingYear));
+            vehicleManufacturingYear: accountDetailsData
+                .vehicleDetails?.vehicleManufacturingYear
+                .toString()));
   }
 }

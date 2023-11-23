@@ -13,7 +13,6 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
-import 'package:dls/widgets/drop_down/drop_down_summary_widget.dart';
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
@@ -24,6 +23,7 @@ import "package:fos_collection/features/account_details/domain/entities/contact_
 import "package:fos_collection/features/account_details/domain/entities/contact_number_entity.dart";
 import "package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart";
 import "package:fos_collection/features/allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
+import "package:fos_collection/features/home/presentation/ui/collection_home_screen.dart";
 import "package:fos_collection/features/ptp_mom/presentation/bloc/record_ptp_mom_bloc.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_card.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_contact_address_widget.dart";
@@ -35,6 +35,9 @@ import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_ti
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/fc_text_field_widget.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/components/textarea_with_character_count.dart";
 import "package:localization/localization.dart";
+
+import "../../../widgets/custom_dialog_box_widget.dart";
+// import "package:MF_FOS/utilities/global_variables.dart";
 
 class RecordPtpMomScreen extends StatefulWidget {
   final bool isFromLandingPage;
@@ -98,6 +101,9 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
           if (state is PtpMomFieldChangeState) {
             if (state.recordPtpMomAlert != null) {
               _recordDialogPopup(state.recordPtpMomAlert!);
+            }
+            if (state.showMessage != null) {
+              CommonUtils.showSnackBar(state.showMessage.toString(), context);
             }
           }
         },
@@ -230,24 +236,33 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
     showDialog(
       context: context,
       builder: (BuildContext context) {
-        return DialogBoxWidget(
+        return CustomDialogBoxWidget(
           key: ValueKey("k_DialogBoxWidget_OnSubmit"),
           image: alert.isSuccess
               ? AppAsset.document_success
               : AppAsset.document_failed,
-          title: alert.title,
+          title: alert.title ?? "",
           subTitle: RichText(
             textAlign: TextAlign.center,
             text: TextSpan(
-                text: alert.description,
+                text: alert.description ?? "",
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    fontSize: Constants.kSize16,
-                    color: context.getColor(AppColor.primary_dark_grey))),
+                    fontSize: Constants.kSize14,
+                    color: context.getColor(AppColor.primary_black))),
           ),
           primaryButtonTitle: getTranslated(context, "ok_text"),
           onPrimaryButtonClick: () {
-            //appRouter.popUntilRoot();
-            Navigator.of(context).pop();
+            Navigator.pushReplacement(context,
+                MaterialPageRoute(builder: (context) {
+              return CollectionHomeScreen(appBuildNumber: databaseSchemaVersion); // appBuildNumber
+            })); //TODO: should replace with where ptp mom screen starts screen
+          },
+          isCloseButtonVisible: true,
+          onCloseButtonClick: () {
+            Navigator.pushReplacement(context,
+                MaterialPageRoute(builder: (context) {
+              return CollectionHomeScreen(appBuildNumber: databaseSchemaVersion); // appBuildNumber
+            })); //TODO: should replace with where ptp mom screen starts screen
           },
         );
       },
@@ -273,9 +288,11 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
           ),
           primaryButtonTitle: getTranslated(context, "ok_text"),
           onPrimaryButtonClick: () {
-            //appRouter.popUntilRoot();
-            Navigator.of(context).pop();
-            Navigator.of(context).pop();
+            Navigator.pushReplacement(context,
+                MaterialPageRoute(builder: (context) {
+                  return CollectionHomeScreen(appBuildNumber: databaseSchemaVersion); // appBuildNumber
+                }));
+            //TODO: should replace with where ptp mom screen starts screen
           },
           secondaryButtonTitle: getTranslated(context, "cancel"),
           onSecondaryButtonClick: () {
@@ -319,6 +336,14 @@ class _HpaNumberWidgetState extends State<HpaNumberWidget> {
       isMandatory: true,
       labelText: kHpa,
       hintText: kSelectHpa,
+      onChanged: (value){
+        if(value.isEmpty){
+          setState(() {
+            isHpaNumberCleared = true;
+            widget.isSearchHpaNumber = false;
+          });
+        }
+      },
       editEnabled: widget.isFromLandingPage ? true : false,
       textEditingController: searchHpaNumberController,
       trailingIcon: widget.isFromLandingPage
@@ -334,7 +359,7 @@ class _HpaNumberWidgetState extends State<HpaNumberWidget> {
                 ],
                 IconButton(
                   icon: Icon(
-                    isHpaNumberCleared ? FOSIcons.search_icon : FOSIcons.cancel,
+                    isHpaNumberCleared ? FOSIcons.search_icon : FOSIcons.close,
                     size: Constants.kSize16,
                     color: context.getColor(AppColor.primary_dark_grey),
                     semanticLabel: AllocatedAccountsConstants.kMenuIconLabel,
@@ -366,7 +391,7 @@ class _HpaNumberWidgetState extends State<HpaNumberWidget> {
           : Icon(
               isHpaNumberCleared
                   ? FOSIcons.drop_down_down_arrow
-                  : FOSIcons.cancel,
+                  : FOSIcons.close,
               size: Constants.kSize16,
               color: context.getColor(AppColor.primary_dark_grey),
               semanticLabel: AllocatedAccountsConstants.kMenuIconLabel,
@@ -432,11 +457,7 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
                 selectPersonContactedEntity: selectedValue,
               ));
             },
-            // onEditableChange: (bool editable) {},
             isMandatory: true,
-            // isError: true,
-            // helperIconData: FOSIcons.error_icon,
-            // helperText: "Enter Person Contacted",
           ),
         ],
         // DropDownSummaryWidget
@@ -461,11 +482,7 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
               selectDispositionEntity: selectedValue,
             ));
           },
-          // onEditableChange: (bool editable) {},
           isMandatory: true,
-          // isError: true,
-          // helperIconData: FOSIcons.error_icon,
-          // helperText: "Enter Person Contacted",
         ),
         if (widget.state.selectDispositionEntity?.name != null &&
             widget.state.selectDispositionEntity?.name != kPromiseToPay &&
@@ -557,13 +574,16 @@ class PTPWidgetList extends StatelessWidget {
           );
           break;
         case PTPMoMFields.superVisorVisit:
-          widgetList.add(SuperVisorVisitWidget(state: state));
+          //widgetList.add(SuperVisorVisitWidget(state: state));
           break;
         case PTPMoMFields.haveYouSeenInsuranceClaimForm:
           widgetList.add(HaveYouSeenInsuranceClaimFormWidget(state: state));
           break;
         case PTPMoMFields.haveYouSeenFIR:
           widgetList.add(HaveYouSeenFIRWidget(state: state));
+          break;
+        case PTPMoMFields.deathCertificate:
+          widgetList.add(DeathCaptureImageWidget(state: state));
           break;
         case PTPMoMFields.contactNumber:
           widgetList.add(ContactNumberWidget(
@@ -588,7 +608,7 @@ class AmountFieldWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return OutlinedTextFieldCurrencyWidget(
       prefixText: " ₹ ",
-      title: "Amount",
+      title: kAmount,
       subtitle: "Subtitle Text",
       isMandatory: true,
       isEditable: true,
@@ -648,7 +668,7 @@ class AddressWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     chooseAddressTextController.text =
-        state.selectAddressEntity?.type.toString() ?? "";
+        state.selectAddressEntity?.addessTypeName().toString() ?? "";
 
     return GestureDetector(
       onTap: () {
@@ -658,7 +678,7 @@ class AddressWidget extends StatelessWidget {
         disabledBackgroundWhite: true,
         isMandatory: true,
         labelText: (state.selectAddressEntity?.type ?? "").isNotEmpty
-            ? state.selectAddressEntity?.type ?? kChooseAddress
+            ? state.selectAddressEntity?.addessTypeName() ?? kChooseAddress
             : kChooseAddress,
         hintText: "",
         readOnly: true,
@@ -673,9 +693,6 @@ class AddressWidget extends StatelessWidget {
           ),
           onPressed: () {},
         ),
-        // isError: true,
-        // helperIconData: FOSIcons.error_icon,
-        // helperText: "Choose Address",
       ),
     );
   }
@@ -718,7 +735,7 @@ class ContactNumberWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     chooseContactTextController.text =
-        state.selectContactEntity?.type.toString() ?? "";
+        state.selectContactEntity?.contactTypeName().toString() ?? "";
 
     return GestureDetector(
       onTap: () {
@@ -727,7 +744,7 @@ class ContactNumberWidget extends StatelessWidget {
       child: FcTextField(
         isMandatory: true,
         labelText: (state.selectContactEntity?.type ?? "").isNotEmpty
-            ? state.selectContactEntity?.type ?? kChooseContactNumber
+            ? state.selectContactEntity?.contactTypeName() ?? kChooseContactNumber
             : kChooseContactNumber,
         hintText: "",
         readOnly: true,
@@ -743,9 +760,6 @@ class ContactNumberWidget extends StatelessWidget {
           ),
           onPressed: () {},
         ),
-        // isError: true,
-        // helperIconData: FOSIcons.error_icon,
-        // helperText: "Choose Contact",
       ),
     );
   }
@@ -815,7 +829,8 @@ class AddCommentWidget extends StatelessWidget {
       maxLength: kAddCommentsMaxLength,
       maxLines: kAddCommentsMinLength,
       isMandatory: false,
-      labelText: kAddComments, // set more than 1 if textarea is required
+      labelText: kAddComments,
+      // set more than 1 if textarea is required
       onSelected: (selectedValue) {
         context.read<RecordPtpMomBloc>().add(
               PtpMomFieldChangeEvent(
@@ -871,6 +886,7 @@ class HaveYouSeenVehicleWidget extends StatelessWidget {
 
 class HaveYouSeenFIRWidget extends StatelessWidget {
   const HaveYouSeenFIRWidget({super.key, required this.state});
+
   final PtpMomFieldChangeState state;
 
   @override
@@ -910,6 +926,7 @@ class HaveYouSeenFIRWidget extends StatelessWidget {
 
 class HaveYouSeenInsuranceClaimFormWidget extends StatelessWidget {
   const HaveYouSeenInsuranceClaimFormWidget({super.key, required this.state});
+
   final PtpMomFieldChangeState state;
 
   @override
@@ -951,6 +968,7 @@ class HaveYouSeenInsuranceClaimFormWidget extends StatelessWidget {
 
 class FIRImageWidget extends StatelessWidget {
   const FIRImageWidget({super.key, required this.state});
+
   final PtpMomFieldChangeState state;
 
   @override
@@ -963,8 +981,6 @@ class FIRImageWidget extends StatelessWidget {
         subTitle: kCaptureAdditionalImages,
         imageList: state.selectedFIRImages,
         onCaptureSuccess: (imageList) {
-          // use this list for getting selected images
-          debugPrint(imageList[0].path.toString());
           context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
                 selectField: PtpMomFieldSelect.firImages,
                 selectedFIRImages: imageList,
@@ -996,8 +1012,6 @@ class InsuranceClaimFormImageWidget extends StatelessWidget {
         subTitle: kCaptureAdditionalImages,
         imageList: state.selectedInsuranceClaimFormImages,
         onCaptureSuccess: (imageList) {
-          // use this list for getting selected images
-          debugPrint(imageList[0].path.toString());
           context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
                 selectField: PtpMomFieldSelect.insuranceClaimFormImages,
                 selectedInsuranceClaimFormImages: imageList,
@@ -1038,11 +1052,37 @@ class VehicleWithWidget extends StatelessWidget {
               selectVehicleEntity: selectedValue,
             ));
       },
-      // onEditableChange: (bool editable) {},
       isMandatory: true,
-      // isError: true,
-      // helperIconData: FOSIcons.error_icon,
-      // helperText: "Enter Person Contacted",
+    );
+  }
+}
+
+class DeathCaptureImageWidget extends StatelessWidget {
+  const DeathCaptureImageWidget({super.key, required this.state});
+  final PtpMomFieldChangeState state;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(Constants.kPadding20),
+      child: ImageCaptureWidget(
+        title: kDeathCertificate,
+        subTitle: kCaptureAdditionalImages,
+        toolTiptext: kInsuranceImageToolTip,
+        imageList: state.selectedDeathCertificateImages,
+        onCaptureSuccess: (imageList) {
+          context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
+                selectField: PtpMomFieldSelect.deathCertificateImages,
+                selectedDeathCertificateImages: imageList,
+              ));
+        },
+        onImageDeleted: (imageList) {
+          context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
+                selectField: PtpMomFieldSelect.deathCertificateImages,
+                selectedDeathCertificateImages: imageList,
+              ));
+        },
+      ),
     );
   }
 }
@@ -1061,8 +1101,6 @@ class VehicleImageWidget extends StatelessWidget {
         subTitle: kCaptureAdditionalVehicleImages,
         imageList: state.selectedVehicleImages,
         onCaptureSuccess: (imageList) {
-          // use this list for getting selected images
-          debugPrint(imageList[0].path.toString());
           context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
                 selectField: PtpMomFieldSelect.vehicleImages,
                 selectedVehicleImages: imageList,
@@ -1117,18 +1155,15 @@ class SubDispositionWidget extends StatelessWidget {
               ),
             );
       },
-      // onEditableChange: (bool editable) {},
       isMandatory: true,
-      // isError: true,
-      // helperIconData: FOSIcons.error_icon,
-      // helperText: "Enter Person Contacted",
     );
   }
 }
 
 class SuperVisorVisitWidget extends StatelessWidget {
-  const SuperVisorVisitWidget({super.key,required this.state});
+  const SuperVisorVisitWidget({super.key, required this.state});
   final PtpMomFieldChangeState state;
+
   @override
   Widget build(BuildContext context) {
     return ListTile(
@@ -1137,9 +1172,9 @@ class SuperVisorVisitWidget extends StatelessWidget {
         activeColor: AppColors.secondaryBlue,
         onChanged: (selectedValue) {
           context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
-            selectField: PtpMomFieldSelect.supervisorVisit,
-            isSupervisorVisit: selectedValue,
-          ));
+                selectField: PtpMomFieldSelect.supervisorVisit,
+                isSupervisorVisit: selectedValue,
+              ));
         },
       ),
       title: Text(
@@ -1174,11 +1209,7 @@ class ProofOfVisitTypeWidget extends StatelessWidget {
               selectProofOfVisitEntity: selectedValue,
             ));
       },
-      // onEditableChange: (bool editable) {},
       isMandatory: true,
-      // isError: true,
-      // helperIconData: FOSIcons.error_icon,
-      // helperText: "Enter Person Contacted",
     );
     ;
   }
@@ -1199,8 +1230,6 @@ class ImageProofVisitTypeWidget extends StatelessWidget {
         isCameraOnly: true,
         imageList: state.selectedProofOfImages,
         onCaptureSuccess: (imageList) {
-          // use this list for getting selected images
-          debugPrint(imageList[0].path.toString());
           context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
                 selectField: PtpMomFieldSelect.proofIfImages,
                 selectedProofOfImages: imageList,
@@ -1208,9 +1237,9 @@ class ImageProofVisitTypeWidget extends StatelessWidget {
         },
         onImageDeleted: (imageList) {
           context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
-            selectField: PtpMomFieldSelect.proofIfImages,
-            selectedProofOfImages: imageList,
-          ));
+                selectField: PtpMomFieldSelect.proofIfImages,
+                selectedProofOfImages: imageList,
+              ));
         },
       ),
     );
@@ -1233,7 +1262,8 @@ class PleaseMentionWidget extends StatelessWidget {
       maxLength: kAddCommentsMaxLength,
       maxLines: kAddMentionTextMinLength,
       isMandatory: true,
-      labelText: kPleaseMention, // set more than 1 if textarea is required
+      labelText: kPleaseMention,
+      // set more than 1 if textarea is required
       onSelected: (selectedValue) {
         context.read<RecordPtpMomBloc>().add(
               PtpMomFieldChangeEvent(

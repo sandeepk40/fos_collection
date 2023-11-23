@@ -1,14 +1,14 @@
 import "package:dls/assets/constants.dart";
 import "package:flutter/cupertino.dart";
-import "package:fos_collection/core/constants/app_strings.dart";
+import "../../../../../core/constants/app_strings.dart";
 import "package:dls/colors/app_colors.dart";
-import 'package:flutter/material.dart';
+import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:fos_collection/features/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
-import "package:fos_collection/features/landing/presentation/ui/widgets/header_title_widget.dart";
-import "package:fos_collection/features/landing/presentation/ui/widgets/home_my_activity.dart";
-import "package:fos_collection/features/landing/presentation/ui/widgets/home_quick_utilities.dart";
-import "package:fos_collection/features/landing/presentation/ui/widgets/my_task_tile_widget.dart";
+import "../../../../allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
+import "../widgets/header_title_widget.dart";
+import "../widgets/home_my_activity.dart";
+import "../widgets/home_quick_utilities.dart";
+import "../widgets/my_task_tile_widget.dart";
 
 import "../../bloc/home/home_screen_bloc.dart";
 
@@ -16,7 +16,7 @@ class Home extends StatefulWidget {
   Home({Key? key}) : super(key: key);
 
   final iconButton = IconButton(
-      icon: const Icon(Icons.menu), tooltip: 'BackIcon', onPressed: () {});
+      icon: const Icon(Icons.menu), tooltip: "BackIcon", onPressed: () {});
 
   @override
   State<Home> createState() => _HomeState();
@@ -57,12 +57,12 @@ class _HomeState extends State<Home> {
         actions: <Widget>[
           IconButton(
             icon: const Icon(Icons.search),
-            color: AppColors.homePageTextColor,
+            color: AppColors.primaryLightGrey1, //TODO homePageTextColor
             onPressed: () {},
           ),
           IconButton(
             icon: const Icon(Icons.notifications_none_outlined),
-            color: AppColors.homePageTextColor,
+            color: AppColors.primaryLightGrey1, //TODO homePageTextColor
             onPressed: () {
               Navigator.push(
                   context, MaterialPageRoute(builder: (context) => Home()));
@@ -93,7 +93,7 @@ class _HomeState extends State<Home> {
               );
             }),
             const HomePerformanceHeader(
-              incentive: '₹ 10,000',
+              incentive: "₹ 10,000",
               collectionEfficiency: 2.0,
               cdEfficiency: 2.0,
               forwardFlow: 2.0,
@@ -273,7 +273,7 @@ class HomePerformanceCard extends StatelessWidget {
                   width: Constants.kSize8,
                 ),
                 Text(
-                  'Performance',
+                  "Performance",
                   style: TextStyle(
                       fontSize: Constants.kSize14,
                       fontWeight: FontWeight.bold,
@@ -290,26 +290,26 @@ class HomePerformanceCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'XX.XX%',
+                        "XX.XX%",
                         style: TextStyle(
                             fontSize: Constants.kSize14,
                             color: AppColors.primaryDarkGrey),
                       ),
                       Text(
-                        'Collection efficiency',
+                        "Collection efficiency",
                         style: TextStyle(
                             fontSize: Constants.kSize10,
                             color: AppColors.primaryDarkGrey),
                       ),
                       const SizedBox(height: Constants.kSize12),
                       Text(
-                        'XX.XX%',
+                        "XX.XX%",
                         style: TextStyle(
                             fontSize: Constants.kSize14,
                             color: AppColors.primaryDarkGrey),
                       ),
                       Text(
-                        'Forward flow',
+                        "Forward flow",
                         style: TextStyle(
                             fontSize: Constants.kSize10,
                             color: AppColors.primaryDarkGrey),
@@ -323,26 +323,26 @@ class HomePerformanceCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'XX.XX%',
+                        "XX.XX%",
                         style: TextStyle(
                             fontSize: Constants.kSize14,
                             color: AppColors.primaryDarkGrey),
                       ),
                       Text(
-                        'CD efficiency',
+                        "CD efficiency",
                         style: TextStyle(
                             fontSize: Constants.kSize10,
                             color: AppColors.primaryDarkGrey),
                       ),
                       const SizedBox(height: Constants.kSize12),
                       Text(
-                        'XX.XX%',
+                        "XX.XX%",
                         style: TextStyle(
                             fontSize: Constants.kSize14,
                             color: AppColors.primaryDarkGrey),
                       ),
                       Text(
-                        '30+6 MOB',
+                        "30+6 MOB",
                         style: TextStyle(
                             fontSize: Constants.kSize14,
                             color: AppColors.primaryDarkGrey),
@@ -385,14 +385,14 @@ class HomeSecondHeader extends StatelessWidget {
             child: Row(children: [
               Icon(
                 Icons.person_2_outlined,
-                color: AppColors.homePageTextColor,
+                color: AppColors.primaryLightGrey1, //TODO homePageTextColor
               ),
               const SizedBox(width: Constants.kSize4),
               Text(
                 title,
                 style: TextStyle(
                     fontSize: Constants.kSize16,
-                    color: AppColors.homePageTextColor),
+                    color: AppColors.primaryLightGrey1), //TODO homePageTextColor
               ),
               const SizedBox(width: Constants.kSize4),
               Container(
@@ -416,8 +416,8 @@ class HomeSecondHeader extends StatelessWidget {
                   unselectedColor: AppColors.primaryWhite,
                   borderColor: Colors.black,
                   children: const {
-                    0: SegmentTextWidget(title: 'Business'),
-                    1: SegmentTextWidget(title: 'Collection'),
+                    0: SegmentTextWidget(title: "Business"),
+                    1: SegmentTextWidget(title: "Collection"),
                   },
                   onValueChanged: (groupValue) {
                     // setState(() {

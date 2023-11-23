@@ -69,7 +69,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
         customerDetailsEntity: CustomerDetailsEntity(
             photo: accountDetailsData.primaryBorrower?.photo ?? "",
             clusterId: accountDetailsData.primaryBorrower?.clusterId ?? "",
-            firstName: accountDetailsData.primaryBorrower?.fatherName ?? "",
+            firstName: accountDetailsData.primaryBorrower?.firstName ?? "",
             lastName: accountDetailsData.primaryBorrower?.lastName ?? "",
             middleName: accountDetailsData.primaryBorrower?.middleName ?? ""),
         borrowerDetailsEntity: borrower_details.BorrowerDetailsEntity(

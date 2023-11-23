@@ -432,11 +432,7 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
                 selectPersonContactedEntity: selectedValue,
               ));
             },
-            // onEditableChange: (bool editable) {},
             isMandatory: true,
-            // isError: true,
-            // helperIconData: FOSIcons.error_icon,
-            // helperText: "Enter Person Contacted",
           ),
         ],
         // DropDownSummaryWidget
@@ -461,11 +457,7 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
               selectDispositionEntity: selectedValue,
             ));
           },
-          // onEditableChange: (bool editable) {},
           isMandatory: true,
-          // isError: true,
-          // helperIconData: FOSIcons.error_icon,
-          // helperText: "Enter Person Contacted",
         ),
         if (widget.state.selectDispositionEntity?.name != null &&
             widget.state.selectDispositionEntity?.name != kPromiseToPay &&
@@ -557,7 +549,7 @@ class PTPWidgetList extends StatelessWidget {
           );
           break;
         case PTPMoMFields.superVisorVisit:
-          widgetList.add(SuperVisorVisitWidget());
+          //widgetList.add(SuperVisorVisitWidget(state: state));
           break;
         case PTPMoMFields.haveYouSeenInsuranceClaimForm:
           widgetList.add(HaveYouSeenInsuranceClaimFormWidget(state: state));
@@ -591,7 +583,7 @@ class AmountFieldWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return OutlinedTextFieldCurrencyWidget(
       prefixText: " ₹ ",
-      title: "Amount",
+      title: kAmount,
       subtitle: "Subtitle Text",
       isMandatory: true,
       isEditable: true,
@@ -676,9 +668,6 @@ class AddressWidget extends StatelessWidget {
           ),
           onPressed: () {},
         ),
-        // isError: true,
-        // helperIconData: FOSIcons.error_icon,
-        // helperText: "Choose Address",
       ),
     );
   }
@@ -746,9 +735,6 @@ class ContactNumberWidget extends StatelessWidget {
           ),
           onPressed: () {},
         ),
-        // isError: true,
-        // helperIconData: FOSIcons.error_icon,
-        // helperText: "Choose Contact",
       ),
     );
   }
@@ -966,8 +952,6 @@ class FIRImageWidget extends StatelessWidget {
         subTitle: kCaptureAdditionalImages,
         imageList: state.selectedFIRImages,
         onCaptureSuccess: (imageList) {
-          // use this list for getting selected images
-          debugPrint(imageList[0].path.toString());
           context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
                 selectField: PtpMomFieldSelect.firImages,
                 selectedFIRImages: imageList,
@@ -999,8 +983,6 @@ class InsuranceClaimFormImageWidget extends StatelessWidget {
         subTitle: kCaptureAdditionalImages,
         imageList: state.selectedInsuranceClaimFormImages,
         onCaptureSuccess: (imageList) {
-          // use this list for getting selected images
-          debugPrint(imageList[0].path.toString());
           context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
                 selectField: PtpMomFieldSelect.insuranceClaimFormImages,
                 selectedInsuranceClaimFormImages: imageList,
@@ -1041,11 +1023,7 @@ class VehicleWithWidget extends StatelessWidget {
               selectVehicleEntity: selectedValue,
             ));
       },
-      // onEditableChange: (bool editable) {},
       isMandatory: true,
-      // isError: true,
-      // helperIconData: FOSIcons.error_icon,
-      // helperText: "Enter Person Contacted",
     );
   }
 }
@@ -1064,8 +1042,6 @@ class DeathCaptureImageWidget extends StatelessWidget {
         toolTiptext: kInsuranceImageToolTip,
         imageList: state.selectedDeathCertificateImages,
         onCaptureSuccess: (imageList) {
-          // use this list for getting selected images
-          debugPrint(imageList[0].path.toString());
           context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
                 selectField: PtpMomFieldSelect.deathCertificateImages,
                 selectedDeathCertificateImages: imageList,
@@ -1096,8 +1072,6 @@ class VehicleImageWidget extends StatelessWidget {
         subTitle: kCaptureAdditionalVehicleImages,
         imageList: state.selectedVehicleImages,
         onCaptureSuccess: (imageList) {
-          // use this list for getting selected images
-          debugPrint(imageList[0].path.toString());
           context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
                 selectField: PtpMomFieldSelect.vehicleImages,
                 selectedVehicleImages: imageList,
@@ -1152,25 +1126,26 @@ class SubDispositionWidget extends StatelessWidget {
               ),
             );
       },
-      // onEditableChange: (bool editable) {},
       isMandatory: true,
-      // isError: true,
-      // helperIconData: FOSIcons.error_icon,
-      // helperText: "Enter Person Contacted",
     );
   }
 }
 
 class SuperVisorVisitWidget extends StatelessWidget {
-  const SuperVisorVisitWidget({super.key});
-
+  const SuperVisorVisitWidget({super.key, required this.state});
+  final PtpMomFieldChangeState state;
   @override
   Widget build(BuildContext context) {
     return ListTile(
       leading: Checkbox(
-        value: false,
+        value: state.isRequestForSupervisorVisit ?? false,
         activeColor: AppColors.secondaryBlue,
-        onChanged: (value) {},
+        onChanged: (selectedValue) {
+          context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
+                selectField: PtpMomFieldSelect.supervisorVisit,
+                isSupervisorVisit: selectedValue,
+              ));
+        },
       ),
       title: Text(
         kRequestSuperVisorVisit,
@@ -1204,11 +1179,7 @@ class ProofOfVisitTypeWidget extends StatelessWidget {
               selectProofOfVisitEntity: selectedValue,
             ));
       },
-      // onEditableChange: (bool editable) {},
       isMandatory: true,
-      // isError: true,
-      // helperIconData: FOSIcons.error_icon,
-      // helperText: "Enter Person Contacted",
     );
     ;
   }
@@ -1229,8 +1200,6 @@ class ImageProofVisitTypeWidget extends StatelessWidget {
         isCameraOnly: true,
         imageList: state.selectedProofOfImages,
         onCaptureSuccess: (imageList) {
-          // use this list for getting selected images
-          debugPrint(imageList[0].path.toString());
           context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
                 selectField: PtpMomFieldSelect.proofIfImages,
                 selectedProofOfImages: imageList,
@@ -1239,7 +1208,7 @@ class ImageProofVisitTypeWidget extends StatelessWidget {
         onImageDeleted: (imageList) {
           context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
                 selectField: PtpMomFieldSelect.proofIfImages,
-                selectedVehicleImages: imageList,
+                selectedProofOfImages: imageList,
               ));
         },
       ),

@@ -23,21 +23,25 @@ class PTPMOMMasterDataOfflineEntity with EquatableMixin {
 
 class DispositionDataOfflineModelEntity with EquatableMixin {
   final String name;
+  final String actionCode;
   final List<SubDispositionDataOfflineModelEntity> subDispositionDataEntity;
 
-  DispositionDataOfflineModelEntity(this.name, this.subDispositionDataEntity);
+  DispositionDataOfflineModelEntity(
+      this.name, this.actionCode, this.subDispositionDataEntity);
 
   @override
-  List<Object?> get props => [name, subDispositionDataEntity];
+  List<Object?> get props => [name, actionCode, subDispositionDataEntity];
 }
 
 class SubDispositionDataOfflineModelEntity with EquatableMixin {
   final String name;
+  final String actionCode;
   final String contactMode;
 
-  SubDispositionDataOfflineModelEntity(this.name, this.contactMode);
+  SubDispositionDataOfflineModelEntity(
+      this.name, this.actionCode, this.contactMode);
   @override
-  List<Object?> get props => [name, contactMode];
+  List<Object?> get props => [name, actionCode, contactMode];
 }
 
 class PTPMOMCommonDataOfflineModelEntity with EquatableMixin {

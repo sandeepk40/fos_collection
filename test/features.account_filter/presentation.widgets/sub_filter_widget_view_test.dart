@@ -7,7 +7,7 @@ import "package:fos_collection/features/account_filter/presentation/ui/widgets/s
 void main() {
   testWidgets("Sub filter widget Checkbox", (tester) async {
      List<SubCategoryEntity>? items = [
-      SubCategoryEntity(name: "High")..isSelected=true,
+      SubCategoryEntity(name: "High")..isApplied=true,
       SubCategoryEntity(name: "Medium"),
       SubCategoryEntity(name: "Low"),
     ];

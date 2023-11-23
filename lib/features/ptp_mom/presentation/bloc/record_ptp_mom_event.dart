@@ -39,7 +39,8 @@ enum PtpMomFieldSelect {
   haveSeenInsuranceClaimForm,
   haveYouSeenFIR,
   proofIfImages,
-  mentionText
+  mentionText,
+  supervisorVisit
 }
 
 class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
@@ -65,30 +66,33 @@ class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
   final List<XFile>? selectedProofOfImages;
   final List<XFile>? selectedFIRImages;
   final List<XFile>? selectedDeathCertificateImages;
+  final bool? isSupervisorVisit;
 
-  PtpMomFieldChangeEvent(
-      {this.selectField,
-      this.selectModeOfContact,
-      this.selectPersonContactedEntity,
-      this.selectDispositionEntity,
-      this.amount,
-      this.date,
-      this.time,
-      this.selectAddressEntity,
-      this.selectContactEntity,
-      this.comments,
-      this.mentionText,
-      this.selectHaveSeenOption,
-      this.selectHaveYouSeenFIROption,
-      this.selectVehicleEntity,
-      this.selectSubDispositionEntity,
-      this.selectedVehicleImages,
-      this.selectProofOfVisitEntity,
-      this.selectHaveSeenInsuranceFormOption,
-      this.selectedInsuranceClaimFormImages,
-      this.selectedProofOfImages,
-      this.selectedFIRImages,
-      this.selectedDeathCertificateImages});
+  PtpMomFieldChangeEvent({
+    this.selectField,
+    this.selectModeOfContact,
+    this.selectPersonContactedEntity,
+    this.selectDispositionEntity,
+    this.amount,
+    this.date,
+    this.time,
+    this.selectAddressEntity,
+    this.selectContactEntity,
+    this.comments,
+    this.mentionText,
+    this.selectHaveSeenOption,
+    this.selectHaveYouSeenFIROption,
+    this.selectVehicleEntity,
+    this.selectSubDispositionEntity,
+    this.selectedVehicleImages,
+    this.selectProofOfVisitEntity,
+    this.selectHaveSeenInsuranceFormOption,
+    this.selectedInsuranceClaimFormImages,
+    this.selectedProofOfImages,
+    this.selectedFIRImages,
+    this.selectedDeathCertificateImages,
+    this.isSupervisorVisit,
+  });
 
   @override
   List<Object?> get props => [
@@ -114,7 +118,8 @@ class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
         selectProofOfVisitEntity,
         selectHaveYouSeenFIROption,
         selectedFIRImages,
-        selectedDeathCertificateImages
+        selectedDeathCertificateImages,
+        isSupervisorVisit
       ];
 }
 

@@ -129,25 +129,16 @@ void main() {
             )
           ],
           guarantors: [
-            Guarantors(
-                permanentAddress: Address(
-                    addressLine2: "",
-                    state: "",
-                    city: "",
-                    type: "",
-                    addressLine1: ""),
-                firstName: "",
-                contactAddress: [
-                  Address(
-                      type: "",
-                      city: "",
-                      state: "",
-                      addressLine2: "",
-                      addressLine1: "")
-                ],
-                contactNumber: [
-                  ContactNumber(type: "", phoneNumber: "")
-                ]),
+            Guarantors(firstName: "", contactAddress: [
+              Address(
+                  type: "",
+                  city: "",
+                  state: "",
+                  addressLine2: "",
+                  addressLine1: "")
+            ], contactNumber: [
+              ContactNumber(type: "", phoneNumber: "")
+            ]),
           ],
           primaryBorrower: PrimaryBorrower(
               firstName: "",
@@ -160,7 +151,6 @@ void main() {
               photo: "",
               fatherName: "",
               representativeName: "",
-              representativeMobileNo: "",
               representativeDesignation: "",
               representativeEmail: "",
               constitution: "",
@@ -193,9 +183,9 @@ void main() {
           ],
           loanDetails: LoanDetails(
             loanAccountNumber: "",
-            aic: "",
+            aic: 0.0,
             amountCollectedTillDate: 0.0,
-            amountFinanced: "",
+            amountFinanced: 0.0,
             cashHandlingCharges: 0.0,
             chequeReturnCharges: 0.0,
             collectionPropensity: "",
@@ -213,7 +203,7 @@ void main() {
             lineOfBusiness: "",
             loanAmount: 0.0,
             loanDate: "",
-            loanRate: 0.0,
+            loanRate: "",
             loanTenure: 0,
             nextInstallmentAmount: 0.0,
             nextInstallmentDate: "",
@@ -221,7 +211,7 @@ void main() {
             noOfInstallmentsPaid: 0,
             npaCategory: "",
             openingDPD: "",
-            peakAgeing: "",
+            peakAgeing: 0,
             totalOverdue: 0.0,
             vehicleReleaseCharges: 0.0,
             repaymentSchedule: [
@@ -233,7 +223,7 @@ void main() {
               rcUpdated: true,
               serialNumber: "",
               vehicleColour: "",
-              vehicleManufacturingYear: ""));
+              vehicleManufacturingYear: 0));
       dataList.add(responseModel);
       var response = AccountDetailsResponseModel(
           status: "success",

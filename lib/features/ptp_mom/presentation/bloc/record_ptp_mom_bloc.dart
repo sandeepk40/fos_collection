@@ -215,6 +215,10 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
         recordPtpMomEntity.selectedProofOfImages =
             event.selectedProofOfImages ?? [];
         break;
+      case PtpMomFieldSelect.supervisorVisit:
+        recordPtpMomEntity.isRequestForSupervisorVisit =
+            event.isSupervisorVisit;
+        break;
       default:
         return;
     }
@@ -421,36 +425,47 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
         recordPtpMomRequestModel.address =
             recordPtpMomEntity.selectAddressEntity?.address().toString();
         recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
-        recordPtpMomRequestModel.isVehicleSeen =
-            recordPtpMomEntity.selectedVehicleSeenOption == kYes ? true : false;
-        recordPtpMomRequestModel.vehicleIsWith =
-            recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
-        recordPtpMomRequestModel.vehicleImage =
-            CommonUtils.convertImagesToBase64(
-                recordPtpMomEntity.selectedVehicleImages);
-        //TODO: Need to add Request for Supervisor Value
-        break;
-      case PtpMomWhichForm.customerNonContactableDoorLockedVisit:
-        recordPtpMomRequestModel.personContacted =
-            recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
-        recordPtpMomRequestModel.subDisposition =
-            recordPtpMomEntity.selectDispositionEntity?.name ?? "";
-        recordPtpMomRequestModel.address =
-            recordPtpMomEntity.selectAddressEntity?.address().toString();
-        recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
-        recordPtpMomRequestModel.visitTypeProof =
-            recordPtpMomEntity.selectProofOfVisitEntity?.name ?? "";
-        recordPtpMomRequestModel.comments =
-            recordPtpMomEntity.selectProofOfVisitEntity?.name ?? "";
-        recordPtpMomRequestModel.imageProof = CommonUtils.convertImagesToBase64(
-            recordPtpMomEntity.selectedProofOfImages);
-        recordPtpMomRequestModel.isVehicleSeen =
-            recordPtpMomEntity.selectedVehicleSeenOption == kYes ? true : false;
-        recordPtpMomRequestModel.vehicleIsWith =
-            recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
-        recordPtpMomRequestModel.vehicleImage =
-            CommonUtils.convertImagesToBase64(
-                recordPtpMomEntity.selectedVehicleImages);
+        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+            kDoorLocked) {
+          recordPtpMomRequestModel.visitTypeProof =
+              recordPtpMomEntity.selectProofOfVisitEntity?.name ?? "";
+          if (recordPtpMomEntity.selectProofOfVisitEntity?.name == kOther) {
+            recordPtpMomRequestModel.comments =
+                recordPtpMomEntity.selectProofOfVisitEntity?.name ?? "";
+          }
+          recordPtpMomRequestModel.imageProof =
+              CommonUtils.convertImagesToBase64(
+                  recordPtpMomEntity.selectedProofOfImages);
+          recordPtpMomRequestModel.isVehicleSeen =
+              recordPtpMomEntity.selectedVehicleSeenOption == kYes
+                  ? true
+                  : false;
+          if (recordPtpMomEntity.selectedVehicleSeenOption == kYes) {
+            recordPtpMomRequestModel.vehicleIsWith =
+                recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
+            recordPtpMomRequestModel.vehicleImage =
+                CommonUtils.convertImagesToBase64(
+                    recordPtpMomEntity.selectedVehicleImages);
+          }
+        }
+        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+                kCustomerNotAvailableAddress ||
+            recordPtpMomEntity.selectSubDispositionEntity?.name ==
+                kCustomerOutOFStation ||
+            recordPtpMomEntity.selectSubDispositionEntity?.name ==
+                kCustomerNotTrackableAndVehicleTraceable) {
+          recordPtpMomRequestModel.isVehicleSeen =
+              recordPtpMomEntity.selectedVehicleSeenOption == kYes
+                  ? true
+                  : false;
+          if (recordPtpMomEntity.selectedVehicleSeenOption == kYes) {
+            recordPtpMomRequestModel.vehicleIsWith =
+                recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
+            recordPtpMomRequestModel.vehicleImage =
+                CommonUtils.convertImagesToBase64(
+                    recordPtpMomEntity.selectedVehicleImages);
+          }
+        }
         //TODO: Need to add Request for Supervisor Value
         break;
       default:
@@ -645,6 +660,30 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
     return isSubDispositionValid && isHaveYouSeenFIRValid;
   }
 
+  bool validationsForDoorLocked() {
+    bool isSubDispositionValid = validateSubDisposition();
+    bool isAddressValid = validateAddress();
+    bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
+    bool isProofOfVisitValid = validateProofOfVisit();
+    bool isValidMentionText = validateMentionText();
+    bool isValidImageProof = validateProofOfImage();
+    if (isHaveYouSeenTheVehicleValid) {
+      bool isVehicleValid = validateVehicleWith();
+      return isSubDispositionValid &&
+          isAddressValid &&
+          isProofOfVisitValid &&
+          isValidMentionText &&
+          isValidImageProof &&
+          isVehicleValid;
+    }
+    return isSubDispositionValid &&
+        isAddressValid &&
+        isProofOfVisitValid &&
+        isValidMentionText &&
+        isValidImageProof &&
+        isHaveYouSeenTheVehicleValid;
+  }
+
   bool validateProofOfImage() {
     if (recordPtpMomEntity.selectedProofOfImages.isEmpty) {
       return false;
@@ -697,29 +736,23 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
         bool isSubDispositionValid = validateSubDisposition();
         bool isAddressValid = validateAddress();
         bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
+        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+                kCustomerShifted ||
+            recordPtpMomEntity.selectSubDispositionEntity?.name ==
+                kAddressNotFoundText ||
+            recordPtpMomEntity.selectSubDispositionEntity?.name ==
+                kCustomerAndVehicleNotTraceable) {
+          return isSubDispositionValid && isAddressValid;
+        }
+        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+            kDoorLocked) {
+          validationsForDoorLocked();
+        }
         if (isHaveYouSeenTheVehicleValid) {
           bool isVehicleValid = validateVehicleWith();
-          return isSubDispositionValid &&
-              isAddressValid &&
-              isHaveYouSeenTheVehicleValid &&
-              isVehicleValid;
+          return isSubDispositionValid && isAddressValid && isVehicleValid;
         }
-        return isSubDispositionValid &&
-            isAddressValid &&
-            isHaveYouSeenTheVehicleValid;
-      case PtpMomWhichForm.customerNonContactableDoorLockedVisit:
-        bool isSubDispositionValid = validateSubDisposition();
-        bool isAddressValid = validateAddress();
-        bool isProofOfVisitValid = validateProofOfVisit();
-        bool isValidMentionText = validateMentionText();
-        bool isValidImageProof = validateProofOfImage();
-        bool isVehicleValid = validateVehicleWith();
-        return isSubDispositionValid &&
-            isAddressValid &&
-            isProofOfVisitValid &&
-            isValidMentionText &&
-            isValidImageProof &&
-            isVehicleValid;
+        return isSubDispositionValid && isAddressValid;
       case PtpMomWhichForm.canNotPayCall:
         bool isSubDispositionValid = validateSubDisposition();
         return isSubDispositionValid;
@@ -796,6 +829,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
           (recordPtpMomEntity.selectPersonContactedEntity?.name == kNoContact)
               ? DispositionDataOfflineModelEntity(
                   kCustomerNonContactble,
+                  "",
                   recordPtpMomEntity.dispositionEntities
                       .map((e) => e.subDispositionDataEntity)
                       .expand((list) => list)
@@ -832,6 +866,8 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
       selectedProofOfImages: recordPtpMomEntity.selectedProofOfImages,
       selectedFIRImages: recordPtpMomEntity.selectedFIRImages,
       fieldError: fieldError,
+      isRequestForSupervisorVisit:
+          recordPtpMomEntity.isRequestForSupervisorVisit,
       isSubmitEnable: isSubmitEnable,
       showMessage: showMessage,
       showLoader: showLoader,

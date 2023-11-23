@@ -23,7 +23,7 @@ class SearchFilterWidget extends StatefulWidget {
     required this.searchFilterModel,
     this.itemSelection,
     this.selectedFilterClosure,
-     this.filterList,
+    this.filterList,
     this.borderWidth = Constants.kSize1_2,
     this.spaceBetweenItems = Constants.kSize10,
   });
@@ -45,7 +45,6 @@ class _SearchFilterWidgetState extends State<SearchFilterWidget> {
 
   void updateCounter(int count){
     setState(() {
-
       widget.searchFilterModel.filterItem.isSelected = count >0;
       widget.searchFilterModel.filterItem.count = count;
     });
@@ -93,6 +92,7 @@ class _SearchFilterWidgetState extends State<SearchFilterWidget> {
                   // get response from filter bottom sheet
                   future.then((List<CategoryEntity>? list)
                   {
+                    //widget.filterList = widget.selectedFilterList;
                     widget.selectedFilterList = list ?? [];
                     widget.selectedFilterClosure?.call(list ?? []);
                   }
@@ -132,6 +132,7 @@ class _SearchFilterWidgetState extends State<SearchFilterWidget> {
                   // get response from filter bottom sheet
                   future.then((List<CategoryEntity>? list)
                   {
+                    //widget.filterList = widget.selectedFilterList;
                     widget.selectedFilterList = list!;
                     widget.selectedFilterClosure!(list);
                   }

@@ -60,7 +60,7 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
     return Wrap(
       children: [
         Padding(
-            padding:const EdgeInsets.fromLTRB(10, 25, 10, 25),
+            padding: const EdgeInsets.fromLTRB(10, 25, 10, 25),
             child: Text(
               kSelectAContact,
               style: TextStyle(
@@ -90,7 +90,8 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
         ),
         CustomRadioButton(
           actualValue: borrowerDetailsEntity.altMobileNumber.toString(),
-          label: "$kAlternateContact\n\n${borrowerDetailsEntity.altMobileNumber}",
+          label:
+              "$kAlternateContact\n\n${borrowerDetailsEntity.altMobileNumber}",
           fontSize: 18.0,
           group: selectedValue,
           radioColor: context.getColor(AppColor.primary_black),

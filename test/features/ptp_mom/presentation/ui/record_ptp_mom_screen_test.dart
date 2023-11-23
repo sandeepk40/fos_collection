@@ -66,6 +66,8 @@ void main() {
             selectedVehicleImages: [],
             proofOfVisitEntities: [],
             selectedProofOfImages: [],
+            selectedInsuranceClaimFormImages: [],
+            selectedFIRImages: [],
           ));
       //act
       await tester.pumpWidget(makeTestableWidget(
@@ -100,6 +102,8 @@ void main() {
             selectedVehicleImages: [],
             proofOfVisitEntities: [],
             selectedProofOfImages: [],
+            selectedInsuranceClaimFormImages: [],
+            selectedFIRImages: [],
           ));
       //act
       await tester.pumpWidget(makeTestableWidget(
@@ -136,6 +140,8 @@ void main() {
             selectedVehicleImages: [],
             proofOfVisitEntities: [],
             selectedProofOfImages: [],
+            selectedInsuranceClaimFormImages: [],
+            selectedFIRImages: [],
           ));
       bloc_test.whenListen(
           bloc,
@@ -153,6 +159,8 @@ void main() {
               proofOfVisitEntities: [],
               selectedProofOfImages: [],
               recordPtpMomAlert: RecordPtpMomAlert(true, "", ""),
+              selectedInsuranceClaimFormImages: [],
+              selectedFIRImages: [],
             )
           ]));
       //act
@@ -188,6 +196,8 @@ void main() {
             selectedVehicleImages: [],
             proofOfVisitEntities: [],
             selectedProofOfImages: [],
+            selectedInsuranceClaimFormImages: [],
+            selectedFIRImages: [],
           ));
       //act
       await tester.pumpWidget(makeTestableWidget(
@@ -222,6 +232,8 @@ void main() {
             proofOfVisitEntities: [],
             selectedProofOfImages: [],
             showLoader: true,
+            selectedInsuranceClaimFormImages: [],
+            selectedFIRImages: [],
           ));
       //act
       await tester.pumpWidget(makeTestableWidget(
@@ -257,6 +269,8 @@ void main() {
             selectedVehicleImages: [],
             proofOfVisitEntities: [],
             selectedProofOfImages: [],
+            selectedInsuranceClaimFormImages: [],
+            selectedFIRImages: [],
           ));
       //act
       await tester.pumpWidget(makeTestableWidget(
@@ -302,6 +316,8 @@ void main() {
             selectedVehicleImages: [XFile("test/resources/test_image.png")],
             proofOfVisitEntities: [],
             selectedProofOfImages: [],
+            selectedInsuranceClaimFormImages: [],
+            selectedFIRImages: [],
           ));
       //act
       await tester.pumpWidget(makeTestableWidget(
@@ -345,6 +361,8 @@ void main() {
             selectedVehicleImages: [],
             proofOfVisitEntities: [],
             selectedProofOfImages: [],
+            selectedInsuranceClaimFormImages: [],
+            selectedFIRImages: [],
           ));
       //act
       await tester.pumpWidget(makeTestableWidget(
@@ -392,6 +410,8 @@ void main() {
             selectProofOfVisitEntity:
                 PTPMOMCommonDataOfflineModelEntity(kOther),
             selectedProofOfImages: [],
+            selectedInsuranceClaimFormImages: [],
+            selectedFIRImages: [],
           ));
       //act
       await tester.pumpWidget(makeTestableWidget(

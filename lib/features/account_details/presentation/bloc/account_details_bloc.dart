@@ -9,7 +9,7 @@ import "../../data/repository_imp/account_details_repository_impl.dart";
 import "../../domain/entities/accordion_entity.dart";
 import "../../domain/entities/account_details_entity.dart";
 import "../../domain/repositories/account_details_repository.dart";
-import "../../../../network/network_client.dart";
+import "../../../../network/network_service.dart";
 import "package:meta/meta.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";

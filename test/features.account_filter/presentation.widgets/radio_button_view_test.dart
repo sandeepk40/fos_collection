@@ -6,7 +6,7 @@ import "package:fos_collection/features/account_filter/presentation/ui/widgets/r
 void main() {
   testWidgets("Add and remove a todo", (tester) async {
      List<SubCategoryEntity>? items = [
-      SubCategoryEntity(name: "High")..isSelected=true,
+      SubCategoryEntity(name: "High")..isApplied=true,
       SubCategoryEntity(name: "Medium"),
       SubCategoryEntity(name: "Low"),
     ];

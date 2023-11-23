@@ -30,12 +30,13 @@ void main() {
   test("fetchPTPMOMMasterDataFromAPI, success case", () async {
     List<SubDispositionDataOfflineModelResp>? subDispositionData = [
       SubDispositionDataOfflineModelResp(
-          name: 'Customer not answering call', contactMode: 'Call')
+          name: 'Customer not answering call', actionCode: "CNC_NT_ANS_CALL", contactMode: 'Call' )
     ];
 
     List<DispositionDataOfflineModelResp>? dispositionData = [
       DispositionDataOfflineModelResp(
           name: 'Customer Non Contactable',
+          actionCode: "",
           subDispositionData: subDispositionData)
     ];
 
@@ -53,12 +54,12 @@ void main() {
 
     List<SubDispositionDataOfflineModelEntity> subDispositionDataEntity = [
       SubDispositionDataOfflineModelEntity(
-          'Customer not answering call', 'Call')
+          'Customer not answering call', 'CNC_NT_ANS_CALL','Call')
     ];
 
     List<DispositionDataOfflineModelEntity> dispositionDataEntity = [
       DispositionDataOfflineModelEntity(
-          'Customer Non Contactable', subDispositionDataEntity)
+          'Customer Non Contactable','', subDispositionDataEntity)
     ];
 
     List<PTPMOMCommonDataOfflineModelEntity> personContactedDataEntity = [
@@ -114,12 +115,12 @@ void main() {
   test("fetchPTPMOMMasterDataFromLocalDB, success case", () async {
     List<SubDispositionDataOfflineModelEntity> subDispositionDataEntity = [
       SubDispositionDataOfflineModelEntity(
-          'Customer not answering call', 'Call')
+          'Customer not answering call','CNC_NT_ANS_CALL', 'Call')
     ];
 
     List<DispositionDataOfflineModelEntity> dispositionDataEntity = [
       DispositionDataOfflineModelEntity(
-          'Customer Non Contactable', subDispositionDataEntity)
+          'Customer Non Contactable','CNC_NT_ANS_CALL', subDispositionDataEntity)
     ];
 
     List<PTPMOMCommonDataOfflineModelEntity> personContactedDataEntity = [
@@ -137,11 +138,11 @@ void main() {
         personContactedDataEntity, vehicleWithDataEntity,proofOfVisitEntity);
 
     List<PTPMOMSubDispositionDataDB> subDispositionDB = [
-      PTPMOMSubDispositionDataDB('1', 'Customer not answering call', 'Call')
+      PTPMOMSubDispositionDataDB('1', 'Customer not answering call','CNC_NT_ANS_CALL', 'Call')
     ];
 
     List<PTPMOMDispositionDataDB> dispositionDB = [
-      PTPMOMDispositionDataDB('1', 'Customer Non Contactable',
+      PTPMOMDispositionDataDB('1', 'Customer Non Contactable','CNC_NT_ANS_CALL',
           subDispositionData: subDispositionDB)
     ];
 
@@ -177,13 +178,13 @@ void main() {
   void getPTPMOMResponseData() {
     List<SubDispositionDataOfflineModelResp>? subDispositionData = [
       SubDispositionDataOfflineModelResp(
-          name: 'Customer not answering call', contactMode: 'Call')
+          name: 'Customer not answering call', contactMode: 'Call', actionCode: "CNC_NT_ANS_CALL")
     ];
 
     List<DispositionDataOfflineModelResp>? dispositionData = [
       DispositionDataOfflineModelResp(
           name: 'Customer Non Contactable',
-          subDispositionData: subDispositionData)
+          subDispositionData: subDispositionData, actionCode: "CNC_NT_ANS_CALL")
     ];
 
     List<PTPMOMCommonDataOfflineModelResp>? personContactedData = [

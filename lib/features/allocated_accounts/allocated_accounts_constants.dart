@@ -21,14 +21,16 @@ class AllocatedAccountsConstants {
   static const String kSortBy = "Sort by";
   static const String kFilter = "Filter";
   static const int kPageSize = 10;
-  static const String kVeryLowRisk = "very low risk";
-  static const String kLowRisk = "low risk";
-  static const String kMediumRisk = "medium risk";
-  static const String kHighRisk = "high risk";
-  static const String kVeryHighRisk = "very high risk";
+  static const String kVeryLowRisk = "very low";
+  static const String kLowRisk = "low";
+  static const String kMediumRisk = "medium";
+  static const String kHighRisk = "high";
+  static const String kVeryHighRisk = "very high";
   static const int kDefaultCaseValue = 0;
   static const int kDefaultValueOne = 1;
   static const String kNoDataFound = "No Data Found";
+  static const String kNoRecordFound = "No records found";
+  static const String kNoResultFound = "No result found for ";
   static const String kBackButtonLabel = "backButton";
   static const String kSearchIconLabel = "searchIcon";
   static const String kMenuIconLabel = "menuIcon";
@@ -41,4 +43,12 @@ class AllocatedAccountsConstants {
   static const String kSearchWidgetXIconKey = "search_widget_x_icon";
   static const double kSize50 = 50;
   static const int kMaxLength15 = 15;
+
+  static const Map<String,String> sortQueryMap = {
+    "Due date (Ascending)":"Duedate",
+    "Due day (Ascending)":"Dueday",
+    "Ageing (High to low)":"Ageing",
+    "Total Overdue Amount (High to low)":"TotalOverdueAmt"
+  };
+
 }

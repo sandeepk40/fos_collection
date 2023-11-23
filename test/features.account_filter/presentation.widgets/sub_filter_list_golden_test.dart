@@ -18,7 +18,7 @@ void main() {
         required SubFilterTypeEnum viewType
       }) {
     List<SubCategoryEntity> items = [
-      SubCategoryEntity(name: "High")..isSelected=true,
+      SubCategoryEntity(name: "High")..isApplied=true,
       SubCategoryEntity(name: "Medium"),
       SubCategoryEntity(name: "Low"),
     ];

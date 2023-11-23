@@ -4,8 +4,6 @@ import "package:fos_collection/features/allocated_accountsync/data/datasource/pt
 import "package:fos_collection/features/allocated_accountsync/data/repository_impl/ptp_mom_master_data_entity_mapper.dart";
 import "package:fos_collection/features/allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "package:fos_collection/features/allocated_accountsync/domain/repository/ptp_mom_master_data_repository.dart";
-import "package:fos_collection/network/network_client.dart";
-
 import "package:network/repository/models/result.dart";
 import "../../../../core/utils/network_helper.dart";
 import "../models/ptp_mom_master_data_offline_resp.dart";
@@ -97,9 +95,10 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
             dispositionData
                 .map((e) => DispositionDataOfflineModelEntity(
                     e.name,
+                    e.actionCode,
                     e.subDispositionData
                         .map((e) => SubDispositionDataOfflineModelEntity(
-                            e.name, e.contactMode))
+                            e.name, e.actionCode, e.contactMode))
                         .toList()))
                 .toList();
 

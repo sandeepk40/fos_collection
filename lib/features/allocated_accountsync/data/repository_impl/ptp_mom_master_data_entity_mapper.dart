@@ -10,10 +10,10 @@ class PTPMOMMasterDataEntityMapper {
   static List<PTPMOMDispositionDataDB> mapToDispositionDbModel(
       List<DispositionDataOfflineModelEntity>? dispositionModel) {
     return dispositionModel!
-        .map((e) => PTPMOMDispositionDataDB('${id++}', e.name,
+        .map((e) => PTPMOMDispositionDataDB('${id++}', e.name, e.actionCode,
             subDispositionData: e.subDispositionDataEntity
                 .map((e) => PTPMOMSubDispositionDataDB(
-                    '${id++}', e.name, e.contactMode))
+                    '${id++}', e.name, e.actionCode, e.contactMode))
                 .toList()))
         .toList();
   }
@@ -47,9 +47,10 @@ class PTPMOMMasterDataEntityMapper {
     return dispositionModel!
         .map((e) => DispositionDataOfflineModelEntity(
             e.name!,
+            e.actionCode!,
             e.subDispositionData!
                 .map((e) => SubDispositionDataOfflineModelEntity(
-                    e.name!, e.contactMode!))
+                    e.name!, e.actionCode!, e.contactMode!))
                 .toList()))
         .toList();
   }

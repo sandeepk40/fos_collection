@@ -45,7 +45,7 @@ class _FilterMainTileItemState extends State<FilterMainTileItem> {
               widget.onSelect();
             },
             trailing: Visibility(
-                visible: ((widget.filterItem?.filterSelectedCount ?? 0) > 0 && widget.filterItem?.name != AllocatedAccountsConstants.kSortBy),
+                visible: ((widget.filterItem?.filterSelectedCount ?? 0) > 0),
                 child: Text("${widget.filterItem?.filterSelectedCount}",
                     style: widget.isSelected ?  AppFonts.georamaRegular14.copyWith(
                       color: AppColors.secondaryBlue

@@ -363,11 +363,11 @@ class EmptyCaptureWidget extends StatelessWidget {
               padding: const EdgeInsets.all(Constants.kBorderRadius8),
               child: Text(
                 title,
-                style: AppFonts.georamaRegular14,
+                style: AppFonts.georamaSemiBold12,
               ),
             ),
             Tooltip(
-              textStyle: AppFonts.georamaRegular16,
+              textStyle: AppFonts.georamaRegular12,
               decoration:
                   BoxDecoration(color: AppColors.primaryBackgroundWhite),
               message: toolTipText,

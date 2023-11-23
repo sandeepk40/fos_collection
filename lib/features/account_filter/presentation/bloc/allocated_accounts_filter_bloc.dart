@@ -27,8 +27,6 @@ class AllocatedAccountsFilterBloc extends Bloc<AllocatedAccountsFilterEvent, Fil
 
   FutureOr<void> _updateSelectedFilterData(UpdateSelectedMainFilterDateEvent event, Emitter<FilterDataState> emit) async {
     selectedFilterList = event.selectedFilter;
-    emit(state.copyWith(filterList:selectedFilterList,status: FilterDataStatus.valueUpdated ,currentSelectedFilterIndex: currentSelectedFilterIndex));
+    emit(state.copyWith(filterList:event.selectedFilter,status: FilterDataStatus.valueUpdated ,currentSelectedFilterIndex: event.currentSelectedFilterIndex));
   }
-
-
 }

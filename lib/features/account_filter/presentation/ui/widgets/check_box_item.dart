@@ -26,15 +26,17 @@ class CheckBoxItem extends StatelessWidget {
             trailing: Checkbox(
               value: subFilterItems?[index].isOptionSelected,
               activeColor: AppColors.secondaryBlue,
-
               onChanged: (value) {
-                  this.onCheckedItem(index);
-
+                _handleItemSelection(index,value ?? false);
               },
             ),
           );
         },
       ),
     );
+  }
+  void _handleItemSelection(int index, bool value) {
+     this.subFilterCategory?[index].isOptionSelected = value;
+    onCheckedItem(this.subFilterCategory!);
   }
 }

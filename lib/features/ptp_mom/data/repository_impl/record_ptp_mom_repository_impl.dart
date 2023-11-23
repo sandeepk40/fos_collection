@@ -69,6 +69,7 @@ class RecordPtpMomRepositoryImpl extends RecordPtpMomRepository {
           ?.map((e) =>
               ContactNumberEntity(type: e.type, phoneNumber: e.phoneNumber))
           .toList(),
+      legalInitiated: "", //TODO: need to add from server
     );
   }
 

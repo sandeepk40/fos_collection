@@ -513,37 +513,38 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
 
   Map<String, dynamic> _getDialogData(
       String? dispositionName, DateTime? selectedDate) {
+    String? selectedDateString = DateTimeHelper.changeDateFormatRecordPtpPopup(selectedDate);
     Map<String, dynamic> dialogDetailsMap = {};
     switch (dispositionName) {
       case kPromiseToPay:
         dialogDetailsMap = {
           kTitle: kPtpSuccessMsgTitle,
-          kDesc: "PTP scheduled for\n$selectedDate"
+          kDesc: "PTP scheduled for\n$selectedDateString"
         };
         return dialogDetailsMap;
       case kPromiseToPayBranch:
         dialogDetailsMap = {
           kTitle: kPtpBranchSuccessMsgTitle,
-          kDesc: "PTP scheduled for\n$selectedDate"
+          kDesc: "PTP scheduled for\n$selectedDateString"
         };
         return dialogDetailsMap;
       case kFollowUp:
         dialogDetailsMap = {
           kTitle: kFollowUpSuccessMsgTitle,
-          kDesc: "Follow up scheduled for\n$selectedDate"
+          kDesc: "Follow up scheduled for\n$selectedDateString"
         };
         return dialogDetailsMap;
       case kCanNotPay:
-        dialogDetailsMap = {kTitle: kMomSuccessMsgTitle};
+        dialogDetailsMap = {kTitle: kMomSuccessMsgTitle, kDesc: ""};
         return dialogDetailsMap;
       case kWillNotPay:
-        dialogDetailsMap = {kTitle: kMomSuccessMsgTitle};
+        dialogDetailsMap = {kTitle: kMomSuccessMsgTitle, kDesc: ""};
         return dialogDetailsMap;
       case kCustomerNonContactble:
-        dialogDetailsMap = {kTitle: kMomSuccessMsgTitle};
+        dialogDetailsMap = {kTitle: kMomSuccessMsgTitle, kDesc: ""};
         return dialogDetailsMap;
       default:
-        dialogDetailsMap = {kTitle: kMomSuccessMsgTitle};
+        dialogDetailsMap = {kTitle: kMomSuccessMsgTitle, kDesc: ""};
         return dialogDetailsMap;
     }
   }

@@ -502,11 +502,51 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
 
   void handleRecordPtpSuccess(Emitter<PtpMomFieldChangeState> emit,
       Success<RecordPtpMomResponseModel> result) {
+    Map<String, dynamic> map = _getDialogData(
+        recordPtpMomEntity.selectDispositionEntity?.name,
+        recordPtpMomEntity.date);
+
     emit(getCurrentFieldState(
       showLoader: false,
-      recordPtpMomAlert: RecordPtpMomAlert(true, "PTP recorded successfully.",
-          "PTP scheduled for SEP 24 Jun 2023, Wednesday"),
+      recordPtpMomAlert: RecordPtpMomAlert(true, map[kTitle], map[kDesc]),
     ));
+  }
+
+  Map<String, dynamic> _getDialogData(
+      String? dispositionName, DateTime? selectedDate) {
+    Map<String, dynamic> dialogDetailsMap = {};
+    switch (dispositionName) {
+      case kPromiseToPay:
+        dialogDetailsMap = {
+          kTitle: kPtpSuccessMsgTitle,
+          kDesc: "PTP scheduled for\n$selectedDate"
+        };
+        return dialogDetailsMap;
+      case kPromiseToPayBranch:
+        dialogDetailsMap = {
+          kTitle: kPtpBranchSuccessMsgTitle,
+          kDesc: "PTP scheduled for\n$selectedDate"
+        };
+        return dialogDetailsMap;
+      case kFollowUp:
+        dialogDetailsMap = {
+          kTitle: kFollowUpSuccessMsgTitle,
+          kDesc: "Follow up scheduled for\n$selectedDate"
+        };
+        return dialogDetailsMap;
+      case kCanNotPay:
+        dialogDetailsMap = {kTitle: kMomSuccessMsgTitle};
+        return dialogDetailsMap;
+      case kWillNotPay:
+        dialogDetailsMap = {kTitle: kMomSuccessMsgTitle};
+        return dialogDetailsMap;
+      case kCustomerNonContactble:
+        dialogDetailsMap = {kTitle: kMomSuccessMsgTitle};
+        return dialogDetailsMap;
+      default:
+        dialogDetailsMap = {kTitle: kMomSuccessMsgTitle};
+        return dialogDetailsMap;
+    }
   }
 
   void _updateUIBasedOnFields(Emitter<PtpMomFieldChangeState> emit) {

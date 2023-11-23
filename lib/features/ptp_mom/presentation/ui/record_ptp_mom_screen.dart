@@ -565,6 +565,9 @@ class PTPWidgetList extends StatelessWidget {
         case PTPMoMFields.haveYouSeenFIR:
           widgetList.add(HaveYouSeenFIRWidget(state: state));
           break;
+        case PTPMoMFields.deathCertificate:
+          widgetList.add(DeathCaptureImageWidget(state: state));
+          break;
         case PTPMoMFields.contactNumber:
           widgetList.add(ContactNumberWidget(
             state: state,
@@ -1043,6 +1046,38 @@ class VehicleWithWidget extends StatelessWidget {
       // isError: true,
       // helperIconData: FOSIcons.error_icon,
       // helperText: "Enter Person Contacted",
+    );
+  }
+}
+
+class DeathCaptureImageWidget extends StatelessWidget {
+  const DeathCaptureImageWidget({super.key, required this.state});
+  final PtpMomFieldChangeState state;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(Constants.kPadding20),
+      child: ImageCaptureWidget(
+        title: kDeathCertificate,
+        subTitle: kCaptureAdditionalImages,
+        toolTiptext: kInsuranceImageToolTip,
+        imageList: state.selectedDeathCertificateImages,
+        onCaptureSuccess: (imageList) {
+          // use this list for getting selected images
+          debugPrint(imageList[0].path.toString());
+          context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
+                selectField: PtpMomFieldSelect.deathCertificateImages,
+                selectedDeathCertificateImages: imageList,
+              ));
+        },
+        onImageDeleted: (imageList) {
+          context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
+                selectField: PtpMomFieldSelect.deathCertificateImages,
+                selectedDeathCertificateImages: imageList,
+              ));
+        },
+      ),
     );
   }
 }

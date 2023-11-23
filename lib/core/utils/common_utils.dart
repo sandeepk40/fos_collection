@@ -77,6 +77,8 @@ class CommonUtils {
         return PTPMoMFields.haveYouSeenInsuranceClaimForm;
       case kHaveYouSeenFIR:
         return PTPMoMFields.haveYouSeenFIR;
+      case kDeathCertificate:
+        return PTPMoMFields.deathCertificate;
       default:
         return PTPMoMFields.none;
     }
@@ -153,6 +155,19 @@ class CommonUtils {
       kAddComments,
       kRequestSuperVisorVisit,
     ];
+
+    if (subDisposition == kCustomerExpired) {
+      uiControls[kCanNotPay + kVisitText] = [
+        kAddComments,
+        kDeathCertificate,
+        kHaveYouSeenVehicle,
+      ];
+
+      uiControls[kCanNotPay + kCallText] = [
+        kAddComments,
+        kDeathCertificate,
+      ];
+    }
 
     if (subDisposition == kVehicleSeized) {
       uiControls[kWillNotPay + kVisitText] = [

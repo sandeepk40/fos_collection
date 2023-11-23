@@ -61,6 +61,7 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
   final List<XFile> selectedInsuranceClaimFormImages;
   final List<XFile> selectedFIRImages;
   final List<XFile> selectedProofOfImages;
+  final List<XFile> selectedDeathCertificateImages;
   final PtpMomFieldError? fieldError;
   final bool? showLoader;
   final bool isSubmitEnable;
@@ -103,6 +104,7 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
     required this.selectedProofOfImages,
     required this.selectedFIRImages,
     this.recordPtpMomAlert,
+    required this.selectedDeathCertificateImages,
   });
 
   @override
@@ -143,6 +145,7 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
         selectedFIRImages,
         showLoader,
         recordPtpMomAlert,
+        selectedDeathCertificateImages
       ];
 }
 

@@ -172,6 +172,8 @@ const String kHaveYouSeenFIR = "Have you seen the FIR?";
 const String kFIR = "FIR";
 const String kInsuranceImageToolTip =
     "Acceptable file formats: .jpeg, .png. Maximum size per image: 2 MB";
+const String kCustomerExpired = "Customer expired";
+const String kDeathCertificate = "Capture death certificate";
 
 //Address Types:
 const String kRegistered = "Registered";

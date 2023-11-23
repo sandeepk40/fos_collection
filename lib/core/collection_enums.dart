@@ -39,5 +39,6 @@ enum PTPMoMFields {
   haveYouSeenInsuranceClaimForm,
   haveYouSeenFIR,
   vehicleSeized,
+  deathCertificate,
   none
 }

@@ -197,6 +197,10 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
         recordPtpMomEntity.selectedVehicleImages =
             event.selectedVehicleImages ?? [];
         break;
+      case PtpMomFieldSelect.deathCertificateImages:
+        recordPtpMomEntity.selectedDeathCertificateImages =
+            event.selectedDeathCertificateImages ?? [];
+        break;
       case PtpMomFieldSelect.proofOfVisit:
         recordPtpMomEntity.selectProofOfVisitEntity =
             event.selectProofOfVisitEntity;
@@ -380,11 +384,27 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
           recordPtpMomRequestModel.vehicleIsWith =
               recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
         }
+        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+            kCustomerExpired) {
+          if (recordPtpMomEntity.selectedDeathCertificateImages.isNotEmpty) {
+            recordPtpMomRequestModel.deathCertificateImage =
+                CommonUtils.convertImagesToBase64(
+                    recordPtpMomEntity.selectedDeathCertificateImages);
+          }
+        }
         break;
       case PtpMomWhichForm.canNotPayCall:
         recordPtpMomRequestModel.subDisposition =
             recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
         recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
+        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+            kCustomerExpired) {
+          if (recordPtpMomEntity.selectedDeathCertificateImages.isNotEmpty) {
+            recordPtpMomRequestModel.deathCertificateImage =
+                CommonUtils.convertImagesToBase64(
+                    recordPtpMomEntity.selectedDeathCertificateImages);
+          }
+        }
         break;
       case PtpMomWhichForm.customerNonContactableCall:
         recordPtpMomRequestModel.subDisposition =
@@ -805,6 +825,8 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
       proofOfVisitEntities: recordPtpMomEntity.proofOfVisitEntities,
       selectProofOfVisitEntity: recordPtpMomEntity.selectProofOfVisitEntity,
       selectedVehicleImages: recordPtpMomEntity.selectedVehicleImages,
+      selectedDeathCertificateImages:
+          recordPtpMomEntity.selectedDeathCertificateImages,
       selectedInsuranceClaimFormImages:
           recordPtpMomEntity.selectedInsuranceClaimFormImages,
       selectedProofOfImages: recordPtpMomEntity.selectedProofOfImages,

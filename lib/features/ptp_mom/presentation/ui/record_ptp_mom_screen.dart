@@ -345,7 +345,7 @@ class _HpaNumberWidgetState extends State<HpaNumberWidget> {
                 ],
                 IconButton(
                   icon: Icon(
-                    isHpaNumberCleared ? FOSIcons.search_icon : FOSIcons.cancel,
+                    isHpaNumberCleared ? FOSIcons.search_icon : FOSIcons.close,
                     size: Constants.kSize16,
                     color: context.getColor(AppColor.primary_dark_grey),
                     semanticLabel: AllocatedAccountsConstants.kMenuIconLabel,
@@ -377,7 +377,7 @@ class _HpaNumberWidgetState extends State<HpaNumberWidget> {
           : Icon(
               isHpaNumberCleared
                   ? FOSIcons.drop_down_down_arrow
-                  : FOSIcons.cancel,
+                  : FOSIcons.close,
               size: Constants.kSize16,
               color: context.getColor(AppColor.primary_dark_grey),
               semanticLabel: AllocatedAccountsConstants.kMenuIconLabel,

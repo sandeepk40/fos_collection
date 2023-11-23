@@ -23,6 +23,15 @@ class DateTimeHelper {
     return formattedDate;
   }
 
+  static String changeDateFormatRecordPtpPopup(DateTime? dateTime) {
+    if (dateTime == null) {
+      return "";
+    }
+    final outputFormat = DateFormat("dd MMM yyyy, EEEE");
+    final formattedDate = outputFormat.format(dateTime);
+    return formattedDate;
+  }
+
   static List<DateTime> getNextCalenderDays(
       int numberOfDays, DateTime dateTime, bool isOnlyCurrentMonth) {
     List<DateTime> daysList = [];

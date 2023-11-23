@@ -22,6 +22,7 @@ import "package:fos_collection/features/account_details/data/model/account_detai
 import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/contact_number_entity.dart";
 import "package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart";
+import "package:fos_collection/features/allocated_accountsync/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "package:fos_collection/features/allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "package:fos_collection/features/home/presentation/ui/collection_home_screen.dart";
 import "package:fos_collection/features/ptp_mom/presentation/bloc/record_ptp_mom_bloc.dart";
@@ -142,26 +143,31 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
                                         isSearchHpaNumber: false,
                                       ),
                                       if (state.hpaNumberEntity != null) ...[
-                                        ModeOfContactWidget(
-                                          key:
-                                              ValueKey("k_ModeOfContactWidget"),
-                                          title: kModeOfContact,
-                                          isMandatory: true,
-                                          titleTextStyle:
-                                              AppFonts.georamaRegular14,
-                                          radioOptions: state.modeOfContact,
-                                          selectedOption:
-                                              state.selectModeOfContact,
-                                          onSelected: (selectedValue) {
-                                            context
-                                                .read<RecordPtpMomBloc>()
-                                                .add(PtpMomFieldChangeEvent(
-                                                  selectField: PtpMomFieldSelect
-                                                      .modeOfContact,
-                                                  selectModeOfContact:
-                                                      selectedValue,
-                                                ));
-                                          },
+                                        Padding(
+                                          padding: const EdgeInsets.only(
+                                              top: Constants.kPadding20),
+                                          child: ModeOfContactWidget(
+                                            key: ValueKey(
+                                                "k_ModeOfContactWidget"),
+                                            title: kModeOfContact,
+                                            isMandatory: true,
+                                            titleTextStyle:
+                                                AppFonts.georamaRegular14,
+                                            radioOptions: state.modeOfContact,
+                                            selectedOption:
+                                                state.selectModeOfContact,
+                                            onSelected: (selectedValue) {
+                                              context
+                                                  .read<RecordPtpMomBloc>()
+                                                  .add(PtpMomFieldChangeEvent(
+                                                    selectField:
+                                                        PtpMomFieldSelect
+                                                            .modeOfContact,
+                                                    selectModeOfContact:
+                                                        selectedValue,
+                                                  ));
+                                            },
+                                          ),
                                         ),
                                       ],
                                       if (state.selectModeOfContact != null &&
@@ -254,14 +260,16 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
           onPrimaryButtonClick: () {
             Navigator.pushReplacement(context,
                 MaterialPageRoute(builder: (context) {
-              return CollectionHomeScreen(appBuildNumber: databaseSchemaVersion); // appBuildNumber
+              return CollectionHomeScreen(
+                  appBuildNumber: databaseSchemaVersion); // appBuildNumber
             })); //TODO: should replace with where ptp mom screen starts screen
           },
           isCloseButtonVisible: true,
           onCloseButtonClick: () {
             Navigator.pushReplacement(context,
                 MaterialPageRoute(builder: (context) {
-              return CollectionHomeScreen(appBuildNumber: databaseSchemaVersion); // appBuildNumber
+              return CollectionHomeScreen(
+                  appBuildNumber: databaseSchemaVersion); // appBuildNumber
             })); //TODO: should replace with where ptp mom screen starts screen
           },
         );
@@ -290,8 +298,9 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
           onPrimaryButtonClick: () {
             Navigator.pushReplacement(context,
                 MaterialPageRoute(builder: (context) {
-                  return CollectionHomeScreen(appBuildNumber: databaseSchemaVersion); // appBuildNumber
-                }));
+              return CollectionHomeScreen(
+                  appBuildNumber: databaseSchemaVersion); // appBuildNumber
+            }));
             //TODO: should replace with where ptp mom screen starts screen
           },
           secondaryButtonTitle: getTranslated(context, "cancel"),
@@ -400,7 +409,7 @@ class _HpaNumberWidgetState extends State<HpaNumberWidget> {
   }
 }
 
-class RecordPtpMomFields extends StatefulWidget {
+class RecordPtpMomFields extends StatelessWidget {
   final RecordPtpMomBloc bloc;
   final PtpMomFieldChangeState state;
 
@@ -408,51 +417,25 @@ class RecordPtpMomFields extends StatefulWidget {
       : super(key: key);
 
   @override
-  State<RecordPtpMomFields> createState() => _RecordPtpMomFieldsState();
-}
-
-class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
-  List<String> modeOfContact = [kCall, kVisit];
-
-  final TextEditingController chooseAddressTextController =
-      TextEditingController();
-  final TextEditingController chooseContactTextController =
-      TextEditingController();
-  final TextEditingController addCommentTextController =
-      TextEditingController();
-
-  @override
-  void initState() {
-    super.initState();
-  }
-
-  @override
-  void dispose() {
-    // widget.bloc.close();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     return Wrap(
       runSpacing: Constants.kPadding8,
       children: [
-        if (widget.state.selectModeOfContact == kVisit) ...[
+        if (state.selectModeOfContact == kVisit) ...[
           DropdownWidget(
-            dropdownItems: widget.state.personContactedEntities
-                .map((e) => e.name)
-                .toList(),
-            selectedItem: widget.state.selectPersonContactedEntity?.name ?? "",
+            dropdownItems:
+                state.personContactedEntities.map((e) => e.name ?? "").toList(),
+            selectedItem: state.selectPersonContactedEntity?.name ?? "",
             labelText: "Person contacted",
             jsonKey: "FC_Person_contacted",
             isEditable: true,
             onDropDownSelection: (String? selection) {
-              PTPMOMCommonDataOfflineModelEntity? selectedValue;
+              ConfigurationsDataCommonEntity? selectedValue;
               try {
-                selectedValue = widget.state.personContactedEntities
+                selectedValue = state.personContactedEntities
                     .firstWhere((element) => element.name == selection);
               } catch (_) {}
-              widget.bloc.add(PtpMomFieldChangeEvent(
+              bloc.add(PtpMomFieldChangeEvent(
                 selectField: PtpMomFieldSelect.personContacted,
                 selectPersonContactedEntity: selectedValue,
               ));
@@ -462,47 +445,46 @@ class _RecordPtpMomFieldsState extends State<RecordPtpMomFields> {
         ],
         // DropDownSummaryWidget
         DropdownWidget(
-          dropdownItems:
-              widget.state.dispositionEntities.map((e) => e.name).toList(),
-          selectedItem: widget.state.selectDispositionEntity?.name ?? "",
+          dropdownItems: state.dispositionEntities.map((e) => e.name).toList(),
+          selectedItem: state.selectDispositionEntity?.name ?? "",
           labelText: "Disposition",
           jsonKey: "FC_Disposition",
-          isEditable:
-              (widget.state.selectPersonContactedEntity?.name == kNoContact)
-                  ? false
-                  : true,
+          isEditable: (state.selectModeOfContact == kVisit &&
+                  state.selectPersonContactedEntity?.name == kNoContact)
+              ? false
+              : true,
           onDropDownSelection: (String? selection) {
             DispositionDataOfflineModelEntity? selectedValue;
             try {
-              selectedValue = widget.state.dispositionEntities
+              selectedValue = state.dispositionEntities
                   .firstWhere((element) => element.name == selection);
             } catch (_) {}
-            widget.bloc.add(PtpMomFieldChangeEvent(
+            bloc.add(PtpMomFieldChangeEvent(
               selectField: PtpMomFieldSelect.disposition,
               selectDispositionEntity: selectedValue,
             ));
           },
           isMandatory: true,
         ),
-        if (widget.state.selectDispositionEntity?.name != null &&
-            widget.state.selectDispositionEntity?.name != kPromiseToPay &&
-            widget.state.selectDispositionEntity?.name != kPromiseToPayBranch &&
-            widget.state.selectDispositionEntity?.name != kFollowUp) ...[
-          SubDispositionWidget(state: widget.state),
+        if (state.selectDispositionEntity?.name != null &&
+            state.selectDispositionEntity?.name != kPromiseToPay &&
+            state.selectDispositionEntity?.name != kPromiseToPayBranch &&
+            state.selectDispositionEntity?.name != kFollowUp) ...[
+          SubDispositionWidget(state: state),
         ],
         PTPWidgetList(
           listOfControls:
-              (widget.state.selectSubDispositionEntity?.name ?? "").isNotEmpty
+              (state.selectSubDispositionEntity?.name ?? "").isNotEmpty
                   ? CommonUtils.getControllerListWithSubDisposition(
                       handleDispositionChange(
-                          widget.state.selectDispositionEntity?.name ?? "",
-                          widget.state.selectModeOfContact ?? kCall),
-                      widget.state.selectSubDispositionEntity?.name ?? "",
-                      widget.state.selectProofOfVisitEntity?.name ?? "")
+                          state.selectDispositionEntity?.name ?? "",
+                          state.selectModeOfContact ?? kCall),
+                      state.selectSubDispositionEntity?.name ?? "",
+                      state.selectProofOfVisitEntity?.name ?? "")
                   : CommonUtils.getControlsList(handleDispositionChange(
-                      widget.state.selectDispositionEntity?.name ?? "",
-                      widget.state.selectModeOfContact ?? kCall)),
-          state: widget.state,
+                      state.selectDispositionEntity?.name ?? "",
+                      state.selectModeOfContact ?? kCall)),
+          state: state,
         ),
       ],
     );
@@ -640,7 +622,11 @@ class PTPDateWidget extends StatelessWidget {
     final bloc = context.watch<RecordPtpMomBloc>().state;
 
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: Constants.kPadding20),
+      padding: EdgeInsets.only(
+          left: Constants.kPadding20,
+          right: Constants.kPadding20,
+          top: Constants.kPadding20,
+          bottom: Constants.kPadding10),
       child: FcDateComponentWidget(
         title: ((state.selectDispositionEntity?.name ?? "") == kFollowUp)
             ? kSelectFollowUpDate
@@ -1041,13 +1027,14 @@ class VehicleWithWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DropdownWidget(
-      dropdownItems: state.vehicleWithEntities.map((e) => e.name).toList(),
+      dropdownItems:
+          state.vehicleWithEntities.map((e) => e.name ?? "").toList(),
       selectedItem: state.selectVehicleWithEntity?.name ?? "",
       labelText: kVehicleWith,
       jsonKey: "FC_VehicleWith",
       isEditable: true,
       onDropDownSelection: (String? selection) {
-        PTPMOMCommonDataOfflineModelEntity? selectedValue;
+        ConfigurationsDataCommonEntity? selectedValue;
         try {
           selectedValue = state.vehicleWithEntities
               .firstWhere((element) => element.name == selection);
@@ -1136,9 +1123,7 @@ class SubDispositionWidget extends StatelessWidget {
         .expand((list) => list)
         .toList();
     List<String> nameList = subDispositionList
-        .where((element) =>
-            element.contactMode == state.selectModeOfContact ||
-            element.contactMode == kBoth)
+        .where((element) => element.contactMode == state.selectModeOfContact)
         .map((e) => e.name)
         .toList();
     return DropdownWidget(
@@ -1198,13 +1183,14 @@ class ProofOfVisitTypeWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DropdownWidget(
-      dropdownItems: state.proofOfVisitEntities.map((e) => e.name).toList(),
+      dropdownItems:
+          state.proofOfVisitEntities.map((e) => e.name ?? "").toList(),
       selectedItem: state.selectProofOfVisitEntity?.name ?? "",
       labelText: kProofOfVisitType,
       jsonKey: "FC_VisitTypeProof",
       isEditable: true,
       onDropDownSelection: (String? selection) {
-        PTPMOMCommonDataOfflineModelEntity? selectedValue;
+        ConfigurationsDataCommonEntity? selectedValue;
         try {
           selectedValue = state.proofOfVisitEntities
               .firstWhere((element) => element.name == selection);

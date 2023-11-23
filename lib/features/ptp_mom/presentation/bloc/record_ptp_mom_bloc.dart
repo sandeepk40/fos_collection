@@ -18,6 +18,7 @@ import "../../../../core/utils/network_helper.dart";
 import "../../../account_details/domain/entities/contact_address_entity.dart";
 import "../../../account_details/domain/entities/contact_number_entity.dart";
 import "../../../allocated_accountsync/data/repository_impl/ptp_mom_master_data_repository_impl.dart";
+import "../../../allocated_accountsync/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "../../../allocated_accountsync/domain/repository/ptp_mom_master_data_repository.dart";
 import "../../data/datasource/remote/record_ptp_mom_api.dart";
@@ -86,16 +87,20 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
       recordPtpMomEntity.selectModeOfContact = "";
       recordPtpMomEntity.haveYouSeenVehicleOptions = [kYes, kNo];
       recordPtpMomEntity.selectedVehicleSeenOption = "";
-      recordPtpMomEntity.personContactedEntities =
-          result.data.personContactedDataEntity ?? [];
       recordPtpMomEntity.dispositionEntities =
           result.data.dispositionDataEntity ?? [];
-      recordPtpMomEntity.vehicleWithEntities =
-          result.data.vehicleWithDataEntity ?? [];
-      recordPtpMomEntity.proofOfVisitEntities =
-          result.data.proofOfVisitDataEntity ?? [];
-
       _updateUIBasedOnFields(emit);
+    } else if (result is Fail) {}
+
+    Result<dynamic> configurationDataResult =
+        await masterDataRepository.fetchPtpMomConfigurationsData();
+    if (configurationDataResult is Success<PTPMOMConfigCollectionsDataEntity>) {
+      recordPtpMomEntity.personContactedEntities =
+          configurationDataResult.data.personContactedDataEntity ?? [];
+      recordPtpMomEntity.vehicleWithEntities =
+          configurationDataResult.data.vehicleWithDataEntity ?? [];
+      recordPtpMomEntity.proofOfVisitEntities =
+          configurationDataResult.data.proofOfVisitDataEntity ?? [];
     } else if (result is Fail) {}
   }
 
@@ -240,7 +245,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
         RecordPtpMomRequestModel(
             modeOfContact: recordPtpMomEntity.selectModeOfContact.toString(),
             disposition:
-                recordPtpMomEntity.selectDispositionEntity?.name ?? "");
+                recordPtpMomEntity.selectDispositionEntity?.actionCode ?? "");
     switch (whichCase) {
       case PtpMomWhichForm.promiseToPayCall:
         recordPtpMomRequestModel.ptpAmount = recordPtpMomEntity.amount?.toInt();
@@ -557,13 +562,8 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
   }
 
   bool validateAmount() {
-    var oveDueAmount =
-        (recordPtpMomEntity.hpaNumberEntity?.oveDueAmountInDouble() ?? 0);
-    if (recordPtpMomEntity.amount == null) {
-      return false;
-    } else if (recordPtpMomEntity.amount! > oveDueAmount) {
-      fieldError?.amount =
-          "$kAmountCanNotBeMoreThanOverdue ${recordPtpMomEntity.hpaNumberEntity?.overDueAmount ?? ""}";
+    if (recordPtpMomEntity.amount == null || recordPtpMomEntity.amount == 0) {
+      fieldError?.amount = kAmountCanNotEmpty;
       return false;
     }
     return true;

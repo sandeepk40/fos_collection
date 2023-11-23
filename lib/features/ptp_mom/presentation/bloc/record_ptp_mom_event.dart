@@ -46,7 +46,7 @@ enum PtpMomFieldSelect {
 class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
   final PtpMomFieldSelect? selectField;
   final String? selectModeOfContact;
-  final PTPMOMCommonDataOfflineModelEntity? selectPersonContactedEntity;
+  final ConfigurationsDataCommonEntity? selectPersonContactedEntity;
   final DispositionDataOfflineModelEntity? selectDispositionEntity;
   final SubDispositionDataOfflineModelEntity? selectSubDispositionEntity;
   final double? amount;
@@ -59,8 +59,8 @@ class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
   final String? selectHaveSeenOption;
   final String? selectHaveSeenInsuranceFormOption;
   final String? selectHaveYouSeenFIROption;
-  final PTPMOMCommonDataOfflineModelEntity? selectVehicleEntity;
-  final PTPMOMCommonDataOfflineModelEntity? selectProofOfVisitEntity;
+  final ConfigurationsDataCommonEntity? selectVehicleEntity;
+  final ConfigurationsDataCommonEntity? selectProofOfVisitEntity;
   final List<XFile>? selectedVehicleImages;
   final List<XFile>? selectedInsuranceClaimFormImages;
   final List<XFile>? selectedProofOfImages;

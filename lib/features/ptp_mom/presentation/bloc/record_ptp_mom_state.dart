@@ -14,8 +14,8 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
     HpaNumberEntity? hpaNumberEntity,
     List<String>? modeOfContact,
     String? selectModeOfContact,
-    List<PTPMOMCommonDataOfflineModelEntity>? personContactedEntities,
-    PTPMOMCommonDataOfflineModelEntity? selectPersonContactedEntity,
+    List<ConfigurationsDataCommonEntity>? personContactedEntities,
+    ConfigurationsDataCommonEntity? selectPersonContactedEntity,
     List<DispositionDataOfflineModelEntity>? dispositionEntities,
     DispositionDataOfflineModelEntity? selectDispositionEntity,
     List<SubDispositionDataOfflineModelEntity>? subDispositionEntities,
@@ -33,10 +33,10 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
     String? selectedVehicleSeenOption,
     String? selectedSeenInsuranceClaimOption,
     String? selectedSeenFIROption,
-    List<PTPMOMCommonDataOfflineModelEntity>? vehicleWithEntities,
-    PTPMOMCommonDataOfflineModelEntity? selectVehicleWithEntity,
-    List<PTPMOMCommonDataOfflineModelEntity>? proofOfVisitEntities,
-    PTPMOMCommonDataOfflineModelEntity? selectProofOfVisitEntity,
+    List<ConfigurationsDataCommonEntity>? vehicleWithEntities,
+    ConfigurationsDataCommonEntity? selectVehicleWithEntity,
+    List<ConfigurationsDataCommonEntity>? proofOfVisitEntities,
+    ConfigurationsDataCommonEntity? selectProofOfVisitEntity,
     List<XFile>? selectedVehicleImages,
     List<XFile>? selectedInsuranceClaimFormImages,
     List<XFile>? selectedFIRImages,
@@ -113,8 +113,8 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
   final List<String> modeOfContact;
   final String? selectModeOfContact;
 
-  final List<PTPMOMCommonDataOfflineModelEntity> personContactedEntities;
-  final PTPMOMCommonDataOfflineModelEntity? selectPersonContactedEntity;
+  final List<ConfigurationsDataCommonEntity> personContactedEntities;
+  final ConfigurationsDataCommonEntity? selectPersonContactedEntity;
 
   final List<DispositionDataOfflineModelEntity> dispositionEntities;
   final DispositionDataOfflineModelEntity? selectDispositionEntity;
@@ -140,11 +140,11 @@ class PtpMomFieldChangeState extends RecordPtpMomState {
   final String? selectedSeenInsuranceClaimOption;
   final String? selectedSeenFIROption;
 
-  final List<PTPMOMCommonDataOfflineModelEntity> vehicleWithEntities;
-  final PTPMOMCommonDataOfflineModelEntity? selectVehicleWithEntity;
+  final List<ConfigurationsDataCommonEntity> vehicleWithEntities;
+  final ConfigurationsDataCommonEntity? selectVehicleWithEntity;
 
-  final List<PTPMOMCommonDataOfflineModelEntity> proofOfVisitEntities;
-  final PTPMOMCommonDataOfflineModelEntity? selectProofOfVisitEntity;
+  final List<ConfigurationsDataCommonEntity> proofOfVisitEntities;
+  final ConfigurationsDataCommonEntity? selectProofOfVisitEntity;
 
   final List<XFile> selectedVehicleImages;
   final List<XFile> selectedInsuranceClaimFormImages;

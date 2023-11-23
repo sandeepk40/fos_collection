@@ -162,6 +162,7 @@ const String kCustomerNotTrackableAndVehicleTraceable =
 const String kDoorLocked = "Door locked";
 const String kAmountCanNotBeMoreThanOverdue =
     "PTP amt. cannot be more than overdue amt.";
+const String kAmountCanNotEmpty = "PTP amt. cannot be empty.";
 const String kOther = "Other";
 const String kInsuranceClaimPending = "Insurance claim pending";
 const String kSeenInsuranceClaimForm = "Have you seen insurance claim form?";

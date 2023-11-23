@@ -1,4 +1,5 @@
 import "package:equatable/equatable.dart";
+import "package:fos_collection/features/allocated_accountsync/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "package:fos_collection/features/ptp_mom/domain/entities/hpa_number_enity.dart";
 import "package:image_picker/image_picker.dart";
 
@@ -28,8 +29,8 @@ class RecordPtpMomEntity with EquatableMixin {
   List<String> modeOfContact = [];
   String? selectModeOfContact;
 
-  List<PTPMOMCommonDataOfflineModelEntity> personContactedEntities = [];
-  PTPMOMCommonDataOfflineModelEntity? selectPersonContactedEntity;
+  List<ConfigurationsDataCommonEntity> personContactedEntities = [];
+  ConfigurationsDataCommonEntity? selectPersonContactedEntity;
 
   List<DispositionDataOfflineModelEntity> dispositionEntities = [];
   DispositionDataOfflineModelEntity? selectDispositionEntity;
@@ -41,11 +42,11 @@ class RecordPtpMomEntity with EquatableMixin {
   DateTime? date;
   String? time;
 
-  List<PTPMOMCommonDataOfflineModelEntity> vehicleWithEntities = [];
-  PTPMOMCommonDataOfflineModelEntity? selectVehicleWithEntity;
+  List<ConfigurationsDataCommonEntity> vehicleWithEntities = [];
+  ConfigurationsDataCommonEntity? selectVehicleWithEntity;
 
-  List<PTPMOMCommonDataOfflineModelEntity> proofOfVisitEntities = [];
-  PTPMOMCommonDataOfflineModelEntity? selectProofOfVisitEntity;
+  List<ConfigurationsDataCommonEntity> proofOfVisitEntities = [];
+  ConfigurationsDataCommonEntity? selectProofOfVisitEntity;
 
   List<ContactAddressEntity> addressEntities = [];
   ContactAddressEntity? selectAddressEntity;

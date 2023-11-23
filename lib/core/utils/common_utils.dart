@@ -244,27 +244,22 @@ class CommonUtils {
     return uiControls;
   }
 
-  static void showSnackBar(String message,BuildContext context) {
+  static void showSnackBar(String message, BuildContext context) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Row(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(2.0),
-              child: Text(
-                message,
-                style: Theme.of(context)
-                    .textTheme
-                    .titleMedium
-                    ?.copyWith(color: Colors.white),
-              ),
-            ),
-          ],
+        content: Padding(
+          padding: const EdgeInsets.all(2.0),
+          child: Text(
+            message,
+            style: Theme.of(context)
+                .textTheme
+                .titleMedium
+                ?.copyWith(color: Colors.white),
+          ),
         ),
       ),
     );
   }
-
 
   static List<String> getControlsList(String key) {
     Map<String, dynamic> uiControls = recordPTPUIControlsList();

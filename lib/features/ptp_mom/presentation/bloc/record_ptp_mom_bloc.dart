@@ -27,11 +27,14 @@ import "../../domain/repositories/record_ptp_mom_repository.dart";
 part 'record_ptp_mom_event.dart';
 part 'record_ptp_mom_state.dart';
 
-class RecordPtpMomAlert {
+class RecordPtpMomAlert extends Equatable{
   final bool isSuccess;
   final String title;
   final String description;
   const RecordPtpMomAlert(this.isSuccess, this.title, this.description);
+
+  @override
+  List<Object?> get props => [isSuccess,title,description];
 }
 
 class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {

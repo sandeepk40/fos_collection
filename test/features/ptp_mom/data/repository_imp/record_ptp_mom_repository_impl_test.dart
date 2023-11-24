@@ -1,5 +1,6 @@
 import "package:dio/dio.dart";
 import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/ptp_mom/data/datasource/remote/record_ptp_mom_api.dart";
 import "package:fos_collection/features/ptp_mom/data/model/hpa_number_search_response_model.dart";
 import "package:fos_collection/features/ptp_mom/data/model/record_ptp_mom_req_model.dart";
@@ -7,6 +8,7 @@ import "package:fos_collection/features/ptp_mom/data/model/record_ptp_mom_respon
 import "package:fos_collection/features/ptp_mom/data/repository_impl/record_ptp_mom_repository_impl.dart";
 import "package:fos_collection/features/ptp_mom/domain/entities/hpa_number_enity.dart";
 import "package:mocktail/mocktail.dart";
+import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
@@ -55,7 +57,17 @@ void main() {
     test("Search Account Details Success Response", () async {
       var response = HpaNumberSearchResponseModel(
           status: success,
-          accountDetails: AccountDetails()..legalInitiated = "");
+          accountDetails: AccountDetails(contactAddress: [
+            AddressDetails(
+                type: "",
+                addressLine1: "",
+                addressLine2: "",
+                city: "",
+                state: "")
+          ], contactNumber: [
+            ContactDetails(type: "", phoneNumber: "")
+          ])
+            ..legalInitiated = "");
 
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
@@ -112,5 +124,18 @@ void main() {
               recordPtpMomRequestModel: request);
       expect(result.status, Status.Failure);
     });
+
+    test("RecordPtpMom Failure noInternetConnection Response", () async {
+      var request =
+      RecordPtpMomRequestModel(modeOfContact: "", disposition: "");
+      when(() => mockNetworkConnectivityInfo.isConnected())
+          .thenAnswer((_) => Future.value(false));
+
+      Result<RecordPtpMomResponseModel> result =
+      await recordPtpMomRepositoryImpl.recordPtpMom(
+          recordPtpMomRequestModel: request);
+      expect(result.status, Status.Failure);
+    });
+
   });
 }

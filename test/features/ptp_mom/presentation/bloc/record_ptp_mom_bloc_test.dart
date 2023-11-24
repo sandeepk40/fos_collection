@@ -87,6 +87,11 @@ void main() {
   HpaNumberEntity hpaNumberEntity = HpaNumberEntity();
   AccountDetailsRequestModel accountDetailsRequestModel =
       AccountDetailsRequestModel(hpaNumber: hpaNumber);
+  RecordPtpMomAlert successRecordPtpMomAlert = RecordPtpMomAlert(true, "PTP recorded successfully.",
+      "PTP scheduled for SEP 24 Jun 2023, Wednesday");
+
+  RecordPtpMomAlert failureRecordPtpMomAlert = RecordPtpMomAlert(false, "PTP Failure.",
+      "PTP scheduled for SEP 24 Jun 2023, Wednesday is Failure");
 
   setUp(() {
     mockRecordPtpMomRepository = MockRecordPtpMomRepository();
@@ -358,7 +363,6 @@ void main() {
                     recordPtpMomEntity.selectedVehicleImages);
           }
         }
-        //TODO: Need to add Request for Supervisor Value
         break;
       default:
         break;
@@ -1132,7 +1136,7 @@ void main() {
     test(
         "emit PtpMomFieldChangeState when PtpMomSubmitFieldEvent is added "
         "with PtpMomWhichForm as promiseToPayCall and success result",
-        () async* {
+        () async {
       recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kCall;
       var selectDispositionEntity = DispositionDataOfflineModelEntity(
           kPromiseToPay, "", subDispositionDataEntity);
@@ -1194,7 +1198,8 @@ void main() {
             showLoader: false,
             selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
             selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+            selectedFIRImages: selectedFIRImages,
+            recordPtpMomAlert: successRecordPtpMomAlert)
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1202,7 +1207,7 @@ void main() {
     test(
         "emit PtpMomFieldChangeState when PtpMomSubmitFieldEvent is added "
         "with PtpMomWhichForm as promiseToPayWalkInBranchCall and success result",
-        () async* {
+        () async {
       var selectDispositionEntity = DispositionDataOfflineModelEntity(
           kPromiseToPayBranch, "", subDispositionDataEntity);
       recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kCall;
@@ -1264,14 +1269,15 @@ void main() {
             showLoader: false,
             selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
             selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+            selectedFIRImages: selectedFIRImages,
+            recordPtpMomAlert: successRecordPtpMomAlert)
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
 
     test(
         "emit PtpMomFieldChangeState when PtpMomSubmitFieldEvent is added "
-        "with PtpMomWhichForm as followupCall and success result", () async* {
+        "with PtpMomWhichForm as followupCall and success result", () async {
       recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kCall;
       var selectDispositionEntity = DispositionDataOfflineModelEntity(
           kFollowUp, "", subDispositionDataEntity);
@@ -1333,7 +1339,8 @@ void main() {
             showLoader: false,
             selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
             selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+            selectedFIRImages: selectedFIRImages,
+            recordPtpMomAlert: successRecordPtpMomAlert)
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1341,7 +1348,7 @@ void main() {
     test(
         "emit PtpMomFieldChangeState when PtpMomSubmitFieldEvent is added "
         "with PtpMomWhichForm as promiseToPayVisit and success result",
-        () async* {
+        () async {
       recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
       var selectDispositionEntity = DispositionDataOfflineModelEntity(
           kPromiseToPay, "", subDispositionDataEntity);
@@ -1403,7 +1410,8 @@ void main() {
             showLoader: false,
             selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
             selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+            selectedFIRImages: selectedFIRImages,
+            recordPtpMomAlert: successRecordPtpMomAlert)
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1411,7 +1419,7 @@ void main() {
     test(
         "emit PtpMomFieldChangeState when PtpMomSubmitFieldEvent is added "
         "with PtpMomWhichForm as promiseToPayWalkInBranchVisit and success result",
-        () async* {
+        () async {
       recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
       var selectDispositionEntity = DispositionDataOfflineModelEntity(
           kPromiseToPayBranch, "", subDispositionDataEntity);
@@ -1473,14 +1481,15 @@ void main() {
             showLoader: false,
             selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
             selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+            selectedFIRImages: selectedFIRImages,
+            recordPtpMomAlert: successRecordPtpMomAlert)
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
 
     test(
         "emit PtpMomFieldChangeState when PtpMomSubmitFieldEvent is added "
-        "with PtpMomWhichForm as followupVisit and success result", () async* {
+        "with PtpMomWhichForm as followupVisit and success result", () async {
       recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
       var selectDispositionEntity = DispositionDataOfflineModelEntity(
           kFollowUp, "", subDispositionDataEntity);
@@ -1542,7 +1551,8 @@ void main() {
             showLoader: false,
             selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
             selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+            selectedFIRImages: selectedFIRImages,
+            recordPtpMomAlert: successRecordPtpMomAlert)
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1550,7 +1560,7 @@ void main() {
     test(
         "emit PtpMomFieldChangeState when PtpMomSubmitFieldEvent is added "
         "with PtpMomWhichForm as customerNonContactableCall and success result",
-        () async* {
+        () async {
       recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kCall;
       var selectDispositionEntity = DispositionDataOfflineModelEntity(
           kCustomerNonContactble, "", subDispositionDataEntity);
@@ -1612,7 +1622,8 @@ void main() {
             showLoader: false,
             selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
             selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+            selectedFIRImages: selectedFIRImages,
+            recordPtpMomAlert: successRecordPtpMomAlert)
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1620,7 +1631,7 @@ void main() {
     test(
         "emit PtpMomFieldChangeState when PtpMomSubmitFieldEvent is added "
         "with PtpMomWhichForm as customerNonContactableVisit and success result",
-        () async* {
+        () async {
       recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
       var selectDispositionEntity = DispositionDataOfflineModelEntity(
           kCustomerNonContactble, "", subDispositionDataEntity);
@@ -1682,7 +1693,8 @@ void main() {
             showLoader: false,
             selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
             selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+            selectedFIRImages: selectedFIRImages,
+            recordPtpMomAlert: successRecordPtpMomAlert)
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1690,7 +1702,7 @@ void main() {
     test(
         "emit PtpMomFieldChangeState when PtpMomSubmitFieldEvent is added "
         "with PtpMomWhichForm as customerNonContactableVisit and fail result",
-        () async* {
+        () async {
       recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
       var selectDispositionEntity = DispositionDataOfflineModelEntity(
           kCustomerNonContactble, "", subDispositionDataEntity);
@@ -1752,14 +1764,15 @@ void main() {
             showLoader: false,
             selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
             selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+            selectedFIRImages: selectedFIRImages,
+            recordPtpMomAlert: failureRecordPtpMomAlert)
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
 
     test(
         "emit PtpMomFieldChangeState when PtpMomSubmitFieldEvent is added "
-        "with PtpMomWhichForm as canNotPayCall and success result", () async* {
+        "with PtpMomWhichForm as canNotPayCall and success result", () async {
       recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kCall;
       var selectDispositionEntity = DispositionDataOfflineModelEntity(
           kCanNotPay, "", subDispositionDataEntity);
@@ -1821,14 +1834,15 @@ void main() {
             showLoader: false,
             selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
             selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+            selectedFIRImages: selectedFIRImages,
+            recordPtpMomAlert: successRecordPtpMomAlert)
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
 
     test(
         "emit PtpMomFieldChangeState when PtpMomSubmitFieldEvent is added "
-        "with PtpMomWhichForm as canNotPayVisit and success result", () async* {
+        "with PtpMomWhichForm as canNotPayVisit and success result", () async {
       recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
       var selectDispositionEntity = DispositionDataOfflineModelEntity(
           kCanNotPay, "", subDispositionDataEntity);
@@ -1890,14 +1904,15 @@ void main() {
             showLoader: false,
             selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
             selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+            selectedFIRImages: selectedFIRImages,
+            recordPtpMomAlert: successRecordPtpMomAlert)
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
 
     test(
         "emit PtpMomFieldChangeState when PtpMomSubmitFieldEvent is added "
-        "with PtpMomWhichForm as willNotPayCall and success result", () async* {
+        "with PtpMomWhichForm as willNotPayCall and success result", () async {
       recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kCall;
       var selectDispositionEntity = DispositionDataOfflineModelEntity(
           kWillNotPay, "", subDispositionDataEntity);
@@ -1959,15 +1974,15 @@ void main() {
             showLoader: false,
             selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
             selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+            selectedFIRImages: selectedFIRImages,
+            recordPtpMomAlert: successRecordPtpMomAlert)
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
 
     test(
         "emit PtpMomFieldChangeState when PtpMomSubmitFieldEvent is added "
-        "with PtpMomWhichForm as willNotPayVisit and success result",
-        () async* {
+        "with PtpMomWhichForm as willNotPayVisit and success result", () async {
       recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
       var selectDispositionEntity = DispositionDataOfflineModelEntity(
           kWillNotPay, "", subDispositionDataEntity);
@@ -2029,7 +2044,8 @@ void main() {
             showLoader: false,
             selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
             selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+            selectedFIRImages: selectedFIRImages,
+            recordPtpMomAlert: successRecordPtpMomAlert)
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });

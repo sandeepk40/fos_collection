@@ -201,6 +201,10 @@ const String kSurrenderRepossessionAndPoliceIntimation =
 const String kSurrenderPostIntimationToCustomer =
     "Surrender: Post intimation to customer";
 const String kSurrenderVehicleDisposed = "Surrender: Vehicle disposed";
+const String kTakeLegalAction = "Take legal action";
+const String kStartEarlyRepossession = "Start early repossession";
+const String kVehicleAccident = "Vehicle accident";
+const String kInsuranceClaimRejected = "Insurance claim rejected";
 
 //Address Types:
 const String kOffice = "OFFICE";

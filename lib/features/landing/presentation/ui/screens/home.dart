@@ -76,6 +76,7 @@ class _HomeState extends State<Home> {
         ],
       ),
     );
+    //TODO: Uncomment in sprint 3
     // return Scaffold(
     //   backgroundColor: Colors.grey.shade100,
     //   appBar: AppBar(

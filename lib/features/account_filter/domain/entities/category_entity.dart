@@ -29,10 +29,12 @@ class CategoryEntity extends Equatable{
 
 class SubCategoryEntity {
   final String name;
-  bool isApplied = false;
-  bool isOptionSelected = false;
+   bool isApplied;
+   bool isOptionSelected;
 
   SubCategoryEntity({
-    required this.name
+    required this.name,
+    this.isApplied = false,
+    this.isOptionSelected = false
   });
 }

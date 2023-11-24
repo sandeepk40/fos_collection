@@ -1,10 +1,8 @@
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:dls/assets/constants.dart";
-import "package:fos_collection/features/account_filter/presentation/ui/widgets/filter_main_list_tile.dart";
-import "package:fos_collection/features/account_filter/presentation/ui/widgets/sub_filter_screen.dart";
+import "widgets/filter_main_list_tile.dart";
 import "widgets/check_box_item.dart";
-import "widgets/main_filter_view.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:dls/fonts/app_fonts.dart";
@@ -21,12 +19,13 @@ enum SubFilterTypeEnum {
 }
 
 class FilterScreen extends StatelessWidget {
-  FilterScreen(this.filterData, this.updateSelectedFilters, {Key? key})
+  FilterScreen(this.filterData, this.updateSelectedFilters, this.onCloseFilter,
+      {Key? key})
       : super(key: key);
 
   final List<CategoryEntity> filterData;
-  final Function(List<CategoryEntity> selectedFilters)
-      updateSelectedFilters;
+  final Function(List<CategoryEntity> selectedFilters) updateSelectedFilters;
+  final Function() onCloseFilter;
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +37,6 @@ class FilterScreen extends StatelessWidget {
     }, builder: (context, state) {
       if (state.status == FilterDataStatus.loaded ||
           state.status == FilterDataStatus.valueUpdated) {
-        debugPrint("refreshed");
         return Scaffold(
           body: SafeArea(
             child: Column(
@@ -84,7 +82,7 @@ class FilterScreen extends StatelessWidget {
                     decoration: BoxDecoration(color: Colors.grey),
                   ),
                 ),
-                state.filterList!.isEmpty
+                state.filterList.isEmpty
                     ? const Expanded(
                         child: Align(
                             alignment: FractionalOffset.center,
@@ -134,20 +132,16 @@ class FilterScreen extends StatelessWidget {
                                             .viewType ==
                                         2
                                     ? RadioButtonView(
-                                         state
+                                        state
                                             .filterList[state
                                                 .currentSelectedFilterIndex]
-                                            .subCategories,
-                                         (values) {
-                                          //TODO UPDATE
-                                          context
-                                              .read<
-                                                  AllocatedAccountsFilterBloc>()
-                                              .add(
-                                                  UpdateSelectedSubCategoryEvent(
-                                                selectedFilter: values,
-                                              ));
-                                        })
+                                            .subCategories, (values) {
+                                        context
+                                            .read<AllocatedAccountsFilterBloc>()
+                                            .add(UpdateSelectedSubCategoryEvent(
+                                              selectedFilter: values,
+                                            ));
+                                      })
                                     : CheckBoxItem(
                                         subFilterCategory: state
                                             .filterList[state
@@ -167,9 +161,6 @@ class FilterScreen extends StatelessWidget {
                 FilterBottomView(
                   applyFilters: () {
                     _applyFilter(context, state.filterList);
-                    context
-                        .read<AllocatedAccountsFilterBloc>()
-                        .add(ResetFilterDataEvent());
                   },
                   clearAll: () {
                     context
@@ -197,6 +188,7 @@ class FilterScreen extends StatelessWidget {
     Future.delayed(Duration.zero, () {
       Navigator.pop(context);
     });
+    onCloseFilter();
   }
 
   void _applyFilter(BuildContext context, List<CategoryEntity> selectedList) {
@@ -204,9 +196,5 @@ class FilterScreen extends StatelessWidget {
     Future.delayed(Duration.zero, () {
       Navigator.pop(context);
     });
-  }
-
-  void _clearAll() {
-    //TODO
   }
 }

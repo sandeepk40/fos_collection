@@ -95,6 +95,11 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
         .read<AllocatedAccountsBloc>()
         .add(UpdateSelectedCollectionChipEvent(selectedChip));
   }
+  void onCloseFilter(){
+    context
+        .read<AllocatedAccountsBloc>()
+        .add(FilterRefreshEvent());
+  }
 
   void applyFiltersClosure(List<CategoryEntity> selectedFilterList) {
     context
@@ -198,7 +203,8 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                       state.selectedFilterCount,
                       state.searchFilterModel!,
                       selectedFilterClosure,
-                      applyFiltersClosure),
+                      applyFiltersClosure,
+                      onCloseFilter),
                 ),
               ),
               Visibility(

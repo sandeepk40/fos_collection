@@ -17,6 +17,7 @@ class ChipFilterWidget extends StatelessWidget {
       this.selectedFilterCount,
       this.searchFilterModel,
       this.selectedFilterClosure,  this.updateSelectedFiltersClosure,
+      this.onCloseFilter,
       {super.key});
 
   final List<CategoryEntity> filterListWithSelectedItems;
@@ -25,6 +26,8 @@ class ChipFilterWidget extends StatelessWidget {
   final SearchFilterEntity searchFilterModel;
   final Function(SubCategoryEntity selectedCategory)? selectedFilterClosure;
   final Function(List<CategoryEntity> selectedCategory) updateSelectedFiltersClosure;
+  final Function() onCloseFilter;
+
   final borderWidth = Constants.kSize1_2;
   final spaceBetweenItems = Constants.kSize10;
 
@@ -90,7 +93,7 @@ class ChipFilterWidget extends StatelessWidget {
                         return filterBloc;
                       },
                       child: FilterScreen(
-                          filterListWithSelectedItems, updateSelectedFiltersClosure)));
+                          filterListWithSelectedItems, updateSelectedFiltersClosure,onCloseFilter)));
             });
   }
 

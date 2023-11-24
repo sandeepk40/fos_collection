@@ -38,3 +38,5 @@ class UpdateSelectedCollectionChipEvent extends AllocatedAccountsEvent {
   @override
   List<Object> get props => [selectedCollectionChip];
 }
+class FilterRefreshEvent extends AllocatedAccountsEvent {}
+

@@ -60,6 +60,13 @@ class AllocatedAccountsBloc
     on<OnSearchIconTapEvent>(_fetchAllocatedAccountsOnSearch);
     on<UpdateSelectedCollectionChipEvent>(_onCollectionChipTapped);
     on<UpdateFilterDataEvent>(_onUpdateFilterDataEvent);
+    on<FilterRefreshEvent>(_onFilterRefresh);
+
+  }
+  FutureOr<void> _onFilterRefresh(FilterRefreshEvent event,Emitter<AllocatedAccountsWithFilterDataState> emit) async {
+    List<SubCategoryEntity> collectionStatusMasterList = getCollectionStatus();
+    _updateFilterAndAllocatedAccountsData(emit, false, "",
+        collectionStatusMasterList, AllocatedAccountsStatus.success, false);
   }
 
   FutureOr<void> _fetchLoadMoreAllocatedAccounts(
@@ -281,9 +288,11 @@ class AllocatedAccountsBloc
         SearchFilterEntity(filterItem: listItemFilter, sortItem: listItemSort);
     //load more check
     bool loadMoreStatus = (listAccounts.length < totalAllocatedAccounts);
+    List<CategoryEntity>? deepCopyData = deepCopy(filterMasterList);
+
     emit(state.copyWith(
         listAccounts: listAccounts,
-        filterListWithSelectedItems: filterMasterList,
+        filterListWithSelectedItems: deepCopyData,
         collectionStatusList: collectionStatusMasterList,
         selectedFilterCount: selectedCollectionStatusList.length,
         searchFilterModel: filterModel,
@@ -294,12 +303,9 @@ class AllocatedAccountsBloc
         searchText: searchText));
   }
 
-  // void handleAllocatedAccountsFailure(
-  //     Emitter<AllocatedAccountsWithFilterDataState> emit, Fail failure) {
-  //   isApiCall = false;
-  //   emit(AllocatedAccountsErrorState(
-  //     failure.errorMessage ?? "",
-  //     isSearched: isSearchEnabled,
-  //   ));
-  // }
+  List<CategoryEntity>? deepCopy(List<CategoryEntity> source) {
+    List<CategoryEntity>? deepCopyFilterData = source.toList();
+    return deepCopyFilterData;
+  }
+
 }

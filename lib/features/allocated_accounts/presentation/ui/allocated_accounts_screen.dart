@@ -96,6 +96,11 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
         .add(UpdateSelectedCollectionChipEvent(selectedChip));
   }
 
+  void applyFiltersClosure(List<CategoryEntity> selectedFilterList) {
+    context
+        .read<AllocatedAccountsBloc>()
+        .add(UpdateFilterDataEvent(selectedFilterList));
+  }
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<AllocatedAccountsBloc,
@@ -192,7 +197,8 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                       state.collectionStatusList,
                       state.selectedFilterCount,
                       state.searchFilterModel!,
-                      selectedFilterClosure),
+                      selectedFilterClosure,
+                      applyFiltersClosure),
                 ),
               ),
               Visibility(

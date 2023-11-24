@@ -24,8 +24,8 @@ class FilterScreen extends StatelessWidget {
   FilterScreen(this.filterData, this.updateSelectedFilters, {Key? key})
       : super(key: key);
 
-  final List<CategoryEntity>? filterData;
-  final Function(int count, List<CategoryEntity> selectedFilters)
+  final List<CategoryEntity> filterData;
+  final Function(List<CategoryEntity> selectedFilters)
       updateSelectedFilters;
 
   @override
@@ -133,12 +133,12 @@ class FilterScreen extends StatelessWidget {
                                                 .currentSelectedFilterIndex]
                                             .viewType ==
                                         2
-                                    ? CheckBoxItem(
-                                        subFilterCategory: state
+                                    ? RadioButtonView(
+                                         state
                                             .filterList[state
                                                 .currentSelectedFilterIndex]
                                             .subCategories,
-                                        onSubCategorySelected: (values) {
+                                         (values) {
                                           //TODO UPDATE
                                           context
                                               .read<
@@ -166,9 +166,10 @@ class FilterScreen extends StatelessWidget {
                         )),
                 FilterBottomView(
                   applyFilters: () {
-                    Future.delayed(Duration.zero, () {
-                      Navigator.pop(context);
-                    });
+                    _applyFilter(context, state.filterList);
+                    context
+                        .read<AllocatedAccountsFilterBloc>()
+                        .add(ResetFilterDataEvent());
                   },
                   clearAll: () {
                     context
@@ -198,7 +199,8 @@ class FilterScreen extends StatelessWidget {
     });
   }
 
-  void _applyFilter(BuildContext context) {
+  void _applyFilter(BuildContext context, List<CategoryEntity> selectedList) {
+    updateSelectedFilters(selectedList);
     Future.delayed(Duration.zero, () {
       Navigator.pop(context);
     });

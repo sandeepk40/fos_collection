@@ -1,4 +1,5 @@
 import "dart:async";
+import "package:dartz/dartz_unsafe.dart";
 import "package:equatable/equatable.dart";
 import "package:bloc/bloc.dart";
 import "../../../account_filter/data/datasource/local/allocated_accounts_filters_db_datasource.dart";
@@ -58,6 +59,7 @@ class AllocatedAccountsBloc
     on<OnSearchWidgetTapEvent>(_onTapSearchIcon);
     on<OnSearchIconTapEvent>(_fetchAllocatedAccountsOnSearch);
     on<UpdateSelectedCollectionChipEvent>(_onCollectionChipTapped);
+    on<UpdateFilterDataEvent>(_onUpdateFilterDataEvent);
   }
 
   FutureOr<void> _fetchLoadMoreAllocatedAccounts(
@@ -133,6 +135,42 @@ class AllocatedAccountsBloc
         selectedFilterCount: selectedFilterCount);
   }
 
+  // on apply filters
+  FutureOr<void> _onUpdateFilterDataEvent(
+      UpdateFilterDataEvent event,
+      Emitter<AllocatedAccountsWithFilterDataState> emit) async {
+    emit(state.copyWith(status: AllocatedAccountsStatus.loading));
+    if (filterMasterList.isEmpty) {
+      currentPage = 1;
+      listAccounts.clear();
+    }
+      List<CategoryEntity> filterList = event.filterData;
+      //TODO Check Success/Failure
+      if (filterList.isNotEmpty) {
+        filterMasterList = filterList;
+      }
+    selectedCollectionStatusList.clear();
+    int selectedFilterCount = 0;
+
+    List<SubCategoryEntity> collectionStatusMasterList = [];
+    filterMasterList.forEach((element) {
+       element.subCategories?.forEach((element1) {
+         if(element1.isOptionSelected){
+           selectedCollectionStatusList.add(element1);
+           collectionStatusMasterList.add(SubCategoryEntity(name: element1.name));
+           selectedFilterCount++;
+         }
+       });
+     });
+    AllocatedAccountsReqEntity reqEntity = AllocatedAccountsReqEntity();
+    currentPage = 1;
+    reqEntity.filterSortAttributes = getSelectedChips();
+    await _fetchAllocatedAccounts(emit, reqEntity);
+
+    _updateFilterAndAllocatedAccountsData(emit, false, "",
+        collectionStatusMasterList, AllocatedAccountsStatus.success, false,selectedFilterCount:selectedFilterCount);
+  }
+
   Map<String, String?> getSelectedChips() {
     var selectedChips = <String, String?>{};
     final List<String> selectedChipList = [];
@@ -176,6 +214,7 @@ class AllocatedAccountsBloc
         await accountListingRepository.fetchAllocatedAccounts(reqEntity);
     if (result is Success<AllocatedAccountDataEntity>) {
       totalAllocatedAccounts = result.data.totalCount ?? 0;
+      if(currentPage==1)listAccounts.clear();
       listAccounts.addAll(result.data.allocatedAccounts);
     } else if (result is Fail) {
       //TODO Handle exceptions
@@ -246,7 +285,7 @@ class AllocatedAccountsBloc
         listAccounts: listAccounts,
         filterListWithSelectedItems: filterMasterList,
         collectionStatusList: collectionStatusMasterList,
-        selectedFilterCount: selectedFilterCount,
+        selectedFilterCount: selectedCollectionStatusList.length,
         searchFilterModel: filterModel,
         totalAllocatedAccounts: totalAllocatedAccounts,
         isSearched: isSearchEnabled,

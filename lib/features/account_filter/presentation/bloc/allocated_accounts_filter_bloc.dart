@@ -110,14 +110,14 @@ class AllocatedAccountsFilterBloc
     CategoryEntity? selectedCategory = event.selectedFilter;
     int? selectedCatIndex = event.selectedIndex;
     currentSelectedFilterIndex = event.selectedIndex!;
-    ;
+
     List<CategoryEntity>? filterCategories =
         _getUpdatedFilterData(selectedCategory);
 
     emit(FilterDataState(
         filterList: filterCategories,
         status: FilterDataStatus.valueUpdated,
-        currentSelectedFilterIndex: selectedCatIndex!));
+        currentSelectedFilterIndex: currentSelectedFilterIndex!));
   }
 
   FutureOr<void> _updateFilterData(

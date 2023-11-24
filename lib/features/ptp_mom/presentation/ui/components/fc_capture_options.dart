@@ -42,8 +42,7 @@ class _CaptureOptionsWidgetState extends State<FcCaptureOptionsWidget> {
                 ),
                 IconButton(
                   icon: Icon(
-                    //FOSIcons.close,
-                    FOSIcons.cancel,
+                    FOSIcons.close,
                     color: context.getColor(AppColor.primary_dark_grey),
                   ),
                   onPressed: () {

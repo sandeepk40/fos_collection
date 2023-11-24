@@ -33,7 +33,7 @@ class _FcDateComponentWidgetState extends State<FcDateComponentWidget> {
         DateTime.now(),
         widget.isOnlyCurrentMonth);
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         RichText(
           text: TextSpan(

@@ -116,7 +116,8 @@ class CustomerDetailsWidget extends StatelessWidget {
                         // TODO: Handle this case.
                         break;
                       case ContactActionItemType.recordPTPMOM:
-                        // TODO: Handle this case.
+                        performActionOnClick(contactActionItemType!,
+                            context, accountDetailsEntity);
                         break;
                       case ContactActionItemType.collectPayment:
                         // TODO: Handle this case.
@@ -181,11 +182,16 @@ Future? performActionOnClick(ContactActionItemType actionItemType,
 HpaNumberEntity mapToHpaNumberEntity(
     AccountDetailsEntity accountDetailsEntity) {
   return HpaNumberEntity(
-      hpaNumber: accountDetailsEntity.hpaNumber,
-      contactNumberEntity:
-          accountDetailsEntity.borrowerDetailsEntity?.contactNumbers,
-      contactAddressEntity:
-          accountDetailsEntity.borrowerDetailsEntity?.contactAddress);
+    hpaNumber: accountDetailsEntity.hpaNumber,
+    contactNumberEntity:
+        accountDetailsEntity.borrowerDetailsEntity?.contactNumbers,
+    contactAddressEntity:
+        accountDetailsEntity.borrowerDetailsEntity?.contactAddress,
+    lineOfBusiness: accountDetailsEntity.loanDetailsEntity?.lineOfBusiness,
+    contractStatus: accountDetailsEntity.loanDetailsEntity?.contractStatus,
+    repoStatus: accountDetailsEntity.loanDetailsEntity?.repoStatus,
+    legalInitiated: "",//TODO: Need to add here
+  );
 }
 
 bool checkForSingleContact(BorrowerDetailsEntity? borrowerDetailsEntity) {

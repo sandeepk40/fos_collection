@@ -321,11 +321,12 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                     Padding(
                       padding: const EdgeInsets.all(Constants.kPadding4),
                       child: Icon(
-                        FOSIcons.whatsapp_icon,
+                        FOSIcons.error_icon,
                         size: Constants.kPadding18,
                         color: AppColors.darkErrorRed,
                       ),
                     ),
+                    SizedBox(width: Constants.kPadding8),
                     Expanded(
                       child: Text(
                         kUploadMax4Images,
@@ -363,11 +364,11 @@ class EmptyCaptureWidget extends StatelessWidget {
               padding: const EdgeInsets.all(Constants.kBorderRadius8),
               child: Text(
                 title,
-                style: AppFonts.georamaRegular14,
+                style: AppFonts.georamaSemiBold12,
               ),
             ),
             Tooltip(
-              textStyle: AppFonts.georamaRegular16,
+              textStyle: AppFonts.georamaRegular12,
               decoration:
                   BoxDecoration(color: AppColors.primaryBackgroundWhite),
               message: toolTipText,
@@ -378,8 +379,7 @@ class EmptyCaptureWidget extends StatelessWidget {
               preferBelow: false,
               child: Icon(
                 color: context.getColor(AppColor.secondary_blue),
-                //TODO: - FOSIcons.info_blue,
-                FOSIcons.error_icon,
+                FOSIcons.info_blue,
                 size: Constants.kPadding26,
               ),
             )

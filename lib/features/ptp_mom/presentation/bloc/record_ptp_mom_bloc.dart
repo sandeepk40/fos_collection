@@ -3,9 +3,11 @@ import "dart:convert";
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import "package:flutter/cupertino.dart";
+import "package:fos_collection/features/account_details/data/datasource/remote/account_details_api.dart";
 import "package:fos_collection/features/account_details/data/model/account_details_request_model.dart";
 import "package:fos_collection/features/ptp_mom/data/model/record_ptp_mom_req_model.dart";
 import "package:fos_collection/features/ptp_mom/domain/entities/hpa_number_enity.dart";
+import "package:fos_collection/network/network_service.dart";
 import "package:image_picker/image_picker.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
@@ -16,6 +18,7 @@ import "../../../../core/utils/network_helper.dart";
 import "../../../account_details/domain/entities/contact_address_entity.dart";
 import "../../../account_details/domain/entities/contact_number_entity.dart";
 import "../../../allocated_accountsync/data/repository_impl/ptp_mom_master_data_repository_impl.dart";
+import "../../../allocated_accountsync/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "../../../allocated_accountsync/domain/repository/ptp_mom_master_data_repository.dart";
 import "../../data/datasource/remote/record_ptp_mom_api.dart";
@@ -25,19 +28,21 @@ import "../../domain/entities/record_ptp_mom_entity.dart";
 import "../../domain/repositories/record_ptp_mom_repository.dart";
 
 part 'record_ptp_mom_event.dart';
+
 part 'record_ptp_mom_state.dart';
 
 class RecordPtpMomAlert extends Equatable{
   final bool isSuccess;
   final String title;
   final String description;
+
   const RecordPtpMomAlert(this.isSuccess, this.title, this.description);
 
   @override
   List<Object?> get props => [isSuccess,title,description];
 }
 
-class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
+class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
   late RecordPtpMomRepository recordPtpMomRepository;
   late PTPMOMMasterDataRepository masterDataRepository;
 
@@ -49,7 +54,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
     RecordPtpMomRepository? recordPtpMomRepository,
     HpaNumberEntity? hpaNumberSearchEntity,
     PTPMOMMasterDataRepository? masterDataRepositoryObj,
-  }) : super(RecordPtpMomInitial()) {
+  }) : super(PtpMomFieldChangeState()) {
     if (hpaNumberSearchEntity != null) {
       recordPtpMomEntity.hpaNumberEntity = hpaNumberSearchEntity;
       recordPtpMomEntity.contactEntities =
@@ -59,17 +64,12 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
     }
     masterDataRepository =
         masterDataRepositoryObj ?? PTPMOMMasterDataRepositoryImpl();
-    // recordPtpMomRepository = recordPtpMomRepository ??
-    //     RecordPtpMomRepositoryImpl(
-    //         networkInfo: NetworkConnectivityInfo(),
-    //         accountDetailsApi:
-    //             RecordPtpMomApi(CollectionNetworkClient().dio));
     this.recordPtpMomRepository = recordPtpMomRepository ??
         RecordPtpMomRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
+            recordPtpMomApi: RecordPtpMomApi(CollectionNetworkClient().dio),
             accountDetailsApi:
-                RecordPtpMomApi(DioHelper.getDioClientMockoon()));
-
+                AccountDetailsApi(CollectionNetworkClient().dio));
     on<PtpMomMasterDataEvent>(_getMasterData);
     on<OnSearchIconTapEvent>(_getAccountDetails);
     on<PtpMomFieldChangeEvent>(_getFieldChange);
@@ -77,28 +77,34 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
   }
 
   FutureOr<void> _getMasterData(
-      PtpMomMasterDataEvent event, Emitter<RecordPtpMomState> emit) async {
+      PtpMomMasterDataEvent event, Emitter<PtpMomFieldChangeState> emit) async {
+    emit(state.copyWith(showLoader: true));
     Result<dynamic> result = await masterDataRepository.fetchPtpMomMasterData();
     if (result is Success<PTPMOMMasterDataOfflineEntity>) {
       recordPtpMomEntity.modeOfContact = [kCall, kVisit];
       recordPtpMomEntity.selectModeOfContact = "";
       recordPtpMomEntity.haveYouSeenVehicleOptions = [kYes, kNo];
       recordPtpMomEntity.selectedVehicleSeenOption = "";
-      recordPtpMomEntity.personContactedEntities =
-          result.data.personContactedDataEntity ?? [];
       recordPtpMomEntity.dispositionEntities =
           result.data.dispositionDataEntity ?? [];
-      recordPtpMomEntity.vehicleWithEntities =
-          result.data.vehicleWithDataEntity ?? [];
-      recordPtpMomEntity.proofOfVisitEntities =
-          result.data.proofOfVisitDataEntity ?? [];
+      _updateUIBasedOnFields(emit);
+    } else if (result is Fail) {}
 
+    Result<dynamic> configurationDataResult =
+        await masterDataRepository.fetchPtpMomConfigurationsData();
+    if (configurationDataResult is Success<PTPMOMConfigCollectionsDataEntity>) {
+      recordPtpMomEntity.personContactedEntities =
+          configurationDataResult.data.personContactedDataEntity ?? [];
+      recordPtpMomEntity.vehicleWithEntities =
+          configurationDataResult.data.vehicleWithDataEntity ?? [];
+      recordPtpMomEntity.proofOfVisitEntities =
+          configurationDataResult.data.proofOfVisitDataEntity ?? [];
       _updateUIBasedOnFields(emit);
     } else if (result is Fail) {}
   }
 
   FutureOr<void> _getAccountDetails(
-      OnSearchIconTapEvent event, Emitter<RecordPtpMomState> emit) async {
+      OnSearchIconTapEvent event, Emitter<PtpMomFieldChangeState> emit) async {
     final Result<HpaNumberEntity> result =
         await recordPtpMomRepository.searchAccountDetailsHpaNumber(
             hpaNumber: event.accountDetailsRequestModel?.hpaNumber);
@@ -110,12 +116,14 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
   }
 
   void handleAccountDetailsFailure(
-      Emitter<RecordPtpMomState> emit, Fail failure) {
-    emit(RecordPtpAccountDetailsFailedState(failure.errorMessage ?? ""));
+      Emitter<PtpMomFieldChangeState> emit, Fail failure) {
+    var counter = state.showMessageCounter;
+    emit(state.copyWith(
+        showMessage: failure.errorMessage, showMessageCounter: (counter + 1)));
   }
 
   void handleAccountDetailsSuccess(
-      Emitter<RecordPtpMomState> emit, HpaNumberEntity accEntity) {
+      Emitter<PtpMomFieldChangeState> emit, HpaNumberEntity accEntity) {
     HpaNumberEntity entity = accEntity;
     recordPtpMomEntity.hpaNumberEntity = entity;
     if (entity.contactAddressEntity != null) {
@@ -127,8 +135,8 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
     _updateUIBasedOnFields(emit);
   }
 
-  FutureOr<void> _getFieldChange(
-      PtpMomFieldChangeEvent event, Emitter<RecordPtpMomState> emit) async {
+  FutureOr<void> _getFieldChange(PtpMomFieldChangeEvent event,
+      Emitter<PtpMomFieldChangeState> emit) async {
     switch (event.selectField) {
       case PtpMomFieldSelect.modeOfContact:
         recordPtpMomEntity.selectModeOfContact = event.selectModeOfContact;
@@ -200,6 +208,10 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
         recordPtpMomEntity.selectedVehicleImages =
             event.selectedVehicleImages ?? [];
         break;
+      case PtpMomFieldSelect.deathCertificateImages:
+        recordPtpMomEntity.selectedDeathCertificateImages =
+            event.selectedDeathCertificateImages ?? [];
+        break;
       case PtpMomFieldSelect.proofOfVisit:
         recordPtpMomEntity.selectProofOfVisitEntity =
             event.selectProofOfVisitEntity;
@@ -225,14 +237,14 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
     _updateUIBasedOnFields(emit);
   }
 
-  FutureOr<void> _submitButtonClicked(
-      PtpMomSubmitFieldEvent event, Emitter<RecordPtpMomState> emit) async {
+  FutureOr<void> _submitButtonClicked(PtpMomSubmitFieldEvent event,
+      Emitter<PtpMomFieldChangeState> emit) async {
     PtpMomWhichForm? whichCase = recordPtpMomEntity.whichFormCase();
     RecordPtpMomRequestModel recordPtpMomRequestModel =
         RecordPtpMomRequestModel(
-            modeOfContact: recordPtpMomEntity.selectModeOfContact.toString(),
+            contactMode: recordPtpMomEntity.selectModeOfContact.toString(),
             disposition:
-                recordPtpMomEntity.selectDispositionEntity?.name ?? "");
+                recordPtpMomEntity.selectDispositionEntity?.actionCode ?? "");
     switch (whichCase) {
       case PtpMomWhichForm.promiseToPayCall:
         recordPtpMomRequestModel.ptpAmount = recordPtpMomEntity.amount?.toInt();
@@ -307,12 +319,12 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
         break;
       case PtpMomWhichForm.willNotPayCall:
         recordPtpMomRequestModel.subDisposition =
-            recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
+            recordPtpMomEntity.selectSubDispositionEntity?.actionCode ?? "";
         recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
         break;
       case PtpMomWhichForm.willNotPayVisit:
         recordPtpMomRequestModel.subDisposition =
-            recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
+            recordPtpMomEntity.selectSubDispositionEntity?.actionCode ?? "";
         recordPtpMomRequestModel.personContacted =
             recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
         recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
@@ -335,9 +347,8 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
           recordPtpMomEntity.selectedHaveSeenFIROption == kYes ? true : false;
           if (recordPtpMomEntity.selectedHaveSeenFIROption == kYes &&
               recordPtpMomEntity.selectedFIRImages.isNotEmpty) {
-            recordPtpMomRequestModel.firImage =
-                CommonUtils.convertImagesToBase64(
-                    recordPtpMomEntity.selectedFIRImages);
+            recordPtpMomRequestModel.fir = CommonUtils.convertImagesToBase64(
+                recordPtpMomEntity.selectedFIRImages);
           }
         }
         if (recordPtpMomEntity.selectedVehicleSeenOption == kYes &&
@@ -352,7 +363,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
         break;
       case PtpMomWhichForm.canNotPayVisit:
         recordPtpMomRequestModel.subDisposition =
-            recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
+            recordPtpMomEntity.selectSubDispositionEntity?.actionCode ?? "";
         recordPtpMomRequestModel.personContacted =
             recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
         recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
@@ -375,9 +386,8 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
           recordPtpMomEntity.selectedHaveSeenFIROption == kYes ? true : false;
           if (recordPtpMomEntity.selectedHaveSeenFIROption == kYes &&
               recordPtpMomEntity.selectedFIRImages.isNotEmpty) {
-            recordPtpMomRequestModel.firImage =
-                CommonUtils.convertImagesToBase64(
-                    recordPtpMomEntity.selectedFIRImages);
+            recordPtpMomRequestModel.fir = CommonUtils.convertImagesToBase64(
+                recordPtpMomEntity.selectedFIRImages);
           }
         }
         if (recordPtpMomEntity.selectedVehicleSeenOption == kYes) {
@@ -387,15 +397,31 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
           recordPtpMomRequestModel.vehicleIsWith =
               recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
         }
+        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+            kCustomerExpired) {
+          if (recordPtpMomEntity.selectedDeathCertificateImages.isNotEmpty) {
+            recordPtpMomRequestModel.deathCertificateImage =
+                CommonUtils.convertImagesToBase64(
+                    recordPtpMomEntity.selectedDeathCertificateImages);
+          }
+        }
         break;
       case PtpMomWhichForm.canNotPayCall:
         recordPtpMomRequestModel.subDisposition =
-            recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
+            recordPtpMomEntity.selectSubDispositionEntity?.actionCode ?? "";
         recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
+        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+            kCustomerExpired) {
+          if (recordPtpMomEntity.selectedDeathCertificateImages.isNotEmpty) {
+            recordPtpMomRequestModel.deathCertificateImage =
+                CommonUtils.convertImagesToBase64(
+                    recordPtpMomEntity.selectedDeathCertificateImages);
+          }
+        }
         break;
       case PtpMomWhichForm.customerNonContactableCall:
         recordPtpMomRequestModel.subDisposition =
-            recordPtpMomEntity.selectDispositionEntity?.name ?? "";
+            recordPtpMomEntity.selectSubDispositionEntity?.actionCode ?? "";
         recordPtpMomRequestModel.contactNo =
             recordPtpMomEntity.selectContactEntity?.phoneNumber;
         recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
@@ -404,7 +430,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
         recordPtpMomRequestModel.personContacted =
             recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
         recordPtpMomRequestModel.subDisposition =
-            recordPtpMomEntity.selectDispositionEntity?.name ?? "";
+            recordPtpMomEntity.selectSubDispositionEntity?.actionCode ?? "";
         recordPtpMomRequestModel.address =
             recordPtpMomEntity.selectAddressEntity?.address().toString();
         recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
@@ -467,38 +493,76 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
     }
   }
 
-  void handleRecordPtpMomFailure(Emitter<RecordPtpMomState> emit, Fail result) {
+  void handleRecordPtpMomFailure(
+      Emitter<PtpMomFieldChangeState> emit, Fail result) {
     emit(getCurrentFieldState(
       showLoader: false,
-      recordPtpMomAlert: RecordPtpMomAlert(false, "PTP Failure.",
-          "PTP scheduled for SEP 24 Jun 2023, Wednesday is Failure"),
+      recordPtpMomAlert:
+          RecordPtpMomAlert(false, kPtpFailure, result.errorMessage ?? ""),
     ));
   }
 
-  void handleRecordPtpSuccess(Emitter<RecordPtpMomState> emit,
+  void handleRecordPtpSuccess(Emitter<PtpMomFieldChangeState> emit,
       Success<RecordPtpMomResponseModel> result) {
+    Map<String, dynamic> map = _getDialogData(
+        recordPtpMomEntity.selectDispositionEntity?.name,
+        recordPtpMomEntity.date);
+
     emit(getCurrentFieldState(
       showLoader: false,
-      recordPtpMomAlert: RecordPtpMomAlert(true, "PTP recorded successfully.",
-          "PTP scheduled for SEP 24 Jun 2023, Wednesday"),
+      recordPtpMomAlert: RecordPtpMomAlert(true, map[kTitle], map[kDesc]),
     ));
   }
 
-  void _updateUIBasedOnFields(Emitter<RecordPtpMomState> emit) {
+  Map<String, dynamic> _getDialogData(
+      String? dispositionName, DateTime? selectedDate) {
+    String? selectedDateString =
+        DateTimeHelper.changeDateFormatRecordPtpPopup(selectedDate);
+    Map<String, dynamic> dialogDetailsMap = {};
+    switch (dispositionName) {
+      case kPromiseToPay:
+        dialogDetailsMap = {
+          kTitle: kPtpSuccessMsgTitle,
+          kDesc: "PTP scheduled for\n$selectedDateString"
+        };
+        return dialogDetailsMap;
+      case kPromiseToPayBranch:
+        dialogDetailsMap = {
+          kTitle: kPtpBranchSuccessMsgTitle,
+          kDesc: "PTP scheduled for\n$selectedDateString"
+        };
+        return dialogDetailsMap;
+      case kFollowUp:
+        dialogDetailsMap = {
+          kTitle: kFollowUpSuccessMsgTitle,
+          kDesc: "Follow up scheduled for\n$selectedDateString"
+        };
+        return dialogDetailsMap;
+      case kCanNotPay:
+        dialogDetailsMap = {kTitle: kMomSuccessMsgTitle, kDesc: ""};
+        return dialogDetailsMap;
+      case kWillNotPay:
+        dialogDetailsMap = {kTitle: kMomSuccessMsgTitle, kDesc: ""};
+        return dialogDetailsMap;
+      case kCustomerNonContactble:
+        dialogDetailsMap = {kTitle: kMomSuccessMsgTitle, kDesc: ""};
+        return dialogDetailsMap;
+      default:
+        dialogDetailsMap = {kTitle: kMomSuccessMsgTitle, kDesc: ""};
+        return dialogDetailsMap;
+    }
+  }
+
+  void _updateUIBasedOnFields(Emitter<PtpMomFieldChangeState> emit) {
     bool isValid = validateFields();
     String? error = fieldError?.getError();
     isSubmitEnable = isValid;
-    emit(getCurrentFieldState(showMessage: error));
+    emit(getCurrentFieldState());
   }
 
   bool validateAmount() {
-    var oveDueAmount =
-        (recordPtpMomEntity.hpaNumberEntity?.oveDueAmountInDouble() ?? 0);
-    if (recordPtpMomEntity.amount == null) {
-      return false;
-    } else if (recordPtpMomEntity.amount! > oveDueAmount) {
-      fieldError?.amount =
-          "$kAmountCanNotBeMoreThanOverdue ${recordPtpMomEntity.hpaNumberEntity?.overDueAmount ?? ""}";
+    if (recordPtpMomEntity.amount == null || recordPtpMomEntity.amount == 0) {
+      fieldError?.amount = kAmountCanNotEmpty;
       return false;
     }
     return true;
@@ -675,6 +739,34 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
     }
   }
 
+  bool validatePromisePayVisit() {
+    bool isAmountValid = validateAmount();
+    bool isDateValid = validatePTPDate();
+    bool isAddressValid = validateAddress();
+    if ((state.selectModeOfContact == kVisit &&
+            state.selectDispositionEntity?.name == kPromiseToPay &&
+            state.hpaNumberEntity?.contractStatus == kDL) ||
+        (state.selectModeOfContact == kVisit &&
+            state.selectDispositionEntity?.name == kPromiseToPay &&
+            (state.hpaNumberEntity?.repoStatus ==
+                    kRepossessionAndPoliceIntimation ||
+                state.hpaNumberEntity?.repoStatus ==
+                    kRepossessionPostIntimationToCustomer ||
+                state.hpaNumberEntity?.repoStatus ==
+                    kRepossessionVehicleDisposed ||
+                state.hpaNumberEntity?.repoStatus ==
+                    kSurrenderRepossessionAndPoliceIntimation ||
+                state.hpaNumberEntity?.repoStatus ==
+                    kSurrenderPostIntimationToCustomer ||
+                state.hpaNumberEntity?.repoStatus ==
+                    kSurrenderVehicleDisposed))) {
+      return isAmountValid && isDateValid && isAddressValid;
+    } else {
+      bool isVehicleValid = validateVehicleWith();
+      return isAmountValid && isDateValid && isAddressValid && isVehicleValid;
+    }
+  }
+
   bool validateFields() {
     // Validation for showing error below.
     fieldError = PtpMomFieldError();
@@ -696,11 +788,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
         bool isContactValid = validateContact();
         return isDateValid && isContactValid;
       case PtpMomWhichForm.promiseToPayVisit:
-        bool isAmountValid = validateAmount();
-        bool isDateValid = validatePTPDate();
-        bool isAddressValid = validateAddress();
-        bool isVehicleValid = validateVehicleWith();
-        return isAmountValid && isDateValid && isAddressValid && isVehicleValid;
+        return validatePromisePayVisit();
       case PtpMomWhichForm.promiseToPayWalkInBranchVisit:
         bool isAmountValid = validateAmount();
         bool isDateValid = validatePTPDate();
@@ -729,7 +817,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
         }
         if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
             kDoorLocked) {
-          validationsForDoorLocked();
+          return validationsForDoorLocked();
         }
         if (isHaveYouSeenTheVehicleValid) {
           bool isVehicleValid = validateVehicleWith();
@@ -842,6 +930,8 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, RecordPtpMomState> {
       proofOfVisitEntities: recordPtpMomEntity.proofOfVisitEntities,
       selectProofOfVisitEntity: recordPtpMomEntity.selectProofOfVisitEntity,
       selectedVehicleImages: recordPtpMomEntity.selectedVehicleImages,
+      selectedDeathCertificateImages:
+          recordPtpMomEntity.selectedDeathCertificateImages,
       selectedInsuranceClaimFormImages:
           recordPtpMomEntity.selectedInsuranceClaimFormImages,
       selectedProofOfImages: recordPtpMomEntity.selectedProofOfImages,

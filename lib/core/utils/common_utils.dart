@@ -1,7 +1,8 @@
 import "dart:convert";
 import "dart:io";
-
+import "package:flutter/material.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
+import "package:fos_collection/features/ptp_mom/presentation/bloc/record_ptp_mom_bloc.dart";
 import "package:image_picker/image_picker.dart";
 
 import "../collection_enums.dart";
@@ -77,12 +78,15 @@ class CommonUtils {
         return PTPMoMFields.haveYouSeenInsuranceClaimForm;
       case kHaveYouSeenFIR:
         return PTPMoMFields.haveYouSeenFIR;
+      case kDeathCertificate:
+        return PTPMoMFields.deathCertificate;
       default:
         return PTPMoMFields.none;
     }
   }
 
-  static Map<String, dynamic> recordPTPUIControlsList() {
+  static Map<String, dynamic> recordPTPUIControlsList(
+      PtpMomFieldChangeState state) {
     final Map<String, dynamic> uiControls = Map<String, dynamic>();
     uiControls[kPromiseToPay + kCallText] = [
       kAmount,
@@ -91,14 +95,40 @@ class CommonUtils {
       kChooseAddress,
       kAddComments
     ];
-    uiControls[kPromiseToPay + kVisitText] = [
-      kAmount,
-      kPtpDate,
-      kTime,
-      kChooseAddress,
-      kAddComments,
-      kHaveYouSeenVehicle,
-    ];
+    if ((state.selectModeOfContact == kVisit &&
+            state.selectDispositionEntity?.name == kPromiseToPay &&
+            state.hpaNumberEntity?.contractStatus == kDL) ||
+        (state.selectModeOfContact == kVisit &&
+            state.selectDispositionEntity?.name == kPromiseToPay &&
+            (state.hpaNumberEntity?.repoStatus ==
+                    kRepossessionAndPoliceIntimation ||
+                state.hpaNumberEntity?.repoStatus ==
+                    kRepossessionPostIntimationToCustomer ||
+                state.hpaNumberEntity?.repoStatus ==
+                    kRepossessionVehicleDisposed ||
+                state.hpaNumberEntity?.repoStatus ==
+                    kSurrenderRepossessionAndPoliceIntimation ||
+                state.hpaNumberEntity?.repoStatus ==
+                    kSurrenderPostIntimationToCustomer ||
+                state.hpaNumberEntity?.repoStatus ==
+                    kSurrenderVehicleDisposed))) {
+      uiControls[kPromiseToPay + kVisitText] = [
+        kAmount,
+        kPtpDate,
+        kTime,
+        kChooseAddress,
+        kAddComments,
+      ];
+    } else {
+      uiControls[kPromiseToPay + kVisitText] = [
+        kAmount,
+        kPtpDate,
+        kTime,
+        kChooseAddress,
+        kAddComments,
+        kHaveYouSeenVehicle,
+      ];
+    }
     uiControls[kPromiseToPayBranch + kCallText] = [
       kAmount,
       kPtpDate,
@@ -153,6 +183,19 @@ class CommonUtils {
       kAddComments,
       kRequestSuperVisorVisit,
     ];
+
+    if (subDisposition == kCustomerExpired) {
+      uiControls[kCanNotPay + kVisitText] = [
+        kAddComments,
+        kDeathCertificate,
+        kHaveYouSeenVehicle,
+      ];
+
+      uiControls[kCanNotPay + kCallText] = [
+        kAddComments,
+        kDeathCertificate,
+      ];
+    }
 
     if (subDisposition == kVehicleSeized) {
       uiControls[kWillNotPay + kVisitText] = [
@@ -228,8 +271,26 @@ class CommonUtils {
     return uiControls;
   }
 
-  static List<String> getControlsList(String key) {
-    Map<String, dynamic> uiControls = recordPTPUIControlsList();
+  static void showSnackBar(String message, BuildContext context) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Padding(
+          padding: const EdgeInsets.all(2.0),
+          child: Text(
+            message,
+            style: Theme.of(context)
+                .textTheme
+                .titleMedium
+                ?.copyWith(color: Colors.white),
+          ),
+        ),
+      ),
+    );
+  }
+
+  static List<String> getControlsList(
+      String key, PtpMomFieldChangeState state) {
+    Map<String, dynamic> uiControls = recordPTPUIControlsList(state);
     return uiControls[key]?.cast<String>() ?? [];
   }
 

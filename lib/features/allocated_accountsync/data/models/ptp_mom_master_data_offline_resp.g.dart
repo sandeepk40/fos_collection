@@ -37,27 +37,12 @@ PTPMOMMasterDataOfflineDataResp _$PTPMOMMasterDataOfflineDataRespFromJson(
           ?.map((e) => DispositionDataOfflineModelResp.fromJson(
               e as Map<String, dynamic>))
           .toList(),
-      personContactedData: (json['personContacted'] as List<dynamic>?)
-          ?.map((e) => PTPMOMCommonDataOfflineModelResp.fromJson(
-              e as Map<String, dynamic>))
-          .toList(),
-      vehicleWithData: (json['vehicleWith'] as List<dynamic>?)
-          ?.map((e) => PTPMOMCommonDataOfflineModelResp.fromJson(
-              e as Map<String, dynamic>))
-          .toList(),
-      proofOfVisitData: (json['proofOfVisit'] as List<dynamic>?)
-          ?.map((e) => PTPMOMCommonDataOfflineModelResp.fromJson(
-              e as Map<String, dynamic>))
-          .toList(),
     );
 
 Map<String, dynamic> _$PTPMOMMasterDataOfflineDataRespToJson(
         PTPMOMMasterDataOfflineDataResp instance) =>
     <String, dynamic>{
       'disposition': instance.dispositionData,
-      'personContacted': instance.personContactedData,
-      'vehicleWith': instance.vehicleWithData,
-      'proofOfVisit': instance.proofOfVisitData,
     };
 
 DispositionDataOfflineModelResp _$DispositionDataOfflineModelRespFromJson(
@@ -93,16 +78,4 @@ Map<String, dynamic> _$SubDispositionDataOfflineModelRespToJson(
       'name': instance.name,
       'actionCode': instance.actionCode,
       'contactMode': instance.contactMode,
-    };
-
-PTPMOMCommonDataOfflineModelResp _$PTPMOMCommonDataOfflineModelRespFromJson(
-        Map<String, dynamic> json) =>
-    PTPMOMCommonDataOfflineModelResp(
-      name: json['name'] as String?,
-    );
-
-Map<String, dynamic> _$PTPMOMCommonDataOfflineModelRespToJson(
-        PTPMOMCommonDataOfflineModelResp instance) =>
-    <String, dynamic>{
-      'name': instance.name,
     };

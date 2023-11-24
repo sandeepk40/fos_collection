@@ -33,6 +33,7 @@ enum PtpMomFieldSelect {
   vehicleWith,
   vehicleImages,
   insuranceClaimFormImages,
+  deathCertificateImages,
   firImages,
   proofOfVisit,
   haveSeenInsuranceClaimForm,
@@ -45,7 +46,7 @@ enum PtpMomFieldSelect {
 class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
   final PtpMomFieldSelect? selectField;
   final String? selectModeOfContact;
-  final PTPMOMCommonDataOfflineModelEntity? selectPersonContactedEntity;
+  final ConfigurationsDataCommonEntity? selectPersonContactedEntity;
   final DispositionDataOfflineModelEntity? selectDispositionEntity;
   final SubDispositionDataOfflineModelEntity? selectSubDispositionEntity;
   final double? amount;
@@ -58,12 +59,13 @@ class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
   final String? selectHaveSeenOption;
   final String? selectHaveSeenInsuranceFormOption;
   final String? selectHaveYouSeenFIROption;
-  final PTPMOMCommonDataOfflineModelEntity? selectVehicleEntity;
-  final PTPMOMCommonDataOfflineModelEntity? selectProofOfVisitEntity;
+  final ConfigurationsDataCommonEntity? selectVehicleEntity;
+  final ConfigurationsDataCommonEntity? selectProofOfVisitEntity;
   final List<XFile>? selectedVehicleImages;
   final List<XFile>? selectedInsuranceClaimFormImages;
   final List<XFile>? selectedProofOfImages;
   final List<XFile>? selectedFIRImages;
+  final List<XFile>? selectedDeathCertificateImages;
   final bool? isSupervisorVisit;
 
   PtpMomFieldChangeEvent({
@@ -88,7 +90,8 @@ class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
     this.selectedInsuranceClaimFormImages,
     this.selectedProofOfImages,
     this.selectedFIRImages,
-    this.isSupervisorVisit
+    this.selectedDeathCertificateImages,
+    this.isSupervisorVisit,
   });
 
   @override
@@ -115,6 +118,7 @@ class PtpMomFieldChangeEvent extends RecordPtpMomEvent {
         selectProofOfVisitEntity,
         selectHaveYouSeenFIROption,
         selectedFIRImages,
+        selectedDeathCertificateImages,
         isSupervisorVisit
       ];
 }

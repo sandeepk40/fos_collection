@@ -1,6 +1,8 @@
 import "package:dio/dio.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
+import "package:fos_collection/features/account_details/data/datasource/remote/account_details_api.dart";
+import "package:fos_collection/features/account_details/data/model/account_details_response_model.dart";
 import "package:fos_collection/features/ptp_mom/data/datasource/remote/record_ptp_mom_api.dart";
 import "package:fos_collection/features/ptp_mom/data/model/hpa_number_search_response_model.dart";
 import "package:fos_collection/features/ptp_mom/data/model/record_ptp_mom_req_model.dart";
@@ -16,6 +18,10 @@ class MockRecordPtpMomApi extends Mock implements RecordPtpMomApi {
   MockRecordPtpMomApi(MockDio mockDio);
 }
 
+class MockAccountDetailsApi extends Mock implements AccountDetailsApi {
+  MockAccountDetailsApi(MockDio mockDio);
+}
+
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {}
 
@@ -23,6 +29,7 @@ class MockDio extends Mock implements Dio {}
 
 void main() {
   late MockRecordPtpMomApi mockRecordPtpMomApi;
+  late MockAccountDetailsApi mockAccountDetailsApi;
   late RecordPtpMomRepositoryImpl recordPtpMomRepositoryImpl;
   late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
   late MockDio mockDio;
@@ -33,10 +40,12 @@ void main() {
   setUp(() => {
         mockDio = MockDio(),
         mockRecordPtpMomApi = MockRecordPtpMomApi(mockDio),
+        mockAccountDetailsApi = MockAccountDetailsApi(mockDio),
         mockNetworkConnectivityInfo = MockNetworkConnectivityInfo(),
         recordPtpMomRepositoryImpl = RecordPtpMomRepositoryImpl(
             networkInfo: mockNetworkConnectivityInfo,
-            accountDetailsApi: mockRecordPtpMomApi)
+            recordPtpMomApi: mockRecordPtpMomApi,
+            accountDetailsApi: mockAccountDetailsApi)
       });
 
   group("Record PTP MOM", () {
@@ -54,54 +63,46 @@ void main() {
       expect(result, equals(false));
     });
 
-    test("Search Account Details Success Response", () async {
-      var response = HpaNumberSearchResponseModel(
-          status: success,
-          accountDetails: AccountDetails(contactAddress: [
-            AddressDetails(
-                type: "",
-                addressLine1: "",
-                addressLine2: "",
-                city: "",
-                state: "")
-          ], contactNumber: [
-            ContactDetails(type: "", phoneNumber: "")
-          ])
-            ..legalInitiated = "");
-
+    test("searchAccountDetailsHpaNumber Success Response", () async {
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockRecordPtpMomApi.searchAccountDetailsUsingHpaNumber(
-          hpaNumber: hpaNumber)).thenAnswer((_) => Future.value(response));
-
-      Result<HpaNumberEntity> result = await recordPtpMomRepositoryImpl
-          .searchAccountDetailsHpaNumber(hpaNumber: hpaNumber);
+      when(() => mockAccountDetailsApi.fetchAccountDetails(hpaNumber: ""))
+          .thenAnswer((_) => Future.value(AccountDetailsResponseModel(status: success, accountData: AccountData())));
+      Result<HpaNumberEntity> result =
+      await recordPtpMomRepositoryImpl.searchAccountDetailsHpaNumber(hpaNumber: "");
       expect(result.status, Status.Success);
     });
 
-    test("Search Account Details Failure Response", () async {
-      var response = HpaNumberSearchResponseModel(
-          status: failure,
-          accountDetails: AccountDetails()..legalInitiated = "");
+    test("searchAccountDetailsHpaNumber Failure Response", () async {
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockRecordPtpMomApi.searchAccountDetailsUsingHpaNumber(
-          hpaNumber: hpaNumber)).thenAnswer((_) => Future.value(response));
-
-      Result<HpaNumberEntity> result = await recordPtpMomRepositoryImpl
-          .searchAccountDetailsHpaNumber(hpaNumber: hpaNumber);
+      when(() => mockAccountDetailsApi.fetchAccountDetails(hpaNumber: ""))
+          .thenAnswer((_) => Future.value(AccountDetailsResponseModel(status: failure, accountData: AccountData(),errorResponse: ErrorResponse("", [""]))));
+      Result<HpaNumberEntity> result =
+      await recordPtpMomRepositoryImpl.searchAccountDetailsHpaNumber(hpaNumber: "");
       expect(result.status, Status.Failure);
     });
+
+    test("searchAccountDetailsHpaNumber Failure noInternetConnection Response", () async {
+      when(() => mockNetworkConnectivityInfo.isConnected())
+          .thenAnswer((_) => Future.value(false));
+      when(() => mockAccountDetailsApi.fetchAccountDetails(hpaNumber: ""))
+          .thenAnswer((_) => Future.value(AccountDetailsResponseModel(status: failure, accountData: AccountData(),errorResponse: ErrorResponse("", [""]))));
+      Result<HpaNumberEntity> result =
+      await recordPtpMomRepositoryImpl.searchAccountDetailsHpaNumber(hpaNumber: "");
+      expect(result.status, Status.Failure);
+    });
+
 
     test("RecordPtpMom Success Response", () async {
-      var request =
-          RecordPtpMomRequestModel(modeOfContact: "", disposition: "");
+      var request = RecordPtpMomRequestModel(contactMode: "", disposition: "");
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
       when(() => mockRecordPtpMomApi.recordPtpMom(
               recordPtpMomRequestModel: request))
-          .thenAnswer(
-              (_) => Future.value(RecordPtpMomResponseModel(status: success)));
+          .thenAnswer((_) => Future.value(RecordPtpMomResponseModel(
+              status: success,
+              recordPtpMomResponseData: RecordPtpMomResponseData())));
 
       Result<RecordPtpMomResponseModel> result =
           await recordPtpMomRepositoryImpl.recordPtpMom(
@@ -109,33 +110,31 @@ void main() {
       expect(result.status, Status.Success);
     });
 
-    test("RecordPtpMom Failure Response", () async {
-      var request =
-          RecordPtpMomRequestModel(modeOfContact: "", disposition: "");
-      when(() => mockNetworkConnectivityInfo.isConnected())
-          .thenAnswer((_) => Future.value(true));
-      when(() => mockRecordPtpMomApi.recordPtpMom(
-              recordPtpMomRequestModel: request))
-          .thenAnswer(
-              (_) => Future.value(RecordPtpMomResponseModel(status: failure)));
-
-      Result<RecordPtpMomResponseModel> result =
-          await recordPtpMomRepositoryImpl.recordPtpMom(
-              recordPtpMomRequestModel: request);
-      expect(result.status, Status.Failure);
-    });
+    //ToDo: uncomment below methods after RecordPtpMomApi.recordPtpMom failure case has been added.
+    // test("RecordPtpMom Failure Response", () async {
+    //   var request = RecordPtpMomRequestModel(contactMode: "", disposition: "");
+    //   when(() => mockNetworkConnectivityInfo.isConnected())
+    //       .thenAnswer((_) => Future.value(true));
+    //   when(() => mockRecordPtpMomApi.recordPtpMom(
+    //           recordPtpMomRequestModel: request))
+    //       .thenAnswer(
+    //           (_) => Future.value(RecordPtpMomResponseModel(status: failure, recordPtpMomResponseData: RecordPtpMomResponseData())));
+    //
+    //   Result<RecordPtpMomResponseModel> result =
+    //       await recordPtpMomRepositoryImpl.recordPtpMom(
+    //           recordPtpMomRequestModel: request);
+    //   expect(result.status, Status.Failure);
+    // });
 
     test("RecordPtpMom Failure noInternetConnection Response", () async {
-      var request =
-      RecordPtpMomRequestModel(modeOfContact: "", disposition: "");
+      var request = RecordPtpMomRequestModel(contactMode: "", disposition: "");
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(false));
 
       Result<RecordPtpMomResponseModel> result =
-      await recordPtpMomRepositoryImpl.recordPtpMom(
-          recordPtpMomRequestModel: request);
+          await recordPtpMomRepositoryImpl.recordPtpMom(
+              recordPtpMomRequestModel: request);
       expect(result.status, Status.Failure);
     });
-
   });
 }

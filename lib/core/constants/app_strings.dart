@@ -162,6 +162,7 @@ const String kCustomerNotTrackableAndVehicleTraceable =
 const String kDoorLocked = "Door locked";
 const String kAmountCanNotBeMoreThanOverdue =
     "PTP amt. cannot be more than overdue amt.";
+const String kAmountCanNotEmpty = "PTP amt. cannot be empty.";
 const String kOther = "Other";
 const String kInsuranceClaimPending = "Insurance claim pending";
 const String kSeenInsuranceClaimForm = "Have you seen insurance claim form?";
@@ -172,9 +173,38 @@ const String kHaveYouSeenFIR = "Have you seen the FIR?";
 const String kFIR = "FIR";
 const String kInsuranceImageToolTip =
     "Acceptable file formats: .jpeg, .png. Maximum size per image: 2 MB";
+const String kCustomerExpired = "Customer expired";
+const String kDeathCertificate = "Capture death certificate";
 const String kCustomerShifted = "Customer shifted";
 const String kAddressNotFoundText = "Address not found";
-const String kCustomerAndVehicleNotTraceable = "Customer and Vehicle not traceable";
+const String kCustomerAndVehicleNotTraceable =
+    "Customer and Vehicle not traceable";
+const String kBFE = "BFE";
+const String kVehicleWithKey = "VehicleWith";
+const String kProofOfVisitKey = "ProofOfVisit";
+const String kPersonContactedKey = "PersonContacted";
+const String kTitle = "title";
+const String kDesc = "description";
+const String kMomSuccessMsgTitle = "MOM recorded successfully.";
+const String kFollowUpSuccessMsgTitle = "Follow up scheduled successfully.";
+const String kPtpBranchSuccessMsgTitle =
+    "Branch location link sent and PTP recorded successfully.";
+const String kPtpSuccessMsgTitle = "PTP recorded successfully.";
+const String kDL = "DL";
+const String kRepossessionAndPoliceIntimation =
+    "Repossession: Repossession and police intimation done";
+const String kRepossessionPostIntimationToCustomer =
+    "Repossession: Post intimation to customer";
+const String kRepossessionVehicleDisposed = "Repossession: Vehicle disposed";
+const String kSurrenderRepossessionAndPoliceIntimation =
+    "Surrender: Repossession and police intimation done";
+const String kSurrenderPostIntimationToCustomer =
+    "Surrender: Post intimation to customer";
+const String kSurrenderVehicleDisposed = "Surrender: Vehicle disposed";
+const String kTakeLegalAction = "Take legal action";
+const String kStartEarlyRepossession = "Start early repossession";
+const String kVehicleAccident = "Vehicle accident";
+const String kInsuranceClaimRejected = "Insurance claim rejected";
 
 //Address Types:
 const String kOffice = "OFFICE";
@@ -182,6 +212,12 @@ const String kPermanent = "PERMANENT";
 const String kCurrentAddress = "CURRENT";
 const String kRegistered = "Registered";
 const String kBusiness = "Business";
+
+const String kOfficeCaption = "Office Address";
+const String kPermanentCaption = "Permanent Address";
+const String kCurrentAddressCaption = "Current Address";
+const String kRegisteredCaption = "Registered Address";
+const String kBusinessCaption = "Business Address";
 
 const String kFilterAndSort = "Filter & Sort";
 const String kApply = "Apply";
@@ -271,6 +307,12 @@ const String kPrimary = "PRIMARYMOBILENO";
 const String kAlternateNumber = "ALTERNATEMOBILENO";
 const String kMobile = "Mobile";
 
+const String kPrimaryCaption = "Primary mobile number";
+const String kAlternateNumberCaption = "Alternate Mobile number";
+const String kMobileCaption = "Mobile number";
+const String kOfficeNumberCaption = "Office Number";
+const String kRepresentativeMobileNoCaption = "Representative Number";
+
 //Filters
 const String afcText = "AFC";
 const String rollBackText = "Rollback";
@@ -296,3 +338,5 @@ const String lastTwoMonthNoMovementText = "Last 2 months no movement";
 const String frequencyText = "Frequency of payments";
 const String lastThreeMonthNoMovementText = "Last 3 months no movement";
 const String noInternetConnection = "No Internet Connection";
+const String kPtpFailure = "PTP Failure.";
+const String kPtpRecordedSuccessfully = "PTP recorded successfully.";

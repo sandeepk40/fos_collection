@@ -82,7 +82,7 @@ class _CollectionHomeScreenState extends State<CollectionHomeScreen> {
                                 MaterialPageRoute(builder: (context) {
                               return BlocProvider(
                                 create: (context) => LandingPageBloc(),
-                                child: HomeScreen(),
+                                child: HomeScreen(appBuildNumber: databaseSchemaVersion),
                               );
                             }));
                           },

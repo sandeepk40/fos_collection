@@ -6,6 +6,7 @@ import "package:dls/colors/app_colors.dart";
 import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/landing/presentation/bloc/landing/landing_page_bloc.dart";
 import "package:fos_collection/features/landing/presentation/ui/screens/home.dart";
@@ -14,13 +15,27 @@ import 'package:fos_collection/core/components/bottom_navigation_bar.dart';
 import "../../bloc/home/home_screen_bloc.dart";
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({Key? key}) : super(key: key);
+
+  final int appBuildNumber;
+
+  const HomeScreen({Key? key, required this.appBuildNumber}) : super(key: key);
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+
+  @override
+  void initState() {
+    super.initState();
+    updateAppInfo();
+  }
+
+  void updateAppInfo() {
+    databaseSchemaVersion = widget.appBuildNumber;
+  }
+
   int _selectedIndex = 0;
 
   final List<Widget> _widgetOptions = <Widget>[

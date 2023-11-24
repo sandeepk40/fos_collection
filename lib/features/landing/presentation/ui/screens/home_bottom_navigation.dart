@@ -11,6 +11,8 @@ import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/landing/presentation/bloc/landing/landing_page_bloc.dart";
 import "package:fos_collection/features/landing/presentation/ui/screens/home.dart";
 import 'package:fos_collection/core/components/bottom_navigation_bar.dart';
+import "package:fos_collection/features/ptp_mom/presentation/bloc/record_ptp_mom_bloc.dart";
+import "package:fos_collection/features/ptp_mom/presentation/ui/record_ptp_mom_screen.dart";
 
 import "../../bloc/home/home_screen_bloc.dart";
 
@@ -96,9 +98,21 @@ class _HomeScreenState extends State<HomeScreen> {
                   bottomListItems: bottomList,
                   selectedIndex: state.tabIndex,
                   onTapped: (index) {
-                    _selectedIndex = index;
-                    BlocProvider.of<LandingPageBloc>(context)
-                        .add(TabChange(tabIndex: index));
+                    if(index == 1){
+                      Navigator.push(context,
+                          MaterialPageRoute(builder: (context) {
+                            return BlocProvider(
+                              create: (context) => RecordPtpMomBloc(),
+                              child: RecordPtpMomScreen(
+                                isFromLandingPage: true,
+                              ),
+                            );
+                          }));
+                    }else{
+                      _selectedIndex = index;
+                      BlocProvider.of<LandingPageBloc>(context)
+                          .add(TabChange(tabIndex: index));
+                    }
                   },
                 ),
                 Positioned(

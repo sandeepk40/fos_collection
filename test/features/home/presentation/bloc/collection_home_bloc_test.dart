@@ -56,16 +56,21 @@ void main() {
         .thenAnswer((_) => Future.value(null));
     when(() => mockPTPMOMMasterDataRepositoryImpl.fetchPtpMomMasterData())
         .thenAnswer((_) => Future.value(null));
+    when(() => mockPTPMOMMasterDataRepositoryImpl.fetchPtpMomConfigurationsData())
+        .thenAnswer((_) => Future.value(null));
 
     //action
     bloc.add(StartAccountSyncEvent());
     await untilCalled(() => mockAllocatedAccountSyncManager.startAccountSync());
     await untilCalled(
         () => mockPTPMOMMasterDataRepositoryImpl.fetchPtpMomMasterData());
+    await untilCalled(
+            () => mockPTPMOMMasterDataRepositoryImpl.fetchPtpMomConfigurationsData());
 
     //assert
     verify(() => mockAllocatedAccountSyncManager.startAccountSync());
     verify(() => mockPTPMOMMasterDataRepositoryImpl.fetchPtpMomMasterData());
+    verify(() => mockPTPMOMMasterDataRepositoryImpl.fetchPtpMomConfigurationsData());
   });
 
   test(
@@ -77,6 +82,8 @@ void main() {
     when(() => mockAllocatedAccountSyncManager.startAccountSync())
         .thenAnswer((_) => Future.value(null));
     when(() => mockPTPMOMMasterDataRepositoryImpl.fetchPtpMomMasterData())
+        .thenAnswer((_) => Future.value(null));
+    when(() => mockPTPMOMMasterDataRepositoryImpl.fetchPtpMomConfigurationsData())
         .thenAnswer((_) => Future.value(null));
 
     //assert Later

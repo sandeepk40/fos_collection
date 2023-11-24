@@ -1,4 +1,3 @@
-import "package:dio/dio.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/allocated_accountsync/data/datasource/ptp_mom_master_data_api.dart";
 import "package:fos_collection/features/allocated_accountsync/data/datasource/ptp_mom_master_data_db_source_impl.dart";
@@ -9,7 +8,6 @@ import "package:fos_collection/features/allocated_accountsync/domain/entities/pt
 import "package:fos_collection/features/allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "package:fos_collection/features/allocated_accountsync/domain/repository/ptp_mom_master_data_repository.dart";
 import "package:network/repository/models/result.dart";
-import "../../../../core/utils/network_helper.dart";
 import "../../../../network/network_service.dart";
 import "../models/ptp_mom_master_data_offline_resp.dart";
 
@@ -46,7 +44,7 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
             final dispositionDataResult = _pTPMOMMasterDataDBSource
                 .storeDispositionData(dispositionDbModel);
             if (!dispositionDataResult) {
-              return Result.apiFailure("Disposition Storage Failure");
+              return Result.apiFailure(kDispositionStorageFailure);
             }
             return Result.success(
                 PTPMOMMasterDataOfflineEntity(dispositionEntity));
@@ -111,8 +109,7 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
             final configCollectionsDataResult = _pTPMOMMasterDataDBSource
                 .storeConfigCollectionsData(configCollectionsDbModel);
             if (!configCollectionsDataResult) {
-              return Result.apiFailure(
-                  "Config CollectionsData Storage Failure");
+              return Result.apiFailure(kConfigCollectionsDataStorageFailure);
             }
             return Result.success(PTPMOMConfigCollectionsDataEntity(
                 configDataEntity: configCollectionsEntity,
@@ -155,8 +152,7 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
           .firstWhere((element) => element.configName == configName);
       return configDB.configValues
               .map((e) => ConfigurationsDataCommonEntity(e))
-              .toList() ??
-          [];
+              .toList();
     }
     return [];
   }

@@ -450,8 +450,8 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
           recordPtpMomRequestModel.visitTypeProof =
               recordPtpMomEntity.selectProofOfVisitEntity?.name ?? "";
           if (recordPtpMomEntity.selectProofOfVisitEntity?.name == kOther) {
-            recordPtpMomRequestModel.comments =
-                recordPtpMomEntity.selectProofOfVisitEntity?.name ?? "";
+            recordPtpMomRequestModel.mentionText =
+                recordPtpMomEntity.mentionText ?? "";
           }
           recordPtpMomRequestModel.imageProof =
               CommonUtils.convertImagesToBase64(
@@ -792,8 +792,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
       case PtpMomWhichForm.promiseToPayWalkInBranchCall:
         bool isAmountValid = validateAmount();
         bool isDateValid = validatePTPDate();
-        bool isAddressValid = validateAddress();
-        return isAmountValid && isDateValid && isAddressValid;
+        return isAmountValid && isDateValid;
       case PtpMomWhichForm.followupCall:
         bool isDateValid = validatePTPDate();
         bool isContactValid = validateContact();

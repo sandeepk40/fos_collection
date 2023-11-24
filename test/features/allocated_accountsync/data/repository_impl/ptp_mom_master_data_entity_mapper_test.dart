@@ -1,21 +1,21 @@
 import "dart:convert";
 
 import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/features/allocated_accountsync/data/models/ptp_mom_config_collections_data_db.dart";
+import "package:fos_collection/features/allocated_accountsync/data/models/ptp_mom_config_collections_data_response.dart";
 import "package:fos_collection/features/allocated_accountsync/data/models/ptp_mom_disposition_data_db.dart";
 import "package:fos_collection/features/allocated_accountsync/data/models/ptp_mom_master_data_offline_resp.dart";
-import "package:fos_collection/features/allocated_accountsync/data/models/ptp_mom_person_contact_data_db.dart";
-import "package:fos_collection/features/allocated_accountsync/data/models/ptp_mom_proof_of_visit_data_db.dart";
-import "package:fos_collection/features/allocated_accountsync/data/models/ptp_mom_vehicle_with_data_db.dart";
 import "package:fos_collection/features/allocated_accountsync/data/repository_impl/ptp_mom_master_data_entity_mapper.dart";
+import "package:fos_collection/features/allocated_accountsync/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "package:fos_collection/features/allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
 
 void main() {
-  String jsonString = """{
+  String masterDataString = """{
   "status": "success",
-  "errorCode":"",
-  "errorMessages":{
-    "code":"",
-    "messages":[]
+  "errorCode": "",
+  "errorMessages": {
+    "code": "",
+    "messages": []
   },
   "data":{
   "disposition": [
@@ -97,92 +97,182 @@ void main() {
         {
           "name": "Awaiting payment from principal",
 		  "actionCode":"WNP_AWAITINGPAY",
-          "contactMode": "Both"
+          "contactMode": "Call"
+        },
+         {
+          "name": "Awaiting payment from principal",
+		  "actionCode":"WNP_AWAITINGPAY",
+          "contactMode": "Visit"
         },
         {
           "name": "Crop loss/Harvest loss",
 		  "actionCode":"WNP_CROPLOSS",
-          "contactMode": "Both"
+          "contactMode": "Call"
+        },
+         {
+          "name": "Crop loss/Harvest loss",
+		  "actionCode":"WNP_CROPLOSS",
+          "contactMode": "Visit"
         },
         {
           "name": "Customer critically ill",
 		  "actionCode":"WNP_ILLNESS",
-          "contactMode": "Both"
+          "contactMode": "Call"
+        },
+         {
+          "name": "Customer critically ill",
+		  "actionCode":"WNP_ILLNESS",
+          "contactMode": "Visit"
         },
         {
           "name": "Customer has sub leased the vehicle",
 		  "actionCode":"WNP_SUBLEASE",
-          "contactMode": "Both"
+          "contactMode": "Call"
+        },
+        {
+          "name": "Customer has sub leased the vehicle",
+		  "actionCode":"WNP_SUBLEASE",
+          "contactMode": "Visit"
         },
         {
           "name": "Customer in Jail",
 		  "actionCode":"WNP_JAILED",
-          "contactMode": "Both"
+          "contactMode": "Call"
+        },
+        {
+          "name": "Customer in Jail",
+		  "actionCode":"WNP_JAILED",
+          "contactMode": "Visit"
         },
         {
           "name": "Customer wants to settle",
 		  "actionCode":"WNP_SETTLEMENT",
-          "contactMode": "Both"
+          "contactMode": "Call"
+        },
+        {
+          "name": "Customer wants to settle",
+		  "actionCode":"WNP_SETTLEMENT",
+          "contactMode": "Visit"
         },
         {
           "name": "Dispute with Dealer/OEM",
 		  "actionCode":"WNP_DEALERDISP",
-          "contactMode": "Both"
+          "contactMode": "Call"
+        },
+         {
+          "name": "Dispute with Dealer/OEM",
+		  "actionCode":"WNP_DEALERDISP",
+          "contactMode": "Visit"
         },
         {
           "name": "Dispute with MMFSL",
 		  "actionCode":"WNP_DEALERMMFSL",
-          "contactMode": "Both"
+          "contactMode": "Call"
+        },
+        {
+          "name": "Dispute with MMFSL",
+		  "actionCode":"WNP_DEALERMMFSL",
+          "contactMode": "Visit"
         },
         {
           "name": "Insurance claim pending",
 		  "actionCode":"WNP_INSPEND",
-          "contactMode": "Both"
+          "contactMode": "Call"
+        },
+        {
+          "name": "Insurance claim pending",
+		  "actionCode":"WNP_INSPEND",
+          "contactMode": "Visit"
         },
         {
           "name": "Insurance claim rejected",
 		  "actionCode":"WNP_INSREJ",
-          "contactMode": "Both"
+          "contactMode": "Call"
+        },
+         {
+          "name": "Insurance claim rejected",
+		  "actionCode":"WNP_INSREJ",
+          "contactMode": "Visit"
         },
         {
           "name": "Job loss/Drop in Income/Business loss",
 		  "actionCode":"WNP_FINANISS",
-          "contactMode": "Both"
+          "contactMode": "Call"
+        },
+        {
+          "name": "Job loss/Drop in Income/Business loss",
+		  "actionCode":"WNP_FINANISS",
+          "contactMode": "Visit"
         },
         {
           "name": "Politically exposed profiles",
 		  "actionCode":"WNP_POLITICAL",
-          "contactMode": "Both"
+          "contactMode": "Call"
+        },
+        {
+          "name": "Politically exposed profiles",
+		  "actionCode":"WNP_POLITICAL",
+          "contactMode": "Visit"
         },
         {
           "name": "Start early repossession",
 		  "actionCode":"WNP_INIREPO",
-          "contactMode": "Both"
+          "contactMode": "Call"
+        },
+         {
+          "name": "Start early repossession",
+		  "actionCode":"WNP_INIREPO",
+          "contactMode": "Visit"
         },
         {
           "name": "Take legal action",
 		  "actionCode":"WNP_INILEGAL",
-          "contactMode": "Both"
+          "contactMode": "Call"
+        },
+        {
+          "name": "Take legal action",
+		  "actionCode":"WNP_INILEGAL",
+          "contactMode": "Visit"
         },
         {
           "name": "Vehicle accident",
 		  "actionCode":"WNP_ACCIDENT",
-          "contactMode": "Both"
+          "contactMode": "Call"
+        },
+        {
+          "name": "Vehicle accident",
+		  "actionCode":"WNP_ACCIDENT",
+          "contactMode": "Visit"
         },
         {
           "name": "Vehicle seized by government authority",
 		  "actionCode":"WNP_SEIZED",
-          "contactMode": "Both"
+          "contactMode": "Call"
+        },
+         {
+          "name": "Vehicle seized by government authority",
+		  "actionCode":"WNP_SEIZED",
+          "contactMode": "Visit"
         },
         {
-          "name": "Vehicle theft/Stole",
+          "name": "Vehicle theft/Stolen",
 		  "actionCode":"WNP_THEFT",
-          "contactMode": "Both"
+          "contactMode": "Call"
+        },
+         {
+          "name": "Vehicle theft/Stolen",
+		  "actionCode":"WNP_THEFT",
+          "contactMode": "Visit"
         },
         {
           "name": "Working capital issue",
 		  "actionCode":"WNP_WCISSUE",
-          "contactMode": "Both"
+          "contactMode": "Call"
+        },
+         {
+          "name": "Working capital issue",
+		  "actionCode":"WNP_WCISSUE",
+          "contactMode": "Visit"
         }
       ]
     },
@@ -193,82 +283,161 @@ void main() {
         {
           "name": "Awaiting payment from others",
 		  "actionCode":"CP_AWAITINGPAYO",
-          "contactMode": "Both"
+          "contactMode": "Call"
+        },
+        {
+          "name": "Awaiting payment from others",
+		  "actionCode":"CP_AWAITINGPAYO",
+          "contactMode": "Visit"
         },
         {
           "name": "Awaiting payment from principal",
 		  "actionCode":"CP_AWAITINGPAY",
-          "contactMode": "Both"
+          "contactMode": "Call"
+        },
+         {
+          "name": "Awaiting payment from principal",
+		  "actionCode":"CP_AWAITINGPAY",
+          "contactMode": "Visit"
         },
         {
           "name": "Crop loss/Harvest loss",
 		  "actionCode":"CP_CROPLOSS",
-          "contactMode": "Both"
+          "contactMode": "Call"
+        },
+         {
+          "name": "Crop loss/Harvest loss",
+		  "actionCode":"CP_CROPLOSS",
+          "contactMode": "Visit"
         },
         {
           "name": "Customer critically ill",
 		  "actionCode":"CP_ILLNESS",
-          "contactMode": "Both"
+          "contactMode": "Call"
+        },
+        {
+          "name": "Customer critically ill",
+		  "actionCode":"CP_ILLNESS",
+          "contactMode": "Visit"
         },
         {
           "name": "Customer expired",
 		  "actionCode":"CP_EXPIRED",
-          "contactMode": "Both"
+          "contactMode": "Call"
+        },
+         {
+          "name": "Customer expired",
+		  "actionCode":"CP_EXPIRED",
+          "contactMode": "Visit"
         },
         {
           "name": "Customer has sub leased the vehicle",
 		  "actionCode":"",
-          "contactMode": "Both"
+          "contactMode": "Call"
+        },
+         {
+          "name": "Customer has sub leased the vehicle",
+		  "actionCode":"",
+          "contactMode": "Visit"
         },
         {
           "name": "Customer in jail",
 		  "actionCode":"CP_JAILED",
-          "contactMode": "Both"
+          "contactMode": "Call"
+        },
+         {
+          "name": "Customer in jail",
+		  "actionCode":"CP_JAILED",
+          "contactMode": "Visit"
         },
         {
           "name": "Customer wants to settle",
 		  "actionCode":"CP_SETTLEMENT",
-          "contactMode": "Both"
+          "contactMode": "Call"
+        },
+        {
+          "name": "Customer wants to settle",
+		  "actionCode":"CP_SETTLEMENT",
+          "contactMode": "Visit"
         },
         {
           "name": "Insurance claim pending",
 		  "actionCode":"CP_INSPEND",
-          "contactMode": "Both"
+          "contactMode": "Call"
+        },
+        {
+          "name": "Insurance claim pending",
+		  "actionCode":"CP_INSPEND",
+          "contactMode": "Visit"
         },
         {
           "name": "Insurance claim rejected",
 		  "actionCode":"CP_INSREJ",
-          "contactMode": "Both"
+          "contactMode": "Call"
+        },
+        {
+          "name": "Insurance claim rejected",
+		  "actionCode":"CP_INSREJ",
+          "contactMode": "Visit"
         },
         {
           "name": "Job loss/Drop in Income/Business loss",
 		  "actionCode":"CP_FINANISS",
-          "contactMode": "Both"
+          "contactMode": "Call"
+        },
+        {
+          "name": "Job loss/Drop in Income/Business loss",
+		  "actionCode":"CP_FINANISS",
+          "contactMode": "Visit"
         },
         {
           "name": "Medical emergency in family",
 		  "actionCode":"CP_MEDEMER",
-          "contactMode": "Both"
+          "contactMode": "Call"
+        },
+         {
+          "name": "Medical emergency in family",
+		  "actionCode":"CP_MEDEMER",
+          "contactMode": "Visit"
         },
         {
           "name": "Vehicle accident",
 		  "actionCode":"CP_ACCIDENT",
-          "contactMode": "Both"
+          "contactMode": "Call"
+        },
+         {
+          "name": "Vehicle accident",
+		  "actionCode":"CP_ACCIDENT",
+          "contactMode": "Visit"
         },
         {
           "name": "Vehicle seized by government agency",
 		  "actionCode":"CP_SEIZED",
-          "contactMode": "Both"
+          "contactMode": "Call"
+        },
+         {
+          "name": "Vehicle seized by government agency",
+		  "actionCode":"CP_SEIZED",
+          "contactMode": "Visit"
         },
         {
-          "name": "Vehicle theft/stolen",
+          "name": "Vehicle theft/Stolen",
 		  "actionCode":"CP_THEFT",
-          "contactMode": "Both"
+          "contactMode": "Call"
+        },
+         {
+          "name": "Vehicle theft/Stolen",
+		  "actionCode":"CP_THEFT",
+          "contactMode": "Visit"
         },
         {
           "name": "Working capital issue",
 		  "actionCode":"CP_WCISSUE",
-          "contactMode": "Both"
+          "contactMode": "Call"
+        }, {
+          "name": "Working capital issue",
+		  "actionCode":"CP_WCISSUE",
+          "contactMode": "Visit"
         }
       ]
     },
@@ -279,7 +448,12 @@ void main() {
         {
           "name": "Quick pay",
 		  "actionCode":"PAYLINK_QUICKPAY",
-          "contactMode": "Both"
+          "contactMode": "Call"
+        },
+          {
+          "name": "Quick pay",
+		  "actionCode":"PAYLINK_QUICKPAY",
+          "contactMode": "Visit"
         }
       ]
     },
@@ -316,154 +490,111 @@ void main() {
         {
           "name": "Branch",
 		  "actionCode":"",
-          "contactMode": "Both"
+          "contactMode": "Call"
+        },
+        {
+          "name": "Branch",
+		  "actionCode":"",
+          "contactMode": "Visit"
         },
         {
           "name": "Third party aggregator",
 		  "actionCode":"",
-          "contactMode": "Both"
+          "contactMode": "Call"
+        },
+        {
+          "name": "Third party aggregator",
+		  "actionCode":"",
+          "contactMode": "Visit"
         },
         {
           "name": "Quick pay",
 		  "actionCode":"",
-          "contactMode": "Both"
+          "contactMode": "Call"
+        },
+        {
+          "name": "Quick pay",
+		  "actionCode":"",
+          "contactMode": "Visit"
         }
       ]
     }
-  ],
-  "personContacted": [
-    {
-      "name": "Customer"
-    },
-    {
-      "name": "Customer Relative / Friend/ Other"
-    },
-    {
-      "name": "Office Staff"
-    },
-    {
-      "name": "Neighbour"
-    },
-    {
-      "name": "Co- Borrower"
-    },
-    {
-      "name": "No Contact"
-    }
-  ],
-  "vehicleWith": [
-    {
-      "name": "Customer"
-    },
-    {
-      "name": "Customer Family/ Relative/ Friend/Other"
-    },
-    {
-      "name": "RTO/ Police"
-    },
-    {
-      "name": "Forest Department"
-    },
-    {
-      "name": "Dealership/ Workshop"
-    },
-    {
-      "name": "Co borrower"
-    },
-    {
-      "name": "Guarantor"
-    },
-    {
-      "name": "Abandon/ Road Side"
-    }
-  ],
-  "proofOfVisit":[
-      {
-        "name":"Factory photo"
-      },
-      {
-        "name":"House photo"
-      },
-      {
-        "name":"Office photo"
-      },
-      {
-        "name":"Shop photo"
-      },
-      {
-        "name":"Warehouse photo"
-      },
-      {
-        "name":"Other"
-      }
-    ]
+  ]
 }
-  
 }""";
 
-  test("models mapping", () {
-    Map<String, dynamic> jsonMap = json.decode(jsonString);
+  String configCollectionsString = """
+  {
+  "status": "success",
+  "errorCode": "",
+  "errorMessages": {
+    "code": "",
+    "messages": []
+  },
+  "data": {
+    "configs": [
+      {
+        "configName": "ProofOfVisit",
+        "configValues": [
+          "Factory photo",
+          "House photo",
+          "Shop photo",
+          "Warehouse photo",
+          "Other"
+        ]
+      },
+      {
+        "configName": "VehicleWith",
+        "configValues": [
+          "Customer",
+          "Customer Family/ Relative/ Friend/Other",
+          "RTO/ Police",
+          "Forest Department",
+          "Dealership/ Workshop",
+          "Co borrower",
+          "Guarantor",
+          "Abandon/ Road Side"
+        ]
+      },
+      {
+        "configName": "PersonContacted",
+        "configValues": [
+          "Customer",
+          "Customer Relative / Friend/ Other",
+          "Office Staff",
+          "Neighbour",
+          "Co- Borrower",
+          "No Contact"
+        ]
+      }
+    ]
+  }
+}
+  """;
+
+  test("PTPMOMMaster Data models mapping", () {
+    Map<String, dynamic> jsonMap = json.decode(masterDataString);
     PTPMOMMasterDataOfflineResp response =
         PTPMOMMasterDataOfflineResp.fromJson(jsonMap);
 
     List<DispositionDataOfflineModelResp> dispositionDataResponse =
         response.data?.dispositionData ?? [];
-    List<PTPMOMCommonDataOfflineModelResp> personContactDataResponse =
-        response.data?.personContactedData ?? [];
-    List<PTPMOMCommonDataOfflineModelResp> vehicleWithDataResponse =
-        response.data?.vehicleWithData ?? [];
-    List<PTPMOMCommonDataOfflineModelResp> proofOfVisitDataResponse =
-        response.data?.proofOfVisitData ?? [];
 
     List<DispositionDataOfflineModelEntity> dispositionDataEntities =
         PTPMOMMasterDataEntityMapper.mapToDispositionEntity(
             dispositionDataResponse);
 
-    List<PTPMOMCommonDataOfflineModelEntity> personContactDataEntities =
-        PTPMOMMasterDataEntityMapper.mapToPersonContactEntity(
-            personContactDataResponse);
-
-    List<PTPMOMCommonDataOfflineModelEntity> vehicleWithDataEntities =
-        PTPMOMMasterDataEntityMapper.mapToVehicleWithEntity(
-            vehicleWithDataResponse);
-
-    List<PTPMOMCommonDataOfflineModelEntity> proofOfVisitDataEntities =
-        PTPMOMMasterDataEntityMapper.mapToProofOfVisitEntity(
-            proofOfVisitDataResponse);
-
     List<PTPMOMDispositionDataDB> dispositionDataDb =
         PTPMOMMasterDataEntityMapper.mapToDispositionDbModel(
             dispositionDataEntities);
 
-    List<PersonContactDataDB> personContactDataDb =
-        PTPMOMMasterDataEntityMapper.mapToPersonContactDbModel(
-            personContactDataEntities);
-
-    List<vehicleWithDataDB> vehicleWithDataDb =
-        PTPMOMMasterDataEntityMapper.mapToVehicleWithDbModel(
-            vehicleWithDataEntities);
-
-    List<ProofOfVisitDataDB> proofOfVisitDataDb =
-        PTPMOMMasterDataEntityMapper.mapToProofOfVisitDbModel(
-            proofOfVisitDataEntities);
-
     expect(dispositionDataResponse.length, dispositionDataEntities.length);
     expect(dispositionDataResponse.length, dispositionDataDb.length);
-
-    expect(personContactDataResponse.length, personContactDataEntities.length);
-    expect(personContactDataResponse.length, personContactDataDb.length);
-
-    expect(vehicleWithDataResponse.length, vehicleWithDataEntities.length);
-    expect(vehicleWithDataResponse.length, vehicleWithDataDb.length);
-
-    expect(proofOfVisitDataResponse.length, proofOfVisitDataEntities.length);
-    expect(proofOfVisitDataResponse.length, proofOfVisitDataDb.length);
 
     expect(response.toJson()["status"], "success");
     expect(response.data?.dispositionData?.first.toJson()["name"],
         "Promise to Pay");
-    expect(response.data?.dispositionData?.first.toJson()["actionCode"],
-        "");
+    expect(response.data?.dispositionData?.first.toJson()["actionCode"], "");
     expect(
         response.data?.dispositionData?.last.subDispositionData?.first
             .toJson()["name"],
@@ -472,11 +603,41 @@ void main() {
         response.data?.dispositionData?.last.subDispositionData?.first
             .toJson()["actionCode"],
         "");
-    expect(
-        response.data?.personContactedData?.first.toJson()["name"], "Customer");
-    expect(response.data?.vehicleWithData?.first.toJson()["name"], "Customer");
-    expect(response.data?.proofOfVisitData?.first.toJson()["name"],
-        "Factory photo");
+  });
+
+  test("ConfigCollections Data models mapping", () {
+    Map<String, dynamic> jsonMap = json.decode(configCollectionsString);
+    PTPMOMConfigCollectionsDataResp response =
+        PTPMOMConfigCollectionsDataResp.fromJson(jsonMap);
+
+    List<ConfigurationsResponseList> configCollectionsDataResponse =
+        response.data?.configList ?? [];
+
+    List<ConfigurationsDataEntity> configCollectionsDataEntities =
+        PTPMOMMasterDataEntityMapper.mapToConfigListEntity(
+            configCollectionsDataResponse);
+
+    PTPMOMConfigCollectionsDataEntity dataEntity =
+        PTPMOMConfigCollectionsDataEntity(
+            configDataEntity: configCollectionsDataEntities);
+    List<PTPMOMConfigCollectionsDataDB> configCollectionsDataDb =
+        PTPMOMMasterDataEntityMapper.mapToConfigListDbModel(dataEntity);
+
+    expect(configCollectionsDataResponse.length,
+        configCollectionsDataEntities.length);
+    expect(configCollectionsDataResponse.length,
+        configCollectionsDataDb.first.configListData.length);
+
+    expect(response.toJson()["status"], "success");
+    expect(response.data?.configList?.first.toJson()["configName"],
+        "ProofOfVisit");
+    expect(response.data?.configList?.first.toJson()["configValues"], [
+      "Factory photo",
+      "House photo",
+      "Shop photo",
+      "Warehouse photo",
+      "Other"
+    ]);
   });
 
   String jsonStringFailure = """
@@ -489,12 +650,24 @@ void main() {
     }
    """;
 
-  test("models mapping: failure", () {
+  test("PTP MOM Master Data Model Mapping: failure", () {
     // json string to models
     Map<String, dynamic> jsonMap = json.decode(jsonStringFailure);
 
     PTPMOMMasterDataOfflineResp response =
         PTPMOMMasterDataOfflineResp.fromJson(jsonMap);
+
+    expect(response.status, "failure");
+    expect(response.errorResponse?.code, "0");
+    expect(response.errorResponse?.messages.length, 0);
+  });
+
+  test("Config Collections Models Mapping: failure", () {
+    // json string to models
+    Map<String, dynamic> jsonMap = json.decode(jsonStringFailure);
+
+    PTPMOMConfigCollectionsDataResp response =
+        PTPMOMConfigCollectionsDataResp.fromJson(jsonMap);
 
     expect(response.status, "failure");
     expect(response.errorResponse?.code, "0");

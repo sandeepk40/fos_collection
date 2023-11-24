@@ -47,7 +47,6 @@ class CollectionNetworkClient {
   }
 
   Dio get dio => _dio;
-
   void dispose() {
     _dio.close();
   }

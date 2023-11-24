@@ -19,12 +19,15 @@ class _RecordPtpMomApi implements RecordPtpMomApi {
   String? baseUrl;
 
   @override
-  Future<RecordPtpMomResponseModel> recordPtpMom(
-      {RecordPtpMomRequestModel? recordPtpMomRequestModel}) async {
+  Future<RecordPtpMomResponseModel> recordPtpMom({
+    required String idempotencyId,
+    RecordPtpMomRequestModel? recordPtpMomRequestModel,
+  }) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     queryParameters.removeWhere((k, v) => v == null);
-    final _headers = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'idempotencyId': idempotencyId};
+    _headers.removeWhere((k, v) => v == null);
     final _data = <String, dynamic>{};
     _data.addAll(recordPtpMomRequestModel?.toJson() ?? <String, dynamic>{});
     final _result = await _dio.fetch<Map<String, dynamic>>(
@@ -35,7 +38,7 @@ class _RecordPtpMomApi implements RecordPtpMomApi {
     )
             .compose(
               _dio.options,
-              'bff/disposition/record-disposition',
+              'collections/v1/bff/disposition/record-disposition',
               queryParameters: queryParameters,
               data: _data,
             )
@@ -45,6 +48,37 @@ class _RecordPtpMomApi implements RecordPtpMomApi {
               baseUrl,
             ))));
     final value = RecordPtpMomResponseModel.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<RecordPtpMomIdempotentIdResponseModel>
+      createRecordPtpUniqueIdempotentId(
+          {RecordPtpMomIdempotentIdRequestModel? requestModel}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    queryParameters.removeWhere((k, v) => v == null);
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(requestModel?.toJson() ?? <String, dynamic>{});
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<RecordPtpMomIdempotentIdResponseModel>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'collections/v1/bff/Idempotent/create',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
+    final value = RecordPtpMomIdempotentIdResponseModel.fromJson(_result.data!);
     return value;
   }
 

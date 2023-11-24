@@ -242,9 +242,11 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
     PtpMomWhichForm? whichCase = recordPtpMomEntity.whichFormCase();
     RecordPtpMomRequestModel recordPtpMomRequestModel =
         RecordPtpMomRequestModel(
-            contactMode: recordPtpMomEntity.selectModeOfContact.toString(),
-            disposition:
-                recordPtpMomEntity.selectDispositionEntity?.actionCode ?? "");
+      hpaNo: recordPtpMomEntity.hpaNumberEntity?.hpaNumber ?? "",
+      contactMode: recordPtpMomEntity.selectModeOfContact.toString(),
+      disposition: recordPtpMomEntity.selectDispositionEntity?.name ?? "",
+      actionCode: recordPtpMomEntity.selectDispositionEntity?.actionCode ?? "",
+    );
     switch (whichCase) {
       case PtpMomWhichForm.promiseToPayCall:
         recordPtpMomRequestModel.ptpAmount = recordPtpMomEntity.amount?.toInt();
@@ -319,11 +321,15 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
         break;
       case PtpMomWhichForm.willNotPayCall:
         recordPtpMomRequestModel.subDisposition =
+            recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
+        recordPtpMomRequestModel.actionCode =
             recordPtpMomEntity.selectSubDispositionEntity?.actionCode ?? "";
         recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
         break;
       case PtpMomWhichForm.willNotPayVisit:
         recordPtpMomRequestModel.subDisposition =
+            recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
+        recordPtpMomRequestModel.actionCode =
             recordPtpMomEntity.selectSubDispositionEntity?.actionCode ?? "";
         recordPtpMomRequestModel.personContacted =
             recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
@@ -363,6 +369,8 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
         break;
       case PtpMomWhichForm.canNotPayVisit:
         recordPtpMomRequestModel.subDisposition =
+            recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
+        recordPtpMomRequestModel.actionCode =
             recordPtpMomEntity.selectSubDispositionEntity?.actionCode ?? "";
         recordPtpMomRequestModel.personContacted =
             recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
@@ -408,6 +416,8 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
         break;
       case PtpMomWhichForm.canNotPayCall:
         recordPtpMomRequestModel.subDisposition =
+            recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
+        recordPtpMomRequestModel.actionCode =
             recordPtpMomEntity.selectSubDispositionEntity?.actionCode ?? "";
         recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
         if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
@@ -421,6 +431,8 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
         break;
       case PtpMomWhichForm.customerNonContactableCall:
         recordPtpMomRequestModel.subDisposition =
+            recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
+        recordPtpMomRequestModel.actionCode =
             recordPtpMomEntity.selectSubDispositionEntity?.actionCode ?? "";
         recordPtpMomRequestModel.contactNo =
             recordPtpMomEntity.selectContactEntity?.phoneNumber;
@@ -430,6 +442,8 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
         recordPtpMomRequestModel.personContacted =
             recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
         recordPtpMomRequestModel.subDisposition =
+            recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
+        recordPtpMomRequestModel.actionCode =
             recordPtpMomEntity.selectSubDispositionEntity?.actionCode ?? "";
         recordPtpMomRequestModel.address =
             recordPtpMomEntity.selectAddressEntity?.address().toString();
@@ -439,8 +453,8 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
           recordPtpMomRequestModel.visitTypeProof =
               recordPtpMomEntity.selectProofOfVisitEntity?.name ?? "";
           if (recordPtpMomEntity.selectProofOfVisitEntity?.name == kOther) {
-            recordPtpMomRequestModel.comments =
-                recordPtpMomEntity.selectProofOfVisitEntity?.name ?? "";
+            recordPtpMomRequestModel.mentionText =
+                recordPtpMomEntity.mentionText ?? "";
           }
           recordPtpMomRequestModel.imageProof =
               CommonUtils.convertImagesToBase64(
@@ -642,16 +656,6 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
     return true;
   }
 
-  bool validateInsuranceClaimFormImagesWith() {
-    if (recordPtpMomEntity.selectedInsuranceClaimFormOption?.isEmpty ?? true) {
-      return false;
-    } else if (recordPtpMomEntity.selectedInsuranceClaimFormOption == kYes &&
-        (recordPtpMomEntity.selectedInsuranceClaimFormImages.isEmpty)) {
-      return false;
-    }
-    return true;
-  }
-
   bool validateVehicleWith() {
     if (recordPtpMomEntity.selectedVehicleSeenOption?.isEmpty ?? true) {
       return false;
@@ -668,36 +672,16 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
     bool isHaveYouSeenInsuranceClaimFormValid =
         validateHaveInsuranceClaimForm();
     bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
-    if (!isHaveYouSeenInsuranceClaimFormValid &&
-        !isHaveYouSeenTheVehicleValid) {
-      return isSubDispositionValid &&
-          isHaveYouSeenInsuranceClaimFormValid &&
-          isHaveYouSeenTheVehicleValid;
-    } else if (isHaveYouSeenInsuranceClaimFormValid &&
-        !isHaveYouSeenTheVehicleValid) {
-      bool isInsuranceClaimImagesValid = validateInsuranceClaimFormImagesWith();
-      return isSubDispositionValid &&
-          isHaveYouSeenInsuranceClaimFormValid &&
-          isInsuranceClaimImagesValid &&
-          isHaveYouSeenTheVehicleValid;
-    } else if (!isHaveYouSeenInsuranceClaimFormValid &&
-        isHaveYouSeenTheVehicleValid) {
+    if (isHaveYouSeenTheVehicleValid) {
       bool isVehicleValid = validateVehicleWith();
       return isSubDispositionValid &&
           isHaveYouSeenInsuranceClaimFormValid &&
           isHaveYouSeenTheVehicleValid &&
           isVehicleValid;
-    } else if (isHaveYouSeenInsuranceClaimFormValid &&
-        isHaveYouSeenTheVehicleValid) {
-      bool isInsuranceClaimImagesValid = validateInsuranceClaimFormImagesWith();
-      bool isVehicleValid = validateVehicleWith();
-      return isSubDispositionValid &&
-          isHaveYouSeenInsuranceClaimFormValid &&
-          isHaveYouSeenTheVehicleValid &&
-          isVehicleValid &&
-          isInsuranceClaimImagesValid;
     }
-    return false;
+    return isSubDispositionValid &&
+        isHaveYouSeenInsuranceClaimFormValid &&
+        isHaveYouSeenTheVehicleValid;
   }
 
   bool validateVehicleTheftStolen() {
@@ -781,8 +765,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
       case PtpMomWhichForm.promiseToPayWalkInBranchCall:
         bool isAmountValid = validateAmount();
         bool isDateValid = validatePTPDate();
-        bool isAddressValid = validateAddress();
-        return isAmountValid && isDateValid && isAddressValid;
+        return isAmountValid && isDateValid;
       case PtpMomWhichForm.followupCall:
         bool isDateValid = validatePTPDate();
         bool isContactValid = validateContact();

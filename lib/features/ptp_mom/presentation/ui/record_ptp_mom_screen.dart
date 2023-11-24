@@ -13,6 +13,7 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
+import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
@@ -271,29 +272,27 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
     showDialog(
       context: context,
       builder: (BuildContext context) {
-        return DialogBoxWidget(
+        return CustomDialogBoxWidget(
           key: ValueKey("k_DialogBoxWidget_OnBackPress"),
-          title: "Alert",
+          title: kAlert,
           subTitle: RichText(
             textAlign: TextAlign.center,
             text: TextSpan(
-                text:
-                    "You have unsaved information. Are you sure you want to go back?",
+                text: kUnsavedInfoWantToGoBack,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    fontSize: Constants.kSize16,
-                    color: context.getColor(AppColor.primary_dark_grey))),
+                    fontSize: Constants.kSize14,
+                    color: context.getColor(AppColor.primary_black))),
           ),
           primaryButtonTitle: getTranslated(context, "ok_text"),
           onPrimaryButtonClick: () {
             Navigator.pushReplacement(context,
                 MaterialPageRoute(builder: (context) {
-              return CollectionHomeScreen(
-                  appBuildNumber: databaseSchemaVersion); // appBuildNumber
-            }));
-            //TODO: should replace with where ptp mom screen starts screen
+                  return CollectionHomeScreen(
+                      appBuildNumber: databaseSchemaVersion); // appBuildNumber
+                })); //TODO: should replace with where ptp mom screen starts screen
           },
-          secondaryButtonTitle: getTranslated(context, "cancel"),
-          onSecondaryButtonClick: () {
+          isCloseButtonVisible: true,
+          onCloseButtonClick: () {
             Navigator.of(context).pop();
           },
         );
@@ -1247,6 +1246,7 @@ class ImageProofVisitTypeWidget extends StatelessWidget {
         title: kImageProof,
         subTitle: kCaptureAdditionalImages,
         isCameraOnly: true,
+        isImageMandatory: true,
         imageList: state.selectedProofOfImages,
         onCaptureSuccess: (imageList) {
           context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
@@ -1277,8 +1277,12 @@ class PleaseMentionWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     pleaseMentionTextController.text = state.mentionText ?? "";
     return TextAreaWithCharacterCountWidget(
+      inputFormat: [
+        FilteringTextInputFormatter.allow(
+            RegExp(AllocatedAccountsConstants.kAlphaNumericRegXText))
+      ],
       textEditingController: pleaseMentionTextController,
-      maxLength: kAddCommentsMaxLength,
+      maxLength: kPleaseMentionedMaxLength,
       maxLines: kAddMentionTextMinLength,
       isMandatory: true,
       labelText: kPleaseMention,

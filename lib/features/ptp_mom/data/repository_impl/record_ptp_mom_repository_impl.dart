@@ -7,9 +7,12 @@ import "package:fos_collection/network/network_service.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
+import "../../../../core/utils/network_helper.dart";
 import "../../../account_details/domain/entities/contact_number_entity.dart";
 import "../../domain/repositories/record_ptp_mom_repository.dart";
 import "../datasource/remote/record_ptp_mom_api.dart";
+import "../model/record_ptp_mom_IdempotentId_req_model.dart";
+import "../model/record_ptp_mom_IdempotentId_res_model.dart";
 import "../model/record_ptp_mom_req_model.dart";
 import "../model/record_ptp_mom_response_model.dart";
 
@@ -23,7 +26,7 @@ class RecordPtpMomRepositoryImpl extends RecordPtpMomRepository {
       RecordPtpMomApi? recordPtpMomApi,
       AccountDetailsApi? accountDetailsApi}) {
     _recordPtpMomApi =
-        recordPtpMomApi ?? RecordPtpMomApi(CollectionNetworkClient().dio);
+        recordPtpMomApi ?? RecordPtpMomApi(CollectionNetworkClient().dio); //DioHelper.getDioClient()
     _accountDetailsApi =
         accountDetailsApi ?? AccountDetailsApi(CollectionNetworkClient().dio);
   }
@@ -79,24 +82,44 @@ class RecordPtpMomRepositoryImpl extends RecordPtpMomRepository {
     if (await networkInfo.isConnected() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
-    try {
-      await Future.delayed(const Duration(seconds: 3));
-      return Result.success(RecordPtpMomResponseModel(status: "", recordPtpMomResponseData: RecordPtpMomResponseData()));
 
-      //TODO: Uncomments it.
-      // RecordPtpMomResponseModel response = await _recordPtpMomApi.recordPtpMom(
-      //     recordPtpMomRequestModel: recordPtpMomRequestModel);
-      // switch (checkResponseStatus(response.status.toLowerCase())) {
-      //   case APIStatus.success:
-      //     return Result.success(response);
-      //   case APIStatus.failure:
-      //     List<String> messages = [];
-      //     messages.add(response.recordPtpMomResponseData.message ?? "");
-      //     ErrorResponse errorResponse = ErrorResponse("", messages);
-      //     return Result.failure(errorResponse);
-      // }
+    //TODO: Comment it.
+    await Future.delayed(const Duration(seconds: 3));
+    return Result.success(RecordPtpMomResponseModel(
+        status: "", recordPtpMomResponseData: RecordPtpMomResponseData()));
+
+    //TODO: Uncomment it.
+    /*
+    try {
+      String? idempotentId;
+      RecordPtpMomIdempotentIdResponseModel idempotentIdResponseModel =
+          await _recordPtpMomApi.createRecordPtpUniqueIdempotentId(
+        requestModel:
+            RecordPtpMomIdempotentIdRequestModel(requestType: "disposition"),
+      );
+      switch (checkResponseStatus(idempotentIdResponseModel.status.toLowerCase())) {
+        case APIStatus.success:
+          idempotentId = idempotentIdResponseModel.data.idempotenetId;
+          break;
+        case APIStatus.failure:
+          return Result.failure(idempotentIdResponseModel.errorResponse);
+      }
+
+      RecordPtpMomResponseModel response = await _recordPtpMomApi.recordPtpMom(
+          idempotencyId: idempotentId ?? "",
+          recordPtpMomRequestModel: recordPtpMomRequestModel);
+      switch (checkResponseStatus(response.status.toLowerCase())) {
+        case APIStatus.success:
+          return Result.success(response);
+        case APIStatus.failure:
+          List<String> messages = [];
+          messages.add(response.recordPtpMomResponseData.message ?? "");
+          ErrorResponse errorResponse = ErrorResponse("", messages);
+          return Result.failure(errorResponse);
+      }
     } catch (e) {
       return Result.apiFailure(e);
     }
+    */
   }
 }

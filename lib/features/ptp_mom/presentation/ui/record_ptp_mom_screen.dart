@@ -272,29 +272,27 @@ class _RecordPtpMomScreenState extends State<RecordPtpMomScreen> {
     showDialog(
       context: context,
       builder: (BuildContext context) {
-        return DialogBoxWidget(
+        return CustomDialogBoxWidget(
           key: ValueKey("k_DialogBoxWidget_OnBackPress"),
-          title: "Alert",
+          title: kAlert,
           subTitle: RichText(
             textAlign: TextAlign.center,
             text: TextSpan(
-                text:
-                    "You have unsaved information. Are you sure you want to go back?",
+                text: kUnsavedInfoWantToGoBack,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    fontSize: Constants.kSize16,
-                    color: context.getColor(AppColor.primary_dark_grey))),
+                    fontSize: Constants.kSize14,
+                    color: context.getColor(AppColor.primary_black))),
           ),
           primaryButtonTitle: getTranslated(context, "ok_text"),
           onPrimaryButtonClick: () {
             Navigator.pushReplacement(context,
                 MaterialPageRoute(builder: (context) {
-              return CollectionHomeScreen(
-                  appBuildNumber: databaseSchemaVersion); // appBuildNumber
-            }));
-            //TODO: should replace with where ptp mom screen starts screen
+                  return CollectionHomeScreen(
+                      appBuildNumber: databaseSchemaVersion); // appBuildNumber
+                })); //TODO: should replace with where ptp mom screen starts screen
           },
-          secondaryButtonTitle: getTranslated(context, "cancel"),
-          onSecondaryButtonClick: () {
+          isCloseButtonVisible: true,
+          onCloseButtonClick: () {
             Navigator.of(context).pop();
           },
         );

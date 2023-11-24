@@ -5,8 +5,10 @@ part "record_ptp_mom_req_model.g.dart";
 
 @JsonSerializable()
 class RecordPtpMomRequestModel {
+  String hpaNo;
   String contactMode;
   String? personContacted;
+  String actionCode;
   String disposition;
   String? subDisposition;
   int? ptpAmount;
@@ -33,7 +35,9 @@ class RecordPtpMomRequestModel {
   bool isInsuranceClaimSeen;
 
   RecordPtpMomRequestModel({
+    required this.hpaNo,
     required this.contactMode,
+    required this.actionCode,
     required this.disposition,
     this.personContacted,
     this.subDisposition,
@@ -63,5 +67,4 @@ class RecordPtpMomRequestModel {
       _$RecordPtpMomRequestModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$RecordPtpMomRequestModelToJson(this);
-
 }

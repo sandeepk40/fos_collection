@@ -67,124 +67,130 @@ class _CustomDialogBoxWidgetState extends State<CustomDialogBoxWidget> {
         contentPadding: EdgeInsets.zero,
         content: Container(
           width: MediaQuery.of(context).size.width - Constants.kPadding28,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.center,
+          child: Stack(
             children: [
               if (widget.isCloseButtonVisible)
-                Align(
-                  alignment: Alignment.topRight,
-                  child: IconButton(
-                    icon: Icon(
-                      Icons.close,
-                      color: AppColors.primaryDarkGrey,
-                      size: Constants.kSize24,
-                    ),
-                    onPressed: widget.onCloseButtonClick,
-                  ),
-                ),
-              Padding(
-                padding: const EdgeInsets.all(Constants.kPadding20),
-                child: widget.image != null
-                    ? Image.asset(
-                        context.getAsset(widget.image!),
-                        package: "dls",
-                        width: Constants.kSize240,
-                        height: Constants.kSize240,
-                      )
-                    : SizedBox(),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(
-                    left: Constants.kPadding20,
-                    right: Constants.kPadding20,
-                    bottom: Constants.kPadding20),
-                child: Text(widget.title,
-                    textAlign: TextAlign.center,
-                    style: widget.titleTextStyle ??
-                        Theme.of(context).textTheme.displayLarge?.copyWith(
-                            fontSize: Constants.kSize20,
-                            fontWeight: FontWeight.w600,
-                            color: context.getColor(AppColor.primary_black))),
-              ),
-              widget.subTitle != null
-                  ? Padding(
-                      padding: const EdgeInsets.only(
-                        left: Constants.kPadding20,
-                        right: Constants.kPadding20,
-                      ),
-                      child: Container(
-                        child: widget.subTitle,
-                      ))
-                  : SizedBox.shrink(),
-              widget.additionalText != null
-                  ? Padding(
-                      padding: const EdgeInsets.only(
-                        left: Constants.kPadding20,
-                        right: Constants.kPadding20,
-                        top: Constants.kPadding20,
-                      ),
-                      child: Container(
-                        child: widget.additionalText,
-                      ))
-                  : SizedBox.shrink(),
-              if (widget.primaryButtonTitle != null &&
-                  widget.secondaryButtonTitle != null)
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-                    Expanded(
+                    IconButton(
+                      icon: Icon(
+                        Icons.close,
+                        color: AppColors.primaryDarkGrey,
+                        size: Constants.kSize24,
+                      ),
+                      onPressed: widget.onCloseButtonClick,
+                    ),
+                  ],
+                ),
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.all(Constants.kPadding20),
+                    child: widget.image != null
+                        ? Image.asset(
+                            context.getAsset(widget.image!),
+                            package: "dls",
+                            width: Constants.kSize240,
+                            height: Constants.kSize240,
+                          )
+                        : SizedBox(),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(
+                        left: Constants.kPadding20,
+                        right: Constants.kPadding20,
+                        bottom: Constants.kPadding20),
+                    child: Text(widget.title,
+                        textAlign: TextAlign.center,
+                        style: widget.titleTextStyle ??
+                            Theme.of(context).textTheme.displayLarge?.copyWith(
+                                fontSize: Constants.kSize20,
+                                fontWeight: FontWeight.w600,
+                                color: context.getColor(AppColor.primary_black))),
+                  ),
+                  widget.subTitle != null
+                      ? Padding(
+                          padding: const EdgeInsets.only(
+                            left: Constants.kPadding20,
+                            right: Constants.kPadding20,
+                          ),
+                          child: Container(
+                            child: widget.subTitle,
+                          ))
+                      : SizedBox.shrink(),
+                  widget.additionalText != null
+                      ? Padding(
+                          padding: const EdgeInsets.only(
+                            left: Constants.kPadding20,
+                            right: Constants.kPadding20,
+                            top: Constants.kPadding20,
+                          ),
+                          child: Container(
+                            child: widget.additionalText,
+                          ))
+                      : SizedBox.shrink(),
+                  if (widget.primaryButtonTitle != null &&
+                      widget.secondaryButtonTitle != null)
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.only(
+                                top: Constants.kPadding20,
+                                left: Constants.kPadding12,
+                                bottom: Constants.kPadding28),
+                            child: OutlinedButtonWidget(
+                              title: widget.primaryButtonTitle ?? "",
+                              height: Constants.kSize40,
+                              width: Constants.kSize128,
+                              onButtonPress: widget.onPrimaryButtonClick,
+                            ),
+                          ),
+                        ),
+                        SizedBox(
+                          width: Constants.kSize8,
+                        ),
+                        Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.only(
+                                top: Constants.kPadding20,
+                                right: Constants.kPadding12,
+                                bottom: Constants.kPadding28),
+                            child: FilledButtonWidget(
+                              title: widget.secondaryButtonTitle ?? "",
+                              width: widget.secondaryButtonWidth,
+                              onButtonPress: widget.onSecondaryButtonClick,
+                            ),
+                          ),
+                        ),
+                      ],
+                    )
+                  else if (widget.primaryButtonTitle != null &&
+                      widget.secondaryButtonTitle == null)
+                    Container(
+                      constraints:
+                          BoxConstraints(maxWidth: widget.primaryButtonWidth),
                       child: Padding(
                         padding: const EdgeInsets.only(
                             top: Constants.kPadding20,
-                            left: Constants.kPadding12,
                             bottom: Constants.kPadding28),
-                        child: OutlinedButtonWidget(
+                        child: FilledButtonWidget(
                           title: widget.primaryButtonTitle ?? "",
-                          height: Constants.kSize40,
-                          width: Constants.kSize128,
+                          width: widget.primaryButtonWidth,
                           onButtonPress: widget.onPrimaryButtonClick,
                         ),
                       ),
-                    ),
+                    )
+                  else
                     SizedBox(
-                      width: Constants.kSize8,
+                      height: Constants.kSize28,
                     ),
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.only(
-                            top: Constants.kPadding20,
-                            right: Constants.kPadding12,
-                            bottom: Constants.kPadding28),
-                        child: FilledButtonWidget(
-                          title: widget.secondaryButtonTitle ?? "",
-                          width: widget.secondaryButtonWidth,
-                          onButtonPress: widget.onSecondaryButtonClick,
-                        ),
-                      ),
-                    ),
-                  ],
-                )
-              else if (widget.primaryButtonTitle != null &&
-                  widget.secondaryButtonTitle == null)
-                Container(
-                  constraints:
-                      BoxConstraints(maxWidth: widget.primaryButtonWidth),
-                  child: Padding(
-                    padding: const EdgeInsets.only(
-                        top: Constants.kPadding20,
-                        bottom: Constants.kPadding28),
-                    child: FilledButtonWidget(
-                      title: widget.primaryButtonTitle ?? "",
-                      width: widget.primaryButtonWidth,
-                      onButtonPress: widget.onPrimaryButtonClick,
-                    ),
-                  ),
-                )
-              else
-                SizedBox(
-                  height: Constants.kSize28,
-                ),
+                ],
+              ),
             ],
           ),
         ),

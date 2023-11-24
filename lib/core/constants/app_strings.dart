@@ -205,6 +205,9 @@ const String kTakeLegalAction = "Take legal action";
 const String kStartEarlyRepossession = "Start early repossession";
 const String kVehicleAccident = "Vehicle accident";
 const String kInsuranceClaimRejected = "Insurance claim rejected";
+const kUnsavedInfoWantToGoBack =
+    "You have unsaved information. Are you sure you want to go back?";
+const kAlert = "Alert";
 
 //Address Types:
 const String kOffice = "OFFICE";
@@ -341,7 +344,8 @@ const String lastThreeMonthNoMovementText = "Last 3 months no movement";
 const String noInternetConnection = "No Internet Connection";
 const String kPtpFailure = "PTP Failure.";
 const String kPtpRecordedSuccessfully = "PTP recorded successfully.";
-const String kConfigCollectionsDataStorageFailure = "Config CollectionsData Storage Failure";
+const String kConfigCollectionsDataStorageFailure =
+    "Config CollectionsData Storage Failure";
 const String kDispositionStorageFailure = "Disposition Storage Failure";
 const String kMyListOfAccounts = "My list of accounts";
 const String kFeTracking = "FE Tracking";

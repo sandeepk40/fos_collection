@@ -14,7 +14,7 @@ class DioHelper {
   static Dio getDioClient() {
     return Dio(
       BaseOptions(
-        baseUrl: "https://api-dev.mmfsl.com/collections/v1/",
+        baseUrl: "https://api-dev.mmfsl.com/",
         responseType: ResponseType.json,
       ),
     );

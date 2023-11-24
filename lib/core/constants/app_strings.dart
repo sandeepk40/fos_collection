@@ -201,6 +201,8 @@ const String kSurrenderRepossessionAndPoliceIntimation =
 const String kSurrenderPostIntimationToCustomer =
     "Surrender: Post intimation to customer";
 const String kSurrenderVehicleDisposed = "Surrender: Vehicle disposed";
+const kUnsavedInfoWantToGoBack = "You have unsaved information. Are you sure you want to go back?";
+const kAlert = "Alert";
 
 //Address Types:
 const String kOffice = "OFFICE";

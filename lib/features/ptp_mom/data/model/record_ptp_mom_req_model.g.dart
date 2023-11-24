@@ -9,7 +9,9 @@ part of 'record_ptp_mom_req_model.dart';
 RecordPtpMomRequestModel _$RecordPtpMomRequestModelFromJson(
         Map<String, dynamic> json) =>
     RecordPtpMomRequestModel(
+      hpaNo: json['hpaNo'] as String,
       contactMode: json['contactMode'] as String,
+      actionCode: json['actionCode'] as String,
       disposition: json['disposition'] as String,
       personContacted: json['personContacted'] as String?,
       subDisposition: json['subDisposition'] as String?,
@@ -54,8 +56,10 @@ RecordPtpMomRequestModel _$RecordPtpMomRequestModelFromJson(
 Map<String, dynamic> _$RecordPtpMomRequestModelToJson(
         RecordPtpMomRequestModel instance) =>
     <String, dynamic>{
+      'hpaNo': instance.hpaNo,
       'contactMode': instance.contactMode,
       'personContacted': instance.personContacted,
+      'actionCode': instance.actionCode,
       'disposition': instance.disposition,
       'subDisposition': instance.subDisposition,
       'ptpAmount': instance.ptpAmount,

@@ -142,13 +142,13 @@ class BorrowerDetailsEntity {
       permanentAddress = getAddress(contactAddress ?? [], kPermanent);
       currentAddress = getAddress(contactAddress ?? [], kCurrentAddress);
       officeAddress = getAddress(contactAddress ?? [], kOffice);
-      mobileNumber = getMobile(contactNumbers ?? [], kMobile);
+      mobileNumber = getMobile(contactNumbers ?? [], kPrimaryNumber);
       altMobileNumber = getMobile(contactNumbers ?? [], kAlternateNumber);
     } else {
       businessAddress = getAddress(contactAddress ?? [], kOffice);
       registeredAddress = getAddress(contactAddress ?? [], kPermanent);
       officePhoneNo = getMobile(contactNumbers ?? [], kAlternateNumber);
-      representativeMobileNo = getMobile(contactNumbers ?? [], kPrimary);
+      representativeMobileNo = getMobile(contactNumbers ?? [], kPrimaryNumber);
     }
   }
 

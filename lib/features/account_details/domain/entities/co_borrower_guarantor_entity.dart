@@ -50,10 +50,11 @@ class CoBorrowerEntity {
   void setupAddressMobile() {
     permanentAddress = getAddress(contactAddresses ?? [], kPermanent);
     currentAddress = getAddress(contactAddresses ?? [], kCurrentAddress);
-    mobileNumber = getMobile(contactNumbers ?? [], kMobile);
+    mobileNumber = getMobile(contactNumbers ?? [], kPrimaryNumber);
   }
 
-  ContactAddressEntity getAddress(List<ContactAddressEntity> contactAddresses, String type) {
+  ContactAddressEntity getAddress(
+      List<ContactAddressEntity> contactAddresses, String type) {
     for (var address in contactAddresses) {
       if (address.type?.toLowerCase() == type.toLowerCase()) {
         return ContactAddressEntity(

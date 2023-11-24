@@ -778,8 +778,7 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
       case PtpMomWhichForm.promiseToPayWalkInBranchCall:
         bool isAmountValid = validateAmount();
         bool isDateValid = validatePTPDate();
-        bool isAddressValid = validateAddress();
-        return isAmountValid && isDateValid && isAddressValid;
+        return isAmountValid && isDateValid;
       case PtpMomWhichForm.followupCall:
         bool isDateValid = validatePTPDate();
         bool isContactValid = validateContact();

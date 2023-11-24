@@ -190,7 +190,7 @@ const String kFollowUpSuccessMsgTitle = "Follow up scheduled successfully.";
 const String kPtpBranchSuccessMsgTitle =
     "Branch location link sent and PTP recorded successfully.";
 const String kPtpSuccessMsgTitle = "PTP recorded successfully.";
-const String kDL = "DL";
+const String kDL = "Disposal Loss";
 const String kRepossessionAndPoliceIntimation =
     "Repossession: Repossession and police intimation done";
 const String kRepossessionPostIntimationToCustomer =

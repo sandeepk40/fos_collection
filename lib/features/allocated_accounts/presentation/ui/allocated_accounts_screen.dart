@@ -226,7 +226,9 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                           listAccounts: state.listAccounts,
                           scrollController: _scrollController,
                           loadMore: state.loadMore)
-                      : _NoDataFoundWidget(
+                      : (state.status == AllocatedAccountsStatus.searchStarted)?
+                          IgnorePointer():
+                          _NoDataFoundWidget(
                           searchText: state.searchText,
                         ),
             ],

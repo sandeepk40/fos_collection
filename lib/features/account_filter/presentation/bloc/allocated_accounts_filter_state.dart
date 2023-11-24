@@ -16,7 +16,7 @@ abstract class AllocatedAccountsFilterState extends Equatable {
   List<Object?> get props => <Object?>[];
 }
 
-class FilterDataState extends AllocatedAccountsFilterState {
+class FilterDataState  {
   const FilterDataState(
       {this.filterList = const [], this.status = FilterDataStatus.none,
       this.currentSelectedFilterIndex = 0});
@@ -32,8 +32,8 @@ class FilterDataState extends AllocatedAccountsFilterState {
         currentSelectedFilterIndex: currentSelectedFilterIndex?? this.currentSelectedFilterIndex);
   }
 
-  @override
-  List<Object?> get props => <Object?>[filterList, status,currentSelectedFilterIndex];
+  // @override
+  // List<Object?> get props => <Object?>[filterList, status,currentSelectedFilterIndex,selectedSubFilterValue];
 }
 
 class FetchedAllocatedAccountsFilterDataState
@@ -45,20 +45,3 @@ class FetchedAllocatedAccountsFilterDataState
   List<Object?> get props => [filterData];
 }
 
-class FilterDataState1 extends AllocatedAccountsFilterState {
-  FilterDataState1(this.filterListWithSelectedItems, this.collectionStatusList,
-      this.selectedFilterCount, this.searchFilterModel);
-
-  final List<CategoryEntity> filterListWithSelectedItems;
-  final List<SubCategoryEntity> collectionStatusList;
-  final int selectedFilterCount;
-  final SearchFilterEntity searchFilterModel;
-
-  @override
-  List<Object> get props => [
-        filterListWithSelectedItems,
-        collectionStatusList,
-        selectedFilterCount,
-        searchFilterModel
-      ];
-}

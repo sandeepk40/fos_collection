@@ -108,11 +108,12 @@ class FilterScreen extends StatelessWidget {
                                         state.currentSelectedFilterIndex ==
                                             index,
                                     onSelect: () {
-                                      context.read<AllocatedAccountsFilterBloc>()
-                                          .add(
-                                              UpdateSelectedMainFilterDateEvent(
-                                                  selectedFilter: state.filterList,
-                                                  currentSelectedFilterIndex: index));
+                                      context
+                                          .read<AllocatedAccountsFilterBloc>()
+                                          .add(UpdateSelectedCategoryEvent(
+                                              selectedFilter:
+                                                  state.filterList[index],
+                                              selectedIndex: index));
                                     },
                                   );
                                 },
@@ -127,46 +128,53 @@ class FilterScreen extends StatelessWidget {
                             ),
                             Expanded(
                                 // Right sublist container
-                                child: state.filterList[state.currentSelectedFilterIndex].viewType == 2
-                                    ? RadioButtonView(
-                                        state.filterList[state
+                                child: state
+                                            .filterList[state
                                                 .currentSelectedFilterIndex]
-                                            .subCategories,
-                                        (subCatList,)  {
-                                          state.filterList[state
-                                              .currentSelectedFilterIndex]
-                                              .subCategories = subCatList;
-                                          context.read<AllocatedAccountsFilterBloc>()
-                                              .add(
-                                              UpdateSelectedMainFilterDateEvent(
-                                                  selectedFilter: state.filterList,
-                                                  currentSelectedFilterIndex: state.currentSelectedFilterIndex));
-                                        })
-                                    : CheckBoxItem(
-                                        state
+                                            .viewType ==
+                                        2
+                                    ? CheckBoxItem(
+                                        subFilterCategory: state
                                             .filterList[state
                                                 .currentSelectedFilterIndex]
                                             .subCategories,
-                                        (subCatList)  {
-                                        state.filterList[state
-                                            .currentSelectedFilterIndex]
-                                            .subCategories = subCatList;
-                                    context.read<AllocatedAccountsFilterBloc>()
-                                    .add(
-                                    UpdateSelectedMainFilterDateEvent(
-                                        selectedFilter: state.filterList,
-                                        currentSelectedFilterIndex: state.currentSelectedFilterIndex));
-
-                            }))
+                                        onSubCategorySelected: (values) {
+                                          //TODO UPDATE
+                                          context
+                                              .read<
+                                                  AllocatedAccountsFilterBloc>()
+                                              .add(
+                                                  UpdateSelectedSubCategoryEvent(
+                                                selectedFilter: values,
+                                              ));
+                                        })
+                                    : CheckBoxItem(
+                                        subFilterCategory: state
+                                            .filterList[state
+                                                .currentSelectedFilterIndex]
+                                            .subCategories,
+                                        onSubCategorySelected: (values) {
+                                          context
+                                              .read<
+                                                  AllocatedAccountsFilterBloc>()
+                                              .add(
+                                                  UpdateSelectedSubCategoryEvent(
+                                                selectedFilter: values,
+                                              ));
+                                        })),
                           ],
                         )),
                 FilterBottomView(
-                  applyFilters: (){
+                  applyFilters: () {
                     Future.delayed(Duration.zero, () {
                       Navigator.pop(context);
                     });
                   },
-                  clearAll: _clearAll,
+                  clearAll: () {
+                    context
+                        .read<AllocatedAccountsFilterBloc>()
+                        .add(ResetFilterDataEvent());
+                  },
                   disabled: checkClearAllEnabled(),
                   strApply: kApply,
                   strClearAll: kClearAll,

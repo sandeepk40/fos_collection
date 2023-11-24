@@ -5,6 +5,7 @@ enum AllocatedAccountsStatus {
   success,
   loading,
   filterSearchLoading,
+  searchStarted,
   failure,
   none,
 }

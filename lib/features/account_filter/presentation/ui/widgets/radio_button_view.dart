@@ -5,9 +5,9 @@ import "../../../domain/entities/category_entity.dart";
 
 class RadioButtonView extends StatelessWidget {
   final List<SubCategoryEntity>? subFilterCategory;
-  final Function(List<SubCategoryEntity> ) onRadioSelected;
+  final Function(SubCategoryEntity selectedCategory)? onSubCategorySelected;
 
-  RadioButtonView(this.subFilterCategory, this.onRadioSelected,
+  RadioButtonView(this.subFilterCategory, this.onSubCategorySelected,
       {Key? key})
       : super(key: key);
 
@@ -31,9 +31,10 @@ class RadioButtonView extends StatelessWidget {
               groupValue: this.subFilterCategory
                   ?.indexWhere((item) => item.isOptionSelected),
               onChanged: (value) {
-                _handleItemSelection(
-                  index,
-                );
+                SubCategoryEntity? selectedSubCat = this.subFilterCategory?[index];
+                onSubCategorySelected!(selectedSubCat!);
+
+
               },
             ),
             onTap: () {
@@ -45,10 +46,5 @@ class RadioButtonView extends StatelessWidget {
     );
   }
 
-  void _handleItemSelection(int index) {
-    for (int i = 0; i < this.subFilterCategory!.length; i++) {
-      this.subFilterCategory?[i].isOptionSelected = (i == index);
-    }
-    onRadioSelected(this.subFilterCategory!);
-  }
+
 }

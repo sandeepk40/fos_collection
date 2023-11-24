@@ -6,9 +6,8 @@ import "../../../domain/entities/category_entity.dart";
 
 class CheckBoxItem extends StatelessWidget {
   final List<SubCategoryEntity>? subFilterCategory;
-  final Function onCheckedItem;
-
-  CheckBoxItem(this.subFilterCategory,this.onCheckedItem,{Key? key}) : super(key: key);
+  final Function(SubCategoryEntity selectedCategory)? onSubCategorySelected;
+  CheckBoxItem({this.subFilterCategory,this.onSubCategorySelected}) ;
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +26,8 @@ class CheckBoxItem extends StatelessWidget {
               value: subFilterItems?[index].isOptionSelected,
               activeColor: AppColors.secondaryBlue,
               onChanged: (value) {
-                _handleItemSelection(index,value ?? false);
+                SubCategoryEntity? selectedSubCat = subFilterItems?[index];
+              onSubCategorySelected!(selectedSubCat!);
               },
             ),
           );
@@ -35,8 +35,5 @@ class CheckBoxItem extends StatelessWidget {
       ),
     );
   }
-  void _handleItemSelection(int index, bool value) {
-     this.subFilterCategory?[index].isOptionSelected = value;
-    onCheckedItem(this.subFilterCategory!);
-  }
+
 }

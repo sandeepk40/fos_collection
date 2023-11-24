@@ -188,7 +188,10 @@ class AllocatedAccountsBloc
       Emitter<AllocatedAccountsWithFilterDataState> emit) async {
     isSearchEnabled = event.isSearchWidgetEnabled!;
     listAccounts.clear();
-    emit(state.copyWith(isSearched: !state.isSearched, listAccounts: []));
+    emit(state.copyWith(
+        isSearched: !state.isSearched,
+        listAccounts: [],
+        status: AllocatedAccountsStatus.searchStarted));
   }
 
   //ON Search

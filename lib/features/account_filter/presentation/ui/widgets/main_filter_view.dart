@@ -8,11 +8,18 @@ import "../screens/filter_screen.dart";
 import "filter_main_list_tile.dart";
 
 class MainFilterView extends StatelessWidget {
-  final Function(List<CategoryEntity>,int) updateData;
+  final Function(
+      CategoryEntity? selectedCategory,
+      SubCategoryEntity? selectedSubCategory,
+      int? currentIndex) updateSelectedData;
   List<CategoryEntity> filterDataList;
-   int currentSelectedMainIndex;
+  int currentSelectedMainIndex;
 
-   MainFilterView({super.key, required this.filterDataList, required this.updateData, required this.currentSelectedMainIndex});
+  MainFilterView(
+      {super.key,
+      required this.filterDataList,
+      required this.updateSelectedData,
+      required this.currentSelectedMainIndex});
 
   SubFilterTypeEnum viewTypeEnum = SubFilterTypeEnum.checkBoxMultiSelectView;
 
@@ -25,34 +32,30 @@ class MainFilterView extends StatelessWidget {
           color: AppColors.primaryBackgroundGrey,
           width: Constants.kSize152,
           child: ListView.builder(
-            itemCount: this.filterDataList.length,
+            itemCount: filterDataList.length,
             itemBuilder: (context, index) {
               return FilterMainTileItem(
-                filterItem: this.filterDataList[index],
-                isSelected: this.currentSelectedMainIndex == index,
+                filterItem: filterDataList[index],
+                isSelected: currentSelectedMainIndex == index,
                 onSelect: () {
-                    this.filterDataList[this.currentSelectedMainIndex]
-                        .filterSelectedCount = this.
-                        filterDataList[this.currentSelectedMainIndex]
-                        .subCategories
-                        ?.where((item) => item.isApplied)
-                        .length ??
-                        0;
-                    this.currentSelectedMainIndex = index;
-                    switch (this.filterDataList[this.currentSelectedMainIndex].viewType) {
-                      case 0:
-                        viewTypeEnum =
-                            SubFilterTypeEnum.checkBoxMultiSelectView;
-                        break;
-                      case 1:
-                        viewTypeEnum =
-                            SubFilterTypeEnum.checkBoxMultiSelectView;
-                        break;
-                      case 2:
-                        viewTypeEnum =
-                            SubFilterTypeEnum.radioSingleSelectView;
-                    }
-                    this.updateData(this.filterDataList,currentSelectedMainIndex);
+                  filterDataList[currentSelectedMainIndex].filterSelectedCount =
+                      filterDataList[currentSelectedMainIndex]
+                              .subCategories
+                              ?.where((item) => item.isApplied)
+                              .length ??
+                          0;
+                  currentSelectedMainIndex = index;
+                  switch (filterDataList[currentSelectedMainIndex].viewType) {
+                    case 0:
+                      viewTypeEnum = SubFilterTypeEnum.checkBoxMultiSelectView;
+                      break;
+                    case 1:
+                      viewTypeEnum = SubFilterTypeEnum.checkBoxMultiSelectView;
+                      break;
+                    case 2:
+                      viewTypeEnum = SubFilterTypeEnum.radioSingleSelectView;
+                  }
+                  updateSelectedData(filterDataList[index], null, index);
                 },
               );
             },
@@ -68,28 +71,27 @@ class MainFilterView extends StatelessWidget {
         Expanded(
           // Right sublist container
           child: SubFilterWidget(
-              viewTypeEnum,
-              this.filterDataList[this.currentSelectedMainIndex].subCategories,
-              _onSubFilterUpdated
-
-          ),
+              viewTypeEnum: viewTypeEnum,
+              subFilterCategory:
+                  filterDataList[currentSelectedMainIndex].subCategories,
+              onSubCategorySelected: (value) {
+                updateSelectedData(null, value, 0);
+              }),
         )
       ],
     );
   }
 
-  void _onSubFilterUpdated(List<SubCategoryEntity> list) {
-
-      this.filterDataList[this.currentSelectedMainIndex].subCategories = list;
-      for (var element in this.filterDataList) {
-        element.filterSelectedCount = 0;
-        element.subCategories?.forEach((element2) {
-          if (element2.isOptionSelected) {
-            element.filterSelectedCount = element.filterSelectedCount + 1;
-          }
-        });
-      }
-      this.updateData.call(this.filterDataList, this.currentSelectedMainIndex);
-
-  }
+  // void _onSubFilterUpdated(List<SubCategoryEntity> list) {
+  //   filterDataList[currentSelectedMainIndex].subCategories = list;
+  //   for (var element in filterDataList) {
+  //     element.filterSelectedCount = 0;
+  //     element.subCategories?.forEach((element2) {
+  //       if (element2.isOptionSelected) {
+  //         element.filterSelectedCount = element.filterSelectedCount + 1;
+  //       }
+  //     });
+  //   }
+  //   updateData.call(filterDataList, currentSelectedMainIndex);
+  // }
 }

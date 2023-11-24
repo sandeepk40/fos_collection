@@ -7,27 +7,19 @@ import "radio_button_view.dart";
 
 class SubFilterWidget extends StatelessWidget {
   final SubFilterTypeEnum viewTypeEnum;
-  late  List<SubCategoryEntity>? subFilterCategory;
-  final Function(List<SubCategoryEntity>) onFilterModified;
+  final  List<SubCategoryEntity>? subFilterCategory;
+  final Function(SubCategoryEntity selectedCategory)? onSubCategorySelected;
 
-   SubFilterWidget(this.viewTypeEnum, this.subFilterCategory,this.onFilterModified,
-      {Key? key})
-      : super(key: key);
+   SubFilterWidget({required this.viewTypeEnum, this.subFilterCategory,this.onSubCategorySelected});
 
   @override
   Widget build(BuildContext context) {
     switch (viewTypeEnum) {
       case SubFilterTypeEnum.checkBoxMultiSelectView:
-        return CheckBoxItem(subFilterCategory, (index) {
-          subFilterCategory?[index].isOptionSelected = !(subFilterCategory?[index].isOptionSelected ?? false);
-          onFilterModified(subFilterCategory!);
-        });
+        return CheckBoxItem(subFilterCategory:subFilterCategory,onSubCategorySelected: onSubCategorySelected) ;
       default :
-        return RadioButtonView(subFilterCategory,
-            (List<SubCategoryEntity>? filterCategory) {
-           subFilterCategory = filterCategory;
-           onFilterModified(subFilterCategory!);
-        });
+        return RadioButtonView(subFilterCategory,onSubCategorySelected);
+
     }
   }
 }

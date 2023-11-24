@@ -122,12 +122,7 @@ class _FilterScreenState extends State<FilterScreen> {
   Expanded _buildExpanded() {
     return Expanded(
       flex: 1,
-      child: MainFilterView(filterDataList:widget.listOfFilterData ?? [],updateData:  (value, index) {
-        selectedCategoryIndex = index;
-        setState(() {
-          widget.listOfFilterData = value;
-        });
-      }, currentSelectedMainIndex:selectedCategoryIndex),
+      child: SizedBox(),
     );
   }
 

@@ -29,4 +29,21 @@ class UpdateSelectedSubFilterDateEvent extends AllocatedAccountsFilterEvent {
   final SubCategoryEntity? selectedFilter;
 }
 
+class UpdateSelectedCategoryEvent extends AllocatedAccountsFilterEvent {
+  const UpdateSelectedCategoryEvent({
+    this.selectedFilter,
+    this.selectedIndex,
+  });
+  final CategoryEntity? selectedFilter;
+  final int? selectedIndex;
+}
+class UpdateSelectedSubCategoryEvent extends AllocatedAccountsFilterEvent {
+  const UpdateSelectedSubCategoryEvent({
+    this.selectedFilter,
+
+  });
+  final SubCategoryEntity? selectedFilter;
+
+}
+class ResetFilterDataEvent extends AllocatedAccountsFilterEvent{}
 

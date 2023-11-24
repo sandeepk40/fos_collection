@@ -190,7 +190,7 @@ const String kFollowUpSuccessMsgTitle = "Follow up scheduled successfully.";
 const String kPtpBranchSuccessMsgTitle =
     "Branch location link sent and PTP recorded successfully.";
 const String kPtpSuccessMsgTitle = "PTP recorded successfully.";
-const String kDL = "DL";
+const String kDL = "Disposal Loss";
 const String kRepossessionAndPoliceIntimation =
     "Repossession: Repossession and police intimation done";
 const String kRepossessionPostIntimationToCustomer =
@@ -278,6 +278,7 @@ const String kLast2MonthsNoMovement = "Last 2 months no movement";
 const String kFrequencyOfPayments = "Frequency of payments";
 const String kLast3MonthsNoMovement = "Last 3 months no movement";
 const String kCcReferred = "CC Referred";
+const String kCollectionDashboard = "Collection Dashboard";
 
 const String kKeyFrequencyOfPayments = "frequencyOfPayments";
 const String kKeyAgeing = "ageing";
@@ -342,3 +343,11 @@ const String kPtpFailure = "PTP Failure.";
 const String kPtpRecordedSuccessfully = "PTP recorded successfully.";
 const String kConfigCollectionsDataStorageFailure = "Config CollectionsData Storage Failure";
 const String kDispositionStorageFailure = "Disposition Storage Failure";
+const String kMyListOfAccounts = "My list of accounts";
+const String kFeTracking = "FE Tracking";
+const String kMyCalendar = "My Calender";
+const String kHome = "Home";
+const String kPtpMom = "PTP/MOM";
+const String kPayment = "Payment";
+const String kDeposition = "Deposition";
+const String kMore = "More";

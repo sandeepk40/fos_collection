@@ -2,14 +2,15 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_collection/features/allocated_accountsync/data/repository_impl/ptp_mom_master_data_repository_impl.dart";
 import "package:fos_collection/features/ptp_mom/presentation/ui/record_ptp_mom_screen.dart";
+import "package:fos_collection/features/landing/presentation/bloc/landing/landing_page_bloc.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:dls/assets/app_asset.dart";
-
 import "../../../allocated_accountsync/data/repository_impl/allocated_accountsync_manager_impl.dart";
 import "../../../allocated_accountsync/data/repository_impl/allocated_accountsync_repository_impl.dart";
 import "../../../ptp_mom/presentation/bloc/record_ptp_mom_bloc.dart";
+import "../../../landing/presentation/ui/screens/home_bottom_navigation.dart";
 import "../bloc/collection_home_bloc.dart";
 import "../../../allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
 import "../../../../core/constants/app_constants.dart";

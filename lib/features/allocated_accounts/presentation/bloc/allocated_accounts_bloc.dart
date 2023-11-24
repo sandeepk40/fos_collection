@@ -164,7 +164,7 @@ class AllocatedAccountsBloc
        element.subCategories?.forEach((element1) {
          if(element1.isOptionSelected){
            selectedCollectionStatusList.add(element1);
-           collectionStatusMasterList.add(SubCategoryEntity(name: element1.name, isOptionSelected: true, isApplied: true));
+           collectionStatusMasterList.add(SubCategoryEntity(name: element1.name,));
            selectedFilterCount++;
          }
        });

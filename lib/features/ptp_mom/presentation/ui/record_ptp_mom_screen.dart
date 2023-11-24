@@ -1108,18 +1108,8 @@ class SubDispositionWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    List<SubDispositionDataOfflineModelEntity> subDispositionList = state
-        .dispositionEntities
-        .where((element) => element.name == state.selectDispositionEntity?.name)
-        .map((e) => e.subDispositionDataEntity)
-        .expand((list) => list)
-        .toList();
-    List<String> nameList = subDispositionList
-        .where((element) => element.contactMode == state.selectModeOfContact)
-        .map((e) => e.name)
-        .toList();
     return DropdownWidget(
-      dropdownItems: nameList,
+      dropdownItems: _getSubDispositionList(),
       selectedItem: state.selectSubDispositionEntity?.name ?? "",
       labelText: kSubDisposition,
       jsonKey: "FC_Disposition",
@@ -1139,6 +1129,51 @@ class SubDispositionWidget extends StatelessWidget {
       },
       isMandatory: true,
     );
+  }
+
+  List<String> _getSubDispositionList() {
+    List<SubDispositionDataOfflineModelEntity> subDispositionList = state
+        .dispositionEntities
+        .where((element) => element.name == state.selectDispositionEntity?.name)
+        .map((e) => e.subDispositionDataEntity)
+        .expand((list) => list)
+        .toList();
+    List<String> nameList = subDispositionList
+        .where((element) => element.contactMode == state.selectModeOfContact)
+        .map((e) => e.name)
+        .toList();
+    if ((state.selectDispositionEntity?.name == kWillNotPay ||
+            state.selectDispositionEntity?.name == kCanNotPay) &&
+        (state.hpaNumberEntity?.contractStatus == kDL)) {
+      nameList.remove(kVehicleSeized);
+      nameList.remove(kVehicleTheftStolen);
+      nameList.remove(kVehicleAccident);
+      nameList.remove(kInsuranceClaimPending);
+      nameList.remove(kInsuranceClaimRejected);
+      if (state.selectDispositionEntity?.name == kCanNotPay) {
+        nameList.remove(kTakeLegalAction);
+        nameList.remove(kStartEarlyRepossession);
+      }
+    }
+    if (((state.selectDispositionEntity?.name == kWillNotPay ||
+            state.selectDispositionEntity?.name == kCanNotPay) &&
+        (state.hpaNumberEntity?.repoStatus == "R"))) {
+      nameList.remove(kTakeLegalAction);
+      nameList.remove(kVehicleSeized);
+      nameList.remove(kVehicleTheftStolen);
+      nameList.remove(kVehicleAccident);
+      nameList.remove(kInsuranceClaimPending);
+      nameList.remove(kInsuranceClaimRejected);
+      if (state.selectDispositionEntity?.name == kWillNotPay) {
+        nameList.remove(kStartEarlyRepossession);
+      }
+    }
+
+    if (state.selectDispositionEntity?.name == kWillNotPay &&
+        state.hpaNumberEntity?.legalInitiated == true) {
+      nameList.remove(kTakeLegalAction);
+    }
+    return nameList;
   }
 }
 

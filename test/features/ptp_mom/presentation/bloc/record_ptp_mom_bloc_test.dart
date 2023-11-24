@@ -1358,6 +1358,10 @@ void main() {
           kPromiseToPay, "", subDispositionDataEntity);
       recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
           selectDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
+          subDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
+          personContactedEntity;
       setformData();
       prepareRequestModel();
       when(() => mockRecordPtpMomRepository.recordPtpMom(
@@ -1377,6 +1381,8 @@ void main() {
             modeOfContact: modeOfContact,
             selectModeOfContact: kVisit,
             selectDispositionEntity: selectDispositionEntity,
+            selectSubDispositionEntity: subDispositionEntity,
+            selectPersonContactedEntity: personContactedEntity,
             haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
             selectedVehicleSeenOption: selectedVehicleSeenOption,
             addressEntities: addressEntities,
@@ -1401,6 +1407,8 @@ void main() {
             modeOfContact: modeOfContact,
             selectModeOfContact: kVisit,
             selectDispositionEntity: selectDispositionEntity,
+            selectSubDispositionEntity: subDispositionEntity,
+            selectPersonContactedEntity: personContactedEntity,
             haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
             selectedVehicleSeenOption: selectedVehicleSeenOption,
             addressEntities: addressEntities,
@@ -1429,6 +1437,10 @@ void main() {
           kPromiseToPayBranch, "", subDispositionDataEntity);
       recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
           selectDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
+          subDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
+          personContactedEntity;
       setformData();
       prepareRequestModel();
       when(() => mockRecordPtpMomRepository.recordPtpMom(
@@ -1448,6 +1460,8 @@ void main() {
             modeOfContact: modeOfContact,
             selectModeOfContact: kVisit,
             selectDispositionEntity: selectDispositionEntity,
+            selectSubDispositionEntity: subDispositionEntity,
+            selectPersonContactedEntity: personContactedEntity,
             haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
             selectedVehicleSeenOption: selectedVehicleSeenOption,
             addressEntities: addressEntities,
@@ -1472,6 +1486,8 @@ void main() {
             modeOfContact: modeOfContact,
             selectModeOfContact: kVisit,
             selectDispositionEntity: selectDispositionEntity,
+            selectSubDispositionEntity: subDispositionEntity,
+            selectPersonContactedEntity: personContactedEntity,
             haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
             selectedVehicleSeenOption: selectedVehicleSeenOption,
             addressEntities: addressEntities,
@@ -1499,6 +1515,10 @@ void main() {
           kFollowUp, "", subDispositionDataEntity);
       recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
           selectDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
+          subDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
+          personContactedEntity;
       setformData();
       prepareRequestModel();
       when(() => mockRecordPtpMomRepository.recordPtpMom(
@@ -1518,6 +1538,8 @@ void main() {
             modeOfContact: modeOfContact,
             selectModeOfContact: kVisit,
             selectDispositionEntity: selectDispositionEntity,
+            selectSubDispositionEntity: subDispositionEntity,
+            selectPersonContactedEntity: personContactedEntity,
             haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
             selectedVehicleSeenOption: selectedVehicleSeenOption,
             addressEntities: addressEntities,
@@ -1542,6 +1564,8 @@ void main() {
             modeOfContact: modeOfContact,
             selectModeOfContact: kVisit,
             selectDispositionEntity: selectDispositionEntity,
+            selectSubDispositionEntity: subDispositionEntity,
+            selectPersonContactedEntity: personContactedEntity,
             haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
             selectedVehicleSeenOption: selectedVehicleSeenOption,
             addressEntities: addressEntities,
@@ -1641,6 +1665,10 @@ void main() {
           kCustomerNonContactble, "", subDispositionDataEntity);
       recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
           selectDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
+          subDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
+          personContactedEntity;
       setformData();
       prepareRequestModel();
       when(() => mockRecordPtpMomRepository.recordPtpMom(
@@ -1660,6 +1688,8 @@ void main() {
             modeOfContact: modeOfContact,
             selectModeOfContact: kVisit,
             selectDispositionEntity: selectDispositionEntity,
+            selectSubDispositionEntity: subDispositionEntity,
+            selectPersonContactedEntity: personContactedEntity,
             haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
             selectedVehicleSeenOption: selectedVehicleSeenOption,
             addressEntities: addressEntities,
@@ -1684,6 +1714,8 @@ void main() {
             modeOfContact: modeOfContact,
             selectModeOfContact: kVisit,
             selectDispositionEntity: selectDispositionEntity,
+            selectSubDispositionEntity: subDispositionEntity,
+            selectPersonContactedEntity: personContactedEntity,
             haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
             selectedVehicleSeenOption: selectedVehicleSeenOption,
             addressEntities: addressEntities,
@@ -1712,6 +1744,10 @@ void main() {
           kCustomerNonContactble, "", subDispositionDataEntity);
       recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
           selectDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
+          subDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
+          personContactedEntity;
       setformData();
       prepareRequestModel();
       when(() => mockRecordPtpMomRepository.recordPtpMom(
@@ -1731,6 +1767,8 @@ void main() {
             modeOfContact: modeOfContact,
             selectModeOfContact: kVisit,
             selectDispositionEntity: selectDispositionEntity,
+            selectSubDispositionEntity: subDispositionEntity,
+            selectPersonContactedEntity: personContactedEntity,
             haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
             selectedVehicleSeenOption: selectedVehicleSeenOption,
             addressEntities: addressEntities,
@@ -1755,6 +1793,8 @@ void main() {
             modeOfContact: modeOfContact,
             selectModeOfContact: kVisit,
             selectDispositionEntity: selectDispositionEntity,
+            selectSubDispositionEntity: subDispositionEntity,
+            selectPersonContactedEntity: personContactedEntity,
             haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
             selectedVehicleSeenOption: selectedVehicleSeenOption,
             addressEntities: addressEntities,
@@ -1852,6 +1892,10 @@ void main() {
           kCanNotPay, "", subDispositionDataEntity);
       recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
           selectDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
+          subDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
+          personContactedEntity;
       setformData();
       prepareRequestModel();
       when(() => mockRecordPtpMomRepository.recordPtpMom(
@@ -1871,6 +1915,8 @@ void main() {
             modeOfContact: modeOfContact,
             selectModeOfContact: kVisit,
             selectDispositionEntity: selectDispositionEntity,
+            selectSubDispositionEntity: subDispositionEntity,
+            selectPersonContactedEntity: personContactedEntity,
             haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
             selectedVehicleSeenOption: selectedVehicleSeenOption,
             addressEntities: addressEntities,
@@ -1895,6 +1941,8 @@ void main() {
             modeOfContact: modeOfContact,
             selectModeOfContact: kVisit,
             selectDispositionEntity: selectDispositionEntity,
+            selectSubDispositionEntity: subDispositionEntity,
+            selectPersonContactedEntity: personContactedEntity,
             haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
             selectedVehicleSeenOption: selectedVehicleSeenOption,
             addressEntities: addressEntities,
@@ -1992,6 +2040,10 @@ void main() {
           kWillNotPay, "", subDispositionDataEntity);
       recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
           selectDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
+          subDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
+          personContactedEntity;
       setformData();
       prepareRequestModel();
       when(() => mockRecordPtpMomRepository.recordPtpMom(
@@ -2011,6 +2063,8 @@ void main() {
             modeOfContact: modeOfContact,
             selectModeOfContact: kVisit,
             selectDispositionEntity: selectDispositionEntity,
+            selectSubDispositionEntity: subDispositionEntity,
+            selectPersonContactedEntity: personContactedEntity,
             haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
             selectedVehicleSeenOption: selectedVehicleSeenOption,
             addressEntities: addressEntities,
@@ -2035,6 +2089,8 @@ void main() {
             modeOfContact: modeOfContact,
             selectModeOfContact: kVisit,
             selectDispositionEntity: selectDispositionEntity,
+            selectSubDispositionEntity: subDispositionEntity,
+            selectPersonContactedEntity: personContactedEntity,
             haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
             selectedVehicleSeenOption: selectedVehicleSeenOption,
             addressEntities: addressEntities,

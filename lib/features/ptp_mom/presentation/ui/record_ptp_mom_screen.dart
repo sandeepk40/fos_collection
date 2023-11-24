@@ -13,6 +13,7 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
+import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
@@ -1277,6 +1278,10 @@ class PleaseMentionWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     pleaseMentionTextController.text = state.mentionText ?? "";
     return TextAreaWithCharacterCountWidget(
+      inputFormat: [
+        FilteringTextInputFormatter.allow(
+            RegExp(AllocatedAccountsConstants.kSearchRegXText))
+      ],
       textEditingController: pleaseMentionTextController,
       maxLength: kAddCommentsMaxLength,
       maxLines: kAddMentionTextMinLength,

@@ -14,6 +14,7 @@ import "package:url_launcher/url_launcher.dart";
 class CustomerDetailsWidget extends StatelessWidget {
   final AccountDetailsEntity accountDetailsEntity;
   final String? hpaNumber;
+
   const CustomerDetailsWidget(
       {Key? key, required this.accountDetailsEntity, this.hpaNumber = ""})
       : super(key: key);
@@ -73,23 +74,30 @@ class CustomerDetailsWidget extends StatelessWidget {
                           if (checkForSingleContact(
                               accountDetailsEntity.borrowerDetailsEntity)) {
                             var selectedValue;
-                            if (accountDetailsEntity
-                                .borrowerDetailsEntity!.mobileNumber
-                                .toString()
-                                .isNotEmpty) {
-                              selectedValue = accountDetailsEntity
-                                  .borrowerDetailsEntity!.mobileNumber
-                                  .toString();
+                            var item =
+                                accountDetailsEntity.borrowerDetailsEntity ??
+                                    BorrowerDetailsEntity();
+                            if (item?.isIndividual == true) {
+                              if (item.mobileNumber.toString().isNotEmpty) {
+                                selectedValue = item.mobileNumber.toString();
+                              }
+                              if (item.altMobileNumber.toString().isNotEmpty) {
+                                selectedValue = item.altMobileNumber.toString();
+                              }
+                            } else {
+                              if (item.representativeMobileNo
+                                  .toString()
+                                  .isNotEmpty) {
+                                selectedValue =
+                                    item.representativeMobileNo.toString();
+                              }
+                              if (item.officePhoneNo.toString().isNotEmpty) {
+                                selectedValue = item.officePhoneNo.toString();
+                              }
                             }
-                            if (accountDetailsEntity
-                                .borrowerDetailsEntity!.altMobileNumber
-                                .toString()
-                                .isNotEmpty) {
-                              selectedValue = accountDetailsEntity
-                                  .borrowerDetailsEntity!.altMobileNumber
-                                  .toString();
-                            }
-                            var parsedUrl = Uri.parse(kPhoneCallAction + selectedValue);
+
+                            var parsedUrl =
+                                Uri.parse(kPhoneCallAction + selectedValue);
                             await launchUrl(parsedUrl);
                           } else {
                             performActionOnClick(contactActionItemType!,
@@ -162,11 +170,24 @@ Future? performActionOnClick(ContactActionItemType actionItemType,
 
 bool checkForSingleContact(BorrowerDetailsEntity? borrowerDetailsEntity) {
   int contactCount = 0;
-  if (borrowerDetailsEntity!.mobileNumber.toString().isEmpty) {
-    contactCount++;
-  }
-  if (borrowerDetailsEntity.altMobileNumber.toString().isEmpty) {
-    contactCount++;
+  if (borrowerDetailsEntity?.isIndividual == true) {
+    var mobileNumber = borrowerDetailsEntity?.mobileNumber ?? "";
+    var altNumber = borrowerDetailsEntity?.altMobileNumber ?? "";
+    if (mobileNumber.isNotEmpty) {
+      contactCount++;
+    }
+    if (altNumber.isNotEmpty) {
+      contactCount++;
+    }
+  } else {
+    var mobileNumber = borrowerDetailsEntity?.representativeMobileNo ?? "";
+    var altNumber = borrowerDetailsEntity?.officePhoneNo ?? "";
+    if (mobileNumber.isNotEmpty) {
+      contactCount++;
+    }
+    if (altNumber.isNotEmpty) {
+      contactCount++;
+    }
   }
   return contactCount == 1 ? true : false;
 }

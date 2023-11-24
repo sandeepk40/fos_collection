@@ -1,6 +1,7 @@
 import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_colors.dart";
 import 'package:flutter/material.dart';
+import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/landing/data/models/quick_utilities_model.dart";
 
 class QuickUtilitiesHeader extends StatelessWidget {
@@ -12,7 +13,9 @@ class QuickUtilitiesHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        const Icon(Icons.edit_note),
+        const Icon(
+            color: AppColors.primaryDarkBlack,
+            Icons.edit_note),
         const SizedBox(width: 8),
         Text(
           "Quick Utilities",
@@ -29,11 +32,11 @@ class QuickUtilitiesDetails extends StatelessWidget {
   final Function onPressedTile;
   final List<QuickUtilitiesModel> list = [
     QuickUtilitiesModel(
-        title: "FE Tracking", imageName: "location"),
+        title: kFeTracking, imageName: "location"),
     QuickUtilitiesModel(
-        title: "My list of accounts", imageName: "note"),
+        title: kMyListOfAccounts, imageName: "note"),
     QuickUtilitiesModel(
-        title: "My Calender", imageName: "calender", badgeCount: "5"),
+        title: kMyCalendar, imageName: "calender", badgeCount: "5"),
   ];
 
   @override
@@ -50,7 +53,6 @@ class QuickUtilitiesDetails extends StatelessWidget {
           ),
         ],
       ),
-
       child: SizedBox(
         height: 100,
         child: ListView.builder(
@@ -95,15 +97,21 @@ class ImageTextWithColumnWidget extends StatelessWidget {
     var icon;
     switch(imageName){
       case "location": {
-        icon = Icon(Icons.location_on);
+        icon = Icon(
+            color: AppColors.primaryDarkBlack,
+            Icons.location_on);
         break;
       }
       case "note": {
-        icon = Icon(Icons.list_alt);
+        icon = Icon(
+            color: AppColors.primaryDarkBlack,
+            Icons.list_alt);
         break;
       }
       case "calender":{
-        icon = Icon(Icons.calendar_month);
+        icon = Icon(
+            color: AppColors.primaryDarkBlack,
+            Icons.calendar_month);
         break;
       }
     }

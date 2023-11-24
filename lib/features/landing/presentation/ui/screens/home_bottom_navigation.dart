@@ -1,12 +1,15 @@
 import "dart:core";
 
+import "package:dls/assets/constants.dart";
+import "package:dls/assets/f_o_s_icons_icons.dart";
+import "package:dls/colors/app_colors.dart";
 import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:fos_collection/features/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
+import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/landing/presentation/bloc/landing/landing_page_bloc.dart";
 import "package:fos_collection/features/landing/presentation/ui/screens/home.dart";
-import "package:fos_collection/features/landing/presentation/ui/widgets/bottom_navigation_bar.dart";
+import 'package:fos_collection/core/components/bottom_navigation_bar.dart';
 
 import "../../bloc/home/home_screen_bloc.dart";
 
@@ -18,6 +21,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  int _selectedIndex = 0;
 
   final List<Widget> _widgetOptions = <Widget>[
     BlocProvider(
@@ -28,26 +32,35 @@ class _HomeScreenState extends State<HomeScreen> {
       create: (context) => HomeScreenBloc(),
       child: Home(),
     ),
-    Home(),
-    AllocatedAccountsPage(),
-    Home(),
+    BlocProvider(
+      create: (context) => HomeScreenBloc(),
+      child: Home(),
+    ),
+    BlocProvider(
+      create: (context) => HomeScreenBloc(),
+      child: Home(),
+    ),
+    BlocProvider(
+      create: (context) => HomeScreenBloc(),
+      child: Home(),
+    ),
   ];
 
   List<BottomNavigationBarItem> bottomList = <BottomNavigationBarItem>[
-    const BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
+    const BottomNavigationBarItem(icon: Icon(FOSIcons.home_icon), label: kHome),
     const BottomNavigationBarItem(
-        icon: Icon(Icons.edit_note), label: "PTP/MOM"),
+        icon: Icon(FOSIcons.edit_icon), label: kPtpMom),
     const BottomNavigationBarItem(
       icon: Icon(Icons.currency_rupee),
-      label: "Payment",
+      label: kPayment,
     ),
     const BottomNavigationBarItem(
       icon: Icon(Icons.food_bank),
-      label: "Deposition",
+      label: kDeposition,
     ),
     const BottomNavigationBarItem(
-      icon: Icon(Icons.more),
-      label: "More",
+      icon: Icon(FOSIcons.more_icon),
+      label: kMore,
     ),
   ];
 
@@ -61,23 +74,39 @@ class _HomeScreenState extends State<HomeScreen> {
             body: Center(
               child: _widgetOptions.elementAt(state.tabIndex),
             ),
-            bottomNavigationBar: BottomTabBar(
-              bottomListItems: bottomList,
-              selectedIndex: state.tabIndex,
-              onTapped: (index) {
-                BlocProvider.of<LandingPageBloc>(context)
-                    .add(TabChange(tabIndex: index));
-              },
+            bottomNavigationBar: Stack(
+              children: [
+                BottomTabBar(
+                  selectedItemColour: AppColors.primaryRed,
+                  bottomListItems: bottomList,
+                  selectedIndex: state.tabIndex,
+                  onTapped: (index) {
+                    _selectedIndex = index;
+                    BlocProvider.of<LandingPageBloc>(context)
+                        .add(TabChange(tabIndex: index));
+                  },
+                ),
+                Positioned(
+                  top: 0,
+                  left: MediaQuery.of(context).size.width /
+                          5 *
+                          (_selectedIndex + 0.5) -
+                      MediaQuery.of(context).size.width / 20,
+                  child: Center(
+                    child: Container(
+                      decoration: BoxDecoration(
+                          color: AppColors.primaryRed,
+                          borderRadius: BorderRadius.only(
+                              bottomLeft: Radius.circular(Constants.kSize10),
+                              bottomRight: Radius.circular(Constants.kSize10))),
+                      width: MediaQuery.of(context).size.width /
+                          (_widgetOptions.length * 2),
+                      height: Constants.kSize4,
+                    ),
+                  ),
+                ),
+              ],
             ),
-            // floatingActionButton: FloatingActionButton(
-            //   shape: const CircleBorder(),
-            //   child: const Icon(Icons.add),
-            //   onPressed: () {
-            //     _onTapped(2);
-            //   },
-            // ),
-            // floatingActionButtonLocation:
-            //     FloatingActionButtonLocation.miniCenterDocked,
           );
         });
   }

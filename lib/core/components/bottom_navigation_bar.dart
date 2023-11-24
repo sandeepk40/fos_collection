@@ -1,3 +1,5 @@
+import "package:dls/assets/constants.dart";
+import "package:dls/fonts/app_fonts.dart";
 import 'package:flutter/material.dart';
 
 class BottomTabBar extends StatelessWidget {
@@ -31,9 +33,12 @@ class BottomTabBar extends StatelessWidget {
     final bottomNavigationBar = BottomNavigationBar(
       items: bottomListItems,
       type: barType ?? BottomNavigationBarType.fixed,
-      iconSize: iconSize ?? 20,
-      elevation: 10,
+      iconSize: iconSize ?? Constants.kSize20,
+      elevation: Constants.kSize10,
       currentIndex: selectedIndex,
+      selectedLabelStyle: AppFonts.georamaSemiBold10,
+      unselectedLabelStyle:
+          AppFonts.georamaRegular12.copyWith(fontSize: Constants.kSize10),
       selectedItemColor: selectedItemColour ?? Colors.black,
       unselectedItemColor: unSelectedItemColour ?? Colors.grey,
       showSelectedLabels: showSelectedLabels ?? true,
@@ -43,15 +48,16 @@ class BottomTabBar extends StatelessWidget {
     return Container(
       decoration: const BoxDecoration(
         borderRadius: BorderRadius.only(
-            topRight: Radius.circular(30), topLeft: Radius.circular(30)),
+            topRight: Radius.circular(Constants.kSize20),
+            topLeft: Radius.circular(Constants.kSize20)),
         boxShadow: [
-          BoxShadow(color: Colors.black38, blurRadius: 10),
+          BoxShadow(color: Colors.black38, blurRadius: Constants.kSize10),
         ],
       ),
       child: ClipRRect(
         borderRadius: const BorderRadius.only(
-          topLeft: Radius.circular(30),
-          topRight: Radius.circular(30),
+          topLeft: Radius.circular(Constants.kSize20),
+          topRight: Radius.circular(Constants.kSize20),
         ),
         child: bottomNavigationBar,
       ),

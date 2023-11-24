@@ -23,6 +23,7 @@ class ImageCaptureWidget extends StatefulWidget {
   late ImageSource imageSource;
   final bool isCameraOnly;
   final String? toolTiptext;
+  final bool? isImageMandatory;
 
   ImageCaptureWidget(
       {Key? key,
@@ -32,6 +33,7 @@ class ImageCaptureWidget extends StatefulWidget {
       required this.onCaptureSuccess,
       required this.onImageDeleted,
       this.toolTiptext = "",
+      this.isImageMandatory = false,
       this.isCameraOnly = false})
       : super(key: key);
 
@@ -348,11 +350,15 @@ class EmptyCaptureWidget extends StatelessWidget {
   final String title;
   final String? toolTipText;
   final bool? isCameraOnly;
+  final bool? isImageMandatory;
   final Function(BuildContext) onCaptureImageCLicked;
   final Function(BuildContext, ImageSource? imageSource)? onImageButtonPressed;
 
   EmptyCaptureWidget(this.title, this.onCaptureImageCLicked, this.toolTipText,
-      {super.key, this.isCameraOnly, this.onImageButtonPressed});
+      {super.key,
+      this.isCameraOnly,
+      this.onImageButtonPressed,
+      this.isImageMandatory});
 
   @override
   Widget build(BuildContext context) {
@@ -362,9 +368,22 @@ class EmptyCaptureWidget extends StatelessWidget {
           children: [
             Padding(
               padding: const EdgeInsets.all(Constants.kBorderRadius8),
-              child: Text(
-                title,
-                style: AppFonts.georamaSemiBold12,
+              child: RichText(
+                text: TextSpan(
+                  children: [
+                    TextSpan(
+                      text: title,
+                      style: AppFonts.georamaSemiBold12,
+                    ),
+                    if (isImageMandatory ?? false) ...[
+                      TextSpan(
+                        text: kStar,
+                        style: AppFonts.georamaSemiBold12.copyWith(
+                            color: context.getColor(AppColor.primary_red)),
+                      ),
+                    ],
+                  ],
+                ),
               ),
             ),
             Tooltip(

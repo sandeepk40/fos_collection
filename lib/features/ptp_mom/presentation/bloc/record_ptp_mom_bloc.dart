@@ -653,16 +653,6 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
     return true;
   }
 
-  bool validateInsuranceClaimFormImagesWith() {
-    if (recordPtpMomEntity.selectedInsuranceClaimFormOption?.isEmpty ?? true) {
-      return false;
-    } else if (recordPtpMomEntity.selectedInsuranceClaimFormOption == kYes &&
-        (recordPtpMomEntity.selectedInsuranceClaimFormImages.isEmpty)) {
-      return false;
-    }
-    return true;
-  }
-
   bool validateVehicleWith() {
     if (recordPtpMomEntity.selectedVehicleSeenOption?.isEmpty ?? true) {
       return false;
@@ -686,10 +676,8 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
           isHaveYouSeenTheVehicleValid;
     } else if (isHaveYouSeenInsuranceClaimFormValid &&
         !isHaveYouSeenTheVehicleValid) {
-      bool isInsuranceClaimImagesValid = validateInsuranceClaimFormImagesWith();
       return isSubDispositionValid &&
           isHaveYouSeenInsuranceClaimFormValid &&
-          isInsuranceClaimImagesValid &&
           isHaveYouSeenTheVehicleValid;
     } else if (!isHaveYouSeenInsuranceClaimFormValid &&
         isHaveYouSeenTheVehicleValid) {
@@ -700,13 +688,11 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
           isVehicleValid;
     } else if (isHaveYouSeenInsuranceClaimFormValid &&
         isHaveYouSeenTheVehicleValid) {
-      bool isInsuranceClaimImagesValid = validateInsuranceClaimFormImagesWith();
       bool isVehicleValid = validateVehicleWith();
       return isSubDispositionValid &&
           isHaveYouSeenInsuranceClaimFormValid &&
           isHaveYouSeenTheVehicleValid &&
-          isVehicleValid &&
-          isInsuranceClaimImagesValid;
+          isVehicleValid;
     }
     return false;
   }

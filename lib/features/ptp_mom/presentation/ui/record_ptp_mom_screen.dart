@@ -1246,6 +1246,7 @@ class ImageProofVisitTypeWidget extends StatelessWidget {
         title: kImageProof,
         subTitle: kCaptureAdditionalImages,
         isCameraOnly: true,
+        isImageMandatory: true,
         imageList: state.selectedProofOfImages,
         onCaptureSuccess: (imageList) {
           context.read<RecordPtpMomBloc>().add(PtpMomFieldChangeEvent(
@@ -1278,10 +1279,10 @@ class PleaseMentionWidget extends StatelessWidget {
     return TextAreaWithCharacterCountWidget(
       inputFormat: [
         FilteringTextInputFormatter.allow(
-            RegExp(AllocatedAccountsConstants.kSearchRegXText))
+            RegExp(AllocatedAccountsConstants.kAlphaNumericRegXText))
       ],
       textEditingController: pleaseMentionTextController,
-      maxLength: kAddCommentsMaxLength,
+      maxLength: kPleaseMentionedMaxLength,
       maxLines: kAddMentionTextMinLength,
       isMandatory: true,
       labelText: kPleaseMention,

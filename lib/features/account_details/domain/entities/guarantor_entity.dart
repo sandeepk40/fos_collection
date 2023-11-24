@@ -34,22 +34,23 @@ class GuarantorEntity {
   LinkedHashMap<String, List<TableCell>> getDetails() {
     LinkedHashMap<String, List<TableCell>> borrowerTableData = LinkedHashMap();
     borrowerTableData[title ?? ""] = [TableCell(cellText: "", isHeader: true)];
-    borrowerTableData["Name"] = [TableCell(cellText: name())];
-    borrowerTableData["Permanent Address"] = [
+    borrowerTableData[kName] = [TableCell(cellText: name())];
+    borrowerTableData[kPermanentAddress] = [
       TableCell(cellText: permanentAddress?.address() ?? "")
     ];
-    borrowerTableData["Current Address"] = [
+    borrowerTableData[kCurrentAddress] = [
       TableCell(cellText: currentAddress?.address() ?? "")
     ];
-    borrowerTableData["Mobile Number"] = [
+    borrowerTableData[kMobileNumber] = [
       TableCell(cellText: mobileNumber ?? "")
     ];
     return borrowerTableData;
   }
 
   void setupAddressMobile() {
-    permanentAddress = getAddress(contactAddresses ?? [], kPermanent);
-    currentAddress = getAddress(contactAddresses ?? [], kCurrentAddress);
+    permanentAddress =
+        getAddress(contactAddresses ?? [], kPermanentAddressType);
+    currentAddress = getAddress(contactAddresses ?? [], kCurrentAddressType);
     mobileNumber = getMobile(contactNumbers ?? [], kPrimaryNumber);
   }
 

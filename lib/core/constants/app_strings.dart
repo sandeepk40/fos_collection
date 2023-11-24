@@ -82,6 +82,25 @@ const String kColorOfVehicle = "Color of vehicle";
 const String kManufacturingYear = "Manufacturing year";
 const String kYes = "Yes";
 const String kNo = "No";
+const String kClusterId = "CIF/Cluster ID";
+const String kName = "Name";
+const String kFatherName = "Father’s name";
+const String kPermanentAddress = "Permanent address";
+const String kCurrentAddress = "Current address";
+const String kOfficeAddress = "Office address";
+const String kMobileNumber = "Mobile number";
+const String kAltMobileNumber = "Alternate mobile number";
+const String kCustomerSegmentation = "Customer segmentation";
+const String kCustomerSegmentationSubtype = "Customer segmentation sub-type";
+const String kEntityName = "Entity Name";
+const String kConstitution = "Constitution";
+const String kRegisteredAddress = "Registered address";
+const String kPlaceOfBusinessAddress = "Place of business address";
+const String kOfficePhoneNumber = "Office phone number";
+const String kRepresentativeName = "Representative Name";
+const String kRepresentativeDesignation = "Representative designation";
+const String kRepresentativeMobileNo = "Representative mobile no.";
+const String kRepresentativeEmailId = "Representative email-ID";
 
 const String kSelectAContact = "Select one contact number";
 const String kPrimaryContact = "Primary contact no.";
@@ -95,9 +114,9 @@ const String kWhatsappNow = "Whatsapp Now";
 const String kPhoneCallAction = "tel://";
 
 //Address Types:
-const String kOffice = "OFFICE";
-const String kPermanent = "PERMANENT";
-const String kCurrentAddress = "CURRENT";
+const String kOfficeAddressType = "OFFICE";
+const String kPermanentAddressType = "PERMANENT";
+const String kCurrentAddressType = "CURRENT";
 
 const String kFilterAndSort = "Filter & Sort";
 const String kApply = "Apply";

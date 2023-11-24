@@ -149,7 +149,7 @@ class AllocatedAccountsBloc
       if (filterList.isNotEmpty) {
         filterMasterList = filterList;
       }
-    selectedCollectionStatusList.clear();
+    // selectedCollectionStatusList.clear();
     int selectedFilterCount = 0;
 
     List<SubCategoryEntity> collectionStatusMasterList = [];
@@ -157,7 +157,7 @@ class AllocatedAccountsBloc
        element.subCategories?.forEach((element1) {
          if(element1.isOptionSelected){
            selectedCollectionStatusList.add(element1);
-           collectionStatusMasterList.add(SubCategoryEntity(name: element1.name));
+           collectionStatusMasterList.add(SubCategoryEntity(name: element1.name, isOptionSelected: true, isApplied: true));
            selectedFilterCount++;
          }
        });
@@ -185,6 +185,10 @@ class AllocatedAccountsBloc
           encodedChipParams;
     }
     return selectedChips;
+  }
+
+  List<CategoryEntity> getUpdatedFilterList(){
+    return filterMasterList;
   }
 
   List<SubCategoryEntity> getUpdatedCollectionStatus(

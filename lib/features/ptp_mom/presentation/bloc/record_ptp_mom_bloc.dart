@@ -669,32 +669,16 @@ class RecordPtpMomBloc extends Bloc<RecordPtpMomEvent, PtpMomFieldChangeState> {
     bool isHaveYouSeenInsuranceClaimFormValid =
         validateHaveInsuranceClaimForm();
     bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
-    if (!isHaveYouSeenInsuranceClaimFormValid &&
-        !isHaveYouSeenTheVehicleValid) {
-      return isSubDispositionValid &&
-          isHaveYouSeenInsuranceClaimFormValid &&
-          isHaveYouSeenTheVehicleValid;
-    } else if (isHaveYouSeenInsuranceClaimFormValid &&
-        !isHaveYouSeenTheVehicleValid) {
-      return isSubDispositionValid &&
-          isHaveYouSeenInsuranceClaimFormValid &&
-          isHaveYouSeenTheVehicleValid;
-    } else if (!isHaveYouSeenInsuranceClaimFormValid &&
-        isHaveYouSeenTheVehicleValid) {
-      bool isVehicleValid = validateVehicleWith();
-      return isSubDispositionValid &&
-          isHaveYouSeenInsuranceClaimFormValid &&
-          isHaveYouSeenTheVehicleValid &&
-          isVehicleValid;
-    } else if (isHaveYouSeenInsuranceClaimFormValid &&
-        isHaveYouSeenTheVehicleValid) {
+    if (isHaveYouSeenTheVehicleValid) {
       bool isVehicleValid = validateVehicleWith();
       return isSubDispositionValid &&
           isHaveYouSeenInsuranceClaimFormValid &&
           isHaveYouSeenTheVehicleValid &&
           isVehicleValid;
     }
-    return false;
+    return isSubDispositionValid &&
+        isHaveYouSeenInsuranceClaimFormValid &&
+        isHaveYouSeenTheVehicleValid;
   }
 
   bool validateVehicleTheftStolen() {

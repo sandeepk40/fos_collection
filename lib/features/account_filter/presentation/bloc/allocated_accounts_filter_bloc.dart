@@ -13,15 +13,17 @@ class AllocatedAccountsFilterBloc
   List<CategoryEntity>? filterDataList = [];
   int currentSelectedFilterIndex = 0;
   List<CategoryEntity>? selectedFilterCategories = [];
+  int sortByFilterIndex = 0;
 
   AllocatedAccountsFilterBloc()
       : super(FilterDataState(status: FilterDataStatus.initial)) {
-    on<UpdateFilterDateEvent>(_updateFilterData);
-    on<UpdateSelectedCategoryEvent>(_updateSelectedFilterCategoryData);
-    on<UpdateSelectedSubCategoryEvent>(_updateSelectedFilterSubCategoryData);
-    on<ResetFilterDataEvent>(_resetFilterDataData);
+    on<UpdateFilterDateEvent>(_onUpdateFilterDataEvent);
+    on<UpdateSelectedCategoryEvent>(_onUpdateSelectedFilterCategoryDataEvent);
+    on<UpdateSelectedSubCategoryEvent>(
+        _onUpdateSelectedFilterSubCategoryDataEvent);
+    on<ResetFilterDataEvent>(_onResetFilterDataDataEvent);
   }
-  FutureOr<void> _resetFilterDataData(
+  FutureOr<void> _onResetFilterDataDataEvent(
       ResetFilterDataEvent event, Emitter<FilterDataState> emit) async {
     List<CategoryEntity>? filterCategories = _resetFilterData();
 
@@ -31,7 +33,7 @@ class AllocatedAccountsFilterBloc
         currentSelectedFilterIndex: 0));
   }
 
-  FutureOr<void> _updateSelectedFilterSubCategoryData(
+  FutureOr<void> _onUpdateSelectedFilterSubCategoryDataEvent(
       UpdateSelectedSubCategoryEvent event,
       Emitter<FilterDataState> emit) async {
     SubCategoryEntity? selectedSubCategory = event.selectedFilter;
@@ -50,7 +52,7 @@ class AllocatedAccountsFilterBloc
       for (int idx = 0; idx < filterDataList!.length; idx++) {
         //Sub cat
         CategoryEntity catFilter = filterDataList![idx];
-        catFilter.filterSelectedCount=0;
+        catFilter.filterSelectedCount = 0;
         for (var element in catFilter.subCategories!) {
           element.isOptionSelected = false;
           element.isApplied = false;
@@ -105,7 +107,7 @@ class AllocatedAccountsFilterBloc
     return filterCategories;
   }
 
-  FutureOr<void> _updateSelectedFilterCategoryData(
+  FutureOr<void> _onUpdateSelectedFilterCategoryDataEvent(
       UpdateSelectedCategoryEvent event, Emitter<FilterDataState> emit) async {
     CategoryEntity? selectedCategory = event.selectedFilter;
     int? selectedCatIndex = event.selectedIndex;
@@ -120,13 +122,23 @@ class AllocatedAccountsFilterBloc
         currentSelectedFilterIndex: currentSelectedFilterIndex!));
   }
 
-  FutureOr<void> _updateFilterData(
+  FutureOr<void> _onUpdateFilterDataEvent(
       UpdateFilterDateEvent event, Emitter<FilterDataState> emit) async {
     List<CategoryEntity>? filterCategories = event.filterList;
     filterDataList = event.filterList;
+    if (filterDataList!.isNotEmpty) {
+      for (int idx = 0; idx < filterDataList!.length; idx++) {
+        if (filterDataList![idx].viewType == 2) {
+          sortByFilterIndex = idx;
+          break;
+        }
+      }
+    }
+
     emit(FilterDataState(
         filterList: filterCategories,
         status: FilterDataStatus.loaded,
-        currentSelectedFilterIndex: currentSelectedFilterIndex));
+        currentSelectedFilterIndex: currentSelectedFilterIndex,
+        sortByCategoryIndex: sortByFilterIndex));
   }
 }

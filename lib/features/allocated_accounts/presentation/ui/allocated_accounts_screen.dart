@@ -104,7 +104,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
   void applyFiltersClosure(List<CategoryEntity> selectedFilterList) {
     context
         .read<AllocatedAccountsBloc>()
-        .add(UpdateFilterDataEvent(selectedFilterList));
+        .add(UpdateDataOnApplyFilterEvent(selectedFilterList));
   }
   @override
   Widget build(BuildContext context) {

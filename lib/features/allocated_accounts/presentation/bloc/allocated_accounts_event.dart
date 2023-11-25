@@ -23,9 +23,9 @@ class OnSearchIconTapEvent extends AllocatedAccountsEvent {
   const OnSearchIconTapEvent({this.searchText});
 }
 
-class UpdateFilterDataEvent extends AllocatedAccountsEvent {
+class UpdateDataOnApplyFilterEvent extends AllocatedAccountsEvent {
   final List<CategoryEntity> filterData;
-  const UpdateFilterDataEvent(this.filterData);
+  const UpdateDataOnApplyFilterEvent(this.filterData);
 
   @override
   List<Object> get props => [filterData];

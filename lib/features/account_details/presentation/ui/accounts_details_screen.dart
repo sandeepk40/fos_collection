@@ -34,6 +34,7 @@ class AccountDetailsScreen extends StatelessWidget {
 
 class AccountDetailsView extends StatefulWidget {
   final String hpaNumber;
+
   const AccountDetailsView({Key? key, required this.hpaNumber})
       : super(key: key);
 
@@ -141,7 +142,15 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                 ),
                 BlocConsumer<AccountDetailsBloc, AccountDetailsState>(
                   listener: (context, state) {
-                    // TODO: implement listener
+                    if (state is AccountDetailsOnlineCallSuccessState ||
+                        state is AccountDetailsOnlineCallFailureState) {
+                      var snackBar = SnackBar(
+                          content: Text(
+                              state is AccountDetailsOnlineCallFailureState
+                                  ? "Failed to place call"
+                                  : "Placed the call"));
+                      ScaffoldMessenger.of(context).showSnackBar(snackBar);
+                    }
                   },
                   builder: (context, state) {
                     if (state is AccountDetailsCompletedState) {
@@ -151,7 +160,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                           children: [
                             CustomerDetailsWidget(
                                 accountDetailsEntity:
-                                state.accountDetailsEntity,
+                                    state.accountDetailsEntity,
                                 hpaNumber: widget.hpaNumber),
                             const SizedBox(
                               height: Constants.kPadding24,

@@ -1,7 +1,12 @@
+import "package:database/leads/leads_database_connector.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
+import "package:fos_collection/features/account_details/data/model/online_call_request_model.dart";
+import "package:fos_collection/features/account_details/presentation/bloc/account_details_bloc.dart";
+import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_colors.dart";
 import "../../../../../core/constants/app_strings.dart";
@@ -73,24 +78,46 @@ class CustomerDetailsWidget extends StatelessWidget {
                           if (checkForSingleContact(
                               accountDetailsEntity.borrowerDetailsEntity)) {
                             var selectedValue;
-                            if (accountDetailsEntity
-                                .borrowerDetailsEntity!.mobileNumber
-                                .toString()
-                                .isNotEmpty) {
-                              selectedValue = accountDetailsEntity
-                                  .borrowerDetailsEntity!.mobileNumber
-                                  .toString();
+                            var item =
+                                accountDetailsEntity.borrowerDetailsEntity ??
+                                    BorrowerDetailsEntity();
+                            if (item?.isIndividual == true) {
+                              if (item.mobileNumber.toString().isNotEmpty) {
+                                selectedValue = item.mobileNumber.toString();
+                              }
+                              if (item.altMobileNumber.toString().isNotEmpty) {
+                                selectedValue = item.altMobileNumber.toString();
+                              }
+                            } else {
+                              if (item.representativeMobileNo
+                                  .toString()
+                                  .isNotEmpty) {
+                                selectedValue =
+                                    item.representativeMobileNo.toString();
+                              }
+                              if (item.officePhoneNo.toString().isNotEmpty) {
+                                selectedValue = item.officePhoneNo.toString();
+                              }
                             }
-                            if (accountDetailsEntity
-                                .borrowerDetailsEntity!.altMobileNumber
-                                .toString()
-                                .isNotEmpty) {
-                              selectedValue = accountDetailsEntity
-                                  .borrowerDetailsEntity!.altMobileNumber
-                                  .toString();
-                            }
-                            var parsedUrl = Uri.parse(kPhoneCallAction + selectedValue);
+                        var connectivity = NetworkConnectivityInfo();
+                        if (await connectivity.isConnected()) {
+                          LeadsDatabaseConnector _databaseConnector = LeadsDatabaseConnectorImpl(buildNumber: 1);
+                          var list = _databaseConnector.queryAllLeads();
+                          var agentnumber = list.first.mobileNumber;
+                          if(validNumber(agentnumber) && validNumber(selectedValue)){
+                            context.read<AccountDetailsBloc>().add(onlineCallClickEvent(
+                                onlineCallRequestModel: OnlineCallRequestModel(
+                                  k_number: agentnumber.length == 10 ? "+91"+agentnumber : agentnumber,
+                                  agent_number: agentnumber.length == 10 ? "+91"+agentnumber : agentnumber,
+                                  caller_id: agentnumber.length == 10 ? "+91"+agentnumber : agentnumber,
+                                  customer_number: selectedValue.length == 10 ? "+91"+selectedValue : selectedValue,
+                                )));
+                          }
+                        }else{
+                            var parsedUrl =
+                                Uri.parse(kPhoneCallAction + selectedValue);
                             await launchUrl(parsedUrl);
+                        }
                           } else {
                             performActionOnClick(contactActionItemType!,
                                 context, accountDetailsEntity);
@@ -160,13 +187,30 @@ Future? performActionOnClick(ContactActionItemType actionItemType,
   }
 }
 
+bool validNumber(String number){
+  return number.length >= 10;
+}
+
 bool checkForSingleContact(BorrowerDetailsEntity? borrowerDetailsEntity) {
   int contactCount = 0;
-  if (borrowerDetailsEntity!.mobileNumber.toString().isEmpty) {
-    contactCount++;
-  }
-  if (borrowerDetailsEntity.altMobileNumber.toString().isEmpty) {
-    contactCount++;
+  if (borrowerDetailsEntity?.isIndividual == true) {
+    var mobileNumber = borrowerDetailsEntity?.mobileNumber ?? "";
+    var altNumber = borrowerDetailsEntity?.altMobileNumber ?? "";
+    if (mobileNumber.isNotEmpty) {
+      contactCount++;
+    }
+    if (altNumber.isNotEmpty) {
+      contactCount++;
+    }
+  } else {
+    var mobileNumber = borrowerDetailsEntity?.representativeMobileNo ?? "";
+    var altNumber = borrowerDetailsEntity?.officePhoneNo ?? "";
+    if (mobileNumber.isNotEmpty) {
+      contactCount++;
+    }
+    if (altNumber.isNotEmpty) {
+      contactCount++;
+    }
   }
   return contactCount == 1 ? true : false;
 }

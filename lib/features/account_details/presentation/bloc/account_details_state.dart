@@ -11,6 +11,8 @@ abstract class AccountDetailsState extends Equatable {
 class AccountDetailsInitialState extends AccountDetailsState {}
 
 class AccountDetailsLoadingState extends AccountDetailsState {}
+class AccountDetailsOnlineCallSuccessState extends AccountDetailsState {}
+class AccountDetailsOnlineCallFailureState extends AccountDetailsState {}
 
 class AccountDetailsFailedState extends AccountDetailsState {
   const AccountDetailsFailedState(this.errorMessage);

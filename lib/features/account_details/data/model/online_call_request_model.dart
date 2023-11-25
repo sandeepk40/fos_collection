@@ -1,6 +1,10 @@
 import "package:equatable/equatable.dart";
+import "package:json_annotation/json_annotation.dart";
+part 'online_call_request_model.g.dart';
 
-class OnlineCallRequestModel with EquatableMixin {
+
+@JsonSerializable()
+class OnlineCallRequestModel {
   String k_number;
   String agent_number;
   String customer_number;
@@ -11,7 +15,8 @@ class OnlineCallRequestModel with EquatableMixin {
     required this.customer_number,
     required this.caller_id,
   });
+  factory OnlineCallRequestModel.fromJson(Map<String, dynamic> json) =>
+      _$OnlineCallRequestModelFromJson(json);
 
-  @override
-  List<Object?> get props => [k_number,agent_number,customer_number,caller_id];
+  Map<String, dynamic> toJson() => _$OnlineCallRequestModelToJson(this);
 }

@@ -32,7 +32,7 @@ class AccountDetailsBloc
                 AccountDetailsApi(CollectionNetworkClient().dio));
     on<GetAccountDetailsEvent>(_getAccountDetails);
     on<AccountAccordionExpandEvent>(_onExpansionChanged);
-    // on<onlineCallClickEvent>(_onlineCallClick);
+    on<onlineCallClickEvent>(_onlineCallClick);
   }
 
   FutureOr<void> _getAccountDetails(
@@ -50,13 +50,14 @@ class AccountDetailsBloc
 
   FutureOr<void> _onlineCallClick(
       onlineCallClickEvent event, Emitter<AccountDetailsState> emit) async {
-    emit(AccountDetailsInitialState());
     final Result<AccountDetailsEntity> result =
         await accountDetailsRepository.requestOnlineCall(onlineCallRequestModel: event.onlineCallRequestModel);
     if (result is Success<AccountDetailsEntity>) {
-      handleAccountDetailsSuccess(emit, result.data);
+      emit(AccountDetailsOnlineCallSuccessState());
+      emit(AccountDetailsCompletedState(accountDetailsEntity: accountDetailsEntity??AccountDetailsEntity()));
     } else if (result is Fail) {
-      handleAccountDetailsFailure(emit, result as Fail);
+      emit(AccountDetailsOnlineCallFailureState());
+      emit(AccountDetailsCompletedState(accountDetailsEntity: accountDetailsEntity??AccountDetailsEntity()));
     }
   }
 

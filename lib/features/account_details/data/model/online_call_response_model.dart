@@ -1,69 +1,55 @@
-import 'dart:convert';
-
 import "package:json_annotation/json_annotation.dart";
-
-OnlineCallResponse onlineCallResponseFromJson(String str) => OnlineCallResponse.fromJson(json.decode(str));
-
-String onlineCallResponseToJson(OnlineCallResponse data) => json.encode(data.toJson());
+part "online_call_response_model.g.dart";
 
 @JsonSerializable()
-class OnlineCallResponse {
-  @JsonKey(name: "status", defaultValue: "")
-  Data data;
+class OnlineCallResponseModel {
 
-  OnlineCallResponse({
-    required this.data,
-  });
+  @JsonKey(name: "status")
+  late String status;
 
-  factory OnlineCallResponse.fromJson(Map<String, dynamic> json) => OnlineCallResponse(
-    data: Data.fromJson(json["data"]),
-  );
+  @JsonKey(name: "data")
+  late Data data;
 
-  Map<String, dynamic> toJson() => {
-    "data": data.toJson(),
-  };
-}
-
-class Data {
-  @JsonKey(name: "success", defaultValue: "")
-  Success success;
-
-  Data({
-    required this.success,
-  });
-
-  factory Data.fromJson(Map<String, dynamic> json) => Data(
-    success: Success.fromJson(json["success"]),
-  );
-
-  Map<String, dynamic> toJson() => {
-    "success": success.toJson(),
-  };
-}
-
-class Success {
-  @JsonKey(name: "status", defaultValue: "")
-  String status;
-  @JsonKey(name: "message", defaultValue: "")
-  String message;
-  @JsonKey(name: "callId", defaultValue: "")
-  String callId;
-
-  Success({
+  OnlineCallResponseModel({
     required this.status,
-    required this.message,
-    required this.callId,
+    required this.data
   });
 
-  factory Success.fromJson(Map<String, dynamic> json) => Success(
-    status: json["status"],
-    message: json["message"],
-    callId: json["call_id"],
-  );
+  factory OnlineCallResponseModel.fromJson(Map<String, dynamic> json) =>
+      _$OnlineCallResponseModelFromJson(json);
 
-  Map<String, dynamic> toJson() => {
-    "status": status,
-    "message": message,
-    "call_id": callId,
-  };
+  Map<String, dynamic> toJson() => _$OnlineCallResponseModelToJson(this);
+}
+
+@JsonSerializable()
+class Data {
+
+  @JsonKey(name: "success")
+  Success? success;
+
+  Data({this.success});
+
+  factory Data.fromJson(Map<String, dynamic> json) =>
+      _$DataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$DataToJson(this);
+
+}
+@JsonSerializable()
+class Success {
+
+  @JsonKey(name: "status")
+  String? status;
+  @JsonKey(name: "message")
+  String? message;
+  @JsonKey(name: "call_id")
+  String? callId;
+
+  Success({this.status,this.message,this.callId});
+
+  factory Success.fromJson(Map<String, dynamic> json) =>
+      _$SuccessFromJson(json);
+
+  Map<String, dynamic> toJson() => _$SuccessToJson(this);
+
 }

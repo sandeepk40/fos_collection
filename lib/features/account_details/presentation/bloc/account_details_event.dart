@@ -14,7 +14,7 @@ class GetAccountDetailsEvent extends AccountDetailsEvent {
 }
 
 class onlineCallClickEvent extends AccountDetailsEvent {
-  final OnlineCallRequestModel onlineCallRequestModel;
+  final OnlineCallRequestModel? onlineCallRequestModel;
   const onlineCallClickEvent({required this.onlineCallRequestModel});
 }
 

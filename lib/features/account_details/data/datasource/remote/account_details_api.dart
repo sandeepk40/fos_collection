@@ -14,6 +14,6 @@ abstract class AccountDetailsApi {
   });
   @POST("collections/v1/account/makeACall")
   Future<AccountDetailsResponseModel> requestOnlineCall({
-    @Body() OnlineCallRequestModel? onlineCallRequestModel
+    @Body() required OnlineCallRequestModel? onlineCallRequestModel
   });
 }

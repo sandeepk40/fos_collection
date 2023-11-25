@@ -1,3 +1,4 @@
+import "package:database/leads/leads_database_connector.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
@@ -28,13 +29,13 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
   final BorrowerDetailsEntity borrowerDetailsEntity;
 
   BorrowerContactWidgetState(this.borrowerDetailsEntity, this.actionItemType);
-
   String selectedValue = "";
   ContactActionItemType actionItemType;
 
   @override
   Widget build(BuildContext context) {
     String buttonText = "";
+
     switch (actionItemType) {
       case ContactActionItemType.call:
         buttonText = kCallNow;
@@ -73,15 +74,15 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
                   fontSize: 18),
             )),
         CustomRadioButton(
-          actualValue: borrowerDetailsEntity.mobileNumber.toString(),
-          label: "$kPrimaryContact\n\n${borrowerDetailsEntity.mobileNumber}",
+          actualValue: borrowerDetailsEntity.isIndividual ? borrowerDetailsEntity.mobileNumber.toString() : borrowerDetailsEntity.representativeMobileNo.toString(),
+          label: "$kPrimaryContact\n\n${borrowerDetailsEntity.isIndividual ? borrowerDetailsEntity.mobileNumber : borrowerDetailsEntity.representativeMobileNo}",
           fontSize: 18.0,
           group: selectedValue,
           radioColor: context.getColor(AppColor.primary_black),
           textColor: context.getColor(AppColor.primary_black),
-          onPressed: () => {
+          onPressed:()=>{
             setState(() {
-              selectedValue = borrowerDetailsEntity.mobileNumber.toString();
+              selectedValue =  borrowerDetailsEntity.isIndividual ? borrowerDetailsEntity.mobileNumber.toString() : borrowerDetailsEntity.representativeMobileNo.toString();
             })
           },
         ),
@@ -93,16 +94,16 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
           ),
         ),
         CustomRadioButton(
-          actualValue: borrowerDetailsEntity.altMobileNumber.toString(),
+          actualValue: borrowerDetailsEntity.isIndividual ? borrowerDetailsEntity.altMobileNumber.toString() : borrowerDetailsEntity.officePhoneNo,
           label:
-              "$kAlternateContact\n\n${borrowerDetailsEntity.altMobileNumber}",
+              "$kAlternateContact\n\n${borrowerDetailsEntity.isIndividual ? borrowerDetailsEntity.altMobileNumber :  borrowerDetailsEntity.officePhoneNo}",
           fontSize: 18.0,
           group: selectedValue,
           radioColor: context.getColor(AppColor.primary_black),
           textColor: context.getColor(AppColor.primary_black),
-          onPressed: () => {
+          onPressed:()=>{
             setState(() {
-              selectedValue = borrowerDetailsEntity.altMobileNumber.toString();
+              selectedValue = borrowerDetailsEntity.isIndividual ? borrowerDetailsEntity.altMobileNumber.toString(): borrowerDetailsEntity.officePhoneNo.toString();
             })
           },
         ),
@@ -128,18 +129,23 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
     if (selectedValue == "") {
       return;
     }
+    LeadsDatabaseConnector _databaseConnector = LeadsDatabaseConnectorImpl(buildNumber: 1);
+    var list = _databaseConnector.queryAllLeads();
+    var agentnumber = list.first.mobileNumber;
     switch (actionItemType) {
       case ContactActionItemType.call:
         {
           var connectivity = NetworkConnectivityInfo();
           if (await connectivity.isConnected()) {
+            if(validNumber(agentnumber) && validNumber(selectedValue)){
             context.read<AccountDetailsBloc>().add(onlineCallClickEvent(
                 onlineCallRequestModel: OnlineCallRequestModel(
-                  k_number: "9600506097",
-                  agent_number: "9600506097",
-                  caller_id: "9600506097",
-                  customer_number: "9791580355",
+                  k_number: agentnumber.length == 10 ? "+91"+agentnumber : agentnumber,
+                  agent_number: agentnumber.length == 10 ? "+91"+agentnumber : agentnumber,
+                  caller_id: agentnumber.length == 10 ? "+91"+agentnumber : agentnumber,
+                  customer_number: selectedValue.length == 10 ? "+91"+selectedValue : selectedValue,
                 )));
+            }
           } else {
             var parsedUrl = Uri.parse(kPhoneCallAction + selectedValue);
             await launchUrl(parsedUrl);
@@ -170,3 +176,9 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
     }
   }
 }
+
+
+bool validNumber(String number){
+  return number.length >= 10;
+}
+

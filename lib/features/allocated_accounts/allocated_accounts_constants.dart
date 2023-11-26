@@ -47,6 +47,7 @@ class AllocatedAccountsConstants {
   static const String AllocatedAccountSearchResultText1 ="results";
   static const String AllocatedAccountSearchResultText2 ="found for";
   static const String SortByText ="sortBy";
+  static const int SortOptionViewTypeIndex =2;
   static const Map<String,String> sortQueryMap = {
     "Due date (Ascending)":"Duedate",
     "Due day (Ascending)":"Dueday",

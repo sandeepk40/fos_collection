@@ -1,7 +1,7 @@
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/account_filter/domain/entities/category_entity.dart";
-import "package:fos_collection/features/account_filter/presentation/ui/widgets/radio_button_view.dart";
+import "package:fos_collection/features/account_filter/presentation/ui/widgets/radio_button_widget.dart";
 
 void main() {
   testWidgets("Add and remove a todo", (tester) async {

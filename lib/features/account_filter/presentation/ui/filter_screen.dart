@@ -1,8 +1,8 @@
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:dls/assets/constants.dart";
-import "widgets/filter_main_list_tile.dart";
-import "widgets/check_box_item.dart";
+import "../../../allocated_accounts/allocated_accounts_constants.dart";
+import "widgets/check_box_widget.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:dls/fonts/app_fonts.dart";
@@ -10,7 +10,8 @@ import "../../../../core/extensions/context_extensions.dart";
 import "../../domain/entities/category_entity.dart";
 import "../bloc/allocated_accounts_filter_bloc.dart";
 import "widgets/filter_bottom_view.dart";
-import "widgets/radio_button_view.dart";
+import "widgets/filter_main_tile_item.dart";
+import "widgets/radio_button_widget.dart";
 
 enum SubFilterTypeEnum {
   checkBoxMultiSelectView,
@@ -130,7 +131,8 @@ class FilterScreen extends StatelessWidget {
                                             .filterList[state
                                                 .currentSelectedFilterIndex]
                                             .viewType ==
-                                        2
+                                        AllocatedAccountsConstants
+                                            .SortOptionViewTypeIndex
                                     ? RadioButtonView(
                                         state
                                             .filterList[state

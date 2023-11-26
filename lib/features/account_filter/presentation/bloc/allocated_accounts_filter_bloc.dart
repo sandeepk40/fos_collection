@@ -3,6 +3,7 @@ import "dart:async";
 import "package:bloc/bloc.dart";
 import "package:equatable/equatable.dart";
 import "package:meta/meta.dart";
+import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../domain/entities/category_entity.dart";
 
 part "allocated_accounts_filter_event.dart";
@@ -13,7 +14,6 @@ class AllocatedAccountsFilterBloc
   List<CategoryEntity>? filterDataList = [];
   int currentSelectedFilterIndex = 0;
   List<CategoryEntity>? selectedFilterCategories = [];
-  int sortByFilterIndex = 0;
 
   AllocatedAccountsFilterBloc()
       : super(FilterDataState(status: FilterDataStatus.initial)) {
@@ -80,8 +80,13 @@ class AllocatedAccountsFilterBloc
                   ? selectedCount = selectedCount + 1
                   : selectedCount;
             } else {
-              if (element.isOptionSelected) {
-                selectedCount = selectedCount + 1;
+              if (catFilter.viewType == AllocatedAccountsConstants.SortOptionViewTypeIndex){
+                element.isOptionSelected = false;
+                element.isApplied = false;
+              }else {
+                if (element.isOptionSelected) {
+                  selectedCount = selectedCount + 1;
+                }
               }
             }
           }
@@ -126,6 +131,8 @@ class AllocatedAccountsFilterBloc
       UpdateFilterDateEvent event, Emitter<FilterDataState> emit) async {
     List<CategoryEntity>? filterCategories = event.filterList;
     filterDataList = event.filterList;
+    bool isSortOptionSelected = event.isSortOptionSelected;
+    int sortByFilterIndex = 0;
     if (filterDataList!.isNotEmpty) {
       for (int idx = 0; idx < filterDataList!.length; idx++) {
         if (filterDataList![idx].viewType == 2) {
@@ -134,11 +141,12 @@ class AllocatedAccountsFilterBloc
         }
       }
     }
-
+    int currentSelectedIndex =
+        isSortOptionSelected ? sortByFilterIndex : currentSelectedFilterIndex;
+    currentSelectedFilterIndex = currentSelectedIndex;
     emit(FilterDataState(
         filterList: filterCategories,
         status: FilterDataStatus.loaded,
-        currentSelectedFilterIndex: currentSelectedFilterIndex,
-        sortByCategoryIndex: sortByFilterIndex));
+        currentSelectedFilterIndex: currentSelectedIndex));
   }
 }

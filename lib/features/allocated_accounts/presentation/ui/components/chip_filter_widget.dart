@@ -89,7 +89,7 @@ class ChipFilterWidget extends StatelessWidget {
                             AllocatedAccountsFilterBloc();
                         // filterBloc.selectedFilterList = widget.selectedFilterList;
                         filterBloc
-                          ..add(UpdateFilterDateEvent(filterList: filterListWithSelectedItems));
+                          ..add(UpdateFilterDateEvent(filterList: filterListWithSelectedItems, isSortOptionSelected: !isFilterChipTapped));
                         return filterBloc;
                       },
                       child: FilterScreen(

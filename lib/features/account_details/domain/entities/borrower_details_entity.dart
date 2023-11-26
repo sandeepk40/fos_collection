@@ -70,64 +70,59 @@ class BorrowerDetailsEntity {
 
   LinkedHashMap<String, List<TableCell>> borrowerDetails() {
     LinkedHashMap<String, List<TableCell>> borrowerTableData = LinkedHashMap();
-    borrowerTableData["Basic Profile"] = [
+    borrowerTableData[kBorrowerTitle] = [
       TableCell(cellText: "", isHeader: true)
     ];
     if (isIndividual) {
-      borrowerTableData["CIF/Cluster ID"] = [
-        TableCell(cellText: clusterId ?? "")
-      ];
-      borrowerTableData["Name"] = [TableCell(cellText: name())];
-      borrowerTableData["Permanent Address"] = [
+      borrowerTableData[kClusterId] = [TableCell(cellText: clusterId ?? "")];
+      borrowerTableData[kName] = [TableCell(cellText: name())];
+      borrowerTableData[kFatherName] = [TableCell(cellText: fatherName ?? "")];
+      borrowerTableData[kPermanentAddress] = [
         TableCell(cellText: permanentAddress?.address() ?? "")
       ];
-      borrowerTableData["Current Address"] = [
+      borrowerTableData[kCurrentAddress] = [
         TableCell(cellText: currentAddress?.address() ?? "")
       ];
-      borrowerTableData["Office Address"] = [
+      borrowerTableData[kOfficeAddress] = [
         TableCell(cellText: officeAddress?.address() ?? "")
       ];
-      borrowerTableData["Mobile Number"] = [
+      borrowerTableData[kMobileNumber] = [
         TableCell(cellText: mobileNumber ?? "")
       ];
-      borrowerTableData["Alternate Mobile Number"] = [
+      borrowerTableData[kAltMobileNumber] = [
         TableCell(cellText: altMobileNumber ?? "")
       ];
-      borrowerTableData["Customer Segmentation"] = [
+      borrowerTableData[kCustomerSegmentation] = [
         TableCell(cellText: segment ?? "")
       ];
-      borrowerTableData["Customer Segmentation Sub-type"] = [
+      borrowerTableData[kCustomerSegmentationSubtype] = [
         TableCell(cellText: segmentSubType ?? "")
       ];
     } else {
-      borrowerTableData["CIF/Cluster ID"] = [
-        TableCell(cellText: clusterId ?? "")
-      ];
-      borrowerTableData["Entity Name"] = [
-        TableCell(cellText: entityName ?? "")
-      ];
-      borrowerTableData["Constitution"] = [
+      borrowerTableData[kClusterId] = [TableCell(cellText: clusterId ?? "")];
+      borrowerTableData[kEntityName] = [TableCell(cellText: entityName ?? "")];
+      borrowerTableData[kConstitution] = [
         TableCell(cellText: constitution ?? "")
       ];
-      borrowerTableData["Registered Address"] = [
+      borrowerTableData[kRegisteredAddress] = [
         TableCell(cellText: registeredAddress?.address() ?? "")
       ];
-      borrowerTableData["Business Address"] = [
+      borrowerTableData[kPlaceOfBusinessAddress] = [
         TableCell(cellText: businessAddress?.address() ?? "")
       ];
-      borrowerTableData["Office Phone Number"] = [
+      borrowerTableData[kOfficePhoneNumber] = [
         TableCell(cellText: officePhoneNo ?? "")
       ];
-      borrowerTableData["Representative Name"] = [
+      borrowerTableData[kRepresentativeName] = [
         TableCell(cellText: representativeName ?? "")
       ];
-      borrowerTableData["Representative Designation"] = [
+      borrowerTableData[kRepresentativeDesignation] = [
         TableCell(cellText: representativeDesignation ?? "")
       ];
-      borrowerTableData["Representative Mobile No"] = [
+      borrowerTableData[kRepresentativeMobileNo] = [
         TableCell(cellText: representativeMobileNo ?? "")
       ];
-      borrowerTableData["Representative Email-ID"] = [
+      borrowerTableData[kRepresentativeEmailId] = [
         TableCell(cellText: representativeEmailId ?? "")
       ];
     }
@@ -136,17 +131,18 @@ class BorrowerDetailsEntity {
 
   void setupAddressMobile() {
     if (isIndividual) {
-      permanentAddress = getAddress(contactAddress ?? [], kPermanent);
-      currentAddress = getAddress(contactAddress ?? [], kCurrentAddress);
-      officeAddress = getAddress(contactAddress ?? [], kOffice);
-      mobileNumber = getMobile(contactNumbers ?? [], kMobile);
+      permanentAddress =
+          getAddress(contactAddress ?? [], kPermanentAddressType);
+      currentAddress = getAddress(contactAddress ?? [], kCurrentAddressType);
+      officeAddress = getAddress(contactAddress ?? [], kOfficeAddressType);
+      mobileNumber = getMobile(contactNumbers ?? [], kPrimaryNumber);
       altMobileNumber = getMobile(contactNumbers ?? [], kAlternateNumber);
     } else {
-      businessAddress = getAddress(contactAddress ?? [], kBusiness);
-      registeredAddress = getAddress(contactAddress ?? [], kRegistered);
-      officePhoneNo = getMobile(contactNumbers ?? [], kOfficeNumber);
-      representativeMobileNo =
-          getMobile(contactNumbers ?? [], kRepresentativeMobileNo);
+      businessAddress = getAddress(contactAddress ?? [], kOfficeAddressType);
+      registeredAddress =
+          getAddress(contactAddress ?? [], kPermanentAddressType);
+      officePhoneNo = getMobile(contactNumbers ?? [], kAlternateNumber);
+      representativeMobileNo = getMobile(contactNumbers ?? [], kPrimaryNumber);
     }
   }
 

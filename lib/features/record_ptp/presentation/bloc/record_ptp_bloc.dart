@@ -1,5 +1,4 @@
 import "dart:async";
-import "dart:convert";
 import "package:bloc/bloc.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
@@ -35,10 +34,14 @@ class RecordPtpAlert {
   final String title;
   final String description;
 
-  const RecordPtpAlert(this.isSuccess, this.title, this.description);
+  const RecordPtpAlert(
+      {required this.isSuccess,
+      required this.title,
+      required this.description});
 
   RecordPtpAlert copyWith() {
-    return RecordPtpAlert(isSuccess, title, description);
+    return RecordPtpAlert(
+        isSuccess: isSuccess, title: title, description: description);
   }
 }
 
@@ -262,8 +265,10 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   void handleRecordPtpMomFailure(
       Emitter<RecordPtpDataState> emit, Fail result) {
     emit(state.copyWith(
-      recordPtpMomAlert:
-          RecordPtpAlert(false, kPtpFailure, result.errorMessage ?? ""),
+      recordPtpMomAlert: RecordPtpAlert(
+          isSuccess: false,
+          title: kPtpFailure,
+          description: result.errorMessage ?? ""),
     ));
   }
 
@@ -274,7 +279,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         recordPtpMomEntity.date);
 
     emit(state.copyWith(
-      recordPtpMomAlert: RecordPtpAlert(true, map[kTitle], map[kDesc]),
+      recordPtpMomAlert: RecordPtpAlert(
+          isSuccess: true, title: map[kTitle], description: map[kDesc]),
     ));
   }
 
@@ -683,9 +689,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       isRequestForSupervisorVisit:
           recordPtpMomEntity.isRequestForSupervisorVisit,
       isSubmitEnable: isSubmitEnable,
-      showMessage: null,
       showLoader: false,
-      recordPtpMomAlert: null,
       ptpDateList: _getPTPDateList(),
     );
   }

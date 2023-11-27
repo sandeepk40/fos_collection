@@ -237,11 +237,11 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
           image: alert.isSuccess
               ? AppAsset.document_success
               : AppAsset.document_failed,
-          title: alert.title ?? "",
+          title: alert.title,
           subTitle: RichText(
             textAlign: TextAlign.center,
             text: TextSpan(
-                text: alert.description ?? "",
+                text: alert.description,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     fontSize: Constants.kSize14,
                     color: context.getColor(AppColor.primary_black))),
@@ -482,7 +482,7 @@ class RecordPtpMomFields extends StatelessWidget {
 
   String handleDispositionChange(
       String selectedDisposition, String selectedContactMode) {
-    return "${selectedDisposition}${(selectedContactMode.contains(kCallText) ? kCallText : kVisitText)}";
+    return "$selectedDisposition${(selectedContactMode.contains(kCallText) ? kCallText : kVisitText)}";
   }
 }
 
@@ -1219,7 +1219,6 @@ class ProofOfVisitTypeWidget extends StatelessWidget {
       },
       isMandatory: true,
     );
-    ;
   }
 }
 

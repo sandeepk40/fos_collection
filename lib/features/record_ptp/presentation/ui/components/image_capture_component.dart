@@ -14,7 +14,7 @@ import "package:image_picker/image_picker.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "fc_capture_options.dart";
 
-class ImageCaptureWidget extends StatefulWidget {
+class ImageCaptureWidget extends StatelessWidget {
   final String title;
   final String subTitle;
   final List<XFile> imageList;
@@ -37,15 +37,10 @@ class ImageCaptureWidget extends StatefulWidget {
       this.isCameraOnly = false})
       : super(key: key);
 
-  @override
-  State<ImageCaptureWidget> createState() => _ImageCaptureWidgetState();
-}
-
-class _ImageCaptureWidgetState extends State<ImageCaptureWidget> {
   void _setImageFileListFromFile(XFile? value) {
     if (value != null) {
-      widget.imageList.add(value);
-      widget.onCaptureSuccess(widget.imageList);
+      imageList.add(value);
+      onCaptureSuccess(imageList);
     }
   }
 
@@ -56,17 +51,17 @@ class _ImageCaptureWidgetState extends State<ImageCaptureWidget> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        widget.imageList.isNotEmpty == true
+        imageList.isNotEmpty == true
             ? ImageGalleryWidget(
-                widget.imageList,
-                widget.title,
-                widget.subTitle,
-                isCameraOnly: widget.isCameraOnly,
+                imageList,
+                title,
+                subTitle,
+                isCameraOnly: isCameraOnly,
                 onImageButtonPressed: (context, imageSource) =>
                     _onImageButtonPressed(context, imageSource!),
                 _showBottomSheet, (index) {
-                widget.imageList.removeAt(index);
-                widget.onImageDeleted(widget.imageList);
+                imageList.removeAt(index);
+                onImageDeleted(imageList);
               })
             : DottedBorder(
                 dashPattern: [6, 6],
@@ -76,8 +71,8 @@ class _ImageCaptureWidgetState extends State<ImageCaptureWidget> {
                 radius: Radius.circular(Constants.kPadding8),
                 child: ClipRRect(
                     child: EmptyCaptureWidget(
-                        widget.title, _showBottomSheet, widget.toolTiptext,
-                        isCameraOnly: widget.isCameraOnly,
+                        title, _showBottomSheet, toolTiptext,
+                        isCameraOnly: isCameraOnly,
                         onImageButtonPressed: (context, imageSource) =>
                             _onImageButtonPressed(context, imageSource!))),
               ),
@@ -104,10 +99,10 @@ class _ImageCaptureWidgetState extends State<ImageCaptureWidget> {
             child: FcCaptureOptionsWidget(
                 listOptions: options,
                 onOptionSelection: (option) {
-                  widget.imageSource = option.contains(kCamera)
+                  imageSource = option.contains(kCamera)
                       ? ImageSource.camera
                       : ImageSource.gallery;
-                  _onImageButtonPressed(context, widget.imageSource);
+                  _onImageButtonPressed(context, imageSource);
                 })),
       ),
     );
@@ -129,19 +124,17 @@ class _ImageCaptureWidgetState extends State<ImageCaptureWidget> {
           print(
               "After comppressed ${(await pickedFile?.length())! / 1000}");
         }
-        setState(() {
+
           _setImageFileListFromFile(pickedFile);
-        });
+
       } catch (e) {
-        setState(() {
-          // _pickImageError = e;
-        });
+       debugPrint(e.toString());
       }
     }
   }
 }
 
-class ImageGalleryWidget extends StatefulWidget {
+class ImageGalleryWidget extends StatelessWidget {
   final List<XFile> imageList;
   final String title;
   final String subTitle;
@@ -155,47 +148,34 @@ class ImageGalleryWidget extends StatefulWidget {
       {super.key, this.isCameraOnly, this.onImageButtonPressed});
 
   @override
-  State<ImageGalleryWidget> createState() => _ImageGalleryWidgetState();
-}
-
-class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
-  @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        widget.imageList.length < 2
+        imageList.length < 2
             ? Card(
                 elevation: Constants.kElevation4,
                 child: Column(
                   children: [
                     ListTile(
                       title: Text(
-                        widget.title,
+                        title,
                         style: AppFonts.georamaRegular14,
                       ),
                       trailing: kebabMenuButton(
                           key: GlobalKey(),
                           popList: [kDelete],
                           onItemSelected: (value) {
-                            if (widget.imageList.isNotEmpty) {
-                              widget.onImageDeleted(0);
+                            if (imageList.isNotEmpty) {
+                              onImageDeleted(0);
                             }
                           }),
                     ),
                     Container(
                       width: double.infinity,
                       height: Constants.kSize128,
-                      // decoration: BoxDecoration(
-                      //   image: DecorationImage(
-                      //     image: FileImage(
-                      //       File(widget.imageList[0].path),
-                      //     ),
-                      //     fit: BoxFit.cover,
-                      //   ),
-                      // ),
                       child: ClipRRect(
                         child: Image.memory(
-                          File(widget.imageList[0].path).readAsBytesSync(),
+                          File(imageList[0].path).readAsBytesSync(),
                           width: double.infinity,
                           height: double.infinity,
                           fit: BoxFit.cover,
@@ -206,7 +186,7 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                         height: Constants.kPadding40,
                         child: Center(
                           child: Text(
-                            widget.imageList[0].name,
+                            imageList[0].name,
                             style: AppFonts.georamaRegular16,
                           ),
                         )),
@@ -216,7 +196,7 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
                 ),
-                itemCount: widget.imageList.length,
+                itemCount: imageList.length,
                 shrinkWrap: true,
                 physics: ScrollPhysics(),
                 itemBuilder: (BuildContext context, int index) {
@@ -230,7 +210,7 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                                 padding:
                                     const EdgeInsets.all(Constants.kPadding8),
                                 child: Text(
-                                  widget.title,
+                                  title,
                                   style: AppFonts.georamaRegular12,
                                 ),
                               ),
@@ -239,25 +219,16 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                                 key: GlobalKey(),
                                 popList: [kDelete],
                                 onItemSelected: (value) {
-                                  setState(() {
-                                    widget.onImageDeleted(index);
-                                  });
+                                    onImageDeleted(index);
+
                                 }),
                           ]),
                           Container(
                             width: double.infinity,
                             height: Constants.kSize70,
-                            // decoration: BoxDecoration(
-                            //   image: DecorationImage(
-                            //     image: FileImage(
-                            //       File(widget.imageList[index].path),
-                            //     ),
-                            //     fit: BoxFit.cover,
-                            //   ),
-                            // ),
                             child: ClipRRect(
                               child: Image.memory(
-                                File(widget.imageList[index].path)
+                                File(imageList[index].path)
                                         .readAsBytesSync(),
                                 width: double.infinity,
                                 height: double.infinity,
@@ -268,7 +239,7 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                           ButtonBar(
                             children: [
                               Text(
-                                widget.imageList[index].name,
+                                imageList[index].name,
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ],
@@ -281,13 +252,13 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
         ),
         GestureDetector(
           onTap: () {
-            if (widget.isCameraOnly!) {
-              widget.onImageButtonPressed!(context, ImageSource.camera);
+            if (isCameraOnly!) {
+              onImageButtonPressed!(context, ImageSource.camera);
             } else {
-              widget.onCaptureImageCLicked(context);
+              onCaptureImageCLicked(context);
             }
           },
-          child: widget.imageList.length < 4
+          child: imageList.length < 4
               ? Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -300,7 +271,7 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                       ),
                     ),
                     Text(
-                      widget.subTitle,
+                      subTitle,
                       style: TextStyle(
                           color: Colors.lightBlue,
                           fontFamily: AppFonts.georamaMedium12.fontFamily,

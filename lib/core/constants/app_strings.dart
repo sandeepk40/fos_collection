@@ -94,14 +94,17 @@ const String kSMSNow = "SMS Now";
 const String kWhatsappNow = "Whatsapp Now";
 const String kPhoneCallAction = "tel://";
 
-//Address Types:
-const String kOffice = "OFFICE";
-const String kPermanent = "PERMANENT";
-const String kCurrentAddress = "CURRENT";
 
-const String kFilterAndSort = "Filter & Sort";
-const String kApply = "Apply";
-const String kClearAll = "Clear all";
+//Address Types:
+const String kRegistered= "Registered";
+const String kBusiness = "Business";
+const String kOffice = "Office";
+const String kPermanent = "Permanent";
+const String kCurrentAddress = "Current";
+
+const String kFilterAndSort =   "Filter & Sort";
+const String kApply =   "Apply";
+const String kClearAll =   "Clear all";
 const String kSortByKey = "sortby";
 
 const String kColumnAFC = "afc";
@@ -160,7 +163,7 @@ const String kFrequencyOfPayments = "Frequency of payments";
 const String kLast3MonthsNoMovement = "Last 3 months no movement";
 const String kCcReferred = "CC Referred";
 
-const String kKeyFrequencyOfPayments = "frequencyOfPayments";
+const String kKeyFrequencyOfPayments ="frequencyOfPayments";
 const String kKeyAgeing = "ageing";
 
 const String kMonthly = "Monthly";
@@ -170,10 +173,9 @@ const String kHalfYearly = "Half-yearly";
 const String kDueDateAscending = "Due date (Ascending)";
 const String kDueDayAscending = "Due day (Ascending)";
 const String kAgeingHighToLow = "Ageing (High to low)";
-const String kTotalOverdueAmountHighToLow =
-    "Total Overdue Amount (High to low)";
+const String kTotalOverdueAmountHighToLow = "Total Overdue Amount (High to low)";
 
-const String kMapKeyCollectionStatus = "CollectionStatus";
+const String kMapKeyCollectionStatus  = "CollectionStatus";
 const String kMapKeyAgeing = "Ageing";
 const String kMapKeyRollRate = "Rollrate";
 const String kMapKeyActions = "Actions";
@@ -181,9 +183,13 @@ const String kMapKeyFrequencyOfPayments = "frequencyOfPayments";
 const String kMapKeySortBy = "sortBy";
 const String kMapKeyRiskRating = "RiskRating";
 
+
+
 //Contact Number Types:
-const String kPrimary = "PRIMARYMOBILENO";
-const String kAlternateNumber = "ALTERNATEMOBILENO";
+const String kPrimary= "Primary";
+const String kAlternateNumber = "Alternate Number";
+const String kOfficeNumber = "Office Number";
+const String kRepresentativeMobileNo = "Representative Number";
 const String kMobile = "Mobile";
 
 //Filters

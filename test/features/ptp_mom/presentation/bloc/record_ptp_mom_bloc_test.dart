@@ -1241,7 +1241,7 @@ void main() {
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
 
-    //Note: need to fix these PTP MOM submission related cases after integration.
+    //Note: need to fix these PTP MOM submission related cases after ptp_mom submit api integration.
     // test(
     //     "emit PtpMomFieldChangeState when PtpMomSubmitFieldEvent is added "
     //     "with PtpMomWhichForm as promiseToPayCall and success result",

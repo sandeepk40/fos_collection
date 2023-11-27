@@ -110,7 +110,7 @@ void main() {
       expect(result.status, Status.Success);
     });
 
-    //ToDo: uncomment below methods after RecordPtpMomApi.recordPtpMom failure case has been added.
+    //Note: need to fix below fail test case after ptp_mom submit api integration.
     // test("RecordPtpMom Failure Response", () async {
     //   var request = RecordPtpMomRequestModel(contactMode: "", disposition: "");
     //   when(() => mockNetworkConnectivityInfo.isConnected())

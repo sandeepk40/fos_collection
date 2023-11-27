@@ -4,8 +4,6 @@ abstract class RecordPtpState extends Equatable {
   const RecordPtpState();
 }
 
-enum RecordPtpStateStatus { initial, updateField, loading }
-
 class RecordPtpViewState extends RecordPtpState {
   RecordPtpViewState copyWith({
     RecordPtpHpaSearchEntity? hpaNumberEntity,

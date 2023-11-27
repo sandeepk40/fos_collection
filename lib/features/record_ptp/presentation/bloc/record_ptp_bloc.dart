@@ -3,6 +3,7 @@ import "dart:convert";
 import "package:bloc/bloc.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
+import "../../domain/entities/record_ptp_enums.dart";
 import "package:image_picker/image_picker.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";

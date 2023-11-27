@@ -1,4 +1,5 @@
 import "package:equatable/equatable.dart";
+import "record_ptp_enums.dart";
 import "package:image_picker/image_picker.dart";
 
 import "record_ptp_hpa_search_entity.dart";
@@ -8,20 +9,7 @@ import "../../../account_details/domain/entities/contact_address_entity.dart";
 import "../../../account_details/domain/entities/contact_number_entity.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
 
-enum RecordPtpWhichForm {
-  promiseToPayCall,
-  promiseToPayWalkInBranchCall,
-  followupCall,
-  promiseToPayVisit,
-  promiseToPayWalkInBranchVisit,
-  followupVisit,
-  customerNonContactableCall,
-  customerNonContactableVisit,
-  willNotPayCall,
-  canNotPayCall,
-  willNotPayVisit,
-  canNotPayVisit,
-}
+
 
 class RecordPtpEntity with EquatableMixin {
   RecordPtpHpaSearchEntity? hpaNumberEntity;

@@ -18,31 +18,6 @@ class RecordPtpHpaSearchEvent extends RecordPtpEvent {
   List<Object?> get props => [accountDetailsRequestModel];
 }
 
-enum RecordPtpFieldSelect {
-  modeOfContact,
-  personContacted,
-  disposition,
-  subDisposition,
-  amount,
-  date,
-  time,
-  address,
-  contact,
-  comments,
-  haveYouSeen,
-  vehicleWith,
-  vehicleImages,
-  insuranceClaimFormImages,
-  deathCertificateImages,
-  firImages,
-  proofOfVisit,
-  haveSeenInsuranceClaimForm,
-  haveYouSeenFIR,
-  proofIfImages,
-  mentionText,
-  supervisorVisit
-}
-
 class RecordPtpFieldChangeEvent extends RecordPtpEvent {
   final RecordPtpFieldSelect? selectField;
   final String? selectModeOfContact;

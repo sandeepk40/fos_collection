@@ -1,20 +1,18 @@
 import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
-import "package:dls/widgets/radiobutton/radio_button_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget.dart";
 import "package:flutter/cupertino.dart";
 import "package:flutter/services.dart";
-import "package:realm/realm.dart";
 
 class TextAreaWithCharacterCountWidget extends StatefulWidget {
-  Function(String)? onSelected;
-  TextEditingController? textEditingController;
-  int? maxLength;
-  int maxLines;
-  String? labelText;
-  bool? isMandatory;
-  List<TextInputFormatter>? inputFormat;
+  final TextEditingController? textEditingController;
+  final int? maxLength;
+  final int maxLines;
+  final String? labelText;
+  final bool? isMandatory;
+  final List<TextInputFormatter>? inputFormat;
+  final Function(String)? onSelected;
 
   TextAreaWithCharacterCountWidget(
       {Key? key,
@@ -39,7 +37,6 @@ class TextAreaWithCharacterCountWidgetState
   @override
   Widget build(BuildContext context) {
     return Column(
-      mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         OutlinedTextFieldWidget(
@@ -55,7 +52,6 @@ class TextAreaWithCharacterCountWidgetState
           },
           labelText: widget.labelText!,
           hintText: "",
-          editEnabled: true,
           textEditingController: widget.textEditingController!,
         ),
         Padding(

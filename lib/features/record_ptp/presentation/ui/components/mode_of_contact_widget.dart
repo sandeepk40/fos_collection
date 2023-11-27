@@ -2,15 +2,15 @@ import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/radiobutton/radio_button_widget.dart";
-import "package:flutter/cupertino.dart";
+import "package:flutter/material.dart";
 
-class ModeOfContactWidget extends StatefulWidget {
-  String title;
-  bool isMandatory;
-  List<String>? radioOptions;
+class ModeOfContactWidget extends StatelessWidget {
+  final String title;
+  final bool isMandatory;
+  final List<String>? radioOptions;
   final selectedOption;
-  TextStyle? titleTextStyle;
-  Function(String)? onSelected;
+  final TextStyle? titleTextStyle;
+  final Function(String)? onSelected;
 
   ModeOfContactWidget({
     Key? key,
@@ -18,19 +18,13 @@ class ModeOfContactWidget extends StatefulWidget {
     this.isMandatory = false,
     this.radioOptions,
     this.selectedOption,
-    this.onSelected,
     this.titleTextStyle = const TextStyle(),
+    this.onSelected,
   }) : super(key: key);
 
   @override
-  State<ModeOfContactWidget> createState() => ModeOfContactWidgetState();
-}
-
-class ModeOfContactWidgetState extends State<ModeOfContactWidget> {
-  @override
   Widget build(BuildContext context) {
     return Column(
-      mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
@@ -40,12 +34,12 @@ class ModeOfContactWidgetState extends State<ModeOfContactWidget> {
               children: <InlineSpan>[
                 WidgetSpan(
                     child: Text(
-                  widget.title,
-                  style: widget.titleTextStyle,
+                  title,
+                  style: titleTextStyle,
                 )),
                 WidgetSpan(
                   child: Visibility(
-                    visible: widget.isMandatory,
+                    visible: isMandatory,
                     child: Text(
                       "*",
                       style: TextStyle(
@@ -59,9 +53,9 @@ class ModeOfContactWidgetState extends State<ModeOfContactWidget> {
           ),
         ),
         RadioButtonWidget(
-            optionsList: widget.radioOptions ?? [],
-            onOptionSelected: (p0) => {widget.onSelected?.call(p0)},
-            selectedOption: widget.selectedOption)
+            optionsList: radioOptions ?? [],
+            onOptionSelected: (p0) => {onSelected?.call(p0)},
+            selectedOption: selectedOption)
       ],
     );
   }

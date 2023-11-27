@@ -26,6 +26,7 @@ import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "../../../home/presentation/ui/collection_home_screen.dart";
+import "../../domain/entities/record_ptp_enums.dart";
 import "../bloc/record_ptp_bloc.dart";
 import "components/fc_card.dart";
 import "components/fc_contact_address_widget.dart";
@@ -138,7 +139,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                               "",
                                       isSearchHpaNumber: false,
                                     ),
-                                    if (state.hpaNumberEntity != null) ...[
+                                    if (state.hpaNumberEntity == null) ...[
                                       Padding(
                                         padding: const EdgeInsets.only(
                                             top: Constants.kPadding20),

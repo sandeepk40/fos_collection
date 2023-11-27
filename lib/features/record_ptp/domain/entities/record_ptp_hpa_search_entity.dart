@@ -36,6 +36,19 @@ class RecordPtpHpaSearchEntity extends Equatable {
         contactAddressEntity,
       ];
 
+  RecordPtpHpaSearchEntity copyWith() {
+    return RecordPtpHpaSearchEntity(
+      hpaNumber: hpaNumber,
+      overDueAmount: overDueAmount,
+      contractStatus: contractStatus,
+      lineOfBusiness: lineOfBusiness,
+      repoStatus: repoStatus,
+      legalInitiated: legalInitiated,
+      contactNumberEntity: contactNumberEntity?.map((e) => e.copyWith()).toList(),
+      contactAddressEntity: contactAddressEntity?.map((e) => e.copyWith()).toList(),
+    );
+  }
+
   double oveDueAmountInDouble() {
     return (overDueAmount?.isNotEmpty ?? false)
         ? double.parse(overDueAmount!)

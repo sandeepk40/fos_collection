@@ -97,7 +97,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
           )
         ],
       ),
-      body: BlocConsumer<RecordPtpBloc, RecordPtpViewState>(
+      body: BlocConsumer<RecordPtpBloc, RecordPtpDataState>(
         listener: (context, state) {
           if (state.recordPtpMomAlert != null) {
             _recordDialogPopup(state.recordPtpMomAlert!);
@@ -139,7 +139,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                               "",
                                       isSearchHpaNumber: false,
                                     ),
-                                    if (state.hpaNumberEntity == null) ...[
+                                    if (state.hpaNumberEntity != null) ...[
                                       Padding(
                                         padding: const EdgeInsets.only(
                                             top: Constants.kPadding20),
@@ -189,7 +189,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                       child: BlocBuilder<RecordPtpBloc, RecordPtpState>(
                         builder: (context, state) {
                           bool? isShowSubmit;
-                          if (state is RecordPtpViewState) {
+                          if (state is RecordPtpDataState) {
                             isShowSubmit = state.isSubmitEnable;
                           }
                           return FilledButtonWidget(
@@ -399,7 +399,7 @@ class _HpaNumberWidgetState extends State<HpaNumberWidget> {
 
 class RecordPtpMomFields extends StatelessWidget {
   final RecordPtpBloc bloc;
-  final RecordPtpViewState state;
+  final RecordPtpDataState state;
 
   RecordPtpMomFields({Key? key, required this.bloc, required this.state})
       : super(key: key);
@@ -490,7 +490,7 @@ class PTPWidgetList extends StatelessWidget {
   PTPWidgetList({required this.listOfControls, required this.state});
 
   final List<String> listOfControls;
-  final RecordPtpViewState state;
+  final RecordPtpDataState state;
 
   @override
   Widget build(BuildContext context) {
@@ -574,7 +574,7 @@ class PTPWidgetList extends StatelessWidget {
 class AmountFieldWidget extends StatelessWidget {
   const AmountFieldWidget({super.key, required this.state});
 
-  final RecordPtpViewState state;
+  final RecordPtpDataState state;
 
   @override
   Widget build(BuildContext context) {
@@ -605,7 +605,7 @@ class AmountFieldWidget extends StatelessWidget {
 class PTPDateWidget extends StatelessWidget {
   const PTPDateWidget({super.key, required this.state});
 
-  final RecordPtpViewState state;
+  final RecordPtpDataState state;
 
   @override
   Widget build(BuildContext context) {
@@ -643,7 +643,7 @@ class AddressWidget extends StatelessWidget {
 
   final TextEditingController chooseAddressTextController =
       TextEditingController();
-  final RecordPtpViewState state;
+  final RecordPtpDataState state;
 
   @override
   Widget build(BuildContext context) {
@@ -710,7 +710,7 @@ class ContactNumberWidget extends StatelessWidget {
 
   final TextEditingController chooseContactTextController =
       TextEditingController();
-  final RecordPtpViewState state;
+  final RecordPtpDataState state;
 
   @override
   Widget build(BuildContext context) {
@@ -776,7 +776,7 @@ class ContactNumberWidget extends StatelessWidget {
 class TimeWidget extends StatelessWidget {
   const TimeWidget({super.key, required this.state});
 
-  final RecordPtpViewState state;
+  final RecordPtpDataState state;
 
   @override
   Widget build(BuildContext context) {
@@ -794,7 +794,7 @@ class TimeWidget extends StatelessWidget {
 }
 
 class AddCommentWidget extends StatelessWidget {
-  final RecordPtpViewState state;
+  final RecordPtpDataState state;
 
   AddCommentWidget({super.key, required this.state});
 
@@ -827,7 +827,7 @@ class AddCommentWidget extends StatelessWidget {
 class HaveYouSeenVehicleWidget extends StatelessWidget {
   const HaveYouSeenVehicleWidget({super.key, required this.state});
 
-  final RecordPtpViewState state;
+  final RecordPtpDataState state;
 
   @override
   Widget build(BuildContext context) {
@@ -868,7 +868,7 @@ class HaveYouSeenVehicleWidget extends StatelessWidget {
 class HaveYouSeenFIRWidget extends StatelessWidget {
   const HaveYouSeenFIRWidget({super.key, required this.state});
 
-  final RecordPtpViewState state;
+  final RecordPtpDataState state;
 
   @override
   Widget build(BuildContext context) {
@@ -908,7 +908,7 @@ class HaveYouSeenFIRWidget extends StatelessWidget {
 class HaveYouSeenInsuranceClaimFormWidget extends StatelessWidget {
   const HaveYouSeenInsuranceClaimFormWidget({super.key, required this.state});
 
-  final RecordPtpViewState state;
+  final RecordPtpDataState state;
 
   @override
   Widget build(BuildContext context) {
@@ -950,7 +950,7 @@ class HaveYouSeenInsuranceClaimFormWidget extends StatelessWidget {
 class FIRImageWidget extends StatelessWidget {
   const FIRImageWidget({super.key, required this.state});
 
-  final RecordPtpViewState state;
+  final RecordPtpDataState state;
 
   @override
   Widget build(BuildContext context) {
@@ -981,7 +981,7 @@ class FIRImageWidget extends StatelessWidget {
 class InsuranceClaimFormImageWidget extends StatelessWidget {
   const InsuranceClaimFormImageWidget({super.key, required this.state});
 
-  final RecordPtpViewState state;
+  final RecordPtpDataState state;
 
   @override
   Widget build(BuildContext context) {
@@ -1012,7 +1012,7 @@ class InsuranceClaimFormImageWidget extends StatelessWidget {
 class VehicleWithWidget extends StatelessWidget {
   const VehicleWithWidget({super.key, required this.state});
 
-  final RecordPtpViewState state;
+  final RecordPtpDataState state;
 
   @override
   Widget build(BuildContext context) {
@@ -1042,7 +1042,7 @@ class VehicleWithWidget extends StatelessWidget {
 class DeathCaptureImageWidget extends StatelessWidget {
   const DeathCaptureImageWidget({super.key, required this.state});
 
-  final RecordPtpViewState state;
+  final RecordPtpDataState state;
 
   @override
   Widget build(BuildContext context) {
@@ -1073,7 +1073,7 @@ class DeathCaptureImageWidget extends StatelessWidget {
 class VehicleImageWidget extends StatelessWidget {
   const VehicleImageWidget({super.key, required this.state});
 
-  final RecordPtpViewState state;
+  final RecordPtpDataState state;
 
   @override
   Widget build(BuildContext context) {
@@ -1103,7 +1103,7 @@ class VehicleImageWidget extends StatelessWidget {
 class SubDispositionWidget extends StatelessWidget {
   const SubDispositionWidget({super.key, required this.state});
 
-  final RecordPtpViewState state;
+  final RecordPtpDataState state;
 
   @override
   Widget build(BuildContext context) {
@@ -1179,7 +1179,7 @@ class SubDispositionWidget extends StatelessWidget {
 class SuperVisorVisitWidget extends StatelessWidget {
   const SuperVisorVisitWidget({super.key, required this.state});
 
-  final RecordPtpViewState state;
+  final RecordPtpDataState state;
 
   @override
   Widget build(BuildContext context) {
@@ -1205,7 +1205,7 @@ class SuperVisorVisitWidget extends StatelessWidget {
 class ProofOfVisitTypeWidget extends StatelessWidget {
   const ProofOfVisitTypeWidget({super.key, required this.state});
 
-  final RecordPtpViewState state;
+  final RecordPtpDataState state;
 
   @override
   Widget build(BuildContext context) {
@@ -1236,7 +1236,7 @@ class ProofOfVisitTypeWidget extends StatelessWidget {
 class ImageProofVisitTypeWidget extends StatelessWidget {
   const ImageProofVisitTypeWidget({super.key, required this.state});
 
-  final RecordPtpViewState state;
+  final RecordPtpDataState state;
 
   @override
   Widget build(BuildContext context) {
@@ -1266,7 +1266,7 @@ class ImageProofVisitTypeWidget extends StatelessWidget {
 }
 
 class PleaseMentionWidget extends StatelessWidget {
-  final RecordPtpViewState state;
+  final RecordPtpDataState state;
 
   PleaseMentionWidget({super.key, required this.state});
 

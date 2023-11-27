@@ -17,7 +17,7 @@ import "package:bloc_test/bloc_test.dart" as bloc_test;
 import "package:mocktail/mocktail.dart";
 
 class RecordPtpBlocMock
-    extends bloc_test.MockBloc<RecordPtpEvent, RecordPtpViewState>
+    extends bloc_test.MockBloc<RecordPtpEvent, RecordPtpDataState>
     implements RecordPtpBloc {}
 
 class MockBuildContext extends Mock implements BuildContext {}
@@ -43,7 +43,7 @@ void main() {
     final bloc = RecordPtpBlocMock();
     try {
       // arrange
-      mocktail.when(() => bloc.state).thenReturn(RecordPtpViewState());
+      mocktail.when(() => bloc.state).thenReturn(RecordPtpDataState());
       //act
       await tester.pumpWidget(makeTestableWidget(
         child: page,
@@ -62,7 +62,7 @@ void main() {
     final bloc = RecordPtpBlocMock();
     try {
       // arrange
-      mocktail.when(() => bloc.state).thenReturn(RecordPtpViewState(
+      mocktail.when(() => bloc.state).thenReturn(RecordPtpDataState(
             modeOfContact: [],
             personContactedEntities: [],
             dispositionEntities: [],
@@ -97,7 +97,7 @@ void main() {
     final bloc = RecordPtpBlocMock();
     try {
       // arrange
-      mocktail.when(() => bloc.state).thenReturn(RecordPtpViewState(
+      mocktail.when(() => bloc.state).thenReturn(RecordPtpDataState(
             hpaNumberEntity: RecordPtpHpaSearchEntity(),
             modeOfContact: [],
             personContactedEntities: [],
@@ -136,7 +136,7 @@ void main() {
     final bloc = RecordPtpBlocMock();
     try {
       // arrange
-      mocktail.when(() => bloc.state).thenReturn(RecordPtpViewState(
+      mocktail.when(() => bloc.state).thenReturn(RecordPtpDataState(
             modeOfContact: [],
             personContactedEntities: [],
             dispositionEntities: [],
@@ -154,7 +154,7 @@ void main() {
       bloc_test.whenListen(
           bloc,
           Stream.fromIterable([
-            RecordPtpViewState(
+            RecordPtpDataState(
               modeOfContact: [],
               personContactedEntities: [],
               dispositionEntities: [],
@@ -191,7 +191,7 @@ void main() {
     final bloc = RecordPtpBlocMock();
     try {
       // arrange
-      mocktail.when(() => bloc.state).thenReturn(RecordPtpViewState(
+      mocktail.when(() => bloc.state).thenReturn(RecordPtpDataState(
             modeOfContact: [],
             selectModeOfContact: kVisit,
             personContactedEntities: [],
@@ -226,7 +226,7 @@ void main() {
     final bloc = RecordPtpBlocMock();
     try {
       // arrange
-      mocktail.when(() => bloc.state).thenReturn(RecordPtpViewState(
+      mocktail.when(() => bloc.state).thenReturn(RecordPtpDataState(
             modeOfContact: [],
             selectModeOfContact: kVisit,
             personContactedEntities: [],
@@ -263,7 +263,7 @@ void main() {
     final bloc = RecordPtpBlocMock();
     try {
       // arrange
-      mocktail.when(() => bloc.state).thenReturn(RecordPtpViewState(
+      mocktail.when(() => bloc.state).thenReturn(RecordPtpDataState(
             hpaNumberEntity: RecordPtpHpaSearchEntity(),
             modeOfContact: [],
             selectModeOfContact: kVisit,
@@ -301,7 +301,7 @@ void main() {
     final bloc = RecordPtpBlocMock();
     try {
       // arrange
-      mocktail.when(() => bloc.state).thenReturn(RecordPtpViewState(
+      mocktail.when(() => bloc.state).thenReturn(RecordPtpDataState(
             hpaNumberEntity: RecordPtpHpaSearchEntity(
                 contactAddressEntity: [], contactNumberEntity: []),
             modeOfContact: [],
@@ -347,7 +347,7 @@ void main() {
     final bloc = RecordPtpBlocMock();
     try {
       // arrange
-      mocktail.when(() => bloc.state).thenReturn(RecordPtpViewState(
+      mocktail.when(() => bloc.state).thenReturn(RecordPtpDataState(
             hpaNumberEntity: RecordPtpHpaSearchEntity(
                 contactAddressEntity: [], contactNumberEntity: []),
             modeOfContact: [],
@@ -392,7 +392,7 @@ void main() {
     final bloc = RecordPtpBlocMock();
     try {
       // arrange
-      mocktail.when(() => bloc.state).thenReturn(RecordPtpViewState(
+      mocktail.when(() => bloc.state).thenReturn(RecordPtpDataState(
             hpaNumberEntity: RecordPtpHpaSearchEntity(
                 contactAddressEntity: [], contactNumberEntity: []),
             modeOfContact: [],
@@ -440,7 +440,7 @@ void main() {
     final bloc = RecordPtpBlocMock();
     try {
       // arrange
-      mocktail.when(() => bloc.state).thenReturn(RecordPtpViewState(
+      mocktail.when(() => bloc.state).thenReturn(RecordPtpDataState(
             hpaNumberEntity: RecordPtpHpaSearchEntity(
                 contactAddressEntity: [], contactNumberEntity: []),
             modeOfContact: [],
@@ -494,7 +494,7 @@ void main() {
     final bloc = RecordPtpBlocMock();
     try {
       // arrange
-      mocktail.when(() => bloc.state).thenReturn(RecordPtpViewState(
+      mocktail.when(() => bloc.state).thenReturn(RecordPtpDataState(
           hpaNumberEntity: RecordPtpHpaSearchEntity(
               contactAddressEntity: [], contactNumberEntity: []),
           modeOfContact: [],
@@ -547,7 +547,7 @@ void main() {
     final bloc = RecordPtpBlocMock();
     try {
       // arrange
-      mocktail.when(() => bloc.state).thenReturn(RecordPtpViewState(
+      mocktail.when(() => bloc.state).thenReturn(RecordPtpDataState(
           hpaNumberEntity: RecordPtpHpaSearchEntity(
               contactAddressEntity: [], contactNumberEntity: []),
           modeOfContact: [],
@@ -597,7 +597,7 @@ void main() {
     final bloc = RecordPtpBlocMock();
     try {
       // arrange
-      mocktail.when(() => bloc.state).thenReturn(RecordPtpViewState(
+      mocktail.when(() => bloc.state).thenReturn(RecordPtpDataState(
             hpaNumberEntity: RecordPtpHpaSearchEntity(
                 contactAddressEntity: [],
                 contactNumberEntity: [
@@ -667,7 +667,7 @@ void main() {
 
     try {
       // arrange
-      mocktail.when(() => bloc.state).thenReturn(RecordPtpViewState(
+      mocktail.when(() => bloc.state).thenReturn(RecordPtpDataState(
             hpaNumberEntity: RecordPtpHpaSearchEntity(contactAddressEntity: [
               contactAddressEntity
             ], contactNumberEntity: []),

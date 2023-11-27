@@ -6,8 +6,8 @@ class PTPMOMConfigCollectionsDataEntity with EquatableMixin {
   final List<ConfigurationsDataCommonEntity>? proofOfVisitDataEntity;
   final List<ConfigurationsDataCommonEntity>? personContactedDataEntity;
 
-  PTPMOMConfigCollectionsDataEntity({
-      this.configDataEntity,
+  PTPMOMConfigCollectionsDataEntity(
+      {this.configDataEntity,
       this.vehicleWithDataEntity,
       this.proofOfVisitDataEntity,
       this.personContactedDataEntity});
@@ -19,6 +19,18 @@ class PTPMOMConfigCollectionsDataEntity with EquatableMixin {
         proofOfVisitDataEntity,
         personContactedDataEntity
       ];
+
+  PTPMOMConfigCollectionsDataEntity copyWith() {
+    return PTPMOMConfigCollectionsDataEntity(
+      configDataEntity: configDataEntity?.map((e) => e.copyWith()).toList(),
+      vehicleWithDataEntity:
+          vehicleWithDataEntity?.map((e) => e.copyWith()).toList(),
+      proofOfVisitDataEntity:
+          proofOfVisitDataEntity?.map((e) => e.copyWith()).toList(),
+      personContactedDataEntity:
+          personContactedDataEntity?.map((e) => e.copyWith()).toList(),
+    );
+  }
 }
 
 class ConfigurationsDataEntity with EquatableMixin {
@@ -29,6 +41,13 @@ class ConfigurationsDataEntity with EquatableMixin {
 
   @override
   List<Object?> get props => [ConfigName, configListEntity];
+
+  ConfigurationsDataEntity copyWith() {
+    return ConfigurationsDataEntity(
+      ConfigName,
+      configListEntity?.toList(),
+    );
+  }
 }
 
 class ConfigurationsDataCommonEntity with EquatableMixin {
@@ -38,4 +57,8 @@ class ConfigurationsDataCommonEntity with EquatableMixin {
 
   @override
   List<Object?> get props => [name];
+
+  ConfigurationsDataCommonEntity copyWith() {
+    return ConfigurationsDataCommonEntity(name);
+  }
 }

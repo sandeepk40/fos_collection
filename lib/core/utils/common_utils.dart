@@ -86,7 +86,7 @@ class CommonUtils {
   }
 
   static Map<String, dynamic> recordPTPUIControlsList(
-      RecordPtpViewState state) {
+      RecordPtpDataState state) {
     final Map<String, dynamic> uiControls = Map<String, dynamic>();
     uiControls[kPromiseToPay + kCallText] = [
       kAmount,
@@ -289,7 +289,7 @@ class CommonUtils {
   }
 
   static List<String> getControlsList(
-      String key, RecordPtpViewState state) {
+      String key, RecordPtpDataState state) {
     Map<String, dynamic> uiControls = recordPTPUIControlsList(state);
     return uiControls[key]?.cast<String>() ?? [];
   }

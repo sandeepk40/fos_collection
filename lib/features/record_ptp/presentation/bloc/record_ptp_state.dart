@@ -4,8 +4,9 @@ abstract class RecordPtpState extends Equatable {
   const RecordPtpState();
 }
 
-class RecordPtpViewState extends RecordPtpState {
-  RecordPtpViewState copyWith({
+class RecordPtpDataState extends RecordPtpState {
+  RecordPtpDataState copyWith({
+    Key? key,
     RecordPtpHpaSearchEntity? hpaNumberEntity,
     List<String>? modeOfContact,
     String? selectModeOfContact,
@@ -40,71 +41,86 @@ class RecordPtpViewState extends RecordPtpState {
     bool? showLoader,
     bool? isSubmitEnable,
     String? showMessage,
-    int? showMessageCounter,
     RecordPtpAlert? recordPtpMomAlert,
     bool? isRequestForSupervisorVisit,
     List<XFile>? selectedDeathCertificateImages,
     RecordPtpStateStatus? ptpMomState,
   }) {
-    return RecordPtpViewState(
+    return RecordPtpDataState(
+      key: key ?? this.key,
       ptpMomState: ptpMomState ?? this.ptpMomState,
-      hpaNumberEntity: hpaNumberEntity ?? this.hpaNumberEntity,
-      modeOfContact: modeOfContact ?? this.modeOfContact,
+      hpaNumberEntity: hpaNumberEntity?.copyWith() ?? this.hpaNumberEntity,
+      modeOfContact: modeOfContact?.toList() ?? this.modeOfContact,
       selectModeOfContact: selectModeOfContact ?? this.selectModeOfContact,
       personContactedEntities:
-          personContactedEntities ?? this.personContactedEntities,
-      selectPersonContactedEntity:
-          selectPersonContactedEntity ?? this.selectPersonContactedEntity,
-      dispositionEntities: dispositionEntities ?? this.dispositionEntities,
+          personContactedEntities?.map((e) => e.copyWith()).toList() ??
+              this.personContactedEntities,
+      selectPersonContactedEntity: selectPersonContactedEntity?.copyWith() ??
+          this.selectPersonContactedEntity,
+      dispositionEntities:
+          dispositionEntities?.map((e) => e.copyWith()).toList() ??
+              this.dispositionEntities,
       selectDispositionEntity:
-          selectDispositionEntity ?? this.selectDispositionEntity,
+          selectDispositionEntity?.copyWith() ?? this.selectDispositionEntity,
       subDispositionEntities:
-          subDispositionEntities ?? this.subDispositionEntities,
-      selectSubDispositionEntity:
-          selectSubDispositionEntity ?? this.selectSubDispositionEntity,
+          subDispositionEntities?.map((e) => e.copyWith()).toList() ??
+              this.subDispositionEntities,
+      selectSubDispositionEntity: selectSubDispositionEntity?.copyWith() ??
+          this.selectSubDispositionEntity,
       amount: amount ?? this.amount,
       date: date ?? this.date,
       time: time ?? this.time,
-      addressEntities: addressEntities ?? this.addressEntities,
-      selectAddressEntity: selectAddressEntity ?? this.selectAddressEntity,
-      contactEntities: contactEntities ?? this.contactEntities,
-      selectContactEntity: selectContactEntity ?? this.selectContactEntity,
+      addressEntities: addressEntities?.map((e) => e.copyWith()).toList() ??
+          this.addressEntities,
+      selectAddressEntity:
+          selectAddressEntity?.copyWith() ?? this.selectAddressEntity,
+      contactEntities: contactEntities?.map((e) => e.copyWith()).toList() ??
+          this.contactEntities,
+      selectContactEntity:
+          selectContactEntity?.copyWith() ?? this.selectContactEntity,
       comments: comments ?? this.comments,
       mentionText: mentionText ?? this.mentionText,
       haveYouSeenVehicleOptions:
-          haveYouSeenVehicleOptions ?? this.haveYouSeenVehicleOptions,
+          haveYouSeenVehicleOptions?.toList() ?? this.haveYouSeenVehicleOptions,
       selectedVehicleSeenOption:
           selectedVehicleSeenOption ?? this.selectedVehicleSeenOption,
-      vehicleWithEntities: vehicleWithEntities ?? this.vehicleWithEntities,
+      vehicleWithEntities:
+          vehicleWithEntities?.map((e) => e.copyWith()).toList() ??
+              this.vehicleWithEntities,
       selectVehicleWithEntity:
-          selectVehicleWithEntity ?? this.selectVehicleWithEntity,
+          selectVehicleWithEntity?.copyWith() ?? this.selectVehicleWithEntity,
       selectedVehicleImages:
-          selectedVehicleImages ?? this.selectedVehicleImages,
-      fieldError: fieldError ?? this.fieldError,
+          selectedVehicleImages?.toList() ?? this.selectedVehicleImages,
+      fieldError: fieldError?.copyWith() ?? this.fieldError,
       isSubmitEnable: isSubmitEnable ?? this.isSubmitEnable,
       showMessage: showMessage ?? this.showMessage,
-      showMessageCounter: showMessageCounter ?? this.showMessageCounter,
       showLoader: showLoader ?? this.showLoader,
-      proofOfVisitEntities: proofOfVisitEntities ?? this.proofOfVisitEntities,
+      proofOfVisitEntities:
+          proofOfVisitEntities?.map((e) => e.copyWith()).toList() ??
+              this.proofOfVisitEntities,
       selectProofOfVisitEntity:
-          selectProofOfVisitEntity ?? this.selectProofOfVisitEntity,
+          selectProofOfVisitEntity?.copyWith() ?? this.selectProofOfVisitEntity,
       selectedSeenInsuranceClaimOption: selectedSeenInsuranceClaimOption ??
           this.selectedSeenInsuranceClaimOption,
       selectedSeenFIROption:
           selectedSeenFIROption ?? this.selectedSeenFIROption,
-      selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages ??
-          this.selectedInsuranceClaimFormImages,
+      selectedInsuranceClaimFormImages:
+          selectedInsuranceClaimFormImages?.toList() ??
+              this.selectedInsuranceClaimFormImages,
       selectedProofOfImages:
-          selectedProofOfImages ?? this.selectedProofOfImages,
-      selectedFIRImages: selectedFIRImages ?? this.selectedFIRImages,
-      recordPtpMomAlert: recordPtpMomAlert ?? this.recordPtpMomAlert,
+          selectedProofOfImages?.toList() ?? this.selectedProofOfImages,
+      selectedFIRImages: selectedFIRImages?.toList() ?? this.selectedFIRImages,
+      recordPtpMomAlert:
+          recordPtpMomAlert?.copyWith() ?? this.recordPtpMomAlert,
       selectedDeathCertificateImages:
-          selectedDeathCertificateImages ?? this.selectedDeathCertificateImages,
+          selectedDeathCertificateImages?.toList() ??
+              this.selectedDeathCertificateImages,
       isRequestForSupervisorVisit:
           isRequestForSupervisorVisit ?? this.isRequestForSupervisorVisit,
     );
   }
 
+  final Key key;
   final RecordPtpStateStatus ptpMomState;
 
   final RecordPtpHpaSearchEntity? hpaNumberEntity;
@@ -154,11 +170,12 @@ class RecordPtpViewState extends RecordPtpState {
   final bool? showLoader;
   final bool isSubmitEnable;
   final String? showMessage;
-  final int showMessageCounter;
+
   final RecordPtpAlert? recordPtpMomAlert;
   final bool? isRequestForSupervisorVisit;
 
-  RecordPtpViewState({
+  RecordPtpDataState({
+    required this.key,
     this.ptpMomState = RecordPtpStateStatus.initial,
     this.hpaNumberEntity,
     this.modeOfContact = const [],
@@ -186,7 +203,6 @@ class RecordPtpViewState extends RecordPtpState {
     this.fieldError,
     this.isSubmitEnable = false,
     this.showMessage,
-    this.showMessageCounter = 0,
     this.showLoader,
     this.proofOfVisitEntities = const [],
     this.selectProofOfVisitEntity,
@@ -202,6 +218,7 @@ class RecordPtpViewState extends RecordPtpState {
 
   @override
   List<Object?> get props => [
+        key,
         ptpMomState,
         hpaNumberEntity,
         modeOfContact,
@@ -231,7 +248,6 @@ class RecordPtpViewState extends RecordPtpState {
         selectedProofOfImages,
         isSubmitEnable,
         showMessage,
-        showMessageCounter,
         proofOfVisitEntities,
         selectProofOfVisitEntity,
         selectedSeenInsuranceClaimOption,

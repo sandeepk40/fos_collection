@@ -37,9 +37,13 @@ class RecordPtpAlert {
   final String description;
 
   const RecordPtpAlert(this.isSuccess, this.title, this.description);
+
+  RecordPtpAlert copyWith() {
+    return RecordPtpAlert(isSuccess, title, description);
+  }
 }
 
-class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpViewState> {
+class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   late RecordPtpRepository recordPtpMomRepository;
   late PTPMOMMasterDataRepository masterDataRepository;
 
@@ -51,7 +55,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpViewState> {
     RecordPtpRepository? recordPtpMomRepository,
     RecordPtpHpaSearchEntity? hpaNumberSearchEntity,
     PTPMOMMasterDataRepository? masterDataRepositoryObj,
-  }) : super(RecordPtpViewState()) {
+  }) : super(RecordPtpDataState(key: UniqueKey())) {
     if (hpaNumberSearchEntity != null) {
       recordPtpMomEntity.hpaNumberEntity = hpaNumberSearchEntity;
       recordPtpMomEntity.contactEntities =
@@ -74,21 +78,25 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpViewState> {
   }
 
   FutureOr<void> _getMasterData(
-      RecordPtpMasterDataEvent event, Emitter<RecordPtpViewState> emit) async {
+      RecordPtpMasterDataEvent event, Emitter<RecordPtpDataState> emit) async {
     emit(state.copyWith(showLoader: true));
     Result<dynamic> result = await masterDataRepository.fetchPtpMomMasterData();
+    await Future.delayed(const Duration(seconds: 2));
     if (result is Success<PTPMOMMasterDataOfflineEntity>) {
       recordPtpMomEntity.modeOfContact = [kCall, kVisit];
       recordPtpMomEntity.selectModeOfContact = "";
       recordPtpMomEntity.haveYouSeenVehicleOptions = [kYes, kNo];
       recordPtpMomEntity.selectedVehicleSeenOption = "";
       recordPtpMomEntity.dispositionEntities =
-          result.data.dispositionDataEntity ?? [];
+          result.data.dispositionDataEntity;
       _updateUIBasedOnFields(emit);
-    } else if (result is Fail) {}
+    } else if (result is Fail) {
+      emit(state.copyWith(showLoader: false));
+    }
 
     Result<dynamic> configurationDataResult =
         await masterDataRepository.fetchPtpMomConfigurationsData();
+    await Future.delayed(const Duration(seconds: 2));
     if (configurationDataResult is Success<PTPMOMConfigCollectionsDataEntity>) {
       recordPtpMomEntity.personContactedEntities =
           configurationDataResult.data.personContactedDataEntity ?? [];
@@ -97,11 +105,13 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpViewState> {
       recordPtpMomEntity.proofOfVisitEntities =
           configurationDataResult.data.proofOfVisitDataEntity ?? [];
       _updateUIBasedOnFields(emit);
-    } else if (result is Fail) {}
+    } else if (result is Fail) {
+      emit(state.copyWith(showLoader: false));
+    }
   }
 
   FutureOr<void> _getAccountDetails(
-      RecordPtpHpaSearchEvent event, Emitter<RecordPtpViewState> emit) async {
+      RecordPtpHpaSearchEvent event, Emitter<RecordPtpDataState> emit) async {
     final Result<RecordPtpHpaSearchEntity> result =
         await recordPtpMomRepository.searchAccountDetailsHpaNumber(
             hpaNumber: event.accountDetailsRequestModel?.hpaNumber);
@@ -113,27 +123,31 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpViewState> {
   }
 
   void handleAccountDetailsFailure(
-      Emitter<RecordPtpViewState> emit, Fail failure) {
-    var counter = state.showMessageCounter;
+      Emitter<RecordPtpDataState> emit, Fail failure) {
+    // var counter = state.showMessageCounter;
     emit(state.copyWith(
-        showMessage: failure.errorMessage, showMessageCounter: (counter + 1)));
+      key: UniqueKey(),
+      showMessage: failure.errorMessage,
+      // showMessageCounter: (counter + 1),
+    ));
   }
 
   void handleAccountDetailsSuccess(
-      Emitter<RecordPtpViewState> emit, RecordPtpHpaSearchEntity accEntity) {
-    RecordPtpHpaSearchEntity entity = accEntity;
-    recordPtpMomEntity.hpaNumberEntity = entity;
-    if (entity.contactAddressEntity != null) {
-      recordPtpMomEntity.addressEntities = entity.contactAddressEntity!;
-    }
-    if (entity.contactNumberEntity != null) {
-      recordPtpMomEntity.contactEntities = entity.contactNumberEntity!;
-    }
+      Emitter<RecordPtpDataState> emit, RecordPtpHpaSearchEntity accEntity) {
+    _hpaEntityUpdate(accEntity);
     _updateUIBasedOnFields(emit);
   }
 
-  FutureOr<void> _getFieldChange(RecordPtpFieldChangeEvent event,
-      Emitter<RecordPtpViewState> emit) async {
+  void _hpaEntityUpdate(RecordPtpHpaSearchEntity entity) {
+    recordPtpMomEntity.hpaNumberEntity = entity;
+    recordPtpMomEntity.addressEntities = entity.contactAddressEntity ?? [];
+    recordPtpMomEntity.selectAddressEntity = null;
+    recordPtpMomEntity.contactEntities = entity.contactNumberEntity ?? [];
+    recordPtpMomEntity.selectContactEntity = null;
+  }
+
+  FutureOr<void> _getFieldChange(
+      RecordPtpFieldChangeEvent event, Emitter<RecordPtpDataState> emit) async {
     switch (event.selectField) {
       case RecordPtpFieldSelect.modeOfContact:
         recordPtpMomEntity.selectModeOfContact = event.selectModeOfContact;
@@ -234,269 +248,11 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpViewState> {
     _updateUIBasedOnFields(emit);
   }
 
-  FutureOr<void> _submitButtonClicked(RecordPtpFieldSubmitEvent event,
-      Emitter<RecordPtpViewState> emit) async {
-    RecordPtpWhichForm? whichCase = recordPtpMomEntity.whichFormCase();
-    RecordPtpRequestModel recordPtpMomRequestModel =
-        RecordPtpRequestModel(
-      hpaNo: recordPtpMomEntity.hpaNumberEntity?.hpaNumber ?? "",
-      contactMode: recordPtpMomEntity.selectModeOfContact.toString(),
-      disposition: recordPtpMomEntity.selectDispositionEntity?.name ?? "",
-      actionCode: recordPtpMomEntity.selectDispositionEntity?.actionCode ?? "",
-    );
-    switch (whichCase) {
-      case RecordPtpWhichForm.promiseToPayCall:
-        recordPtpMomRequestModel.ptpAmount = recordPtpMomEntity.amount?.toInt();
-        recordPtpMomRequestModel.ptpDate =
-            DateTimeHelper.changeDateFormatRecordPtp(recordPtpMomEntity.date);
-        recordPtpMomRequestModel.time = recordPtpMomEntity.time;
-        recordPtpMomRequestModel.address =
-            recordPtpMomEntity.selectAddressEntity?.address().toString();
-        recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
-        break;
-      case RecordPtpWhichForm.promiseToPayWalkInBranchCall:
-        recordPtpMomRequestModel.ptpAmount = recordPtpMomEntity.amount?.toInt();
-        recordPtpMomRequestModel.ptpDate =
-            DateTimeHelper.changeDateFormatRecordPtp(recordPtpMomEntity.date);
-        recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
-        break;
-      case RecordPtpWhichForm.followupCall:
-        recordPtpMomRequestModel.ptpDate =
-            DateTimeHelper.changeDateFormatRecordPtp(recordPtpMomEntity.date);
-        recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
-        recordPtpMomRequestModel.contactNo =
-            recordPtpMomEntity.selectContactEntity?.phoneNumber;
-        break;
-      case RecordPtpWhichForm.promiseToPayVisit:
-        recordPtpMomRequestModel.personContacted =
-            recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
-        recordPtpMomRequestModel.ptpAmount = recordPtpMomEntity.amount?.toInt();
-        recordPtpMomRequestModel.ptpDate =
-            DateTimeHelper.changeDateFormatRecordPtp(recordPtpMomEntity.date);
-        recordPtpMomRequestModel.time = recordPtpMomEntity.time;
-        recordPtpMomRequestModel.address =
-            recordPtpMomEntity.selectAddressEntity?.address().toString();
-        recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
-        recordPtpMomRequestModel.isVehicleSeen =
-            recordPtpMomEntity.selectedVehicleSeenOption == kYes ? true : false;
-        recordPtpMomRequestModel.vehicleIsWith =
-            recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
-        recordPtpMomRequestModel.vehicleImage =
-            CommonUtils.convertImagesToBase64(
-                recordPtpMomEntity.selectedVehicleImages);
-        break;
-      case RecordPtpWhichForm.promiseToPayWalkInBranchVisit:
-        recordPtpMomRequestModel.personContacted =
-            recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
-        recordPtpMomRequestModel.ptpAmount = recordPtpMomEntity.amount?.toInt();
-        recordPtpMomRequestModel.ptpDate =
-            DateTimeHelper.changeDateFormatRecordPtp(recordPtpMomEntity.date);
-        recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
-        recordPtpMomRequestModel.isVehicleSeen =
-            recordPtpMomEntity.selectedVehicleSeenOption == kYes ? true : false;
-        recordPtpMomRequestModel.vehicleIsWith =
-            recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
-        recordPtpMomRequestModel.vehicleImage =
-            CommonUtils.convertImagesToBase64(
-                recordPtpMomEntity.selectedVehicleImages);
-        break;
-      case RecordPtpWhichForm.followupVisit:
-        recordPtpMomRequestModel.personContacted =
-            recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
-        recordPtpMomRequestModel.address =
-            recordPtpMomEntity.selectAddressEntity?.address().toString();
-        recordPtpMomRequestModel.ptpDate =
-            DateTimeHelper.changeDateFormatRecordPtp(recordPtpMomEntity.date);
-        recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
-        recordPtpMomRequestModel.isVehicleSeen =
-            recordPtpMomEntity.selectedVehicleSeenOption == kYes ? true : false;
-        recordPtpMomRequestModel.vehicleIsWith =
-            recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
-        recordPtpMomRequestModel.vehicleImage =
-            CommonUtils.convertImagesToBase64(
-                recordPtpMomEntity.selectedVehicleImages);
-        break;
-      case RecordPtpWhichForm.willNotPayCall:
-        recordPtpMomRequestModel.subDisposition =
-            recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
-        recordPtpMomRequestModel.actionCode =
-            recordPtpMomEntity.selectSubDispositionEntity?.actionCode ?? "";
-        recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
-        break;
-      case RecordPtpWhichForm.willNotPayVisit:
-        recordPtpMomRequestModel.subDisposition =
-            recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
-        recordPtpMomRequestModel.actionCode =
-            recordPtpMomEntity.selectSubDispositionEntity?.actionCode ?? "";
-        recordPtpMomRequestModel.personContacted =
-            recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
-        recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
-        recordPtpMomRequestModel.isVehicleSeen =
-            recordPtpMomEntity.selectedVehicleSeenOption == kYes ? true : false;
-        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
-            kInsuranceClaimPending) {
-          recordPtpMomEntity.selectedInsuranceClaimFormOption == kYes
-              ? true
-              : false;
-          if (recordPtpMomEntity.selectedInsuranceClaimFormOption == kYes &&
-              recordPtpMomEntity.selectedInsuranceClaimFormImages.isNotEmpty) {
-            recordPtpMomRequestModel.insuranceClaimFormImage =
-                CommonUtils.convertImagesToBase64(
-                    recordPtpMomEntity.selectedInsuranceClaimFormImages);
-          }
-        }
-        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
-            kVehicleTheftStolen) {
-          recordPtpMomEntity.selectedHaveSeenFIROption == kYes ? true : false;
-          if (recordPtpMomEntity.selectedHaveSeenFIROption == kYes &&
-              recordPtpMomEntity.selectedFIRImages.isNotEmpty) {
-            recordPtpMomRequestModel.fir = CommonUtils.convertImagesToBase64(
-                recordPtpMomEntity.selectedFIRImages);
-          }
-        }
-        if (recordPtpMomEntity.selectedVehicleSeenOption == kYes &&
-            recordPtpMomEntity.selectedVehicleImages.isNotEmpty) {
-          recordPtpMomRequestModel.vehicleImage =
-              CommonUtils.convertImagesToBase64(
-                  recordPtpMomEntity.selectedVehicleImages);
-        }
-        recordPtpMomRequestModel.vehicleIsWith =
-            recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
-
-        break;
-      case RecordPtpWhichForm.canNotPayVisit:
-        recordPtpMomRequestModel.subDisposition =
-            recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
-        recordPtpMomRequestModel.actionCode =
-            recordPtpMomEntity.selectSubDispositionEntity?.actionCode ?? "";
-        recordPtpMomRequestModel.personContacted =
-            recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
-        recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
-        recordPtpMomRequestModel.isVehicleSeen =
-            recordPtpMomEntity.selectedVehicleSeenOption == kYes ? true : false;
-        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
-            kInsuranceClaimPending) {
-          recordPtpMomEntity.selectedInsuranceClaimFormOption == kYes
-              ? true
-              : false;
-          if (recordPtpMomEntity.selectedInsuranceClaimFormOption == kYes &&
-              recordPtpMomEntity.selectedInsuranceClaimFormImages.isNotEmpty) {
-            recordPtpMomRequestModel.insuranceClaimFormImage =
-                CommonUtils.convertImagesToBase64(
-                    recordPtpMomEntity.selectedInsuranceClaimFormImages);
-          }
-        }
-        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
-            kVehicleTheftStolen) {
-          recordPtpMomEntity.selectedHaveSeenFIROption == kYes ? true : false;
-          if (recordPtpMomEntity.selectedHaveSeenFIROption == kYes &&
-              recordPtpMomEntity.selectedFIRImages.isNotEmpty) {
-            recordPtpMomRequestModel.fir = CommonUtils.convertImagesToBase64(
-                recordPtpMomEntity.selectedFIRImages);
-          }
-        }
-        if (recordPtpMomEntity.selectedVehicleSeenOption == kYes) {
-          recordPtpMomRequestModel.vehicleImage =
-              CommonUtils.convertImagesToBase64(
-                  recordPtpMomEntity.selectedVehicleImages);
-          recordPtpMomRequestModel.vehicleIsWith =
-              recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
-        }
-        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
-            kCustomerExpired) {
-          if (recordPtpMomEntity.selectedDeathCertificateImages.isNotEmpty) {
-            recordPtpMomRequestModel.deathCertificateImage =
-                CommonUtils.convertImagesToBase64(
-                    recordPtpMomEntity.selectedDeathCertificateImages);
-          }
-        }
-        break;
-      case RecordPtpWhichForm.canNotPayCall:
-        recordPtpMomRequestModel.subDisposition =
-            recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
-        recordPtpMomRequestModel.actionCode =
-            recordPtpMomEntity.selectSubDispositionEntity?.actionCode ?? "";
-        recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
-        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
-            kCustomerExpired) {
-          if (recordPtpMomEntity.selectedDeathCertificateImages.isNotEmpty) {
-            recordPtpMomRequestModel.deathCertificateImage =
-                CommonUtils.convertImagesToBase64(
-                    recordPtpMomEntity.selectedDeathCertificateImages);
-          }
-        }
-        break;
-      case RecordPtpWhichForm.customerNonContactableCall:
-        recordPtpMomRequestModel.subDisposition =
-            recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
-        recordPtpMomRequestModel.actionCode =
-            recordPtpMomEntity.selectSubDispositionEntity?.actionCode ?? "";
-        recordPtpMomRequestModel.contactNo =
-            recordPtpMomEntity.selectContactEntity?.phoneNumber;
-        recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
-        break;
-      case RecordPtpWhichForm.customerNonContactableVisit:
-        recordPtpMomRequestModel.personContacted =
-            recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
-        recordPtpMomRequestModel.subDisposition =
-            recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
-        recordPtpMomRequestModel.actionCode =
-            recordPtpMomEntity.selectSubDispositionEntity?.actionCode ?? "";
-        recordPtpMomRequestModel.address =
-            recordPtpMomEntity.selectAddressEntity?.address().toString();
-        recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
-        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
-            kDoorLocked) {
-          recordPtpMomRequestModel.visitTypeProof =
-              recordPtpMomEntity.selectProofOfVisitEntity?.name ?? "";
-          if (recordPtpMomEntity.selectProofOfVisitEntity?.name == kOther) {
-            recordPtpMomRequestModel.mentionText =
-                recordPtpMomEntity.mentionText ?? "";
-          }
-          recordPtpMomRequestModel.imageProof =
-              CommonUtils.convertImagesToBase64(
-                  recordPtpMomEntity.selectedProofOfImages);
-          recordPtpMomRequestModel.isVehicleSeen =
-              recordPtpMomEntity.selectedVehicleSeenOption == kYes
-                  ? true
-                  : false;
-          if (recordPtpMomEntity.selectedVehicleSeenOption == kYes) {
-            recordPtpMomRequestModel.vehicleIsWith =
-                recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
-            recordPtpMomRequestModel.vehicleImage =
-                CommonUtils.convertImagesToBase64(
-                    recordPtpMomEntity.selectedVehicleImages);
-          }
-        }
-        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
-                kCustomerNotAvailableAddress ||
-            recordPtpMomEntity.selectSubDispositionEntity?.name ==
-                kCustomerOutOFStation ||
-            recordPtpMomEntity.selectSubDispositionEntity?.name ==
-                kCustomerNotTrackableAndVehicleTraceable) {
-          recordPtpMomRequestModel.isVehicleSeen =
-              recordPtpMomEntity.selectedVehicleSeenOption == kYes
-                  ? true
-                  : false;
-          if (recordPtpMomEntity.selectedVehicleSeenOption == kYes) {
-            recordPtpMomRequestModel.vehicleIsWith =
-                recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
-            recordPtpMomRequestModel.vehicleImage =
-                CommonUtils.convertImagesToBase64(
-                    recordPtpMomEntity.selectedVehicleImages);
-          }
-        }
-        //TODO: Need to add Request for Supervisor Value
-        break;
-      default:
-        break;
-    }
-    debugPrint(jsonEncode(recordPtpMomRequestModel.toJson()));
-
-    emit(getCurrentFieldState(showLoader: true));
-    final Result<RecordPtpResponseModel> result =
-        await recordPtpMomRepository.recordPtpMom(
-            recordPtpMomRequestModel: recordPtpMomRequestModel);
+  FutureOr<void> _submitButtonClicked(
+      RecordPtpFieldSubmitEvent event, Emitter<RecordPtpDataState> emit) async {
+    emit(state.copyWith(showLoader: true));
+    final Result<RecordPtpResponseModel> result = await recordPtpMomRepository
+        .recordPtpMom(recordPtpEntity: recordPtpMomEntity);
     if (result is Success<RecordPtpResponseModel>) {
       handleRecordPtpSuccess(emit, result);
     } else if (result is Fail) {
@@ -505,22 +261,20 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpViewState> {
   }
 
   void handleRecordPtpMomFailure(
-      Emitter<RecordPtpViewState> emit, Fail result) {
-    emit(getCurrentFieldState(
-      showLoader: false,
+      Emitter<RecordPtpDataState> emit, Fail result) {
+    emit(state.copyWith(
       recordPtpMomAlert:
           RecordPtpAlert(false, kPtpFailure, result.errorMessage ?? ""),
     ));
   }
 
-  void handleRecordPtpSuccess(Emitter<RecordPtpViewState> emit,
+  void handleRecordPtpSuccess(Emitter<RecordPtpDataState> emit,
       Success<RecordPtpResponseModel> result) {
     Map<String, dynamic> map = _getDialogData(
         recordPtpMomEntity.selectDispositionEntity?.name,
         recordPtpMomEntity.date);
 
-    emit(getCurrentFieldState(
-      showLoader: false,
+    emit(state.copyWith(
       recordPtpMomAlert: RecordPtpAlert(true, map[kTitle], map[kDesc]),
     ));
   }
@@ -564,11 +318,12 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpViewState> {
     }
   }
 
-  void _updateUIBasedOnFields(Emitter<RecordPtpViewState> emit) {
+  void _updateUIBasedOnFields(Emitter<RecordPtpDataState> emit) {
     bool isValid = validateFields();
-    String? error = fieldError?.getError();
+    // String? error = fieldError?.getError();
     isSubmitEnable = isValid;
-    emit(getCurrentFieldState());
+    RecordPtpDataState newState = getCurrentFieldState();
+    emit(newState);
   }
 
   bool validateAmount() {
@@ -863,12 +618,9 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpViewState> {
     return false;
   }
 
-  RecordPtpViewState getCurrentFieldState({
-    String? showMessage,
-    bool? showLoader = false,
-    RecordPtpAlert? recordPtpMomAlert,
-  }) {
-    return RecordPtpViewState(
+  RecordPtpDataState getCurrentFieldState() {
+    return state.copyWith(
+      ptpMomState: RecordPtpStateStatus.updateField,
       hpaNumberEntity: recordPtpMomEntity.hpaNumberEntity,
       modeOfContact: recordPtpMomEntity.modeOfContact,
       selectModeOfContact: recordPtpMomEntity.selectModeOfContact,
@@ -920,9 +672,9 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpViewState> {
       isRequestForSupervisorVisit:
           recordPtpMomEntity.isRequestForSupervisorVisit,
       isSubmitEnable: isSubmitEnable,
-      showMessage: showMessage,
-      showLoader: showLoader,
-      recordPtpMomAlert: recordPtpMomAlert,
+      showMessage: null,
+      showLoader: false,
+      recordPtpMomAlert: null,
     );
   }
 }
@@ -930,7 +682,13 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpViewState> {
 class PtpMomFieldError {
   String? amount;
 
+  PtpMomFieldError({this.amount});
+
   String? getError() {
     return amount;
+  }
+
+  PtpMomFieldError copyWith() {
+    return PtpMomFieldError(amount: amount);
   }
 }

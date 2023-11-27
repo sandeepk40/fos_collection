@@ -45,6 +45,7 @@ class RecordPtpDataState extends RecordPtpState {
     bool? isRequestForSupervisorVisit,
     List<XFile>? selectedDeathCertificateImages,
     RecordPtpStateStatus? ptpMomState,
+    List<DateTime>? ptpDateList,
   }) {
     return RecordPtpDataState(
       key: key ?? this.key,
@@ -117,6 +118,7 @@ class RecordPtpDataState extends RecordPtpState {
               this.selectedDeathCertificateImages,
       isRequestForSupervisorVisit:
           isRequestForSupervisorVisit ?? this.isRequestForSupervisorVisit,
+      ptpDateList: ptpDateList ?? this.ptpDateList,
     );
   }
 
@@ -173,6 +175,7 @@ class RecordPtpDataState extends RecordPtpState {
 
   final RecordPtpAlert? recordPtpMomAlert;
   final bool? isRequestForSupervisorVisit;
+  List<DateTime>? ptpDateList;
 
   RecordPtpDataState({
     required this.key,
@@ -214,6 +217,7 @@ class RecordPtpDataState extends RecordPtpState {
     this.recordPtpMomAlert,
     this.selectedDeathCertificateImages = const [],
     this.isRequestForSupervisorVisit,
+    this.ptpDateList,
   });
 
   @override
@@ -258,5 +262,6 @@ class RecordPtpDataState extends RecordPtpState {
         recordPtpMomAlert,
         selectedDeathCertificateImages,
         isRequestForSupervisorVisit,
+        ptpDateList
       ];
 }

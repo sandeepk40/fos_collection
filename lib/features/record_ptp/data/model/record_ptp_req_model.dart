@@ -33,35 +33,42 @@ class RecordPtpRequestModel {
   List<String> fir;
   bool isFIRSeen;
   bool isInsuranceClaimSeen;
+  String? customerName;
+  String? customerEmail;
+  String? clusterId;
 
-  RecordPtpRequestModel({
-    required this.hpaNo,
-    required this.contactMode,
-    required this.actionCode,
-    required this.disposition,
-    this.personContacted,
-    this.subDisposition,
-    this.ptpAmount,
-    this.ptpDate,
-    this.followUpDate,
-    this.time,
-    this.contactNo,
-    this.address,
-    this.comments,
-    this.mentionText,
-    this.isVehicleSeen = false,
-    this.vehicleIsWith,
-    this.vehicleImage = const [],
-    this.numberContacted,
-    this.addressVisitied,
-    this.visitTypeProof,
-    this.imageProof = const [],
-    this.insuranceClaimFormImage = const [],
-    this.deathCertificateImage = const [],
-    this.fir = const [],
-    this.isFIRSeen = false,
-    this.isInsuranceClaimSeen = false,
-  });
+  RecordPtpRequestModel(
+      {required this.hpaNo,
+      required this.contactMode,
+      required this.actionCode,
+      required this.disposition,
+      this.personContacted,
+      this.subDisposition,
+      this.ptpAmount,
+      this.ptpDate,
+      this.followUpDate,
+      this.time,
+      this.contactNo,
+      this.address,
+      this.comments,
+      this.mentionText,
+      this.isVehicleSeen = false,
+      this.vehicleIsWith,
+      this.vehicleImage = const [],
+      this.numberContacted,
+      this.addressVisitied,
+      this.visitTypeProof,
+      this.imageProof = const [],
+      this.insuranceClaimFormImage = const [],
+      this.deathCertificateImage = const [],
+      this.fir = const [],
+      this.isFIRSeen = false,
+      this.isInsuranceClaimSeen = false,
+      this.clusterId,
+      this.customerEmail,
+      this.longitude,
+      this.latitude,
+      this.customerName});
 
   factory RecordPtpRequestModel.fromJson(Map<String, dynamic> json) =>
       _$RecordPtpRequestModelFromJson(json);

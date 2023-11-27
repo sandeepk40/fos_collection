@@ -1,5 +1,4 @@
 import "package:dls/assets/app_asset.dart";
-import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_currency_widget.dart";
@@ -157,8 +156,9 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                             context
                                                 .read<RecordPtpBloc>()
                                                 .add(RecordPtpFieldChangeEvent(
-                                                  selectField: RecordPtpFieldSelect
-                                                      .modeOfContact,
+                                                  selectField:
+                                                      RecordPtpFieldSelect
+                                                          .modeOfContact,
                                                   selectModeOfContact:
                                                       selectedValue,
                                                 ));
@@ -287,9 +287,9 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
           onPrimaryButtonClick: () {
             Navigator.pushReplacement(context,
                 MaterialPageRoute(builder: (context) {
-                  return CollectionHomeScreen(
-                      appBuildNumber: databaseSchemaVersion); // appBuildNumber
-                })); //TODO: should replace with where ptp mom screen starts screen
+              return CollectionHomeScreen(
+                  appBuildNumber: databaseSchemaVersion); // appBuildNumber
+            })); //TODO: should replace with where ptp mom screen starts screen
           },
           isCloseButtonVisible: true,
           onCloseButtonClick: () {
@@ -604,13 +604,10 @@ class AmountFieldWidget extends StatelessWidget {
 
 class PTPDateWidget extends StatelessWidget {
   const PTPDateWidget({super.key, required this.state});
-
   final RecordPtpDataState state;
 
   @override
   Widget build(BuildContext context) {
-    final bloc = context.watch<RecordPtpBloc>().state;
-
     return Container(
       padding: EdgeInsets.only(
           left: Constants.kPadding20,
@@ -622,11 +619,7 @@ class PTPDateWidget extends StatelessWidget {
             ? kSelectFollowUpDate
             : kSelectPTPDate,
         selectedDate: state.date,
-        numberOfNextCalenderDays: state.hpaNumberEntity?.lineOfBusiness == kBFE
-            ? kNextOneMonth
-            : kNextEightDays,
-        isOnlyCurrentMonth:
-            state.hpaNumberEntity?.lineOfBusiness == kBFE ? false : true,
+        dateOption: state.ptpDateList ?? [],
         onSelected: (selectedValue) {
           context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(
                 selectField: RecordPtpFieldSelect.date,
@@ -691,11 +684,11 @@ class AddressWidget extends StatelessWidget {
       builder: (context) {
         return FcContactAddressWidget(
           listAdressEntity: listAdressEntity,
-          onAddressSelection: (selectedAddress, index) {
+          onTapAddressItem: (selectedContactAddressEntity) {
             buildContext.read<RecordPtpBloc>().add(
                   RecordPtpFieldChangeEvent(
                     selectField: RecordPtpFieldSelect.address,
-                    selectAddressEntity: listAdressEntity[index],
+                    selectAddressEntity: selectedContactAddressEntity,
                   ),
                 );
           },
@@ -759,11 +752,11 @@ class ContactNumberWidget extends StatelessWidget {
       builder: (context) {
         return FcContactMobileWidget(
           listContactEntity: listContactsEntity,
-          onContactSelection: (selectedAddress, index) {
-            buildContext.read<RecordPtpBloc>().add(
+          onTapContactItem: (contactNumberEntity) {
+            context.read<RecordPtpBloc>().add(
                   RecordPtpFieldChangeEvent(
                     selectField: RecordPtpFieldSelect.contact,
-                    selectContactEntity: listContactsEntity[index],
+                    selectContactEntity: contactNumberEntity,
                   ),
                 );
           },
@@ -794,10 +787,8 @@ class TimeWidget extends StatelessWidget {
 }
 
 class AddCommentWidget extends StatelessWidget {
-  final RecordPtpDataState state;
-
   AddCommentWidget({super.key, required this.state});
-
+  final RecordPtpDataState state;
   final TextEditingController addCommentTextController =
       TextEditingController();
 
@@ -811,7 +802,6 @@ class AddCommentWidget extends StatelessWidget {
       maxLines: kAddCommentsMinLength,
       isMandatory: false,
       labelText: kAddComments,
-      // set more than 1 if textarea is required
       onSelected: (selectedValue) {
         context.read<RecordPtpBloc>().add(
               RecordPtpFieldChangeEvent(

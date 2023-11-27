@@ -7,24 +7,21 @@ import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/utils/date_time_helper.dart";
 
 class FcDateComponentWidget extends StatelessWidget {
-  FcDateComponentWidget(
-      {super.key,
-      this.selectedDate,
-      required this.numberOfNextCalenderDays,
-      this.isOnlyCurrentMonth = true,
-      required this.onSelected,
-      required this.title});
+  FcDateComponentWidget({
+    super.key,
+    this.selectedDate,
+    required this.onSelected,
+    required this.title,
+    required this.dateOption,
+  });
 
   DateTime? selectedDate;
-  final int numberOfNextCalenderDays;
-  final bool isOnlyCurrentMonth;
   final Function(DateTime) onSelected;
   final String title;
+  final List<DateTime> dateOption;
 
   @override
   Widget build(BuildContext context) {
-    List<DateTime> dateOption = DateTimeHelper.getNextCalenderDays(
-        numberOfNextCalenderDays, DateTime.now(), isOnlyCurrentMonth);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -60,7 +57,7 @@ class FcDateComponentWidget extends StatelessWidget {
                     selectedDate = dateOption[index];
                     onSelected(dateOption[index]);
                   },
-                  child: DateComponentCircleWidget(
+                  child: _DateComponentCircleWidget(
                     dateTime: dateOption[index],
                     isSelected: selectedDate != null
                         ? DateTimeHelper.isSameDay(
@@ -77,9 +74,8 @@ class FcDateComponentWidget extends StatelessWidget {
   }
 }
 
-class DateComponentCircleWidget extends StatelessWidget {
-  DateComponentCircleWidget(
-      {super.key, required this.dateTime, this.isSelected = false});
+class _DateComponentCircleWidget extends StatelessWidget {
+  _DateComponentCircleWidget({required this.dateTime, this.isSelected = false});
 
   final DateTime dateTime;
   final bool isSelected;

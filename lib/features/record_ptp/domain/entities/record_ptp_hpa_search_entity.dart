@@ -10,19 +10,24 @@ class RecordPtpHpaSearchEntity extends Equatable {
   final String? lineOfBusiness;
   final String? repoStatus;
   final String? legalInitiated;
+  final String? customerName;
+  final String? customerEmail;
+  final String? clusterId;
   final List<ContactNumberEntity>? contactNumberEntity;
   final List<ContactAddressEntity>? contactAddressEntity;
 
-  RecordPtpHpaSearchEntity({
-    this.hpaNumber,
-    this.overDueAmount,
-    this.legalInitiated,
-    this.contractStatus,
-    this.repoStatus,
-    this.lineOfBusiness,
-    this.contactAddressEntity,
-    this.contactNumberEntity,
-  });
+  RecordPtpHpaSearchEntity(
+      {this.hpaNumber,
+      this.overDueAmount,
+      this.legalInitiated,
+      this.contractStatus,
+      this.repoStatus,
+      this.lineOfBusiness,
+      this.contactAddressEntity,
+      this.contactNumberEntity,
+      this.customerName,
+      this.clusterId,
+      this.customerEmail});
 
   @override
   List<Object?> get props => [
@@ -34,6 +39,9 @@ class RecordPtpHpaSearchEntity extends Equatable {
         lineOfBusiness,
         contactNumberEntity,
         contactAddressEntity,
+        customerName,
+        clusterId,
+        customerEmail
       ];
 
   RecordPtpHpaSearchEntity copyWith() {

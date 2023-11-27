@@ -46,7 +46,7 @@ void main() {
     recordPtpMomAddressEntity.type = "Current address";
     recordPtpMomAddressEntity.addressLine1 = "345-B, 2/7, Shanti Mahal Bldg.";
     recordPtpMomAddressEntity.addressLine2 =
-    "S.K Marg,Palghar, Maharashtra 401404";
+        "S.K Marg,Palghar, Maharashtra 401404";
     listAddress.add(recordPtpMomAddressEntity);
 
     Widget testWidget = MediaQuery(
@@ -54,13 +54,13 @@ void main() {
         child: MaterialApp(
             home: Scaffold(
                 body: SizedBox(
-                  width: 300.0,
-                  height: 500.0,
-                  child: FcContactAddressWidget(
-                    listAdressEntity: listAddress,
-                    onAddressSelection: (entity, index) {},
-                  ),
-                ))));
+          width: 300.0,
+          height: 500.0,
+          child: FcContactAddressWidget(
+            listAdressEntity: listAddress,
+            onTapAddressItem: (entity) {},
+          ),
+        ))));
 
     // Build the widget.
     await tester.pumpWidget(testWidget);

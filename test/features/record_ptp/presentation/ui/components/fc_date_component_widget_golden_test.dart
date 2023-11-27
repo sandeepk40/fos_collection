@@ -1,5 +1,4 @@
 import "package:dls/theme/app_theme.dart";
-import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/record_ptp/presentation/ui/components/fc_date_component_widget.dart";
@@ -19,48 +18,42 @@ void main() {
         ..addScenario(
           "",
           FcDateComponentWidget(
+            dateOption: [
+              DateTime(2023, 11, 23),
+              DateTime(2023, 11, 24),
+              DateTime(2023, 11, 25),
+              DateTime(2023, 11, 26),
+              DateTime(2023, 11, 27),
+              DateTime(2023, 11, 28),
+              DateTime(2023, 11, 29),
+              DateTime(2023, 11, 30)
+            ],
             title: kSelectPTPDate,
-            numberOfNextCalenderDays: 8,
+            onSelected: (value) {},
           ),
         )
         ..addScenario(
           "",
           FcDateComponentWidget(
-            title: kSelectFollowUpDate,
-            selectedDate: DateTime.now(),
-            numberOfNextCalenderDays: 8,
-          ),
+              dateOption: [
+                DateTime(2023, 11, 23),
+                DateTime(2023, 11, 24),
+                DateTime(2023, 11, 25),
+                DateTime(2023, 11, 26),
+                DateTime(2023, 11, 27),
+                DateTime(2023, 11, 28),
+                DateTime(2023, 11, 29),
+                DateTime(2023, 11, 30)
+              ],
+              title: kSelectFollowUpDate,
+              selectedDate: DateTime.now(),
+              onSelected: (value) {}),
         );
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: materialAppWrapper(
             theme: AppTheme.lightTheme,
           ));
       await screenMatchesGolden(tester, "fc_date_component_golden_test");
-    },
-  );
-
-  testGoldens(
-    "Record PTP Date Component States",
-    (tester) async {
-      builder
-        ..addScenario(
-          "Date Component Selected State",
-          DateComponentCircleWidget(
-            dateTime: DateTime.now(),
-            isSelected: true,
-          ),
-        )
-        ..addScenario(
-          "Date Component Not Selected State",
-          DateComponentCircleWidget(
-            dateTime: DateTime.now(),
-          ),
-        );
-      await tester.pumpWidgetBuilder(builder.build(),
-          wrapper: materialAppWrapper(
-            theme: AppTheme.lightTheme,
-          ));
-      await screenMatchesGolden(tester, "fc_date_component_states_golden_test");
     },
   );
 }

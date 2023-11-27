@@ -7,16 +7,16 @@ import "package:fos_collection/core/utils/date_time_helper.dart";
 class FcTimeComponentWidget extends StatelessWidget {
   const FcTimeComponentWidget({
     super.key,
-    this.onDropDownSelection,
-    this.onEditableChange,
     required this.selectedDateTime,
     required this.selectedTime,
+    this.onDropDownSelection,
+    this.onEditableChange,
   });
 
-  final void Function(String? val)? onDropDownSelection;
-  final void Function(bool editable)? onEditableChange;
   final DateTime selectedDateTime;
   final String? selectedTime;
+  final void Function(String? value)? onDropDownSelection;
+  final void Function(bool editable)? onEditableChange;
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +27,7 @@ class FcTimeComponentWidget extends StatelessWidget {
       title: kTime,
       jsonKey: "",
       isEditable: true,
-      onDropDownSelection: onDropDownSelection ?? (String? val) {},
+      onDropDownSelection: onDropDownSelection ?? (String? value) {},
       onEditableChange: onEditableChange ?? (bool value) {},
       isMandatory: false,
     );

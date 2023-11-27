@@ -40,6 +40,7 @@ void main() {
       height: 500.0,
       child: FcContactMobileWidget(
         listContactEntity: getContactsList(),
+        onTapContactItem: (contactNumberEntity) {},
       ),
     );
   }
@@ -61,7 +62,7 @@ void main() {
           height: 500.0,
           child: FcContactMobileWidget(
             listContactEntity: listContacts,
-            onContactSelection: (entity, index) {},
+            onTapContactItem: (entity) {},
           ),
         ))));
 

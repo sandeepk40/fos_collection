@@ -168,6 +168,9 @@ class RecordPtpEntity with EquatableMixin {
       contactMode: selectModeOfContact.toString(),
       disposition: selectDispositionEntity?.name ?? "",
       actionCode: selectDispositionEntity?.actionCode ?? "",
+      customerEmail: hpaNumberEntity?.customerEmail ?? "",
+      clusterId: hpaNumberEntity?.clusterId ?? "",
+      customerName: hpaNumberEntity?.customerName ?? "",
     );
     switch (whichCase) {
       case RecordPtpWhichForm.promiseToPayCall:
@@ -186,7 +189,7 @@ class RecordPtpEntity with EquatableMixin {
         recordPtpMomRequestModel.comments = comments ?? "";
         break;
       case RecordPtpWhichForm.followupCall:
-        recordPtpMomRequestModel.ptpDate =
+        recordPtpMomRequestModel.followUpDate =
             DateTimeHelper.changeDateFormatRecordPtp(date);
         recordPtpMomRequestModel.comments = comments ?? "";
         recordPtpMomRequestModel.contactNo = selectContactEntity?.phoneNumber;
@@ -227,7 +230,7 @@ class RecordPtpEntity with EquatableMixin {
             selectPersonContactedEntity?.name ?? "";
         recordPtpMomRequestModel.address =
             selectAddressEntity?.address().toString();
-        recordPtpMomRequestModel.ptpDate =
+        recordPtpMomRequestModel.followUpDate =
             DateTimeHelper.changeDateFormatRecordPtp(date);
         recordPtpMomRequestModel.comments = comments ?? "";
         recordPtpMomRequestModel.isVehicleSeen =

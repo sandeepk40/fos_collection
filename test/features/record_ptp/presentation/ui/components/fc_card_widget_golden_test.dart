@@ -32,8 +32,18 @@ void main() {
                 vertical: Constants.kPadding12,
                 horizontal: Constants.kPadding12),
             child: FcDateComponentWidget(
+              dateOption: [
+                DateTime(2023, 11, 23),
+                DateTime(2023, 11, 24),
+                DateTime(2023, 11, 25),
+                DateTime(2023, 11, 26),
+                DateTime(2023, 11, 27),
+                DateTime(2023, 11, 28),
+                DateTime(2023, 11, 29),
+                DateTime(2023, 11, 30)
+              ],
               title: kSelectPTPDate,
-              numberOfNextCalenderDays: 8,
+              onSelected: (value) {},
             ),
           ),
         )

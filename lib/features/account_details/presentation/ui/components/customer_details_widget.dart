@@ -95,7 +95,8 @@ class CustomerDetailsWidget extends StatelessWidget {
                                   .borrowerDetailsEntity!.altMobileNumber
                                   .toString();
                             }
-                            var parsedUrl = Uri.parse(kPhoneCallAction + selectedValue);
+                            var parsedUrl =
+                                Uri.parse(kPhoneCallAction + selectedValue);
                             await launchUrl(parsedUrl);
                           } else {
                             performActionOnClick(contactActionItemType!,
@@ -116,8 +117,8 @@ class CustomerDetailsWidget extends StatelessWidget {
                         // TODO: Handle this case.
                         break;
                       case ContactActionItemType.recordPTPMOM:
-                        performActionOnClick(contactActionItemType!,
-                            context, accountDetailsEntity);
+                        performActionOnClick(contactActionItemType!, context,
+                            accountDetailsEntity);
                         break;
                       case ContactActionItemType.collectPayment:
                         // TODO: Handle this case.
@@ -190,7 +191,10 @@ RecordPtpHpaSearchEntity mapToHpaNumberEntity(
     lineOfBusiness: accountDetailsEntity.loanDetailsEntity?.lineOfBusiness,
     contractStatus: accountDetailsEntity.loanDetailsEntity?.contractStatus,
     repoStatus: accountDetailsEntity.loanDetailsEntity?.repoStatus,
-    legalInitiated: "",//TODO: Need to add here
+    customerEmail: "", //TODO: Need to add here not coming from API
+    customerName: accountDetailsEntity.borrowerDetailsEntity?.name(),
+    clusterId: accountDetailsEntity.borrowerDetailsEntity?.clusterId,
+    legalInitiated: "", //TODO: Need to add here
   );
 }
 

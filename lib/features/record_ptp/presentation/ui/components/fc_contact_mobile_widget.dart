@@ -9,26 +9,23 @@ import "../../../../../core/constants/app_strings.dart";
 import "fc_contact_details_widget.dart";
 import "../../../../account_details/domain/entities/contact_number_entity.dart";
 
-class FcContactMobileWidget extends StatefulWidget {
+class FcContactMobileWidget extends StatelessWidget {
   final List<ContactNumberEntity> listContactEntity;
-  final Function? onContactSelection;
+  final Function(ContactNumberEntity contactNumberEntity)? onTapContactItem;
 
   const FcContactMobileWidget(
-      {super.key, required this.listContactEntity, this.onContactSelection});
+      {super.key,
+      required this.listContactEntity,
+      required this.onTapContactItem});
 
-  @override
-  State<FcContactMobileWidget> createState() =>
-      _RecordPtpMomAddressWidgetState();
-}
-
-class _RecordPtpMomAddressWidgetState extends State<FcContactMobileWidget> {
   @override
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: context.getColor(AppColor.primary_white),
-        borderRadius: BorderRadius.only(topRight: Radius.circular(10.0),topLeft: Radius.circular(10.0))
-      ),
+          color: context.getColor(AppColor.primary_white),
+          borderRadius: BorderRadius.only(
+              topRight: Radius.circular(Constants.kBorderRadius10),
+              topLeft: Radius.circular(Constants.kBorderRadius10))),
       child: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(Constants.kPadding20),
@@ -74,19 +71,19 @@ class _RecordPtpMomAddressWidgetState extends State<FcContactMobileWidget> {
                 itemBuilder: (context, index) {
                   return GestureDetector(
                       onTap: () {
-                        selectedAddress(index, context);
+                        _onTapConatct(index, context);
                       },
                       child: FcContactDetailsWidget(
                         itemIndex: index,
-                        contactEntity: widget.listContactEntity[index],
+                        contactEntity: listContactEntity[index],
                         onClickIcon: (index) {
-                          selectedAddress(index, context);
+                          _onTapConatct(index, context);
                         },
                       ));
                 },
                 shrinkWrap: true,
                 // physics: NeverScrollableScrollPhysics(),
-                itemCount: widget.listContactEntity.length,
+                itemCount: listContactEntity.length,
               )
             ],
           ),
@@ -95,8 +92,8 @@ class _RecordPtpMomAddressWidgetState extends State<FcContactMobileWidget> {
     );
   }
 
-  void selectedAddress(int index, BuildContext buildContext) {
-    widget.onContactSelection?.call(widget.listContactEntity[index], index);
+  void _onTapConatct(int index, BuildContext buildContext) {
+    onTapContactItem?.call(listContactEntity[index]);
     Navigator.of(buildContext).pop();
   }
 }

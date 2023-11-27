@@ -4,16 +4,15 @@ import "package:bloc/bloc.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
 import "../../domain/entities/record_ptp_enums.dart";
+import "package:fos_collection/core/constants/app_constants.dart";
 import "package:image_picker/image_picker.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../account_details/data/datasource/remote/account_details_api.dart";
 import "../../../account_details/data/model/account_details_request_model.dart";
-import "../../data/model/record_ptp_req_model.dart";
 import "../../domain/entities/record_ptp_hpa_search_entity.dart";
 import "../../../../network/network_service.dart";
 import "../../../../core/constants/app_strings.dart";
-import "../../../../core/utils/common_utils.dart";
 import "../../../../core/utils/date_time_helper.dart";
 import "../../../account_details/domain/entities/contact_address_entity.dart";
 import "../../../account_details/domain/entities/contact_number_entity.dart";
@@ -618,6 +617,18 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     return false;
   }
 
+  List<DateTime> _getPTPDateList() {
+    List<DateTime> datetimeValuesList = DateTimeHelper.getNextCalenderDays(
+        recordPtpMomEntity.hpaNumberEntity?.lineOfBusiness == kBFE
+            ? kNextOneMonth
+            : kNextEightDays,
+        DateTime.now(),
+        recordPtpMomEntity.hpaNumberEntity?.lineOfBusiness == kBFE
+            ? false
+            : true);
+    return datetimeValuesList;
+  }
+
   RecordPtpDataState getCurrentFieldState() {
     return state.copyWith(
       ptpMomState: RecordPtpStateStatus.updateField,
@@ -675,6 +686,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       showMessage: null,
       showLoader: false,
       recordPtpMomAlert: null,
+      ptpDateList: _getPTPDateList(),
     );
   }
 }

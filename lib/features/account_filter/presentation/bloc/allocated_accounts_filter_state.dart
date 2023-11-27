@@ -1,23 +1,42 @@
 part of "allocated_accounts_filter_bloc.dart";
 
-abstract class AllocatedAccountsFilterState extends Equatable{}
-
-class FilterInitial extends AllocatedAccountsFilterState {
-  @override
-  List<Object?> get props => [];
+enum FilterDataStatus {
+  initial,
+  loaded,
+  valueUpdated,
+  loading,
+  failure,
+  none,
 }
 
-class FetchedAllocatedAccountsFilterDataState extends AllocatedAccountsFilterState{
-  final List<CategoryEntity> filterData;
-  FetchedAllocatedAccountsFilterDataState(this.filterData);
+abstract class AllocatedAccountsFilterState extends Equatable {
+  const AllocatedAccountsFilterState();
 
   @override
-  List<Object?> get props =>[filterData];
+  List<Object?> get props => <Object?>[];
 }
 
-class FilterLoadingState extends AllocatedAccountsFilterState{
-  @override
+class FilterDataState {
+  const FilterDataState(
+      {this.filterList = const [],
+      this.status = FilterDataStatus.none,
+      this.currentSelectedFilterIndex = 0});
+  final List<CategoryEntity> filterList;
+  final FilterDataStatus status;
+  final int currentSelectedFilterIndex;
 
-  List<Object?> get props => [];
+  FilterDataState copyWith(
+      {List<CategoryEntity>? filterList,
+      FilterDataStatus? status,
+      int? currentSelectedFilterIndex}) {
+    return FilterDataState(
+        filterList: filterList ?? this.filterList,
+        status: status ?? this.status,
+        currentSelectedFilterIndex:
+            currentSelectedFilterIndex ?? this.currentSelectedFilterIndex);
+  }
+
+  // @override
+  // List<Object?> get props => <Object?>[filterList, status,currentSelectedFilterIndex,selectedSubFilterValue];
 }
 

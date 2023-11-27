@@ -3,19 +3,14 @@ import "package:dls/fonts/app_fonts.dart";
 import "package:dls/colors/app_colors.dart";
 import "../../../domain/entities/category_entity.dart";
 
-class RadioButtonView extends StatefulWidget {
+class RadioButtonView extends StatelessWidget {
   final List<SubCategoryEntity>? subFilterCategory;
-  final Function onRadioSelected;
+  final Function(SubCategoryEntity selectedCategory)? onSubCategorySelected;
 
-  const RadioButtonView(this.subFilterCategory, this.onRadioSelected,
+  RadioButtonView(this.subFilterCategory, this.onSubCategorySelected,
       {Key? key})
       : super(key: key);
 
-  @override
-  State<RadioButtonView> createState() => _RadioButtonViewState();
-}
-
-class _RadioButtonViewState extends State<RadioButtonView> {
   int selectedIndex = -1;
 
   @override
@@ -23,22 +18,23 @@ class _RadioButtonViewState extends State<RadioButtonView> {
     return Container(
       color: Colors.white,
       child: ListView.builder(
-        itemCount: widget.subFilterCategory?.length,
+        itemCount: this.subFilterCategory?.length,
         itemBuilder: (context, index) {
           return ListTile(
             title: Text(
-              widget.subFilterCategory?[index].name ?? "",
+              this.subFilterCategory?[index].name ?? "",
               style: AppFonts.georamaRegular14,
             ),
             trailing: Radio<int>(
               value: index,
               activeColor: AppColors.secondaryBlue,
-              groupValue: widget.subFilterCategory
+              groupValue: this.subFilterCategory
                   ?.indexWhere((item) => item.isOptionSelected),
               onChanged: (value) {
-                _handleItemSelection(
-                  index,
-                );
+                SubCategoryEntity? selectedSubCat = this.subFilterCategory?[index];
+                onSubCategorySelected!(selectedSubCat!);
+
+
               },
             ),
             onTap: () {
@@ -50,12 +46,5 @@ class _RadioButtonViewState extends State<RadioButtonView> {
     );
   }
 
-  void _handleItemSelection(int index) {
-    for (int i = 0; i < widget.subFilterCategory!.length; i++) {
-      widget.subFilterCategory?[i].isOptionSelected = (i == index);
-    }
-    setState(() {
-      widget.onRadioSelected(widget.subFilterCategory);
-    });
-  }
+
 }

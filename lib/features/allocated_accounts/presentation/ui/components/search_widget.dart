@@ -4,34 +4,25 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/colors/app_color.dart";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
+//TODO Rampal Remove const and parameterize the SearchWidget so that it can be reusable components
 import "../../../allocated_accounts_constants.dart";
 
 class SearchWidget extends StatefulWidget {
-  final Function? onClickSearchIcon;
-  final TextEditingController? searchTextController;
-  bool? isClearText;
-  SearchWidget(
-      {Key? key,
-      this.searchTextController,
-      this.onClickSearchIcon,
-      this.isClearText = true})
-      : super(key: key);
+  final Function(String? searchText)? onClickSearchIcon;
+  SearchWidget({Key? key, this.onClickSearchIcon}) : super(key: key);
 
   @override
   State<SearchWidget> createState() => _SearchWidgetState();
 }
 
 class _SearchWidgetState extends State<SearchWidget> {
+  late TextEditingController? searchController;
+  late ValueNotifier<bool> isShowSearchIcon;
   @override
   void initState() {
     super.initState();
-    widget.searchTextController?.addListener(() {
-      if (widget.isClearText! ||
-          (widget.searchTextController?.text.isEmpty == true)) {
-        widget.isClearText = true;
-      }
-      setState(() {});
-    });
+    searchController = TextEditingController();
+    isShowSearchIcon = ValueNotifier<bool>(true);
   }
 
   @override
@@ -54,8 +45,9 @@ class _SearchWidgetState extends State<SearchWidget> {
                   children: [
                     Expanded(
                       child: TextField(
-                        key: const ValueKey(AllocatedAccountsConstants.kSearchWidgetXIconKey),
-                        controller: widget.searchTextController,
+                        key: const ValueKey(
+                            AllocatedAccountsConstants.kSearchWidgetXIconKey),
+                        controller: searchController,
                         maxLength: AllocatedAccountsConstants.kMaxLength15,
                         cursorColor: context.getColor(AppColor.primary_black),
                         keyboardType: TextInputType.text,
@@ -70,33 +62,34 @@ class _SearchWidgetState extends State<SearchWidget> {
                             border: InputBorder.none),
                       ),
                     ),
-                    IconButton(
-                      key: const ValueKey(AllocatedAccountsConstants.kSearchWidgetSearchIconKey),
-                        icon: Icon(
-                          widget.isClearText! ||
-                                  (widget.searchTextController?.text.isEmpty ==
-                                      true)
-                              ? FOSIcons.search_icon
-                              : FOSIcons.cancel,
-                          size: widget.isClearText! ||
-                                  (widget.searchTextController?.text.isEmpty ==
-                                      true)
-                              ? Constants.kSize16
-                              : Constants.kSize24,
-                          color: context.getColor(AppColor.primary_dark_grey),
-                        ),
-                        onPressed: () {
-                          if (widget.isClearText! &&
-                              widget.searchTextController?.text.isNotEmpty ==
-                                  true) {
-                            widget.onClickSearchIcon!();
-                            widget.isClearText = false;
-                          } else {
-                            widget.isClearText = true;
-                            widget.searchTextController?.clear();
-                          }
-                          setState(() {});
-                        }),
+                    ValueListenableBuilder<bool>(
+                        valueListenable: isShowSearchIcon,
+                        builder: (context, isSearchVisible, child) {
+                        return IconButton(
+                            key: const ValueKey(AllocatedAccountsConstants
+                                .kSearchWidgetSearchIconKey),
+                            icon: Icon(
+                              isSearchVisible
+                                  ? FOSIcons.search_icon
+                                  : FOSIcons.cancel,
+                              size: isSearchVisible
+                                  ? Constants.kSize16
+                                  : Constants.kSize24,
+                              color: context.getColor(AppColor.primary_dark_grey),
+                            ),
+                            onPressed: () {
+                              if (isShowSearchIcon.value &&
+                                  searchController?.text.isNotEmpty == true) {
+                                widget.onClickSearchIcon!(
+                                    searchController?.text.trim());
+                                isShowSearchIcon.value = !isSearchVisible;
+                              } else {
+                                isShowSearchIcon.value = !isSearchVisible;
+                                searchController?.clear();
+                              }
+                            });
+                      }
+                    ),
                   ],
                 ),
               ),
@@ -108,8 +101,8 @@ class _SearchWidgetState extends State<SearchWidget> {
   }
 
   @override
-  void setState(VoidCallback fn) {
-    if (!mounted) return;
-    super.setState(fn);
+  void dispose() {
+    searchController?.dispose();
+    super.dispose();
   }
 }

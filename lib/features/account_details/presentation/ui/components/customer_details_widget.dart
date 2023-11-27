@@ -144,13 +144,16 @@ class CustomerDetailsWidget extends StatelessWidget {
   }
 }
 
-Future? performActionOnClick(ContactActionItemType actionItemType,
+Future<dynamic>? performActionOnClick(ContactActionItemType actionItemType,
     BuildContext context, AccountDetailsEntity accountDetailsEntity) {
   switch (actionItemType) {
     case ContactActionItemType.sms:
     case ContactActionItemType.whatsApp:
     case ContactActionItemType.call:
       {
+        if (accountDetailsEntity.borrowerDetailsEntity == null) {
+          break;
+        }
         return showModalBottomSheet(
           shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.only(

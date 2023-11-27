@@ -69,15 +69,20 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
                   fontSize: 18),
             )),
         CustomRadioButton(
-          actualValue: borrowerDetailsEntity.isIndividual ? borrowerDetailsEntity.mobileNumber.toString() : borrowerDetailsEntity.representativeMobileNo.toString(),
-          label: "$kPrimaryContact\n\n${borrowerDetailsEntity.isIndividual ? borrowerDetailsEntity.mobileNumber : borrowerDetailsEntity.representativeMobileNo}",
+          actualValue: borrowerDetailsEntity.isIndividual
+              ? borrowerDetailsEntity.mobileNumber.toString()
+              : borrowerDetailsEntity.representativeMobileNo.toString(),
+          label:
+              "$kPrimaryContact\n\n${borrowerDetailsEntity.isIndividual ? borrowerDetailsEntity.mobileNumber : borrowerDetailsEntity.representativeMobileNo}",
           fontSize: 18.0,
           group: selectedValue,
           radioColor: context.getColor(AppColor.primary_black),
           textColor: context.getColor(AppColor.primary_black),
-          onPressed:()=>{
+          onPressed: () => {
             setState(() {
-              selectedValue =  borrowerDetailsEntity.isIndividual ? borrowerDetailsEntity.mobileNumber.toString() : borrowerDetailsEntity.representativeMobileNo.toString();
+              selectedValue = borrowerDetailsEntity.isIndividual
+                  ? borrowerDetailsEntity.mobileNumber.toString()
+                  : borrowerDetailsEntity.representativeMobileNo.toString();
             })
           },
         ),
@@ -89,16 +94,20 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
           ),
         ),
         CustomRadioButton(
-          actualValue: borrowerDetailsEntity.isIndividual ? borrowerDetailsEntity.altMobileNumber.toString() : borrowerDetailsEntity.officePhoneNo,
+          actualValue: borrowerDetailsEntity.isIndividual
+              ? borrowerDetailsEntity.altMobileNumber.toString()
+              : borrowerDetailsEntity.officePhoneNo,
           label:
-              "$kAlternateContact\n\n${borrowerDetailsEntity.isIndividual ? borrowerDetailsEntity.altMobileNumber :  borrowerDetailsEntity.officePhoneNo}",
+              "$kAlternateContact\n\n${borrowerDetailsEntity.isIndividual ? borrowerDetailsEntity.altMobileNumber : borrowerDetailsEntity.officePhoneNo}",
           fontSize: 18.0,
           group: selectedValue,
           radioColor: context.getColor(AppColor.primary_black),
           textColor: context.getColor(AppColor.primary_black),
-          onPressed:()=>{
+          onPressed: () => {
             setState(() {
-              selectedValue = borrowerDetailsEntity.isIndividual ? borrowerDetailsEntity.altMobileNumber.toString(): borrowerDetailsEntity.officePhoneNo.toString();
+              selectedValue = borrowerDetailsEntity.isIndividual
+                  ? borrowerDetailsEntity.altMobileNumber.toString()
+                  : borrowerDetailsEntity.officePhoneNo.toString();
             })
           },
         ),

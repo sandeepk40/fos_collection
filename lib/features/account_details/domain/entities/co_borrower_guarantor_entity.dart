@@ -31,9 +31,9 @@ class CoBorrowerEntity {
 
   String name() => "${firstName ?? ""} ${middleName ?? ""} ${lastName ?? ""}";
 
-  LinkedHashMap<String, List<TableCell>> getDetails() {
+  LinkedHashMap<String, List<TableCell>> getDetails(int index) {
     LinkedHashMap<String, List<TableCell>> borrowerTableData = LinkedHashMap();
-    borrowerTableData[title ?? ""] = [TableCell(cellText: "", isHeader: true)];
+    borrowerTableData["${title ?? ""} $index"] = [TableCell(cellText: "", isHeader: true)];
     borrowerTableData[kName] = [TableCell(cellText: name())];
     borrowerTableData[kPermanentAddress] = [
       TableCell(cellText: permanentAddress?.address() ?? "")

@@ -95,11 +95,11 @@ void main() {
 
 
     test("RecordPtpMom Success Response", () async {
-      var request = RecordPtpMomRequestModel(contactMode: "", disposition: "");
+      var request = RecordPtpMomRequestModel(contactMode: "", disposition: "",hpaNo: "",actionCode: "");
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
       when(() => mockRecordPtpMomApi.recordPtpMom(
-              recordPtpMomRequestModel: request))
+              recordPtpMomRequestModel: request, idempotencyId: ""))
           .thenAnswer((_) => Future.value(RecordPtpMomResponseModel(
               status: success,
               recordPtpMomResponseData: RecordPtpMomResponseData())));
@@ -127,7 +127,7 @@ void main() {
     // });
 
     test("RecordPtpMom Failure noInternetConnection Response", () async {
-      var request = RecordPtpMomRequestModel(contactMode: "", disposition: "");
+      var request = RecordPtpMomRequestModel(contactMode: "", disposition: "",actionCode: "",hpaNo: "");
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(false));
 

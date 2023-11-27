@@ -6,25 +6,32 @@ import "package:flutter/material.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/utils/date_time_helper.dart";
 
-class FcDateComponentWidget extends StatelessWidget {
+class FcDateComponentWidget extends StatefulWidget {
   FcDateComponentWidget(
       {super.key,
       this.selectedDate,
       required this.numberOfNextCalenderDays,
       this.isOnlyCurrentMonth = true,
-      required this.onSelected,
+      this.onSelected,
       required this.title});
 
   DateTime? selectedDate;
   final int numberOfNextCalenderDays;
   final bool isOnlyCurrentMonth;
-  final Function(DateTime) onSelected;
+  final Function(DateTime?)? onSelected;
   final String title;
 
   @override
+  State<FcDateComponentWidget> createState() => _FcDateComponentWidgetState();
+}
+
+class _FcDateComponentWidgetState extends State<FcDateComponentWidget> {
+  @override
   Widget build(BuildContext context) {
     List<DateTime> dateOption = DateTimeHelper.getNextCalenderDays(
-        numberOfNextCalenderDays, DateTime.now(), isOnlyCurrentMonth);
+        widget.numberOfNextCalenderDays,
+        DateTime.now(),
+        widget.isOnlyCurrentMonth);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -32,7 +39,7 @@ class FcDateComponentWidget extends StatelessWidget {
           text: TextSpan(
             children: [
               TextSpan(
-                text: title,
+                text: widget.title,
                 style: AppFonts.georamaRegular12,
               ),
               TextSpan(
@@ -57,14 +64,16 @@ class FcDateComponentWidget extends StatelessWidget {
                 padding: const EdgeInsets.only(right: Constants.kPadding10),
                 child: InkWell(
                   onTap: () {
-                    selectedDate = dateOption[index];
-                    onSelected(dateOption[index]);
+                    setState(() {
+                      widget.selectedDate = dateOption[index];
+                    });
+                    widget.onSelected?.call(dateOption[index]);
                   },
                   child: DateComponentCircleWidget(
                     dateTime: dateOption[index],
-                    isSelected: selectedDate != null
+                    isSelected: widget.selectedDate != null
                         ? DateTimeHelper.isSameDay(
-                            selectedDate!, dateOption[index])
+                            widget.selectedDate!, dateOption[index])
                         : false,
                   ),
                 ),

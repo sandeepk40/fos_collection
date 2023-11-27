@@ -302,6 +302,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
   }
 }
 
+//ignore: must_be_immutable
 class HpaNumberWidget extends StatefulWidget {
   final bool isFromLandingPage;
   final String hpaNumber;

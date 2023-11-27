@@ -171,7 +171,7 @@ void main() {
               selectedVehicleImages: [],
               proofOfVisitEntities: [],
               selectedProofOfImages: [],
-              recordPtpMomAlert: RecordPtpAlert(true, "", ""),
+              recordPtpMomAlert: RecordPtpAlert(isSuccess: true, title: "", description: ""),
               selectedInsuranceClaimFormImages: [],
               selectedFIRImages: [],
             )

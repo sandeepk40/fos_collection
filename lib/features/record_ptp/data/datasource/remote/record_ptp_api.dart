@@ -1,8 +1,8 @@
 import "package:dio/dio.dart";
 import "package:retrofit/retrofit.dart";
-import "../../model/record_ptp_IdempotentId_req_model.dart";
+import "../../model/record_ptp_idempotent_req_model.dart";
 import "../../model/record_ptp_req_model.dart";
-import "../../model/record_ptp_IdempotentId_res_model.dart";
+import "../../model/record_ptp_idempotent_res_model.dart";
 import "../../model/record_ptp_response_model.dart";
 part "record_ptp_api.g.dart";
 

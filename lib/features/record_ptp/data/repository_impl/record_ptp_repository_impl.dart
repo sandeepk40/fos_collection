@@ -11,15 +11,12 @@ import "package:network/utils/connectivity_info.dart";
 import "../../../account_details/domain/entities/contact_number_entity.dart";
 import "../../domain/repositories/record_ptp_repository.dart";
 import "../datasource/remote/record_ptp_api.dart";
-import "../model/record_ptp_IdempotentId_req_model.dart";
-import "../model/record_ptp_IdempotentId_res_model.dart";
-import "../model/record_ptp_req_model.dart";
 import "../model/record_ptp_response_model.dart";
 
 class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
   final NetworkConnectivityInfo networkInfo;
-  late final RecordPtpApi _recordPtpMomApi;
-  late final AccountDetailsApi _accountDetailsApi;
+  late RecordPtpApi _recordPtpMomApi;
+  late AccountDetailsApi _accountDetailsApi;
 
   RecordPtpMomRepositoryImpl(
       {required this.networkInfo,

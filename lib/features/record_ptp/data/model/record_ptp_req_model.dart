@@ -1,4 +1,3 @@
-import "package:equatable/equatable.dart";
 import "package:json_annotation/json_annotation.dart";
 
 part "record_ptp_req_model.g.dart";
@@ -23,7 +22,7 @@ class RecordPtpRequestModel {
   String? vehicleIsWith;
   List<String> vehicleImage;
   String? numberContacted;
-  String? addressVisitied;
+  String? addressVisited;
   String? visitTypeProof;
   String? longitude;
   String? latitude;
@@ -56,7 +55,7 @@ class RecordPtpRequestModel {
       this.vehicleIsWith,
       this.vehicleImage = const [],
       this.numberContacted,
-      this.addressVisitied,
+      this.addressVisited,
       this.visitTypeProof,
       this.imageProof = const [],
       this.insuranceClaimFormImage = const [],

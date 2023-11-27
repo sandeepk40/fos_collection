@@ -1,8 +1,8 @@
 import "package:dls/widgets/drop_down/drop_down_summary_widget.dart";
 import "package:flutter/material.dart";
-import "package:fos_collection/core/constants/app_constants.dart";
-import "package:fos_collection/core/constants/app_strings.dart";
-import "package:fos_collection/core/utils/date_time_helper.dart";
+import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/utils/date_time_helper.dart";
 
 class FcTimeComponentWidget extends StatelessWidget {
   const FcTimeComponentWidget({

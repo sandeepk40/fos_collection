@@ -3,8 +3,8 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
-import "package:fos_collection/core/constants/app_strings.dart";
-import "package:fos_collection/core/utils/date_time_helper.dart";
+import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/utils/date_time_helper.dart";
 
 class FcDateComponentWidget extends StatelessWidget {
   FcDateComponentWidget({
@@ -15,7 +15,7 @@ class FcDateComponentWidget extends StatelessWidget {
     required this.dateOption,
   });
 
-  DateTime? selectedDate;
+  final DateTime? selectedDate;
   final Function(DateTime) onSelected;
   final String title;
   final List<DateTime> dateOption;
@@ -54,7 +54,7 @@ class FcDateComponentWidget extends StatelessWidget {
                 padding: const EdgeInsets.only(right: Constants.kPadding10),
                 child: InkWell(
                   onTap: () {
-                    selectedDate = dateOption[index];
+                    // selectedDate = dateOption[index];
                     onSelected(dateOption[index]);
                   },
                   child: _DateComponentCircleWidget(

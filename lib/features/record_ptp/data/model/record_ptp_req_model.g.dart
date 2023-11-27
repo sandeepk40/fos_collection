@@ -30,7 +30,7 @@ RecordPtpRequestModel _$RecordPtpRequestModelFromJson(
               .toList() ??
           const [],
       numberContacted: json['numberContacted'] as String?,
-      addressVisitied: json['addressVisitied'] as String?,
+      addressVisited: json['addressVisited'] as String?,
       visitTypeProof: json['visitTypeProof'] as String?,
       imageProof: (json['imageProof'] as List<dynamic>?)
               ?.map((e) => e as String)
@@ -49,9 +49,12 @@ RecordPtpRequestModel _$RecordPtpRequestModelFromJson(
           const [],
       isFIRSeen: json['isFIRSeen'] as bool? ?? false,
       isInsuranceClaimSeen: json['isInsuranceClaimSeen'] as bool? ?? false,
-    )
-      ..longitude = json['longitude'] as String?
-      ..latitude = json['latitude'] as String?;
+      clusterId: json['clusterId'] as String?,
+      customerEmail: json['customerEmail'] as String?,
+      longitude: json['longitude'] as String?,
+      latitude: json['latitude'] as String?,
+      customerName: json['customerName'] as String?,
+    );
 
 Map<String, dynamic> _$RecordPtpRequestModelToJson(
         RecordPtpRequestModel instance) =>
@@ -74,7 +77,7 @@ Map<String, dynamic> _$RecordPtpRequestModelToJson(
       'vehicleIsWith': instance.vehicleIsWith,
       'vehicleImage': instance.vehicleImage,
       'numberContacted': instance.numberContacted,
-      'addressVisitied': instance.addressVisitied,
+      'addressVisited': instance.addressVisited,
       'visitTypeProof': instance.visitTypeProof,
       'longitude': instance.longitude,
       'latitude': instance.latitude,
@@ -84,4 +87,7 @@ Map<String, dynamic> _$RecordPtpRequestModelToJson(
       'fir': instance.fir,
       'isFIRSeen': instance.isFIRSeen,
       'isInsuranceClaimSeen': instance.isInsuranceClaimSeen,
+      'customerName': instance.customerName,
+      'customerEmail': instance.customerEmail,
+      'clusterId': instance.clusterId,
     };

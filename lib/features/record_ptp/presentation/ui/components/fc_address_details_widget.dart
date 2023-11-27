@@ -3,14 +3,13 @@ import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
-import "package:flutter/cupertino.dart";
 import "package:flutter/material.dart";
-import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
+import "../../../../account_details/domain/entities/contact_address_entity.dart";
 
 class FcAddressDetailsWidget extends StatelessWidget {
-  ContactAddressEntity recordPtpMomAddressEntity;
-  Function? onClickIcon;
-  int itemIndex = 0;
+  final ContactAddressEntity recordPtpMomAddressEntity;
+  final Function? onClickIcon;
+  final int itemIndex;
 
   FcAddressDetailsWidget(
       {required this.recordPtpMomAddressEntity,
@@ -41,7 +40,7 @@ class FcAddressDetailsWidget extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    recordPtpMomAddressEntity.addessTypeName() ?? "",
+                    recordPtpMomAddressEntity.addessTypeName(),
                     style: AppFonts.georamaSemiBold16,
                   ),
                   SizedBox(height: Constants.kSize5),

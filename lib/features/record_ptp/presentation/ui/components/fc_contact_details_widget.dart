@@ -3,16 +3,14 @@ import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
-import "package:flutter/cupertino.dart";
 import "package:flutter/material.dart";
-import "package:fos_collection/core/constants/app_colors.dart";
-import "package:fos_collection/core/constants/app_strings.dart";
+import "../../../../../core/constants/app_colors.dart";
 import "../../../../account_details/domain/entities/contact_number_entity.dart";
 
 class FcContactDetailsWidget extends StatelessWidget {
-  ContactNumberEntity contactEntity;
-  Function? onClickIcon;
-  int itemIndex = 0;
+  final ContactNumberEntity contactEntity;
+  final Function? onClickIcon;
+  final int itemIndex;
 
   FcContactDetailsWidget(
       {required this.contactEntity, this.onClickIcon, required this.itemIndex});

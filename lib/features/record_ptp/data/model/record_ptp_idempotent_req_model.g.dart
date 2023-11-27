@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'record_ptp_IdempotentId_req_model.dart';
+part of 'record_ptp_idempotent_req_model.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator

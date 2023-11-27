@@ -1,5 +1,5 @@
 import "package:json_annotation/json_annotation.dart";
-part "record_ptp_IdempotentId_req_model.g.dart";
+part "record_ptp_idempotent_req_model.g.dart";
 
 @JsonSerializable()
 class RecordPtpIdempotentIdRequestModel {

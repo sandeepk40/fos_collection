@@ -258,7 +258,7 @@ class RecordPtpEntity with EquatableMixin {
         recordPtpMomRequestModel.isVehicleSeen =
             selectedVehicleSeenOption == kYes ? true : false;
         if (selectSubDispositionEntity?.name == kInsuranceClaimPending) {
-          selectedInsuranceClaimFormOption == kYes ? true : false;
+          // selectedInsuranceClaimFormOption == kYes ? true : false;
           if (selectedInsuranceClaimFormOption == kYes &&
               selectedInsuranceClaimFormImages.isNotEmpty) {
             recordPtpMomRequestModel.insuranceClaimFormImage =
@@ -267,7 +267,7 @@ class RecordPtpEntity with EquatableMixin {
           }
         }
         if (selectSubDispositionEntity?.name == kVehicleTheftStolen) {
-          selectedHaveSeenFIROption == kYes ? true : false;
+          // selectedHaveSeenFIROption == kYes ? true : false;
           if (selectedHaveSeenFIROption == kYes &&
               selectedFIRImages.isNotEmpty) {
             recordPtpMomRequestModel.fir =
@@ -294,7 +294,7 @@ class RecordPtpEntity with EquatableMixin {
         recordPtpMomRequestModel.isVehicleSeen =
             selectedVehicleSeenOption == kYes ? true : false;
         if (selectSubDispositionEntity?.name == kInsuranceClaimPending) {
-          selectedInsuranceClaimFormOption == kYes ? true : false;
+          // selectedInsuranceClaimFormOption == kYes ? true : false;
           if (selectedInsuranceClaimFormOption == kYes &&
               selectedInsuranceClaimFormImages.isNotEmpty) {
             recordPtpMomRequestModel.insuranceClaimFormImage =
@@ -303,7 +303,7 @@ class RecordPtpEntity with EquatableMixin {
           }
         }
         if (selectSubDispositionEntity?.name == kVehicleTheftStolen) {
-          selectedHaveSeenFIROption == kYes ? true : false;
+          // selectedHaveSeenFIROption == kYes ? true : false;
           if (selectedHaveSeenFIROption == kYes &&
               selectedFIRImages.isNotEmpty) {
             recordPtpMomRequestModel.fir =

@@ -9,7 +9,7 @@ import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:dotted_border/dotted_border.dart";
 import "package:flutter/foundation.dart";
-import 'package:flutter/material.dart';
+import "package:flutter/material.dart";
 import "package:image_picker/image_picker.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "fc_capture_options.dart";
@@ -45,19 +45,14 @@ class _ImageCaptureWidgetState extends State<ImageCaptureWidget> {
   void _setImageFileListFromFile(XFile? value) {
     if (value != null) {
       widget.imageList.add(value);
-      widget.onCaptureSuccess?.call(widget.imageList);
+      widget.onCaptureSuccess(widget.imageList);
     }
   }
 
   final ImagePicker _picker = ImagePicker();
 
-  dynamic _pickImageError;
-  late BuildContext context;
-  String? _retrieveDataError;
-
   @override
   Widget build(BuildContext context) {
-    this.context = context;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -132,14 +127,14 @@ class _ImageCaptureWidgetState extends State<ImageCaptureWidget> {
         );
         if (kDebugMode) {
           print(
-              'After comppressed ${(await pickedFile?.length())! / 1000 ?? 0}');
+              "After comppressed ${(await pickedFile?.length())! / 1000}");
         }
         setState(() {
           _setImageFileListFromFile(pickedFile);
         });
       } catch (e) {
         setState(() {
-          _pickImageError = e;
+          // _pickImageError = e;
         });
       }
     }
@@ -200,8 +195,7 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                       // ),
                       child: ClipRRect(
                         child: Image.memory(
-                          File(widget.imageList[0].path).readAsBytesSync() ??
-                              Uint8List(0),
+                          File(widget.imageList[0].path).readAsBytesSync(),
                           width: double.infinity,
                           height: double.infinity,
                           fit: BoxFit.cover,
@@ -264,8 +258,7 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                             child: ClipRRect(
                               child: Image.memory(
                                 File(widget.imageList[index].path)
-                                        .readAsBytesSync() ??
-                                    Uint8List(0),
+                                        .readAsBytesSync(),
                                 width: double.infinity,
                                 height: double.infinity,
                                 fit: BoxFit.cover,
@@ -297,7 +290,6 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
           child: widget.imageList.length < 4
               ? Row(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Padding(
                       padding: const EdgeInsets.all(Constants.kPadding8),
@@ -318,7 +310,6 @@ class _ImageGalleryWidgetState extends State<ImageGalleryWidget> {
                 )
               : Row(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Padding(
                       padding: const EdgeInsets.all(Constants.kPadding4),
@@ -417,7 +408,7 @@ class EmptyCaptureWidget extends StatelessWidget {
           ),
         ),
         TextButton(
-          key: ValueKey('onEmptyImageCapture'),
+          key: ValueKey("onEmptyImageCapture"),
           onPressed: () {
             if (isCameraOnly!) {
               onImageButtonPressed!(context, ImageSource.camera);

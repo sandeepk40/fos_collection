@@ -4,14 +4,13 @@ part "record_ptp_IdempotentId_res_model.g.dart";
 
 @JsonSerializable()
 class RecordPtpIdempotentIdResponseModel {
-
-  @JsonKey(name: "status")
-  late String status;
+  @JsonKey(name: "status", defaultValue: "")
+  late String? status;
 
   @JsonKey(name: "data")
-  late RecordPtpIdempotentIdResponseData data;
+  late RecordPtpIdempotentIdResponseData? data;
 
-  @JsonKey(name: "errorCode")
+  @JsonKey(name: "errorCode", defaultValue: "")
   late String? errorCode;
 
   @JsonKey(name: "errorMessages")
@@ -24,22 +23,28 @@ class RecordPtpIdempotentIdResponseModel {
     this.errorResponse,
   });
 
-  factory RecordPtpIdempotentIdResponseModel.fromJson(Map<String, dynamic> json) =>
+  factory RecordPtpIdempotentIdResponseModel.fromJson(
+          Map<String, dynamic> json) =>
       _$RecordPtpIdempotentIdResponseModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$RecordPtpIdempotentIdResponseModelToJson(this);
+  Map<String, dynamic> toJson() =>
+      _$RecordPtpIdempotentIdResponseModelToJson(this);
 }
 
 @JsonSerializable()
 class RecordPtpIdempotentIdResponseData {
-
+  @JsonKey(name: "idempotenetId", defaultValue: "")
   String? idempotenetId;
+
+  @JsonKey(name: "status", defaultValue: "")
   String? status;
 
   RecordPtpIdempotentIdResponseData({this.idempotenetId, this.status});
 
-  factory RecordPtpIdempotentIdResponseData.fromJson(Map<String, dynamic> json) =>
+  factory RecordPtpIdempotentIdResponseData.fromJson(
+          Map<String, dynamic> json) =>
       _$RecordPtpIdempotentIdResponseDataFromJson(json);
 
-  Map<String, dynamic> toJson() => _$RecordPtpIdempotentIdResponseDataToJson(this);
+  Map<String, dynamic> toJson() =>
+      _$RecordPtpIdempotentIdResponseDataToJson(this);
 }

@@ -9,10 +9,12 @@ part of 'record_ptp_IdempotentId_res_model.dart';
 RecordPtpIdempotentIdResponseModel _$RecordPtpIdempotentIdResponseModelFromJson(
         Map<String, dynamic> json) =>
     RecordPtpIdempotentIdResponseModel(
-      status: json['status'] as String,
-      data: RecordPtpIdempotentIdResponseData.fromJson(
-          json['data'] as Map<String, dynamic>),
-      errorCode: json['errorCode'] as String? ?? "",
+      status: json['status'] as String? ?? '',
+      data: json['data'] == null
+          ? null
+          : RecordPtpIdempotentIdResponseData.fromJson(
+              json['data'] as Map<String, dynamic>),
+      errorCode: json['errorCode'] as String? ?? '',
       errorResponse: json['errorMessages'] == null
           ? null
           : ErrorResponse.fromJson(
@@ -31,8 +33,8 @@ Map<String, dynamic> _$RecordPtpIdempotentIdResponseModelToJson(
 RecordPtpIdempotentIdResponseData _$RecordPtpIdempotentIdResponseDataFromJson(
         Map<String, dynamic> json) =>
     RecordPtpIdempotentIdResponseData(
-      idempotenetId: json['idempotenetId'] as String?,
-      status: json['status'] as String?,
+      idempotenetId: json['idempotenetId'] as String? ?? '',
+      status: json['status'] as String? ?? '',
     );
 
 Map<String, dynamic> _$RecordPtpIdempotentIdResponseDataToJson(

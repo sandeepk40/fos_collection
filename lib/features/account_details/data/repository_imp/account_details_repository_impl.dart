@@ -1,3 +1,5 @@
+import "package:fos_collection/features/account_details/data/datasource/remote/online_call_api.dart";
+
 import "../../domain/entities/contact_address_entity.dart";
 import "../../domain/entities/collateral_details_entity.dart";
 import "../../domain/entities/repayment_schedule_entity.dart";
@@ -24,11 +26,14 @@ import "../model/online_call_request_model.dart";
 class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
   final NetworkConnectivityInfo networkInfo;
   late final AccountDetailsApi _accountDetailsApi;
+  late final OnlineCallApi _onlineCallApi;
 
   AccountDetailsRepositoryImpl(
-      {required this.networkInfo, AccountDetailsApi? accountDetailsApi}) {
+      {required this.networkInfo, AccountDetailsApi? accountDetailsApi, OnlineCallApi? onlineCallApi}) {
     _accountDetailsApi =
         accountDetailsApi ?? AccountDetailsApi(CollectionNetworkClient().dio);
+    _onlineCallApi =
+        onlineCallApi ?? OnlineCallApi(CollectionNetworkClient().dio);
   }
 
   @override
@@ -243,7 +248,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
       return Result.success(AccountDetailsEntity());
     }
     try {
-      AccountDetailsResponseModel response = await _accountDetailsApi.requestOnlineCall(onlineCallRequestModel: onlineCallRequestModel);
+      AccountDetailsResponseModel response = await _onlineCallApi.requestOnlineCall(onlineCallRequestModel: onlineCallRequestModel);
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
           return Result.success(mapAccountDetailsEntity(

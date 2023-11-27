@@ -12,8 +12,4 @@ abstract class AccountDetailsApi {
   Future<AccountDetailsResponseModel> fetchAccountDetails({
     @Query("hpaNo") String? hpaNumber,
   });
-  @POST("collections/v1/account/makeACall")
-  Future<AccountDetailsResponseModel> requestOnlineCall({
-    @Body() required OnlineCallRequestModel? onlineCallRequestModel
-  });
 }

@@ -62,6 +62,7 @@ class FilterScreen extends StatelessWidget {
                       const Expanded(
                           child: Center(
                               child: Text(
+                                key: Key(kFilterAndSort),
                         kFilterAndSort,
                         style: AppFonts.georamaSemiBold16,
                       ))),

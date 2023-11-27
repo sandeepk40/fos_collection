@@ -1,7 +1,7 @@
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/allocated_accountsync/data/datasource/ptp_mom_master_data_api.dart";
 import "package:fos_collection/features/allocated_accountsync/data/datasource/ptp_mom_master_data_db_source_impl.dart";
-import "package:fos_collection/features/allocated_accountsync/data/repository_impl/ptp_mom_master_data_repository_impl.dart";
+import "package:fos_collection/features/allocated_accountsync/data/repository_impl/record_ptp_master_data_repository_impl.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:fos_collection/features/home/presentation/bloc/collection_home_bloc.dart";

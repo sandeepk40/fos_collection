@@ -1,8 +1,8 @@
 import "dart:convert";
 import "dart:io";
 import "package:flutter/material.dart";
-import "package:fos_collection/core/constants/app_strings.dart";
-import "package:fos_collection/features/ptp_mom/presentation/bloc/record_ptp_mom_bloc.dart";
+import "../constants/app_strings.dart";
+import "../../features/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "package:image_picker/image_picker.dart";
 
 import "../collection_enums.dart";
@@ -86,7 +86,7 @@ class CommonUtils {
   }
 
   static Map<String, dynamic> recordPTPUIControlsList(
-      PtpMomFieldChangeState state) {
+      RecordPtpViewState state) {
     final Map<String, dynamic> uiControls = Map<String, dynamic>();
     uiControls[kPromiseToPay + kCallText] = [
       kAmount,
@@ -289,7 +289,7 @@ class CommonUtils {
   }
 
   static List<String> getControlsList(
-      String key, PtpMomFieldChangeState state) {
+      String key, RecordPtpViewState state) {
     Map<String, dynamic> uiControls = recordPTPUIControlsList(state);
     return uiControls[key]?.cast<String>() ?? [];
   }

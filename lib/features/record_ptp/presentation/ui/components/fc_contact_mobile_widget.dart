@@ -1,0 +1,102 @@
+import "package:dls/assets/constants.dart";
+import "package:dls/assets/f_o_s_icons_icons.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
+import "package:dls/fonts/app_fonts.dart";
+import "package:flutter/material.dart";
+import "../../../../../core/constants/app_colors.dart";
+import "../../../../../core/constants/app_strings.dart";
+import "fc_contact_details_widget.dart";
+import "../../../../account_details/domain/entities/contact_number_entity.dart";
+
+class FcContactMobileWidget extends StatefulWidget {
+  final List<ContactNumberEntity> listContactEntity;
+  final Function? onContactSelection;
+
+  const FcContactMobileWidget(
+      {super.key, required this.listContactEntity, this.onContactSelection});
+
+  @override
+  State<FcContactMobileWidget> createState() =>
+      _RecordPtpMomAddressWidgetState();
+}
+
+class _RecordPtpMomAddressWidgetState extends State<FcContactMobileWidget> {
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: context.getColor(AppColor.primary_white),
+        borderRadius: BorderRadius.only(topRight: Radius.circular(10.0),topLeft: Radius.circular(10.0))
+      ),
+      child: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(Constants.kPadding20),
+          child: Wrap(
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          kChooseContactNumber,
+                          style: AppFonts.georamaSemiBold16,
+                        ),
+                      ],
+                    ),
+                  ),
+                  IconButton(
+                    icon: Icon(
+                      FOSIcons.close,
+                      color: context.getColor(AppColor.primary_dark_grey),
+                    ),
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
+                  )
+                ],
+              ),
+              Padding(
+                padding: const EdgeInsets.only(
+                    top: Constants.kSize10, bottom: Constants.kSize20),
+                child: Divider(
+                  thickness: 1,
+                  color: kLightGreyColor,
+                ),
+              ),
+              ListView.separated(
+                separatorBuilder: (BuildContext context, int index) {
+                  return SizedBox();
+                },
+                physics: NeverScrollableScrollPhysics(),
+                itemBuilder: (context, index) {
+                  return GestureDetector(
+                      onTap: () {
+                        selectedAddress(index, context);
+                      },
+                      child: FcContactDetailsWidget(
+                        itemIndex: index,
+                        contactEntity: widget.listContactEntity[index],
+                        onClickIcon: (index) {
+                          selectedAddress(index, context);
+                        },
+                      ));
+                },
+                shrinkWrap: true,
+                // physics: NeverScrollableScrollPhysics(),
+                itemCount: widget.listContactEntity.length,
+              )
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void selectedAddress(int index, BuildContext buildContext) {
+    widget.onContactSelection?.call(widget.listContactEntity[index], index);
+    Navigator.of(buildContext).pop();
+  }
+}

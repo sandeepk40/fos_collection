@@ -70,12 +70,9 @@ class AllocatedAccountsBloc
     listAccounts.clear();
 
     if (filterMasterList.isEmpty) {
-      List<CategoryEntity> filterList =
-          await filterRepository.fetchFilterData();
+      List<CategoryEntity> filterList = await filterRepository.fetchFilterData();
       //TODO Check Success/Failure
-      if (filterList.isNotEmpty) {
-        filterMasterList = filterList;
-      }
+      if (filterList.isNotEmpty) filterMasterList = filterList;
     }
     AllocatedAccountsReqEntity reqEntity = AllocatedAccountsReqEntity();
     await _fetchAllocatedAccounts(emit, reqEntity);

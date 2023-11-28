@@ -1,3 +1,5 @@
+import "package:fos_collection/features/record_ptp/data/model/record_ptp_idempotent_res_model.dart";
+
 import "../../../../core/constants/app_strings.dart";
 import "../../../account_details/data/datasource/remote/account_details_api.dart";
 import "../../../account_details/data/model/account_details_response_model.dart";

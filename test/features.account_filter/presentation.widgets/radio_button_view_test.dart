@@ -13,7 +13,7 @@ void main() {
 
      Widget testWidget = MediaQuery(
          data: MediaQueryData(),
-         child: MaterialApp(home: Scaffold(body: RadioButtonView(items, (){})))
+         child: MaterialApp(home: Scaffold(body: RadioButtonView(items, (value){})))
      );
 
     // Build the widget.

@@ -2,6 +2,9 @@ import "package:dls/theme/app_theme.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/account_filter/domain/entities/category_entity.dart";
+import "package:fos_collection/features/allocated_accounts/domain/entities/filter_category_entity.dart";
+import "package:fos_collection/features/allocated_accounts/domain/entities/search_filter_entity.dart";
+import "package:fos_collection/features/allocated_accounts/presentation/ui/components/chip_filter_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {
@@ -35,21 +38,29 @@ void main() {
     for (var item in subCategoryList) {
       SubCategoryEntity sce = SubCategoryEntity(name: item);
       var boolList = [true, false];
-      sce.isApplied = (boolList..shuffle()).first;
       filterSubCategory.add(sce);
     }
+    filterSubCategory[0].isApplied = true;
+    filterSubCategory[2].isApplied = true;
+
     CategoryEntity ce = CategoryEntity(
         name: "Collection Status",
         type: "CollectionStatus",
         subCategories: filterSubCategory,
         viewType: 0,
         order: 0);
+
+    FilterCategoryEntity filterItem = FilterCategoryEntity(categoryName: "Filters");
+    FilterCategoryEntity sortItem  = FilterCategoryEntity(categoryName: "Sort");
+    List<FilterCategoryEntity>? listFilterCategories = [filterItem];
+
+    SearchFilterEntity sfe = SearchFilterEntity(filterItem: filterItem, sortItem: sortItem,listFilterCategories: listFilterCategories);
     filterCategory.add(ce);
     return SizedBox(
       width: 700.0,
-      height: 80.0,
-      child: FilterChipWidget(
-          filterCategory, updateCounter, selectedFilterClosure),
+      height: 40.0,
+      child: ChipFilterWidget(
+          filterCategory, filterSubCategory, 0, sfe,  (value){}, (value){}, (){}),
     );
   }
 

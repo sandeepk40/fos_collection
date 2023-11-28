@@ -21,7 +21,7 @@ void main() {
       builder
         ..addScenario(
           "Card View With Date Component",
-          FCCard(
+          Container(
             margin: EdgeInsets.only(
               left: Constants.kPadding20,
               right: Constants.kPadding20,
@@ -31,6 +31,15 @@ void main() {
             padding: EdgeInsets.symmetric(
                 vertical: Constants.kPadding12,
                 horizontal: Constants.kPadding12),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(10),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.grey.withOpacity(0.3),
+                  blurRadius: 10.0,
+                ),
+              ],
+            ),
             child: FcDateComponentWidget(
               dateOption: [
                 DateTime(2023, 11, 23),
@@ -49,7 +58,7 @@ void main() {
         )
         ..addScenario(
           "Card View with TextField",
-          FCCard(
+          Container(
               margin: EdgeInsets.only(
                 left: Constants.kPadding20,
                 right: Constants.kPadding20,
@@ -59,6 +68,15 @@ void main() {
               padding: EdgeInsets.symmetric(
                   vertical: Constants.kPadding12,
                   horizontal: Constants.kPadding12),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(10),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.grey.withOpacity(0.3),
+                    blurRadius: 10.0,
+                  ),
+                ],
+              ),
               child: FcTextField(
                 hintText: "I am a hint text",
                 labelText: "First Name",

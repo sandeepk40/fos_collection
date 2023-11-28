@@ -27,7 +27,6 @@ import "../../../allocated_accountsync/domain/entities/ptp_mom_master_data_offli
 import "../../../home/presentation/ui/collection_home_screen.dart";
 import "../../domain/entities/record_ptp_enums.dart";
 import "../bloc/record_ptp_bloc.dart";
-import "components/fc_card.dart";
 import "components/fc_contact_address_widget.dart";
 import "components/fc_contact_mobile_widget.dart";
 import "components/image_capture_component.dart";
@@ -114,8 +113,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                   children: [
                     Expanded(
                       child: SingleChildScrollView(
-                        child: FCCard(
-                          color: AppColors.primaryWhite,
+                        child: Container(
                           margin: EdgeInsets.only(
                             left: Constants.kPadding20,
                             right: Constants.kPadding20,
@@ -124,6 +122,16 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                           ),
                           padding: EdgeInsets.symmetric(
                               vertical: Constants.kPadding12),
+                          decoration: BoxDecoration(
+                            color: AppColors.primaryWhite, // Color.fromRGB(249,210,216,255)
+                            borderRadius: BorderRadius.circular(10),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.grey.withOpacity(0.3),
+                                blurRadius: 10.0,
+                              ),
+                            ],
+                          ),
                           child: Stack(
                             children: [
                               Wrap(

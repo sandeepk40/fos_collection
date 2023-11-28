@@ -1110,7 +1110,7 @@ class SubDispositionWidget extends StatelessWidget {
       dropdownItems: _getSubDispositionList(),
       selectedItem: state.selectSubDispositionEntity?.name ?? "",
       labelText: kSubDisposition,
-      jsonKey: "FC_Disposition",
+      jsonKey: "FC_SubDisposition",
       isEditable: true,
       onDropDownSelection: (String? selection) {
         SubDispositionDataOfflineModelEntity? selectedValue;

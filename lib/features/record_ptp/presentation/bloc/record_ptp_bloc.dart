@@ -368,7 +368,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   }
 
   bool validateSubDisposition() {
-    if (recordPtpMomEntity.selectDispositionEntity == null) {
+    if (recordPtpMomEntity.selectSubDispositionEntity == null) {
       return false;
     }
     return true;
@@ -503,8 +503,12 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
                     kSurrenderVehicleDisposed))) {
       return isAmountValid && isDateValid && isAddressValid;
     } else {
-      bool isVehicleValid = validateVehicleWith();
-      return isAmountValid && isDateValid && isAddressValid && isVehicleValid;
+      bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
+      if (isHaveYouSeenTheVehicleValid) {
+        bool isVehicleValid = validateVehicleWith();
+        return isAmountValid && isDateValid && isAddressValid && isVehicleValid;
+      }
+      return isAmountValid && isDateValid && isAddressValid;
     }
   }
 
@@ -636,7 +640,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   }
 
   RecordPtpDataState getCurrentFieldState() {
-    return state.copyWith(
+    return RecordPtpDataState(
+      key: UniqueKey(),
       ptpMomState: RecordPtpStateStatus.updateField,
       hpaNumberEntity: recordPtpMomEntity.hpaNumberEntity,
       modeOfContact: recordPtpMomEntity.modeOfContact,

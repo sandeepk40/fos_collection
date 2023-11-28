@@ -762,7 +762,7 @@ class ContactNumberWidget extends StatelessWidget {
         return FcContactMobileWidget(
           listContactEntity: listContactsEntity,
           onTapContactItem: (contactNumberEntity) {
-            context.read<RecordPtpBloc>().add(
+            buildContext.read<RecordPtpBloc>().add(
                   RecordPtpFieldChangeEvent(
                     selectField: RecordPtpFieldSelect.contact,
                     selectContactEntity: contactNumberEntity,

@@ -8,17 +8,16 @@ part "record_ptp_api.g.dart";
 
 @RestApi()
 abstract class RecordPtpApi {
-
   factory RecordPtpApi(Dio dio) = _RecordPtpApi;
 
   @POST("collections/v1/bff/disposition/record-disposition")
   Future<RecordPtpResponseModel> recordPtp({
-    @Header("idempotencyId") required String idempotencyId,
+    @Header("idempotencyId") required int idempotencyId,
     @Body() required RecordPtpRequestModel? recordPtpMomRequestModel,
   });
 
   @POST("collections/v1/bff/Idempotent/create")
   Future<RecordPtpIdempotentIdResponseModel> createRecordPtpUniqueIdempotentId({
-    @Body() required RecordPtpIdempotentIdRequestModel? requestModel,
+    @Query("requestType") required String? requestType,
   });
 }

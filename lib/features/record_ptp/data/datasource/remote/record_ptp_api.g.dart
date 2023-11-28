@@ -20,7 +20,7 @@ class _RecordPtpApi implements RecordPtpApi {
 
   @override
   Future<RecordPtpResponseModel> recordPtp({
-    required String idempotencyId,
+    required int idempotencyId,
     RecordPtpRequestModel? recordPtpMomRequestModel,
   }) async {
     const _extra = <String, dynamic>{};
@@ -53,13 +53,12 @@ class _RecordPtpApi implements RecordPtpApi {
 
   @override
   Future<RecordPtpIdempotentIdResponseModel> createRecordPtpUniqueIdempotentId(
-      {RecordPtpIdempotentIdRequestModel? requestModel}) async {
+      {String? requestType}) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'requestType': requestType};
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
-    final _data = <String, dynamic>{};
-    _data.addAll(requestModel?.toJson() ?? <String, dynamic>{});
+    final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
         _setStreamType<RecordPtpIdempotentIdResponseModel>(Options(
       method: 'POST',

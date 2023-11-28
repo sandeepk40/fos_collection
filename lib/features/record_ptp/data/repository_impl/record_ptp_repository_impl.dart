@@ -82,41 +82,39 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
     }
 
     //TODO: Comment it.
-    await Future.delayed(const Duration(seconds: 3));
-    return Result.success(RecordPtpResponseModel(
-        status: "", recordPtpMomResponseData: RecordPtpMomResponseData()));
+    //await Future.delayed(const Duration(seconds: 3));
+    //return Result.success(RecordPtpResponseModel(
+    //status: "", recordPtpMomResponseData: RecordPtpMomResponseData()));
 
     //TODO: Uncomment it.
-    // var recordPtpRequestModel = recordPtpEntity?.apiPayload();
-    // try {
-    //   String? idempotentId;
-    //   RecordPtpIdempotentIdResponseModel idempotentIdResponseModel =
-    //       await _recordPtpMomApi.createRecordPtpUniqueIdempotentId(
-    //     requestModel:
-    //         RecordPtpIdempotentIdRequestModel(requestType: "disposition"),
-    //   );
-    //   switch (checkResponseStatus(idempotentIdResponseModel.status.toLowerCase())) {
-    //     case APIStatus.success:
-    //       idempotentId = idempotentIdResponseModel.data.idempotenetId;
-    //       break;
-    //     case APIStatus.failure:
-    //       return Result.failure(idempotentIdResponseModel.errorResponse);
-    //   }
-    //
-    //   RecordPtpResponseModel response = await _recordPtpMomApi.recordPtpMom(
-    //       idempotencyId: idempotentId ?? "",
-    //       recordPtpMomRequestModel: recordPtpRequestModel);
-    //   switch (checkResponseStatus(response.status.toLowerCase())) {
-    //     case APIStatus.success:
-    //       return Result.success(response);
-    //     case APIStatus.failure:
-    //       List<String> messages = [];
-    //       messages.add(response.recordPtpMomResponseData.message ?? "");
-    //       ErrorResponse errorResponse = ErrorResponse("", messages);
-    //       return Result.failure(errorResponse);
-    //   }
-    // } catch (e) {
-    //   return Result.apiFailure(e);
-    // }
+    var recordPtpRequestModel = recordPtpEntity?.apiPayload();
+    try {
+      String? idempotentId;
+      RecordPtpIdempotentIdResponseModel idempotentIdResponseModel =
+          await _recordPtpMomApi.createRecordPtpUniqueIdempotentId(
+              requestType: "disposition");
+      switch (checkResponseStatus(
+          idempotentIdResponseModel.status?.toLowerCase() ?? "")) {
+        case APIStatus.success:
+          idempotentId = idempotentIdResponseModel.data?.idempotenetId ?? "";
+          break;
+        case APIStatus.failure:
+          return Result.failure(idempotentIdResponseModel.errorResponse);
+      }
+
+      RecordPtpResponseModel response = await _recordPtpMomApi.recordPtp(
+          idempotencyId: 15, recordPtpMomRequestModel: recordPtpRequestModel);
+      switch (checkResponseStatus(response.status?.toLowerCase() ?? "")) {
+        case APIStatus.success:
+          return Result.success(response);
+        case APIStatus.failure:
+          List<String> messages = [];
+          messages.add(response.recordPtpMomResponseData?.message ?? "");
+          ErrorResponse errorResponse = ErrorResponse("", messages);
+          return Result.failure(errorResponse);
+      }
+    } catch (e) {
+      return Result.apiFailure(e);
+    }
   }
 }

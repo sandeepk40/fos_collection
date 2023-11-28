@@ -226,6 +226,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
           writtenOff: accountDetailsData.bureauHistory?.writtenOff,
         ),
         collateralDetailsEntity: CollateralDetailsEntity(
+            makeAndModel: accountDetailsData.vehicleDetails?.makeAndModel,
             rcUpdated: accountDetailsData.vehicleDetails?.rcUpdated,
             serialNumber: accountDetailsData.vehicleDetails?.serialNumber,
             vehicleColor: accountDetailsData.vehicleDetails?.vehicleColour,

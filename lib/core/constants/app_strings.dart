@@ -77,6 +77,7 @@ const String kTenure = "Tenure (months)";
 const String kRate = "Rate (%)";
 const String kTotal = "Total";
 const String kRCNoSerialNo = "RC no./Serial no.";
+const String kMakeAndModel = "Make and model";
 const String kRCUpdated = "RC updated";
 const String kColorOfVehicle = "Color of vehicle";
 const String kManufacturingYear = "Manufacturing year";

@@ -142,13 +142,17 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                 ),
                 BlocConsumer<AccountDetailsBloc, AccountDetailsState>(
                   listener: (context, state) {
-                    if (state is AccountDetailsOnlineCallSuccessState ||
-                        state is AccountDetailsOnlineCallFailureState) {
+                    var msg="";
+                    if (state is AccountDetailsOnlineCallSuccessState) {
+                      msg = "Placed the call";
+                    }else if(state is AccountDetailsOnlineCallFailureState){
+                      msg = "Failed to place call";
+                    }else if(state is NoContactDetailFoundState){
+                      msg = state.errorMessage;
+                    }
+                    if(msg !=""){
                       var snackBar = SnackBar(
-                          content: Text(
-                              state is AccountDetailsOnlineCallFailureState
-                                  ? "Failed to place call"
-                                  : "Placed the call"));
+                          content: Text(msg));
                       ScaffoldMessenger.of(context).showSnackBar(snackBar);
                     }
                   },

@@ -18,6 +18,10 @@ class onlineCallClickEvent extends AccountDetailsEvent {
   const onlineCallClickEvent({required this.onlineCallRequestModel});
 }
 
+class noContactDetailsPresent extends AccountDetailsEvent {
+  const noContactDetailsPresent();
+}
+
 class AccountAccordionExpandEvent extends AccountDetailsEvent {
   final bool isExpanded;
   final int accordionIndex;

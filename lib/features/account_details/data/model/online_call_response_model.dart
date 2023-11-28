@@ -5,14 +5,22 @@ part "online_call_response_model.g.dart";
 class OnlineCallResponseModel {
 
   @JsonKey(name: "status")
-  late String status;
+  late String? status;
+
+  @JsonKey(name: "errorCode")
+  String? errorCode;
+
+  @JsonKey(name: "messages")
+  List<String>? messages;
 
   @JsonKey(name: "data")
-  late Data data;
+  late Data? data;
 
   OnlineCallResponseModel({
-    required this.status,
-    required this.data
+    this.status,
+    this.data,
+    this.errorCode,
+    this.messages
   });
 
   factory OnlineCallResponseModel.fromJson(Map<String, dynamic> json) =>
@@ -25,9 +33,11 @@ class OnlineCallResponseModel {
 class Data {
 
   @JsonKey(name: "success")
-  Success? success;
+  SuccessResponse? success;
+  @JsonKey(name: "fault")
+  Fault? fault;
 
-  Data({this.success});
+  Data({this.success,this.fault});
 
   factory Data.fromJson(Map<String, dynamic> json) =>
       _$DataFromJson(json);
@@ -36,8 +46,35 @@ class Data {
 
 }
 @JsonSerializable()
-class Success {
+class Fault {
+  @JsonKey(name: "faultstring")
+  String? faultstring;
+  @JsonKey(name: "detail")
+  Detail? detail;
 
+  Fault({this.faultstring,this.detail});
+
+  factory Fault.fromJson(Map<String, dynamic> json) =>
+      _$FaultFromJson(json);
+
+  Map<String, dynamic> toJson() => _$FaultToJson(this);
+}
+
+@JsonSerializable()
+class Detail {
+  @JsonKey(name: "errorcode")
+  String? errorcode;
+
+  Detail({this.errorcode});
+
+  factory Detail.fromJson(Map<String, dynamic> json) =>
+      _$DetailFromJson(json);
+
+  Map<String, dynamic> toJson() => _$DetailToJson(this);
+}
+
+@JsonSerializable()
+class SuccessResponse {
   @JsonKey(name: "status")
   String? status;
   @JsonKey(name: "message")
@@ -45,11 +82,11 @@ class Success {
   @JsonKey(name: "call_id")
   String? callId;
 
-  Success({this.status,this.message,this.callId});
+  SuccessResponse({this.status,this.message,this.callId});
 
-  factory Success.fromJson(Map<String, dynamic> json) =>
-      _$SuccessFromJson(json);
+  factory SuccessResponse.fromJson(Map<String, dynamic> json) =>
+      _$SuccessResponseFromJson(json);
 
-  Map<String, dynamic> toJson() => _$SuccessToJson(this);
+  Map<String, dynamic> toJson() => _$SuccessResponseToJson(this);
 
 }

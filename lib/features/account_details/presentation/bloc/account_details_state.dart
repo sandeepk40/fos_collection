@@ -11,8 +11,34 @@ abstract class AccountDetailsState extends Equatable {
 class AccountDetailsInitialState extends AccountDetailsState {}
 
 class AccountDetailsLoadingState extends AccountDetailsState {}
-class AccountDetailsOnlineCallSuccessState extends AccountDetailsState {}
-class AccountDetailsOnlineCallFailureState extends AccountDetailsState {}
+
+class AccountDetailsOnlineCallSuccessState extends AccountDetailsState {
+  final OnlineCallResponseModel onlineCallResponseModel;
+
+  @override
+  List<Object> get props => [onlineCallResponseModel];
+
+  const AccountDetailsOnlineCallSuccessState(
+      {required this.onlineCallResponseModel});
+}
+
+class AccountDetailsOnlineCallFailureState extends AccountDetailsState {
+  const AccountDetailsOnlineCallFailureState(this.errorMessage);
+
+  final String errorMessage;
+
+  @override
+  List<Object> get props => [errorMessage];
+}
+
+class NoContactDetailFoundState extends AccountDetailsState {
+  const NoContactDetailFoundState(this.errorMessage);
+
+  final String errorMessage;
+
+  @override
+  List<Object> get props => [errorMessage];
+}
 
 class AccountDetailsFailedState extends AccountDetailsState {
   const AccountDetailsFailedState(this.errorMessage);

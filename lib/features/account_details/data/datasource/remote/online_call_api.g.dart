@@ -19,7 +19,7 @@ class _OnlineCallApi implements OnlineCallApi {
   String? baseUrl;
 
   @override
-  Future<AccountDetailsResponseModel> requestOnlineCall(
+  Future<OnlineCallResponseModel> requestOnlineCall(
       {OnlineCallRequestModel? onlineCallRequestModel}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -28,7 +28,7 @@ class _OnlineCallApi implements OnlineCallApi {
     final _data = <String, dynamic>{};
     _data.addAll(onlineCallRequestModel?.toJson() ?? <String, dynamic>{});
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<AccountDetailsResponseModel>(Options(
+        _setStreamType<OnlineCallResponseModel>(Options(
       method: 'POST',
       headers: _headers,
       extra: _extra,
@@ -44,7 +44,7 @@ class _OnlineCallApi implements OnlineCallApi {
               _dio.options.baseUrl,
               baseUrl,
             ))));
-    final value = AccountDetailsResponseModel.fromJson(_result.data!);
+    final value = OnlineCallResponseModel.fromJson(_result.data!);
     return value;
   }
 

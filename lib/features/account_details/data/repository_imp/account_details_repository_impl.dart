@@ -1,5 +1,4 @@
-import "package:fos_collection/features/account_details/data/datasource/remote/online_call_api.dart";
-
+import "../datasource/remote/online_call_api.dart";
 import "../../domain/entities/contact_address_entity.dart";
 import "../../domain/entities/collateral_details_entity.dart";
 import "../../domain/entities/repayment_schedule_entity.dart";
@@ -22,6 +21,7 @@ import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
 import "../model/online_call_request_model.dart";
+import "../model/online_call_response_model.dart";
 
 class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
   final NetworkConnectivityInfo networkInfo;
@@ -242,23 +242,21 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
   }
 
   @override
-  Future<Result<AccountDetailsEntity>> requestOnlineCall(
+  Future<OnlineCallResponseModel> requestOnlineCall(
       {OnlineCallRequestModel? onlineCallRequestModel}) async {
     if (await networkInfo.isConnected() == false) {
-      return Result.success(AccountDetailsEntity());
+      return OnlineCallResponseModel();
     }
     try {
-      AccountDetailsResponseModel response = await _onlineCallApi.requestOnlineCall(onlineCallRequestModel: onlineCallRequestModel);
-      switch (checkResponseStatus(response.status.toLowerCase())) {
+      OnlineCallResponseModel response = await _onlineCallApi.requestOnlineCall(onlineCallRequestModel: onlineCallRequestModel);
+      switch (checkResponseStatus(response.status??"" .toLowerCase())) {
         case APIStatus.success:
-          return Result.success(mapAccountDetailsEntity(
-              response.accountData?.accountDetails?.first ??
-                  AccountDetailsData()));
+          return response;
         case APIStatus.failure:
-          return Result.failure(response.errorResponse);
+          return response;
       }
     } catch (e) {
-      return Result.apiFailure(e);
+      return OnlineCallResponseModel();
     }
   }
 }

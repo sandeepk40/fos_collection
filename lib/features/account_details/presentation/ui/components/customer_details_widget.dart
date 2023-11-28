@@ -4,8 +4,8 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:fos_collection/features/account_details/data/model/online_call_request_model.dart";
-import "package:fos_collection/features/account_details/presentation/bloc/account_details_bloc.dart";
+import "../../../data/model/online_call_request_model.dart";
+import "../../bloc/account_details_bloc.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_colors.dart";
@@ -19,6 +19,7 @@ import "package:url_launcher/url_launcher.dart";
 class CustomerDetailsWidget extends StatelessWidget {
   final AccountDetailsEntity accountDetailsEntity;
   final String? hpaNumber;
+
   const CustomerDetailsWidget(
       {Key? key, required this.accountDetailsEntity, this.hpaNumber = ""})
       : super(key: key);
@@ -76,12 +77,13 @@ class CustomerDetailsWidget extends StatelessWidget {
                       case ContactActionItemType.call:
                         {
                           if (checkForSingleContact(
-                              accountDetailsEntity.borrowerDetailsEntity)) {
+                                  accountDetailsEntity.borrowerDetailsEntity) ==
+                              1) {
                             var selectedValue;
                             var item =
                                 accountDetailsEntity.borrowerDetailsEntity ??
                                     BorrowerDetailsEntity();
-                            if (item?.isIndividual == true) {
+                            if (item.isIndividual == true) {
                               if (item.mobileNumber.toString().isNotEmpty) {
                                 selectedValue = item.mobileNumber.toString();
                               }
@@ -99,28 +101,49 @@ class CustomerDetailsWidget extends StatelessWidget {
                                 selectedValue = item.officePhoneNo.toString();
                               }
                             }
-                        var connectivity = NetworkConnectivityInfo();
-                        if (await connectivity.isConnected()) {
-                          LeadsDatabaseConnector _databaseConnector = LeadsDatabaseConnectorImpl(buildNumber: 1);
-                          var list = _databaseConnector.queryAllLeads();
-                          var agentnumber = list.first.mobileNumber;
-                          if(validNumber(agentnumber) && validNumber(selectedValue)){
-                            context.read<AccountDetailsBloc>().add(onlineCallClickEvent(
-                                onlineCallRequestModel: OnlineCallRequestModel(
-                                  k_number: agentnumber.length == 10 ? "+91"+agentnumber : agentnumber,
-                                  agent_number: agentnumber.length == 10 ? "+91"+agentnumber : agentnumber,
-                                  caller_id: agentnumber.length == 10 ? "+91"+agentnumber : agentnumber,
-                                  customer_number: selectedValue.length == 10 ? "+91"+selectedValue : selectedValue,
-                                )));
-                          }
-                        }else{
-                            var parsedUrl =
-                                Uri.parse(kPhoneCallAction + selectedValue);
-                            await launchUrl(parsedUrl);
-                        }
-                          } else {
+                            var connectivity = NetworkConnectivityInfo();
+                            if (await connectivity.isConnected()) {
+                              LeadsDatabaseConnector databaseConnector =
+                                  LeadsDatabaseConnectorImpl(buildNumber: 1);
+                              var list = databaseConnector.queryAllLeads();
+
+                              /// TODO Fetch Agent number from API and change this value
+                              var agentnumber = list.first.mobileNumber;
+                              if (validNumber(agentnumber) &&
+                                  validNumber(selectedValue)) {
+                                context.read<AccountDetailsBloc>().add(
+                                        onlineCallClickEvent(
+                                            onlineCallRequestModel:
+                                                OnlineCallRequestModel(
+                                      k_number: agentnumber.length == 10
+                                          ? "+91$agentnumber"
+                                          : agentnumber,
+                                      agent_number: agentnumber.length == 10
+                                          ? "+91$agentnumber"
+                                          : agentnumber,
+                                      caller_id: agentnumber.length == 10
+                                          ? "+91$agentnumber"
+                                          : agentnumber,
+                                      customer_number:
+                                          selectedValue.length == 10
+                                              ? "+91$selectedValue"
+                                              : selectedValue,
+                                    )));
+                              }
+                            } else {
+                              var parsedUrl =
+                                  Uri.parse(kPhoneCallAction + selectedValue);
+                              await launchUrl(parsedUrl);
+                            }
+                          } else if (checkForSingleContact(
+                                  accountDetailsEntity.borrowerDetailsEntity) ==
+                              2) {
                             performActionOnClick(contactActionItemType!,
                                 context, accountDetailsEntity);
+                          } else {
+                            context
+                                .read<AccountDetailsBloc>()
+                                .add(noContactDetailsPresent());
                           }
                         }
                         break;
@@ -187,11 +210,11 @@ Future? performActionOnClick(ContactActionItemType actionItemType,
   }
 }
 
-bool validNumber(String number){
+bool validNumber(String number) {
   return number.length >= 10;
 }
 
-bool checkForSingleContact(BorrowerDetailsEntity? borrowerDetailsEntity) {
+int checkForSingleContact(BorrowerDetailsEntity? borrowerDetailsEntity) {
   int contactCount = 0;
   if (borrowerDetailsEntity?.isIndividual == true) {
     var mobileNumber = borrowerDetailsEntity?.mobileNumber ?? "";
@@ -212,5 +235,5 @@ bool checkForSingleContact(BorrowerDetailsEntity? borrowerDetailsEntity) {
       contactCount++;
     }
   }
-  return contactCount == 1 ? true : false;
+  return contactCount;
 }

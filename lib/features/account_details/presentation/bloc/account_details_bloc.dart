@@ -3,6 +3,8 @@ import "dart:async";
 import "package:bloc/bloc.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/foundation.dart";
+import "../../../../core/constants/app_strings.dart";
+import "../../data/model/online_call_response_model.dart";
 import "../../data/datasource/remote/account_details_api.dart";
 import "../../data/model/account_details_request_model.dart";
 import "../../data/model/online_call_request_model.dart";
@@ -16,6 +18,7 @@ import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
 part "account_details_event.dart";
+
 part "account_details_state.dart";
 
 class AccountDetailsBloc
@@ -33,6 +36,7 @@ class AccountDetailsBloc
     on<GetAccountDetailsEvent>(_getAccountDetails);
     on<AccountAccordionExpandEvent>(_onExpansionChanged);
     on<onlineCallClickEvent>(_onlineCallClick);
+    on<noContactDetailsPresent>(_noContactDetailsPresent);
   }
 
   FutureOr<void> _getAccountDetails(
@@ -50,15 +54,28 @@ class AccountDetailsBloc
 
   FutureOr<void> _onlineCallClick(
       onlineCallClickEvent event, Emitter<AccountDetailsState> emit) async {
-    final Result<AccountDetailsEntity> result =
-        await accountDetailsRepository.requestOnlineCall(onlineCallRequestModel: event.onlineCallRequestModel);
-    if (result is Success<AccountDetailsEntity>) {
-      emit(AccountDetailsOnlineCallSuccessState());
-      emit(AccountDetailsCompletedState(accountDetailsEntity: accountDetailsEntity??AccountDetailsEntity()));
-    } else if (result is Fail) {
-      emit(AccountDetailsOnlineCallFailureState());
-      emit(AccountDetailsCompletedState(accountDetailsEntity: accountDetailsEntity??AccountDetailsEntity()));
+    final OnlineCallResponseModel result =
+        await accountDetailsRepository.requestOnlineCall(
+            onlineCallRequestModel: event.onlineCallRequestModel);
+    if (result.status?.toLowerCase() != error) {
+      emit(AccountDetailsOnlineCallSuccessState(
+          onlineCallResponseModel: result));
+      emit(AccountDetailsCompletedState(
+          accountDetailsEntity:
+              accountDetailsEntity ?? AccountDetailsEntity()));
+    } else {
+      emit(AccountDetailsOnlineCallFailureState(result.messages ?? [].first));
+      emit(AccountDetailsCompletedState(
+          accountDetailsEntity:
+              accountDetailsEntity ?? AccountDetailsEntity()));
     }
+  }
+
+  FutureOr<void> _noContactDetailsPresent(
+      noContactDetailsPresent event, Emitter<AccountDetailsState> emit) async {
+    emit(NoContactDetailFoundState(noContactDetailFound));
+    emit(AccountDetailsCompletedState(
+        accountDetailsEntity: accountDetailsEntity ?? AccountDetailsEntity()));
   }
 
   FutureOr<void> _onExpansionChanged(

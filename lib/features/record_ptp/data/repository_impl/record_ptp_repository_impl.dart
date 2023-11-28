@@ -91,21 +91,22 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
     //TODO: Uncomment it.
     var recordPtpRequestModel = recordPtpEntity?.apiPayload();
     try {
-      String? idempotentId;
+      int? idempotentId;
       RecordPtpIdempotentIdResponseModel idempotentIdResponseModel =
           await _recordPtpMomApi.createRecordPtpUniqueIdempotentId(
               requestType: "disposition");
       switch (checkResponseStatus(
           idempotentIdResponseModel.status?.toLowerCase() ?? "")) {
         case APIStatus.success:
-          idempotentId = idempotentIdResponseModel.data?.idempotenetId ?? "";
+          idempotentId = idempotentIdResponseModel.data?.idempotenetId ?? 0;
           break;
         case APIStatus.failure:
           return Result.failure(idempotentIdResponseModel.errorResponse);
       }
 
       RecordPtpResponseModel response = await _recordPtpMomApi.recordPtp(
-          idempotencyId: 15, recordPtpMomRequestModel: recordPtpRequestModel);
+          idempotencyId: idempotentId,
+          recordPtpMomRequestModel: recordPtpRequestModel);
       switch (checkResponseStatus(response.status?.toLowerCase() ?? "")) {
         case APIStatus.success:
           return Result.success(response);

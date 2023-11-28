@@ -33,8 +33,8 @@ class RecordPtpIdempotentIdResponseModel {
 
 @JsonSerializable()
 class RecordPtpIdempotentIdResponseData {
-  @JsonKey(name: "idempotenetId", defaultValue: "")
-  String? idempotenetId;
+  @JsonKey(name: "idempotenetId", defaultValue: 0)
+  int? idempotenetId;
 
   @JsonKey(name: "status", defaultValue: "")
   String? status;

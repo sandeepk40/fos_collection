@@ -33,7 +33,7 @@ Map<String, dynamic> _$RecordPtpIdempotentIdResponseModelToJson(
 RecordPtpIdempotentIdResponseData _$RecordPtpIdempotentIdResponseDataFromJson(
         Map<String, dynamic> json) =>
     RecordPtpIdempotentIdResponseData(
-      idempotenetId: json['idempotenetId'] as String? ?? '',
+      idempotenetId: json['idempotenetId'] as int? ?? 0,
       status: json['status'] as String? ?? '',
     );
 

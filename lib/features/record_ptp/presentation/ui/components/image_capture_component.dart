@@ -71,10 +71,14 @@ class ImageCaptureWidget extends StatelessWidget {
                 radius: Radius.circular(Constants.kPadding8),
                 child: ClipRRect(
                     child: EmptyCaptureWidget(
-                        title, _showBottomSheet, toolTiptext,
-                        isCameraOnly: isCameraOnly,
-                        onImageButtonPressed: (context, imageSource) =>
-                            _onImageButtonPressed(context, imageSource!))),
+                  title,
+                  _showBottomSheet,
+                  toolTiptext,
+                  isCameraOnly: isCameraOnly,
+                  onImageButtonPressed: (context, imageSource) =>
+                      _onImageButtonPressed(context, imageSource!),
+                  isImageMandatory: isImageMandatory,
+                )),
               ),
       ],
     );
@@ -121,14 +125,12 @@ class ImageCaptureWidget extends StatelessWidget {
           imageQuality: Constants.kSize80.ceil(),
         );
         if (kDebugMode) {
-          print(
-              "After comppressed ${(await pickedFile?.length())! / 1000}");
+          print("After comppressed ${(await pickedFile?.length())! / 1000}");
         }
 
-          _setImageFileListFromFile(pickedFile);
-
+        _setImageFileListFromFile(pickedFile);
       } catch (e) {
-       debugPrint(e.toString());
+        debugPrint(e.toString());
       }
     }
   }
@@ -219,8 +221,7 @@ class ImageGalleryWidget extends StatelessWidget {
                                 key: GlobalKey(),
                                 popList: [kDelete],
                                 onItemSelected: (value) {
-                                    onImageDeleted(index);
-
+                                  onImageDeleted(index);
                                 }),
                           ]),
                           Container(
@@ -228,8 +229,7 @@ class ImageGalleryWidget extends StatelessWidget {
                             height: Constants.kSize70,
                             child: ClipRRect(
                               child: Image.memory(
-                                File(imageList[index].path)
-                                        .readAsBytesSync(),
+                                File(imageList[index].path).readAsBytesSync(),
                                 width: double.infinity,
                                 height: double.infinity,
                                 fit: BoxFit.cover,
@@ -357,6 +357,7 @@ class EmptyCaptureWidget extends StatelessWidget {
               height: Constants.kSize60,
               padding: EdgeInsets.all(Constants.kPadding20),
               verticalOffset: Constants.kSize5,
+              waitDuration: Duration(seconds: 5),
               preferBelow: false,
               child: Icon(
                 color: context.getColor(AppColor.secondary_blue),

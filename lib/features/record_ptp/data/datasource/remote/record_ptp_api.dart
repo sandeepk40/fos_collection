@@ -13,7 +13,7 @@ abstract class RecordPtpApi {
   @POST("collections/v1/disposition/record-disposition")
   Future<RecordPtpResponseModel> recordPtp({
     @Header("idempotencyId") required int idempotencyId,
-    @Body() required RecordPtpRequestModel? recordPtpMomRequestModel,
+    @Body() required Map<String, dynamic> requestValues,
   });
 
   @POST("collections/v1/Idempotent/create")

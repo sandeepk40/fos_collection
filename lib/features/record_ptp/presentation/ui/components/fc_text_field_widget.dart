@@ -104,36 +104,11 @@ class FcTextField extends StatefulWidget {
 class _OutlinedTextFieldWidgetState extends State<FcTextField> {
   var _textEditingController = TextEditingController();
   var _visibility = true;
-  late FocusNode _textFieldFocusNode;
-
-  @override
-  void initState() {
-    super.initState();
-    if (widget.focusNode != null) {
-      _textFieldFocusNode = widget.focusNode!;
-    } else {
-      _textFieldFocusNode = FocusNode();
-    }
-    _textEditingController = widget.textEditingController;
-    _visibility = widget.fieldVisibility;
-    if (widget.isError) {
-      widget.helperIconData = FOSIcons.error_icon;
-    }
-  }
 
   @override
   void dispose() {
-    NotificationCenter().removeFromCacheAndUnsubscribe(
-        NotificationCentreKey.coApplicantError.name);
+    _textEditingController.dispose();
     super.dispose();
-  }
-
-  @override
-  void setState(fn) {
-    // call setState only if widget is mounted to widget tree
-    if (mounted) {
-      super.setState(fn);
-    }
   }
 
   bool get isVisible {
@@ -142,6 +117,9 @@ class _OutlinedTextFieldWidgetState extends State<FcTextField> {
 
   @override
   Widget build(BuildContext context) {
+
+    _textEditingController = widget.textEditingController;
+
     return Visibility(
       visible: isVisible,
       child: Column(
@@ -161,10 +139,8 @@ class _OutlinedTextFieldWidgetState extends State<FcTextField> {
                 readOnly: widget.readOnly,
                 obscureText: widget.obscureText,
                 obscuringCharacter: widget.obscuringCharacter,
-                focusNode: _textFieldFocusNode,
                 textCapitalization: widget.textCapitalization,
                 onChanged: (value) {
-                  validateMandatoryField(value);
                   widget.onChanged?.call(value);
                   widget.onChangedWithError
                       ?.call(value, widget.isError, widget.helperText);
@@ -241,7 +217,11 @@ class _OutlinedTextFieldWidgetState extends State<FcTextField> {
                               ),
                             )
                           : Text.rich(
-                              WidgetSpan(child: Text(widget.labelText))),
+                              WidgetSpan(child: Text(widget.labelText,
+                                  style: TextStyle(
+                                      color: context.getColor(
+                                          AppColor.primary_dark_grey))
+                              ))),
                     ),
                   ),
                   hintStyle: Theme.of(context).textTheme.titleMedium?.copyWith(
@@ -307,123 +287,9 @@ class _OutlinedTextFieldWidgetState extends State<FcTextField> {
               ),
             ),
           ),
-          widget.helperText.isNotEmpty || widget.suffixHelperText.isNotEmpty
-              ? HelperText(
-                  helperText:
-                      (widget.helperText.isNotEmpty) ? widget.helperText : "",
-                  helperIconData: (widget.helperIconData != null)
-                      ? widget.helperIconData
-                      : widget.helperIconData,
-                  isError: (widget.isError == false) ? false : widget.isError,
-                  suffixHelperText: widget.suffixHelperText,
-                  helperTextColor: widget.helperTextColor,
-                  onSuffixHelperTextPress: widget.onSuffixHelperTextPress,
-                )
-              : SizedBox.shrink()
         ],
       ),
     );
   }
 
-  void validateMandatoryField(String value) {
-    setState(() {
-      if (value.isEmpty && widget.isMandatory) {
-        widget.isError = true;
-        widget.helperText = getTranslated(context, "this_field_is_required");
-        widget.helperIconData = FOSIcons.error_icon;
-      } else {
-        widget.isError = false;
-        widget.helperText = "";
-        widget.helperIconData = null;
-      }
-    });
-  }
-}
-
-class HelperText extends StatefulWidget {
-  final IconData? helperIconData;
-  final String helperText;
-  final String suffixHelperText;
-  final bool isError;
-  final Color? helperTextColor;
-  final VoidCallback? onSuffixHelperTextPress;
-
-  const HelperText({
-    super.key,
-    this.helperIconData,
-    required this.helperText,
-    this.isError = false,
-    this.suffixHelperText = "",
-    this.helperTextColor,
-    this.onSuffixHelperTextPress,
-  });
-
-  @override
-  State<HelperText> createState() => _HelperTextState();
-}
-
-class _HelperTextState extends State<HelperText> {
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.only(left: Constants.kPadding20, top: 2),
-      child: Row(
-        children: [
-          widget.helperIconData != null
-              ? Padding(
-                  padding: const EdgeInsets.only(
-                    left: Constants.kPadding4,
-                    top: 2.0,
-                  ),
-                  child: Icon(
-                    widget.helperIconData,
-                    color: widget.isError
-                        ? context.getColor(AppColor.dark_error_red)
-                        : context.getColor(AppColor.secondary_green),
-                    size: Constants.kSize12,
-                  ),
-                )
-              : Container(),
-          Expanded(
-            child: Padding(
-              padding: widget.helperIconData != null
-                  ? EdgeInsets.only(left: Constants.kPadding12)
-                  : EdgeInsets.only(),
-              child: Text(
-                widget.helperText,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: widget.isError
-                          ? context.getColor(AppColor.dark_error_red)
-                          : widget.helperTextColor != null
-                              ? widget.helperTextColor
-                              : context.getColor(AppColor.primary_dark_grey),
-                    ),
-              ),
-            ),
-          ),
-          // widget.suffixHelperText.isNotEmpty ? Spacer() : SizedBox.shrink(),
-          widget.suffixHelperText.isNotEmpty
-              ? Padding(
-                  padding: const EdgeInsets.only(right: Constants.kPadding20),
-                  child: TextButton(
-                    onPressed: widget.onSuffixHelperTextPress,
-                    style: TextButton.styleFrom(
-                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                      visualDensity: VisualDensity.compact,
-                      padding: EdgeInsets.zero,
-                      minimumSize: Size.zero,
-                    ),
-                    child: Text(
-                      widget.suffixHelperText,
-                      style: TextStyle(
-                        fontSize: Constants.kSize12,
-                      ),
-                    ),
-                  ),
-                )
-              : Container(),
-        ],
-      ),
-    );
-  }
 }

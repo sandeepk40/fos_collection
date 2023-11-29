@@ -9,19 +9,19 @@ class TextAreaWithCharacterCountWidget extends StatefulWidget {
   final TextEditingController? textEditingController;
   final int? maxLength;
   final int maxLines;
-  final String? labelText;
-  final bool? isMandatory;
+  final String labelText;
+  final bool isMandatory;
   final List<TextInputFormatter>? inputFormat;
   final Function(String)? onSelected;
 
-  TextAreaWithCharacterCountWidget(
+    TextAreaWithCharacterCountWidget(
       {Key? key,
       this.onSelected,
       this.maxLength,
       this.maxLines = 0,
       this.textEditingController,
-      this.labelText,
-      this.isMandatory,
+      this.labelText = "",
+      this.isMandatory = false,
       this.inputFormat})
       : super(key: key);
 
@@ -50,7 +50,7 @@ class TextAreaWithCharacterCountWidgetState
               widget.onSelected?.call(value);
             });
           },
-          labelText: widget.labelText!,
+          labelText: widget.labelText,
           hintText: "",
           textEditingController: widget.textEditingController!,
         ),

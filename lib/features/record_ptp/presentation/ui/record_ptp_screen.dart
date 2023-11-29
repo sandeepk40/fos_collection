@@ -123,7 +123,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                           padding: EdgeInsets.symmetric(
                               vertical: Constants.kPadding12),
                           decoration: BoxDecoration(
-                            color: AppColors.primaryWhite, // Color.fromRGB(249,210,216,255)
+                            color: AppColors.primaryWhite,
                             borderRadius: BorderRadius.circular(10),
                             boxShadow: [
                               BoxShadow(
@@ -613,6 +613,7 @@ class AmountFieldWidget extends StatelessWidget {
 
 class PTPDateWidget extends StatelessWidget {
   const PTPDateWidget({super.key, required this.state});
+
   final RecordPtpDataState state;
 
   @override
@@ -651,7 +652,6 @@ class AddressWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     chooseAddressTextController.text =
         state.selectAddressEntity?.addessTypeName().toString() ?? "";
-
     return GestureDetector(
       onTap: () {
         _showBottomSheetAddress(context, state.addressEntities);
@@ -659,11 +659,8 @@ class AddressWidget extends StatelessWidget {
       child: FcTextField(
         disabledBackgroundWhite: true,
         isMandatory: true,
-        labelText: (state.selectAddressEntity?.type ?? "").isNotEmpty
-            ? state.selectAddressEntity?.addessTypeName() ?? kChooseAddress
-            : kChooseAddress,
+        labelText: kChooseAddress,
         hintText: "",
-        readOnly: true,
         editEnabled: false,
         textEditingController: chooseAddressTextController,
         trailingIcon: IconButton(
@@ -717,7 +714,7 @@ class ContactNumberWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     chooseContactTextController.text =
-        state.selectContactEntity?.contactTypeName().toString() ?? "";
+        state.selectContactEntity?.phoneNumber.toString() ?? "";
 
     return GestureDetector(
       onTap: () {
@@ -725,10 +722,7 @@ class ContactNumberWidget extends StatelessWidget {
       },
       child: FcTextField(
         isMandatory: true,
-        labelText: (state.selectContactEntity?.type ?? "").isNotEmpty
-            ? state.selectContactEntity?.contactTypeName() ??
-                kChooseContactNumber
-            : kChooseContactNumber,
+        labelText: kChooseContactNumber,
         hintText: "",
         readOnly: true,
         disabledBackgroundWhite: true,
@@ -797,6 +791,7 @@ class TimeWidget extends StatelessWidget {
 
 class AddCommentWidget extends StatelessWidget {
   AddCommentWidget({super.key, required this.state});
+
   final RecordPtpDataState state;
   final TextEditingController addCommentTextController =
       TextEditingController();
@@ -1081,6 +1076,7 @@ class VehicleImageWidget extends StatelessWidget {
       child: ImageCaptureWidget(
         title: kVehicleImage,
         subTitle: kCaptureAdditionalVehicleImages,
+        toolTiptext: kVehicleTooltip,
         imageList: state.selectedVehicleImages,
         onCaptureSuccess: (imageList) {
           context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(

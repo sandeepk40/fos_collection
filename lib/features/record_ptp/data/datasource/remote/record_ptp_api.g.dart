@@ -21,15 +21,14 @@ class _RecordPtpApi implements RecordPtpApi {
   @override
   Future<RecordPtpResponseModel> recordPtp({
     required int idempotencyId,
-    RecordPtpRequestModel? recordPtpMomRequestModel,
+    required Map<String, dynamic> requestValues,
   }) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
-    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{r'idempotencyId': idempotencyId};
     _headers.removeWhere((k, v) => v == null);
     final _data = <String, dynamic>{};
-    _data.addAll(recordPtpMomRequestModel?.toJson() ?? <String, dynamic>{});
+    _data.addAll(requestValues);
     final _result = await _dio.fetch<Map<String, dynamic>>(
         _setStreamType<RecordPtpResponseModel>(Options(
       method: 'POST',

@@ -82,14 +82,6 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
     if (await networkInfo.isConnected() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
-
-    //TODO: Comment it.
-    //await Future.delayed(const Duration(seconds: 3));
-    //return Result.success(RecordPtpResponseModel(
-    //status: "", recordPtpMomResponseData: RecordPtpMomResponseData()));
-
-    //TODO: Uncomment it.
-    var recordPtpRequestModel = recordPtpEntity?.apiPayload();
     try {
       int? idempotentId;
       RecordPtpIdempotentIdResponseModel idempotentIdResponseModel =
@@ -103,18 +95,21 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
         case APIStatus.failure:
           return Result.failure(idempotentIdResponseModel.errorResponse);
       }
-
-      RecordPtpResponseModel response = await _recordPtpMomApi.recordPtp(
-          idempotencyId: idempotentId,
-          recordPtpMomRequestModel: recordPtpRequestModel);
-      switch (checkResponseStatus(response.status?.toLowerCase() ?? "")) {
-        case APIStatus.success:
-          return Result.success(response);
-        case APIStatus.failure:
-          List<String> messages = [];
-          messages.add(response.recordPtpMomResponseData?.message ?? "");
-          ErrorResponse errorResponse = ErrorResponse("", messages);
-          return Result.failure(errorResponse);
+      if (recordPtpEntity != null) {
+        RecordPtpResponseModel response = await _recordPtpMomApi.recordPtp(
+            idempotencyId: idempotentId,
+            requestValues: (recordPtpEntity!.toJson()));
+        switch (checkResponseStatus(response.status?.toLowerCase() ?? "")) {
+          case APIStatus.success:
+            return Result.success(response);
+          case APIStatus.failure:
+            List<String> messages = [];
+            messages.add(response.recordPtpMomResponseData?.message ?? "");
+            ErrorResponse errorResponse = ErrorResponse("", messages);
+            return Result.failure(errorResponse);
+        }
+      } else {
+        return Result.failure(ErrorResponse("", [kPtpFailure]));
       }
     } catch (e) {
       return Result.apiFailure(e);

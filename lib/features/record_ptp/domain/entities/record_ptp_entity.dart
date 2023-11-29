@@ -161,237 +161,219 @@ class RecordPtpEntity with EquatableMixin {
     return null;
   }
 
-  RecordPtpRequestModel? apiPayload() {
+  Map<String, dynamic> toJson() {
     RecordPtpWhichForm? whichCase = whichFormCase();
-    RecordPtpRequestModel recordPtpMomRequestModel = RecordPtpRequestModel(
-      hpaNo: hpaNumberEntity?.hpaNumber ?? "",
-      contactMode: selectModeOfContact.toString(),
-      disposition: selectDispositionEntity?.name ?? "",
-      actionCode: selectDispositionEntity?.actionCode ?? "",
-      customerEmail: hpaNumberEntity?.customerEmail ?? "",
-      clusterId: hpaNumberEntity?.clusterId ?? "",
-      customerName: hpaNumberEntity?.customerName ?? "",
-    );
+    Map<String, dynamic> data = {
+      "hpaNo": hpaNumberEntity?.hpaNumber ?? "",
+      "contactMode": selectModeOfContact.toString(),
+      "disposition": selectDispositionEntity?.name ?? "",
+      "actionCode": selectDispositionEntity?.actionCode ?? "",
+      "customerEmail": hpaNumberEntity?.customerEmail ?? "",
+      "clusterId": hpaNumberEntity?.clusterId ?? "",
+      "customerName": hpaNumberEntity?.customerName ?? "",
+    };
+
     switch (whichCase) {
       case RecordPtpWhichForm.promiseToPayCall:
-        recordPtpMomRequestModel.ptpAmount = amount?.toInt();
-        recordPtpMomRequestModel.ptpDate =
-            DateTimeHelper.changeDateFormatRecordPtp(date);
-        recordPtpMomRequestModel.time = time;
-        recordPtpMomRequestModel.address =
-            selectAddressEntity?.address().toString();
-        recordPtpMomRequestModel.comments = comments ?? "";
+        data["ptpAmount"] = amount?.toInt();
+        data["ptpDate"] = DateTimeHelper.changeDateFormatRecordPtp(date);
+        data["time"] = time;
+        data["address"] = selectAddressEntity?.address().toString();
+        data["comments"] = comments ?? "";
         break;
       case RecordPtpWhichForm.promiseToPayWalkInBranchCall:
-        recordPtpMomRequestModel.ptpAmount = amount?.toInt();
-        recordPtpMomRequestModel.ptpDate =
-            DateTimeHelper.changeDateFormatRecordPtp(date);
-        recordPtpMomRequestModel.comments = comments ?? "";
+        data["ptpAmount"] = amount?.toInt();
+        data["ptpDate"] = DateTimeHelper.changeDateFormatRecordPtp(date);
+        data["comments"] = comments ?? "";
         break;
       case RecordPtpWhichForm.followupCall:
-        recordPtpMomRequestModel.followUpDate =
-            DateTimeHelper.changeDateFormatRecordPtp(date);
-        recordPtpMomRequestModel.comments = comments ?? "";
-        recordPtpMomRequestModel.contactNo = selectContactEntity?.phoneNumber;
+        data["followUpDate"] = DateTimeHelper.changeDateFormatRecordPtp(date);
+        data["comments"] = comments ?? "";
+        data["contactNo"] = selectContactEntity?.phoneNumber;
         break;
       case RecordPtpWhichForm.promiseToPayVisit:
-        recordPtpMomRequestModel.personContacted =
-            selectPersonContactedEntity?.name ?? "";
-        recordPtpMomRequestModel.ptpAmount = amount?.toInt();
-        recordPtpMomRequestModel.ptpDate =
-            DateTimeHelper.changeDateFormatRecordPtp(date);
-        recordPtpMomRequestModel.time = time;
-        recordPtpMomRequestModel.address =
-            selectAddressEntity?.address().toString();
-        recordPtpMomRequestModel.comments = comments ?? "";
-        recordPtpMomRequestModel.isVehicleSeen =
+        data["personContacted"] = selectPersonContactedEntity?.name ?? "";
+        data["ptpAmount"] = amount?.toInt();
+        data["ptpDate"] = DateTimeHelper.changeDateFormatRecordPtp(date);
+        data["time"] = time;
+        data["address"] = selectAddressEntity?.address().toString();
+        data["comments"] = comments ?? "";
+        data["isVehicleSeen"] =
             selectedVehicleSeenOption == kYes ? true : false;
-        recordPtpMomRequestModel.vehicleIsWith =
-            selectVehicleWithEntity?.name ?? "";
-        recordPtpMomRequestModel.vehicleImage =
-            CommonUtils.convertImagesToBase64(selectedVehicleImages);
+        if (selectedVehicleSeenOption == kYes) {
+          data["vehicleIsWith"] = selectVehicleWithEntity?.name ?? "";
+        }
+        if (selectedVehicleSeenOption == kYes &&
+            selectedVehicleImages.isNotEmpty) {
+          data["vehicleImage"] =
+              CommonUtils.convertImagesToBase64(selectedVehicleImages);
+        }
         break;
       case RecordPtpWhichForm.promiseToPayWalkInBranchVisit:
-        recordPtpMomRequestModel.personContacted =
-            selectPersonContactedEntity?.name ?? "";
-        recordPtpMomRequestModel.ptpAmount = amount?.toInt();
-        recordPtpMomRequestModel.ptpDate =
-            DateTimeHelper.changeDateFormatRecordPtp(date);
-        recordPtpMomRequestModel.comments = comments ?? "";
-        recordPtpMomRequestModel.isVehicleSeen =
+        data["personContacted"] = selectPersonContactedEntity?.name ?? "";
+        data["ptpAmount"] = amount?.toInt();
+        data["ptpDate"] = DateTimeHelper.changeDateFormatRecordPtp(date);
+        data["comments"] = comments ?? "";
+        data["isVehicleSeen"] =
             selectedVehicleSeenOption == kYes ? true : false;
-        recordPtpMomRequestModel.vehicleIsWith =
-            selectVehicleWithEntity?.name ?? "";
-        recordPtpMomRequestModel.vehicleImage =
-            CommonUtils.convertImagesToBase64(selectedVehicleImages);
+        if (selectedVehicleSeenOption == kYes) {
+          data["vehicleIsWith"] = selectVehicleWithEntity?.name ?? "";
+        }
+        if (selectedVehicleSeenOption == kYes &&
+            selectedVehicleImages.isNotEmpty) {
+          data["vehicleImage"] =
+              CommonUtils.convertImagesToBase64(selectedVehicleImages);
+        }
         break;
       case RecordPtpWhichForm.followupVisit:
-        recordPtpMomRequestModel.personContacted =
-            selectPersonContactedEntity?.name ?? "";
-        recordPtpMomRequestModel.address =
-            selectAddressEntity?.address().toString();
-        recordPtpMomRequestModel.followUpDate =
-            DateTimeHelper.changeDateFormatRecordPtp(date);
-        recordPtpMomRequestModel.comments = comments ?? "";
-        recordPtpMomRequestModel.isVehicleSeen =
+        data["personContacted"] = selectPersonContactedEntity?.name ?? "";
+        data["address"] = selectAddressEntity?.address().toString();
+        data["followUpDate"] = DateTimeHelper.changeDateFormatRecordPtp(date);
+        data["comments"] = comments ?? "";
+        data["isVehicleSeen"] =
             selectedVehicleSeenOption == kYes ? true : false;
-        recordPtpMomRequestModel.vehicleIsWith =
-            selectVehicleWithEntity?.name ?? "";
-        recordPtpMomRequestModel.vehicleImage =
-            CommonUtils.convertImagesToBase64(selectedVehicleImages);
+        if (selectedVehicleSeenOption == kYes) {
+          data["vehicleIsWith"] = selectVehicleWithEntity?.name ?? "";
+        }
+        if (selectedVehicleSeenOption == kYes &&
+            selectedVehicleImages.isNotEmpty) {
+          data["vehicleImage"] =
+              CommonUtils.convertImagesToBase64(selectedVehicleImages);
+        }
         break;
       case RecordPtpWhichForm.willNotPayCall:
-        recordPtpMomRequestModel.subDisposition =
-            selectSubDispositionEntity?.name ?? "";
-        recordPtpMomRequestModel.actionCode =
-            selectSubDispositionEntity?.actionCode ?? "";
-        recordPtpMomRequestModel.comments = comments ?? "";
+        data["subDisposition"] = selectSubDispositionEntity?.name ?? "";
+        data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
+        data["comments"] = comments ?? "";
         break;
       case RecordPtpWhichForm.willNotPayVisit:
-        recordPtpMomRequestModel.subDisposition =
-            selectSubDispositionEntity?.name ?? "";
-        recordPtpMomRequestModel.actionCode =
-            selectSubDispositionEntity?.actionCode ?? "";
-        recordPtpMomRequestModel.personContacted =
-            selectPersonContactedEntity?.name ?? "";
-        recordPtpMomRequestModel.comments = comments ?? "";
-        recordPtpMomRequestModel.isVehicleSeen =
+        data["subDisposition"] = selectSubDispositionEntity?.name ?? "";
+        data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
+        data["personContacted"] = selectPersonContactedEntity?.name ?? "";
+        data["comments"] = comments ?? "";
+        data["isVehicleSeen"] =
             selectedVehicleSeenOption == kYes ? true : false;
+        data["isInsuranceClaimSeen"] =
+            selectedInsuranceClaimFormOption == kYes ? true : false;
+        data["isFIRSeen"] = selectedHaveSeenFIROption == kYes ? true : false;
         if (selectSubDispositionEntity?.name == kInsuranceClaimPending) {
-          // selectedInsuranceClaimFormOption == kYes ? true : false;
           if (selectedInsuranceClaimFormOption == kYes &&
               selectedInsuranceClaimFormImages.isNotEmpty) {
-            recordPtpMomRequestModel.insuranceClaimFormImage =
-                CommonUtils.convertImagesToBase64(
-                    selectedInsuranceClaimFormImages);
+            data["insuranceClaimFormImage"] = CommonUtils.convertImagesToBase64(
+                selectedInsuranceClaimFormImages);
           }
         }
         if (selectSubDispositionEntity?.name == kVehicleTheftStolen) {
-          // selectedHaveSeenFIROption == kYes ? true : false;
           if (selectedHaveSeenFIROption == kYes &&
               selectedFIRImages.isNotEmpty) {
-            recordPtpMomRequestModel.fir =
-                CommonUtils.convertImagesToBase64(selectedFIRImages);
+            data["fir"] = CommonUtils.convertImagesToBase64(selectedFIRImages);
           }
         }
         if (selectedVehicleSeenOption == kYes &&
             selectedVehicleImages.isNotEmpty) {
-          recordPtpMomRequestModel.vehicleImage =
+          data["vehicleImage"] =
               CommonUtils.convertImagesToBase64(selectedVehicleImages);
-        }
-        recordPtpMomRequestModel.vehicleIsWith =
-            selectVehicleWithEntity?.name ?? "";
-
-        break;
-      case RecordPtpWhichForm.canNotPayVisit:
-        recordPtpMomRequestModel.subDisposition =
-            selectSubDispositionEntity?.name ?? "";
-        recordPtpMomRequestModel.actionCode =
-            selectSubDispositionEntity?.actionCode ?? "";
-        recordPtpMomRequestModel.personContacted =
-            selectPersonContactedEntity?.name ?? "";
-        recordPtpMomRequestModel.comments = comments ?? "";
-        recordPtpMomRequestModel.isVehicleSeen =
-            selectedVehicleSeenOption == kYes ? true : false;
-        if (selectSubDispositionEntity?.name == kInsuranceClaimPending) {
-          // selectedInsuranceClaimFormOption == kYes ? true : false;
-          if (selectedInsuranceClaimFormOption == kYes &&
-              selectedInsuranceClaimFormImages.isNotEmpty) {
-            recordPtpMomRequestModel.insuranceClaimFormImage =
-                CommonUtils.convertImagesToBase64(
-                    selectedInsuranceClaimFormImages);
-          }
-        }
-        if (selectSubDispositionEntity?.name == kVehicleTheftStolen) {
-          // selectedHaveSeenFIROption == kYes ? true : false;
-          if (selectedHaveSeenFIROption == kYes &&
-              selectedFIRImages.isNotEmpty) {
-            recordPtpMomRequestModel.fir =
-                CommonUtils.convertImagesToBase64(selectedFIRImages);
-          }
         }
         if (selectedVehicleSeenOption == kYes) {
-          recordPtpMomRequestModel.vehicleImage =
-              CommonUtils.convertImagesToBase64(selectedVehicleImages);
-          recordPtpMomRequestModel.vehicleIsWith =
-              selectVehicleWithEntity?.name ?? "";
-        }
-        if (selectSubDispositionEntity?.name == kCustomerExpired) {
-          if (selectedDeathCertificateImages.isNotEmpty) {
-            recordPtpMomRequestModel.deathCertificateImage =
-                CommonUtils.convertImagesToBase64(
-                    selectedDeathCertificateImages);
-          }
+          data["vehicleIsWith"] = selectVehicleWithEntity?.name ?? "";
         }
         break;
       case RecordPtpWhichForm.canNotPayCall:
-        recordPtpMomRequestModel.subDisposition =
-            selectSubDispositionEntity?.name ?? "";
-        recordPtpMomRequestModel.actionCode =
-            selectSubDispositionEntity?.actionCode ?? "";
-        recordPtpMomRequestModel.comments = comments ?? "";
+        data["subDisposition"] = selectSubDispositionEntity?.name ?? "";
+        data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
+        data["comments"] = comments ?? "";
         if (selectSubDispositionEntity?.name == kCustomerExpired) {
           if (selectedDeathCertificateImages.isNotEmpty) {
-            recordPtpMomRequestModel.deathCertificateImage =
-                CommonUtils.convertImagesToBase64(
-                    selectedDeathCertificateImages);
+            data["deathCertificateImage"] = CommonUtils.convertImagesToBase64(
+                selectedDeathCertificateImages);
           }
         }
         break;
+      case RecordPtpWhichForm.canNotPayVisit:
+        data["subDisposition"] = selectSubDispositionEntity?.name ?? "";
+        data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
+        data["personContacted"] = selectPersonContactedEntity?.name ?? "";
+        data["comments"] = comments ?? "";
+        data["isVehicleSeen"] =
+            selectedVehicleSeenOption == kYes ? true : false;
+        data["isInsuranceClaimSeen"] =
+            selectedInsuranceClaimFormOption == kYes ? true : false;
+        data["isFIRSeen"] = selectedHaveSeenFIROption == kYes ? true : false;
+        if (selectSubDispositionEntity?.name == kInsuranceClaimPending) {
+          if (selectedInsuranceClaimFormOption == kYes &&
+              selectedInsuranceClaimFormImages.isNotEmpty) {
+            data["insuranceClaimFormImage"] = CommonUtils.convertImagesToBase64(
+                selectedInsuranceClaimFormImages);
+          }
+        }
+        if (selectSubDispositionEntity?.name == kVehicleTheftStolen) {
+          if (selectedHaveSeenFIROption == kYes &&
+              selectedFIRImages.isNotEmpty) {
+            data["fir"] = CommonUtils.convertImagesToBase64(selectedFIRImages);
+          }
+        }
+        if (selectSubDispositionEntity?.name == kCustomerExpired) {
+          if (selectedDeathCertificateImages.isNotEmpty) {
+            data["deathCertificateImage"] = CommonUtils.convertImagesToBase64(
+                selectedDeathCertificateImages);
+          }
+        }
+        if (selectedVehicleSeenOption == kYes &&
+            selectedVehicleImages.isNotEmpty) {
+          data["vehicleImage"] =
+              CommonUtils.convertImagesToBase64(selectedVehicleImages);
+        }
+        if (selectedVehicleSeenOption == kYes) {
+          data["vehicleIsWith"] = selectVehicleWithEntity?.name ?? "";
+        }
+        break;
       case RecordPtpWhichForm.customerNonContactableCall:
-        recordPtpMomRequestModel.subDisposition =
-            selectSubDispositionEntity?.name ?? "";
-        recordPtpMomRequestModel.actionCode =
-            selectSubDispositionEntity?.actionCode ?? "";
-        recordPtpMomRequestModel.contactNo = selectContactEntity?.phoneNumber;
-        recordPtpMomRequestModel.comments = comments ?? "";
+        data["subDisposition"] = selectSubDispositionEntity?.name ?? "";
+        data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
+        data["contactNo"] = selectContactEntity?.phoneNumber;
+        data["comments"] = comments ?? "";
         break;
       case RecordPtpWhichForm.customerNonContactableVisit:
-        recordPtpMomRequestModel.personContacted =
-            selectPersonContactedEntity?.name ?? "";
-        recordPtpMomRequestModel.subDisposition =
-            selectSubDispositionEntity?.name ?? "";
-        recordPtpMomRequestModel.actionCode =
-            selectSubDispositionEntity?.actionCode ?? "";
-        recordPtpMomRequestModel.address =
-            selectAddressEntity?.address().toString();
-        recordPtpMomRequestModel.comments = comments ?? "";
+        data["personContacted"] = selectPersonContactedEntity?.name ?? "";
+        data["subDisposition"] = selectSubDispositionEntity?.name ?? "";
+        data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
+        data["address"] = selectAddressEntity?.address().toString();
+        data["comments"] = comments ?? "";
         if (selectSubDispositionEntity?.name == kDoorLocked) {
-          recordPtpMomRequestModel.visitTypeProof =
-              selectProofOfVisitEntity?.name ?? "";
+          data["visitTypeProof"] = selectProofOfVisitEntity?.name ?? "";
           if (selectProofOfVisitEntity?.name == kOther) {
-            recordPtpMomRequestModel.mentionText = mentionText ?? "";
+            data["mentionText"] = mentionText ?? "";
           }
-          recordPtpMomRequestModel.imageProof =
+          data["imageProof"] =
               CommonUtils.convertImagesToBase64(selectedProofOfImages);
-          recordPtpMomRequestModel.isVehicleSeen =
+          data["isVehicleSeen"] =
               selectedVehicleSeenOption == kYes ? true : false;
           if (selectedVehicleSeenOption == kYes) {
-            recordPtpMomRequestModel.vehicleIsWith =
-                selectVehicleWithEntity?.name ?? "";
-            recordPtpMomRequestModel.vehicleImage =
-                CommonUtils.convertImagesToBase64(selectedVehicleImages);
+            data["vehicleIsWith"] = selectVehicleWithEntity?.name ?? "";
+            if (selectedVehicleImages.isNotEmpty) {
+              data["vehicleImage"] =
+                  CommonUtils.convertImagesToBase64(selectedVehicleImages);
+            }
           }
         }
         if (selectSubDispositionEntity?.name == kCustomerNotAvailableAddress ||
             selectSubDispositionEntity?.name == kCustomerOutOFStation ||
             selectSubDispositionEntity?.name ==
                 kCustomerNotTrackableAndVehicleTraceable) {
-          recordPtpMomRequestModel.isVehicleSeen =
+          data["isVehicleSeen"] =
               selectedVehicleSeenOption == kYes ? true : false;
           if (selectedVehicleSeenOption == kYes) {
-            recordPtpMomRequestModel.vehicleIsWith =
-                selectVehicleWithEntity?.name ?? "";
-            recordPtpMomRequestModel.vehicleImage =
-                CommonUtils.convertImagesToBase64(selectedVehicleImages);
+            data["vehicleIsWith"] = selectVehicleWithEntity?.name ?? "";
+            if (selectedVehicleImages.isNotEmpty) {
+              data["vehicleImage"] =
+                  CommonUtils.convertImagesToBase64(selectedVehicleImages);
+            }
           }
         }
-        //TODO: Need to add Request for Supervisor Value
         break;
       default:
         break;
     }
-    debugPrint(jsonEncode(recordPtpMomRequestModel.toJson()));
-    return recordPtpMomRequestModel;
+    return data;
   }
 }

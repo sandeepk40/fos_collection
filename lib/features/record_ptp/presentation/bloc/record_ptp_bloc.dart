@@ -538,19 +538,12 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       case RecordPtpWhichForm.promiseToPayWalkInBranchVisit:
         bool isAmountValid = validateAmount();
         bool isDateValid = validatePTPDate();
-        bool isAddressValid = validateAddress();
         bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
         if (isHaveYouSeenTheVehicleValid) {
           bool isVehicleValid = validateVehicleWith();
-          return isAmountValid &&
-              isDateValid &&
-              isAddressValid &&
-              isVehicleValid;
+          return isAmountValid && isDateValid && isVehicleValid;
         }
-        return isAmountValid &&
-            isDateValid &&
-            isAddressValid &&
-            isHaveYouSeenTheVehicleValid;
+        return isAmountValid && isDateValid && isHaveYouSeenTheVehicleValid;
       case RecordPtpWhichForm.followupVisit:
         bool isAddressValid = validateAddress();
         bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();

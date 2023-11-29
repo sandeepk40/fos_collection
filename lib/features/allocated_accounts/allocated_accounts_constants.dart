@@ -54,4 +54,10 @@ class AllocatedAccountsConstants {
     "Ageing (High to low)":"Ageing",
     "Total Overdue Amount (High to low)":"TotalOverdueAmt"
   };
+  static const Map<String,String> sortOrderMap = {
+    "Duedate":"asc",
+    "Dueday":"asc",
+    "Ageing" :"desc",
+    "TotalOverdueAmt":"desc"
+  };
 }

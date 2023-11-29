@@ -3,17 +3,15 @@ import "dart:core";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_colors.dart";
-import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:fos_collection/core/constants/app_constants.dart";
-import "package:fos_collection/core/constants/app_strings.dart";
-import "package:fos_collection/features/landing/presentation/bloc/landing/landing_page_bloc.dart";
-import "package:fos_collection/features/landing/presentation/ui/screens/home.dart";
-import 'package:fos_collection/core/components/bottom_navigation_bar.dart';
-import "package:fos_collection/features/ptp_mom/presentation/bloc/record_ptp_mom_bloc.dart";
-import "package:fos_collection/features/ptp_mom/presentation/ui/record_ptp_mom_screen.dart";
-
+import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/app_strings.dart";
+import "../../bloc/landing/landing_page_bloc.dart";
+import "home.dart";
+import "../../../../../core/components/bottom_navigation_bar.dart";
+import "../../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
+import "../../../../record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../bloc/home/home_screen_bloc.dart";
 
 class HomeScreen extends StatefulWidget {
@@ -102,8 +100,8 @@ class _HomeScreenState extends State<HomeScreen> {
                       Navigator.push(context,
                           MaterialPageRoute(builder: (context) {
                             return BlocProvider(
-                              create: (context) => RecordPtpMomBloc(),
-                              child: RecordPtpMomScreen(
+                              create: (context) => RecordPtpBloc(),
+                              child: RecordPtpScreen(
                                 isFromLandingPage: true,
                               ),
                             );

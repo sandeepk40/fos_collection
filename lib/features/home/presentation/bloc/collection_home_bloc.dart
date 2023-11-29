@@ -1,6 +1,6 @@
 import "package:bloc/bloc.dart";
 import "package:equatable/equatable.dart";
-import "package:fos_collection/features/allocated_accountsync/data/repository_impl/ptp_mom_master_data_repository_impl.dart";
+import "../../../allocated_accountsync/data/repository_impl/record_ptp_master_data_repository_impl.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../allocated_accountsync/domain/repository/allocated_accountsync_manager.dart";
 

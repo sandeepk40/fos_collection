@@ -7,20 +7,27 @@ class ContactNumberEntity {
 
   ContactNumberEntity({this.phoneNumber, this.type, this.isContactNumberValid});
 
-  String contactTypeName(){
-    if(type?.toLowerCase() == kOfficeNumber.toLowerCase()){
+  ContactNumberEntity copyWith() {
+    return ContactNumberEntity(
+      phoneNumber: phoneNumber,
+      type: type,
+      isContactNumberValid: isContactNumberValid,
+    );
+  }
+
+  String contactTypeName() {
+    if (type?.toLowerCase() == kOfficeNumber.toLowerCase()) {
       return kOfficeNumberCaption;
-    }else if(type?.toLowerCase() == kRepresentativeMobileNo.toLowerCase()){
+    } else if (type?.toLowerCase() == kRepresentativeMobileNo.toLowerCase()) {
       return kRepresentativeMobileNoCaption;
-    }else if(type?.toLowerCase() == kPrimary.toLowerCase()){
+    } else if (type?.toLowerCase() == kPrimary.toLowerCase()) {
       return kPrimaryCaption;
-    }else if(type?.toLowerCase() == kAlternateNumber.toLowerCase()){
+    } else if (type?.toLowerCase() == kAlternateNumber.toLowerCase()) {
       return kAlternateNumberCaption;
-    }else if(type?.toLowerCase() == kMobile.toLowerCase()){
+    } else if (type?.toLowerCase() == kMobile.toLowerCase()) {
       return kMobileCaption;
-    }else{
+    } else {
       return type.toString();
     }
   }
-
 }

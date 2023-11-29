@@ -68,6 +68,7 @@ class _CustomDialogBoxWidgetState extends State<CustomDialogBoxWidget> {
         content: Container(
           width: MediaQuery.of(context).size.width - Constants.kPadding28,
           child: Stack(
+            alignment: AlignmentDirectional.topCenter,
             children: [
               if (widget.isCloseButtonVisible)
                 Row(

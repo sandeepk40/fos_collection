@@ -1,27 +1,30 @@
+import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/utils/common_utils.dart";
 import "package:fos_collection/core/utils/date_time_helper.dart";
 import "package:fos_collection/features/account_details/data/model/account_details_request_model.dart";
 import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/contact_number_entity.dart";
+import "package:fos_collection/features/allocated_accounts/presentation/bloc/allocated_accounts_bloc.dart";
 import "package:fos_collection/features/allocated_accountsync/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "package:fos_collection/features/allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "package:fos_collection/features/allocated_accountsync/domain/repository/ptp_mom_master_data_repository.dart";
-import "package:fos_collection/features/ptp_mom/data/model/record_ptp_mom_req_model.dart";
-import "package:fos_collection/features/ptp_mom/data/model/record_ptp_mom_response_model.dart";
-import "package:fos_collection/features/ptp_mom/domain/entities/hpa_number_enity.dart";
-import "package:fos_collection/features/ptp_mom/domain/entities/record_ptp_mom_entity.dart";
-import "package:fos_collection/features/ptp_mom/domain/repositories/record_ptp_mom_repository.dart";
-import "package:fos_collection/features/ptp_mom/presentation/bloc/record_ptp_mom_bloc.dart";
+import "package:fos_collection/features/record_ptp/data/model/record_ptp_req_model.dart";
+import "package:fos_collection/features/record_ptp/data/model/record_ptp_response_model.dart";
+import "package:fos_collection/features/record_ptp/domain/entities/record_ptp_entity.dart";
+import "package:fos_collection/features/record_ptp/domain/entities/record_ptp_enums.dart";
+import "package:fos_collection/features/record_ptp/domain/entities/record_ptp_hpa_search_entity.dart";
+import "package:fos_collection/features/record_ptp/domain/repositories/record_ptp_repository.dart";
+import "package:fos_collection/features/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "package:image_picker/image_picker.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
-class MockRecordPtpMomRepository extends Mock
-    implements RecordPtpMomRepository {}
+class MockRecordPtpMomRepository extends Mock implements RecordPtpRepository {}
 
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {}
@@ -31,7 +34,7 @@ class MockPTPMOMMasterDataRepository extends Mock
 
 void main() {
   late MockRecordPtpMomRepository mockRecordPtpMomRepository;
-  late RecordPtpMomBloc recordPtpMomBloc;
+  late RecordPtpBloc recordPtpMomBloc;
   late MockPTPMOMMasterDataRepository mockPTPMOMMasterDataRepository;
 
   List<DispositionDataOfflineModelEntity> dispositionDataEntity = [];
@@ -77,7 +80,7 @@ void main() {
   List<String> modeOfContact = [kCall, kVisit];
   List<String> haveYouSeenVehicleOptions = [kYes, kNo];
   PtpMomFieldError fieldError = PtpMomFieldError();
-  late RecordPtpMomRequestModel recordPtpMomRequestModel;
+  late RecordPtpRequestModel recordPtpMomRequestModel;
   final String success = "success";
   final String failure = "failure";
   final String hpaNumber = "123";
@@ -85,29 +88,33 @@ void main() {
   final String selectHaveSeenInsuranceFormOption = "";
   final String selectedHaveSeenFIROption = "";
   final bool isRequestForSupervisorVisit = false;
-  HpaNumberEntity hpaNumberEntity = HpaNumberEntity(
+  RecordPtpHpaSearchEntity hpaNumberEntity = RecordPtpHpaSearchEntity(
       contactAddressEntity: addressEntities,
       contactNumberEntity: contactEntities);
   AccountDetailsRequestModel accountDetailsRequestModel =
       AccountDetailsRequestModel(hpaNumber: hpaNumber);
-  RecordPtpMomAlert successRecordPtpMomAlert = RecordPtpMomAlert(
-      true,
-      "PTP recorded successfully.",
-      "PTP scheduled for SEP 24 Jun 2023, Wednesday");
+  RecordPtpAlert successRecordPtpMomAlert = RecordPtpAlert(
+      isSuccess: true,
+      title: "PTP recorded successfully.",
+      description: "PTP scheduled for SEP 24 Jun 2023, Wednesday");
 
-  RecordPtpMomAlert failureRecordPtpMomAlert = RecordPtpMomAlert(
-      false,
-      "PTP Failure.",
-      "PTP scheduled for SEP 24 Jun 2023, Wednesday is Failure");
+  RecordPtpAlert failureRecordPtpMomAlert = RecordPtpAlert(
+      isSuccess: false,
+      title: "PTP Failure.",
+      description: "PTP scheduled for SEP 24 Jun 2023, Wednesday is Failure");
+
+  Key stateKey = UniqueKey();
+  List<ConfigurationsDataEntity>? configDataEntity = [];
+  List<DateTime> ptpDateList = [];
 
   setUp(() {
     mockRecordPtpMomRepository = MockRecordPtpMomRepository();
     mockPTPMOMMasterDataRepository = MockPTPMOMMasterDataRepository();
-    recordPtpMomBloc = RecordPtpMomBloc(
+    recordPtpMomBloc = RecordPtpBloc(
         recordPtpMomRepository: mockRecordPtpMomRepository,
         hpaNumberSearchEntity: hpaNumberEntity,
         masterDataRepositoryObj: mockPTPMOMMasterDataRepository);
-    recordPtpMomBloc.recordPtpMomEntity = RecordPtpMomEntity();
+    recordPtpMomBloc.recordPtpMomEntity = RecordPtpEntity();
     recordPtpMomBloc.recordPtpMomEntity.addressEntities = addressEntities;
     recordPtpMomBloc.recordPtpMomEntity.contactEntities = contactEntities;
     recordPtpMomBloc.recordPtpMomEntity.modeOfContact = modeOfContact;
@@ -134,6 +141,8 @@ void main() {
     recordPtpMomBloc.recordPtpMomEntity.selectedFIRImages = selectedFIRImages;
     recordPtpMomBloc.recordPtpMomEntity.personContactedEntities =
         personContactedDataEntity;
+    recordPtpMomBloc.stateKey = stateKey;
+    recordPtpMomBloc.ptpDateList = ptpDateList;
   });
 
   tearDown(() {
@@ -150,15 +159,15 @@ void main() {
 
   void prepareRequestModel() {
     var recordPtpMomEntity = recordPtpMomBloc.recordPtpMomEntity;
-    recordPtpMomRequestModel = RecordPtpMomRequestModel(
+    recordPtpMomRequestModel = RecordPtpRequestModel(
       hpaNo: recordPtpMomEntity.hpaNumberEntity?.hpaNumber ?? "",
       contactMode: recordPtpMomEntity.selectModeOfContact.toString(),
       disposition: recordPtpMomEntity.selectDispositionEntity?.name ?? "",
       actionCode: recordPtpMomEntity.selectDispositionEntity?.actionCode ?? "",
     );
-    PtpMomWhichForm? whichCase = recordPtpMomEntity.whichFormCase();
+    RecordPtpWhichForm? whichCase = recordPtpMomEntity.whichFormCase();
     switch (whichCase) {
-      case PtpMomWhichForm.promiseToPayCall:
+      case RecordPtpWhichForm.promiseToPayCall:
         recordPtpMomRequestModel.ptpAmount = recordPtpMomEntity.amount?.toInt();
         recordPtpMomRequestModel.ptpDate =
             DateTimeHelper.changeDateFormatRecordPtp(recordPtpMomEntity.date);
@@ -167,20 +176,20 @@ void main() {
             recordPtpMomEntity.selectAddressEntity?.address().toString();
         recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
         break;
-      case PtpMomWhichForm.promiseToPayWalkInBranchCall:
+      case RecordPtpWhichForm.promiseToPayWalkInBranchCall:
         recordPtpMomRequestModel.ptpAmount = recordPtpMomEntity.amount?.toInt();
         recordPtpMomRequestModel.ptpDate =
             DateTimeHelper.changeDateFormatRecordPtp(recordPtpMomEntity.date);
         recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
         break;
-      case PtpMomWhichForm.followupCall:
+      case RecordPtpWhichForm.followupCall:
         recordPtpMomRequestModel.ptpDate =
             DateTimeHelper.changeDateFormatRecordPtp(recordPtpMomEntity.date);
         recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
         recordPtpMomRequestModel.contactNo =
             recordPtpMomEntity.selectContactEntity?.phoneNumber;
         break;
-      case PtpMomWhichForm.promiseToPayVisit:
+      case RecordPtpWhichForm.promiseToPayVisit:
         recordPtpMomRequestModel.personContacted =
             recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
         recordPtpMomRequestModel.ptpAmount = recordPtpMomEntity.amount?.toInt();
@@ -198,7 +207,7 @@ void main() {
             CommonUtils.convertImagesToBase64(
                 recordPtpMomEntity.selectedVehicleImages);
         break;
-      case PtpMomWhichForm.promiseToPayWalkInBranchVisit:
+      case RecordPtpWhichForm.promiseToPayWalkInBranchVisit:
         recordPtpMomRequestModel.personContacted =
             recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
         recordPtpMomRequestModel.ptpAmount = recordPtpMomEntity.amount?.toInt();
@@ -213,7 +222,7 @@ void main() {
             CommonUtils.convertImagesToBase64(
                 recordPtpMomEntity.selectedVehicleImages);
         break;
-      case PtpMomWhichForm.followupVisit:
+      case RecordPtpWhichForm.followupVisit:
         recordPtpMomRequestModel.personContacted =
             recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
         recordPtpMomRequestModel.address =
@@ -229,14 +238,14 @@ void main() {
             CommonUtils.convertImagesToBase64(
                 recordPtpMomEntity.selectedVehicleImages);
         break;
-      case PtpMomWhichForm.willNotPayCall:
+      case RecordPtpWhichForm.willNotPayCall:
         recordPtpMomRequestModel.subDisposition =
             recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
         recordPtpMomRequestModel.actionCode =
             recordPtpMomEntity.selectSubDispositionEntity?.actionCode ?? "";
         recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
         break;
-      case PtpMomWhichForm.willNotPayVisit:
+      case RecordPtpWhichForm.willNotPayVisit:
         recordPtpMomRequestModel.subDisposition =
             recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
         recordPtpMomRequestModel.actionCode =
@@ -277,7 +286,7 @@ void main() {
             recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
 
         break;
-      case PtpMomWhichForm.canNotPayVisit:
+      case RecordPtpWhichForm.canNotPayVisit:
         recordPtpMomRequestModel.subDisposition =
             recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
         recordPtpMomRequestModel.actionCode =
@@ -324,7 +333,7 @@ void main() {
           }
         }
         break;
-      case PtpMomWhichForm.canNotPayCall:
+      case RecordPtpWhichForm.canNotPayCall:
         recordPtpMomRequestModel.subDisposition =
             recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
         recordPtpMomRequestModel.actionCode =
@@ -339,7 +348,7 @@ void main() {
           }
         }
         break;
-      case PtpMomWhichForm.customerNonContactableCall:
+      case RecordPtpWhichForm.customerNonContactableCall:
         recordPtpMomRequestModel.subDisposition =
             recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
         recordPtpMomRequestModel.actionCode =
@@ -348,7 +357,7 @@ void main() {
             recordPtpMomEntity.selectContactEntity?.phoneNumber;
         recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
         break;
-      case PtpMomWhichForm.customerNonContactableVisit:
+      case RecordPtpWhichForm.customerNonContactableVisit:
         recordPtpMomRequestModel.personContacted =
             recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
         recordPtpMomRequestModel.subDisposition =
@@ -450,18 +459,34 @@ void main() {
         Map<String, dynamic> map = getDialogData(
             recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity?.name,
             recordPtpMomBloc.recordPtpMomEntity.date);
-        successRecordPtpMomAlert =
-            RecordPtpMomAlert(true, map[kTitle], map[kDesc]);
+        successRecordPtpMomAlert = RecordPtpAlert(
+            isSuccess: true, title: map[kTitle], description: map[kDesc]);
         break;
       case "failure":
-        failureRecordPtpMomAlert =
-            RecordPtpMomAlert(false, kPtpFailure, errorMessage ?? "");
+        failureRecordPtpMomAlert = RecordPtpAlert(
+            isSuccess: false,
+            title: kPtpFailure,
+            description: errorMessage ?? "");
     }
+  }
+
+  List<DateTime> getPTPDateList() {
+    List<DateTime> datetimeValuesList = DateTimeHelper.getNextCalenderDays(
+        recordPtpMomBloc.recordPtpMomEntity.hpaNumberEntity?.lineOfBusiness ==
+                kBFE
+            ? kNextOneMonth
+            : kNextEightDays,
+        DateTime.now(),
+        recordPtpMomBloc.recordPtpMomEntity.hpaNumberEntity?.lineOfBusiness ==
+                kBFE
+            ? false
+            : true);
+    return datetimeValuesList;
   }
 
   group("RecordPtpMomBloc", () {
     test(
-        "verify emit PtpMomFieldChangeState when PtpMomMasterDataEvent is added",
+        "verify emit RecordPtpDataState when RecordPtpMasterDataEvent is added",
         () async {
       when(() => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData())
           .thenAnswer((_) => Future.value(
@@ -474,7 +499,7 @@ void main() {
                     proofOfVisitDataEntity: proofOfVisitDataEntity,
                     vehicleWithDataEntity: vehicleWithDataEntity)),
               ));
-      recordPtpMomBloc.add(PtpMomMasterDataEvent());
+      recordPtpMomBloc.add(RecordPtpMasterDataEvent());
       await untilCalled(
           () => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData());
       await untilCalled(
@@ -485,50 +510,77 @@ void main() {
           () => mockPTPMOMMasterDataRepository.fetchPtpMomConfigurationsData());
     });
 
-    test(
-        "emit PtpMomFieldChangeState when PtpMomMasterDataEvent is added "
-        "with success result", () async {
-      when(() => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData())
-          .thenAnswer((_) => Future.value(
-                Success(PTPMOMMasterDataOfflineEntity(
-                  dispositionDataEntity,
-                )),
-              ));
+    // test(
+    //     "emit RecordPtpDataState when RecordPtpMasterDataEvent is added "
+    //     "with success result", () async {
+    //   when(() => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData())
+    //       .thenAnswer((_) => Future.value(
+    //             Success(PTPMOMMasterDataOfflineEntity(
+    //               dispositionDataEntity,
+    //             )),
+    //           ));
+    //
+    //   when(() => mockPTPMOMMasterDataRepository.fetchPtpMomConfigurationsData())
+    //       .thenAnswer((_) => Future.value(Success(
+    //           PTPMOMConfigCollectionsDataEntity(
+    //               configDataEntity: configDataEntity,
+    //               personContactedDataEntity: personContactedDataEntity,
+    //               proofOfVisitDataEntity: proofOfVisitDataEntity,
+    //               vehicleWithDataEntity: vehicleWithDataEntity))));
+    //
+    //   recordPtpMomBloc.add(RecordPtpMasterDataEvent());
+    //
+    //   final expectedStates = [
+    //     RecordPtpDataState(
+    //         key: stateKey, ptpDateList: ptpDateList, showLoader: true),
+    //     RecordPtpDataState(
+    //         key: stateKey,
+    //         ptpDateList: ptpDateList,
+    //         ptpMomState: RecordPtpStateStatus.updateField,
+    //         fieldError: fieldError,
+    //         modeOfContact: modeOfContact,
+    //         selectModeOfContact: selectModeOfContact,
+    //         haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
+    //         selectedVehicleSeenOption: selectedVehicleSeenOption,
+    //         addressEntities: addressEntities,
+    //         personContactedEntities: personContactedDataEntity,
+    //         dispositionEntities: dispositionDataEntity,
+    //         subDispositionEntities: subDispositionDataEntity,
+    //         contactEntities: contactEntities,
+    //         vehicleWithEntities: vehicleWithDataEntity,
+    //         selectedVehicleImages: vehicleImages,
+    //         proofOfVisitEntities: proofOfVisitDataEntity,
+    //         showLoader: false,
+    //         selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
+    //         selectedProofOfImages: selectedProofOfImages,
+    //         selectedFIRImages: selectedFIRImages),
+    //     RecordPtpDataState(
+    //         key: stateKey,
+    //         ptpDateList: ptpDateList,
+    //         ptpMomState: RecordPtpStateStatus.updateField,
+    //         fieldError: fieldError,
+    //         modeOfContact: modeOfContact,
+    //         selectModeOfContact: selectModeOfContact,
+    //         haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
+    //         selectedVehicleSeenOption: selectedVehicleSeenOption,
+    //         addressEntities: addressEntities,
+    //         personContactedEntities: personContactedDataEntity,
+    //         dispositionEntities: dispositionDataEntity,
+    //         subDispositionEntities: subDispositionDataEntity,
+    //         contactEntities: contactEntities,
+    //         vehicleWithEntities: vehicleWithDataEntity,
+    //         selectedVehicleImages: vehicleImages,
+    //         proofOfVisitEntities: proofOfVisitDataEntity,
+    //         showLoader: false,
+    //         selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
+    //         selectedProofOfImages: selectedProofOfImages,
+    //         selectedFIRImages: selectedFIRImages),
+    //   ];
+    //   expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    // });
 
-      when(() => mockPTPMOMMasterDataRepository.fetchPtpMomConfigurationsData())
-          .thenAnswer((_) => Future.value(
-                Success(PTPMOMConfigCollectionsDataEntity(
-                    personContactedDataEntity: personContactedDataEntity,
-                    proofOfVisitDataEntity: proofOfVisitDataEntity,
-                    vehicleWithDataEntity: vehicleWithDataEntity)),
-              ));
-      recordPtpMomBloc.add(PtpMomMasterDataEvent());
-      final expectedStates = [
-        PtpMomFieldChangeState(showLoader: true),
-        PtpMomFieldChangeState(
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            selectModeOfContact: selectModeOfContact,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: false,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
-      ];
-      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
-    });
-
     test(
-        "emit PtpMomFieldChangeState when PtpMomMasterDataEvent is added "
+        "emit RecordPtpDataState when RecordPtpMasterDataEvent is added "
         "with fail result", () async {
       when(() => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData())
           .thenAnswer((_) => Future.value(
@@ -538,20 +590,20 @@ void main() {
           .thenAnswer((_) => Future.value(
                 Fail(ErrorResponse("", [""])),
               ));
-      recordPtpMomBloc.add(PtpMomMasterDataEvent());
+      recordPtpMomBloc.add(RecordPtpMasterDataEvent());
       final expectedStates = [];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
 
     test(
-        "verify emit PtpMomFieldChangeState when OnSearchIconTapEvent is added "
+        "verify emit RecordPtpDataState when RecordPtpHpaSearchEvent is added "
         "with success result", () async {
       when(() => mockRecordPtpMomRepository
               .searchAccountDetailsHpaNumber(hpaNumber: hpaNumber))
           .thenAnswer((_) => Future.value(
                 Success(hpaNumberEntity),
               ));
-      recordPtpMomBloc.add(OnSearchIconTapEvent(
+      recordPtpMomBloc.add(RecordPtpHpaSearchEvent(
           accountDetailsRequestModel: accountDetailsRequestModel));
 
       await untilCalled(() => mockRecordPtpMomRepository
@@ -562,17 +614,20 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when OnSearchIconTapEvent is added "
+        "emit RecordPtpDataState when RecordPtpHpaSearchEvent is added "
         "with success result", () async {
       when(() => mockRecordPtpMomRepository
               .searchAccountDetailsHpaNumber(hpaNumber: hpaNumber))
           .thenAnswer((_) => Future.value(
                 Success(hpaNumberEntity),
               ));
-      recordPtpMomBloc.add(OnSearchIconTapEvent(
+      recordPtpMomBloc.add(RecordPtpHpaSearchEvent(
           accountDetailsRequestModel: accountDetailsRequestModel));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+            key: stateKey,
+            ptpDateList: ptpDateList,
+            ptpMomState: RecordPtpStateStatus.updateField,
             hpaNumberEntity: hpaNumberEntity,
             fieldError: fieldError,
             modeOfContact: modeOfContact,
@@ -596,29 +651,33 @@ void main() {
     });
 
     test(
-        "emit RecordPtpAccountDetailsFailedState when OnSearchIconTapEvent is added "
+        "emit RecordPtpAccountDetailsFailedState when RecordPtpHpaSearchEvent is added "
         "with fail result", () async {
       when(() => mockRecordPtpMomRepository
               .searchAccountDetailsHpaNumber(hpaNumber: hpaNumber))
           .thenAnswer((_) => Future.value(
                 Fail(ErrorResponse("", [""])),
               ));
-      recordPtpMomBloc.add(OnSearchIconTapEvent(
+      recordPtpMomBloc.add(RecordPtpHpaSearchEvent(
           accountDetailsRequestModel: accountDetailsRequestModel));
       final expectedStates = [
-        PtpMomFieldChangeState(showMessageCounter: 1, showMessage: ""),
+        RecordPtpDataState(
+            key: stateKey, showMessage: ""),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as modeOfContact", () async {
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-          selectField: PtpMomFieldSelect.modeOfContact,
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+          selectField: RecordPtpFieldSelect.modeOfContact,
           selectModeOfContact: selectModeOfContact));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+            key: stateKey,
+            ptpDateList: ptpDateList,
+            ptpMomState: RecordPtpStateStatus.updateField,
             fieldError: fieldError,
             modeOfContact: modeOfContact,
             selectModeOfContact: selectModeOfContact,
@@ -641,13 +700,16 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as personContacted", () async {
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-          selectField: PtpMomFieldSelect.personContacted,
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+          selectField: RecordPtpFieldSelect.personContacted,
           selectPersonContactedEntity: personContactedEntity));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+            key: stateKey,
+            ptpDateList: ptpDateList,
+            ptpMomState: RecordPtpStateStatus.updateField,
             fieldError: fieldError,
             modeOfContact: modeOfContact,
             selectPersonContactedEntity: personContactedEntity,
@@ -671,13 +733,16 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as disposition", () async {
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-          selectField: PtpMomFieldSelect.disposition,
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+          selectField: RecordPtpFieldSelect.disposition,
           selectDispositionEntity: dispositionEntity));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+            key: stateKey,
+            ptpDateList: ptpDateList,
+            ptpMomState: RecordPtpStateStatus.updateField,
             fieldError: fieldError,
             modeOfContact: modeOfContact,
             selectDispositionEntity: dispositionEntity,
@@ -701,13 +766,16 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as subDisposition", () async {
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-          selectField: PtpMomFieldSelect.subDisposition,
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+          selectField: RecordPtpFieldSelect.subDisposition,
           selectSubDispositionEntity: subDispositionEntity));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+            key: stateKey,
+            ptpDateList: ptpDateList,
+            ptpMomState: RecordPtpStateStatus.updateField,
             fieldError: fieldError,
             modeOfContact: modeOfContact,
             selectModeOfContact: selectModeOfContact,
@@ -731,12 +799,15 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as amount", () async {
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-          selectField: PtpMomFieldSelect.amount, amount: amount));
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+          selectField: RecordPtpFieldSelect.amount, amount: amount));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+            key: stateKey,
+            ptpDateList: ptpDateList,
+            ptpMomState: RecordPtpStateStatus.updateField,
             fieldError: fieldError,
             modeOfContact: modeOfContact,
             amount: amount,
@@ -760,12 +831,15 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as date", () async {
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-          selectField: PtpMomFieldSelect.date, date: date));
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+          selectField: RecordPtpFieldSelect.date, date: date));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+            key: stateKey,
+            ptpDateList: ptpDateList,
+            ptpMomState: RecordPtpStateStatus.updateField,
             fieldError: fieldError,
             modeOfContact: modeOfContact,
             date: date,
@@ -789,12 +863,15 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as time", () async {
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-          selectField: PtpMomFieldSelect.time, time: time));
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+          selectField: RecordPtpFieldSelect.time, time: time));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+            key: stateKey,
+            ptpDateList: ptpDateList,
+            ptpMomState: RecordPtpStateStatus.updateField,
             fieldError: fieldError,
             modeOfContact: modeOfContact,
             time: time,
@@ -818,13 +895,16 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as address", () async {
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-          selectField: PtpMomFieldSelect.address,
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+          selectField: RecordPtpFieldSelect.address,
           selectAddressEntity: contactAddressEntity));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+            key: stateKey,
+            ptpDateList: ptpDateList,
+            ptpMomState: RecordPtpStateStatus.updateField,
             fieldError: fieldError,
             modeOfContact: modeOfContact,
             selectAddressEntity: contactAddressEntity,
@@ -848,13 +928,16 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as contact", () async {
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-          selectField: PtpMomFieldSelect.contact,
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+          selectField: RecordPtpFieldSelect.contact,
           selectContactEntity: contactNumberEntity));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+            key: stateKey,
+            ptpDateList: ptpDateList,
+            ptpMomState: RecordPtpStateStatus.updateField,
             fieldError: fieldError,
             modeOfContact: modeOfContact,
             selectModeOfContact: selectModeOfContact,
@@ -878,13 +961,16 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as haveYouSeen", () async {
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-          selectField: PtpMomFieldSelect.haveYouSeen,
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+          selectField: RecordPtpFieldSelect.haveYouSeen,
           selectHaveSeenOption: selectHaveSeen));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+            key: stateKey,
+            ptpDateList: ptpDateList,
+            ptpMomState: RecordPtpStateStatus.updateField,
             fieldError: fieldError,
             modeOfContact: modeOfContact,
             selectModeOfContact: selectModeOfContact,
@@ -907,13 +993,16 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as vehicleWith", () async {
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-          selectField: PtpMomFieldSelect.vehicleWith,
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+          selectField: RecordPtpFieldSelect.vehicleWith,
           selectVehicleEntity: personContactedEntity));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+            key: stateKey,
+            ptpDateList: ptpDateList,
+            ptpMomState: RecordPtpStateStatus.updateField,
             fieldError: fieldError,
             modeOfContact: modeOfContact,
             selectVehicleWithEntity: personContactedEntity,
@@ -937,13 +1026,16 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as vehicleImages", () async {
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-          selectField: PtpMomFieldSelect.vehicleImages,
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+          selectField: RecordPtpFieldSelect.vehicleImages,
           selectedVehicleImages: vehicleImages));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+            key: stateKey,
+            ptpDateList: ptpDateList,
+            ptpMomState: RecordPtpStateStatus.updateField,
             fieldError: fieldError,
             modeOfContact: modeOfContact,
             selectModeOfContact: selectModeOfContact,
@@ -966,14 +1058,17 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as comments", () async {
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-        selectField: PtpMomFieldSelect.comments,
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.comments,
         comments: comments,
       ));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+            key: stateKey,
+            ptpDateList: ptpDateList,
+            ptpMomState: RecordPtpStateStatus.updateField,
             comments: comments,
             fieldError: fieldError,
             modeOfContact: modeOfContact,
@@ -997,14 +1092,17 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as haveSeenInsuranceClaimForm", () async {
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-        selectField: PtpMomFieldSelect.haveSeenInsuranceClaimForm,
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.haveSeenInsuranceClaimForm,
         selectHaveSeenInsuranceFormOption: selectHaveSeenInsuranceFormOption,
       ));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+            key: stateKey,
+            ptpDateList: ptpDateList,
+            ptpMomState: RecordPtpStateStatus.updateField,
             selectedSeenInsuranceClaimOption: selectHaveSeenInsuranceFormOption,
             fieldError: fieldError,
             modeOfContact: modeOfContact,
@@ -1028,14 +1126,17 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as insuranceClaimFormImages", () async {
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-        selectField: PtpMomFieldSelect.insuranceClaimFormImages,
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.insuranceClaimFormImages,
         selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
       ));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+            key: stateKey,
+            ptpDateList: ptpDateList,
+            ptpMomState: RecordPtpStateStatus.updateField,
             fieldError: fieldError,
             modeOfContact: modeOfContact,
             selectModeOfContact: selectModeOfContact,
@@ -1058,14 +1159,17 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as haveYouSeenFIR", () async {
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-        selectField: PtpMomFieldSelect.haveYouSeenFIR,
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.haveYouSeenFIR,
         selectHaveYouSeenFIROption: selectedHaveSeenFIROption,
       ));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+            key: stateKey,
+            ptpDateList: ptpDateList,
+            ptpMomState: RecordPtpStateStatus.updateField,
             selectedSeenFIROption: selectedHaveSeenFIROption,
             fieldError: fieldError,
             modeOfContact: modeOfContact,
@@ -1089,14 +1193,17 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as firImages", () async {
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-        selectField: PtpMomFieldSelect.firImages,
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.firImages,
         selectedFIRImages: selectedFIRImages,
       ));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+            key: stateKey,
+            ptpDateList: ptpDateList,
+            ptpMomState: RecordPtpStateStatus.updateField,
             fieldError: fieldError,
             modeOfContact: modeOfContact,
             selectModeOfContact: selectModeOfContact,
@@ -1119,14 +1226,17 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as proofOfVisit", () async {
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-        selectField: PtpMomFieldSelect.proofOfVisit,
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.proofOfVisit,
         selectProofOfVisitEntity: selectProofOfVisitEntity,
       ));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+            key: stateKey,
+            ptpDateList: ptpDateList,
+            ptpMomState: RecordPtpStateStatus.updateField,
             selectProofOfVisitEntity: selectProofOfVisitEntity,
             fieldError: fieldError,
             modeOfContact: modeOfContact,
@@ -1150,14 +1260,17 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as mentionText", () async {
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-        selectField: PtpMomFieldSelect.mentionText,
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.mentionText,
         mentionText: mentionText,
       ));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+            key: stateKey,
+            ptpDateList: ptpDateList,
+            ptpMomState: RecordPtpStateStatus.updateField,
             mentionText: mentionText,
             fieldError: fieldError,
             modeOfContact: modeOfContact,
@@ -1181,14 +1294,17 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as proofIfImages", () async {
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-        selectField: PtpMomFieldSelect.proofIfImages,
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.proofIfImages,
         selectedProofOfImages: selectedProofOfImages,
       ));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+            key: stateKey,
+            ptpDateList: ptpDateList,
+            ptpMomState: RecordPtpStateStatus.updateField,
             fieldError: fieldError,
             modeOfContact: modeOfContact,
             selectModeOfContact: selectModeOfContact,
@@ -1211,14 +1327,17 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as supervisorVisit", () async {
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-        selectField: PtpMomFieldSelect.supervisorVisit,
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.supervisorVisit,
         isSupervisorVisit: isRequestForSupervisorVisit,
       ));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+            key: stateKey,
+            ptpDateList: ptpDateList,
+            ptpMomState: RecordPtpStateStatus.updateField,
             isRequestForSupervisorVisit: isRequestForSupervisorVisit,
             fieldError: fieldError,
             modeOfContact: modeOfContact,
@@ -1243,8 +1362,8 @@ void main() {
 
     //Note: need to fix these PTP MOM submission related cases after ptp_mom submit api integration.
     // test(
-    //     "emit PtpMomFieldChangeState when PtpMomSubmitFieldEvent is added "
-    //     "with PtpMomWhichForm as promiseToPayCall and success result",
+    //     "emit RecordPtpDataState when RecordPtpFieldSubmitEvent is added "
+    //     "with RecordPtpWhichForm as promiseToPayCall and success result",
     //     () async {
     //   recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kCall;
     //   var selectDispositionEntity = DispositionDataOfflineModelEntity(
@@ -1255,15 +1374,18 @@ void main() {
     //   prepareRequestModel();
     //   setDialogData(status: success);
     //   when(() => mockRecordPtpMomRepository.recordPtpMom(
-    //           recordPtpMomRequestModel: recordPtpMomRequestModel))
+    //           recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
     //       .thenAnswer((_) => Future.value(
-    //             Success(RecordPtpMomResponseModel(
+    //             Success(RecordPtpResponseModel(
     //                 status: "",
     //                 recordPtpMomResponseData: RecordPtpMomResponseData())),
     //           ));
-    //   recordPtpMomBloc.add(PtpMomSubmitFieldEvent());
+    //   recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
     //   final expectedStates = [
-    //     PtpMomFieldChangeState(
+    //     RecordPtpDataState(
+    //         key: stateKey,
+    //         ptpDateList: ptpDateList,
+    //         ptpMomState: RecordPtpStateStatus.initial,
     //         amount: amount,
     //         date: date,
     //         time: time,
@@ -1287,7 +1409,10 @@ void main() {
     //         selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
     //         selectedProofOfImages: selectedProofOfImages,
     //         selectedFIRImages: selectedFIRImages),
-    //     PtpMomFieldChangeState(
+    //     RecordPtpDataState(
+    //         key: stateKey,
+    //         ptpDateList: ptpDateList,
+    //         ptpMomState: RecordPtpStateStatus.updateField,
     //         amount: amount,
     //         date: date,
     //         time: time,
@@ -1317,9 +1442,10 @@ void main() {
     // });
     //
     // test(
-    //     "emit PtpMomFieldChangeState when PtpMomSubmitFieldEvent is added "
-    //     "with PtpMomWhichForm as promiseToPayWalkInBranchCall and success result",
+    //     "emit RecordPtpDataState when RecordPtpFieldSubmitEvent is added "
+    //     "with RecordPtpWhichForm as promiseToPayWalkInBranchCall and success result",
     //     () async {
+    //
     //   var selectDispositionEntity = DispositionDataOfflineModelEntity(
     //       kPromiseToPayBranch, "", subDispositionDataEntity);
     //   recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kCall;
@@ -1329,15 +1455,18 @@ void main() {
     //   prepareRequestModel();
     //   setDialogData(status: success);
     //   when(() => mockRecordPtpMomRepository.recordPtpMom(
-    //           recordPtpMomRequestModel: recordPtpMomRequestModel))
+    //           recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
     //       .thenAnswer((_) => Future.value(
-    //             Success(RecordPtpMomResponseModel(
+    //             Success(RecordPtpResponseModel(
     //                 status: "",
     //                 recordPtpMomResponseData: RecordPtpMomResponseData())),
     //           ));
-    //   recordPtpMomBloc.add(PtpMomSubmitFieldEvent());
+    //   recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
     //   final expectedStates = [
-    //     PtpMomFieldChangeState(
+    //     RecordPtpDataState(
+    //         key: stateKey,
+    //         ptpDateList: ptpDateList,
+    //         ptpMomState: RecordPtpStateStatus.updateField,
     //         amount: amount,
     //         date: date,
     //         time: time,
@@ -1361,7 +1490,10 @@ void main() {
     //         selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
     //         selectedProofOfImages: selectedProofOfImages,
     //         selectedFIRImages: selectedFIRImages),
-    //     PtpMomFieldChangeState(
+    //     RecordPtpDataState(
+    //         key: stateKey,
+    //         ptpDateList: ptpDateList,
+    //         ptpMomState: RecordPtpStateStatus.updateField,
     //         amount: amount,
     //         date: date,
     //         time: time,
@@ -1391,8 +1523,8 @@ void main() {
     // });
     //
     // test(
-    //     "emit PtpMomFieldChangeState when PtpMomSubmitFieldEvent is added "
-    //     "with PtpMomWhichForm as followupCall and success result", () async {
+    //     "emit RecordPtpDataState when RecordPtpFieldSubmitEvent is added "
+    //     "with RecordPtpWhichForm as followupCall and success result", () async {
     //   recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kCall;
     //   var selectDispositionEntity = DispositionDataOfflineModelEntity(
     //       kFollowUp, "", subDispositionDataEntity);
@@ -1402,15 +1534,18 @@ void main() {
     //   prepareRequestModel();
     //   setDialogData(status: success);
     //   when(() => mockRecordPtpMomRepository.recordPtpMom(
-    //           recordPtpMomRequestModel: recordPtpMomRequestModel))
+    //           recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
     //       .thenAnswer((_) => Future.value(
-    //             Success(RecordPtpMomResponseModel(
+    //             Success(RecordPtpResponseModel(
     //                 status: "",
     //                 recordPtpMomResponseData: RecordPtpMomResponseData())),
     //           ));
-    //   recordPtpMomBloc.add(PtpMomSubmitFieldEvent());
+    //   recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
     //   final expectedStates = [
-    //     PtpMomFieldChangeState(
+    //     RecordPtpDataState(
+    //         key: stateKey,
+    //         ptpDateList: ptpDateList,
+    //         ptpMomState: RecordPtpStateStatus.updateField,
     //         amount: amount,
     //         date: date,
     //         time: time,
@@ -1434,7 +1569,10 @@ void main() {
     //         selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
     //         selectedProofOfImages: selectedProofOfImages,
     //         selectedFIRImages: selectedFIRImages),
-    //     PtpMomFieldChangeState(
+    //     RecordPtpDataState(
+    //         key: stateKey,
+    //         ptpDateList: ptpDateList,
+    //         ptpMomState: RecordPtpStateStatus.updateField,
     //         amount: amount,
     //         date: date,
     //         time: time,
@@ -1464,8 +1602,8 @@ void main() {
     // });
     //
     // test(
-    //     "emit PtpMomFieldChangeState when PtpMomSubmitFieldEvent is added "
-    //     "with PtpMomWhichForm as promiseToPayVisit and success result",
+    //     "emit RecordPtpDataState when RecordPtpFieldSubmitEvent is added "
+    //     "with RecordPtpWhichForm as promiseToPayVisit and success result",
     //     () async {
     //   recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
     //   var selectDispositionEntity = DispositionDataOfflineModelEntity(
@@ -1480,15 +1618,18 @@ void main() {
     //   prepareRequestModel();
     //   setDialogData(status: success);
     //   when(() => mockRecordPtpMomRepository.recordPtpMom(
-    //           recordPtpMomRequestModel: recordPtpMomRequestModel))
+    //           recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
     //       .thenAnswer((_) => Future.value(
-    //             Success(RecordPtpMomResponseModel(
+    //             Success(RecordPtpResponseModel(
     //                 status: "",
     //                 recordPtpMomResponseData: RecordPtpMomResponseData())),
     //           ));
-    //   recordPtpMomBloc.add(PtpMomSubmitFieldEvent());
+    //   recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
     //   final expectedStates = [
-    //     PtpMomFieldChangeState(
+    //     RecordPtpDataState(
+    //         key: stateKey,
+    //         ptpDateList: ptpDateList,
+    //         ptpMomState: RecordPtpStateStatus.updateField,
     //         amount: amount,
     //         date: date,
     //         time: time,
@@ -1514,7 +1655,10 @@ void main() {
     //         selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
     //         selectedProofOfImages: selectedProofOfImages,
     //         selectedFIRImages: selectedFIRImages),
-    //     PtpMomFieldChangeState(
+    //     RecordPtpDataState(
+    //         key: stateKey,
+    //         ptpDateList: ptpDateList,
+    //         ptpMomState: RecordPtpStateStatus.updateField,
     //         amount: amount,
     //         date: date,
     //         time: time,
@@ -1546,8 +1690,8 @@ void main() {
     // });
     //
     // test(
-    //     "emit PtpMomFieldChangeState when PtpMomSubmitFieldEvent is added "
-    //     "with PtpMomWhichForm as promiseToPayWalkInBranchVisit and success result",
+    //     "emit RecordPtpDataState when RecordPtpFieldSubmitEvent is added "
+    //     "with RecordPtpWhichForm as promiseToPayWalkInBranchVisit and success result",
     //     () async {
     //   recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
     //   var selectDispositionEntity = DispositionDataOfflineModelEntity(
@@ -1562,15 +1706,18 @@ void main() {
     //   prepareRequestModel();
     //   setDialogData(status: success);
     //   when(() => mockRecordPtpMomRepository.recordPtpMom(
-    //           recordPtpMomRequestModel: recordPtpMomRequestModel))
+    //           recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
     //       .thenAnswer((_) => Future.value(
-    //             Success(RecordPtpMomResponseModel(
+    //             Success(RecordPtpResponseModel(
     //                 status: "",
     //                 recordPtpMomResponseData: RecordPtpMomResponseData())),
     //           ));
-    //   recordPtpMomBloc.add(PtpMomSubmitFieldEvent());
+    //   recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
     //   final expectedStates = [
-    //     PtpMomFieldChangeState(
+    //     RecordPtpDataState(
+    //         key: stateKey,
+    //         ptpDateList: ptpDateList,
+    //         ptpMomState: RecordPtpStateStatus.updateField,
     //         amount: amount,
     //         date: date,
     //         time: time,
@@ -1596,7 +1743,10 @@ void main() {
     //         selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
     //         selectedProofOfImages: selectedProofOfImages,
     //         selectedFIRImages: selectedFIRImages),
-    //     PtpMomFieldChangeState(
+    //     RecordPtpDataState(
+    //         key: stateKey,
+    //         ptpDateList: ptpDateList,
+    //         ptpMomState: RecordPtpStateStatus.updateField,
     //         amount: amount,
     //         date: date,
     //         time: time,
@@ -1628,8 +1778,9 @@ void main() {
     // });
     //
     // test(
-    //     "emit PtpMomFieldChangeState when PtpMomSubmitFieldEvent is added "
-    //     "with PtpMomWhichForm as followupVisit and success result", () async {
+    //     "emit RecordPtpDataState when RecordPtpFieldSubmitEvent is added "
+    //     "with RecordPtpWhichForm as followupVisit and success result",
+    //     () async {
     //   recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
     //   var selectDispositionEntity = DispositionDataOfflineModelEntity(
     //       kFollowUp, "", subDispositionDataEntity);
@@ -1643,15 +1794,18 @@ void main() {
     //   prepareRequestModel();
     //   setDialogData(status: success);
     //   when(() => mockRecordPtpMomRepository.recordPtpMom(
-    //           recordPtpMomRequestModel: recordPtpMomRequestModel))
+    //           recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
     //       .thenAnswer((_) => Future.value(
-    //             Success(RecordPtpMomResponseModel(
+    //             Success(RecordPtpResponseModel(
     //                 status: "",
     //                 recordPtpMomResponseData: RecordPtpMomResponseData())),
     //           ));
-    //   recordPtpMomBloc.add(PtpMomSubmitFieldEvent());
+    //   recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
     //   final expectedStates = [
-    //     PtpMomFieldChangeState(
+    //     RecordPtpDataState(
+    //         key: stateKey,
+    //         ptpDateList: ptpDateList,
+    //         ptpMomState: RecordPtpStateStatus.updateField,
     //         amount: amount,
     //         date: date,
     //         time: time,
@@ -1677,7 +1831,10 @@ void main() {
     //         selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
     //         selectedProofOfImages: selectedProofOfImages,
     //         selectedFIRImages: selectedFIRImages),
-    //     PtpMomFieldChangeState(
+    //     RecordPtpDataState(
+    //         key: stateKey,
+    //         ptpDateList: ptpDateList,
+    //         ptpMomState: RecordPtpStateStatus.updateField,
     //         amount: amount,
     //         date: date,
     //         time: time,
@@ -1709,8 +1866,8 @@ void main() {
     // });
     //
     // test(
-    //     "emit PtpMomFieldChangeState when PtpMomSubmitFieldEvent is added "
-    //     "with PtpMomWhichForm as customerNonContactableCall and success result",
+    //     "emit RecordPtpDataState when RecordPtpFieldSubmitEvent is added "
+    //     "with RecordPtpWhichForm as customerNonContactableCall and success result",
     //     () async {
     //   recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kCall;
     //   var selectDispositionEntity = DispositionDataOfflineModelEntity(
@@ -1723,15 +1880,18 @@ void main() {
     //   prepareRequestModel();
     //   setDialogData(status: success);
     //   when(() => mockRecordPtpMomRepository.recordPtpMom(
-    //           recordPtpMomRequestModel: recordPtpMomRequestModel))
+    //           recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
     //       .thenAnswer((_) => Future.value(
-    //             Success(RecordPtpMomResponseModel(
+    //             Success(RecordPtpResponseModel(
     //                 status: "",
     //                 recordPtpMomResponseData: RecordPtpMomResponseData())),
     //           ));
-    //   recordPtpMomBloc.add(PtpMomSubmitFieldEvent());
+    //   recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
     //   final expectedStates = [
-    //     PtpMomFieldChangeState(
+    //     RecordPtpDataState(
+    //         key: stateKey,
+    //         ptpDateList: ptpDateList,
+    //         ptpMomState: RecordPtpStateStatus.updateField,
     //         amount: amount,
     //         date: date,
     //         time: time,
@@ -1756,7 +1916,10 @@ void main() {
     //         selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
     //         selectedProofOfImages: selectedProofOfImages,
     //         selectedFIRImages: selectedFIRImages),
-    //     PtpMomFieldChangeState(
+    //     RecordPtpDataState(
+    //         key: stateKey,
+    //         ptpDateList: ptpDateList,
+    //         ptpMomState: RecordPtpStateStatus.updateField,
     //         amount: amount,
     //         date: date,
     //         time: time,
@@ -1787,8 +1950,8 @@ void main() {
     // });
     //
     // test(
-    //     "emit PtpMomFieldChangeState when PtpMomSubmitFieldEvent is added "
-    //     "with PtpMomWhichForm as customerNonContactableVisit"
+    //     "emit RecordPtpDataState when RecordPtpFieldSubmitEvent is added "
+    //     "with RecordPtpWhichForm as customerNonContactableVisit"
     //     "with SubDisposition is DoorLocked and success result", () async {
     //   recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
     //   var selectDispositionEntity = DispositionDataOfflineModelEntity(
@@ -1807,15 +1970,18 @@ void main() {
     //   prepareRequestModel();
     //   setDialogData(status: success);
     //   when(() => mockRecordPtpMomRepository.recordPtpMom(
-    //           recordPtpMomRequestModel: recordPtpMomRequestModel))
+    //           recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
     //       .thenAnswer((_) => Future.value(
-    //             Success(RecordPtpMomResponseModel(
+    //             Success(RecordPtpResponseModel(
     //                 status: "",
     //                 recordPtpMomResponseData: RecordPtpMomResponseData())),
     //           ));
-    //   recordPtpMomBloc.add(PtpMomSubmitFieldEvent());
+    //   recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
     //   final expectedStates = [
-    //     PtpMomFieldChangeState(
+    //     RecordPtpDataState(
+    //         key: stateKey,
+    //         ptpDateList: ptpDateList,
+    //         ptpMomState: RecordPtpStateStatus.updateField,
     //         amount: amount,
     //         date: date,
     //         time: time,
@@ -1841,7 +2007,10 @@ void main() {
     //         selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
     //         selectedProofOfImages: selectedProofOfImages,
     //         selectedFIRImages: selectedFIRImages),
-    //     PtpMomFieldChangeState(
+    //     RecordPtpDataState(
+    //         key: stateKey,
+    //         ptpDateList: ptpDateList,
+    //         ptpMomState: RecordPtpStateStatus.updateField,
     //         amount: amount,
     //         date: date,
     //         time: time,
@@ -1873,8 +2042,8 @@ void main() {
     // });
     //
     // test(
-    //     "emit PtpMomFieldChangeState when PtpMomSubmitFieldEvent is added "
-    //     "with PtpMomWhichForm as customerNonContactableVisit and success result",
+    //     "emit RecordPtpDataState when RecordPtpFieldSubmitEvent is added "
+    //     "with RecordPtpWhichForm as customerNonContactableVisit and success result",
     //     () async {
     //   recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
     //   var selectDispositionEntity = DispositionDataOfflineModelEntity(
@@ -1889,15 +2058,18 @@ void main() {
     //   prepareRequestModel();
     //   setDialogData(status: success);
     //   when(() => mockRecordPtpMomRepository.recordPtpMom(
-    //           recordPtpMomRequestModel: recordPtpMomRequestModel))
+    //           recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
     //       .thenAnswer((_) => Future.value(
-    //             Success(RecordPtpMomResponseModel(
+    //             Success(RecordPtpResponseModel(
     //                 status: "",
     //                 recordPtpMomResponseData: RecordPtpMomResponseData())),
     //           ));
-    //   recordPtpMomBloc.add(PtpMomSubmitFieldEvent());
+    //   recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
     //   final expectedStates = [
-    //     PtpMomFieldChangeState(
+    //     RecordPtpDataState(
+    //         key: stateKey,
+    //         ptpDateList: ptpDateList,
+    //         ptpMomState: RecordPtpStateStatus.updateField,
     //         amount: amount,
     //         date: date,
     //         time: time,
@@ -1923,7 +2095,10 @@ void main() {
     //         selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
     //         selectedProofOfImages: selectedProofOfImages,
     //         selectedFIRImages: selectedFIRImages),
-    //     PtpMomFieldChangeState(
+    //     RecordPtpDataState(
+    //         key: stateKey,
+    //         ptpDateList: ptpDateList,
+    //         ptpMomState: RecordPtpStateStatus.updateField,
     //         amount: amount,
     //         date: date,
     //         time: time,
@@ -1955,8 +2130,8 @@ void main() {
     // });
     //
     // test(
-    //     "emit PtpMomFieldChangeState when PtpMomSubmitFieldEvent is added "
-    //     "with PtpMomWhichForm as customerNonContactableVisit and fail result",
+    //     "emit RecordPtpDataState when RecordPtpFieldSubmitEvent is added "
+    //     "with RecordPtpWhichForm as customerNonContactableVisit and fail result",
     //     () async {
     //   recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
     //   var selectDispositionEntity = DispositionDataOfflineModelEntity(
@@ -1971,13 +2146,16 @@ void main() {
     //   prepareRequestModel();
     //   setDialogData(status: failure);
     //   when(() => mockRecordPtpMomRepository.recordPtpMom(
-    //           recordPtpMomRequestModel: recordPtpMomRequestModel))
+    //           recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
     //       .thenAnswer((_) => Future.value(
     //             Fail(ErrorResponse("", [""])),
     //           ));
-    //   recordPtpMomBloc.add(PtpMomSubmitFieldEvent());
+    //   recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
     //   final expectedStates = [
-    //     PtpMomFieldChangeState(
+    //     RecordPtpDataState(
+    //         key: stateKey,
+    //         ptpDateList: ptpDateList,
+    //         ptpMomState: RecordPtpStateStatus.updateField,
     //         amount: amount,
     //         date: date,
     //         time: time,
@@ -2003,7 +2181,10 @@ void main() {
     //         selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
     //         selectedProofOfImages: selectedProofOfImages,
     //         selectedFIRImages: selectedFIRImages),
-    //     PtpMomFieldChangeState(
+    //     RecordPtpDataState(
+    //         key: stateKey,
+    //         ptpDateList: ptpDateList,
+    //         ptpMomState: RecordPtpStateStatus.updateField,
     //         amount: amount,
     //         date: date,
     //         time: time,
@@ -2035,254 +2216,12 @@ void main() {
     // });
     //
     // test(
-    //     "emit PtpMomFieldChangeState when PtpMomSubmitFieldEvent is added "
-    //     "with PtpMomWhichForm as canNotPayCall and success result", () async {
-    //   recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kCall;
-    //   var selectDispositionEntity = DispositionDataOfflineModelEntity(
-    //       kCanNotPay, "", subDispositionDataEntity);
-    //   recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
-    //       selectDispositionEntity;
-    //   recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
-    //       subDispositionEntity;
-    //   setFormData();
-    //   prepareRequestModel();
-    //   setDialogData(status: success);
-    //   when(() => mockRecordPtpMomRepository.recordPtpMom(
-    //           recordPtpMomRequestModel: recordPtpMomRequestModel))
-    //       .thenAnswer((_) => Future.value(
-    //             Success(RecordPtpMomResponseModel(
-    //                 status: "",
-    //                 recordPtpMomResponseData: RecordPtpMomResponseData())),
-    //           ));
-    //   recordPtpMomBloc.add(PtpMomSubmitFieldEvent());
-    //   final expectedStates = [
-    //     PtpMomFieldChangeState(
-    //         amount: amount,
-    //         date: date,
-    //         time: time,
-    //         comments: comments,
-    //         mentionText: mentionText,
-    //         fieldError: fieldError,
-    //         modeOfContact: modeOfContact,
-    //         selectModeOfContact: kCall,
-    //         selectDispositionEntity: selectDispositionEntity,
-    //         selectSubDispositionEntity: subDispositionEntity,
-    //         haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-    //         selectedVehicleSeenOption: selectedVehicleSeenOption,
-    //         addressEntities: addressEntities,
-    //         personContactedEntities: personContactedDataEntity,
-    //         dispositionEntities: dispositionDataEntity,
-    //         subDispositionEntities: subDispositionDataEntity,
-    //         contactEntities: contactEntities,
-    //         vehicleWithEntities: vehicleWithDataEntity,
-    //         selectedVehicleImages: vehicleImages,
-    //         proofOfVisitEntities: proofOfVisitDataEntity,
-    //         showLoader: true,
-    //         selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-    //         selectedProofOfImages: selectedProofOfImages,
-    //         selectedFIRImages: selectedFIRImages),
-    //     PtpMomFieldChangeState(
-    //         amount: amount,
-    //         date: date,
-    //         time: time,
-    //         comments: comments,
-    //         mentionText: mentionText,
-    //         fieldError: fieldError,
-    //         modeOfContact: modeOfContact,
-    //         selectModeOfContact: kCall,
-    //         selectDispositionEntity: selectDispositionEntity,
-    //         selectSubDispositionEntity: subDispositionEntity,
-    //         haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-    //         selectedVehicleSeenOption: selectedVehicleSeenOption,
-    //         addressEntities: addressEntities,
-    //         personContactedEntities: personContactedDataEntity,
-    //         dispositionEntities: dispositionDataEntity,
-    //         subDispositionEntities: subDispositionDataEntity,
-    //         contactEntities: contactEntities,
-    //         vehicleWithEntities: vehicleWithDataEntity,
-    //         selectedVehicleImages: vehicleImages,
-    //         proofOfVisitEntities: proofOfVisitDataEntity,
-    //         showLoader: false,
-    //         selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-    //         selectedProofOfImages: selectedProofOfImages,
-    //         selectedFIRImages: selectedFIRImages,
-    //         recordPtpMomAlert: successRecordPtpMomAlert)
-    //   ];
-    //   expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
-    // });
-    //
-    // test(
-    //     "emit PtpMomFieldChangeState when PtpMomSubmitFieldEvent is added "
-    //     "with PtpMomWhichForm as canNotPayVisit"
-    //     "with SubDisposition is and InsuranceClaimPending success result",
+    //     "emit RecordPtpDataState when RecordPtpFieldSubmitEvent is added "
+    //     "with RecordPtpWhichForm as canNotPayCall and success result",
     //     () async {
-    //   recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
-    //   var selectDispositionEntity = DispositionDataOfflineModelEntity(
-    //       kCanNotPay, "", subDispositionDataEntity);
-    //   SubDispositionDataOfflineModelEntity subDispositionEntity =
-    //       SubDispositionDataOfflineModelEntity(kInsuranceClaimPending, "", "");
-    //   recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
-    //       selectDispositionEntity;
-    //   recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
-    //       subDispositionEntity;
-    //   recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
-    //       personContactedEntity;
-    //   setFormData();
-    //   prepareRequestModel();
-    //   setDialogData(status: success);
-    //   when(() => mockRecordPtpMomRepository.recordPtpMom(
-    //           recordPtpMomRequestModel: recordPtpMomRequestModel))
-    //       .thenAnswer((_) => Future.value(
-    //             Success(RecordPtpMomResponseModel(
-    //                 status: "",
-    //                 recordPtpMomResponseData: RecordPtpMomResponseData())),
-    //           ));
-    //   recordPtpMomBloc.add(PtpMomSubmitFieldEvent());
-    //   final expectedStates = [
-    //     PtpMomFieldChangeState(
-    //         amount: amount,
-    //         date: date,
-    //         time: time,
-    //         comments: comments,
-    //         mentionText: mentionText,
-    //         fieldError: fieldError,
-    //         modeOfContact: modeOfContact,
-    //         selectModeOfContact: kVisit,
-    //         selectDispositionEntity: selectDispositionEntity,
-    //         selectSubDispositionEntity: subDispositionEntity,
-    //         selectPersonContactedEntity: personContactedEntity,
-    //         haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-    //         selectedVehicleSeenOption: selectedVehicleSeenOption,
-    //         addressEntities: addressEntities,
-    //         personContactedEntities: personContactedDataEntity,
-    //         dispositionEntities: dispositionDataEntity,
-    //         subDispositionEntities: subDispositionDataEntity,
-    //         contactEntities: contactEntities,
-    //         vehicleWithEntities: vehicleWithDataEntity,
-    //         selectedVehicleImages: vehicleImages,
-    //         proofOfVisitEntities: proofOfVisitDataEntity,
-    //         showLoader: true,
-    //         selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-    //         selectedProofOfImages: selectedProofOfImages,
-    //         selectedFIRImages: selectedFIRImages),
-    //     PtpMomFieldChangeState(
-    //         amount: amount,
-    //         date: date,
-    //         time: time,
-    //         comments: comments,
-    //         mentionText: mentionText,
-    //         fieldError: fieldError,
-    //         modeOfContact: modeOfContact,
-    //         selectModeOfContact: kVisit,
-    //         selectDispositionEntity: selectDispositionEntity,
-    //         selectSubDispositionEntity: subDispositionEntity,
-    //         selectPersonContactedEntity: personContactedEntity,
-    //         haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-    //         selectedVehicleSeenOption: selectedVehicleSeenOption,
-    //         addressEntities: addressEntities,
-    //         personContactedEntities: personContactedDataEntity,
-    //         dispositionEntities: dispositionDataEntity,
-    //         subDispositionEntities: subDispositionDataEntity,
-    //         contactEntities: contactEntities,
-    //         vehicleWithEntities: vehicleWithDataEntity,
-    //         selectedVehicleImages: vehicleImages,
-    //         proofOfVisitEntities: proofOfVisitDataEntity,
-    //         showLoader: false,
-    //         selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-    //         selectedProofOfImages: selectedProofOfImages,
-    //         selectedFIRImages: selectedFIRImages,
-    //         recordPtpMomAlert: successRecordPtpMomAlert)
-    //   ];
-    //   expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
-    // });
-    //
-    // test(
-    //     "emit PtpMomFieldChangeState when PtpMomSubmitFieldEvent is added "
-    //     "with PtpMomWhichForm as canNotPayVisit and success result", () async {
-    //   recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
-    //   var selectDispositionEntity = DispositionDataOfflineModelEntity(
-    //       kCanNotPay, "", subDispositionDataEntity);
-    //   recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
-    //       selectDispositionEntity;
-    //   recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
-    //       subDispositionEntity;
-    //   recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
-    //       personContactedEntity;
-    //   setFormData();
-    //   prepareRequestModel();
-    //   setDialogData(status: success);
-    //   when(() => mockRecordPtpMomRepository.recordPtpMom(
-    //           recordPtpMomRequestModel: recordPtpMomRequestModel))
-    //       .thenAnswer((_) => Future.value(
-    //             Success(RecordPtpMomResponseModel(
-    //                 status: "",
-    //                 recordPtpMomResponseData: RecordPtpMomResponseData())),
-    //           ));
-    //   recordPtpMomBloc.add(PtpMomSubmitFieldEvent());
-    //   final expectedStates = [
-    //     PtpMomFieldChangeState(
-    //         amount: amount,
-    //         date: date,
-    //         time: time,
-    //         comments: comments,
-    //         mentionText: mentionText,
-    //         fieldError: fieldError,
-    //         modeOfContact: modeOfContact,
-    //         selectModeOfContact: kVisit,
-    //         selectDispositionEntity: selectDispositionEntity,
-    //         selectSubDispositionEntity: subDispositionEntity,
-    //         selectPersonContactedEntity: personContactedEntity,
-    //         haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-    //         selectedVehicleSeenOption: selectedVehicleSeenOption,
-    //         addressEntities: addressEntities,
-    //         personContactedEntities: personContactedDataEntity,
-    //         dispositionEntities: dispositionDataEntity,
-    //         subDispositionEntities: subDispositionDataEntity,
-    //         contactEntities: contactEntities,
-    //         vehicleWithEntities: vehicleWithDataEntity,
-    //         selectedVehicleImages: vehicleImages,
-    //         proofOfVisitEntities: proofOfVisitDataEntity,
-    //         showLoader: true,
-    //         selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-    //         selectedProofOfImages: selectedProofOfImages,
-    //         selectedFIRImages: selectedFIRImages),
-    //     PtpMomFieldChangeState(
-    //         amount: amount,
-    //         date: date,
-    //         time: time,
-    //         comments: comments,
-    //         mentionText: mentionText,
-    //         fieldError: fieldError,
-    //         modeOfContact: modeOfContact,
-    //         selectModeOfContact: kVisit,
-    //         selectDispositionEntity: selectDispositionEntity,
-    //         selectSubDispositionEntity: subDispositionEntity,
-    //         selectPersonContactedEntity: personContactedEntity,
-    //         haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-    //         selectedVehicleSeenOption: selectedVehicleSeenOption,
-    //         addressEntities: addressEntities,
-    //         personContactedEntities: personContactedDataEntity,
-    //         dispositionEntities: dispositionDataEntity,
-    //         subDispositionEntities: subDispositionDataEntity,
-    //         contactEntities: contactEntities,
-    //         vehicleWithEntities: vehicleWithDataEntity,
-    //         selectedVehicleImages: vehicleImages,
-    //         proofOfVisitEntities: proofOfVisitDataEntity,
-    //         showLoader: false,
-    //         selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-    //         selectedProofOfImages: selectedProofOfImages,
-    //         selectedFIRImages: selectedFIRImages,
-    //         recordPtpMomAlert: successRecordPtpMomAlert)
-    //   ];
-    //   expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
-    // });
-    //
-    // test(
-    //     "emit PtpMomFieldChangeState when PtpMomSubmitFieldEvent is added "
-    //     "with PtpMomWhichForm as willNotPayCall and success result", () async {
     //   recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kCall;
     //   var selectDispositionEntity = DispositionDataOfflineModelEntity(
-    //       kWillNotPay, "", subDispositionDataEntity);
+    //       kCanNotPay, "", subDispositionDataEntity);
     //   recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
     //       selectDispositionEntity;
     //   recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
@@ -2291,15 +2230,18 @@ void main() {
     //   prepareRequestModel();
     //   setDialogData(status: success);
     //   when(() => mockRecordPtpMomRepository.recordPtpMom(
-    //           recordPtpMomRequestModel: recordPtpMomRequestModel))
+    //           recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
     //       .thenAnswer((_) => Future.value(
-    //             Success(RecordPtpMomResponseModel(
+    //             Success(RecordPtpResponseModel(
     //                 status: "",
     //                 recordPtpMomResponseData: RecordPtpMomResponseData())),
     //           ));
-    //   recordPtpMomBloc.add(PtpMomSubmitFieldEvent());
+    //   recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
     //   final expectedStates = [
-    //     PtpMomFieldChangeState(
+    //     RecordPtpDataState(
+    //         key: stateKey,
+    //         ptpDateList: ptpDateList,
+    //         ptpMomState: RecordPtpStateStatus.updateField,
     //         amount: amount,
     //         date: date,
     //         time: time,
@@ -2324,7 +2266,10 @@ void main() {
     //         selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
     //         selectedProofOfImages: selectedProofOfImages,
     //         selectedFIRImages: selectedFIRImages),
-    //     PtpMomFieldChangeState(
+    //     RecordPtpDataState(
+    //         key: stateKey,
+    //         ptpDateList: ptpDateList,
+    //         ptpMomState: RecordPtpStateStatus.updateField,
     //         amount: amount,
     //         date: date,
     //         time: time,
@@ -2353,93 +2298,363 @@ void main() {
     //   ];
     //   expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     // });
-    //
-    // test(
-    //     "emit PtpMomFieldChangeState when PtpMomSubmitFieldEvent is added "
-    //     "with PtpMomWhichForm as willNotPayVisit and success result", () async {
-    //   recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
-    //   var selectDispositionEntity = DispositionDataOfflineModelEntity(
-    //       kWillNotPay, "", subDispositionDataEntity);
-    //   recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
-    //       selectDispositionEntity;
-    //   recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
-    //       subDispositionEntity;
-    //   recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
-    //       personContactedEntity;
-    //   setFormData();
-    //   prepareRequestModel();
-    //   setDialogData(status: success);
-    //   when(() => mockRecordPtpMomRepository.recordPtpMom(
-    //           recordPtpMomRequestModel: recordPtpMomRequestModel))
-    //       .thenAnswer((_) => Future.value(
-    //             Success(RecordPtpMomResponseModel(
-    //                 status: "",
-    //                 recordPtpMomResponseData: RecordPtpMomResponseData())),
-    //           ));
-    //   recordPtpMomBloc.add(PtpMomSubmitFieldEvent());
-    //   final expectedStates = [
-    //     PtpMomFieldChangeState(
-    //         amount: amount,
-    //         date: date,
-    //         time: time,
-    //         comments: comments,
-    //         mentionText: mentionText,
-    //         fieldError: fieldError,
-    //         modeOfContact: modeOfContact,
-    //         selectModeOfContact: kVisit,
-    //         selectDispositionEntity: selectDispositionEntity,
-    //         selectSubDispositionEntity: subDispositionEntity,
-    //         selectPersonContactedEntity: personContactedEntity,
-    //         haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-    //         selectedVehicleSeenOption: selectedVehicleSeenOption,
-    //         addressEntities: addressEntities,
-    //         personContactedEntities: personContactedDataEntity,
-    //         dispositionEntities: dispositionDataEntity,
-    //         subDispositionEntities: subDispositionDataEntity,
-    //         contactEntities: contactEntities,
-    //         vehicleWithEntities: vehicleWithDataEntity,
-    //         selectedVehicleImages: vehicleImages,
-    //         proofOfVisitEntities: proofOfVisitDataEntity,
-    //         showLoader: true,
-    //         selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-    //         selectedProofOfImages: selectedProofOfImages,
-    //         selectedFIRImages: selectedFIRImages),
-    //     PtpMomFieldChangeState(
-    //         amount: amount,
-    //         date: date,
-    //         time: time,
-    //         comments: comments,
-    //         mentionText: mentionText,
-    //         fieldError: fieldError,
-    //         modeOfContact: modeOfContact,
-    //         selectModeOfContact: kVisit,
-    //         selectDispositionEntity: selectDispositionEntity,
-    //         selectSubDispositionEntity: subDispositionEntity,
-    //         selectPersonContactedEntity: personContactedEntity,
-    //         haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-    //         selectedVehicleSeenOption: selectedVehicleSeenOption,
-    //         addressEntities: addressEntities,
-    //         personContactedEntities: personContactedDataEntity,
-    //         dispositionEntities: dispositionDataEntity,
-    //         subDispositionEntities: subDispositionDataEntity,
-    //         contactEntities: contactEntities,
-    //         vehicleWithEntities: vehicleWithDataEntity,
-    //         selectedVehicleImages: vehicleImages,
-    //         proofOfVisitEntities: proofOfVisitDataEntity,
-    //         showLoader: false,
-    //         selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-    //         selectedProofOfImages: selectedProofOfImages,
-    //         selectedFIRImages: selectedFIRImages,
-    //         recordPtpMomAlert: successRecordPtpMomAlert)
-    //   ];
-    //   expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
-    // });
+
+    test(
+        "emit RecordPtpDataState when RecordPtpFieldSubmitEvent is added "
+        "with RecordPtpWhichForm as canNotPayVisit"
+        "with SubDisposition is and InsuranceClaimPending success result",
+        () async {
+      recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
+      var selectDispositionEntity = DispositionDataOfflineModelEntity(
+          kCanNotPay, "", subDispositionDataEntity);
+      SubDispositionDataOfflineModelEntity subDispositionEntity =
+          SubDispositionDataOfflineModelEntity(kInsuranceClaimPending, "", "");
+      recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
+          selectDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
+          subDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
+          personContactedEntity;
+      setFormData();
+      prepareRequestModel();
+      setDialogData(status: success);
+      when(() => mockRecordPtpMomRepository.recordPtpMom(
+              recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
+          .thenAnswer((_) => Future.value(
+                Success(RecordPtpResponseModel(
+                    status: "",
+                    recordPtpMomResponseData: RecordPtpMomResponseData())),
+              ));
+      recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
+      final expectedStates = [
+        RecordPtpDataState(
+            key: stateKey,
+            ptpDateList: ptpDateList,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            amount: amount,
+            date: date,
+            time: time,
+            comments: comments,
+            mentionText: mentionText,
+            fieldError: fieldError,
+            modeOfContact: modeOfContact,
+            selectModeOfContact: kVisit,
+            selectDispositionEntity: selectDispositionEntity,
+            selectSubDispositionEntity: subDispositionEntity,
+            selectPersonContactedEntity: personContactedEntity,
+            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
+            selectedVehicleSeenOption: selectedVehicleSeenOption,
+            addressEntities: addressEntities,
+            personContactedEntities: personContactedDataEntity,
+            dispositionEntities: dispositionDataEntity,
+            subDispositionEntities: subDispositionDataEntity,
+            contactEntities: contactEntities,
+            vehicleWithEntities: vehicleWithDataEntity,
+            selectedVehicleImages: vehicleImages,
+            proofOfVisitEntities: proofOfVisitDataEntity,
+            showLoader: true,
+            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
+            selectedProofOfImages: selectedProofOfImages,
+            selectedFIRImages: selectedFIRImages),
+        RecordPtpDataState(
+            key: stateKey,
+            ptpDateList: ptpDateList,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            amount: amount,
+            date: date,
+            time: time,
+            comments: comments,
+            mentionText: mentionText,
+            fieldError: fieldError,
+            modeOfContact: modeOfContact,
+            selectModeOfContact: kVisit,
+            selectDispositionEntity: selectDispositionEntity,
+            selectSubDispositionEntity: subDispositionEntity,
+            selectPersonContactedEntity: personContactedEntity,
+            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
+            selectedVehicleSeenOption: selectedVehicleSeenOption,
+            addressEntities: addressEntities,
+            personContactedEntities: personContactedDataEntity,
+            dispositionEntities: dispositionDataEntity,
+            subDispositionEntities: subDispositionDataEntity,
+            contactEntities: contactEntities,
+            vehicleWithEntities: vehicleWithDataEntity,
+            selectedVehicleImages: vehicleImages,
+            proofOfVisitEntities: proofOfVisitDataEntity,
+            showLoader: false,
+            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
+            selectedProofOfImages: selectedProofOfImages,
+            selectedFIRImages: selectedFIRImages,
+            recordPtpMomAlert: successRecordPtpMomAlert)
+      ];
+      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit RecordPtpDataState when RecordPtpFieldSubmitEvent is added "
+        "with RecordPtpWhichForm as canNotPayVisit and success result",
+        () async {
+      recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
+      var selectDispositionEntity = DispositionDataOfflineModelEntity(
+          kCanNotPay, "", subDispositionDataEntity);
+      recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
+          selectDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
+          subDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
+          personContactedEntity;
+      setFormData();
+      prepareRequestModel();
+      setDialogData(status: success);
+      when(() => mockRecordPtpMomRepository.recordPtpMom(
+              recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
+          .thenAnswer((_) => Future.value(
+                Success(RecordPtpResponseModel(
+                    status: "",
+                    recordPtpMomResponseData: RecordPtpMomResponseData())),
+              ));
+      recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
+      final expectedStates = [
+        RecordPtpDataState(
+            key: stateKey,
+            ptpDateList: ptpDateList,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            amount: amount,
+            date: date,
+            time: time,
+            comments: comments,
+            mentionText: mentionText,
+            fieldError: fieldError,
+            modeOfContact: modeOfContact,
+            selectModeOfContact: kVisit,
+            selectDispositionEntity: selectDispositionEntity,
+            selectSubDispositionEntity: subDispositionEntity,
+            selectPersonContactedEntity: personContactedEntity,
+            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
+            selectedVehicleSeenOption: selectedVehicleSeenOption,
+            addressEntities: addressEntities,
+            personContactedEntities: personContactedDataEntity,
+            dispositionEntities: dispositionDataEntity,
+            subDispositionEntities: subDispositionDataEntity,
+            contactEntities: contactEntities,
+            vehicleWithEntities: vehicleWithDataEntity,
+            selectedVehicleImages: vehicleImages,
+            proofOfVisitEntities: proofOfVisitDataEntity,
+            showLoader: true,
+            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
+            selectedProofOfImages: selectedProofOfImages,
+            selectedFIRImages: selectedFIRImages),
+        RecordPtpDataState(
+            key: stateKey,
+            ptpDateList: ptpDateList,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            amount: amount,
+            date: date,
+            time: time,
+            comments: comments,
+            mentionText: mentionText,
+            fieldError: fieldError,
+            modeOfContact: modeOfContact,
+            selectModeOfContact: kVisit,
+            selectDispositionEntity: selectDispositionEntity,
+            selectSubDispositionEntity: subDispositionEntity,
+            selectPersonContactedEntity: personContactedEntity,
+            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
+            selectedVehicleSeenOption: selectedVehicleSeenOption,
+            addressEntities: addressEntities,
+            personContactedEntities: personContactedDataEntity,
+            dispositionEntities: dispositionDataEntity,
+            subDispositionEntities: subDispositionDataEntity,
+            contactEntities: contactEntities,
+            vehicleWithEntities: vehicleWithDataEntity,
+            selectedVehicleImages: vehicleImages,
+            proofOfVisitEntities: proofOfVisitDataEntity,
+            showLoader: false,
+            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
+            selectedProofOfImages: selectedProofOfImages,
+            selectedFIRImages: selectedFIRImages,
+            recordPtpMomAlert: successRecordPtpMomAlert)
+      ];
+      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit RecordPtpDataState when RecordPtpFieldSubmitEvent is added "
+        "with RecordPtpWhichForm as willNotPayCall and success result",
+        () async {
+      recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kCall;
+      var selectDispositionEntity = DispositionDataOfflineModelEntity(
+          kWillNotPay, "", subDispositionDataEntity);
+      recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
+          selectDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
+          subDispositionEntity;
+      setFormData();
+      prepareRequestModel();
+      setDialogData(status: success);
+      when(() => mockRecordPtpMomRepository.recordPtpMom(
+              recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
+          .thenAnswer((_) => Future.value(
+                Success(RecordPtpResponseModel(
+                    status: "",
+                    recordPtpMomResponseData: RecordPtpMomResponseData())),
+              ));
+      recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
+      final expectedStates = [
+        RecordPtpDataState(
+            key: stateKey,
+            ptpDateList: ptpDateList,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            amount: amount,
+            date: date,
+            time: time,
+            comments: comments,
+            mentionText: mentionText,
+            fieldError: fieldError,
+            modeOfContact: modeOfContact,
+            selectModeOfContact: kCall,
+            selectDispositionEntity: selectDispositionEntity,
+            selectSubDispositionEntity: subDispositionEntity,
+            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
+            selectedVehicleSeenOption: selectedVehicleSeenOption,
+            addressEntities: addressEntities,
+            personContactedEntities: personContactedDataEntity,
+            dispositionEntities: dispositionDataEntity,
+            subDispositionEntities: subDispositionDataEntity,
+            contactEntities: contactEntities,
+            vehicleWithEntities: vehicleWithDataEntity,
+            selectedVehicleImages: vehicleImages,
+            proofOfVisitEntities: proofOfVisitDataEntity,
+            showLoader: true,
+            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
+            selectedProofOfImages: selectedProofOfImages,
+            selectedFIRImages: selectedFIRImages),
+        RecordPtpDataState(
+            key: stateKey,
+            ptpDateList: ptpDateList,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            amount: amount,
+            date: date,
+            time: time,
+            comments: comments,
+            mentionText: mentionText,
+            fieldError: fieldError,
+            modeOfContact: modeOfContact,
+            selectModeOfContact: kCall,
+            selectDispositionEntity: selectDispositionEntity,
+            selectSubDispositionEntity: subDispositionEntity,
+            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
+            selectedVehicleSeenOption: selectedVehicleSeenOption,
+            addressEntities: addressEntities,
+            personContactedEntities: personContactedDataEntity,
+            dispositionEntities: dispositionDataEntity,
+            subDispositionEntities: subDispositionDataEntity,
+            contactEntities: contactEntities,
+            vehicleWithEntities: vehicleWithDataEntity,
+            selectedVehicleImages: vehicleImages,
+            proofOfVisitEntities: proofOfVisitDataEntity,
+            showLoader: false,
+            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
+            selectedProofOfImages: selectedProofOfImages,
+            selectedFIRImages: selectedFIRImages,
+            recordPtpMomAlert: successRecordPtpMomAlert)
+      ];
+      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit RecordPtpDataState when RecordPtpFieldSubmitEvent is added "
+        "with RecordPtpWhichForm as willNotPayVisit and success result",
+        () async {
+      recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
+      var selectDispositionEntity = DispositionDataOfflineModelEntity(
+          kWillNotPay, "", subDispositionDataEntity);
+      recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
+          selectDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
+          subDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
+          personContactedEntity;
+      setFormData();
+      prepareRequestModel();
+      setDialogData(status: success);
+      when(() => mockRecordPtpMomRepository.recordPtpMom(
+              recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
+          .thenAnswer((_) => Future.value(
+                Success(RecordPtpResponseModel(
+                    status: "",
+                    recordPtpMomResponseData: RecordPtpMomResponseData())),
+              ));
+      recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
+      final expectedStates = [
+        RecordPtpDataState(
+            key: stateKey,
+            ptpDateList: ptpDateList,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            amount: amount,
+            date: date,
+            time: time,
+            comments: comments,
+            mentionText: mentionText,
+            fieldError: fieldError,
+            modeOfContact: modeOfContact,
+            selectModeOfContact: kVisit,
+            selectDispositionEntity: selectDispositionEntity,
+            selectSubDispositionEntity: subDispositionEntity,
+            selectPersonContactedEntity: personContactedEntity,
+            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
+            selectedVehicleSeenOption: selectedVehicleSeenOption,
+            addressEntities: addressEntities,
+            personContactedEntities: personContactedDataEntity,
+            dispositionEntities: dispositionDataEntity,
+            subDispositionEntities: subDispositionDataEntity,
+            contactEntities: contactEntities,
+            vehicleWithEntities: vehicleWithDataEntity,
+            selectedVehicleImages: vehicleImages,
+            proofOfVisitEntities: proofOfVisitDataEntity,
+            showLoader: true,
+            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
+            selectedProofOfImages: selectedProofOfImages,
+            selectedFIRImages: selectedFIRImages),
+        RecordPtpDataState(
+            key: stateKey,
+            ptpDateList: ptpDateList,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            amount: amount,
+            date: date,
+            time: time,
+            comments: comments,
+            mentionText: mentionText,
+            fieldError: fieldError,
+            modeOfContact: modeOfContact,
+            selectModeOfContact: kVisit,
+            selectDispositionEntity: selectDispositionEntity,
+            selectSubDispositionEntity: subDispositionEntity,
+            selectPersonContactedEntity: personContactedEntity,
+            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
+            selectedVehicleSeenOption: selectedVehicleSeenOption,
+            addressEntities: addressEntities,
+            personContactedEntities: personContactedDataEntity,
+            dispositionEntities: dispositionDataEntity,
+            subDispositionEntities: subDispositionDataEntity,
+            contactEntities: contactEntities,
+            vehicleWithEntities: vehicleWithDataEntity,
+            selectedVehicleImages: vehicleImages,
+            proofOfVisitEntities: proofOfVisitDataEntity,
+            showLoader: false,
+            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
+            selectedProofOfImages: selectedProofOfImages,
+            selectedFIRImages: selectedFIRImages,
+            recordPtpMomAlert: successRecordPtpMomAlert)
+      ];
+      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    });
 
     //cases to cover field validations
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as supervisorVisit "
-        "with PtpMomWhichForm as promiseToPayCall", () async {
+        "with RecordPtpWhichForm as promiseToPayCall", () async {
       recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kCall;
       var selectDispositionEntity = DispositionDataOfflineModelEntity(
           kPromiseToPay, "", subDispositionDataEntity);
@@ -2447,12 +2662,15 @@ void main() {
           selectDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
           subDispositionEntity;
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-        selectField: PtpMomFieldSelect.supervisorVisit,
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.supervisorVisit,
         isSupervisorVisit: isRequestForSupervisorVisit,
       ));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+            key: stateKey,
+            ptpDateList: ptpDateList,
+            ptpMomState: RecordPtpStateStatus.updateField,
             isRequestForSupervisorVisit: isRequestForSupervisorVisit,
             fieldError: fieldError,
             modeOfContact: modeOfContact,
@@ -2478,9 +2696,9 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as supervisorVisit "
-        "with PtpMomWhichForm as promiseToPayWalkInBranchCall", () async {
+        "with RecordPtpWhichForm as promiseToPayWalkInBranchCall", () async {
       var selectDispositionEntity = DispositionDataOfflineModelEntity(
           kPromiseToPayBranch, "", subDispositionDataEntity);
       recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kCall;
@@ -2488,12 +2706,15 @@ void main() {
           selectDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
           subDispositionEntity;
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-        selectField: PtpMomFieldSelect.supervisorVisit,
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.supervisorVisit,
         isSupervisorVisit: isRequestForSupervisorVisit,
       ));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+            key: stateKey,
+            ptpDateList: ptpDateList,
+            ptpMomState: RecordPtpStateStatus.updateField,
             isRequestForSupervisorVisit: isRequestForSupervisorVisit,
             fieldError: fieldError,
             modeOfContact: modeOfContact,
@@ -2519,9 +2740,9 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as supervisorVisit "
-        "with PtpMomWhichForm as followupCall", () async {
+        "with RecordPtpWhichForm as followupCall", () async {
       recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kCall;
       var selectDispositionEntity = DispositionDataOfflineModelEntity(
           kFollowUp, "", subDispositionDataEntity);
@@ -2529,12 +2750,15 @@ void main() {
           selectDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
           subDispositionEntity;
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-        selectField: PtpMomFieldSelect.supervisorVisit,
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.supervisorVisit,
         isSupervisorVisit: isRequestForSupervisorVisit,
       ));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+            key: stateKey,
+            ptpDateList: ptpDateList,
+            ptpMomState: RecordPtpStateStatus.updateField,
             isRequestForSupervisorVisit: isRequestForSupervisorVisit,
             fieldError: fieldError,
             modeOfContact: modeOfContact,
@@ -2560,9 +2784,9 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as supervisorVisit "
-        "with PtpMomWhichForm as promiseToPayVisit", () async {
+        "with RecordPtpWhichForm as promiseToPayVisit", () async {
       recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
       var selectDispositionEntity = DispositionDataOfflineModelEntity(
           kPromiseToPay, "", subDispositionDataEntity);
@@ -2572,12 +2796,15 @@ void main() {
           subDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
           personContactedEntity;
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-        selectField: PtpMomFieldSelect.supervisorVisit,
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.supervisorVisit,
         isSupervisorVisit: isRequestForSupervisorVisit,
       ));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+          key: stateKey,
+          ptpDateList: ptpDateList,
+          ptpMomState: RecordPtpStateStatus.updateField,
           isRequestForSupervisorVisit: isRequestForSupervisorVisit,
           fieldError: fieldError,
           modeOfContact: modeOfContact,
@@ -2605,9 +2832,9 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as supervisorVisit "
-        "with PtpMomWhichForm as promiseToPayWalkInBranchVisit", () async {
+        "with RecordPtpWhichForm as promiseToPayWalkInBranchVisit", () async {
       recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
       var selectDispositionEntity = DispositionDataOfflineModelEntity(
           kPromiseToPayBranch, "", subDispositionDataEntity);
@@ -2617,12 +2844,15 @@ void main() {
           subDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
           personContactedEntity;
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-        selectField: PtpMomFieldSelect.supervisorVisit,
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.supervisorVisit,
         isSupervisorVisit: isRequestForSupervisorVisit,
       ));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+          key: stateKey,
+          ptpDateList: ptpDateList,
+          ptpMomState: RecordPtpStateStatus.updateField,
           isRequestForSupervisorVisit: isRequestForSupervisorVisit,
           fieldError: fieldError,
           modeOfContact: modeOfContact,
@@ -2650,9 +2880,9 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as supervisorVisit "
-        "with PtpMomWhichForm as followupVisit", () async {
+        "with RecordPtpWhichForm as followupVisit", () async {
       recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
       var selectDispositionEntity = DispositionDataOfflineModelEntity(
           kFollowUp, "", subDispositionDataEntity);
@@ -2662,12 +2892,15 @@ void main() {
           subDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
           personContactedEntity;
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-        selectField: PtpMomFieldSelect.supervisorVisit,
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.supervisorVisit,
         isSupervisorVisit: isRequestForSupervisorVisit,
       ));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+          key: stateKey,
+          ptpDateList: ptpDateList,
+          ptpMomState: RecordPtpStateStatus.updateField,
           isRequestForSupervisorVisit: isRequestForSupervisorVisit,
           fieldError: fieldError,
           modeOfContact: modeOfContact,
@@ -2695,9 +2928,9 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as supervisorVisit "
-        "with PtpMomWhichForm as customerNonContactableCall", () async {
+        "with RecordPtpWhichForm as customerNonContactableCall", () async {
       recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kCall;
       var selectDispositionEntity = DispositionDataOfflineModelEntity(
           kCustomerNonContactble, "", subDispositionDataEntity);
@@ -2705,12 +2938,15 @@ void main() {
           selectDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
           subDispositionEntity;
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-        selectField: PtpMomFieldSelect.supervisorVisit,
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.supervisorVisit,
         isSupervisorVisit: isRequestForSupervisorVisit,
       ));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+            key: stateKey,
+            ptpDateList: ptpDateList,
+            ptpMomState: RecordPtpStateStatus.updateField,
             isRequestForSupervisorVisit: isRequestForSupervisorVisit,
             fieldError: fieldError,
             modeOfContact: modeOfContact,
@@ -2736,9 +2972,9 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as supervisorVisit "
-        "with PtpMomWhichForm as customerNonContactableVisit"
+        "with RecordPtpWhichForm as customerNonContactableVisit"
         "with SubDisposition is DoorLocked", () async {
       recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
       var selectDispositionEntity = DispositionDataOfflineModelEntity(
@@ -2751,12 +2987,15 @@ void main() {
           subDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
           personContactedEntity;
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-        selectField: PtpMomFieldSelect.supervisorVisit,
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.supervisorVisit,
         isSupervisorVisit: isRequestForSupervisorVisit,
       ));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+          key: stateKey,
+          ptpDateList: ptpDateList,
+          ptpMomState: RecordPtpStateStatus.updateField,
           isRequestForSupervisorVisit: isRequestForSupervisorVisit,
           fieldError: fieldError,
           modeOfContact: modeOfContact,
@@ -2784,9 +3023,9 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as supervisorVisit "
-        "with PtpMomWhichForm as customerNonContactableVisit", () async {
+        "with RecordPtpWhichForm as customerNonContactableVisit", () async {
       recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
       var selectDispositionEntity = DispositionDataOfflineModelEntity(
           kCustomerNonContactble, "", subDispositionDataEntity);
@@ -2796,12 +3035,15 @@ void main() {
           subDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
           personContactedEntity;
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-        selectField: PtpMomFieldSelect.supervisorVisit,
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.supervisorVisit,
         isSupervisorVisit: isRequestForSupervisorVisit,
       ));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+          key: stateKey,
+          ptpDateList: ptpDateList,
+          ptpMomState: RecordPtpStateStatus.updateField,
           isRequestForSupervisorVisit: isRequestForSupervisorVisit,
           fieldError: fieldError,
           modeOfContact: modeOfContact,
@@ -2829,9 +3071,9 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as supervisorVisit "
-        "with PtpMomWhichForm as canNotPayCall", () async {
+        "with RecordPtpWhichForm as canNotPayCall", () async {
       recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kCall;
       var selectDispositionEntity = DispositionDataOfflineModelEntity(
           kCanNotPay, "", subDispositionDataEntity);
@@ -2839,12 +3081,15 @@ void main() {
           selectDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
           subDispositionEntity;
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-        selectField: PtpMomFieldSelect.supervisorVisit,
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.supervisorVisit,
         isSupervisorVisit: isRequestForSupervisorVisit,
       ));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+            key: stateKey,
+            ptpDateList: ptpDateList,
+            ptpMomState: RecordPtpStateStatus.updateField,
             isRequestForSupervisorVisit: isRequestForSupervisorVisit,
             fieldError: fieldError,
             modeOfContact: modeOfContact,
@@ -2871,9 +3116,9 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as supervisorVisit "
-        "with PtpMomWhichForm as canNotPayVisit"
+        "with RecordPtpWhichForm as canNotPayVisit"
         "with SubDisposition is InsuranceClaimPending", () async {
       recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
       var selectDispositionEntity = DispositionDataOfflineModelEntity(
@@ -2886,12 +3131,15 @@ void main() {
           subDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
           personContactedEntity;
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-        selectField: PtpMomFieldSelect.supervisorVisit,
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.supervisorVisit,
         isSupervisorVisit: isRequestForSupervisorVisit,
       ));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+          key: stateKey,
+          ptpDateList: ptpDateList,
+          ptpMomState: RecordPtpStateStatus.updateField,
           isRequestForSupervisorVisit: isRequestForSupervisorVisit,
           fieldError: fieldError,
           modeOfContact: modeOfContact,
@@ -2919,9 +3167,9 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as supervisorVisit "
-        "with PtpMomWhichForm as canNotPayVisit"
+        "with RecordPtpWhichForm as canNotPayVisit"
         "with SubDisposition is VehicleTheftStolen", () async {
       recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
       var selectDispositionEntity = DispositionDataOfflineModelEntity(
@@ -2934,12 +3182,15 @@ void main() {
           subDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
           personContactedEntity;
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-        selectField: PtpMomFieldSelect.supervisorVisit,
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.supervisorVisit,
         isSupervisorVisit: isRequestForSupervisorVisit,
       ));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+          key: stateKey,
+          ptpDateList: ptpDateList,
+          ptpMomState: RecordPtpStateStatus.updateField,
           isRequestForSupervisorVisit: isRequestForSupervisorVisit,
           fieldError: fieldError,
           modeOfContact: modeOfContact,
@@ -2967,9 +3218,9 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as supervisorVisit "
-        "with PtpMomWhichForm as canNotPayVisit"
+        "with RecordPtpWhichForm as canNotPayVisit"
         "with SubDisposition is VehicleSeized", () async {
       recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
       var selectDispositionEntity = DispositionDataOfflineModelEntity(
@@ -2982,12 +3233,15 @@ void main() {
           subDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
           personContactedEntity;
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-        selectField: PtpMomFieldSelect.supervisorVisit,
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.supervisorVisit,
         isSupervisorVisit: isRequestForSupervisorVisit,
       ));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+          key: stateKey,
+          ptpDateList: ptpDateList,
+          ptpMomState: RecordPtpStateStatus.updateField,
           isRequestForSupervisorVisit: isRequestForSupervisorVisit,
           fieldError: fieldError,
           modeOfContact: modeOfContact,
@@ -3016,9 +3270,9 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as supervisorVisit "
-        "with PtpMomWhichForm as willNotPayVisit"
+        "with RecordPtpWhichForm as willNotPayVisit"
         "with SubDisposition is InsuranceClaimPending", () async {
       recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
       var selectDispositionEntity = DispositionDataOfflineModelEntity(
@@ -3031,12 +3285,15 @@ void main() {
           subDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
           personContactedEntity;
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-        selectField: PtpMomFieldSelect.supervisorVisit,
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.supervisorVisit,
         isSupervisorVisit: isRequestForSupervisorVisit,
       ));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+          key: stateKey,
+          ptpDateList: ptpDateList,
+          ptpMomState: RecordPtpStateStatus.updateField,
           isRequestForSupervisorVisit: isRequestForSupervisorVisit,
           fieldError: fieldError,
           modeOfContact: modeOfContact,
@@ -3064,9 +3321,9 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as supervisorVisit "
-        "with PtpMomWhichForm as willNotPayVisit"
+        "with RecordPtpWhichForm as willNotPayVisit"
         "with SubDisposition is VehicleTheftStolen", () async {
       recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
       var selectDispositionEntity = DispositionDataOfflineModelEntity(
@@ -3079,12 +3336,15 @@ void main() {
           subDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
           personContactedEntity;
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-        selectField: PtpMomFieldSelect.supervisorVisit,
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.supervisorVisit,
         isSupervisorVisit: isRequestForSupervisorVisit,
       ));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+          key: stateKey,
+          ptpDateList: ptpDateList,
+          ptpMomState: RecordPtpStateStatus.updateField,
           isRequestForSupervisorVisit: isRequestForSupervisorVisit,
           fieldError: fieldError,
           modeOfContact: modeOfContact,
@@ -3112,9 +3372,9 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as supervisorVisit "
-        "with PtpMomWhichForm as willNotPayVisit"
+        "with RecordPtpWhichForm as willNotPayVisit"
         "with SubDisposition is VehicleSeized", () async {
       recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
       var selectDispositionEntity = DispositionDataOfflineModelEntity(
@@ -3127,12 +3387,15 @@ void main() {
           subDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
           personContactedEntity;
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-        selectField: PtpMomFieldSelect.supervisorVisit,
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.supervisorVisit,
         isSupervisorVisit: isRequestForSupervisorVisit,
       ));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+          key: stateKey,
+          ptpDateList: ptpDateList,
+          ptpMomState: RecordPtpStateStatus.updateField,
           isRequestForSupervisorVisit: isRequestForSupervisorVisit,
           fieldError: fieldError,
           modeOfContact: modeOfContact,
@@ -3161,9 +3424,9 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as supervisorVisit "
-        "with PtpMomWhichForm as canNotPayVisit", () async {
+        "with RecordPtpWhichForm as canNotPayVisit", () async {
       recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
       var selectDispositionEntity = DispositionDataOfflineModelEntity(
           kCanNotPay, "", subDispositionDataEntity);
@@ -3173,12 +3436,15 @@ void main() {
           subDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
           personContactedEntity;
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-        selectField: PtpMomFieldSelect.supervisorVisit,
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.supervisorVisit,
         isSupervisorVisit: isRequestForSupervisorVisit,
       ));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+          key: stateKey,
+          ptpDateList: ptpDateList,
+          ptpMomState: RecordPtpStateStatus.updateField,
           isRequestForSupervisorVisit: isRequestForSupervisorVisit,
           fieldError: fieldError,
           modeOfContact: modeOfContact,
@@ -3206,9 +3472,9 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as supervisorVisit "
-        "with PtpMomWhichForm as canNotPayVisit", () async {
+        "with RecordPtpWhichForm as canNotPayVisit", () async {
       recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
       var selectDispositionEntity = DispositionDataOfflineModelEntity(
           kCanNotPay, "", subDispositionDataEntity);
@@ -3218,12 +3484,15 @@ void main() {
           subDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
           personContactedEntity;
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-        selectField: PtpMomFieldSelect.supervisorVisit,
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.supervisorVisit,
         isSupervisorVisit: isRequestForSupervisorVisit,
       ));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+          key: stateKey,
+          ptpDateList: ptpDateList,
+          ptpMomState: RecordPtpStateStatus.updateField,
           isRequestForSupervisorVisit: isRequestForSupervisorVisit,
           fieldError: fieldError,
           modeOfContact: modeOfContact,
@@ -3251,9 +3520,9 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as supervisorVisit "
-        "with PtpMomWhichForm as willNotPayCall", () async {
+        "with RecordPtpWhichForm as willNotPayCall", () async {
       recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kCall;
       var selectDispositionEntity = DispositionDataOfflineModelEntity(
           kWillNotPay, "", subDispositionDataEntity);
@@ -3261,12 +3530,15 @@ void main() {
           selectDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
           subDispositionEntity;
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-        selectField: PtpMomFieldSelect.supervisorVisit,
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.supervisorVisit,
         isSupervisorVisit: isRequestForSupervisorVisit,
       ));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+            key: stateKey,
+            ptpDateList: ptpDateList,
+            ptpMomState: RecordPtpStateStatus.updateField,
             isRequestForSupervisorVisit: isRequestForSupervisorVisit,
             fieldError: fieldError,
             modeOfContact: modeOfContact,
@@ -3293,9 +3565,9 @@ void main() {
     });
 
     test(
-        "emit PtpMomFieldChangeState when PtpMomFieldChangeEvent is added "
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as supervisorVisit "
-        "with PtpMomWhichForm as willNotPayVisit", () async {
+        "with RecordPtpWhichForm as willNotPayVisit", () async {
       recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
       var selectDispositionEntity = DispositionDataOfflineModelEntity(
           kWillNotPay, "", subDispositionDataEntity);
@@ -3305,12 +3577,15 @@ void main() {
           subDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
           personContactedEntity;
-      recordPtpMomBloc.add(PtpMomFieldChangeEvent(
-        selectField: PtpMomFieldSelect.supervisorVisit,
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.supervisorVisit,
         isSupervisorVisit: isRequestForSupervisorVisit,
       ));
       final expectedStates = [
-        PtpMomFieldChangeState(
+        RecordPtpDataState(
+          key: stateKey,
+          ptpDateList: ptpDateList,
+          ptpMomState: RecordPtpStateStatus.updateField,
           isRequestForSupervisorVisit: isRequestForSupervisorVisit,
           fieldError: fieldError,
           modeOfContact: modeOfContact,

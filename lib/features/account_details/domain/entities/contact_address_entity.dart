@@ -8,26 +8,38 @@ class ContactAddressEntity {
   String? type;
   bool? isAddressValid;
 
-  ContactAddressEntity(
-      {this.addressLine1,
-      this.addressLine2,
-      this.city,
-      this.state,
-      this.type,
-      this.isAddressValid});
+  ContactAddressEntity({
+    this.addressLine1,
+    this.addressLine2,
+    this.city,
+    this.state,
+    this.type,
+    this.isAddressValid,
+  });
 
-  String addessTypeName(){
-    if(type?.toLowerCase() == kOffice.toLowerCase()){
+  ContactAddressEntity copyWith() {
+    return ContactAddressEntity(
+      addressLine1: addressLine1,
+      addressLine2: addressLine2,
+      city: city,
+      state: state,
+      type: type,
+      isAddressValid: isAddressValid,
+    );
+  }
+
+  String addessTypeName() {
+    if (type?.toLowerCase() == kOffice.toLowerCase()) {
       return kOfficeCaption;
-    }else if(type?.toLowerCase() == kPermanent.toLowerCase()){
+    } else if (type?.toLowerCase() == kPermanent.toLowerCase()) {
       return kPermanentCaption;
-    }else if(type?.toLowerCase() == kCurrentAddress.toLowerCase()){
+    } else if (type?.toLowerCase() == kCurrentAddress.toLowerCase()) {
       return kCurrentAddressCaption;
-    }else if(type?.toLowerCase() == kRegistered.toLowerCase()){
+    } else if (type?.toLowerCase() == kRegistered.toLowerCase()) {
       return kRegisteredCaption;
-    }else if(type?.toLowerCase() == kBusiness.toLowerCase()){
+    } else if (type?.toLowerCase() == kBusiness.toLowerCase()) {
       return kBusinessCaption;
-    }else{
+    } else {
       return type.toString();
     }
   }

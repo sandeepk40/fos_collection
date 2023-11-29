@@ -3,18 +3,18 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import 'package:fos_collection/core/collection_enums.dart';
-import 'package:fos_collection/core/constants/app_colors.dart';
-import 'package:fos_collection/core/constants/app_strings.dart';
-import 'package:fos_collection/features/account_details/domain/entities/account_details_entity.dart';
-import 'package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart';
-import 'package:fos_collection/features/account_details/presentation/ui/components/borrower_contact_widget.dart';
-import 'package:fos_collection/features/account_details/presentation/ui/components/contact_action_item_widget.dart';
-import "package:fos_collection/features/ptp_mom/presentation/bloc/record_ptp_mom_bloc.dart";
-import "package:fos_collection/features/ptp_mom/presentation/ui/record_ptp_mom_screen.dart";
 import "package:url_launcher/url_launcher.dart";
 
-import "../../../../ptp_mom/domain/entities/hpa_number_enity.dart";
+import "../../../../../core/collection_enums.dart";
+import "../../../../../core/constants/app_colors.dart";
+import "../../../../../core/constants/app_strings.dart";
+import "../../../domain/entities/account_details_entity.dart";
+import "../../../domain/entities/borrower_details_entity.dart";
+import "borrower_contact_widget.dart";
+import "contact_action_item_widget.dart";
+import "../../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
+import "../../../../record_ptp/presentation/ui/record_ptp_screen.dart";
+import "../../../../record_ptp/domain/entities/record_ptp_hpa_search_entity.dart";
 
 class CustomerDetailsWidget extends StatelessWidget {
   final AccountDetailsEntity accountDetailsEntity;
@@ -95,7 +95,8 @@ class CustomerDetailsWidget extends StatelessWidget {
                                   .borrowerDetailsEntity!.altMobileNumber
                                   .toString();
                             }
-                            var parsedUrl = Uri.parse(kPhoneCallAction + selectedValue);
+                            var parsedUrl =
+                                Uri.parse(kPhoneCallAction + selectedValue);
                             await launchUrl(parsedUrl);
                           } else {
                             performActionOnClick(contactActionItemType!,
@@ -116,8 +117,8 @@ class CustomerDetailsWidget extends StatelessWidget {
                         // TODO: Handle this case.
                         break;
                       case ContactActionItemType.recordPTPMOM:
-                        performActionOnClick(contactActionItemType!,
-                            context, accountDetailsEntity);
+                        performActionOnClick(contactActionItemType!, context,
+                            accountDetailsEntity);
                         break;
                       case ContactActionItemType.collectPayment:
                         // TODO: Handle this case.
@@ -164,13 +165,13 @@ Future? performActionOnClick(ContactActionItemType actionItemType,
       }
     case ContactActionItemType.recordPTPMOM:
       {
-        HpaNumberEntity hpaNumberEntity =
+        RecordPtpHpaSearchEntity hpaNumberEntity =
             mapToHpaNumberEntity(accountDetailsEntity);
         return Navigator.push(context, MaterialPageRoute(builder: (context) {
           return BlocProvider(
             create: (context) =>
-                RecordPtpMomBloc(hpaNumberSearchEntity: hpaNumberEntity),
-            child: RecordPtpMomScreen(),
+                RecordPtpBloc(hpaNumberSearchEntity: hpaNumberEntity),
+            child: RecordPtpScreen(),
           );
         }));
       }
@@ -179,9 +180,9 @@ Future? performActionOnClick(ContactActionItemType actionItemType,
   }
 }
 
-HpaNumberEntity mapToHpaNumberEntity(
+RecordPtpHpaSearchEntity mapToHpaNumberEntity(
     AccountDetailsEntity accountDetailsEntity) {
-  return HpaNumberEntity(
+  return RecordPtpHpaSearchEntity(
     hpaNumber: accountDetailsEntity.hpaNumber,
     contactNumberEntity:
         accountDetailsEntity.borrowerDetailsEntity?.contactNumbers,
@@ -190,7 +191,10 @@ HpaNumberEntity mapToHpaNumberEntity(
     lineOfBusiness: accountDetailsEntity.loanDetailsEntity?.lineOfBusiness,
     contractStatus: accountDetailsEntity.loanDetailsEntity?.contractStatus,
     repoStatus: accountDetailsEntity.loanDetailsEntity?.repoStatus,
-    legalInitiated: "",//TODO: Need to add here
+    customerEmail: "", //TODO: Need to add here not coming from API
+    customerName: accountDetailsEntity.borrowerDetailsEntity?.name(),
+    clusterId: accountDetailsEntity.borrowerDetailsEntity?.clusterId,
+    legalInitiated: "", //TODO: Need to add here
   );
 }
 

@@ -193,7 +193,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                 accountDetailsData.loanDetails?.noOfInstallmentsPaid,
             //npaCategory: accountDetailsData.loanDetails?.npaCategory,
             openingDPD: accountDetailsData.loanDetails?.openingDPD,
-            rate: double.parse(accountDetailsData.loanDetails?.loanRate ?? ""),
+            rate: double.tryParse(accountDetailsData.loanDetails?.loanRate ?? ""),
             tenure: accountDetailsData.loanDetails?.loanTenure,
             totalOverdue: accountDetailsData.loanDetails?.totalOverdue,
             vehicleReleaseCharges:

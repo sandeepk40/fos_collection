@@ -4,7 +4,7 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "../../../data/model/online_call_request_model.dart";
+import "../../../../../core/constants/app_constants.dart";
 import "../../bloc/account_details_bloc.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/collection_enums.dart";
@@ -104,7 +104,7 @@ class CustomerDetailsWidget extends StatelessWidget {
                             var connectivity = NetworkConnectivityInfo();
                             if (await connectivity.isConnected()) {
                               LeadsDatabaseConnector databaseConnector =
-                                  LeadsDatabaseConnectorImpl(buildNumber: 1);
+                                  LeadsDatabaseConnectorImpl(buildNumber: databaseSchemaVersion);
                               var list = databaseConnector.queryAllLeads();
 
                               /// TODO Fetch Agent number from API and change this value
@@ -112,23 +112,7 @@ class CustomerDetailsWidget extends StatelessWidget {
                               if (validNumber(agentnumber) &&
                                   validNumber(selectedValue)) {
                                 context.read<AccountDetailsBloc>().add(
-                                        onlineCallClickEvent(
-                                            onlineCallRequestModel:
-                                                OnlineCallRequestModel(
-                                      k_number: agentnumber.length == 10
-                                          ? "+91$agentnumber"
-                                          : agentnumber,
-                                      agent_number: agentnumber.length == 10
-                                          ? "+91$agentnumber"
-                                          : agentnumber,
-                                      caller_id: agentnumber.length == 10
-                                          ? "+91$agentnumber"
-                                          : agentnumber,
-                                      customer_number:
-                                          selectedValue.length == 10
-                                              ? "+91$selectedValue"
-                                              : selectedValue,
-                                    )));
+                                        onlineCallClickEvent(customerNumber: selectedValue,agentNumber: agentnumber));
                               }
                             } else {
                               var parsedUrl =
@@ -167,6 +151,8 @@ class CustomerDetailsWidget extends StatelessWidget {
                         break;
                       case ContactActionItemType.paymentLink:
                         // TODO: Handle this case.
+                        break;
+                      default:
                         break;
                     }
                   },

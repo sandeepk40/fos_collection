@@ -3,11 +3,11 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:fos_collection/features/account_details/data/model/online_call_request_model.dart";
-import "package:fos_collection/features/account_details/presentation/bloc/account_details_bloc.dart";
+import "../../bloc/account_details_bloc.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_colors.dart";
+import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../domain/entities/borrower_details_entity.dart";
 import "custom_button.dart";
@@ -138,8 +138,8 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
     if (selectedValue == "") {
       return;
     }
-    LeadsDatabaseConnector _databaseConnector = LeadsDatabaseConnectorImpl(buildNumber: 1);
-    var list = _databaseConnector.queryAllLeads();
+    LeadsDatabaseConnector databaseConnector = LeadsDatabaseConnectorImpl(buildNumber: databaseSchemaVersion);
+    var list = databaseConnector.queryAllLeads();
     var agentnumber = list.first.mobileNumber;
     switch (actionItemType) {
       case ContactActionItemType.call:
@@ -147,13 +147,7 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
           var connectivity = NetworkConnectivityInfo();
           if (await connectivity.isConnected()) {
             if(validNumber(agentnumber) && validNumber(selectedValue)){
-            context.read<AccountDetailsBloc>().add(onlineCallClickEvent(
-                onlineCallRequestModel: OnlineCallRequestModel(
-                  k_number: agentnumber.length == 10 ? "+91"+agentnumber : agentnumber,
-                  agent_number: agentnumber.length == 10 ? "+91"+agentnumber : agentnumber,
-                  caller_id: agentnumber.length == 10 ? "+91"+agentnumber : agentnumber,
-                  customer_number: selectedValue.length == 10 ? "+91"+selectedValue : selectedValue,
-                )));
+            context.read<AccountDetailsBloc>().add(onlineCallClickEvent( agentNumber: agentnumber, customerNumber: selectedValue));
             }
           } else {
             var parsedUrl = Uri.parse(kPhoneCallAction + selectedValue);

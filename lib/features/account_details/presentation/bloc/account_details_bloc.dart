@@ -54,9 +54,15 @@ class AccountDetailsBloc
 
   FutureOr<void> _onlineCallClick(
       onlineCallClickEvent event, Emitter<AccountDetailsState> emit) async {
+    final OnlineCallRequestModel requestModel = OnlineCallRequestModel(
+    k_number: event.agentNumber.length == 10 ? "+91${event.agentNumber}" : event.agentNumber,
+    agent_number: event.agentNumber.length == 10 ? "+91${event.agentNumber}" : event.agentNumber,
+    caller_id: event.agentNumber.length == 10 ? "+91${event.agentNumber}" : event.agentNumber,
+    customer_number: event.customerNumber.length == 10 ? "+91${event.customerNumber}" : event.customerNumber,
+    );
     final OnlineCallResponseModel result =
         await accountDetailsRepository.requestOnlineCall(
-            onlineCallRequestModel: event.onlineCallRequestModel);
+            onlineCallRequestModel: requestModel);
     if (result.status?.toLowerCase() != error) {
       emit(AccountDetailsOnlineCallSuccessState(
           onlineCallResponseModel: result));

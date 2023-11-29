@@ -3,6 +3,7 @@ import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/account_details/data/datasource/remote/account_details_api.dart";
 import "package:fos_collection/features/account_details/data/model/account_details_response_model.dart";
 import "package:fos_collection/features/record_ptp/data/datasource/remote/record_ptp_api.dart";
+import "package:fos_collection/features/record_ptp/data/model/record_ptp_idempotent_res_model.dart";
 import "package:fos_collection/features/record_ptp/data/model/record_ptp_req_model.dart";
 import "package:fos_collection/features/record_ptp/data/model/record_ptp_response_model.dart";
 import "package:fos_collection/features/record_ptp/data/repository_impl/record_ptp_repository_impl.dart";
@@ -66,11 +67,12 @@ void main() {
     test("searchAccountDetailsHpaNumber Success Response", () async {
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockAccountDetailsApi.fetchAccountDetails(hpaNumber: ""))
+      when(() =>
+              mockAccountDetailsApi.fetchAccountDetails(hpaNumber: hpaNumber))
           .thenAnswer((_) => Future.value(AccountDetailsResponseModel(
               status: success, accountData: AccountData())));
       Result<RecordPtpHpaSearchEntity> result = await recordPtpMomRepositoryImpl
-          .searchAccountDetailsHpaNumber(hpaNumber: "");
+          .searchAccountDetailsHpaNumber(hpaNumber: hpaNumber);
       expect(result.status, Status.Success);
     });
 
@@ -102,15 +104,19 @@ void main() {
     });
 
     test("RecordPtpMom Success Response", () async {
-      var request = RecordPtpRequestModel(
-          contactMode: "", disposition: "", hpaNo: "", actionCode: "");
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockRecordPtpMomApi.recordPtp(
-              recordPtpMomRequestModel: request, idempotencyId: 0))
-          .thenAnswer((_) => Future.value(RecordPtpResponseModel(
+
+      when(() => mockRecordPtpMomApi.createRecordPtpUniqueIdempotentId(
+              requestType: "disposition"))
+          .thenAnswer((_) => Future.value(RecordPtpIdempotentIdResponseModel(
               status: success,
-              recordPtpMomResponseData: RecordPtpMomResponseData())));
+              data: RecordPtpIdempotentIdResponseData(idempotenetId: 0))));
+
+      when(() => mockRecordPtpMomApi.recordPtp(
+              idempotencyId: 0, requestValues: recordPtpEntity.toJson()))
+          .thenAnswer((_) => Future.value(RecordPtpResponseModel(
+              status: success, recordPtpMomResponseData: null)));
 
       Result<RecordPtpResponseModel> result = await recordPtpMomRepositoryImpl
           .recordPtpMom(recordPtpEntity: recordPtpEntity);
@@ -118,12 +124,10 @@ void main() {
     });
 
     test("RecordPtpMom Failure Response", () async {
-      var request = RecordPtpRequestModel(
-          contactMode: "", disposition: "", hpaNo: "", actionCode: "");
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockRecordPtpMomApi.recordPtp(
-              recordPtpMomRequestModel: request, idempotencyId: 0))
+      when(() => mockRecordPtpMomApi
+              .recordPtp(idempotencyId: 0, requestValues: {}))
           .thenAnswer((_) => Future.value(RecordPtpResponseModel(
               status: failure,
               recordPtpMomResponseData: RecordPtpMomResponseData())));
@@ -134,8 +138,6 @@ void main() {
     });
 
     test("RecordPtpMom Failure noInternetConnection Response", () async {
-      var request = RecordPtpRequestModel(
-          contactMode: "", disposition: "", actionCode: "", hpaNo: "");
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(false));
 

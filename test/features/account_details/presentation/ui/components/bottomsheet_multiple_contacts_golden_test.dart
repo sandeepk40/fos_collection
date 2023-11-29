@@ -22,7 +22,8 @@ void main() {
   );
 
   List<ContactNumberEntity> numbers = [];
-  numbers.add(ContactNumberEntity(phoneNumber: "9999999999", type: kMobile));
+  numbers.add(
+      ContactNumberEntity(phoneNumber: "9999999999", type: kPrimaryNumber));
   numbers.add(
       ContactNumberEntity(phoneNumber: "8888888888", type: kAlternateNumber));
   var entity = BorrowerDetailsEntity(
@@ -99,7 +100,6 @@ void main() {
             ),
             name: "Bottom Sheet for Multiple contacts onTap",
             onCreate: (scenarioWidgetKey) async {
-
               final finder = find.descendant(
                   of: find.byKey(scenarioWidgetKey),
                   matching: find.byType(Radio<String>));

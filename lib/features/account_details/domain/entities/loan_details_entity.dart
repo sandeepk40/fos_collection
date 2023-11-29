@@ -143,6 +143,11 @@ class LoanDetailsEntity {
           cellText:
               "${CommonUtils.formatAmountWithCommas(vehicleReleaseCharges ?? 0.00)}")
     ];
+    data[kCashHandlingCharges] = [
+      TableCell(
+          cellText:
+              "${CommonUtils.formatAmountWithCommas(cashHandlingCharges ?? 0.00)}")
+    ];
     data[kDueDay] = [TableCell(cellText: dueDay ?? "")];
     data[kNPACategory] = [TableCell(cellText: npaCategory ?? "")];
     data[kDisposalLossDate] = [TableCell(cellText: disposalLossDate ?? "")];

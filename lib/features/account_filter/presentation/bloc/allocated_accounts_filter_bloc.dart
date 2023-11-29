@@ -2,37 +2,151 @@ import "dart:async";
 
 import "package:bloc/bloc.dart";
 import "package:equatable/equatable.dart";
-import "../../data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
 import "package:meta/meta.dart";
-import "../../data/datasource/local/allocated_accounts_filters_db_datasource.dart";
-import "../../data/repository_imp/allocated_accounts_filters_repository_impl.dart";
+import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../domain/entities/category_entity.dart";
-import "../../domain/repositories/allocated_accounts_filters_repository.dart";
-
-
 
 part "allocated_accounts_filter_event.dart";
 part "allocated_accounts_filter_state.dart";
 
-class AllocatedAccountsFilterBloc extends Bloc<AllocatedAccountsFilterEvent, AllocatedAccountsFilterState> {
+class AllocatedAccountsFilterBloc
+    extends Bloc<AllocatedAccountsFilterEvent, FilterDataState> {
+  List<CategoryEntity>? filterDataList = [];
+  int currentSelectedFilterIndex = 0;
+  List<CategoryEntity>? selectedFilterCategories = [];
 
-  late AllocatedAccountsFiltersRepository filterRepository;
-  List<CategoryEntity>? selectedFilterList =[];
-  AllocatedAccountsFilterBloc([AllocatedAccountsFiltersRepository? filterRepositoryObject]) : super(FilterInitial()) {
-    filterRepository = filterRepositoryObject ?? AllocatedAccountsFiltersRepositoryImpl(AllocatedAccountsFiltersDataSourceImpl(), AllocatedAccountsFiltersDbDataSourceImpl());
-    on<FetchAllocatedAccountsFilterDataEvent>(_fetchAllocatedAccountsFilters);
+  AllocatedAccountsFilterBloc()
+      : super(FilterDataState(status: FilterDataStatus.initial)) {
+    on<UpdateFilterDateEvent>(_onUpdateFilterDataEvent);
+    on<UpdateSelectedCategoryEvent>(_onUpdateSelectedFilterCategoryDataEvent);
+    on<UpdateSelectedSubCategoryEvent>(
+        _onUpdateSelectedFilterSubCategoryDataEvent);
+    on<ResetFilterDataEvent>(_onResetFilterDataDataEvent);
+  }
+  FutureOr<void> _onResetFilterDataDataEvent(
+      ResetFilterDataEvent event, Emitter<FilterDataState> emit) async {
+    List<CategoryEntity>? filterCategories = _resetFilterData();
+
+    emit(FilterDataState(
+        filterList: filterCategories,
+        status: FilterDataStatus.valueUpdated,
+        currentSelectedFilterIndex: 0));
   }
 
-  FutureOr<void> _fetchAllocatedAccountsFilters(AllocatedAccountsFilterEvent event,
-      Emitter<AllocatedAccountsFilterState> emit) async {
-    emit(FilterLoadingState());
-    if(selectedFilterList?.isNotEmpty == true){
-      emit(FetchedAllocatedAccountsFilterDataState(selectedFilterList!));
-    }else {
-      List<CategoryEntity> result = await filterRepository
-          .fetchFilterData();
-      emit(FetchedAllocatedAccountsFilterDataState(result));
+  FutureOr<void> _onUpdateSelectedFilterSubCategoryDataEvent(
+      UpdateSelectedSubCategoryEvent event,
+      Emitter<FilterDataState> emit) async {
+    SubCategoryEntity? selectedSubCategory = event.selectedFilter;
+    List<CategoryEntity>? filterCategories =
+        _getUpdatedSubFilterData(selectedSubCategory);
+
+    emit(FilterDataState(
+        filterList: filterCategories,
+        status: FilterDataStatus.valueUpdated,
+        currentSelectedFilterIndex: currentSelectedFilterIndex));
+  }
+
+  List<CategoryEntity> _resetFilterData() {
+    List<CategoryEntity>? filterCategories = [];
+    if (filterDataList!.isNotEmpty) {
+      for (int idx = 0; idx < filterDataList!.length; idx++) {
+        //Sub cat
+        CategoryEntity catFilter = filterDataList![idx];
+        catFilter.filterSelectedCount = 0;
+        for (var element in catFilter.subCategories!) {
+          element.isOptionSelected = false;
+          element.isApplied = false;
+        }
+        filterCategories.add(catFilter);
+      }
     }
+    return filterCategories;
   }
 
+  List<CategoryEntity> _getUpdatedSubFilterData(
+      SubCategoryEntity? selectedSubCategory) {
+    List<CategoryEntity>? filterCategories = [];
+    int selectedCount = 0;
+    if (filterDataList!.isNotEmpty) {
+      for (int idx = 0; idx < filterDataList!.length; idx++) {
+        if (idx == currentSelectedFilterIndex) {
+          //Sub cat
+          CategoryEntity catFilter = filterDataList![idx];
+          for (var element in catFilter.subCategories!) {
+            if (element.name == selectedSubCategory?.name) {
+              element.isOptionSelected = !selectedSubCategory!.isOptionSelected;
+              element.isApplied = !selectedSubCategory.isApplied;
+              selectedCount = element.isOptionSelected
+                  ? selectedCount = selectedCount + 1
+                  : selectedCount;
+            } else {
+              if (catFilter.viewType == AllocatedAccountsConstants.SortOptionViewTypeIndex){
+                element.isOptionSelected = false;
+                element.isApplied = false;
+              }else {
+                if (element.isOptionSelected) {
+                  selectedCount = selectedCount + 1;
+                }
+              }
+            }
+          }
+          catFilter.filterSelectedCount = selectedCount;
+          filterCategories.add(catFilter);
+        } else {
+          filterCategories.add(filterDataList![idx]);
+        }
+      }
+    }
+    return filterCategories;
+  }
+
+  List<CategoryEntity> _getUpdatedFilterData(CategoryEntity? selectedCategory) {
+    List<CategoryEntity>? filterCategories = [];
+    if (filterDataList!.isNotEmpty) {
+      for (var element in filterDataList!) {
+        element.isSelected =
+            (element.name == selectedCategory?.name) ? true : false;
+        filterCategories.add(element);
+      }
+    }
+    return filterCategories;
+  }
+
+  FutureOr<void> _onUpdateSelectedFilterCategoryDataEvent(
+      UpdateSelectedCategoryEvent event, Emitter<FilterDataState> emit) async {
+    CategoryEntity? selectedCategory = event.selectedFilter;
+    int? selectedCatIndex = event.selectedIndex;
+    currentSelectedFilterIndex = event.selectedIndex!;
+
+    List<CategoryEntity>? filterCategories =
+        _getUpdatedFilterData(selectedCategory);
+
+    emit(FilterDataState(
+        filterList: filterCategories,
+        status: FilterDataStatus.valueUpdated,
+        currentSelectedFilterIndex: currentSelectedFilterIndex!));
+  }
+
+  FutureOr<void> _onUpdateFilterDataEvent(
+      UpdateFilterDateEvent event, Emitter<FilterDataState> emit) async {
+    List<CategoryEntity>? filterCategories = event.filterList;
+    filterDataList = event.filterList;
+    bool isSortOptionSelected = event.isSortOptionSelected;
+    int sortByFilterIndex = 0;
+    if (filterDataList!.isNotEmpty) {
+      for (int idx = 0; idx < filterDataList!.length; idx++) {
+        if (filterDataList![idx].viewType == 2) {
+          sortByFilterIndex = idx;
+          break;
+        }
+      }
+    }
+    int currentSelectedIndex =
+        isSortOptionSelected ? sortByFilterIndex : currentSelectedFilterIndex;
+    currentSelectedFilterIndex = currentSelectedIndex;
+    emit(FilterDataState(
+        filterList: filterCategories,
+        status: FilterDataStatus.loaded,
+        currentSelectedFilterIndex: currentSelectedIndex));
+  }
 }

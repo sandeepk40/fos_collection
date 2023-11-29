@@ -190,7 +190,18 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                         ),
                       );
                     } else {
-                      return const Expanded(child: Text(kFailedText));
+                      return Positioned.fill(
+                        child: Center(
+                          child: Text(
+                            kFailedText,
+                            style: TextStyle(
+                                color: context.getColor(
+                                  AppColor.primary_disabled_grey,
+                                ),
+                                fontSize: Constants.kSize16),
+                          ),
+                        ),
+                      );
                     }
                   },
                 ),

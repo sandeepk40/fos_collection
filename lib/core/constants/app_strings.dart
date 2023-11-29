@@ -82,6 +82,25 @@ const String kColorOfVehicle = "Color of vehicle";
 const String kManufacturingYear = "Manufacturing year";
 const String kYes = "Yes";
 const String kNo = "No";
+const String kClusterId = "CIF/Cluster ID";
+const String kName = "Name";
+const String kFatherName = "Father’s name";
+const String kPermanentAddress = "Permanent address";
+const String kCurrentAddress = "Current address";
+const String kOfficeAddress = "Office address";
+const String kMobileNumber = "Mobile number";
+const String kAltMobileNumber = "Alternate mobile number";
+const String kCustomerSegmentation = "Customer segmentation";
+const String kCustomerSegmentationSubtype = "Customer segmentation sub-type";
+const String kEntityName = "Entity Name";
+const String kConstitution = "Constitution";
+const String kRegisteredAddress = "Registered address";
+const String kPlaceOfBusinessAddress = "Place of business address";
+const String kOfficePhoneNumber = "Office phone number";
+const String kRepresentativeName = "Representative Name";
+const String kRepresentativeDesignation = "Representative designation";
+const String kRepresentativeMobileNo = "Representative mobile no.";
+const String kRepresentativeEmailId = "Representative email-ID";
 
 const String kSelectAContact = "Select one contact number";
 const String kPrimaryContact = "Primary contact no.";
@@ -94,17 +113,14 @@ const String kSMSNow = "SMS Now";
 const String kWhatsappNow = "Whatsapp Now";
 const String kPhoneCallAction = "tel://";
 
-
 //Address Types:
-const String kRegistered= "Registered";
-const String kBusiness = "Business";
-const String kOffice = "Office";
-const String kPermanent = "Permanent";
-const String kCurrentAddress = "Current";
+const String kOfficeAddressType = "OFFICE";
+const String kPermanentAddressType = "PERMANENT";
+const String kCurrentAddressType = "CURRENT";
 
-const String kFilterAndSort =   "Filter & Sort";
-const String kApply =   "Apply";
-const String kClearAll =   "Clear all";
+const String kFilterAndSort = "Filter & Sort";
+const String kApply = "Apply";
+const String kClearAll = "Clear all";
 const String kSortByKey = "sortby";
 
 const String kColumnAFC = "afc";
@@ -164,7 +180,7 @@ const String kLast3MonthsNoMovement = "Last 3 months no movement";
 const String kCcReferred = "CC Referred";
 const String kCollectionDashboard = "Collection Dashboard";
 
-const String kKeyFrequencyOfPayments ="frequencyOfPayments";
+const String kKeyFrequencyOfPayments = "frequencyOfPayments";
 const String kKeyAgeing = "ageing";
 
 const String kMonthly = "Monthly";
@@ -174,17 +190,16 @@ const String kHalfYearly = "Half-yearly";
 const String kDueDateAscending = "Due date (Ascending)";
 const String kDueDayAscending = "Due day (Ascending)";
 const String kAgeingHighToLow = "Ageing (High to low)";
-const String kTotalOverdueAmountHighToLow = "Total Overdue Amount (High to low)";
+const String kTotalOverdueAmountHighToLow =
+    "Total Overdue Amount (High to low)";
 
-const String kMapKeyCollectionStatus  = "CollectionStatus";
+const String kMapKeyCollectionStatus = "CollectionStatus";
 const String kMapKeyAgeing = "Ageing";
 const String kMapKeyRollRate = "Rollrate";
 const String kMapKeyActions = "Actions";
 const String kMapKeyFrequencyOfPayments = "frequencyOfPayments";
 const String kMapKeySortBy = "sortBy";
 const String kMapKeyRiskRating = "RiskRating";
-
-
 
 //Contact Number Types:
 const String kPrimary= "Primary";

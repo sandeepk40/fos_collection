@@ -19,8 +19,9 @@ void main() {
       padding: const EdgeInsets.only(
           left: Constants.kPadding12, right: Constants.kPadding12),
       child: SearchWidget(
-        isClearText: false,
-        searchTextController: TextEditingController(),
+          onClickSearchIcon: (searchText){
+            //TODO
+          }
       ),
     );
   }
@@ -32,8 +33,10 @@ void main() {
       padding: const EdgeInsets.only(
           left: Constants.kPadding12, right: Constants.kPadding12),
       child: SearchWidget(
-        isClearText: true,
-        searchTextController: TextEditingController(),
+        onClickSearchIcon: (searchText){
+          //TODO
+        }
+
       ),
     );
   }

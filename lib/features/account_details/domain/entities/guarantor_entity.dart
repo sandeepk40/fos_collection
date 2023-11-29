@@ -31,29 +31,31 @@ class GuarantorEntity {
 
   String name() => "${firstName ?? ""} ${middleName ?? ""} ${lastName ?? ""}";
 
-  LinkedHashMap<String, List<TableCell>> getDetails() {
+  LinkedHashMap<String, List<TableCell>> getDetails(int index) {
     LinkedHashMap<String, List<TableCell>> borrowerTableData = LinkedHashMap();
-    borrowerTableData[title ?? ""] = [TableCell(cellText: "", isHeader: true)];
-    borrowerTableData["Name"] = [TableCell(cellText: name())];
-    borrowerTableData["Permanent Address"] = [
+    borrowerTableData["${title ?? ""} $index"] = [TableCell(cellText: "", isHeader: true)];
+    borrowerTableData[kName] = [TableCell(cellText: name())];
+    borrowerTableData[kPermanentAddress] = [
       TableCell(cellText: permanentAddress?.address() ?? "")
     ];
-    borrowerTableData["Current Address"] = [
+    borrowerTableData[kCurrentAddress] = [
       TableCell(cellText: currentAddress?.address() ?? "")
     ];
-    borrowerTableData["Mobile Number"] = [
+    borrowerTableData[kMobileNumber] = [
       TableCell(cellText: mobileNumber ?? "")
     ];
     return borrowerTableData;
   }
 
   void setupAddressMobile() {
-    permanentAddress = getAddress(contactAddresses ?? [], kPermanent);
-    currentAddress = getAddress(contactAddresses ?? [], kCurrentAddress);
-    mobileNumber = getMobile(contactNumbers ?? [], kMobile);
+    permanentAddress =
+        getAddress(contactAddresses ?? [], kPermanentAddressType);
+    currentAddress = getAddress(contactAddresses ?? [], kCurrentAddressType);
+    mobileNumber = getMobile(contactNumbers ?? [], kPrimaryNumber);
   }
 
-  ContactAddressEntity getAddress(List<ContactAddressEntity> contactAddresses, String type) {
+  ContactAddressEntity getAddress(
+      List<ContactAddressEntity> contactAddresses, String type) {
     for (var address in contactAddresses) {
       if (address.type?.toLowerCase() == type.toLowerCase()) {
         return ContactAddressEntity(

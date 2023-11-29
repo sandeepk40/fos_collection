@@ -46,8 +46,8 @@ void main() {
     BorrowerDetailsEntity borrowerDetailsEntity;
     List<ContactNumberEntity> numbers = [];
     if (!isAltContactOnly) {
-      numbers
-          .add(ContactNumberEntity(phoneNumber: "9999999999", type: kMobile));
+      numbers.add(
+          ContactNumberEntity(phoneNumber: "9999999999", type: kPrimaryNumber));
     }
     if (!isSingleContact) {
       numbers.add(ContactNumberEntity(

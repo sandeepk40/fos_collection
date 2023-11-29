@@ -1,3 +1,6 @@
+import "package:database/leads/leads_database_connector.dart";
+
+import "../../../../core/constants/app_constants.dart";
 import "../datasource/remote/online_call_api.dart";
 import "../../domain/entities/contact_address_entity.dart";
 import "../../domain/entities/collateral_details_entity.dart";
@@ -243,12 +246,26 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
 
   @override
   Future<OnlineCallResponseModel> requestOnlineCall(
-      {OnlineCallRequestModel? onlineCallRequestModel}) async {
+      {String? customerNumber}) async {
     if (await networkInfo.isConnected() == false) {
       return OnlineCallResponseModel();
     }
     try {
-      OnlineCallResponseModel response = await _onlineCallApi.requestOnlineCall(onlineCallRequestModel: onlineCallRequestModel);
+      LeadsDatabaseConnector databaseConnector =
+      LeadsDatabaseConnectorImpl(
+          buildNumber: databaseSchemaVersion);
+      var list =
+      databaseConnector.queryAllLeads();
+
+      /// TODO Fetch Agent number from API and change this value
+      var agentNumber = list.length > 0 ? list.first.mobileNumber:"";
+      final OnlineCallRequestModel requestModel = OnlineCallRequestModel(
+      k_number: agentNumber.length == 10 ? "+91$agentNumber" : agentNumber,
+      agent_number: agentNumber.length == 10 ? "+91$agentNumber" : agentNumber,
+      caller_id: agentNumber.length == 10 ? "+91$agentNumber" : agentNumber,
+      customer_number: customerNumber?.length == 10 ? "+91${customerNumber??""}" : customerNumber??"",
+      );
+      OnlineCallResponseModel response = await _onlineCallApi.requestOnlineCall(onlineCallRequestModel: requestModel);
       switch (checkResponseStatus(response.status??"" .toLowerCase())) {
         case APIStatus.success:
           return response;

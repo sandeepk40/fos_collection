@@ -49,6 +49,24 @@ class AccountDetailsFailedState extends AccountDetailsState {
   List<Object> get props => [errorMessage];
 }
 
+class ShowBottomSheet extends AccountDetailsState {
+  const ShowBottomSheet(this.showBottomSheet);
+
+  final bool showBottomSheet;
+
+  @override
+  List<Object> get props => [showBottomSheet];
+}
+
+class SelectedCustomerNumber extends AccountDetailsState {
+  const SelectedCustomerNumber(this.customerNumber);
+
+  final String customerNumber;
+
+  @override
+  List<Object> get props => [customerNumber];
+}
+
 class AccountDetailsCompletedState extends AccountDetailsState {
   final AccountDetailsEntity accountDetailsEntity;
 

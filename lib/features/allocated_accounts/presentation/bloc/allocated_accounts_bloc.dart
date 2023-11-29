@@ -1,12 +1,20 @@
 import "dart:async";
 import "package:equatable/equatable.dart";
 import "package:bloc/bloc.dart";
+import "../../../../core/constants/app_strings.dart";
+import "../../../account_filter/data/datasource/local/allocated_accounts_filters_db_datasource.dart";
+import "../../../account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
+import "../../../account_filter/data/repository_imp/allocated_accounts_filters_repository_impl.dart";
+import "../../../account_filter/domain/entities/category_entity.dart";
+import "../../../account_filter/domain/repositories/allocated_accounts_filters_repository.dart";
 import "../../allocated_accounts_constants.dart";
 import "../../data/datasource/local/allocated_accounts_db_datasource.dart";
 import "../../data/datasource/remote/allocated_account_api.dart";
 import "../../data/repository_imp/allocated_accounts_repository_impl.dart";
 import "../../domain/entities/allocated_account_entity.dart";
 import "../../domain/entities/allocated_account_request_entity.dart";
+import "../../domain/entities/filter_category_entity.dart";
+import "../../domain/entities/search_filter_entity.dart";
 import "../../domain/repositories/allocated_accounts_repository.dart";
 import "../../../../network/network_service.dart";
 import "package:network/repository/models/result.dart";
@@ -16,144 +24,396 @@ part "allocated_accounts_event.dart";
 part "allocated_accounts_state.dart";
 
 class AllocatedAccountsBloc
-    extends Bloc<AllocatedAccountsEvent, AllocatedAccountsState> {
+    extends Bloc<AllocatedAccountsEvent, AllocatedAccountsWithFilterDataState> {
   late AllocatedAccountsRepository accountListingRepository;
+  late AllocatedAccountsFiltersRepository filterRepository;
 
   int currentPage = 1;
   int totalAllocatedAccounts = 0;
-  bool isApiCall = false;
   List<AllocatedAccountEntity> listAccounts = [];
-  AllocatedAccountsReqEntity? accountsReqEntity ;
+  AllocatedAccountsReqEntity? accountsReqEntity;
   bool isSearchEnabled = false;
   String? searchText;
+  List<CategoryEntity> filterMasterList = [];
+  List<SubCategoryEntity> selectedCollectionStatusList = [];
 
-  AllocatedAccountsBloc([AllocatedAccountsRepository? accountListingRepo])
-      : super(AllocatedAccountsInitialState()) {
+  AllocatedAccountsBloc(
+      [AllocatedAccountsRepository? accountListingRepo,
+      AllocatedAccountsFiltersRepository? filterRepositoryRepo])
+      : super(AllocatedAccountsWithFilterDataState(
+            status: AllocatedAccountsStatus.initial)) {
     accountListingRepository = accountListingRepo ??
         AllocatedAccountsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
             accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
-            allocatedAccountApi: AllocatedAccountApi(CollectionNetworkClient().dio));
-    on<GetAllocatedAccountsEvent>(_fetchAccountListing);
-    on<ResetAllocatedAccountListEvent>(_resetAccountListing);
+            allocatedAccountApi:
+                AllocatedAccountApi(CollectionNetworkClient().dio));
+    filterRepository = filterRepositoryRepo ??
+        AllocatedAccountsFiltersRepositoryImpl(
+            AllocatedAccountsFiltersDataSourceImpl(),
+            AllocatedAccountsFiltersDbDataSourceImpl());
+    on<GetAllocatedAccountsEvent>(_onFetchAllocatedAccountsWithFilter);
+    on<LoadMoreAllocatedAccountsEvent>(_onFetchLoadMoreAllocatedAccounts);
     on<OnSearchWidgetTapEvent>(_onTapSearchIcon);
-    on<OnSearchIconTapEvent>(_fetchAccountListingOnSearch);
+    on<OnSearchIconTapEvent>(_onFetchAllocatedAccountsOnSearch);
+    on<UpdateSelectedCollectionChipEvent>(_onCollectionChipTapped);
+    on<UpdateDataOnApplyFilterEvent>(_onApplyFilterDataUpdateEvent);
+    on<FilterRefreshEvent>(_onFilterRefreshEvent);
   }
 
-  FutureOr<void> _resetAccountListing(ResetAllocatedAccountListEvent event,
-      Emitter<AllocatedAccountsState> emit) async {
-    resetAllocatedAccountList();
-  }
-
-  FutureOr<void> _onTapSearchIcon(OnSearchWidgetTapEvent event,
-      Emitter<AllocatedAccountsState> emit) async {
-    isSearchEnabled = event.isSearchWidgetEnabled!;
-    if (event.isSearchWidgetEnabled!) {
-      emit(SearchTapState());
-    } else {
-      final Result<AllocatedAccountDataEntity> result =
-          await accountListingRepository
-              .fetchAllocatedAccounts(accountsReqEntity);
-      if (result is Success<AllocatedAccountDataEntity>) {
-        listAccounts.clear();
-        handleAllocatedAccountsSuccess(emit, result.data);
-      } else if (result is Fail) {
-        handleAllocatedAccountsFailure(emit, result as Fail);
-      }
-    }
-  }
-
-  bool shouldMakeAPICall() {
-    return currentPage == 1 || listAccounts.length < totalAllocatedAccounts;
-  }
-
-  FutureOr<void> _fetchAccountListingOnSearch(
-      OnSearchIconTapEvent event, Emitter<AllocatedAccountsState> emit) async {
-    searchText = event.searchText?.toUpperCase();
-    AllocatedAccountsReqEntity accountsReqEntity = AllocatedAccountsReqEntity(
-        pageNumber: currentPage, pageSize: 10, searchText: searchText);
-    final Result<AllocatedAccountDataEntity> result =
-        await accountListingRepository
-            .fetchAllocatedAccounts(accountsReqEntity);
-    if (result is Success<AllocatedAccountDataEntity>) {
-      listAccounts.clear();
-      emit(const AllocatedAccountsInitialState());
-      handleAllocatedAccountsSuccess(emit, result.data);
-    } else if (result is Fail) {
-      handleAllocatedAccountsFailure(emit, result as Fail);
-    }
-  }
-
-  FutureOr<void> _fetchAccountListing(GetAllocatedAccountsEvent event,
-      Emitter<AllocatedAccountsState> emit) async {
-    bool isInitial = currentPage == 1;
-    int currPage = currentPage;
-    //TODO: Not call the api again if it is already calling
-    if (isApiCall) {
-      return;
-    }
-
-    if (shouldMakeAPICall()) {
-      isApiCall = true;
-      isInitial
-          ? emit(AllocatedAccountsInitialState(isSearched: isSearchEnabled))
-          : emit(AllocatedAccountsLoadedState(
-              isSearched: isSearchEnabled,
-              listAccounts: listAccounts,
-              loadMore: true,
-              totalAllocatedAccounts: totalAllocatedAccounts));
-      accountsReqEntity = accountsReqEntity ??
-          (event.accountListingReqModel ?? AllocatedAccountsReqEntity());
-      accountsReqEntity?.pageNumber = currPage;//TODO FIX to currentPage ONCE API Team fix
-      accountsReqEntity?.pageSize = AllocatedAccountsConstants.kPageSize;
-      accountsReqEntity?.searchText = searchText;
-
-      final Result<AllocatedAccountDataEntity> result =
-          await accountListingRepository
-              .fetchAllocatedAccounts(accountsReqEntity);
-      if (result is Success<AllocatedAccountDataEntity>) {
-        handleAllocatedAccountsSuccess(emit, result.data);
-      } else if (result is Fail) {
-        handleAllocatedAccountsFailure(emit, result as Fail);
-      }
-    }
-  }
-
-  void handleAllocatedAccountsSuccess(Emitter<AllocatedAccountsState> emit,
-      AllocatedAccountDataEntity accounts) {
-    isApiCall = false;
-    totalAllocatedAccounts = accounts.totalCount ?? 0;
-    if (accounts.allocatedAccounts.isEmpty) {
-      emit(AllocatedAccountsLoadedState(
-          isSearched: isSearchEnabled,
-          listAccounts: listAccounts,
-          loadMore: false,
-          totalAllocatedAccounts: totalAllocatedAccounts));
-    } else {
-      currentPage++;
-      listAccounts.addAll(accounts.allocatedAccounts);
-      emit(AllocatedAccountsLoadedState(
-          isSearched: isSearchEnabled,
-          listAccounts: listAccounts,
-          loadMore: false,
-          totalAllocatedAccounts: totalAllocatedAccounts));
-    }
-  }
-
-  void handleAllocatedAccountsFailure(
-      Emitter<AllocatedAccountsState> emit, Fail failure) {
-    isApiCall = false;
-    emit(AllocatedAccountsErrorState(
-      failure.errorMessage ?? "",
-      isSearched: isSearchEnabled,
-    ));
-  }
-
-  void resetAllocatedAccountList() {
-    listAccounts = [];
+  //Page Load first event
+  FutureOr<void> _onFetchAllocatedAccountsWithFilter(
+      GetAllocatedAccountsEvent event,
+      Emitter<AllocatedAccountsWithFilterDataState> emit) async {
+    emit(state.copyWith(status: AllocatedAccountsStatus.loading));
     currentPage = 1;
-    totalAllocatedAccounts = 0;
-    isApiCall = false;
-    accountsReqEntity = null;
+    listAccounts.clear();
+
+    if (filterMasterList.isEmpty) {
+      List<CategoryEntity> filterList = await filterRepository.fetchFilterData();
+      //TODO Check Success/Failure
+      if (filterList.isNotEmpty) filterMasterList = filterList;
+    }
+    AllocatedAccountsReqEntity reqEntity = AllocatedAccountsReqEntity();
+    await _fetchAllocatedAccounts(emit, reqEntity);
+
+    _updateFilterAndAllocatedAccountsData(
+        emit, AllocatedAccountsStatus.success);
+  }
+
+  //Load More records
+  FutureOr<void> _onFetchLoadMoreAllocatedAccounts(
+      LoadMoreAllocatedAccountsEvent event,
+      Emitter<AllocatedAccountsWithFilterDataState> emit) async {
+    currentPage = currentPage + 1;
+    AllocatedAccountsReqEntity reqEntity = AllocatedAccountsReqEntity();
+    reqEntity.filterSortAttributes = _getSelectedFilterData(filterMasterList);
+    await _fetchAllocatedAccounts(emit, reqEntity);
+
+    _updateFilterAndAllocatedAccountsData(
+        emit, AllocatedAccountsStatus.success);
+  }
+
+  //Search Started
+  FutureOr<void> _onTapSearchIcon(OnSearchWidgetTapEvent event,
+      Emitter<AllocatedAccountsWithFilterDataState> emit) async {
+    isSearchEnabled = event.isSearchWidgetEnabled!;
+    listAccounts.clear();
+    _resetFilterMasterDataOnSearch();
+    emit(state.copyWith(
+        isSearched: !state.isSearched,
+        listAccounts: [],
+        status: AllocatedAccountsStatus.searchStarted));
+  }
+
+  //ON Search
+  FutureOr<void> _onFetchAllocatedAccountsOnSearch(OnSearchIconTapEvent event,
+      Emitter<AllocatedAccountsWithFilterDataState> emit) async {
+    searchText = event.searchText?.toUpperCase();
+    emit(state.copyWith(status: AllocatedAccountsStatus.filterSearchLoading));
+    AllocatedAccountsReqEntity reqEntity = AllocatedAccountsReqEntity();
+    reqEntity.searchText = event.searchText?.toUpperCase();
+    currentPage = 1;
+    listAccounts.clear();
+    await _fetchAllocatedAccounts(emit, reqEntity);
+    _updateFilterAndAllocatedAccountsData(emit, AllocatedAccountsStatus.success,
+        searchText: searchText!, isSearchEnabled: true);
+  }
+
+  FutureOr<void> _onCollectionChipTapped(
+      UpdateSelectedCollectionChipEvent event,
+      Emitter<AllocatedAccountsWithFilterDataState> emit) async {
+    emit(state.copyWith(status: AllocatedAccountsStatus.filterSearchLoading));
+    int selectedIndex = -1;
+    SubCategoryEntity collectionChip = event.selectedCollectionChip;
+    if (selectedCollectionStatusList.isNotEmpty) {
+      for (var index = 0;
+          index < selectedCollectionStatusList.length;
+          ++index) {
+        if (selectedCollectionStatusList[index].name == collectionChip.name) {
+          selectedIndex = index;
+          break;
+        }
+      }
+    }
+    if (selectedIndex != -1) {
+      selectedCollectionStatusList.removeAt(selectedIndex);
+    } else {
+      collectionChip.isApplied = true;
+      collectionChip.isOptionSelected = true;
+      selectedCollectionStatusList.add(collectionChip);
+    }
+    _updateMasterFilterListFromCollectionChips(selectedCollectionStatusList);
+
+    AllocatedAccountsReqEntity reqEntity = AllocatedAccountsReqEntity();
+    reqEntity.filterSortAttributes = _getSelectedFilterData(filterMasterList);
+
+    listAccounts.clear();
+    currentPage = 1;
+    await _fetchAllocatedAccounts(emit, reqEntity);
+    //Emit state
+    _updateFilterAndAllocatedAccountsData(
+      emit,
+      AllocatedAccountsStatus.success,
+    );
+  }
+
+  // on apply filters
+  FutureOr<void> _onApplyFilterDataUpdateEvent(
+      UpdateDataOnApplyFilterEvent event,
+      Emitter<AllocatedAccountsWithFilterDataState> emit) async {
+    currentPage = 1;
+    listAccounts.clear();
+    emit(state.copyWith(status: AllocatedAccountsStatus.filterSearchLoading));
+    List<CategoryEntity> filterList = event.filterData;
+    if (filterList.isNotEmpty) {
+      filterMasterList = filterList;
+    }
+    selectedCollectionStatusList.clear();
+    _updateSelectedCollectionStatusListFromMasterFilterList();
+    AllocatedAccountsReqEntity reqEntity = AllocatedAccountsReqEntity();
+    reqEntity.filterSortAttributes = _getSelectedFilterData(filterList);
+    await _fetchAllocatedAccounts(emit, reqEntity);
+    _updateFilterAndAllocatedAccountsData(
+        emit, AllocatedAccountsStatus.success);
+  }
+
+  //Filter Refresh
+  FutureOr<void> _onFilterRefreshEvent(FilterRefreshEvent event,
+      Emitter<AllocatedAccountsWithFilterDataState> emit) async {
+    _updateFilterAndAllocatedAccountsData(
+        emit, AllocatedAccountsStatus.success);
+  }
+
+  //Private function
+  FutureOr<void> _updateFilterAndAllocatedAccountsData(
+      Emitter<AllocatedAccountsWithFilterDataState> emit,
+      AllocatedAccountsStatus status,
+      {bool isSearchEnabled = false,
+      String searchText = ""}) async {
+    FilterCategoryEntity listItemSort = FilterCategoryEntity(
+        categoryName: AllocatedAccountsConstants.kSortBy,
+        filterCategoryType: FilterCategoryType.sort);
+    FilterCategoryEntity listItemFilter = FilterCategoryEntity(
+      categoryName: AllocatedAccountsConstants.kFilter,
+      filterCategoryType: FilterCategoryType.filter,
+    );
+
+    SearchFilterEntity filterModel =
+        SearchFilterEntity(filterItem: listItemFilter, sortItem: listItemSort);
+    //load more check
+    bool loadMoreStatus = (listAccounts.length < totalAllocatedAccounts);
+    List<CategoryEntity>? deepCopyData =
+        _getFilterDataDeepCopy(filterMasterList);
+    List<SubCategoryEntity> collectionStatusDataList =
+        _getCollectionStatusFromMasterFilterList(filterMasterList);
+    int selectedFilterCount = _getFilterCounts(filterMasterList);
+
+    emit(state.copyWith(
+        listAccounts: listAccounts,
+        filterListWithSelectedItems: deepCopyData,
+        collectionStatusList: collectionStatusDataList,
+        selectedFilterCount: selectedFilterCount,
+        searchFilterModel: filterModel,
+        totalAllocatedAccounts: totalAllocatedAccounts,
+        isSearched: isSearchEnabled,
+        status: status,
+        loadMore: loadMoreStatus,
+        searchText: searchText));
+  }
+
+  void _updateMasterFilterListFromCollectionChips(
+      List<SubCategoryEntity> colStatusList) {
+    if (filterMasterList.isNotEmpty) {
+      for (var catFilter in filterMasterList) {
+        if (catFilter.type == AllocatedAccountsConstants.CollectionStatusText) {
+          catFilter.filterSelectedCount = colStatusList.length;
+          for (var subFilter in catFilter.subCategories!) {
+            bool isRecordUpdated = false;
+            if (colStatusList.isNotEmpty) {
+              for (var element in colStatusList) {
+                if (subFilter.name == element.name) {
+                  subFilter.isOptionSelected = element.isOptionSelected;
+                  subFilter.isApplied = element.isApplied;
+                  isRecordUpdated = true;
+                  break;
+                }
+              }
+            }
+            if (!isRecordUpdated) {
+              subFilter.isOptionSelected = false;
+              subFilter.isApplied = false;
+            }
+          }
+          break;
+        }
+      }
+    }
+  }
+
+  Map<String, String?> _getSelectedFilterData(
+      List<CategoryEntity> selectedFilters) {
+    var selectedFilterData = <String, String?>{};
+    if (selectedFilters.isNotEmpty) {
+      for (var category in selectedFilters) {
+        category.subCategories?.forEach((element) {
+          element.isApplied = element.isOptionSelected;
+        });
+        final List<String>? subCategory = category.subCategories
+            ?.where((element) => element.isOptionSelected)
+            .toList()
+            .map((e) => _transformMap(category, e))
+            .toList();
+        if (subCategory?.isNotEmpty ?? false) {
+          var options = Uri.encodeComponent(subCategory!.join(", "));
+          selectedFilterData[category.type] = options;
+        } else {
+          selectedFilterData[category.type] = null;
+        }
+      }
+    }
+
+    return selectedFilterData;
+  }
+
+  String _transformMap(
+      CategoryEntity category, SubCategoryEntity subCategoryEntity) {
+    if (category.type.toLowerCase() == kSortByKey.toLowerCase()) {
+      return AllocatedAccountsConstants.sortQueryMap[subCategoryEntity.name] ??
+          "";
+    } else {
+      return subCategoryEntity.name;
+    }
+  }
+
+  //Allocated Accounts API Calls
+  FutureOr<void> _fetchAllocatedAccounts(
+      Emitter<AllocatedAccountsWithFilterDataState> emit,
+      AllocatedAccountsReqEntity reqEntity) async {
+    reqEntity.pageNumber = currentPage;
+    reqEntity.pageSize = AllocatedAccountsConstants.kPageSize;
+    final Result<AllocatedAccountDataEntity> result =
+        await accountListingRepository.fetchAllocatedAccounts(reqEntity);
+    if (result is Success<AllocatedAccountDataEntity>) {
+      totalAllocatedAccounts = result.data.totalCount ?? 0;
+      if (currentPage == 1) listAccounts.clear();
+      listAccounts.addAll(result.data.allocatedAccounts);
+    } else if (result is Fail) {
+      //TODO Handle exceptions
+      //  handleAllocatedAccountsFailure(emit, result as Fail);
+    }
+  }
+
+  List<SubCategoryEntity> _getCollectionStatusFromMasterFilterList(
+      List<CategoryEntity> filterMasterData) {
+    List<SubCategoryEntity> collectionStatusMasterData = filterMasterList
+        .firstWhere((element) =>
+            element.type == AllocatedAccountsConstants.CollectionStatusText)
+        .subCategories!;
+
+    List<SubCategoryEntity> collectionStatusData = [];
+    if (collectionStatusMasterData.isNotEmpty) {
+      for (var element in collectionStatusMasterData) {
+        collectionStatusData.add(SubCategoryEntity(
+            name: element.name,
+            isOptionSelected: element.isOptionSelected,
+            isApplied: element.isApplied));
+      }
+    }
+    return collectionStatusData;
+  }
+
+  int _getFilterCounts(List<CategoryEntity> filterList) {
+    int count = 0;
+    if (filterList.isNotEmpty) {
+      for (var category in filterList) {
+        if (category.viewType != 2) {
+          count = count + category.filterSelectedCount;
+        }
+      }
+    }
+
+    return count;
+  }
+
+  List<SubCategoryEntity> _getNewSubFilterCatData(
+      List<SubCategoryEntity> sourceSubList) {
+    List<SubCategoryEntity> subFilterList = [];
+    if (sourceSubList.isNotEmpty) {
+      for (var element in sourceSubList) {
+        subFilterList.add(SubCategoryEntity(
+            name: element.name,
+            isOptionSelected: element.isOptionSelected,
+            isApplied: element.isApplied));
+      }
+    }
+    return subFilterList;
+  }
+
+  List<CategoryEntity>? _getFilterDataDeepCopy(
+      List<CategoryEntity> sourceFilterList) {
+    List<CategoryEntity>? deepCopyFilterData = [];
+    if (sourceFilterList.isNotEmpty) {
+      for (var filterCat in sourceFilterList) {
+        List<SubCategoryEntity> newSubCatData =
+            _getNewSubFilterCatData(filterCat.subCategories!);
+
+        CategoryEntity newCategoryData = CategoryEntity(
+          name: filterCat.name,
+          type: filterCat.type,
+          order: filterCat.order,
+          viewType: filterCat.viewType,
+          subCategories: newSubCatData,
+        );
+        newCategoryData.filterSelectedCount = filterCat.filterSelectedCount;
+        deepCopyFilterData.add(newCategoryData);
+      }
+    }
+    return deepCopyFilterData;
+  }
+
+  List<SubCategoryEntity> _getResetSubFilterData(
+      List<SubCategoryEntity> sourceSubList) {
+    List<SubCategoryEntity> subFilterList = [];
+    if (sourceSubList.isNotEmpty) {
+      for (var element in sourceSubList) {
+        subFilterList.add(SubCategoryEntity(
+            name: element.name, isOptionSelected: false, isApplied: false));
+      }
+    }
+    return subFilterList;
+  }
+
+  void _resetFilterMasterDataOnSearch() {
+    //Reset Filter Data
+    if (filterMasterList.isNotEmpty) {
+      for (var filterCat in filterMasterList) {
+        filterCat.filterSelectedCount = 0;
+        filterCat.subCategories =
+            _getResetSubFilterData(filterCat.subCategories!);
+      }
+    }
+    //Reset Selected Collection List
+    selectedCollectionStatusList.clear();
+    isSearchEnabled = false;
+  }
+
+  void _updateSelectedCollectionStatusListFromMasterFilterList() {
+    selectedCollectionStatusList.clear();
+    if (filterMasterList.isNotEmpty) {
+      for (var catFilter in filterMasterList) {
+        if (catFilter.type == AllocatedAccountsConstants.CollectionStatusText) {
+          for (var subFilter in catFilter.subCategories!) {
+            if (subFilter.isOptionSelected) {
+              selectedCollectionStatusList.add(SubCategoryEntity(
+                  name: subFilter.name,
+                  isOptionSelected: subFilter.isOptionSelected,
+                  isApplied: subFilter.isApplied));
+            }
+          }
+          break;
+        }
+      }
+    }
   }
 }

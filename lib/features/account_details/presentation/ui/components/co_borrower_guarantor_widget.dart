@@ -39,8 +39,8 @@ class CoBorrowerGuarantorWidget extends StatelessWidget {
                 child: Column(
                   children: [
                     tableWidget.TableWidget(
-                        keyValueHash:
-                            coBorrowerGuarantorList![index].getDetails()),
+                        keyValueHash: coBorrowerGuarantorList![index]
+                            .getDetails(index + 1)),
                   ],
                 ),
               );

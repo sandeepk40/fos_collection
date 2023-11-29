@@ -45,7 +45,7 @@ class ContactAddressEntity {
   }
 
   String address() {
-    return "${addressString(addressLine1)} ${addressString(addressLine2)} ${addressString(city)} ${addressString(state, delimiter: "")}";
+    return "${addressString(addressLine1)} ${addressString(addressLine2)} ${addressString(city)} ${addressString(state, delimiter: "")}".trim();
   }
 
   String addressString(String? text, {String delimiter = ","}) {

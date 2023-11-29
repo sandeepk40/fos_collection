@@ -168,9 +168,9 @@ class RecordPtpEntity with EquatableMixin {
       "contactMode": selectModeOfContact.toString(),
       "disposition": selectDispositionEntity?.name ?? "",
       "actionCode": selectDispositionEntity?.actionCode ?? "",
-      "customerEmail": hpaNumberEntity?.customerEmail ?? "",
-      "clusterId": hpaNumberEntity?.clusterId ?? "",
-      "customerName": hpaNumberEntity?.customerName ?? "",
+      "customerEmail": hpaNumberEntity?.customerEmail?.trim() ?? "",
+      "clusterId": hpaNumberEntity?.clusterId?.trim() ?? "",
+      "customerName": hpaNumberEntity?.customerName?.trim() ?? "",
     };
 
     switch (whichCase) {

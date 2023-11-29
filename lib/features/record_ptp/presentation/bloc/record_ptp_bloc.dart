@@ -52,7 +52,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   RecordPtpEntity recordPtpMomEntity = RecordPtpEntity();
   PtpMomFieldError? fieldError;
   bool isSubmitEnable = false;
-
+  Key? stateKey;
+  List<DateTime>? ptpDateList;
   RecordPtpBloc({
     RecordPtpRepository? recordPtpMomRepository,
     RecordPtpHpaSearchEntity? hpaNumberSearchEntity,
@@ -128,7 +129,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       Emitter<RecordPtpDataState> emit, Fail failure) {
     // var counter = state.showMessageCounter;
     emit(state.copyWith(
-      key: UniqueKey(),
+      key: stateKey ?? UniqueKey(),
       showMessage: failure.errorMessage,
       // showMessageCounter: (counter + 1),
     ));
@@ -646,7 +647,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   RecordPtpDataState getCurrentFieldState() {
     return RecordPtpDataState(
-      key: UniqueKey(),
+      key: stateKey ?? UniqueKey(),
       ptpMomState: RecordPtpStateStatus.updateField,
       hpaNumberEntity: recordPtpMomEntity.hpaNumberEntity,
       modeOfContact: recordPtpMomEntity.modeOfContact,
@@ -700,7 +701,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           recordPtpMomEntity.isRequestForSupervisorVisit,
       isSubmitEnable: isSubmitEnable,
       showLoader: false,
-      ptpDateList: _getPTPDateList(),
+      ptpDateList: ptpDateList ?? _getPTPDateList(),
     );
   }
 }

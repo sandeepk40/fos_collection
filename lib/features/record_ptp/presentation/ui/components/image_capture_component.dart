@@ -357,6 +357,7 @@ class EmptyCaptureWidget extends StatelessWidget {
               height: Constants.kSize60,
               padding: EdgeInsets.all(Constants.kPadding20),
               verticalOffset: Constants.kSize5,
+              waitDuration: Duration(seconds: 5),
               preferBelow: false,
               child: Icon(
                 color: context.getColor(AppColor.secondary_blue),

@@ -124,7 +124,6 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                               vertical: Constants.kPadding12),
                           decoration: BoxDecoration(
                             color: AppColors.primaryWhite,
-                            // Color.fromRGB(249,210,216,255)
                             borderRadius: BorderRadius.circular(10),
                             boxShadow: [
                               BoxShadow(
@@ -1077,6 +1076,7 @@ class VehicleImageWidget extends StatelessWidget {
       child: ImageCaptureWidget(
         title: kVehicleImage,
         subTitle: kCaptureAdditionalVehicleImages,
+        toolTiptext: kVehicleTooltip,
         imageList: state.selectedVehicleImages,
         onCaptureSuccess: (imageList) {
           context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(

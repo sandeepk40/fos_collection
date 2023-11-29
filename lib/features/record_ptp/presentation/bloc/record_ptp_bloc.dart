@@ -433,7 +433,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       bool isVehicleValid = validateVehicleWith();
       return isSubDispositionValid &&
           isHaveYouSeenInsuranceClaimFormValid &&
-          isHaveYouSeenTheVehicleValid &&
           isVehicleValid;
     }
     return isSubDispositionValid &&
@@ -508,7 +507,10 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         bool isVehicleValid = validateVehicleWith();
         return isAmountValid && isDateValid && isAddressValid && isVehicleValid;
       }
-      return isAmountValid && isDateValid && isAddressValid;
+      return isAmountValid &&
+          isDateValid &&
+          isAddressValid &&
+          isHaveYouSeenTheVehicleValid;
     }
   }
 
@@ -537,12 +539,26 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         bool isAmountValid = validateAmount();
         bool isDateValid = validatePTPDate();
         bool isAddressValid = validateAddress();
-        bool isVehicleValid = validateVehicleWith();
-        return isAmountValid && isDateValid && isAddressValid && isVehicleValid;
+        bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
+        if (isHaveYouSeenTheVehicleValid) {
+          bool isVehicleValid = validateVehicleWith();
+          return isAmountValid &&
+              isDateValid &&
+              isAddressValid &&
+              isVehicleValid;
+        }
+        return isAmountValid &&
+            isDateValid &&
+            isAddressValid &&
+            isHaveYouSeenTheVehicleValid;
       case RecordPtpWhichForm.followupVisit:
         bool isAddressValid = validateAddress();
-        bool isVehicleValid = validateVehicleWith();
-        return isAddressValid && isVehicleValid;
+        bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
+        if (isHaveYouSeenTheVehicleValid) {
+          bool isVehicleValid = validateVehicleWith();
+          return isAddressValid && isVehicleValid;
+        }
+        return isAddressValid && isHaveYouSeenTheVehicleValid;
       case RecordPtpWhichForm.customerNonContactableCall:
         bool isSubDispositionValid = validateSubDisposition();
         bool isContactValid = validateContact();
@@ -591,9 +607,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
           if (isHaveYouSeenTheVehicleValid) {
             bool isVehicleValid = validateVehicleWith();
-            return isSubDispositionValid &&
-                isHaveYouSeenTheVehicleValid &&
-                isVehicleValid;
+            return isSubDispositionValid && isVehicleValid;
           }
           return isSubDispositionValid && isHaveYouSeenTheVehicleValid;
         }
@@ -615,9 +629,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
           if (isHaveYouSeenTheVehicleValid) {
             bool isVehicleValid = validateVehicleWith();
-            return isSubDispositionValid &&
-                isHaveYouSeenTheVehicleValid &&
-                isVehicleValid;
+            return isSubDispositionValid && isVehicleValid;
           }
           return isSubDispositionValid && isHaveYouSeenTheVehicleValid;
         }

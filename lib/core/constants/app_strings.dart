@@ -109,13 +109,11 @@ const String kVehicleImage = "Vehicle Image";
 const String kCaptureAdditionalVehicleImages =
     "Capture Additional Vehicle images";
 const String kCaptureAdditionalImages = "Capture additional images";
-const String kUploadMax4Images =
-    "You can upload max. 4 images. Delete to add more";
+const String kUploadMax4Images = "You can upload max 4 images.";
 const String kCamera = "Camera";
 const String kGallery = "Gallery";
 const String kVehicleTooltip =
-    "Capture vehicle from all sides \n(Front, back and both sides)";
-
+    "Capture vehicle for all 4 sides \n(Front, back and both sides)";
 const String kAdd = "Add";
 const String kDelete = "Delete";
 

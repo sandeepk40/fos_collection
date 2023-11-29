@@ -202,11 +202,8 @@ const String kMapKeySortBy = "sortBy";
 const String kMapKeyRiskRating = "RiskRating";
 
 //Contact Number Types:
-const String kPrimary= "Primary";
-const String kAlternateNumber = "Alternate Number";
-const String kOfficeNumber = "Office Number";
-const String kRepresentativeMobileNo = "Representative Number";
-const String kMobile = "Mobile";
+const String kPrimaryNumber = "PRIMARYMOBILENO";
+const String kAlternateNumber = "ALTERNATEMOBILENO";
 
 //Filters
 const String afcText = "AFC";

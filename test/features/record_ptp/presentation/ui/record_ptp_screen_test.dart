@@ -617,7 +617,7 @@ void main() {
                 contactAddressEntity: [],
                 contactNumberEntity: [
                   ContactNumberEntity(
-                      phoneNumber: "1234567890", type: kAlternateNumberCaption)
+                      phoneNumber: "1234567890", type: kAlternateNumber)
                 ]),
             modeOfContact: [],
             selectModeOfContact: kCall,
@@ -632,7 +632,7 @@ void main() {
             addressEntities: [],
             contactEntities: [],
             selectContactEntity: ContactNumberEntity(
-                phoneNumber: "1234567890", type: kAlternateNumberCaption),
+                phoneNumber: "1234567890", type: kAlternateNumber),
             haveYouSeenVehicleOptions: [],
             vehicleWithEntities: [],
             selectedVehicleImages: [],
@@ -664,7 +664,7 @@ void main() {
             return FcContactMobileWidget(
               listContactEntity: [
                 ContactNumberEntity(
-                    phoneNumber: "1234567890", type: kAlternateNumberCaption)
+                    phoneNumber: "1234567890", type: kAlternateNumber)
               ],
               onTapContactItem: (selectedAddress) {},
             );
@@ -683,7 +683,7 @@ void main() {
         addressLine2: "78",
         city: "Abc",
         state: "def",
-        type: kOfficeCaption);
+        type: kOfficeAddressType);
 
     try {
       // arrange

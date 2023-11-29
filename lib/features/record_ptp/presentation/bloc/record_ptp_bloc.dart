@@ -293,19 +293,19 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       case kPromiseToPay:
         dialogDetailsMap = {
           kTitle: kPtpSuccessMsgTitle,
-          kDesc: "PTP scheduled for\n$selectedDateString"
+          kDesc: "$kPTPScheduledFor\n$selectedDateString"
         };
         return dialogDetailsMap;
       case kPromiseToPayBranch:
         dialogDetailsMap = {
           kTitle: kPtpBranchSuccessMsgTitle,
-          kDesc: "PTP scheduled for\n$selectedDateString"
+          kDesc: "$kPTPScheduledFor\n$selectedDateString"
         };
         return dialogDetailsMap;
       case kFollowUp:
         dialogDetailsMap = {
           kTitle: kFollowUpSuccessMsgTitle,
-          kDesc: "Follow up scheduled for\n$selectedDateString"
+          kDesc: "$kFollowUpScheduledFor\n$selectedDateString"
         };
         return dialogDetailsMap;
       case kCanNotPay:

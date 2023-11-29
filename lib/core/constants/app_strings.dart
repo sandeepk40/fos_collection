@@ -206,6 +206,8 @@ const String kInsuranceClaimRejected = "Insurance claim rejected";
 const kUnsavedInfoWantToGoBack =
     "You have unsaved information. Are you sure you want to go back?";
 const kAlert = "Alert";
+const kPTPScheduledFor = "PTP scheduled for";
+const kFollowUpScheduledFor = "Follow up scheduled for";
 
 //Address Types:
 const String kOffice = "OFFICE";

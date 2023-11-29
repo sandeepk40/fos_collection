@@ -20,6 +20,7 @@ void main() {
             TextAreaWithCharacterCountWidget(
               maxLines: 5,
               maxLength: 100,
+              isMandatory: true,
               textEditingController: TextEditingController(),
             ));
       await tester.pumpWidgetBuilder(builder.build(),

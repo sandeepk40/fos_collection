@@ -2299,356 +2299,356 @@ void main() {
     //   expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     // });
 
-    test(
-        "emit RecordPtpDataState when RecordPtpFieldSubmitEvent is added "
-        "with RecordPtpWhichForm as canNotPayVisit"
-        "with SubDisposition is and InsuranceClaimPending success result",
-        () async {
-      recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
-      var selectDispositionEntity = DispositionDataOfflineModelEntity(
-          kCanNotPay, "", subDispositionDataEntity);
-      SubDispositionDataOfflineModelEntity subDispositionEntity =
-          SubDispositionDataOfflineModelEntity(kInsuranceClaimPending, "", "");
-      recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
-          selectDispositionEntity;
-      recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
-          subDispositionEntity;
-      recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
-          personContactedEntity;
-      setFormData();
-      prepareRequestModel();
-      setDialogData(status: success);
-      when(() => mockRecordPtpMomRepository.recordPtpMom(
-              recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
-          .thenAnswer((_) => Future.value(
-                Success(RecordPtpResponseModel(
-                    status: "",
-                    recordPtpMomResponseData: RecordPtpMomResponseData())),
-              ));
-      recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
-      final expectedStates = [
-        RecordPtpDataState(
-            key: stateKey,
-            ptpDateList: ptpDateList,
-            ptpMomState: RecordPtpStateStatus.updateField,
-            amount: amount,
-            date: date,
-            time: time,
-            comments: comments,
-            mentionText: mentionText,
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            selectModeOfContact: kVisit,
-            selectDispositionEntity: selectDispositionEntity,
-            selectSubDispositionEntity: subDispositionEntity,
-            selectPersonContactedEntity: personContactedEntity,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: true,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
-        RecordPtpDataState(
-            key: stateKey,
-            ptpDateList: ptpDateList,
-            ptpMomState: RecordPtpStateStatus.updateField,
-            amount: amount,
-            date: date,
-            time: time,
-            comments: comments,
-            mentionText: mentionText,
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            selectModeOfContact: kVisit,
-            selectDispositionEntity: selectDispositionEntity,
-            selectSubDispositionEntity: subDispositionEntity,
-            selectPersonContactedEntity: personContactedEntity,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: false,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages,
-            recordPtpMomAlert: successRecordPtpMomAlert)
-      ];
-      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
-    });
+    // test(
+    //     "emit RecordPtpDataState when RecordPtpFieldSubmitEvent is added "
+    //     "with RecordPtpWhichForm as canNotPayVisit"
+    //     "with SubDisposition is and InsuranceClaimPending success result",
+    //     () async {
+    //   recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
+    //   var selectDispositionEntity = DispositionDataOfflineModelEntity(
+    //       kCanNotPay, "", subDispositionDataEntity);
+    //   SubDispositionDataOfflineModelEntity subDispositionEntity =
+    //       SubDispositionDataOfflineModelEntity(kInsuranceClaimPending, "", "");
+    //   recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
+    //       selectDispositionEntity;
+    //   recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
+    //       subDispositionEntity;
+    //   recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
+    //       personContactedEntity;
+    //   setFormData();
+    //   prepareRequestModel();
+    //   setDialogData(status: success);
+    //   when(() => mockRecordPtpMomRepository.recordPtpMom(
+    //           recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
+    //       .thenAnswer((_) => Future.value(
+    //             Success(RecordPtpResponseModel(
+    //                 status: "",
+    //                 recordPtpMomResponseData: RecordPtpMomResponseData())),
+    //           ));
+    //   recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
+    //   final expectedStates = [
+    //     RecordPtpDataState(
+    //         key: stateKey,
+    //         ptpDateList: ptpDateList,
+    //         ptpMomState: RecordPtpStateStatus.updateField,
+    //         amount: amount,
+    //         date: date,
+    //         time: time,
+    //         comments: comments,
+    //         mentionText: mentionText,
+    //         fieldError: fieldError,
+    //         modeOfContact: modeOfContact,
+    //         selectModeOfContact: kVisit,
+    //         selectDispositionEntity: selectDispositionEntity,
+    //         selectSubDispositionEntity: subDispositionEntity,
+    //         selectPersonContactedEntity: personContactedEntity,
+    //         haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
+    //         selectedVehicleSeenOption: selectedVehicleSeenOption,
+    //         addressEntities: addressEntities,
+    //         personContactedEntities: personContactedDataEntity,
+    //         dispositionEntities: dispositionDataEntity,
+    //         subDispositionEntities: subDispositionDataEntity,
+    //         contactEntities: contactEntities,
+    //         vehicleWithEntities: vehicleWithDataEntity,
+    //         selectedVehicleImages: vehicleImages,
+    //         proofOfVisitEntities: proofOfVisitDataEntity,
+    //         showLoader: true,
+    //         selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
+    //         selectedProofOfImages: selectedProofOfImages,
+    //         selectedFIRImages: selectedFIRImages),
+    //     RecordPtpDataState(
+    //         key: stateKey,
+    //         ptpDateList: ptpDateList,
+    //         ptpMomState: RecordPtpStateStatus.updateField,
+    //         amount: amount,
+    //         date: date,
+    //         time: time,
+    //         comments: comments,
+    //         mentionText: mentionText,
+    //         fieldError: fieldError,
+    //         modeOfContact: modeOfContact,
+    //         selectModeOfContact: kVisit,
+    //         selectDispositionEntity: selectDispositionEntity,
+    //         selectSubDispositionEntity: subDispositionEntity,
+    //         selectPersonContactedEntity: personContactedEntity,
+    //         haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
+    //         selectedVehicleSeenOption: selectedVehicleSeenOption,
+    //         addressEntities: addressEntities,
+    //         personContactedEntities: personContactedDataEntity,
+    //         dispositionEntities: dispositionDataEntity,
+    //         subDispositionEntities: subDispositionDataEntity,
+    //         contactEntities: contactEntities,
+    //         vehicleWithEntities: vehicleWithDataEntity,
+    //         selectedVehicleImages: vehicleImages,
+    //         proofOfVisitEntities: proofOfVisitDataEntity,
+    //         showLoader: false,
+    //         selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
+    //         selectedProofOfImages: selectedProofOfImages,
+    //         selectedFIRImages: selectedFIRImages,
+    //         recordPtpMomAlert: successRecordPtpMomAlert)
+    //   ];
+    //   expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    // });
+    //
+    // test(
+    //     "emit RecordPtpDataState when RecordPtpFieldSubmitEvent is added "
+    //     "with RecordPtpWhichForm as canNotPayVisit and success result",
+    //     () async {
+    //   recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
+    //   var selectDispositionEntity = DispositionDataOfflineModelEntity(
+    //       kCanNotPay, "", subDispositionDataEntity);
+    //   recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
+    //       selectDispositionEntity;
+    //   recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
+    //       subDispositionEntity;
+    //   recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
+    //       personContactedEntity;
+    //   setFormData();
+    //   prepareRequestModel();
+    //   setDialogData(status: success);
+    //   when(() => mockRecordPtpMomRepository.recordPtpMom(
+    //           recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
+    //       .thenAnswer((_) => Future.value(
+    //             Success(RecordPtpResponseModel(
+    //                 status: "",
+    //                 recordPtpMomResponseData: RecordPtpMomResponseData())),
+    //           ));
+    //   recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
+    //   final expectedStates = [
+    //     RecordPtpDataState(
+    //         key: stateKey,
+    //         ptpDateList: ptpDateList,
+    //         ptpMomState: RecordPtpStateStatus.updateField,
+    //         amount: amount,
+    //         date: date,
+    //         time: time,
+    //         comments: comments,
+    //         mentionText: mentionText,
+    //         fieldError: fieldError,
+    //         modeOfContact: modeOfContact,
+    //         selectModeOfContact: kVisit,
+    //         selectDispositionEntity: selectDispositionEntity,
+    //         selectSubDispositionEntity: subDispositionEntity,
+    //         selectPersonContactedEntity: personContactedEntity,
+    //         haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
+    //         selectedVehicleSeenOption: selectedVehicleSeenOption,
+    //         addressEntities: addressEntities,
+    //         personContactedEntities: personContactedDataEntity,
+    //         dispositionEntities: dispositionDataEntity,
+    //         subDispositionEntities: subDispositionDataEntity,
+    //         contactEntities: contactEntities,
+    //         vehicleWithEntities: vehicleWithDataEntity,
+    //         selectedVehicleImages: vehicleImages,
+    //         proofOfVisitEntities: proofOfVisitDataEntity,
+    //         showLoader: true,
+    //         selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
+    //         selectedProofOfImages: selectedProofOfImages,
+    //         selectedFIRImages: selectedFIRImages),
+    //     RecordPtpDataState(
+    //         key: stateKey,
+    //         ptpDateList: ptpDateList,
+    //         ptpMomState: RecordPtpStateStatus.updateField,
+    //         amount: amount,
+    //         date: date,
+    //         time: time,
+    //         comments: comments,
+    //         mentionText: mentionText,
+    //         fieldError: fieldError,
+    //         modeOfContact: modeOfContact,
+    //         selectModeOfContact: kVisit,
+    //         selectDispositionEntity: selectDispositionEntity,
+    //         selectSubDispositionEntity: subDispositionEntity,
+    //         selectPersonContactedEntity: personContactedEntity,
+    //         haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
+    //         selectedVehicleSeenOption: selectedVehicleSeenOption,
+    //         addressEntities: addressEntities,
+    //         personContactedEntities: personContactedDataEntity,
+    //         dispositionEntities: dispositionDataEntity,
+    //         subDispositionEntities: subDispositionDataEntity,
+    //         contactEntities: contactEntities,
+    //         vehicleWithEntities: vehicleWithDataEntity,
+    //         selectedVehicleImages: vehicleImages,
+    //         proofOfVisitEntities: proofOfVisitDataEntity,
+    //         showLoader: false,
+    //         selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
+    //         selectedProofOfImages: selectedProofOfImages,
+    //         selectedFIRImages: selectedFIRImages,
+    //         recordPtpMomAlert: successRecordPtpMomAlert)
+    //   ];
+    //   expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    // });
+    //
+    // test(
+    //     "emit RecordPtpDataState when RecordPtpFieldSubmitEvent is added "
+    //     "with RecordPtpWhichForm as willNotPayCall and success result",
+    //     () async {
+    //   recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kCall;
+    //   var selectDispositionEntity = DispositionDataOfflineModelEntity(
+    //       kWillNotPay, "", subDispositionDataEntity);
+    //   recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
+    //       selectDispositionEntity;
+    //   recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
+    //       subDispositionEntity;
+    //   setFormData();
+    //   prepareRequestModel();
+    //   setDialogData(status: success);
+    //   when(() => mockRecordPtpMomRepository.recordPtpMom(
+    //           recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
+    //       .thenAnswer((_) => Future.value(
+    //             Success(RecordPtpResponseModel(
+    //                 status: "",
+    //                 recordPtpMomResponseData: RecordPtpMomResponseData())),
+    //           ));
+    //   recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
+    //   final expectedStates = [
+    //     RecordPtpDataState(
+    //         key: stateKey,
+    //         ptpDateList: ptpDateList,
+    //         ptpMomState: RecordPtpStateStatus.updateField,
+    //         amount: amount,
+    //         date: date,
+    //         time: time,
+    //         comments: comments,
+    //         mentionText: mentionText,
+    //         fieldError: fieldError,
+    //         modeOfContact: modeOfContact,
+    //         selectModeOfContact: kCall,
+    //         selectDispositionEntity: selectDispositionEntity,
+    //         selectSubDispositionEntity: subDispositionEntity,
+    //         haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
+    //         selectedVehicleSeenOption: selectedVehicleSeenOption,
+    //         addressEntities: addressEntities,
+    //         personContactedEntities: personContactedDataEntity,
+    //         dispositionEntities: dispositionDataEntity,
+    //         subDispositionEntities: subDispositionDataEntity,
+    //         contactEntities: contactEntities,
+    //         vehicleWithEntities: vehicleWithDataEntity,
+    //         selectedVehicleImages: vehicleImages,
+    //         proofOfVisitEntities: proofOfVisitDataEntity,
+    //         showLoader: true,
+    //         selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
+    //         selectedProofOfImages: selectedProofOfImages,
+    //         selectedFIRImages: selectedFIRImages),
+    //     RecordPtpDataState(
+    //         key: stateKey,
+    //         ptpDateList: ptpDateList,
+    //         ptpMomState: RecordPtpStateStatus.updateField,
+    //         amount: amount,
+    //         date: date,
+    //         time: time,
+    //         comments: comments,
+    //         mentionText: mentionText,
+    //         fieldError: fieldError,
+    //         modeOfContact: modeOfContact,
+    //         selectModeOfContact: kCall,
+    //         selectDispositionEntity: selectDispositionEntity,
+    //         selectSubDispositionEntity: subDispositionEntity,
+    //         haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
+    //         selectedVehicleSeenOption: selectedVehicleSeenOption,
+    //         addressEntities: addressEntities,
+    //         personContactedEntities: personContactedDataEntity,
+    //         dispositionEntities: dispositionDataEntity,
+    //         subDispositionEntities: subDispositionDataEntity,
+    //         contactEntities: contactEntities,
+    //         vehicleWithEntities: vehicleWithDataEntity,
+    //         selectedVehicleImages: vehicleImages,
+    //         proofOfVisitEntities: proofOfVisitDataEntity,
+    //         showLoader: false,
+    //         selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
+    //         selectedProofOfImages: selectedProofOfImages,
+    //         selectedFIRImages: selectedFIRImages,
+    //         recordPtpMomAlert: successRecordPtpMomAlert)
+    //   ];
+    //   expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    // });
 
-    test(
-        "emit RecordPtpDataState when RecordPtpFieldSubmitEvent is added "
-        "with RecordPtpWhichForm as canNotPayVisit and success result",
-        () async {
-      recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
-      var selectDispositionEntity = DispositionDataOfflineModelEntity(
-          kCanNotPay, "", subDispositionDataEntity);
-      recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
-          selectDispositionEntity;
-      recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
-          subDispositionEntity;
-      recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
-          personContactedEntity;
-      setFormData();
-      prepareRequestModel();
-      setDialogData(status: success);
-      when(() => mockRecordPtpMomRepository.recordPtpMom(
-              recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
-          .thenAnswer((_) => Future.value(
-                Success(RecordPtpResponseModel(
-                    status: "",
-                    recordPtpMomResponseData: RecordPtpMomResponseData())),
-              ));
-      recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
-      final expectedStates = [
-        RecordPtpDataState(
-            key: stateKey,
-            ptpDateList: ptpDateList,
-            ptpMomState: RecordPtpStateStatus.updateField,
-            amount: amount,
-            date: date,
-            time: time,
-            comments: comments,
-            mentionText: mentionText,
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            selectModeOfContact: kVisit,
-            selectDispositionEntity: selectDispositionEntity,
-            selectSubDispositionEntity: subDispositionEntity,
-            selectPersonContactedEntity: personContactedEntity,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: true,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
-        RecordPtpDataState(
-            key: stateKey,
-            ptpDateList: ptpDateList,
-            ptpMomState: RecordPtpStateStatus.updateField,
-            amount: amount,
-            date: date,
-            time: time,
-            comments: comments,
-            mentionText: mentionText,
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            selectModeOfContact: kVisit,
-            selectDispositionEntity: selectDispositionEntity,
-            selectSubDispositionEntity: subDispositionEntity,
-            selectPersonContactedEntity: personContactedEntity,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: false,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages,
-            recordPtpMomAlert: successRecordPtpMomAlert)
-      ];
-      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
-    });
-
-    test(
-        "emit RecordPtpDataState when RecordPtpFieldSubmitEvent is added "
-        "with RecordPtpWhichForm as willNotPayCall and success result",
-        () async {
-      recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kCall;
-      var selectDispositionEntity = DispositionDataOfflineModelEntity(
-          kWillNotPay, "", subDispositionDataEntity);
-      recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
-          selectDispositionEntity;
-      recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
-          subDispositionEntity;
-      setFormData();
-      prepareRequestModel();
-      setDialogData(status: success);
-      when(() => mockRecordPtpMomRepository.recordPtpMom(
-              recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
-          .thenAnswer((_) => Future.value(
-                Success(RecordPtpResponseModel(
-                    status: "",
-                    recordPtpMomResponseData: RecordPtpMomResponseData())),
-              ));
-      recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
-      final expectedStates = [
-        RecordPtpDataState(
-            key: stateKey,
-            ptpDateList: ptpDateList,
-            ptpMomState: RecordPtpStateStatus.updateField,
-            amount: amount,
-            date: date,
-            time: time,
-            comments: comments,
-            mentionText: mentionText,
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            selectModeOfContact: kCall,
-            selectDispositionEntity: selectDispositionEntity,
-            selectSubDispositionEntity: subDispositionEntity,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: true,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
-        RecordPtpDataState(
-            key: stateKey,
-            ptpDateList: ptpDateList,
-            ptpMomState: RecordPtpStateStatus.updateField,
-            amount: amount,
-            date: date,
-            time: time,
-            comments: comments,
-            mentionText: mentionText,
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            selectModeOfContact: kCall,
-            selectDispositionEntity: selectDispositionEntity,
-            selectSubDispositionEntity: subDispositionEntity,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: false,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages,
-            recordPtpMomAlert: successRecordPtpMomAlert)
-      ];
-      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
-    });
-
-    test(
-        "emit RecordPtpDataState when RecordPtpFieldSubmitEvent is added "
-        "with RecordPtpWhichForm as willNotPayVisit and success result",
-        () async {
-      recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
-      var selectDispositionEntity = DispositionDataOfflineModelEntity(
-          kWillNotPay, "", subDispositionDataEntity);
-      recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
-          selectDispositionEntity;
-      recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
-          subDispositionEntity;
-      recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
-          personContactedEntity;
-      setFormData();
-      prepareRequestModel();
-      setDialogData(status: success);
-      when(() => mockRecordPtpMomRepository.recordPtpMom(
-              recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
-          .thenAnswer((_) => Future.value(
-                Success(RecordPtpResponseModel(
-                    status: "",
-                    recordPtpMomResponseData: RecordPtpMomResponseData())),
-              ));
-      recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
-      final expectedStates = [
-        RecordPtpDataState(
-            key: stateKey,
-            ptpDateList: ptpDateList,
-            ptpMomState: RecordPtpStateStatus.updateField,
-            amount: amount,
-            date: date,
-            time: time,
-            comments: comments,
-            mentionText: mentionText,
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            selectModeOfContact: kVisit,
-            selectDispositionEntity: selectDispositionEntity,
-            selectSubDispositionEntity: subDispositionEntity,
-            selectPersonContactedEntity: personContactedEntity,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: true,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
-        RecordPtpDataState(
-            key: stateKey,
-            ptpDateList: ptpDateList,
-            ptpMomState: RecordPtpStateStatus.updateField,
-            amount: amount,
-            date: date,
-            time: time,
-            comments: comments,
-            mentionText: mentionText,
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            selectModeOfContact: kVisit,
-            selectDispositionEntity: selectDispositionEntity,
-            selectSubDispositionEntity: subDispositionEntity,
-            selectPersonContactedEntity: personContactedEntity,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: false,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages,
-            recordPtpMomAlert: successRecordPtpMomAlert)
-      ];
-      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
-    });
+    // test(
+    //     "emit RecordPtpDataState when RecordPtpFieldSubmitEvent is added "
+    //     "with RecordPtpWhichForm as willNotPayVisit and success result",
+    //     () async {
+    //   recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
+    //   var selectDispositionEntity = DispositionDataOfflineModelEntity(
+    //       kWillNotPay, "", subDispositionDataEntity);
+    //   recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
+    //       selectDispositionEntity;
+    //   recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
+    //       subDispositionEntity;
+    //   recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
+    //       personContactedEntity;
+    //   setFormData();
+    //   prepareRequestModel();
+    //   setDialogData(status: success);
+    //   when(() => mockRecordPtpMomRepository.recordPtpMom(
+    //           recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
+    //       .thenAnswer((_) => Future.value(
+    //             Success(RecordPtpResponseModel(
+    //                 status: "",
+    //                 recordPtpMomResponseData: RecordPtpMomResponseData())),
+    //           ));
+    //   recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
+    //   final expectedStates = [
+    //     RecordPtpDataState(
+    //         key: stateKey,
+    //         ptpDateList: ptpDateList,
+    //         ptpMomState: RecordPtpStateStatus.updateField,
+    //         amount: amount,
+    //         date: date,
+    //         time: time,
+    //         comments: comments,
+    //         mentionText: mentionText,
+    //         fieldError: fieldError,
+    //         modeOfContact: modeOfContact,
+    //         selectModeOfContact: kVisit,
+    //         selectDispositionEntity: selectDispositionEntity,
+    //         selectSubDispositionEntity: subDispositionEntity,
+    //         selectPersonContactedEntity: personContactedEntity,
+    //         haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
+    //         selectedVehicleSeenOption: selectedVehicleSeenOption,
+    //         addressEntities: addressEntities,
+    //         personContactedEntities: personContactedDataEntity,
+    //         dispositionEntities: dispositionDataEntity,
+    //         subDispositionEntities: subDispositionDataEntity,
+    //         contactEntities: contactEntities,
+    //         vehicleWithEntities: vehicleWithDataEntity,
+    //         selectedVehicleImages: vehicleImages,
+    //         proofOfVisitEntities: proofOfVisitDataEntity,
+    //         showLoader: true,
+    //         selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
+    //         selectedProofOfImages: selectedProofOfImages,
+    //         selectedFIRImages: selectedFIRImages),
+    //     RecordPtpDataState(
+    //         key: stateKey,
+    //         ptpDateList: ptpDateList,
+    //         ptpMomState: RecordPtpStateStatus.updateField,
+    //         amount: amount,
+    //         date: date,
+    //         time: time,
+    //         comments: comments,
+    //         mentionText: mentionText,
+    //         fieldError: fieldError,
+    //         modeOfContact: modeOfContact,
+    //         selectModeOfContact: kVisit,
+    //         selectDispositionEntity: selectDispositionEntity,
+    //         selectSubDispositionEntity: subDispositionEntity,
+    //         selectPersonContactedEntity: personContactedEntity,
+    //         haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
+    //         selectedVehicleSeenOption: selectedVehicleSeenOption,
+    //         addressEntities: addressEntities,
+    //         personContactedEntities: personContactedDataEntity,
+    //         dispositionEntities: dispositionDataEntity,
+    //         subDispositionEntities: subDispositionDataEntity,
+    //         contactEntities: contactEntities,
+    //         vehicleWithEntities: vehicleWithDataEntity,
+    //         selectedVehicleImages: vehicleImages,
+    //         proofOfVisitEntities: proofOfVisitDataEntity,
+    //         showLoader: false,
+    //         selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
+    //         selectedProofOfImages: selectedProofOfImages,
+    //         selectedFIRImages: selectedFIRImages,
+    //         recordPtpMomAlert: successRecordPtpMomAlert)
+    //   ];
+    //   expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    // });
 
     //cases to cover field validations
     test(

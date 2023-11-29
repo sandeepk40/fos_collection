@@ -69,15 +69,20 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
                   fontSize: 18),
             )),
         CustomRadioButton(
-          actualValue: borrowerDetailsEntity.mobileNumber.toString(),
-          label: "$kPrimaryContact\n\n${borrowerDetailsEntity.mobileNumber}",
+          actualValue: borrowerDetailsEntity.isIndividual
+              ? borrowerDetailsEntity.mobileNumber.toString()
+              : borrowerDetailsEntity.representativeMobileNo.toString(),
+          label:
+              "$kPrimaryContact\n\n${borrowerDetailsEntity.isIndividual ? borrowerDetailsEntity.mobileNumber : borrowerDetailsEntity.representativeMobileNo}",
           fontSize: 18.0,
           group: selectedValue,
           radioColor: context.getColor(AppColor.primary_black),
           textColor: context.getColor(AppColor.primary_black),
-          onPressed:()=>{
+          onPressed: () => {
             setState(() {
-              selectedValue = borrowerDetailsEntity.mobileNumber.toString();
+              selectedValue = borrowerDetailsEntity.isIndividual
+                  ? borrowerDetailsEntity.mobileNumber.toString()
+                  : borrowerDetailsEntity.representativeMobileNo.toString();
             })
           },
         ),
@@ -89,16 +94,20 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
           ),
         ),
         CustomRadioButton(
-          actualValue: borrowerDetailsEntity.altMobileNumber.toString(),
+          actualValue: borrowerDetailsEntity.isIndividual
+              ? borrowerDetailsEntity.altMobileNumber.toString()
+              : borrowerDetailsEntity.officePhoneNo,
           label:
-              "$kAlternateContact\n\n${borrowerDetailsEntity.altMobileNumber}",
+              "$kAlternateContact\n\n${borrowerDetailsEntity.isIndividual ? borrowerDetailsEntity.altMobileNumber : borrowerDetailsEntity.officePhoneNo}",
           fontSize: 18.0,
           group: selectedValue,
           radioColor: context.getColor(AppColor.primary_black),
           textColor: context.getColor(AppColor.primary_black),
-          onPressed:()=>{
+          onPressed: () => {
             setState(() {
-              selectedValue = borrowerDetailsEntity.altMobileNumber.toString();
+              selectedValue = borrowerDetailsEntity.isIndividual
+                  ? borrowerDetailsEntity.altMobileNumber.toString()
+                  : borrowerDetailsEntity.officePhoneNo.toString();
             })
           },
         ),

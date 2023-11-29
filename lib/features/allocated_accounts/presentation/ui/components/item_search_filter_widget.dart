@@ -8,26 +8,29 @@ import "../../../domain/entities/filter_category_entity.dart";
 
 class SearchFilterItem extends StatelessWidget {
   final FilterCategoryEntity filterCategory;
+  final int selectedFilterCount;
   final double borderWidth;
 
   const SearchFilterItem({
     super.key,
     required this.filterCategory,
+    this.selectedFilterCount=0,
     this.borderWidth = Constants.kSize1_2,
   });
 
   @override
   Widget build(BuildContext context) {
+    bool isFilterSelected = selectedFilterCount>0;
     return Container(
       decoration: ShapeDecoration(
-          color: !filterCategory.isSelected
+          color: !isFilterSelected
               ? context.getColor(AppColor.primary_white)
               : context.getColor(AppColor.secondary_blue),
           shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(Constants.kBorderRadius4),
               side: BorderSide(
                   width: borderWidth,
-                  color: filterCategory.isSelected
+                  color: isFilterSelected
                       ? context.getColor(AppColor.secondary_blue)
                       : context.getColor(AppColor.secondary_blue)))),
       child: Padding(
@@ -42,7 +45,7 @@ class SearchFilterItem extends StatelessWidget {
                     padding: const EdgeInsets.only(right: Constants.kPadding8),
                     child: Icon(
                       FOSIcons.filter_icon,
-                      color: filterCategory.isSelected
+                      color: isFilterSelected
                           ? context.getColor(AppColor.primary_white)
                           : context.getColor(AppColor.secondary_blue),
                       size: Constants.kSize12,
@@ -52,18 +55,18 @@ class SearchFilterItem extends StatelessWidget {
             Center(
               child: Text(filterCategory.categoryName,
                   style: AppFonts.georamaMedium14.copyWith(
-                      color: filterCategory.isSelected
+                      color: isFilterSelected
                           ? context.getColor(AppColor.primary_white)
                           : context.getColor(AppColor.secondary_blue))),
             ),
-            filterCategory.count != 0
+            selectedFilterCount > 0
                 ? Padding(
                     padding: const EdgeInsets.only(left: Constants.kPadding8),
                     child: filterCategory.filterCategoryType ==
                             FilterCategoryType.none
                         ? Center(
                             child: Text(
-                              "(${filterCategory.count})",
+                              "(${selectedFilterCount})",
                               style: AppFonts.georamaMedium14.copyWith(
                                 color:
                                     context.getColor(AppColor.secondary_blue),
@@ -80,9 +83,9 @@ class SearchFilterItem extends StatelessWidget {
                             ),
                             child: Center(
                               child: Text(
-                                filterCategory.count.toString(),
+                                selectedFilterCount.toString(),
                                 style: AppFonts.georamaMedium14.copyWith(
-                                  color: filterCategory.isSelected
+                                  color: isFilterSelected
                                       ? context
                                           .getColor(AppColor.secondary_blue)
                                       : context

@@ -41,14 +41,18 @@ class AllocatedAccountCard extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  accountListingEntity.accountName,
-                  style: AppFonts.georamaSemiBold14.copyWith(
-                      color: (accountListingEntity.caseType == CaseType.BD ||
-                              accountListingEntity.caseType == CaseType.DL ||
-                              accountListingEntity.caseType == CaseType.NPC)
-                          ? context.getColor(AppColor.primary_red)
-                          : context.getColor(AppColor.primary_dark_grey)),
+                Padding(
+                  padding: const EdgeInsets.only(right: Constants.kPadding48),
+                  child: Text(
+                    accountListingEntity.accountName,
+                    style: AppFonts.georamaSemiBold14.copyWith(
+                        color: (accountListingEntity.caseType == CaseType.BD ||
+                                accountListingEntity.caseType == CaseType.DL ||
+                                accountListingEntity.caseType == CaseType.NPC)
+                            ? context.getColor(AppColor.primary_red)
+                            : context.getColor(AppColor.primary_dark_grey)),
+
+                  ),
                 ),
                 const SizedBox(height: Constants.kPadding4),
                 KeyValueWidget("${AllocatedAccountsConstants.kHpa} ",
@@ -105,6 +109,7 @@ class AllocatedAccountCard extends StatelessWidget {
             ),
           ),
           Positioned(
+
             right: Constants.kPadding30,
             top: Constants.kPadding16,
             child: RawMaterialButton(

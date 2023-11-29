@@ -1,4 +1,4 @@
-import "package:fos_collection/core/constants/app_strings.dart";
+import "../../../../core/constants/app_strings.dart";
 
 class ContactAddressEntity {
   String? addressLine1;
@@ -29,16 +29,12 @@ class ContactAddressEntity {
   }
 
   String addessTypeName() {
-    if (type?.toLowerCase() == kOffice.toLowerCase()) {
-      return kOfficeCaption;
-    } else if (type?.toLowerCase() == kPermanent.toLowerCase()) {
-      return kPermanentCaption;
-    } else if (type?.toLowerCase() == kCurrentAddress.toLowerCase()) {
-      return kCurrentAddressCaption;
-    } else if (type?.toLowerCase() == kRegistered.toLowerCase()) {
-      return kRegisteredCaption;
-    } else if (type?.toLowerCase() == kBusiness.toLowerCase()) {
-      return kBusinessCaption;
+    if (type?.toLowerCase() == kOfficeAddressType.toLowerCase()) {
+      return kOfficeAddress;
+    } else if (type?.toLowerCase() == kPermanentAddressType.toLowerCase()) {
+      return kPermanentAddress;
+    } else if (type?.toLowerCase() == kCurrentAddressType.toLowerCase()) {
+      return kCurrentAddress;
     } else {
       return type.toString();
     }

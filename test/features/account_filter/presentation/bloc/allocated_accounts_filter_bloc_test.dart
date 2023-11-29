@@ -12,7 +12,7 @@ void main() {
 
   setUp(() {
     mockFilterRepository = MockFilterRepository();
-    filterBloc = AllocatedAccountsFilterBloc(mockFilterRepository);
+    filterBloc = AllocatedAccountsFilterBloc();
   });
 
   List<CategoryEntity> getListMainCategories() {
@@ -46,7 +46,7 @@ void main() {
       // Arrange & Act (No need to arrange or act for the initial state)
 
       // Assert
-      expect(filterBloc.state, isA<FilterInitial>());
+      expect(filterBloc.state, isA<FilterDataState>());
     });
 
     test("emits FetchedFilterDataState when FetchFilterDataEvent is added",
@@ -71,7 +71,7 @@ void main() {
         (_) => Future.value(listMainFilterCategory),
       );
       // Act
-      filterBloc.add(FetchAllocatedAccountsFilterDataEvent());
+      filterBloc.add(UpdateFilterDateEvent());
       await untilCalled(() => mockFilterRepository.fetchFilterData());
       // Assert
       verify(() => mockFilterRepository.fetchFilterData());
@@ -84,13 +84,13 @@ void main() {
       when(() => mockFilterRepository.fetchFilterData()).thenAnswer(
         (_) => Future.value(getListWithSubCategories()),
       );
-      filterBloc.selectedFilterList = getListWithSubCategories();
+      // filterBloc = getListWithSubCategories();
       // Act
       filterBloc.add(FetchAllocatedAccountsFilterDataEvent());
 
       final expectedStates = [
-        FilterLoadingState(),
-        FetchedAllocatedAccountsFilterDataState(filterBloc.selectedFilterList!),
+        FilterDataState(),
+        FilterDataState(),
       ];
       expectLater(filterBloc.stream, emitsInOrder(expectedStates));
     });
@@ -105,8 +105,8 @@ void main() {
           // Act
 
           final expectedStates = [
-            FilterLoadingState(),
-            FetchedAllocatedAccountsFilterDataState([]),
+            FilterDataState(),
+            FilterDataState(),
           ];
           expectLater(filterBloc.stream, emitsInOrder(expectedStates));
         });

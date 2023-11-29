@@ -99,6 +99,25 @@ const String kColorOfVehicle = "Color of vehicle";
 const String kManufacturingYear = "Manufacturing year";
 const String kYes = "Yes";
 const String kNo = "No";
+const String kClusterId = "CIF/Cluster ID";
+const String kName = "Name";
+const String kFatherName = "Father’s name";
+const String kPermanentAddress = "Permanent address";
+const String kCurrentAddress = "Current address";
+const String kOfficeAddress = "Office address";
+const String kMobileNumber = "Mobile number";
+const String kAltMobileNumber = "Alternate mobile number";
+const String kCustomerSegmentation = "Customer segmentation";
+const String kCustomerSegmentationSubtype = "Customer segmentation sub-type";
+const String kEntityName = "Entity Name";
+const String kConstitution = "Constitution";
+const String kRegisteredAddress = "Registered address";
+const String kPlaceOfBusinessAddress = "Place of business address";
+const String kOfficePhoneNumber = "Office phone number";
+const String kRepresentativeName = "Representative Name";
+const String kRepresentativeDesignation = "Representative designation";
+const String kRepresentativeMobileNo = "Representative mobile no.";
+const String kRepresentativeEmailId = "Representative email-ID";
 
 const String FILTER_AND_SORT = "Filter & Sort";
 const String APPLY = "Apply";
@@ -210,17 +229,9 @@ const kPTPScheduledFor = "PTP scheduled for";
 const kFollowUpScheduledFor = "Follow up scheduled for";
 
 //Address Types:
-const String kOffice = "OFFICE";
-const String kPermanent = "PERMANENT";
-const String kCurrentAddress = "CURRENT";
-const String kRegistered = "Registered";
-const String kBusiness = "Business";
-
-const String kOfficeCaption = "Office Address";
-const String kPermanentCaption = "Permanent Address";
-const String kCurrentAddressCaption = "Current Address";
-const String kRegisteredCaption = "Registered Address";
-const String kBusinessCaption = "Business Address";
+const String kOfficeAddressType = "OFFICE";
+const String kPermanentAddressType = "PERMANENT";
+const String kCurrentAddressType = "CURRENT";
 
 const String kFilterAndSort = "Filter & Sort";
 const String kApply = "Apply";
@@ -305,17 +316,12 @@ const String kMapKeySortBy = "sortBy";
 const String kMapKeyRiskRating = "RiskRating";
 
 //Contact Number Types:
-const String kOfficeNumber = "Office Number";
-const String kRepresentativeMobileNo = "Representative Number";
-const String kPrimary = "PRIMARYMOBILENO";
-const String kAlternateNumber = "ALTERNATEMOBILENO";
-const String kMobile = "Mobile";
+// const String kOfficeNumber = "Office Number";
+// const String kRepresentativeMobileNo = "Representative Number";
+// const String kPrimary = "PRIMARYMOBILENO";
 
-const String kPrimaryCaption = "Primary mobile number";
-const String kAlternateNumberCaption = "Alternate Mobile number";
-const String kMobileCaption = "Mobile number";
-const String kOfficeNumberCaption = "Office Number";
-const String kRepresentativeMobileNoCaption = "Representative Number";
+const String kPrimaryNumber = "PRIMARYMOBILENO";
+const String kAlternateNumber = "ALTERNATEMOBILENO";
 
 //Filters
 const String afcText = "AFC";

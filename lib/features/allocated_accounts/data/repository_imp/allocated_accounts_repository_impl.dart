@@ -55,14 +55,22 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
           accountListingReqModel: accountListingReqModel));
     }
     try {
-          var valueCollectionStatus = accountListingReqModel?.filterSortAttributes?[kMapKeyCollectionStatus];
-          var valueAgeing = accountListingReqModel?.filterSortAttributes?[kMapKeyAgeing];
-          var valueRollRate = accountListingReqModel?.filterSortAttributes?[kMapKeyRollRate];
-          var valueActions = accountListingReqModel?.filterSortAttributes?[kMapKeyActions];
-          var valueFrequencyOfPayments = accountListingReqModel?.filterSortAttributes?[kMapKeyFrequencyOfPayments];
-          var valueSortBy = accountListingReqModel?.filterSortAttributes?[kMapKeySortBy];
-          var valueRiskRating = accountListingReqModel?.filterSortAttributes?[kMapKeyRiskRating];
-
+      var valueCollectionStatus = accountListingReqModel
+          ?.filterSortAttributes?[kMapKeyCollectionStatus];
+      var valueAgeing =
+          accountListingReqModel?.filterSortAttributes?[kMapKeyAgeing];
+      var valueRollRate =
+          accountListingReqModel?.filterSortAttributes?[kMapKeyRollRate];
+      var valueActions =
+          accountListingReqModel?.filterSortAttributes?[kMapKeyActions];
+      var valueFrequencyOfPayments = accountListingReqModel
+          ?.filterSortAttributes?[kMapKeyFrequencyOfPayments];
+      var valueSortBy =
+          accountListingReqModel?.filterSortAttributes?[kMapKeySortBy];
+      var valueRiskRating =
+          accountListingReqModel?.filterSortAttributes?[kMapKeyRiskRating];
+      String sortOrder =
+          AllocatedAccountsConstants.sortOrderMap[valueSortBy] ?? "";
       AllocatedAccountRespModel response =
           await _allocatedAccountApi.fetchAllocatedAccounts(
               pageNumber: accountListingReqModel?.pageNumber,
@@ -74,7 +82,8 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
               frequencyOfPayments: valueFrequencyOfPayments,
               riskRating: valueRiskRating,
               sortBy: valueSortBy,
-              searchText: accountListingReqModel?.searchText);
+              searchText: accountListingReqModel?.searchText,
+              sortOrder: sortOrder);
 
       switch (checkResponseStatus(response.status)) {
         case APIStatus.success:
@@ -126,8 +135,9 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
         .map((account) => AllocatedAccountEntity(
             loanAccountNumber: account.loanAccountNumber,
             accountName: account.firstName.toString() +
-                (account.middleName ?? "") +
-                account.lastName! ?? "",
+                    (account.middleName ?? "") +
+                    account.lastName! ??
+                "",
             amount: CommonUtils.formatAmountWithCommas(
                 (account.accountStatus.toString() == CaseType.DL.name)
                     ? account.disposalLossAmount != null

@@ -1,4 +1,4 @@
-import "package:fos_collection/core/constants/app_strings.dart";
+import "../../../../core/constants/app_strings.dart";
 
 class ContactNumberEntity {
   String? phoneNumber;
@@ -16,16 +16,10 @@ class ContactNumberEntity {
   }
 
   String contactTypeName() {
-    if (type?.toLowerCase() == kOfficeNumber.toLowerCase()) {
-      return kOfficeNumberCaption;
-    } else if (type?.toLowerCase() == kRepresentativeMobileNo.toLowerCase()) {
-      return kRepresentativeMobileNoCaption;
-    } else if (type?.toLowerCase() == kPrimary.toLowerCase()) {
-      return kPrimaryCaption;
+    if (type?.toLowerCase() == kPrimaryNumber.toLowerCase()) {
+      return kMobileNumber;
     } else if (type?.toLowerCase() == kAlternateNumber.toLowerCase()) {
-      return kAlternateNumberCaption;
-    } else if (type?.toLowerCase() == kMobile.toLowerCase()) {
-      return kMobileCaption;
+      return kAltMobileNumber;
     } else {
       return type.toString();
     }

@@ -79,21 +79,26 @@ class CustomerDetailsWidget extends StatelessWidget {
                           if (checkForSingleContact(
                               accountDetailsEntity.borrowerDetailsEntity)) {
                             var selectedValue;
-                            if (accountDetailsEntity
-                                .borrowerDetailsEntity!.mobileNumber
-                                .toString()
-                                .isNotEmpty) {
-                              selectedValue = accountDetailsEntity
-                                  .borrowerDetailsEntity!.mobileNumber
-                                  .toString();
-                            }
-                            if (accountDetailsEntity
-                                .borrowerDetailsEntity!.altMobileNumber
-                                .toString()
-                                .isNotEmpty) {
-                              selectedValue = accountDetailsEntity
-                                  .borrowerDetailsEntity!.altMobileNumber
-                                  .toString();
+                            var item =
+                                accountDetailsEntity.borrowerDetailsEntity ??
+                                    BorrowerDetailsEntity();
+                            if (item?.isIndividual == true) {
+                              if (item.mobileNumber.toString().isNotEmpty) {
+                                selectedValue = item.mobileNumber.toString();
+                              }
+                              if (item.altMobileNumber.toString().isNotEmpty) {
+                                selectedValue = item.altMobileNumber.toString();
+                              }
+                            } else {
+                              if (item.representativeMobileNo
+                                  .toString()
+                                  .isNotEmpty) {
+                                selectedValue =
+                                    item.representativeMobileNo.toString();
+                              }
+                              if (item.officePhoneNo.toString().isNotEmpty) {
+                                selectedValue = item.officePhoneNo.toString();
+                              }
                             }
                             var parsedUrl =
                                 Uri.parse(kPhoneCallAction + selectedValue);
@@ -144,13 +149,16 @@ class CustomerDetailsWidget extends StatelessWidget {
   }
 }
 
-Future? performActionOnClick(ContactActionItemType actionItemType,
+Future<dynamic>? performActionOnClick(ContactActionItemType actionItemType,
     BuildContext context, AccountDetailsEntity accountDetailsEntity) {
   switch (actionItemType) {
     case ContactActionItemType.sms:
     case ContactActionItemType.whatsApp:
     case ContactActionItemType.call:
       {
+        if (accountDetailsEntity.borrowerDetailsEntity == null) {
+          break;
+        }
         return showModalBottomSheet(
           shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.only(
@@ -200,11 +208,24 @@ RecordPtpHpaSearchEntity mapToHpaNumberEntity(
 
 bool checkForSingleContact(BorrowerDetailsEntity? borrowerDetailsEntity) {
   int contactCount = 0;
-  if (borrowerDetailsEntity!.mobileNumber.toString().isEmpty) {
-    contactCount++;
-  }
-  if (borrowerDetailsEntity.altMobileNumber.toString().isEmpty) {
-    contactCount++;
+  if (borrowerDetailsEntity?.isIndividual == true) {
+    var mobileNumber = borrowerDetailsEntity?.mobileNumber ?? "";
+    var altNumber = borrowerDetailsEntity?.altMobileNumber ?? "";
+    if (mobileNumber.isNotEmpty) {
+      contactCount++;
+    }
+    if (altNumber.isNotEmpty) {
+      contactCount++;
+    }
+  } else {
+    var mobileNumber = borrowerDetailsEntity?.representativeMobileNo ?? "";
+    var altNumber = borrowerDetailsEntity?.officePhoneNo ?? "";
+    if (mobileNumber.isNotEmpty) {
+      contactCount++;
+    }
+    if (altNumber.isNotEmpty) {
+      contactCount++;
+    }
   }
   return contactCount == 1 ? true : false;
 }

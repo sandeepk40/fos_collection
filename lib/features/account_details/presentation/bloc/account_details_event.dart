@@ -15,7 +15,8 @@ class GetAccountDetailsEvent extends AccountDetailsEvent {
 
 class DecideOnlineCall extends AccountDetailsEvent {
   final BorrowerDetailsEntity? borrowerDetailsEntity;
-  const DecideOnlineCall({required this.borrowerDetailsEntity});
+  final ContactActionItemType? contactActionItemType;
+  const DecideOnlineCall({required this.borrowerDetailsEntity, required this.contactActionItemType});
 }
 
 class OnlineCallClickEvent extends AccountDetailsEvent {

@@ -4,6 +4,7 @@ import "package:bloc/bloc.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/foundation.dart";
 import "package:url_launcher/url_launcher.dart";
+import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../data/datasource/remote/online_call_api.dart";
 import "../../data/model/online_call_response_model.dart";
@@ -81,10 +82,10 @@ class AccountDetailsBloc
           kPhoneCallAction + selectedValue);
       await launchUrl(parsedUrl);
       }else{
-        emit(SelectedCustomerNumber(selectedValue));
+        emit(SelectedCustomerNumber(selectedValue,event.contactActionItemType));
       }
     }else if(checkForSingleContact(event.borrowerDetailsEntity) == 2){
-      emit(ShowBottomSheet(true));
+      emit(ShowBottomSheet(true,event.contactActionItemType));
     }else{
       emit(NoContactDetailFoundState(noContactDetailFound));
     }

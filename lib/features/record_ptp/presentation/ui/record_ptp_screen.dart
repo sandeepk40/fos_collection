@@ -76,7 +76,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
           ),
           onPressed: () {
             var state = context.read<RecordPtpBloc>().state;
-            if (state.hpaNumberEntity != null) {
+            if (state.selectModeOfContact?.isNotEmpty ?? false) {
               _onBackButtonPopup();
             } else {
               Navigator.of(context).pop();

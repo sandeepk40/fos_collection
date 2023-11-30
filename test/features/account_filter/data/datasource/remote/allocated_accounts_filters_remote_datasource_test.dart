@@ -173,13 +173,14 @@ void main() {
             multiSelect: false,
             displayOrder: 1,
           )
-        ]));
+        ]),
+    );
     // Act
     Map response = object.toJson();
     // Expect
     expect(response["status"], "success");
-    expect((response["data"]["filterData"] as List<dynamic>).length, 1);
-    expect((response["data"]["filterData"] as List<dynamic>).first["Type"],
+    expect((response["data"]as AllocatedAccountFilterData).filterData?.length, 1);
+    expect((response["data"]as AllocatedAccountFilterData).filterData?.first.type,
         "CollectionStatus");
   });
 }

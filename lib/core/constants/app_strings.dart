@@ -361,3 +361,6 @@ const String kPtpMom = "PTP/MOM";
 const String kPayment = "Payment";
 const String kDeposition = "Deposition";
 const String kMore = "More";
+
+const String error = "error";
+const String noContactDetailFound = "No contact details found for this account";

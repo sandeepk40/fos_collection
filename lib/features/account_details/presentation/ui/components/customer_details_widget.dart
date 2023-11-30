@@ -3,7 +3,8 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "../../bloc/account_details_bloc.dart";
+import "package:url_launcher/url_launcher.dart";
+
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_colors.dart";
 import "../../../../../core/constants/app_strings.dart";
@@ -11,6 +12,9 @@ import "../../../domain/entities/account_details_entity.dart";
 import "../../../domain/entities/borrower_details_entity.dart";
 import "borrower_contact_widget.dart";
 import "contact_action_item_widget.dart";
+import "../../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
+import "../../../../record_ptp/presentation/ui/record_ptp_screen.dart";
+import "../../../../record_ptp/domain/entities/record_ptp_hpa_search_entity.dart";
 
 class CustomerDetailsWidget extends StatelessWidget {
   final AccountDetailsEntity accountDetailsEntity;
@@ -22,120 +26,126 @@ class CustomerDetailsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    ContactActionItemType? type;
-    return BlocConsumer<AccountDetailsBloc, AccountDetailsState>(
-        listener: (context, state) {
-          if(state is ShowBottomSheet){
-            if(state.showBottomSheet){
-              performActionOnClick(type??ContactActionItemType.call, context, accountDetailsEntity);
-            }
-          }
-          if(state is SelectedCustomerNumber){
-            context.read<AccountDetailsBloc>().add(OnlineCallClickEvent( customerNumber: state.customerNumber));
-          }
-        },
-        builder: (context, state) {
-          return Card(
-            clipBehavior: Clip.antiAliasWithSaveLayer,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(Constants.kSize10),
+    return Card(
+      clipBehavior: Clip.antiAliasWithSaveLayer,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(Constants.kSize10),
+      ),
+      color: context
+          .getColor(AppColor.primary_white), // Set the card to transparent
+      child: Column(
+        children: [
+          ListTile(
+            tileColor: kLightGreyColor,
+            leading: const CircleAvatar(child: Icon(Icons.person)),
+            title: Text(
+              accountDetailsEntity.borrowerDetailsEntity?.isIndividual ?? false
+                  ? "${accountDetailsEntity.customerDetailsEntity?.name()}"
+                  : "${accountDetailsEntity.borrowerDetailsEntity?.representativeName}",
+              style: Theme.of(context).textTheme.displayLarge?.copyWith(
+                  fontWeight: FontWeight.w600,
+                  fontSize: Constants.kSize16,
+                  color: context.getColor(AppColor.primary_shadow_black)),
             ),
-            color: context.getColor(
-                AppColor.primary_white), // Set the card to transparent
-            child: Column(
-              children: [
-                ListTile(
-                  tileColor: kLightGreyColor,
-                  leading: const CircleAvatar(child: Icon(Icons.person)),
-                  title: Text(
-                    accountDetailsEntity.borrowerDetailsEntity?.isIndividual ??
-                            false
-                        ? "${accountDetailsEntity.customerDetailsEntity?.name()}"
-                        : "${accountDetailsEntity.borrowerDetailsEntity?.representativeName}",
-                    style: Theme.of(context).textTheme.displayLarge?.copyWith(
-                        fontWeight: FontWeight.w600,
-                        fontSize: Constants.kSize16,
-                        color: context.getColor(AppColor.primary_shadow_black)),
-                  ),
-                  subtitle: Text("$kHpa: $hpaNumber",
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color:
-                              context.getColor(AppColor.primary_shadow_black))),
-                ),
-                GridView.count(
-                  shrinkWrap: true,
-                  crossAxisCount: 4,
-                  crossAxisSpacing: 2.0,
-                  mainAxisSpacing: 4.0,
-                  children: List.generate(
-                      accountDetailsEntity.customerDetailsEntity
-                              ?.contactActionItemModelList?.length ??
-                          0, (index) {
-                    return Center(
-                      child: ContactActionItemWidget(
-                        contactActionItemType: accountDetailsEntity
-                            .customerDetailsEntity
-                            ?.contactActionItemModelList![index]
-                            .contactActionItemType,
-                        isEnable: accountDetailsEntity
-                                .customerDetailsEntity
-                                ?.contactActionItemModelList![index]
-                                .isEnabled ??
-                            true,
-                        iconData: accountDetailsEntity.customerDetailsEntity
-                                ?.contactActionItemModelList![index].iconData ??
-                            Icons.filter_none,
-                        onTap: (contactActionItemType) async {
-                          type = contactActionItemType;
-                          switch (contactActionItemType) {
-                            case ContactActionItemType.call:
-                              {
-                                context.read<AccountDetailsBloc>().add(
-                                    DecideOnlineCall(
-                                        borrowerDetailsEntity:
-                                            accountDetailsEntity
-                                                .borrowerDetailsEntity));
+            subtitle: Text("$kHpa: $hpaNumber",
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: context.getColor(AppColor.primary_shadow_black))),
+          ),
+          GridView.count(
+            shrinkWrap: true,
+            crossAxisCount: 4,
+            crossAxisSpacing: 2.0,
+            mainAxisSpacing: 4.0,
+            children: List.generate(
+                accountDetailsEntity.customerDetailsEntity
+                        ?.contactActionItemModelList?.length ??
+                    0, (index) {
+              return Center(
+                child: ContactActionItemWidget(
+                  contactActionItemType: accountDetailsEntity
+                      .customerDetailsEntity
+                      ?.contactActionItemModelList![index]
+                      .contactActionItemType,
+                  isEnable: accountDetailsEntity.customerDetailsEntity
+                          ?.contactActionItemModelList![index].isEnabled ??
+                      true,
+                  iconData: accountDetailsEntity.customerDetailsEntity
+                          ?.contactActionItemModelList![index].iconData ??
+                      Icons.filter_none,
+                  onTap: (contactActionItemType) async {
+                    switch (contactActionItemType) {
+                      case ContactActionItemType.call:
+                        {
+                          if (checkForSingleContact(
+                              accountDetailsEntity.borrowerDetailsEntity)) {
+                            var selectedValue;
+                            var item =
+                                accountDetailsEntity.borrowerDetailsEntity ??
+                                    BorrowerDetailsEntity();
+                            if (item?.isIndividual == true) {
+                              if (item.mobileNumber.toString().isNotEmpty) {
+                                selectedValue = item.mobileNumber.toString();
                               }
-                              break;
-                            case ContactActionItemType.whatsApp:
-                              // TODO: Handle this case.
-                              break;
-                            case ContactActionItemType.sms:
-                              // TODO: Handle this case.
-                              break;
-                            case ContactActionItemType.location:
-                              // TODO: Handle this case.
-                              break;
-                            case ContactActionItemType.viewStatCard:
-                              // TODO: Handle this case.
-                              break;
-                            case ContactActionItemType.recordPTPMOM:
-                              // TODO: Handle this case.
-                              break;
-                            case ContactActionItemType.collectPayment:
-                              // TODO: Handle this case.
-                              break;
-                            case ContactActionItemType.paymentLink:
-                              // TODO: Handle this case.
-                              break;
-                            default:
-                              break;
+                              if (item.altMobileNumber.toString().isNotEmpty) {
+                                selectedValue = item.altMobileNumber.toString();
+                              }
+                            } else {
+                              if (item.representativeMobileNo
+                                  .toString()
+                                  .isNotEmpty) {
+                                selectedValue =
+                                    item.representativeMobileNo.toString();
+                              }
+                              if (item.officePhoneNo.toString().isNotEmpty) {
+                                selectedValue = item.officePhoneNo.toString();
+                              }
+                            }
+                            var parsedUrl =
+                                Uri.parse(kPhoneCallAction + selectedValue);
+                            await launchUrl(parsedUrl);
+                          } else {
+                            performActionOnClick(contactActionItemType!,
+                                context, accountDetailsEntity);
                           }
-                        },
-                        label: accountDetailsEntity.customerDetailsEntity
-                                ?.contactActionItemModelList![index].label ??
-                            "",
-                      ),
-                    );
-                  }),
+                        }
+                        break;
+                      case ContactActionItemType.whatsApp:
+                        // TODO: Handle this case.
+                        break;
+                      case ContactActionItemType.sms:
+                        // TODO: Handle this case.
+                        break;
+                      case ContactActionItemType.location:
+                        // TODO: Handle this case.
+                        break;
+                      case ContactActionItemType.viewStatCard:
+                        // TODO: Handle this case.
+                        break;
+                      case ContactActionItemType.recordPTPMOM:
+                        performActionOnClick(contactActionItemType!, context,
+                            accountDetailsEntity);
+                        break;
+                      case ContactActionItemType.collectPayment:
+                        // TODO: Handle this case.
+                        break;
+                      case ContactActionItemType.paymentLink:
+                        // TODO: Handle this case.
+                        break;
+                    }
+                  },
+                  label: accountDetailsEntity.customerDetailsEntity
+                          ?.contactActionItemModelList![index].label ??
+                      "",
                 ),
-                const SizedBox(
-                  height: Constants.kSize16,
-                ),
-              ],
-            ),
-          );
-        });
+              );
+            }),
+          ),
+          const SizedBox(
+            height: Constants.kSize16,
+          ),
+        ],
+      ),
+    );
   }
 }
 
@@ -161,17 +171,42 @@ Future<dynamic>? performActionOnClick(ContactActionItemType actionItemType,
           },
         );
       }
+    case ContactActionItemType.recordPTPMOM:
+      {
+        RecordPtpHpaSearchEntity hpaNumberEntity =
+            mapToHpaNumberEntity(accountDetailsEntity);
+        return Navigator.push(context, MaterialPageRoute(builder: (context) {
+          return BlocProvider(
+            create: (context) =>
+                RecordPtpBloc(hpaNumberSearchEntity: hpaNumberEntity),
+            child: RecordPtpScreen(),
+          );
+        }));
+      }
     default:
       return null;
   }
-  return null;
 }
 
-bool validNumber(String number) {
-  return number.length >= 10;
+RecordPtpHpaSearchEntity mapToHpaNumberEntity(
+    AccountDetailsEntity accountDetailsEntity) {
+  return RecordPtpHpaSearchEntity(
+    hpaNumber: accountDetailsEntity.hpaNumber,
+    contactNumberEntity:
+        accountDetailsEntity.borrowerDetailsEntity?.contactNumbers,
+    contactAddressEntity:
+        accountDetailsEntity.borrowerDetailsEntity?.contactAddress,
+    lineOfBusiness: accountDetailsEntity.loanDetailsEntity?.lineOfBusiness,
+    contractStatus: accountDetailsEntity.loanDetailsEntity?.contractStatus,
+    repoStatus: accountDetailsEntity.loanDetailsEntity?.repoStatus,
+    customerEmail: "", //TODO: Need to add here not coming from API
+    customerName: accountDetailsEntity.borrowerDetailsEntity?.name(),
+    clusterId: accountDetailsEntity.borrowerDetailsEntity?.clusterId,
+    legalInitiated: "", //TODO: Need to add here
+  );
 }
 
-int checkForSingleContact(BorrowerDetailsEntity? borrowerDetailsEntity) {
+bool checkForSingleContact(BorrowerDetailsEntity? borrowerDetailsEntity) {
   int contactCount = 0;
   if (borrowerDetailsEntity?.isIndividual == true) {
     var mobileNumber = borrowerDetailsEntity?.mobileNumber ?? "";
@@ -192,5 +227,5 @@ int checkForSingleContact(BorrowerDetailsEntity? borrowerDetailsEntity) {
       contactCount++;
     }
   }
-  return contactCount;
+  return contactCount == 1 ? true : false;
 }

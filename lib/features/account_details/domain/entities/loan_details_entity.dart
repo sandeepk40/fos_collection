@@ -41,6 +41,7 @@ class LoanDetailsEntity {
   int? tenure;
   double? rate;
   List<RepaymentScheduleEntity>? repaymentScheduleEntity;
+  String? repoStatus;
 
   LoanDetailsEntity(
       {this.hpa,
@@ -76,7 +77,8 @@ class LoanDetailsEntity {
       this.instalmentType,
       this.installmentAmount,
       this.rate,
-      this.tenure});
+      this.tenure,
+      this.repoStatus});
 
   LinkedHashMap<String, List<TableCell>> loanDetails() {
     LinkedHashMap<String, List<TableCell>> data = LinkedHashMap();

@@ -1,0 +1,65 @@
+import "package:equatable/equatable.dart";
+
+import "../../../account_details/domain/entities/contact_address_entity.dart";
+import "../../../account_details/domain/entities/contact_number_entity.dart";
+
+class RecordPtpHpaSearchEntity extends Equatable {
+  final String? hpaNumber;
+  final String? overDueAmount;
+  final String? contractStatus;
+  final String? lineOfBusiness;
+  final String? repoStatus;
+  final String? legalInitiated;
+  final String? customerName;
+  final String? customerEmail;
+  final String? clusterId;
+  final List<ContactNumberEntity>? contactNumberEntity;
+  final List<ContactAddressEntity>? contactAddressEntity;
+
+  RecordPtpHpaSearchEntity(
+      {this.hpaNumber,
+      this.overDueAmount,
+      this.legalInitiated,
+      this.contractStatus,
+      this.repoStatus,
+      this.lineOfBusiness,
+      this.contactAddressEntity,
+      this.contactNumberEntity,
+      this.customerName,
+      this.clusterId,
+      this.customerEmail});
+
+  @override
+  List<Object?> get props => [
+        hpaNumber,
+        overDueAmount,
+        legalInitiated,
+        contractStatus,
+        repoStatus,
+        lineOfBusiness,
+        contactNumberEntity,
+        contactAddressEntity,
+        customerName,
+        clusterId,
+        customerEmail
+      ];
+
+  RecordPtpHpaSearchEntity copyWith() {
+    return RecordPtpHpaSearchEntity(
+      hpaNumber: hpaNumber,
+      overDueAmount: overDueAmount,
+      contractStatus: contractStatus,
+      lineOfBusiness: lineOfBusiness,
+      repoStatus: repoStatus,
+      legalInitiated: legalInitiated,
+      contactNumberEntity: contactNumberEntity?.map((e) => e.copyWith()).toList(),
+      contactAddressEntity: contactAddressEntity?.map((e) => e.copyWith()).toList(),
+    );
+  }
+
+  double oveDueAmountInDouble() {
+    return (overDueAmount?.isNotEmpty ?? false)
+        ? double.parse(overDueAmount!)
+        : 0;
+  }
+}

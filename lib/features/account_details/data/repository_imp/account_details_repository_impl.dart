@@ -202,7 +202,9 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
             vehicleReleaseCharges:
                 accountDetailsData.loanDetails?.vehicleReleaseCharges,
             hpa: accountDetailsData.loanAccountNumber,
-            installmentAmount: 0.00),
+            installmentAmount: 0.00,
+            repoStatus: accountDetailsData.loanDetails?.repoStatus,
+        ),
         linkedLoanEntity: accountDetailsData.linkedLoanDetails
             ?.map((e) => LinkedLoanEntity(
                 noOfAccounts: e.noOfAccounts,
@@ -241,7 +243,8 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
             vehicleColor: accountDetailsData.vehicleDetails?.vehicleColour,
             vehicleManufacturingYear: accountDetailsData
                 .vehicleDetails?.vehicleManufacturingYear
-                .toString()));
+                .toString())
+    );
   }
 
   @override

@@ -1,5 +1,4 @@
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/account_details/data/model/account_details_request_model.dart";
 import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
@@ -66,9 +65,8 @@ void main() {
     ];
     return coBorrowers;
   }
-
   List<GuarantorEntity> guarantorDetails({String title = ""}) {
-    List<GuarantorEntity> coBorrowers = [
+    List<GuarantorEntity> guarantor = [
       GuarantorEntity(
         title: title,
         firstName: "",
@@ -103,15 +101,14 @@ void main() {
             addressLine1: "", addressLine2: "", city: "", state: ""),
       ),
     ];
-    return coBorrowers;
+    return guarantor;
   }
-
   AccountDetailsEntity getAccountDetails(
       {bool isIndividual = false, bool isExpanded = false}) {
     BorrowerDetailsEntity borrowerEntity;
     if (isIndividual) {
       borrowerEntity = BorrowerDetailsEntity(
-          borrowerTitle: kBorrowerTitle,
+          borrowerTitle: "Basic Profile",
           isIndividual: true,
           firstName: "",
           middleName: "",
@@ -148,8 +145,8 @@ void main() {
 
     AccountDetailsEntity entity = AccountDetailsEntity(
         borrowerDetailsEntity: borrowerEntity,
-        coBorrowerEntity: coBorrowerDetails(title: kCoBorrowerTitle),
-        guarantorEntity: guarantorDetails(title: kGuarantorTitle));
+        coBorrowerEntity: coBorrowerDetails(title: "CoBorrower"),
+        guarantorEntity: guarantorDetails(title: "Guarantor"));
     CustomerDetailsEntity customerDetailsEntity = CustomerDetailsEntity();
     customerDetailsEntity = customerDetailsEntity.copyWith(
         contactActionItemModelList:

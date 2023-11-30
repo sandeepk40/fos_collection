@@ -104,7 +104,7 @@ void main() {
     verifyNever(() => mockDBSource.storeAllocatedAccounts(any()));
     expect(result.status, Status.Failure);
     expect((result as Fail<AllocatedAccountOfflineDataEntity>).errorMessage,
-        "Not Sure please debug");
+        "Technical error occurred");
   });
 
   test("fetchAllocatedAccountsForOffline, failure => Api Error", () async {

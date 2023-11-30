@@ -359,7 +359,7 @@ void main() {
     // Expect
     expect(result.status, Status.Failure);
     expect((result as Fail<PTPMOMConfigCollectionsDataEntity>).errorMessage,
-        "Not Sure please debug");
+        "Technical error occurred");
   });
 
   test("fetchConfigCollectionsDataFromAPI, failure => Api Error", () async {

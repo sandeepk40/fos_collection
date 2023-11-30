@@ -336,11 +336,11 @@ BureauHistory _$BureauHistoryFromJson(Map<String, dynamic> json) =>
       offUsLastPaymentAmount:
           (json['offusLastPaymentAmount'] as num?)?.toDouble() ?? 0.0,
       offUsDefaultDate: json['offusDefaultDate'] as String? ?? '',
-      offUsDefaultDPD: json['offusDefaultDPD'] as String? ?? '',
+      offUsDefaultDPD: json['offusDefaultDPD'] as int? ?? 0,
       productType: json['productType'] as String? ?? '',
-      writtenOff: json['writtenoff'] as String? ?? '',
+      writtenOff: json['writtenoff'] as bool? ?? false,
       suitFiledAndWilfulDefaulter:
-          json['SuitfiledandWilfulDefaulter'] as String? ?? '',
+          json['SuitfiledandWilfulDefaulter'] as bool? ?? false,
       bureauAddress: (json['bureauAddress'] as List<dynamic>?)
               ?.map((e) => Address.fromJson(e as Map<String, dynamic>))
               .toList() ??

@@ -1,4 +1,5 @@
 import "package:dio/dio.dart";
+import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/account_details/data/datasource/remote/account_details_api.dart";
 import "package:fos_collection/features/account_details/data/model/account_details_request_model.dart";
 import "package:fos_collection/features/account_details/data/model/account_details_response_model.dart";
@@ -61,44 +62,6 @@ void main() {
     listOfCoBorrower.add(coBorrowerGuarantorEntity);
     listOfGuarantor.add(guarantorEntity);
 
-    AccountDetailsEntity accountDetailsEntity = AccountDetailsEntity(
-      isOffline: false,
-      customerDetailsEntity: CustomerDetailsEntity(
-          photo: "",
-          clusterId: "CI001",
-          firstName: "Sachin",
-          lastName: "Saxena",
-          middleName: ""),
-      borrowerDetailsEntity: borrower_details.BorrowerDetailsEntity(
-          isIndividual: true,
-          borrowerTitle: "Basic Profile",
-          firstName: "Sachin",
-          middleName: "",
-          lastName: "Saxena",
-          fatherName: "",
-          mobileNumber: "9067588345",
-          altMobileNumber: "7786745673",
-          currentAddress: ContactAddressEntity(
-              addressLine1: "Aastha heights, B1-501, Near Wagheswar temple",
-              addressLine2: "Wagholi",
-              city: "Pune",
-              state: "Maharashtra"),
-          permanentAddress: ContactAddressEntity(
-              addressLine1: "Aastha heights, B1-501, Near Wagheswar temple",
-              addressLine2: "Wagholi",
-              city: "Pune",
-              state: "Maharashtra"),
-          officeAddress: ContactAddressEntity(
-              addressLine1: "Hinjewadi Block-3",
-              addressLine2: "HInjewadi",
-              city: "Pune",
-              state: "Maharashtra"),
-          segment: "",
-          segmentSubType: ""),
-      coBorrowerEntity: listOfCoBorrower,
-      guarantorEntity: listOfGuarantor,
-    );
-
     test("Network Status when connected", () async {
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isConnected())
@@ -126,19 +89,52 @@ void main() {
               firstName: "",
               middleName: "",
               lastName: "",
+              contactNumber: [
+                ContactNumber(type: kPrimaryContact, phoneNumber: "")
+              ],
+              contactAddress: [
+                Address(
+                    type: kPermanentAddressType,
+                    city: "",
+                    state: "",
+                    addressLine2: "",
+                    addressLine1: "")
+              ],
+            ),
+            CoBorrowers(
+              firstName: "",
+              middleName: "",
+              lastName: "",
+              contactNumber: [
+                ContactNumber(type: kPrimaryContact, phoneNumber: "")
+              ],
+              contactAddress: [
+                Address(
+                    type: kPermanentAddressType,
+                    city: "",
+                    state: "",
+                    addressLine2: "",
+                    addressLine1: "")
+              ],
             )
           ],
           guarantors: [
-            Guarantors(firstName: "", contactAddress: [
-              Address(
-                  type: "",
-                  city: "",
-                  state: "",
-                  addressLine2: "",
-                  addressLine1: "")
-            ], contactNumber: [
-              ContactNumber(type: "", phoneNumber: "")
-            ]),
+            Guarantors(
+              firstName: "",
+              middleName: "",
+              lastName: "",
+              contactAddress: [
+                Address(
+                    type: kPermanentAddressType,
+                    city: "",
+                    state: "",
+                    addressLine2: "",
+                    addressLine1: "")
+              ],
+              contactNumber: [
+                ContactNumber(type: kPrimaryContact, phoneNumber: "")
+              ],
+            ),
           ],
           primaryBorrower: PrimaryBorrower(
               firstName: "",
@@ -154,25 +150,41 @@ void main() {
               representativeDesignation: "",
               representativeEmail: "",
               constitution: "",
-              entityName: ""),
-          bureauHistory: BureauHistory(
-              productType: "",
-              offUsDefaultDate: "",
-              offUsDefaultDPD: "",
-              offUsLastPaymentAmount: 0.0,
-              offUsLastPaymentDate: "",
-              suitFiledAndWilfulDefaulter: "",
-              writtenOff: "",
-              bureauContactDetails: [
-                ContactNumber(type: "", phoneNumber: "")
+              entityName: "",
+              contactNumber: [
+                ContactNumber(type: kPrimaryContact, phoneNumber: "")
               ],
-              bureauAddress: [
+              contactAddress: [
                 Address(
-                    type: "",
+                    type: kPermanentAddressType,
                     city: "",
                     state: "",
                     addressLine2: "",
                     addressLine1: "")
+              ],
+              uCic: ""),
+          bureauHistory: BureauHistory(
+              productType: "",
+              offUsDefaultDate: "",
+              offUsDefaultDPD: 0,
+              offUsLastPaymentAmount: 0.0,
+              offUsLastPaymentDate: "",
+              suitFiledAndWilfulDefaulter: false,
+              writtenOff: false,
+              bureauContactDetails: [
+                ContactNumber(
+                    type: kPrimaryContact,
+                    phoneNumber: "",
+                    isContactNumberValid: true)
+              ],
+              bureauAddress: [
+                Address(
+                    type: kPermanentAddressType,
+                    city: "",
+                    state: "",
+                    addressLine2: "",
+                    addressLine1: "",
+                    isAddressValid: true)
               ]),
           linkedLoanDetails: [
             LinkedLoanDetails(
@@ -221,9 +233,9 @@ void main() {
           ),
           vehicleDetails: VehicleDetails(
               rcUpdated: true,
-              serialNumber: "",
-              vehicleColour: "",
-              vehicleManufacturingYear: 0));
+              serialNumber: "1223",
+              vehicleColour: "Red",
+              vehicleManufacturingYear: 1994));
       dataList.add(responseModel);
       var response = AccountDetailsResponseModel(
           status: "success",

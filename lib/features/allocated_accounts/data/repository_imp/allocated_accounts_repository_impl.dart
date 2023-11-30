@@ -69,8 +69,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
           accountListingReqModel?.filterSortAttributes?[kMapKeySortBy];
       var valueRiskRating =
           accountListingReqModel?.filterSortAttributes?[kMapKeyRiskRating];
-      String sortOrder =
-          AllocatedAccountsConstants.sortOrderMap[valueSortBy] ?? "";
+      String? sortOrder = AllocatedAccountsConstants.sortOrderMap[valueSortBy];
       AllocatedAccountRespModel response =
           await _allocatedAccountApi.fetchAllocatedAccounts(
               pageNumber: accountListingReqModel?.pageNumber,

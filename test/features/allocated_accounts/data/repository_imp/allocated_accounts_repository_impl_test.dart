@@ -65,8 +65,30 @@ void main() {
     );
     listAllocatedAccounts.add(allocatedAccountEntity);
 
-    AllocatedAccountRespModel getSuccessResponseAccordingCaseType(String caseType,
-        {String bdDate = "", String lastEmiDate = "", String dlDate = ""}) {
+    AllocatedAccountsReqEntity getAllocatedAccountRequestEntity(
+        {String searchText = ""}) {
+      AllocatedAccountsReqEntity allocatedAccountsReqEntity =
+          AllocatedAccountsReqEntity();
+      Map<String, String?> mapFilters = Map<String, String?>();
+      mapFilters.putIfAbsent("CollectionStatus", () => "");
+      mapFilters.putIfAbsent("Ageing", () => "");
+      mapFilters.putIfAbsent("Rollrate", () => "");
+      mapFilters.putIfAbsent("Actions", () => "");
+      mapFilters.putIfAbsent("frequencyOfPayments", () => "");
+      mapFilters.putIfAbsent("sortBy", () => "");
+      mapFilters.putIfAbsent("RiskRating", () => "");
+      allocatedAccountsReqEntity.pageSize = 10;
+      allocatedAccountsReqEntity.pageNumber = 1;
+      allocatedAccountsReqEntity.searchText = searchText;
+      allocatedAccountsReqEntity.filterSortAttributes = mapFilters;
+      return allocatedAccountsReqEntity;
+    }
+
+    AllocatedAccountRespModel getSuccessResponseAccordingCaseType(
+        String caseType,
+        {String bdDate = "",
+        String lastEmiDate = "",
+        String dlDate = ""}) {
       var resModel1 = AllocatedAccountModel(
           loanAccountNumber: "",
           firstName: "",
@@ -114,12 +136,24 @@ void main() {
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockAllocatedAccountApi.fetchAllocatedAccounts()).thenAnswer(
-          (_) => Future.value(
-              getSuccessResponseAccordingCaseType("DL", dlDate: "")));
+      when(() => mockAllocatedAccountApi.fetchAllocatedAccounts(
+              pageNumber: 1,
+              pageSize: 10,
+              collectionStatus: "",
+              ageing: "",
+              rollRate: "",
+              actions: "",
+              frequencyOfPayments: "",
+              sortBy: "",
+              searchText: "",
+              riskRating: "",
+              sortOrder: null))
+          .thenAnswer(
+              (_) => Future.value(getSuccessResponseAccordingCaseType("DL")));
 
       Result<AllocatedAccountDataEntity> result =
-          await allocatedAccountsRepositoryImpl.fetchAllocatedAccounts(null);
+          await allocatedAccountsRepositoryImpl
+              .fetchAllocatedAccounts(getAllocatedAccountRequestEntity());
       //Assert
       expect(result.status, Status.Success);
     });
@@ -128,11 +162,24 @@ void main() {
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockAllocatedAccountApi.fetchAllocatedAccounts()).thenAnswer(
-          (_) => Future.value(getSuccessResponseAccordingCaseType("BD")));
+      when(() => mockAllocatedAccountApi.fetchAllocatedAccounts(
+              pageNumber: 1,
+              pageSize: 10,
+              collectionStatus: "",
+              ageing: "",
+              rollRate: "",
+              actions: "",
+              frequencyOfPayments: "",
+              sortBy: "",
+              searchText: "",
+              riskRating: "",
+              sortOrder: null))
+          .thenAnswer(
+              (_) => Future.value(getSuccessResponseAccordingCaseType("BD")));
 
       Result<AllocatedAccountDataEntity> result =
-          await allocatedAccountsRepositoryImpl.fetchAllocatedAccounts(null);
+          await allocatedAccountsRepositoryImpl
+              .fetchAllocatedAccounts(getAllocatedAccountRequestEntity());
       //Assert
       expect(result.status, Status.Success);
     });
@@ -141,11 +188,24 @@ void main() {
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockAllocatedAccountApi.fetchAllocatedAccounts()).thenAnswer(
-          (_) => Future.value(getSuccessResponseAccordingCaseType("PD")));
+      when(() => mockAllocatedAccountApi.fetchAllocatedAccounts(
+              pageNumber: 1,
+              pageSize: 10,
+              collectionStatus: "",
+              ageing: "",
+              rollRate: "",
+              actions: "",
+              frequencyOfPayments: "",
+              sortBy: "",
+              searchText: "",
+              riskRating: "",
+              sortOrder: null))
+          .thenAnswer(
+              (_) => Future.value(getSuccessResponseAccordingCaseType("PD")));
 
       Result<AllocatedAccountDataEntity> result =
-          await allocatedAccountsRepositoryImpl.fetchAllocatedAccounts(null);
+          await allocatedAccountsRepositoryImpl
+              .fetchAllocatedAccounts(getAllocatedAccountRequestEntity());
       //Assert
       expect(result.status, Status.Success);
     });
@@ -174,21 +234,25 @@ void main() {
           status: "success",
           data: AllocatedAccountDataResp(
               allocatedAccounts: [resModel1], totalCount: 1));
-      AllocatedAccountsReqEntity allocatedAccountsReqEntity =
-          AllocatedAccountsReqEntity(
-              pageNumber: 1, pageSize: 10, searchText: "LOREM123456354");
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
       when(() => mockAllocatedAccountApi.fetchAllocatedAccounts(
-            searchText: "LOREM123456354",
-            pageNumber: 1,
-            pageSize: 10,
-          )).thenAnswer((_) => Future.value(response));
+          searchText: "LOREM123456354",
+          pageNumber: 1,
+          pageSize: 10,
+          collectionStatus: "",
+          ageing: "",
+          rollRate: "",
+          actions: "",
+          frequencyOfPayments: "",
+          sortBy: "",
+          riskRating: "",
+          sortOrder: null)).thenAnswer((_) => Future.value(response));
 
       Result<AllocatedAccountDataEntity> result =
-          await allocatedAccountsRepositoryImpl
-              .fetchAllocatedAccounts(allocatedAccountsReqEntity);
+          await allocatedAccountsRepositoryImpl.fetchAllocatedAccounts(
+              getAllocatedAccountRequestEntity(searchText: "LOREM123456354"));
       //Assert
       expect(result.status, Status.Success);
     });
@@ -228,20 +292,6 @@ void main() {
     });
 
     test("Allocated Account Success Response with filters", () async {
-      AllocatedAccountsReqEntity allocatedAccountsReqEntity =
-          AllocatedAccountsReqEntity();
-      Map<String, String?> mapFilters = Map<String, String?>();
-      mapFilters.putIfAbsent("CollectionStatus", () => "");
-      mapFilters.putIfAbsent("Ageing", () => "");
-      mapFilters.putIfAbsent("Rollrate", () => "");
-      mapFilters.putIfAbsent("Actions", () => "");
-      mapFilters.putIfAbsent("frequencyOfPayments", () => "");
-      mapFilters.putIfAbsent("sortBy", () => "");
-      allocatedAccountsReqEntity.pageSize = 10;
-      allocatedAccountsReqEntity.pageNumber = 1;
-      allocatedAccountsReqEntity.searchText = "";
-      allocatedAccountsReqEntity.filterSortAttributes = mapFilters;
-
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
@@ -254,13 +304,15 @@ void main() {
               actions: "",
               frequencyOfPayments: "",
               sortBy: "",
-              searchText: ""))
+              searchText: "",
+              riskRating: "",
+              sortOrder: null))
           .thenAnswer(
               (_) => Future.value(getSuccessResponseAccordingCaseType("PD")));
 
       Result<AllocatedAccountDataEntity> result =
           await allocatedAccountsRepositoryImpl
-              .fetchAllocatedAccounts(allocatedAccountsReqEntity);
+              .fetchAllocatedAccounts(getAllocatedAccountRequestEntity());
       //Assert
       expect(result.status, Status.Success);
     });
@@ -271,18 +323,6 @@ void main() {
           data: AllocatedAccountDataResp(allocatedAccounts: [], totalCount: 0));
       AllocatedAccountsReqEntity allocatedAccountsReqEntity =
           AllocatedAccountsReqEntity();
-      Map<String, String?> mapFilters = Map<String, String?>();
-      mapFilters.putIfAbsent("CollectionStatus", () => "");
-      mapFilters.putIfAbsent("Ageing", () => "");
-      mapFilters.putIfAbsent("Rollrate", () => "");
-      mapFilters.putIfAbsent("Actions", () => "");
-      mapFilters.putIfAbsent("frequencyOfPayments", () => "");
-      mapFilters.putIfAbsent("sortBy", () => "");
-      allocatedAccountsReqEntity.pageSize = 10;
-      allocatedAccountsReqEntity.pageNumber = 1;
-      allocatedAccountsReqEntity.searchText = "";
-      allocatedAccountsReqEntity.filterSortAttributes = mapFilters;
-
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
@@ -299,7 +339,7 @@ void main() {
 
       Result<AllocatedAccountDataEntity> result =
           await allocatedAccountsRepositoryImpl
-              .fetchAllocatedAccounts(allocatedAccountsReqEntity);
+              .fetchAllocatedAccounts(getAllocatedAccountRequestEntity());
       //Assert
       expect(result.status, Status.Failure);
     });

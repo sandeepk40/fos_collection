@@ -15,21 +15,6 @@ class UpdateFilterDateEvent extends AllocatedAccountsFilterEvent {
   final bool isSortOptionSelected;
 
 }
-class UpdateSelectedMainFilterDateEvent extends AllocatedAccountsFilterEvent {
-  const UpdateSelectedMainFilterDateEvent({
-    required this.selectedFilter,
-    this.currentSelectedFilterIndex = 0
-  });
-  final List<CategoryEntity> selectedFilter;
-  final int currentSelectedFilterIndex;
-
-}
-class UpdateSelectedSubFilterDateEvent extends AllocatedAccountsFilterEvent {
-  const UpdateSelectedSubFilterDateEvent({
-    this.selectedFilter
-  });
-  final SubCategoryEntity? selectedFilter;
-}
 
 class UpdateSelectedCategoryEvent extends AllocatedAccountsFilterEvent {
   const UpdateSelectedCategoryEvent({

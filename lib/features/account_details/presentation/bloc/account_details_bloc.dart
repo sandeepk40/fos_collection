@@ -19,7 +19,6 @@ import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
 part "account_details_event.dart";
-
 part "account_details_state.dart";
 
 class AccountDetailsBloc

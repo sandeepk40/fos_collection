@@ -141,7 +141,19 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                 ),
                 BlocConsumer<AccountDetailsBloc, AccountDetailsState>(
                   listener: (context, state) {
-                    // TODO: implement listener
+                    var msg="";
+                    if (state is AccountDetailsOnlineCallSuccessState) {
+                      msg = "Placed the call";
+                    }else if(state is AccountDetailsOnlineCallFailureState){
+                      msg = "Failed to place call";
+                    }else if(state is NoContactDetailFoundState){
+                      msg = state.errorMessage;
+                    }
+                    if(msg !=""){
+                      var snackBar = SnackBar(
+                          content: Text(msg));
+                      ScaffoldMessenger.of(context).showSnackBar(snackBar);
+                    }
                   },
                   builder: (context, state) {
                     if (state is AccountDetailsCompletedState) {

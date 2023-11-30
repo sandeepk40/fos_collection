@@ -8,7 +8,6 @@ import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_colors.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../domain/entities/account_details_entity.dart";
-import "../../../domain/entities/borrower_details_entity.dart";
 import "borrower_contact_widget.dart";
 import "contact_action_item_widget.dart";
 import "../../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
@@ -182,10 +181,6 @@ Future<dynamic>? performActionOnClick(ContactActionItemType actionItemType,
   return null;
 }
 
-bool validNumber(String number) {
-  return number.length >= 10;
-}
-
 RecordPtpHpaSearchEntity mapToHpaNumberEntity(
     AccountDetailsEntity accountDetailsEntity) {
   return RecordPtpHpaSearchEntity(
@@ -204,26 +199,3 @@ RecordPtpHpaSearchEntity mapToHpaNumberEntity(
   );
 }
 
-bool checkForSingleContact(BorrowerDetailsEntity? borrowerDetailsEntity) {
-  int contactCount = 0;
-  if (borrowerDetailsEntity?.isIndividual == true) {
-    var mobileNumber = borrowerDetailsEntity?.mobileNumber ?? "";
-    var altNumber = borrowerDetailsEntity?.altMobileNumber ?? "";
-    if (mobileNumber.isNotEmpty) {
-      contactCount++;
-    }
-    if (altNumber.isNotEmpty) {
-      contactCount++;
-    }
-  } else {
-    var mobileNumber = borrowerDetailsEntity?.representativeMobileNo ?? "";
-    var altNumber = borrowerDetailsEntity?.officePhoneNo ?? "";
-    if (mobileNumber.isNotEmpty) {
-      contactCount++;
-    }
-    if (altNumber.isNotEmpty) {
-      contactCount++;
-    }
-  }
-  return contactCount;
-}

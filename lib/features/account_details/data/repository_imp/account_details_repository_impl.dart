@@ -32,7 +32,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
   late final OnlineCallApi _onlineCallApi;
 
   AccountDetailsRepositoryImpl(
-      {required this.networkInfo, AccountDetailsApi? accountDetailsApi, OnlineCallApi? onlineCallApi}) {
+      {required this.networkInfo,required AccountDetailsApi? accountDetailsApi,required OnlineCallApi? onlineCallApi}) {
     _accountDetailsApi =
         accountDetailsApi ?? AccountDetailsApi(CollectionNetworkClient().dio);
     _onlineCallApi =

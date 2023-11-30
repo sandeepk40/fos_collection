@@ -2,6 +2,7 @@ import "package:network/repository/models/result.dart";
 import "package:storage/storage_manager.dart";
 
 import "../../../../core/constants/app_constants.dart";
+import "../../../../core/utils/date_time_helper.dart";
 import "../../domain/entities/allocated_account_offline_entity.dart";
 import "../../domain/repository/allocated_accountsync_manager.dart";
 import "../../domain/repository/allocated_accountsync_repository.dart";
@@ -43,8 +44,8 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
     DateTime? lastSyncDate =
         await storage.getItem(key: LocalStorageKey.lastAllocAccSyncDate);
 
-    DateTime currentDate = dayOfToday();
-    if (lastSyncDate != null && isSameDay(lastSyncDate, currentDate)) {
+    DateTime currentDate = DateTimeHelper.dayOfToday();
+    if (lastSyncDate != null && DateTimeHelper.isSameDay(lastSyncDate, currentDate)) {
       isStartAccountSync = false;
       return;
     }
@@ -53,7 +54,7 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
         await storage.getItem(key: LocalStorageKey.inProgressAllocAccSyncDate);
 
     if (inProgressAllocAccSyncDate != null &&
-        isSameDay(inProgressAllocAccSyncDate, currentDate)) {
+        DateTimeHelper.isSameDay(inProgressAllocAccSyncDate, currentDate)) {
       int? currentPageNumberLastTimeStopSaved = await storage.getItem(
           key: LocalStorageKey.inProgressAllocAccCurrentPageNumber);
       if (currentPageNumberLastTimeStopSaved != null &&
@@ -121,15 +122,4 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
     // Clear the database
     accountSyncRepository.clearOutDatedAccountsFromDB(currentDate);
   }
-}
-
-DateTime dayOfToday() {
-  DateTime currentDate = DateTime.now();
-  return DateTime(currentDate.year, currentDate.month, currentDate.day);
-}
-
-bool isSameDay(DateTime date1, DateTime date2) {
-  return date1.year == date2.year &&
-      date1.month == date2.month &&
-      date1.day == date2.day;
 }

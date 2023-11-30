@@ -1,3 +1,5 @@
+import "../../../../core/constants/app_strings.dart";
+
 class ContactAddressEntity {
   String? addressLine1;
   String? addressLine2;
@@ -6,16 +8,40 @@ class ContactAddressEntity {
   String? type;
   bool? isAddressValid;
 
-  ContactAddressEntity(
-      {this.addressLine1,
-      this.addressLine2,
-      this.city,
-      this.state,
-      this.type,
-      this.isAddressValid});
+  ContactAddressEntity({
+    this.addressLine1,
+    this.addressLine2,
+    this.city,
+    this.state,
+    this.type,
+    this.isAddressValid,
+  });
+
+  ContactAddressEntity copyWith() {
+    return ContactAddressEntity(
+      addressLine1: addressLine1,
+      addressLine2: addressLine2,
+      city: city,
+      state: state,
+      type: type,
+      isAddressValid: isAddressValid,
+    );
+  }
+
+  String addessTypeName() {
+    if (type?.toLowerCase() == kOfficeAddressType.toLowerCase()) {
+      return kOfficeAddress;
+    } else if (type?.toLowerCase() == kPermanentAddressType.toLowerCase()) {
+      return kPermanentAddress;
+    } else if (type?.toLowerCase() == kCurrentAddressType.toLowerCase()) {
+      return kCurrentAddress;
+    } else {
+      return type.toString();
+    }
+  }
 
   String address() {
-    return "${addressString(addressLine1)} ${addressString(addressLine2)} ${addressString(city)} ${addressString(state, delimiter: "")}";
+    return "${addressString(addressLine1)} ${addressString(addressLine2)} ${addressString(city)} ${addressString(state, delimiter: "")}".trim();
   }
 
   String addressString(String? text, {String delimiter = ","}) {

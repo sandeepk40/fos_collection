@@ -11,6 +11,9 @@ import "../../../domain/entities/account_details_entity.dart";
 import "../../../domain/entities/borrower_details_entity.dart";
 import "borrower_contact_widget.dart";
 import "contact_action_item_widget.dart";
+import "../../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
+import "../../../../record_ptp/presentation/ui/record_ptp_screen.dart";
+import "../../../../record_ptp/domain/entities/record_ptp_hpa_search_entity.dart";
 
 class CustomerDetailsWidget extends StatelessWidget {
   final AccountDetailsEntity accountDetailsEntity;
@@ -161,6 +164,18 @@ Future<dynamic>? performActionOnClick(ContactActionItemType actionItemType,
           },
         );
       }
+    case ContactActionItemType.recordPTPMOM:
+      {
+        RecordPtpHpaSearchEntity hpaNumberEntity =
+            mapToHpaNumberEntity(accountDetailsEntity);
+        return Navigator.push(context, MaterialPageRoute(builder: (context) {
+          return BlocProvider(
+            create: (context) =>
+                RecordPtpBloc(hpaNumberSearchEntity: hpaNumberEntity),
+            child: RecordPtpScreen(),
+          );
+        }));
+      }
     default:
       return null;
   }
@@ -171,7 +186,25 @@ bool validNumber(String number) {
   return number.length >= 10;
 }
 
-int checkForSingleContact(BorrowerDetailsEntity? borrowerDetailsEntity) {
+RecordPtpHpaSearchEntity mapToHpaNumberEntity(
+    AccountDetailsEntity accountDetailsEntity) {
+  return RecordPtpHpaSearchEntity(
+    hpaNumber: accountDetailsEntity.hpaNumber,
+    contactNumberEntity:
+        accountDetailsEntity.borrowerDetailsEntity?.contactNumbers,
+    contactAddressEntity:
+        accountDetailsEntity.borrowerDetailsEntity?.contactAddress,
+    lineOfBusiness: accountDetailsEntity.loanDetailsEntity?.lineOfBusiness,
+    contractStatus: accountDetailsEntity.loanDetailsEntity?.contractStatus,
+    repoStatus: accountDetailsEntity.loanDetailsEntity?.repoStatus,
+    customerEmail: "", //TODO: Need to add here not coming from API
+    customerName: accountDetailsEntity.borrowerDetailsEntity?.name(),
+    clusterId: accountDetailsEntity.borrowerDetailsEntity?.clusterId,
+    legalInitiated: "", //TODO: Need to add here
+  );
+}
+
+bool checkForSingleContact(BorrowerDetailsEntity? borrowerDetailsEntity) {
   int contactCount = 0;
   if (borrowerDetailsEntity?.isIndividual == true) {
     var mobileNumber = borrowerDetailsEntity?.mobileNumber ?? "";

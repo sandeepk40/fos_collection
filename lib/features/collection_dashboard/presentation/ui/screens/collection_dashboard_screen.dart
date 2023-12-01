@@ -83,7 +83,8 @@ class _CollectionDashboardScreenState extends State<CollectionDashboardScreen> {
 
   List<BottomNavigationBarItem> bottomList = <BottomNavigationBarItem>[
     const BottomNavigationBarItem(icon: Icon(FOSIcons.home_icon), label: kHome),
-    const BottomNavigationBarItem(
+          const BottomNavigationBarItem(
+
         icon: Icon(FOSIcons.edit_icon), label: kPtpMom),
     const BottomNavigationBarItem(
       icon: Icon(Icons.currency_rupee),
@@ -101,7 +102,9 @@ class _CollectionDashboardScreenState extends State<CollectionDashboardScreen> {
 
   @override
   Widget build(BuildContext context) {
+    //TODO - Remove MaterialApp look alternate option. This is temp solution
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
       home: BlocConsumer<CollectionDashboardBloc, CollectionDashboardDataState>(
         listener: (context, state) {},
         builder: (context, state) {
@@ -119,7 +122,7 @@ class _CollectionDashboardScreenState extends State<CollectionDashboardScreen> {
                       selectedIndex: state.tabIndex,
                       onTapped: (index) {
                         if (index == 1) {
-                          Navigator.push(context,
+                          Navigator.pushReplacement(context,
                               MaterialPageRoute(builder: (context) {
                             return BlocProvider(
                               create: (context) => RecordPtpBloc(),

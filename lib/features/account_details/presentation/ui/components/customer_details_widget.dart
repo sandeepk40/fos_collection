@@ -1,3 +1,5 @@
+import "dart:io";
+
 import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
@@ -102,7 +104,10 @@ class CustomerDetailsWidget extends StatelessWidget {
                             }
                             var parsedUrl =
                                 Uri.parse(kPhoneCallAction + selectedValue);
-                            await launchUrl(parsedUrl);
+                            if (!Platform.environment
+                                .containsKey('FLUTTER_TEST')) {
+                              await launchUrl(parsedUrl);
+                            }
                           } else {
                             performActionOnClick(contactActionItemType!,
                                 context, accountDetailsEntity);

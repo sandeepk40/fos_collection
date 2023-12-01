@@ -262,11 +262,9 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
       databaseConnector.queryAllLeads();
 
       /// TODO Fetch Agent number from API and change this value
-      var agentNumber = list.length > 0 ? list.first.mobileNumber:"";
+      var agentNumber = list.isNotEmpty ? list.first.mobileNumber:"";
       final OnlineCallRequestModel requestModel = OnlineCallRequestModel(
-      k_number: agentNumber.length == 10 ? "+91$agentNumber" : agentNumber,
       agent_number: agentNumber.length == 10 ? "+91$agentNumber" : agentNumber,
-      caller_id: agentNumber.length == 10 ? "+91$agentNumber" : agentNumber,
       customer_number: customerNumber?.length == 10 ? "+91${customerNumber??""}" : customerNumber??"",
       );
       OnlineCallResponseModel response = await _onlineCallApi.requestOnlineCall(onlineCallRequestModel: requestModel);

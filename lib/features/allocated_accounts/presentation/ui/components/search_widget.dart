@@ -87,6 +87,7 @@ class _SearchWidgetState extends State<SearchWidget> {
                                 isShowSearchIcon.value = !isSearchVisible;
                                 searchController?.clear();
                               }
+                              FocusManager.instance.primaryFocus?.unfocus();
                             });
                       }
                     ),

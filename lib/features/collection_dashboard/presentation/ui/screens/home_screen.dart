@@ -1,6 +1,7 @@
 import "package:dls/assets/constants.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/cupertino.dart";
+import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:flutter/material.dart";
@@ -12,9 +13,9 @@ import "package:dls/widgets/appbar/new_dashboard_appbar_widget.dart";
 import "../../bloc/home/home_screen_bloc.dart";
 
 class HomeScreen extends StatefulWidget {
-  final Function(int) onPressBusiness;
+  final Function(int) onToggleButtonTapped;
 
-  HomeScreen({Key? key, required this.onPressBusiness}) : super(key: key);
+  HomeScreen({Key? key, required this.onToggleButtonTapped}) : super(key: key);
 
   final iconButton = IconButton(
       icon: const Icon(Icons.menu), tooltip: "BackIcon", onPressed: () {});
@@ -41,9 +42,9 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: NewDashboardAppBar(
-        hasBellIcon: true,
+        hasBellIcon: false,
         selectedToggle: [false, true],
-        onPressed: widget.onPressBusiness,
+        onPressed: widget.onToggleButtonTapped,
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
@@ -74,8 +75,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 const SizedBox(height: Constants.kSize16),
                 QuickUtilitiesDetails(
                   onPressedTile: (index) {
-                    Navigator.push(context,
-                        MaterialPageRoute(builder: (context) {
+                    collectionGlobalNavigatorKey.currentState
+                        ?.push(MaterialPageRoute(builder: (context) {
                       return AllocatedAccountsPage();
                     }));
                   },

@@ -9,7 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import "package:fos_collection/features/account_filter/presentation/bloc/allocated_accounts_filter_bloc.dart";
+import "package:fos_collection/features/account_filter/presentation/bloc/dashboard_bloc.dart";
 
 class AllocatedAccountsFilterBlocMock
     extends bloc_test.MockBloc<AllocatedAccountsFilterEvent, FilterDataState>

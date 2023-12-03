@@ -113,4 +113,10 @@ class _CollectionBottomNavigationViewState
           }),
     );
   }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
+  }
 }

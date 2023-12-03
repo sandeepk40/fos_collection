@@ -7,7 +7,7 @@ part "allocated_account_offline_resp.g.dart";
 @JsonSerializable()
 class AllocatedAccountOfflineResp {
   @JsonKey(name: "status", defaultValue: "")
-  late String status;
+  late String? status;
 
   @JsonKey(name: "data")
   late AllocatedAccountOfflineData? offlineData;
@@ -34,7 +34,7 @@ class AllocatedAccountOfflineResp {
 @JsonSerializable()
 class AllocatedAccountOfflineData {
   @JsonKey(name: "allocatedAccounts", defaultValue: [])
-  late List<AllocatedAccountOfflineModel> allocatedAccounts;
+  late List<AllocatedAccountOfflineModel?>? allocatedAccounts;
 
   @JsonKey(name: "totalCount", defaultValue: 0)
   late int? totalCount;
@@ -116,7 +116,7 @@ class AllocatedAccountOfflineModel {
   final String? lastRecieptDate;
 
   @JsonKey(name: "nextDueDay", defaultValue: 0)
-  final int? nextDueDay;
+  final String? nextDueDay;
 
   @JsonKey(name: "ageing", defaultValue: 0)
   final int? ageing;
@@ -187,8 +187,8 @@ class AllocatedAccountOfflineModel {
   @JsonKey(name: "legalInitiated", defaultValue: false)
   final bool? legalInitiated;
 
-  @JsonKey(name: "afc", defaultValue: false)
-  final bool? afc;
+  @JsonKey(name: "aic", defaultValue: false)
+  final double? afc;
 
   @JsonKey(name: "vehicleRegNumber", defaultValue: "")
   final String? vehicleRegNumber;

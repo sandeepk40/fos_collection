@@ -8,6 +8,7 @@ import "../../../../core/constants/app_strings.dart";
 import "../../domain/entities/contact_number_entity.dart";
 
 import "components/bureau_contact_number_widget.dart";
+import "components/no_data_found_widget.dart";
 
 class BureauContactNumberView extends StatelessWidget {
   final List<ContactNumberEntity>? bureauContactDetailsEntity;
@@ -38,8 +39,17 @@ class BureauContactNumberView extends StatelessWidget {
           },
         ),
       ),
-      body: BureauContactNumberWidget(
-          contactNumberEntity: bureauContactDetailsEntity),
+      body: displayContactDetais(bureauContactDetailsEntity),
+    /*  BureauContactNumberWidget(
+          contactNumberEntity: bureauContactDetailsEntity),*/
     );
+  }
+
+  Widget displayContactDetais(List<ContactNumberEntity>? bureauContactDetailsEntity) {
+    if(bureauContactDetailsEntity?.any((entity) => entity.phoneNumber?.isNotEmpty == true) == true) {
+      return BureauContactNumberWidget(contactNumberEntity: bureauContactDetailsEntity);
+    } else {
+      return NoDataFoundWidget();
+    }
   }
 }

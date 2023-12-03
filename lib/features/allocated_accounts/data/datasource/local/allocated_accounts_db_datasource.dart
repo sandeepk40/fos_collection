@@ -149,7 +149,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
           var elementValue = element.trim();
           if (key.toString().toLowerCase() ==
               "$kColumnRiskRating".toLowerCase()) {
-            buildQuery += "$kColumnRiskRating = '$elementValue' OR ";
+            buildQuery += "$kColumnRiskRating = '$elementValue Risk' OR ";
           } else if (key.toString().toLowerCase() ==
               "$kKeyFrequencyOfPayments".toLowerCase()) {
             buildQuery += "$kColumnFrequency = '$elementValue' OR ";

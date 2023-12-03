@@ -1,3 +1,5 @@
+import "dart:ffi";
+
 import "package:intl/intl.dart";
 import "../../../../core/collection_enums.dart";
 import "../models/allocated_account_db.dart";
@@ -6,117 +8,116 @@ import "../models/allocated_account_offline_resp.dart";
 
 class AllocatedAccountOfflineEntityMapper {
   static List<AllocatedAccountDB> mapToDbModel(
-      List<AllocatedAccountOfflineEntity> accounts) {
+      List<AllocatedAccountOfflineEntity?>? accounts) {
     DateTime currentDate = DateTime.now();
     currentDate =
         DateTime(currentDate.year, currentDate.month, currentDate.day);
-    return accounts
-        .map((e) => AllocatedAccountDB(
-              e.firstName,
-              e.lastName,
-              e.amount,
-              e.riskRating?.dbValue ?? "",
+    return accounts?.map((e) => AllocatedAccountDB(
+              e?.firstName,
+              e?.lastName,
+              e?.amount,
+              e?.riskRating?.dbValue ?? "",
               currentDate,
-              e.loanAccountNumber,
-              e.accountStatus?.dbValue ?? "",
-              middleName: e.middleName,
-              currentDemand: e.currentDemand,
-              dDate: e.dDate,
-              openingDpd: e.openingDpd,
-              currentDpd: e.currentDpd,
-              ccReferred: e.ccReferred,
-              lastEmiDate: e.lastEmiDate,
-              frequency: e.paymentFrequency?.dbValue,
-              ageing: e.ageing,
-              dDay: e.nextDueDay,
-              openPTP: e.openPTP,
-              brokenPTP: e.brokenPTP,
-              newAllocation: e.newAllocation,
-              followUp: e.isFollowup,
-              nbd: e.assetClassificationNPA,
-              fullyPaid: e.fullyPaid,
-              partiallyPaid: e.partiallyPaid,
-              unpaidThisMonth: e.unpaidForThisMonth,
-              lastTwoMonthNoMovement: e.lastTwoMonthNoMovement,
-              lastThreeMonthNoMovement: e.lastThreeMonthNoMovement,
-              supervisorVisitNeeded: e.supervisorVisitNeeded,
-              preApprovedSettlementOffer: e.isPresettlementApproved,
-              approvedSettlement: e.isSettlementApproved,
-              legalInitiated: e.legalInitiated,
-              nachActive: e.nachStatus,
-              nonStarter: e.nonStarter,
-              monthOnBook36: e.thirtyPlusSixMonthOnBook,
-              afc: e.afc,
-              forwardFlow: e.forwardFlow,
-              rollBack: e.rollBack,
-              normalised: e.normalised,
-              stabilised: e.stabilised,
-              vehicleRegNumber: e.vehicleRegNumber,
+              e?.loanAccountNumber,
+              e?.accountStatus?.dbValue ?? "",
+              middleName: e?.middleName,
+              currentDemand: e?.currentDemand,
+              dDate: e?.dDate,
+              openingDpd: e?.openingDpd,
+              currentDpd: e?.currentDpd,
+              ccReferred: e?.ccReferred,
+              lastEmiDate: e?.lastEmiDate,
+              frequency: e?.paymentFrequency?.dbValue,
+              ageing: e?.ageing,
+              dDay: e?.nextDueDay,
+              openPTP: e?.openPTP,
+              brokenPTP: e?.brokenPTP,
+              newAllocation: e?.newAllocation,
+              followUp: e?.isFollowup,
+              nbd: e?.assetClassificationNPA,
+              fullyPaid: e?.fullyPaid,
+              partiallyPaid: e?.partiallyPaid,
+              unpaidThisMonth: e?.unpaidForThisMonth,
+              lastTwoMonthNoMovement: e?.lastTwoMonthNoMovement,
+              lastThreeMonthNoMovement: e?.lastThreeMonthNoMovement,
+              supervisorVisitNeeded: e?.supervisorVisitNeeded,
+              preApprovedSettlementOffer: e?.isPresettlementApproved,
+              approvedSettlement: e?.isSettlementApproved,
+              legalInitiated: e?.legalInitiated,
+              nachActive: e?.nachStatus,
+              nonStarter: e?.nonStarter,
+              monthOnBook36: e?.thirtyPlusSixMonthOnBook,
+              afc: e?.afc,
+              forwardFlow: e?.forwardFlow,
+              rollBack: e?.rollBack,
+              normalised: e?.normalised,
+              stabilised: e?.stabilised,
+              vehicleRegNumber: e?.vehicleRegNumber,
             ))
-        .toList();
+        .toList() ?? [];
   }
 
-  static List<AllocatedAccountOfflineEntity> mapToEntity(
-      List<AllocatedAccountOfflineModel> models) {
-    return models.map((e) {
-      CaseType? caseType = getAccountStatus(e.accountStatus);
-      DateTime? dlDate = parseDateFromString(e.disposalLossDate ?? "");
-      DateTime? bdDate = parseDateFromString(e.badDebtDate ?? "");
-      DateTime? dueDate = parseDateFromString(e.dueDate ?? "");
-      DateTime? lastEMIDate = parseDateFromString(e.lastEMIDate ?? "");
+  static List<AllocatedAccountOfflineEntity>? mapToEntity(
+      List<AllocatedAccountOfflineModel?>? models) {
+    return models?.map((e) {
+      CaseType? caseType = getAccountStatus(e?.accountStatus ?? "");
+      DateTime? dlDate = parseDateFromString(e?.disposalLossDate ?? "");
+      DateTime? bdDate = parseDateFromString(e?.badDebtDate ?? "");
+      DateTime? dueDate = parseDateFromString(e?.dueDate ?? "");
+      DateTime? lastEMIDate = parseDateFromString(e?.lastEMIDate ?? "");
       // DateTime? allocationDate = parseDateFromString(e.allocationDate);
       // DateTime? lastRecieptDate = parseDateFromString(e.lastRecieptDate);
       // DateTime? ccReferredDate = parseDateFromString(e.ccReferredDate);
 
       return AllocatedAccountOfflineEntity(
-        firstName: e.firstName,
-        middleName: e.middleName,
-        lastName: e.lastName,
-        loanAccountNumber: e.loanAccountNumber,
+        firstName: e?.firstName,
+        middleName: e?.middleName,
+        lastName: e?.lastName,
+        loanAccountNumber: e?.loanAccountNumber,
         accountStatus: caseType,
         amount: (caseType == CaseType.DL)
-            ? e.disposalLossAmount ?? 0.0
-            : e.overdueDemand ?? 0.0,
-        currentDemand: e.currentDemand,
-        riskRating: getRiskType(e.riskRating),
+            ? e?.disposalLossAmount ?? 0.0
+            : e?.overdueDemand ?? 0.0,
+        currentDemand: e?.currentDemand,
+        riskRating: getRiskType(e?.riskRating),
         dDate: caseType == CaseType.DL
             ? dlDate
             : (caseType == CaseType.BD ? bdDate : dueDate),
-        openingDpd: int.tryParse(e.openingDPD ?? ""),
-        currentDpd: int.tryParse(e.currentDPD ?? ""),
+        openingDpd: int.tryParse(e?.openingDPD ?? ""),
+        currentDpd: int.tryParse(e?.currentDPD ?? ""),
         lastEmiDate: lastEMIDate,
-        openPTP: e.openPTP,
-        brokenPTP: e.brokenPTP,
-        assetClassificationNPA: e.assetClassificationNPA,
-        fullyPaid: e.fullyPaid,
-        partiallyPaid: e.partiallyPaid,
-        unpaidForThisMonth: e.unpaidForThisMonth,
-        nextDueDay: e.nextDueDay,
-        ageing: e.ageing,
-        paymentFrequency: getPaymentFrequency(e.paymentFrequency ?? ""),
-        nachStatus: e.nachStatus,
-        nonStarter: e.nonStarter,
-        supervisorVisitNeeded: e.supervisorVisit,
-        isPresettlementApproved: e.isPresettlementApproved,
-        isSettlementApproved: e.isSettlementApproved,
-        ccReferred: e.isCCReferred,
-        thirtyPlusSixMonthOnBook: e.thirtyPlusSixOnBooks,
-        isFollowup: e.isFollowup,
-        forwardFlow: e.forwardFlow,
-        rollBack: e.rollBack,
-        normalised: e.normalised,
-        stabilised: e.stabilised,
-        lastTwoMonthNoMovement: e.lastTwoMonthNoMovement,
-        lastThreeMonthNoMovement: e.lastThreeMonthNoMovement,
-        newAllocation: e.newAllocation,
-        legalInitiated: e.legalInitiated,
-        afc: e.afc,
+        openPTP: e?.openPTP,
+        brokenPTP: e?.brokenPTP,
+        assetClassificationNPA: e?.assetClassificationNPA,
+        fullyPaid: e?.fullyPaid,
+        partiallyPaid: e?.partiallyPaid,
+        unpaidForThisMonth: e?.unpaidForThisMonth,
+        nextDueDay: parseIntOrNull(e?.nextDueDay),
+        ageing: e?.ageing,
+        paymentFrequency: getPaymentFrequency(e?.paymentFrequency ?? ""),
+        nachStatus: e?.nachStatus,
+        nonStarter: e?.nonStarter,
+        supervisorVisitNeeded: e?.supervisorVisit,
+        isPresettlementApproved: e?.isPresettlementApproved,
+        isSettlementApproved: e?.isSettlementApproved,
+        ccReferred: e?.isCCReferred,
+        thirtyPlusSixMonthOnBook: e?.thirtyPlusSixOnBooks,
+        isFollowup: e?.isFollowup,
+        forwardFlow: e?.forwardFlow,
+        rollBack: e?.rollBack,
+        normalised: e?.normalised,
+        stabilised: e?.stabilised,
+        lastTwoMonthNoMovement: e?.lastTwoMonthNoMovement,
+        lastThreeMonthNoMovement: e?.lastThreeMonthNoMovement,
+        newAllocation: e?.newAllocation,
+        legalInitiated: e?.legalInitiated,
+        afc: e?.afc,
         // fatherName: e.fatherName,
         // allocationDate: allocationDate,
         // lastRecieptDate: lastRecieptDate,
         // totalOutstanding: e.totalOutstanding,
         // ccReferredDate: ccReferredDate,
-        vehicleRegNumber: e.vehicleRegNumber,
+        vehicleRegNumber: e?.vehicleRegNumber,
       );
     }).toList();
   }
@@ -155,17 +156,17 @@ class AllocatedAccountOfflineEntityMapper {
     }
   }
 
-  static RiskType? getRiskType(String riskRating) {
-    switch (riskRating) {
-      case "Very Low Risk":
+  static RiskType? getRiskType(String? riskRating) {
+    switch (riskRating?.toLowerCase()) {
+      case "very low":
         return RiskType.veryLowRisk;
-      case "Low Risk":
+      case "low":
         return RiskType.lowRisk;
-      case "Medium Risk":
+      case "medium":
         return RiskType.mediumRisk;
-      case "High Risk":
+      case "high":
         return RiskType.highRisk;
-      case "Very High Risk":
+      case "very high":
         return RiskType.veryHighRisk;
       default:
         return null;
@@ -184,21 +185,30 @@ class AllocatedAccountOfflineEntityMapper {
         return null;
     }
   }
+
+  static int? parseIntOrNull(String? nextDueDay) {
+    if(nextDueDay == null) {
+      return null;
+    } else {
+      double dueDay =  double.parse(nextDueDay);
+      return dueDay.toInt();
+    }
+  }
 }
 
 extension RiskTypeExt on RiskType {
   String? get dbValue {
     switch (this) {
       case RiskType.veryLowRisk:
-        return "Very Low Risk";
+        return "Very Low";
       case RiskType.lowRisk:
-        return "Low Risk";
+        return "Low";
       case RiskType.mediumRisk:
-        return "Medium Risk";
+        return "Medium";
       case RiskType.highRisk:
-        return "High Risk";
+        return "High";
       case RiskType.veryHighRisk:
-        return "Very High Risk";
+        return "Very High";
       default:
         return null;
     }

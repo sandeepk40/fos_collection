@@ -1,5 +1,8 @@
+import "package:network/endpoints/common/error_response.dart";
+
 import "../../domain/entities/contact_address_entity.dart";
 import "../../domain/entities/collateral_details_entity.dart";
+import "../../domain/entities/payment_history_entity.dart";
 import "../../domain/entities/repayment_schedule_entity.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../domain/entities/bureau_history_entity.dart";
@@ -235,5 +238,23 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
             vehicleManufacturingYear: accountDetailsData
                 .vehicleDetails?.vehicleManufacturingYear
                 .toString()));
+  }
+
+  @override
+  Future<Result<PaymentHistoryEntity>> fetchPaymentHistory(
+      {String? hpaNo}) async {
+    if (await networkInfo.isConnected() == false) {
+      return Result.success(PaymentHistoryEntity());
+    }
+    try {
+      switch (checkResponseStatus("success")) {
+        case APIStatus.success:
+          return Result.success(PaymentHistoryEntity());
+        case APIStatus.failure:
+          return Result.failure(ErrorResponse("", [""]));
+      }
+    } catch (e) {
+      return Result.apiFailure(e);
+    }
   }
 }

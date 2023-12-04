@@ -21,7 +21,7 @@ import "payment_history_entity.dart";
 class AccountDetailsEntity extends Equatable {
   String? hpaNumber;
   CustomerDetailsEntity? customerDetailsEntity;
-  List<PaymentHistoryEntity>? paymentHistoryEntity;
+  PaymentHistoryEntity? paymentHistoryEntity;
   BorrowerDetailsEntity? borrowerDetailsEntity;
   List<CoBorrowerEntity>? coBorrowerEntity;
   List<GuarantorEntity>? guarantorEntity;
@@ -56,6 +56,7 @@ class AccountDetailsEntity extends Equatable {
       List<String>? borrowerCoBorrowerTabs,
       List<CoBorrowerEntity>? coBorrowerEntity,
       List<GuarantorEntity>? guarantorEntity,
+      PaymentHistoryEntity? paymentHistoryEntity,
       bool? isOffline}) {
     return AccountDetailsEntity(
         hpaNumber: hpaNumber ?? "",
@@ -72,7 +73,7 @@ class AccountDetailsEntity extends Equatable {
         legalHistoryEntity: legalHistoryEntity,
         linkedLoanEntity: linkedLoanEntity,
         loanDetailsEntity: loanDetailsEntity,
-        paymentHistoryEntity: paymentHistoryEntity,
+        paymentHistoryEntity: paymentHistoryEntity ?? this.paymentHistoryEntity,
         accordionsEntity: accordionsEntity ?? this.accordionsEntity);
   }
 

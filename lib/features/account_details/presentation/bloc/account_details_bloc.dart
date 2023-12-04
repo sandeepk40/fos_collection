@@ -31,6 +31,7 @@ class AccountDetailsBloc
                 AccountDetailsApi(CollectionNetworkClient().dio));
     on<GetAccountDetailsEvent>(_getAccountDetails);
     on<AccountAccordionExpandEvent>(_onExpansionChanged);
+    on<GetPaymentHistoryEvent>(_getPaymentHistory);
   }
 
   FutureOr<void> _getAccountDetails(
@@ -77,5 +78,17 @@ class AccountDetailsBloc
         borrowerCoBorrowerTabs: entity.getBorrowerCoBorrowerTabs());
     accountDetailsEntity = entity;
     emit(AccountDetailsCompletedState(accountDetailsEntity: entity));
+  }
+
+  FutureOr<void> _getPaymentHistory(
+      GetPaymentHistoryEvent event, Emitter<AccountDetailsState> emit) async {
+    var paymentHistoryEntity = accountDetailsEntity?.paymentHistoryEntity;
+    accountDetailsEntity = accountDetailsEntity?.copyWith(
+      paymentHistoryEntity: paymentHistoryEntity?.copyWith(
+        isLoading: true
+      )
+    );
+    emit(AccountDetailsCompletedState(accountDetailsEntity: accountDetailsEntity!));
+    await Future.delayed(Duration(seconds: 2));
   }
 }

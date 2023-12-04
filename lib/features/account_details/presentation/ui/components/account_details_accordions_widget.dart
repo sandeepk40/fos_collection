@@ -3,6 +3,7 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "linked_loan_details_widget.dart";
 import "loan_details_widget.dart";
+import "payment_history_widget.dart";
 import "vehicle_collateral_details_widget.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../domain/entities/accordion_entity.dart";
@@ -68,8 +69,7 @@ class AccountDetailsAccordionsWidget extends StatelessWidget {
         // TODO: Handle this case.
         break;
       case AccAccordionType.paymentHistory:
-        // TODO: Handle this case.
-        break;
+        return PaymentHistoryWidget(accountDetailsEntity: entity);
       case AccAccordionType.locationHistory:
         // TODO: Handle this case.
         break;

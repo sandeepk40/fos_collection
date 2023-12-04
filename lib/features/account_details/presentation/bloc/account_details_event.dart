@@ -19,3 +19,8 @@ class AccountAccordionExpandEvent extends AccountDetailsEvent {
   const AccountAccordionExpandEvent(
       {required this.isExpanded, required this.accordionIndex});
 }
+
+class GetPaymentHistoryEvent extends AccountDetailsEvent {
+  final String hpaNo;
+  const GetPaymentHistoryEvent({required this.hpaNo});
+}

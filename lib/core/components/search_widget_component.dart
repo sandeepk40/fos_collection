@@ -164,8 +164,8 @@ class _SearchWidgetState extends State<SearchWidgetComponent> {
                           });
                     })
                 : Icon(
-                    FOSIcons.drop_down_down_arrow,
-                    size: Constants.kSize16,
+                    FOSIcons.close,
+                    size: Constants.kSize18,
                     color: context.getColor(AppColor.primary_dark_grey),
                     semanticLabel: AllocatedAccountsConstants.kMenuIconLabel,
                   ),

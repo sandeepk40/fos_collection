@@ -12,6 +12,7 @@ import "components/no_data_found_widget.dart";
 
 class BureauContactNumberView extends StatelessWidget {
   final List<ContactNumberEntity>? bureauContactDetailsEntity;
+
   const BureauContactNumberView({Key? key, this.bureauContactDetailsEntity})
       : super(key: key);
 
@@ -45,5 +46,17 @@ class BureauContactNumberView extends StatelessWidget {
               contactNumberEntity: bureauContactDetailsEntity)
           : const NoDataFoundWidget(),
     );
+  }
+
+  Widget displayContactDetais(
+      List<ContactNumberEntity>? bureauContactDetailsEntity) {
+    if (bureauContactDetailsEntity
+            ?.any((entity) => entity.phoneNumber?.isNotEmpty == true) ==
+        true) {
+      return BureauContactNumberWidget(
+          contactNumberEntity: bureauContactDetailsEntity);
+    } else {
+      return NoDataFoundWidget();
+    }
   }
 }

@@ -263,24 +263,24 @@ void main() {
     AllocatedAccountOfflineResp response =
         AllocatedAccountOfflineResp.fromJson(jsonMap);
 
-    List<AllocatedAccountOfflineModel> models =
+    List<AllocatedAccountOfflineModel?> models =
         response.offlineData?.allocatedAccounts ?? [];
 
-    List<AllocatedAccountOfflineEntity> entities =
+    List<AllocatedAccountOfflineEntity>? entities =
         AllocatedAccountOfflineEntityMapper.mapToEntity(models);
 
     List<AllocatedAccountDB> accountsForDb =
         AllocatedAccountOfflineEntityMapper.mapToDbModel(entities);
 
-    expect(models.length, entities.length);
+    expect(models.length, entities?.length);
     expect(models.length, accountsForDb.length);
 
     // models to json string
     expect(response.toJson()["status"], "success");
     expect(response.offlineData?.toJson()["totalCount"], 200);
     expect(
-        response.offlineData?.allocatedAccounts.first
-            .toJson()["loanAccountNumber"],
+        response.offlineData?.allocatedAccounts?.first
+            ?.toJson()["loanAccountNumber"],
         "LOREM123456354");
   });
 

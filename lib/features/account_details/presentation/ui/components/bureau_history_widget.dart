@@ -21,11 +21,15 @@ class BureauHistoryWidget extends StatelessWidget {
             child: SingleChildScrollView(
               child: Column(
                 children: [
-                  Padding(
-                    padding: EdgeInsets.only(bottom: Constants.kSize24),
-                    child: Text(
-                      "Bureau details as on  02 Apr 2023",
-                      style: Theme.of(context).textTheme.bodySmall,
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Padding(
+                      padding: EdgeInsets.only(bottom: Constants.kSize24),
+                      child: Text(
+                        "Bureau details as on  02 Apr 2023",
+                        style: Theme.of(context).textTheme.bodySmall,
+                        textAlign: TextAlign.left,
+                      ),
                     ),
                   ),
                   TableWidget(

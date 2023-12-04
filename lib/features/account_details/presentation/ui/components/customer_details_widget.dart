@@ -17,6 +17,7 @@ import "contact_action_item_widget.dart";
 import "../../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../../../record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../../record_ptp/domain/entities/record_ptp_hpa_search_entity.dart";
+import "no_data_found_widget.dart";
 
 class CustomerDetailsWidget extends StatelessWidget {
   final AccountDetailsEntity accountDetailsEntity;
@@ -78,8 +79,9 @@ class CustomerDetailsWidget extends StatelessWidget {
                     switch (contactActionItemType) {
                       case ContactActionItemType.call:
                         {
+
                           if (checkForSingleContact(
-                              accountDetailsEntity.borrowerDetailsEntity)) {
+                              accountDetailsEntity.borrowerDetailsEntity) && isValidContactNumberExists(accountDetailsEntity.borrowerDetailsEntity)) {
                             var selectedValue;
                             var item =
                                 accountDetailsEntity.borrowerDetailsEntity ??
@@ -161,9 +163,6 @@ Future<dynamic>? performActionOnClick(ContactActionItemType actionItemType,
     case ContactActionItemType.whatsApp:
     case ContactActionItemType.call:
       {
-        if (accountDetailsEntity.borrowerDetailsEntity == null) {
-          break;
-        }
         return showModalBottomSheet(
           shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.only(
@@ -171,8 +170,7 @@ Future<dynamic>? performActionOnClick(ContactActionItemType actionItemType,
           ),
           context: context,
           builder: (context) {
-            return BorrowerContactWidget(
-                accountDetailsEntity.borrowerDetailsEntity!, actionItemType);
+            return getCustomerContactDetailWidget(accountDetailsEntity?.borrowerDetailsEntity, actionItemType);
           },
         );
       }
@@ -191,6 +189,19 @@ Future<dynamic>? performActionOnClick(ContactActionItemType actionItemType,
     default:
       return null;
   }
+}
+
+Widget getCustomerContactDetailWidget(BorrowerDetailsEntity? borrowerDetailsEntity, ContactActionItemType actionItemType) {
+  if(isValidContactNumberExists(borrowerDetailsEntity) && borrowerDetailsEntity != null){
+    return BorrowerContactWidget(borrowerDetailsEntity, actionItemType);
+  } else {
+    return NoDataFoundWidget();
+  }
+
+}
+
+bool isValidContactNumberExists(BorrowerDetailsEntity? borrowerDetailsEntity) {
+  return borrowerDetailsEntity?.contactNumbers?.any((element) => element.phoneNumber?.isNotEmpty == true) == true;
 }
 
 RecordPtpHpaSearchEntity mapToHpaNumberEntity(

@@ -4,6 +4,7 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:flutter/material.dart";
+import "components/no_data_found_widget.dart";
 import "../../../../core/constants/app_strings.dart";
 
 import "../../domain/entities/contact_address_entity.dart";
@@ -38,7 +39,9 @@ class BureauAddressView extends StatelessWidget {
           },
         ),
       ),
-      body: BureauAddressWidget(addressEntity: bureauAddressEntity),
+      body: bureauAddressEntity != null && bureauAddressEntity!.isNotEmpty
+          ? BureauAddressWidget(addressEntity: bureauAddressEntity)
+          : const NoDataFoundWidget(),
     );
   }
 }

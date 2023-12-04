@@ -3,7 +3,7 @@ import "package:equatable/equatable.dart";
 import "../../../../core/collection_enums.dart";
 
 class AllocatedAccountOfflineDataEntity with EquatableMixin {
-  final List<AllocatedAccountOfflineEntity> allocatedAccounts;
+  final List<AllocatedAccountOfflineEntity?>? allocatedAccounts;
   final int? totalCount;
   AllocatedAccountOfflineDataEntity(this.allocatedAccounts, this.totalCount);
 
@@ -12,13 +12,13 @@ class AllocatedAccountOfflineDataEntity with EquatableMixin {
 }
 
 class AllocatedAccountOfflineEntity with EquatableMixin {
-  final String firstName;
+  final String? firstName;
   final String? middleName;
-  final String lastName;
-  final String loanAccountNumber;
+  final String? lastName;
+  final String? loanAccountNumber;
   final CaseType? accountStatus; // Possible values
 
-  final double amount;
+  final double? amount;
   // final double? overdueDemand;
   // final double? disposalLossAmount;
 
@@ -66,7 +66,7 @@ class AllocatedAccountOfflineEntity with EquatableMixin {
   final bool? nachStatus;
   final bool? nonStarter;
   final bool? thirtyPlusSixMonthOnBook;
-  final bool? afc;
+  final double? afc;
 
   /* Filter & Sort: 7. Payment Frequency */
   final PaymentFrequencyEnum? paymentFrequency; // Possible values
@@ -83,19 +83,19 @@ class AllocatedAccountOfflineEntity with EquatableMixin {
   final String? vehicleRegNumber;
 
   AllocatedAccountOfflineEntity({
-    required this.firstName,
+    this.firstName,
     this.middleName,
-    required this.lastName,
-    required this.loanAccountNumber,
-    required this.amount,
+    this.lastName,
+    this.loanAccountNumber,
+    this.amount,
     this.currentDemand,
-    required this.riskRating,
-    required this.dDate,
+    this.riskRating,
+    this.dDate,
     this.ccReferred,
     this.openingDpd,
     this.currentDpd,
     this.lastEmiDate,
-    required this.accountStatus,
+    this.accountStatus,
     this.newAllocation,
     this.openPTP,
     this.brokenPTP,

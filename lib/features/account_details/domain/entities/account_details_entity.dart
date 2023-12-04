@@ -135,13 +135,13 @@ class AccountDetailsEntity extends Equatable {
       TableCell(cellText: kNpcBdDlCaseCount, isHeader: true),
       TableCell(cellText: kAmountOverdue, isHeader: true)
     ];
-    double noOfAccountsTotal = 0.00;
-    double caseCountTotal = 0.00;
+    int noOfAccountsTotal = 0;
+    int caseCountTotal = 0;
     double amountOverDueTotal = 0.00;
 
     linkedLoanEntity?.forEach((linkedLoanData) {
-      noOfAccountsTotal += (linkedLoanData.noOfAccounts ?? 0.00);
-      caseCountTotal += (linkedLoanData.caseCount ?? 0.00);
+      noOfAccountsTotal += (linkedLoanData.noOfAccounts ?? 0);
+      caseCountTotal += (linkedLoanData.caseCount ?? 0);
       amountOverDueTotal += (linkedLoanData.amountOverdue ?? 0.00);
 
       data["${linkedLoanData.businessLine}"] = [

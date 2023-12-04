@@ -38,9 +38,9 @@ class AllocatedAccountSyncRepositoryImpl
           : null;
       AllocatedAccountOfflineResp response = await _accountSyncApi
           .fetchAllocatedAccountsForOffline(dateString, pageNumber, pageSize);
-      switch (checkResponseStatus(response.status.toLowerCase())) {
+      switch (checkResponseStatus(response.status?.toLowerCase() ?? "")) {
         case APIStatus.success:
-          List<AllocatedAccountOfflineEntity> accounts =
+          List<AllocatedAccountOfflineEntity?>? accounts =
               AllocatedAccountOfflineEntityMapper.mapToEntity(
                   response.offlineData?.allocatedAccounts ?? []);
 

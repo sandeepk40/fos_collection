@@ -54,6 +54,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   bool isSubmitEnable = false;
   Key? stateKey;
   List<DateTime>? ptpDateList;
+
   RecordPtpBloc({
     RecordPtpRepository? recordPtpMomRepository,
     RecordPtpHpaSearchEntity? hpaNumberSearchEntity,
@@ -84,7 +85,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       RecordPtpMasterDataEvent event, Emitter<RecordPtpDataState> emit) async {
     emit(state.copyWith(showLoader: true));
     Result<dynamic> result = await masterDataRepository.fetchPtpMomMasterData();
-    await Future.delayed(const Duration(seconds: 2));
     if (result is Success<PTPMOMMasterDataOfflineEntity>) {
       recordPtpMomEntity.modeOfContact = [kCall, kVisit];
       recordPtpMomEntity.selectModeOfContact = "";
@@ -99,7 +99,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
     Result<dynamic> configurationDataResult =
         await masterDataRepository.fetchPtpMomConfigurationsData();
-    await Future.delayed(const Duration(seconds: 2));
     if (configurationDataResult is Success<PTPMOMConfigCollectionsDataEntity>) {
       recordPtpMomEntity.personContactedEntities =
           configurationDataResult.data.personContactedDataEntity ?? [];
@@ -121,14 +120,31 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     if (result is Success<RecordPtpHpaSearchEntity>) {
       handleAccountDetailsSuccess(emit, result.data);
     } else if (result is Fail) {
-      handleAccountDetailsFailure(emit, result as Fail);
+      handleAccountDetailsFailure(emit, result as Fail,
+          event.accountDetailsRequestModel?.hpaNumber ?? "");
     }
   }
 
-  void handleAccountDetailsFailure(
-      Emitter<RecordPtpDataState> emit, Fail failure) {
+  void handleAccountDetailsFailure(Emitter<RecordPtpDataState> emit,
+      Fail failure, String searchedHpaNumber) {
     // var counter = state.showMessageCounter;
+    //TODO: This need to uncomment for showing Hpa Search Not Record found view
+    // if (failure.errorCode == "") {
+    //   emit(RecordPtpDataState(
+    //     key: stateKey ?? UniqueKey(),
+    //     noRecordFound: true,
+    //     searchedHpaNumber: searchedHpaNumber,
+    //   ));
+    // } else {
+    //   emit(state.copyWith(
+    //     noRecordFound: false,
+    //     key: stateKey ?? UniqueKey(),
+    //     showMessage: failure.errorMessage,
+    //     // showMessageCounter: (counter + 1),
+    //   ));
+    // }
     emit(state.copyWith(
+      noRecordFound: false,
       key: stateKey ?? UniqueKey(),
       showMessage: failure.errorMessage,
       // showMessageCounter: (counter + 1),
@@ -266,6 +282,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   void handleRecordPtpMomFailure(
       Emitter<RecordPtpDataState> emit, Fail result) {
     emit(state.copyWith(
+      showLoader: false,
       recordPtpMomAlert: RecordPtpAlert(
           isSuccess: false,
           title: kPtpFailure,
@@ -280,6 +297,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         recordPtpMomEntity.date);
 
     emit(state.copyWith(
+      showLoader: false,
       recordPtpMomAlert: RecordPtpAlert(
           isSuccess: true, title: map[kTitle], description: map[kDesc]),
     ));

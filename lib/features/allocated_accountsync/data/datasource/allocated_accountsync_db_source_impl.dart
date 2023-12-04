@@ -24,6 +24,10 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
 
   @override
   bool storeAllocatedAccounts(List<AllocatedAccountDB> accounts) {
+    if(accounts.isEmpty){
+      return false;
+    }
+
     try {
       realm.write(() {
         realm.addAll(accounts, update: true);

@@ -156,6 +156,17 @@ class RecordPtpEntity with EquatableMixin {
         selectPersonContactedEntity != null &&
         selectSubDispositionEntity != null) {
       return RecordPtpWhichForm.canNotPayVisit;
+    } else if (selectModeOfContact == kCall &&
+        selectDispositionEntity != null &&
+        selectDispositionEntity!.name == kPaymentDoneByCustomer &&
+        selectSubDispositionEntity != null) {
+      return RecordPtpWhichForm.paymentDoneByCustomerCall;
+    } else if (selectModeOfContact == kVisit &&
+        selectDispositionEntity != null &&
+        selectDispositionEntity!.name == kPaymentDoneByCustomer &&
+        selectPersonContactedEntity != null &&
+        selectSubDispositionEntity != null) {
+      return RecordPtpWhichForm.paymentDoneByCustomerVisit;
     }
 
     return null;
@@ -368,6 +379,26 @@ class RecordPtpEntity with EquatableMixin {
               data["vehicleImage"] =
                   CommonUtils.convertImagesToBase64(selectedVehicleImages);
             }
+          }
+        }
+        break;
+      case RecordPtpWhichForm.paymentDoneByCustomerCall:
+        data["subDisposition"] = selectSubDispositionEntity?.name ?? "";
+        data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
+        data["comments"] = comments ?? "";
+        break;
+      case RecordPtpWhichForm.paymentDoneByCustomerVisit:
+        data["personContacted"] = selectPersonContactedEntity?.name ?? "";
+        data["subDisposition"] = selectSubDispositionEntity?.name ?? "";
+        data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
+        data["comments"] = comments ?? "";
+        data["isVehicleSeen"] =
+            selectedVehicleSeenOption == kYes ? true : false;
+        if (selectedVehicleSeenOption == kYes) {
+          data["vehicleIsWith"] = selectVehicleWithEntity?.name ?? "";
+          if (selectedVehicleImages.isNotEmpty) {
+            data["vehicleImage"] =
+                CommonUtils.convertImagesToBase64(selectedVehicleImages);
           }
         }
         break;

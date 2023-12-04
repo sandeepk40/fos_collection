@@ -627,6 +627,16 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           }
           return isSubDispositionValid && isHaveYouSeenTheVehicleValid;
         }
+      case RecordPtpWhichForm.paymentDoneByCustomerCall:
+        return validateSubDisposition();
+      case RecordPtpWhichForm.paymentDoneByCustomerVisit:
+        bool isSubDispositionValid = validateSubDisposition();
+        bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
+        if (isHaveYouSeenTheVehicleValid) {
+          bool isVehicleValid = validateVehicleWith();
+          return isSubDispositionValid && isVehicleValid;
+        }
+        return isSubDispositionValid && isHaveYouSeenTheVehicleValid;
       default:
         break;
     }

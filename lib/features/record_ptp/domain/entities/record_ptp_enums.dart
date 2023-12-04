@@ -36,6 +36,10 @@ enum RecordPtpWhichForm {
   canNotPayCall,
   willNotPayVisit,
   canNotPayVisit,
+  paymentDoneByCustomerCall,
+  paymentDoneByCustomerVisit,
 }
+
+enum RecordPTPButton { viewSOS, submit, proceed }
 
 enum RecordPtpStateStatus { initial, updateField, loading }

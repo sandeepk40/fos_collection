@@ -17,6 +17,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
+import "../../../../core/extensions/enum_extensions.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../account_details/data/model/account_details_request_model.dart";
 import "../../../account_details/domain/entities/contact_address_entity.dart";
@@ -197,18 +198,24 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                       child: BlocBuilder<RecordPtpBloc, RecordPtpState>(
                         builder: (context, state) {
                           bool? isShowSubmit;
+                          String? buttonTitle;
                           if (state is RecordPtpDataState) {
                             isShowSubmit = state.isSubmitEnable;
+                            buttonTitle = CommonUtils.getRecordPTPButtonTitle(
+                                state.selectDispositionEntity?.name ?? "");
                           }
                           return FilledButtonWidget(
                             onButtonPress: isShowSubmit == true
                                 ? () {
-                                    context
-                                        .read<RecordPtpBloc>()
-                                        .add(RecordPtpFieldSubmitEvent());
+                                    if (buttonTitle == kViewSOA) {
+                                    } else {
+                                      context
+                                          .read<RecordPtpBloc>()
+                                          .add(RecordPtpFieldSubmitEvent());
+                                    }
                                   }
                                 : null,
-                            title: kSubmit,
+                            title: buttonTitle ?? "",
                           );
                         },
                       ),
@@ -1167,6 +1174,7 @@ class SubDispositionWidget extends StatelessWidget {
         state.hpaNumberEntity?.legalInitiated == true) {
       nameList.remove(kTakeLegalAction);
     }
+    nameList.sort();
     return nameList;
   }
 }

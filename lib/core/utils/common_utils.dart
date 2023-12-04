@@ -184,6 +184,15 @@ class CommonUtils {
       kRequestSuperVisorVisit,
     ];
 
+    uiControls[kPaymentDoneByCustomer + kCallText] = [
+      kAddComments,
+    ];
+
+    uiControls[kPaymentDoneByCustomer + kVisitText] = [
+      kAddComments,
+      kHaveYouSeenVehicle,
+    ];
+
     if (subDisposition == kCustomerExpired) {
       uiControls[kCanNotPay + kVisitText] = [
         kAddComments,
@@ -288,8 +297,7 @@ class CommonUtils {
     );
   }
 
-  static List<String> getControlsList(
-      String key, RecordPtpDataState state) {
+  static List<String> getControlsList(String key, RecordPtpDataState state) {
     Map<String, dynamic> uiControls = recordPTPUIControlsList(state);
     return uiControls[key]?.cast<String>() ?? [];
   }
@@ -299,5 +307,12 @@ class CommonUtils {
     Map<String, dynamic> uiControls =
         getMappingValues(subDisposition, proofOfVisit);
     return uiControls[key]?.cast<String>() ?? [];
+  }
+
+  static String getRecordPTPButtonTitle(String disposition) {
+    if (disposition == kPaymentDoneByCustomer) {
+      return kViewSOA;
+    }
+    return kSubmit;
   }
 }

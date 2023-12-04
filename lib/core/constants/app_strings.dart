@@ -224,9 +224,10 @@ const String kVehicleAccident = "Vehicle accident";
 const String kInsuranceClaimRejected = "Insurance claim rejected";
 const kUnsavedInfoWantToGoBack =
     "You have unsaved information. Are you sure you want to go back?";
-const kAlert = "Alert";
-const kPTPScheduledFor = "PTP scheduled for";
-const kFollowUpScheduledFor = "Follow up scheduled for";
+const String kAlert = "Alert";
+const String kPTPScheduledFor = "PTP scheduled for";
+const String kFollowUpScheduledFor = "Follow up scheduled for";
+const String kViewSOA = "View SOA";
 
 //Address Types:
 const String kOfficeAddressType = "OFFICE";

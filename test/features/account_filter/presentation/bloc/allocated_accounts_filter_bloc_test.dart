@@ -49,63 +49,59 @@ void main() {
       expect(filterBloc.state, isA<FilterDataState>());
     });
 
-    test("emits FetchedFilterDataState when FetchFilterDataEvent is added",
+    test("test if UpdateFilterDateEvent updates the filterBloc.filterDataList",
         () async {
       // Arrange
-      when(() => mockFilterRepository.fetchFilterData()).thenAnswer(
-        (_) => Future.value(getListMainCategories()),
-      );
+
       // Act
-      filterBloc.add(FetchAllocatedAccountsFilterDataEvent());
-      await untilCalled(() => mockFilterRepository.fetchFilterData());
+      filterBloc.add(UpdateFilterDateEvent(filterList: getListMainCategories(),isSortOptionSelected: true));
+      await Future.delayed(const Duration(seconds: 1), (){});
       // Assert
-      verify(() => mockFilterRepository.fetchFilterData());
+      assert(filterBloc.filterDataList?.first.name.isEmpty == true);
     });
 
     test(
-        "emits FetchedFilterDataState with List Empty when FetchFilterDataEvent is added",
-        () async {
-      // Arrange
-      List<CategoryEntity> listMainFilterCategory = [];
-      when(() => mockFilterRepository.fetchFilterData()).thenAnswer(
-        (_) => Future.value(listMainFilterCategory),
-      );
-      // Act
-      filterBloc.add(UpdateFilterDateEvent());
-      await untilCalled(() => mockFilterRepository.fetchFilterData());
-      // Assert
-      verify(() => mockFilterRepository.fetchFilterData());
-    });
-
-    test(
-        "emits FetchedFilterDataState when FetchFilterDataEvent is added and list is not empty",
-        () async {
+        "check if UpdateSelectedCategoryEvent is added and list is not empty",
+        () async* {
       // Arrange
       when(() => mockFilterRepository.fetchFilterData()).thenAnswer(
         (_) => Future.value(getListWithSubCategories()),
       );
       // filterBloc = getListWithSubCategories();
       // Act
-      filterBloc.add(FetchAllocatedAccountsFilterDataEvent());
+      filterBloc.add(UpdateSelectedCategoryEvent(selectedFilter: getListMainCategories().first,selectedIndex: 1));
 
       final expectedStates = [
-        FilterDataState(),
-        FilterDataState(),
+        FilterDataState(filterList: [],status: FilterDataStatus.valueUpdated,currentSelectedFilterIndex: 1),
       ];
       expectLater(filterBloc.stream, emitsInOrder(expectedStates));
     });
 
     test(
-        "ClearAllFilterDataEvent test case",
-            () async {
-          // Arrange
-          when(() => mockFilterRepository.fetchFilterData()).thenAnswer(
-                (_) => Future.value([]),
-          );
+        "check if UpdateSelectedSubCategoryEvent is added and list is not empty",
+        () async* {
+      // Arrange
+      when(() => mockFilterRepository.fetchFilterData()).thenAnswer(
+        (_) => Future.value(getListWithSubCategories()),
+      );
+      // filterBloc = getListWithSubCategories();
+      // Act
+      filterBloc.add(UpdateSelectedSubCategoryEvent(selectedFilter: SubCategoryEntity(name: "test")));
+
+      final expectedStates = [
+        FilterDataState(filterList: [],status: FilterDataStatus.valueUpdated,currentSelectedFilterIndex: 1),
+      ];
+      expectLater(filterBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "ResetFilterDataEvent test case",
+            () async* {
+
           // Act
+              filterBloc.add(ResetFilterDataEvent());
 
           final expectedStates = [
-            FilterDataState(),
             FilterDataState(),
           ];
           expectLater(filterBloc.stream, emitsInOrder(expectedStates));

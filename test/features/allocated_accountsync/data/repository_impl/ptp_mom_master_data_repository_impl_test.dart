@@ -155,7 +155,7 @@ void main() {
         kDispositionStorageFailure);
   });
 
-  test("fetchPTPMOMMasterDataFromAPI, failure => Not Sure", () async {
+  test("fetchPTPMOMMasterDataFromAPI, failure => Technical error occurred", () async {
     var responseModel = PTPMOMMasterDataOfflineDataResp(dispositionData: []);
     // Arrange
     var response =
@@ -171,7 +171,7 @@ void main() {
     // Expect
     expect(result.status, Status.Failure);
     expect((result as Fail<PTPMOMMasterDataOfflineEntity>).errorMessage,
-        "Not Sure please debug");
+        "Technical error occurred");
   });
 
   test("fetchPTPMOMMasterDataFromAPI, failure => Api Error", () async {

@@ -72,7 +72,7 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
       // Server records got null
       totalCount ??= result.data.totalCount;
 
-      if (accounts.isEmpty || totalCount == null) {
+      if (accounts?.isEmpty == true || totalCount == null) {
         await _finishedAccountSync(currentDate);
         return;
       }

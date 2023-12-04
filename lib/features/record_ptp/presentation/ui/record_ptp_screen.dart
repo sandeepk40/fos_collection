@@ -25,7 +25,7 @@ import "../../../account_details/domain/entities/contact_number_entity.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
-import "../../../home/presentation/ui/collection_home_screen.dart";
+import "../../../collection_dashboard/presentation/ui/screens/collection_dashboard_screen.dart";
 import "../../domain/entities/record_ptp_enums.dart";
 import "../bloc/record_ptp_bloc.dart";
 import "components/fc_contact_address_widget.dart";
@@ -77,7 +77,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
           ),
           onPressed: () {
             var state = context.read<RecordPtpBloc>().state;
-            if (state.hpaNumberEntity != null) {
+            if (state.selectModeOfContact?.isNotEmpty ?? false) {
               _onBackButtonPopup();
             } else {
               Navigator.of(context).pop();
@@ -190,6 +190,23 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                         ),
                       ),
                     ),
+                    if (state.noRecordFound) ...[
+                      Expanded(
+                        child: Text.rich(
+                          TextSpan(
+                            text: kNoResultsFoundFor,
+                            style: AppFonts.georamaRegular16,
+                            children: <InlineSpan>[
+                              TextSpan(
+                                text: " '${state.searchedHpaNumber}'",
+                                style: AppFonts.georamaSemiBold16,
+                              ),
+                            ],
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                      )
+                    ],
                     Padding(
                       padding: const EdgeInsets.only(
                           left: Constants.kPadding20,
@@ -263,19 +280,13 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
           ),
           primaryButtonTitle: getTranslated(context, "ok_text"),
           onPrimaryButtonClick: () {
-            Navigator.pushReplacement(context,
-                MaterialPageRoute(builder: (context) {
-              return CollectionHomeScreen(
-                  appBuildNumber: databaseSchemaVersion); // appBuildNumber
-            })); //TODO: should replace with where ptp mom screen starts screen
+            Navigator.pop(context);
+            Navigator.pop(context);
+            //TODO: should replace with where ptp mom screen starts screen
           },
           isCloseButtonVisible: true,
           onCloseButtonClick: () {
-            Navigator.pushReplacement(context,
-                MaterialPageRoute(builder: (context) {
-              return CollectionHomeScreen(
-                  appBuildNumber: databaseSchemaVersion); // appBuildNumber
-            })); //TODO: should replace with where ptp mom screen starts screen
+            Navigator.pop(context);
           },
         );
       },
@@ -300,11 +311,9 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
           ),
           primaryButtonTitle: getTranslated(context, "ok_text"),
           onPrimaryButtonClick: () {
-            Navigator.pushReplacement(context,
-                MaterialPageRoute(builder: (context) {
-              return CollectionHomeScreen(
-                  appBuildNumber: databaseSchemaVersion); // appBuildNumber
-            })); //TODO: should replace with where ptp mom screen starts screen
+            Navigator.pop(context);
+            Navigator.pop(context);
+            //TODO: should replace with where ptp mom screen starts screen
           },
           isCloseButtonVisible: true,
           onCloseButtonClick: () {
@@ -402,9 +411,7 @@ class _HpaNumberWidgetState extends State<HpaNumberWidget> {
               ],
             )
           : Icon(
-              isHpaNumberCleared
-                  ? FOSIcons.drop_down_down_arrow
-                  : FOSIcons.close,
+              FOSIcons.close,
               size: Constants.kSize16,
               color: context.getColor(AppColor.primary_dark_grey),
               semanticLabel: AllocatedAccountsConstants.kMenuIconLabel,

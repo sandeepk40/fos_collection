@@ -1,4 +1,5 @@
 import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/allocated_accounts/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_request_entity.dart";
 import "package:fos_collection/features/allocated_accountsync/data/models/allocated_account_db.dart";
@@ -35,27 +36,27 @@ void main() {
           .thenAnswer((_) => mockResults);
 
       when(() => mockRealm.query<AllocatedAccountDB>(
-              'partiallyPaid = true AND frequency = "Monthly"'))
+          '$kColumnPartiallyPaid = true AND $kColumnFrequency = "$kMonthly"'))
           .thenAnswer((_) => mockResults);
 
       when(() => mockRealm.query<AllocatedAccountDB>(
-              'partiallyPaid = true AND frequency = "Quartely"'))
+          '$kColumnPartiallyPaid = true AND $kColumnFrequency = "$kQuarterly"'))
           .thenAnswer((_) => mockResults);
 
       when(() => mockRealm.query<AllocatedAccountDB>(
-              'partiallyPaid = true AND frequency = "Half-yearly"'))
+          '$kColumnPartiallyPaid = true AND $kColumnFrequency = "$kHalfYearly"'))
           .thenAnswer((_) => mockResults);
 
       when(() => mockRealm.query<AllocatedAccountDB>(
-              'fullyPaid = true AND frequency = "Monthly"'))
+          '$kColumnFullyPaid = true AND $kColumnFrequency = "$kMonthly"'))
           .thenAnswer((_) => mockResults);
 
       when(() => mockRealm.query<AllocatedAccountDB>(
-              'fullyPaid = true AND frequency = "Quartely"'))
+          '$kColumnFullyPaid = true AND $kColumnFrequency = "$kQuarterly"'))
           .thenAnswer((_) => mockResults);
 
       when(() => mockRealm.query<AllocatedAccountDB>(
-              'fullyPaid = true AND frequency = "Half-yearly"'))
+          '$kColumnFullyPaid = true AND $kColumnFrequency = "$kHalfYearly"'))
           .thenAnswer((_) => mockResults);
 
       when(() => mockResults.toList()).thenReturn([]);

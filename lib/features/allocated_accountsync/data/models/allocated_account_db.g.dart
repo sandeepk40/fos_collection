@@ -9,13 +9,13 @@ part of 'allocated_account_db.dart';
 class AllocatedAccountDB extends _AllocatedAccountDB
     with RealmEntity, RealmObjectBase, RealmObject {
   AllocatedAccountDB(
-    String firstName,
-    String lastName,
-    double amount,
-    String riskRating,
-    DateTime syncDate,
-    String hpaNumber,
-    String accountStatus, {
+    String? firstName,
+    String? lastName,
+    double? amount,
+    String? riskRating,
+    DateTime? syncDate,
+    String? hpaNumber,
+    String? accountStatus, {
     bool? monthOnBook36,
     String? middleName,
     double? currentDemand,
@@ -31,7 +31,7 @@ class AllocatedAccountDB extends _AllocatedAccountDB
     bool? newAllocation,
     bool? followUp,
     bool? nbd,
-    bool? afc,
+    double? afc,
     bool? partiallyPaid,
     bool? rollBack,
     bool? stabilised,
@@ -220,9 +220,9 @@ class AllocatedAccountDB extends _AllocatedAccountDB
   set nbd(bool? value) => RealmObjectBase.set(this, 'nbd', value);
 
   @override
-  bool? get afc => RealmObjectBase.get<bool>(this, 'afc') as bool?;
+  double? get afc => RealmObjectBase.get<double>(this, 'afc') as double?;
   @override
-  set afc(bool? value) => RealmObjectBase.set(this, 'afc', value);
+  set afc(double? value) => RealmObjectBase.set(this, 'afc', value);
 
   @override
   bool? get partiallyPaid =>
@@ -376,7 +376,7 @@ class AllocatedAccountDB extends _AllocatedAccountDB
       SchemaProperty('newAllocation', RealmPropertyType.bool, optional: true),
       SchemaProperty('followUp', RealmPropertyType.bool, optional: true),
       SchemaProperty('nbd', RealmPropertyType.bool, optional: true),
-      SchemaProperty('afc', RealmPropertyType.bool, optional: true),
+      SchemaProperty('afc', RealmPropertyType.double, optional: true),
       SchemaProperty('partiallyPaid', RealmPropertyType.bool, optional: true),
       SchemaProperty('rollBack', RealmPropertyType.bool, optional: true),
       SchemaProperty('stabilised', RealmPropertyType.bool, optional: true),

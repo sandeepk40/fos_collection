@@ -2,38 +2,59 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import "package:fos_collection/features/account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
+import "package:fos_collection/features/account_filter/data/repository_imp/allocated_accounts_filters_repository_impl.dart";
 import "package:fos_collection/features/account_filter/domain/repositories/allocated_accounts_filters_repository.dart";
 import "package:fos_collection/features/allocated_accounts/data/datasource/remote/allocated_account_api.dart";
+import "package:fos_collection/features/allocated_accounts/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "package:fos_collection/features/allocated_accounts/domain/repositories/allocated_accounts_repository.dart";
+import "package:fos_collection/features/allocated_accounts/presentation/bloc/allocated_accounts_bloc.dart";
+import "package:fos_collection/features/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
+import "package:fos_collection/features/allocated_accounts/presentation/ui/components/chip_filter_widget.dart";
+import "package:network/utils/connectivity_info.dart";
 
+import "../../../../common/testable_widget_wrapper.dart";
 import "../../../mock_data/mock_allocated_accounts_remote_data_source.dart";
 
 void main() {
   late AllocatedAccountsRepository accountListingRepository;
   late AllocatedAccountsFiltersRepository filterRepository;
-  late  AllocatedAccountApi allocatedAccountApi;
   late AllocatedAccountsFiltersRemoteDataSource filterApi;
-
+  late AllocatedAccountsFiltersRepositoryImpl filterRepositoryImpl;
+  late MockAllocatedAccountsFiltersDbDataSource mockFiltersDbDataSource;
+  late MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource;
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     WidgetsFlutterBinding.ensureInitialized();
-
-    locator = GetIt.instance;
-    locator.registerLazySingleton<PerformanceMonitorManager>(
-          () => MockPerformanceMonitorManager(),
-    );
-
-    promoRemoteDataSource = MockPromoRemoteDataSource();
-    promoRepository =
-        PromoRepositoryImpl(promoRemoteDataSource: promoRemoteDataSource);
-    suggestedPromosUseCase =
-        SuggestedPromosUseCase(promoRepository: promoRepository);
-    ImageWidget.enableNetworkImageForTesting = true;
+    filterApi = MockAllocatedAccountsFiltersRemoteDataSource();
+    mockFiltersDbDataSource = MockAllocatedAccountsFiltersDbDataSource();
+    mockAllocatedAccountsDbSource = MockAllocatedAccountsDbSource();
+    filterRepositoryImpl = AllocatedAccountsFiltersRepositoryImpl(
+        filterApi, mockFiltersDbDataSource);
   });
 
   testWidgets('Allocated Accounts - Listing Page', (WidgetTester tester) async {
-    allocatedAccountApi= MockAllocatedAccountSuccessApi();
+    final MockAllocatedAccountSuccessApi mockAllocatedAccountSuccessApi =
+        MockAllocatedAccountSuccessApi();
+    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
+        MockAllocatedAccountsDbSource();
+    final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
+        AllocatedAccountsRepositoryImpl(
+            networkInfo: NetworkConnectivityInfo(),
+            allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
+    final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(accountsRepositoryImpl,filterRepositoryImpl);
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<AllocatedAccountsBloc>(
+        create: (_) => accountsBloc,
+        child: const AllocatedAccountsPage(),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.pumpAndSettle(const Duration(milliseconds: 200));
+
+    //ChipFilterWidget
+    expect(find.byType(ChipFilterWidget),findsNothing);
   });
 }

@@ -12,17 +12,17 @@ class BureauHistoryEntity {
       this.offUsDefaultDate,
       this.offUsDefaultDPD,
       this.productType,
-      this.writtenOff,
-      this.suitFiledAndWilfulDefaulter,
+      this.writtenOff = false,
+      this.suitFiledAndWilfulDefaulter = false,
       this.bureauAddress,
       this.bureauContactDetails});
   String? offUsLastPaymentDate;
   double? offUsLastPaymentAmount;
   String? offUsDefaultDate;
-  String? offUsDefaultDPD;
+  int? offUsDefaultDPD;
   String? productType;
-  String? writtenOff;
-  String? suitFiledAndWilfulDefaulter;
+  bool writtenOff;
+  bool suitFiledAndWilfulDefaulter;
   List<ContactAddressEntity>? bureauAddress;
   List<ContactNumberEntity>? bureauContactDetails;
 
@@ -35,11 +35,13 @@ class BureauHistoryEntity {
       TableCell(cellText: "$offUsLastPaymentAmount")
     ];
     data[kOffUsDefaultDate] = [TableCell(cellText: offUsDefaultDate ?? "")];
-    data[kOffUsDefaultDPD] = [TableCell(cellText: offUsDefaultDPD ?? "")];
+    data[kOffUsDefaultDPD] = [
+      TableCell(cellText: (offUsDefaultDPD ?? 0).toString())
+    ];
     data[kProductType] = [TableCell(cellText: productType ?? "")];
-    data[kWrittenOff] = [TableCell(cellText: writtenOff ?? "")];
+    data[kWrittenOff] = [TableCell(cellText: writtenOff ? "Yes" : "No")];
     data[kSuitFiledAndWilfulDefaulter] = [
-      TableCell(cellText: suitFiledAndWilfulDefaulter ?? "")
+      TableCell(cellText: suitFiledAndWilfulDefaulter ? "Yes" : "No")
     ];
 
     data[kBureauAddress] = [TableCell(cellText: kViewAll, isHyperLink: true)];

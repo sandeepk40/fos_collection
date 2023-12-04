@@ -1,10 +1,10 @@
 import "package:config/config.dart";
 import "package:dio/dio.dart";
+import "package:firebase_analytics/firebase_analytics.dart";
 import "package:network/authorization/authorization_interceptor.dart";
 import "package:network/encryption/encryption_interceptor.dart";
 import "package:network/error_handler/error_interceptor.dart";
 import "package:network/networkmanager/firebase_performance_interceptor.dart";
-import "package:firebase_analytics/firebase_analytics.dart";
 
 int DEVELOPER_CLICK_COUNT_VALUE = 0;
 String USER_ID = "";
@@ -41,9 +41,8 @@ class CollectionNetworkClient {
 
     _dio.interceptors.add(AuthorizationInterceptor());
     _dio.interceptors.add(EncryptionInterceptor(
-        isEncryptionEnabled: isEncryptionEnabled, rsaKey: _rsaKey, analytics: FirebaseAnalytics.instance));
-    _dio.interceptors
-        .add(ErrorInterceptor(analytics: FirebaseAnalytics.instance));
+        isEncryptionEnabled: isEncryptionEnabled, analytics: FirebaseAnalytics.instance, rsaKey: _rsaKey));
+    _dio.interceptors.add(ErrorInterceptor(analytics: FirebaseAnalytics.instance));
     _dio.interceptors.add(FirebasePerformanceInterceptor());
   }
 

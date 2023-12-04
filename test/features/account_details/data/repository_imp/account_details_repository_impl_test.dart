@@ -1,4 +1,5 @@
 import "package:dio/dio.dart";
+import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/account_details/data/datasource/remote/account_details_api.dart";
 import "package:fos_collection/features/account_details/data/model/account_details_request_model.dart";
 import "package:fos_collection/features/account_details/data/model/account_details_response_model.dart";
@@ -35,8 +36,9 @@ void main() {
         mockAccountDetailsApi = MockAccountDetailsApi(mockDio),
         mockNetworkConnectivityInfo = MockNetworkConnectivityInfo(),
         accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
-            networkInfo: mockNetworkConnectivityInfo,
-            accountDetailsApi: mockAccountDetailsApi)
+          networkInfo: mockNetworkConnectivityInfo,
+          accountDetailsApi: mockAccountDetailsApi,
+        )
       });
 
   group("Account Details", () {
@@ -120,7 +122,7 @@ void main() {
     test("Account Details Success Response", () async {
       List<AccountDetailsData> dataList = [];
       var responseModel = AccountDetailsData(
-          loanAccountNumber: "",
+          loanAccountNumber: "5740871",
           coBorrowers: [
             CoBorrowers(
               firstName: "",
@@ -131,13 +133,13 @@ void main() {
           guarantors: [
             Guarantors(firstName: "", contactAddress: [
               Address(
-                  type: "",
+                  type: kPermanentAddressType,
                   city: "",
                   state: "",
                   addressLine2: "",
                   addressLine1: "")
             ], contactNumber: [
-              ContactNumber(type: "", phoneNumber: "")
+              ContactNumber(type: kPrimaryNumber, phoneNumber: "")
             ]),
           ],
           primaryBorrower: PrimaryBorrower(
@@ -158,17 +160,17 @@ void main() {
           bureauHistory: BureauHistory(
               productType: "",
               offUsDefaultDate: "",
-              offUsDefaultDPD: "",
+              offUsDefaultDPD: 0,
               offUsLastPaymentAmount: 0.0,
               offUsLastPaymentDate: "",
-              suitFiledAndWilfulDefaulter: "",
-              writtenOff: "",
+              suitFiledAndWilfulDefaulter: false,
+              writtenOff: true,
               bureauContactDetails: [
-                ContactNumber(type: "", phoneNumber: "")
+                ContactNumber(type: kPrimaryNumber, phoneNumber: "")
               ],
               bureauAddress: [
                 Address(
-                    type: "",
+                    type: kPermanentAddressType,
                     city: "",
                     state: "",
                     addressLine2: "",
@@ -203,7 +205,7 @@ void main() {
             lineOfBusiness: "",
             loanAmount: 0.0,
             loanDate: "",
-            loanRate: "",
+            loanRate: "0.0",
             loanTenure: 0,
             nextInstallmentAmount: 0.0,
             nextInstallmentDate: "",
@@ -231,13 +233,14 @@ void main() {
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockAccountDetailsApi.fetchAccountDetails(hpaNumber: ""))
+      when(() =>
+              mockAccountDetailsApi.fetchAccountDetails(hpaNumber: "5740871"))
           .thenAnswer((_) => Future.value(response));
 
       Result<AccountDetailsEntity> result =
           await accountDetailsRepositoryImpl.fetchAccountDetails(
               accountDetailsRequestModel:
-                  AccountDetailsRequestModel(hpaNumber: "")); //Assert
+                  AccountDetailsRequestModel(hpaNumber: "5740871")); //Assert
       expect(result.status, Status.Success);
     });
 

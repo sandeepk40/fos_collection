@@ -1,0 +1,739 @@
+import "dart:async";
+import "package:bloc/bloc.dart";
+import "package:equatable/equatable.dart";
+import "package:flutter/cupertino.dart";
+import "../../domain/entities/record_ptp_enums.dart";
+import "../../../../core/constants/app_constants.dart";
+import "package:image_picker/image_picker.dart";
+import "package:network/repository/models/result.dart";
+import "package:network/utils/connectivity_info.dart";
+import "../../../account_details/data/datasource/remote/account_details_api.dart";
+import "../../../account_details/data/model/account_details_request_model.dart";
+import "../../domain/entities/record_ptp_hpa_search_entity.dart";
+import "../../../../network/network_service.dart";
+import "../../../../core/constants/app_strings.dart";
+import "../../../../core/utils/date_time_helper.dart";
+import "../../../account_details/domain/entities/contact_address_entity.dart";
+import "../../../account_details/domain/entities/contact_number_entity.dart";
+import "../../../allocated_accountsync/data/repository_impl/record_ptp_master_data_repository_impl.dart";
+import "../../../allocated_accountsync/domain/entities/ptp_mom_config_collections_data_entity.dart";
+import "../../../allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
+import "../../../allocated_accountsync/domain/repository/ptp_mom_master_data_repository.dart";
+import "../../data/datasource/remote/record_ptp_api.dart";
+import "../../data/model/record_ptp_response_model.dart";
+import "../../data/repository_impl/record_ptp_repository_impl.dart";
+import "../../domain/entities/record_ptp_entity.dart";
+import "../../domain/repositories/record_ptp_repository.dart";
+
+part "record_ptp_event.dart";
+
+part "record_ptp_state.dart";
+
+class RecordPtpAlert {
+  final bool isSuccess;
+  final String title;
+  final String description;
+
+  const RecordPtpAlert(
+      {required this.isSuccess,
+      required this.title,
+      required this.description});
+
+  RecordPtpAlert copyWith() {
+    return RecordPtpAlert(
+        isSuccess: isSuccess, title: title, description: description);
+  }
+}
+
+class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
+  late RecordPtpRepository recordPtpMomRepository;
+  late PTPMOMMasterDataRepository masterDataRepository;
+
+  RecordPtpEntity recordPtpMomEntity = RecordPtpEntity();
+  PtpMomFieldError? fieldError;
+  bool isSubmitEnable = false;
+  Key? stateKey;
+  List<DateTime>? ptpDateList;
+
+  RecordPtpBloc({
+    RecordPtpRepository? recordPtpMomRepository,
+    RecordPtpHpaSearchEntity? hpaNumberSearchEntity,
+    PTPMOMMasterDataRepository? masterDataRepositoryObj,
+  }) : super(RecordPtpDataState(key: UniqueKey())) {
+    if (hpaNumberSearchEntity != null) {
+      recordPtpMomEntity.hpaNumberEntity = hpaNumberSearchEntity;
+      recordPtpMomEntity.contactEntities =
+          hpaNumberSearchEntity.contactNumberEntity ?? [];
+      recordPtpMomEntity.addressEntities =
+          hpaNumberSearchEntity.contactAddressEntity ?? [];
+    }
+    masterDataRepository =
+        masterDataRepositoryObj ?? PTPMOMMasterDataRepositoryImpl();
+    this.recordPtpMomRepository = recordPtpMomRepository ??
+        RecordPtpMomRepositoryImpl(
+            networkInfo: NetworkConnectivityInfo(),
+            recordPtpMomApi: RecordPtpApi(CollectionNetworkClient().dio),
+            accountDetailsApi:
+                AccountDetailsApi(CollectionNetworkClient().dio));
+    on<RecordPtpMasterDataEvent>(_getMasterData);
+    on<RecordPtpHpaSearchEvent>(_getAccountDetails);
+    on<RecordPtpFieldChangeEvent>(_getFieldChange);
+    on<RecordPtpFieldSubmitEvent>(_submitButtonClicked);
+  }
+
+  FutureOr<void> _getMasterData(
+      RecordPtpMasterDataEvent event, Emitter<RecordPtpDataState> emit) async {
+    emit(state.copyWith(showLoader: true));
+    Result<dynamic> result = await masterDataRepository.fetchPtpMomMasterData();
+    if (result is Success<PTPMOMMasterDataOfflineEntity>) {
+      recordPtpMomEntity.modeOfContact = [kCall, kVisit];
+      recordPtpMomEntity.selectModeOfContact = "";
+      recordPtpMomEntity.haveYouSeenVehicleOptions = [kYes, kNo];
+      recordPtpMomEntity.selectedVehicleSeenOption = "";
+      recordPtpMomEntity.dispositionEntities =
+          result.data.dispositionDataEntity;
+      _updateUIBasedOnFields(emit);
+    } else if (result is Fail) {
+      emit(state.copyWith(showLoader: false));
+    }
+
+    Result<dynamic> configurationDataResult =
+        await masterDataRepository.fetchPtpMomConfigurationsData();
+    if (configurationDataResult is Success<PTPMOMConfigCollectionsDataEntity>) {
+      recordPtpMomEntity.personContactedEntities =
+          configurationDataResult.data.personContactedDataEntity ?? [];
+      recordPtpMomEntity.vehicleWithEntities =
+          configurationDataResult.data.vehicleWithDataEntity ?? [];
+      recordPtpMomEntity.proofOfVisitEntities =
+          configurationDataResult.data.proofOfVisitDataEntity ?? [];
+      _updateUIBasedOnFields(emit);
+    } else if (result is Fail) {
+      emit(state.copyWith(showLoader: false));
+    }
+  }
+
+  FutureOr<void> _getAccountDetails(
+      RecordPtpHpaSearchEvent event, Emitter<RecordPtpDataState> emit) async {
+    final Result<RecordPtpHpaSearchEntity> result =
+        await recordPtpMomRepository.searchAccountDetailsHpaNumber(
+            hpaNumber: event.accountDetailsRequestModel?.hpaNumber);
+    if (result is Success<RecordPtpHpaSearchEntity>) {
+      handleAccountDetailsSuccess(emit, result.data);
+    } else if (result is Fail) {
+      handleAccountDetailsFailure(emit, result as Fail,
+          event.accountDetailsRequestModel?.hpaNumber ?? "");
+    }
+  }
+
+  void handleAccountDetailsFailure(Emitter<RecordPtpDataState> emit,
+      Fail failure, String searchedHpaNumber) {
+    // var counter = state.showMessageCounter;
+    //TODO: This need to uncomment for showing Hpa Search Not Record found view
+    // if (failure.errorCode == "") {
+    //   emit(RecordPtpDataState(
+    //     key: stateKey ?? UniqueKey(),
+    //     noRecordFound: true,
+    //     searchedHpaNumber: searchedHpaNumber,
+    //   ));
+    // } else {
+    //   emit(state.copyWith(
+    //     noRecordFound: false,
+    //     key: stateKey ?? UniqueKey(),
+    //     showMessage: failure.errorMessage,
+    //     // showMessageCounter: (counter + 1),
+    //   ));
+    // }
+    emit(state.copyWith(
+      noRecordFound: false,
+      key: stateKey ?? UniqueKey(),
+      showMessage: failure.errorMessage,
+      // showMessageCounter: (counter + 1),
+    ));
+  }
+
+  void handleAccountDetailsSuccess(
+      Emitter<RecordPtpDataState> emit, RecordPtpHpaSearchEntity accEntity) {
+    _hpaEntityUpdate(accEntity);
+    _updateUIBasedOnFields(emit);
+  }
+
+  void _hpaEntityUpdate(RecordPtpHpaSearchEntity entity) {
+    recordPtpMomEntity.hpaNumberEntity = entity;
+    recordPtpMomEntity.addressEntities = entity.contactAddressEntity ?? [];
+    recordPtpMomEntity.selectAddressEntity = null;
+    recordPtpMomEntity.contactEntities = entity.contactNumberEntity ?? [];
+    recordPtpMomEntity.selectContactEntity = null;
+  }
+
+  FutureOr<void> _getFieldChange(
+      RecordPtpFieldChangeEvent event, Emitter<RecordPtpDataState> emit) async {
+    switch (event.selectField) {
+      case RecordPtpFieldSelect.modeOfContact:
+        recordPtpMomEntity.selectModeOfContact = event.selectModeOfContact;
+        recordPtpMomEntity.selectDispositionEntity = null;
+        break;
+      case RecordPtpFieldSelect.personContacted:
+        recordPtpMomEntity.selectPersonContactedEntity =
+            event.selectPersonContactedEntity;
+        break;
+      case RecordPtpFieldSelect.disposition:
+        recordPtpMomEntity.selectDispositionEntity =
+            event.selectDispositionEntity;
+        recordPtpMomEntity.selectSubDispositionEntity = null;
+        break;
+      case RecordPtpFieldSelect.subDisposition:
+        recordPtpMomEntity.selectSubDispositionEntity =
+            event.selectSubDispositionEntity;
+        break;
+      case RecordPtpFieldSelect.amount:
+        recordPtpMomEntity.amount = event.amount;
+        break;
+      case RecordPtpFieldSelect.haveSeenInsuranceClaimForm:
+        recordPtpMomEntity.selectedInsuranceClaimFormOption =
+            event.selectHaveSeenInsuranceFormOption;
+        break;
+      case RecordPtpFieldSelect.insuranceClaimFormImages:
+        recordPtpMomEntity.selectedInsuranceClaimFormImages =
+            event.selectedInsuranceClaimFormImages ?? [];
+        break;
+      case RecordPtpFieldSelect.haveYouSeenFIR:
+        recordPtpMomEntity.selectedHaveSeenFIROption =
+            event.selectHaveYouSeenFIROption;
+        break;
+      case RecordPtpFieldSelect.firImages:
+        recordPtpMomEntity.selectedFIRImages = event.selectedFIRImages ?? [];
+        break;
+      case RecordPtpFieldSelect.date:
+        if (event.date != null &&
+            recordPtpMomEntity.date != null &&
+            DateTimeHelper.isSameDay(event.date!, recordPtpMomEntity.date!)) {
+          return;
+        } else {
+          recordPtpMomEntity.date = event.date;
+          recordPtpMomEntity.time = null;
+        }
+        break;
+      case RecordPtpFieldSelect.time:
+        // DateTime? date = recordPtpMomEntity.date;
+        // DateTime? time;
+        // try {
+        //   time = DateFormat('hh:mm a').parse(event.time ?? "");
+        // } catch(err) { /**/ }
+        recordPtpMomEntity.time = event.time;
+        break;
+      case RecordPtpFieldSelect.address:
+        recordPtpMomEntity.selectAddressEntity = event.selectAddressEntity;
+        break;
+      case RecordPtpFieldSelect.contact:
+        recordPtpMomEntity.selectContactEntity = event.selectContactEntity;
+        break;
+      case RecordPtpFieldSelect.haveYouSeen:
+        recordPtpMomEntity.selectedVehicleSeenOption =
+            event.selectHaveSeenOption;
+        break;
+      case RecordPtpFieldSelect.vehicleWith:
+        recordPtpMomEntity.selectVehicleWithEntity = event.selectVehicleEntity;
+        break;
+      case RecordPtpFieldSelect.vehicleImages:
+        recordPtpMomEntity.selectedVehicleImages =
+            event.selectedVehicleImages ?? [];
+        break;
+      case RecordPtpFieldSelect.deathCertificateImages:
+        recordPtpMomEntity.selectedDeathCertificateImages =
+            event.selectedDeathCertificateImages ?? [];
+        break;
+      case RecordPtpFieldSelect.proofOfVisit:
+        recordPtpMomEntity.selectProofOfVisitEntity =
+            event.selectProofOfVisitEntity;
+        break;
+      case RecordPtpFieldSelect.comments:
+        recordPtpMomEntity.comments = event.comments;
+        break;
+      case RecordPtpFieldSelect.mentionText:
+        recordPtpMomEntity.mentionText = event.mentionText;
+        break;
+      case RecordPtpFieldSelect.proofIfImages:
+        recordPtpMomEntity.selectedProofOfImages =
+            event.selectedProofOfImages ?? [];
+        break;
+      case RecordPtpFieldSelect.supervisorVisit:
+        recordPtpMomEntity.isRequestForSupervisorVisit =
+            event.isSupervisorVisit;
+        break;
+      default:
+        return;
+    }
+
+    _updateUIBasedOnFields(emit);
+  }
+
+  FutureOr<void> _submitButtonClicked(
+      RecordPtpFieldSubmitEvent event, Emitter<RecordPtpDataState> emit) async {
+    emit(state.copyWith(showLoader: true));
+    final Result<RecordPtpResponseModel> result = await recordPtpMomRepository
+        .recordPtpMom(recordPtpEntity: recordPtpMomEntity);
+    if (result is Success<RecordPtpResponseModel>) {
+      handleRecordPtpSuccess(emit, result);
+    } else if (result is Fail) {
+      handleRecordPtpMomFailure(emit, result as Fail);
+    }
+  }
+
+  void handleRecordPtpMomFailure(
+      Emitter<RecordPtpDataState> emit, Fail result) {
+    emit(state.copyWith(
+      showLoader: false,
+      recordPtpMomAlert: RecordPtpAlert(
+          isSuccess: false,
+          title: kPtpFailure,
+          description: result.errorMessage ?? ""),
+    ));
+  }
+
+  void handleRecordPtpSuccess(Emitter<RecordPtpDataState> emit,
+      Success<RecordPtpResponseModel> result) {
+    Map<String, dynamic> map = _getDialogData(
+        recordPtpMomEntity.selectDispositionEntity?.name,
+        recordPtpMomEntity.date);
+
+    emit(state.copyWith(
+      showLoader: false,
+      recordPtpMomAlert: RecordPtpAlert(
+          isSuccess: true, title: map[kTitle], description: map[kDesc]),
+    ));
+  }
+
+  Map<String, dynamic> _getDialogData(
+      String? dispositionName, DateTime? selectedDate) {
+    String? selectedDateString =
+        DateTimeHelper.changeDateFormatRecordPtpPopup(selectedDate);
+    Map<String, dynamic> dialogDetailsMap = {};
+    switch (dispositionName) {
+      case kPromiseToPay:
+        dialogDetailsMap = {
+          kTitle: kPtpSuccessMsgTitle,
+          kDesc: "$kPTPScheduledFor\n$selectedDateString"
+        };
+        return dialogDetailsMap;
+      case kPromiseToPayBranch:
+        dialogDetailsMap = {
+          kTitle: kPtpBranchSuccessMsgTitle,
+          kDesc: "$kPTPScheduledFor\n$selectedDateString"
+        };
+        return dialogDetailsMap;
+      case kFollowUp:
+        dialogDetailsMap = {
+          kTitle: kFollowUpSuccessMsgTitle,
+          kDesc: "$kFollowUpScheduledFor\n$selectedDateString"
+        };
+        return dialogDetailsMap;
+      case kCanNotPay:
+        dialogDetailsMap = {kTitle: kMomSuccessMsgTitle, kDesc: ""};
+        return dialogDetailsMap;
+      case kWillNotPay:
+        dialogDetailsMap = {kTitle: kMomSuccessMsgTitle, kDesc: ""};
+        return dialogDetailsMap;
+      case kCustomerNonContactble:
+        dialogDetailsMap = {kTitle: kMomSuccessMsgTitle, kDesc: ""};
+        return dialogDetailsMap;
+      default:
+        dialogDetailsMap = {kTitle: kMomSuccessMsgTitle, kDesc: ""};
+        return dialogDetailsMap;
+    }
+  }
+
+  void _updateUIBasedOnFields(Emitter<RecordPtpDataState> emit) {
+    bool isValid = validateFields();
+    // String? error = fieldError?.getError();
+    isSubmitEnable = isValid;
+    RecordPtpDataState newState = getCurrentFieldState();
+    emit(newState);
+  }
+
+  bool validateAmount() {
+    if (recordPtpMomEntity.amount == null || recordPtpMomEntity.amount == 0) {
+      fieldError?.amount = kAmountCanNotEmpty;
+      return false;
+    }
+    return true;
+  }
+
+  bool validatePTPDate() {
+    if (recordPtpMomEntity.date == null) {
+      return false;
+    }
+    return true;
+  }
+
+  bool validateTime() {
+    if (recordPtpMomEntity.time?.isEmpty ?? true) {
+      return false;
+    }
+    return true;
+  }
+
+  bool validateAddress() {
+    if (recordPtpMomEntity.selectAddressEntity == null) {
+      return false;
+    }
+    return true;
+  }
+
+  bool validateContact() {
+    if (recordPtpMomEntity.selectContactEntity == null) {
+      return false;
+    }
+    return true;
+  }
+
+  bool validateSubDisposition() {
+    if (recordPtpMomEntity.selectSubDispositionEntity == null) {
+      return false;
+    }
+    return true;
+  }
+
+  bool validateProofOfVisit() {
+    if (recordPtpMomEntity.selectProofOfVisitEntity == null) {
+      return false;
+    }
+    return true;
+  }
+
+  bool validateMentionText() {
+    if (recordPtpMomEntity.selectProofOfVisitEntity?.name == kOther &&
+        recordPtpMomEntity.mentionText != null &&
+        recordPtpMomEntity.mentionText?.isNotEmpty == true) {
+      return true;
+    } else if (recordPtpMomEntity.selectProofOfVisitEntity?.name != kOther) {
+      return true;
+    }
+    return false;
+  }
+
+  bool validateHaveYouSeenTheVehicle() {
+    if (recordPtpMomEntity.selectedVehicleSeenOption == null) {
+      return false;
+    }
+    return true;
+  }
+
+  bool validateHaveInsuranceClaimForm() {
+    if (recordPtpMomEntity.selectedInsuranceClaimFormOption == null) {
+      return false;
+    }
+    return true;
+  }
+
+  bool validateHaveYouSeenFIR() {
+    if (recordPtpMomEntity.selectedHaveSeenFIROption == null) {
+      return false;
+    }
+    return true;
+  }
+
+  bool validateVehicleWith() {
+    if (recordPtpMomEntity.selectedVehicleSeenOption?.isEmpty ?? true) {
+      return false;
+    } else if (recordPtpMomEntity.selectedVehicleSeenOption == kYes &&
+        (recordPtpMomEntity.selectVehicleWithEntity == null)) {
+      return false;
+    }
+    return true;
+  }
+
+  bool validateInsurancePending() {
+    //TODO: Super Visor Visit need to implement
+    bool isSubDispositionValid = validateSubDisposition();
+    bool isHaveYouSeenInsuranceClaimFormValid =
+        validateHaveInsuranceClaimForm();
+    bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
+    if (isHaveYouSeenTheVehicleValid) {
+      bool isVehicleValid = validateVehicleWith();
+      return isSubDispositionValid &&
+          isHaveYouSeenInsuranceClaimFormValid &&
+          isVehicleValid;
+    }
+    return isSubDispositionValid &&
+        isHaveYouSeenInsuranceClaimFormValid &&
+        isHaveYouSeenTheVehicleValid;
+  }
+
+  bool validateVehicleTheftStolen() {
+    //TODO: Super Visor Visit need to implement
+    bool isSubDispositionValid = validateSubDisposition();
+    bool isHaveYouSeenFIRValid = validateHaveYouSeenFIR();
+    return isSubDispositionValid && isHaveYouSeenFIRValid;
+  }
+
+  bool validationsForDoorLocked() {
+    bool isSubDispositionValid = validateSubDisposition();
+    bool isAddressValid = validateAddress();
+    bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
+    bool isProofOfVisitValid = validateProofOfVisit();
+    bool isValidMentionText = validateMentionText();
+    bool isValidImageProof = validateProofOfImage();
+    if (isHaveYouSeenTheVehicleValid) {
+      bool isVehicleValid = validateVehicleWith();
+      return isSubDispositionValid &&
+          isAddressValid &&
+          isProofOfVisitValid &&
+          isValidMentionText &&
+          isValidImageProof &&
+          isVehicleValid;
+    }
+    return isSubDispositionValid &&
+        isAddressValid &&
+        isProofOfVisitValid &&
+        isValidMentionText &&
+        isValidImageProof &&
+        isHaveYouSeenTheVehicleValid;
+  }
+
+  bool validateProofOfImage() {
+    if (recordPtpMomEntity.selectedProofOfImages.isEmpty) {
+      return false;
+    } else {
+      return true;
+    }
+  }
+
+  bool validatePromisePayVisit() {
+    bool isAmountValid = validateAmount();
+    bool isDateValid = validatePTPDate();
+    bool isAddressValid = validateAddress();
+    if ((state.selectModeOfContact == kVisit &&
+            state.selectDispositionEntity?.name == kPromiseToPay &&
+            state.hpaNumberEntity?.contractStatus == kDL) ||
+        (state.selectModeOfContact == kVisit &&
+            state.selectDispositionEntity?.name == kPromiseToPay &&
+            (state.hpaNumberEntity?.repoStatus ==
+                    kRepossessionAndPoliceIntimation ||
+                state.hpaNumberEntity?.repoStatus ==
+                    kRepossessionPostIntimationToCustomer ||
+                state.hpaNumberEntity?.repoStatus ==
+                    kRepossessionVehicleDisposed ||
+                state.hpaNumberEntity?.repoStatus ==
+                    kSurrenderRepossessionAndPoliceIntimation ||
+                state.hpaNumberEntity?.repoStatus ==
+                    kSurrenderPostIntimationToCustomer ||
+                state.hpaNumberEntity?.repoStatus ==
+                    kSurrenderVehicleDisposed))) {
+      return isAmountValid && isDateValid && isAddressValid;
+    } else {
+      bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
+      if (isHaveYouSeenTheVehicleValid) {
+        bool isVehicleValid = validateVehicleWith();
+        return isAmountValid && isDateValid && isAddressValid && isVehicleValid;
+      }
+      return isAmountValid &&
+          isDateValid &&
+          isAddressValid &&
+          isHaveYouSeenTheVehicleValid;
+    }
+  }
+
+  bool validateFields() {
+    // Validation for showing error below.
+    fieldError = PtpMomFieldError();
+
+    RecordPtpWhichForm? whichCase = recordPtpMomEntity.whichFormCase();
+    switch (whichCase) {
+      case RecordPtpWhichForm.promiseToPayCall:
+        bool isAmountValid = validateAmount();
+        bool isDateValid = validatePTPDate();
+        bool isAddressValid = validateAddress();
+        return isAmountValid && isDateValid && isAddressValid;
+      case RecordPtpWhichForm.promiseToPayWalkInBranchCall:
+        bool isAmountValid = validateAmount();
+        bool isDateValid = validatePTPDate();
+        return isAmountValid && isDateValid;
+      case RecordPtpWhichForm.followupCall:
+        bool isDateValid = validatePTPDate();
+        bool isContactValid = validateContact();
+        return isDateValid && isContactValid;
+      case RecordPtpWhichForm.promiseToPayVisit:
+        return validatePromisePayVisit();
+      case RecordPtpWhichForm.promiseToPayWalkInBranchVisit:
+        bool isAmountValid = validateAmount();
+        bool isDateValid = validatePTPDate();
+        bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
+        if (isHaveYouSeenTheVehicleValid) {
+          bool isVehicleValid = validateVehicleWith();
+          return isAmountValid && isDateValid && isVehicleValid;
+        }
+        return isAmountValid && isDateValid && isHaveYouSeenTheVehicleValid;
+      case RecordPtpWhichForm.followupVisit:
+        bool isAddressValid = validateAddress();
+        bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
+        if (isHaveYouSeenTheVehicleValid) {
+          bool isVehicleValid = validateVehicleWith();
+          return isAddressValid && isVehicleValid;
+        }
+        return isAddressValid && isHaveYouSeenTheVehicleValid;
+      case RecordPtpWhichForm.customerNonContactableCall:
+        bool isSubDispositionValid = validateSubDisposition();
+        bool isContactValid = validateContact();
+        return isSubDispositionValid && isContactValid;
+      case RecordPtpWhichForm.customerNonContactableVisit:
+        bool isSubDispositionValid = validateSubDisposition();
+        bool isAddressValid = validateAddress();
+        bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
+        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+                kCustomerShifted ||
+            recordPtpMomEntity.selectSubDispositionEntity?.name ==
+                kAddressNotFoundText ||
+            recordPtpMomEntity.selectSubDispositionEntity?.name ==
+                kCustomerAndVehicleNotTraceable) {
+          return isSubDispositionValid && isAddressValid;
+        }
+        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+            kDoorLocked) {
+          return validationsForDoorLocked();
+        }
+        if (isHaveYouSeenTheVehicleValid) {
+          bool isVehicleValid = validateVehicleWith();
+          return isSubDispositionValid && isAddressValid && isVehicleValid;
+        }
+        return isSubDispositionValid && isAddressValid;
+      case RecordPtpWhichForm.canNotPayCall:
+        bool isSubDispositionValid = validateSubDisposition();
+        return isSubDispositionValid;
+      case RecordPtpWhichForm.willNotPayCall:
+        bool isSubDispositionValid = validateSubDisposition();
+        return isSubDispositionValid;
+      case RecordPtpWhichForm.canNotPayVisit:
+        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+            kInsuranceClaimPending) {
+          return validateInsurancePending();
+        } else if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+            kVehicleTheftStolen) {
+          return validateVehicleTheftStolen();
+        } else if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+            kVehicleSeized) {
+          bool isSubDispositionValid = validateSubDisposition();
+          return isSubDispositionValid;
+        } else {
+          //TODO: Super Visor Visit need to implement
+          bool isSubDispositionValid = validateSubDisposition();
+          bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
+          if (isHaveYouSeenTheVehicleValid) {
+            bool isVehicleValid = validateVehicleWith();
+            return isSubDispositionValid && isVehicleValid;
+          }
+          return isSubDispositionValid && isHaveYouSeenTheVehicleValid;
+        }
+      case RecordPtpWhichForm.willNotPayVisit:
+        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+            kInsuranceClaimPending) {
+          return validateInsurancePending();
+        } else if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+            kVehicleTheftStolen) {
+          return validateVehicleTheftStolen();
+        }
+        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+            kVehicleSeized) {
+          bool isSubDispositionValid = validateSubDisposition();
+          return isSubDispositionValid;
+        } else {
+          //TODO: Super Visor Visit need to implement
+          bool isSubDispositionValid = validateSubDisposition();
+          bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
+          if (isHaveYouSeenTheVehicleValid) {
+            bool isVehicleValid = validateVehicleWith();
+            return isSubDispositionValid && isVehicleValid;
+          }
+          return isSubDispositionValid && isHaveYouSeenTheVehicleValid;
+        }
+      default:
+        break;
+    }
+    return false;
+  }
+
+  List<DateTime> _getPTPDateList() {
+    List<DateTime> datetimeValuesList = DateTimeHelper.getNextCalenderDays(
+        recordPtpMomEntity.hpaNumberEntity?.lineOfBusiness == kBFE
+            ? kNextOneMonth
+            : kNextEightDays,
+        DateTime.now(),
+        recordPtpMomEntity.hpaNumberEntity?.lineOfBusiness == kBFE
+            ? false
+            : true);
+    return datetimeValuesList;
+  }
+
+  RecordPtpDataState getCurrentFieldState() {
+    return RecordPtpDataState(
+      key: stateKey ?? UniqueKey(),
+      ptpMomState: RecordPtpStateStatus.updateField,
+      hpaNumberEntity: recordPtpMomEntity.hpaNumberEntity,
+      modeOfContact: recordPtpMomEntity.modeOfContact,
+      selectModeOfContact: recordPtpMomEntity.selectModeOfContact,
+      personContactedEntities: recordPtpMomEntity.personContactedEntities,
+      selectPersonContactedEntity:
+          recordPtpMomEntity.selectPersonContactedEntity,
+      dispositionEntities: recordPtpMomEntity.dispositionEntities,
+      selectDispositionEntity:
+          (recordPtpMomEntity.selectPersonContactedEntity?.name == kNoContact)
+              ? DispositionDataOfflineModelEntity(
+                  kCustomerNonContactble,
+                  "",
+                  recordPtpMomEntity.dispositionEntities
+                      .map((e) => e.subDispositionDataEntity)
+                      .expand((list) => list)
+                      .toList())
+              : recordPtpMomEntity.selectDispositionEntity,
+      subDispositionEntities: recordPtpMomEntity.dispositionEntities
+          .map((e) => e.subDispositionDataEntity)
+          .expand((list) => list)
+          .toList(),
+      selectSubDispositionEntity: recordPtpMomEntity.selectSubDispositionEntity,
+      amount: recordPtpMomEntity.amount,
+      date: recordPtpMomEntity.date,
+      time: recordPtpMomEntity.time,
+      addressEntities: recordPtpMomEntity.addressEntities,
+      selectAddressEntity: recordPtpMomEntity.selectAddressEntity,
+      contactEntities: recordPtpMomEntity.contactEntities,
+      selectContactEntity: recordPtpMomEntity.selectContactEntity,
+      comments: recordPtpMomEntity.comments,
+      mentionText: recordPtpMomEntity.mentionText,
+      haveYouSeenVehicleOptions: recordPtpMomEntity.haveYouSeenVehicleOptions,
+      selectedSeenInsuranceClaimOption:
+          recordPtpMomEntity.selectedInsuranceClaimFormOption,
+      selectedVehicleSeenOption: recordPtpMomEntity.selectedVehicleSeenOption,
+      selectedSeenFIROption: recordPtpMomEntity.selectedHaveSeenFIROption,
+      vehicleWithEntities: recordPtpMomEntity.vehicleWithEntities,
+      selectVehicleWithEntity: recordPtpMomEntity.selectVehicleWithEntity,
+      proofOfVisitEntities: recordPtpMomEntity.proofOfVisitEntities,
+      selectProofOfVisitEntity: recordPtpMomEntity.selectProofOfVisitEntity,
+      selectedVehicleImages: recordPtpMomEntity.selectedVehicleImages,
+      selectedDeathCertificateImages:
+          recordPtpMomEntity.selectedDeathCertificateImages,
+      selectedInsuranceClaimFormImages:
+          recordPtpMomEntity.selectedInsuranceClaimFormImages,
+      selectedProofOfImages: recordPtpMomEntity.selectedProofOfImages,
+      selectedFIRImages: recordPtpMomEntity.selectedFIRImages,
+      fieldError: fieldError,
+      isRequestForSupervisorVisit:
+          recordPtpMomEntity.isRequestForSupervisorVisit,
+      isSubmitEnable: isSubmitEnable,
+      showLoader: false,
+      ptpDateList: ptpDateList ?? _getPTPDateList(),
+    );
+  }
+}
+
+class PtpMomFieldError {
+  String? amount;
+
+  PtpMomFieldError({this.amount});
+
+  String? getError() {
+    return amount;
+  }
+
+  PtpMomFieldError copyWith() {
+    return PtpMomFieldError(amount: amount);
+  }
+}

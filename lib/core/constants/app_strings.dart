@@ -1,6 +1,7 @@
 //Account Details constants
 const String kAccountDetailsTitle = "Account Details";
 const String kCall = "Call";
+const String kBoth = "Both";
 const String kWhatsapp = "WhatsApp";
 const String kSms = "SMS";
 const String kLocation = "Location";
@@ -21,6 +22,22 @@ const String kLocationHistoryLabel = "Location History";
 const String kBureauHistoryLabel = "Bureau History";
 const String kFailedText = "Something went wrong !...";
 const String kNoDataFound = "No Data Found!";
+const String kRecordPtpMomTitle = "Record PTP/MOM";
+const String kSelectPTPDate = "Select PTP date";
+const String kSelectFollowUpDate = "Select follow up date";
+const String kStar = " *";
+const String kTime = "Time";
+const String kAddressNotFound = "This address was not found";
+const String kWrongContactNumber = "Wrong contact no.";
+const String kChooseAddress = "Choose Address";
+const String kChooseContactNumber = "Select one contact number";
+const String kChooseImageSourceNumber = "Select image source";
+const String kChooseNumberContacted = "Choose Number Contacted";
+const String kShowingAllAddressDetails = "Showing all address details";
+const String kAddNewAddress = "Add new address";
+const String kAddContactNumber = "Add contact number";
+const String kSelectHpa = "Select HPA";
+const String kRecordPtpMom = "Record PTP/MOM";
 const String kHpa = "HPA";
 const String kLineOfBusiness = "Line of business";
 const String kContractType = "Contract type";
@@ -65,7 +82,7 @@ const String kBusinessLine = "Business\nline";
 const String kNoOfAccounts = "No. of\naccounts";
 const String kNpcBdDlCaseCount = "NPC/BD/DL case count";
 const String kAmountOverdue = "Amount overdue";
-const String kBureauContactTitle = "Bureau Contact";
+const String kBureauContactTitle = "Bureau Contact Details";
 const String kDueDate = "Due Date";
 const String kDueDay = "Due day";
 const String kInstallmentAmount = "Installment amount";
@@ -78,7 +95,7 @@ const String kRate = "Rate (%)";
 const String kTotal = "Total";
 const String kRCNoSerialNo = "RC no./Serial no.";
 const String kRCUpdated = "RC updated";
-const String kColorOfVehicle = "Color of vehicle";
+const String kColorOfVehicle = "Colour of vehicle";
 const String kManufacturingYear = "Manufacturing year";
 const String kYes = "Yes";
 const String kNo = "No";
@@ -102,16 +119,114 @@ const String kRepresentativeDesignation = "Representative designation";
 const String kRepresentativeMobileNo = "Representative mobile no.";
 const String kRepresentativeEmailId = "Representative email-ID";
 
+const String FILTER_AND_SORT = "Filter & Sort";
+const String APPLY = "Apply";
+const String CLEAR_ALL = "Clear all";
+const String kSubmit = "Submit";
+const String kVisit = "Visit";
+const String kVehicleImage = "Vehicle Image";
+const String kCaptureAdditionalVehicleImages =
+    "Capture Additional Vehicle images";
+const String kCaptureAdditionalImages = "Capture additional images";
+const String kUploadMax4Images = "You can upload max 4 images.";
+const String kCamera = "Camera";
+const String kGallery = "Gallery";
+const String kVehicleTooltip =
+    "Capture vehicle for all 4 sides \n(Front, back and both sides)";
+const String kAdd = "Add";
+const String kDelete = "Delete";
+
 const String kSelectAContact = "Select one contact number";
 const String kPrimaryContact = "Primary contact no.";
 const String kAlternateContact = "Alternate contact no.";
 
 // Action for launcher
-
 const String kCallNow = "Call Now";
 const String kSMSNow = "SMS Now";
 const String kWhatsappNow = "Whatsapp Now";
 const String kPhoneCallAction = "tel://";
+
+// PTP/MOM
+const String kPromiseToPay = "Promise to Pay";
+const String kPromiseToPayBranch = "Promise to Pay - Walk-in to branch";
+const String kFollowUp = "Follow up";
+const String kCanNotPay = "Cannot pay";
+const String kWillNotPay = "Will not pay";
+const String kCustomerNonContactble = "Customer Non Contactable";
+const String kSendPaymentLink = "Send payment link";
+const String kPaymentDoneByCustomer = "Payment done by customer";
+const String kCallText = "C";
+const String kVisitText = "V";
+const String kAmount = "Amount";
+const String kPtpDate = "PTP Date";
+const String kAddComments = "Add comments";
+const String kHaveYouSeenVehicle = "Have you Seen Vehicle";
+const String kVehicleWith = "Vehicle With";
+const String kProofOfVisitType = "Proof of visit type";
+const String kConatctNumber = "Contact Number";
+const String kVehicleSeenTitle = "Have you seen the vehicle?";
+const String kModeOfContact = "Mode of contact";
+const String kSubDisposition = "Sub disposition";
+const String kNoContact = "No Contact";
+const String kRequestSuperVisorVisit = "Request for supervisor visit";
+const String kImageProof = "Image proof";
+const String kPleaseMention = "Please mention";
+const String kCustomerNotAvailableAddress =
+    "Customer is not available at address";
+const String kCustomerOutOFStation = "Customer is out of station";
+const String kCustomerNotTrackableAndVehicleTraceable =
+    "Customer not trackable and vehicle traceable";
+const String kDoorLocked = "Door locked";
+const String kAmountCanNotBeMoreThanOverdue =
+    "PTP amt. cannot be more than overdue amt.";
+const String kAmountCanNotEmpty = "PTP amt. cannot be empty.";
+const String kOther = "Other";
+const String kInsuranceClaimPending = "Insurance claim pending";
+const String kSeenInsuranceClaimForm = "Have you seen insurance claim form?";
+const String kInsuranceClaimForm = "Insurance claim form";
+const String kVehicleTheftStolen = "Vehicle theft/Stolen";
+const String kVehicleSeized = "Vehicle seized by government authority";
+const String kHaveYouSeenFIR = "Have you seen the FIR?";
+const String kFIR = "FIR";
+const String kInsuranceImageToolTip =
+    "Acceptable file formats: .jpeg, .png. Maximum size per image: 2 MB";
+const String kCustomerExpired = "Customer expired";
+const String kDeathCertificate = "Capture death certificate";
+const String kCustomerShifted = "Customer shifted";
+const String kAddressNotFoundText = "Address not found";
+const String kCustomerAndVehicleNotTraceable =
+    "Customer and Vehicle not traceable";
+const String kBFE = "BFE";
+const String kVehicleWithKey = "VehicleWith";
+const String kProofOfVisitKey = "ProofOfVisit";
+const String kPersonContactedKey = "PersonContacted";
+const String kTitle = "title";
+const String kDesc = "description";
+const String kMomSuccessMsgTitle = "MOM recorded successfully.";
+const String kFollowUpSuccessMsgTitle = "Follow up scheduled successfully.";
+const String kPtpBranchSuccessMsgTitle =
+    "Branch location link sent and PTP recorded successfully.";
+const String kPtpSuccessMsgTitle = "PTP recorded successfully.";
+const String kDL = "Disposal Loss";
+const String kRepossessionAndPoliceIntimation =
+    "Repossession: Repossession and police intimation done";
+const String kRepossessionPostIntimationToCustomer =
+    "Repossession: Post intimation to customer";
+const String kRepossessionVehicleDisposed = "Repossession: Vehicle disposed";
+const String kSurrenderRepossessionAndPoliceIntimation =
+    "Surrender: Repossession and police intimation done";
+const String kSurrenderPostIntimationToCustomer =
+    "Surrender: Post intimation to customer";
+const String kSurrenderVehicleDisposed = "Surrender: Vehicle disposed";
+const String kTakeLegalAction = "Take legal action";
+const String kStartEarlyRepossession = "Start early repossession";
+const String kVehicleAccident = "Vehicle accident";
+const String kInsuranceClaimRejected = "Insurance claim rejected";
+const kUnsavedInfoWantToGoBack =
+    "You have unsaved information. Are you sure you want to go back?";
+const kAlert = "Alert";
+const kPTPScheduledFor = "PTP scheduled for";
+const kFollowUpScheduledFor = "Follow up scheduled for";
 
 //Address Types:
 const String kOfficeAddressType = "OFFICE";
@@ -159,7 +274,6 @@ const String kRollback = "Rollback";
 const String kOpenPTP = "Open PTP";
 const String kBrokenPTP = "Broken PTP";
 const String kNewAllocations = "New Allocations";
-const String kFollowUp = "Follow Up";
 const String kNBD = "NPA by Definition (NBD)";
 const String kFullyPaid = "Fully Paid";
 const String kForwardFlow = "Forward flow";
@@ -178,6 +292,7 @@ const String kLast2MonthsNoMovement = "Last 2 months no movement";
 const String kFrequencyOfPayments = "Frequency of payments";
 const String kLast3MonthsNoMovement = "Last 3 months no movement";
 const String kCcReferred = "CC Referred";
+const String kCollectionDashboard = "Collection Dashboard";
 
 const String kKeyFrequencyOfPayments = "frequencyOfPayments";
 const String kKeyAgeing = "ageing";
@@ -201,6 +316,10 @@ const String kMapKeySortBy = "sortBy";
 const String kMapKeyRiskRating = "RiskRating";
 
 //Contact Number Types:
+// const String kOfficeNumber = "Office Number";
+// const String kRepresentativeMobileNo = "Representative Number";
+// const String kPrimary = "PRIMARYMOBILENO";
+
 const String kPrimaryNumber = "PRIMARYMOBILENO";
 const String kAlternateNumber = "ALTERNATEMOBILENO";
 
@@ -228,3 +347,18 @@ const String partiallyPaidText = "Partially Paid";
 const String lastTwoMonthNoMovementText = "Last 2 months no movement";
 const String frequencyText = "Frequency of payments";
 const String lastThreeMonthNoMovementText = "Last 3 months no movement";
+const String noInternetConnection = "No Internet Connection";
+const String kPtpFailure = "PTP Failure.";
+const String kPtpRecordedSuccessfully = "PTP recorded successfully.";
+const String kConfigCollectionsDataStorageFailure =
+    "Config CollectionsData Storage Failure";
+const String kDispositionStorageFailure = "Disposition Storage Failure";
+const String kMyListOfAccounts = "My list of accounts";
+const String kFeTracking = "FE Tracking";
+const String kMyCalendar = "My Calender";
+const String kHome = "Home";
+const String kPtpMom = "PTP/MOM";
+const String kPayment = "Payment";
+const String kDeposition = "Deposition";
+const String kMore = "More";
+const String kNoResultsFoundFor = "No Results Found for";

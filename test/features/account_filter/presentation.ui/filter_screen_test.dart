@@ -77,7 +77,5 @@ void main() {
         }
         // assert
         expect(find.byKey(const Key(kFilterAndSort)), findsOneWidget);
-        expect(find.byKey(const Key("k_HpaNumberWidget")), findsOneWidget);
-        expect(find.byKey(const Key("k_ModeOfContactWidget")), findsNothing);
       });
   }

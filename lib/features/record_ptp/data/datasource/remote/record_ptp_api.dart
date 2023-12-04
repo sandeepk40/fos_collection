@@ -1,0 +1,23 @@
+import "package:dio/dio.dart";
+import "package:retrofit/retrofit.dart";
+import "../../model/record_ptp_idempotent_req_model.dart";
+import "../../model/record_ptp_req_model.dart";
+import "../../model/record_ptp_idempotent_res_model.dart";
+import "../../model/record_ptp_response_model.dart";
+part "record_ptp_api.g.dart";
+
+@RestApi()
+abstract class RecordPtpApi {
+  factory RecordPtpApi(Dio dio) = _RecordPtpApi;
+
+  @POST("collections/v1/disposition/record-disposition")
+  Future<RecordPtpResponseModel> recordPtp({
+    @Header("idempotencyId") required int idempotencyId,
+    @Body() required Map<String, dynamic> requestValues,
+  });
+
+  @POST("collections/v1/Idempotent/create")
+  Future<RecordPtpIdempotentIdResponseModel> createRecordPtpUniqueIdempotentId({
+    @Query("requestType") required String? requestType,
+  });
+}

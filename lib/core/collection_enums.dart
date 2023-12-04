@@ -23,3 +23,22 @@ enum AccAccordionType {
   locationHistory,
   bureauHistory
 }
+
+enum PTPMoMFields {
+  amount,
+  ptpDate,
+  time,
+  chooseAddress,
+  haveYouSeenVehicle,
+  contactNumber,
+  addComment,
+  superVisorVisit,
+  pleaseMention,
+  proofOfVisitType,
+  imageProof,
+  haveYouSeenInsuranceClaimForm,
+  haveYouSeenFIR,
+  vehicleSeized,
+  deathCertificate,
+  none
+}

@@ -35,19 +35,35 @@ void main() {
     );
   }
 
-  Widget buildFilterCategoryWidget() {
-    FilterCategoryEntity filterCategoryEntity =
-        FilterCategoryEntity(categoryName: "New Allocation");
+  Widget buildFilterCategoryWidget(
+      {bool isSelected = false, int selectedFilterCount = 0}) {
+    FilterCategoryEntity filterCategoryEntity = FilterCategoryEntity(
+        isSelected: isSelected, categoryName: "New Allocation");
     return SizedBox(
       width: 150.0,
       height: 40.0,
-      child: SearchFilterItem(filterCategory: filterCategoryEntity),
+      child: SearchFilterItem(
+          filterCategory: filterCategoryEntity,
+          selectedFilterCount: selectedFilterCount),
+    );
+  }
+
+  Widget buildFilterCategoryWidgetWithType({int selectedFilterCount = 0}) {
+    FilterCategoryEntity filterCategoryEntity = FilterCategoryEntity(
+        categoryName: "New Allocation",
+        filterCategoryType: FilterCategoryType.filter);
+    return SizedBox(
+      width: 200.0,
+      height: 40.0,
+      child: SearchFilterItem(
+          filterCategory: filterCategoryEntity,
+          selectedFilterCount: selectedFilterCount),
     );
   }
 
   Widget buildFilterCategoryWidgetWithCount() {
     FilterCategoryEntity filterCategoryEntity =
-    FilterCategoryEntity(categoryName: "New Allocation",count: 10);
+        FilterCategoryEntity(categoryName: "New Allocation", count: 10);
     return SizedBox(
       width: 150.0,
       height: 40.0,
@@ -89,7 +105,11 @@ void main() {
         )
         ..addScenario(
           "Filter Selected Category Widget",
-          buildFilterCategoryWidget(),
+          buildFilterCategoryWidget(isSelected: true, selectedFilterCount: 2),
+        )
+        ..addScenario(
+          "Filter Selected Category Widget With Type",
+          buildFilterCategoryWidgetWithType(selectedFilterCount: 2),
         );
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: materialAppWrapper(

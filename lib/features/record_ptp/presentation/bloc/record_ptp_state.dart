@@ -46,6 +46,8 @@ class RecordPtpDataState extends RecordPtpState {
     List<XFile>? selectedDeathCertificateImages,
     RecordPtpStateStatus? ptpMomState,
     List<DateTime>? ptpDateList,
+    bool? noRecordFound,
+    String? searchedHpaNumber,
   }) {
     return RecordPtpDataState(
       key: key ?? this.key,
@@ -119,6 +121,8 @@ class RecordPtpDataState extends RecordPtpState {
       isRequestForSupervisorVisit:
           isRequestForSupervisorVisit ?? this.isRequestForSupervisorVisit,
       ptpDateList: ptpDateList ?? this.ptpDateList,
+      noRecordFound: noRecordFound ?? this.noRecordFound,
+      searchedHpaNumber: searchedHpaNumber ?? this.searchedHpaNumber,
     );
   }
 
@@ -129,6 +133,8 @@ class RecordPtpDataState extends RecordPtpState {
 
   final List<String> modeOfContact;
   final String? selectModeOfContact;
+  final bool noRecordFound;
+  final String searchedHpaNumber;
 
   final List<ConfigurationsDataCommonEntity> personContactedEntities;
   final ConfigurationsDataCommonEntity? selectPersonContactedEntity;
@@ -181,6 +187,8 @@ class RecordPtpDataState extends RecordPtpState {
     required this.key,
     this.ptpMomState = RecordPtpStateStatus.initial,
     this.hpaNumberEntity,
+    this.searchedHpaNumber = "",
+    this.noRecordFound = false,
     this.modeOfContact = const [],
     this.selectModeOfContact,
     this.personContactedEntities = const [],
@@ -262,6 +270,8 @@ class RecordPtpDataState extends RecordPtpState {
         recordPtpMomAlert,
         selectedDeathCertificateImages,
         isRequestForSupervisorVisit,
-        ptpDateList
+        ptpDateList,
+        noRecordFound,
+    searchedHpaNumber ,
       ];
 }

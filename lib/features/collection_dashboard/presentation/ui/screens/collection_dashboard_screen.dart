@@ -2,7 +2,9 @@ import "dart:core";
 
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
+import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_colors.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
@@ -82,26 +84,66 @@ class _CollectionDashboardScreenState extends State<CollectionDashboardScreen> {
   int _selectedIndex = 0;
 
   List<BottomNavigationBarItem> bottomList = <BottomNavigationBarItem>[
-    const BottomNavigationBarItem(icon: Icon(FOSIcons.home_icon), label: kHome),
-    const BottomNavigationBarItem(
-        icon: Icon(FOSIcons.edit_icon), label: kPtpMom),
-    const BottomNavigationBarItem(
-      icon: Icon(Icons.currency_rupee),
+    BottomNavigationBarItem(
+        icon: Column(
+          children: [
+            Icon(FOSIcons.home_icon),
+            SizedBox(
+              height: Constants.kSize8,
+            )
+          ],
+        ),
+        label: kHome),
+    BottomNavigationBarItem(
+        icon: Column(
+          children: [
+            Icon(FOSIcons.edit_icon),
+            SizedBox(
+              height: Constants.kSize8,
+            )
+          ],
+        ),
+        label: kPtpMom),
+    BottomNavigationBarItem(
+      icon: Column(
+        children: [
+          Icon(Icons.currency_rupee),
+          SizedBox(
+            height: Constants.kSize8,
+          )
+        ],
+      ),
       label: kPayment,
     ),
-    const BottomNavigationBarItem(
-      icon: Icon(Icons.food_bank),
+    BottomNavigationBarItem(
+      icon: Column(
+        children: [
+          Icon(Icons.food_bank),
+          SizedBox(
+            height: Constants.kSize8,
+          )
+        ],
+      ),
       label: kDeposition,
     ),
-    const BottomNavigationBarItem(
-      icon: Icon(FOSIcons.more_icon),
+    BottomNavigationBarItem(
+      icon: Column(
+        children: [
+          Icon(FOSIcons.more_icon),
+          SizedBox(
+            height: Constants.kSize8,
+          )
+        ],
+      ),
       label: kMore,
     ),
   ];
 
   @override
   Widget build(BuildContext context) {
+    //TODO - Remove MaterialApp look alternate option. This is temp solution
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
       home: BlocConsumer<CollectionDashboardBloc, CollectionDashboardDataState>(
         listener: (context, state) {},
         builder: (context, state) {
@@ -114,12 +156,15 @@ class _CollectionDashboardScreenState extends State<CollectionDashboardScreen> {
                 bottomNavigationBar: Stack(
                   children: [
                     BottomTabBar(
-                      selectedItemColour: AppColors.primaryRed,
+                      selectedItemColour:
+                          context.getColor(AppColor.primary_red),
+                      unSelectedItemColour:
+                          context.getColor(AppColor.primary_dark_grey),
                       bottomListItems: bottomList,
                       selectedIndex: state.tabIndex,
                       onTapped: (index) {
                         if (index == 1) {
-                          Navigator.push(context,
+                          Navigator.pushReplacement(context,
                               MaterialPageRoute(builder: (context) {
                             return BlocProvider(
                               create: (context) => RecordPtpBloc(),

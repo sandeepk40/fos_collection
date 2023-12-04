@@ -12,8 +12,8 @@ final allocatedAccountsSearchResponse = json.decode(
 final allocatedAccountsSearchNoDataResponse = json.decode(
     '''{status: success, data: {totalCount: null, allocatedAccounts: null}}''');
 
-
-class MockAllocatedAccountSuccessApi extends Mock implements AllocatedAccountApi {
+class MockAllocatedAccountSuccessApi extends Mock
+    implements AllocatedAccountApi {
   @override
   Future<AllocatedAccountRespModel> fetchAllocatedAccounts({
     DateTime? lastSyncDate,
@@ -34,7 +34,9 @@ class MockAllocatedAccountSuccessApi extends Mock implements AllocatedAccountApi
     return Future.value(value);
   }
 }
-class MockAllocatedAccountNoSearchResponseApi extends Mock implements AllocatedAccountApi {
+
+class MockAllocatedAccountNoSearchResponseApi extends Mock
+    implements AllocatedAccountApi {
   @override
   Future<AllocatedAccountRespModel> fetchAllocatedAccounts({
     DateTime? lastSyncDate,
@@ -50,8 +52,31 @@ class MockAllocatedAccountNoSearchResponseApi extends Mock implements AllocatedA
     String? sortOrder,
     String? searchText,
   }) async {
-    final value =
-    AllocatedAccountRespModel.fromJson(allocatedAccountsSearchResponse.data!);
+    final value = AllocatedAccountRespModel.fromJson(
+        allocatedAccountsSearchNoDataResponse.data!);
+    return Future.value(value);
+  }
+}
+
+class MockAllocatedAccountSearchResponseApi extends Mock
+    implements AllocatedAccountApi {
+  @override
+  Future<AllocatedAccountRespModel> fetchAllocatedAccounts({
+    DateTime? lastSyncDate,
+    int? pageNumber,
+    int? pageSize,
+    String? collectionStatus,
+    String? ageing,
+    String? rollRate,
+    String? actions,
+    String? frequencyOfPayments,
+    String? riskRating,
+    String? sortBy,
+    String? sortOrder,
+    String? searchText,
+  }) async {
+    final value = AllocatedAccountRespModel.fromJson(
+        allocatedAccountsSearchResponse.data!);
     return Future.value(value);
   }
 }

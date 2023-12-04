@@ -8,6 +8,7 @@ import "../../data/model/account_details_request_model.dart";
 import "../../data/repository_imp/account_details_repository_impl.dart";
 import "../../domain/entities/accordion_entity.dart";
 import "../../domain/entities/account_details_entity.dart";
+import "../../domain/entities/payment_history_entity.dart";
 import "../../domain/repositories/account_details_repository.dart";
 import "../../../../network/network_service.dart";
 import "package:meta/meta.dart";
@@ -84,11 +85,18 @@ class AccountDetailsBloc
       GetPaymentHistoryEvent event, Emitter<AccountDetailsState> emit) async {
     var paymentHistoryEntity = accountDetailsEntity?.paymentHistoryEntity;
     accountDetailsEntity = accountDetailsEntity?.copyWith(
-      paymentHistoryEntity: paymentHistoryEntity?.copyWith(
-        isLoading: true
-      )
-    );
-    emit(AccountDetailsCompletedState(accountDetailsEntity: accountDetailsEntity!));
+        paymentHistoryEntity: paymentHistoryEntity?.copyWith(isLoading: true));
+    emit(AccountDetailsCompletedState(
+        accountDetailsEntity: accountDetailsEntity!));
     await Future.delayed(Duration(seconds: 2));
+    final Result<PaymentHistoryEntity> result =
+        await accountDetailsRepository.fetchPaymentHistory(hpaNo: "");
+    if (result is Success<PaymentHistoryEntity>) {
+      accountDetailsEntity =
+          accountDetailsEntity?.copyWith(paymentHistoryEntity: result.data);
+      handleAccountDetailsSuccess(emit, accountDetailsEntity!);
+    } else if (result is Fail) {
+      handleAccountDetailsFailure(emit, result as Fail);
+    }
   }
 }

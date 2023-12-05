@@ -10,6 +10,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../payment/presentation/bloc/payment_bloc.dart";
 import "../../../../payment/presentation/ui/payment_screen.dart";
 import '../../bloc/collection_dashboard_bloc.dart';
 import "../../../../../core/components/bottom_navigation_bar.dart";
@@ -68,7 +69,7 @@ class _CollectionDashboardScreenState extends State<CollectionDashboardScreen> {
         child: HomeScreen(onPressBusiness: widget.onPressBusiness),
       ),
       BlocProvider(
-        create: (context) => HomeScreenBloc(),
+        create: (context) => PaymentBloc(),
         child: PaymentScreen(),
       ),
       BlocProvider(

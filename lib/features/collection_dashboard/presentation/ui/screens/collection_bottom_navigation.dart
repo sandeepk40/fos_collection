@@ -9,6 +9,7 @@ import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../../../record_ptp/presentation/ui/record_ptp_screen.dart";
+import "../../bloc/collection_dashboard_bloc.dart";
 import "../../bloc/home/home_screen_bloc.dart";
 import "home_screen.dart";
 
@@ -17,6 +18,7 @@ class CollectionBottomNavigationView extends StatefulWidget {
       {Key? key, required this.onCollectionToggleCallback})
       : super(key: key);
   final Function(int) onCollectionToggleCallback;
+
   @override
   State<CollectionBottomNavigationView> createState() =>
       _CollectionBottomNavigationViewState();
@@ -53,6 +55,7 @@ class _CollectionBottomNavigationViewState
       label: kMore,
     ),
   ];
+
   @override
   Widget build(BuildContext context) {
     screenSizeWidth = MediaQuery.of(context).size.width;
@@ -112,8 +115,20 @@ class _CollectionBottomNavigationViewState
                   bottomListItems: bottomList,
                   selectedIndex: _currentPageNotifier.value,
                   onTapped: (index) {
-                    _currentPageNotifier.value = index;
-                    _tabController.animateTo(index);
+                    if (index == 1) {
+                      collectionGlobalNavigatorKey.currentState
+                          ?.push(MaterialPageRoute(builder: (context) {
+                        return BlocProvider(
+                          create: (context) => RecordPtpBloc(),
+                          child: RecordPtpScreen(
+                            isFromLandingPage: true,
+                          ),
+                        );
+                      }));
+                    } else {
+                      _currentPageNotifier.value = index;
+                      _tabController.animateTo(index);
+                    }
                   },
                 ),
                 Positioned(

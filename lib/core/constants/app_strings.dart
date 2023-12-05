@@ -360,6 +360,7 @@ const String kHome = "Home";
 const String kPtpMom = "PTP/MOM";
 const String kPayment = "Payment";
 const String kDeposition = "Deposition";
+const String kAllPayInSlips = "All Pay-In Slips";
 const String kMore = "More";
 const String kNoResultsFoundFor = "No Results Found for";
 
@@ -367,3 +368,9 @@ const String kNoResultsFoundFor = "No Results Found for";
 const String kCash = "Cash";
 const String kDd = "DD";
 const String kCheque = "Cheque";
+
+const String kAll = "All";
+const String kCreated = "Created";
+const String kRejected = "Rejected";
+const String kPending = "Pending";
+const String kCompleted = "Completed";

@@ -314,4 +314,21 @@ class CommonUtils {
         return kCash;
     }
   }
+
+  static String getViewPayInSlipType(ViewPayInSlipsType payInSlipsType) {
+    switch (payInSlipsType) {
+      case ViewPayInSlipsType.all:
+        return kAll;
+      case ViewPayInSlipsType.created:
+        return kCreated;
+      case ViewPayInSlipsType.rejected:
+        return kRejected;
+      case ViewPayInSlipsType.pending:
+        return kPending;
+      case ViewPayInSlipsType.completed:
+        return kCompleted;
+      default:
+        return kCash;
+    }
+  }
 }

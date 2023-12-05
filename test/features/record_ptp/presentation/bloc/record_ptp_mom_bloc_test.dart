@@ -3701,5 +3701,96 @@ void main() {
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
+
+    test(
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
+        "with RecordPtpWhichForm as SendPaymentLinkCall", () async {
+      recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kCall;
+      var selectDispositionEntity = DispositionDataOfflineModelEntity(
+          kSendPaymentLink, "", subDispositionDataEntity);
+      recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
+          selectDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
+          subDispositionEntity;
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.supervisorVisit,
+        isSupervisorVisit: isRequestForSupervisorVisit,
+      ));
+      final expectedStates = [
+        RecordPtpDataState(
+            key: stateKey,
+            ptpDateList: ptpDateList,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            isRequestForSupervisorVisit: isRequestForSupervisorVisit,
+            fieldError: fieldError,
+            modeOfContact: modeOfContact,
+            selectModeOfContact: kCall,
+            selectDispositionEntity: selectDispositionEntity,
+            selectSubDispositionEntity: subDispositionEntity,
+            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
+            selectedVehicleSeenOption: selectedVehicleSeenOption,
+            addressEntities: addressEntities,
+            personContactedEntities: personContactedDataEntity,
+            dispositionEntities: dispositionDataEntity,
+            subDispositionEntities: subDispositionDataEntity,
+            contactEntities: contactEntities,
+            vehicleWithEntities: vehicleWithDataEntity,
+            selectedVehicleImages: vehicleImages,
+            proofOfVisitEntities: proofOfVisitDataEntity,
+            showLoader: false,
+            isSubmitEnable: true,
+            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
+            selectedProofOfImages: selectedProofOfImages,
+            selectedFIRImages: selectedFIRImages),
+      ];
+      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
+        "with RecordPtpWhichForm as SendPaymentLinkVisit", () async {
+      recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
+      var selectDispositionEntity = DispositionDataOfflineModelEntity(
+          kSendPaymentLink, "", subDispositionDataEntity);
+      recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
+          selectDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
+          subDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
+          personContactedEntity;
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.supervisorVisit,
+        isSupervisorVisit: isRequestForSupervisorVisit,
+      ));
+      final expectedStates = [
+        RecordPtpDataState(
+          key: stateKey,
+          ptpDateList: ptpDateList,
+          ptpMomState: RecordPtpStateStatus.updateField,
+          isRequestForSupervisorVisit: isRequestForSupervisorVisit,
+          fieldError: fieldError,
+          modeOfContact: modeOfContact,
+          selectModeOfContact: kVisit,
+          selectDispositionEntity: selectDispositionEntity,
+          selectSubDispositionEntity: subDispositionEntity,
+          haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
+          selectedVehicleSeenOption: selectedVehicleSeenOption,
+          addressEntities: addressEntities,
+          personContactedEntities: personContactedDataEntity,
+          dispositionEntities: dispositionDataEntity,
+          subDispositionEntities: subDispositionDataEntity,
+          contactEntities: contactEntities,
+          vehicleWithEntities: vehicleWithDataEntity,
+          selectedVehicleImages: vehicleImages,
+          proofOfVisitEntities: proofOfVisitDataEntity,
+          showLoader: false,
+          selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
+          selectedProofOfImages: selectedProofOfImages,
+          selectedFIRImages: selectedFIRImages,
+          selectPersonContactedEntity: personContactedEntity,
+        ),
+      ];
+      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    });
   });
 }

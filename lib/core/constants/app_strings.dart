@@ -228,6 +228,7 @@ const String kAlert = "Alert";
 const String kPTPScheduledFor = "PTP scheduled for";
 const String kFollowUpScheduledFor = "Follow up scheduled for";
 const String kViewSOA = "View SOA";
+const String kProceed = "Proceed";
 
 //Address Types:
 const String kOfficeAddressType = "OFFICE";

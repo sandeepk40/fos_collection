@@ -224,11 +224,16 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                           return FilledButtonWidget(
                             onButtonPress: isShowSubmit == true
                                 ? () {
-                                    if (buttonTitle == kViewSOA) {
-                                    } else {
-                                      context
-                                          .read<RecordPtpBloc>()
-                                          .add(RecordPtpFieldSubmitEvent());
+                                    switch (buttonTitle) {
+                                      case kViewSOA:
+                                        break;
+                                      case kProceed:
+                                        break;
+                                      default:
+                                        context
+                                            .read<RecordPtpBloc>()
+                                            .add(RecordPtpFieldSubmitEvent());
+                                        break;
                                     }
                                   }
                                 : null,

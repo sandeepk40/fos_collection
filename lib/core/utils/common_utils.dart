@@ -193,6 +193,15 @@ class CommonUtils {
       kHaveYouSeenVehicle,
     ];
 
+    uiControls[kSendPaymentLink + kCallText] = [
+      kAddComments,
+    ];
+
+    uiControls[kSendPaymentLink + kVisitText] = [
+      kAddComments,
+      kHaveYouSeenVehicle,
+    ];
+
     if (subDisposition == kCustomerExpired) {
       uiControls[kCanNotPay + kVisitText] = [
         kAddComments,
@@ -310,9 +319,13 @@ class CommonUtils {
   }
 
   static String getRecordPTPButtonTitle(String disposition) {
-    if (disposition == kPaymentDoneByCustomer) {
-      return kViewSOA;
+    switch (disposition) {
+      case kPaymentDoneByCustomer:
+        return kViewSOA;
+      case kSendPaymentLink:
+        return kProceed;
+      default:
+        return kSubmit;
     }
-    return kSubmit;
   }
 }

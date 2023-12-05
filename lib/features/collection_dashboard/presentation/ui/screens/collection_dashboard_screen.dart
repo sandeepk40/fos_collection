@@ -57,6 +57,7 @@ class _CollectionDashboardScreenState extends State<CollectionDashboardScreen> {
   @override
   void initState() {
     super.initState();
+    context.read<CollectionDashboardBloc>().add(TabChangeEvent(tabIndex: 0));
     _widgetOptions = <Widget>[
       BlocProvider(
         create: (context) => HomeScreenBloc(),
@@ -163,6 +164,10 @@ class _CollectionDashboardScreenState extends State<CollectionDashboardScreen> {
                       bottomListItems: bottomList,
                       selectedIndex: state.tabIndex,
                       onTapped: (index) {
+                        if (!state.isOffline! &&
+                            index == 3) {
+                          return;
+                        }
                         if (index == 1) {
                           Navigator.pushReplacement(context,
                               MaterialPageRoute(builder: (context) {

@@ -5,12 +5,20 @@ abstract class CollectionDashboardEvent extends Equatable {
 }
 
 class TabChangeEvent extends CollectionDashboardEvent {
-  final int tabIndex;
+  final int? tabIndex;
+  final bool? isOffline;
 
-  TabChangeEvent({required this.tabIndex});
+  TabChangeEvent({this.tabIndex,this.isOffline});
 
   @override
-  List<Object?> get props => [tabIndex];
+  List<Object?> get props => [tabIndex,isOffline];
+}
+class NetworkStatusEvent extends CollectionDashboardEvent {
+  final bool? isOffline;
+  const NetworkStatusEvent({this.isOffline});
+
+  @override
+  List<Object?> get props => [isOffline];
 }
 
 class StartAccountSyncEvent extends CollectionDashboardEvent {

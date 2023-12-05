@@ -33,12 +33,15 @@ class CollectionDashboardBloc
             storage: Storage.localManager);
     this.ptpmomMasterDataRepository =
         ptpmomMasterDataRepository ?? PTPMOMMasterDataRepositoryImpl();
-    on<CollectionDashboardEvent>((event, emit) {
+
+    on<CollectionDashboardEvent>((event, emit) async {
       if (event is TabChangeEvent) {
-        emit(state.copyWith(tabIndex: event.tabIndex));
+        emit(state.copyWith(
+            tabIndex: event.tabIndex,
+            isOffline: await this.connectivityInfo.isConnected()
+        ));
       }
     });
-
     on<StartAccountSyncEvent>((event, emit) async {
       if (!await this.connectivityInfo.isConnected()) {
         emit(state.copyWith(

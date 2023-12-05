@@ -7,6 +7,7 @@ import "package:dls/colors/app_colors.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../deposition/presentation/ui/deposition_screen.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
@@ -70,10 +71,7 @@ class _CollectionDashboardScreenState extends State<CollectionDashboardScreen> {
         create: (context) => HomeScreenBloc(),
         child: HomeScreen(onPressBusiness: widget.onPressBusiness),
       ),
-      BlocProvider(
-        create: (context) => HomeScreenBloc(),
-        child: HomeScreen(onPressBusiness: widget.onPressBusiness),
-      ),
+      DepositionScreen(),
       BlocProvider(
         create: (context) => HomeScreenBloc(),
         child: HomeScreen(onPressBusiness: widget.onPressBusiness),

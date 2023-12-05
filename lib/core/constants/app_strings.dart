@@ -362,3 +362,8 @@ const String kPayment = "Payment";
 const String kDeposition = "Deposition";
 const String kMore = "More";
 const String kNoResultsFoundFor = "No Results Found for";
+
+//Deposition constants
+const String kCash = "Cash";
+const String kDd = "DD";
+const String kCheque = "Cheque";

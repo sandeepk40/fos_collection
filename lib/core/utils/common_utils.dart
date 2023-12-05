@@ -288,8 +288,7 @@ class CommonUtils {
     );
   }
 
-  static List<String> getControlsList(
-      String key, RecordPtpDataState state) {
+  static List<String> getControlsList(String key, RecordPtpDataState state) {
     Map<String, dynamic> uiControls = recordPTPUIControlsList(state);
     return uiControls[key]?.cast<String>() ?? [];
   }
@@ -299,5 +298,20 @@ class CommonUtils {
     Map<String, dynamic> uiControls =
         getMappingValues(subDisposition, proofOfVisit);
     return uiControls[key]?.cast<String>() ?? [];
+  }
+
+  static String getDepositionFilterChipType(
+      DepositionChipFilterType chipFilterType) {
+    switch (chipFilterType) {
+      case DepositionChipFilterType.cash:
+        return kCash;
+      case DepositionChipFilterType.dd:
+        return kDd;
+      case DepositionChipFilterType.cheque:
+        return kCheque;
+
+      default:
+        return kCash;
+    }
   }
 }

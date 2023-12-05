@@ -42,3 +42,5 @@ enum PTPMoMFields {
   deathCertificate,
   none
 }
+
+enum DepositionChipFilterType { cash, dd, cheque }

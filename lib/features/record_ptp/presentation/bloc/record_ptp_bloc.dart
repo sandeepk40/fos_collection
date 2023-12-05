@@ -347,7 +347,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   void _updateUIBasedOnFields(Emitter<RecordPtpDataState> emit) {
     bool isValid = validateFields();
-    // String? error = fieldError?.getError();
     isSubmitEnable = isValid;
     RecordPtpDataState newState = getCurrentFieldState();
     emit(newState);
@@ -362,52 +361,27 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   }
 
   bool validatePTPDate() {
-    if (recordPtpMomEntity.date == null) {
-      return false;
-    }
-    return true;
+    return recordPtpMomEntity.date == null ? false : true;
   }
 
   bool validateCalenderDate() {
-    if (recordPtpMomEntity.calenderDate == null) {
-      return false;
-    }
-    return true;
-  }
-
-  bool validateTime() {
-    if (recordPtpMomEntity.time?.isEmpty ?? true) {
-      return false;
-    }
-    return true;
+    return recordPtpMomEntity.calenderDate == null ? false : true;
   }
 
   bool validateAddress() {
-    if (recordPtpMomEntity.selectAddressEntity == null) {
-      return false;
-    }
-    return true;
+    return recordPtpMomEntity.selectAddressEntity == null ? false : true;
   }
 
   bool validateContact() {
-    if (recordPtpMomEntity.selectContactEntity == null) {
-      return false;
-    }
-    return true;
+    return recordPtpMomEntity.selectContactEntity == null ? false : true;
   }
 
   bool validateSubDisposition() {
-    if (recordPtpMomEntity.selectSubDispositionEntity == null) {
-      return false;
-    }
-    return true;
+    return recordPtpMomEntity.selectSubDispositionEntity == null ? false : true;
   }
 
   bool validateProofOfVisit() {
-    if (recordPtpMomEntity.selectProofOfVisitEntity == null) {
-      return false;
-    }
-    return true;
+    return recordPtpMomEntity.selectProofOfVisitEntity == null ? false : true;
   }
 
   bool validateMentionText() {
@@ -422,24 +396,17 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   }
 
   bool validateHaveYouSeenTheVehicle() {
-    if (recordPtpMomEntity.selectedVehicleSeenOption == null) {
-      return false;
-    }
-    return true;
+    return recordPtpMomEntity.selectedVehicleSeenOption == null ? false : true;
   }
 
   bool validateHaveInsuranceClaimForm() {
-    if (recordPtpMomEntity.selectedInsuranceClaimFormOption == null) {
-      return false;
-    }
-    return true;
+    return recordPtpMomEntity.selectedInsuranceClaimFormOption == null
+        ? false
+        : true;
   }
 
   bool validateHaveYouSeenFIR() {
-    if (recordPtpMomEntity.selectedHaveSeenFIROption == null) {
-      return false;
-    }
-    return true;
+    return recordPtpMomEntity.selectedHaveSeenFIROption == null ? false : true;
   }
 
   bool validateVehicleWith() {
@@ -501,11 +468,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   }
 
   bool validateProofOfImage() {
-    if (recordPtpMomEntity.selectedProofOfImages.isEmpty) {
-      return false;
-    } else {
-      return true;
-    }
+    return recordPtpMomEntity.selectedProofOfImages.isEmpty ? false : true;
   }
 
   bool validatePromisePayVisit() {

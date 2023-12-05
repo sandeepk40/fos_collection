@@ -863,6 +863,38 @@ void main() {
 
     test(
         "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
+        "with selectField as calender date", () async {
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+          selectField: RecordPtpFieldSelect.calenderDate, calenderDate: ""));
+      final expectedStates = [
+        RecordPtpDataState(
+            key: stateKey,
+            ptpDateList: ptpDateList,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            modeOfContact: modeOfContact,
+            calenderDate: "",
+            selectModeOfContact: selectModeOfContact,
+            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
+            selectedVehicleSeenOption: selectedVehicleSeenOption,
+            addressEntities: addressEntities,
+            personContactedEntities: personContactedDataEntity,
+            dispositionEntities: dispositionDataEntity,
+            subDispositionEntities: subDispositionDataEntity,
+            contactEntities: contactEntities,
+            vehicleWithEntities: vehicleWithDataEntity,
+            selectedVehicleImages: vehicleImages,
+            proofOfVisitEntities: proofOfVisitDataEntity,
+            showLoader: false,
+            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
+            selectedProofOfImages: selectedProofOfImages,
+            selectedFIRImages: selectedFIRImages),
+      ];
+      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as time", () async {
       recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
           selectField: RecordPtpFieldSelect.time, time: time));
@@ -2785,6 +2817,55 @@ void main() {
     test(
         "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as supervisorVisit "
+        "with RecordPtpWhichForm as followupCall and LineofBusiness is BFE",
+        () async {
+      recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kCall;
+      var selectDispositionEntity = DispositionDataOfflineModelEntity(
+          kFollowUp, "", subDispositionDataEntity);
+      recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
+          selectDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
+          subDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.hpaNumberEntity =
+          RecordPtpHpaSearchEntity(lineOfBusiness: "BFE");
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.supervisorVisit,
+        isSupervisorVisit: isRequestForSupervisorVisit,
+      ));
+      final expectedStates = [
+        RecordPtpDataState(
+          key: stateKey,
+          ptpDateList: ptpDateList,
+          ptpMomState: RecordPtpStateStatus.updateField,
+          isRequestForSupervisorVisit: isRequestForSupervisorVisit,
+          fieldError: fieldError,
+          modeOfContact: modeOfContact,
+          selectModeOfContact: kCall,
+          selectDispositionEntity: selectDispositionEntity,
+          selectSubDispositionEntity: subDispositionEntity,
+          haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
+          selectedVehicleSeenOption: selectedVehicleSeenOption,
+          addressEntities: addressEntities,
+          personContactedEntities: personContactedDataEntity,
+          dispositionEntities: dispositionDataEntity,
+          subDispositionEntities: subDispositionDataEntity,
+          contactEntities: contactEntities,
+          vehicleWithEntities: vehicleWithDataEntity,
+          selectedVehicleImages: vehicleImages,
+          proofOfVisitEntities: proofOfVisitDataEntity,
+          showLoader: false,
+          selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
+          selectedProofOfImages: selectedProofOfImages,
+          selectedFIRImages: selectedFIRImages,
+          hpaNumberEntity: RecordPtpHpaSearchEntity(lineOfBusiness: "BFE"),
+        ),
+      ];
+      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
+        "with selectField as supervisorVisit "
         "with RecordPtpWhichForm as promiseToPayVisit", () async {
       recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
       var selectDispositionEntity = DispositionDataOfflineModelEntity(
@@ -2921,6 +3002,58 @@ void main() {
           selectedProofOfImages: selectedProofOfImages,
           selectedFIRImages: selectedFIRImages,
           selectPersonContactedEntity: personContactedEntity,
+        ),
+      ];
+      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
+        "with selectField as supervisorVisit "
+        "with RecordPtpWhichForm as followupVisit with LineOfBusiness is BFE",
+        () async {
+      recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
+      var selectDispositionEntity = DispositionDataOfflineModelEntity(
+          kFollowUp, "", subDispositionDataEntity);
+      recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
+          selectDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
+          subDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
+          personContactedEntity;
+      recordPtpMomBloc.recordPtpMomEntity.hpaNumberEntity =
+          RecordPtpHpaSearchEntity(lineOfBusiness: "BFE");
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.supervisorVisit,
+        isSupervisorVisit: isRequestForSupervisorVisit,
+      ));
+      final expectedStates = [
+        RecordPtpDataState(
+          key: stateKey,
+          ptpDateList: ptpDateList,
+          ptpMomState: RecordPtpStateStatus.updateField,
+          isRequestForSupervisorVisit: isRequestForSupervisorVisit,
+          fieldError: fieldError,
+          modeOfContact: modeOfContact,
+          selectModeOfContact: kVisit,
+          selectDispositionEntity: selectDispositionEntity,
+          selectSubDispositionEntity: subDispositionEntity,
+          haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
+          selectedVehicleSeenOption: selectedVehicleSeenOption,
+          addressEntities: addressEntities,
+          personContactedEntities: personContactedDataEntity,
+          dispositionEntities: dispositionDataEntity,
+          subDispositionEntities: subDispositionDataEntity,
+          contactEntities: contactEntities,
+          vehicleWithEntities: vehicleWithDataEntity,
+          selectedVehicleImages: vehicleImages,
+          proofOfVisitEntities: proofOfVisitDataEntity,
+          showLoader: false,
+          selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
+          selectedProofOfImages: selectedProofOfImages,
+          selectedFIRImages: selectedFIRImages,
+          selectPersonContactedEntity: personContactedEntity,
+          hpaNumberEntity: RecordPtpHpaSearchEntity(lineOfBusiness: "BFE"),
         ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));

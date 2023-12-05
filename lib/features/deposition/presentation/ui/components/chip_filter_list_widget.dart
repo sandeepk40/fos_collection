@@ -1,59 +1,63 @@
 import "package:dls/assets/constants.dart";
-import "package:dls/colors/app_color.dart";
-import "package:dls/colors/app_theme_context_extension.dart";
-import "package:flutter/foundation.dart";
+import "package:dls/widgets/chips/applications_chip_widget.dart";
 import "package:flutter/material.dart";
 
-import "../../../../../core/collection_enums.dart";
-import "../../../../../core/utils/common_utils.dart";
+class CustomChipFilterListWidget extends StatefulWidget {
+  final Function(String) onChipSelectionCallback;
+  final String? defaultSelection;
+  final List<String> chipFilterOption;
 
-class ChipFilterListWidget extends StatelessWidget {
-  const ChipFilterListWidget({this.chipFilterList, this.chipFilterTapped});
+  CustomChipFilterListWidget({
+    super.key,
+    required this.onChipSelectionCallback,
+    this.defaultSelection,
+    required this.chipFilterOption,
+  });
+  @override
+  State<CustomChipFilterListWidget> createState() =>
+      _CustomChipFilterListWidgetState();
+}
 
-  final List<DepositionChipFilterType>? chipFilterList;
-  final Function(DepositionChipFilterType)? chipFilterTapped;
+class _CustomChipFilterListWidgetState
+    extends State<CustomChipFilterListWidget> {
+  String selectedValue = "";
+  @override
+  void setState(fn) {
+    // call setState only if widget is mounted to widget tree
+    if (mounted) {
+      super.setState(fn);
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    selectedValue = widget.defaultSelection ?? "";
+  }
 
   @override
   Widget build(BuildContext context) {
-    return ListView.builder(
-      physics: const NeverScrollableScrollPhysics(),
-      itemCount: chipFilterList?.length,
-      scrollDirection: Axis.horizontal,
-      shrinkWrap: true,
-      itemBuilder: (context, index) {
-        var item = CommonUtils.getDepositionFilterChipType(
-            chipFilterList?[index] ?? DepositionChipFilterType.cash);
-        return Row(
-          children: [
-            FilterChip(
-              label: Text(
-                item,
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      color: context.getColor(AppColor.secondary_blue),
-                    ),
-              ),
-              backgroundColor: Colors.transparent,
-              shape: RoundedRectangleBorder(
-                side: BorderSide(
-                  color: context.getColor(AppColor.secondary_blue),
-                ),
-                borderRadius: BorderRadius.all(
-                  Radius.circular(Constants.kSize4),
-                ),
-              ),
-              selectedColor: context.getColor(AppColor.secondary_blue),
-              onSelected: (bool value) {
-                if (kDebugMode) {
-                  print("****");
-                }
-              },
-            ),
-            SizedBox(
-              width: Constants.kSize8,
-            )
-          ],
-        );
+    return SingleChildScrollView(
+        child: ApplicationChipWidget<String>(
+      title: "",
+      isMandatory: false,
+      spacing: Constants.kPadding10,
+      options: widget.chipFilterOption,
+      chipLabelBuilder: (String option) {
+        return (option);
       },
-    );
+      chipSuperScriptBuilder: (String option) => null,
+      defaultSelection: selectedValue,
+      onChipSelection: (String? val) {
+        _onChipChange(val);
+      },
+    ));
+  }
+
+  Future<void> _onChipChange(String? val) async {
+    setState(() {
+      selectedValue = val ?? "";
+    });
+    widget.onChipSelectionCallback(val ?? "");
   }
 }

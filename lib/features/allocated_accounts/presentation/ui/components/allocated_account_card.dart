@@ -14,13 +14,37 @@ import "../../../../widgets/key_value_widget.dart";
 class AllocatedAccountCard extends StatelessWidget {
   const AllocatedAccountCard(
       {super.key,
-      required this.accountListingEntity,
+      required this.accountName,
+      required this.loanAccountNumber,
+      required this.amount,
+      this.currentDemand,
+      this.riskType,
+      required this.dDate,
+      required this.ccReferred,
+      this.openingDPD,
+      this.currentDPD,
+      this.lastEmiDate,
+      required this.caseType,
+      required this.riskRatingText,
+      required this.riskRatingColor,
       this.onRowTap,
       this.onTapCard});
 
   final Function? onRowTap;
   final Function()? onTapCard;
-  final AllocatedAccountEntity accountListingEntity;
+  final String accountName;
+  final String loanAccountNumber;
+  final String amount;
+  final String? currentDemand;
+  final String? lastEmiDate;
+  final String dDate;
+  final String? openingDPD;
+  final String? currentDPD;
+  final RiskType? riskType;
+  final CaseType caseType;
+  final bool ccReferred;
+  final String riskRatingText;
+  final Color riskRatingColor;
 
   @override
   Widget build(BuildContext context) {
@@ -44,19 +68,18 @@ class AllocatedAccountCard extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(right: Constants.kPadding48),
                   child: Text(
-                    accountListingEntity.accountName,
+                    accountName,
                     style: AppFonts.georamaSemiBold14.copyWith(
-                        color: (accountListingEntity.caseType == CaseType.BD ||
-                                accountListingEntity.caseType == CaseType.DL ||
-                                accountListingEntity.caseType == CaseType.NPC)
+                        color: (caseType == CaseType.BD ||
+                                caseType == CaseType.DL ||
+                                caseType == CaseType.NPC)
                             ? context.getColor(AppColor.primary_red)
                             : context.getColor(AppColor.primary_dark_grey)),
-
                   ),
                 ),
                 const SizedBox(height: Constants.kPadding4),
-                KeyValueWidget("${AllocatedAccountsConstants.kHpa} ",
-                    accountListingEntity.loanAccountNumber),
+                KeyValueWidget(
+                    "${AllocatedAccountsConstants.kHpa} ", loanAccountNumber),
                 const SizedBox(height: Constants.kPadding8),
                 Row(
                   children: [
@@ -64,18 +87,17 @@ class AllocatedAccountCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         KeyValueWidget(
-                            accountListingEntity.caseType == CaseType.DL
+                            caseType == CaseType.DL
                                 ? "${AllocatedAccountsConstants.kDisposalLossAmount} "
                                 : "${AllocatedAccountsConstants.kOverdueDemand} ",
-                            accountListingEntity.amount.toString(),
+                            amount.toString(),
                             isBold: true),
                         const SizedBox(height: Constants.kPadding4),
-                        accountListingEntity.caseType == CaseType.DL ||
-                                accountListingEntity.caseType == CaseType.BD
+                        caseType == CaseType.DL || caseType == CaseType.BD
                             ? const SizedBox()
                             : KeyValueWidget(
                                 "${AllocatedAccountsConstants.kCurrentDemand} ",
-                                accountListingEntity.currentDemand.toString(),
+                                currentDemand.toString(),
                                 isBold: true),
                       ],
                     ),
@@ -83,13 +105,13 @@ class AllocatedAccountCard extends StatelessWidget {
                 ),
                 const SizedBox(height: Constants.kPadding8),
                 RiskTypeWidget(
-                  color: accountListingEntity.riskRatingColor,
-                  title: accountListingEntity.riskRatingText,
-                  isCCReferred: accountListingEntity.ccReferred,
-                  riskTypeEnum: (accountListingEntity.caseType == CaseType.BD ||
-                          accountListingEntity.caseType == CaseType.DL)
-                      ? RiskType.none
-                      : accountListingEntity.riskType ?? RiskType.none,
+                  color: riskRatingColor,
+                  title: riskRatingText,
+                  isCCReferred: ccReferred,
+                  riskTypeEnum:
+                      (caseType == CaseType.BD || caseType == CaseType.DL)
+                          ? RiskType.none
+                          : riskType ?? RiskType.none,
                 ),
                 const SizedBox(height: Constants.kPadding8),
                 Container(
@@ -98,18 +120,20 @@ class AllocatedAccountCard extends StatelessWidget {
                 const SizedBox(height: Constants.kPadding8),
                 Container(
                   padding: const EdgeInsets.only(right: Constants.kPadding20),
-                  child: accountListingEntity.caseType == CaseType.BD ||
-                          accountListingEntity.caseType == CaseType.DL
+                  child: caseType == CaseType.BD || caseType == CaseType.DL
                       ? _BottomBadDebtSection(
-                          accountListingEntity: accountListingEntity)
+                          caseType: caseType,
+                          dDate: dDate,
+                          lastEmiDate: lastEmiDate)
                       : _BottomDueDateSection(
-                          accountListingEntity: accountListingEntity),
+                          dDate: dDate,
+                          openingDPD: openingDPD,
+                          currentDPD: currentDPD),
                 )
               ],
             ),
           ),
           Positioned(
-
             right: Constants.kPadding30,
             top: Constants.kPadding16,
             child: RawMaterialButton(
@@ -124,7 +148,7 @@ class AllocatedAccountCard extends StatelessWidget {
                   color: context.getColor(AppColor.secondary_blue),
                   size: Constants.kSize18,
                 ),
-                onPressed: () => onRowTap!(accountListingEntity)),
+                onPressed: () => onRowTap!()),
           ),
         ],
       ),
@@ -132,15 +156,15 @@ class AllocatedAccountCard extends StatelessWidget {
   }
 
   ShapeDecoration _getCardDecoration(BuildContext context) {
-    var borderColor = accountListingEntity.ccReferred
-        ? (accountListingEntity.caseType == CaseType.BD ||
-                accountListingEntity.caseType == CaseType.DL ||
-                accountListingEntity.caseType == CaseType.NPC)
+    var borderColor = ccReferred
+        ? (caseType == CaseType.BD ||
+                caseType == CaseType.DL ||
+                caseType == CaseType.NPC)
             ? context.getColor(AppColor.primary_red)
             : context.getColor(AppColor.primary_dark_grey)
-        : (accountListingEntity.caseType == CaseType.BD ||
-                accountListingEntity.caseType == CaseType.DL ||
-                accountListingEntity.caseType == CaseType.NPC)
+        : (caseType == CaseType.BD ||
+                caseType == CaseType.DL ||
+                caseType == CaseType.NPC)
             ? context.getColor(AppColor.primary_red)
             : Colors.transparent;
     return ShapeDecoration(
@@ -200,9 +224,12 @@ class _KeyValueColumn extends StatelessWidget {
 }
 
 class _BottomDueDateSection extends StatelessWidget {
-  const _BottomDueDateSection({required this.accountListingEntity});
+  final String dDate;
+  final String? openingDPD;
+  final String? currentDPD;
 
-  final AllocatedAccountEntity accountListingEntity;
+  const _BottomDueDateSection(
+      {required this.dDate, this.openingDPD, this.currentDPD});
 
   @override
   Widget build(BuildContext context) {
@@ -211,23 +238,25 @@ class _BottomDueDateSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _KeyValueColumn(
-            fieldKey: AllocatedAccountsConstants.kDueDate,
-            fieldValue: accountListingEntity.dDate),
+            fieldKey: AllocatedAccountsConstants.kDueDate, fieldValue: dDate),
         _KeyValueColumn(
             fieldKey: AllocatedAccountsConstants.kOpeningDPD,
-            fieldValue: accountListingEntity.openingDPD.toString()),
+            fieldValue: openingDPD.toString()),
         _KeyValueColumn(
             fieldKey: AllocatedAccountsConstants.kCurrentDPD,
-            fieldValue: accountListingEntity.currentDPD.toString()),
+            fieldValue: currentDPD.toString()),
       ],
     );
   }
 }
 
 class _BottomBadDebtSection extends StatelessWidget {
-  const _BottomBadDebtSection({required this.accountListingEntity});
+  final CaseType caseType;
+  final String dDate;
+  final String? lastEmiDate;
 
-  final AllocatedAccountEntity accountListingEntity;
+  const _BottomBadDebtSection(
+      {required this.caseType, required this.dDate, required this.lastEmiDate});
 
   @override
   Widget build(BuildContext context) {
@@ -237,16 +266,16 @@ class _BottomBadDebtSection extends StatelessWidget {
       children: [
         Expanded(
           child: _KeyValueColumn(
-            fieldKey: accountListingEntity.caseType == CaseType.BD
+            fieldKey: caseType == CaseType.BD
                 ? AllocatedAccountsConstants.kBadDebtDate
                 : AllocatedAccountsConstants.kDlDate,
-            fieldValue: accountListingEntity.dDate,
+            fieldValue: dDate,
           ),
         ),
         Expanded(
           child: _KeyValueColumn(
             fieldKey: AllocatedAccountsConstants.kLastEmiDate,
-            fieldValue: accountListingEntity.lastEmiDate.toString(),
+            fieldValue: lastEmiDate.toString(),
           ),
         ),
       ],

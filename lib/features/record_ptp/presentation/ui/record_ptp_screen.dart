@@ -189,6 +189,23 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                         ),
                       ),
                     ),
+                    if (state.noRecordFound) ...[
+                      Expanded(
+                        child: Text.rich(
+                          TextSpan(
+                            text: kNoResultsFoundFor,
+                            style: AppFonts.georamaRegular16,
+                            children: <InlineSpan>[
+                              TextSpan(
+                                text: " '${state.searchedHpaNumber}'",
+                                style: AppFonts.georamaSemiBold16,
+                              ),
+                            ],
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                      )
+                    ],
                     Padding(
                       padding: const EdgeInsets.only(
                           left: Constants.kPadding20,
@@ -258,13 +275,11 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
           onPrimaryButtonClick: () {
             Navigator.pop(context);
             Navigator.pop(context);
-           //TODO: should replace with where ptp mom screen starts screen
+            //TODO: should replace with where ptp mom screen starts screen
           },
           isCloseButtonVisible: true,
           onCloseButtonClick: () {
             Navigator.pop(context);
-            Navigator.pop(context);
-            //TODO: should replace with where ptp mom screen starts screen
           },
         );
       },
@@ -389,9 +404,7 @@ class _HpaNumberWidgetState extends State<HpaNumberWidget> {
               ],
             )
           : Icon(
-              isHpaNumberCleared
-                  ? FOSIcons.drop_down_down_arrow
-                  : FOSIcons.close,
+              FOSIcons.close,
               size: Constants.kSize16,
               color: context.getColor(AppColor.primary_dark_grey),
               semanticLabel: AllocatedAccountsConstants.kMenuIconLabel,

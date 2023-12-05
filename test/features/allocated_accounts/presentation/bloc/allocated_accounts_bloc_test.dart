@@ -10,6 +10,7 @@ import "package:fos_collection/features/account_filter/domain/repositories/alloc
 import "package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart";
 import "package:fos_collection/features/allocated_accounts/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart";
+import "package:fos_collection/features/allocated_accounts/domain/entities/filter_category_entity.dart";
 import "package:fos_collection/features/allocated_accounts/domain/entities/search_filter_entity.dart";
 import "package:fos_collection/features/allocated_accounts/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/allocated_accounts/presentation/bloc/allocated_accounts_bloc.dart";
@@ -22,9 +23,9 @@ import "package:storage/storage.dart";
 class MockAllocatedAccountsRepository extends Mock
     implements AllocatedAccountsRepository {}
 
-
 class MockAllocatedAccountsFiltersRepository extends Mock
-    implements  AllocatedAccountsFiltersRepository {}
+    implements AllocatedAccountsFiltersRepository {}
+
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {}
 
@@ -32,18 +33,29 @@ class MockAllocatedAccountsDbDataSourceImpl extends Mock
     implements AllocatedAccountsDbDataSourceImpl {}
 
 late MockAllocatedAccountsRepository mockAllocatedAccountsRepository;
-late MockAllocatedAccountsFiltersRepository mockAllocatedAccountsFiltersRepository;
+late MockAllocatedAccountsFiltersRepository
+    mockAllocatedAccountsFiltersRepository;
 late AllocatedAccountsBloc allocatedAccountsBloc;
- List<SubCategoryEntity> subList = [SubCategoryEntity(name: "New Allocation")];
-void init(){
+List<SubCategoryEntity> subList = [SubCategoryEntity(name: "New Allocation")];
+
+void init() {
   mockAllocatedAccountsRepository = MockAllocatedAccountsRepository();
-  mockAllocatedAccountsFiltersRepository = MockAllocatedAccountsFiltersRepository();
-  allocatedAccountsBloc =
-      AllocatedAccountsBloc(mockAllocatedAccountsRepository,mockAllocatedAccountsFiltersRepository);
-  allocatedAccountsBloc.filterMasterList = [CategoryEntity(name:  AllocatedAccountsConstants.CollectionStatusText, type: "", subCategories: subList, viewType:0 , order: 1)];
+  mockAllocatedAccountsFiltersRepository =
+      MockAllocatedAccountsFiltersRepository();
+  allocatedAccountsBloc = AllocatedAccountsBloc(
+      mockAllocatedAccountsRepository, mockAllocatedAccountsFiltersRepository);
+  allocatedAccountsBloc.filterMasterList = [
+    CategoryEntity(
+        name: AllocatedAccountsConstants.CollectionStatusText,
+        type: "",
+        subCategories: subList,
+        viewType: 0,
+        order: 1)
+  ];
 }
+
 void main() {
-   setUp(() {
+  setUp(() {
     init();
   });
 
@@ -51,8 +63,17 @@ void main() {
     allocatedAccountsBloc.close();
   });
 
-   List<CategoryEntity> filterList =[CategoryEntity(name: "name", type: "CollectionStatus", subCategories: [SubCategoryEntity(name: "CollectionStatus")], viewType: 0, order: 1)];
-   List<SubCategoryEntity> subList = [SubCategoryEntity(name: "CollectionStatus")];
+  List<CategoryEntity> filterList = [
+    CategoryEntity(
+        name: "name",
+        type: "CollectionStatus",
+        subCategories: [SubCategoryEntity(name: "CollectionStatus")],
+        viewType: 0,
+        order: 1)
+  ];
+  List<SubCategoryEntity> subList = [
+    SubCategoryEntity(name: "CollectionStatus")
+  ];
   List<AllocatedAccountEntity> listAllocatedAccounts = [];
   AllocatedAccountEntity allocatedAccountEntity = AllocatedAccountEntity(
     accountName: "Balram",
@@ -73,14 +94,13 @@ void main() {
   listAllocatedAccounts.add(allocatedAccountEntity);
 
   group("AllocatedAccountsBloc", () {
-
     test(
         "emits AllocatedAccountsLoadedState when GetAllocatedAccountsEvent is added",
         () async {
       // Arrange
-          allocatedAccountsBloc.filterMasterList = filterList;
+      allocatedAccountsBloc.filterMasterList = filterList;
 
-          when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
+      when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
           .thenAnswer(
         (_) => Future.value(
           Success(AllocatedAccountDataEntity(
@@ -107,34 +127,34 @@ void main() {
 
     test(
         "emits AllocatedAccountsLoadedState when LoadMoreAllocatedAccountsEvent is added",
-            () async {
-          // Arrange
-          allocatedAccountsBloc.filterMasterList = filterList;
+        () async {
+      // Arrange
+      allocatedAccountsBloc.filterMasterList = filterList;
 
-          when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
-              .thenAnswer(
-                (_) => Future.value(
-              Success(AllocatedAccountDataEntity(
-                listAllocatedAccounts,
-                10,
-              )),
-            ),
-          );
-          when(() => mockAllocatedAccountsFiltersRepository.fetchFilterData())
-              .thenAnswer(
-                (_) => Future.value(
-              filterList,
-            ),
-          );
+      when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
+          .thenAnswer(
+        (_) => Future.value(
+          Success(AllocatedAccountDataEntity(
+            listAllocatedAccounts,
+            10,
+          )),
+        ),
+      );
+      when(() => mockAllocatedAccountsFiltersRepository.fetchFilterData())
+          .thenAnswer(
+        (_) => Future.value(
+          filterList,
+        ),
+      );
 
-          // Act
-          allocatedAccountsBloc.add(LoadMoreAllocatedAccountsEvent());
-          await untilCalled(
-                  () => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()));
-          // Assert
-          verify(
-                  () => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()));
-        });
+      // Act
+      allocatedAccountsBloc.add(LoadMoreAllocatedAccountsEvent());
+      await untilCalled(
+          () => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()));
+      // Assert
+      verify(
+          () => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()));
+    });
 
     test(
         "emits AllocatedAccountsLoadedState when OnSearchWidgetTapEvent is added",
@@ -172,10 +192,18 @@ void main() {
           .add(const OnSearchIconTapEvent(searchText: "LOREM123456354"));
       // Create an instance of Failure with the same message.
       final expectedStates = [
-      AllocatedAccountsWithFilterDataState(listAccounts:[], filterListWithSelectedItems:[],
-          collectionStatusList:[], selectedFilterCount:0, searchFilterModel:null, loadMore:false,
-          totalAllocatedAccounts:0, isSearched:false,searchText:"",status: AllocatedAccountsStatus.filterSearchLoading),
-       ];
+        AllocatedAccountsWithFilterDataState(
+            listAccounts: [],
+            filterListWithSelectedItems: [],
+            collectionStatusList: [],
+            selectedFilterCount: 0,
+            searchFilterModel: null,
+            loadMore: false,
+            totalAllocatedAccounts: 0,
+            isSearched: false,
+            searchText: "",
+            status: AllocatedAccountsStatus.filterSearchLoading),
+      ];
       expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
     });
 
@@ -195,7 +223,7 @@ void main() {
       );
       when(() => mockAllocatedAccountsFiltersRepository.fetchFilterData())
           .thenAnswer(
-            (_) => Future.value(
+        (_) => Future.value(
           filterList,
         ),
       );
@@ -223,7 +251,7 @@ void main() {
       );
       when(() => mockAllocatedAccountsFiltersRepository.fetchFilterData())
           .thenAnswer(
-            (_) => Future.value(
+        (_) => Future.value(
           filterList,
         ),
       );
@@ -231,9 +259,17 @@ void main() {
       // Act
       allocatedAccountsBloc.add(GetAllocatedAccountsEvent());
       final expectedStates = [
-        AllocatedAccountsWithFilterDataState(listAccounts:[], filterListWithSelectedItems:[],
-            collectionStatusList:[], selectedFilterCount:0, searchFilterModel:null, loadMore:false,
-            totalAllocatedAccounts:0, isSearched:false,searchText:"",status: AllocatedAccountsStatus.loading),
+        AllocatedAccountsWithFilterDataState(
+            listAccounts: [],
+            filterListWithSelectedItems: [],
+            collectionStatusList: [],
+            selectedFilterCount: 0,
+            searchFilterModel: null,
+            loadMore: false,
+            totalAllocatedAccounts: 0,
+            isSearched: false,
+            searchText: "",
+            status: AllocatedAccountsStatus.loading),
       ];
       expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
     });
@@ -246,7 +282,7 @@ void main() {
               ));
       when(() => mockAllocatedAccountsFiltersRepository.fetchFilterData())
           .thenAnswer(
-            (_) => Future.value(
+        (_) => Future.value(
           filterList,
         ),
       );
@@ -255,8 +291,15 @@ void main() {
       allocatedAccountsBloc.add(GetAllocatedAccountsEvent());
       // Create an instance of Failure with the same message.
       final expectedStates = [
-        AllocatedAccountsWithFilterDataState(listAccounts:[], filterListWithSelectedItems:[], collectionStatusList:[],
-            selectedFilterCount:0, searchFilterModel: null, totalAllocatedAccounts:0,isSearched: false, status: AllocatedAccountsStatus.loading),
+        AllocatedAccountsWithFilterDataState(
+            listAccounts: [],
+            filterListWithSelectedItems: [],
+            collectionStatusList: [],
+            selectedFilterCount: 0,
+            searchFilterModel: null,
+            totalAllocatedAccounts: 0,
+            isSearched: false,
+            status: AllocatedAccountsStatus.loading),
       ];
       expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
     });
@@ -277,9 +320,7 @@ void main() {
 
       when(() => mockAllocatedAccountsFiltersRepository.fetchFilterData())
           .thenAnswer(
-            (_) => Future.value(
-              filterList
-        ),
+        (_) => Future.value(filterList),
       );
       allocatedAccountsBloc.filterMasterList = filterList;
       // Act
@@ -287,9 +328,18 @@ void main() {
       allocatedAccountsBloc.totalAllocatedAccounts = 10;
       allocatedAccountsBloc.add(GetAllocatedAccountsEvent());
       final expectedStates = [
-          AllocatedAccountsWithFilterDataState(listAccounts:[], filterListWithSelectedItems:[], collectionStatusList:[],
-            selectedFilterCount:0, searchFilterModel: null, totalAllocatedAccounts:0,isSearched: false, status: AllocatedAccountsStatus.loading,loadMore: false, searchText: ""),
-       ];
+        AllocatedAccountsWithFilterDataState(
+            listAccounts: [],
+            filterListWithSelectedItems: [],
+            collectionStatusList: [],
+            selectedFilterCount: 0,
+            searchFilterModel: null,
+            totalAllocatedAccounts: 0,
+            isSearched: false,
+            status: AllocatedAccountsStatus.loading,
+            loadMore: false,
+            searchText: ""),
+      ];
       expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
     });
 
@@ -344,12 +394,19 @@ void main() {
       allocatedAccountsBloc
           .add(OnSearchWidgetTapEvent(isSearchWidgetEnabled: false));
       final expectedStates = [
-        AllocatedAccountsWithFilterDataState(listAccounts:[], filterListWithSelectedItems:[],
-            collectionStatusList:[], selectedFilterCount:0, searchFilterModel:null, loadMore:false,
-            totalAllocatedAccounts:0, isSearched:true,searchText:"",status: AllocatedAccountsStatus.searchStarted),
+        AllocatedAccountsWithFilterDataState(
+            listAccounts: [],
+            filterListWithSelectedItems: [],
+            collectionStatusList: [],
+            selectedFilterCount: 0,
+            searchFilterModel: null,
+            loadMore: false,
+            totalAllocatedAccounts: 0,
+            isSearched: true,
+            searchText: "",
+            status: AllocatedAccountsStatus.searchStarted),
       ];
       expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
-
     });
 
     test("Emit States Verify when OnSearchWidgetTapEvent is added", () async {
@@ -367,9 +424,17 @@ void main() {
       allocatedAccountsBloc
           .add(OnSearchWidgetTapEvent(isSearchWidgetEnabled: true));
       final expectedStates = [
-      AllocatedAccountsWithFilterDataState(listAccounts:[], filterListWithSelectedItems:[],
-          collectionStatusList:[], selectedFilterCount:0, searchFilterModel:null, loadMore:false,
-          totalAllocatedAccounts:0, isSearched:true,searchText:"",status: AllocatedAccountsStatus.searchStarted),
+        AllocatedAccountsWithFilterDataState(
+            listAccounts: [],
+            filterListWithSelectedItems: [],
+            collectionStatusList: [],
+            selectedFilterCount: 0,
+            searchFilterModel: null,
+            loadMore: false,
+            totalAllocatedAccounts: 0,
+            isSearched: true,
+            searchText: "",
+            status: AllocatedAccountsStatus.searchStarted),
       ];
       expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
     });
@@ -385,66 +450,108 @@ void main() {
           .add(OnSearchWidgetTapEvent(isSearchWidgetEnabled: false));
       // Create an instance of Failure with the same message.
       final expectedStates = [
-      AllocatedAccountsWithFilterDataState(listAccounts:[], filterListWithSelectedItems:[],
-          collectionStatusList:[], selectedFilterCount:0, searchFilterModel:null, loadMore:false,
-          totalAllocatedAccounts:0, isSearched:true,searchText:"",status: AllocatedAccountsStatus.searchStarted),
-
+        AllocatedAccountsWithFilterDataState(
+            listAccounts: [],
+            filterListWithSelectedItems: [],
+            collectionStatusList: [],
+            selectedFilterCount: 0,
+            searchFilterModel: null,
+            loadMore: false,
+            totalAllocatedAccounts: 0,
+            isSearched: true,
+            searchText: "",
+            status: AllocatedAccountsStatus.searchStarted),
       ];
       expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
     });
 
     test("Emit Error States Verify when OnSearchWidgetTapEvent is added",
-            () async {
-              allocatedAccountsBloc.filterMasterList = filterList;
+        () async {
+      allocatedAccountsBloc.filterMasterList = filterList;
 
-              when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
-              .thenAnswer((_) => Future.value(
-            Fail(ErrorResponse("", [""])),
-          ));
-          // Act
-          allocatedAccountsBloc
-              .add(UpdateSelectedCollectionChipEvent( SubCategoryEntity(name: "")));
-          // Create an instance of Failure with the same message.
-          final expectedStates = [
-            AllocatedAccountsWithFilterDataState(listAccounts:[], filterListWithSelectedItems:[],
-                collectionStatusList:[], selectedFilterCount:0, searchFilterModel:null, loadMore:false,
-                totalAllocatedAccounts:0, isSearched:false,searchText:"",status: AllocatedAccountsStatus.filterSearchLoading),
-
-          ];
-          expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
-        });
-
+      when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
+          .thenAnswer((_) => Future.value(
+                Fail(ErrorResponse("", [""])),
+              ));
+      // Act
+      allocatedAccountsBloc
+          .add(UpdateSelectedCollectionChipEvent(SubCategoryEntity(name: "")));
+      // Create an instance of Failure with the same message.
+      final expectedStates = [
+        AllocatedAccountsWithFilterDataState(
+            listAccounts: [],
+            filterListWithSelectedItems: [],
+            collectionStatusList: [],
+            selectedFilterCount: 0,
+            searchFilterModel: null,
+            loadMore: false,
+            totalAllocatedAccounts: 0,
+            isSearched: false,
+            searchText: "",
+            status: AllocatedAccountsStatus.filterSearchLoading),
+      ];
+      expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
+    });
   });
 
   test("check updated accounts list", () {
 //arrange
     allocatedAccountsBloc.filterMasterList = filterList;
-    allocatedAccountsBloc.selectedCollectionStatusList = [SubCategoryEntity(name: "CollectionStatus")];
+    allocatedAccountsBloc.selectedCollectionStatusList = [
+      SubCategoryEntity(name: "CollectionStatus")
+    ];
     when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
         .thenAnswer((_) => Future.value(
-      Fail(ErrorResponse("", [""])),
-    ));
+              Fail(ErrorResponse("", [""])),
+            ));
 
     //act
     allocatedAccountsBloc
-        .add(UpdateSelectedCollectionChipEvent( SubCategoryEntity(name: "")));
+        .add(UpdateSelectedCollectionChipEvent(SubCategoryEntity(name: "")));
     // Create an instance of Failure with the same message.
-
   });
 
-   test("check updated accounts list", () {
+  test("check updated accounts list", () {
 //arrange
-     allocatedAccountsBloc.filterMasterList = filterList;
-     allocatedAccountsBloc.selectedCollectionStatusList = [SubCategoryEntity(name: "CollectionStatus")];
-     when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
-         .thenAnswer((_) => Future.value(
-       Fail(ErrorResponse("", [""])),
-     ));
+    allocatedAccountsBloc.filterMasterList = filterList;
+    allocatedAccountsBloc.selectedCollectionStatusList = [
+      SubCategoryEntity(name: "CollectionStatus")
+    ];
+    when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
+        .thenAnswer((_) => Future.value(
+              Fail(ErrorResponse("", [""])),
+            ));
 
-     //act
-     allocatedAccountsBloc
-         .add(UpdateSelectedCollectionChipEvent( SubCategoryEntity(name: "")));
-     // Create an instance of Failure with the same message.
+    //act
+    allocatedAccountsBloc
+        .add(UpdateSelectedCollectionChipEvent(SubCategoryEntity(name: "")));
+    // Create an instance of Failure with the same message.
+  });
 
-   });
+  test("Emit Error States Verify when _onApplyFilterDataUpdateEvent is added",
+      () async {
+    when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
+        .thenAnswer((_) => Future.value(
+              Success(AllocatedAccountDataEntity(
+                listAllocatedAccounts,
+                10,
+              )),
+            ));
+    // Act
+    allocatedAccountsBloc.add(UpdateDataOnApplyFilterEvent([
+      CategoryEntity(
+          name: "",
+          type: AllocatedAccountsConstants.CollectionStatusText,
+          subCategories: [],
+          viewType: 0,
+          order: 0)
+    ]));
+
+    // Create an instance of Failure with the same message.
+    final expectedStates = [
+      AllocatedAccountsWithFilterDataState(
+          status: AllocatedAccountsStatus.filterSearchLoading),
+    ];
+    expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
+  });
 }

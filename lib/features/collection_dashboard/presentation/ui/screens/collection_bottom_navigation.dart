@@ -1,3 +1,4 @@
+import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:flutter/material.dart";
@@ -26,6 +27,8 @@ class _CollectionBottomNavigationViewState
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
   final _currentPageNotifier = ValueNotifier<int>(0);
+  late double screenSizeWidth;
+
   @override
   void initState() {
     super.initState();
@@ -52,6 +55,7 @@ class _CollectionBottomNavigationViewState
   ];
   @override
   Widget build(BuildContext context) {
+    screenSizeWidth = MediaQuery.of(context).size.width;
     return Scaffold(
       body: TabBarView(
         controller: _tabController,
@@ -101,14 +105,35 @@ class _CollectionBottomNavigationViewState
       bottomNavigationBar: ValueListenableBuilder(
           valueListenable: _currentPageNotifier,
           builder: (BuildContext context, int status, Widget? child) {
-            return BottomTabBar(
-              selectedItemColour: AppColors.primaryRed,
-              bottomListItems: bottomList,
-              selectedIndex: _currentPageNotifier.value,
-              onTapped: (index) {
-                _currentPageNotifier.value = index;
-                _tabController.animateTo(index);
-              },
+            return Stack(
+              children: [
+                BottomTabBar(
+                  selectedItemColour: AppColors.primaryRed,
+                  bottomListItems: bottomList,
+                  selectedIndex: _currentPageNotifier.value,
+                  onTapped: (index) {
+                    _currentPageNotifier.value = index;
+                    _tabController.animateTo(index);
+                  },
+                ),
+                Positioned(
+                  top: 0,
+                  left:
+                      screenSizeWidth / 5 * (_currentPageNotifier.value + 0.5) -
+                          screenSizeWidth / 20,
+                  child: Center(
+                    child: Container(
+                      decoration: BoxDecoration(
+                          color: AppColors.primaryRed,
+                          borderRadius: BorderRadius.only(
+                              bottomLeft: Radius.circular(Constants.kSize10),
+                              bottomRight: Radius.circular(Constants.kSize10))),
+                      width: screenSizeWidth / (bottomList.length * 2),
+                      height: Constants.kSize4,
+                    ),
+                  ),
+                ),
+              ],
             );
           }),
     );

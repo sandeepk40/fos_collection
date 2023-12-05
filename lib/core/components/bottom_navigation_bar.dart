@@ -38,7 +38,7 @@ class BottomTabBar extends StatelessWidget {
       currentIndex: selectedIndex,
       selectedLabelStyle: AppFonts.georamaSemiBold10,
       unselectedLabelStyle:
-          AppFonts.georamaRegular12.copyWith(fontSize: Constants.kSize10),
+          AppFonts.georamaMedium11.copyWith(fontSize: Constants.kSize10),
       selectedItemColor: selectedItemColour ?? Colors.black,
       unselectedItemColor: unSelectedItemColour ?? Colors.grey,
       showSelectedLabels: showSelectedLabels ?? true,

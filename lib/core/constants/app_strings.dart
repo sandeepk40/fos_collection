@@ -361,3 +361,4 @@ const String kPtpMom = "PTP/MOM";
 const String kPayment = "Payment";
 const String kDeposition = "Deposition";
 const String kMore = "More";
+const String kNoResultsFoundFor = "No Results Found for";

@@ -4,6 +4,9 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:flutter/material.dart";
+import "package:fos_collection/features/deposition/presentation/ui/components/deposition_screen_card_widget.dart";
+import "../../../../core/extensions/enum_extensions.dart";
+import "../../../../core/utils/common_utils.dart";
 import "components/chip_filter_list_widget.dart";
 import "../../../../core/collection_enums.dart";
 
@@ -54,8 +57,15 @@ class DepositionScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
-              child: ChipFilterListWidget(
-                chipFilterList: DepositionChipFilterType.values,
+              child: CustomChipFilterListWidget(
+                onChipSelectionCallback: (val) {
+                  //TODO: show list depending on payment mode (val)
+                },
+                defaultSelection: CommonUtils.getDepositionFilterChipType(
+                    DepositionChipFilterType.cash),
+                chipFilterOption: DepositionChipFilterType.values
+                    .map((e) => e.name.capitalize())
+                    .toList(),
               ),
             ),
             Expanded(
@@ -63,7 +73,7 @@ class DepositionScreen extends StatelessWidget {
                 child: ListView.builder(
                     itemCount: 10,
                     itemBuilder: (context, index) {
-                      return Text("ndfhk");
+                      return DepositionScreenCardWidget();
                     }))
           ],
         ),

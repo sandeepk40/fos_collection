@@ -228,6 +228,12 @@ const kAlert = "Alert";
 const kPTPScheduledFor = "PTP scheduled for";
 const kFollowUpScheduledFor = "Follow up scheduled for";
 
+//Payments
+const String kDenominationDetails = "Denomination details";
+const String kValue = "Value";
+const String kPlusAdd = "+ Add";
+
+
 //Address Types:
 const String kOfficeAddressType = "OFFICE";
 const String kPermanentAddressType = "PERMANENT";

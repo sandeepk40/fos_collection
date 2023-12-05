@@ -1,7 +1,9 @@
 import "package:dls/assets/app_asset.dart";
+import "package:dls/assets/json_key.dart";
 import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_currency_widget.dart";
+import "package:dls/widgets/text_field/outlined_text_field_date_picker_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget.dart";
 import "package:flutter/material.dart";
 import "package:dls/assets/constants.dart";
@@ -538,9 +540,15 @@ class PTPWidgetList extends StatelessWidget {
           ));
           break;
         case PTPMoMFields.ptpDate:
-          widgetList.add(PTPDateWidget(
-            state: state,
-          ));
+          if (state.hpaNumberEntity?.lineOfBusiness == kBFE) {
+            widgetList.add(PTPFollowUpDateCalenderWidget(
+              state: state,
+            ));
+          } else {
+            widgetList.add(PTPDateWidget(
+              state: state,
+            ));
+          }
           break;
         case PTPMoMFields.time:
           widgetList.add(TimeWidget(
@@ -656,6 +664,32 @@ class PTPDateWidget extends StatelessWidget {
               ));
         },
       ),
+    );
+  }
+}
+
+class PTPFollowUpDateCalenderWidget extends StatelessWidget {
+  const PTPFollowUpDateCalenderWidget({super.key, required this.state});
+  final RecordPtpDataState state;
+
+  @override
+  Widget build(BuildContext context) {
+    return OutlinedTextFieldDatePickerWidget(
+      title: kSelectFollowUpDate,
+      subtitle: "Subtitle Text",
+      isMandatory: true,
+      isEditable: true,
+      fieldLength: 12,
+      value: state.calenderDate ?? "",
+      fieldRules: [],
+      jsonKey: JsonKey.followUpDate.name,
+      valRegex: "",
+      onChanged: (String value) {
+        context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(
+              selectField: RecordPtpFieldSelect.calenderDate,
+              calenderDate: value,
+            ));
+      },
     );
   }
 }

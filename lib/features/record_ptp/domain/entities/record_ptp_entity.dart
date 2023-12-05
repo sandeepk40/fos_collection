@@ -32,6 +32,7 @@ class RecordPtpEntity with EquatableMixin {
 
   double? amount;
   DateTime? date;
+  String? calenderDate;
   String? time;
 
   List<ConfigurationsDataCommonEntity> vehicleWithEntities = [];
@@ -92,7 +93,8 @@ class RecordPtpEntity with EquatableMixin {
         selectedInsuranceClaimFormImages,
         selectedHaveSeenFIROption,
         selectedFIRImages,
-        isRequestForSupervisorVisit
+        isRequestForSupervisorVisit,
+        calenderDate
       ];
 
   RecordPtpWhichForm? whichFormCase() {
@@ -209,7 +211,11 @@ class RecordPtpEntity with EquatableMixin {
         data["comments"] = comments ?? "";
         break;
       case RecordPtpWhichForm.followupCall:
-        data["followUpDate"] = DateTimeHelper.changeDateFormatRecordPtp(date);
+        if (hpaNumberEntity?.lineOfBusiness == kBFE) {
+          data["followUpDate"] = calenderDate?.replaceAll('/', '-');
+        } else {
+          data["followUpDate"] = DateTimeHelper.changeDateFormatRecordPtp(date);
+        }
         data["comments"] = comments ?? "";
         data["contactNo"] = selectContactEntity?.phoneNumber;
         break;
@@ -250,7 +256,11 @@ class RecordPtpEntity with EquatableMixin {
       case RecordPtpWhichForm.followupVisit:
         data["personContacted"] = selectPersonContactedEntity?.name ?? "";
         data["address"] = selectAddressEntity?.address().toString();
-        data["followUpDate"] = DateTimeHelper.changeDateFormatRecordPtp(date);
+        if (hpaNumberEntity?.lineOfBusiness == kBFE) {
+          data["followUpDate"] = calenderDate?.replaceAll('/', '-');
+        } else {
+          data["followUpDate"] = DateTimeHelper.changeDateFormatRecordPtp(date);
+        }
         data["comments"] = comments ?? "";
         data["isVehicleSeen"] =
             selectedVehicleSeenOption == kYes ? true : false;

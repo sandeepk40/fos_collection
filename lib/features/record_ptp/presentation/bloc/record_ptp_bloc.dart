@@ -260,6 +260,9 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         recordPtpMomEntity.isRequestForSupervisorVisit =
             event.isSupervisorVisit;
         break;
+      case RecordPtpFieldSelect.calenderDate:
+        recordPtpMomEntity.calenderDate = event.calenderDate;
+        break;
       default:
         return;
     }
@@ -360,6 +363,13 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   bool validatePTPDate() {
     if (recordPtpMomEntity.date == null) {
+      return false;
+    }
+    return true;
+  }
+
+  bool validateCalenderDate() {
+    if (recordPtpMomEntity.calenderDate == null) {
       return false;
     }
     return true;
@@ -549,9 +559,14 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         bool isDateValid = validatePTPDate();
         return isAmountValid && isDateValid;
       case RecordPtpWhichForm.followupCall:
-        bool isDateValid = validatePTPDate();
         bool isContactValid = validateContact();
-        return isDateValid && isContactValid;
+        if (recordPtpMomEntity.hpaNumberEntity?.lineOfBusiness == kBFE) {
+          bool isCalenderDateValid = validateCalenderDate();
+          return isCalenderDateValid && isContactValid;
+        } else {
+          bool isDateValid = validatePTPDate();
+          return isDateValid && isContactValid;
+        }
       case RecordPtpWhichForm.promiseToPayVisit:
         return validatePromisePayVisit();
       case RecordPtpWhichForm.promiseToPayWalkInBranchVisit:
@@ -566,11 +581,17 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       case RecordPtpWhichForm.followupVisit:
         bool isAddressValid = validateAddress();
         bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
+        bool isValidateDate;
+        if (recordPtpMomEntity.hpaNumberEntity?.lineOfBusiness == kBFE) {
+          isValidateDate = validateCalenderDate();
+        } else {
+          isValidateDate = validatePTPDate();
+        }
         if (isHaveYouSeenTheVehicleValid) {
           bool isVehicleValid = validateVehicleWith();
-          return isAddressValid && isVehicleValid;
+          return isValidateDate && isAddressValid && isVehicleValid;
         }
-        return isAddressValid && isHaveYouSeenTheVehicleValid;
+        return isValidateDate && isAddressValid && isHaveYouSeenTheVehicleValid;
       case RecordPtpWhichForm.customerNonContactableCall:
         bool isSubDispositionValid = validateSubDisposition();
         bool isContactValid = validateContact();
@@ -740,6 +761,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       isSubmitEnable: isSubmitEnable,
       showLoader: false,
       ptpDateList: ptpDateList ?? _getPTPDateList(),
+      calenderDate: recordPtpMomEntity.calenderDate,
     );
   }
 }

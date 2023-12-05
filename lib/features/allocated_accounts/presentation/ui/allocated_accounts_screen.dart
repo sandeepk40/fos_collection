@@ -282,7 +282,19 @@ class AllocatedAccountsListWidget extends StatelessWidget {
         itemBuilder: (BuildContext context, int index) {
           if (index < listAccounts.length) {
             return AllocatedAccountCard(
-              accountListingEntity: listAccounts[index],
+              accountName:listAccounts[index].accountName,
+              loanAccountNumber:listAccounts[index].loanAccountNumber,
+              amount:listAccounts[index].amount,
+              currentDemand:listAccounts[index].currentDemand,
+              riskType: listAccounts[index].riskType,
+              dDate:listAccounts[index].dDate,
+              ccReferred:listAccounts[index].ccReferred,
+              openingDPD:listAccounts[index].openingDPD,
+              currentDPD:listAccounts[index].currentDPD,
+              lastEmiDate:listAccounts[index].lastEmiDate,
+              caseType:listAccounts[index].caseType,
+              riskRatingText:listAccounts[index].riskRatingText,
+              riskRatingColor:listAccounts[index].riskRatingColor,
               onTapCard: () {
                 Navigator.push(context, MaterialPageRoute(builder: (context) {
                   return AccountDetailsScreen(

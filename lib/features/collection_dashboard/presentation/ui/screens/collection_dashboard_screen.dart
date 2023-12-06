@@ -21,12 +21,14 @@ class CollectionDashboard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    updateAppInfo();
     return SectionContainer(
         navigatorKey: collectionGlobalNavigatorKey,
         childWidget: BlocProvider(
           create: (context) => CollectionDashboardBloc(),
           child: BlocProvider(
-            create: (context) => CollectionDashboardBloc()..add(StartAccountSyncEvent()),
+            create: (context) =>
+                CollectionDashboardBloc()..add(StartAccountSyncEvent()),
             child: CollectionBottomNavigationView(
                 onCollectionToggleCallback: onCollectionToggleCallback),
           ),

@@ -1,5 +1,6 @@
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/account_filter/domain/entities/category_entity.dart";
+import "package:fos_collection/features/account_filter/presentation/bloc/allocated_accounts_filter_bloc.dart";
 import "package:fos_collection/features/account_filter/presentation/ui/filter_screen.dart";
 import "package:fos_collection/features/account_filter/presentation/ui/widgets/radio_button_widget.dart";
 import 'package:mocktail/mocktail.dart' as mocktail;
@@ -9,7 +10,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import "package:fos_collection/features/account_filter/presentation/bloc/dashboard_bloc.dart";
 
 class AllocatedAccountsFilterBlocMock
     extends bloc_test.MockBloc<AllocatedAccountsFilterEvent, FilterDataState>

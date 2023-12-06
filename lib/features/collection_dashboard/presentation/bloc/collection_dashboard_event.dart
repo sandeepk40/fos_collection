@@ -13,13 +13,6 @@ class TabChangeEvent extends CollectionDashboardEvent {
   @override
   List<Object?> get props => [tabIndex,isOffline];
 }
-class NetworkStatusEvent extends CollectionDashboardEvent {
-  final bool? isOffline;
-  const NetworkStatusEvent({this.isOffline});
-
-  @override
-  List<Object?> get props => [isOffline];
-}
 
 class StartAccountSyncEvent extends CollectionDashboardEvent {
   @override

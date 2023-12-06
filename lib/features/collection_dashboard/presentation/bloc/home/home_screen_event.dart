@@ -12,9 +12,9 @@ class GetLandingCollectionsEvent extends HomeScreenEvent {
   @override
   List<Object?> get props => [];
 }
-class OnSearchIconTapEvent extends HomeScreenEvent {
+class HomeSearchIconTapEvent extends HomeScreenEvent {
   final String? searchText;
-  const OnSearchIconTapEvent({this.searchText});
+  const HomeSearchIconTapEvent({this.searchText});
   @override
   List<Object?> get props => [searchText];
 }

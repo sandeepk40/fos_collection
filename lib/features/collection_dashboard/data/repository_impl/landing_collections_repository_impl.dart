@@ -23,7 +23,9 @@ class LandingCollectionsRepositoryImpl extends LandingCollectionRepository {
   @override
   Future<Result<LandingCollectionsEntity>> fetchLandingCollectionsData() async {
     if (await networkInfo.isConnected() == false) {
-      return Result.failure(ErrorResponse("", [noInternetConnection]));
+      //TODO: Offline API need to Add
+      //return Result.failure(ErrorResponse("", [noInternetConnection]));
+      return Result.success(landingCollectionsOfflineEntity());
     }
     try {
       LandingCollectionsResponseModel response =
@@ -42,7 +44,7 @@ class LandingCollectionsRepositoryImpl extends LandingCollectionRepository {
   LandingCollectionsEntity landingCollectionsEntity(
       LandingCollectionsResponseData? responseData) {
     return LandingCollectionsEntity(
-        title: "One Mahindra",
+        isOffline: false,
         roleCount: 2,
         userDataEntity: LandingCollectionsUserDataEntity(
             empCode: responseData?.userData?.empCode,
@@ -55,5 +57,22 @@ class LandingCollectionsRepositoryImpl extends LandingCollectionRepository {
             verticalCode: responseData?.userData?.verticalCode),
         directReportsDataEntity: responseData?.directReportsData,
         rolesDataDataEntity: responseData?.rolesData);
+  }
+
+  LandingCollectionsEntity landingCollectionsOfflineEntity(){
+    return LandingCollectionsEntity(
+        isOffline: true,
+        roleCount: 2,
+        userDataEntity: LandingCollectionsUserDataEntity(
+            empCode: "24004088",
+            name: "Rohit Agarwalla",
+            designationCode: "L4DH",
+            branchCode: "HO",
+            mailId: "AGARWALLA.ROHIT@MAHINDRA.COM",
+            mobileNo: "9678006780",
+            reportingTo: "27008118",
+            verticalCode: ""),
+        directReportsDataEntity: [],
+        rolesDataDataEntity: []);
   }
 }

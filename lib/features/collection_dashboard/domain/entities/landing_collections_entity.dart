@@ -4,28 +4,28 @@ class LandingCollectionsEntity with EquatableMixin {
   final LandingCollectionsUserDataEntity? userDataEntity;
   final List<String>? directReportsDataEntity;
   final List<String>? rolesDataDataEntity;
-  final String? title;
+  final bool? isOffline;
   final int? roleCount;
 
   LandingCollectionsEntity(
       {this.userDataEntity,
       this.directReportsDataEntity,
       this.rolesDataDataEntity,
-      this.title,
+      this.isOffline,
       this.roleCount});
 
   LandingCollectionsEntity copyWith(
       {LandingCollectionsUserDataEntity? userDataEntity,
       List<String>? directReportsDataEntity,
       List<String>? rolesDataDataEntity,
-      String? title,
+      bool? isOffline,
       int? roleCount}) {
     return LandingCollectionsEntity(
         userDataEntity: userDataEntity ?? this.userDataEntity,
         directReportsDataEntity:
             directReportsDataEntity ?? this.directReportsDataEntity,
         rolesDataDataEntity: rolesDataDataEntity ?? this.rolesDataDataEntity,
-        title: title ?? this.title,
+        isOffline: isOffline ?? this.isOffline,
         roleCount: roleCount ?? this.roleCount);
   }
 
@@ -34,7 +34,7 @@ class LandingCollectionsEntity with EquatableMixin {
         userDataEntity,
         directReportsDataEntity,
         rolesDataDataEntity,
-        title,
+        isOffline,
         roleCount
       ];
 }

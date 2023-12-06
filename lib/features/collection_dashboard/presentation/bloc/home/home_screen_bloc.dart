@@ -48,10 +48,10 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
             allocatedAccountApi:
                 AllocatedAccountApi(CollectionNetworkClient().dio));
     on<GetLandingCollectionsEvent>(_getLandingCollectionsData);
-    on<OnSearchIconTapEvent>(_onFetchAllocatedAccountsOnSearch);
+    on<HomeSearchIconTapEvent>(_onFetchAllocatedAccountsOnSearch);
   }
 
-  FutureOr<void> _onFetchAllocatedAccountsOnSearch(OnSearchIconTapEvent event,
+  FutureOr<void> _onFetchAllocatedAccountsOnSearch(HomeSearchIconTapEvent event,
       Emitter<HomeScreenCompletedState> emit) async {
     String? searchText = event.searchText?.toUpperCase();
     emit(state.copyWith(status: HomeScreenStatus.searchLoading));

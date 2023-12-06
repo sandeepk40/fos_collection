@@ -1,18 +1,18 @@
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/app_asset_context_extension.dart";
 import "package:dls/assets/constants.dart";
-import "package:dls/colors/app_color.dart";
-import "package:dls/colors/app_theme_context_extension.dart";
+import "package:dls/fonts/app_fonts.dart";
+import "package:dls/widgets/appbar/new_dashboard_appbar_widget.dart";
 import "package:dls/widgets/toggle_button/toggle_widget.dart";
 import "package:flutter/cupertino.dart";
-import "package:localization/localization.dart";
+import "package:fos_collection/features/collection_dashboard/presentation/ui/screens/home_screen_search.dart";
 import "package:network/utils/connectivity_info.dart";
+import "package:storage/storage_manager.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../account_details/presentation/ui/accounts_details_screen.dart";
 import "../../../../allocated_accounts/allocated_accounts_constants.dart";
@@ -21,6 +21,7 @@ import "../../../../allocated_accounts/presentation/ui/allocated_accounts_screen
 import "../../../../allocated_accounts/presentation/ui/components/allocated_account_card.dart";
 import "../../../../allocated_accounts/presentation/ui/components/search_widget.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
+import "../../../../widgets/offline_widget.dart";
 import "../../bloc/home/home_screen_bloc.dart";
 import "../widgets/home_quick_utilities.dart";
 
@@ -66,150 +67,79 @@ class _HomeScreenState extends State<HomeScreen> {
           return const SizedBox();
         } else {
           return Scaffold(
-            /* appBar: NewDashboardAppBar(
-          hasBellIcon: true,
-          selectedToggle: [false, true],
-          onPressed: widget.onPressBusiness,
-        ),*/
-            appBar: AppBar(
-              title: Text(state.collectionsEntity?.title ?? "One Mahindra",
-                  style: TextStyle(
-                      fontSize: Constants.kSize24,
-                      color: AppColors.primaryDarkGrey)),
-              actions: <Widget>[
-                IconButton(
-                  icon: const Icon(Icons.search),
-                  color: AppColors.primaryDarkGrey, //TODO homePageTextColor
-                  onPressed: () {},
-                ),
-                IconButton(
-                  icon: const Icon(Icons.notifications_none_outlined),
-                  color: AppColors.primaryDarkGrey, //TODO homePageTextColor
-                  onPressed: () {},
-                ),
-              ],
-              backgroundColor: AppColors.primaryBackgroundWhite,
-              centerTitle: false,
-              leadingWidth: 0.0,
+            appBar: NewDashboardAppBar(
+              hasBellIcon: true,
+              selectedToggle: [false, true],
+              onPressed: widget.onPressBusiness,
+              onBellIconClick: (){
+                Navigator.push(context,
+                    MaterialPageRoute(builder: (context) {
+                      return BlocProvider(
+                        create: (context) => HomeScreenBloc(),
+                          child: HomeScreenSearch()
+                      );
+                    }));
+              },
             ),
-            body: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  HomeSecondHeader(
-                    title: state.collectionsEntity?.userDataEntity?.name
-                            ?.split(" ")
-                            .elementAt(0) ??
-                        "Swapnil",
-                    roleCount: state.collectionsEntity?.roleCount ?? 1,
-                  ),
-                  const SizedBox(height: Constants.kSize16),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const QuickUtilitiesHeader(),
-                      const SizedBox(height: Constants.kSize16),
-                      QuickUtilitiesDetails(
-                        onPressedTile: (index) {
-                          if (index == 0) {
-                            Navigator.push(context,
-                                MaterialPageRoute(builder: (context) {
-                              return AllocatedAccountsPage();
-                            }));
-                          }
-                        },
-                      ),
-                    ],
-                  ),
-                  showSearchWidget(),
-                  Visibility(
-                      visible:
-                          state.isSearched && state.listAccounts.isNotEmpty,
-                      child: Padding(
-                        padding: EdgeInsets.only(
-                            top: Constants.kPadding20,
-                            // left: Constants.kPadding10,
-                            bottom: Constants.kPadding10),
-                        child: Text.rich(
-                          TextSpan(
-                            text:
-                                "${state.listAccounts.length} ${AllocatedAccountsConstants.AllocatedAccountSearchResultText1} ",
-                            style: Theme.of(context).textTheme.bodyLarge,
-                            children: <InlineSpan>[
-                              TextSpan(
-                                text:
-                                    "${AllocatedAccountsConstants.AllocatedAccountSearchResultText2} ${state.searchText}",
-                                style: Theme.of(context).textTheme.labelLarge,
-                              ),
-                            ],
+            body: Column(
+              children: [
+                const SizedBox(height: Constants.kSize16),
+                FutureBuilder<bool>(
+                  future: NetworkConnectivityInfo().isConnected(),
+                  builder: (context, snapshot) {
+                    if (snapshot.connectionState == ConnectionState.waiting) {
+                      return const SizedBox();
+                    } else if (snapshot.hasError) {
+                      return const SizedBox();
+                    } else {
+                      return snapshot.requireData
+                          ? const SizedBox()
+                          : OfflineWidget(localStorage: Storage.localManager);
+                    }
+                  },
+                ),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 20, vertical: 10),
+                    child: Column(
+                      children: [
+                        Expanded(
+                          child: Container(
+                            decoration: BoxDecoration(
+                                border: Border.all(
+                                    color: AppColors.primaryDarkBlack)),
+                            child: Center(
+                                child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text("Udaan Logo Home Screen",
+                                    style: AppFonts.georamaSemiBold16),
+                                Text("Under Construction",
+                                    style: AppFonts.georamaRegular14),
+                              ],
+                            )),
                           ),
-                          style: Theme.of(context).textTheme.bodySmall,
-                          textAlign: TextAlign.left,
                         ),
-                      )),
-                  (state.status == HomeScreenStatus.searchLoading)
-                      ? Expanded(child: const CustomLoadingIndicator())
-                      : (state.listAccounts.isNotEmpty)
-                          ? AccountsListSearchWidget(
-                              listAccounts: state.listAccounts)
-                          : (state.status == HomeScreenStatus.searchStarted)
-                              ? IgnorePointer()
-                              : _NoDataFoundWidget(
-                                  searchText: state.searchText,
-                                ),
-                  /* FutureBuilder<bool>(
-                    future: NetworkConnectivityInfo().isConnected(),
-                    builder: (context, snapshot) {
-                      if (snapshot.connectionState == ConnectionState.waiting) {
-                        return const SizedBox();
-                      } else if (snapshot.hasError) {
-                        return const SizedBox();
-                      } else {
-                        return snapshot.requireData
-                            ? const SizedBox()
-                            : OfflineWidget(localStorage: Storage.localManager);
-                      }
-                    },
-                  ),
-                  Expanded(
-                    child: Container(
-                      decoration: BoxDecoration(
-                          border:
-                              Border.all(color: AppColors.primaryDarkBlack)),
-                      child: Center(
-                          child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text("Udaan Logo Home Screen",
-                              style: AppFonts.georamaSemiBold16),
-                          Text("Under Construction",
-                              style: AppFonts.georamaRegular14),
-                        ],
-                      )),
+                        const SizedBox(height: Constants.kSize16),
+                        const QuickUtilitiesHeader(),
+                        const SizedBox(height: Constants.kSize16),
+                        QuickUtilitiesDetails(
+                          onPressedTile: (index) {
+                            if (index == 0) {
+                              Navigator.push(context,
+                                  MaterialPageRoute(builder: (context) {
+                                return AllocatedAccountsPage();
+                              }));
+                            }
+                          },
+                        ),
+                        const SizedBox(height: Constants.kSize16),
+                      ],
                     ),
                   ),
-                  const SizedBox(height: Constants.kSize16),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const QuickUtilitiesHeader(),
-                      const SizedBox(height: Constants.kSize16),
-                      QuickUtilitiesDetails(
-                        onPressedTile: (index) {
-                         if (index == 0) {
-                            Navigator.push(context,
-                                MaterialPageRoute(builder: (context) {
-                              return AllocatedAccountsPage();
-                            }));
-                          }
-                        },
-                      ),
-                      const SizedBox(height: Constants.kSize16),
-                    ],
-                  )*/
-                ],
-              ),
+                ),
+              ],
             ),
           );
         }
@@ -324,101 +254,6 @@ class _HomeScreenState extends State<HomeScreen> {
     //     ),
     //   ),
     // );
-  }
-
-  Widget showSearchWidget() {
-    return SearchWidget(
-      onClickSearchIcon: (searchText) {
-        context
-            .read<HomeScreenBloc>()
-            .add(OnSearchIconTapEvent(searchText: searchText));
-      },
-    );
-  }
-}
-
-class AccountsListSearchWidget extends StatelessWidget {
-  final List<AllocatedAccountEntity> listAccounts;
-
-  const AccountsListSearchWidget({super.key, required this.listAccounts});
-
-  @override
-  Widget build(BuildContext context) {
-    return Expanded(
-      child: ListView.builder(
-        itemCount:
-            listAccounts.length + AllocatedAccountsConstants.kDefaultValueOne,
-        itemBuilder: (BuildContext context, int index) {
-          if (index < listAccounts.length) {
-            return AllocatedAccountCard(
-              accountListingEntity: listAccounts[index],
-              onTapCard: () {
-                //_allocatedNonAllocatedUserPopup(context);
-                 Navigator.push(context, MaterialPageRoute(builder: (context) {
-                  return AccountDetailsScreen(
-                      hpaNumber: listAccounts[index].loanAccountNumber);
-                }));
-              },
-            );
-          } else {
-            return Container(); // Placeholder at the end
-          }
-        },
-      ),
-    );
-  }
-  void _allocatedNonAllocatedUserPopup(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return CustomDialogBoxWidget(
-          key: ValueKey("k_DialogBoxWidget_UserType"),
-          image: AppAsset.document_warning,
-          title: kSelectOneTask,
-          primaryButtonTitle: kRecordPtpMom,
-          secondaryButtonTitle: kPayment,
-          onPrimaryButtonClick: () {
-            Navigator.pop(context);
-          },
-          onSecondaryButtonClick: (){
-            Navigator.pop(context);
-          },
-          isCloseButtonVisible: true,
-          onCloseButtonClick: () {
-            Navigator.pop(context);
-          },
-        );
-      },
-      barrierDismissible: false,
-    );
-  }
-}
-
-class _NoDataFoundWidget extends StatelessWidget {
-  final String? searchText;
-  const _NoDataFoundWidget({this.searchText});
-
-  @override
-  Widget build(BuildContext context) {
-    final noRecFoundMsg = (searchText != null && searchText!.isNotEmpty)
-        ? "${AllocatedAccountsConstants.kNoResultFound} $searchText"
-        : "${AllocatedAccountsConstants.kNoRecordFound}";
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Image.asset(
-          context.getAsset(AppAsset.searching_database),
-          package: "dls",
-          width: Constants.kSize240,
-          height: Constants.kSize240,
-        ),
-        Text(
-          noRecFoundMsg,
-          style: Theme.of(context).textTheme.titleMedium,
-        ),
-      ],
-    );
   }
 }
 
@@ -674,28 +509,6 @@ class HomeSecondHeader extends StatelessWidget {
                         AppColors.primaryLightGrey1), //TODO homePageTextColor
               ),
               const SizedBox(width: Constants.kSize4),
-              FutureBuilder<bool>(
-                future: getNetworkStatus(),
-                builder: (context, snapshot) {
-                  if (snapshot.connectionState == ConnectionState.waiting ||
-                      snapshot.hasError) {
-                    return const SizedBox();
-                  } else {
-                    return snapshot.requireData
-                        ? const SizedBox()
-                        : Container(
-                            width: 8,
-                            height: 8,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: snapshot.data!
-                                  ? AppColors.primaryDisabledGrey
-                                  : AppColors.secondaryGreen,
-                            ),
-                          );
-                  }
-                },
-              ),
               Container(
                 width: 8,
                 height: 8,

@@ -59,6 +59,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       key: const ValueKey("k_record_ptp_mom_scaffold"),
+      resizeToAvoidBottomInset:true,
       appBar: AppBarFullScreenWidget(
         titleWidget: Text(
           kRecordPtpMom,
@@ -66,23 +67,42 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
         ),
         centerTitle: false,
         automaticallyImplyLeading: false,
-           leadingIcon: !widget.isFromLandingPage ? IconButton(
-          key: ValueKey("k_back_button"),
-          icon: Icon(
-            FOSIcons.back_icon,
-            size: Constants.kSize16,
-            color: Colors.black,
-            semanticLabel: "backButton",
-          ),
-          onPressed: () {
-            var state = context.read<RecordPtpBloc>().state;
-            if (state.selectModeOfContact?.isNotEmpty ?? false) {
-              _onBackButtonPopup();
-            } else {
-              Navigator.of(context).pop();
-            }
-          },
-        ):IgnorePointer(),
+        leadingIcon: !widget.isFromLandingPage
+            ? IconButton(
+                key: ValueKey("k_back_button"),
+                icon: Icon(
+                  FOSIcons.back_icon,
+                  size: Constants.kSize16,
+                  color: Colors.black,
+                  semanticLabel: "backButton",
+                ),
+                onPressed: () {
+                  var state = context.read<RecordPtpBloc>().state;
+                  if (state.selectModeOfContact?.isNotEmpty ?? false) {
+                    _onBackButtonPopup();
+                  } else {
+                    collectionGlobalNavigatorKey.currentState?.pop();
+                  }
+                },
+              )
+            // : IgnorePointer(),
+            : IconButton(
+                key: ValueKey("k_back_button"),
+                icon: Icon(
+                  FOSIcons.back_icon,
+                  size: Constants.kSize16,
+                  color: Colors.black,
+                  semanticLabel: "backButton",
+                ),
+                onPressed: () {
+                  var state = context.read<RecordPtpBloc>().state;
+                  if (state.selectModeOfContact?.isNotEmpty ?? false) {
+                    _onBackButtonPopup();
+                  } else {
+                    collectionGlobalNavigatorKey.currentState?.pop();
+                  }
+                },
+              ),
         trailingIcons: [
           IconButton(
             icon: Icon(
@@ -273,13 +293,12 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
           ),
           primaryButtonTitle: getTranslated(context, "ok_text"),
           onPrimaryButtonClick: () {
-            Navigator.pop(context);
-            Navigator.pop(context);
-            //TODO: should replace with where ptp mom screen starts screen
+            Navigator.of(context).pop();
+            collectionGlobalNavigatorKey.currentState?.pop();
           },
           isCloseButtonVisible: true,
           onCloseButtonClick: () {
-            Navigator.pop(context);
+            Navigator.of(context).pop();
           },
         );
       },
@@ -304,9 +323,8 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
           ),
           primaryButtonTitle: getTranslated(context, "ok_text"),
           onPrimaryButtonClick: () {
-            Navigator.pop(context);
-            Navigator.pop(context);
-            //TODO: should replace with where ptp mom screen starts screen
+            Navigator.of(context).pop();
+            collectionGlobalNavigatorKey.currentState?.pop();
           },
           isCloseButtonVisible: true,
           onCloseButtonClick: () {
@@ -348,7 +366,11 @@ class _HpaNumberWidgetState extends State<HpaNumberWidget> {
     }
 
     return OutlinedTextFieldWidget(
+      maxChars: kMaxLength15,
       isMandatory: true,
+      inputFormatters: [
+        FilteringTextInputFormatter.allow(RegExp(kSearchRegXText))
+      ],
       labelText: kHpa,
       hintText: kSelectHpa,
       onChanged: (value) {

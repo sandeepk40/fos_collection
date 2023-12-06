@@ -11,6 +11,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/utils/common_utils.dart";
+import "../../../../account_details/presentation/ui/accounts_details_screen.dart";
 import "../../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../../../allocated_accounts/domain/entities/allocated_account_entity.dart";
 import "../../../../allocated_accounts/presentation/ui/components/allocated_account_card.dart";
@@ -65,7 +66,7 @@ class HomeScreenSearch extends StatelessWidget {
                   child: Padding(
                     padding: EdgeInsets.only(
                         top: Constants.kPadding20,
-                        left: Constants.kPadding10,
+                        left: Constants.kPadding16,
                         bottom: Constants.kPadding10),
                     child: Text.rich(
                       TextSpan(
@@ -75,7 +76,7 @@ class HomeScreenSearch extends StatelessWidget {
                         children: <InlineSpan>[
                           TextSpan(
                             text:
-                                "${AllocatedAccountsConstants.AllocatedAccountSearchResultText2}${state.searchText}",
+                                "${AllocatedAccountsConstants.AllocatedAccountSearchResultText2} ${state.searchText}",
                             style: Theme.of(context).textTheme.labelLarge,
                           ),
                         ],
@@ -127,11 +128,14 @@ class AccountsListSearchWidget extends StatelessWidget {
             return AllocatedAccountCard(
               accountListingEntity: listAccounts[index],
               onTapCard: () {
-                _allocatedNonAllocatedUserPopup(context);
-                /*Navigator.push(context, MaterialPageRoute(builder: (context) {
-                  return AccountDetailsScreen(
-                      hpaNumber: listAccounts[index].loanAccountNumber);
-                }));*/
+                if(listAccounts[index].allocatedUser!){
+                  Navigator.push(context, MaterialPageRoute(builder: (context) {
+                    return AccountDetailsScreen(
+                        hpaNumber: listAccounts[index].loanAccountNumber);
+                  }));
+                }else{
+                  _allocatedNonAllocatedUserPopup(context);
+                }
               },
             );
           } else {
@@ -186,8 +190,6 @@ class _NoDataFoundWidget extends StatelessWidget {
             Image.asset(
               context.getAsset(AppAsset.searching_database),
               package: "dls",
-              //width: Constants.kSize240,
-              //height: Constants.kSize240,
             ),
             Padding(
               padding: const EdgeInsets.only(

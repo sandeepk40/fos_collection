@@ -10,6 +10,8 @@ int kAddCommentsMaxLength = 500;
 int kPleaseMentionedMaxLength = 50;
 int kAddCommentsMinLength = 5;
 int kAddMentionTextMinLength = 1;
+int kMaxLength15 = 15;
+String kSearchRegXText = "[0-9a-zA-Z]";
 String kNoHpaFound = "COL10019";
 
 final GlobalKey<NavigatorState> homeNavigatorKey =

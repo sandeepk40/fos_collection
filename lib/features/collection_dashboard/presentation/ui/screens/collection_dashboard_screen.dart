@@ -25,8 +25,11 @@ class CollectionDashboard extends StatelessWidget {
         navigatorKey: collectionGlobalNavigatorKey,
         childWidget: BlocProvider(
           create: (context) => CollectionDashboardBloc(),
-          child: CollectionBottomNavigationView(
-              onCollectionToggleCallback: onCollectionToggleCallback),
+          child: BlocProvider(
+            create: (context) => CollectionDashboardBloc()..add(StartAccountSyncEvent()),
+            child: CollectionBottomNavigationView(
+                onCollectionToggleCallback: onCollectionToggleCallback),
+          ),
         ));
   }
 }

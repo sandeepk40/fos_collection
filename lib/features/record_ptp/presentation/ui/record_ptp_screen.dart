@@ -365,7 +365,11 @@ class _HpaNumberWidgetState extends State<HpaNumberWidget> {
     }
 
     return OutlinedTextFieldWidget(
+      maxChars: kMaxLength15,
       isMandatory: true,
+      inputFormatters: [
+        FilteringTextInputFormatter.allow(RegExp(kSearchRegXText))
+      ],
       labelText: kHpa,
       hintText: kSelectHpa,
       onChanged: (value) {

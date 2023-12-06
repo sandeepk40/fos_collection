@@ -63,8 +63,8 @@ class _HomeScreenState extends State<HomeScreen> {
               onSearchIconClick: () {
                 Navigator.push(context, MaterialPageRoute(builder: (context) {
                   return BlocProvider(
-                      create: (context) => HomeScreenBloc(),
-                      child: HomeScreenSearch());
+                      create: (context) => HomeScreenBloc()..add(HomeSearchIconTapEvent()),
+                      child: HomeScreenSearch(isHomeScreen: true));
                 }));
               },
               onlineVisibility: true,

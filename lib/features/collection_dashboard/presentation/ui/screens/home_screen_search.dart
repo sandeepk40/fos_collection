@@ -21,7 +21,9 @@ import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../bloc/home/home_screen_bloc.dart";
 
 class HomeScreenSearch extends StatelessWidget {
-  const HomeScreenSearch({super.key});
+  final bool isHomeScreen;
+
+  const HomeScreenSearch({super.key, this.isHomeScreen = false});
 
   @override
   Widget build(BuildContext context) {
@@ -59,45 +61,46 @@ class HomeScreenSearch extends StatelessWidget {
             CommonUtils.showSnackBar(state.errorMessage, context);
           }
         }, builder: (context, state) {
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Visibility(
-                  visible: state.isSearched && state.listAccounts.isNotEmpty,
-                  child: Padding(
-                    padding: EdgeInsets.only(
-                        top: Constants.kPadding20,
-                        left: Constants.kPadding16,
-                        bottom: Constants.kPadding10),
-                    child: Text.rich(
-                      TextSpan(
-                        text:
-                            "${state.listAccounts.length}${AllocatedAccountsConstants.AllocatedAccountSearchResultText1}",
-                        style: Theme.of(context).textTheme.bodyLarge,
-                        children: <InlineSpan>[
-                          TextSpan(
-                            text:
-                                "${AllocatedAccountsConstants.AllocatedAccountSearchResultText2} ${state.searchText}",
-                            style: Theme.of(context).textTheme.labelLarge,
-                          ),
-                        ],
-                      ),
-                      style: Theme.of(context).textTheme.bodySmall,
-                      textAlign: TextAlign.left,
-                    ),
-                  )),
-              (state.status == HomeScreenStatus.searchLoading)
-                  ? Expanded(child: const CustomLoadingIndicator())
-                  : (state.listAccounts.isNotEmpty)
-                      ? AccountsListSearchWidget(
-                          listAccounts: state.listAccounts)
-                      : (state.status == HomeScreenStatus.searchStarted)
-                          ? IgnorePointer()
-                          : _NoDataFoundWidget(
-                              searchText: state.searchText,
+          if (state.status == HomeScreenStatus.initial) {
+            return IgnorePointer();
+          } else if (state.status == HomeScreenStatus.searchLoading) {
+            return Center(child: const CustomLoadingIndicator());
+          } else if (state.listAccounts.isNotEmpty) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Visibility(
+                    visible: state.isSearched && state.listAccounts.isNotEmpty,
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                          top: Constants.kPadding20,
+                          left: Constants.kPadding16,
+                          bottom: Constants.kPadding10),
+                      child: Text.rich(
+                        TextSpan(
+                          text:
+                              "${state.listAccounts.length} ${AllocatedAccountsConstants.AllocatedAccountSearchResultText1}",
+                          style: Theme.of(context).textTheme.bodyLarge,
+                          children: <InlineSpan>[
+                            TextSpan(
+                              text:
+                                  "${AllocatedAccountsConstants.AllocatedAccountSearchResultText2} ${state.searchText}",
+                              style: Theme.of(context).textTheme.bodyLarge,
                             ),
-            ],
-          );
+                          ],
+                        ),
+                        style: Theme.of(context).textTheme.bodySmall,
+                        textAlign: TextAlign.left,
+                      ),
+                    )),
+                AccountsListSearchWidget(listAccounts: state.listAccounts)
+              ],
+            );
+          } else {
+            return _NoDataFoundWidget(
+              searchText: state.searchText,
+            );
+          }
         }));
   }
 
@@ -106,7 +109,7 @@ class HomeScreenSearch extends StatelessWidget {
       onClickSearchIcon: (searchText) {
         context
             .read<HomeScreenBloc>()
-            .add(HomeSearchIconTapEvent(searchText: searchText));
+            .add(SearchScreenSearchIconTapEvent(searchText: searchText));
       },
     );
   }
@@ -119,33 +122,31 @@ class AccountsListSearchWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: ListView.builder(
-        shrinkWrap: true,
-        itemCount:
-            listAccounts.length + AllocatedAccountsConstants.kDefaultValueOne,
-        itemBuilder: (BuildContext context, int index) {
-          if (index < listAccounts.length) {
-            return AllocatedAccountCard(
-              accountListingEntity: listAccounts[index],
-              onTapCard: () {
-                if (listAccounts[index].allocatedUser != null &&
-                    !listAccounts[index].allocatedUser!) {
-                  _allocatedNonAllocatedUserPopup(
-                      context, listAccounts[index].loanAccountNumber);
-                } else {
-                  Navigator.push(context, MaterialPageRoute(builder: (context) {
-                    return AccountDetailsScreen(
-                        hpaNumber: listAccounts[index].loanAccountNumber);
-                  }));
-                }
-              },
-            );
-          } else {
-            return Container(); // Placeholder at the end
-          }
-        },
-      ),
+    return ListView.builder(
+      shrinkWrap: true,
+      itemCount:
+          listAccounts.length + AllocatedAccountsConstants.kDefaultValueOne,
+      itemBuilder: (BuildContext context, int index) {
+        if (index < listAccounts.length) {
+          return AllocatedAccountCard(
+            accountListingEntity: listAccounts[index],
+            onTapCard: () {
+              if (listAccounts[index].allocatedUser != null &&
+                  !listAccounts[index].allocatedUser!) {
+                _allocatedNonAllocatedUserPopup(
+                    context, listAccounts[index].loanAccountNumber);
+              } else {
+                Navigator.push(context, MaterialPageRoute(builder: (context) {
+                  return AccountDetailsScreen(
+                      hpaNumber: listAccounts[index].loanAccountNumber);
+                }));
+              }
+            },
+          );
+        } else {
+          return Container(); // Placeholder at the end
+        }
+      },
     );
   }
 
@@ -188,27 +189,25 @@ class _NoDataFoundWidget extends StatelessWidget {
     final noRecFoundMsg = (searchText != null && searchText!.isNotEmpty)
         ? "${AllocatedAccountsConstants.kNoResultFound} $searchText"
         : "${AllocatedAccountsConstants.kNoRecordFound}";
-    return Expanded(
-      child: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Image.asset(
-              context.getAsset(AppAsset.searching_database),
-              package: "dls",
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Image.asset(
+            context.getAsset(AppAsset.searching_database),
+            package: "dls",
+          ),
+          Padding(
+            padding: const EdgeInsets.only(
+                top: Constants.kPadding16,
+                left: Constants.kPadding8,
+                right: Constants.kPadding8),
+            child: Text(
+              noRecFoundMsg,
+              style: Theme.of(context).textTheme.titleMedium,
             ),
-            Padding(
-              padding: const EdgeInsets.only(
-                  top: Constants.kPadding16,
-                  left: Constants.kPadding8,
-                  right: Constants.kPadding8),
-              child: Text(
-                noRecFoundMsg,
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

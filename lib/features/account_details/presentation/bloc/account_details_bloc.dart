@@ -5,6 +5,7 @@ import "package:equatable/equatable.dart";
 import "package:flutter/foundation.dart";
 import "../../data/datasource/remote/account_details_api.dart";
 import "../../data/model/account_details_request_model.dart";
+import "../../data/model/payment_history_request_model.dart";
 import "../../data/repository_imp/account_details_repository_impl.dart";
 import "../../domain/entities/accordion_entity.dart";
 import "../../domain/entities/account_details_entity.dart";
@@ -22,6 +23,7 @@ class AccountDetailsBloc
     extends Bloc<AccountDetailsEvent, AccountDetailsState> {
   AccountDetailsEntity? accountDetailsEntity;
   late AccountDetailsRepository accountDetailsRepository;
+  late String hpaNumber;
 
   AccountDetailsBloc([AccountDetailsRepository? accountDetailsRepo])
       : super(AccountDetailsInitialState()) {
@@ -38,6 +40,7 @@ class AccountDetailsBloc
   FutureOr<void> _getAccountDetails(
       GetAccountDetailsEvent event, Emitter<AccountDetailsState> emit) async {
     emit(AccountDetailsInitialState());
+    hpaNumber = event.accountDetailsRequestModel.hpaNumber;
     final Result<AccountDetailsEntity> result =
         await accountDetailsRepository.fetchAccountDetails(
             accountDetailsRequestModel: event.accountDetailsRequestModel);
@@ -90,7 +93,9 @@ class AccountDetailsBloc
         accountDetailsEntity: accountDetailsEntity!));
     await Future.delayed(Duration(seconds: 2));
     final Result<PaymentHistoryEntity> result =
-        await accountDetailsRepository.fetchPaymentHistory(hpaNo: "");
+        await accountDetailsRepository.fetchPaymentHistory(
+            paymentHistoryRequestModel:
+                PaymentHistoryRequestModel(hpaNumber: hpaNumber));
     if (result is Success<PaymentHistoryEntity>) {
       accountDetailsEntity =
           accountDetailsEntity?.copyWith(paymentHistoryEntity: result.data);

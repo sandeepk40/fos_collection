@@ -21,6 +21,10 @@ class AccountAccordionExpandEvent extends AccountDetailsEvent {
 }
 
 class GetPaymentHistoryEvent extends AccountDetailsEvent {
-  final String hpaNo;
-  const GetPaymentHistoryEvent({required this.hpaNo});
+  const GetPaymentHistoryEvent();
 }
+
+class GetSOAPdfEvent extends AccountDetailsEvent {
+  const GetSOAPdfEvent();
+}
+

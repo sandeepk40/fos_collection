@@ -105,7 +105,7 @@ class AccountDetailsEntity extends Equatable {
           title: kLegalHistoryLabel,
           accordionType: AccAccordionType.legalHistory),
       AccordionEntity(
-          isEnable: false,
+          isEnable: true,
           isExpanded: false,
           title: kPaymentHistoryLabel,
           accordionType: AccAccordionType.paymentHistory),

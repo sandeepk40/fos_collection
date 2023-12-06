@@ -13,16 +13,19 @@ class PaymentHistoryWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return accountDetailsEntity.paymentHistoryEntity != null
-        ? Column(
-            children: [
-              PaymentHistoryListWidget(entity: accountDetailsEntity),
-              SizedBox(height: Constants.kPadding4),
-              TableWidget(
-                keyValueHash: accountDetailsEntity.paymentHistoryEntity!
-                    .paymentHistoryDetails()!,
+        ? accountDetailsEntity.paymentHistoryEntity?.isLoading ?? false
+            ? Center(child: CircularProgressIndicator())
+            : Column(
+                children: [
+                  PaymentHistoryListWidget(
+                      accountDetailsEntity: accountDetailsEntity),
+                  SizedBox(height: Constants.kPadding4),
+                  TableWidget(
+                    keyValueHash: accountDetailsEntity.paymentHistoryEntity!
+                        .paymentHistoryDetails()!,
+                  )
+                ],
               )
-            ],
-          )
         : NoDataFoundWidget();
   }
 
@@ -36,5 +39,9 @@ class PaymentHistoryWidget extends StatelessWidget {
     return callBacksMap;
   }
 
-  void onViewTap(BuildContext context) {}
+  void onViewTap(BuildContext context) {
+    if (accountDetailsEntity.isOffline ?? false) {
+      return;
+    }
+  }
 }

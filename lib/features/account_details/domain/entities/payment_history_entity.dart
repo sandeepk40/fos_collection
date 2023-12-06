@@ -46,24 +46,24 @@ class PaymentHistoryEntity {
 
 class PaymentHistoryItemEntity {
   String? receiptNo;
-  String? receiptDate;
-  double? paymentAmount;
+  String? paymentDate;
+  double? amount;
   String? paymentMode;
   String? mobileNo;
 
   PaymentHistoryItemEntity(
       {this.receiptNo,
-      this.receiptDate,
-      this.paymentAmount,
+      this.paymentDate,
+      this.amount,
       this.paymentMode,
       this.mobileNo});
 
   PaymentHistoryItemEntity copyWith() {
     return PaymentHistoryItemEntity(
         mobileNo: mobileNo,
-        paymentAmount: paymentAmount,
+        amount: amount,
         paymentMode: paymentMode,
-        receiptDate: receiptDate,
+        paymentDate: paymentDate,
         receiptNo: receiptNo);
   }
 }

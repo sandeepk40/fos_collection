@@ -1,4 +1,5 @@
 import "../../data/model/account_details_request_model.dart";
+import "../../data/model/payment_history_request_model.dart";
 import "../entities/account_details_entity.dart";
 import "package:network/repository/models/result.dart";
 
@@ -9,5 +10,5 @@ abstract class AccountDetailsRepository {
       {AccountDetailsRequestModel? accountDetailsRequestModel});
 
   Future<Result<PaymentHistoryEntity>> fetchPaymentHistory(
-      {String? hpaNo});
+      {PaymentHistoryRequestModel? paymentHistoryRequestModel});
 }

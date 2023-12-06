@@ -22,6 +22,9 @@ import "../../../../network/network_service.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
+import "../model/payment_history_request_model.dart";
+import "../model/payment_history_response_model.dart";
+
 class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
   final NetworkConnectivityInfo networkInfo;
   late final AccountDetailsApi _accountDetailsApi;
@@ -243,19 +246,60 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
 
   @override
   Future<Result<PaymentHistoryEntity>> fetchPaymentHistory(
-      {String? hpaNo}) async {
+      {PaymentHistoryRequestModel? paymentHistoryRequestModel}) async {
     if (await networkInfo.isConnected() == false) {
       return Result.success(PaymentHistoryEntity());
     }
     try {
-      switch (checkResponseStatus("success")) {
+      // PaymentHistoryResponseModel response =
+      //     await _accountDetailsApi.fetchPaymentHistory(
+      //         hpaNumber: paymentHistoryRequestModel?.hpaNumber ?? "");
+
+      PaymentHistoryResponseModel response = PaymentHistoryResponseModel(status: "success", paymentHistoryData: PaymentHistoryData(
+        currentNACHMandateStatus: "Inactive",
+        paymentHistory: [
+          PaymentsData(
+            mobileNo: 9845634567,
+            paymentMode: "Cash",
+            receiptNo: 1004260261,
+            amount: 15000.00,
+            paymentDate: "05 Jan 2023"
+          ),
+          PaymentsData(
+              mobileNo: 9445634564,
+              paymentMode: "Cash",
+              receiptNo: 1004260262,
+              amount: 25000.00,
+              paymentDate: "05 Feb 2023"
+          ),
+        ]
+      ),);
+
+      switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
-          return Result.success(PaymentHistoryEntity());
+          return Result.success(mapPaymentHistoryEntity(
+              response.paymentHistoryData ?? PaymentHistoryData()));
         case APIStatus.failure:
           return Result.failure(ErrorResponse("", [""]));
       }
     } catch (e) {
       return Result.apiFailure(e);
     }
+  }
+
+  PaymentHistoryEntity mapPaymentHistoryEntity(
+      PaymentHistoryData paymentHistoryData) {
+    return PaymentHistoryEntity(
+        lastReceiptIssuedMobileNo:
+            "${paymentHistoryData.paymentHistory?.first.mobileNo}",
+        currentNACHMandateStatus: paymentHistoryData.currentNACHMandateStatus,
+        payments: paymentHistoryData.paymentHistory
+            ?.map((e) => PaymentHistoryItemEntity(
+                receiptNo: "${e.receiptNo}",
+                paymentDate: e.paymentDate,
+                paymentMode: e.paymentMode,
+                amount: e.amount,
+                mobileNo: "${e.mobileNo}"))
+            .toList());
   }
 }

@@ -9,13 +9,13 @@ part of 'allocated_account_db.dart';
 class AllocatedAccountDB extends _AllocatedAccountDB
     with RealmEntity, RealmObjectBase, RealmObject {
   AllocatedAccountDB(
-    String? firstName,
-    String? lastName,
-    double? amount,
-    String? riskRating,
-    DateTime? syncDate,
-    String? hpaNumber,
-    String? accountStatus, {
+    String firstName,
+    String lastName,
+    double amount,
+    String riskRating,
+    DateTime syncDate,
+    String hpaNumber,
+    String accountStatus, {
     bool? monthOnBook36,
     String? middleName,
     double? currentDemand,

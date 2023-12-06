@@ -34,8 +34,10 @@ AllocatedAccountOfflineData _$AllocatedAccountOfflineDataFromJson(
         Map<String, dynamic> json) =>
     AllocatedAccountOfflineData(
       allocatedAccounts: (json['allocatedAccounts'] as List<dynamic>?)
-              ?.map((e) => AllocatedAccountOfflineModel.fromJson(
-                  e as Map<String, dynamic>))
+              ?.map((e) => e == null
+                  ? null
+                  : AllocatedAccountOfflineModel.fromJson(
+                      e as Map<String, dynamic>))
               .toList() ??
           [],
       totalCount: json['totalCount'] as int? ?? 0,
@@ -72,11 +74,11 @@ AllocatedAccountOfflineModel _$AllocatedAccountOfflineModelFromJson(
       partiallyPaid: json['partiallyPaid'] as bool? ?? false,
       unpaidForThisMonth: json['unpaidForThisMonth'] as bool? ?? false,
       lastRecieptDate: json['lastRecieptDate'] as String? ?? '',
-      nextDueDay: json['nextDueDay'] as String? ?? "0",
+      nextDueDay: json['nextDueDay'] as String? ?? 0,
       ageing: json['ageing'] as int? ?? 0,
       paymentFrequency: json['paymentFrequency'] as String? ?? '',
       disposalLossDate: json['disposalLossDate'] as String? ?? '',
-      totalOutstanding: (json['totalOutstanding'] as num?)?.toDouble() ?? 0.0,
+      totalOutstanding: (json['TotalOutstanding'] as num?)?.toDouble() ?? 0.0,
       nachStatus: json['nachStatus'] as bool? ?? false,
       nonStarter: json['nonStarter'] as bool? ?? false,
       supervisorVisit: json['supervisorVisit'] as bool? ?? false,
@@ -99,7 +101,7 @@ AllocatedAccountOfflineModel _$AllocatedAccountOfflineModelFromJson(
           (json['disposalLossAmount'] as num?)?.toDouble() ?? 0.0,
       newAllocation: json['newAllocation'] as bool? ?? false,
       legalInitiated: json['legalInitiated'] as bool? ?? false,
-      afc: json['aic'] as double? ?? 0.0,
+      afc: (json['aic'] as num?)?.toDouble() ?? false,
       vehicleRegNumber: json['vehicleRegNumber'] as String? ?? '',
     );
 
@@ -151,6 +153,6 @@ Map<String, dynamic> _$AllocatedAccountOfflineModelToJson(
       'disposalLossAmount': instance.disposalLossAmount,
       'newAllocation': instance.newAllocation,
       'legalInitiated': instance.legalInitiated,
-      'afc': instance.afc,
+      'aic': instance.afc,
       'vehicleRegNumber': instance.vehicleRegNumber,
     };

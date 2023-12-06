@@ -13,12 +13,12 @@ class AllocatedAccountOfflineEntityMapper {
     currentDate =
         DateTime(currentDate.year, currentDate.month, currentDate.day);
     return accounts?.map((e) => AllocatedAccountDB(
-              e?.firstName,
-              e?.lastName,
-              e?.amount,
+              e?.firstName ?? "",
+              e?.lastName ?? "",
+              e?.amount ?? 0.0,
               e?.riskRating?.dbValue ?? "",
               currentDate,
-              e?.loanAccountNumber,
+              e?.loanAccountNumber ?? "",
               e?.accountStatus?.dbValue ?? "",
               middleName: e?.middleName,
               currentDemand: e?.currentDemand,

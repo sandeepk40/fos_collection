@@ -1,0 +1,331 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'record_ptp_db.dart';
+
+// **************************************************************************
+// RealmObjectGenerator
+// **************************************************************************
+
+class RecordPtpDB extends $RecordPtpDB
+    with RealmEntity, RealmObjectBase, RealmObject {
+  RecordPtpDB(
+    ObjectId id,
+    String hpaNo,
+    String contactMode,
+    String disposition,
+    String actionCode,
+    String customerEmail,
+    String clusterId,
+    String customerName,
+    String syncStatus,
+    String syncError, {
+    double? ptpAmount,
+    String? ptpDate,
+    String? time,
+    String? address,
+    String? comments,
+    String? followUpDate,
+    String? contactNo,
+    bool? isVehicleSeen,
+    String? vehicleIsWith,
+    String? personContacted,
+    String? subDisposition,
+    bool? isInsuranceClaimSeen,
+    bool? isFIRSeen,
+    String? visitTypeProof,
+    String? mentionText,
+    String? imageProof,
+    Iterable<String> vehicleImages = const [],
+    Iterable<String> insuranceClaimFormImages = const [],
+    Iterable<String> firImages = const [],
+    Iterable<String> deathCertificateImages = const [],
+  }) {
+    RealmObjectBase.set(this, 'id', id);
+    RealmObjectBase.set(this, 'hpaNo', hpaNo);
+    RealmObjectBase.set(this, 'contactMode', contactMode);
+    RealmObjectBase.set(this, 'disposition', disposition);
+    RealmObjectBase.set(this, 'actionCode', actionCode);
+    RealmObjectBase.set(this, 'customerEmail', customerEmail);
+    RealmObjectBase.set(this, 'clusterId', clusterId);
+    RealmObjectBase.set(this, 'customerName', customerName);
+    RealmObjectBase.set(this, 'ptpAmount', ptpAmount);
+    RealmObjectBase.set(this, 'ptpDate', ptpDate);
+    RealmObjectBase.set(this, 'time', time);
+    RealmObjectBase.set(this, 'address', address);
+    RealmObjectBase.set(this, 'comments', comments);
+    RealmObjectBase.set(this, 'followUpDate', followUpDate);
+    RealmObjectBase.set(this, 'contactNo', contactNo);
+    RealmObjectBase.set(this, 'isVehicleSeen', isVehicleSeen);
+    RealmObjectBase.set(this, 'vehicleIsWith', vehicleIsWith);
+    RealmObjectBase.set(this, 'personContacted', personContacted);
+    RealmObjectBase.set(this, 'subDisposition', subDisposition);
+    RealmObjectBase.set(this, 'isInsuranceClaimSeen', isInsuranceClaimSeen);
+    RealmObjectBase.set(this, 'isFIRSeen', isFIRSeen);
+    RealmObjectBase.set(this, 'visitTypeProof', visitTypeProof);
+    RealmObjectBase.set(this, 'mentionText', mentionText);
+    RealmObjectBase.set(this, 'imageProof', imageProof);
+    RealmObjectBase.set(this, 'syncStatus', syncStatus);
+    RealmObjectBase.set(this, 'syncError', syncError);
+    RealmObjectBase.set<RealmList<String>>(
+        this, 'vehicleImages', RealmList<String>(vehicleImages));
+    RealmObjectBase.set<RealmList<String>>(this, 'insuranceClaimFormImages',
+        RealmList<String>(insuranceClaimFormImages));
+    RealmObjectBase.set<RealmList<String>>(
+        this, 'firImages', RealmList<String>(firImages));
+    RealmObjectBase.set<RealmList<String>>(this, 'deathCertificateImages',
+        RealmList<String>(deathCertificateImages));
+  }
+
+  RecordPtpDB._();
+
+  @override
+  ObjectId get id => RealmObjectBase.get<ObjectId>(this, 'id') as ObjectId;
+  @override
+  set id(ObjectId value) => RealmObjectBase.set(this, 'id', value);
+
+  @override
+  String get hpaNo => RealmObjectBase.get<String>(this, 'hpaNo') as String;
+  @override
+  set hpaNo(String value) => RealmObjectBase.set(this, 'hpaNo', value);
+
+  @override
+  String get contactMode =>
+      RealmObjectBase.get<String>(this, 'contactMode') as String;
+  @override
+  set contactMode(String value) =>
+      RealmObjectBase.set(this, 'contactMode', value);
+
+  @override
+  String get disposition =>
+      RealmObjectBase.get<String>(this, 'disposition') as String;
+  @override
+  set disposition(String value) =>
+      RealmObjectBase.set(this, 'disposition', value);
+
+  @override
+  String get actionCode =>
+      RealmObjectBase.get<String>(this, 'actionCode') as String;
+  @override
+  set actionCode(String value) =>
+      RealmObjectBase.set(this, 'actionCode', value);
+
+  @override
+  String get customerEmail =>
+      RealmObjectBase.get<String>(this, 'customerEmail') as String;
+  @override
+  set customerEmail(String value) =>
+      RealmObjectBase.set(this, 'customerEmail', value);
+
+  @override
+  String get clusterId =>
+      RealmObjectBase.get<String>(this, 'clusterId') as String;
+  @override
+  set clusterId(String value) => RealmObjectBase.set(this, 'clusterId', value);
+
+  @override
+  String get customerName =>
+      RealmObjectBase.get<String>(this, 'customerName') as String;
+  @override
+  set customerName(String value) =>
+      RealmObjectBase.set(this, 'customerName', value);
+
+  @override
+  double? get ptpAmount =>
+      RealmObjectBase.get<double>(this, 'ptpAmount') as double?;
+  @override
+  set ptpAmount(double? value) => RealmObjectBase.set(this, 'ptpAmount', value);
+
+  @override
+  String? get ptpDate =>
+      RealmObjectBase.get<String>(this, 'ptpDate') as String?;
+  @override
+  set ptpDate(String? value) => RealmObjectBase.set(this, 'ptpDate', value);
+
+  @override
+  String? get time => RealmObjectBase.get<String>(this, 'time') as String?;
+  @override
+  set time(String? value) => RealmObjectBase.set(this, 'time', value);
+
+  @override
+  String? get address =>
+      RealmObjectBase.get<String>(this, 'address') as String?;
+  @override
+  set address(String? value) => RealmObjectBase.set(this, 'address', value);
+
+  @override
+  String? get comments =>
+      RealmObjectBase.get<String>(this, 'comments') as String?;
+  @override
+  set comments(String? value) => RealmObjectBase.set(this, 'comments', value);
+
+  @override
+  String? get followUpDate =>
+      RealmObjectBase.get<String>(this, 'followUpDate') as String?;
+  @override
+  set followUpDate(String? value) =>
+      RealmObjectBase.set(this, 'followUpDate', value);
+
+  @override
+  String? get contactNo =>
+      RealmObjectBase.get<String>(this, 'contactNo') as String?;
+  @override
+  set contactNo(String? value) => RealmObjectBase.set(this, 'contactNo', value);
+
+  @override
+  bool? get isVehicleSeen =>
+      RealmObjectBase.get<bool>(this, 'isVehicleSeen') as bool?;
+  @override
+  set isVehicleSeen(bool? value) =>
+      RealmObjectBase.set(this, 'isVehicleSeen', value);
+
+  @override
+  String? get vehicleIsWith =>
+      RealmObjectBase.get<String>(this, 'vehicleIsWith') as String?;
+  @override
+  set vehicleIsWith(String? value) =>
+      RealmObjectBase.set(this, 'vehicleIsWith', value);
+
+  @override
+  RealmList<String> get vehicleImages =>
+      RealmObjectBase.get<String>(this, 'vehicleImages') as RealmList<String>;
+  @override
+  set vehicleImages(covariant RealmList<String> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
+  String? get personContacted =>
+      RealmObjectBase.get<String>(this, 'personContacted') as String?;
+  @override
+  set personContacted(String? value) =>
+      RealmObjectBase.set(this, 'personContacted', value);
+
+  @override
+  String? get subDisposition =>
+      RealmObjectBase.get<String>(this, 'subDisposition') as String?;
+  @override
+  set subDisposition(String? value) =>
+      RealmObjectBase.set(this, 'subDisposition', value);
+
+  @override
+  bool? get isInsuranceClaimSeen =>
+      RealmObjectBase.get<bool>(this, 'isInsuranceClaimSeen') as bool?;
+  @override
+  set isInsuranceClaimSeen(bool? value) =>
+      RealmObjectBase.set(this, 'isInsuranceClaimSeen', value);
+
+  @override
+  RealmList<String> get insuranceClaimFormImages =>
+      RealmObjectBase.get<String>(this, 'insuranceClaimFormImages')
+          as RealmList<String>;
+  @override
+  set insuranceClaimFormImages(covariant RealmList<String> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
+  bool? get isFIRSeen => RealmObjectBase.get<bool>(this, 'isFIRSeen') as bool?;
+  @override
+  set isFIRSeen(bool? value) => RealmObjectBase.set(this, 'isFIRSeen', value);
+
+  @override
+  RealmList<String> get firImages =>
+      RealmObjectBase.get<String>(this, 'firImages') as RealmList<String>;
+  @override
+  set firImages(covariant RealmList<String> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
+  RealmList<String> get deathCertificateImages =>
+      RealmObjectBase.get<String>(this, 'deathCertificateImages')
+          as RealmList<String>;
+  @override
+  set deathCertificateImages(covariant RealmList<String> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
+  String? get visitTypeProof =>
+      RealmObjectBase.get<String>(this, 'visitTypeProof') as String?;
+  @override
+  set visitTypeProof(String? value) =>
+      RealmObjectBase.set(this, 'visitTypeProof', value);
+
+  @override
+  String? get mentionText =>
+      RealmObjectBase.get<String>(this, 'mentionText') as String?;
+  @override
+  set mentionText(String? value) =>
+      RealmObjectBase.set(this, 'mentionText', value);
+
+  @override
+  String? get imageProof =>
+      RealmObjectBase.get<String>(this, 'imageProof') as String?;
+  @override
+  set imageProof(String? value) =>
+      RealmObjectBase.set(this, 'imageProof', value);
+
+  @override
+  String get syncStatus =>
+      RealmObjectBase.get<String>(this, 'syncStatus') as String;
+  @override
+  set syncStatus(String value) =>
+      RealmObjectBase.set(this, 'syncStatus', value);
+
+  @override
+  String get syncError =>
+      RealmObjectBase.get<String>(this, 'syncError') as String;
+  @override
+  set syncError(String value) => RealmObjectBase.set(this, 'syncError', value);
+
+  @override
+  Stream<RealmObjectChanges<RecordPtpDB>> get changes =>
+      RealmObjectBase.getChanges<RecordPtpDB>(this);
+
+  @override
+  RecordPtpDB freeze() => RealmObjectBase.freezeObject<RecordPtpDB>(this);
+
+  static SchemaObject get schema => _schema ??= _initSchema();
+  static SchemaObject? _schema;
+  static SchemaObject _initSchema() {
+    RealmObjectBase.registerFactory(RecordPtpDB._);
+    return const SchemaObject(
+        ObjectType.realmObject, RecordPtpDB, 'RecordPtpDB', [
+      SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
+      SchemaProperty('hpaNo', RealmPropertyType.string),
+      SchemaProperty('contactMode', RealmPropertyType.string),
+      SchemaProperty('disposition', RealmPropertyType.string),
+      SchemaProperty('actionCode', RealmPropertyType.string),
+      SchemaProperty('customerEmail', RealmPropertyType.string),
+      SchemaProperty('clusterId', RealmPropertyType.string),
+      SchemaProperty('customerName', RealmPropertyType.string),
+      SchemaProperty('ptpAmount', RealmPropertyType.double, optional: true),
+      SchemaProperty('ptpDate', RealmPropertyType.string, optional: true),
+      SchemaProperty('time', RealmPropertyType.string, optional: true),
+      SchemaProperty('address', RealmPropertyType.string, optional: true),
+      SchemaProperty('comments', RealmPropertyType.string, optional: true),
+      SchemaProperty('followUpDate', RealmPropertyType.string, optional: true),
+      SchemaProperty('contactNo', RealmPropertyType.string, optional: true),
+      SchemaProperty('isVehicleSeen', RealmPropertyType.bool, optional: true),
+      SchemaProperty('vehicleIsWith', RealmPropertyType.string, optional: true),
+      SchemaProperty('vehicleImages', RealmPropertyType.string,
+          collectionType: RealmCollectionType.list),
+      SchemaProperty('personContacted', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('subDisposition', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('isInsuranceClaimSeen', RealmPropertyType.bool,
+          optional: true),
+      SchemaProperty('insuranceClaimFormImages', RealmPropertyType.string,
+          collectionType: RealmCollectionType.list),
+      SchemaProperty('isFIRSeen', RealmPropertyType.bool, optional: true),
+      SchemaProperty('firImages', RealmPropertyType.string,
+          collectionType: RealmCollectionType.list),
+      SchemaProperty('deathCertificateImages', RealmPropertyType.string,
+          collectionType: RealmCollectionType.list),
+      SchemaProperty('visitTypeProof', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('mentionText', RealmPropertyType.string, optional: true),
+      SchemaProperty('imageProof', RealmPropertyType.string, optional: true),
+      SchemaProperty('syncStatus', RealmPropertyType.string),
+      SchemaProperty('syncError', RealmPropertyType.string),
+    ]);
+  }
+}

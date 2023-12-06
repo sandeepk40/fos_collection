@@ -1,11 +1,8 @@
-import "package:dls/assets/app_asset.dart";
-import "package:dls/assets/app_asset_context_extension.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/new_dashboard_appbar_widget.dart";
 import "package:dls/widgets/toggle_button/toggle_widget.dart";
-import "package:flutter/cupertino.dart";
-import "package:fos_collection/features/collection_dashboard/presentation/ui/screens/home_screen_search.dart";
+import "home_screen_search.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
@@ -16,13 +13,13 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
 import "../../../../widgets/offline_widget.dart";
-import "../../bloc/home/home_screen_bloc.dart";
 import "../widgets/home_quick_utilities.dart";
+import "../../bloc/home/home_screen_bloc.dart";
 
 class HomeScreen extends StatefulWidget {
-  final Function(int) onPressBusiness;
+  final Function(int) onToggleButtonTapped;
 
-  HomeScreen({Key? key, required this.onPressBusiness}) : super(key: key);
+  HomeScreen({Key? key, required this.onToggleButtonTapped}) : super(key: key);
 
   final iconButton = IconButton(
       icon: const Icon(Icons.menu), tooltip: "BackIcon", onPressed: () {});
@@ -63,23 +60,20 @@ class _HomeScreenState extends State<HomeScreen> {
           return Scaffold(
             appBar: NewDashboardAppBar(
               hasSearchIcon: true,
-              onSearchIconClick: (){
-                Navigator.push(context,
-                    MaterialPageRoute(builder: (context) {
-                      return BlocProvider(
-                          create: (context) => HomeScreenBloc(),
-                          child: HomeScreenSearch()
-                      );
-                    }));
+              onSearchIconClick: () {
+                Navigator.push(context, MaterialPageRoute(builder: (context) {
+                  return BlocProvider(
+                      create: (context) => HomeScreenBloc(),
+                      child: HomeScreenSearch());
+                }));
               },
               onlineVisibility: true,
               isOnline: state.collectionsEntity?.isOffline ?? false,
               userName: state.collectionsEntity?.userDataEntity?.name,
               hasBellIcon: true,
               selectedToggle: [false, true],
-              onPressed: widget.onPressBusiness,
-              onBellIconClick: (){
-              },
+              onPressed: widget.onToggleButtonTapped,
+              onBellIconClick: () {},
             ),
             body: Column(
               children: [
@@ -101,7 +95,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 20, vertical: 10),
+                        horizontal: Constants.kPadding20,
+                        vertical: Constants.kPadding10),
                     child: Column(
                       children: [
                         Expanded(

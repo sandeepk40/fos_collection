@@ -7,6 +7,7 @@ import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../core/components/custom_loading_indicator.dart";
+import "../../../../core/constants/app_constants.dart";
 import "../../../account_filter/domain/entities/category_entity.dart";
 import "../../../../core/extensions/context_extensions.dart";
 import "../../../account_details/presentation/ui/accounts_details_screen.dart";
@@ -284,7 +285,8 @@ class AllocatedAccountsListWidget extends StatelessWidget {
             return AllocatedAccountCard(
               accountListingEntity: listAccounts[index],
               onTapCard: () {
-                Navigator.push(context, MaterialPageRoute(builder: (context) {
+                collectionGlobalNavigatorKey.currentState
+                    ?.push(MaterialPageRoute(builder: (context) {
                   return AccountDetailsScreen(
                       hpaNumber: listAccounts[index].loanAccountNumber);
                 }));

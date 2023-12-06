@@ -70,7 +70,7 @@ AllocatedAccountModel _$AllocatedAccountModelFromJson(
       disposalLossAmount:
           (json['disposalLossAmount'] as num?)?.toDouble() ?? 0.0,
       disposalLossDate: json['disposalLossDate'] as String? ?? '',
-      allocatedUser: json['allocatedUser'] as bool? ?? '',
+      allocatedUser: json['allocatedUser'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$AllocatedAccountModelToJson(

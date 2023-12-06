@@ -127,28 +127,20 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   void handleAccountDetailsFailure(Emitter<RecordPtpDataState> emit,
       Fail failure, String searchedHpaNumber) {
-    // var counter = state.showMessageCounter;
-    //TODO: This need to uncomment for showing Hpa Search Not Record found view
-    // if (failure.errorCode == "") {
-    //   emit(RecordPtpDataState(
-    //     key: stateKey ?? UniqueKey(),
-    //     noRecordFound: true,
-    //     searchedHpaNumber: searchedHpaNumber,
-    //   ));
-    // } else {
-    //   emit(state.copyWith(
-    //     noRecordFound: false,
-    //     key: stateKey ?? UniqueKey(),
-    //     showMessage: failure.errorMessage,
-    //     // showMessageCounter: (counter + 1),
-    //   ));
-    // }
-    emit(state.copyWith(
-      noRecordFound: false,
-      key: stateKey ?? UniqueKey(),
-      showMessage: failure.errorMessage,
-      // showMessageCounter: (counter + 1),
-    ));
+    if (failure.errorCode == kNoHpaFound) {
+      emit(RecordPtpDataState(
+        key: stateKey ?? UniqueKey(),
+        noRecordFound: true,
+        searchedHpaNumber: searchedHpaNumber,
+      ));
+    } else {
+      emit(state.copyWith(
+        noRecordFound: false,
+        key: stateKey ?? UniqueKey(),
+        showMessage: failure.errorMessage,
+        // showMessageCounter: (counter + 1),
+      ));
+    }
   }
 
   void handleAccountDetailsSuccess(

@@ -106,7 +106,7 @@ class AllocatedAccountModel {
   @JsonKey(name: "disposalLossDate", defaultValue: "")
   final String? disposalLossDate;
 
-  @JsonKey(name: "allocatedUser", defaultValue: "")
+  @JsonKey(name: "allocatedUser", defaultValue: false)
   final bool? allocatedUser;
 
 

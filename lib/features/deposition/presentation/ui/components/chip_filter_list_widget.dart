@@ -41,7 +41,7 @@ class _CustomChipFilterListWidgetState
         child: ApplicationChipWidget<String>(
       title: "",
       isMandatory: false,
-      spacing: Constants.kPadding10,
+      spacing: Constants.kPadding8,
       options: widget.chipFilterOption,
       chipLabelBuilder: (String option) {
         return (option);

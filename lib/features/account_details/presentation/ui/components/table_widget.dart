@@ -115,8 +115,8 @@ TableRow _buildTableRow(
         padding: const EdgeInsets.all(Constants.kPadding12),
         child: Text(key,
             style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                  fontWeight: isHeader ? FontWeight.bold : FontWeight.normal,
-                  color: context.getColor(AppColor.primary_shadow_black),
+                  fontWeight: isHeader ? FontWeight.bold : FontWeight.w500,
+                  color: context.getColor(AppColor.primary_black),
                 )),
       ),
       ...tableCells

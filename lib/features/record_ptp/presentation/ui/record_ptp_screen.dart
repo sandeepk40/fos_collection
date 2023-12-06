@@ -66,7 +66,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
         ),
         centerTitle: false,
         automaticallyImplyLeading: false,
-        leadingIcon: IconButton(
+           leadingIcon: !widget.isFromLandingPage ? IconButton(
           key: ValueKey("k_back_button"),
           icon: Icon(
             FOSIcons.back_icon,
@@ -82,7 +82,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
               Navigator.of(context).pop();
             }
           },
-        ),
+        ):IgnorePointer(),
         trailingIcons: [
           IconButton(
             icon: Icon(

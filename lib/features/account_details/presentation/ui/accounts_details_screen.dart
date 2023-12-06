@@ -96,14 +96,33 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         centerTitle: false,
         automaticallyImplyLeading: false,
         trailingIcons: <Widget>[
-          IconButton(
-            icon: Icon(
-              FOSIcons.kebab_menu,
-              size: Constants.kSize16,
-              color: context.getColor(AppColor.primary_dark_grey),
-              semanticLabel: "menuIcon",
+          PopupMenuButton(
+            itemBuilder: (context) {
+              return [
+                PopupMenuItem<int>(
+                  value: 0,
+                  child: Text(kRaise_a_Ticket),
+                ),
+                PopupMenuItem<int>(
+                  value: 1,
+                  child: Text(kAddContactNumber),
+                ),
+                PopupMenuItem<int>(
+                  value: 2,
+                  child: Text(kAdd_Address),
+                ),
+              ];
+            },
+            onSelected: (value) {},
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(8, 0, 8, 0),
+              child: Icon(
+                FOSIcons.kebab_menu,
+                size: Constants.kSize16,
+                color: context.getColor(AppColor.primary_dark_grey),
+                semanticLabel: "menuIcon",
+              ),
             ),
-            onPressed: () {},
           ),
         ],
         leadingIcon: IconButton(

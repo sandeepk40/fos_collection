@@ -3,6 +3,7 @@ import "dart:async";
 import "package:bloc/bloc.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/foundation.dart";
+import "package:fos_collection/core/collection_enums.dart";
 import "../../data/datasource/remote/account_details_api.dart";
 import "../../data/model/account_details_request_model.dart";
 import "../../data/model/payment_history_request_model.dart";
@@ -34,7 +35,7 @@ class AccountDetailsBloc
                 AccountDetailsApi(CollectionNetworkClient().dio));
     on<GetAccountDetailsEvent>(_getAccountDetails);
     on<AccountAccordionExpandEvent>(_onExpansionChanged);
-    on<GetPaymentHistoryEvent>(_getPaymentHistory);
+    //on<GetPaymentHistoryEvent>(_getPaymentHistory);
   }
 
   FutureOr<void> _getAccountDetails(
@@ -59,9 +60,14 @@ class AccountDetailsBloc
         accordions[event.accordionIndex].copyWith(isExpanded: event.isExpanded);
     accountDetailsEntity =
         accountDetailsEntity?.copyWith(accordionsEntity: accordions);
-    emit(AccountDetailsCompletedState(
-      accountDetailsEntity: accountDetailsEntity!,
-    ));
+
+    if (event.accordionType == AccAccordionType.paymentHistory && event.isExpanded) {
+      getPaymentHistory(emit);
+    } else {
+      emit(AccountDetailsCompletedState(
+        accountDetailsEntity: accountDetailsEntity!,
+      ));
+    }
   }
 
   void handleAccountDetailsFailure(
@@ -84,8 +90,7 @@ class AccountDetailsBloc
     emit(AccountDetailsCompletedState(accountDetailsEntity: entity));
   }
 
-  FutureOr<void> _getPaymentHistory(
-      GetPaymentHistoryEvent event, Emitter<AccountDetailsState> emit) async {
+  Future<void> getPaymentHistory(Emitter<AccountDetailsState> emit) async {
     var paymentHistoryEntity = accountDetailsEntity?.paymentHistoryEntity;
     accountDetailsEntity = accountDetailsEntity?.copyWith(
         paymentHistoryEntity: paymentHistoryEntity?.copyWith(isLoading: true));

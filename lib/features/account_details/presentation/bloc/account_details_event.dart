@@ -16,13 +16,15 @@ class GetAccountDetailsEvent extends AccountDetailsEvent {
 class AccountAccordionExpandEvent extends AccountDetailsEvent {
   final bool isExpanded;
   final int accordionIndex;
+  final AccAccordionType accordionType;
+
   const AccountAccordionExpandEvent(
-      {required this.isExpanded, required this.accordionIndex});
+      {required this.isExpanded, required this.accordionIndex,required this.accordionType});
 }
 
-class GetPaymentHistoryEvent extends AccountDetailsEvent {
-  const GetPaymentHistoryEvent();
-}
+// class GetPaymentHistoryEvent extends AccountDetailsEvent {
+//   const GetPaymentHistoryEvent();
+// }
 
 class GetSOAPdfEvent extends AccountDetailsEvent {
   const GetSOAPdfEvent();

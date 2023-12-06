@@ -1,4 +1,5 @@
 import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/features/account_details/data/model/account_details_request_model.dart";
 import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
@@ -65,6 +66,7 @@ void main() {
     ];
     return coBorrowers;
   }
+
   List<GuarantorEntity> guarantorDetails({String title = ""}) {
     List<GuarantorEntity> guarantor = [
       GuarantorEntity(
@@ -103,6 +105,7 @@ void main() {
     ];
     return guarantor;
   }
+
   AccountDetailsEntity getAccountDetails(
       {bool isIndividual = false, bool isExpanded = false}) {
     BorrowerDetailsEntity borrowerEntity;
@@ -228,7 +231,9 @@ void main() {
           accountDetailsEntity.accordionsEntity![0].copyWith(isExpanded: true);
       accountDetailsBloc.accountDetailsEntity = accountDetailsEntity;
       accountDetailsBloc.add(const AccountAccordionExpandEvent(
-          isExpanded: true, accordionIndex: 0));
+          isExpanded: true,
+          accordionIndex: 0,
+          accordionType: AccAccordionType.borrowerDetails));
 
       final expectedStates = [
         AccountDetailsCompletedState(
@@ -244,7 +249,9 @@ void main() {
           accountDetailsEntity.accordionsEntity![0].copyWith(isExpanded: false);
       accountDetailsBloc.accountDetailsEntity = accountDetailsEntity;
       accountDetailsBloc.add(const AccountAccordionExpandEvent(
-          isExpanded: false, accordionIndex: 0));
+          isExpanded: false,
+          accordionIndex: 0,
+          accordionType: AccAccordionType.borrowerDetails));
       final expectedStates = [
         AccountDetailsCompletedState(
             accountDetailsEntity: accountDetailsEntity),

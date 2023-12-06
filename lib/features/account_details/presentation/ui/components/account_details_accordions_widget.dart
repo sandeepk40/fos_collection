@@ -42,11 +42,10 @@ class AccountDetailsAccordionsWidget extends StatelessWidget {
       List<AccordionEntity> accordions, AccountDetailsEntity entity) {
     return AccordionWidget(
       onExpansionChanged: (isExpanded) {
-        getPaymentHistory(
-            context, entity.accordionsEntity![index].accordionType,
-            isExpanded: isExpanded);
         context.read<AccountDetailsBloc>().add(AccountAccordionExpandEvent(
-            isExpanded: isExpanded, accordionIndex: index));
+            isExpanded: isExpanded,
+            accordionIndex: index,
+            accordionType: entity.accordionsEntity![index].accordionType));
       },
       isEnable: accordions[index].isEnable && !(entity.isOffline ?? false),
       title: accordions[index].title,
@@ -93,19 +92,6 @@ class AccountDetailsAccordionsWidget extends StatelessWidget {
         return 210;
       default:
         return null;
-    }
-  }
-
-  void getPaymentHistory(BuildContext context, AccAccordionType content,
-      {bool isExpanded = false}) {
-    switch (content) {
-      case AccAccordionType.paymentHistory:
-        if (isExpanded) {
-          context.read<AccountDetailsBloc>().add(GetPaymentHistoryEvent());
-        }
-        break;
-      default:
-        return;
     }
   }
 }

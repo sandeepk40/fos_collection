@@ -1,0 +1,277 @@
+part of "record_ptp_bloc.dart";
+
+abstract class RecordPtpState extends Equatable {
+  const RecordPtpState();
+}
+
+class RecordPtpDataState extends RecordPtpState {
+  RecordPtpDataState copyWith({
+    Key? key,
+    RecordPtpHpaSearchEntity? hpaNumberEntity,
+    List<String>? modeOfContact,
+    String? selectModeOfContact,
+    List<ConfigurationsDataCommonEntity>? personContactedEntities,
+    ConfigurationsDataCommonEntity? selectPersonContactedEntity,
+    List<DispositionDataOfflineModelEntity>? dispositionEntities,
+    DispositionDataOfflineModelEntity? selectDispositionEntity,
+    List<SubDispositionDataOfflineModelEntity>? subDispositionEntities,
+    SubDispositionDataOfflineModelEntity? selectSubDispositionEntity,
+    double? amount,
+    DateTime? date,
+    String? time,
+    List<ContactAddressEntity>? addressEntities,
+    ContactAddressEntity? selectAddressEntity,
+    List<ContactNumberEntity>? contactEntities,
+    ContactNumberEntity? selectContactEntity,
+    String? comments,
+    String? mentionText,
+    List<String>? haveYouSeenVehicleOptions,
+    String? selectedVehicleSeenOption,
+    String? selectedSeenInsuranceClaimOption,
+    String? selectedSeenFIROption,
+    List<ConfigurationsDataCommonEntity>? vehicleWithEntities,
+    ConfigurationsDataCommonEntity? selectVehicleWithEntity,
+    List<ConfigurationsDataCommonEntity>? proofOfVisitEntities,
+    ConfigurationsDataCommonEntity? selectProofOfVisitEntity,
+    List<XFile>? selectedVehicleImages,
+    List<XFile>? selectedInsuranceClaimFormImages,
+    List<XFile>? selectedFIRImages,
+    List<XFile>? selectedProofOfImages,
+    PtpMomFieldError? fieldError,
+    bool? showLoader,
+    bool? isSubmitEnable,
+    String? showMessage,
+    RecordPtpAlert? recordPtpMomAlert,
+    bool? isRequestForSupervisorVisit,
+    List<XFile>? selectedDeathCertificateImages,
+    RecordPtpStateStatus? ptpMomState,
+    List<DateTime>? ptpDateList,
+    bool? noRecordFound,
+    String? searchedHpaNumber,
+  }) {
+    return RecordPtpDataState(
+      key: key ?? this.key,
+      ptpMomState: ptpMomState ?? this.ptpMomState,
+      hpaNumberEntity: hpaNumberEntity?.copyWith() ?? this.hpaNumberEntity,
+      modeOfContact: modeOfContact?.toList() ?? this.modeOfContact,
+      selectModeOfContact: selectModeOfContact ?? this.selectModeOfContact,
+      personContactedEntities:
+          personContactedEntities?.map((e) => e.copyWith()).toList() ??
+              this.personContactedEntities,
+      selectPersonContactedEntity: selectPersonContactedEntity?.copyWith() ??
+          this.selectPersonContactedEntity,
+      dispositionEntities:
+          dispositionEntities?.map((e) => e.copyWith()).toList() ??
+              this.dispositionEntities,
+      selectDispositionEntity:
+          selectDispositionEntity?.copyWith() ?? this.selectDispositionEntity,
+      subDispositionEntities:
+          subDispositionEntities?.map((e) => e.copyWith()).toList() ??
+              this.subDispositionEntities,
+      selectSubDispositionEntity: selectSubDispositionEntity?.copyWith() ??
+          this.selectSubDispositionEntity,
+      amount: amount ?? this.amount,
+      date: date ?? this.date,
+      time: time ?? this.time,
+      addressEntities: addressEntities?.map((e) => e.copyWith()).toList() ??
+          this.addressEntities,
+      selectAddressEntity:
+          selectAddressEntity?.copyWith() ?? this.selectAddressEntity,
+      contactEntities: contactEntities?.map((e) => e.copyWith()).toList() ??
+          this.contactEntities,
+      selectContactEntity:
+          selectContactEntity?.copyWith() ?? this.selectContactEntity,
+      comments: comments ?? this.comments,
+      mentionText: mentionText ?? this.mentionText,
+      haveYouSeenVehicleOptions:
+          haveYouSeenVehicleOptions?.toList() ?? this.haveYouSeenVehicleOptions,
+      selectedVehicleSeenOption:
+          selectedVehicleSeenOption ?? this.selectedVehicleSeenOption,
+      vehicleWithEntities:
+          vehicleWithEntities?.map((e) => e.copyWith()).toList() ??
+              this.vehicleWithEntities,
+      selectVehicleWithEntity:
+          selectVehicleWithEntity?.copyWith() ?? this.selectVehicleWithEntity,
+      selectedVehicleImages:
+          selectedVehicleImages?.toList() ?? this.selectedVehicleImages,
+      fieldError: fieldError?.copyWith() ?? this.fieldError,
+      isSubmitEnable: isSubmitEnable ?? this.isSubmitEnable,
+      showMessage: showMessage ?? this.showMessage,
+      showLoader: showLoader ?? this.showLoader,
+      proofOfVisitEntities:
+          proofOfVisitEntities?.map((e) => e.copyWith()).toList() ??
+              this.proofOfVisitEntities,
+      selectProofOfVisitEntity:
+          selectProofOfVisitEntity?.copyWith() ?? this.selectProofOfVisitEntity,
+      selectedSeenInsuranceClaimOption: selectedSeenInsuranceClaimOption ??
+          this.selectedSeenInsuranceClaimOption,
+      selectedSeenFIROption:
+          selectedSeenFIROption ?? this.selectedSeenFIROption,
+      selectedInsuranceClaimFormImages:
+          selectedInsuranceClaimFormImages?.toList() ??
+              this.selectedInsuranceClaimFormImages,
+      selectedProofOfImages:
+          selectedProofOfImages?.toList() ?? this.selectedProofOfImages,
+      selectedFIRImages: selectedFIRImages?.toList() ?? this.selectedFIRImages,
+      recordPtpMomAlert:
+          recordPtpMomAlert?.copyWith() ?? this.recordPtpMomAlert,
+      selectedDeathCertificateImages:
+          selectedDeathCertificateImages?.toList() ??
+              this.selectedDeathCertificateImages,
+      isRequestForSupervisorVisit:
+          isRequestForSupervisorVisit ?? this.isRequestForSupervisorVisit,
+      ptpDateList: ptpDateList ?? this.ptpDateList,
+      noRecordFound: noRecordFound ?? this.noRecordFound,
+      searchedHpaNumber: searchedHpaNumber ?? this.searchedHpaNumber,
+    );
+  }
+
+  final Key key;
+  final RecordPtpStateStatus ptpMomState;
+
+  final RecordPtpHpaSearchEntity? hpaNumberEntity;
+
+  final List<String> modeOfContact;
+  final String? selectModeOfContact;
+  final bool noRecordFound;
+  final String searchedHpaNumber;
+
+  final List<ConfigurationsDataCommonEntity> personContactedEntities;
+  final ConfigurationsDataCommonEntity? selectPersonContactedEntity;
+
+  final List<DispositionDataOfflineModelEntity> dispositionEntities;
+  final DispositionDataOfflineModelEntity? selectDispositionEntity;
+
+  final List<SubDispositionDataOfflineModelEntity> subDispositionEntities;
+  final SubDispositionDataOfflineModelEntity? selectSubDispositionEntity;
+
+  final double? amount;
+  final DateTime? date;
+  final String? time;
+
+  final List<ContactAddressEntity> addressEntities;
+  final ContactAddressEntity? selectAddressEntity;
+
+  final List<ContactNumberEntity> contactEntities;
+  final ContactNumberEntity? selectContactEntity;
+
+  final String? comments;
+  final String? mentionText;
+
+  final List<String>? haveYouSeenVehicleOptions;
+  final String? selectedVehicleSeenOption;
+  final String? selectedSeenInsuranceClaimOption;
+  final String? selectedSeenFIROption;
+
+  final List<ConfigurationsDataCommonEntity> vehicleWithEntities;
+  final ConfigurationsDataCommonEntity? selectVehicleWithEntity;
+
+  final List<ConfigurationsDataCommonEntity> proofOfVisitEntities;
+  final ConfigurationsDataCommonEntity? selectProofOfVisitEntity;
+
+  final List<XFile> selectedVehicleImages;
+  final List<XFile> selectedInsuranceClaimFormImages;
+  final List<XFile> selectedFIRImages;
+  final List<XFile> selectedProofOfImages;
+  final List<XFile> selectedDeathCertificateImages;
+  final PtpMomFieldError? fieldError;
+  final bool? showLoader;
+  final bool isSubmitEnable;
+  final String? showMessage;
+
+  final RecordPtpAlert? recordPtpMomAlert;
+  final bool? isRequestForSupervisorVisit;
+  List<DateTime>? ptpDateList;
+
+  RecordPtpDataState({
+    required this.key,
+    this.ptpMomState = RecordPtpStateStatus.initial,
+    this.hpaNumberEntity,
+    this.searchedHpaNumber = "",
+    this.noRecordFound = false,
+    this.modeOfContact = const [],
+    this.selectModeOfContact,
+    this.personContactedEntities = const [],
+    this.selectPersonContactedEntity,
+    this.dispositionEntities = const [],
+    this.selectDispositionEntity,
+    this.subDispositionEntities = const [],
+    this.selectSubDispositionEntity,
+    this.amount,
+    this.date,
+    this.time,
+    this.addressEntities = const [],
+    this.selectAddressEntity,
+    this.contactEntities = const [],
+    this.selectContactEntity,
+    this.comments,
+    this.mentionText,
+    this.haveYouSeenVehicleOptions = const [],
+    this.selectedVehicleSeenOption,
+    this.vehicleWithEntities = const [],
+    this.selectVehicleWithEntity,
+    this.selectedVehicleImages = const [],
+    this.fieldError,
+    this.isSubmitEnable = false,
+    this.showMessage,
+    this.showLoader,
+    this.proofOfVisitEntities = const [],
+    this.selectProofOfVisitEntity,
+    this.selectedSeenInsuranceClaimOption,
+    this.selectedSeenFIROption,
+    this.selectedInsuranceClaimFormImages = const [],
+    this.selectedProofOfImages = const [],
+    this.selectedFIRImages = const [],
+    this.recordPtpMomAlert,
+    this.selectedDeathCertificateImages = const [],
+    this.isRequestForSupervisorVisit,
+    this.ptpDateList,
+  });
+
+  @override
+  List<Object?> get props => [
+        key,
+        ptpMomState,
+        hpaNumberEntity,
+        modeOfContact,
+        selectModeOfContact,
+        personContactedEntities,
+        selectPersonContactedEntity,
+        dispositionEntities,
+        selectDispositionEntity,
+        amount,
+        date,
+        time,
+        vehicleWithEntities,
+        selectVehicleWithEntity,
+        addressEntities,
+        selectAddressEntity,
+        contactEntities,
+        selectContactEntity,
+        comments,
+        mentionText,
+        haveYouSeenVehicleOptions,
+        selectedVehicleSeenOption,
+        subDispositionEntities,
+        selectSubDispositionEntity,
+        selectedVehicleImages,
+        proofOfVisitEntities,
+        selectProofOfVisitEntity,
+        selectedProofOfImages,
+        isSubmitEnable,
+        showMessage,
+        proofOfVisitEntities,
+        selectProofOfVisitEntity,
+        selectedSeenInsuranceClaimOption,
+        selectedSeenFIROption,
+        selectedInsuranceClaimFormImages,
+        selectedFIRImages,
+        showLoader,
+        recordPtpMomAlert,
+        selectedDeathCertificateImages,
+        isRequestForSupervisorVisit,
+        ptpDateList,
+        noRecordFound,
+    searchedHpaNumber ,
+      ];
+}

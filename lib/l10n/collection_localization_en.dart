@@ -284,7 +284,7 @@ class CollectionLocalizationEn extends CollectionLocalization {
   String get amountOverdue => 'Amount overdue';
 
   @override
-  String get bureauContactTitle => 'Bureau Contact';
+  String get bureauContactTitle => 'Bureau Contact Details';
 
   @override
   String get dueDay => 'Due day';

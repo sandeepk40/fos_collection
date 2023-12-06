@@ -1,3 +1,9 @@
+import "dart:convert";
+import "dart:io";
+import "package:flutter/material.dart";
+import "../constants/app_strings.dart";
+import "../../features/record_ptp/presentation/bloc/record_ptp_bloc.dart";
+import "package:image_picker/image_picker.dart";
 
 import "../collection_enums.dart";
 import "../../features/allocated_accounts/allocated_accounts_constants.dart";
@@ -21,8 +27,277 @@ class CommonUtils {
     }
   }
 
+  static List<String> convertImagesToBase64(List<XFile?>? listXFiles) {
+    List<String> listImages = [];
+    if (listXFiles != null && listXFiles.isNotEmpty) {
+      for (var xfile in listXFiles) {
+        if (xfile != null) {
+          try {
+            List<int> imageBytes = File(xfile.path).readAsBytesSync();
+            String base64String = base64Encode(imageBytes);
+            listImages.add(base64String);
+          } catch (e) {
+            listImages.add("");
+          }
+        }
+      }
+    }
+    return listImages;
+  }
+
   static String formatAmountWithCommas(double amount) {
     return (NumberFormat.currency(locale: "en_IN", symbol: "₹").format(amount))
         .replaceAll(".00", "");
+  }
+
+  static PTPMoMFields getPtpMomFieldNames(String name) {
+    switch (name) {
+      case kAmount:
+        return PTPMoMFields.amount;
+      case kPtpDate:
+        return PTPMoMFields.ptpDate;
+      case kTime:
+        return PTPMoMFields.time;
+      case kChooseAddress:
+        return PTPMoMFields.chooseAddress;
+      case kAddComments:
+        return PTPMoMFields.addComment;
+      case kHaveYouSeenVehicle:
+        return PTPMoMFields.haveYouSeenVehicle;
+      case kConatctNumber:
+        return PTPMoMFields.contactNumber;
+      case kPleaseMention:
+        return PTPMoMFields.pleaseMention;
+      case kImageProof:
+        return PTPMoMFields.imageProof;
+      case kRequestSuperVisorVisit:
+        return PTPMoMFields.superVisorVisit;
+      case kProofOfVisitType:
+        return PTPMoMFields.proofOfVisitType;
+      case kSeenInsuranceClaimForm:
+        return PTPMoMFields.haveYouSeenInsuranceClaimForm;
+      case kHaveYouSeenFIR:
+        return PTPMoMFields.haveYouSeenFIR;
+      case kDeathCertificate:
+        return PTPMoMFields.deathCertificate;
+      default:
+        return PTPMoMFields.none;
+    }
+  }
+
+  static Map<String, dynamic> recordPTPUIControlsList(
+      RecordPtpDataState state) {
+    final Map<String, dynamic> uiControls = Map<String, dynamic>();
+    uiControls[kPromiseToPay + kCallText] = [
+      kAmount,
+      kPtpDate,
+      kTime,
+      kChooseAddress,
+      kAddComments
+    ];
+    if ((state.selectModeOfContact == kVisit &&
+            state.selectDispositionEntity?.name == kPromiseToPay &&
+            state.hpaNumberEntity?.contractStatus == kDL) ||
+        (state.selectModeOfContact == kVisit &&
+            state.selectDispositionEntity?.name == kPromiseToPay &&
+            (state.hpaNumberEntity?.repoStatus ==
+                    kRepossessionAndPoliceIntimation ||
+                state.hpaNumberEntity?.repoStatus ==
+                    kRepossessionPostIntimationToCustomer ||
+                state.hpaNumberEntity?.repoStatus ==
+                    kRepossessionVehicleDisposed ||
+                state.hpaNumberEntity?.repoStatus ==
+                    kSurrenderRepossessionAndPoliceIntimation ||
+                state.hpaNumberEntity?.repoStatus ==
+                    kSurrenderPostIntimationToCustomer ||
+                state.hpaNumberEntity?.repoStatus ==
+                    kSurrenderVehicleDisposed))) {
+      uiControls[kPromiseToPay + kVisitText] = [
+        kAmount,
+        kPtpDate,
+        kTime,
+        kChooseAddress,
+        kAddComments,
+      ];
+    } else {
+      uiControls[kPromiseToPay + kVisitText] = [
+        kAmount,
+        kPtpDate,
+        kTime,
+        kChooseAddress,
+        kAddComments,
+        kHaveYouSeenVehicle,
+      ];
+    }
+    uiControls[kPromiseToPayBranch + kCallText] = [
+      kAmount,
+      kPtpDate,
+      kAddComments
+    ];
+    uiControls[kPromiseToPayBranch + kVisitText] = [
+      kAmount,
+      kPtpDate,
+      kAddComments,
+      kHaveYouSeenVehicle,
+    ];
+
+    uiControls[kFollowUp + kCallText] = [
+      kPtpDate,
+      kConatctNumber,
+      kAddComments
+    ];
+    uiControls[kFollowUp + kVisitText] = [
+      kChooseAddress,
+      kPtpDate,
+      kAddComments,
+      kHaveYouSeenVehicle,
+    ];
+
+    return uiControls;
+  }
+
+  static Map<String, dynamic> getMappingValues(
+      String subDisposition, String proofOfVisit) {
+    final Map<String, dynamic> uiControls = Map<String, dynamic>();
+
+    uiControls[kCanNotPay + kCallText] = [kAddComments];
+    uiControls[kWillNotPay + kCallText] = [kAddComments];
+    uiControls[kWillNotPay + kVisitText] = [
+      kAddComments,
+      kRequestSuperVisorVisit,
+      kHaveYouSeenVehicle,
+    ];
+    uiControls[kCanNotPay + kVisitText] = [
+      kAddComments,
+      kRequestSuperVisorVisit,
+      kHaveYouSeenVehicle,
+    ];
+
+    uiControls[kCustomerNonContactble + kCallText] = [
+      kConatctNumber,
+      kAddComments
+    ];
+
+    uiControls[kCustomerNonContactble + kVisitText] = [
+      kChooseAddress,
+      kAddComments,
+      kRequestSuperVisorVisit,
+    ];
+
+    if (subDisposition == kCustomerExpired) {
+      uiControls[kCanNotPay + kVisitText] = [
+        kAddComments,
+        kDeathCertificate,
+        kHaveYouSeenVehicle,
+      ];
+
+      uiControls[kCanNotPay + kCallText] = [
+        kAddComments,
+        kDeathCertificate,
+      ];
+    }
+
+    if (subDisposition == kVehicleSeized) {
+      uiControls[kWillNotPay + kVisitText] = [
+        kAddComments,
+      ];
+
+      uiControls[kCanNotPay + kVisitText] = [
+        kAddComments,
+      ];
+    }
+
+    if (subDisposition == kVehicleTheftStolen) {
+      uiControls[kWillNotPay + kVisitText] = [
+        kAddComments,
+        kRequestSuperVisorVisit,
+        kHaveYouSeenFIR,
+      ];
+
+      uiControls[kCanNotPay + kVisitText] = [
+        kAddComments,
+        kRequestSuperVisorVisit,
+        kHaveYouSeenFIR,
+      ];
+    }
+
+    if (subDisposition == kInsuranceClaimPending) {
+      uiControls[kWillNotPay + kVisitText] = [
+        kAddComments,
+        kRequestSuperVisorVisit,
+        kSeenInsuranceClaimForm,
+        kHaveYouSeenVehicle,
+      ];
+      uiControls[kCanNotPay + kVisitText] = [
+        kAddComments,
+        kRequestSuperVisorVisit,
+        kSeenInsuranceClaimForm,
+        kHaveYouSeenVehicle,
+      ];
+    }
+
+    if (subDisposition == kCustomerOutOFStation ||
+        subDisposition == kCustomerNotAvailableAddress ||
+        subDisposition == kCustomerNotTrackableAndVehicleTraceable) {
+      uiControls[kCustomerNonContactble + kVisitText] = [
+        kChooseAddress,
+        kAddComments,
+        kRequestSuperVisorVisit,
+        kHaveYouSeenVehicle,
+      ];
+    }
+
+    if (subDisposition == kDoorLocked) {
+      uiControls[kCustomerNonContactble + kVisitText] = [
+        kChooseAddress,
+        kAddComments,
+        kRequestSuperVisorVisit,
+        kProofOfVisitType,
+        kImageProof,
+        kHaveYouSeenVehicle,
+      ];
+    }
+    if (subDisposition == kDoorLocked && proofOfVisit == kOther) {
+      uiControls[kCustomerNonContactble + kVisitText] = [
+        kChooseAddress,
+        kAddComments,
+        kRequestSuperVisorVisit,
+        kProofOfVisitType,
+        kPleaseMention,
+        kImageProof,
+        kHaveYouSeenVehicle,
+      ];
+    }
+    return uiControls;
+  }
+
+  static void showSnackBar(String message, BuildContext context) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Padding(
+          padding: const EdgeInsets.all(2.0),
+          child: Text(
+            message,
+            style: Theme.of(context)
+                .textTheme
+                .titleMedium
+                ?.copyWith(color: Colors.white),
+          ),
+        ),
+      ),
+    );
+  }
+
+  static List<String> getControlsList(
+      String key, RecordPtpDataState state) {
+    Map<String, dynamic> uiControls = recordPTPUIControlsList(state);
+    return uiControls[key]?.cast<String>() ?? [];
+  }
+
+  static List<String> getControllerListWithSubDisposition(
+      String key, String subDisposition, String proofOfVisit) {
+    Map<String, dynamic> uiControls =
+        getMappingValues(subDisposition, proofOfVisit);
+    return uiControls[key]?.cast<String>() ?? [];
   }
 }

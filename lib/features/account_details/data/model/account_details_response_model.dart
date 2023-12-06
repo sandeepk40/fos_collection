@@ -479,17 +479,17 @@ class BureauHistory {
   @JsonKey(name: "offusDefaultDate", defaultValue: "")
   late String? offUsDefaultDate;
 
-  @JsonKey(name: "offusDefaultDPD", defaultValue: "")
-  late String? offUsDefaultDPD;
+  @JsonKey(name: "offusDefaultDPD", defaultValue: 0)
+  late int? offUsDefaultDPD;
 
   @JsonKey(name: "productType", defaultValue: "")
   late String? productType;
 
-  @JsonKey(name: "writtenoff", defaultValue: "")
-  late String? writtenOff;
+  @JsonKey(name: "writtenoff", defaultValue: false)
+  late bool? writtenOff;
 
-  @JsonKey(name: "SuitfiledandWilfulDefaulter", defaultValue: "")
-  late String? suitFiledAndWilfulDefaulter;
+  @JsonKey(name: "SuitfiledandWilfulDefaulter", defaultValue: false)
+  late bool? suitFiledAndWilfulDefaulter;
 
   @JsonKey(name: "bureauAddress", defaultValue: [])
   late List<Address>? bureauAddress;

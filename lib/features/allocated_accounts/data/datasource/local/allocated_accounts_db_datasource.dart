@@ -81,18 +81,21 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
         realm.query<AllocatedAccountDB>(buildQuery).toList();
     listAllocatedAccounts.addAll(sortByDateAmount(accountListUnpaid));
 
-    buildQuery = '$kColumnPartiallyPaid = true AND $kColumnFrequency = "$kMonthly"';
+    buildQuery =
+        '$kColumnPartiallyPaid = true AND $kColumnFrequency = "$kMonthly"';
     var accountListPartially =
         realm.query<AllocatedAccountDB>(buildQuery).toList();
     listAllocatedAccounts.addAll(sortByDateAmount(accountListPartially));
 
-    buildQuery = '$kColumnPartiallyPaid = true AND $kColumnFrequency = "$kQuarterly"';
+    buildQuery =
+        '$kColumnPartiallyPaid = true AND $kColumnFrequency = "$kQuarterly"';
     var accountListPartiallyQuarterly =
         realm.query<AllocatedAccountDB>(buildQuery).toList();
     listAllocatedAccounts
         .addAll(sortByDateAmount(accountListPartiallyQuarterly));
 
-    buildQuery = '$kColumnPartiallyPaid = true AND $kColumnFrequency = "$kHalfYearly"';
+    buildQuery =
+        '$kColumnPartiallyPaid = true AND $kColumnFrequency = "$kHalfYearly"';
     var accountListPartiallyHalfYearly =
         realm.query<AllocatedAccountDB>(buildQuery).toList();
     listAllocatedAccounts
@@ -103,13 +106,15 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
         realm.query<AllocatedAccountDB>(buildQuery).toList();
     listAllocatedAccounts.addAll(sortByDateAmount(accountListFullyPaid));
 
-    buildQuery = '$kColumnFullyPaid = true AND $kColumnFrequency = "$kQuarterly"';
+    buildQuery =
+        '$kColumnFullyPaid = true AND $kColumnFrequency = "$kQuarterly"';
     var accountListFullyPaidQuarterly =
         realm.query<AllocatedAccountDB>(buildQuery).toList();
     listAllocatedAccounts
         .addAll(sortByDateAmount(accountListFullyPaidQuarterly));
 
-    buildQuery = '$kColumnFullyPaid = true AND $kColumnFrequency = "$kHalfYearly"';
+    buildQuery =
+        '$kColumnFullyPaid = true AND $kColumnFrequency = "$kHalfYearly"';
     var accountListFullyPaidHalfYearly =
         realm.query<AllocatedAccountDB>(buildQuery).toList();
     listAllocatedAccounts
@@ -142,8 +147,9 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
         var valueList = value.toString().split(",");
         for (var element in valueList) {
           var elementValue = element.trim();
-          if (key.toString().toLowerCase() == "$kColumnRiskRating".toLowerCase()) {
-            buildQuery += "$kColumnRiskRating = '$elementValue' OR ";
+          if (key.toString().toLowerCase() ==
+              "$kColumnRiskRating".toLowerCase()) {
+            buildQuery += "$kColumnRiskRating = '$elementValue Risk' OR ";
           } else if (key.toString().toLowerCase() ==
               "$kKeyFrequencyOfPayments".toLowerCase()) {
             buildQuery += "$kColumnFrequency = '$elementValue' OR ";
@@ -200,8 +206,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
   }
 
   String sortBy(value) {
-    if (value.toString().toLowerCase() ==
-        "$kDueDateAscending".toLowerCase()) {
+    if (value.toString().toLowerCase() == "$kDueDateAscending".toLowerCase()) {
       return " TRUEPREDICATE SORT ($kColumnDueDate ASC)";
     } else if (value.toString().toLowerCase() ==
         "$kDueDayAscending".toLowerCase()) {

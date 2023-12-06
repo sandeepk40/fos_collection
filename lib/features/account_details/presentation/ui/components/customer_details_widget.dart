@@ -1,15 +1,24 @@
+import "dart:io";
+
 import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
+import "package:url_launcher/url_launcher.dart";
+
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_colors.dart";
+import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../domain/entities/account_details_entity.dart";
 import "../../../domain/entities/borrower_details_entity.dart";
 import "borrower_contact_widget.dart";
 import "contact_action_item_widget.dart";
-import "package:url_launcher/url_launcher.dart";
+import "../../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
+import "../../../../record_ptp/presentation/ui/record_ptp_screen.dart";
+import "../../../../record_ptp/domain/entities/record_ptp_hpa_search_entity.dart";
+import "no_data_found_widget.dart";
 
 class CustomerDetailsWidget extends StatelessWidget {
   final AccountDetailsEntity accountDetailsEntity;
@@ -72,7 +81,9 @@ class CustomerDetailsWidget extends StatelessWidget {
                       case ContactActionItemType.call:
                         {
                           if (checkForSingleContact(
-                              accountDetailsEntity.borrowerDetailsEntity)) {
+                                  accountDetailsEntity.borrowerDetailsEntity) &&
+                              isValidContactNumberExists(
+                                  accountDetailsEntity.borrowerDetailsEntity)) {
                             var selectedValue;
                             var item =
                                 accountDetailsEntity.borrowerDetailsEntity ??
@@ -95,10 +106,12 @@ class CustomerDetailsWidget extends StatelessWidget {
                                 selectedValue = item.officePhoneNo.toString();
                               }
                             }
-
                             var parsedUrl =
                                 Uri.parse(kPhoneCallAction + selectedValue);
-                            await launchUrl(parsedUrl);
+                            if (!Platform.environment
+                                .containsKey('FLUTTER_TEST')) {
+                              await launchUrl(parsedUrl);
+                            }
                           } else {
                             performActionOnClick(contactActionItemType!,
                                 context, accountDetailsEntity);
@@ -118,7 +131,8 @@ class CustomerDetailsWidget extends StatelessWidget {
                         // TODO: Handle this case.
                         break;
                       case ContactActionItemType.recordPTPMOM:
-                        // TODO: Handle this case.
+                        performActionOnClick(contactActionItemType!, context,
+                            accountDetailsEntity);
                         break;
                       case ContactActionItemType.collectPayment:
                         // TODO: Handle this case.
@@ -151,9 +165,6 @@ Future<dynamic>? performActionOnClick(ContactActionItemType actionItemType,
     case ContactActionItemType.whatsApp:
     case ContactActionItemType.call:
       {
-        if (accountDetailsEntity.borrowerDetailsEntity == null) {
-          break;
-        }
         return showModalBottomSheet(
           shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.only(
@@ -161,14 +172,63 @@ Future<dynamic>? performActionOnClick(ContactActionItemType actionItemType,
           ),
           context: context,
           builder: (context) {
-            return BorrowerContactWidget(
-                accountDetailsEntity.borrowerDetailsEntity!, actionItemType);
+            return getCustomerContactDetailWidget(
+                accountDetailsEntity?.borrowerDetailsEntity, actionItemType);
           },
         );
+      }
+    case ContactActionItemType.recordPTPMOM:
+      {
+        RecordPtpHpaSearchEntity hpaNumberEntity =
+            mapToHpaNumberEntity(accountDetailsEntity);
+        return collectionGlobalNavigatorKey.currentState
+            ?.push(MaterialPageRoute(builder: (context) {
+          return BlocProvider(
+            create: (context) =>
+                RecordPtpBloc(hpaNumberSearchEntity: hpaNumberEntity),
+            child: RecordPtpScreen(),
+          );
+        }));
       }
     default:
       return null;
   }
+}
+
+Widget getCustomerContactDetailWidget(
+    BorrowerDetailsEntity? borrowerDetailsEntity,
+    ContactActionItemType actionItemType) {
+  if (isValidContactNumberExists(borrowerDetailsEntity) &&
+      borrowerDetailsEntity != null) {
+    return BorrowerContactWidget(borrowerDetailsEntity, actionItemType);
+  } else {
+    return NoDataFoundWidget();
+  }
+}
+
+bool isValidContactNumberExists(BorrowerDetailsEntity? borrowerDetailsEntity) {
+  return borrowerDetailsEntity?.contactNumbers
+          ?.any((element) => element.phoneNumber?.isNotEmpty == true) ==
+      true;
+}
+
+RecordPtpHpaSearchEntity mapToHpaNumberEntity(
+    AccountDetailsEntity accountDetailsEntity) {
+  return RecordPtpHpaSearchEntity(
+    hpaNumber: accountDetailsEntity.hpaNumber,
+    contactNumberEntity:
+        accountDetailsEntity.borrowerDetailsEntity?.contactNumbers,
+    contactAddressEntity:
+        accountDetailsEntity.borrowerDetailsEntity?.contactAddress,
+    lineOfBusiness: accountDetailsEntity.loanDetailsEntity?.lineOfBusiness,
+    contractStatus: accountDetailsEntity.loanDetailsEntity?.contractStatus,
+    repoStatus: accountDetailsEntity.loanDetailsEntity?.repoStatus,
+    customerEmail: "",
+    //TODO: Need to add here not coming from API
+    customerName: accountDetailsEntity.borrowerDetailsEntity?.name(),
+    clusterId: accountDetailsEntity.borrowerDetailsEntity?.clusterId,
+    legalInitiated: "", //TODO: Need to add here
+  );
 }
 
 bool checkForSingleContact(BorrowerDetailsEntity? borrowerDetailsEntity) {

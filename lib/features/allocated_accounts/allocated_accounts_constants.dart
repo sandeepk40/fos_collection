@@ -39,19 +39,26 @@ class AllocatedAccountsConstants {
       "Currently you are in an Offline Mode.";
   static const String kSearchFieldHintText = "Search using HPA & Vehicle no.";
   static const String kSearchRegXText = "[0-9a-zA-Z]";
+  static const String kAlphaNumericRegXText = "[0-9a-zA-Z ]";
   static const String kSearchWidgetSearchIconKey = "search_widget_search_icon";
   static const String kSearchWidgetXIconKey = "search_widget_x_icon";
   static const double kSize50 = 50;
   static const int kMaxLength15 = 15;
-  static const String CollectionStatusText ="CollectionStatus";
-  static const String AllocatedAccountSearchResultText1 ="results";
-  static const String AllocatedAccountSearchResultText2 ="found for";
-  static const String SortByText ="sortBy";
-  static const int SortOptionViewTypeIndex =2;
-  static const Map<String,String> sortQueryMap = {
-    "Due date (Ascending)":"Duedate",
-    "Due day (Ascending)":"Dueday",
-    "Ageing (High to low)":"Ageing",
-    "Total Overdue Amount (High to low)":"TotalOverdueAmt"
+  static const String CollectionStatusText = "CollectionStatus";
+  static const String AllocatedAccountSearchResultText1 = "results";
+  static const String AllocatedAccountSearchResultText2 = "found for";
+  static const String SortByText = "sortBy";
+  static const int SortOptionViewTypeIndex = 2;
+  static const Map<String, String> sortQueryMap = {
+    "Due date (Ascending)": "Duedate",
+    "Due day (Ascending)": "Dueday",
+    "Ageing (High to low)": "Ageing",
+    "Total Overdue Amount (High to low)": "TotalOverdueAmt"
+  };
+  static const Map<String, String> sortOrderMap = {
+    "Duedate": "asc",
+    "Dueday": "asc",
+    "Ageing": "desc",
+    "TotalOverdueAmt": "desc"
   };
 }

@@ -144,55 +144,58 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                     .toList()))
             .toList(),
         loanDetailsEntity: LoanDetailsEntity(
-            repaymentScheduleEntity: accountDetailsData
-                .loanDetails?.repaymentSchedule
-                ?.map((e) => RepaymentScheduleEntity(
-                    installmentNo: e.installmentNo,
-                    installmentDate: e.installmentDate,
-                    installmentAmount: e.installmentAmount))
-                .toList(),
-            amountCollectedTillDate:
-                accountDetailsData.loanDetails?.amountCollectedTillDate,
-            amountFinanced: accountDetailsData.loanDetails?.amountFinanced,
-            aIC: accountDetailsData.loanDetails?.aic,
-            npaCategory: accountDetailsData.loanDetails?.npaCategory,
-            peakAgeing: accountDetailsData.loanDetails?.peakAgeing,
-            cashHandlingCharges:
-                accountDetailsData.loanDetails?.cashHandlingCharges,
-            chequeReturnCharges:
-                accountDetailsData.loanDetails?.chequeReturnCharges,
-            collectionPropensity:
-                accountDetailsData.loanDetails?.collectionPropensity,
-            contractStatus: accountDetailsData.loanDetails?.contractStatus,
-            contractType: accountDetailsData.loanDetails?.contractType,
-            currentDPD: accountDetailsData.loanDetails?.currentDPD,
-            deliquencyString: accountDetailsData.loanDetails?.deliquencyString,
-            disposalLossDate: accountDetailsData.loanDetails?.disposalLossDate,
-            dueDate: accountDetailsData.loanDetails?.dueDate,
-            dueDay: accountDetailsData.loanDetails?.dueDay,
-            frequency: accountDetailsData.loanDetails?.frequency,
-            futureSOH: accountDetailsData.loanDetails?.futureSOH,
-            instalmentType: accountDetailsData.loanDetails?.instalmentType,
-            legalCharges: accountDetailsData.loanDetails?.legalCharges,
-            lineOfBusiness: accountDetailsData.loanDetails?.lineOfBusiness,
-            loanAmount: accountDetailsData.loanDetails?.loanAmount,
-            loanDate: accountDetailsData.loanDetails?.loanDate,
-            nextInstallmentAmount:
-                accountDetailsData.loanDetails?.nextInstallmentAmount,
-            nextInstallmentDate:
-                accountDetailsData.loanDetails?.nextInstallmentDate,
-            noOfInstallments: accountDetailsData.loanDetails?.noOfInstallments,
-            noOfInstallmentsPaid:
-                accountDetailsData.loanDetails?.noOfInstallmentsPaid,
-            //npaCategory: accountDetailsData.loanDetails?.npaCategory,
-            openingDPD: accountDetailsData.loanDetails?.openingDPD,
-            rate: double.parse(accountDetailsData.loanDetails?.loanRate ?? ""),
-            tenure: accountDetailsData.loanDetails?.loanTenure,
-            totalOverdue: accountDetailsData.loanDetails?.totalOverdue,
-            vehicleReleaseCharges:
-                accountDetailsData.loanDetails?.vehicleReleaseCharges,
-            hpa: accountDetailsData.loanAccountNumber,
-            installmentAmount: 0.00),
+          repaymentScheduleEntity: accountDetailsData
+              .loanDetails?.repaymentSchedule
+              ?.map((e) => RepaymentScheduleEntity(
+                  installmentNo: e.installmentNo,
+                  installmentDate: e.installmentDate,
+                  installmentAmount: e.installmentAmount))
+              .toList(),
+          amountCollectedTillDate:
+              accountDetailsData.loanDetails?.amountCollectedTillDate,
+          amountFinanced: accountDetailsData.loanDetails?.amountFinanced,
+          aIC: accountDetailsData.loanDetails?.aic,
+          npaCategory: accountDetailsData.loanDetails?.npaCategory,
+          peakAgeing: accountDetailsData.loanDetails?.peakAgeing,
+          cashHandlingCharges:
+              accountDetailsData.loanDetails?.cashHandlingCharges,
+          chequeReturnCharges:
+              accountDetailsData.loanDetails?.chequeReturnCharges,
+          collectionPropensity:
+              accountDetailsData.loanDetails?.collectionPropensity,
+          contractStatus: accountDetailsData.loanDetails?.contractStatus,
+          contractType: accountDetailsData.loanDetails?.contractType,
+          currentDPD: accountDetailsData.loanDetails?.currentDPD,
+          deliquencyString: accountDetailsData.loanDetails?.deliquencyString,
+          disposalLossDate: accountDetailsData.loanDetails?.disposalLossDate,
+          dueDate: accountDetailsData.loanDetails?.dueDate,
+          dueDay: accountDetailsData.loanDetails?.dueDay,
+          frequency: accountDetailsData.loanDetails?.frequency,
+          futureSOH: accountDetailsData.loanDetails?.futureSOH,
+          instalmentType: accountDetailsData.loanDetails?.instalmentType,
+          legalCharges: accountDetailsData.loanDetails?.legalCharges,
+          lineOfBusiness: accountDetailsData.loanDetails?.lineOfBusiness,
+          loanAmount: accountDetailsData.loanDetails?.loanAmount,
+          loanDate: accountDetailsData.loanDetails?.loanDate,
+          nextInstallmentAmount:
+              accountDetailsData.loanDetails?.nextInstallmentAmount,
+          nextInstallmentDate:
+              accountDetailsData.loanDetails?.nextInstallmentDate,
+          noOfInstallments: accountDetailsData.loanDetails?.noOfInstallments,
+          noOfInstallmentsPaid:
+              accountDetailsData.loanDetails?.noOfInstallmentsPaid,
+          openingDPD: accountDetailsData.loanDetails?.openingDPD,
+          rate: accountDetailsData.loanDetails?.loanRate != null
+              ? double.parse(accountDetailsData.loanDetails!.loanRate!)
+              : 0.0,
+          tenure: accountDetailsData.loanDetails?.loanTenure,
+          totalOverdue: accountDetailsData.loanDetails?.totalOverdue,
+          vehicleReleaseCharges:
+              accountDetailsData.loanDetails?.vehicleReleaseCharges,
+          hpa: accountDetailsData.loanAccountNumber,
+          installmentAmount: 0.00,
+          repoStatus: accountDetailsData.loanDetails?.repoStatus,
+        ),
         linkedLoanEntity: accountDetailsData.linkedLoanDetails
             ?.map((e) => LinkedLoanEntity(
                 noOfAccounts: e.noOfAccounts,
@@ -222,8 +225,9 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
           offUsLastPaymentDate:
               accountDetailsData.bureauHistory?.offUsLastPaymentDate,
           suitFiledAndWilfulDefaulter:
-              accountDetailsData.bureauHistory?.suitFiledAndWilfulDefaulter,
-          writtenOff: accountDetailsData.bureauHistory?.writtenOff,
+              accountDetailsData.bureauHistory?.suitFiledAndWilfulDefaulter ??
+                  false,
+          writtenOff: accountDetailsData.bureauHistory?.writtenOff ?? false,
         ),
         collateralDetailsEntity: CollateralDetailsEntity(
             makeAndModel: accountDetailsData.vehicleDetails?.makeAndModel,

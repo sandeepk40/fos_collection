@@ -15,11 +15,11 @@ void main() {
   );
   AccountDetailsEntity getBureauHistoryDetails() {
     BureauHistoryEntity bureauHistoryEntity = BureauHistoryEntity(
-      writtenOff: "",
-      suitFiledAndWilfulDefaulter: "",
+      writtenOff: false,
+      suitFiledAndWilfulDefaulter: true,
       offUsLastPaymentDate: "",
       offUsLastPaymentAmount: 0.0,
-      offUsDefaultDPD: "",
+      offUsDefaultDPD: 0,
       offUsDefaultDate: "",
       bureauContactDetails: [
         ContactNumberEntity(phoneNumber: "888888889", type: "registered"),

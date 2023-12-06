@@ -1,4 +1,5 @@
 import "package:fos_collection/core/constants/app_constants.dart";
+import "package:fos_collection/core/utils/date_time_helper.dart";
 import "package:network/repository/models/result.dart";
 import "package:test/test.dart";
 import "package:mocktail/mocktail.dart";
@@ -245,19 +246,22 @@ void main() {
   //       .clearOutDatedAccountsFromDB(currentDate));
   // });
 
-  test("startAccountSync, can sync, because last synced yesterday, and api got failed", () async {
+  test(
+      "startAccountSync, can sync, because last synced yesterday, and api got failed",
+      () async {
     //arrange
     var yesterdayDate = DateTime.now().subtract(const Duration(days: 1));
-    var currentDate = dayOfToday();
+    var currentDate = DateTimeHelper.dayOfToday();
 
     when(() => mockStorage.getItem(key: LocalStorageKey.lastAllocAccSyncDate))
         .thenAnswer((_) => Future.value(yesterdayDate));
     when(() => mockStorage.getItem(
-        key: LocalStorageKey.inProgressAllocAccSyncDate))
+            key: LocalStorageKey.inProgressAllocAccSyncDate))
         .thenAnswer((_) => Future.value(null));
 
-    when(() => mockAllocatedAccountSyncRepository
-        .fetchAllocatedAccountsForOffline(yesterdayDate, 0, repositoryImpl.pageSize))
+    when(() =>
+            mockAllocatedAccountSyncRepository.fetchAllocatedAccountsForOffline(
+                yesterdayDate, 0, repositoryImpl.pageSize))
         .thenAnswer((_) => Future.value(Result.apiFailure("Bad Request")));
 
     //act

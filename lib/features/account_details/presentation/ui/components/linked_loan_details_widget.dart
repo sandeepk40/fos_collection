@@ -28,7 +28,7 @@ class LinkedLoanDetailsWidget extends StatelessWidget {
                         children: <TextSpan>[
                           TextSpan(
                               text:
-                                  "${accountDetailsEntity.customerDetailsEntity?.clusterId}",
+                                  "${accountDetailsEntity.customerDetailsEntity?.clusterId} (${accountDetailsEntity.linkedLoanEntity?.length})",
                               style: Theme.of(context).textTheme.labelMedium),
                         ],
                       ),

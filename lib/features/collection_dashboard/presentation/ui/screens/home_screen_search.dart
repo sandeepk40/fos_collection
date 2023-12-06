@@ -16,6 +16,7 @@ import "../../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../../../allocated_accounts/domain/entities/allocated_account_entity.dart";
 import "../../../../allocated_accounts/presentation/ui/components/allocated_account_card.dart";
 import "../../../../allocated_accounts/presentation/ui/components/search_widget.dart";
+import "../../../../record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../bloc/home/home_screen_bloc.dart";
 
@@ -128,13 +129,15 @@ class AccountsListSearchWidget extends StatelessWidget {
             return AllocatedAccountCard(
               accountListingEntity: listAccounts[index],
               onTapCard: () {
-                if(listAccounts[index].allocatedUser!){
+                if (listAccounts[index].allocatedUser != null &&
+                    !listAccounts[index].allocatedUser!) {
+                  _allocatedNonAllocatedUserPopup(
+                      context, listAccounts[index].loanAccountNumber);
+                } else {
                   Navigator.push(context, MaterialPageRoute(builder: (context) {
                     return AccountDetailsScreen(
                         hpaNumber: listAccounts[index].loanAccountNumber);
                   }));
-                }else{
-                  _allocatedNonAllocatedUserPopup(context);
                 }
               },
             );
@@ -146,7 +149,7 @@ class AccountsListSearchWidget extends StatelessWidget {
     );
   }
 
-  void _allocatedNonAllocatedUserPopup(BuildContext context) {
+  void _allocatedNonAllocatedUserPopup(BuildContext context, String hpaNumber) {
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -157,7 +160,10 @@ class AccountsListSearchWidget extends StatelessWidget {
           primaryButtonTitle: kRecordPtpMom,
           secondaryButtonTitle: kPayment,
           onPrimaryButtonClick: () {
-            Navigator.pop(context);
+            Navigator.push(context, MaterialPageRoute(builder: (context) {
+              return RecordPtpScreen(
+                  hpaNumber: hpaNumber, isFromLandingPageSearch: true);
+            }));
           },
           onSecondaryButtonClick: () {
             Navigator.pop(context);

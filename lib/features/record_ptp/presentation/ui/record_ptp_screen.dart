@@ -37,12 +37,17 @@ import "components/fc_text_field_widget.dart";
 import "components/textarea_with_character_count.dart";
 import "package:localization/localization.dart";
 import "../../../widgets/custom_dialog_box_widget.dart";
-// import "package:MF_FOS/utilities/global_variables.dart";
 
 class RecordPtpScreen extends StatefulWidget {
   final bool isFromLandingPage;
+  final String? hpaNumber;
+  final bool isFromLandingPageSearch;
 
-  RecordPtpScreen({super.key, this.isFromLandingPage = false});
+  RecordPtpScreen({super.key,
+    this.isFromLandingPage = false,
+    this.hpaNumber,
+    this.isFromLandingPageSearch = false
+  });
 
   @override
   State<RecordPtpScreen> createState() => _RecordPtpScreenState();

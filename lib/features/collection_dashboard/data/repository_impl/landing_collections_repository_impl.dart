@@ -1,8 +1,7 @@
-import "package:network/endpoints/common/error_response.dart";
 import "package:network/utils/connectivity_info.dart";
 
-import "../../../../core/constants/app_strings.dart";
 import "../../../../network/network_service.dart";
+import "../../../account_details/data/datasource/remote/account_details_api.dart";
 import "../../domain/entities/landing_collections_entity.dart";
 import "package:network/repository/models/result.dart";
 import "../../domain/repository/landing_collections_repository.dart";
@@ -15,9 +14,10 @@ class LandingCollectionsRepositoryImpl extends LandingCollectionRepository {
 
   LandingCollectionsRepositoryImpl(
       {required this.networkInfo,
-      LandingCollectionsApi? landingCollectionsApi}) {
+      LandingCollectionsApi? landingCollectionsApi,
+      AccountDetailsApi? accountDetailsApi}) {
     _landingCollectionsApi = landingCollectionsApi ??
-    LandingCollectionsApi(CollectionNetworkClient().dio);
+        LandingCollectionsApi(CollectionNetworkClient().dio);
   }
 
   @override
@@ -59,7 +59,7 @@ class LandingCollectionsRepositoryImpl extends LandingCollectionRepository {
         rolesDataDataEntity: responseData?.rolesData);
   }
 
-  LandingCollectionsEntity landingCollectionsOfflineEntity(){
+  LandingCollectionsEntity landingCollectionsOfflineEntity() {
     return LandingCollectionsEntity(
         isOffline: true,
         roleCount: 2,

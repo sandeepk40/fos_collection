@@ -8,12 +8,14 @@ import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
 import "../../../../../network/network_service.dart";
+import "../../../../account_details/data/datasource/remote/account_details_api.dart";
 import "../../../../allocated_accounts/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "../../../../allocated_accounts/data/datasource/remote/allocated_account_api.dart";
 import "../../../../allocated_accounts/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "../../../../allocated_accounts/domain/entities/allocated_account_entity.dart";
 import "../../../../allocated_accounts/domain/entities/allocated_account_request_entity.dart";
 import "../../../../allocated_accounts/domain/repositories/allocated_accounts_repository.dart";
+import "../../../../record_ptp/domain/repositories/record_ptp_repository.dart";
 import "../../../data/datasource/remote/landing_collections_api.dart";
 import "../../../data/repository_impl/landing_collections_repository_impl.dart";
 import "../../../domain/entities/home_screen_entity.dart";
@@ -40,13 +42,16 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
         LandingCollectionsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
             landingCollectionsApi:
-                LandingCollectionsApi(CollectionNetworkClient().dio));
+                LandingCollectionsApi(CollectionNetworkClient().dio),
+            accountDetailsApi:
+                AccountDetailsApi(CollectionNetworkClient().dio));
     accountListingRepository = accountListingRepo ??
         AllocatedAccountsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
             accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
             allocatedAccountApi:
                 AllocatedAccountApi(CollectionNetworkClient().dio));
+
     on<GetLandingCollectionsEvent>(_getLandingCollectionsData);
     on<HomeSearchIconTapEvent>(_onFetchAllocatedAccountsOnSearch);
   }
@@ -102,12 +107,11 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
       {bool isSearchEnabled = false,
       String searchText = "",
       LandingCollectionsEntity? collectionsEntity}) async {
-        emit(state.copyWith(
-            listAccounts: listAccounts,
-            isSearched: isSearchEnabled,
-            status: status,
-            collectionsEntity: collectionsEntity,
-            searchText: searchText));
-
+    emit(state.copyWith(
+        listAccounts: listAccounts,
+        isSearched: isSearchEnabled,
+        status: status,
+        collectionsEntity: collectionsEntity,
+        searchText: searchText));
   }
 }

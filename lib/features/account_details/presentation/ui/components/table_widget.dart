@@ -79,7 +79,9 @@ TableRow _buildTableRow(
             style: Theme.of(context).textTheme.labelMedium?.copyWith(
                   fontWeight:
                       (value.isBoldText ?? false) || (value.isHeader ?? false)
-                          ? FontWeight.w500
+                          ? (value.isHeader ?? false
+                              ? FontWeight.bold
+                              : FontWeight.w500)
                           : FontWeight.w400,
                   // decoration: value.isHyperLink ?? false
                   //     ? TextDecoration.underline
@@ -87,7 +89,9 @@ TableRow _buildTableRow(
                   color: value.textColor ??
                       context.getColor(value.isHyperLink ?? false
                           ? AppColor.secondary_blue
-                          : AppColor.primary_dark_grey),
+                          : (value.isHeader ?? false
+                              ? AppColor.primary_black
+                              : AppColor.primary_dark_grey)),
                 )),
       ),
     ));

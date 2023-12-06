@@ -62,17 +62,23 @@ class _HomeScreenState extends State<HomeScreen> {
         } else {
           return Scaffold(
             appBar: NewDashboardAppBar(
+              hasSearchIcon: true,
+              onSearchIconClick: (){
+                Navigator.push(context,
+                    MaterialPageRoute(builder: (context) {
+                      return BlocProvider(
+                          create: (context) => HomeScreenBloc(),
+                          child: HomeScreenSearch()
+                      );
+                    }));
+              },
+              onlineVisibility: true,
+              isOnline: state.collectionsEntity?.isOffline ?? false,
+              userName: state.collectionsEntity?.userDataEntity?.name,
               hasBellIcon: true,
               selectedToggle: [false, true],
               onPressed: widget.onPressBusiness,
               onBellIconClick: (){
-                Navigator.push(context,
-                    MaterialPageRoute(builder: (context) {
-                      return BlocProvider(
-                        create: (context) => HomeScreenBloc(),
-                          child: HomeScreenSearch()
-                      );
-                    }));
               },
             ),
             body: Column(

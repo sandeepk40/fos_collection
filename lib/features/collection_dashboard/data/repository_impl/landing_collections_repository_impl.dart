@@ -44,7 +44,7 @@ class LandingCollectionsRepositoryImpl extends LandingCollectionRepository {
   LandingCollectionsEntity landingCollectionsEntity(
       LandingCollectionsResponseData? responseData) {
     return LandingCollectionsEntity(
-        isOffline: false,
+        isOffline: true,
         roleCount: 2,
         userDataEntity: LandingCollectionsUserDataEntity(
             empCode: responseData?.userData?.empCode,
@@ -61,7 +61,7 @@ class LandingCollectionsRepositoryImpl extends LandingCollectionRepository {
 
   LandingCollectionsEntity landingCollectionsOfflineEntity() {
     return LandingCollectionsEntity(
-        isOffline: true,
+        isOffline: false,
         roleCount: 2,
         userDataEntity: LandingCollectionsUserDataEntity(
             empCode: "24004088",

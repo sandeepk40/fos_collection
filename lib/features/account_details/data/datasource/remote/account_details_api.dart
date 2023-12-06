@@ -13,7 +13,7 @@ abstract class AccountDetailsApi {
     @Query("hpaNo") String? hpaNumber,
   });
 
-  @GET("collections/v1/account/paymenthistory")
+  @GET("collections/v1/payment/paymenthistory")
   Future<PaymentHistoryResponseModel> fetchPaymentHistory({
     @Query("hpaNo") String? hpaNumber,
   });

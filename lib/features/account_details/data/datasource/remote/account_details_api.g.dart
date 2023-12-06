@@ -63,7 +63,7 @@ class _AccountDetailsApi implements AccountDetailsApi {
     )
             .compose(
               _dio.options,
-              'collections/v1/account/paymenthistory',
+              'collections/v1/payment/paymenthistory',
               queryParameters: queryParameters,
               data: _data,
             )

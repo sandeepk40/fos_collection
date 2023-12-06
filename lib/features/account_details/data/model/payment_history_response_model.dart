@@ -8,7 +8,7 @@ class PaymentHistoryResponseModel {
   late String status;
 
   @JsonKey(name: "data")
-  late PaymentHistoryData? paymentHistoryData;
+  late List<PaymentHistoryData>? paymentHistoryData;
 
   @JsonKey(name: "errorCode", defaultValue: "")
   late String? errorCode;
@@ -31,11 +31,11 @@ class PaymentHistoryResponseModel {
 
 @JsonSerializable()
 class PaymentHistoryData {
-  @JsonKey(name: "paymenthistory", defaultValue: [])
+  @JsonKey(name: "paymentHistory", defaultValue: [])
   late List<PaymentsData>? paymentHistory;
 
-  @JsonKey(name: "currentNACHMandateStatus", defaultValue: "")
-  late String? currentNACHMandateStatus;
+  @JsonKey(name: "natchStatus", defaultValue: false)
+  late bool? currentNACHMandateStatus;
 
 
   PaymentHistoryData({this.paymentHistory,this.currentNACHMandateStatus});
@@ -48,20 +48,23 @@ class PaymentHistoryData {
 
 @JsonSerializable()
 class PaymentsData {
-  @JsonKey(name: "receiptNo", defaultValue: 0)
-  late int? receiptNo;
+  @JsonKey(name: "paymentId", defaultValue: 0)
+  late int? paymentId;
+
+  @JsonKey(name: "receiptNo", defaultValue: "")
+  late String? receiptNo;
   
   @JsonKey(name: "amount", defaultValue: 0.00)
   late double? amount;
 
-  @JsonKey(name: "paymentDate", defaultValue: "")
+  @JsonKey(name: "date", defaultValue: "")
   late String? paymentDate;
 
-  @JsonKey(name: "paymentMode", defaultValue: "")
+  @JsonKey(name: "mode", defaultValue: "")
   late String? paymentMode;
 
-  @JsonKey(name: "mobileNo", defaultValue: 0)
-  late int? mobileNo;
+  @JsonKey(name: "mobileNumber", defaultValue: "")
+  late String? mobileNo;
 
   PaymentsData(
       {this.receiptNo,

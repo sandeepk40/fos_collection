@@ -10,9 +10,9 @@ PaymentHistoryResponseModel _$PaymentHistoryResponseModelFromJson(
         Map<String, dynamic> json) =>
     PaymentHistoryResponseModel(
       status: json['status'] as String? ?? '',
-      paymentHistoryData: json['data'] == null
-          ? null
-          : PaymentHistoryData.fromJson(json['data'] as Map<String, dynamic>),
+      paymentHistoryData: (json['data'] as List<dynamic>?)
+          ?.map((e) => PaymentHistoryData.fromJson(e as Map<String, dynamic>))
+          .toList(),
       errorCode: json['errorCode'] as String? ?? '',
       errorResponse: json['errorMessages'] == null
           ? null
@@ -31,33 +31,33 @@ Map<String, dynamic> _$PaymentHistoryResponseModelToJson(
 
 PaymentHistoryData _$PaymentHistoryDataFromJson(Map<String, dynamic> json) =>
     PaymentHistoryData(
-      paymentHistory: (json['paymenthistory'] as List<dynamic>?)
+      paymentHistory: (json['paymentHistory'] as List<dynamic>?)
               ?.map((e) => PaymentsData.fromJson(e as Map<String, dynamic>))
               .toList() ??
           [],
-      currentNACHMandateStatus:
-          json['currentNACHMandateStatus'] as String? ?? '',
+      currentNACHMandateStatus: json['natchStatus'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$PaymentHistoryDataToJson(PaymentHistoryData instance) =>
     <String, dynamic>{
-      'paymenthistory': instance.paymentHistory,
-      'currentNACHMandateStatus': instance.currentNACHMandateStatus,
+      'paymentHistory': instance.paymentHistory,
+      'natchStatus': instance.currentNACHMandateStatus,
     };
 
 PaymentsData _$PaymentsDataFromJson(Map<String, dynamic> json) => PaymentsData(
-      receiptNo: json['receiptNo'] as int? ?? 0,
-      paymentMode: json['paymentMode'] as String? ?? '',
-      mobileNo: json['mobileNo'] as int? ?? 0,
+      receiptNo: json['receiptNo'] as String? ?? '',
+      paymentMode: json['mode'] as String? ?? '',
+      mobileNo: json['mobileNumber'] as String? ?? '',
       amount: (json['amount'] as num?)?.toDouble() ?? 0.0,
-      paymentDate: json['paymentDate'] as String? ?? '',
-    );
+      paymentDate: json['date'] as String? ?? '',
+    )..paymentId = json['paymentId'] as int? ?? 0;
 
 Map<String, dynamic> _$PaymentsDataToJson(PaymentsData instance) =>
     <String, dynamic>{
+      'paymentId': instance.paymentId,
       'receiptNo': instance.receiptNo,
       'amount': instance.amount,
-      'paymentDate': instance.paymentDate,
-      'paymentMode': instance.paymentMode,
-      'mobileNo': instance.mobileNo,
+      'date': instance.paymentDate,
+      'mode': instance.paymentMode,
+      'mobileNumber': instance.mobileNo,
     };

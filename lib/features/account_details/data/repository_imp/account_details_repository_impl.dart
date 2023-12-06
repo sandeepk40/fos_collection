@@ -255,30 +255,31 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
       //     await _accountDetailsApi.fetchPaymentHistory(
       //         hpaNumber: paymentHistoryRequestModel?.hpaNumber ?? "");
 
-      PaymentHistoryResponseModel response = PaymentHistoryResponseModel(status: "success", paymentHistoryData: PaymentHistoryData(
-        currentNACHMandateStatus: "Inactive",
-        paymentHistory: [
-          PaymentsData(
-            mobileNo: 9845634567,
-            paymentMode: "Cash",
-            receiptNo: 1004260261,
-            amount: 15000.00,
-            paymentDate: "05 Jan 2023"
-          ),
-          PaymentsData(
-              mobileNo: 9445634564,
-              paymentMode: "Cash",
-              receiptNo: 1004260262,
-              amount: 25000.00,
-              paymentDate: "05 Feb 2023"
-          ),
-        ]
-      ),);
+      PaymentHistoryResponseModel response = PaymentHistoryResponseModel(status: "success",
+        paymentHistoryData: [PaymentHistoryData(
+            currentNACHMandateStatus: false,
+            paymentHistory: [
+              PaymentsData(
+                  mobileNo: "9845634567",
+                  paymentMode: "Cash",
+                  receiptNo: "1004260261",
+                  amount: 15000.00,
+                  paymentDate: "05 Feb 2023"
+              ),
+              PaymentsData(
+                  mobileNo: "9445634564",
+                  paymentMode: "Cash",
+                  receiptNo: "1004260262",
+                  amount: 25000.00,
+                  paymentDate: "05 Jan 2023"
+              ),
+            ]
+        )],);
 
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
           return Result.success(mapPaymentHistoryEntity(
-              response.paymentHistoryData ?? PaymentHistoryData()));
+              response.paymentHistoryData?.first ?? PaymentHistoryData()));
         case APIStatus.failure:
           return Result.failure(ErrorResponse("", [""]));
       }
@@ -291,15 +292,18 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
       PaymentHistoryData paymentHistoryData) {
     return PaymentHistoryEntity(
         lastReceiptIssuedMobileNo:
-            "${paymentHistoryData.paymentHistory?.first.mobileNo}",
-        currentNACHMandateStatus: paymentHistoryData.currentNACHMandateStatus,
+            paymentHistoryData.paymentHistory?.first.mobileNo,
+        currentNACHMandateStatus:
+            (paymentHistoryData.currentNACHMandateStatus ?? false)
+                ? "Active"
+                : "Inactive",
         payments: paymentHistoryData.paymentHistory
             ?.map((e) => PaymentHistoryItemEntity(
-                receiptNo: "${e.receiptNo}",
+                receiptNo: e.receiptNo,
                 paymentDate: e.paymentDate,
                 paymentMode: e.paymentMode,
                 amount: e.amount,
-                mobileNo: "${e.mobileNo}"))
+                mobileNo: e.mobileNo))
             .toList());
   }
 }

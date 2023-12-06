@@ -40,7 +40,7 @@ void main() {
         MockAllocatedAccountsDbSource();
     final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
         AllocatedAccountsRepositoryImpl(
-            networkInfo: NetworkConnectivityInfo(),
+            networkInfo: MockNetworkConnectivityInfo(),
             allocatedAccountApi: mockAllocatedAccountSuccessApi,
             accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
@@ -48,13 +48,13 @@ void main() {
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
         create: (_) => accountsBloc,
-        child: const AllocatedAccountsPage(),
+        child: const AllocatedAccountsView(),
       ),
     );
     await tester.pumpWidget(widget);
     await tester.pumpAndSettle(const Duration(milliseconds: 200));
 
     //ChipFilterWidget
-    expect(find.byType(ChipFilterWidget),findsNothing);
+    expect(find.byType(ChipFilterWidget),findsWidgets);
   });
 }

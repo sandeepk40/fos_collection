@@ -28,7 +28,7 @@ class AllocatedAccountsPage extends StatelessWidget {
     return Scaffold(
       body: BlocProvider(
         create: (context) =>
-            AllocatedAccountsBloc()..add(GetAllocatedAccountsEvent()),
+            AllocatedAccountsBloc(),
         child: const AllocatedAccountsView(),
       ),
     );
@@ -48,6 +48,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
   @override
   void initState() {
     super.initState();
+    context.read<AllocatedAccountsBloc>().add(GetAllocatedAccountsEvent());
     _scrollController.addListener(_loadMoreData);
   }
 

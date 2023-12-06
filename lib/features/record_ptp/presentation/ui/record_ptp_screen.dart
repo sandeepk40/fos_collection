@@ -59,6 +59,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       key: const ValueKey("k_record_ptp_mom_scaffold"),
+      resizeToAvoidBottomInset:true,
       appBar: AppBarFullScreenWidget(
         titleWidget: Text(
           kRecordPtpMom,

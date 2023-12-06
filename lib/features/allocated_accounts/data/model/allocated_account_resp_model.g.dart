@@ -70,6 +70,7 @@ AllocatedAccountModel _$AllocatedAccountModelFromJson(
       disposalLossAmount:
           (json['disposalLossAmount'] as num?)?.toDouble() ?? 0.0,
       disposalLossDate: json['disposalLossDate'] as String? ?? '',
+      allocatedUser: json['allocatedUser'] as bool? ?? '',
     );
 
 Map<String, dynamic> _$AllocatedAccountModelToJson(
@@ -93,4 +94,5 @@ Map<String, dynamic> _$AllocatedAccountModelToJson(
       'currentDPD': instance.currentDPD,
       'accountStatus': instance.accountStatus,
       'disposalLossDate': instance.disposalLossDate,
+      'allocatedUser': instance.allocatedUser,
     };

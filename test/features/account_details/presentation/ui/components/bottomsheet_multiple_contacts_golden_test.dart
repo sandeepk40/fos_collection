@@ -44,81 +44,80 @@ void main() {
       segmentSubType: "",
       contactNumbers: numbers);
 
-  //TODO: Need to work
-  // testGoldens(
-  //   "Bottom Sheet for Multiple contacts",
-  //   (tester) async {
-  //     builder
-  //       ..addScenario(
-  //         "Bottom Sheet for Multiple contacts",
-  //         Container(
-  //           width: 450,
-  //           height: 500,
-  //           child: BorrowerContactWidget(entity, ContactActionItemType.call),
-  //         ),
-  //       );
-  //     await tester.pumpWidgetBuilder(builder.build(),
-  //         wrapper: materialAppWrapper(
-  //           theme: AppTheme.lightTheme,
-  //         ));
-  //
-  //     deviceBuilder
-  //       ..addScenario(
-  //           widget: Container(
-  //             width: 450,
-  //             height: 500,
-  //             child: BorrowerContactWidget(entity, ContactActionItemType.call),
-  //           ),
-  //           name: "Bottom Sheet for radio button onTap mobile number",
-  //           onCreate: (scenarioWidgetKey) async {
-  //             final finder = find.descendant(
-  //                 of: find.byKey(scenarioWidgetKey),
-  //                 matching: find.byType(Radio<String>));
-  //             await tester.tap(finder.first);
-  //             await tester.pump();
-  //             expect(finder, findsWidgets);
-  //           })
-  //       ..addScenario(
-  //           widget: Container(
-  //             width: 450,
-  //             height: 500,
-  //             child: BorrowerContactWidget(entity, ContactActionItemType.call),
-  //           ),
-  //           name: "Bottom Sheet for radio button onTap alternate mobile number",
-  //           onCreate: (scenarioWidgetKey) async {
-  //             final finder = find.descendant(
-  //                 of: find.byKey(scenarioWidgetKey),
-  //                 matching: find.byType(Radio<String>));
-  //             await tester.tap(finder.last);
-  //             await tester.pump();
-  //             expect(finder, findsWidgets);
-  //           })
-  //       ..addScenario(
-  //           widget: Container(
-  //             width: 450,
-  //             height: 500,
-  //             child: BorrowerContactWidget(entity, ContactActionItemType.call),
-  //           ),
-  //           name: "Bottom Sheet for Multiple contacts onTap",
-  //           onCreate: (scenarioWidgetKey) async {
-  //             final finder = find.descendant(
-  //                 of: find.byKey(scenarioWidgetKey),
-  //                 matching: find.byType(Radio<String>));
-  //             await tester.tap(finder.first);
-  //             await tester.pump();
-  //
-  //             final finder1 = find.descendant(
-  //                 of: find.byKey(scenarioWidgetKey),
-  //                 matching: find.byType(CustomButton),
-  //                 skipOffstage: true);
-  //             await tester.tap(finder1);
-  //             expect(finder1, findsOneWidget);
-  //             expect(finder, findsWidgets);
-  //           });
-  //
-  //     await tester.pumpDeviceBuilder(deviceBuilder);
-  //
-  //     await screenMatchesGolden(tester, "bottomsheet_multiple_contacts_golden");
-  //   },
-  // );
+  testGoldens(
+    "Bottom Sheet for Multiple contacts",
+    (tester) async {
+      builder
+        ..addScenario(
+          "Bottom Sheet for Multiple contacts",
+          Container(
+            width: 450,
+            height: 500,
+            child: BorrowerContactWidget(entity, ContactActionItemType.call),
+          ),
+        );
+      await tester.pumpWidgetBuilder(builder.build(),
+          wrapper: materialAppWrapper(
+            theme: AppTheme.lightTheme,
+          ));
+
+      deviceBuilder
+        ..addScenario(
+            widget: Container(
+              width: 450,
+              height: 500,
+              child: BorrowerContactWidget(entity, ContactActionItemType.call),
+            ),
+            name: "Bottom Sheet for radio button onTap mobile number",
+            onCreate: (scenarioWidgetKey) async {
+              final finder = find.descendant(
+                  of: find.byKey(scenarioWidgetKey),
+                  matching: find.byType(Radio<String>));
+              await tester.tap(finder.first);
+              await tester.pump();
+              expect(finder, findsWidgets);
+            })
+        ..addScenario(
+            widget: Container(
+              width: 450,
+              height: 500,
+              child: BorrowerContactWidget(entity, ContactActionItemType.call),
+            ),
+            name: "Bottom Sheet for radio button onTap alternate mobile number",
+            onCreate: (scenarioWidgetKey) async {
+              final finder = find.descendant(
+                  of: find.byKey(scenarioWidgetKey),
+                  matching: find.byType(Radio<String>));
+              await tester.tap(finder.last);
+              await tester.pump();
+              expect(finder, findsWidgets);
+            })
+        ..addScenario(
+            widget: Container(
+              width: 450,
+              height: 500,
+              child: BorrowerContactWidget(entity, ContactActionItemType.call),
+            ),
+            name: "Bottom Sheet for Multiple contacts onTap",
+            onCreate: (scenarioWidgetKey) async {
+              final finder = find.descendant(
+                  of: find.byKey(scenarioWidgetKey),
+                  matching: find.byType(Radio<String>));
+              await tester.tap(finder.first);
+              await tester.pump();
+
+              final finder1 = find.descendant(
+                  of: find.byKey(scenarioWidgetKey),
+                  matching: find.byType(CustomButton),
+                  skipOffstage: true);
+              await tester.tap(finder1);
+              expect(finder1, findsOneWidget);
+              expect(finder, findsWidgets);
+            });
+
+      await tester.pumpDeviceBuilder(deviceBuilder);
+
+      await screenMatchesGolden(tester, "bottomsheet_multiple_contacts_golden");
+    },
+  );
 }

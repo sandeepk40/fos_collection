@@ -1,3 +1,5 @@
+import "package:flutter/material.dart";
+
 int databaseSchemaVersion = 7;
 int kNextEightDays = 8;
 int kStartTime = 8;
@@ -8,6 +10,19 @@ int kAddCommentsMaxLength = 500;
 int kPleaseMentionedMaxLength = 50;
 int kAddCommentsMinLength = 5;
 int kAddMentionTextMinLength = 1;
+
+final GlobalKey<NavigatorState> homeNavigatorKey =
+GlobalKey<NavigatorState>(debugLabel: "homeNavigatorKey");
+final GlobalKey<NavigatorState> dispositionNavigatorKey =
+GlobalKey<NavigatorState>(debugLabel: "dispositionNavigatorKey");
+final GlobalKey<NavigatorState> paymentNavigatorKey =
+GlobalKey<NavigatorState>(debugLabel: "paymentNavigatorKey");
+final GlobalKey<NavigatorState> depositionNavigatorKey =
+GlobalKey<NavigatorState>(debugLabel: "depositionNavigatorKey");
+final GlobalKey<NavigatorState> moreNavigatorKey =
+GlobalKey<NavigatorState>(debugLabel: "moreNavigatorKey");
+final GlobalKey<NavigatorState> collectionGlobalNavigatorKey =
+GlobalKey<NavigatorState>(debugLabel: "collectionGlobalNavigatorKey");
 
 class LocalStorageKey {
   static const String lastAllocAccSyncDate = "fe_lastAllocAccSyncDate";

@@ -1,3 +1,5 @@
+import "dart:io";
+
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
@@ -137,7 +139,9 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
       case ContactActionItemType.call:
         {
           var parsedUrl = Uri.parse(kPhoneCallAction + selectedValue);
-          await launchUrl(parsedUrl);
+          if (!Platform.environment.containsKey('FLUTTER_TEST')) {
+            await launchUrl(parsedUrl);
+          }
         }
         break;
       case ContactActionItemType.whatsApp:

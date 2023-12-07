@@ -72,7 +72,7 @@ class _HomeScreenState extends State<HomeScreen> {
               },
               onlineVisibility: true,
               isOnline: state.userInfoEntity?.isOffline ?? false,
-              userName: state.userInfoEntity?.userDataEntity?.name,
+              userLoggedInName: state.userInfoEntity?.userDataEntity?.name,
               hasBellIcon: true,
               toggleVisibility: UserType.businessandcollection.userStatus,
               selectedToggle: [false, true],

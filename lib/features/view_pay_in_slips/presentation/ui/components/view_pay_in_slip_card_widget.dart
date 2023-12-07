@@ -76,14 +76,16 @@ class ViewPayInSlipCardWidget extends StatelessWidget {
                         ))
                   ],
                 ),
-                const SizedBox(height: Constants.kPadding4),
-                KeyValueWidget(
-                    "$kBank: ", viewPayInSlipEntity.placeOfDeposit ?? ""),
-                const SizedBox(height: Constants.kPadding4),
-                if ((viewPayInSlipEntity.reason ?? "").isNotEmpty) ...{
+                if ((viewPayInSlipEntity.placeOfDeposit ?? "").isNotEmpty) ...[
+                  const SizedBox(height: Constants.kPadding4),
+                  KeyValueWidget(
+                      "$kBank: ", viewPayInSlipEntity.placeOfDeposit ?? ""),
+                ],
+                if ((viewPayInSlipEntity.reason ?? "").isNotEmpty) ...[
+                  const SizedBox(height: Constants.kPadding4),
                   KeyValueWidget(
                       "$kReason: ", viewPayInSlipEntity.reason ?? ""),
-                }
+                ]
               ],
             ),
           ),

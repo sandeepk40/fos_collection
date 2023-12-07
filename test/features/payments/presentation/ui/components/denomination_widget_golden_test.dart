@@ -17,7 +17,7 @@ void main() {
       builder
         ..addScenario(
           "Denomination component ",
-          DenominationWidget(denominationList: [DenominationEntity(0, 0, 0)], onDeletePressed: () {  }, onValueChanged: (int ) {  },)
+          DenominationWidget(denominationList: [DenominationEntity("500", 0, 0)], onDeletePressed: (value) { }, onValueChanged: (int, value ) { }, onAddPressed: () { },)
         );
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: materialAppWrapper(

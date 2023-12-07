@@ -231,6 +231,7 @@ const kFollowUpScheduledFor = "Follow up scheduled for";
 //Payments
 const String kDenominationDetails = "Denomination details";
 const String kValue = "Value";
+const String kCount = "Count";
 const String kPlusAdd = "+ Add";
 
 

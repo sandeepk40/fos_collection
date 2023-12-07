@@ -8,95 +8,82 @@ import 'package:flutter/material.dart';
 import "../../../../../core/constants/app_strings.dart";
 import "../../../domain/entities/denomination_entity.dart";
 
-class DenominationWidget extends StatefulWidget {
-  late List<DenominationEntity> denominationList;
-  Function(int) onValueChanged;
-  Function() onDeletePressed;
+class DenominationWidget extends StatelessWidget {
+  late List<DenominationEntity>? denominationList;
+  Function(int,DenominationEntity) onValueChanged;
+  Function(String) onDeletePressed;
+  Function() onAddPressed;
 
   DenominationWidget({super.key, required this.denominationList,
     required this.onValueChanged,
-    required this.onDeletePressed});
-
-  @override
-  State<DenominationWidget> createState() => _DenominationWidgetState();
-}
-
-class _DenominationWidgetState extends State<DenominationWidget> {
+    required this.onDeletePressed,
+  required this.onAddPressed});
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children:[
-        Row(
-          children: [
-            Expanded(
-              child: Padding(
-              padding: const EdgeInsets.all(Constants.kPadding24),
-              child: Text(
-                kDenominationDetails, style: AppFonts.georamaRegular16,),
-      ),
-            ),
-          ],
+    return SingleChildScrollView(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children:[
+          Row(
+            children: [
+              Expanded(
+                child: Padding(
+                padding: const EdgeInsets.all(Constants.kPadding24),
+                child: Text(
+                  kDenominationDetails, style: AppFonts.georamaRegular16,),
         ),
-        ListView.builder(
-            shrinkWrap: true,
-          itemCount: widget.denominationList.length,
-          itemBuilder: (context, index) {
-            return _DenominationRow(key: ValueKey(index),
-              denominationEntity: widget.denominationList[index],
-               onValueChanged: (value){
-
+              ),
+            ],
+          ),
+          ListView.builder(
+              shrinkWrap: true,
+              physics: ScrollPhysics(),
+            itemCount: denominationList!.length,
+            itemBuilder: (context, index) {
+              return _DenominationRow(key: ValueKey(index),
+                index: index,
+                denominationEntity: denominationList![index],
+                 onValueChanged: (idx,value){
+                    onValueChanged(idx,value);
+                  },
+              onDeletePressed: (value){
+                  onDeletePressed(value);
+              },);
+            }),
+          Align(
+            alignment: Alignment.centerRight,
+            child: Padding(
+              padding: const EdgeInsets.all(Constants.kPadding8),
+              child: TextButton(
+                key: ValueKey("addNewDenominationItem"),
+                onPressed: () {
+                  onAddPressed.call();
                 },
-            onDeletePressed: (){
-
-            },);
-          }),
-        Align(
-          alignment: Alignment.centerRight,
-          child: Padding(
-            padding: const EdgeInsets.all(Constants.kPadding8),
-            child: TextButton(
-              key: ValueKey("addNewDenominationItem"),
-              onPressed: () {
-
-              },
-              child: Text(
-                kPlusAdd,
-                style: TextStyle(
-                    color: Colors.lightBlue,
-                    fontFamily: AppFonts.georamaMedium12.fontFamily,
-                    fontSize: AppFonts.georamaRegular16.fontSize),
+                child: Text(
+                  kPlusAdd,
+                  style: TextStyle(
+                      color: Colors.lightBlue,
+                      fontFamily: AppFonts.georamaMedium12.fontFamily,
+                      fontSize: AppFonts.georamaRegular16.fontSize),
+                ),
               ),
             ),
           ),
-        )
-      ]
+
+        ]
+      ),
     );
   }
-}
-class DashedLinePainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    double dashWidth = 9, dashSpace = 5, startX = 0;
-    final paint = Paint()
-      ..color = Colors.grey
-      ..strokeWidth = 1;
-    while (startX < size.width) {
-      canvas.drawLine(Offset(startX, 0), Offset(startX + dashWidth, 0), paint);
-      startX += dashWidth + dashSpace;
-    }
-  }
-
-  @override
-  bool shouldRepaint(CustomPainter oldDelegate) => false;
 }
 
 class _DenominationRow extends StatefulWidget {
   DenominationEntity denominationEntity;
-  Function(int) onValueChanged;
-  Function() onDeletePressed;
+  Function(int,DenominationEntity) onValueChanged;
+  Function(String) onDeletePressed;
+  int index;
   _DenominationRow({super.key,
+    required this.index,
     required this.denominationEntity,
     required this.onValueChanged,
     required this.onDeletePressed});
@@ -119,11 +106,17 @@ class _DenominationRowState extends State<_DenominationRow> {
     amountController.addListener(() {
 
             if(amountController.text.isNotEmpty) {
-              int total = int.parse(amountController.text) * listValues[widget.denominationEntity.valueIndex];
+              int total = int.parse(amountController.text) * listValues[list.indexOf(widget.denominationEntity.value)];
               totalAmountController.text = "$total";
+              widget.denominationEntity.total = total;
+              widget.denominationEntity.value = list[widget.index];
+              widget.denominationEntity.quantity = int.parse(amountController.text);
+              widget.onValueChanged(widget.index,widget.denominationEntity);
             }
     });
-    totalAmountController.text = "0";
+    amountController.text = widget.denominationEntity.quantity.toString() == "0" ? "" :
+    widget.denominationEntity.quantity.toString();
+    totalAmountController.text = widget.denominationEntity.total.toString();
   }
 
   @override
@@ -136,21 +129,23 @@ class _DenominationRowState extends State<_DenominationRow> {
               Expanded(
                 flex: 4,
                 child: DropdownWidget(dropdownItems: list,
-                    selectedItem: list[widget.denominationEntity.valueIndex],
+                    selectedItem: widget.denominationEntity.value,
                     labelText: kValue,
                     jsonKey: "fc_denomination",
                     isEditable: true,
                     onDropDownSelection: (value) {
-                      setState(() {
-
-                      });
+                     if(value!=null) {
+                       setState(() {
+                         widget.denominationEntity.value = value!;
+                       });
+                     }
                     }),
               ),
 
               Expanded(
                 flex: 4,
                 child: OutlinedTextFieldWidgetV2(hintText: "",
-                  labelText: kAmount,
+                  labelText: kCount,
                   textEditingController: amountController,
                   keyBoardType: TextInputType.number,
                 ),
@@ -158,7 +153,7 @@ class _DenominationRowState extends State<_DenominationRow> {
               Padding(
                 padding: EdgeInsets.only(top: 8, right: 8),
                 child: IconButton(
-                  key: ValueKey("k_back_button"),
+                  key: ValueKey("k_delete_button"),
                   icon: Icon(
                     FOSIcons.delete,
                     size: Constants.kSize20,
@@ -166,7 +161,7 @@ class _DenominationRowState extends State<_DenominationRow> {
                     semanticLabel: "deleteButton",
                   ),
                   onPressed: () {
-
+                    widget.onDeletePressed.call(widget.denominationEntity.value);
                   },
                 ),
               ),
@@ -180,7 +175,10 @@ class _DenominationRowState extends State<_DenominationRow> {
           ),
           SizedBox(height: Constants.kSize80,),
           Padding(
-            padding: const EdgeInsets.all(16.0),
+            padding: const EdgeInsets.only(top: Constants.kPadding24,
+                left: Constants.kPadding16,
+                right: Constants.kPadding16,
+                bottom: Constants.kPadding16),
             child: Row(
               children: List.generate(1000~/10, (index) => Expanded(
                 child: Container(

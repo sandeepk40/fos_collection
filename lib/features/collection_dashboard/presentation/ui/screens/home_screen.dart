@@ -43,6 +43,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: NewDashboardAppBar(
+        userLoggedInName: "",
         hasBellIcon: true,
         selectedToggle: [false, true],
         onPressed: widget.onToggleButtonTapped,

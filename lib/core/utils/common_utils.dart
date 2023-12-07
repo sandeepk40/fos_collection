@@ -27,6 +27,23 @@ class CommonUtils {
     }
   }
 
+  static ViewPayInSlipType getViewPayInSlipType(String type) {
+    switch (type) {
+      case kAll:
+        return ViewPayInSlipType.all;
+      case kCreated:
+        return ViewPayInSlipType.created;
+      case kRejected:
+        return ViewPayInSlipType.rejected;
+      case kPending:
+        return ViewPayInSlipType.pending;
+      case kCompleted:
+        return ViewPayInSlipType.completed;
+      default:
+        return ViewPayInSlipType.all;
+    }
+  }
+
   static List<String> convertImagesToBase64(List<XFile?>? listXFiles) {
     List<String> listImages = [];
     if (listXFiles != null && listXFiles.isNotEmpty) {
@@ -310,23 +327,6 @@ class CommonUtils {
       case DepositionChipFilterType.cheque:
         return kCheque;
 
-      default:
-        return kCash;
-    }
-  }
-
-  static String getViewPayInSlipType(ViewPayInSlipsType payInSlipsType) {
-    switch (payInSlipsType) {
-      case ViewPayInSlipsType.all:
-        return kAll;
-      case ViewPayInSlipsType.created:
-        return kCreated;
-      case ViewPayInSlipsType.rejected:
-        return kRejected;
-      case ViewPayInSlipsType.pending:
-        return kPending;
-      case ViewPayInSlipsType.completed:
-        return kCompleted;
       default:
         return kCash;
     }

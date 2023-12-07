@@ -374,3 +374,8 @@ const String kCreated = "Created";
 const String kRejected = "Rejected";
 const String kPending = "Pending";
 const String kCompleted = "Completed";
+
+const String kStatus = "Status";
+const String kTotalAmount = "Total amount";
+const String kBank = "Bank";
+const String kReason = "Reason";

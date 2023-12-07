@@ -7,17 +7,19 @@ import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 import '../../../../../core/collection_enums.dart';
 import '../../../../../core/constants/app_colors.dart';
+import "../../../../../core/constants/app_strings.dart";
 import '../../../../widgets/key_value_widget.dart';
+import "../../../domain/entities/view_pay_in_slip_entity.dart";
 
 class ViewPayInSlipCardWidget extends StatelessWidget {
   const ViewPayInSlipCardWidget({
     super.key,
-    this.payInSlipsType,
+    required this.viewPayInSlipEntity,
     this.onTapCard,
   });
 
-  final ViewPayInSlipsType? payInSlipsType;
   final Function()? onTapCard;
+  final ViewPayInSlipEntity viewPayInSlipEntity;
 
   @override
   Widget build(BuildContext context) {
@@ -41,29 +43,32 @@ class ViewPayInSlipCardWidget extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(right: Constants.kPadding48),
                   child: Text(
-                    "#75628889423937481",
+                    "#${viewPayInSlipEntity.payInSlipNo}",
                     style: AppFonts.georamaSemiBold14.copyWith(
                         color: context.getColor(AppColor.primary_dark_grey)),
                   ),
                 ),
                 const SizedBox(height: Constants.kPadding4),
                 KeyValueWidget(
-                  "Status: ",
-                  "Pending",
+                  "$kStatus: ",
+                  viewPayInSlipEntity.status,
                   isBold: true,
-                  color: context.getColor(AppColor.secondary_orange),
+                  color: viewPayInSlipEntity.statusColor,
                 ),
                 const SizedBox(height: Constants.kPadding8),
                 Row(
                   children: [
-                    KeyValueWidget("Total amount: ", "₹XXXXXX"),
-                    Spacer(),
+                    Expanded(
+                      child: KeyValueWidget("$kTotalAmount: ",
+                          "${viewPayInSlipEntity.totalAmount ?? 0.0}"),
+                    ),
+                    SizedBox(width: Constants.kSize8),
                     Padding(
                         padding: EdgeInsets.only(
                           right: Constants.kPadding20,
                         ),
                         child: Text(
-                          "24 May 2023",
+                          viewPayInSlipEntity.pisCreationDate ?? "",
                           style: AppFonts.georamaRegular10.copyWith(
                             color: context.getColor(AppColor.primary_dark_grey),
                           ),
@@ -72,10 +77,13 @@ class ViewPayInSlipCardWidget extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: Constants.kPadding4),
-                KeyValueWidget("Bank: ", "HDFC-CA-5700000466620"),
+                KeyValueWidget(
+                    "$kBank: ", viewPayInSlipEntity.placeOfDeposit ?? ""),
                 const SizedBox(height: Constants.kPadding4),
-                KeyValueWidget("Reason: ",
-                    "Pay-in slip & bank acknowledgement slip amount mismatch"),
+                if ((viewPayInSlipEntity.reason ?? "").isNotEmpty) ...{
+                  KeyValueWidget(
+                      "$kReason: ", viewPayInSlipEntity.reason ?? ""),
+                }
               ],
             ),
           ),

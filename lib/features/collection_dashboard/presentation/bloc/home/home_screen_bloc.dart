@@ -8,43 +8,37 @@ import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
 import "../../../../../network/network_service.dart";
-import "../../../../account_details/data/datasource/remote/account_details_api.dart";
 import "../../../../allocated_accounts/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "../../../../allocated_accounts/data/datasource/remote/allocated_account_api.dart";
 import "../../../../allocated_accounts/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "../../../../allocated_accounts/domain/entities/allocated_account_entity.dart";
 import "../../../../allocated_accounts/domain/entities/allocated_account_request_entity.dart";
 import "../../../../allocated_accounts/domain/repositories/allocated_accounts_repository.dart";
-import "../../../../record_ptp/domain/repositories/record_ptp_repository.dart";
-import "../../../data/datasource/remote/landing_collections_api.dart";
-import "../../../data/repository_impl/landing_collections_repository_impl.dart";
+import "../../../data/datasource/remote/user_info_api.dart";
+import "../../../data/repository_impl/user_info_repository_impl.dart";
 import "../../../domain/entities/home_screen_entity.dart";
-import "../../../domain/entities/landing_collections_entity.dart";
-import "../../../domain/repository/landing_collections_repository.dart";
+import "../../../domain/entities/user_info_entity.dart";
+import "../../../domain/repository/user_info_repository.dart";
 
 part "home_screen_event.dart";
 part "home_screen_state.dart";
 
 class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
-  late LandingCollectionRepository landingCollectionRepository;
+  late UserInfoRepository userInfoRepository;
   late AllocatedAccountsRepository accountListingRepository;
   HomeScreenEntity? homeScreenEntity = HomeScreenEntity();
   NetworkConnectivityInfo networkConnectivityInfo = NetworkConnectivityInfo();
-  LandingCollectionsEntity? landingCollectionsEntity =
-      LandingCollectionsEntity();
+  UserInfoEntity? userInfoEntity = UserInfoEntity();
   List<AllocatedAccountEntity> listAccounts = [];
 
   HomeScreenBloc(
-      {LandingCollectionRepository? landingCollectionRepository,
+      {UserInfoRepository? userInfoRepository,
       AllocatedAccountsRepository? accountListingRepo})
       : super(HomeScreenCompletedState(status: HomeScreenStatus.initial)) {
-    this.landingCollectionRepository = landingCollectionRepository ??
-        LandingCollectionsRepositoryImpl(
+    this.userInfoRepository = userInfoRepository ??
+        UserInfoRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
-            landingCollectionsApi:
-                LandingCollectionsApi(CollectionNetworkClient().dio),
-            accountDetailsApi:
-                AccountDetailsApi(CollectionNetworkClient().dio));
+            userInfoApi: UserInfoApi(CollectionNetworkClient().dio));
     accountListingRepository = accountListingRepo ??
         AllocatedAccountsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
@@ -92,12 +86,12 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
   FutureOr<void> _getLandingCollectionsData(GetLandingCollectionsEvent event,
       Emitter<HomeScreenCompletedState> emit) async {
     emit(state.copyWith(status: HomeScreenStatus.loading));
-    final Result<LandingCollectionsEntity> result =
-        await landingCollectionRepository.fetchLandingCollectionsData();
-    if (result is Success<LandingCollectionsEntity>) {
-      landingCollectionsEntity = result.data;
+    final Result<UserInfoEntity> result =
+        await userInfoRepository.fetchUserInfoData();
+    if (result is Success<UserInfoEntity>) {
+      userInfoEntity = result.data;
       _updateHomeScreenData(emit, HomeScreenStatus.success,
-          collectionsEntity: landingCollectionsEntity);
+          userInfoEntity: userInfoEntity);
     } else if (result is Fail) {
       handleFailure(emit, result as Fail);
     }
@@ -114,12 +108,12 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
       Emitter<HomeScreenCompletedState> emit, HomeScreenStatus status,
       {bool isSearchEnabled = false,
       String searchText = "",
-      LandingCollectionsEntity? collectionsEntity}) async {
+      UserInfoEntity? userInfoEntity}) async {
     emit(state.copyWith(
         listAccounts: listAccounts,
         isSearched: isSearchEnabled,
         status: status,
-        collectionsEntity: collectionsEntity,
+        userInfoEntity: userInfoEntity,
         searchText: searchText));
   }
 }

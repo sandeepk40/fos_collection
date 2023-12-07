@@ -1,26 +1,28 @@
 import "package:equatable/equatable.dart";
 
-class LandingCollectionsEntity with EquatableMixin {
-  final LandingCollectionsUserDataEntity? userDataEntity;
+enum UserType { business, collection, businessandcollection }
+
+class UserInfoEntity with EquatableMixin {
+  final UserDataEntity? userDataEntity;
   final List<String>? directReportsDataEntity;
   final List<String>? rolesDataDataEntity;
   final bool? isOffline;
   final int? roleCount;
 
-  LandingCollectionsEntity(
+  UserInfoEntity(
       {this.userDataEntity,
       this.directReportsDataEntity,
       this.rolesDataDataEntity,
       this.isOffline,
       this.roleCount});
 
-  LandingCollectionsEntity copyWith(
-      {LandingCollectionsUserDataEntity? userDataEntity,
+  UserInfoEntity copyWith(
+      {UserDataEntity? userDataEntity,
       List<String>? directReportsDataEntity,
       List<String>? rolesDataDataEntity,
       bool? isOffline,
       int? roleCount}) {
-    return LandingCollectionsEntity(
+    return UserInfoEntity(
         userDataEntity: userDataEntity ?? this.userDataEntity,
         directReportsDataEntity:
             directReportsDataEntity ?? this.directReportsDataEntity,
@@ -39,36 +41,30 @@ class LandingCollectionsEntity with EquatableMixin {
       ];
 }
 
-class LandingCollectionsUserDataEntity with EquatableMixin {
+class UserDataEntity with EquatableMixin {
   final String? empCode;
   final String? name;
   final String? designationCode;
   final String? branchCode;
   final String? mailId;
   final String? mobileNo;
-  final String? reportingTo;
-  final String? verticalCode;
 
-  LandingCollectionsUserDataEntity(
+  UserDataEntity(
       {this.empCode,
       this.name,
       this.designationCode,
       this.branchCode,
       this.mailId,
-      this.mobileNo,
-      this.reportingTo,
-      this.verticalCode});
+      this.mobileNo});
 
-  LandingCollectionsUserDataEntity copyWith({String? name}) {
-    return LandingCollectionsUserDataEntity(
+  UserDataEntity copyWith({String? name}) {
+    return UserDataEntity(
         empCode: empCode,
         name: name ?? this.name,
         designationCode: designationCode,
         branchCode: branchCode,
         mailId: mailId,
-        mobileNo: mobileNo,
-        reportingTo: reportingTo,
-        verticalCode: verticalCode);
+        mobileNo: mobileNo);
   }
 
   @override
@@ -79,7 +75,5 @@ class LandingCollectionsUserDataEntity with EquatableMixin {
         branchCode,
         mailId,
         mobileNo,
-        reportingTo,
-        verticalCode
       ];
 }

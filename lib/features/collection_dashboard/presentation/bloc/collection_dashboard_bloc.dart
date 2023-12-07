@@ -38,7 +38,7 @@ class CollectionDashboardBloc
       if (event is TabChangeEvent) {
         emit(state.copyWith(
             tabIndex: event.tabIndex,
-            isOffline: await this.connectivityInfo.isConnected()
+            isOffline: await getNetworkStatus()
         ));
       }
     });
@@ -55,5 +55,9 @@ class CollectionDashboardBloc
       await this.ptpmomMasterDataRepository.fetchPtpMomConfigurationsData();
       emit(state.copyWith(status: CollectionDashboardStatus.loaded));
     });
+  }
+
+  Future<bool> getNetworkStatus() async{
+    return NetworkConnectivityInfo().isConnected();
   }
 }

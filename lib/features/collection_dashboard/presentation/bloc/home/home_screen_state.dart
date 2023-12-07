@@ -22,13 +22,13 @@ class HomeScreenCompletedState extends HomeScreenState {
       {this.listAccounts = const [],
       this.searchText = "",
       this.isSearched = false,
-      this.collectionsEntity,
+      this.userInfoEntity,
       this.errorMessage = "",
       this.status = HomeScreenStatus.none});
   final List<AllocatedAccountEntity> listAccounts;
   final bool isSearched;
   final String searchText;
-  final LandingCollectionsEntity? collectionsEntity;
+  final UserInfoEntity? userInfoEntity;
   final String errorMessage;
   final HomeScreenStatus status;
 
@@ -36,14 +36,14 @@ class HomeScreenCompletedState extends HomeScreenState {
       {List<AllocatedAccountEntity>? listAccounts,
       bool? isSearched,
       String? searchText,
-      LandingCollectionsEntity? collectionsEntity,
+      UserInfoEntity? userInfoEntity,
       String? errorMessage,
       HomeScreenStatus? status}) {
     return HomeScreenCompletedState(
         listAccounts: listAccounts ?? this.listAccounts,
         isSearched: isSearched ?? this.isSearched,
         searchText: searchText ?? this.searchText,
-        collectionsEntity: collectionsEntity ?? this.collectionsEntity,
+        userInfoEntity: userInfoEntity ?? this.userInfoEntity,
         errorMessage: errorMessage ?? this.errorMessage,
         status: status ?? this.status);
   }
@@ -53,7 +53,7 @@ class HomeScreenCompletedState extends HomeScreenState {
         listAccounts,
         isSearched,
         searchText,
-        collectionsEntity,
+        userInfoEntity,
         errorMessage,
         status
       ];

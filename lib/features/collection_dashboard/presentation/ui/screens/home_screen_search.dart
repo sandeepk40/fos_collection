@@ -9,6 +9,7 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 
 import "../../../../../core/components/custom_loading_indicator.dart";
+import "../../../../../core/components/no_data_found_widget.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../account_details/presentation/ui/accounts_details_screen.dart";
@@ -97,7 +98,7 @@ class HomeScreenSearch extends StatelessWidget {
               ],
             );
           } else {
-            return _NoDataFoundWidget(
+            return NoDataFoundWidget(
               searchText: state.searchText,
             );
           }
@@ -161,10 +162,7 @@ class AccountsListSearchWidget extends StatelessWidget {
           primaryButtonTitle: kRecordPtpMom,
           secondaryButtonTitle: kPayment,
           onPrimaryButtonClick: () {
-            Navigator.push(context, MaterialPageRoute(builder: (context) {
-              return RecordPtpScreen(
-                  hpaNumber: hpaNumber, isFromLandingPageSearch: true);
-            }));
+            Navigator.pop(context);
           },
           onSecondaryButtonClick: () {
             Navigator.pop(context);
@@ -176,39 +174,6 @@ class AccountsListSearchWidget extends StatelessWidget {
         );
       },
       barrierDismissible: false,
-    );
-  }
-}
-
-class _NoDataFoundWidget extends StatelessWidget {
-  final String? searchText;
-  const _NoDataFoundWidget({this.searchText});
-
-  @override
-  Widget build(BuildContext context) {
-    final noRecFoundMsg = (searchText != null && searchText!.isNotEmpty)
-        ? "${AllocatedAccountsConstants.kNoResultFound} $searchText"
-        : "${AllocatedAccountsConstants.kNoRecordFound}";
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Image.asset(
-            context.getAsset(AppAsset.searching_database),
-            package: "dls",
-          ),
-          Padding(
-            padding: const EdgeInsets.only(
-                top: Constants.kPadding16,
-                left: Constants.kPadding8,
-                right: Constants.kPadding8),
-            child: Text(
-              noRecFoundMsg,
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

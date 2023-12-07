@@ -2,6 +2,8 @@ import "package:dls/assets/constants.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/new_dashboard_appbar_widget.dart";
 import "package:dls/widgets/toggle_button/toggle_widget.dart";
+import "../../../../../core/extensions/enum_extensions.dart";
+import "../../../domain/entities/user_info_entity.dart";
 import "home_screen_search.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";
@@ -68,9 +70,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 }));
               },
               onlineVisibility: true,
-              isOnline: state.collectionsEntity?.isOffline ?? false,
-              userName: state.collectionsEntity?.userDataEntity?.name,
+              isOnline: state.userInfoEntity?.isOffline ?? false,
+              userName: state.userInfoEntity?.userDataEntity?.name,
               hasBellIcon: true,
+              toggleVisibility: UserType.businessandcollection.userStatus,
               selectedToggle: [false, true],
               onPressed: widget.onToggleButtonTapped,
               onBellIconClick: () {},

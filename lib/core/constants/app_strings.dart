@@ -366,6 +366,8 @@ const String kPayment = "Payment";
 const String kDeposition = "Deposition";
 const String kMore = "More";
 const String kNoResultsFoundFor = "No Results Found for";
+const String kSelectOneTask = "Select one Task";
+const String kMenuIconLabel = "menuIcon";
+const String kBackButtonLabel = "backButton";
 const String kRaise_a_Ticket = "Raise a Ticket";
 const String kAdd_Address = "Add address";
-

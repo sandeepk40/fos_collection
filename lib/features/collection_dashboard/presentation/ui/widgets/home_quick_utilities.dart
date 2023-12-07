@@ -33,9 +33,9 @@ class QuickUtilitiesDetails extends StatelessWidget {
   final Function onPressedTile;
   final List<QuickUtilitiesModel> list = [
     QuickUtilitiesModel(
-        title: kFeTracking, imageName: "location"),
-    QuickUtilitiesModel(
         title: kMyListOfAccounts, imageName: "note"),
+    QuickUtilitiesModel(
+        title: kFeTracking, imageName: "location"),
     QuickUtilitiesModel(
         title: kMyCalendar, imageName: "calender", badgeCount: "5"),
   ];

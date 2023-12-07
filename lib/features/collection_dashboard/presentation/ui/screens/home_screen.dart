@@ -1,16 +1,21 @@
 import "package:dls/assets/constants.dart";
 import "package:dls/fonts/app_fonts.dart";
-import "package:flutter/cupertino.dart";
-import "../../../../../core/constants/app_constants.dart";
+import "package:dls/widgets/appbar/new_dashboard_appbar_widget.dart";
+import "package:dls/widgets/toggle_button/toggle_widget.dart";
+import "../../../../../core/extensions/enum_extensions.dart";
+import "../../../domain/entities/user_info_entity.dart";
+import "home_screen_search.dart";
+import "package:network/utils/connectivity_info.dart";
+import "package:storage/storage_manager.dart";
+import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../../core/utils/common_utils.dart";
 import "../../../../allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
-import "../../bloc/collection_dashboard_bloc.dart";
-import "../widgets/home_my_activity.dart";
+import "../../../../widgets/offline_widget.dart";
 import "../widgets/home_quick_utilities.dart";
-import "package:dls/widgets/appbar/new_dashboard_appbar_widget.dart";
 import "../../bloc/home/home_screen_bloc.dart";
 
 class HomeScreen extends StatefulWidget {
@@ -35,62 +40,224 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   void initState() {
-    context.read<HomeScreenBloc>().add(GetNetworkStatus());
     super.initState();
+    context.read<HomeScreenBloc>().add(GetLandingCollectionsEvent());
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: NewDashboardAppBar(
-        userLoggedInName: "",
-        hasBellIcon: true,
-        selectedToggle: [false, true],
-        onPressed: widget.onToggleButtonTapped,
-      ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Expanded(
-              child: Container(
-                decoration: BoxDecoration(
-                    border: Border.all(color: AppColors.primaryDarkBlack)),
-                child: Center(
-                    child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text("Udaan Logo Home Screen",
-                        style: AppFonts.georamaSemiBold16),
-                    Text("Under Construction",
-                        style: AppFonts.georamaRegular14),
-                  ],
-                )),
-              ),
+    return BlocConsumer<HomeScreenBloc, HomeScreenCompletedState>(
+      listener: (context, state) {
+        if (state.status == HomeScreenStatus.failure) {
+          CommonUtils.showSnackBar(state.errorMessage, context);
+        }
+      },
+      builder: (context, state) {
+        if (state.status == HomeScreenStatus.initial ||
+            state.status == HomeScreenStatus.loading) {
+          return const CustomLoadingIndicator();
+        } else if (state.status == HomeScreenStatus.failure) {
+          return const SizedBox();
+        } else {
+          return Scaffold(
+            appBar: NewDashboardAppBar(
+              hasSearchIcon: true,
+              onSearchIconClick: () {
+                Navigator.push(context, MaterialPageRoute(builder: (context) {
+                  return BlocProvider(
+                      create: (context) =>
+                          HomeScreenBloc()..add(HomeSearchIconTapEvent()),
+                      child: HomeScreenSearch(isHomeScreen: true));
+                }));
+              },
+              onlineVisibility: true,
+              isOnline: state.userInfoEntity?.isOffline ?? false,
+              userLoggedInName: state.userInfoEntity?.userDataEntity?.name,
+              hasBellIcon: true,
+              toggleVisibility: UserType.businessandcollection.userStatus,
+              selectedToggle: [false, true],
+              onPressed: widget.onToggleButtonTapped,
+              onBellIconClick: () {},
             ),
-            const SizedBox(height: Constants.kSize16),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            body: Column(
               children: [
-                const QuickUtilitiesHeader(),
                 const SizedBox(height: Constants.kSize16),
-                QuickUtilitiesDetails(
-                  onPressedTile: (index) {
-                    collectionGlobalNavigatorKey.currentState
-                        ?.push(MaterialPageRoute(builder: (context) {
-                      return AllocatedAccountsPage();
-                    }));
+                FutureBuilder<bool>(
+                  future: NetworkConnectivityInfo().isConnected(),
+                  builder: (context, snapshot) {
+                    if (snapshot.connectionState == ConnectionState.waiting) {
+                      return const SizedBox();
+                    } else if (snapshot.hasError) {
+                      return const SizedBox();
+                    } else {
+                      return snapshot.requireData
+                          ? const SizedBox()
+                          : OfflineWidget(localStorage: Storage.localManager);
+                    }
                   },
                 ),
-                const SizedBox(height: Constants.kSize16),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: Constants.kPadding20,
+                        vertical: Constants.kPadding10),
+                    child: Column(
+                      children: [
+                        Expanded(
+                          child: Container(
+                            decoration: BoxDecoration(
+                                border: Border.all(
+                                    color: AppColors.primaryDarkBlack)),
+                            child: Center(
+                                child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text("Udaan Logo Home Screen",
+                                    style: AppFonts.georamaSemiBold16),
+                                Text("Under Construction",
+                                    style: AppFonts.georamaRegular14),
+                              ],
+                            )),
+                          ),
+                        ),
+                        const SizedBox(height: Constants.kSize16),
+                        const QuickUtilitiesHeader(),
+                        const SizedBox(height: Constants.kSize16),
+                        QuickUtilitiesDetails(
+                          onPressedTile: (index) {
+                            if (index == 0) {
+                              Navigator.push(context,
+                                  MaterialPageRoute(builder: (context) {
+                                return AllocatedAccountsPage();
+                              }));
+                            }
+                          },
+                        ),
+                        const SizedBox(height: Constants.kSize16),
+                      ],
+                    ),
+                  ),
+                ),
               ],
-            )
-          ],
-        ),
-      ),
+            ),
+          );
+        }
+      },
     );
+
+    //TODO: Uncomment in sprint 3
+    // return Scaffold(
+    //   backgroundColor: Colors.grey.shade100,
+    //   appBar: AppBar(
+    //     title: BlocBuilder<HomeScreenBloc, HomeScreenState>(
+    //         builder: (context, state) {
+    //       if (state is HomeScreenCompletedState) {
+    //         return Text(state.homeScreenEntity.title!,
+    //             style: TextStyle(
+    //                 fontSize: Constants.kSize24,
+    //                 color: AppColors.primaryDarkGrey));
+    //       }
+    //       return Text("One Mahindra",
+    //           style: TextStyle(
+    //               fontSize: Constants.kSize24,
+    //               color: AppColors.primaryDarkGrey));
+    //     }),
+    //     actions: <Widget>[
+    //       IconButton(
+    //         icon: const Icon(Icons.search),
+    //         color: AppColors.primaryLightGrey1, //TODO homePageTextColor
+    //         onPressed: () {},
+    //       ),
+    //       IconButton(
+    //         icon: const Icon(Icons.notifications_none_outlined),
+    //         color: AppColors.primaryLightGrey1, //TODO homePageTextColor
+    //         onPressed: () {
+    //           Navigator.push(
+    //               context, MaterialPageRoute(builder: (context) => Home()));
+    //         },
+    //       ),
+    //     ],
+    //     backgroundColor: AppColors.primaryBackgroundWhite,
+    //     centerTitle: false,
+    //     leadingWidth: 0.0,
+    //   ),
+    //   body: SingleChildScrollView(
+    //     child: Wrap(
+    //       spacing: Constants.kSize15,
+    //       children: [
+    //         BlocBuilder<HomeScreenBloc, HomeScreenState>(
+    //             builder: (context, state) {
+    //           if (state is HomeScreenCompletedState) {
+    //             return HomeSecondHeader(
+    //               title: "Hi, Swapnil",
+    //               isOffline: !state.homeScreenEntity.isOffline!,
+    //               roleCount: state.homeScreenEntity.roleCount!,
+    //             );
+    //           }
+    //           return HomeSecondHeader(
+    //             title: "Hi, Swapnil",
+    //             isOffline: false,
+    //             roleCount: 1,
+    //           );
+    //         }),
+    //         const HomePerformanceHeader(
+    //           incentive: "₹ 10,000",
+    //           collectionEfficiency: 2.0,
+    //           cdEfficiency: 2.0,
+    //           forwardFlow: 2.0,
+    //           mobValue: 2.0,
+    //         ),
+    //         HomePerformanceCard(),
+    //         Padding(
+    //           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+    //           child: Wrap(
+    //             runSpacing: Constants.kSize15,
+    //             children: [
+    //               const HeaderTitleWidget(),
+    //               LayoutBuilder(
+    //                 builder: (context, constraints) {
+    //                   return SizedBox(
+    //                     height: 90,
+    //                     child: ListView.builder(
+    //                       scrollDirection: Axis.horizontal,
+    //                       itemCount: 8,
+    //                       itemBuilder: (context, index) {
+    //                         final tileColor = index < (tileColors.length - 1)
+    //                             ? tileColors[index]
+    //                             : AppColors.primaryBlack;
+    //                         return MyTaskTileWidget(
+    //                           constraints: constraints,
+    //                           tileColor: tileColor,
+    //                         );
+    //                       },
+    //                     ),
+    //                   );
+    //                 },
+    //               ),
+    //               const MyActivityHeader(),
+    //               MyActivityDetails(),
+    //               const QuickUtilitiesHeader(),
+    //               QuickUtilitiesDetails(
+    //                 onPressedTile: (index) {
+    //                   Navigator.push(context,
+    //                       MaterialPageRoute(builder: (context) {
+    //                     return AllocatedAccountsPage();
+    //                   }));
+    //                 },
+    //               ),
+    //               const SizedBox(height: 30),
+    //             ],
+    //           ),
+    //         ),
+    //       ],
+    //     ),
+    //   ),
+    // );
   }
+}
+
+Future<bool> getNetworkStatus() async {
+  return NetworkConnectivityInfo().isConnected();
 }
 
 class HomePerformanceHeader extends StatelessWidget {
@@ -354,23 +521,11 @@ class HomeSecondHeader extends StatelessWidget {
             ]),
           ),
           Visibility(
-              visible: roleCount > 1,
-              child: CupertinoSegmentedControl(
-                  padding: const EdgeInsets.all(10),
-                  groupValue: selectedRole,
-                  selectedColor: AppColors.primaryLightRed1,
-                  unselectedColor: AppColors.primaryWhite,
-                  borderColor: Colors.black,
-                  children: const {
-                    0: SegmentTextWidget(title: "Business"),
-                    1: SegmentTextWidget(title: "Collection"),
-                  },
-                  onValueChanged: (groupValue) {
-                    // setState(() {
-                    //   selectedRole = groupValue;
-                    // }
-                    // );
-                  }))
+            visible: roleCount > 1,
+            child: ToggleButtonWidget(
+                selectedToggle: [true, false],
+                onToggleSelectioncallback: (num) {}),
+          )
         ],
       ),
     );

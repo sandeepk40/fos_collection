@@ -155,6 +155,7 @@ class ImageGalleryWidget extends StatelessWidget {
       children: [
         imageList.length < 2
             ? Card(
+                color: AppColors.primaryWhite,
                 elevation: Constants.kElevation4,
                 child: Column(
                   children: [
@@ -203,6 +204,7 @@ class ImageGalleryWidget extends StatelessWidget {
                 physics: ScrollPhysics(),
                 itemBuilder: (BuildContext context, int index) {
                   return Card(
+                      color: AppColors.primaryWhite,
                       elevation: Constants.kElevation4,
                       child: Wrap(
                         children: [
@@ -213,7 +215,7 @@ class ImageGalleryWidget extends StatelessWidget {
                                     const EdgeInsets.all(Constants.kPadding8),
                                 child: Text(
                                   title,
-                                  style: AppFonts.georamaRegular12,
+                                  style: AppFonts.georamaRegular16,
                                 ),
                               ),
                             ),
@@ -252,10 +254,12 @@ class ImageGalleryWidget extends StatelessWidget {
         ),
         GestureDetector(
           onTap: () {
-            if (isCameraOnly!) {
-              onImageButtonPressed!(context, ImageSource.camera);
-            } else {
-              onCaptureImageCLicked(context);
+            if (imageList.length < 4) {
+              if (isCameraOnly!) {
+                onImageButtonPressed!(context, ImageSource.camera);
+              } else {
+                onCaptureImageCLicked(context);
+              }
             }
           },
           child: imageList.length < 4

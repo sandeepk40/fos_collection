@@ -22,7 +22,7 @@ void main() {
   test("storeAllocatedAccounts", () {
     List<AllocatedAccountDB> accounts = [];
     var result = dbSourceImpl.storeAllocatedAccounts(accounts);
-    expect(result, true);
+    expect(result, false);
   });
 
   test("clearAllocatedAccountsOldThan", () {

@@ -94,6 +94,7 @@ const String kTenure = "Tenure (months)";
 const String kRate = "Rate (%)";
 const String kTotal = "Total";
 const String kRCNoSerialNo = "RC no./Serial no.";
+const String kMakeAndModel = "Make and model";
 const String kRCUpdated = "RC updated";
 const String kColorOfVehicle = "Colour of vehicle";
 const String kManufacturingYear = "Manufacturing year";
@@ -379,3 +380,6 @@ const String kStatus = "Status";
 const String kTotalAmount = "Total amount";
 const String kBank = "Bank";
 const String kReason = "Reason";
+const String kRaise_a_Ticket = "Raise a Ticket";
+const String kAdd_Address = "Add address";
+

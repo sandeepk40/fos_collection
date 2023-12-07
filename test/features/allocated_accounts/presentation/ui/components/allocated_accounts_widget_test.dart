@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import "package:fos_collection/features/account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
 import "package:fos_collection/features/account_filter/data/repository_imp/allocated_accounts_filters_repository_impl.dart";
 import "package:fos_collection/features/account_filter/domain/repositories/allocated_accounts_filters_repository.dart";
+import "package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart";
 import "package:fos_collection/features/allocated_accounts/data/datasource/remote/allocated_account_api.dart";
 import "package:fos_collection/features/allocated_accounts/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "package:fos_collection/features/allocated_accounts/domain/repositories/allocated_accounts_repository.dart";
@@ -33,7 +34,8 @@ void main() {
         filterApi, mockFiltersDbDataSource);
   });
 
-  testWidgets('Allocated Accounts - Listing Page', (WidgetTester tester) async {
+  testWidgets('Allocated Accounts - Listing Page with Data',
+      (WidgetTester tester) async {
     final MockAllocatedAccountSuccessApi mockAllocatedAccountSuccessApi =
         MockAllocatedAccountSuccessApi();
     final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
@@ -44,7 +46,34 @@ void main() {
             allocatedAccountApi: mockAllocatedAccountSuccessApi,
             accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
-    final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(accountsRepositoryImpl,filterRepositoryImpl);
+    final AllocatedAccountsBloc accountsBloc =
+        AllocatedAccountsBloc(accountsRepositoryImpl, filterRepositoryImpl);
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<AllocatedAccountsBloc>(
+        create: (_) => accountsBloc,
+        child: const AllocatedAccountsView(),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    //ChipFilterWidget
+    expect(find.byType(ChipFilterWidget), findsWidgets);
+  });
+  testWidgets('Allocated Accounts - Listing Page with No Data',
+      (WidgetTester tester) async {
+    final MockAllocatedAccountNoResponseApi mockAllocatedAccountsApi =
+        MockAllocatedAccountNoResponseApi();
+    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
+        MockAllocatedAccountsDbSource();
+    final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
+        AllocatedAccountsRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            allocatedAccountApi: mockAllocatedAccountsApi,
+            accountListingDbDataSource: mockAllocatedAccountsDbSource);
+
+    final AllocatedAccountsBloc accountsBloc =
+        AllocatedAccountsBloc(accountsRepositoryImpl, filterRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
         create: (_) => accountsBloc,
@@ -55,6 +84,37 @@ void main() {
     await tester.pumpAndSettle(const Duration(milliseconds: 200));
 
     //ChipFilterWidget
-    expect(find.byType(ChipFilterWidget),findsWidgets);
+    expect(find.text("No records found"), findsWidgets);
+    //expect(find.byText(ChipFilterWidget),findsWidgets);
   });
+  testWidgets('Allocated Accounts - Listing Page - Collection Chip Tapped',
+          (WidgetTester tester) async {
+        final MockAllocatedAccountSuccessApi mockAllocatedAccountSuccessApi =
+        MockAllocatedAccountSuccessApi();
+        final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
+        MockAllocatedAccountsDbSource();
+        final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
+        AllocatedAccountsRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            accountListingDbDataSource: mockAllocatedAccountsDbSource);
+
+        final AllocatedAccountsBloc accountsBloc =
+        AllocatedAccountsBloc(accountsRepositoryImpl, filterRepositoryImpl);
+        final TestableWidgetWrapper widget = TestableWidgetWrapper(
+          childWidget: BlocProvider<AllocatedAccountsBloc>(
+            create: (_) => accountsBloc,
+            child: const AllocatedAccountsView(),
+          ),
+        );
+        await tester.pumpWidget(widget);
+        await tester.pumpAndSettle(const Duration(milliseconds: 200));
+        //ChipFilterWidget
+        expect(find.byType(ChipFilterWidget), findsWidgets);
+        await tester.tap(find.text("Open PTP"));
+        await tester.pumpAndSettle();
+        //TODO Check result and count
+        expect(find.byType(ChipFilterWidget), findsWidgets);
+
+      });
 }

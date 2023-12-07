@@ -4,7 +4,7 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:flutter/material.dart";
-import "package:fos_collection/features/deposition/presentation/ui/components/deposition_screen_card_widget.dart";
+import "components/deposition_screen_card_widget.dart";
 import "../../../../core/extensions/enum_extensions.dart";
 import "../../../../core/utils/common_utils.dart";
 import "components/chip_filter_list_widget.dart";
@@ -51,12 +51,16 @@ class DepositionScreen extends StatelessWidget {
           },
         ),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(Constants.kPadding16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.max,
+        children: [
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.only(
+                  top: Constants.kPadding16,
+                  left: Constants.kPadding10,
+                  right: Constants.kPadding10),
               child: CustomChipFilterListWidget(
                 onChipSelectionCallback: (val) {
                   //TODO: show list depending on payment mode (val)
@@ -68,15 +72,23 @@ class DepositionScreen extends StatelessWidget {
                     .toList(),
               ),
             ),
-            Expanded(
-                flex: 9,
-                child: ListView.builder(
-                    itemCount: 10,
-                    itemBuilder: (context, index) {
-                      return DepositionScreenCardWidget();
-                    }))
-          ],
-        ),
+          ),
+          Expanded(
+            flex: 9,
+            child: ListView.builder(
+              itemCount: 10,
+              itemBuilder: (context, index) {
+                return Container(
+                  margin: const EdgeInsets.only(
+                      left: Constants.kPadding16,
+                      right: Constants.kPadding16,
+                      bottom: Constants.kPadding16),
+                  child: DepositionScreenCardWidget(),
+                );
+              },
+            ),
+          ),
+        ],
       ),
     );
   }

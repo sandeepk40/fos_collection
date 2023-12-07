@@ -1,3 +1,3 @@
 abstract class OutboundSyncEvent {
-  void execute();
+  Future<void> execute({required String hpaNumber});
 }

@@ -1,9 +1,12 @@
 import "../datasource/outbound_sync_event_db_source_impl.dart";
+import "../models/outbound_sync_event_db.dart";
+import "../models/record_ptp_db.dart";
 import "outbound_sync_event.dart";
 import "payment_outbound_sync_event.dart";
 import "ptp_outbound_sync_event.dart";
+import "../models/record_payment_db.dart";
 
-class OutboundSyncManagerImpl implements OutboundSyncEvent {
+class OutboundSyncManagerImpl {
   late OutboundSyncEvent ptpOutboundSyncEvent;
   late OutboundSyncEvent paymentOutboundSyncEvent;
   late OutboundSyncEventDBSource dbSource;
@@ -20,7 +23,6 @@ class OutboundSyncManagerImpl implements OutboundSyncEvent {
     this.dbSource = dbSource ?? OutboundSyncEventDBSourceImpl();
   }
 
-  @override
   Future<void> execute() async {
     // Synchronization is in progress
     if (isStartSync) {
@@ -33,19 +35,18 @@ class OutboundSyncManagerImpl implements OutboundSyncEvent {
 
   Future<void> _startedSync() async {
     // check is there any pending hpa number available
-
+    List<OutboundSyncEventDB> pendingSyncEvents = dbSource.getAllSyncEvents();
     // start iteration to get hpa number
-
-    // check to if we can start ptp sync
-
-    // start all ptp sync for specific hpa number
-
-    // check to if we can start payment sync
-
-    // start all payment sync for specific hpa number
-
-    // check to delete outbound sync record if all event sync without any failure
-
+    for (var element in pendingSyncEvents) {
+      // start all ptp sync for specific hpa number
+      ptpOutboundSyncEvent.execute(hpaNumber: element.hpaNo);
+      // start all payment sync for specific hpa number
+      paymentOutboundSyncEvent.execute(hpaNumber: element.hpaNo);
+      // check to delete outbound sync record if all event sync without any failure
+    }
     // end iteration to get hpa number
   }
+
+
+
 }

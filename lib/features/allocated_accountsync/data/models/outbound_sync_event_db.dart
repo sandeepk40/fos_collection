@@ -7,9 +7,8 @@ part "outbound_sync_event_db.g.dart";
 @RealmModel()
 class _OutboundSyncEventDB {
   @PrimaryKey()
-  late ObjectId id;
-
   late String hpaNo;
+
   late List<$RecordPtpDB> ptpRecords;
   late List<$RecordPaymentDB> paymentRecords;
 }

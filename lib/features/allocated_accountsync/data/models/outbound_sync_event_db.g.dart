@@ -9,12 +9,10 @@ part of 'outbound_sync_event_db.dart';
 class OutboundSyncEventDB extends _OutboundSyncEventDB
     with RealmEntity, RealmObjectBase, RealmObject {
   OutboundSyncEventDB(
-    ObjectId id,
     String hpaNo, {
     Iterable<RecordPtpDB> ptpRecords = const [],
     Iterable<RecordPaymentDB> paymentRecords = const [],
   }) {
-    RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'hpaNo', hpaNo);
     RealmObjectBase.set<RealmList<RecordPtpDB>>(
         this, 'ptpRecords', RealmList<RecordPtpDB>(ptpRecords));
@@ -23,11 +21,6 @@ class OutboundSyncEventDB extends _OutboundSyncEventDB
   }
 
   OutboundSyncEventDB._();
-
-  @override
-  ObjectId get id => RealmObjectBase.get<ObjectId>(this, 'id') as ObjectId;
-  @override
-  set id(ObjectId value) => RealmObjectBase.set(this, 'id', value);
 
   @override
   String get hpaNo => RealmObjectBase.get<String>(this, 'hpaNo') as String;
@@ -64,8 +57,7 @@ class OutboundSyncEventDB extends _OutboundSyncEventDB
     RealmObjectBase.registerFactory(OutboundSyncEventDB._);
     return const SchemaObject(
         ObjectType.realmObject, OutboundSyncEventDB, 'OutboundSyncEventDB', [
-      SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
-      SchemaProperty('hpaNo', RealmPropertyType.string),
+      SchemaProperty('hpaNo', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('ptpRecords', RealmPropertyType.object,
           linkTarget: 'RecordPtpDB', collectionType: RealmCollectionType.list),
       SchemaProperty('paymentRecords', RealmPropertyType.object,

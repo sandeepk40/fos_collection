@@ -34,3 +34,8 @@ class LocalStorageKey {
   static const String inProgressAllocAccCurrentPageNumber =
       "fe_inProgressAllocAccCurrentPageNumber";
 }
+
+class DbConstants {
+  static const String created = "Created";
+  static const String failed = "Failed";
+}

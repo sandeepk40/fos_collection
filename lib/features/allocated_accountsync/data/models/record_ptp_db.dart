@@ -7,13 +7,14 @@ class $RecordPtpDB {
   @PrimaryKey()
   late ObjectId id;
 
-  late String hpaNo;
+  late String hpaNumber;
   late String contactMode;
   late String disposition;
   late String actionCode;
   late String customerEmail;
   late String clusterId;
   late String customerName;
+  late String syncStatus;
 
   late double? ptpAmount;
   late String? ptpDate;
@@ -23,7 +24,7 @@ class $RecordPtpDB {
   late String? comments;
 
   late String? followUpDate;
-  late String? contactNo;
+  late String? contactNumber;
 
   late bool? isVehicleSeen;
   late String? vehicleIsWith;
@@ -40,6 +41,7 @@ class $RecordPtpDB {
   late List<String> deathCertificateImages;
 
   late String? visitTypeProof;
+  late List<String> visitProofImages;
   late String? mentionText;
-  late String? imageProof;
+  late String? syncError;
 }

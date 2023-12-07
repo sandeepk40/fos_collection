@@ -10,22 +10,21 @@ class RecordPtpDB extends $RecordPtpDB
     with RealmEntity, RealmObjectBase, RealmObject {
   RecordPtpDB(
     ObjectId id,
-    String hpaNo,
+    String hpaNumber,
     String contactMode,
     String disposition,
     String actionCode,
     String customerEmail,
     String clusterId,
     String customerName,
-    String syncStatus,
-    String syncError, {
+    String syncStatus, {
     double? ptpAmount,
     String? ptpDate,
     String? time,
     String? address,
     String? comments,
     String? followUpDate,
-    String? contactNo,
+    String? contactNumber,
     bool? isVehicleSeen,
     String? vehicleIsWith,
     String? personContacted,
@@ -34,27 +33,29 @@ class RecordPtpDB extends $RecordPtpDB
     bool? isFIRSeen,
     String? visitTypeProof,
     String? mentionText,
-    String? imageProof,
+    String? syncError,
     Iterable<String> vehicleImages = const [],
     Iterable<String> insuranceClaimFormImages = const [],
     Iterable<String> firImages = const [],
     Iterable<String> deathCertificateImages = const [],
+    Iterable<String> visitProofImages = const [],
   }) {
     RealmObjectBase.set(this, 'id', id);
-    RealmObjectBase.set(this, 'hpaNo', hpaNo);
+    RealmObjectBase.set(this, 'hpaNumber', hpaNumber);
     RealmObjectBase.set(this, 'contactMode', contactMode);
     RealmObjectBase.set(this, 'disposition', disposition);
     RealmObjectBase.set(this, 'actionCode', actionCode);
     RealmObjectBase.set(this, 'customerEmail', customerEmail);
     RealmObjectBase.set(this, 'clusterId', clusterId);
     RealmObjectBase.set(this, 'customerName', customerName);
+    RealmObjectBase.set(this, 'syncStatus', syncStatus);
     RealmObjectBase.set(this, 'ptpAmount', ptpAmount);
     RealmObjectBase.set(this, 'ptpDate', ptpDate);
     RealmObjectBase.set(this, 'time', time);
     RealmObjectBase.set(this, 'address', address);
     RealmObjectBase.set(this, 'comments', comments);
     RealmObjectBase.set(this, 'followUpDate', followUpDate);
-    RealmObjectBase.set(this, 'contactNo', contactNo);
+    RealmObjectBase.set(this, 'contactNumber', contactNumber);
     RealmObjectBase.set(this, 'isVehicleSeen', isVehicleSeen);
     RealmObjectBase.set(this, 'vehicleIsWith', vehicleIsWith);
     RealmObjectBase.set(this, 'personContacted', personContacted);
@@ -63,8 +64,6 @@ class RecordPtpDB extends $RecordPtpDB
     RealmObjectBase.set(this, 'isFIRSeen', isFIRSeen);
     RealmObjectBase.set(this, 'visitTypeProof', visitTypeProof);
     RealmObjectBase.set(this, 'mentionText', mentionText);
-    RealmObjectBase.set(this, 'imageProof', imageProof);
-    RealmObjectBase.set(this, 'syncStatus', syncStatus);
     RealmObjectBase.set(this, 'syncError', syncError);
     RealmObjectBase.set<RealmList<String>>(
         this, 'vehicleImages', RealmList<String>(vehicleImages));
@@ -74,6 +73,8 @@ class RecordPtpDB extends $RecordPtpDB
         this, 'firImages', RealmList<String>(firImages));
     RealmObjectBase.set<RealmList<String>>(this, 'deathCertificateImages',
         RealmList<String>(deathCertificateImages));
+    RealmObjectBase.set<RealmList<String>>(
+        this, 'visitProofImages', RealmList<String>(visitProofImages));
   }
 
   RecordPtpDB._();
@@ -84,9 +85,10 @@ class RecordPtpDB extends $RecordPtpDB
   set id(ObjectId value) => RealmObjectBase.set(this, 'id', value);
 
   @override
-  String get hpaNo => RealmObjectBase.get<String>(this, 'hpaNo') as String;
+  String get hpaNumber =>
+      RealmObjectBase.get<String>(this, 'hpaNumber') as String;
   @override
-  set hpaNo(String value) => RealmObjectBase.set(this, 'hpaNo', value);
+  set hpaNumber(String value) => RealmObjectBase.set(this, 'hpaNumber', value);
 
   @override
   String get contactMode =>
@@ -130,6 +132,13 @@ class RecordPtpDB extends $RecordPtpDB
       RealmObjectBase.set(this, 'customerName', value);
 
   @override
+  String get syncStatus =>
+      RealmObjectBase.get<String>(this, 'syncStatus') as String;
+  @override
+  set syncStatus(String value) =>
+      RealmObjectBase.set(this, 'syncStatus', value);
+
+  @override
   double? get ptpAmount =>
       RealmObjectBase.get<double>(this, 'ptpAmount') as double?;
   @override
@@ -166,10 +175,11 @@ class RecordPtpDB extends $RecordPtpDB
       RealmObjectBase.set(this, 'followUpDate', value);
 
   @override
-  String? get contactNo =>
-      RealmObjectBase.get<String>(this, 'contactNo') as String?;
+  String? get contactNumber =>
+      RealmObjectBase.get<String>(this, 'contactNumber') as String?;
   @override
-  set contactNo(String? value) => RealmObjectBase.set(this, 'contactNo', value);
+  set contactNumber(String? value) =>
+      RealmObjectBase.set(this, 'contactNumber', value);
 
   @override
   bool? get isVehicleSeen =>
@@ -249,6 +259,14 @@ class RecordPtpDB extends $RecordPtpDB
       RealmObjectBase.set(this, 'visitTypeProof', value);
 
   @override
+  RealmList<String> get visitProofImages =>
+      RealmObjectBase.get<String>(this, 'visitProofImages')
+          as RealmList<String>;
+  @override
+  set visitProofImages(covariant RealmList<String> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
   String? get mentionText =>
       RealmObjectBase.get<String>(this, 'mentionText') as String?;
   @override
@@ -256,24 +274,10 @@ class RecordPtpDB extends $RecordPtpDB
       RealmObjectBase.set(this, 'mentionText', value);
 
   @override
-  String? get imageProof =>
-      RealmObjectBase.get<String>(this, 'imageProof') as String?;
+  String? get syncError =>
+      RealmObjectBase.get<String>(this, 'syncError') as String?;
   @override
-  set imageProof(String? value) =>
-      RealmObjectBase.set(this, 'imageProof', value);
-
-  @override
-  String get syncStatus =>
-      RealmObjectBase.get<String>(this, 'syncStatus') as String;
-  @override
-  set syncStatus(String value) =>
-      RealmObjectBase.set(this, 'syncStatus', value);
-
-  @override
-  String get syncError =>
-      RealmObjectBase.get<String>(this, 'syncError') as String;
-  @override
-  set syncError(String value) => RealmObjectBase.set(this, 'syncError', value);
+  set syncError(String? value) => RealmObjectBase.set(this, 'syncError', value);
 
   @override
   Stream<RealmObjectChanges<RecordPtpDB>> get changes =>
@@ -289,20 +293,21 @@ class RecordPtpDB extends $RecordPtpDB
     return const SchemaObject(
         ObjectType.realmObject, RecordPtpDB, 'RecordPtpDB', [
       SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
-      SchemaProperty('hpaNo', RealmPropertyType.string),
+      SchemaProperty('hpaNumber', RealmPropertyType.string),
       SchemaProperty('contactMode', RealmPropertyType.string),
       SchemaProperty('disposition', RealmPropertyType.string),
       SchemaProperty('actionCode', RealmPropertyType.string),
       SchemaProperty('customerEmail', RealmPropertyType.string),
       SchemaProperty('clusterId', RealmPropertyType.string),
       SchemaProperty('customerName', RealmPropertyType.string),
+      SchemaProperty('syncStatus', RealmPropertyType.string),
       SchemaProperty('ptpAmount', RealmPropertyType.double, optional: true),
       SchemaProperty('ptpDate', RealmPropertyType.string, optional: true),
       SchemaProperty('time', RealmPropertyType.string, optional: true),
       SchemaProperty('address', RealmPropertyType.string, optional: true),
       SchemaProperty('comments', RealmPropertyType.string, optional: true),
       SchemaProperty('followUpDate', RealmPropertyType.string, optional: true),
-      SchemaProperty('contactNo', RealmPropertyType.string, optional: true),
+      SchemaProperty('contactNumber', RealmPropertyType.string, optional: true),
       SchemaProperty('isVehicleSeen', RealmPropertyType.bool, optional: true),
       SchemaProperty('vehicleIsWith', RealmPropertyType.string, optional: true),
       SchemaProperty('vehicleImages', RealmPropertyType.string,
@@ -322,10 +327,10 @@ class RecordPtpDB extends $RecordPtpDB
           collectionType: RealmCollectionType.list),
       SchemaProperty('visitTypeProof', RealmPropertyType.string,
           optional: true),
+      SchemaProperty('visitProofImages', RealmPropertyType.string,
+          collectionType: RealmCollectionType.list),
       SchemaProperty('mentionText', RealmPropertyType.string, optional: true),
-      SchemaProperty('imageProof', RealmPropertyType.string, optional: true),
-      SchemaProperty('syncStatus', RealmPropertyType.string),
-      SchemaProperty('syncError', RealmPropertyType.string),
+      SchemaProperty('syncError', RealmPropertyType.string, optional: true),
     ]);
   }
 }

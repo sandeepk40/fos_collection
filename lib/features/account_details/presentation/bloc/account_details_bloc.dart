@@ -61,7 +61,8 @@ class AccountDetailsBloc
     accountDetailsEntity =
         accountDetailsEntity?.copyWith(accordionsEntity: accordions);
 
-    if (event.accordionType == AccAccordionType.paymentHistory && event.isExpanded) {
+    if (event.accordionType == AccAccordionType.paymentHistory &&
+        event.isExpanded) {
       getPaymentHistory(emit);
     } else {
       emit(AccountDetailsCompletedState(
@@ -104,9 +105,11 @@ class AccountDetailsBloc
     if (result is Success<PaymentHistoryEntity>) {
       accountDetailsEntity =
           accountDetailsEntity?.copyWith(paymentHistoryEntity: result.data);
-      handleAccountDetailsSuccess(emit, accountDetailsEntity!);
+      emit(AccountDetailsCompletedState(
+          accountDetailsEntity: accountDetailsEntity!));
     } else if (result is Fail) {
-      handleAccountDetailsFailure(emit, result as Fail);
+      var failure = result as Fail;
+      emit(AccountDetailsFailedState(failure.errorMessage ?? ""));
     }
   }
 }

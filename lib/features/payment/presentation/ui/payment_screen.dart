@@ -8,10 +8,8 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "../../../../core/components/search_widget_component.dart";
-import "../../../allocated_accounts/domain/entities/allocated_account_entity.dart";
 import "../../../allocated_accounts/presentation/ui/components/allocated_account_card.dart";
-import "../../domain/entities/payment_hpa_search_entity.dart";
-import "../bloc/payment_bloc.dart";
+import "../bloc/payment_landing_bloc.dart";
 
 class PaymentScreen extends StatefulWidget {
   const PaymentScreen({Key? key}) : super(key: key);
@@ -68,7 +66,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
             label: kHpa,
             isOutLinedSearchBox: true,
           ),
-          BlocConsumer<PaymentBloc, PaymentDataState>(
+          BlocConsumer<PaymentLandingBloc, PaymentDataState>(
             listener: (context, state) {},
             builder: (context, state) {
               if (state.noRecordFound == true) {

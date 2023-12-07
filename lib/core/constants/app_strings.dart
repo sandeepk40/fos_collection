@@ -362,3 +362,4 @@ const String kPayment = "Payment";
 const String kDeposition = "Deposition";
 const String kMore = "More";
 const String kNoResultsFoundFor = "No Results Found for";
+const String kRaiseATicket = "Raise a ticket";

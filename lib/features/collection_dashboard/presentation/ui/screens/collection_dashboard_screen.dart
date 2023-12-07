@@ -10,6 +10,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../helpdesk/presentation/ui/raise_a_ticket.dart";
 import '../../bloc/collection_dashboard_bloc.dart';
 import "../../../../../core/components/bottom_navigation_bar.dart";
 import "../../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
@@ -74,10 +75,7 @@ class _CollectionDashboardScreenState extends State<CollectionDashboardScreen> {
         create: (context) => HomeScreenBloc(),
         child: HomeScreen(onPressBusiness: widget.onPressBusiness),
       ),
-      BlocProvider(
-        create: (context) => HomeScreenBloc(),
-        child: HomeScreen(onPressBusiness: widget.onPressBusiness),
-      ),
+      RaiseATicket()
     ];
   }
 

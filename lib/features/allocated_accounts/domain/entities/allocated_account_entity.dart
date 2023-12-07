@@ -24,6 +24,7 @@ class AllocatedAccountEntity with EquatableMixin {
     required this.caseType,
     required this.riskRatingText,
     required this.riskRatingColor,
+    this.allocatedUser
   });
 
   final String accountName;
@@ -39,6 +40,7 @@ class AllocatedAccountEntity with EquatableMixin {
   final bool ccReferred;
   final String riskRatingText;
   final Color riskRatingColor;
+  final bool? allocatedUser;
 
   @override
   // TODO: implement props
@@ -55,6 +57,7 @@ class AllocatedAccountEntity with EquatableMixin {
         caseType,
         ccReferred,
         riskRatingText,
-        riskRatingColor
+        riskRatingColor,
+        allocatedUser
       ];
 }

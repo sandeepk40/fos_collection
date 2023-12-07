@@ -1,4 +1,5 @@
 import "package:flutter/material.dart";
+import "../../features/collection_dashboard/domain/entities/user_info_entity.dart";
 import "../collection_enums.dart";
 import "../constants/app_colors.dart";
 import "../../features/allocated_accounts/allocated_accounts_constants.dart";
@@ -35,6 +36,19 @@ extension RiskTypeExtension on RiskType {
         return kVeryHighRiskColor;
       default:
         return Colors.transparent;
+    }
+  }
+}
+
+extension UserTypeExtension on UserType {
+  bool get userStatus {
+    switch (this) {
+      case UserType.business:
+        return false;
+      case UserType.collection:
+        return false;
+      default:
+        return true;
     }
   }
 }

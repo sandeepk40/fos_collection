@@ -42,7 +42,7 @@ class ViewPayInSlipBloc extends Bloc<ViewPayInSlipEvent, ViewPayInSlipState> {
       emit(ViewPayInSlipLoadedState(listViewPayInSlips));
     } else if (result is Fail) {
       //TODO Handle exceptions
-      emit(ViewPayInSlipFailedState("Error"));
+      emit(ViewPayInSlipFailedState((result as Fail).errorMessage ?? ""));
     }
   }
 

@@ -4,12 +4,15 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
+import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 
 import '../../../../core/collection_enums.dart';
 import "../../../../core/components/custom_loading_indicator.dart";
+import "../../../../core/constants/app_constants.dart";
 import '../../../../core/constants/app_strings.dart';
+import "../../../../core/extensions/context_extensions.dart";
 import '../../../../core/extensions/enum_extensions.dart';
 import '../../../../core/utils/common_utils.dart';
 import "../../../account_details/presentation/ui/components/no_data_found_widget.dart";
@@ -34,17 +37,12 @@ class ViewPayInSlipScreen extends StatelessWidget {
           centerTitle: false,
           automaticallyImplyLeading: false,
           trailingIcons: <Widget>[
-            IconButton(
-              icon: Icon(
-                FOSIcons.kebab_menu,
-                size: Constants.kSize16,
-                color: context.getColor(AppColor.primary_dark_grey),
-                semanticLabel: "menuIcon",
-              ),
-              onPressed: () {
-                //TODO: Kebab Menu refer COL-137 point 3
-              },
-            ),
+            kebabMenuButton(
+                key: GlobalKey(),
+                popList: [
+                  kHelpdesk,
+                ],
+                onItemSelected: (value) {})
           ],
           leadingIcon: IconButton(
             icon: Icon(
@@ -83,7 +81,12 @@ class ViewPayInSlipScreen extends StatelessWidget {
             ),
             Expanded(
               flex: 9,
-              child: BlocBuilder<ViewPayInSlipBloc, ViewPayInSlipState>(
+              child: BlocConsumer<ViewPayInSlipBloc, ViewPayInSlipState>(
+                listener: (context, state) {
+                  if (state is ViewPayInSlipFailedState) {
+                    context.showSnackBarView(state.errorMessage);
+                  }
+                },
                 builder: (context, state) {
                   if (state is ViewPayInSlipInitialState) {
                     return const CustomLoadingIndicator();
@@ -101,7 +104,7 @@ class ViewPayInSlipScreen extends StatelessWidget {
                       return const NoDataFoundWidget();
                     }
                   } else {
-                    return const NoDataFoundWidget();
+                    return NoDataFoundWidget();
                   }
                 },
               ),

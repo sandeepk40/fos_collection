@@ -383,3 +383,4 @@ const String kReason = "Reason";
 const String kRaise_a_Ticket = "Raise a Ticket";
 const String kAdd_Address = "Add address";
 
+const String kHelpdesk = "Helpdesk";

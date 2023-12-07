@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'landing_collections_api.dart';
+part of 'user_info_api.dart';
 
 // **************************************************************************
 // RetrofitGenerator
@@ -8,8 +8,8 @@ part of 'landing_collections_api.dart';
 
 // ignore_for_file: unnecessary_brace_in_string_interps,no_leading_underscores_for_local_identifiers
 
-class _LandingCollectionsApi implements LandingCollectionsApi {
-  _LandingCollectionsApi(
+class _UserInfoApi implements UserInfoApi {
+  _UserInfoApi(
     this._dio, {
     this.baseUrl,
   });
@@ -19,13 +19,13 @@ class _LandingCollectionsApi implements LandingCollectionsApi {
   String? baseUrl;
 
   @override
-  Future<LandingCollectionsResponseModel> fetchLandingCollectionsData() async {
+  Future<UserInfoResponseModel> fetchLandingCollectionsData() async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<LandingCollectionsResponseModel>(Options(
+        _setStreamType<UserInfoResponseModel>(Options(
       method: 'GET',
       headers: _headers,
       extra: _extra,
@@ -41,7 +41,7 @@ class _LandingCollectionsApi implements LandingCollectionsApi {
               _dio.options.baseUrl,
               baseUrl,
             ))));
-    final value = LandingCollectionsResponseModel.fromJson(_result.data!);
+    final value = UserInfoResponseModel.fromJson(_result.data!);
     return value;
   }
 

@@ -1,14 +1,14 @@
 import "package:json_annotation/json_annotation.dart";
 import "package:network/endpoints/common/error_response.dart";
-part "landing_collections_response_model.g.dart";
+part "user_info_response_model.g.dart";
 
 @JsonSerializable()
-class LandingCollectionsResponseModel {
+class UserInfoResponseModel {
   @JsonKey(name: "status", defaultValue: "")
   late String? status;
 
   @JsonKey(name: "data")
-  late LandingCollectionsResponseData? data;
+  late UserInfoResponseData? data;
 
   @JsonKey(name: "errorCode", defaultValue: "")
   late String? errorCode;
@@ -16,23 +16,22 @@ class LandingCollectionsResponseModel {
   @JsonKey(name: "errorMessages")
   ErrorResponse? errorResponse;
 
-  LandingCollectionsResponseModel(
+  UserInfoResponseModel(
       {required this.status,
-        required this.data,
-        this.errorCode,
-        this.errorResponse});
+      required this.data,
+      this.errorCode,
+      this.errorResponse});
 
-  factory LandingCollectionsResponseModel.fromJson(Map<String, dynamic> json) =>
-      _$LandingCollectionsResponseModelFromJson(json);
+  factory UserInfoResponseModel.fromJson(Map<String, dynamic> json) =>
+      _$UserInfoResponseModelFromJson(json);
 
-  Map<String, dynamic> toJson() =>
-      _$LandingCollectionsResponseModelToJson(this);
+  Map<String, dynamic> toJson() => _$UserInfoResponseModelToJson(this);
 }
 
 @JsonSerializable()
-class LandingCollectionsResponseData {
+class UserInfoResponseData {
   @JsonKey(name: "user")
-  late LandingCollectionsUserData? userData;
+  late UserData? userData;
 
   @JsonKey(name: "directReports", defaultValue: [])
   late List<String>? directReportsData;
@@ -40,20 +39,20 @@ class LandingCollectionsResponseData {
   @JsonKey(name: "roles", defaultValue: [])
   late List<String>? rolesData;
 
-  LandingCollectionsResponseData({
+  UserInfoResponseData({
     required this.userData,
     required this.directReportsData,
     required this.rolesData,
   });
 
-  factory LandingCollectionsResponseData.fromJson(Map<String, dynamic> json) =>
-      _$LandingCollectionsResponseDataFromJson(json);
+  factory UserInfoResponseData.fromJson(Map<String, dynamic> json) =>
+      _$UserInfoResponseDataFromJson(json);
 
-  Map<String, dynamic> toJson() => _$LandingCollectionsResponseDataToJson(this);
+  Map<String, dynamic> toJson() => _$UserInfoResponseDataToJson(this);
 }
 
 @JsonSerializable()
-class LandingCollectionsUserData {
+class UserData {
   @JsonKey(name: "empCode", defaultValue: "")
   late String? empCode;
   @JsonKey(name: "name", defaultValue: "")
@@ -71,7 +70,7 @@ class LandingCollectionsUserData {
   @JsonKey(name: "verticalCode", defaultValue: "")
   late String? verticalCode;
 
-  LandingCollectionsUserData({
+  UserData({
     required this.empCode,
     required this.name,
     required this.designationCode,
@@ -82,8 +81,8 @@ class LandingCollectionsUserData {
     required this.verticalCode,
   });
 
-  factory LandingCollectionsUserData.fromJson(Map<String, dynamic> json) =>
-      _$LandingCollectionsUserDataFromJson(json);
+  factory UserData.fromJson(Map<String, dynamic> json) =>
+      _$UserDataFromJson(json);
 
-  Map<String, dynamic> toJson() => _$LandingCollectionsUserDataToJson(this);
+  Map<String, dynamic> toJson() => _$UserDataToJson(this);
 }

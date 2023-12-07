@@ -1,19 +1,18 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'landing_collections_response_model.dart';
+part of 'user_info_response_model.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator
 // **************************************************************************
 
-LandingCollectionsResponseModel _$LandingCollectionsResponseModelFromJson(
+UserInfoResponseModel _$UserInfoResponseModelFromJson(
         Map<String, dynamic> json) =>
-    LandingCollectionsResponseModel(
+    UserInfoResponseModel(
       status: json['status'] as String? ?? '',
       data: json['data'] == null
           ? null
-          : LandingCollectionsResponseData.fromJson(
-              json['data'] as Map<String, dynamic>),
+          : UserInfoResponseData.fromJson(json['data'] as Map<String, dynamic>),
       errorCode: json['errorCode'] as String? ?? '',
       errorResponse: json['errorMessages'] == null
           ? null
@@ -21,8 +20,8 @@ LandingCollectionsResponseModel _$LandingCollectionsResponseModelFromJson(
               json['errorMessages'] as Map<String, dynamic>),
     );
 
-Map<String, dynamic> _$LandingCollectionsResponseModelToJson(
-        LandingCollectionsResponseModel instance) =>
+Map<String, dynamic> _$UserInfoResponseModelToJson(
+        UserInfoResponseModel instance) =>
     <String, dynamic>{
       'status': instance.status,
       'data': instance.data,
@@ -30,13 +29,12 @@ Map<String, dynamic> _$LandingCollectionsResponseModelToJson(
       'errorMessages': instance.errorResponse,
     };
 
-LandingCollectionsResponseData _$LandingCollectionsResponseDataFromJson(
+UserInfoResponseData _$UserInfoResponseDataFromJson(
         Map<String, dynamic> json) =>
-    LandingCollectionsResponseData(
+    UserInfoResponseData(
       userData: json['user'] == null
           ? null
-          : LandingCollectionsUserData.fromJson(
-              json['user'] as Map<String, dynamic>),
+          : UserData.fromJson(json['user'] as Map<String, dynamic>),
       directReportsData: (json['directReports'] as List<dynamic>?)
               ?.map((e) => e as String)
               .toList() ??
@@ -46,17 +44,15 @@ LandingCollectionsResponseData _$LandingCollectionsResponseDataFromJson(
               [],
     );
 
-Map<String, dynamic> _$LandingCollectionsResponseDataToJson(
-        LandingCollectionsResponseData instance) =>
+Map<String, dynamic> _$UserInfoResponseDataToJson(
+        UserInfoResponseData instance) =>
     <String, dynamic>{
       'user': instance.userData,
       'directReports': instance.directReportsData,
       'roles': instance.rolesData,
     };
 
-LandingCollectionsUserData _$LandingCollectionsUserDataFromJson(
-        Map<String, dynamic> json) =>
-    LandingCollectionsUserData(
+UserData _$UserDataFromJson(Map<String, dynamic> json) => UserData(
       empCode: json['empCode'] as String? ?? '',
       name: json['name'] as String? ?? '',
       designationCode: json['designationCode'] as String? ?? '',
@@ -67,9 +63,7 @@ LandingCollectionsUserData _$LandingCollectionsUserDataFromJson(
       verticalCode: json['verticalCode'] as String? ?? '',
     );
 
-Map<String, dynamic> _$LandingCollectionsUserDataToJson(
-        LandingCollectionsUserData instance) =>
-    <String, dynamic>{
+Map<String, dynamic> _$UserDataToJson(UserData instance) => <String, dynamic>{
       'empCode': instance.empCode,
       'name': instance.name,
       'designationCode': instance.designationCode,

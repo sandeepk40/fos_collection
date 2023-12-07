@@ -163,5 +163,5 @@ class AccountDetailsEntity extends Equatable {
   }
 
   @override
-  List<Object?> get props => [accordionsEntity];
+  List<Object?> get props => [accordionsEntity,paymentHistoryEntity];
 }

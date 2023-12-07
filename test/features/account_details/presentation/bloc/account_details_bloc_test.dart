@@ -1,12 +1,14 @@
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/features/account_details/data/model/account_details_request_model.dart";
+import "package:fos_collection/features/account_details/data/model/payment_history_request_model.dart";
 import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/co_borrower_guarantor_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/customer_details_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/guarantor_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/payment_history_entity.dart";
 import "package:fos_collection/features/account_details/domain/repositories/account_details_repository.dart";
 import "package:fos_collection/features/account_details/presentation/bloc/account_details_bloc.dart";
 import "package:mocktail/mocktail.dart";
@@ -27,6 +29,7 @@ void main() {
 
   AccountDetailsRequestModel accountDetailsRequestModel =
       AccountDetailsRequestModel(hpaNumber: "12345");
+  PaymentHistoryRequestModel paymentHistoryRequestModel = PaymentHistoryRequestModel(hpaNumber: "12345");
 
   List<CoBorrowerEntity> coBorrowerDetails({String title = ""}) {
     List<CoBorrowerEntity> coBorrowers = [
@@ -146,6 +149,12 @@ void main() {
       );
     }
 
+    PaymentHistoryEntity paymentHistoryEntity = PaymentHistoryEntity(
+      payments: [],
+      currentNACHMandateStatus: "Inactive",
+      lastReceiptIssuedMobileNo: "12345446",
+    );
+
     AccountDetailsEntity entity = AccountDetailsEntity(
         borrowerDetailsEntity: borrowerEntity,
         coBorrowerEntity: coBorrowerDetails(title: "CoBorrower"),
@@ -158,7 +167,8 @@ void main() {
         isOffline: false,
         customerDetailsEntity: customerDetailsEntity,
         borrowerCoBorrowerTabs: entity.getBorrowerCoBorrowerTabs(),
-        accordionsEntity: entity.getAccordions());
+        accordionsEntity: entity.getAccordions(),
+        paymentHistoryEntity: paymentHistoryEntity);
     return entity;
   }
 
@@ -258,5 +268,32 @@ void main() {
       ];
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
     });
+
+    // test(
+    //     'emits AccountDetailsCompletedState when AccountAccordionExpandEvent '
+    //         ' with is Expanded true and AccAccordionType paymentHistory is added'
+    //         ' with fetchPaymentHistory success response', () {
+    //   accountDetailsEntity.accordionsEntity![5] =
+    //       accountDetailsEntity.accordionsEntity![5].copyWith(isExpanded: true);
+    //   accountDetailsBloc.accountDetailsEntity = accountDetailsEntity;
+    //   accountDetailsBloc.hpaNumber = paymentHistoryRequestModel.hpaNumber;
+    //   accountDetailsBloc.add(const AccountAccordionExpandEvent(
+    //       isExpanded: true,
+    //       accordionIndex: 5,
+    //       accordionType: AccAccordionType.paymentHistory));
+    //   var paymentHistoryEntity = accountDetailsEntity.paymentHistoryEntity;
+    //   paymentHistoryEntity = paymentHistoryEntity?.copyWith(isLoading: true);
+    //   var entity = accountDetailsEntity.copyWith(paymentHistoryEntity: paymentHistoryEntity);
+    //   when(() => mockAccountDetailsRepository.fetchPaymentHistory(paymentHistoryRequestModel: paymentHistoryRequestModel))
+    //       .thenAnswer((_) => Future.value(
+    //     Success(paymentHistoryEntity!),
+    //   ));
+    //   final expectedStates = [
+    //     AccountDetailsCompletedState(accountDetailsEntity: entity),
+    //     AccountDetailsCompletedState(accountDetailsEntity: accountDetailsEntity),
+    //   ];
+    //   expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
+    // });
+
   });
 }

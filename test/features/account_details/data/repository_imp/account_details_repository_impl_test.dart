@@ -3,6 +3,8 @@ import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/account_details/data/datasource/remote/account_details_api.dart";
 import "package:fos_collection/features/account_details/data/model/account_details_request_model.dart";
 import "package:fos_collection/features/account_details/data/model/account_details_response_model.dart";
+import "package:fos_collection/features/account_details/data/model/payment_history_request_model.dart";
+import "package:fos_collection/features/account_details/data/model/payment_history_response_model.dart";
 import "package:fos_collection/features/account_details/data/repository_imp/account_details_repository_impl.dart";
 import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
@@ -256,5 +258,33 @@ void main() {
           accountDetailsRequestModel: null);
       expect(result.status, Status.Failure);
     });
+
+    test("Payment History Success Status", () async {
+      var expectedResponse = PaymentHistoryResponseModel(
+          status: "success", paymentHistoryData: []);
+      // Stub the `sound` method.
+      when(() => mockNetworkConnectivityInfo.isConnected())
+          .thenAnswer((_) => Future.value(true));
+      when(() => mockAccountDetailsApi.fetchPaymentHistory(hpaNumber: "1234"))
+          .thenAnswer((_) => Future.value(expectedResponse));
+      final result = await accountDetailsRepositoryImpl.fetchPaymentHistory(
+          paymentHistoryRequestModel:
+              PaymentHistoryRequestModel(hpaNumber: "1234"));
+      expect(result.status, Status.Success);
+    });
+
+    //Note: fix once the api integration is done.
+    // test("Payment History Failure Status", () async {
+    //   var expectedResponse = PaymentHistoryResponseModel(
+    //       status: "failure", paymentHistoryData: []);
+    //   // Stub the `sound` method.
+    //   when(() => mockNetworkConnectivityInfo.isConnected())
+    //       .thenAnswer((_) => Future.value(false));
+    //   when(() => mockAccountDetailsApi.fetchPaymentHistory())
+    //       .thenAnswer((_) => Future.value(expectedResponse));
+    //   final result = await accountDetailsRepositoryImpl.fetchPaymentHistory(
+    //       paymentHistoryRequestModel:null);
+    //   expect(result.status, Status.Failure);
+    // });
   });
 }

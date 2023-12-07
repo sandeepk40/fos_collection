@@ -1,8 +1,9 @@
 import "dart:collection";
+import "package:equatable/equatable.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/table_widget.dart";
 import 'package:fos_collection/core/constants/app_strings.dart';
 
-class PaymentHistoryEntity {
+class PaymentHistoryEntity extends Equatable {
   List<PaymentHistoryItemEntity>? payments;
   String? lastReceiptIssuedMobileNo;
   String? currentNACHMandateStatus;
@@ -42,9 +43,17 @@ class PaymentHistoryEntity {
     ];
     return paymentHistoryTableData;
   }
+
+  @override
+  List<Object?> get props => [
+        payments,
+        lastReceiptIssuedMobileNo,
+        currentNACHMandateStatus,
+        isLoading
+      ];
 }
 
-class PaymentHistoryItemEntity {
+class PaymentHistoryItemEntity extends Equatable {
   String? receiptNo;
   String? paymentDate;
   double? amount;
@@ -66,4 +75,8 @@ class PaymentHistoryItemEntity {
         paymentDate: paymentDate,
         receiptNo: receiptNo);
   }
+
+  @override
+  List<Object?> get props =>
+      [mobileNo, amount, paymentMode, paymentDate, receiptNo];
 }

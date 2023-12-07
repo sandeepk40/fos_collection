@@ -15,16 +15,18 @@ class PaymentHistoryWidget extends StatelessWidget {
     return accountDetailsEntity.paymentHistoryEntity != null
         ? accountDetailsEntity.paymentHistoryEntity?.isLoading ?? false
             ? Center(child: CircularProgressIndicator())
-            : Column(
-                children: [
-                  PaymentHistoryListWidget(
-                      accountDetailsEntity: accountDetailsEntity),
-                  SizedBox(height: Constants.kPadding4),
-                  TableWidget(
-                    keyValueHash: accountDetailsEntity.paymentHistoryEntity!
-                        .paymentHistoryDetails()!,
-                  )
-                ],
+            : SingleChildScrollView(
+                child: Column(
+                  children: [
+                    PaymentHistoryListWidget(
+                        accountDetailsEntity: accountDetailsEntity),
+                    SizedBox(height: Constants.kPadding4),
+                    TableWidget(
+                      keyValueHash: accountDetailsEntity.paymentHistoryEntity!
+                          .paymentHistoryDetails()!,
+                    )
+                  ],
+                ),
               )
         : NoDataFoundWidget();
   }

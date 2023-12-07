@@ -53,7 +53,7 @@ class AccountDetailsBloc
   }
 
   FutureOr<void> _onExpansionChanged(
-      AccountAccordionExpandEvent event, Emitter<AccountDetailsState> emit) {
+      AccountAccordionExpandEvent event, Emitter<AccountDetailsState> emit)async {
     List<AccordionEntity> accordions = [];
     accordions.addAll(accountDetailsEntity?.accordionsEntity ?? []);
     accordions[event.accordionIndex] =
@@ -63,7 +63,7 @@ class AccountDetailsBloc
 
     if (event.accordionType == AccAccordionType.paymentHistory &&
         event.isExpanded) {
-      getPaymentHistory(emit);
+      await getPaymentHistory(emit);
     } else {
       emit(AccountDetailsCompletedState(
         accountDetailsEntity: accountDetailsEntity!,

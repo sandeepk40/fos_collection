@@ -118,6 +118,7 @@ const String kRepresentativeName = "Representative Name";
 const String kRepresentativeDesignation = "Representative designation";
 const String kRepresentativeMobileNo = "Representative mobile no.";
 const String kRepresentativeEmailId = "Representative email-ID";
+const String kSubtitleText = "Subtitle Text";
 
 const String FILTER_AND_SORT = "Filter & Sort";
 const String APPLY = "Apply";

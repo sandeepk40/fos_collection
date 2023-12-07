@@ -617,7 +617,7 @@ class AmountFieldWidget extends StatelessWidget {
     return OutlinedTextFieldCurrencyWidget(
       prefixText: " ₹ ",
       title: kAmount,
-      subtitle: "Subtitle Text",
+      subtitle: kSubtitleText,
       isMandatory: true,
       isEditable: true,
       fieldLength: 12,
@@ -676,7 +676,7 @@ class PTPFollowUpDateCalenderWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return OutlinedTextFieldDatePickerWidget(
       title: kSelectFollowUpDate,
-      subtitle: "Subtitle Text",
+      subtitle: kSubtitleText,
       isMandatory: true,
       isEditable: true,
       fieldLength: 12,

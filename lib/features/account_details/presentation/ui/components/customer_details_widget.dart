@@ -9,6 +9,7 @@ import "package:url_launcher/url_launcher.dart";
 
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_colors.dart";
+import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../domain/entities/account_details_entity.dart";
 import "../../../domain/entities/borrower_details_entity.dart";
@@ -79,9 +80,10 @@ class CustomerDetailsWidget extends StatelessWidget {
                     switch (contactActionItemType) {
                       case ContactActionItemType.call:
                         {
-
                           if (checkForSingleContact(
-                              accountDetailsEntity.borrowerDetailsEntity) && isValidContactNumberExists(accountDetailsEntity.borrowerDetailsEntity)) {
+                                  accountDetailsEntity.borrowerDetailsEntity) &&
+                              isValidContactNumberExists(
+                                  accountDetailsEntity.borrowerDetailsEntity)) {
                             var selectedValue;
                             var item =
                                 accountDetailsEntity.borrowerDetailsEntity ??
@@ -170,7 +172,8 @@ Future<dynamic>? performActionOnClick(ContactActionItemType actionItemType,
           ),
           context: context,
           builder: (context) {
-            return getCustomerContactDetailWidget(accountDetailsEntity?.borrowerDetailsEntity, actionItemType);
+            return getCustomerContactDetailWidget(
+                accountDetailsEntity?.borrowerDetailsEntity, actionItemType);
           },
         );
       }
@@ -178,7 +181,8 @@ Future<dynamic>? performActionOnClick(ContactActionItemType actionItemType,
       {
         RecordPtpHpaSearchEntity hpaNumberEntity =
             mapToHpaNumberEntity(accountDetailsEntity);
-        return Navigator.push(context, MaterialPageRoute(builder: (context) {
+        return collectionGlobalNavigatorKey.currentState
+            ?.push(MaterialPageRoute(builder: (context) {
           return BlocProvider(
             create: (context) =>
                 RecordPtpBloc(hpaNumberSearchEntity: hpaNumberEntity),
@@ -191,17 +195,21 @@ Future<dynamic>? performActionOnClick(ContactActionItemType actionItemType,
   }
 }
 
-Widget getCustomerContactDetailWidget(BorrowerDetailsEntity? borrowerDetailsEntity, ContactActionItemType actionItemType) {
-  if(isValidContactNumberExists(borrowerDetailsEntity) && borrowerDetailsEntity != null){
+Widget getCustomerContactDetailWidget(
+    BorrowerDetailsEntity? borrowerDetailsEntity,
+    ContactActionItemType actionItemType) {
+  if (isValidContactNumberExists(borrowerDetailsEntity) &&
+      borrowerDetailsEntity != null) {
     return BorrowerContactWidget(borrowerDetailsEntity, actionItemType);
   } else {
     return NoDataFoundWidget();
   }
-
 }
 
 bool isValidContactNumberExists(BorrowerDetailsEntity? borrowerDetailsEntity) {
-  return borrowerDetailsEntity?.contactNumbers?.any((element) => element.phoneNumber?.isNotEmpty == true) == true;
+  return borrowerDetailsEntity?.contactNumbers
+          ?.any((element) => element.phoneNumber?.isNotEmpty == true) ==
+      true;
 }
 
 RecordPtpHpaSearchEntity mapToHpaNumberEntity(
@@ -215,7 +223,8 @@ RecordPtpHpaSearchEntity mapToHpaNumberEntity(
     lineOfBusiness: accountDetailsEntity.loanDetailsEntity?.lineOfBusiness,
     contractStatus: accountDetailsEntity.loanDetailsEntity?.contractStatus,
     repoStatus: accountDetailsEntity.loanDetailsEntity?.repoStatus,
-    customerEmail: "", //TODO: Need to add here not coming from API
+    customerEmail: "",
+    //TODO: Need to add here not coming from API
     customerName: accountDetailsEntity.borrowerDetailsEntity?.name(),
     clusterId: accountDetailsEntity.borrowerDetailsEntity?.clusterId,
     legalInitiated: "", //TODO: Need to add here

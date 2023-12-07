@@ -520,7 +520,7 @@ class VehicleDetails {
   @JsonKey(name: "serialNumber", defaultValue: "")
   late String? serialNumber;
 
-  @JsonKey(name: "makeAndModel", defaultValue: "")
+  @JsonKey(name: "vehicleMakeAndModel", defaultValue: "")
   late String? makeAndModel;
 
   @JsonKey(name: "rcUpdated", defaultValue: false)

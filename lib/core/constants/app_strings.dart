@@ -242,7 +242,7 @@ const String kApply = "Apply";
 const String kClearAll = "Clear all";
 const String kSortByKey = "sortby";
 
-const String kColumnAFC = "afc";
+const String kColumnAIC = "aic";
 const String kColumnRollBack = "rollBack";
 const String kColumnOpenPTP = "openPTP";
 const String kColumnBrokenPTP = "brokenPTP";
@@ -273,7 +273,6 @@ const String kColumnDueDay = "dDay";
 const String kColumnAmount = "amount";
 const String kColumnCcReferred = "ccReferred";
 
-const String kAFC = "AFC";
 const String kRollback = "Rollback";
 const String kOpenPTP = "Open PTP";
 const String kBrokenPTP = "Broken PTP";
@@ -328,7 +327,7 @@ const String kPrimaryNumber = "PRIMARYMOBILENO";
 const String kAlternateNumber = "ALTERNATEMOBILENO";
 
 //Filters
-const String afcText = "AFC";
+const String aicText = "AIC";
 const String rollBackText = "Rollback";
 const String openPTPText = "Open PTP";
 const String brokenPTPText = "Broken PTP";

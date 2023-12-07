@@ -154,7 +154,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
           amountCollectedTillDate:
               accountDetailsData.loanDetails?.amountCollectedTillDate,
           amountFinanced: accountDetailsData.loanDetails?.amountFinanced,
-          aIC: accountDetailsData.loanDetails?.aic,
+          aic: accountDetailsData.loanDetails?.aic,
           npaCategory: accountDetailsData.loanDetails?.npaCategory,
           peakAgeing: accountDetailsData.loanDetails?.peakAgeing,
           cashHandlingCharges:

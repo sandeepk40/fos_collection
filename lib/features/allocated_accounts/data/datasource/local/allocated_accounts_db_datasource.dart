@@ -13,7 +13,7 @@ abstract class AllocatedAccountsDbDataSource {
 class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
   late Realm realm;
   final Map<String, String> mapFilterFieldAndValues = {
-    kColumnAFC: kAFC,
+    kColumnAIC: kAIC,
     kColumnRollBack: kRollback,
     kColumnOpenPTP: kOpenPTP,
     kColumnBrokenPTP: kBrokenPTP,

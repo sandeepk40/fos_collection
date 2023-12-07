@@ -368,7 +368,7 @@ Map<String, dynamic> _$BureauHistoryToJson(BureauHistory instance) =>
 VehicleDetails _$VehicleDetailsFromJson(Map<String, dynamic> json) =>
     VehicleDetails(
       serialNumber: json['serialNumber'] as String? ?? '',
-      makeAndModel: json['makeAndModel'] as String? ?? '',
+      makeAndModel: json['vehicleMakeAndModel'] as String? ?? '',
       rcUpdated: json['rcUpdated'] as bool? ?? false,
       vehicleColour: json['vehicleColour'] as String? ?? '',
       vehicleManufacturingYear: json['vehicleManufacturingYear'] as int? ?? 0,
@@ -377,7 +377,7 @@ VehicleDetails _$VehicleDetailsFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$VehicleDetailsToJson(VehicleDetails instance) =>
     <String, dynamic>{
       'serialNumber': instance.serialNumber,
-      'makeAndModel': instance.makeAndModel,
+      'vehicleMakeAndModel': instance.makeAndModel,
       'rcUpdated': instance.rcUpdated,
       'vehicleColour': instance.vehicleColour,
       'vehicleManufacturingYear': instance.vehicleManufacturingYear,

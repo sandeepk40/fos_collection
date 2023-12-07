@@ -17,14 +17,12 @@ import "../../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../../../allocated_accounts/domain/entities/allocated_account_entity.dart";
 import "../../../../allocated_accounts/presentation/ui/components/allocated_account_card.dart";
 import "../../../../allocated_accounts/presentation/ui/components/search_widget.dart";
-import "../../../../record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../bloc/home/home_screen_bloc.dart";
 
 class HomeScreenSearch extends StatelessWidget {
-  final bool isHomeScreen;
 
-  const HomeScreenSearch({super.key, this.isHomeScreen = false});
+  const HomeScreenSearch({super.key});
 
   @override
   Widget build(BuildContext context) {

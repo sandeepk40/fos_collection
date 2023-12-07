@@ -2,6 +2,7 @@ import "package:dls/assets/constants.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/new_dashboard_appbar_widget.dart";
 import "package:dls/widgets/toggle_button/toggle_widget.dart";
+import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../domain/entities/user_info_entity.dart";
 import "home_screen_search.dart";
@@ -53,94 +54,29 @@ class _HomeScreenState extends State<HomeScreen> {
         }
       },
       builder: (context, state) {
-        if (state.status == HomeScreenStatus.initial ||
-            state.status == HomeScreenStatus.loading) {
-          return const CustomLoadingIndicator();
-        } else if (state.status == HomeScreenStatus.failure) {
-          return const SizedBox();
-        } else {
-          return Scaffold(
-            appBar: NewDashboardAppBar(
-              hasSearchIcon: true,
-              onSearchIconClick: () {
-                Navigator.push(context, MaterialPageRoute(builder: (context) {
-                  return BlocProvider(
-                      create: (context) => HomeScreenBloc()..add(HomeSearchIconTapEvent()),
-                      child: HomeScreenSearch(isHomeScreen: true));
-                }));
-              },
-              onlineVisibility: true,
-              isOnline: state.userInfoEntity?.isOffline ?? false,
-              userName: state.userInfoEntity?.userDataEntity?.name,
-              hasBellIcon: true,
-              toggleVisibility: UserType.businessandcollection.userStatus,
-              selectedToggle: [false, true],
-              onPressed: widget.onToggleButtonTapped,
-              onBellIconClick: () {},
-            ),
-            body: Column(
-              children: [
-                const SizedBox(height: Constants.kSize16),
-                FutureBuilder<bool>(
-                  future: NetworkConnectivityInfo().isConnected(),
-                  builder: (context, snapshot) {
-                    if (snapshot.connectionState == ConnectionState.waiting) {
-                      return const SizedBox();
-                    } else if (snapshot.hasError) {
-                      return const SizedBox();
-                    } else {
-                      return snapshot.requireData
-                          ? const SizedBox()
-                          : OfflineWidget(localStorage: Storage.localManager);
-                    }
-                  },
-                ),
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: Constants.kPadding20,
-                        vertical: Constants.kPadding10),
-                    child: Column(
-                      children: [
-                        Expanded(
-                          child: Container(
-                            decoration: BoxDecoration(
-                                border: Border.all(
-                                    color: AppColors.primaryDarkBlack)),
-                            child: Center(
-                                child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Text("Udaan Logo Home Screen",
-                                    style: AppFonts.georamaSemiBold16),
-                                Text("Under Construction",
-                                    style: AppFonts.georamaRegular14),
-                              ],
-                            )),
-                          ),
-                        ),
-                        const SizedBox(height: Constants.kSize16),
-                        const QuickUtilitiesHeader(),
-                        const SizedBox(height: Constants.kSize16),
-                        QuickUtilitiesDetails(
-                          onPressedTile: (index) {
-                            if (index == 0) {
-                              Navigator.push(context,
-                                  MaterialPageRoute(builder: (context) {
-                                return AllocatedAccountsPage();
-                              }));
-                            }
-                          },
-                        ),
-                        const SizedBox(height: Constants.kSize16),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          );
-        }
+        return Scaffold(
+          appBar: NewDashboardAppBar(
+            hasSearchIcon: true,
+            onSearchIconClick: () {
+              collectionGlobalNavigatorKey.currentState
+                  ?.push(MaterialPageRoute(builder: (context) {
+                return BlocProvider(
+                    create: (context) =>
+                        HomeScreenBloc()..add(HomeSearchIconTapEvent()),
+                    child: HomeScreenSearch());
+              }));
+            },
+            onlineVisibility: true,
+            isOnline: state.userInfoEntity?.isOffline ?? true,
+            userName: state.userInfoEntity?.userDataEntity?.name,
+            hasBellIcon: true,
+            toggleVisibility: UserType.businessandcollection.userStatus,
+            selectedToggle: [false, true],
+            onPressed: widget.onToggleButtonTapped,
+            onBellIconClick: () {},
+          ),
+          body: getHomeScreenWidget(state),
+        );
       },
     );
 
@@ -252,6 +188,77 @@ class _HomeScreenState extends State<HomeScreen> {
     //     ),
     //   ),
     // );
+  }
+
+  Widget getHomeScreenWidget(HomeScreenCompletedState state) {
+    if (state.status == HomeScreenStatus.initial ||
+        state.status == HomeScreenStatus.loading) {
+      return CustomLoadingIndicator();
+    } else if (state.status == HomeScreenStatus.failure) {
+      return SizedBox();
+    } else {
+      return Column(
+        children: [
+          const SizedBox(height: Constants.kSize16),
+          FutureBuilder<bool>(
+            future: NetworkConnectivityInfo().isConnected(),
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return const SizedBox();
+              } else if (snapshot.hasError) {
+                return const SizedBox();
+              } else {
+                return snapshot.requireData
+                    ? const SizedBox()
+                    : OfflineWidget(localStorage: Storage.localManager);
+              }
+            },
+          ),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                  horizontal: Constants.kPadding20,
+                  vertical: Constants.kPadding10),
+              child: Column(
+                children: [
+                  Expanded(
+                    child: Container(
+                      decoration: BoxDecoration(
+                          border:
+                              Border.all(color: AppColors.primaryDarkBlack)),
+                      child: Center(
+                          child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text("Udaan Logo Home Screen",
+                              style: AppFonts.georamaSemiBold16),
+                          Text("Under Construction",
+                              style: AppFonts.georamaRegular14),
+                        ],
+                      )),
+                    ),
+                  ),
+                  const SizedBox(height: Constants.kSize16),
+                  const QuickUtilitiesHeader(),
+                  const SizedBox(height: Constants.kSize16),
+                  QuickUtilitiesDetails(
+                    onPressedTile: (index) {
+                      if (index == 0) {
+                        Navigator.push(context,
+                            MaterialPageRoute(builder: (context) {
+                          return AllocatedAccountsPage();
+                        }));
+                      }
+                    },
+                  ),
+                  const SizedBox(height: Constants.kSize16),
+                ],
+              ),
+            ),
+          ),
+        ],
+      );
+    }
   }
 }
 

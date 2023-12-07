@@ -48,44 +48,35 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<HomeScreenBloc, HomeScreenCompletedState>(
-      listener: (context, state) {
-        if (state.status == HomeScreenStatus.failure) {
-          CommonUtils.showSnackBar(state.errorMessage, context);
-        }
-      },
-      builder: (context, state) {
-        if (state.status == HomeScreenStatus.initial ||
-            state.status == HomeScreenStatus.loading) {
-          return const CustomLoadingIndicator();
-        } else if (state.status == HomeScreenStatus.failure) {
-          return const SizedBox();
-        } else {
-          return Scaffold(
-            appBar: NewDashboardAppBar(
-              hasSearchIcon: true,
-              onSearchIconClick: () {
-                collectionGlobalNavigatorKey.currentState
-                    ?.push(MaterialPageRoute(builder: (context) {
-                  return BlocProvider(
-                      create: (context) =>
-                          HomeScreenBloc()..add(HomeSearchIconTapEvent()),
-                      child: HomeScreenSearch());
-                }));
-              },
-              onlineVisibility: true,
-              isOnline: state.userInfoEntity?.isOffline ?? false,
-              userLoggedInName: state.userInfoEntity?.userDataEntity?.name,
-              hasBellIcon: true,
-              toggleVisibility: UserType.businessandcollection.userStatus,
-              selectedToggle: [false, true],
-              onPressed: widget.onToggleButtonTapped,
-              onBellIconClick: () {},
-            ),
-            body: getHomeScreenWidget(state),
-          );
-        }
-      },
-    );
+        listener: (context, state) {
+      if (state.status == HomeScreenStatus.failure) {
+        CommonUtils.showSnackBar(state.errorMessage, context);
+      }
+    }, builder: (context, state) {
+      return Scaffold(
+        appBar: NewDashboardAppBar(
+          hasSearchIcon: true,
+          onSearchIconClick: () {
+            collectionGlobalNavigatorKey.currentState
+                ?.push(MaterialPageRoute(builder: (context) {
+              return BlocProvider(
+                  create: (context) =>
+                      HomeScreenBloc()..add(HomeSearchIconTapEvent()),
+                  child: HomeScreenSearch());
+            }));
+          },
+          onlineVisibility: true,
+          isOnline: state.userInfoEntity?.isOffline ?? true,
+          userLoggedInName: state.userInfoEntity?.userDataEntity?.name ?? "",
+          hasBellIcon: true,
+          toggleVisibility: UserType.businessandcollection.userStatus,
+          selectedToggle: [false, true],
+          onPressed: widget.onToggleButtonTapped,
+          onBellIconClick: () {},
+        ),
+        body: getHomeScreenWidget(state),
+      );
+    });
 
     //TODO: Uncomment in sprint 3
     // return Scaffold(

@@ -89,7 +89,7 @@ void main() {
           "NACH Active",
           "Non Starter",
           "30+6 Month on Book",
-          "AFC"
+          "AIC"
         ],
         "TypeDisplayName": "Actions",
         "multiSelect": true,

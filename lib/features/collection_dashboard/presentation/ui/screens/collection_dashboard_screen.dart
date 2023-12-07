@@ -9,10 +9,14 @@ import "collection_bottom_navigation.dart";
 
 class CollectionDashboard extends StatelessWidget {
   final int? appBuildNumber;
+  final String? userName;
   final Function(int) onCollectionToggleCallback;
 
   const CollectionDashboard(
-      {Key? key, this.appBuildNumber, required this.onCollectionToggleCallback})
+      {Key? key,
+      this.appBuildNumber,
+      this.userName,
+      required this.onCollectionToggleCallback})
       : super(key: key);
 
   void updateAppInfo() {

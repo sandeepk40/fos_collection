@@ -2,7 +2,7 @@ import "package:dls/assets/constants.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/new_dashboard_appbar_widget.dart";
 import "package:dls/widgets/toggle_button/toggle_widget.dart";
-import "../../../../../core/constants/app_constants.dart";
+import "package:fos_collection/core/constants/app_constants.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../domain/entities/user_info_entity.dart";
 import "home_screen_search.dart";
@@ -54,29 +54,36 @@ class _HomeScreenState extends State<HomeScreen> {
         }
       },
       builder: (context, state) {
-        return Scaffold(
-          appBar: NewDashboardAppBar(
-            hasSearchIcon: true,
-            onSearchIconClick: () {
-              collectionGlobalNavigatorKey.currentState
-                  ?.push(MaterialPageRoute(builder: (context) {
-                return BlocProvider(
-                    create: (context) =>
-                        HomeScreenBloc()..add(HomeSearchIconTapEvent()),
-                    child: HomeScreenSearch());
-              }));
-            },
-            onlineVisibility: true,
-            isOnline: state.userInfoEntity?.isOffline ?? true,
-            userName: state.userInfoEntity?.userDataEntity?.name,
-            hasBellIcon: true,
-            toggleVisibility: UserType.businessandcollection.userStatus,
-            selectedToggle: [false, true],
-            onPressed: widget.onToggleButtonTapped,
-            onBellIconClick: () {},
-          ),
-          body: getHomeScreenWidget(state),
-        );
+        if (state.status == HomeScreenStatus.initial ||
+            state.status == HomeScreenStatus.loading) {
+          return const CustomLoadingIndicator();
+        } else if (state.status == HomeScreenStatus.failure) {
+          return const SizedBox();
+        } else {
+          return Scaffold(
+            appBar: NewDashboardAppBar(
+              hasSearchIcon: true,
+              onSearchIconClick: () {
+                collectionGlobalNavigatorKey.currentState
+                    ?.push(MaterialPageRoute(builder: (context) {
+                  return BlocProvider(
+                      create: (context) =>
+                          HomeScreenBloc()..add(HomeSearchIconTapEvent()),
+                      child: HomeScreenSearch());
+                }));
+              },
+              onlineVisibility: true,
+              isOnline: state.userInfoEntity?.isOffline ?? false,
+              userLoggedInName: state.userInfoEntity?.userDataEntity?.name,
+              hasBellIcon: true,
+              toggleVisibility: UserType.businessandcollection.userStatus,
+              selectedToggle: [false, true],
+              onPressed: widget.onToggleButtonTapped,
+              onBellIconClick: () {},
+            ),
+            body: getHomeScreenWidget(state),
+          );
+        }
       },
     );
 

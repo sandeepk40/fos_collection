@@ -3,6 +3,7 @@ import "../../features/collection_dashboard/domain/entities/user_info_entity.dar
 import "../collection_enums.dart";
 import "../constants/app_colors.dart";
 import "../../features/allocated_accounts/allocated_accounts_constants.dart";
+import "../constants/app_strings.dart";
 
 extension RiskTypeExtension on RiskType {
   String get riskTypeText {

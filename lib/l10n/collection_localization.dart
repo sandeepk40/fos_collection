@@ -865,11 +865,11 @@ abstract class CollectionLocalization {
   /// **'Mobile'**
   String get mobile;
 
-  /// No description provided for @afcText.
+  /// No description provided for @aicText.
   ///
   /// In en, this message translates to:
-  /// **'AFC'**
-  String get afcText;
+  /// **'AIC'**
+  String get aicText;
 
   /// No description provided for @rollBackText.
   ///

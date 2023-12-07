@@ -74,7 +74,7 @@ AllocatedAccountOfflineModel _$AllocatedAccountOfflineModelFromJson(
       partiallyPaid: json['partiallyPaid'] as bool? ?? false,
       unpaidForThisMonth: json['unpaidForThisMonth'] as bool? ?? false,
       lastRecieptDate: json['lastRecieptDate'] as String? ?? '',
-      nextDueDay: json['nextDueDay'] as String? ?? 0,
+      nextDueDay: json['nextDueDay'] as String? ?? '0',
       ageing: json['ageing'] as int? ?? 0,
       paymentFrequency: json['paymentFrequency'] as String? ?? '',
       disposalLossDate: json['disposalLossDate'] as String? ?? '',
@@ -101,7 +101,7 @@ AllocatedAccountOfflineModel _$AllocatedAccountOfflineModelFromJson(
           (json['disposalLossAmount'] as num?)?.toDouble() ?? 0.0,
       newAllocation: json['newAllocation'] as bool? ?? false,
       legalInitiated: json['legalInitiated'] as bool? ?? false,
-      afc: (json['aic'] as num?)?.toDouble() ?? false,
+      afc: (json['aic'] as num?)?.toDouble() ?? 0,
       vehicleRegNumber: json['vehicleRegNumber'] as String? ?? '',
     );
 

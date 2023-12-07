@@ -115,7 +115,7 @@ class AllocatedAccountOfflineModel {
   @JsonKey(name: "lastRecieptDate", defaultValue: "")
   final String? lastRecieptDate;
 
-  @JsonKey(name: "nextDueDay", defaultValue: 0)
+  @JsonKey(name: "nextDueDay", defaultValue: "0")
   final String? nextDueDay;
 
   @JsonKey(name: "ageing", defaultValue: 0)
@@ -187,7 +187,7 @@ class AllocatedAccountOfflineModel {
   @JsonKey(name: "legalInitiated", defaultValue: false)
   final bool? legalInitiated;
 
-  @JsonKey(name: "aic", defaultValue: false)
+  @JsonKey(name: "aic", defaultValue: 0)
   final double? afc;
 
   @JsonKey(name: "vehicleRegNumber", defaultValue: "")

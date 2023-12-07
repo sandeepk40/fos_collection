@@ -10,6 +10,8 @@ import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/section_container.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../hpa_search/presentation/bloc/hpa_search_bloc.dart";
+import "../../../../hpa_search/presentation/ui/hpa_search_screen.dart";
 import "../../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../../../record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../bloc/collection_dashboard_bloc.dart";
@@ -69,10 +71,7 @@ class _CollectionBottomNavigationViewState
     ),
     BottomNavigationBarItem(
       icon: Column(
-        children: [
-          Icon(Icons.food_bank),
-          SizedBox(height: Constants.kSize8)
-        ],
+        children: [Icon(Icons.food_bank), SizedBox(height: Constants.kSize8)],
       ),
       label: kDeposition,
     ),
@@ -110,19 +109,19 @@ class _CollectionBottomNavigationViewState
                     ),
                   ),
                   SectionContainer(
-                    navigatorKey: dispositionNavigatorKey,
+                    navigatorKey: ptpNavigator,
                     childWidget: BlocProvider(
-                      create: (context) => RecordPtpBloc(),
-                      child: RecordPtpScreen(
-                        isFromLandingPage: true,
-                      ),
+                      create: (context) => HpaSearchBloc(),
+                      child: HpaSearchScreen(
+                          navigationFrom: NavigationFrom.ptpMomBottomTab),
                     ),
                   ),
                   SectionContainer(
                     navigatorKey: paymentNavigatorKey,
                     childWidget: BlocProvider(
-                      create: (context) => HomeScreenBloc(),
-                      child: HomeScreen(onToggleButtonTapped: (_) {}),
+                      create: (context) => HpaSearchBloc(),
+                      child: HpaSearchScreen(
+                          navigationFrom: NavigationFrom.paymentBottomTab),
                     ),
                   ),
                   SectionContainer(
@@ -154,20 +153,8 @@ class _CollectionBottomNavigationViewState
                           bottomListItems: bottomList,
                           selectedIndex: _currentPageNotifier.value,
                           onTapped: (index) {
-                            if (index == 1) {
-                              collectionGlobalNavigatorKey.currentState
-                                  ?.push(MaterialPageRoute(builder: (context) {
-                                return BlocProvider(
-                                  create: (context) => RecordPtpBloc(),
-                                  child: RecordPtpScreen(
-                                    isFromLandingPage: true,
-                                  ),
-                                );
-                              }));
-                            } else {
-                              _currentPageNotifier.value = index;
-                              _tabController.animateTo(index);
-                            }
+                            _currentPageNotifier.value = index;
+                            _tabController.animateTo(index);
                           },
                         ),
                         Positioned(

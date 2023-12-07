@@ -48,7 +48,8 @@ class RecordPtpAlert {
 class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   late RecordPtpRepository recordPtpMomRepository;
   late PTPMOMMasterDataRepository masterDataRepository;
-
+  bool isHpaEnable;
+  String prefilledHpaNumber;
   RecordPtpEntity recordPtpMomEntity = RecordPtpEntity();
   PtpMomFieldError? fieldError;
   bool isSubmitEnable = false;
@@ -59,6 +60,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     RecordPtpRepository? recordPtpMomRepository,
     RecordPtpHpaSearchEntity? hpaNumberSearchEntity,
     PTPMOMMasterDataRepository? masterDataRepositoryObj,
+    this.isHpaEnable = false,
+    this.prefilledHpaNumber = "",
   }) : super(RecordPtpDataState(key: UniqueKey())) {
     if (hpaNumberSearchEntity != null) {
       recordPtpMomEntity.hpaNumberEntity = hpaNumberSearchEntity;
@@ -110,18 +113,29 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     } else if (result is Fail) {
       emit(state.copyWith(showLoader: false));
     }
+
+    if (!isHpaEnable && recordPtpMomEntity.hpaNumberEntity == null) {
+      // recordPtpMomEntity.hpaNumberEntity = RecordPtpHpaSearchEntity(hpaNumber: prefilledHpaNumber);
+      emit(state.copyWith(showLoader: true));
+      await getAccountDetailsApi(prefilledHpaNumber, emit);
+      emit(state.copyWith(showLoader: false));
+    }
   }
 
   FutureOr<void> _getAccountDetails(
       RecordPtpHpaSearchEvent event, Emitter<RecordPtpDataState> emit) async {
-    final Result<RecordPtpHpaSearchEntity> result =
-        await recordPtpMomRepository.searchAccountDetailsHpaNumber(
-            hpaNumber: event.accountDetailsRequestModel?.hpaNumber);
+    await getAccountDetailsApi(
+        event.accountDetailsRequestModel?.hpaNumber ?? "", emit);
+  }
+
+  Future<void> getAccountDetailsApi(
+      String hpaNumber, Emitter<RecordPtpDataState> emit) async {
+    final Result<RecordPtpHpaSearchEntity> result = await recordPtpMomRepository
+        .searchAccountDetailsHpaNumber(hpaNumber: hpaNumber);
     if (result is Success<RecordPtpHpaSearchEntity>) {
       handleAccountDetailsSuccess(emit, result.data);
     } else if (result is Fail) {
-      handleAccountDetailsFailure(emit, result as Fail,
-          event.accountDetailsRequestModel?.hpaNumber ?? "");
+      handleAccountDetailsFailure(emit, result as Fail, hpaNumber);
     }
   }
 

@@ -10,6 +10,7 @@ import "../../features/allocated_accounts/allocated_accounts_constants.dart";
 import "package:intl/intl.dart";
 
 class CommonUtils {
+
   static RiskType getRiskType(String riskRating) {
     switch (riskRating.toLowerCase()) {
       case AllocatedAccountsConstants.kVeryLowRisk:

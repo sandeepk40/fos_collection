@@ -192,7 +192,7 @@ void main() {
 
   testWidgets("renders PtpMomFieldChangeState State with isFromLandingPage",
       (WidgetTester tester) async {
-    final page = RecordPtpScreen(isFromLandingPage: true);
+    final page = RecordPtpScreen();
     final bloc = RecordPtpBlocMock();
     try {
       // arrange

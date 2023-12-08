@@ -57,7 +57,7 @@ void main() {
         "lastThreeMonthNoMovement": false,
 	      "newAllocation": false,
 	      "legalInitiated": false,
-	      "afc": false	
+	      "aic":0.00 	
       },
       {
         "firstName": "Rahul",
@@ -105,7 +105,7 @@ void main() {
         "lastThreeMonthNoMovement": false,
 	      "newAllocation": false,
 	      "legalInitiated": false,
-	      "afc": false
+	      "aic":0.00 
       },
       {
         "firstName": "Rahul",
@@ -153,7 +153,7 @@ void main() {
         "lastThreeMonthNoMovement": false,
 	      "newAllocation": false,
 	      "legalInitiated": false,
-	      "afc": false
+	      "aic":0.00 
       },
       {
         "firstName": "Sachin",
@@ -201,7 +201,7 @@ void main() {
         "lastThreeMonthNoMovement": false,
 	      "newAllocation": false,
 	      "legalInitiated": false,
-	      "afc": false
+	      "aic":0.00 
       },
       {
         "firstName": "Sachin",
@@ -249,7 +249,7 @@ void main() {
         "lastThreeMonthNoMovement": false,
 	      "newAllocation": false,
 	      "legalInitiated": false,
-	      "afc": false
+	      "aic":0.00 
       }
     ],
     "totalCount": 200

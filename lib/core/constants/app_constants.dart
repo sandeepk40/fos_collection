@@ -15,6 +15,8 @@ String kSearchRegXText = "[0-9a-zA-Z]";
 String kNoHpaFound = "COL10019";
 int kPageSize = 10;
 
+//Create Singleton class to hold app level data
+String? loggedInUserName = "";
 final GlobalKey<NavigatorState> homeNavigatorKey =
 GlobalKey<NavigatorState>(debugLabel: "homeNavigatorKey");
 final GlobalKey<NavigatorState> ptpNavigator =

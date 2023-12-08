@@ -88,11 +88,13 @@ class PaymentScreen extends StatelessWidget {
                       riskRatingText: hpaSearchEntity.riskRatingText,
                       riskRatingColor: hpaSearchEntity.riskRatingColor,
                       onTapCard: () {
-                        collectionGlobalNavigatorKey.currentState
-                            ?.push(MaterialPageRoute(builder: (context) {
-                          return AccountDetailsScreen(
-                              hpaNumber: hpaSearchEntity.loanAccountNumber);
-                        }));
+                        if(hpaSearchEntity.allocatedUser == true) {
+                          collectionGlobalNavigatorKey.currentState
+                              ?.push(MaterialPageRoute(builder: (context) {
+                            return AccountDetailsScreen(
+                                hpaNumber: hpaSearchEntity.loanAccountNumber);
+                          }));
+                        }
                       },
                     ),
                   ],

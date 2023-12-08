@@ -39,6 +39,7 @@ class _CollectionBottomNavigationViewState
   @override
   void initState() {
     super.initState();
+    context.read<CollectionDashboardBloc>().add(TabChangeEvent(tabIndex: 0));
     _tabController = TabController(
         length: 5, vsync: this, initialIndex: _currentPageNotifier.value);
   }
@@ -153,6 +154,11 @@ class _CollectionBottomNavigationViewState
                           bottomListItems: bottomList,
                           selectedIndex: _currentPageNotifier.value,
                           onTapped: (index) {
+                            if (state.isOffline != null &&
+                                !state.isOffline! &&
+                                index == 3) {
+                              return;
+                            }
                             _currentPageNotifier.value = index;
                             _tabController.animateTo(index);
                           },

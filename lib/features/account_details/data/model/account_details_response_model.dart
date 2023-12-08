@@ -520,6 +520,9 @@ class VehicleDetails {
   @JsonKey(name: "serialNumber", defaultValue: "")
   late String? serialNumber;
 
+  @JsonKey(name: "vehicleMakeAndModel", defaultValue: "")
+  late String? makeAndModel;
+
   @JsonKey(name: "rcUpdated", defaultValue: false)
   late bool? rcUpdated;
 
@@ -531,6 +534,7 @@ class VehicleDetails {
 
   VehicleDetails(
       {this.serialNumber,
+      this.makeAndModel,
       this.rcUpdated,
       this.vehicleColour,
       this.vehicleManufacturingYear});

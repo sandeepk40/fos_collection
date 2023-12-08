@@ -205,7 +205,7 @@ class ImageGalleryWidget extends StatelessWidget {
                 itemBuilder: (BuildContext context, int index) {
                   return Card(
                       margin: EdgeInsets.all(4),
-                      color: AppColors.primaryWhite,
+                      color: context.getColor(AppColor.primary_white),
                       elevation: Constants.kElevation4,
                       child: Container(
                         child: Wrap(

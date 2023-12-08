@@ -29,7 +29,7 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      key: const ValueKey("k_record_ptp_mom_scaffold"),
+      key: const ValueKey("k_hpa_search_scaffold"),
       appBar: AppBarFullScreenWidget(
         titleWidget: Text(
           widget.navigationFrom == NavigationFrom.ptpMomBottomTab
@@ -55,6 +55,7 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
       body: Column(
         children: [
           SearchWidgetComponent(
+            key: ValueKey("k_HpaNumberWidget"),
             hint: kSelectHpa,
             label: kHpa,
             isOutLinedSearchBox: true,
@@ -92,6 +93,7 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
             builder: (context, state) {
               if (state.noRecordFound == true) {
                 return Expanded(
+                  key: ValueKey("k_NoRecordFound"),
                   child: Center(
                     child: Text.rich(
                       TextSpan(
@@ -111,6 +113,7 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
               } else {
                 if (state.hpaSearchStatus == HpaSearchStatus.loading) {
                   return Expanded(
+                      key: ValueKey("k_CircularLoader"),
                       child: Center(child: CircularProgressIndicator()));
                 } else {
                   return SizedBox();

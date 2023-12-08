@@ -7,7 +7,8 @@ import "../../features/allocated_accounts/allocated_accounts_constants.dart";
 
 class NoDataFoundWidget extends StatelessWidget {
   final String? searchText;
-  const NoDataFoundWidget({this.searchText});
+  final Key? noDataWidgetKey;
+  const NoDataFoundWidget({this.searchText,this.noDataWidgetKey});
 
   @override
   Widget build(BuildContext context) {
@@ -15,6 +16,7 @@ class NoDataFoundWidget extends StatelessWidget {
         ? "${AllocatedAccountsConstants.kNoResultFound} $searchText"
         : "${AllocatedAccountsConstants.kNoRecordFound}";
     return Center(
+      key: noDataWidgetKey,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [

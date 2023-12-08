@@ -27,6 +27,7 @@ class HomeScreenSearch extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+        key: const ValueKey("k_home_screen_search_scaffold"),
         appBar: AppBarFullScreenWidget(
           titleWidget: showSearchWidget(context),
           centerTitle: false,
@@ -61,14 +62,19 @@ class HomeScreenSearch extends StatelessWidget {
           }
         }, builder: (context, state) {
           if (state.status == HomeScreenStatus.initial) {
-            return IgnorePointer();
+            return IgnorePointer(
+              key: const ValueKey("k_home_screen_search_initial"),
+            );
           } else if (state.status == HomeScreenStatus.searchLoading) {
-            return Center(child: const CustomLoadingIndicator());
+            return Center(child: const CustomLoadingIndicator(
+              key:  const ValueKey("k_home_screen_search_loading_indicator"),
+            ));
           } else if (state.listAccounts.isNotEmpty) {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Visibility(
+                    key:  const ValueKey("k_home_screen_search_count_text"),
                     visible: state.isSearched && state.listAccounts.isNotEmpty,
                     child: Padding(
                       padding: EdgeInsets.only(
@@ -92,11 +98,14 @@ class HomeScreenSearch extends StatelessWidget {
                         textAlign: TextAlign.left,
                       ),
                     )),
-                AccountsListSearchWidget(listAccounts: state.listAccounts)
+                AccountsListSearchWidget(
+                    accountListKey:  const ValueKey("k_home_screen_search_accountList"),
+                    listAccounts: state.listAccounts)
               ],
             );
           } else {
             return NoDataFoundWidget(
+              noDataWidgetKey:  const ValueKey("k_home_screen_search_no_data"),
               searchText: state.searchText,
             );
           }
@@ -116,18 +125,20 @@ class HomeScreenSearch extends StatelessWidget {
 
 class AccountsListSearchWidget extends StatelessWidget {
   final List<AllocatedAccountEntity> listAccounts;
-
-  const AccountsListSearchWidget({super.key, required this.listAccounts});
+  final Key? accountListKey;
+  const AccountsListSearchWidget({required this.listAccounts,this.accountListKey});
 
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
+      key:  accountListKey,
       shrinkWrap: true,
       itemCount:
           listAccounts.length + AllocatedAccountsConstants.kDefaultValueOne,
       itemBuilder: (BuildContext context, int index) {
         if (index < listAccounts.length) {
           return AllocatedAccountCard(
+            key: const ValueKey("k_home_screen_search_account_card"),
             accountListingEntity: listAccounts[index],
             onTapCard: () {
               if (listAccounts[index].allocatedUser != null &&

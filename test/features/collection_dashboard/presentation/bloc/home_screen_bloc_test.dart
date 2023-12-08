@@ -1,0 +1,203 @@
+import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/core/collection_enums.dart";
+import "package:fos_collection/core/extensions/enum_extensions.dart";
+import "package:fos_collection/core/utils/common_utils.dart";
+import "package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart";
+import "package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart";
+import "package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_request_entity.dart";
+import "package:fos_collection/features/allocated_accounts/domain/repositories/allocated_accounts_repository.dart";
+import "package:fos_collection/features/collection_dashboard/domain/entities/user_info_entity.dart";
+import "package:fos_collection/features/collection_dashboard/domain/repository/user_info_repository.dart";
+import "package:fos_collection/features/collection_dashboard/presentation/bloc/home/home_screen_bloc.dart";
+import "package:mocktail/mocktail.dart";
+import "package:network/endpoints/common/error_response.dart";
+import "package:network/repository/models/result.dart";
+import "package:network/utils/connectivity_info.dart";
+
+class MockUserInfoRepository extends Mock implements UserInfoRepository {}
+
+class MockAllocatedAccountsRepository extends Mock
+    implements AllocatedAccountsRepository {}
+
+class MockNetworkConnectivityInfo extends Mock
+    implements NetworkConnectivityInfo {}
+
+late MockAllocatedAccountsRepository mockAllocatedAccountsRepository;
+late MockUserInfoRepository mockUserInfoRepository;
+late HomeScreenBloc homeScreenBloc;
+
+void init() {
+  mockUserInfoRepository = MockUserInfoRepository();
+  mockAllocatedAccountsRepository = MockAllocatedAccountsRepository();
+  homeScreenBloc = HomeScreenBloc(
+      accountListingRepo: mockAllocatedAccountsRepository,
+      userInfoRepository: mockUserInfoRepository);
+}
+
+void main() {
+  setUp(() {
+    init();
+  });
+
+  tearDown(() {
+    homeScreenBloc.close();
+  });
+
+  List<UserInfoEntity> listUserInfoEntity = [];
+  UserDataEntity userDataEntity = UserDataEntity(
+      name: "Swapnil",
+      branchCode: "HO",
+      designationCode: "L4DH",
+      empCode: "24004088",
+      mailId: "AGARWALLA.ROHIT@MAHINDRA.COM",
+      mobileNo: "9678006780");
+  UserInfoEntity userInfoEntity = UserInfoEntity(
+      isOffline: true,
+      roleCount: 2,
+      userDataEntity: userDataEntity,
+      directReportsDataEntity: [],
+      rolesDataDataEntity: []);
+  listUserInfoEntity.add(userInfoEntity);
+  AllocatedAccountsReqEntity accountListingReqModel =
+      AllocatedAccountsReqEntity(searchText: "123456", globalSearch: true);
+  List<AllocatedAccountEntity> listAllocatedAccounts = [];
+  AllocatedAccountEntity allocatedAccountEntity = AllocatedAccountEntity(
+    accountName: "Balram",
+    loanAccountNumber: "LOREM123456354",
+    amount: "10000",
+    dDate: "23 Sep 2023",
+    caseType: CaseType.PD,
+    ccReferred: true,
+    openingDPD: "10",
+    currentDPD: "20",
+    riskRatingColor:
+        CommonUtils.getRiskType(AllocatedAccountsConstants.kVeryLowRisk)
+            .riskTypeColor,
+    riskRatingText:
+        CommonUtils.getRiskType(AllocatedAccountsConstants.kVeryLowRisk)
+            .riskTypeText,
+  );
+  listAllocatedAccounts.add(allocatedAccountEntity);
+
+  group("HomeScreenBloc", () {
+
+    test(
+        "emits AllocatedAccountsLoadedState when GetLandingCollectionsEvent is added",
+            () async {
+          // Arrange
+          when(() => mockUserInfoRepository.fetchUserInfoData()).thenAnswer(
+                (_) => Future.value(
+              Success(UserInfoEntity(
+                userDataEntity: userDataEntity,
+                rolesDataDataEntity: [],
+                directReportsDataEntity: [],
+              )),
+            ),
+          );
+
+          // Act
+          homeScreenBloc.add(GetLandingCollectionsEvent());
+          await untilCalled(() => mockUserInfoRepository.fetchUserInfoData());
+          // Assert
+          verify(() => mockUserInfoRepository.fetchUserInfoData());
+        });
+
+    test("Emit Error States Verify when GetLandingCollectionsEvent is added",
+            () async {
+          when(() => mockUserInfoRepository.fetchUserInfoData())
+              .thenAnswer((_) => Future.value(
+            Fail(ErrorResponse("", [""])),
+          ));
+          // Act
+          homeScreenBloc
+              .add(GetLandingCollectionsEvent());
+          // Create an instance of Failure with the same message.
+          final expectedStates = [
+            HomeScreenCompletedState(
+                status: HomeScreenStatus.loading),
+          ];
+          expectLater(homeScreenBloc.stream, emitsInOrder(expectedStates));
+        });
+  });
+
+  test(
+      "emits HomeScreenLoadedState when HomeSearchIconTapEvent is added",
+          () async {
+
+        // Act
+        homeScreenBloc
+            .add(HomeSearchIconTapEvent());
+        final expectedStates = [
+          HomeScreenCompletedState(
+              status: HomeScreenStatus.initial),
+        ];
+        expectLater(homeScreenBloc.stream, emitsInOrder(expectedStates));
+      });
+
+  test(
+      "emits HomeScreenLoadedState when SearchScreenSearchIconTapEvent is added",
+          () async {
+        // Arrang
+
+        when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
+            .thenAnswer(
+              (_) => Future.value(
+            Success(AllocatedAccountDataEntity(listAllocatedAccounts, 1)),
+          ),
+        );
+
+        // Act
+        homeScreenBloc
+            .add(SearchScreenSearchIconTapEvent(searchText: "12345623"));
+        await untilCalled(
+                () => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()));
+        // Assert
+        verify(
+                () => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()));
+      });
+
+  test(
+      "emits AllocatedAccountsLoadedState with Allocated Accounts List Empty when GetAllocatedAccountsEvent is added",
+          () async {
+        // Arrange
+        List<AllocatedAccountEntity> allocatedAccounts = [];
+        when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
+            .thenAnswer(
+              (_) => Future.value(
+            Success(AllocatedAccountDataEntity(
+              allocatedAccounts,
+              10,
+            )),
+          ),
+        );
+        // Act
+        homeScreenBloc.add(SearchScreenSearchIconTapEvent(searchText: "LOREM123456354"));
+        await untilCalled(
+                () => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()));
+        // Assert
+        verify(
+                () => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()));
+      });
+
+  test("Emit Error States Verify when OnSearchIconTapEvent is added",
+          () async {
+        when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
+            .thenAnswer((_) => Future.value(
+          Fail(ErrorResponse("", [""])),
+        ));
+        // Act
+        homeScreenBloc
+            .add(SearchScreenSearchIconTapEvent(searchText: "LOREM123456354"));
+        // Create an instance of Failure with the same message.
+        final expectedStates = [
+          HomeScreenCompletedState(
+              listAccounts: [],
+              searchText: "",
+              isSearched: false,
+              status: HomeScreenStatus.searchLoading),
+        ];
+        expectLater(homeScreenBloc.stream, emitsInOrder(expectedStates));
+      });
+
+
+}

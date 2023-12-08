@@ -21,6 +21,7 @@ class CollectionDashboard extends StatelessWidget {
 
   void updateAppInfo() {
     databaseSchemaVersion = appBuildNumber!;
+    loggedInUserName = userName;
   }
 
   @override

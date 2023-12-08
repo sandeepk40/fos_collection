@@ -375,3 +375,4 @@ const String kMenuIconLabel = "menuIcon";
 const String kBackButtonLabel = "backButton";
 const String kRaise_a_Ticket = "Raise a Ticket";
 const String kAdd_Address = "Add address";
+const String kQuickUtilities = "Quick Utilities";

@@ -1,4 +1,5 @@
 import "package:dls/assets/app_asset.dart";
+import "package:dls/assets/app_asset_context_extension.dart";
 import "package:dls/assets/json_key.dart";
 import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
@@ -27,7 +28,6 @@ import "../../../account_details/domain/entities/contact_number_entity.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
-import "../../../collection_dashboard/presentation/ui/screens/collection_dashboard_screen.dart";
 import "../../domain/entities/record_ptp_enums.dart";
 import "../bloc/record_ptp_bloc.dart";
 import "components/fc_contact_address_widget.dart";
@@ -40,6 +40,7 @@ import "components/fc_text_field_widget.dart";
 import "components/textarea_with_character_count.dart";
 import "package:localization/localization.dart";
 import "../../../widgets/custom_dialog_box_widget.dart";
+import "../../../../../core/components/no_data_found_widget.dart";
 // import "package:MF_FOS/utilities/global_variables.dart";
 
 class RecordPtpScreen extends StatefulWidget {
@@ -213,6 +214,10 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                       ),
                     ),
                     if (state.noRecordFound) ...[
+                      Image.asset(
+                        context.getAsset(AppAsset.no_data_found_img),
+                        package: "dls",
+                      ),
                       Expanded(
                         child: Text.rich(
                           TextSpan(

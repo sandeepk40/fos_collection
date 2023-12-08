@@ -20,6 +20,7 @@ abstract class AllocatedAccountApi {
     @Query("riskRating") String? riskRating,
     @Query("sortBy") String? sortBy,
     @Query("sortOrder") String? sortOrder,
-    @Query("searchText") String? searchText
+    @Query("searchText") String? searchText,
+    @Query("globalSearch") bool? globalSearch
   });
 }

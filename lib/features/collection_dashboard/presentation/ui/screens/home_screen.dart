@@ -99,8 +99,7 @@ class _HomeScreenState extends State<HomeScreen> {
               } else {
                 return snapshot.requireData
                     ? const SizedBox()
-                    : OfflineWidget(
-                        localStorage: Storage.localManager, visibleIcon: true);
+                    : OfflineWidget(localStorage: Storage.localManager);
               }
             },
           ),

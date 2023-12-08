@@ -120,6 +120,11 @@ const String kRepresentativeDesignation = "Representative designation";
 const String kRepresentativeMobileNo = "Representative mobile no.";
 const String kRepresentativeEmailId = "Representative email-ID";
 const String kSubtitleText = "Subtitle Text";
+const String kLocationServiceDisabled =
+    "Location services are disabled. Please enable the services";
+const String kLocationPermissionDenied = "Location permissions are denied";
+const String kLocationPermissionPermanentlyDenied =
+    "Location permissions are permanently denied, we cannot request permissions.";
 
 const String FILTER_AND_SORT = "Filter & Sort";
 const String APPLY = "Apply";

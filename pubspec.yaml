@@ -34,6 +34,8 @@ dependencies:
   dotted_border: ^2.1.0
   image_picker: 1.0.4
   firebase_analytics: 10.4.5
+  geolocator: ^10.1.0
+  geocoding: ^2.1.1
   flutter_localizations:
     sdk: flutter
 

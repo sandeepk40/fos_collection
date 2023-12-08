@@ -24,7 +24,7 @@ import "../../data/model/record_ptp_response_model.dart";
 import "../../data/repository_impl/record_ptp_repository_impl.dart";
 import "../../domain/entities/record_ptp_entity.dart";
 import "../../domain/repositories/record_ptp_repository.dart";
-
+import 'package:geolocator/geolocator.dart';
 part "record_ptp_event.dart";
 
 part "record_ptp_state.dart";
@@ -110,6 +110,51 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     } else if (result is Fail) {
       emit(state.copyWith(showLoader: false));
     }
+
+    _getCurrentPosition();
+  }
+
+  Future<void> _getCurrentPosition() async {
+    final hasPermission = await _handleLocationPermission();
+    if (!hasPermission) return;
+    await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high)
+        .then((Position position) {
+      recordPtpMomEntity.latitude = position.latitude ?? 0;
+      recordPtpMomEntity.longitude = position.longitude ?? 0;
+    }).catchError((e) {
+      debugPrint(e);
+    });
+  }
+
+  Future<bool> _handleLocationPermission() async {
+    bool serviceEnabled;
+    LocationPermission permission;
+
+    serviceEnabled = await Geolocator.isLocationServiceEnabled();
+    if (!serviceEnabled) {
+      handleLocationPermissionFailure(kLocationServiceDisabled);
+      return false;
+    }
+    permission = await Geolocator.checkPermission();
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+      if (permission == LocationPermission.denied) {
+        handleLocationPermissionFailure(kLocationPermissionDenied);
+        return false;
+      }
+    }
+    if (permission == LocationPermission.deniedForever) {
+      handleLocationPermissionFailure(kLocationPermissionPermanentlyDenied);
+      return false;
+    }
+    return true;
+  }
+
+  void handleLocationPermissionFailure(String message) {
+    emit(state.copyWith(
+      key: stateKey ?? UniqueKey(),
+      showMessage: message,
+    ));
   }
 
   FutureOr<void> _getAccountDetails(
@@ -206,11 +251,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         }
         break;
       case RecordPtpFieldSelect.time:
-        // DateTime? date = recordPtpMomEntity.date;
-        // DateTime? time;
-        // try {
-        //   time = DateFormat('hh:mm a').parse(event.time ?? "");
-        // } catch(err) { /**/ }
         recordPtpMomEntity.time = event.time;
         break;
       case RecordPtpFieldSelect.address:

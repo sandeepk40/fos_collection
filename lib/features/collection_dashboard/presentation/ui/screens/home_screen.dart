@@ -77,115 +77,6 @@ class _HomeScreenState extends State<HomeScreen> {
         body: getHomeScreenWidget(state),
       );
     });
-
-    //TODO: Uncomment in sprint 3
-    // return Scaffold(
-    //   backgroundColor: Colors.grey.shade100,
-    //   appBar: AppBar(
-    //     title: BlocBuilder<HomeScreenBloc, HomeScreenState>(
-    //         builder: (context, state) {
-    //       if (state is HomeScreenCompletedState) {
-    //         return Text(state.homeScreenEntity.title!,
-    //             style: TextStyle(
-    //                 fontSize: Constants.kSize24,
-    //                 color: AppColors.primaryDarkGrey));
-    //       }
-    //       return Text("One Mahindra",
-    //           style: TextStyle(
-    //               fontSize: Constants.kSize24,
-    //               color: AppColors.primaryDarkGrey));
-    //     }),
-    //     actions: <Widget>[
-    //       IconButton(
-    //         icon: const Icon(Icons.search),
-    //         color: AppColors.primaryLightGrey1, //TODO homePageTextColor
-    //         onPressed: () {},
-    //       ),
-    //       IconButton(
-    //         icon: const Icon(Icons.notifications_none_outlined),
-    //         color: AppColors.primaryLightGrey1, //TODO homePageTextColor
-    //         onPressed: () {
-    //           Navigator.push(
-    //               context, MaterialPageRoute(builder: (context) => Home()));
-    //         },
-    //       ),
-    //     ],
-    //     backgroundColor: AppColors.primaryBackgroundWhite,
-    //     centerTitle: false,
-    //     leadingWidth: 0.0,
-    //   ),
-    //   body: SingleChildScrollView(
-    //     child: Wrap(
-    //       spacing: Constants.kSize15,
-    //       children: [
-    //         BlocBuilder<HomeScreenBloc, HomeScreenState>(
-    //             builder: (context, state) {
-    //           if (state is HomeScreenCompletedState) {
-    //             return HomeSecondHeader(
-    //               title: "Hi, Swapnil",
-    //               isOffline: !state.homeScreenEntity.isOffline!,
-    //               roleCount: state.homeScreenEntity.roleCount!,
-    //             );
-    //           }
-    //           return HomeSecondHeader(
-    //             title: "Hi, Swapnil",
-    //             isOffline: false,
-    //             roleCount: 1,
-    //           );
-    //         }),
-    //         const HomePerformanceHeader(
-    //           incentive: "₹ 10,000",
-    //           collectionEfficiency: 2.0,
-    //           cdEfficiency: 2.0,
-    //           forwardFlow: 2.0,
-    //           mobValue: 2.0,
-    //         ),
-    //         HomePerformanceCard(),
-    //         Padding(
-    //           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-    //           child: Wrap(
-    //             runSpacing: Constants.kSize15,
-    //             children: [
-    //               const HeaderTitleWidget(),
-    //               LayoutBuilder(
-    //                 builder: (context, constraints) {
-    //                   return SizedBox(
-    //                     height: 90,
-    //                     child: ListView.builder(
-    //                       scrollDirection: Axis.horizontal,
-    //                       itemCount: 8,
-    //                       itemBuilder: (context, index) {
-    //                         final tileColor = index < (tileColors.length - 1)
-    //                             ? tileColors[index]
-    //                             : AppColors.primaryBlack;
-    //                         return MyTaskTileWidget(
-    //                           constraints: constraints,
-    //                           tileColor: tileColor,
-    //                         );
-    //                       },
-    //                     ),
-    //                   );
-    //                 },
-    //               ),
-    //               const MyActivityHeader(),
-    //               MyActivityDetails(),
-    //               const QuickUtilitiesHeader(),
-    //               QuickUtilitiesDetails(
-    //                 onPressedTile: (index) {
-    //                   Navigator.push(context,
-    //                       MaterialPageRoute(builder: (context) {
-    //                     return AllocatedAccountsPage();
-    //                   }));
-    //                 },
-    //               ),
-    //               const SizedBox(height: 30),
-    //             ],
-    //           ),
-    //         ),
-    //       ],
-    //     ),
-    //   ),
-    // );
   }
 
   Widget getHomeScreenWidget(HomeScreenCompletedState state) {
@@ -208,7 +99,8 @@ class _HomeScreenState extends State<HomeScreen> {
               } else {
                 return snapshot.requireData
                     ? const SizedBox()
-                    : OfflineWidget(localStorage: Storage.localManager,visibleIcon: true);
+                    : OfflineWidget(
+                        localStorage: Storage.localManager, visibleIcon: true);
               }
             },
           ),

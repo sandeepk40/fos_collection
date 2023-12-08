@@ -196,7 +196,7 @@ class ImageGalleryWidget extends StatelessWidget {
                   ],
                 ))
             : GridView.builder(
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
                 ),
                 itemCount: imageList.length,
@@ -204,49 +204,53 @@ class ImageGalleryWidget extends StatelessWidget {
                 physics: ScrollPhysics(),
                 itemBuilder: (BuildContext context, int index) {
                   return Card(
+                      margin: EdgeInsets.all(4),
                       color: AppColors.primaryWhite,
                       elevation: Constants.kElevation4,
-                      child: Wrap(
-                        children: [
-                          Row(children: [
-                            Expanded(
-                              child: Padding(
-                                padding:
-                                    const EdgeInsets.all(Constants.kPadding8),
-                                child: Text(
-                                  title,
-                                  style: AppFonts.georamaRegular16,
+                      child: Container(
+                        child: Wrap(
+                          children: [
+                            Row(children: [
+                              Expanded(
+                                child: Padding(
+                                  padding:
+                                      const EdgeInsets.all(Constants.kPadding8),
+                                  child: Text(
+                                    title,
+                                    style: AppFonts.georamaRegular12,
+                                  ),
+                                ),
+                              ),
+                              kebabMenuButton(
+                                  key: GlobalKey(),
+                                  popList: [kDelete],
+                                  onItemSelected: (value) {
+                                    onImageDeleted(index);
+                                  }),
+                            ]),
+                            Container(
+                              width: double.infinity,
+                              height: Constants.kSize70,
+                              child: ClipRRect(
+                                child: Image.memory(
+                                  File(imageList[index].path).readAsBytesSync(),
+                                  width: double.infinity,
+                                  height: double.infinity,
+                                  fit: BoxFit.cover,
                                 ),
                               ),
                             ),
-                            kebabMenuButton(
-                                key: GlobalKey(),
-                                popList: [kDelete],
-                                onItemSelected: (value) {
-                                  onImageDeleted(index);
-                                }),
-                          ]),
-                          Container(
-                            width: double.infinity,
-                            height: Constants.kSize70,
-                            child: ClipRRect(
-                              child: Image.memory(
-                                File(imageList[index].path).readAsBytesSync(),
-                                width: double.infinity,
-                                height: double.infinity,
-                                fit: BoxFit.cover,
-                              ),
-                            ),
-                          ),
-                          ButtonBar(
-                            children: [
-                              Text(
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: Constants.kPadding4),
+                              child: Text(
                                 imageList[index].name,
+                                style: AppFonts.georamaRegular12,
                                 overflow: TextOverflow.ellipsis,
                               ),
-                            ],
-                          )
-                        ],
+                            )
+                          ],
+                        ),
                       ));
                 }),
         SizedBox(
@@ -381,6 +385,7 @@ class EmptyCaptureWidget extends StatelessWidget {
           child: Icon(
             FOSIcons.camera_icon,
             size: Constants.kPadding26,
+            color: context.getColor(AppColor.primary_black),
           ),
         ),
         TextButton(

@@ -54,7 +54,7 @@ class _CollectionBottomNavigationViewState
     BottomNavigationBarItem(
         icon: Column(
           children: [
-            Icon(FOSIcons.edit_icon),
+            Icon(FOSIcons.bx_edit),
             SizedBox(height: Constants.kSize8)
           ],
         ),
@@ -62,7 +62,7 @@ class _CollectionBottomNavigationViewState
     BottomNavigationBarItem(
       icon: Column(
         children: [
-          Icon(Icons.currency_rupee),
+          Icon(FOSIcons.coin_rupee),
           SizedBox(height: Constants.kSize8)
         ],
       ),
@@ -70,7 +70,7 @@ class _CollectionBottomNavigationViewState
     ),
     BottomNavigationBarItem(
       icon: Column(
-        children: [Icon(Icons.food_bank), SizedBox(height: Constants.kSize8)],
+        children: [Icon(FOSIcons.bank_line), SizedBox(height: Constants.kSize8)],
       ),
       label: kDeposition,
     ),

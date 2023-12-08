@@ -21,7 +21,7 @@ class NoDataFoundWidget extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Image.asset(
-            context.getAsset(AppAsset.searching_database),
+            context.getAsset(AppAsset.no_data_found_img),
             package: "dls",
           ),
           Padding(

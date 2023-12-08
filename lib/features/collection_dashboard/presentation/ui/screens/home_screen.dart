@@ -67,7 +67,7 @@ class _HomeScreenState extends State<HomeScreen> {
           },
           onlineVisibility: true,
           isOnline: state.userInfoEntity?.isOffline ?? true,
-          userLoggedInName: state.userInfoEntity?.userDataEntity?.name ?? "",
+          userLoggedInName: userName(state),
           hasBellIcon: true,
           toggleVisibility: UserType.businessandcollection.userStatus,
           selectedToggle: [false, true],
@@ -208,7 +208,7 @@ class _HomeScreenState extends State<HomeScreen> {
               } else {
                 return snapshot.requireData
                     ? const SizedBox()
-                    : OfflineWidget(localStorage: Storage.localManager);
+                    : OfflineWidget(localStorage: Storage.localManager,visibleIcon: true);
               }
             },
           ),
@@ -257,6 +257,16 @@ class _HomeScreenState extends State<HomeScreen> {
         ],
       );
     }
+  }
+}
+
+String userName(HomeScreenCompletedState state) {
+  if (state.userInfoEntity?.userDataEntity?.name?.isNotEmpty == true) {
+    String? firstName =
+        state.userInfoEntity?.userDataEntity?.name?.split(" ").elementAt(0);
+    return firstName!;
+  } else {
+    return "";
   }
 }
 

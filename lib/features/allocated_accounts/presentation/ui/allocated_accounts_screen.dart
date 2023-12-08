@@ -97,10 +97,9 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
         .read<AllocatedAccountsBloc>()
         .add(UpdateSelectedCollectionChipEvent(selectedChip));
   }
-  void onCloseFilter(){
-    context
-        .read<AllocatedAccountsBloc>()
-        .add(FilterRefreshEvent());
+
+  void onCloseFilter() {
+    context.read<AllocatedAccountsBloc>().add(FilterRefreshEvent());
   }
 
   void applyFiltersClosure(List<CategoryEntity> selectedFilterList) {
@@ -108,6 +107,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
         .read<AllocatedAccountsBloc>()
         .add(UpdateDataOnApplyFilterEvent(selectedFilterList));
   }
+
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<AllocatedAccountsBloc,
@@ -225,7 +225,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                           TextSpan(
                             text:
                                 "${AllocatedAccountsConstants.AllocatedAccountSearchResultText2} ${state.searchText}",
-                            style: Theme.of(context).textTheme.labelLarge,
+                            style: Theme.of(context).textTheme.bodyLarge,
                           ),
                         ],
                       ),
@@ -243,10 +243,10 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                       : (state.status == AllocatedAccountsStatus.searchStarted)
                           ? IgnorePointer()
                           : Expanded(
-                            child: NoDataFoundWidget(
+                              child: NoDataFoundWidget(
                                 searchText: state.searchText,
                               ),
-                          ),
+                            ),
             ],
           ),
         );

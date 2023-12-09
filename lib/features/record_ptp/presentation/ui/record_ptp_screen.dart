@@ -1248,6 +1248,12 @@ class SubDispositionWidget extends StatelessWidget {
         state.hpaNumberEntity?.legalInitiated == true) {
       nameList.remove(kTakeLegalAction);
     }
+
+    if (state.hpaNumberEntity?.isCustomerVehicleTracebleStatus == false &&
+        state.selectDispositionEntity?.name == kCustomerNonContactble) {
+      nameList.remove(kCustomerNotTrackableAndVehicleTraceable);
+      nameList.remove(kCustomerAndVehicleNotTraceable);
+    }
     nameList.sort();
     return nameList;
   }

@@ -131,6 +131,7 @@ const String kCaptureAdditionalImages = "Capture additional images";
 const String kUploadMax4Images = "You can upload max 4 images.";
 const String kCamera = "Camera";
 const String kGallery = "Gallery";
+const String kPdf = "Pdf";
 const String kVehicleTooltip =
     "Capture vehicle for all 4 sides \n(Front, back and both sides)";
 const String kAdd = "Add";
@@ -233,6 +234,23 @@ const String kDenominationDetails = "Denomination details";
 const String kValue = "Value";
 const String kCount = "Count";
 const String kPlusAdd = "+ Add";
+const String kpaymentHpa = "payment_hpa";
+const String kTotalOverdueAmount = "Total overdue amount";
+const String kPaymentMode = "Payment Mode";
+const String kMobileNo = "Mobile no";
+const String kTransactionType = "Transaction type";
+const String kTotalNotesCoins = "Total no of notes & coins";
+const String kTotalReceivedAmount = "Total received amount";
+const String kTotalTransactionAmount = "Total transaction amount";
+const String kAmountToBeCollected = "Amount to be collected";
+const String kAmountToBeReturned = "Amount to be returned";
+const String kAccountHolderName = "Account holder name";
+const String kAccountNumber = "Account number";
+const String kConfirmAccountNumber = "Confirm account number";
+const String kChequeNumber = "Cheque number";
+const String kChequeDate = "Cheque date";
+const String kIFSCCode = "IFSC Code";
+
 
 
 //Address Types:

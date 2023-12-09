@@ -10,6 +10,8 @@ import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/section_container.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../payment/presentation/bloc/collect_payment_bloc.dart";
+import "../../../../payment/presentation/ui/collect_payment_screen.dart";
 import "../../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../../../record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../bloc/collection_dashboard_bloc.dart";
@@ -121,8 +123,8 @@ class _CollectionBottomNavigationViewState
                   SectionContainer(
                     navigatorKey: paymentNavigatorKey,
                     childWidget: BlocProvider(
-                      create: (context) => HomeScreenBloc(),
-                      child: HomeScreen(onToggleButtonTapped: (_) {}),
+                      create: (context) => CollectPaymentBloc(),
+                      child: CollectPaymentScreen(),
                     ),
                   ),
                   SectionContainer(

@@ -300,18 +300,18 @@ class CommonUtils {
     return uiControls[key]?.cast<String>() ?? [];
   }
 
-  static String getDepositionFilterChipType(
-      DepositionChipFilterType chipFilterType) {
-    switch (chipFilterType) {
-      case DepositionChipFilterType.cash:
-        return kCash;
-      case DepositionChipFilterType.dd:
-        return kDd;
-      case DepositionChipFilterType.cheque:
-        return kCheque;
+  static DepositionChipFilterType getDepositionFilterChipType(
+      String filterType) {
+    switch (filterType) {
+      case kCash:
+        return DepositionChipFilterType.cash;
+      case kDd:
+        return DepositionChipFilterType.dD;
+      case kCheque:
+        return DepositionChipFilterType.cheque;
 
       default:
-        return kCash;
+        return DepositionChipFilterType.cash;
     }
   }
 }

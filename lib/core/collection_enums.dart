@@ -43,4 +43,4 @@ enum PTPMoMFields {
   none
 }
 
-enum DepositionChipFilterType { cash, dd, cheque }
+enum DepositionChipFilterType { cash, dD, cheque }

@@ -10,6 +10,8 @@ import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/section_container.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../deposition/presentation/bloc/deposition_bloc.dart";
+import "../../../../deposition/presentation/ui/deposition_screen.dart";
 import "../../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../../../record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../bloc/collection_dashboard_bloc.dart";
@@ -69,10 +71,7 @@ class _CollectionBottomNavigationViewState
     ),
     BottomNavigationBarItem(
       icon: Column(
-        children: [
-          Icon(Icons.food_bank),
-          SizedBox(height: Constants.kSize8)
-        ],
+        children: [Icon(Icons.food_bank), SizedBox(height: Constants.kSize8)],
       ),
       label: kDeposition,
     ),
@@ -128,8 +127,9 @@ class _CollectionBottomNavigationViewState
                   SectionContainer(
                     navigatorKey: depositionNavigatorKey,
                     childWidget: BlocProvider(
-                      create: (context) => HomeScreenBloc(),
-                      child: HomeScreen(onToggleButtonTapped: (_) {}),
+                      create: (context) => DepositionBloc()
+                        ..add(GetDepositionUnBatchedPaymentsEvent()),
+                      child: DepositionScreen(onToggleButtonTapped: (_) {}),
                     ),
                   ),
                   SectionContainer(

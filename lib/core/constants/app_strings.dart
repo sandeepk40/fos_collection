@@ -365,8 +365,16 @@ const String kNoResultsFoundFor = "No Results Found for";
 const String kRaise_a_Ticket = "Raise a Ticket";
 const String kAdd_Address = "Add address";
 
-
 //Deposition constants
 const String kCash = "Cash";
 const String kDd = "DD";
 const String kCheque = "Cheque";
+const String kConfirm = "Confirm";
+const String kTotalReceipts = "Total receipts";
+const String kReceiptNo = "Receipt no.";
+const String kReceiptAmount = "Receipt amount";
+const String kCustomerName = "Customer name";
+const String kReceiptDate = "Receipt date";
+const String kBranch = "Branch";
+const String kViewAllPayInSlips = "View all Pay-in Slips";
+const String kHelpdesk = "Helpdesk";

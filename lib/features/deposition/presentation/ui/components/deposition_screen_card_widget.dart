@@ -4,13 +4,19 @@ import "package:dls/colors/app_colors.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 
+import "../../../../../core/constants/app_strings.dart";
+import "../../../domain/entities/deposition_unbatched_payment_entity.dart";
+
 class DepositionScreenCardWidget extends StatelessWidget {
-  const DepositionScreenCardWidget({Key? key}) : super(key: key);
+  final ReceiptDataEntity? receiptDataEntity;
+  const DepositionScreenCardWidget({Key? key, this.receiptDataEntity})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
+        color: context.getColor(AppColor.primary_white),
         borderRadius: BorderRadius.circular(Constants.kSize10),
         boxShadow: [
           BoxShadow(
@@ -21,113 +27,107 @@ class DepositionScreenCardWidget extends StatelessWidget {
           ),
         ],
       ),
-      child: Card(
-        color: context.getColor(AppColor.primary_white),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(Constants.kSize10),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(Constants.kSize16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                "Receipt no. 1004260261",
-                style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                    fontWeight: FontWeight.w600, color: AppColors.primaryBlack),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(top: Constants.kSize2),
-                child: Text("HPA: 6564049",
-                    style: Theme.of(context).textTheme.bodySmall),
-              ),
-              Divider(thickness: 1, color: AppColors.primaryLightGrey1),
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    flex: 5,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text("Receipt amount",
-                            style: Theme.of(context).textTheme.bodySmall),
-                        Padding(
-                          padding: const EdgeInsets.only(top: Constants.kSize2),
-                          child: Text(
-                            "₹10,0000",
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodySmall!
-                                .copyWith(
-                                    fontWeight: FontWeight.w600,
-                                    color: AppColors.primaryBlack),
-                          ),
+      child: Padding(
+        padding: const EdgeInsets.all(Constants.kSize16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              "$kReceiptNo ${receiptDataEntity?.receiptNo}",
+              style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                  fontWeight: FontWeight.w600, color: AppColors.primaryBlack),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(top: Constants.kSize2),
+              child: Text("$kHpa ${receiptDataEntity?.hpaNo}",
+                  style: Theme.of(context).textTheme.bodySmall),
+            ),
+            Divider(thickness: 1, color: AppColors.primaryLightGrey1),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  flex: 5,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(kReceiptAmount,
+                          style: Theme.of(context).textTheme.bodySmall),
+                      Padding(
+                        padding: const EdgeInsets.only(top: Constants.kSize2),
+                        child: Text(
+                          "${receiptDataEntity?.receiptAmount}",
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodySmall!
+                              .copyWith(
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.primaryBlack),
                         ),
-                        SizedBox(
-                          height: Constants.kPadding16,
+                      ),
+                      SizedBox(
+                        height: Constants.kPadding16,
+                      ),
+                      Text(kCustomerName,
+                          style: Theme.of(context).textTheme.bodySmall),
+                      Padding(
+                        padding: const EdgeInsets.only(top: Constants.kSize2),
+                        child: Text(
+                          "${receiptDataEntity?.customerName}",
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodySmall!
+                              .copyWith(
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.primaryBlack),
                         ),
-                        Text("Customer name",
-                            style: Theme.of(context).textTheme.bodySmall),
-                        Padding(
-                          padding: const EdgeInsets.only(top: Constants.kSize2),
-                          child: Text(
-                            "Vaibhav Dubey",
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodySmall!
-                                .copyWith(
-                                    fontWeight: FontWeight.w600,
-                                    color: AppColors.primaryBlack),
-                          ),
-                        ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
-                  Expanded(
-                    flex: 5,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text("Receipt date",
-                            style: Theme.of(context).textTheme.bodySmall),
-                        Padding(
-                          padding: const EdgeInsets.only(top: Constants.kSize2),
-                          child: Text(
-                            "19 Jun 2023",
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodySmall!
-                                .copyWith(
-                                    fontWeight: FontWeight.w600,
-                                    color: AppColors.primaryBlack),
-                          ),
+                ),
+                Expanded(
+                  flex: 5,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(kReceiptDate,
+                          style: Theme.of(context).textTheme.bodySmall),
+                      Padding(
+                        padding: const EdgeInsets.only(top: Constants.kSize2),
+                        child: Text(
+                          "${receiptDataEntity?.receiptDate}",
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodySmall!
+                              .copyWith(
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.primaryBlack),
                         ),
-                        SizedBox(
-                          height: Constants.kPadding16,
+                      ),
+                      SizedBox(
+                        height: Constants.kPadding16,
+                      ),
+                      Text(kBranch,
+                          style: Theme.of(context).textTheme.bodySmall),
+                      Padding(
+                        padding: const EdgeInsets.only(top: Constants.kSize2),
+                        child: Text(
+                          "${receiptDataEntity?.branch}",
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodySmall!
+                              .copyWith(
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.primaryBlack),
                         ),
-                        Text("Branch",
-                            style: Theme.of(context).textTheme.bodySmall),
-                        Padding(
-                          padding: const EdgeInsets.only(top: Constants.kSize2),
-                          child: Text(
-                            "JNP",
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodySmall!
-                                .copyWith(
-                                    fontWeight: FontWeight.w600,
-                                    color: AppColors.primaryBlack),
-                          ),
-                        ),
-                      ],
-                    ),
-                  )
-                ],
-              )
-            ],
-          ),
+                      ),
+                    ],
+                  ),
+                )
+              ],
+            )
+          ],
         ),
       ),
     );

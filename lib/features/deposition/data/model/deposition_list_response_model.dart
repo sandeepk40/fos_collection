@@ -1,0 +1,110 @@
+import "package:json_annotation/json_annotation.dart";
+import "package:network/endpoints/common/error_response.dart";
+part "deposition_list_response_model.g.dart";
+
+@JsonSerializable()
+class DepositionListResponseModel {
+  @JsonKey(name: "status", defaultValue: "")
+  late String status;
+
+  @JsonKey(name: "data")
+  late DepositionListData? depositionListData;
+
+  @JsonKey(name: "errorCode", defaultValue: "")
+  late String? errorCode;
+
+  @JsonKey(name: "errorMessages")
+  ErrorResponse? errorResponse;
+
+  DepositionListResponseModel({
+    required this.status,
+    required this.depositionListData,
+    this.errorCode = "",
+    this.errorResponse,
+  });
+
+  factory DepositionListResponseModel.fromJson(Map<String, dynamic> json) =>
+      _$DepositionListResponseModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$DepositionListResponseModelToJson(this);
+}
+
+@JsonSerializable()
+class DepositionListData {
+  @JsonKey(name: "cash", defaultValue: [])
+  late List<ReceiptData>? cashList;
+
+  @JsonKey(name: "totalCashAmount", defaultValue: 0.0)
+  late double? totalCashAmount;
+
+  @JsonKey(name: "totalCashReceipts", defaultValue: 0)
+  late int? totalCashReceipts;
+
+  @JsonKey(name: "cheque", defaultValue: [])
+  late List<ReceiptData>? chequeList;
+
+  @JsonKey(name: "totalChequeAmount", defaultValue: 0.0)
+  late double? totalChequeAmount;
+
+  @JsonKey(name: "totalChequeReceipts", defaultValue: 0)
+  late int? totalChequeReceipts;
+
+  @JsonKey(name: "DD", defaultValue: [])
+  late List<ReceiptData>? DDList;
+
+  @JsonKey(name: "totalDDAmount", defaultValue: 0.0)
+  late double? totalDDAmount;
+
+  @JsonKey(name: "totalDDReceipts", defaultValue: 0)
+  late int? totalDDReceipts;
+
+  DepositionListData(
+      {this.cashList,
+      this.totalCashAmount,
+      this.totalCashReceipts,
+      this.chequeList,
+      this.totalChequeAmount,
+      this.totalChequeReceipts,
+      this.DDList,
+      this.totalDDAmount,
+      this.totalDDReceipts});
+
+  factory DepositionListData.fromJson(Map<String, dynamic> json) =>
+      _$DepositionListDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$DepositionListDataToJson(this);
+}
+
+@JsonSerializable()
+class ReceiptData {
+  @JsonKey(name: "receiptNo", defaultValue: 0)
+  late int? receiptNo;
+
+  @JsonKey(name: "hpaNo", defaultValue: "")
+  late String? hpaNo;
+
+  @JsonKey(name: "receiptAmount", defaultValue: 0.0)
+  late double? receiptAmount;
+
+  @JsonKey(name: "receiptDate", defaultValue: "")
+  late String? receiptDate;
+
+  @JsonKey(name: "customerName", defaultValue: "")
+  late String? customerName;
+
+  @JsonKey(name: "branch", defaultValue: "")
+  late String? branch;
+
+  ReceiptData(
+      {this.receiptNo,
+      this.hpaNo,
+      this.receiptAmount,
+      this.receiptDate,
+      this.customerName,
+      this.branch});
+
+  factory ReceiptData.fromJson(Map<String, dynamic> json) =>
+      _$ReceiptDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$ReceiptDataToJson(this);
+}

@@ -1,9 +1,14 @@
 import "package:dls/assets/constants.dart";
-import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
+import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
+import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../core/components/custom_loading_indicator.dart";
+import "../../../../core/extensions/context_extensions.dart";
+import "../bloc/deposition_bloc.dart";
 import "components/deposition_screen_card_widget.dart";
 import "../../../../core/extensions/enum_extensions.dart";
 import "../../../../core/utils/common_utils.dart";
@@ -13,82 +18,155 @@ import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_strings.dart";
 
 class DepositionScreen extends StatelessWidget {
-  const DepositionScreen({Key? key}) : super(key: key);
+  final Function(int) onToggleButtonTapped;
 
+  const DepositionScreen({Key? key, required this.onToggleButtonTapped})
+      : super(key: key);
   @override
   Widget build(BuildContext context) {
+    var unBatchedPaymentListEntity;
+
     return Scaffold(
       backgroundColor: context.getColor(AppColor.primary_background_white),
       appBar: AppBarFullScreenWidget(
-        titleWidget: Text(
-          kDeposition,
-          style: Theme.of(context).textTheme.titleMedium,
+        titleWidget: Padding(
+          padding: const EdgeInsets.only(left: Constants.kPadding16),
+          child: Text(
+            kDeposition,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
         ),
         centerTitle: false,
         automaticallyImplyLeading: false,
         trailingIcons: <Widget>[
-          IconButton(
-            icon: Icon(
-              FOSIcons.kebab_menu,
-              size: Constants.kSize16,
-              color: context.getColor(AppColor.primary_dark_grey),
-              semanticLabel: "menuIcon",
-            ),
-            onPressed: () {
-              //TODO: Kebab Menu refer COL-137 point 3
-            },
-          ),
+          kebabMenuButton(
+              key: GlobalKey(),
+              popList: [kViewAllPayInSlips, kHelpdesk],
+              onItemSelected: (value) {
+                //TODO: redirect to page according to item
+              })
         ],
-        leadingIcon: IconButton(
-          icon: Icon(
-            FOSIcons.back_icon,
-            size: Constants.kSize16,
-            color: context.getColor(AppColor.primary_dark_grey),
-            semanticLabel: "backButton",
-          ),
-          onPressed: () {
-            Navigator.pop(context);
-          },
-        ),
       ),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.max,
-        children: [
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.only(
-                  top: Constants.kPadding16,
-                  left: Constants.kPadding10,
-                  right: Constants.kPadding10),
-              child: CustomChipFilterListWidget(
-                onChipSelectionCallback: (val) {
-                  //TODO: show list depending on payment mode (val)
-                },
-                defaultSelection: CommonUtils.getDepositionFilterChipType(
-                    DepositionChipFilterType.cash),
-                chipFilterOption: DepositionChipFilterType.values
-                    .map((e) => e.name.capitalize())
-                    .toList(),
+      body: BlocConsumer<DepositionBloc, DepositionState>(
+        listener: (context, state) {
+          if (state is DepositionFailedState) {
+            context.showSnackBarView(state.errorMessage);
+          }
+          if (state is DepositionCompletedState) {
+            unBatchedPaymentListEntity = state.depositionUnBatchedPaymentEntity
+                ?.getUnBatchedPaymentTypeEntityByType(state
+                        .depositionUnBatchedPaymentEntity?.selectedFilterType ??
+                    DepositionChipFilterType.cash);
+          }
+        },
+        builder: (context, state) {
+          if (state is DepositionCompletedState) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.only(
+                        top: Constants.kPadding16,
+                        left: Constants.kPadding8,
+                        right: Constants.kPadding8),
+                    child: CustomChipFilterListWidget(
+                      onChipSelectionCallback: (val) {
+                        BlocProvider.of<DepositionBloc>(context).add(
+                          onTapDepositionChipFilterTypeEvent(
+                            depositionChipFilterType:
+                                CommonUtils.getDepositionFilterChipType(val),
+                          ),
+                        );
+                      },
+                      defaultSelection: kCash,
+                      chipFilterOption: DepositionChipFilterType.values
+                          .map((e) => e.name.capitalize())
+                          .toList(),
+                    ),
+                  ),
+                ),
+                Expanded(
+                  flex: 8,
+                  child: ListView.builder(
+                    itemCount:
+                        unBatchedPaymentListEntity?.paymentTypeList?.length,
+                    itemBuilder: (context, index) {
+                      return Container(
+                        margin: const EdgeInsets.only(
+                            left: Constants.kPadding16,
+                            right: Constants.kPadding16,
+                            bottom: Constants.kPadding16),
+                        child: DepositionScreenCardWidget(
+                            receiptDataEntity: unBatchedPaymentListEntity
+                                ?.paymentTypeList?[index]),
+                      );
+                    },
+                  ),
+                ),
+                Expanded(
+                  child: Container(
+                    padding: EdgeInsets.all(Constants.kPadding16),
+                    decoration: BoxDecoration(
+                      color: context.getColor(AppColor.secondary_light_blue2),
+                      borderRadius: BorderRadius.circular(Constants.kSize10),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.grey.withOpacity(0.13),
+                          spreadRadius: 2,
+                          blurRadius: 5,
+                          offset: Offset(0, 0),
+                        ),
+                      ],
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "${unBatchedPaymentListEntity?.totalAmount}",
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .displayLarge!
+                                  .copyWith(fontWeight: FontWeight.w700),
+                            ),
+                            Text(
+                              "$kTotalReceipts ${unBatchedPaymentListEntity?.totalReceipts}",
+                              style: Theme.of(context).textTheme.bodySmall,
+                            ),
+                          ],
+                        ),
+                        FilledButtonWidget(
+                          title: kConfirm,
+                          width: Constants.kSize150,
+                          onButtonPress: () {
+                            //TODO: confirm api call event
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            );
+          } else if (state is DepositionLoadingState ||
+              state is DepositionInitialState) {
+            return CustomLoadingIndicator();
+          } else {
+            return Center(
+              child: Text(
+                kFailedText,
+                style: TextStyle(
+                    color: context.getColor(
+                      AppColor.primary_disabled_grey,
+                    ),
+                    fontSize: Constants.kSize16),
               ),
-            ),
-          ),
-          Expanded(
-            flex: 9,
-            child: ListView.builder(
-              itemCount: 10,
-              itemBuilder: (context, index) {
-                return Container(
-                  margin: const EdgeInsets.only(
-                      left: Constants.kPadding16,
-                      right: Constants.kPadding16,
-                      bottom: Constants.kPadding16),
-                  child: DepositionScreenCardWidget(),
-                );
-              },
-            ),
-          ),
-        ],
+            );
+          }
+        },
       ),
     );
   }

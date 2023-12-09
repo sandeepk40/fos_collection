@@ -79,6 +79,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     on<RecordPtpHpaSearchEvent>(_getAccountDetails);
     on<RecordPtpFieldChangeEvent>(_getFieldChange);
     on<RecordPtpFieldSubmitEvent>(_submitButtonClicked);
+    on<RecordPtpGetLocationDetailsEvent>(_getLocationDetails);
   }
 
   FutureOr<void> _getMasterData(
@@ -110,7 +111,10 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     } else if (result is Fail) {
       emit(state.copyWith(showLoader: false));
     }
+  }
 
+  FutureOr<void> _getLocationDetails(RecordPtpGetLocationDetailsEvent event,
+      Emitter<RecordPtpDataState> emit) async {
     _getCurrentPosition();
   }
 

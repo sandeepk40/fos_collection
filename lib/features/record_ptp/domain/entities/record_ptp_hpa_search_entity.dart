@@ -29,7 +29,7 @@ class RecordPtpHpaSearchEntity extends Equatable {
       this.customerName,
       this.clusterId,
       this.customerEmail,
-      this.isCustomerVehicleTracebleStatus});
+      this.isCustomerVehicleTracebleStatus = false});
 
   @override
   List<Object?> get props => [

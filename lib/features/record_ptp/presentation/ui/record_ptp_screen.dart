@@ -56,6 +56,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
   @override
   void initState() {
     context.read<RecordPtpBloc>().add(RecordPtpMasterDataEvent());
+    context.read<RecordPtpBloc>().add(RecordPtpMasterDataEvent());
     super.initState();
   }
 
@@ -653,8 +654,8 @@ class AmountFieldWidget extends StatelessWidget {
       value: state.amount != null ? "${state.amount}" : "",
       jsonKey: "FC_Amount",
       labelText: "Currency",
-      // isError: true,
-      // helperText: "Please enter amount",
+      isError: true,
+      helperText: state.fieldError?.amount ?? "",
       onChanged: (value, isError, helperText) {
         double? selectedValue = double.tryParse(value.replaceAll(",", ""));
         context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(

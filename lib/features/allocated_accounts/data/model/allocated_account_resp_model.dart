@@ -15,7 +15,7 @@ class AllocatedAccountRespModel {
   @JsonKey(name: "errorCode", defaultValue: "")
   late String? errorCode;
 
-  @JsonKey(name: "errorMessages")
+  @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;
 
   AllocatedAccountRespModel({
@@ -109,28 +109,26 @@ class AllocatedAccountModel {
   @JsonKey(name: "allocatedUser", defaultValue: false)
   final bool? allocatedUser;
 
-
-  AllocatedAccountModel({
-    required this.loanAccountNumber,
-    this.firstName,
-    this.middleName,
-    this.fatherName,
-    this.lastName,
-    this.accountStatus,
-    this.overdueDemand,
-    this.currentDemand,
-    this.riskRating,
-    this.openingDPD,
-    this.currentDPD,
-    this.isCCReferred,
-    this.dueDate,
-    this.badDebtDate,
-    this.lastEMIDate,
-    this.dlDate,
-    this.disposalLossAmount,
-    this.disposalLossDate,
-    this.allocatedUser
-  });
+  AllocatedAccountModel(
+      {required this.loanAccountNumber,
+      this.firstName,
+      this.middleName,
+      this.fatherName,
+      this.lastName,
+      this.accountStatus,
+      this.overdueDemand,
+      this.currentDemand,
+      this.riskRating,
+      this.openingDPD,
+      this.currentDPD,
+      this.isCCReferred,
+      this.dueDate,
+      this.badDebtDate,
+      this.lastEMIDate,
+      this.dlDate,
+      this.disposalLossAmount,
+      this.disposalLossDate,
+      this.allocatedUser});
 
   factory AllocatedAccountModel.fromJson(Map<String, dynamic> json) =>
       _$AllocatedAccountModelFromJson(json);

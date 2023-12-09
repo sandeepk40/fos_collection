@@ -1,14 +1,12 @@
 import "package:realm/realm.dart";
-import "record_payment_db.dart";
-import "record_ptp_db.dart";
 
 part "outbound_sync_event_db.g.dart";
 
 @RealmModel()
 class _OutboundSyncEventDB {
   @PrimaryKey()
-  late String hpaNo;
-
-  late List<$RecordPtpDB> ptpRecords;
-  late List<$RecordPaymentDB> paymentRecords;
+  late String id;
+  late String recordType; // Ptp, Payment etc.
+  late String syncStatus;
+  late String? syncError;
 }

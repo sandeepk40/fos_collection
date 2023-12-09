@@ -1,29 +1,16 @@
 import "package:realm/realm.dart";
 
+import "record_ptp_db.dart";
+
 part "record_payment_db.g.dart";
 
 @RealmModel()
 class $RecordPaymentDB {
   @PrimaryKey()
-  late ObjectId id;
+  late String id;
 
   //-- Ptp
-  late String hpaNumber;
-  late String contactMode;
-  late String disposition;
-  late String actionCode;
-  late String customerEmail;
-  late String clusterId;
-  late String customerName;
-  late String syncStatus;
-
-  late String? personContacted;
-  late String? subDisposition;
-  late String? comments;
-  late bool? isVehicleSeen;
-  late String? vehicleIsWith;
-  late List<String> vehicleImages;
-  late String? syncError;
+  late $RecordPtpDB? recordPtpDB;
 
   //-- Collection Payment
   late double? totalOverdueAmount;

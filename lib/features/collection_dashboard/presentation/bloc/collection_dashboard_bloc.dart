@@ -6,6 +6,7 @@ import "package:storage/storage_manager.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../allocated_accountsync/data/repository_impl/allocated_accountsync_manager_impl.dart";
 import "../../../allocated_accountsync/data/repository_impl/allocated_accountsync_repository_impl.dart";
+import "../../../allocated_accountsync/data/repository_impl/outbound_sync_manager_impl.dart";
 import "../../../allocated_accountsync/data/repository_impl/record_ptp_master_data_repository_impl.dart";
 import "../../../allocated_accountsync/domain/repository/allocated_accountsync_manager.dart";
 import "../../../allocated_accountsync/domain/repository/ptp_mom_master_data_repository.dart";
@@ -19,11 +20,12 @@ class CollectionDashboardBloc
   late AllocatedAccountSyncManager accountSyncManager;
   late NetworkConnectivityInfo connectivityInfo;
   late PTPMOMMasterDataRepository ptpmomMasterDataRepository;
+  late OutboundSyncManagerImpl _outboundSyncManagerImpl;
 
   CollectionDashboardBloc(
       {NetworkConnectivityInfo? connectivityInfo,
       AllocatedAccountSyncManager? accountSyncManager,
-      PTPMOMMasterDataRepository? ptpmomMasterDataRepository})
+      PTPMOMMasterDataRepository? ptpmomMasterDataRepository, OutboundSyncManagerImpl? outboundSyncManagerImpl})
       : super(const CollectionDashboardDataState(
             tabIndex: 0, status: CollectionDashboardStatus.intial)) {
     this.connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo();
@@ -33,6 +35,7 @@ class CollectionDashboardBloc
             storage: Storage.localManager);
     this.ptpmomMasterDataRepository =
         ptpmomMasterDataRepository ?? PTPMOMMasterDataRepositoryImpl();
+    this._outboundSyncManagerImpl = outboundSyncManagerImpl ?? OutboundSyncManagerImpl();
     on<CollectionDashboardEvent>((event, emit) {
       if (event is TabChangeEvent) {
         emit(state.copyWith(tabIndex: event.tabIndex));
@@ -40,6 +43,9 @@ class CollectionDashboardBloc
     });
 
     on<StartAccountSyncEvent>((event, emit) async {
+
+      await _outboundSyncManagerImpl.execute();
+
       if (!await this.connectivityInfo.isConnected()) {
         emit(state.copyWith(
             errorMessage: noInternetConnection,

@@ -9,15 +9,14 @@ part of 'record_ptp_db.dart';
 class RecordPtpDB extends $RecordPtpDB
     with RealmEntity, RealmObjectBase, RealmObject {
   RecordPtpDB(
-    ObjectId id,
+    String id,
     String hpaNumber,
     String contactMode,
     String disposition,
     String actionCode,
     String customerEmail,
     String clusterId,
-    String customerName,
-    String syncStatus, {
+    String customerName, {
     double? ptpAmount,
     String? ptpDate,
     String? time,
@@ -33,7 +32,6 @@ class RecordPtpDB extends $RecordPtpDB
     bool? isFIRSeen,
     String? visitTypeProof,
     String? mentionText,
-    String? syncError,
     Iterable<String> vehicleImages = const [],
     Iterable<String> insuranceClaimFormImages = const [],
     Iterable<String> firImages = const [],
@@ -48,7 +46,6 @@ class RecordPtpDB extends $RecordPtpDB
     RealmObjectBase.set(this, 'customerEmail', customerEmail);
     RealmObjectBase.set(this, 'clusterId', clusterId);
     RealmObjectBase.set(this, 'customerName', customerName);
-    RealmObjectBase.set(this, 'syncStatus', syncStatus);
     RealmObjectBase.set(this, 'ptpAmount', ptpAmount);
     RealmObjectBase.set(this, 'ptpDate', ptpDate);
     RealmObjectBase.set(this, 'time', time);
@@ -64,7 +61,6 @@ class RecordPtpDB extends $RecordPtpDB
     RealmObjectBase.set(this, 'isFIRSeen', isFIRSeen);
     RealmObjectBase.set(this, 'visitTypeProof', visitTypeProof);
     RealmObjectBase.set(this, 'mentionText', mentionText);
-    RealmObjectBase.set(this, 'syncError', syncError);
     RealmObjectBase.set<RealmList<String>>(
         this, 'vehicleImages', RealmList<String>(vehicleImages));
     RealmObjectBase.set<RealmList<String>>(this, 'insuranceClaimFormImages',
@@ -80,9 +76,9 @@ class RecordPtpDB extends $RecordPtpDB
   RecordPtpDB._();
 
   @override
-  ObjectId get id => RealmObjectBase.get<ObjectId>(this, 'id') as ObjectId;
+  String get id => RealmObjectBase.get<String>(this, 'id') as String;
   @override
-  set id(ObjectId value) => RealmObjectBase.set(this, 'id', value);
+  set id(String value) => RealmObjectBase.set(this, 'id', value);
 
   @override
   String get hpaNumber =>
@@ -130,13 +126,6 @@ class RecordPtpDB extends $RecordPtpDB
   @override
   set customerName(String value) =>
       RealmObjectBase.set(this, 'customerName', value);
-
-  @override
-  String get syncStatus =>
-      RealmObjectBase.get<String>(this, 'syncStatus') as String;
-  @override
-  set syncStatus(String value) =>
-      RealmObjectBase.set(this, 'syncStatus', value);
 
   @override
   double? get ptpAmount =>
@@ -274,12 +263,6 @@ class RecordPtpDB extends $RecordPtpDB
       RealmObjectBase.set(this, 'mentionText', value);
 
   @override
-  String? get syncError =>
-      RealmObjectBase.get<String>(this, 'syncError') as String?;
-  @override
-  set syncError(String? value) => RealmObjectBase.set(this, 'syncError', value);
-
-  @override
   Stream<RealmObjectChanges<RecordPtpDB>> get changes =>
       RealmObjectBase.getChanges<RecordPtpDB>(this);
 
@@ -292,7 +275,7 @@ class RecordPtpDB extends $RecordPtpDB
     RealmObjectBase.registerFactory(RecordPtpDB._);
     return const SchemaObject(
         ObjectType.realmObject, RecordPtpDB, 'RecordPtpDB', [
-      SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
+      SchemaProperty('id', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('hpaNumber', RealmPropertyType.string),
       SchemaProperty('contactMode', RealmPropertyType.string),
       SchemaProperty('disposition', RealmPropertyType.string),
@@ -300,7 +283,6 @@ class RecordPtpDB extends $RecordPtpDB
       SchemaProperty('customerEmail', RealmPropertyType.string),
       SchemaProperty('clusterId', RealmPropertyType.string),
       SchemaProperty('customerName', RealmPropertyType.string),
-      SchemaProperty('syncStatus', RealmPropertyType.string),
       SchemaProperty('ptpAmount', RealmPropertyType.double, optional: true),
       SchemaProperty('ptpDate', RealmPropertyType.string, optional: true),
       SchemaProperty('time', RealmPropertyType.string, optional: true),
@@ -330,7 +312,6 @@ class RecordPtpDB extends $RecordPtpDB
       SchemaProperty('visitProofImages', RealmPropertyType.string,
           collectionType: RealmCollectionType.list),
       SchemaProperty('mentionText', RealmPropertyType.string, optional: true),
-      SchemaProperty('syncError', RealmPropertyType.string, optional: true),
     ]);
   }
 }

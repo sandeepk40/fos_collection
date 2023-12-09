@@ -13,79 +13,84 @@ import "outbound_sync_event.dart";
 
 class PtpOutboundSyncEvent implements OutboundSyncEvent {
   late RecordPtpApi _recordPtpApi;
-  late OutboundSyncEventDBSource _dbSource;
+  late OutboundSyncEventDBSourceImpl _dbSource;
 
   PtpOutboundSyncEvent(
-      {RecordPtpApi? recordPtpApi, OutboundSyncEventDBSource? dbSource}) {
+      {RecordPtpApi? recordPtpApi, OutboundSyncEventDBSourceImpl? dbSource}) {
     _recordPtpApi = recordPtpApi ?? RecordPtpApi(CollectionNetworkClient().dio);
     _dbSource = dbSource ?? OutboundSyncEventDBSourceImpl();
   }
 
   @override
-  Future<void> execute({required String hpaNumber}) async {
-    var ptpRecords = _dbSource.getPtpRecords(hpaNumber: hpaNumber);
-    // check to if we can start ptp sync
-    List<RecordPtpDB> pendingSyncPtpEvents =
-        _checkPendingPtpSync(records: ptpRecords);
-
-    for (var dbModel in pendingSyncPtpEvents) {
-      // Database to entity model mapper
-      var requestBody = RecordPtpRequestMapper.toJson(dbModel: dbModel);
+  Future<void> execute({required String id}) async {
+    var dbModel = _dbSource.getPtpRecord(id: id);
+    if (dbModel != null) {
       // Execute api
-      final Result<dynamic> result =
-          await _recordPtpRequest(recordPtpBody: requestBody);
+      int? idempotentId;
+      final Result<dynamic> idResult = await _idempotentIdRequest();
+      if (idResult is Success<int?>) {
+        idempotentId = idResult.data;
+      }
+      if (idempotentId == null) {
+        return;
+      }
+      final Result result =
+          await _recordPtpRequest(idempotentId: idempotentId, dbModel: dbModel);
       if (result is Success<RecordPtpResponseModel>) {
         // Success handling: delete record that had been successful synced.
-        _dbSource.deletePtpRecord(dbModel: dbModel);
+        // _dbSource.deletePtpRecord(dbModel: dbModel);
+        _dbSource.updateSyncEvent(
+          id: id,
+          syncStatus: DatabaseConstants.completed,
+          syncError: result.data.recordPtpMomResponseData?.message,
+        );
       } else if (result is Fail) {
-        // Failure handling: make record with failure status and update error.
-        dbModel.syncStatus = DbConstants.failed;
-        dbModel.syncError = result.errorMessage;
-        _dbSource.updatePtpRecord(dbModel: dbModel);
+        if (result.errorCode == "error") {
+          // should be "error", not "interceptor error"
+          _dbSource.updateSyncEvent(
+            id: id,
+            syncStatus: DatabaseConstants.failed,
+            syncError: result.errorMessage,
+          );
+        }
       }
     }
   }
 
-  List<RecordPtpDB> _checkPendingPtpSync({required List<RecordPtpDB> records}) {
-    List<RecordPtpDB> pendingRecords = [];
-    for (var element in records) {
-      if (element.syncStatus == "Created") {
-        pendingRecords.add(element);
-      }
-    }
-    return pendingRecords;
-  }
-
-  Future<Result<RecordPtpResponseModel>> _recordPtpRequest(
-      {required Map<String, dynamic> recordPtpBody}) async {
+  Future<Result<int?>> _idempotentIdRequest() async {
     try {
-      int? idempotentId;
       RecordPtpIdempotentIdResponseModel idempotentIdResponseModel =
           await _recordPtpApi.createRecordPtpUniqueIdempotentId(
               requestType: "disposition");
       switch (checkResponseStatus(
           idempotentIdResponseModel.status?.toLowerCase() ?? "")) {
         case APIStatus.success:
-          idempotentId = idempotentIdResponseModel.data?.idempotenetId ?? 0;
-          break;
+          return Result.success(idempotentIdResponseModel.data?.idempotenetId);
         case APIStatus.failure:
           return Result.failure(idempotentIdResponseModel.errorResponse);
       }
-      // if (recordPtpEntity != null) {
+    } catch (e) {
+      return Result.apiFailure(e);
+    }
+  }
+
+  Future<Result<RecordPtpResponseModel>> _recordPtpRequest(
+      {required int idempotentId, required RecordPtpDB dbModel}) async {
+    // Database to entity model mapper
+    var requestBody = RecordPtpRequestMapper.toJson(dbModel: dbModel);
+    try {
       RecordPtpResponseModel response = await _recordPtpApi.recordPtp(
-          idempotencyId: idempotentId, requestValues: recordPtpBody);
+          idempotencyId: idempotentId, requestValues: requestBody);
       switch (checkResponseStatus(response.status?.toLowerCase() ?? "")) {
         case APIStatus.success:
           return Result.success(response);
         case APIStatus.failure:
           List<String> messages = [];
           messages.add(response.recordPtpMomResponseData?.message ?? "");
-          ErrorResponse errorResponse = ErrorResponse("", messages);
+          ErrorResponse errorResponse =
+              ErrorResponse(response.status ?? "", messages);
           return Result.failure(errorResponse);
       }
-      // } else {
-      //   return Result.failure(ErrorResponse("", [kPtpFailure]));
-      // }
     } catch (e) {
       return Result.apiFailure(e);
     }

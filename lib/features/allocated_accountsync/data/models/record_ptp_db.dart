@@ -5,7 +5,7 @@ part "record_ptp_db.g.dart";
 @RealmModel()
 class $RecordPtpDB {
   @PrimaryKey()
-  late ObjectId id;
+  late String id;
 
   late String hpaNumber;
   late String contactMode;
@@ -14,7 +14,6 @@ class $RecordPtpDB {
   late String customerEmail;
   late String clusterId;
   late String customerName;
-  late String syncStatus;
 
   late double? ptpAmount;
   late String? ptpDate;
@@ -43,5 +42,4 @@ class $RecordPtpDB {
   late String? visitTypeProof;
   late List<String> visitProofImages;
   late String? mentionText;
-  late String? syncError;
 }

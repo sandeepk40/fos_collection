@@ -9,21 +9,8 @@ part of 'record_payment_db.dart';
 class RecordPaymentDB extends $RecordPaymentDB
     with RealmEntity, RealmObjectBase, RealmObject {
   RecordPaymentDB(
-    ObjectId id,
-    String hpaNumber,
-    String contactMode,
-    String disposition,
-    String actionCode,
-    String customerEmail,
-    String clusterId,
-    String customerName,
-    String syncStatus, {
-    String? personContacted,
-    String? subDisposition,
-    String? comments,
-    bool? isVehicleSeen,
-    String? vehicleIsWith,
-    String? syncError,
+    String id, {
+    RecordPtpDB? recordPtpDB,
     double? totalOverdueAmount,
     String? mobileNumber,
     int? totalNoOfCoinsAndNotes,
@@ -39,25 +26,11 @@ class RecordPaymentDB extends $RecordPaymentDB
     String? ddNumber,
     String? ddDate,
     double? totalTransactionAmount,
-    Iterable<String> vehicleImages = const [],
     Iterable<RecordPaymentTransactionDB> transactions = const [],
     Iterable<RecordPaymentDenominationDB> denominations = const [],
   }) {
     RealmObjectBase.set(this, 'id', id);
-    RealmObjectBase.set(this, 'hpaNumber', hpaNumber);
-    RealmObjectBase.set(this, 'contactMode', contactMode);
-    RealmObjectBase.set(this, 'disposition', disposition);
-    RealmObjectBase.set(this, 'actionCode', actionCode);
-    RealmObjectBase.set(this, 'customerEmail', customerEmail);
-    RealmObjectBase.set(this, 'clusterId', clusterId);
-    RealmObjectBase.set(this, 'customerName', customerName);
-    RealmObjectBase.set(this, 'syncStatus', syncStatus);
-    RealmObjectBase.set(this, 'personContacted', personContacted);
-    RealmObjectBase.set(this, 'subDisposition', subDisposition);
-    RealmObjectBase.set(this, 'comments', comments);
-    RealmObjectBase.set(this, 'isVehicleSeen', isVehicleSeen);
-    RealmObjectBase.set(this, 'vehicleIsWith', vehicleIsWith);
-    RealmObjectBase.set(this, 'syncError', syncError);
+    RealmObjectBase.set(this, 'recordPtpDB', recordPtpDB);
     RealmObjectBase.set(this, 'totalOverdueAmount', totalOverdueAmount);
     RealmObjectBase.set(this, 'mobileNumber', mobileNumber);
     RealmObjectBase.set(this, 'totalNoOfCoinsAndNotes', totalNoOfCoinsAndNotes);
@@ -73,8 +46,6 @@ class RecordPaymentDB extends $RecordPaymentDB
     RealmObjectBase.set(this, 'ddNumber', ddNumber);
     RealmObjectBase.set(this, 'ddDate', ddDate);
     RealmObjectBase.set(this, 'totalTransactionAmount', totalTransactionAmount);
-    RealmObjectBase.set<RealmList<String>>(
-        this, 'vehicleImages', RealmList<String>(vehicleImages));
     RealmObjectBase.set<RealmList<RecordPaymentTransactionDB>>(this,
         'transactions', RealmList<RecordPaymentTransactionDB>(transactions));
     RealmObjectBase.set<RealmList<RecordPaymentDenominationDB>>(this,
@@ -84,110 +55,16 @@ class RecordPaymentDB extends $RecordPaymentDB
   RecordPaymentDB._();
 
   @override
-  ObjectId get id => RealmObjectBase.get<ObjectId>(this, 'id') as ObjectId;
+  String get id => RealmObjectBase.get<String>(this, 'id') as String;
   @override
-  set id(ObjectId value) => RealmObjectBase.set(this, 'id', value);
+  set id(String value) => RealmObjectBase.set(this, 'id', value);
 
   @override
-  String get hpaNumber =>
-      RealmObjectBase.get<String>(this, 'hpaNumber') as String;
+  RecordPtpDB? get recordPtpDB =>
+      RealmObjectBase.get<RecordPtpDB>(this, 'recordPtpDB') as RecordPtpDB?;
   @override
-  set hpaNumber(String value) => RealmObjectBase.set(this, 'hpaNumber', value);
-
-  @override
-  String get contactMode =>
-      RealmObjectBase.get<String>(this, 'contactMode') as String;
-  @override
-  set contactMode(String value) =>
-      RealmObjectBase.set(this, 'contactMode', value);
-
-  @override
-  String get disposition =>
-      RealmObjectBase.get<String>(this, 'disposition') as String;
-  @override
-  set disposition(String value) =>
-      RealmObjectBase.set(this, 'disposition', value);
-
-  @override
-  String get actionCode =>
-      RealmObjectBase.get<String>(this, 'actionCode') as String;
-  @override
-  set actionCode(String value) =>
-      RealmObjectBase.set(this, 'actionCode', value);
-
-  @override
-  String get customerEmail =>
-      RealmObjectBase.get<String>(this, 'customerEmail') as String;
-  @override
-  set customerEmail(String value) =>
-      RealmObjectBase.set(this, 'customerEmail', value);
-
-  @override
-  String get clusterId =>
-      RealmObjectBase.get<String>(this, 'clusterId') as String;
-  @override
-  set clusterId(String value) => RealmObjectBase.set(this, 'clusterId', value);
-
-  @override
-  String get customerName =>
-      RealmObjectBase.get<String>(this, 'customerName') as String;
-  @override
-  set customerName(String value) =>
-      RealmObjectBase.set(this, 'customerName', value);
-
-  @override
-  String get syncStatus =>
-      RealmObjectBase.get<String>(this, 'syncStatus') as String;
-  @override
-  set syncStatus(String value) =>
-      RealmObjectBase.set(this, 'syncStatus', value);
-
-  @override
-  String? get personContacted =>
-      RealmObjectBase.get<String>(this, 'personContacted') as String?;
-  @override
-  set personContacted(String? value) =>
-      RealmObjectBase.set(this, 'personContacted', value);
-
-  @override
-  String? get subDisposition =>
-      RealmObjectBase.get<String>(this, 'subDisposition') as String?;
-  @override
-  set subDisposition(String? value) =>
-      RealmObjectBase.set(this, 'subDisposition', value);
-
-  @override
-  String? get comments =>
-      RealmObjectBase.get<String>(this, 'comments') as String?;
-  @override
-  set comments(String? value) => RealmObjectBase.set(this, 'comments', value);
-
-  @override
-  bool? get isVehicleSeen =>
-      RealmObjectBase.get<bool>(this, 'isVehicleSeen') as bool?;
-  @override
-  set isVehicleSeen(bool? value) =>
-      RealmObjectBase.set(this, 'isVehicleSeen', value);
-
-  @override
-  String? get vehicleIsWith =>
-      RealmObjectBase.get<String>(this, 'vehicleIsWith') as String?;
-  @override
-  set vehicleIsWith(String? value) =>
-      RealmObjectBase.set(this, 'vehicleIsWith', value);
-
-  @override
-  RealmList<String> get vehicleImages =>
-      RealmObjectBase.get<String>(this, 'vehicleImages') as RealmList<String>;
-  @override
-  set vehicleImages(covariant RealmList<String> value) =>
-      throw RealmUnsupportedSetError();
-
-  @override
-  String? get syncError =>
-      RealmObjectBase.get<String>(this, 'syncError') as String?;
-  @override
-  set syncError(String? value) => RealmObjectBase.set(this, 'syncError', value);
+  set recordPtpDB(covariant RecordPtpDB? value) =>
+      RealmObjectBase.set(this, 'recordPtpDB', value);
 
   @override
   double? get totalOverdueAmount =>
@@ -319,25 +196,9 @@ class RecordPaymentDB extends $RecordPaymentDB
     RealmObjectBase.registerFactory(RecordPaymentDB._);
     return const SchemaObject(
         ObjectType.realmObject, RecordPaymentDB, 'RecordPaymentDB', [
-      SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
-      SchemaProperty('hpaNumber', RealmPropertyType.string),
-      SchemaProperty('contactMode', RealmPropertyType.string),
-      SchemaProperty('disposition', RealmPropertyType.string),
-      SchemaProperty('actionCode', RealmPropertyType.string),
-      SchemaProperty('customerEmail', RealmPropertyType.string),
-      SchemaProperty('clusterId', RealmPropertyType.string),
-      SchemaProperty('customerName', RealmPropertyType.string),
-      SchemaProperty('syncStatus', RealmPropertyType.string),
-      SchemaProperty('personContacted', RealmPropertyType.string,
-          optional: true),
-      SchemaProperty('subDisposition', RealmPropertyType.string,
-          optional: true),
-      SchemaProperty('comments', RealmPropertyType.string, optional: true),
-      SchemaProperty('isVehicleSeen', RealmPropertyType.bool, optional: true),
-      SchemaProperty('vehicleIsWith', RealmPropertyType.string, optional: true),
-      SchemaProperty('vehicleImages', RealmPropertyType.string,
-          collectionType: RealmCollectionType.list),
-      SchemaProperty('syncError', RealmPropertyType.string, optional: true),
+      SchemaProperty('id', RealmPropertyType.string, primaryKey: true),
+      SchemaProperty('recordPtpDB', RealmPropertyType.object,
+          optional: true, linkTarget: 'RecordPtpDB'),
       SchemaProperty('totalOverdueAmount', RealmPropertyType.double,
           optional: true),
       SchemaProperty('mobileNumber', RealmPropertyType.string, optional: true),

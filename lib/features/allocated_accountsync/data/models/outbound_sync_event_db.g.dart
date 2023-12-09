@@ -9,39 +9,43 @@ part of 'outbound_sync_event_db.dart';
 class OutboundSyncEventDB extends _OutboundSyncEventDB
     with RealmEntity, RealmObjectBase, RealmObject {
   OutboundSyncEventDB(
-    String hpaNo, {
-    Iterable<RecordPtpDB> ptpRecords = const [],
-    Iterable<RecordPaymentDB> paymentRecords = const [],
+    String id,
+    String recordType,
+    String syncStatus, {
+    String? syncError,
   }) {
-    RealmObjectBase.set(this, 'hpaNo', hpaNo);
-    RealmObjectBase.set<RealmList<RecordPtpDB>>(
-        this, 'ptpRecords', RealmList<RecordPtpDB>(ptpRecords));
-    RealmObjectBase.set<RealmList<RecordPaymentDB>>(
-        this, 'paymentRecords', RealmList<RecordPaymentDB>(paymentRecords));
+    RealmObjectBase.set(this, 'id', id);
+    RealmObjectBase.set(this, 'recordType', recordType);
+    RealmObjectBase.set(this, 'syncStatus', syncStatus);
+    RealmObjectBase.set(this, 'syncError', syncError);
   }
 
   OutboundSyncEventDB._();
 
   @override
-  String get hpaNo => RealmObjectBase.get<String>(this, 'hpaNo') as String;
+  String get id => RealmObjectBase.get<String>(this, 'id') as String;
   @override
-  set hpaNo(String value) => RealmObjectBase.set(this, 'hpaNo', value);
+  set id(String value) => RealmObjectBase.set(this, 'id', value);
 
   @override
-  RealmList<RecordPtpDB> get ptpRecords =>
-      RealmObjectBase.get<RecordPtpDB>(this, 'ptpRecords')
-          as RealmList<RecordPtpDB>;
+  String get recordType =>
+      RealmObjectBase.get<String>(this, 'recordType') as String;
   @override
-  set ptpRecords(covariant RealmList<RecordPtpDB> value) =>
-      throw RealmUnsupportedSetError();
+  set recordType(String value) =>
+      RealmObjectBase.set(this, 'recordType', value);
 
   @override
-  RealmList<RecordPaymentDB> get paymentRecords =>
-      RealmObjectBase.get<RecordPaymentDB>(this, 'paymentRecords')
-          as RealmList<RecordPaymentDB>;
+  String get syncStatus =>
+      RealmObjectBase.get<String>(this, 'syncStatus') as String;
   @override
-  set paymentRecords(covariant RealmList<RecordPaymentDB> value) =>
-      throw RealmUnsupportedSetError();
+  set syncStatus(String value) =>
+      RealmObjectBase.set(this, 'syncStatus', value);
+
+  @override
+  String? get syncError =>
+      RealmObjectBase.get<String>(this, 'syncError') as String?;
+  @override
+  set syncError(String? value) => RealmObjectBase.set(this, 'syncError', value);
 
   @override
   Stream<RealmObjectChanges<OutboundSyncEventDB>> get changes =>
@@ -57,12 +61,10 @@ class OutboundSyncEventDB extends _OutboundSyncEventDB
     RealmObjectBase.registerFactory(OutboundSyncEventDB._);
     return const SchemaObject(
         ObjectType.realmObject, OutboundSyncEventDB, 'OutboundSyncEventDB', [
-      SchemaProperty('hpaNo', RealmPropertyType.string, primaryKey: true),
-      SchemaProperty('ptpRecords', RealmPropertyType.object,
-          linkTarget: 'RecordPtpDB', collectionType: RealmCollectionType.list),
-      SchemaProperty('paymentRecords', RealmPropertyType.object,
-          linkTarget: 'RecordPaymentDB',
-          collectionType: RealmCollectionType.list),
+      SchemaProperty('id', RealmPropertyType.string, primaryKey: true),
+      SchemaProperty('recordType', RealmPropertyType.string),
+      SchemaProperty('syncStatus', RealmPropertyType.string),
+      SchemaProperty('syncError', RealmPropertyType.string, optional: true),
     ]);
   }
 }

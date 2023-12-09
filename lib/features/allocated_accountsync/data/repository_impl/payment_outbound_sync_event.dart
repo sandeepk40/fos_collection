@@ -4,29 +4,17 @@ import "../models/record_payment_db.dart";
 import "outbound_sync_event.dart";
 
 class PaymentOutboundSyncEvent implements OutboundSyncEvent {
-  late OutboundSyncEventDBSource dbSource;
+  late OutboundSyncEventDBSourceImpl _dbSource;
 
-  PaymentOutboundSyncEvent({OutboundSyncEventDBSource? dbSource}) {
-    this.dbSource = dbSource ?? OutboundSyncEventDBSourceImpl();
+  PaymentOutboundSyncEvent({OutboundSyncEventDBSourceImpl? dbSource}) {
+    _dbSource = dbSource ?? OutboundSyncEventDBSourceImpl();
   }
 
   @override
-  Future<void> execute({required String hpaNumber}) async {
-    var paymentRecords = dbSource.getPaymentRecords(hpaNumber: hpaNumber);
-    // check to if we can start payment sync
-    List<RecordPaymentDB> pendingSyncPaymentEvents =
-        _checkPendingPaymentSync(records: paymentRecords);
-    // Execute api
-  }
-
-  List<RecordPaymentDB> _checkPendingPaymentSync(
-      {required List<RecordPaymentDB> records}) {
-    List<RecordPaymentDB> pendingRecords = [];
-    for (var element in records) {
-      if (element.syncStatus == DbConstants.created) {
-        pendingRecords.add(element);
-      }
-    }
-    return pendingRecords;
+  Future<void> execute({required String id}) async {
+    // var paymentRecord = _dbSource.getPaymentRecords(id: id);
+    // if (paymentRecord != null) {
+        // Execute api
+    // }
   }
 }

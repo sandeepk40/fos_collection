@@ -35,7 +35,14 @@ class LocalStorageKey {
       "fe_inProgressAllocAccCurrentPageNumber";
 }
 
-class DbConstants {
+class NetworkConstants {
+  static const String error = "error";
+}
+
+class DatabaseConstants {
   static const String created = "Created";
   static const String failed = "Failed";
+  static const String completed = "Completed";
+  static const String ptp = "Ptp";
+  static const String payment = "Payment";
 }

@@ -1,3 +1,4 @@
+import "package:flutter/cupertino.dart";
 import "package:realm/realm.dart";
 
 import "../../../../core/constants/app_constants.dart";
@@ -5,23 +6,7 @@ import "../models/outbound_sync_event_db.dart";
 import "../models/record_payment_db.dart";
 import "../models/record_ptp_db.dart";
 
-abstract class OutboundSyncEventDBSource {
-  List<OutboundSyncEventDB> getAllSyncEvents();
-
-  OutboundSyncEventDB? addPtpRecord({required RecordPtpDB dbModel});
-
-    List<RecordPtpDB> getPtpRecords({required String hpaNumber});
-
-  bool deletePtpRecord({required RecordPtpDB dbModel});
-
-  RecordPtpDB updatePtpRecord({required RecordPtpDB dbModel});
-
-  List<RecordPaymentDB> getPaymentRecords({required String hpaNumber});
-
-  RecordPaymentDB updatePaymentRecord({required RecordPaymentDB dbModel});
-
-  bool deletePaymentRecord({required RecordPaymentDB dbModel});
-}
+abstract class OutboundSyncEventDBSource {}
 
 class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
   late Realm realm;
@@ -33,73 +18,79 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
             OutboundSyncEventDB.schema,
             RecordPtpDB.schema,
             RecordPaymentDB.schema,
+            RecordPaymentTransactionDB.schema,
+            RecordPaymentDenominationDB.schema,
           ],
           schemaVersion: databaseSchemaVersion,
         ));
   }
 
-  OutboundSyncEventDB? addPtpRecord({required RecordPtpDB dbModel}) {
-    if (dbModel.hpaNumber.isNotEmpty) {
-      return null;
-    }
-    var outboundSyncEvent =
-        realm.find<OutboundSyncEventDB>(dbModel.hpaNumber);
-    if (outboundSyncEvent != null) {
-      outboundSyncEvent.ptpRecords.add(dbModel);
-    } else {
-      outboundSyncEvent = OutboundSyncEventDB(dbModel.hpaNumber,
-          ptpRecords: [], paymentRecords: []);
-    }
-    return realm.add(outboundSyncEvent, update: true);
-  }
-
-  @override
-  List<OutboundSyncEventDB> getAllSyncEvents() {
-    return realm.all<OutboundSyncEventDB>().toList();
-  }
-
-  @override
-  List<RecordPtpDB> getPtpRecords({required String hpaNumber}) {
-    return realm.query<RecordPtpDB>("hpaNumber == \$0", [hpaNumber]).toList();
-  }
-
-  @override
-  bool deletePtpRecord({required RecordPtpDB dbModel}) {
-    return _delete(dbModel);
-  }
-
-  @override
-  RecordPtpDB updatePtpRecord({required RecordPtpDB dbModel}) {
-    return _update(dbModel);
-  }
-
-  @override
-  List<RecordPaymentDB> getPaymentRecords({required String hpaNumber}) {
-    return realm
-        .query<RecordPaymentDB>("hpaNumber == \$0", [hpaNumber]).toList();
-  }
-
-  @override
-  bool deletePaymentRecord({required RecordPaymentDB dbModel}) {
-    return _delete(dbModel);
-  }
-
-  @override
-  RecordPaymentDB updatePaymentRecord({required RecordPaymentDB dbModel}) {
-    return _update(dbModel);
-  }
-
-  // private methods
-  bool _delete<T extends RealmObjectBase>(T object) {
+  bool deleteAllOutboundSyncEvent() {
     try {
-      realm.delete(object);
+      realm.write(() {
+        realm.deleteAll<OutboundSyncEventDB>();
+        realm.deleteAll<RecordPtpDB>();
+      });
       return true;
-    } catch (_) {
+    } catch (err) {
       return false;
     }
   }
 
-  T _update<T extends RealmObject>(T object) {
-    return realm.add(object, update: true);
+  bool addPtpRecord({required RecordPtpDB dbModel}) {
+    try {
+      realm.write(() => realm.add(dbModel));
+      realm.write(() => realm.add(OutboundSyncEventDB(
+          dbModel.id, DatabaseConstants.ptp, DatabaseConstants.created)));
+      return true;
+    } catch (err) {
+      return false;
+    }
   }
+
+  List<OutboundSyncEventDB> getAllSyncEvents() {
+    return realm.all<OutboundSyncEventDB>().toList();
+  }
+
+  bool updateSyncEvent({
+    required String id,
+    required String syncStatus,
+    String? syncError,
+  }) {
+    try {
+      OutboundSyncEventDB? event = realm.find<OutboundSyncEventDB>(id);
+      if (event != null) {
+        realm.write(() {
+          event.syncStatus = syncStatus;
+          event.syncError = syncError;
+        });
+      }
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  //-------------
+
+  RecordPtpDB? getPtpRecord({required String id}) {
+    return realm.find<RecordPtpDB>(id);
+  }
+
+  bool deletePtpRecord({required RecordPtpDB dbModel}) {
+    try {
+      OutboundSyncEventDB? event = realm.find<OutboundSyncEventDB>(dbModel.id);
+      realm.write(() {
+        realm.delete(dbModel);
+        if (event != null) {
+          realm.delete(event);
+        }
+      });
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+//-------------
 }

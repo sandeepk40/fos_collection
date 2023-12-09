@@ -1,5 +1,6 @@
 import "package:dls/theme/app_theme.dart";
 import "package:flutter/src/widgets/basic.dart";
+import "package:flutter/src/widgets/container.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
@@ -11,7 +12,7 @@ void main() {
   var builder;
 
   setUp(
-    () => {builder = GoldenBuilder.grid(columns: 3, widthToHeightRatio: 1)},
+    () => {builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 1)},
   );
 
   AccountDetailsEntity entity = AccountDetailsEntity(
@@ -19,20 +20,18 @@ void main() {
           currentNACHMandateStatus: "Inactive",
           lastReceiptIssuedMobileNo: "9845634567",
           payments: [
-            PaymentHistoryItemEntity(
-                mobileNo: "9845634567",
-                paymentMode: "Cash",
-                receiptNo: "1004260261",
-                amount: 15000.00,
-                paymentDate: "05 Feb 2023"
-            ),
-            PaymentHistoryItemEntity(
-                mobileNo: "9445634564",
-                paymentMode: "Cash",
-                receiptNo: "1004260262",
-                amount: 25000.00,
-                paymentDate: "05 Jan 2023"
-            )
+        PaymentHistoryItemEntity(
+            mobileNo: "9845634567",
+            paymentMode: "Cash",
+            receiptNo: "1004260261",
+            amount: 15000.00,
+            paymentDate: "05 Feb 2023"),
+        PaymentHistoryItemEntity(
+            mobileNo: "9445634564",
+            paymentMode: "Cash",
+            receiptNo: "1004260262",
+            amount: 25000.00,
+            paymentDate: "05 Jan 2023")
       ]));
 
   AccountDetailsEntity getLoadingState() {
@@ -53,8 +52,7 @@ void main() {
       builder
         ..addScenario(
             "Payment History Table",
-            SizedBox(
-              height: 200,
+            Expanded(
               child: PaymentHistoryWidget(
                 accountDetailsEntity: entity,
               ),

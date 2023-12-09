@@ -184,6 +184,24 @@ class CommonUtils {
       kRequestSuperVisorVisit,
     ];
 
+    uiControls[kPaymentDoneByCustomer + kCallText] = [
+      kAddComments,
+    ];
+
+    uiControls[kPaymentDoneByCustomer + kVisitText] = [
+      kAddComments,
+      kHaveYouSeenVehicle,
+    ];
+
+    uiControls[kSendPaymentLink + kCallText] = [
+      kAddComments,
+    ];
+
+    uiControls[kSendPaymentLink + kVisitText] = [
+      kAddComments,
+      kHaveYouSeenVehicle,
+    ];
+
     if (subDisposition == kCustomerExpired) {
       uiControls[kCanNotPay + kVisitText] = [
         kAddComments,
@@ -298,6 +316,17 @@ class CommonUtils {
     Map<String, dynamic> uiControls =
         getMappingValues(subDisposition, proofOfVisit);
     return uiControls[key]?.cast<String>() ?? [];
+  }
+
+  static String getRecordPTPButtonTitle(String disposition) {
+    switch (disposition) {
+      case kPaymentDoneByCustomer:
+        return kViewSOA;
+      case kSendPaymentLink:
+        return kProceed;
+      default:
+        return kSubmit;
+    }
   }
 
   static DepositionChipFilterType getDepositionFilterChipType(

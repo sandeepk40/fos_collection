@@ -66,7 +66,7 @@ class AllocatedAccountOfflineEntity with EquatableMixin {
   final bool? nachStatus;
   final bool? nonStarter;
   final bool? thirtyPlusSixMonthOnBook;
-  final double? afc;
+  final double? aic;
 
   /* Filter & Sort: 7. Payment Frequency */
   final PaymentFrequencyEnum? paymentFrequency; // Possible values
@@ -113,7 +113,7 @@ class AllocatedAccountOfflineEntity with EquatableMixin {
     this.isSettlementApproved,
     this.legalInitiated,
     this.thirtyPlusSixMonthOnBook,
-    this.afc,
+    this.aic,
     this.isFollowup,
     this.forwardFlow,
     this.rollBack,

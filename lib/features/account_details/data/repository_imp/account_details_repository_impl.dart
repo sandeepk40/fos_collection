@@ -154,7 +154,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
           amountCollectedTillDate:
               accountDetailsData.loanDetails?.amountCollectedTillDate,
           amountFinanced: accountDetailsData.loanDetails?.amountFinanced,
-          aIC: accountDetailsData.loanDetails?.aic,
+          aic: accountDetailsData.loanDetails?.aic,
           npaCategory: accountDetailsData.loanDetails?.npaCategory,
           peakAgeing: accountDetailsData.loanDetails?.peakAgeing,
           cashHandlingCharges:
@@ -230,6 +230,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
           writtenOff: accountDetailsData.bureauHistory?.writtenOff ?? false,
         ),
         collateralDetailsEntity: CollateralDetailsEntity(
+            makeAndModel: accountDetailsData.vehicleDetails?.makeAndModel,
             rcUpdated: accountDetailsData.vehicleDetails?.rcUpdated,
             serialNumber: accountDetailsData.vehicleDetails?.serialNumber,
             vehicleColor: accountDetailsData.vehicleDetails?.vehicleColour,

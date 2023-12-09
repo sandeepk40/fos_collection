@@ -18,7 +18,7 @@ class NoDataFoundWidget extends StatelessWidget {
         ? "${AllocatedAccountsConstants.kNoResultFound} $searchText"
         : "${AllocatedAccountsConstants.kNoRecordFound}";
     return Center(
-      key: noDataWidgetKey,
+      key: Key("no_data_found"),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [

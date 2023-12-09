@@ -29,8 +29,7 @@ class AllocatedAccountsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: BlocProvider(
-        create: (context) =>
-            AllocatedAccountsBloc(),
+        create: (context) => AllocatedAccountsBloc(),
         child: const AllocatedAccountsView(),
       ),
     );
@@ -136,6 +135,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
               state.isSearched
                   ? IgnorePointer()
                   : IconButton(
+                key:Key("main_search_key"),
                       icon: Icon(
                         FOSIcons.search_icon,
                         size: Constants.kSize16,
@@ -213,6 +213,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
               Visibility(
                   visible: state.isSearched && state.listAccounts.isNotEmpty,
                   child: Padding(
+                    key:Key("search_results_key"),
                     padding: EdgeInsets.only(
                         top: Constants.kPadding20,
                         // left: Constants.kPadding10,
@@ -279,32 +280,36 @@ class AllocatedAccountsListWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: ListView.builder(
-        controller: scrollController,
-        itemCount:
-            listAccounts.length + AllocatedAccountsConstants.kDefaultValueOne,
-        itemBuilder: (BuildContext context, int index) {
-          if (index < listAccounts.length) {
-            return AllocatedAccountCard(
-              accountListingEntity: listAccounts[index],
-              onTapCard: () {
-                collectionGlobalNavigatorKey.currentState
-                    ?.push(MaterialPageRoute(builder: (context) {
-                  return AccountDetailsScreen(
-                      hpaNumber: listAccounts[index].loanAccountNumber);
-                }));
+    return Column(
+      children: [
+        ListView.builder(
+          shrinkWrap: true,
+          controller: scrollController,
+          itemCount:
+              listAccounts.length,
+          itemBuilder: (BuildContext context, int index) {
+            if (index < listAccounts.length) {
+              return AllocatedAccountCard(
+                accountListingEntity: listAccounts[index],
+                onTapCard: () {
+                  collectionGlobalNavigatorKey.currentState
+                      ?.push(MaterialPageRoute(builder: (context) {
+                    return AccountDetailsScreen(
+                        hpaNumber: listAccounts[index].loanAccountNumber);
+                  }));
               },
-            );
-          } else if (loadMore) {
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
-          } else {
-            return Container(); // Placeholder at the end
-          }
-        },
-      ),
+              );
+            } else if (loadMore) {
+              return const Center(
+                child: CircularProgressIndicator(),
+              );
+            } else {
+              return IgnorePointer(); // Placeholder at the end
+            }
+          },
+        ),
+        SizedBox(height: 24),
+      ],
     );
   }
 }

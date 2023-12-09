@@ -37,6 +37,7 @@ class _CollectionBottomNavigationViewState
   @override
   void initState() {
     super.initState();
+    context.read<CollectionDashboardBloc>().add(TabChangeEvent(tabIndex: 0));
     _tabController = TabController(
         length: 5, vsync: this, initialIndex: _currentPageNotifier.value);
   }
@@ -53,7 +54,7 @@ class _CollectionBottomNavigationViewState
     BottomNavigationBarItem(
         icon: Column(
           children: [
-            Icon(FOSIcons.edit_icon),
+            Icon(FOSIcons.bx_edit),
             SizedBox(height: Constants.kSize8)
           ],
         ),
@@ -61,7 +62,7 @@ class _CollectionBottomNavigationViewState
     BottomNavigationBarItem(
       icon: Column(
         children: [
-          Icon(Icons.currency_rupee),
+          Icon(FOSIcons.coin_rupee),
           SizedBox(height: Constants.kSize8)
         ],
       ),
@@ -69,10 +70,7 @@ class _CollectionBottomNavigationViewState
     ),
     BottomNavigationBarItem(
       icon: Column(
-        children: [
-          Icon(Icons.food_bank),
-          SizedBox(height: Constants.kSize8)
-        ],
+        children: [Icon(FOSIcons.bank_line), SizedBox(height: Constants.kSize8)],
       ),
       label: kDeposition,
     ),
@@ -154,6 +152,11 @@ class _CollectionBottomNavigationViewState
                           bottomListItems: bottomList,
                           selectedIndex: _currentPageNotifier.value,
                           onTapped: (index) {
+                            if (state.isOffline != null &&
+                                !state.isOffline! &&
+                                index == 3) {
+                              return;
+                            }
                             if (index == 1) {
                               collectionGlobalNavigatorKey.currentState
                                   ?.push(MaterialPageRoute(builder: (context) {

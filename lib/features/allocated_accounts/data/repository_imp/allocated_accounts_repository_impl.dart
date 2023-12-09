@@ -82,6 +82,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
               riskRating: valueRiskRating,
               sortBy: valueSortBy,
               searchText: accountListingReqModel?.searchText,
+              globalSearch: accountListingReqModel?.globalSearch,
               sortOrder: sortOrder);
 
       switch (checkResponseStatus(response.status)) {
@@ -167,8 +168,9 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             caseType: CaseType.values.byName(account.accountStatus.toString()),
             riskRatingText:
                 CommonUtils.getRiskType(account.riskRating ?? "").riskTypeText,
-            riskRatingColor: CommonUtils.getRiskType(account.riskRating ?? "")
-                .riskTypeColor))
+            riskRatingColor:
+                CommonUtils.getRiskType(account.riskRating ?? "").riskTypeColor,
+            allocatedUser: account.allocatedUser))
         .toList();
   }
 }

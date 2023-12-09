@@ -6,10 +6,22 @@ abstract class HomeScreenEvent extends Equatable {
 }
 
 
-class GetNetworkStatus extends HomeScreenEvent {
-  final bool? isOffline;
-  const GetNetworkStatus({this.isOffline});
+class GetLandingCollectionsEvent extends HomeScreenEvent {
+  const GetLandingCollectionsEvent();
 
   @override
-  List<Object?> get props => [isOffline];
+  List<Object?> get props => [];
+}
+
+class HomeSearchIconTapEvent extends HomeScreenEvent {
+  const HomeSearchIconTapEvent();
+  @override
+  List<Object?> get props => [];
+}
+
+class SearchScreenSearchIconTapEvent extends HomeScreenEvent {
+  final String? searchText;
+  const SearchScreenSearchIconTapEvent({this.searchText});
+  @override
+  List<Object?> get props => [searchText];
 }

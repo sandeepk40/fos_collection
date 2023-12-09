@@ -1,7 +1,10 @@
 import "package:dls/assets/app_asset.dart";
+import "package:dls/assets/app_asset_context_extension.dart";
+import "package:dls/assets/json_key.dart";
 import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_currency_widget.dart";
+import "package:dls/widgets/text_field/outlined_text_field_date_picker_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget.dart";
 import "package:flutter/material.dart";
 import "package:dls/assets/constants.dart";
@@ -17,6 +20,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
+import "../../../../core/extensions/enum_extensions.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../account_details/data/model/account_details_request_model.dart";
 import "../../../account_details/domain/entities/contact_address_entity.dart";
@@ -24,7 +28,6 @@ import "../../../account_details/domain/entities/contact_number_entity.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
-import "../../../collection_dashboard/presentation/ui/screens/collection_dashboard_screen.dart";
 import "../../domain/entities/record_ptp_enums.dart";
 import "../bloc/record_ptp_bloc.dart";
 import "components/fc_contact_address_widget.dart";
@@ -37,6 +40,7 @@ import "components/fc_text_field_widget.dart";
 import "components/textarea_with_character_count.dart";
 import "package:localization/localization.dart";
 import "../../../widgets/custom_dialog_box_widget.dart";
+import "../../../../../core/components/no_data_found_widget.dart";
 // import "package:MF_FOS/utilities/global_variables.dart";
 
 class RecordPtpScreen extends StatefulWidget {
@@ -59,7 +63,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       key: const ValueKey("k_record_ptp_mom_scaffold"),
-      resizeToAvoidBottomInset:true,
+      resizeToAvoidBottomInset: true,
       appBar: AppBarFullScreenWidget(
         titleWidget: Text(
           kRecordPtpMom,
@@ -210,6 +214,10 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                       ),
                     ),
                     if (state.noRecordFound) ...[
+                      Image.asset(
+                        context.getAsset(AppAsset.no_data_found_img),
+                        package: "dls",
+                      ),
                       Expanded(
                         child: Text.rich(
                           TextSpan(
@@ -234,18 +242,29 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                       child: BlocBuilder<RecordPtpBloc, RecordPtpState>(
                         builder: (context, state) {
                           bool? isShowSubmit;
+                          String? buttonTitle;
                           if (state is RecordPtpDataState) {
                             isShowSubmit = state.isSubmitEnable;
+                            buttonTitle = CommonUtils.getRecordPTPButtonTitle(
+                                state.selectDispositionEntity?.name ?? "");
                           }
                           return FilledButtonWidget(
                             onButtonPress: isShowSubmit == true
                                 ? () {
-                                    context
-                                        .read<RecordPtpBloc>()
-                                        .add(RecordPtpFieldSubmitEvent());
+                                    switch (buttonTitle) {
+                                      case kViewSOA:
+                                        break;
+                                      case kProceed:
+                                        break;
+                                      default:
+                                        context
+                                            .read<RecordPtpBloc>()
+                                            .add(RecordPtpFieldSubmitEvent());
+                                        break;
+                                    }
                                   }
                                 : null,
-                            title: kSubmit,
+                            title: buttonTitle ?? "",
                           );
                         },
                       ),
@@ -299,6 +318,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
           isCloseButtonVisible: true,
           onCloseButtonClick: () {
             Navigator.of(context).pop();
+            collectionGlobalNavigatorKey.currentState?.pop();
           },
         );
       },
@@ -548,9 +568,15 @@ class PTPWidgetList extends StatelessWidget {
           ));
           break;
         case PTPMoMFields.ptpDate:
-          widgetList.add(PTPDateWidget(
-            state: state,
-          ));
+          if (state.hpaNumberEntity?.lineOfBusiness == kBFE) {
+            widgetList.add(PTPFollowUpDateCalenderWidget(
+              state: state,
+            ));
+          } else {
+            widgetList.add(PTPDateWidget(
+              state: state,
+            ));
+          }
           break;
         case PTPMoMFields.time:
           widgetList.add(TimeWidget(
@@ -619,7 +645,7 @@ class AmountFieldWidget extends StatelessWidget {
     return OutlinedTextFieldCurrencyWidget(
       prefixText: " ₹ ",
       title: kAmount,
-      subtitle: "Subtitle Text",
+      subtitle: kSubtitleText,
       isMandatory: true,
       isEditable: true,
       fieldLength: 12,
@@ -666,6 +692,32 @@ class PTPDateWidget extends StatelessWidget {
               ));
         },
       ),
+    );
+  }
+}
+
+class PTPFollowUpDateCalenderWidget extends StatelessWidget {
+  const PTPFollowUpDateCalenderWidget({super.key, required this.state});
+  final RecordPtpDataState state;
+
+  @override
+  Widget build(BuildContext context) {
+    return OutlinedTextFieldDatePickerWidget(
+      title: kSelectFollowUpDate,
+      subtitle: kSubtitleText,
+      isMandatory: true,
+      isEditable: true,
+      fieldLength: 12,
+      value: state.calenderDate ?? "",
+      fieldRules: [],
+      jsonKey: JsonKey.followUpDate.name,
+      valRegex: "",
+      onChanged: (String value) {
+        context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(
+              selectField: RecordPtpFieldSelect.calenderDate,
+              calenderDate: value,
+            ));
+      },
     );
   }
 }
@@ -1196,6 +1248,7 @@ class SubDispositionWidget extends StatelessWidget {
         state.hpaNumberEntity?.legalInitiated == true) {
       nameList.remove(kTakeLegalAction);
     }
+    nameList.sort();
     return nameList;
   }
 }

@@ -106,6 +106,10 @@ class AllocatedAccountModel {
   @JsonKey(name: "disposalLossDate", defaultValue: "")
   final String? disposalLossDate;
 
+  @JsonKey(name: "allocatedUser", defaultValue: false)
+  final bool? allocatedUser;
+
+
   AllocatedAccountModel({
     required this.loanAccountNumber,
     this.firstName,
@@ -125,6 +129,7 @@ class AllocatedAccountModel {
     this.dlDate,
     this.disposalLossAmount,
     this.disposalLossDate,
+    this.allocatedUser
   });
 
   factory AllocatedAccountModel.fromJson(Map<String, dynamic> json) =>

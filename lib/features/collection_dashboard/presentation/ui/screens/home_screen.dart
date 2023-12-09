@@ -69,7 +69,7 @@ class _HomeScreenState extends State<HomeScreen> {
           },
           onlineVisibility: true,
           isOnline: state.userInfoEntity?.isOffline ?? true,
-          userLoggedInName: userName(state),
+          userLoggedInName: loggedInUserName,
           hasBellIcon: true,
           toggleVisibility: UserType.businessandcollection.userStatus,
           selectedToggle: [false, true],
@@ -104,8 +104,7 @@ class _HomeScreenState extends State<HomeScreen> {
               } else {
                 return snapshot.requireData
                     ? const SizedBox()
-                    : OfflineWidget(
-                        localStorage: Storage.localManager, visibleIcon: true);
+                    : OfflineWidget(localStorage: Storage.localManager);
               }
             },
           ),

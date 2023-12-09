@@ -1,4 +1,5 @@
 import "dart:convert";
+import "dart:ffi";
 
 import "package:equatable/equatable.dart";
 import "record_ptp_enums.dart";
@@ -60,6 +61,8 @@ class RecordPtpEntity with EquatableMixin {
   List<XFile> selectedFIRImages = [];
   List<XFile> selectedDeathCertificateImages = [];
   bool? isRequestForSupervisorVisit;
+  double? longitude;
+  double? latitude;
 
   @override
   List<Object?> get props => [
@@ -94,7 +97,9 @@ class RecordPtpEntity with EquatableMixin {
         selectedHaveSeenFIROption,
         selectedFIRImages,
         isRequestForSupervisorVisit,
-        calenderDate
+        calenderDate,
+        latitude,
+        longitude,
       ];
 
   RecordPtpWhichForm? whichFormCase() {
@@ -195,6 +200,8 @@ class RecordPtpEntity with EquatableMixin {
       "customerEmail": hpaNumberEntity?.customerEmail?.trim() ?? "",
       "clusterId": hpaNumberEntity?.clusterId?.trim() ?? "",
       "customerName": hpaNumberEntity?.customerName?.trim() ?? "",
+      "longitude": longitude.toString(),
+      "latitude": latitude.toString(),
     };
 
     switch (whichCase) {

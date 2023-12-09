@@ -12,29 +12,25 @@ import "package:intl/intl.dart";
 import "package:storage/storage_manager.dart";
 
 class OfflineWidget extends StatelessWidget {
-  const OfflineWidget(
-      {super.key, required this.localStorage, this.visibleIcon = false});
+  const OfflineWidget({super.key, required this.localStorage});
 
   final Storage localStorage;
-  final bool visibleIcon;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      color: kOfflineCardBackgroundColor,
+      color: kOfflineWidgetBGColor,
       child: Padding(
         padding: const EdgeInsets.symmetric(
             horizontal: Constants.kSize20, vertical: Constants.kSize16),
         child: Row(
           children: [
-            Visibility(
-                visible: visibleIcon,
-                child: Icon(
-                  FOSIcons.offline_internet,
-                  color: Colors.black,
-                  size: 28,
-                )),
+            Icon(
+              FOSIcons.offline_internet,
+              color: Colors.black,
+              size: Constants.kSize28,
+            ),
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.only(

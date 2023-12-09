@@ -33,13 +33,17 @@ class NoDataFoundWidget extends StatelessWidget {
                 right: Constants.kPadding8),
             child: Text.rich(
               TextSpan(
-                text: kNoResultsFoundFor,
+                text: (searchText?.isNotEmpty ?? false)
+                    ? kNoResultsFoundFor
+                    : kNoResultsFound,
                 style: AppFonts.georamaRegular16,
                 children: <InlineSpan>[
-                  TextSpan(
-                    text: " '${searchText}'",
-                    style: AppFonts.georamaSemiBold16,
-                  ),
+                  if (searchText?.isNotEmpty ?? false) ...[
+                    TextSpan(
+                      text: " '${searchText}'",
+                      style: AppFonts.georamaSemiBold16,
+                    ),
+                  ],
                 ],
               ),
               textAlign: TextAlign.center,

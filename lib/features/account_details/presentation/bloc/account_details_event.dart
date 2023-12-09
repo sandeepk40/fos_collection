@@ -22,9 +22,6 @@ class AccountAccordionExpandEvent extends AccountDetailsEvent {
       {required this.isExpanded, required this.accordionIndex,required this.accordionType});
 }
 
-// class GetPaymentHistoryEvent extends AccountDetailsEvent {
-//   const GetPaymentHistoryEvent();
-// }
 
 class GetSOAPdfEvent extends AccountDetailsEvent {
   const GetSOAPdfEvent();

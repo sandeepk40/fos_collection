@@ -4,6 +4,7 @@ import "package:bloc/bloc.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/foundation.dart";
 import "package:fos_collection/core/collection_enums.dart";
+import "../../../../core/constants/app_strings.dart";
 import "../../data/datasource/remote/account_details_api.dart";
 import "../../data/model/account_details_request_model.dart";
 import "../../data/model/payment_history_request_model.dart";
@@ -35,7 +36,6 @@ class AccountDetailsBloc
                 AccountDetailsApi(CollectionNetworkClient().dio));
     on<GetAccountDetailsEvent>(_getAccountDetails);
     on<AccountAccordionExpandEvent>(_onExpansionChanged);
-    //on<GetPaymentHistoryEvent>(_getPaymentHistory);
   }
 
   FutureOr<void> _getAccountDetails(
@@ -52,8 +52,8 @@ class AccountDetailsBloc
     }
   }
 
-  FutureOr<void> _onExpansionChanged(
-      AccountAccordionExpandEvent event, Emitter<AccountDetailsState> emit)async {
+  FutureOr<void> _onExpansionChanged(AccountAccordionExpandEvent event,
+      Emitter<AccountDetailsState> emit) async {
     List<AccordionEntity> accordions = [];
     accordions.addAll(accountDetailsEntity?.accordionsEntity ?? []);
     accordions[event.accordionIndex] =
@@ -92,9 +92,10 @@ class AccountDetailsBloc
   }
 
   Future<void> getPaymentHistory(Emitter<AccountDetailsState> emit) async {
-    var paymentHistoryEntity = accountDetailsEntity?.paymentHistoryEntity;
+    var paymentHistoryEntity =
+        accountDetailsEntity?.paymentHistoryEntity ?? PaymentHistoryEntity();
     accountDetailsEntity = accountDetailsEntity?.copyWith(
-        paymentHistoryEntity: paymentHistoryEntity?.copyWith(isLoading: true));
+        paymentHistoryEntity: paymentHistoryEntity.copyWith(isLoading: true));
     emit(AccountDetailsCompletedState(
         accountDetailsEntity: accountDetailsEntity!));
     await Future.delayed(Duration(seconds: 2));
@@ -109,7 +110,10 @@ class AccountDetailsBloc
           accountDetailsEntity: accountDetailsEntity!));
     } else if (result is Fail) {
       var failure = result as Fail;
-      emit(AccountDetailsFailedState(failure.errorMessage ?? ""));
+      accountDetailsEntity = accountDetailsEntity?.copyWith(
+          paymentHistoryEntity: PaymentHistoryEntity(status: kFail));
+      emit(AccountDetailsCompletedState(
+          accountDetailsEntity: accountDetailsEntity!));
     }
   }
 }

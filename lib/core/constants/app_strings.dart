@@ -370,3 +370,4 @@ const String kMode = "Mode";
 const String kMobileNo = "MObile no.";
 const String kPrintReceipt = "Print receipt";
 const String kResendReceipt = "Resend receipt";
+const String kFail = "failure";

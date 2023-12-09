@@ -8,25 +8,29 @@ class PaymentHistoryEntity extends Equatable {
   String? lastReceiptIssuedMobileNo;
   String? currentNACHMandateStatus;
   bool? isLoading;
+  String? status;
 
   PaymentHistoryEntity(
       {this.payments,
       this.lastReceiptIssuedMobileNo,
       this.currentNACHMandateStatus,
-      this.isLoading = false});
+      this.isLoading = false,
+      this.status});
 
   PaymentHistoryEntity copyWith(
       {List<PaymentHistoryItemEntity>? payments,
       String? lastReceiptIssuedMobileNo,
       String? currentNACHMandateStatus,
-      bool? isLoading}) {
+      bool? isLoading,
+      String? status}) {
     return PaymentHistoryEntity(
         currentNACHMandateStatus:
             currentNACHMandateStatus ?? this.currentNACHMandateStatus,
         lastReceiptIssuedMobileNo:
             lastReceiptIssuedMobileNo ?? this.lastReceiptIssuedMobileNo,
         payments: payments ?? this.payments,
-        isLoading: isLoading ?? this.isLoading);
+        isLoading: isLoading ?? this.isLoading,
+        status: status ?? this.status);
   }
 
   LinkedHashMap<String, List<TableCell>>? paymentHistoryDetails() {
@@ -49,7 +53,8 @@ class PaymentHistoryEntity extends Equatable {
         payments,
         lastReceiptIssuedMobileNo,
         currentNACHMandateStatus,
-        isLoading
+        isLoading,
+        status
       ];
 }
 

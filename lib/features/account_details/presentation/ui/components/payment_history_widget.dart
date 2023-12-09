@@ -1,4 +1,6 @@
 import "package:dls/assets/constants.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
 
@@ -15,18 +17,34 @@ class PaymentHistoryWidget extends StatelessWidget {
     return accountDetailsEntity.paymentHistoryEntity != null
         ? accountDetailsEntity.paymentHistoryEntity?.isLoading ?? false
             ? Center(child: CircularProgressIndicator())
-            : SingleChildScrollView(
-                child: Column(
-                  children: [
-                    PaymentHistoryListWidget(
-                        accountDetailsEntity: accountDetailsEntity),
-                    SizedBox(height: Constants.kPadding4),
-                    TableWidget(
-                      keyValueHash: accountDetailsEntity.paymentHistoryEntity!
-                          .paymentHistoryDetails()!,
-                    )
-                  ],
-                ),
+            : Padding(
+                padding: const EdgeInsets.all(Constants.kPadding10),
+                child:
+                    accountDetailsEntity.paymentHistoryEntity?.status == kFail
+                        ? Center(
+                            child: Text(
+                              kFailedText,
+                              style: TextStyle(
+                                  color: context.getColor(
+                                    AppColor.primary_disabled_grey,
+                                  ),
+                                  fontSize: Constants.kSize16),
+                            ),
+                          )
+                        : SingleChildScrollView(
+                            child: Column(
+                              children: [
+                                PaymentHistoryListWidget(
+                                    accountDetailsEntity: accountDetailsEntity),
+                                //SizedBox(height: Constants.kPadding4),
+                                TableWidget(
+                                  keyValueHash: accountDetailsEntity
+                                      .paymentHistoryEntity!
+                                      .paymentHistoryDetails()!,
+                                )
+                              ],
+                            ),
+                          ),
               )
         : NoDataFoundWidget();
   }

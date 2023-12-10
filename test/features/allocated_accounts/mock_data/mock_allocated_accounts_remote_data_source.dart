@@ -1,4 +1,4 @@
-import 'dart:convert';
+import "dart:convert";
 import "package:fos_collection/features/account_filter/data/datasource/local/allocated_accounts_filters_db_datasource.dart";
 import "package:fos_collection/features/account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
 import "package:fos_collection/features/account_filter/data/model/allocated_accounts_filters_db.dart";
@@ -7,24 +7,25 @@ import "package:fos_collection/features/account_filter/domain/entities/category_
 import "package:fos_collection/features/allocated_accounts/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "package:fos_collection/features/allocated_accounts/data/datasource/remote/allocated_account_api.dart";
 import "package:fos_collection/features/allocated_accounts/data/model/allocated_account_resp_model.dart";
-import 'package:mocktail/mocktail.dart';
+import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:realm/realm.dart";
 
+final allocatedAccountsResponse1 = json.decode(
+    '''{"status":"success","data":{"totalCount":24,"allocatedAccounts":[{"loanAccountNumber":"96457","overdueDemand":40004000,"currentDemand":8590,"riskRating":"medium","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"15 Jul 2023","isCCReferred":false,"accountStatus":"PD","allocatedUser":true,"firstName":"ANWAR   ALAM","middleName":""},{"loanAccountNumber":"96457001","overdueDemand":40004000,"currentDemand":8590,"riskRating":"medium","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"15 Jul 2023","isCCReferred":false,"accountStatus":"BD","allocatedUser":true,"firstName":"ANWAR ALAM","middleName":"","lastName":""},{"loanAccountNumber":"896457","overdueDemand":40004000,"currentDemand":8590,"riskRating":"high","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"05 Mar 2023","isCCReferred":true,"accountStatus":"NPC","allocatedUser":true,"firstName":"RAJENDRA KUMAR SHARMA","lastName":""},{"loanAccountNumber":"896457","overdueDemand":40004000,"currentDemand":8590,"riskRating":"high","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"05 Mar 2023","isCCReferred":false,"accountStatus":"HBC","allocatedUser":true,"firstName":"DINESH KUMAR","lastName":"SHARMA"}]}}''');
 final allocatedAccountsResponse = json.decode(
-    '''{"status":"success","data":{"totalCount":24,"allocatedAccounts":[{"loanAccountNumber":"96457","overdueDemand":40004000,"currentDemand":8590,"riskRating":"medium","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"15 Jul 2023","isCCReferred":false,"accountStatus":"PD","allocatedUser":true}]}}''');
-
+    '''{"status":"success","data":{"totalCount":24,"allocatedAccounts":[{"loanAccountNumber":"96457","overdueDemand":40004000,"currentDemand":8590,"riskRating":"medium","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"15 Jul 2023","isCCReferred":false,"accountStatus":"PD","allocatedUser":true,"firstName":"ANWAR   ALAM","middleName":"SHEKH MULTAN"},{"loanAccountNumber":"96457001","overdueDemand":40004000,"currentDemand":8590,"riskRating":"medium","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"15 Jul 2023","isCCReferred":false,"accountStatus":"BD","allocatedUser":true,"firstName":"ANWAR ALAM","middleName":"","lastName":""}]}}''');
 final allocatedAccountsSearchResponse = json.decode(
-    '''{"status":"success","data":{"totalCount":24,"allocatedAccounts":[{"loanAccountNumber":"96457","overdueDemand":40004000,"currentDemand":8590,"riskRating":"medium","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"15 Jul 2023","isCCReferred":false,"accountStatus":"PD","allocatedUser":true}]}}''');
+    '''{"status":"success","data":{"totalCount":24,"allocatedAccounts":[{"loanAccountNumber":"96457","overdueDemand":40004000,"currentDemand":8590,"riskRating":"medium","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"15 Jul 2023","isCCReferred":false,"accountStatus":"PD","allocatedUser":true,"firstName":"ANWAR ALAM","middleName":"SHEKH MULTAN"}]}}''');
 
 final allocatedAccountsSearchNoDataResponse = json.decode(
     '''{"status": "success", "data": {"totalCount": null, "allocatedAccounts": null}}''');
 
 final filterMasterResponse = json.decode(
-    '''{status: success, data: {filterData: [{Type: CollectionStatus, values: [New Allocations, Open PTP, Broken PTP, Follow Up, NPA by Definition (NBD), Fully Paid, Partially Paid, Unpaid for this month, Last 2 months no movement, Last 3 months no movement, Supervisor Visit Needed, CC Referred], TypeDisplayName: Collection Status, multiSelect: true, DisplayOrder: 1}, {Type: Ageing, values: [0, 1, 2, 3, 4-12, 13-18, 18+], TypeDisplayName: Ageing, multiSelect: true, DisplayOrder: 2}, {Type: Rollrate, values: [Forward flow, Rollback, Normal flow, Stabilized], TypeDisplayName: Roll Rate, multiSelect: true, DisplayOrder: 3}, {Type: Actions, values: [Pre-Approved settlement offer, Settlement approved, Legal initiated, NACH Active, Non Starter, 30+6 Month on Book, AFC], TypeDisplayName: Actions, multiSelect: true, DisplayOrder: 4}, {Type: frequencyOfPayments, values: [Monthly, Quarterly, Half-yearly], TypeDisplayName: Frequency of payments, multiSelect: true, DisplayOrder: 5}, {Type: RiskRating, values: [Very High, High, Medium, Low, Very Low], TypeDisplayName: Risk Rating, multiSelect: true, DisplayOrder: 6}, {Type: sortBy, values: [Due date (Ascending), Due day (Ascending), Ageing (High to low), Total Overdue Amount (High to low)], TypeDisplayName: Sort by, multiSelect: false, DisplayOrder: 7}]}}''');
+    '''{"status":"success","data":{"filterData":[{"Type":"CollectionStatus","values":["NewAllocations","OpenPTP","BrokenPTP","FollowUp","NPAbyDefinition(NBD)","FullyPaid","PartiallyPaid","Unpaidforthismonth","Last2monthsnomovement","Last3monthsnomovement","SupervisorVisitNeeded","CCReferred"],"TypeDisplayName":"CollectionStatus","multiSelect":true,"DisplayOrder":1},{"Type":"Ageing","values":["0","1","2","3","4-12","13-18","18+"],"TypeDisplayName":"Ageing","multiSelect":true,"DisplayOrder":2},{"Type":"Rollrate","values":["Forwardflow","Rollback","Normalflow","Stabilized"],"TypeDisplayName":"RollRate","multiSelect":true,"DisplayOrder":3},{"Type":"Actions","values":["Pre-Approvedsettlementoffer","Settlementapproved","Legalinitiated","NACHActive","NonStarter","30+6MonthonBook","AFC"],"TypeDisplayName":"Actions","multiSelect":true,"DisplayOrder":4},{"Type":"frequencyOfPayments","values":["Monthly","Quarterly","Half-yearly"],"TypeDisplayName":"Frequencyofpayments","multiSelect":true,"DisplayOrder":5},{"Type":"RiskRating","values":["VeryHigh","High","Medium","Low","VeryLow"],"TypeDisplayName":"RiskRating","multiSelect":true,"DisplayOrder":6},{"Type":"sortBy","values":["Duedate(Ascending)","Dueday(Ascending)","Ageing(Hightolow)","TotalOverdueAmount(Hightolow)"],"TypeDisplayName":"Sortby","multiSelect":false,"DisplayOrder":7}]}}''');
 
 final allocatedAccountsNoResponse = json.decode(
-    '''{status: success, data: {totalCount: null, allocatedAccounts: null}}''');
+    '''{"status":"success","data":{"totalCount":null,"allocatedAccounts":null}}''');
 
 class MockAllocatedAccountSuccessApi extends Mock
     implements AllocatedAccountApi {
@@ -44,8 +45,7 @@ class MockAllocatedAccountSuccessApi extends Mock
     String? searchText,
     bool? globalSearch,
   }) async {
-    final value =
-        AllocatedAccountRespModel.fromJson(allocatedAccountsResponse);
+    final value = AllocatedAccountRespModel.fromJson(allocatedAccountsResponse);
     return Future.value(value);
   }
 }
@@ -69,7 +69,7 @@ class MockAllocatedAccountNoSearchResponseApi extends Mock
     bool? globalSearch,
   }) async {
     final value = AllocatedAccountRespModel.fromJson(
-        allocatedAccountsSearchNoDataResponse.data!);
+        allocatedAccountsSearchNoDataResponse!);
     return Future.value(value);
   }
 }
@@ -92,8 +92,8 @@ class MockAllocatedAccountSearchResponseApi extends Mock
     String? searchText,
     bool? globalSearch,
   }) async {
-    final value = AllocatedAccountRespModel.fromJson(
-        allocatedAccountsSearchResponse.data!);
+    final value =
+        AllocatedAccountRespModel.fromJson(allocatedAccountsSearchResponse!);
     return Future.value(value);
   }
 }
@@ -103,7 +103,7 @@ class MockAllocatedAccountsFiltersRemoteDataSource extends Mock
   @override
   Future<List<CategoryEntity>> fetchFilterMap() async {
     List<CategoryEntity> mainFilterList = <CategoryEntity>[];
-    AllocatedAccountsFiltersResponseModel.fromJson(filterMasterResponse.data)
+    AllocatedAccountsFiltersResponseModel.fromJson(filterMasterResponse)
         .accountFilterData
         ?.filterData
         ?.forEach((element) {
@@ -134,6 +134,7 @@ class MockAllocatedAccountsFiltersRemoteDataSource extends Mock
 
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {
+  @override
   Future<bool> isConnected() async {
     return true;
   }
@@ -151,8 +152,8 @@ class MockAllocatedAccountsFiltersDbDataSource extends Mock
   @override
   List<AllocatedAccountsFilterDB> fetchFilters() {
     List<AllocatedAccountsFilterDB> masterFilterList = [];
-    List<CategoryEntity> mainFilterList = <CategoryEntity>[];
-    // AllocatedAccountsFiltersResponseModel.fromJson(filterMasterResponse.data)
+    // List<CategoryEntity> mainFilterList = <CategoryEntity>[];
+    // AllocatedAccountsFiltersResponseModel.fromJson(filterMasterResponse)
     //     .accountFilterData
     //     ?.filterData
     //     ?.forEach((element) {
@@ -190,6 +191,31 @@ class MockAllocatedAccountsFiltersDbDataSource extends Mock
           "Partially Paid",
           "Unpaid for this month"
         ]));
+    masterFilterList.add(AllocatedAccountsFilterDB("Ageing", "Ageing", true, 2,
+        values: ["0", "1", "2", "3", "4-12", "13-18", "18+"]));
+    masterFilterList.add(AllocatedAccountsFilterDB(
+        "Rollrate", "Rollrate", true, 3,
+        values: ["Forwardflow", "Rollback", "Normalflow", "Stabilized"]));
+    masterFilterList
+        .add(AllocatedAccountsFilterDB("Actions", "Actions", true, 4, values: [
+      "Pre-Approvedsettlementoffer",
+      "Settlementapproved",
+      "Legalinitiated",
+      "NACHActive",
+      "NonStarter",
+      "30+6MonthonBook",
+      "AFC"
+    ]));
+    masterFilterList.add(AllocatedAccountsFilterDB(
+        "RiskRating", "RiskRating", true, 5,
+        values: ["VeryHigh", "High", "Medium", "Low", "VeryLow"]));
+    masterFilterList
+        .add(AllocatedAccountsFilterDB("sortBy", "Sortby", false, 6, values: [
+      "Duedate(Ascending)",
+      "Dueday(Ascending)",
+      "Ageing(Hightolow)",
+      "TotalOverdueAmount(Hightolow)"
+    ]));
     return masterFilterList;
   }
 }

@@ -1,3 +1,4 @@
+import "package:fos_collection/core/constants/allocated_accounts_widget_keys.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/account_filter/domain/entities/category_entity.dart";
 import "package:fos_collection/features/account_filter/presentation/bloc/allocated_accounts_filter_bloc.dart";
@@ -57,7 +58,7 @@ void main() {
       debugPrint(e.toString());
     }
     // assert
-    expect(find.byKey(Key(kFilterAndSort)), findsOneWidget);
+    expect(find.byKey(AllocatedAccountsWidgetKeys.filterAndSortKey), findsOneWidget);
   });
 
   testWidgets("renders PtpMomFieldChangeState State",
@@ -76,6 +77,6 @@ void main() {
           debugPrint(e.toString());
         }
         // assert
-        expect(find.byKey(const Key(kFilterAndSort)), findsOneWidget);
+        expect(find.byKey(AllocatedAccountsWidgetKeys.filterAndSortKey), findsOneWidget);
       });
   }

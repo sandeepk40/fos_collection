@@ -8,6 +8,7 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../core/components/custom_loading_indicator.dart";
 import "../../../../core/components/no_data_found_widget.dart";
+import "../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../account_filter/domain/entities/category_entity.dart";
 import "../../../../core/extensions/context_extensions.dart";
@@ -135,7 +136,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
               state.isSearched
                   ? IgnorePointer()
                   : IconButton(
-                key:Key("main_search_key"),
+                key:AllocatedAccountsWidgetKeys.mainSearchKey,
                       icon: Icon(
                         FOSIcons.search_icon,
                         size: Constants.kSize16,
@@ -161,6 +162,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
             ],
             leadingIcon: IconButton(
               icon: Icon(
+                key: AllocatedAccountsWidgetKeys.searchResultBackKey,
                 FOSIcons.back_icon,
                 size: Constants.kSize16,
                 color: context.getColor(AppColor.primary_dark_grey),
@@ -213,7 +215,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
               Visibility(
                   visible: state.isSearched && state.listAccounts.isNotEmpty,
                   child: Padding(
-                    key:Key("search_results_key"),
+                    key:AllocatedAccountsWidgetKeys.searchResultKey,
                     padding: EdgeInsets.only(
                         top: Constants.kPadding20,
                         // left: Constants.kPadding10,

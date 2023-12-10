@@ -1,12 +1,11 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_test/flutter_test.dart';
+import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
+import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/core/constants/allocated_accounts_widget_keys.dart";
 import "package:fos_collection/features/account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
 import "package:fos_collection/features/account_filter/data/repository_imp/allocated_accounts_filters_repository_impl.dart";
-import "package:fos_collection/features/account_filter/domain/repositories/allocated_accounts_filters_repository.dart";
 import "package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart";
 import "package:fos_collection/features/allocated_accounts/data/repository_imp/allocated_accounts_repository_impl.dart";
-import "package:fos_collection/features/allocated_accounts/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/allocated_accounts/presentation/bloc/allocated_accounts_bloc.dart";
 import "package:fos_collection/features/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
 import "package:fos_collection/features/allocated_accounts/presentation/ui/components/chip_filter_widget.dart";
@@ -14,24 +13,20 @@ import "../../../../common/testable_widget_wrapper.dart";
 import "../../../mock_data/mock_allocated_accounts_remote_data_source.dart";
 
 void main() {
-  late AllocatedAccountsRepository accountListingRepository;
-  late AllocatedAccountsFiltersRepository filterRepository;
   late AllocatedAccountsFiltersRemoteDataSource filterApi;
   late AllocatedAccountsFiltersRepositoryImpl filterRepositoryImpl;
   late MockAllocatedAccountsFiltersDbDataSource mockFiltersDbDataSource;
-  late MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource;
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     WidgetsFlutterBinding.ensureInitialized();
     filterApi = MockAllocatedAccountsFiltersRemoteDataSource();
     mockFiltersDbDataSource = MockAllocatedAccountsFiltersDbDataSource();
-    mockAllocatedAccountsDbSource = MockAllocatedAccountsDbSource();
     filterRepositoryImpl = AllocatedAccountsFiltersRepositoryImpl(
         filterApi, mockFiltersDbDataSource);
   });
 
-  testWidgets('Allocated Accounts - Listing Page with Data',
+  testWidgets("Allocated Accounts - Listing Page with Data",
       (WidgetTester tester) async {
     final MockAllocatedAccountSuccessApi mockAllocatedAccountSuccessApi =
         MockAllocatedAccountSuccessApi();
@@ -54,12 +49,11 @@ void main() {
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
-    //await tester.pumpAndSettle(const Duration(milliseconds: 300));
 
     //ChipFilterWidget
     expect(find.byType(ChipFilterWidget), findsWidgets);
   });
-  testWidgets('Allocated Accounts - Listing Page with No Data',
+  testWidgets("Allocated Accounts - Listing Page with No Data",
       (WidgetTester tester) async {
     final MockAllocatedAccountNoResponseApi mockAllocatedAccountsApi =
         MockAllocatedAccountNoResponseApi();
@@ -81,12 +75,10 @@ void main() {
     );
     await tester.pumpWidget(widget);
     await tester.pumpAndSettle(const Duration(milliseconds: 200));
-
-    //ChipFilterWidget
-    expect(find.byKey(Key("no_data_found")), findsOneWidget);
-    //expect(find.byText(ChipFilterWidget),findsWidgets);
+    expect(
+        find.byKey(AllocatedAccountsWidgetKeys.noDataFoundKey), findsOneWidget);
   });
-  testWidgets('Allocated Accounts - Listing Page - Collection Chip Tapped',
+  testWidgets("Allocated Accounts - Listing Page - Collection Chip Tapped",
       (WidgetTester tester) async {
     final MockAllocatedAccountSuccessApi mockAllocatedAccountSuccessApi =
         MockAllocatedAccountSuccessApi();
@@ -108,19 +100,28 @@ void main() {
     );
     await tester.pumpWidget(widget);
     await tester.pumpAndSettle(const Duration(milliseconds: 200));
-    //ChipFilterWidget
+    //Look for ChipFilterWidget
     expect(find.byType(ChipFilterWidget), findsWidgets);
+    //Tap on Open PTP Chip
     await tester.tap(find.text("Open PTP"));
     await tester.pumpAndSettle();
-    //TODO Check result and count
     expect(find.byType(ChipFilterWidget), findsWidgets);
+    //Check Count
     expect(find.text("1"), findsOneWidget);
+    //Tap on Broken PTP
     await tester.tap(find.text("Broken PTP"));
     await tester.pumpAndSettle();
+    //Check count should be increased
     expect(find.text("2"), findsOneWidget);
+    //Tap on Broken PTP Again
+    await tester.tap(find.text("Broken PTP"));
+    await tester.pumpAndSettle();
+    //Check count should be increased
+    expect(find.text("1"), findsOneWidget);
   });
 
-  testWidgets('Allocated Accounts - Search Page', (WidgetTester tester) async {
+  testWidgets("Allocated Accounts - Search Page with Search Result",
+      (WidgetTester tester) async {
     final MockAllocatedAccountSuccessApi mockAllocatedAccountSuccessApi =
         MockAllocatedAccountSuccessApi();
     final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
@@ -142,22 +143,319 @@ void main() {
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
-    final searchControl = find.byKey(Key("main_search_key"));
+    final searchControl = find.byKey(AllocatedAccountsWidgetKeys.mainSearchKey);
+    expect(searchControl, findsOneWidget);
+    //Tap on Search Icon
+    await tester.tap(searchControl);
+    await tester.pumpAndSettle();
+    final searchText =
+        find.byKey(Key(AllocatedAccountsConstants.kSearchWidgetXIconKey));
+    expect(searchText, findsOneWidget);
+    //Enter search Text
+    await tester.enterText(find.byType(TextField), "12345");
+    await tester.pumpAndSettle();
+    final searchKey =
+        find.byKey(Key(AllocatedAccountsConstants.kSearchWidgetSearchIconKey));
+    expect(searchKey, findsOneWidget);
+    //Tap on Search Icon
+    await tester.tap(searchKey);
+    await tester.pumpAndSettle();
+    //Check Search Result
+    expect(find.byKey(AllocatedAccountsWidgetKeys.searchResultKey),
+        findsOneWidget);
+    //Tap on X icon
+    final closeIconKey =
+        find.byKey(Key(AllocatedAccountsConstants.kSearchWidgetSearchIconKey));
+    await tester.tap(closeIconKey);
+    await tester.pumpAndSettle();
+    //Text control should be empty
+    expect(find.text("12345"), findsNothing);
+    await tester.enterText(find.byType(TextField), "78901");
+    await tester.pumpAndSettle();
+    expect(find.text("78901"), findsOneWidget);
+    //Navigate back to List page
+    //Key("search_result_back_key")
+    final backNavKey =
+        find.byKey(AllocatedAccountsWidgetKeys.searchResultBackKey);
+    //Tap on Back Button
+    await tester.tap(backNavKey);
+    await tester.pumpAndSettle();
+    //Look for Search Key
+    expect(searchKey, findsNothing);
+  });
+  testWidgets("Allocated Accounts - Search Page with NO Search Data",
+      (WidgetTester tester) async {
+    final MockAllocatedAccountNoResponseApi mockAllocatedAccountSuccessApi =
+        MockAllocatedAccountNoResponseApi();
+    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
+        MockAllocatedAccountsDbSource();
+    final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
+        AllocatedAccountsRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            accountListingDbDataSource: mockAllocatedAccountsDbSource);
+
+    final AllocatedAccountsBloc accountsBloc =
+        AllocatedAccountsBloc(accountsRepositoryImpl, filterRepositoryImpl);
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<AllocatedAccountsBloc>(
+        create: (_) => accountsBloc,
+        child: const AllocatedAccountsView(),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    final searchControl = find.byKey(AllocatedAccountsWidgetKeys.mainSearchKey);
     expect(searchControl, findsOneWidget);
     await tester.tap(searchControl);
     await tester.pumpAndSettle();
     final searchText =
         find.byKey(Key(AllocatedAccountsConstants.kSearchWidgetXIconKey));
     expect(searchText, findsOneWidget);
-    await tester.enterText(find.byType(TextField), '12345');
+    await tester.enterText(find.byType(TextField), "12345");
     await tester.pumpAndSettle();
     final searchKey =
         find.byKey(Key(AllocatedAccountsConstants.kSearchWidgetSearchIconKey));
     expect(searchKey, findsOneWidget);
     await tester.tap(searchKey);
     await tester.pumpAndSettle();
+    //No Search result scenario
+    expect(
+        find.byKey(AllocatedAccountsWidgetKeys.noDataFoundKey), findsOneWidget);
+  });
+  testWidgets("Allocated Accounts - Tap on Filter Chip",
+      (WidgetTester tester) async {
+    final MockAllocatedAccountSuccessApi mockAllocatedAccountSuccessApi =
+        MockAllocatedAccountSuccessApi();
+    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
+        MockAllocatedAccountsDbSource();
+    final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
+        AllocatedAccountsRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
-    //ChipFilterWidget
-    expect(find.byKey(Key("search_results_key")), findsOneWidget);
+    final AllocatedAccountsBloc accountsBloc =
+        AllocatedAccountsBloc(accountsRepositoryImpl, filterRepositoryImpl);
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<AllocatedAccountsBloc>(
+        create: (_) => accountsBloc,
+        child: const AllocatedAccountsView(),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    final filterKey = find.byKey(AllocatedAccountsWidgetKeys.filterChipKey);
+    expect(filterKey, findsOneWidget);
+    await tester.tap(filterKey);
+    await tester.pumpAndSettle();
+    expect(find.byType(ListView), findsWidgets);
+  });
+  testWidgets("Allocated Accounts - Tap on Sort Chip",
+      (WidgetTester tester) async {
+    final MockAllocatedAccountSuccessApi mockAllocatedAccountSuccessApi =
+        MockAllocatedAccountSuccessApi();
+    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
+        MockAllocatedAccountsDbSource();
+    final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
+        AllocatedAccountsRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            accountListingDbDataSource: mockAllocatedAccountsDbSource);
+
+    final AllocatedAccountsBloc accountsBloc =
+        AllocatedAccountsBloc(accountsRepositoryImpl, filterRepositoryImpl);
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<AllocatedAccountsBloc>(
+        create: (_) => accountsBloc,
+        child: const AllocatedAccountsView(),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    final filterKey = find.byKey(AllocatedAccountsWidgetKeys.filterChipKey);
+    expect(filterKey, findsOneWidget);
+    await tester.tap(filterKey);
+    await tester.pumpAndSettle();
+    expect(find.byType(ListView), findsWidgets);
+  });
+  testWidgets(
+      "Allocated Accounts - Filter & Sort Screen Select Filters and Apply Filter",
+      (WidgetTester tester) async {
+    final MockAllocatedAccountSuccessApi mockAllocatedAccountSuccessApi =
+        MockAllocatedAccountSuccessApi();
+    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
+        MockAllocatedAccountsDbSource();
+    final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
+        AllocatedAccountsRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            accountListingDbDataSource: mockAllocatedAccountsDbSource);
+
+    final AllocatedAccountsBloc accountsBloc =
+        AllocatedAccountsBloc(accountsRepositoryImpl, filterRepositoryImpl);
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<AllocatedAccountsBloc>(
+        create: (_) => accountsBloc,
+        child: const AllocatedAccountsView(),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    final filterKey = find.byKey(AllocatedAccountsWidgetKeys.filterChipKey);
+    expect(filterKey, findsOneWidget);
+    //tap on Filter Chip
+    await tester.tap(filterKey);
+    await tester.pumpAndSettle();
+    //Check Filter List
+    expect(find.byType(ListView), findsWidgets);
+    final mainFilter =
+        find.byKey(AllocatedAccountsWidgetKeys.mainFilterKey).at(0);
+    //Tap on Left Category
+    await tester.tap(mainFilter);
+    await tester.pumpAndSettle();
+    final checkbox =
+        find.byKey(AllocatedAccountsWidgetKeys.subFilterCheckBoxKey).at(0);
+    //Tap on Checkbox
+    await tester.tap(checkbox);
+    await tester.pumpAndSettle();
+    //Tap on Second Checkbox
+    final checkbox1 =
+        find.byKey(AllocatedAccountsWidgetKeys.subFilterCheckBoxKey).at(1);
+    await tester.tap(checkbox1);
+    await tester.pumpAndSettle();
+    //Check selected count
+    expect(find.text("2"), findsOneWidget);
+    //Find second category
+    final mainFilter1 =
+        find.byKey(AllocatedAccountsWidgetKeys.mainFilterKey).at(1);
+    //Tap on Second category
+    await tester.tap(mainFilter1);
+    await tester.pumpAndSettle();
+    //Tap on Checkbox
+    final checkbox2 =
+        find.byKey(AllocatedAccountsWidgetKeys.subFilterCheckBoxKey).at(0);
+    await tester.tap(checkbox2);
+    await tester.pumpAndSettle();
+    expect(find.text("1"), findsWidgets);
+    final applyFilter = find.byKey(AllocatedAccountsWidgetKeys.applyFilterKey);
+    //Tap on Apply Filter
+    await tester.tap(applyFilter);
+    await tester.pumpAndSettle();
+    expect(find.byType(AllocatedAccountsListWidget), findsWidgets);
+  });
+  testWidgets(
+      "Allocated Accounts - Filter & Sort Screen Select Filters and tap on Clear All",
+      (WidgetTester tester) async {
+    final MockAllocatedAccountSuccessApi mockAllocatedAccountSuccessApi =
+        MockAllocatedAccountSuccessApi();
+    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
+        MockAllocatedAccountsDbSource();
+    final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
+        AllocatedAccountsRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            accountListingDbDataSource: mockAllocatedAccountsDbSource);
+
+    final AllocatedAccountsBloc accountsBloc =
+        AllocatedAccountsBloc(accountsRepositoryImpl, filterRepositoryImpl);
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<AllocatedAccountsBloc>(
+        create: (_) => accountsBloc,
+        child: const AllocatedAccountsView(),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    final filterKey = find.byKey(AllocatedAccountsWidgetKeys.filterChipKey);
+    expect(filterKey, findsOneWidget);
+    //tap on Filter Chip
+    await tester.tap(filterKey);
+    await tester.pumpAndSettle();
+    //Check Filter List
+    expect(find.byType(ListView), findsWidgets);
+    final mainFilter =
+        find.byKey(AllocatedAccountsWidgetKeys.mainFilterKey).at(0);
+    //Tap on Left Category
+    await tester.tap(mainFilter);
+    await tester.pumpAndSettle();
+    final checkbox =
+        find.byKey(AllocatedAccountsWidgetKeys.subFilterCheckBoxKey).at(0);
+    //Tap on Checkbox
+    await tester.tap(checkbox);
+    await tester.pumpAndSettle();
+    //Tap on Second Checkbox
+    final checkbox1 =
+        find.byKey(AllocatedAccountsWidgetKeys.subFilterCheckBoxKey).at(1);
+    await tester.tap(checkbox1);
+    await tester.pumpAndSettle();
+    //Check selected count
+    expect(find.text("2"), findsOneWidget);
+    //Find second category
+    final mainFilter1 =
+        find.byKey(AllocatedAccountsWidgetKeys.mainFilterKey).at(1);
+    //Tap on Second category
+    await tester.tap(mainFilter1);
+    await tester.pumpAndSettle();
+    //Tap on Checkbox
+    final checkbox2 =
+        find.byKey(AllocatedAccountsWidgetKeys.subFilterCheckBoxKey).at(0);
+    await tester.tap(checkbox2);
+    await tester.pumpAndSettle();
+    expect(find.text("1"), findsWidgets);
+    final clearAllFilter =
+        find.byKey(AllocatedAccountsWidgetKeys.clearAllFilterKey);
+    //Tap on Clear Filter
+    await tester.tap(clearAllFilter);
+    await tester.pumpAndSettle();
+    expect(find.text("2"), findsNothing);
+    final applyFilter = find.byKey(AllocatedAccountsWidgetKeys.applyFilterKey);
+    //Tap on Apply Filter
+    await tester.tap(applyFilter);
+    await tester.pumpAndSettle();
+    expect(find.byType(AllocatedAccountsListWidget), findsWidgets);
+  });
+  testWidgets("Allocated Accounts - Filter and Sort Screen Tap on Sort",
+      (WidgetTester tester) async {
+    final MockAllocatedAccountSuccessApi mockAllocatedAccountSuccessApi =
+        MockAllocatedAccountSuccessApi();
+    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
+        MockAllocatedAccountsDbSource();
+    final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
+        AllocatedAccountsRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            accountListingDbDataSource: mockAllocatedAccountsDbSource);
+
+    final AllocatedAccountsBloc accountsBloc =
+        AllocatedAccountsBloc(accountsRepositoryImpl, filterRepositoryImpl);
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<AllocatedAccountsBloc>(
+        create: (_) => accountsBloc,
+        child: const AllocatedAccountsView(),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    final filterKey = find.byKey(AllocatedAccountsWidgetKeys.sortChipKey);
+    expect(filterKey, findsOneWidget);
+    //tap on Filter Chip
+    await tester.tap(filterKey);
+    await tester.pumpAndSettle();
+    //Check Filter List
+    expect(find.byType(ListView), findsWidgets);
+
+    final radioButton =
+        find.byKey(AllocatedAccountsWidgetKeys.subFilterRadioBoxKey).at(0);
+    //Tap on radio
+    await tester.tap(radioButton);
+    await tester.pumpAndSettle();
+    expect(find.text("1"), findsWidgets);
   });
 }

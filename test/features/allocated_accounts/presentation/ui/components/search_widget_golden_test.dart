@@ -2,7 +2,8 @@ import "package:dls/assets/constants.dart";
 import "package:dls/theme/app_theme.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/allocated_accounts/presentation/ui/components/search_widget.dart";
+import "package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart";
+import "package:fos_collection/core/components/search_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {
@@ -19,6 +20,9 @@ void main() {
       padding: const EdgeInsets.only(
           left: Constants.kPadding12, right: Constants.kPadding12),
       child: SearchWidget(
+          searchTextMaxLength: AllocatedAccountsConstants.kMaxLength15,
+          searchFieldHintText: AllocatedAccountsConstants.kSearchFieldHintText,
+          searchRegXText: AllocatedAccountsConstants.kSearchRegXText,
           onClickSearchIcon: (searchText){
             //TODO
           }
@@ -33,6 +37,9 @@ void main() {
       padding: const EdgeInsets.only(
           left: Constants.kPadding12, right: Constants.kPadding12),
       child: SearchWidget(
+          searchTextMaxLength: AllocatedAccountsConstants.kMaxLength15,
+          searchFieldHintText: AllocatedAccountsConstants.kSearchFieldHintText,
+          searchRegXText: AllocatedAccountsConstants.kSearchRegXText,
         onClickSearchIcon: (searchText){
           //TODO
         }

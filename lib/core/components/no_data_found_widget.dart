@@ -6,6 +6,8 @@ import "package:flutter/material.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 
 import "../../features/allocated_accounts/allocated_accounts_constants.dart";
+import "../constants/allocated_accounts_widget_keys.dart";
+
 
 class NoDataFoundWidget extends StatelessWidget {
   final String? searchText;
@@ -18,7 +20,7 @@ class NoDataFoundWidget extends StatelessWidget {
         ? "${AllocatedAccountsConstants.kNoResultFound} $searchText"
         : "${AllocatedAccountsConstants.kNoRecordFound}";
     return Center(
-      key: noDataWidgetKey,
+      key: AllocatedAccountsWidgetKeys.noDataFoundKey,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [

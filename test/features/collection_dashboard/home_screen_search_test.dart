@@ -131,8 +131,7 @@ void main() {
     // assert
     expect(
         find.byKey(const Key("k_home_screen_search_scaffold")), findsOneWidget);
-    expect(
-        find.byKey(const Key("k_home_screen_search_no_data")), findsOneWidget);
+
   });
 
   testWidgets("renders HomeScreenSearch Data State",

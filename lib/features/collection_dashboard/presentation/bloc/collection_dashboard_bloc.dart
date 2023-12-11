@@ -20,12 +20,12 @@ class CollectionDashboardBloc
   late AllocatedAccountSyncManager accountSyncManager;
   late NetworkConnectivityInfo connectivityInfo;
   late PTPMOMMasterDataRepository ptpmomMasterDataRepository;
-  late OutboundSyncManagerImpl _outboundSyncManagerImpl;
+  late OutboundSyncManager outboundSyncManager;
 
   CollectionDashboardBloc(
       {NetworkConnectivityInfo? connectivityInfo,
       AllocatedAccountSyncManager? accountSyncManager,
-      PTPMOMMasterDataRepository? ptpmomMasterDataRepository, OutboundSyncManagerImpl? outboundSyncManagerImpl})
+      PTPMOMMasterDataRepository? ptpmomMasterDataRepository, required this.outboundSyncManager})
       : super(const CollectionDashboardDataState(
             tabIndex: 0, status: CollectionDashboardStatus.intial)) {
     this.connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo();
@@ -35,7 +35,6 @@ class CollectionDashboardBloc
             storage: Storage.localManager);
     this.ptpmomMasterDataRepository =
         ptpmomMasterDataRepository ?? PTPMOMMasterDataRepositoryImpl();
-    this._outboundSyncManagerImpl = outboundSyncManagerImpl ?? OutboundSyncManagerImpl();
     on<CollectionDashboardEvent>((event, emit) async {
       if (event is TabChangeEvent) {
         emit(state.copyWith(
@@ -47,7 +46,7 @@ class CollectionDashboardBloc
 
     on<StartAccountSyncEvent>((event, emit) async {
 
-      await _outboundSyncManagerImpl.execute();
+      await outboundSyncManager.execute();
 
       if (!await this.connectivityInfo.isConnected()) {
         emit(state.copyWith(

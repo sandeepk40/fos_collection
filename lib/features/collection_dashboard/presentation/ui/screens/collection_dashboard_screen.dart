@@ -4,6 +4,8 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/components/section_container.dart";
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../injection_container.dart";
+import "../../../../allocated_accountsync/data/repository_impl/outbound_sync_manager_impl.dart";
 import "../../bloc/collection_dashboard_bloc.dart";
 import "collection_bottom_navigation.dart";
 
@@ -30,13 +32,11 @@ class CollectionDashboard extends StatelessWidget {
     return SectionContainer(
         navigatorKey: collectionGlobalNavigatorKey,
         childWidget: BlocProvider(
-          create: (context) => CollectionDashboardBloc(),
-          child: BlocProvider(
-            create: (context) =>
-                CollectionDashboardBloc()..add(StartAccountSyncEvent()),
-            child: CollectionBottomNavigationView(
-                onCollectionToggleCallback: onCollectionToggleCallback),
-          ),
+          create: (context) => CollectionDashboardBloc(
+              outboundSyncManager: sl<OutboundSyncManager>())
+            ..add(StartAccountSyncEvent()),
+          child: CollectionBottomNavigationView(
+              onCollectionToggleCallback: onCollectionToggleCallback),
         ));
   }
 }

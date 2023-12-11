@@ -13,17 +13,17 @@ import "outbound_sync_event.dart";
 
 class PtpOutboundSyncEvent implements OutboundSyncEvent {
   late RecordPtpApi _recordPtpApi;
-  late OutboundSyncEventDBSourceImpl _dbSource;
+  late OutboundSyncEventDBSource dbSource;
 
   PtpOutboundSyncEvent(
-      {RecordPtpApi? recordPtpApi, OutboundSyncEventDBSourceImpl? dbSource}) {
+      {RecordPtpApi? recordPtpApi, required this.dbSource}) {
     _recordPtpApi = recordPtpApi ?? RecordPtpApi(CollectionNetworkClient().dio);
-    _dbSource = dbSource ?? OutboundSyncEventDBSourceImpl();
   }
 
   @override
   Future<void> execute({required String id}) async {
-    var dbModel = _dbSource.getPtpRecord(id: id);
+    // await Future.delayed(const Duration(seconds: 5));
+    var dbModel = dbSource.getPtpRecord(id: id);
     if (dbModel != null) {
       // Execute api
       int? idempotentId;
@@ -39,7 +39,7 @@ class PtpOutboundSyncEvent implements OutboundSyncEvent {
       if (result is Success<RecordPtpResponseModel>) {
         // Success handling: delete record that had been successful synced.
         // _dbSource.deletePtpRecord(dbModel: dbModel);
-        _dbSource.updateSyncEvent(
+        dbSource.updateSyncEvent(
           id: id,
           syncStatus: DatabaseConstants.completed,
           syncError: result.data.recordPtpMomResponseData?.message,
@@ -47,7 +47,7 @@ class PtpOutboundSyncEvent implements OutboundSyncEvent {
       } else if (result is Fail) {
         if (result.errorCode == "error") {
           // should be "error", not "interceptor error"
-          _dbSource.updateSyncEvent(
+          dbSource.updateSyncEvent(
             id: id,
             syncStatus: DatabaseConstants.failed,
             syncError: result.errorMessage,

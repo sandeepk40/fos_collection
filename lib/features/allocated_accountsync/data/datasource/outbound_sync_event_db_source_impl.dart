@@ -1,4 +1,3 @@
-import "package:flutter/cupertino.dart";
 import "package:realm/realm.dart";
 
 import "../../../../core/constants/app_constants.dart";
@@ -6,7 +5,20 @@ import "../models/outbound_sync_event_db.dart";
 import "../models/record_payment_db.dart";
 import "../models/record_ptp_db.dart";
 
-abstract class OutboundSyncEventDBSource {}
+abstract class OutboundSyncEventDBSource {
+  bool deleteAllOutboundSyncEvent();
+
+  bool addPtpRecord({required RecordPtpDB dbModel});
+
+  List<OutboundSyncEventDB> getAllSyncEvents();
+
+  bool updateSyncEvent(
+      {required String id, required String syncStatus, String? syncError});
+
+  RecordPtpDB? getPtpRecord({required String id});
+
+  bool deletePtpRecord({required RecordPtpDB dbModel});
+}
 
 class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
   late Realm realm;
@@ -25,6 +37,7 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
         ));
   }
 
+  @override
   bool deleteAllOutboundSyncEvent() {
     try {
       realm.write(() {
@@ -37,6 +50,7 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
     }
   }
 
+  @override
   bool addPtpRecord({required RecordPtpDB dbModel}) {
     try {
       realm.write(() => realm.add(dbModel));
@@ -48,15 +62,14 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
     }
   }
 
+  @override
   List<OutboundSyncEventDB> getAllSyncEvents() {
     return realm.all<OutboundSyncEventDB>().toList();
   }
 
-  bool updateSyncEvent({
-    required String id,
-    required String syncStatus,
-    String? syncError,
-  }) {
+  @override
+  bool updateSyncEvent(
+      {required String id, required String syncStatus, String? syncError}) {
     try {
       OutboundSyncEventDB? event = realm.find<OutboundSyncEventDB>(id);
       if (event != null) {
@@ -73,10 +86,12 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
 
   //-------------
 
+  @override
   RecordPtpDB? getPtpRecord({required String id}) {
     return realm.find<RecordPtpDB>(id);
   }
 
+  @override
   bool deletePtpRecord({required RecordPtpDB dbModel}) {
     try {
       OutboundSyncEventDB? event = realm.find<OutboundSyncEventDB>(dbModel.id);

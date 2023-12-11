@@ -4,17 +4,15 @@ import "../models/record_payment_db.dart";
 import "outbound_sync_event.dart";
 
 class PaymentOutboundSyncEvent implements OutboundSyncEvent {
-  late OutboundSyncEventDBSourceImpl _dbSource;
+  late OutboundSyncEventDBSource dbSource;
 
-  PaymentOutboundSyncEvent({OutboundSyncEventDBSourceImpl? dbSource}) {
-    _dbSource = dbSource ?? OutboundSyncEventDBSourceImpl();
-  }
+  PaymentOutboundSyncEvent({required this.dbSource}) {}
 
   @override
   Future<void> execute({required String id}) async {
     // var paymentRecord = _dbSource.getPaymentRecords(id: id);
     // if (paymentRecord != null) {
-        // Execute api
+    // Execute api
     // }
   }
 }

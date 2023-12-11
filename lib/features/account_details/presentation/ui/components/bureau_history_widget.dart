@@ -26,7 +26,7 @@ class BureauHistoryWidget extends StatelessWidget {
                     child: Padding(
                       padding: EdgeInsets.only(bottom: Constants.kSize24),
                       child: Text(
-                        "Bureau details as on  02 Apr 2023",
+                        "Bureau details as on ${accountDetailsEntity.bureauHistoryEntity?.bureauAsOnDate}",
                         style: Theme.of(context).textTheme.bodySmall,
                         textAlign: TextAlign.left,
                       ),

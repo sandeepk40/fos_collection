@@ -58,6 +58,7 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
     emit(state.copyWith(status: HomeScreenStatus.searchLoading));
     AllocatedAccountsReqEntity reqEntity = AllocatedAccountsReqEntity();
     reqEntity.searchText = event.searchText?.toUpperCase();
+    reqEntity.globalSearch = true;
     listAccounts.clear();
     await _fetchAllocatedAccounts(emit, reqEntity);
     _updateHomeScreenData(emit, HomeScreenStatus.success,

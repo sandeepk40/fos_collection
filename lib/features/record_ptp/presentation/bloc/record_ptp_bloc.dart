@@ -24,7 +24,7 @@ import "../../data/model/record_ptp_response_model.dart";
 import "../../data/repository_impl/record_ptp_repository_impl.dart";
 import "../../domain/entities/record_ptp_entity.dart";
 import "../../domain/repositories/record_ptp_repository.dart";
-
+import 'package:geolocator/geolocator.dart';
 part "record_ptp_event.dart";
 
 part "record_ptp_state.dart";
@@ -58,6 +58,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   RecordPtpBloc({
     RecordPtpRepository? recordPtpMomRepository,
     RecordPtpHpaSearchEntity? hpaNumberSearchEntity,
+    bool? isSendPaymentLinkStatus,
     PTPMOMMasterDataRepository? masterDataRepositoryObj,
   }) : super(RecordPtpDataState(key: UniqueKey())) {
     if (hpaNumberSearchEntity != null) {
@@ -67,6 +68,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       recordPtpMomEntity.addressEntities =
           hpaNumberSearchEntity.contactAddressEntity ?? [];
     }
+    recordPtpMomEntity.isSendPaymentLinkStatus = isSendPaymentLinkStatus;
     masterDataRepository =
         masterDataRepositoryObj ?? PTPMOMMasterDataRepositoryImpl();
     this.recordPtpMomRepository = recordPtpMomRepository ??
@@ -79,6 +81,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     on<RecordPtpHpaSearchEvent>(_getAccountDetails);
     on<RecordPtpFieldChangeEvent>(_getFieldChange);
     on<RecordPtpFieldSubmitEvent>(_submitButtonClicked);
+    on<RecordPtpGetLocationDetailsEvent>(_getLocationDetails);
   }
 
   FutureOr<void> _getMasterData(
@@ -110,6 +113,54 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     } else if (result is Fail) {
       emit(state.copyWith(showLoader: false));
     }
+  }
+
+  FutureOr<void> _getLocationDetails(RecordPtpGetLocationDetailsEvent event,
+      Emitter<RecordPtpDataState> emit) async {
+    _getCurrentPosition();
+  }
+
+  Future<void> _getCurrentPosition() async {
+    final hasPermission = await _handleLocationPermission();
+    if (!hasPermission) return;
+    await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high)
+        .then((Position position) {
+      recordPtpMomEntity.latitude = position.latitude ?? 0;
+      recordPtpMomEntity.longitude = position.longitude ?? 0;
+    }).catchError((e) {
+      debugPrint(e);
+    });
+  }
+
+  Future<bool> _handleLocationPermission() async {
+    bool serviceEnabled;
+    LocationPermission permission;
+
+    serviceEnabled = await Geolocator.isLocationServiceEnabled();
+    if (!serviceEnabled) {
+      handleLocationPermissionFailure(kLocationServiceDisabled);
+      return false;
+    }
+    permission = await Geolocator.checkPermission();
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+      if (permission == LocationPermission.denied) {
+        handleLocationPermissionFailure(kLocationPermissionDenied);
+        return false;
+      }
+    }
+    if (permission == LocationPermission.deniedForever) {
+      handleLocationPermissionFailure(kLocationPermissionPermanentlyDenied);
+      return false;
+    }
+    return true;
+  }
+
+  void handleLocationPermissionFailure(String message) {
+    emit(state.copyWith(
+      key: stateKey ?? UniqueKey(),
+      showMessage: message,
+    ));
   }
 
   FutureOr<void> _getAccountDetails(
@@ -162,7 +213,24 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     switch (event.selectField) {
       case RecordPtpFieldSelect.modeOfContact:
         recordPtpMomEntity.selectModeOfContact = event.selectModeOfContact;
-        recordPtpMomEntity.selectDispositionEntity = null;
+        if (recordPtpMomEntity.isSendPaymentLinkStatus ?? false) {
+          DispositionDataOfflineModelEntity? selectedValue;
+          try {
+            selectedValue = state.dispositionEntities
+                .firstWhere((element) => element.name == kSendPaymentLink);
+          } catch (_) {}
+          recordPtpMomEntity.selectDispositionEntity = selectedValue;
+
+          SubDispositionDataOfflineModelEntity? selectedSubDispositionValue;
+          try {
+            selectedSubDispositionValue = state.subDispositionEntities
+                .firstWhere((element) => element.name == kQuickPay);
+          } catch (_) {}
+          recordPtpMomEntity.selectSubDispositionEntity =
+              selectedSubDispositionValue;
+        } else {
+          recordPtpMomEntity.selectDispositionEntity = null;
+        }
         break;
       case RecordPtpFieldSelect.personContacted:
         recordPtpMomEntity.selectPersonContactedEntity =
@@ -171,7 +239,18 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       case RecordPtpFieldSelect.disposition:
         recordPtpMomEntity.selectDispositionEntity =
             event.selectDispositionEntity;
-        recordPtpMomEntity.selectSubDispositionEntity = null;
+        if (recordPtpMomEntity.selectDispositionEntity?.name ==
+            kSendPaymentLink) {
+          SubDispositionDataOfflineModelEntity? selectedSubDispositionValue;
+          try {
+            selectedSubDispositionValue = state.subDispositionEntities
+                .firstWhere((element) => element.name == kQuickPay);
+          } catch (_) {}
+          recordPtpMomEntity.selectSubDispositionEntity =
+              selectedSubDispositionValue;
+        } else {
+          recordPtpMomEntity.selectSubDispositionEntity = null;
+        }
         break;
       case RecordPtpFieldSelect.subDisposition:
         recordPtpMomEntity.selectSubDispositionEntity =
@@ -206,11 +285,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         }
         break;
       case RecordPtpFieldSelect.time:
-        // DateTime? date = recordPtpMomEntity.date;
-        // DateTime? time;
-        // try {
-        //   time = DateFormat('hh:mm a').parse(event.time ?? "");
-        // } catch(err) { /**/ }
         recordPtpMomEntity.time = event.time;
         break;
       case RecordPtpFieldSelect.address:
@@ -717,6 +791,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       showLoader: false,
       ptpDateList: ptpDateList ?? _getPTPDateList(),
       calenderDate: recordPtpMomEntity.calenderDate,
+      isSendPaymentLinkStatus: recordPtpMomEntity.isSendPaymentLinkStatus,
     );
   }
 }

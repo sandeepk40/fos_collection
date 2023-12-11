@@ -76,11 +76,16 @@ class AccountDetailsBloc
           selectedValue = item.officePhoneNo.toString();
         }
       }
+      if(event.borrowerDetailsEntity?.contactNumbers?.firstWhere((element) => element.phoneNumber == selectedValue).isContactNumberValid == false){
+        emit(ShowWrongContactBottomSheet(true,selectedValue));
+        emit(AccountDetailsCompletedState(accountDetailsEntity: accountDetailsEntity??AccountDetailsEntity()));
+        return;
+      }
      var networkInfo =  NetworkConnectivityInfo();
       if(networkInfo.isConnected() == false){
-      var parsedUrl = Uri.parse(
-          kPhoneCallAction + selectedValue);
-      await launchUrl(parsedUrl);
+            var parsedUrl = Uri.parse(
+                kPhoneCallAction + selectedValue);
+            await launchUrl(parsedUrl);
       }else{
         emit(SelectedCustomerNumber(selectedValue,event.contactActionItemType));
       }
@@ -89,6 +94,7 @@ class AccountDetailsBloc
     }else{
       emit(NoContactDetailFoundState(noContactDetailFound));
     }
+    emit(AccountDetailsCompletedState(accountDetailsEntity: accountDetailsEntity??AccountDetailsEntity()));
   }
 
   FutureOr<void> _onlineCallClick(

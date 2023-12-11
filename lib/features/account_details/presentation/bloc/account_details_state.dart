@@ -59,6 +59,16 @@ class ShowBottomSheet extends AccountDetailsState {
   List<Object> get props => [showBottomSheet];
 }
 
+class ShowWrongContactBottomSheet extends AccountDetailsState {
+  const ShowWrongContactBottomSheet(this.showBottomSheet,this.contactNumber);
+
+  final bool showBottomSheet;
+  final String? contactNumber;
+
+  @override
+  List<Object> get props => [showBottomSheet];
+}
+
 class SelectedCustomerNumber extends AccountDetailsState {
   const SelectedCustomerNumber(this.customerNumber,this.actionType);
 

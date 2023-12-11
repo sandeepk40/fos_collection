@@ -1,4 +1,5 @@
 import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_colors.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -32,6 +33,12 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
   @override
   Widget build(BuildContext context) {
     String buttonText = "";
+    String mobile_number = borrowerDetailsEntity.isIndividual
+        ? borrowerDetailsEntity.mobileNumber.toString()
+        : borrowerDetailsEntity.representativeMobileNo.toString();
+    String alt_mobile_number = borrowerDetailsEntity.isIndividual
+        ? borrowerDetailsEntity.altMobileNumber.toString()
+        : borrowerDetailsEntity.officePhoneNo.toString();
     switch (actionItemType) {
       case ContactActionItemType.call:
         buttonText = kCallNow;
@@ -80,23 +87,37 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
                     fontSize: 18),
               )),
           CustomRadioButton(
-            actualValue: borrowerDetailsEntity.isIndividual
-                ? borrowerDetailsEntity.mobileNumber.toString()
-                : borrowerDetailsEntity.representativeMobileNo.toString(),
+            actualValue: mobile_number,
             label:
-                "$kPrimaryContact\n\n${borrowerDetailsEntity.isIndividual ? borrowerDetailsEntity.mobileNumber : borrowerDetailsEntity.representativeMobileNo}",
+                "$kPrimaryContact\n\n$mobile_number",
             fontSize: 18.0,
             group: selectedValue,
             radioColor: context.getColor(AppColor.primary_black),
             textColor: context.getColor(AppColor.primary_black),
             onPressed: () => {
               setState(() {
-                selectedValue = borrowerDetailsEntity.isIndividual
-                    ? borrowerDetailsEntity.mobileNumber.toString()
-                    : borrowerDetailsEntity.representativeMobileNo.toString();
+                selectedValue = mobile_number;
               })
             },
           ),
+          Visibility(
+              visible: borrowerDetailsEntity.contactNumbers?.firstWhere((element) => element.phoneNumber ==  mobile_number)
+                  .isContactNumberValid == true,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.warning,
+                    color: AppColors.darkErrorRed,
+                  ),
+                  Text(
+                    kWrongContactNumber,
+                    style: TextStyle(
+                        color: AppColors.darkErrorRed,
+                        fontWeight: FontWeight.bold),
+                  )
+                ],
+              )),
           const Padding(
             padding: const EdgeInsets.all(10.0),
             child: Divider(
@@ -105,23 +126,37 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
             ),
           ),
           CustomRadioButton(
-            actualValue: borrowerDetailsEntity.isIndividual
-                ? borrowerDetailsEntity.altMobileNumber.toString()
-                : borrowerDetailsEntity.officePhoneNo,
+            actualValue: alt_mobile_number,
             label:
-                "$kAlternateContact\n\n${borrowerDetailsEntity.isIndividual ? borrowerDetailsEntity.altMobileNumber : borrowerDetailsEntity.officePhoneNo}",
+                "$kAlternateContact\n\n$alt_mobile_number",
             fontSize: 18.0,
             group: selectedValue,
             radioColor: context.getColor(AppColor.primary_black),
             textColor: context.getColor(AppColor.primary_black),
             onPressed: () => {
               setState(() {
-                selectedValue = borrowerDetailsEntity.isIndividual
-                    ? borrowerDetailsEntity.altMobileNumber.toString()
-                    : borrowerDetailsEntity.officePhoneNo.toString();
+                selectedValue = alt_mobile_number;
               })
             },
           ),
+          Visibility(
+              visible: borrowerDetailsEntity.contactNumbers?.firstWhere((element) => element.phoneNumber ==  mobile_number)
+                  .isContactNumberValid == true,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.warning,
+                    color: AppColors.darkErrorRed,
+                  ),
+                  Text(
+                    kWrongContactNumber,
+                    style: TextStyle(
+                        color: AppColors.darkErrorRed,
+                        fontWeight: FontWeight.bold),
+                  )
+                ],
+              )),
           Padding(
             padding: const EdgeInsets.all(10.0),
             child: SizedBox(
@@ -149,8 +184,9 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
     switch (actionItemType) {
       case ContactActionItemType.call:
         {
-          context.read<AccountDetailsBloc>().add(
-              DecideOnlineCall(borrowerDetailsEntity: borrowerDetailsEntity,contactActionItemType: actionItemType));
+          context.read<AccountDetailsBloc>().add(DecideOnlineCall(
+              borrowerDetailsEntity: borrowerDetailsEntity,
+              contactActionItemType: actionItemType));
         }
         break;
       case ContactActionItemType.whatsApp:

@@ -14,7 +14,7 @@ import "contact_action_item_widget.dart";
 import "../../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../../../record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../../record_ptp/domain/entities/record_ptp_hpa_search_entity.dart";
-import "no_data_found_widget.dart";
+import "wrong_single_contact_widget.dart";
 
 class CustomerDetailsWidget extends StatelessWidget {
   final AccountDetailsEntity accountDetailsEntity;
@@ -32,6 +32,9 @@ class CustomerDetailsWidget extends StatelessWidget {
             if(state.showBottomSheet){
               performActionOnClick(state.actionType, context, accountDetailsEntity);
             }
+          }
+          if(state is ShowWrongContactBottomSheet && state.showBottomSheet){
+            showWrongContact(context,state.contactNumber??"");
           }
           if(state is SelectedCustomerNumber){
             context.read<AccountDetailsBloc>().add(OnlineCallClickEvent( customerNumber: state.customerNumber));
@@ -148,6 +151,19 @@ class CustomerDetailsWidget extends StatelessWidget {
           );
         });
   }
+}
+
+Future<dynamic>? showWrongContact(BuildContext context,String contactNumber){
+  return showModalBottomSheet(
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(15), topRight: Radius.circular(15)),
+    ),
+    context: context,
+    builder: (context) {
+      return WrongSingleContactWidget(contactNumber);
+    },
+  );
 }
 
 Future<dynamic>? performActionOnClick(ContactActionItemType? actionItemType,

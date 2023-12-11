@@ -7,6 +7,7 @@ import "../../../domain/entities/borrower_details_entity.dart";
 import "../../bloc/account_details_bloc.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_colors.dart";
+import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../domain/entities/account_details_entity.dart";
 import "borrower_contact_widget.dart";
@@ -189,6 +190,18 @@ Future<dynamic>? performActionOnClick(ContactActionItemType? actionItemType,
         );
       }
     case ContactActionItemType.recordPTPMOM:
+      {
+        RecordPtpHpaSearchEntity hpaNumberEntity =
+            mapToHpaNumberEntity(accountDetailsEntity);
+        return collectionGlobalNavigatorKey.currentState
+            ?.push(MaterialPageRoute(builder: (context) {
+          return BlocProvider(
+            create: (context) =>
+                RecordPtpBloc(hpaNumberSearchEntity: hpaNumberEntity),
+            child: RecordPtpScreen(),
+          );
+        }));
+      }
     default:
       return null;
   }
@@ -206,7 +219,8 @@ RecordPtpHpaSearchEntity mapToHpaNumberEntity(
     lineOfBusiness: accountDetailsEntity.loanDetailsEntity?.lineOfBusiness,
     contractStatus: accountDetailsEntity.loanDetailsEntity?.contractStatus,
     repoStatus: accountDetailsEntity.loanDetailsEntity?.repoStatus,
-    customerEmail: "", //TODO: Need to add here not coming from API
+    customerEmail: "",
+    //TODO: Need to add here not coming from API
     customerName: accountDetailsEntity.borrowerDetailsEntity?.name(),
     clusterId: accountDetailsEntity.borrowerDetailsEntity?.clusterId,
     legalInitiated: "", //TODO: Need to add here

@@ -392,7 +392,7 @@ class CollectionLocalizationEn extends CollectionLocalization {
   String get mobile => 'Mobile';
 
   @override
-  String get afcText => 'AFC';
+  String get aicText => 'AIC';
 
   @override
   String get rollBackText => 'Rollback';

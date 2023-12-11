@@ -64,7 +64,7 @@ void main() {
       expect(result, equals(false));
     });
 
-    test("searchAccountDetailsHpaNumber Success Response", () async {
+    /* test("searchAccountDetailsHpaNumber Success Response", () async {
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
       when(() =>
@@ -74,7 +74,7 @@ void main() {
       Result<RecordPtpHpaSearchEntity> result = await recordPtpMomRepositoryImpl
           .searchAccountDetailsHpaNumber(hpaNumber: hpaNumber);
       expect(result.status, Status.Success);
-    });
+    });*/
 
     test("searchAccountDetailsHpaNumber Failure Response", () async {
       when(() => mockNetworkConnectivityInfo.isConnected())

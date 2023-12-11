@@ -63,6 +63,7 @@ class RecordPtpEntity with EquatableMixin {
   bool? isRequestForSupervisorVisit;
   double? longitude;
   double? latitude;
+  bool? isSendPaymentLinkStatus;
 
   @override
   List<Object?> get props => [
@@ -100,6 +101,7 @@ class RecordPtpEntity with EquatableMixin {
         calenderDate,
         latitude,
         longitude,
+        isSendPaymentLinkStatus
       ];
 
   RecordPtpWhichForm? whichFormCase() {
@@ -200,10 +202,11 @@ class RecordPtpEntity with EquatableMixin {
       "customerEmail": hpaNumberEntity?.customerEmail?.trim() ?? "",
       "clusterId": hpaNumberEntity?.clusterId?.trim() ?? "",
       "customerName": hpaNumberEntity?.customerName?.trim() ?? "",
-      "longitude": longitude.toString(),
-      "latitude": latitude.toString(),
     };
-
+    if (selectModeOfContact == kVisit) {
+      data["longitude"] = longitude.toString();
+      data["latitude"] = latitude.toString();
+    }
     switch (whichCase) {
       case RecordPtpWhichForm.promiseToPayCall:
         data["ptpAmount"] = amount?.toInt();

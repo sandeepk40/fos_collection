@@ -14,10 +14,10 @@ AccountDetailsResponseModel _$AccountDetailsResponseModelFromJson(
           ? null
           : AccountData.fromJson(json['data'] as Map<String, dynamic>),
       errorCode: json['errorCode'] as String? ?? '',
-      errorResponse: json['errorMessages'] == null
+      errorResponse: json['errorResponse'] == null
           ? null
           : ErrorResponse.fromJson(
-              json['errorMessages'] as Map<String, dynamic>),
+              json['errorResponse'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$AccountDetailsResponseModelToJson(
@@ -26,7 +26,7 @@ Map<String, dynamic> _$AccountDetailsResponseModelToJson(
       'status': instance.status,
       'data': instance.accountData,
       'errorCode': instance.errorCode,
-      'errorMessages': instance.errorResponse,
+      'errorResponse': instance.errorResponse,
     };
 
 AccountData _$AccountDataFromJson(Map<String, dynamic> json) => AccountData(

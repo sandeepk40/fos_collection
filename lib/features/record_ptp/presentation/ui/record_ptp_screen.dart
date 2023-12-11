@@ -56,6 +56,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
   @override
   void initState() {
     context.read<RecordPtpBloc>().add(RecordPtpMasterDataEvent());
+    context.read<RecordPtpBloc>().add(RecordPtpGetLocationDetailsEvent());
     super.initState();
   }
 
@@ -475,6 +476,7 @@ class RecordPtpMomFields extends StatelessWidget {
             labelText: "Person contacted",
             jsonKey: "FC_Person_contacted",
             isEditable: true,
+            isRemoveFloatingOverlay: true,
             onDropDownSelection: (String? selection) {
               ConfigurationsDataCommonEntity? selectedValue;
               try {
@@ -495,10 +497,13 @@ class RecordPtpMomFields extends StatelessWidget {
           selectedItem: state.selectDispositionEntity?.name ?? "",
           labelText: "Disposition",
           jsonKey: "FC_Disposition",
-          isEditable: (state.selectModeOfContact == kVisit &&
-                  state.selectPersonContactedEntity?.name == kNoContact)
+          isEditable: ((state.selectModeOfContact == kVisit &&
+                      state.selectPersonContactedEntity?.name == kNoContact) ||
+                  (state.isSendPaymentLinkStatus != null &&
+                      state.isSendPaymentLinkStatus!))
               ? false
               : true,
+          isRemoveFloatingOverlay: true,
           onDropDownSelection: (String? selection) {
             DispositionDataOfflineModelEntity? selectedValue;
             try {
@@ -654,7 +659,7 @@ class AmountFieldWidget extends StatelessWidget {
       jsonKey: "FC_Amount",
       labelText: "Currency",
       // isError: true,
-      // helperText: "Please enter amount",
+      // helperText: state.fieldError?.amount ?? "",
       onChanged: (value, isError, helperText) {
         double? selectedValue = double.tryParse(value.replaceAll(",", ""));
         context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(
@@ -1098,6 +1103,7 @@ class VehicleWithWidget extends StatelessWidget {
       labelText: kVehicleWith,
       jsonKey: "FC_VehicleWith",
       isEditable: true,
+      isRemoveFloatingOverlay: true,
       onDropDownSelection: (String? selection) {
         ConfigurationsDataCommonEntity? selectedValue;
         try {
@@ -1188,7 +1194,10 @@ class SubDispositionWidget extends StatelessWidget {
       selectedItem: state.selectSubDispositionEntity?.name ?? "",
       labelText: kSubDisposition,
       jsonKey: "FC_SubDisposition",
-      isEditable: true,
+      isEditable: (state.selectDispositionEntity?.name == kSendPaymentLink)
+          ? false
+          : true,
+      isRemoveFloatingOverlay: true,
       onDropDownSelection: (String? selection) {
         SubDispositionDataOfflineModelEntity? selectedValue;
         try {
@@ -1248,6 +1257,12 @@ class SubDispositionWidget extends StatelessWidget {
         state.hpaNumberEntity?.legalInitiated == true) {
       nameList.remove(kTakeLegalAction);
     }
+
+    if (state.hpaNumberEntity?.isCustomerVehicleTracebleStatus == false &&
+        state.selectDispositionEntity?.name == kCustomerNonContactble) {
+      nameList.remove(kCustomerNotTrackableAndVehicleTraceable);
+      nameList.remove(kCustomerAndVehicleNotTraceable);
+    }
     nameList.sort();
     return nameList;
   }
@@ -1293,6 +1308,7 @@ class ProofOfVisitTypeWidget extends StatelessWidget {
       labelText: kProofOfVisitType,
       jsonKey: "FC_VisitTypeProof",
       isEditable: true,
+      isRemoveFloatingOverlay: true,
       onDropDownSelection: (String? selection) {
         ConfigurationsDataCommonEntity? selectedValue;
         try {

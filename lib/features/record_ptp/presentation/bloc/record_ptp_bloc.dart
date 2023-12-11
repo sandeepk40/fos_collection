@@ -58,6 +58,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   RecordPtpBloc({
     RecordPtpRepository? recordPtpMomRepository,
     RecordPtpHpaSearchEntity? hpaNumberSearchEntity,
+    bool? isSendPaymentLinkStatus,
     PTPMOMMasterDataRepository? masterDataRepositoryObj,
   }) : super(RecordPtpDataState(key: UniqueKey())) {
     if (hpaNumberSearchEntity != null) {
@@ -67,6 +68,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       recordPtpMomEntity.addressEntities =
           hpaNumberSearchEntity.contactAddressEntity ?? [];
     }
+    recordPtpMomEntity.isSendPaymentLinkStatus = isSendPaymentLinkStatus;
     masterDataRepository =
         masterDataRepositoryObj ?? PTPMOMMasterDataRepositoryImpl();
     this.recordPtpMomRepository = recordPtpMomRepository ??
@@ -79,6 +81,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     on<RecordPtpHpaSearchEvent>(_getAccountDetails);
     on<RecordPtpFieldChangeEvent>(_getFieldChange);
     on<RecordPtpFieldSubmitEvent>(_submitButtonClicked);
+    on<RecordPtpGetLocationDetailsEvent>(_getLocationDetails);
   }
 
   FutureOr<void> _getMasterData(
@@ -110,7 +113,10 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     } else if (result is Fail) {
       emit(state.copyWith(showLoader: false));
     }
+  }
 
+  FutureOr<void> _getLocationDetails(RecordPtpGetLocationDetailsEvent event,
+      Emitter<RecordPtpDataState> emit) async {
     _getCurrentPosition();
   }
 
@@ -207,7 +213,24 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     switch (event.selectField) {
       case RecordPtpFieldSelect.modeOfContact:
         recordPtpMomEntity.selectModeOfContact = event.selectModeOfContact;
-        recordPtpMomEntity.selectDispositionEntity = null;
+        if (recordPtpMomEntity.isSendPaymentLinkStatus ?? false) {
+          DispositionDataOfflineModelEntity? selectedValue;
+          try {
+            selectedValue = state.dispositionEntities
+                .firstWhere((element) => element.name == kSendPaymentLink);
+          } catch (_) {}
+          recordPtpMomEntity.selectDispositionEntity = selectedValue;
+
+          SubDispositionDataOfflineModelEntity? selectedSubDispositionValue;
+          try {
+            selectedSubDispositionValue = state.subDispositionEntities
+                .firstWhere((element) => element.name == kQuickPay);
+          } catch (_) {}
+          recordPtpMomEntity.selectSubDispositionEntity =
+              selectedSubDispositionValue;
+        } else {
+          recordPtpMomEntity.selectDispositionEntity = null;
+        }
         break;
       case RecordPtpFieldSelect.personContacted:
         recordPtpMomEntity.selectPersonContactedEntity =
@@ -216,7 +239,18 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       case RecordPtpFieldSelect.disposition:
         recordPtpMomEntity.selectDispositionEntity =
             event.selectDispositionEntity;
-        recordPtpMomEntity.selectSubDispositionEntity = null;
+        if (recordPtpMomEntity.selectDispositionEntity?.name ==
+            kSendPaymentLink) {
+          SubDispositionDataOfflineModelEntity? selectedSubDispositionValue;
+          try {
+            selectedSubDispositionValue = state.subDispositionEntities
+                .firstWhere((element) => element.name == kQuickPay);
+          } catch (_) {}
+          recordPtpMomEntity.selectSubDispositionEntity =
+              selectedSubDispositionValue;
+        } else {
+          recordPtpMomEntity.selectSubDispositionEntity = null;
+        }
         break;
       case RecordPtpFieldSelect.subDisposition:
         recordPtpMomEntity.selectSubDispositionEntity =
@@ -757,6 +791,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       showLoader: false,
       ptpDateList: ptpDateList ?? _getPTPDateList(),
       calenderDate: recordPtpMomEntity.calenderDate,
+      isSendPaymentLinkStatus: recordPtpMomEntity.isSendPaymentLinkStatus,
     );
   }
 }

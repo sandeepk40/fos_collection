@@ -14,7 +14,7 @@ class CollectionPaymentEntity extends Equatable{
   List<DenominationEntity>? denominationList =[];
   int? totalNoteAndCoins = 0;
   int? totalReceivedAmount = 0;
-  String? totalTransactionAmount = "0";
+  int? totalTransactionAmount = 0;
   String? amountToBeRefunded = "0";
   bool? isSubmit = false;
   CollectionPaymentEntity({
@@ -43,7 +43,7 @@ class CollectionPaymentEntity extends Equatable{
   List<DenominationEntity>? denominationList,
   int? totalNoteAndCoins,
   int? totalReceivedAmount,
-  String? totalTransactionAmount,
+  int? totalTransactionAmount,
   String? amountToBeRefunded,
   bool? isSubmit,){
     return CollectionPaymentEntity(

@@ -20,8 +20,10 @@ import "../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../../record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../domain/entities/collect_payment_enum.dart";
 import "../../domain/entities/denomination_entity.dart";
+import "../../domain/entities/transaction_type_entity.dart";
 import "../bloc/collect_payment_bloc.dart";
 import "components/denomination_widget.dart";
+import "components/transaction_widget.dart";
 
 class CollectPaymentScreen extends StatefulWidget {
   const CollectPaymentScreen({super.key,});
@@ -44,6 +46,12 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
         .add(CollectPaymentFieldChangeEvent(
       selectField: CollectPaymentEnum.denominationList,
       denominationList: [DenominationEntity("500", 0, 0)],
+    ));
+    context
+        .read<CollectPaymentBloc>()
+        .add(CollectPaymentFieldChangeEvent(
+        selectField: CollectPaymentEnum.transactionList,
+        transactionList: [TransactionType("name", 0)]
     ));
   }
   @override
@@ -94,7 +102,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
             overdueAmountController.text = state.paymentEntity?.totalOverdueAmount ?? "0";
             notesAndCoinsCollectController.text = "${state.paymentEntity?.totalNoteAndCoins ?? 0}";
             receivedAmountController.text = "${state.paymentEntity?.totalReceivedAmount ?? 0}";
-            transactAmountController.text = state.paymentEntity?.totalTransactionAmount ?? "0";
+            transactAmountController.text = "${state.paymentEntity?.totalTransactionAmount}" ?? "0";
             return Container(
               color: AppColors.primaryBackgroundWhite,
               child: Column(
@@ -164,41 +172,40 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                               ),
                             ),
 
-                            DropdownWidget(dropdownItems: ["Installment amount"],
-                              selectedItem: "",
-                              labelText: "Transaction type",
-                              jsonKey: "FC_MobileNo",
-                              isEditable: true,
-                              isMandatory: true,
-                              onDropDownSelection: (p0) {},),
-                            OutlinedTextFieldCurrencyWidget(
-                                title: kAmountToBeCollected,
-                                subtitle: "",
-                                isMandatory: true,
-                                isEditable: true,
-                                fieldLength: 10,
-                                value: "12002",
-                                labelText: kAmountToBeCollected,
-                                jsonKey: "FC_amounttobecollected"),
-                            Align(
-                              alignment: Alignment.centerRight,
-                              child: Padding(
-                                padding: const EdgeInsets.all(Constants.kPadding8),
-                                child: TextButton(
-                                  key: ValueKey("addNewTransactionItem"),
-                                  onPressed: () {
+                            TransactionWidget(
+                              transactionList: state.paymentEntity?.transactionList ?? [],
+                              onValueChanged: (index, entity) {
+                                state.paymentEntity?.transactionList?[index] = entity;
+                                context
+                                    .read<CollectPaymentBloc>()
+                                    .add(CollectPaymentFieldChangeEvent(
+                                  selectField: CollectPaymentEnum.transactionList,
+                                  transactionList: state.paymentEntity?.transactionList,
+                                ));
+                              },
+                              onDeletePressed: (value) {
+                                state.paymentEntity?.transactionList?.removeWhere((item) =>
+                                item.value == value);
 
-                                  },
-                                  child: Text(
-                                    kPlusAdd,
-                                    style: TextStyle(
-                                        color: Colors.lightBlue,
-                                        fontFamily: AppFonts.georamaMedium12.fontFamily,
-                                        fontSize: AppFonts.georamaRegular16.fontSize),
-                                  ),
-                                ),
-                              ),
+                                context
+                                    .read<CollectPaymentBloc>()
+                                    .add(CollectPaymentFieldChangeEvent(
+                                  selectField: CollectPaymentEnum.transactionList,
+                                  transactionList: state.paymentEntity?.transactionList,
+                                ));
+                              },
+                              onAddPressed: (value) {
+                                state.paymentEntity?.transactionList?.add(
+                                    TransactionType("",0));
+                                context
+                                    .read<CollectPaymentBloc>()
+                                    .add(CollectPaymentFieldChangeEvent(
+                                  selectField: CollectPaymentEnum.denominationList,
+                                  transactionList: state.paymentEntity?.transactionList,
+                                ));
+                              },
                             ),
+
                             Padding(padding: EdgeInsets.all(Constants.kPadding10)),
                             Padding(
                               padding: const EdgeInsets.symmetric(horizontal: Constants.kPadding16),

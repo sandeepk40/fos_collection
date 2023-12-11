@@ -6,15 +6,15 @@ abstract class CollectPaymentEvent extends Equatable{
 }
 class CollectPaymentFieldChangeEvent extends CollectPaymentEvent{
   final List<DenominationEntity>? denominationList;
+  final List<TransactionType>? transactionList;
   final CollectPaymentEnum? selectField;
   CollectPaymentFieldChangeEvent({
     this.selectField,
     this.denominationList,
+    this.transactionList,
   });
 
   @override
-  List<Object?> get props => [denominationList];
-
-
+  List<Object?> get props => [selectField,denominationList,transactionList];
 }
 

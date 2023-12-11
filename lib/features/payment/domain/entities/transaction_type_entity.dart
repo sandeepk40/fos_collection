@@ -1,6 +1,6 @@
 class TransactionType{
 String name;
-String value;
+int value;
 
 TransactionType(this.name,this.value);
 }

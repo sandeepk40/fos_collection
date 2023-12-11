@@ -12,13 +12,14 @@ class GetDepositionUnBatchedPaymentsEvent extends DepositionEvent {
   const GetDepositionUnBatchedPaymentsEvent();
 }
 
-class onTapDepositionChipFilterTypeEvent extends DepositionEvent {
+class OnTapDepositionChipFilterTypeEvent extends DepositionEvent {
   final DepositionChipFilterType depositionChipFilterType;
-  const onTapDepositionChipFilterTypeEvent(
+  const OnTapDepositionChipFilterTypeEvent(
       {required this.depositionChipFilterType});
 }
 
-//TODO: check with api
 class ConfirmDepositionUnBatchedPaymentsEvent extends DepositionEvent {
-  const ConfirmDepositionUnBatchedPaymentsEvent();
+  final CreatePayInSlipRequestModel createPayInSlipRequestModel;
+  ConfirmDepositionUnBatchedPaymentsEvent(
+      {required this.createPayInSlipRequestModel});
 }

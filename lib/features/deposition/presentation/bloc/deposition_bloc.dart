@@ -11,6 +11,7 @@ import "../../../../core/collection_enums.dart";
 import "../../../../core/utils/network_helper.dart";
 import "../../../../network/network_service.dart";
 import "../../data/datasource/remote/deposition_list_api.dart";
+import "../../data/model/create_pay_in_slip_request_model.dart";
 import "../../data/repository_imp/deposition_repository_impl.dart";
 import '../../domain/repositories/deposition_list_repository.dart';
 import "../../domain/entities/deposition_unbatched_payment_entity.dart";
@@ -39,7 +40,9 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionState> {
         );
     on<GetDepositionUnBatchedPaymentsEvent>(
         _getDepositionUnBatchedPaymentsEvent);
-    on<onTapDepositionChipFilterTypeEvent>(_onTapDepositionChipFilterTypeEvent);
+    on<OnTapDepositionChipFilterTypeEvent>(_onTapDepositionChipFilterTypeEvent);
+    on<ConfirmDepositionUnBatchedPaymentsEvent>(
+        _confirmDepositionUnBatchedPaymentsEvent);
   }
 
   Future<FutureOr<void>> _getDepositionUnBatchedPaymentsEvent(
@@ -68,11 +71,15 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionState> {
   }
 
   FutureOr<void> _onTapDepositionChipFilterTypeEvent(
-      onTapDepositionChipFilterTypeEvent event, Emitter<DepositionState> emit) {
+      OnTapDepositionChipFilterTypeEvent event, Emitter<DepositionState> emit) {
     emit(DepositionInitialState());
     depositionUnBatchedPaymentEntity?.selectedFilterType =
         event.depositionChipFilterType;
     emit(DepositionCompletedState(
         depositionUnBatchedPaymentEntity: depositionUnBatchedPaymentEntity));
   }
+
+  FutureOr<void> _confirmDepositionUnBatchedPaymentsEvent(
+      ConfirmDepositionUnBatchedPaymentsEvent event,
+      Emitter<DepositionState> emit) async {}
 }

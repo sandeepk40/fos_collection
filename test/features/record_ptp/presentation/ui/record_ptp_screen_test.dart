@@ -171,7 +171,8 @@ void main() {
               selectedVehicleImages: [],
               proofOfVisitEntities: [],
               selectedProofOfImages: [],
-              recordPtpMomAlert: RecordPtpAlert(isSuccess: true, title: "", description: ""),
+              recordPtpMomAlert:
+                  RecordPtpAlert(isSuccess: true, title: "", description: ""),
               selectedInsuranceClaimFormImages: [],
               selectedFIRImages: [],
             )
@@ -192,7 +193,7 @@ void main() {
 
   testWidgets("renders PtpMomFieldChangeState State with isFromLandingPage",
       (WidgetTester tester) async {
-    final page = RecordPtpScreen(isFromLandingPage: true);
+    final page = RecordPtpScreen();
     final bloc = RecordPtpBlocMock();
     try {
       // arrange
@@ -319,6 +320,54 @@ void main() {
             dispositionEntities: [],
             selectDispositionEntity:
                 DispositionDataOfflineModelEntity(kPromiseToPay, "", []),
+            amount: 45.0,
+            date: DateTime.now(),
+            subDispositionEntities: [],
+            addressEntities: [ContactAddressEntity(addressLine1: "")],
+            selectAddressEntity: ContactAddressEntity(addressLine1: ""),
+            contactEntities: [],
+            haveYouSeenVehicleOptions: [],
+            selectedVehicleSeenOption: kYes,
+            vehicleWithEntities: [],
+            selectVehicleWithEntity: ConfigurationsDataCommonEntity("Customer"),
+            selectedVehicleImages: [XFile("test/resources/test_image.png")],
+            proofOfVisitEntities: [],
+            selectedProofOfImages: [],
+            selectedInsuranceClaimFormImages: [],
+            selectedFIRImages: [],
+          ));
+      //act
+      await tester.pumpWidget(makeTestableWidget(
+        child: page,
+        bloc: bloc,
+      ));
+    } catch (e) {
+      debugPrint(e.toString());
+    }
+    // assert
+    expect(find.byKey(const Key("k_record_ptp_mom_scaffold")), findsOneWidget);
+    expect(find.byKey(const Key("k_HpaNumberWidget")), findsOneWidget);
+    expect(find.byKey(const Key("k_ModeOfContactWidget")), findsOneWidget);
+  });
+
+  testWidgets("renders PtpMomFieldChangeState State with kFollowUp Call",
+      (WidgetTester tester) async {
+    final page = RecordPtpScreen();
+    final bloc = RecordPtpBlocMock();
+    try {
+      // arrange
+      mocktail.when(() => bloc.state).thenReturn(RecordPtpDataState(
+            key: UniqueKey(),
+            hpaNumberEntity: RecordPtpHpaSearchEntity(
+                contactAddressEntity: [],
+                contactNumberEntity: [],
+                lineOfBusiness: "BFE"),
+            modeOfContact: [],
+            selectModeOfContact: kCall,
+            personContactedEntities: [],
+            dispositionEntities: [],
+            selectDispositionEntity:
+                DispositionDataOfflineModelEntity(kFollowUp, "", []),
             amount: 45.0,
             date: DateTime.now(),
             subDispositionEntities: [],

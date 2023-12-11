@@ -5,6 +5,7 @@ enum RecordPtpFieldSelect {
   subDisposition,
   amount,
   date,
+  calenderDate,
   time,
   address,
   contact,
@@ -36,6 +37,10 @@ enum RecordPtpWhichForm {
   canNotPayCall,
   willNotPayVisit,
   canNotPayVisit,
+  paymentDoneByCustomerCall,
+  paymentDoneByCustomerVisit,
+  sendPaymentLinkCall,
+  sendPaymentLinkVisit
 }
 
 enum RecordPtpStateStatus { initial, updateField, loading }

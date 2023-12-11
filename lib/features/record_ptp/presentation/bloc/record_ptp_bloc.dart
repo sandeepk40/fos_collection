@@ -24,7 +24,7 @@ import "../../data/model/record_ptp_response_model.dart";
 import "../../data/repository_impl/record_ptp_repository_impl.dart";
 import "../../domain/entities/record_ptp_entity.dart";
 import "../../domain/repositories/record_ptp_repository.dart";
-
+import 'package:geolocator/geolocator.dart';
 part "record_ptp_event.dart";
 
 part "record_ptp_state.dart";
@@ -48,7 +48,8 @@ class RecordPtpAlert {
 class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   late RecordPtpRepository recordPtpMomRepository;
   late PTPMOMMasterDataRepository masterDataRepository;
-
+  bool isHpaEnable;
+  String prefilledHpaNumber;
   RecordPtpEntity recordPtpMomEntity = RecordPtpEntity();
   PtpMomFieldError? fieldError;
   bool isSubmitEnable = false;
@@ -59,6 +60,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     RecordPtpRepository? recordPtpMomRepository,
     RecordPtpHpaSearchEntity? hpaNumberSearchEntity,
     PTPMOMMasterDataRepository? masterDataRepositoryObj,
+    this.isHpaEnable = false,
+    this.prefilledHpaNumber = "",
   }) : super(RecordPtpDataState(key: UniqueKey())) {
     if (hpaNumberSearchEntity != null) {
       recordPtpMomEntity.hpaNumberEntity = hpaNumberSearchEntity;
@@ -110,18 +113,73 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     } else if (result is Fail) {
       emit(state.copyWith(showLoader: false));
     }
+
+    if (!isHpaEnable && recordPtpMomEntity.hpaNumberEntity == null) {
+      // recordPtpMomEntity.hpaNumberEntity = RecordPtpHpaSearchEntity(hpaNumber: prefilledHpaNumber);
+      emit(state.copyWith(showLoader: true));
+      await getAccountDetailsApi(prefilledHpaNumber, emit);
+      emit(state.copyWith(showLoader: false));
+    }
+    _getCurrentPosition();
+  }
+
+  Future<void> _getCurrentPosition() async {
+    final hasPermission = await _handleLocationPermission();
+    if (!hasPermission) return;
+    await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high)
+        .then((Position position) {
+      recordPtpMomEntity.latitude = position.latitude ?? 0;
+      recordPtpMomEntity.longitude = position.longitude ?? 0;
+    }).catchError((e) {
+      debugPrint(e);
+    });
+  }
+
+  Future<bool> _handleLocationPermission() async {
+    bool serviceEnabled;
+    LocationPermission permission;
+
+    serviceEnabled = await Geolocator.isLocationServiceEnabled();
+    if (!serviceEnabled) {
+      handleLocationPermissionFailure(kLocationServiceDisabled);
+      return false;
+    }
+    permission = await Geolocator.checkPermission();
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+      if (permission == LocationPermission.denied) {
+        handleLocationPermissionFailure(kLocationPermissionDenied);
+        return false;
+      }
+    }
+    if (permission == LocationPermission.deniedForever) {
+      handleLocationPermissionFailure(kLocationPermissionPermanentlyDenied);
+      return false;
+    }
+    return true;
+  }
+
+  void handleLocationPermissionFailure(String message) {
+    emit(state.copyWith(
+      key: stateKey ?? UniqueKey(),
+      showMessage: message,
+    ));
   }
 
   FutureOr<void> _getAccountDetails(
       RecordPtpHpaSearchEvent event, Emitter<RecordPtpDataState> emit) async {
-    final Result<RecordPtpHpaSearchEntity> result =
-        await recordPtpMomRepository.searchAccountDetailsHpaNumber(
-            hpaNumber: event.accountDetailsRequestModel?.hpaNumber);
+    await getAccountDetailsApi(
+        event.accountDetailsRequestModel?.hpaNumber ?? "", emit);
+  }
+
+  Future<void> getAccountDetailsApi(
+      String hpaNumber, Emitter<RecordPtpDataState> emit) async {
+    final Result<RecordPtpHpaSearchEntity> result = await recordPtpMomRepository
+        .searchAccountDetailsHpaNumber(hpaNumber: hpaNumber);
     if (result is Success<RecordPtpHpaSearchEntity>) {
       handleAccountDetailsSuccess(emit, result.data);
     } else if (result is Fail) {
-      handleAccountDetailsFailure(emit, result as Fail,
-          event.accountDetailsRequestModel?.hpaNumber ?? "");
+      handleAccountDetailsFailure(emit, result as Fail, hpaNumber);
     }
   }
 
@@ -206,11 +264,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         }
         break;
       case RecordPtpFieldSelect.time:
-        // DateTime? date = recordPtpMomEntity.date;
-        // DateTime? time;
-        // try {
-        //   time = DateFormat('hh:mm a').parse(event.time ?? "");
-        // } catch(err) { /**/ }
         recordPtpMomEntity.time = event.time;
         break;
       case RecordPtpFieldSelect.address:
@@ -251,6 +304,9 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       case RecordPtpFieldSelect.supervisorVisit:
         recordPtpMomEntity.isRequestForSupervisorVisit =
             event.isSupervisorVisit;
+        break;
+      case RecordPtpFieldSelect.calenderDate:
+        recordPtpMomEntity.calenderDate = event.calenderDate;
         break;
       default:
         return;
@@ -336,7 +392,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   void _updateUIBasedOnFields(Emitter<RecordPtpDataState> emit) {
     bool isValid = validateFields();
-    // String? error = fieldError?.getError();
     isSubmitEnable = isValid;
     RecordPtpDataState newState = getCurrentFieldState();
     emit(newState);
@@ -351,45 +406,27 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   }
 
   bool validatePTPDate() {
-    if (recordPtpMomEntity.date == null) {
-      return false;
-    }
-    return true;
+    return recordPtpMomEntity.date == null ? false : true;
   }
 
-  bool validateTime() {
-    if (recordPtpMomEntity.time?.isEmpty ?? true) {
-      return false;
-    }
-    return true;
+  bool validateCalenderDate() {
+    return recordPtpMomEntity.calenderDate == null ? false : true;
   }
 
   bool validateAddress() {
-    if (recordPtpMomEntity.selectAddressEntity == null) {
-      return false;
-    }
-    return true;
+    return recordPtpMomEntity.selectAddressEntity == null ? false : true;
   }
 
   bool validateContact() {
-    if (recordPtpMomEntity.selectContactEntity == null) {
-      return false;
-    }
-    return true;
+    return recordPtpMomEntity.selectContactEntity == null ? false : true;
   }
 
   bool validateSubDisposition() {
-    if (recordPtpMomEntity.selectSubDispositionEntity == null) {
-      return false;
-    }
-    return true;
+    return recordPtpMomEntity.selectSubDispositionEntity == null ? false : true;
   }
 
   bool validateProofOfVisit() {
-    if (recordPtpMomEntity.selectProofOfVisitEntity == null) {
-      return false;
-    }
-    return true;
+    return recordPtpMomEntity.selectProofOfVisitEntity == null ? false : true;
   }
 
   bool validateMentionText() {
@@ -404,24 +441,17 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   }
 
   bool validateHaveYouSeenTheVehicle() {
-    if (recordPtpMomEntity.selectedVehicleSeenOption == null) {
-      return false;
-    }
-    return true;
+    return recordPtpMomEntity.selectedVehicleSeenOption == null ? false : true;
   }
 
   bool validateHaveInsuranceClaimForm() {
-    if (recordPtpMomEntity.selectedInsuranceClaimFormOption == null) {
-      return false;
-    }
-    return true;
+    return recordPtpMomEntity.selectedInsuranceClaimFormOption == null
+        ? false
+        : true;
   }
 
   bool validateHaveYouSeenFIR() {
-    if (recordPtpMomEntity.selectedHaveSeenFIROption == null) {
-      return false;
-    }
-    return true;
+    return recordPtpMomEntity.selectedHaveSeenFIROption == null ? false : true;
   }
 
   bool validateVehicleWith() {
@@ -483,11 +513,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   }
 
   bool validateProofOfImage() {
-    if (recordPtpMomEntity.selectedProofOfImages.isEmpty) {
-      return false;
-    } else {
-      return true;
-    }
+    return recordPtpMomEntity.selectedProofOfImages.isEmpty ? false : true;
   }
 
   bool validatePromisePayVisit() {
@@ -541,9 +567,14 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         bool isDateValid = validatePTPDate();
         return isAmountValid && isDateValid;
       case RecordPtpWhichForm.followupCall:
-        bool isDateValid = validatePTPDate();
         bool isContactValid = validateContact();
-        return isDateValid && isContactValid;
+        if (recordPtpMomEntity.hpaNumberEntity?.lineOfBusiness == kBFE) {
+          bool isCalenderDateValid = validateCalenderDate();
+          return isCalenderDateValid && isContactValid;
+        } else {
+          bool isDateValid = validatePTPDate();
+          return isDateValid && isContactValid;
+        }
       case RecordPtpWhichForm.promiseToPayVisit:
         return validatePromisePayVisit();
       case RecordPtpWhichForm.promiseToPayWalkInBranchVisit:
@@ -558,11 +589,17 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       case RecordPtpWhichForm.followupVisit:
         bool isAddressValid = validateAddress();
         bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
+        bool isValidateDate;
+        if (recordPtpMomEntity.hpaNumberEntity?.lineOfBusiness == kBFE) {
+          isValidateDate = validateCalenderDate();
+        } else {
+          isValidateDate = validatePTPDate();
+        }
         if (isHaveYouSeenTheVehicleValid) {
           bool isVehicleValid = validateVehicleWith();
-          return isAddressValid && isVehicleValid;
+          return isValidateDate && isAddressValid && isVehicleValid;
         }
-        return isAddressValid && isHaveYouSeenTheVehicleValid;
+        return isValidateDate && isAddressValid && isHaveYouSeenTheVehicleValid;
       case RecordPtpWhichForm.customerNonContactableCall:
         bool isSubDispositionValid = validateSubDisposition();
         bool isContactValid = validateContact();
@@ -637,6 +674,26 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           }
           return isSubDispositionValid && isHaveYouSeenTheVehicleValid;
         }
+      case RecordPtpWhichForm.paymentDoneByCustomerCall:
+        return validateSubDisposition();
+      case RecordPtpWhichForm.paymentDoneByCustomerVisit:
+        bool isSubDispositionValid = validateSubDisposition();
+        bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
+        if (isHaveYouSeenTheVehicleValid) {
+          bool isVehicleValid = validateVehicleWith();
+          return isSubDispositionValid && isVehicleValid;
+        }
+        return isSubDispositionValid && isHaveYouSeenTheVehicleValid;
+      case RecordPtpWhichForm.sendPaymentLinkCall:
+        return validateSubDisposition();
+      case RecordPtpWhichForm.sendPaymentLinkVisit:
+        bool isSubDispositionValid = validateSubDisposition();
+        bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
+        if (isHaveYouSeenTheVehicleValid) {
+          bool isVehicleValid = validateVehicleWith();
+          return isSubDispositionValid && isVehicleValid;
+        }
+        return isSubDispositionValid && isHaveYouSeenTheVehicleValid;
       default:
         break;
     }
@@ -712,6 +769,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       isSubmitEnable: isSubmitEnable,
       showLoader: false,
       ptpDateList: ptpDateList ?? _getPTPDateList(),
+      calenderDate: recordPtpMomEntity.calenderDate,
     );
   }
 }

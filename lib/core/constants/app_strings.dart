@@ -94,6 +94,7 @@ const String kTenure = "Tenure (months)";
 const String kRate = "Rate (%)";
 const String kTotal = "Total";
 const String kRCNoSerialNo = "RC no./Serial no.";
+const String kMakeAndModel = "Make and model";
 const String kRCUpdated = "RC updated";
 const String kColorOfVehicle = "Colour of vehicle";
 const String kManufacturingYear = "Manufacturing year";
@@ -118,6 +119,12 @@ const String kRepresentativeName = "Representative Name";
 const String kRepresentativeDesignation = "Representative designation";
 const String kRepresentativeMobileNo = "Representative mobile no.";
 const String kRepresentativeEmailId = "Representative email-ID";
+const String kSubtitleText = "Subtitle Text";
+const String kLocationServiceDisabled =
+    "Location services are disabled. Please enable the services";
+const String kLocationPermissionDenied = "Location permissions are denied";
+const String kLocationPermissionPermanentlyDenied =
+    "Location permissions are permanently denied, we cannot request permissions.";
 
 const String FILTER_AND_SORT = "Filter & Sort";
 const String APPLY = "Apply";
@@ -225,9 +232,11 @@ const String kVehicleAccident = "Vehicle accident";
 const String kInsuranceClaimRejected = "Insurance claim rejected";
 const kUnsavedInfoWantToGoBack =
     "You have unsaved information. Are you sure you want to go back?";
-const kAlert = "Alert";
-const kPTPScheduledFor = "PTP scheduled for";
-const kFollowUpScheduledFor = "Follow up scheduled for";
+const String kAlert = "Alert";
+const String kPTPScheduledFor = "PTP scheduled for";
+const String kFollowUpScheduledFor = "Follow up scheduled for";
+const String kViewSOA = "View SOA";
+const String kProceed = "Proceed";
 
 //Payments
 const String kDenominationDetails = "Denomination details";
@@ -263,7 +272,7 @@ const String kApply = "Apply";
 const String kClearAll = "Clear all";
 const String kSortByKey = "sortby";
 
-const String kColumnAFC = "afc";
+const String kColumnAIC = "aic";
 const String kColumnRollBack = "rollBack";
 const String kColumnOpenPTP = "openPTP";
 const String kColumnBrokenPTP = "brokenPTP";
@@ -294,7 +303,6 @@ const String kColumnDueDay = "dDay";
 const String kColumnAmount = "amount";
 const String kColumnCcReferred = "ccReferred";
 
-const String kAFC = "AFC";
 const String kRollback = "Rollback";
 const String kOpenPTP = "Open PTP";
 const String kBrokenPTP = "Broken PTP";
@@ -349,7 +357,7 @@ const String kPrimaryNumber = "PRIMARYMOBILENO";
 const String kAlternateNumber = "ALTERNATEMOBILENO";
 
 //Filters
-const String afcText = "AFC";
+const String aicText = "AIC";
 const String rollBackText = "Rollback";
 const String openPTPText = "Open PTP";
 const String brokenPTPText = "Broken PTP";
@@ -387,6 +395,13 @@ const String kPayment = "Payment";
 const String kDeposition = "Deposition";
 const String kMore = "More";
 const String kNoResultsFoundFor = "No Results Found for";
+const String kNoResultsFound = "No Results Found";
+const String kSelectOneTask = "Select one Task";
+const String kMenuIconLabel = "menuIcon";
+const String kBackButtonLabel = "backButton";
 const String kRaise_a_Ticket = "Raise a Ticket";
 const String kAdd_Address = "Add address";
+const String kQuickUtilities = "Quick Utilities";
 
+const String error = "error";
+const String noContactDetailFound = "No contact details found for this account";

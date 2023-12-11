@@ -39,7 +39,7 @@ class _AllocatedAccountDB {
   late bool? nachActive;
   late bool? nonStarter;
   late bool? monthOnBook36;
-  late double? afc;
+  late double? aic;
   late bool? forwardFlow;
   late bool? rollBack;
   late bool? normalised;

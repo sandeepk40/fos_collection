@@ -377,6 +377,7 @@ const String kBackButtonLabel = "backButton";
 const String kRaise_a_Ticket = "Raise a Ticket";
 const String kAdd_Address = "Add address";
 const String kQuickUtilities = "Quick Utilities";
+const String kQuickPay = "Quick pay";
 
 const String error = "error";
 const String noContactDetailFound = "No contact details found for this account";

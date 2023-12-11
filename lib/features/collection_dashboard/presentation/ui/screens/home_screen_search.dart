@@ -1,5 +1,4 @@
 import "package:dls/assets/app_asset.dart";
-import "package:dls/assets/app_asset_context_extension.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
@@ -10,13 +9,13 @@ import "package:flutter_bloc/flutter_bloc.dart";
 
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
+import "../../../../../core/components/search_widget.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../account_details/presentation/ui/accounts_details_screen.dart";
 import "../../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../../../allocated_accounts/domain/entities/allocated_account_entity.dart";
 import "../../../../allocated_accounts/presentation/ui/components/allocated_account_card.dart";
-import "../../../../allocated_accounts/presentation/ui/components/search_widget.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../bloc/home/home_screen_bloc.dart";
 
@@ -114,6 +113,9 @@ class HomeScreenSearch extends StatelessWidget {
 
   Widget showSearchWidget(BuildContext context) {
     return SearchWidget(
+      searchTextMaxLength: AllocatedAccountsConstants.kMaxLength15,
+      searchFieldHintText: AllocatedAccountsConstants.kSearchFieldHintText,
+      searchRegXText: AllocatedAccountsConstants.kSearchRegXText,
       onClickSearchIcon: (searchText) {
         context
             .read<HomeScreenBloc>()

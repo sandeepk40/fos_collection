@@ -54,7 +54,9 @@ class _HomeScreenState extends State<HomeScreen> {
       }
     }, builder: (context, state) {
       return Scaffold(
+        key: const ValueKey("k_home_screen_scaffold"),
         appBar: NewDashboardAppBar(
+          key: const ValueKey("k_home_screen_app_bar"),
           hasSearchIcon: true,
           onSearchIconClick: () {
             collectionGlobalNavigatorKey.currentState
@@ -67,7 +69,7 @@ class _HomeScreenState extends State<HomeScreen> {
           },
           onlineVisibility: true,
           isOnline: state.userInfoEntity?.isOffline ?? true,
-          userLoggedInName: userName(state),
+          userLoggedInName: loggedInUserName,
           hasBellIcon: true,
           toggleVisibility: UserType.businessandcollection.userStatus,
           selectedToggle: [false, true],
@@ -82,11 +84,14 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget getHomeScreenWidget(HomeScreenCompletedState state) {
     if (state.status == HomeScreenStatus.initial ||
         state.status == HomeScreenStatus.loading) {
-      return CustomLoadingIndicator();
+      return CustomLoadingIndicator(key:  const ValueKey("k_home_screen_loading_indicator"),
+      );
     } else if (state.status == HomeScreenStatus.failure) {
-      return SizedBox();
+      return SizedBox(
+          key:  const ValueKey("k_home_screen_failure"));
     } else {
       return Column(
+        key: const ValueKey("k_home_screen_data_view"),
         children: [
           const SizedBox(height: Constants.kSize16),
           FutureBuilder<bool>(

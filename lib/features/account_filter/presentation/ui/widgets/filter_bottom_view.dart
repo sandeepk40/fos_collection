@@ -6,6 +6,8 @@ import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/buttons/outlined_buttons/outlined_button_widget.dart";
 import "package:flutter/material.dart";
 
+import "../../../../../core/constants/allocated_accounts_widget_keys.dart";
+
 class FilterBottomView extends StatelessWidget {
   final Function() clearAll;
   final Function() applyFilters;
@@ -36,6 +38,7 @@ class FilterBottomView extends StatelessWidget {
         children: [
           Expanded(
             child: OutlinedButtonWidget(
+              key:AllocatedAccountsWidgetKeys.clearAllFilterKey,
               onButtonPress: () {
                 clearAll();
               },
@@ -52,6 +55,7 @@ class FilterBottomView extends StatelessWidget {
           const SizedBox(width: Constants.kBorderRadius16),
           Expanded(
             child: FilledButtonWidget(
+              key:AllocatedAccountsWidgetKeys.applyFilterKey,
               title: strApply,
               onButtonPress: () {
                 applyFilters();

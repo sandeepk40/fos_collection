@@ -5,32 +5,77 @@ import "package:fos_collection/features/payment/domain/entities/transaction_type
 import "denomination_entity.dart";
 
 class CollectionPaymentEntity extends Equatable{
-  List<DenominationEntity>? denominationList =[];
   String? hpaNumber = "123123";
   String? totalOverdueAmount = "432342";
   String? paymentMode = "Cash";
   String? mobilenumber = "";
   List<String>? transactionTypeDropdownList =[];
   List<TransactionType>? transactionList =[];
-
+  List<DenominationEntity>? denominationList =[];
+  int? totalNoteAndCoins = 0;
+  int? totalReceivedAmount = 0;
+  String? totalTransactionAmount = "0";
+  String? amountToBeRefunded = "0";
+  bool? isSubmit = false;
   CollectionPaymentEntity({
-    this.denominationList,
     this.hpaNumber,
     this.totalOverdueAmount,
     this.paymentMode,
     this.mobilenumber,
     this.transactionTypeDropdownList,
     this.transactionList,
-});
+    this.denominationList,
+    this.totalNoteAndCoins,
+    this.totalReceivedAmount,
+    this.totalTransactionAmount,
+    this.amountToBeRefunded,
+    this.isSubmit,
+
+  });
+
+  CollectionPaymentEntity copyWith(
+  String? hpaNumber,
+  String? totalOverdueAmount,
+  String? paymentMode,
+  String? mobilenumber,
+  List<String>? transactionTypeDropdownList,
+  List<TransactionType>? transactionList,
+  List<DenominationEntity>? denominationList,
+  int? totalNoteAndCoins,
+  int? totalReceivedAmount,
+  String? totalTransactionAmount,
+  String? amountToBeRefunded,
+  bool? isSubmit,){
+    return CollectionPaymentEntity(
+        hpaNumber: hpaNumber ?? this.hpaNumber,
+        totalOverdueAmount: totalOverdueAmount ?? this.totalOverdueAmount,
+        paymentMode: paymentMode ?? this.paymentMode,
+        mobilenumber: mobilenumber ?? this.mobilenumber,
+        transactionTypeDropdownList: transactionTypeDropdownList ?? this.transactionTypeDropdownList,
+        transactionList: transactionList ?? this.transactionList,
+        denominationList: denominationList ?? this.denominationList,
+        totalNoteAndCoins: totalNoteAndCoins ?? this.totalNoteAndCoins,
+        totalReceivedAmount: totalReceivedAmount ?? this.totalReceivedAmount,
+        totalTransactionAmount: totalTransactionAmount ?? this.totalTransactionAmount,
+        amountToBeRefunded: amountToBeRefunded ?? this.amountToBeRefunded,
+        isSubmit: isSubmit ?? this.isSubmit,
+    );
+  }
 
   @override
   List<Object?> get props => [
-    denominationList,
     hpaNumber,
     totalOverdueAmount,
     paymentMode,
     mobilenumber,
     transactionTypeDropdownList,
     transactionList,
+    denominationList,
+    totalNoteAndCoins,
+    totalReceivedAmount,
+    totalTransactionAmount,
+    amountToBeRefunded,
+    isSubmit
+
   ];
 }

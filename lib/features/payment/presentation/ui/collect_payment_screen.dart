@@ -39,14 +39,15 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
   @override
   void initState() {
     super.initState();
-    overdueAmountController.text = "123123123";
-    notesAndCoinsCollectController.text = "0";
-    receivedAmountController.text = "0";
-    transactAmountController.text = "0";
+    context
+        .read<CollectPaymentBloc>()
+        .add(CollectPaymentFieldChangeEvent(
+      selectField: CollectPaymentEnum.denominationList,
+      denominationList: [DenominationEntity("500", 0, 0)],
+    ));
   }
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
         key: const ValueKey("k_record_ptp_mom_scaffold"),
         appBar: AppBarFullScreenWidget(
@@ -90,6 +91,10 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
 
           },
           builder: (context, state) {
+            overdueAmountController.text = state.paymentEntity?.totalOverdueAmount ?? "0";
+            notesAndCoinsCollectController.text = "${state.paymentEntity?.totalNoteAndCoins ?? 0}";
+            receivedAmountController.text = "${state.paymentEntity?.totalReceivedAmount ?? 0}";
+            transactAmountController.text = state.paymentEntity?.totalTransactionAmount ?? "0";
             return Container(
               color: AppColors.primaryBackgroundWhite,
               child: Column(
@@ -204,7 +209,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                             ),
 
                             PaymentCashWidgets(
-                                denominationList: state.denominationList,
+                                denominationList: state.paymentEntity?.denominationList,
                                 overdueAmountController: overdueAmountController,
                                 notesAndCoinsCollectController: notesAndCoinsCollectController,
                                 receivedAmountController: receivedAmountController,
@@ -220,12 +225,10 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                         left: Constants.kPadding20,
                         right: Constants.kPadding20,
                         bottom: Constants.kPadding20),
-                    child: BlocBuilder<CollectPaymentBloc, CollectPaymentState>(
+                    child: BlocBuilder<CollectPaymentBloc, CollectPaymentDataState>(
                       builder: (context, state) {
-                        bool? isShowSubmit;
-                        if (state is CollectPaymentDataState) {
-                          isShowSubmit = state.isSubmitEnable;
-                        }
+                        bool? isShowSubmit = state.isSubmitEnable;
+
                         return FilledButtonWidget(
                           onButtonPress: isShowSubmit == true
                               ? () {
@@ -274,6 +277,7 @@ class PaymentCashWidgets extends StatelessWidget {
             context
                 .read<CollectPaymentBloc>()
                 .add(CollectPaymentFieldChangeEvent(
+              selectField: CollectPaymentEnum.denominationList,
               denominationList: denominationList,
             ));
           },
@@ -284,6 +288,7 @@ class PaymentCashWidgets extends StatelessWidget {
             context
                 .read<CollectPaymentBloc>()
                 .add(CollectPaymentFieldChangeEvent(
+              selectField: CollectPaymentEnum.denominationList,
               denominationList: denominationList,
             ));
           },
@@ -306,7 +311,7 @@ class PaymentCashWidgets extends StatelessWidget {
           editEnabled: false,
         ),
         OutlinedTextFieldWidgetV2(
-          labelText: kTotalNotesCoins,
+          labelText: kTotalReceivedAmount,
           isMandatory: false, hintText: "",
           textEditingController: receivedAmountController,
           readOnly: true,

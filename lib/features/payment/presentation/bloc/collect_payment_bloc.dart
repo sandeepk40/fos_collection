@@ -20,7 +20,7 @@ class CollectPaymentBloc extends Bloc<CollectPaymentEvent, CollectPaymentDataSta
 
   CollectPaymentBloc({RecordPtpRepository? recordPtpMomRepository,
     PTPMOMMasterDataRepository? masterDataRepositoryObj,
-  }) : super(CollectPaymentDataState(denominationList: [DenominationEntity("500", 0, 0)])) {
+  }) : super(CollectPaymentDataState()) {
     on<CollectPaymentFieldChangeEvent>(_getFieldChange);
   }
 
@@ -28,9 +28,13 @@ class CollectPaymentBloc extends Bloc<CollectPaymentEvent, CollectPaymentDataSta
       Emitter<CollectPaymentDataState> emit) async {
     switch (event.selectField) {
       case CollectPaymentEnum.denominationList:
-        payentEntity.denominationList = event.denominationList;
+        {
+          payentEntity.denominationList = event.denominationList;
+          payentEntity.totalNoteAndCoins = payentEntity.denominationList?.fold<int>(0, (sum, item) => sum + item.quantity);
+          payentEntity.totalReceivedAmount = payentEntity.denominationList?.fold<int>(0, (sum, item) => sum + item.total);
+        }
     }
-    emit(CollectPaymentDataState(denominationList: payentEntity.denominationList));
+    emit(state.copyWith(key: UniqueKey(),paymentEntity: payentEntity));
   }
 
 }

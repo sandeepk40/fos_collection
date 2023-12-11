@@ -23,8 +23,7 @@ class DenominationWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
+      child: Wrap(
         children:[
           Row(
             children: [

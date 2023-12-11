@@ -70,7 +70,8 @@ class AllocatedAccountsBloc
     listAccounts.clear();
 
     if (filterMasterList.isEmpty) {
-      List<CategoryEntity> filterList = await filterRepository.fetchFilterData();
+      List<CategoryEntity> filterList =
+          await filterRepository.fetchFilterData();
       //TODO Check Success/Failure
       if (filterList.isNotEmpty) filterMasterList = filterList;
     }
@@ -85,13 +86,15 @@ class AllocatedAccountsBloc
   FutureOr<void> _onFetchLoadMoreAllocatedAccounts(
       LoadMoreAllocatedAccountsEvent event,
       Emitter<AllocatedAccountsWithFilterDataState> emit) async {
-    currentPage = currentPage + 1;
-    AllocatedAccountsReqEntity reqEntity = AllocatedAccountsReqEntity();
-    reqEntity.filterSortAttributes = _getSelectedFilterData(filterMasterList);
-    await _fetchAllocatedAccounts(emit, reqEntity);
+    if (totalAllocatedAccounts != listAccounts.length) {
+      currentPage = currentPage + 1;
+      AllocatedAccountsReqEntity reqEntity = AllocatedAccountsReqEntity();
+      reqEntity.filterSortAttributes = _getSelectedFilterData(filterMasterList);
+      await _fetchAllocatedAccounts(emit, reqEntity);
 
-    _updateFilterAndAllocatedAccountsData(
-        emit, AllocatedAccountsStatus.success);
+      _updateFilterAndAllocatedAccountsData(
+          emit, AllocatedAccountsStatus.success);
+    }
   }
 
   //Search Started

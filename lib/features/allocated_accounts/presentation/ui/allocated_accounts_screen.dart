@@ -243,10 +243,12 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
               (state.status == AllocatedAccountsStatus.filterSearchLoading)
                   ? Expanded(child: const CustomLoadingIndicator())
                   : (state.listAccounts.isNotEmpty)
-                      ? AllocatedAccountsListWidget(
-                          listAccounts: state.listAccounts,
-                          scrollController: _scrollController,
-                          loadMore: state.loadMore)
+                      ? Expanded(
+                          child: AllocatedAccountsListWidget(
+                              listAccounts: state.listAccounts,
+                              scrollController: _scrollController,
+                              loadMore: state.loadMore),
+                        )
                       : (state.status == AllocatedAccountsStatus.searchStarted)
                           ? IgnorePointer()
                           : Expanded(
@@ -285,44 +287,31 @@ class AllocatedAccountsListWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: ListView.builder(
-        controller: scrollController,
-        itemCount:
-            listAccounts.length + AllocatedAccountsConstants.kDefaultValueOne,
-        itemBuilder: (BuildContext context, int index) {
-          if (index < listAccounts.length) {
-            return AllocatedAccountCard(
-              accountName: listAccounts[index].accountName,
-              loanAccountNumber: listAccounts[index].loanAccountNumber,
-              amount: listAccounts[index].amount,
-              currentDemand: listAccounts[index].currentDemand,
-              riskType: listAccounts[index].riskType,
-              dDate: listAccounts[index].dDate,
-              ccReferred: listAccounts[index].ccReferred,
-              openingDPD: listAccounts[index].openingDPD,
-              currentDPD: listAccounts[index].currentDPD,
-              lastEmiDate: listAccounts[index].lastEmiDate,
-              caseType: listAccounts[index].caseType,
-              riskRatingText: listAccounts[index].riskRatingText,
-              riskRatingColor: listAccounts[index].riskRatingColor,
-              onTapCard: () {
-                collectionGlobalNavigatorKey.currentState
-                    ?.push(MaterialPageRoute(builder: (context) {
-                  return AccountDetailsScreen(
-                      hpaNumber: listAccounts[index].loanAccountNumber);
-                }));
-              },
-            );
-          } else if (loadMore) {
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
-          } else {
-            return Container(); // Placeholder at the end
-          }
-        },
-      ),
+    return ListView.builder(
+      shrinkWrap: true,
+      controller: scrollController,
+      itemCount: listAccounts.length,
+      padding: EdgeInsets.only(bottom: 24),
+      itemBuilder: (BuildContext context, int index) {
+        if (index < listAccounts.length) {
+          return AllocatedAccountCard(
+            accountListingEntity: listAccounts[index],
+            onTapCard: () {
+              collectionGlobalNavigatorKey.currentState
+                  ?.push(MaterialPageRoute(builder: (context) {
+                return AccountDetailsScreen(
+                    hpaNumber: listAccounts[index].loanAccountNumber);
+              }));
+            },
+          );
+        } else if (loadMore) {
+          return const Center(
+            child: CircularProgressIndicator(),
+          );
+        } else {
+          return IgnorePointer(); // Placeholder at the end
+        }
+      },
     );
   }
 }

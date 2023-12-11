@@ -170,7 +170,15 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                 CommonUtils.getRiskType(account.riskRating ?? "").riskTypeText,
             riskRatingColor:
                 CommonUtils.getRiskType(account.riskRating ?? "").riskTypeColor,
-            allocatedUser: account.allocatedUser))
+            allocatedUser: account.allocatedUser,
+            contactNumberList: account.contactNumberList
+                ?.map((e) => ContactNumberEntity(
+              primaryBorrowerContactNumberId: e.primaryBorrowerContactNumberId,
+              primaryBorrowerContactNumberType: e.primaryBorrowerContactNumberType,
+              contactNumber: e.contactNumber,
+              invalidContactNumber: e.invalidContactNumber
+            ))
+                .toList()))
         .toList();
   }
 }

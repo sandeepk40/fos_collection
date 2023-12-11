@@ -15,10 +15,10 @@ class AllocatedAccountCard extends StatelessWidget {
   const AllocatedAccountCard(
       {super.key,
       required this.accountListingEntity,
-      this.onRowTap,
+      this.onCallIconTap,
       this.onTapCard});
 
-  final Function? onRowTap;
+  final Function()? onCallIconTap;
   final Function()? onTapCard;
   final AllocatedAccountEntity accountListingEntity;
 
@@ -124,7 +124,8 @@ class AllocatedAccountCard extends StatelessWidget {
                   color: context.getColor(AppColor.secondary_blue),
                   size: Constants.kSize18,
                 ),
-                onPressed: () => onRowTap!(accountListingEntity)),
+
+                onPressed: () => onCallIconTap!()),
           ),
         ],
       ),

@@ -302,6 +302,9 @@ class AllocatedAccountsListWidget extends StatelessWidget {
                         hpaNumber: listAccounts[index].loanAccountNumber);
                   }));
                 },
+                onCallIconTap: (){
+
+                },
               );
             } else if (loadMore) {
               return const Center(

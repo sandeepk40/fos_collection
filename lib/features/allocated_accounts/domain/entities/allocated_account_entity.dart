@@ -10,22 +10,22 @@ class AllocatedAccountDataEntity {
 }
 
 class AllocatedAccountEntity with EquatableMixin {
-  AllocatedAccountEntity({
-    required this.accountName,
-    required this.loanAccountNumber,
-    required this.amount,
-    this.currentDemand,
-    this.riskType,
-    required this.dDate,
-    required this.ccReferred,
-    this.openingDPD,
-    this.currentDPD,
-    this.lastEmiDate,
-    required this.caseType,
-    required this.riskRatingText,
-    required this.riskRatingColor,
-    this.allocatedUser
-  });
+  AllocatedAccountEntity(
+      {required this.accountName,
+      required this.loanAccountNumber,
+      required this.amount,
+      this.currentDemand,
+      this.riskType,
+      required this.dDate,
+      required this.ccReferred,
+      this.openingDPD,
+      this.currentDPD,
+      this.lastEmiDate,
+      required this.caseType,
+      required this.riskRatingText,
+      required this.riskRatingColor,
+      this.allocatedUser,
+      this.contactNumberList});
 
   final String accountName;
   final String loanAccountNumber;
@@ -41,6 +41,7 @@ class AllocatedAccountEntity with EquatableMixin {
   final String riskRatingText;
   final Color riskRatingColor;
   final bool? allocatedUser;
+  final List<ContactNumberEntity>? contactNumberList;
 
   @override
   // TODO: implement props
@@ -58,6 +59,28 @@ class AllocatedAccountEntity with EquatableMixin {
         ccReferred,
         riskRatingText,
         riskRatingColor,
-        allocatedUser
+        allocatedUser,
+        contactNumberList,
+      ];
+}
+
+class ContactNumberEntity with EquatableMixin {
+  final int? primaryBorrowerContactNumberId;
+  final String? primaryBorrowerContactNumberType;
+  final String? contactNumber;
+  final bool? invalidContactNumber;
+
+  ContactNumberEntity(
+      {this.primaryBorrowerContactNumberId,
+      this.primaryBorrowerContactNumberType,
+      this.contactNumber,
+      this.invalidContactNumber});
+
+  @override
+  List<Object?> get props => [
+        primaryBorrowerContactNumberId,
+        primaryBorrowerContactNumberType,
+        contactNumber,
+        invalidContactNumber
       ];
 }

@@ -476,7 +476,7 @@ class RecordPtpMomFields extends StatelessWidget {
             labelText: "Person contacted",
             jsonKey: "FC_Person_contacted",
             isEditable: true,
-            isHideShowDropDown: true,
+            isRemoveFloatingOverlay: true,
             onDropDownSelection: (String? selection) {
               ConfigurationsDataCommonEntity? selectedValue;
               try {
@@ -503,7 +503,7 @@ class RecordPtpMomFields extends StatelessWidget {
                       state.isSendPaymentLinkStatus!))
               ? false
               : true,
-          isHideShowDropDown: true,
+          isRemoveFloatingOverlay: true,
           onDropDownSelection: (String? selection) {
             DispositionDataOfflineModelEntity? selectedValue;
             try {
@@ -1103,7 +1103,7 @@ class VehicleWithWidget extends StatelessWidget {
       labelText: kVehicleWith,
       jsonKey: "FC_VehicleWith",
       isEditable: true,
-      isHideShowDropDown: true,
+      isRemoveFloatingOverlay: true,
       onDropDownSelection: (String? selection) {
         ConfigurationsDataCommonEntity? selectedValue;
         try {
@@ -1197,7 +1197,7 @@ class SubDispositionWidget extends StatelessWidget {
       isEditable: (state.selectDispositionEntity?.name == kSendPaymentLink)
           ? false
           : true,
-      isHideShowDropDown: true,
+      isRemoveFloatingOverlay: true,
       onDropDownSelection: (String? selection) {
         SubDispositionDataOfflineModelEntity? selectedValue;
         try {
@@ -1308,7 +1308,7 @@ class ProofOfVisitTypeWidget extends StatelessWidget {
       labelText: kProofOfVisitType,
       jsonKey: "FC_VisitTypeProof",
       isEditable: true,
-      isHideShowDropDown: true,
+      isRemoveFloatingOverlay: true,
       onDropDownSelection: (String? selection) {
         ConfigurationsDataCommonEntity? selectedValue;
         try {

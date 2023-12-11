@@ -138,8 +138,6 @@ class CustomerDetailsWidget extends StatelessWidget {
                         // TODO: Handle this case.
                         break;
                       case ContactActionItemType.paymentLink:
-                        performActionOnClick(contactActionItemType!, context,
-                            accountDetailsEntity);
                         break;
                     }
                   },

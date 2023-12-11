@@ -1,3 +1,5 @@
+import "package:dls/assets/app_asset.dart";
+import "package:dls/assets/app_asset_context_extension.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
@@ -94,23 +96,31 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
             },
             builder: (context, state) {
               if (state.noRecordFound == true) {
-                return Expanded(
-                  key: ValueKey("k_NoRecordFound"),
-                  child: Center(
-                    child: Text.rich(
-                      TextSpan(
-                        text: kNoResultsFoundFor,
-                        style: AppFonts.georamaRegular16,
-                        children: <InlineSpan>[
-                          TextSpan(
-                            text: " '${state.searchedHpaNumber}'",
-                            style: AppFonts.georamaSemiBold16,
-                          ),
-                        ],
-                      ),
-                      textAlign: TextAlign.center,
+                return Column(
+                  children: [
+                    Image.asset(
+                      context.getAsset(AppAsset.no_data_found_img),
+                      package: "dls",
                     ),
-                  ),
+                    Expanded(
+                      key: ValueKey("k_NoRecordFound"),
+                      child: Center(
+                        child: Text.rich(
+                          TextSpan(
+                            text: kNoResultsFoundFor,
+                            style: AppFonts.georamaRegular16,
+                            children: <InlineSpan>[
+                              TextSpan(
+                                text: " '${state.searchedHpaNumber}'",
+                                style: AppFonts.georamaSemiBold16,
+                              ),
+                            ],
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                    ),
+                  ],
                 );
               } else {
                 if (state.hpaSearchStatus == HpaSearchStatus.loading) {

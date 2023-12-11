@@ -32,6 +32,7 @@ class _AllocatedAccountApi implements AllocatedAccountApi {
     String? sortBy,
     String? sortOrder,
     String? searchText,
+    bool? globalSearch,
   }) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
@@ -47,6 +48,7 @@ class _AllocatedAccountApi implements AllocatedAccountApi {
       r'sortBy': sortBy,
       r'sortOrder': sortOrder,
       r'searchText': searchText,
+      r'globalSearch': globalSearch,
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};

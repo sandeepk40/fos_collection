@@ -2,9 +2,10 @@ class AllocatedAccountsReqEntity {
   int? lastSynchDate;
   int? pageNumber;
   int? pageSize;
-  Map<String,String?>? filterSortAttributes;
+  Map<String, String?>? filterSortAttributes;
   String? sortOrder;
   String? searchText;
+  bool? globalSearch;
 
   AllocatedAccountsReqEntity(
       {this.lastSynchDate,
@@ -12,6 +13,6 @@ class AllocatedAccountsReqEntity {
       this.pageSize,
       this.filterSortAttributes,
       this.sortOrder,
-      this.searchText
-      });
+      this.searchText,
+      this.globalSearch});
 }

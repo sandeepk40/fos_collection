@@ -1,6 +1,7 @@
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:dls/assets/constants.dart";
+import "../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "widgets/check_box_widget.dart";
 import "../../../../../core/constants/app_strings.dart";
@@ -62,11 +63,13 @@ class FilterScreen extends StatelessWidget {
                       const Expanded(
                           child: Center(
                               child: Text(
-                                key: Key(kFilterAndSort),
+                                key: Key("filter_and_sort_key"),
+                                //key: Key(kFilterAndSort),
                         kFilterAndSort,
                         style: AppFonts.georamaSemiBold16,
                       ))),
                       IconButton(
+                        key:AllocatedAccountsWidgetKeys.closeFilterKey,
                           onPressed: () {
                             dismissFilterDialog(context);
                           },

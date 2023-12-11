@@ -82,6 +82,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
               riskRating: valueRiskRating,
               sortBy: valueSortBy,
               searchText: accountListingReqModel?.searchText,
+              globalSearch: accountListingReqModel?.globalSearch,
               sortOrder: sortOrder);
 
       switch (checkResponseStatus(response.status)) {

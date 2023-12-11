@@ -1,4 +1,5 @@
 import "package:dls/assets/constants.dart";
+import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_colors.dart";
 import 'package:flutter/material.dart';
 import "package:fos_collection/core/constants/app_strings.dart";
@@ -16,10 +17,10 @@ class QuickUtilitiesHeader extends StatelessWidget {
       children: [
         const Icon(
             color: AppColors.primaryDarkBlack,
-            Icons.edit_note),
+            FOSIcons.formkit_tools),
         const SizedBox(width: 8),
         Text(
-          "Quick Utilities",
+          kQuickUtilities,
           style: TextStyle(fontSize: Constants.kSize14, fontWeight: FontWeight.bold, color: AppColors.primaryDarkGrey),
           textAlign: TextAlign.left,
         ),

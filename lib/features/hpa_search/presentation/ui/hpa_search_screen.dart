@@ -31,15 +31,17 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
     return Scaffold(
       key: const ValueKey("k_hpa_search_scaffold"),
       appBar: AppBarFullScreenWidget(
-        titleWidget: Text(
-          widget.navigationFrom == NavigationFrom.ptpMomBottomTab
-              ? kRecordPtpMomTitle
-              : kPayment,
-          style: AppFonts.georamaMedium16,
+        titleWidget: Padding(
+          padding: const EdgeInsets.only(left: Constants.kSize20),
+          child: Text(
+            widget.navigationFrom == NavigationFrom.ptpMomBottomTab
+                ? kRecordPtpMomTitle
+                : kPayment,
+            style: AppFonts.georamaMedium16,
+          ),
         ),
         centerTitle: false,
         automaticallyImplyLeading: false,
-        leadingIcon: SizedBox(),
         trailingIcons: [
           IconButton(
             icon: Icon(

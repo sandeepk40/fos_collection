@@ -1,5 +1,6 @@
 import "package:fos_collection/features/record_ptp/data/model/record_ptp_idempotent_res_model.dart";
 
+import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../account_details/data/datasource/remote/account_details_api.dart";
 import "../../../account_details/data/model/account_details_response_model.dart";
@@ -41,9 +42,15 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
           .fetchAccountDetails(hpaNumber: hpaNumber ?? "");
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
-          return Result.success(mapAccountDetailsEntity(
-              response.accountData?.accountDetails?.first ??
-                  AccountDetailsData()));
+          if (response.accountData != null &&
+              response.accountData!.accountDetails != null &&
+              response.accountData!.accountDetails!.isNotEmpty) {
+            return Result.success(mapAccountDetailsEntity(
+                response.accountData?.accountDetails?.first ??
+                    AccountDetailsData()));
+          } else {
+            return Result.failure(ErrorResponse(kNoHpaFound, [kNoDataFound]));
+          }
         case APIStatus.failure:
           return Result.failure(response.errorResponse);
       }

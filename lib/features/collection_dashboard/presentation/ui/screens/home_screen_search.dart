@@ -1,5 +1,4 @@
 import "package:dls/assets/app_asset.dart";
-import "package:dls/assets/app_asset_context_extension.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
@@ -10,25 +9,23 @@ import "package:flutter_bloc/flutter_bloc.dart";
 
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
+import "../../../../../core/components/search_widget.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../account_details/presentation/ui/accounts_details_screen.dart";
 import "../../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../../../allocated_accounts/domain/entities/allocated_account_entity.dart";
 import "../../../../allocated_accounts/presentation/ui/components/allocated_account_card.dart";
-import "../../../../allocated_accounts/presentation/ui/components/search_widget.dart";
-import "../../../../record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../bloc/home/home_screen_bloc.dart";
 
 class HomeScreenSearch extends StatelessWidget {
-  final bool isHomeScreen;
-
-  const HomeScreenSearch({super.key, this.isHomeScreen = false});
+  const HomeScreenSearch({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+        key: const ValueKey("k_home_screen_search_scaffold"),
         appBar: AppBarFullScreenWidget(
           titleWidget: showSearchWidget(context),
           centerTitle: false,
@@ -63,14 +60,20 @@ class HomeScreenSearch extends StatelessWidget {
           }
         }, builder: (context, state) {
           if (state.status == HomeScreenStatus.initial) {
-            return IgnorePointer();
+            return IgnorePointer(
+              key: const ValueKey("k_home_screen_search_initial"),
+            );
           } else if (state.status == HomeScreenStatus.searchLoading) {
-            return Center(child: const CustomLoadingIndicator());
+            return Center(
+                child: const CustomLoadingIndicator(
+              key: const ValueKey("k_home_screen_search_loading_indicator"),
+            ));
           } else if (state.listAccounts.isNotEmpty) {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Visibility(
+                    key: const ValueKey("k_home_screen_search_count_text"),
                     visible: state.isSearched && state.listAccounts.isNotEmpty,
                     child: Padding(
                       padding: EdgeInsets.only(
@@ -94,11 +97,15 @@ class HomeScreenSearch extends StatelessWidget {
                         textAlign: TextAlign.left,
                       ),
                     )),
-                AccountsListSearchWidget(listAccounts: state.listAccounts)
+                AccountsListSearchWidget(
+                    accountListKey:
+                        const ValueKey("k_home_screen_search_accountList"),
+                    listAccounts: state.listAccounts)
               ],
             );
           } else {
             return NoDataFoundWidget(
+              noDataWidgetKey: const ValueKey("k_home_screen_search_no_data"),
               searchText: state.searchText,
             );
           }
@@ -107,6 +114,9 @@ class HomeScreenSearch extends StatelessWidget {
 
   Widget showSearchWidget(BuildContext context) {
     return SearchWidget(
+      searchTextMaxLength: AllocatedAccountsConstants.kMaxLength15,
+      searchFieldHintText: AllocatedAccountsConstants.kSearchFieldHintText,
+      searchRegXText: AllocatedAccountsConstants.kSearchRegXText,
       onClickSearchIcon: (searchText) {
         context
             .read<HomeScreenBloc>()
@@ -118,31 +128,34 @@ class HomeScreenSearch extends StatelessWidget {
 
 class AccountsListSearchWidget extends StatelessWidget {
   final List<AllocatedAccountEntity> listAccounts;
-
-  const AccountsListSearchWidget({super.key, required this.listAccounts});
+  final Key? accountListKey;
+  const AccountsListSearchWidget(
+      {required this.listAccounts, this.accountListKey});
 
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
+      key: accountListKey,
       shrinkWrap: true,
       itemCount:
           listAccounts.length + AllocatedAccountsConstants.kDefaultValueOne,
       itemBuilder: (BuildContext context, int index) {
         if (index < listAccounts.length) {
           return AllocatedAccountCard(
-            accountName:listAccounts[index].accountName,
-            loanAccountNumber:listAccounts[index].loanAccountNumber,
-            amount:listAccounts[index].amount,
-            currentDemand:listAccounts[index].currentDemand,
+            accountName: listAccounts[index].accountName,
+            loanAccountNumber: listAccounts[index].loanAccountNumber,
+            amount: listAccounts[index].amount,
+            currentDemand: listAccounts[index].currentDemand,
             riskType: listAccounts[index].riskType,
-            dDate:listAccounts[index].dDate,
-            ccReferred:listAccounts[index].ccReferred,
-            openingDPD:listAccounts[index].openingDPD,
-            currentDPD:listAccounts[index].currentDPD,
-            lastEmiDate:listAccounts[index].lastEmiDate,
-            caseType:listAccounts[index].caseType,
-            riskRatingText:listAccounts[index].riskRatingText,
-            riskRatingColor:listAccounts[index].riskRatingColor,
+            dDate: listAccounts[index].dDate,
+            ccReferred: listAccounts[index].ccReferred,
+            openingDPD: listAccounts[index].openingDPD,
+            currentDPD: listAccounts[index].currentDPD,
+            lastEmiDate: listAccounts[index].lastEmiDate,
+            caseType: listAccounts[index].caseType,
+            riskRatingText: listAccounts[index].riskRatingText,
+            riskRatingColor: listAccounts[index].riskRatingColor,
+            key: const ValueKey("k_home_screen_search_account_card"),
             onTapCard: () {
               if (listAccounts[index].allocatedUser != null &&
                   !listAccounts[index].allocatedUser!) {

@@ -151,6 +151,16 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
+String userName(HomeScreenCompletedState state) {
+  if (state.userInfoEntity?.userDataEntity?.name?.isNotEmpty == true) {
+    String? firstName =
+        state.userInfoEntity?.userDataEntity?.name?.split(" ").elementAt(0);
+    return firstName!;
+  } else {
+    return "";
+  }
+}
+
 Future<bool> getNetworkStatus() async {
   return NetworkConnectivityInfo().isConnected();
 }

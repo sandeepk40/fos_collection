@@ -120,6 +120,11 @@ const String kRepresentativeDesignation = "Representative designation";
 const String kRepresentativeMobileNo = "Representative mobile no.";
 const String kRepresentativeEmailId = "Representative email-ID";
 const String kSubtitleText = "Subtitle Text";
+const String kLocationServiceDisabled =
+    "Location services are disabled. Please enable the services";
+const String kLocationPermissionDenied = "Location permissions are denied";
+const String kLocationPermissionPermanentlyDenied =
+    "Location permissions are permanently denied, we cannot request permissions.";
 
 const String FILTER_AND_SORT = "Filter & Sort";
 const String APPLY = "Apply";
@@ -372,8 +377,13 @@ const String kPayment = "Payment";
 const String kDeposition = "Deposition";
 const String kMore = "More";
 const String kNoResultsFoundFor = "No Results Found for";
+const String kNoResultsFound = "No Results Found";
 const String kSelectOneTask = "Select one Task";
 const String kMenuIconLabel = "menuIcon";
 const String kBackButtonLabel = "backButton";
 const String kRaise_a_Ticket = "Raise a Ticket";
 const String kAdd_Address = "Add address";
+const String kQuickUtilities = "Quick Utilities";
+
+const String error = "error";
+const String noContactDetailFound = "No contact details found for this account";

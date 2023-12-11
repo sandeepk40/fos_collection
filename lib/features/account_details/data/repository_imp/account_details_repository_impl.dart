@@ -238,7 +238,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                       .bureauHistory?.suitFiledAndWilfulDefaulter ??
                   false,
               writtenOff: accountDetailsData.bureauHistory?.writtenOff ?? false,
-            )
+              bureauAsOnDate: accountDetailsData.bureauHistory?.bureauAsOnDate)
           : null,
       collateralDetailsEntity: accountDetailsData.vehicleDetails != null
           ? CollateralDetailsEntity(

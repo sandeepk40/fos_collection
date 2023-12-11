@@ -158,6 +158,7 @@ void main() {
               constitution: "",
               entityName: ""),
           bureauHistory: BureauHistory(
+              bureauAsOnDate: "",
               productType: "",
               offUsDefaultDate: "",
               offUsDefaultDPD: 0,

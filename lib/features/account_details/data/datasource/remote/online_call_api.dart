@@ -8,7 +8,7 @@ part "online_call_api.g.dart";
 @RestApi()
 abstract class OnlineCallApi {
   factory OnlineCallApi(Dio dio) = _OnlineCallApi;
-  @POST("collections/v1/account/makeACall")
+  @POST("collections/v1/knowlarity/call")
   Future<OnlineCallResponseModel> requestOnlineCall({
     @Body() required OnlineCallRequestModel? onlineCallRequestModel
   });

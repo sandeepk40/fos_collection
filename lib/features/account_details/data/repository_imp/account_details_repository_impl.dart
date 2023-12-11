@@ -32,7 +32,9 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
   late final OnlineCallApi _onlineCallApi;
 
   AccountDetailsRepositoryImpl(
-      {required this.networkInfo,required AccountDetailsApi? accountDetailsApi,required OnlineCallApi? onlineCallApi}) {
+      {required this.networkInfo,
+      required AccountDetailsApi? accountDetailsApi,
+      required OnlineCallApi? onlineCallApi}) {
     _accountDetailsApi =
         accountDetailsApi ?? AccountDetailsApi(CollectionNetworkClient().dio);
     _onlineCallApi =
@@ -262,6 +264,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
           : null,
     );
   }
+
   @override
   Future<OnlineCallResponseModel> requestOnlineCall(
       {String? customerNumber}) async {
@@ -270,19 +273,21 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
     }
     try {
       LeadsDatabaseConnector databaseConnector =
-      LeadsDatabaseConnectorImpl(
-          buildNumber: databaseSchemaVersion);
-      var list =
-      databaseConnector.queryAllLeads();
+          LeadsDatabaseConnectorImpl(buildNumber: databaseSchemaVersion);
+      var list = databaseConnector.queryAllLeads();
 
       /// TODO Fetch Agent number from API and change this value
-      var agentNumber = list.isNotEmpty ? list.first.mobileNumber:"";
+      var agentNumber = list.isNotEmpty ? list.first.mobileNumber : "";
       final OnlineCallRequestModel requestModel = OnlineCallRequestModel(
-        agent_number: agentNumber.length == 10 ? "+91$agentNumber" : agentNumber,
-        customer_number: customerNumber?.length == 10 ? "+91${customerNumber??""}" : customerNumber??"",
+        agent_number:
+            agentNumber.length == 10 ? "+91$agentNumber" : agentNumber,
+        customer_number: customerNumber?.length == 10
+            ? "+91${customerNumber ?? ""}"
+            : customerNumber ?? "",
       );
-      OnlineCallResponseModel response = await _onlineCallApi.requestOnlineCall(onlineCallRequestModel: requestModel);
-      switch (checkResponseStatus(response.status??"" .toLowerCase())) {
+      OnlineCallResponseModel response = await _onlineCallApi.requestOnlineCall(
+          onlineCallRequestModel: requestModel);
+      switch (checkResponseStatus(response.status ?? "".toLowerCase())) {
         case APIStatus.success:
           return response;
         case APIStatus.failure:
@@ -292,6 +297,4 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
       return OnlineCallResponseModel();
     }
   }
-}
-
 }

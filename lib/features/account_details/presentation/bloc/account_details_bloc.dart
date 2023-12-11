@@ -3,11 +3,17 @@ import "dart:async";
 import "package:bloc/bloc.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/foundation.dart";
+import "package:url_launcher/url_launcher.dart";
+import "../../../../core/collection_enums.dart";
+import "../../../../core/constants/app_strings.dart";
+import "../../data/datasource/remote/online_call_api.dart";
+import "../../data/model/online_call_response_model.dart";
 import "../../data/datasource/remote/account_details_api.dart";
 import "../../data/model/account_details_request_model.dart";
 import "../../data/repository_imp/account_details_repository_impl.dart";
 import "../../domain/entities/accordion_entity.dart";
 import "../../domain/entities/account_details_entity.dart";
+import "../../domain/entities/borrower_details_entity.dart";
 import "../../domain/repositories/account_details_repository.dart";
 import "../../../../network/network_service.dart";
 import "package:meta/meta.dart";
@@ -28,9 +34,13 @@ class AccountDetailsBloc
         AccountDetailsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
             accountDetailsApi:
-                AccountDetailsApi(CollectionNetworkClient().dio));
+                AccountDetailsApi(CollectionNetworkClient().dio),
+        onlineCallApi: OnlineCallApi(CollectionNetworkClient().dio));
     on<GetAccountDetailsEvent>(_getAccountDetails);
     on<AccountAccordionExpandEvent>(_onExpansionChanged);
+    on<OnlineCallClickEvent>(_onlineCallClick);
+    on<DecideOnlineCall>(_decideOnlineCall);
+    on<noContactDetailsPresent>(_noContactDetailsPresent);
   }
 
   FutureOr<void> _getAccountDetails(
@@ -44,6 +54,73 @@ class AccountDetailsBloc
     } else if (result is Fail) {
       handleAccountDetailsFailure(emit, result as Fail);
     }
+  }
+
+  FutureOr<void> _decideOnlineCall(DecideOnlineCall event, Emitter<AccountDetailsState> emit) async {
+
+    if(checkForSingleContact(event.borrowerDetailsEntity) == 1){
+      var selectedValue;
+      var item = event.borrowerDetailsEntity ?? BorrowerDetailsEntity();
+      if (item.isIndividual == true) {
+        if (item.mobileNumber.toString().isNotEmpty) {
+          selectedValue = item.mobileNumber.toString();
+        }
+        if (item.altMobileNumber.toString().isNotEmpty) {
+          selectedValue = item.altMobileNumber.toString();
+        }
+      } else {
+        if (item.representativeMobileNo.toString().isNotEmpty) {
+          selectedValue = item.representativeMobileNo.toString();
+        }
+        if (item.officePhoneNo.toString().isNotEmpty) {
+          selectedValue = item.officePhoneNo.toString();
+        }
+      }
+      if(event.borrowerDetailsEntity?.contactNumbers?.firstWhere((element) => element.phoneNumber == selectedValue).isContactNumberValid == false){
+        emit(ShowWrongContactBottomSheet(true,selectedValue));
+        emit(AccountDetailsCompletedState(accountDetailsEntity: accountDetailsEntity??AccountDetailsEntity()));
+        return;
+      }
+     var networkInfo =  NetworkConnectivityInfo();
+      if(networkInfo.isConnected() == false){
+            var parsedUrl = Uri.parse(
+                kPhoneCallAction + selectedValue);
+            await launchUrl(parsedUrl);
+      }else{
+        emit(SelectedCustomerNumber(selectedValue,event.contactActionItemType));
+      }
+    }else if(checkForSingleContact(event.borrowerDetailsEntity) == 2){
+      emit(ShowBottomSheet(true,event.contactActionItemType));
+    }else{
+      emit(NoContactDetailFoundState(noContactDetailFound));
+    }
+    emit(AccountDetailsCompletedState(accountDetailsEntity: accountDetailsEntity??AccountDetailsEntity()));
+  }
+
+  FutureOr<void> _onlineCallClick(
+      OnlineCallClickEvent event, Emitter<AccountDetailsState> emit) async {
+    final OnlineCallResponseModel result =
+        await accountDetailsRepository.requestOnlineCall(
+            customerNumber: event.customerNumber);
+    if (result.status?.toLowerCase() != error) {
+      emit(AccountDetailsOnlineCallSuccessState(
+          onlineCallResponseModel: result));
+      emit(AccountDetailsCompletedState(
+          accountDetailsEntity:
+              accountDetailsEntity ?? AccountDetailsEntity()));
+    } else {
+      emit(AccountDetailsOnlineCallFailureState(result.messages ?? [].first));
+      emit(AccountDetailsCompletedState(
+          accountDetailsEntity:
+              accountDetailsEntity ?? AccountDetailsEntity()));
+    }
+  }
+
+  FutureOr<void> _noContactDetailsPresent(
+      noContactDetailsPresent event, Emitter<AccountDetailsState> emit) async {
+    emit(NoContactDetailFoundState(noContactDetailFound));
+    emit(AccountDetailsCompletedState(
+        accountDetailsEntity: accountDetailsEntity ?? AccountDetailsEntity()));
   }
 
   FutureOr<void> _onExpansionChanged(
@@ -78,4 +155,30 @@ class AccountDetailsBloc
     accountDetailsEntity = entity;
     emit(AccountDetailsCompletedState(accountDetailsEntity: entity));
   }
+
+
+  int checkForSingleContact(BorrowerDetailsEntity? borrowerDetailsEntity) {
+    int contactCount = 0;
+    if (borrowerDetailsEntity?.isIndividual == true) {
+      var mobileNumber = borrowerDetailsEntity?.mobileNumber ?? "";
+      var altNumber = borrowerDetailsEntity?.altMobileNumber ?? "";
+      if (mobileNumber.isNotEmpty) {
+        contactCount++;
+      }
+      if (altNumber.isNotEmpty) {
+        contactCount++;
+      }
+    } else {
+      var mobileNumber = borrowerDetailsEntity?.representativeMobileNo ?? "";
+      var altNumber = borrowerDetailsEntity?.officePhoneNo ?? "";
+      if (mobileNumber.isNotEmpty) {
+        contactCount++;
+      }
+      if (altNumber.isNotEmpty) {
+        contactCount++;
+      }
+    }
+    return contactCount;
+  }
+
 }

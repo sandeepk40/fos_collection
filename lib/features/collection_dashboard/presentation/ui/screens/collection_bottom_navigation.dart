@@ -14,6 +14,8 @@ import "../../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../../../record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../bloc/collection_dashboard_bloc.dart";
 import "../../bloc/home/home_screen_bloc.dart";
+import "../../../../view_pay_in_slip/presentation/bloc/view_pay_in_slip_bloc.dart";
+import '../../../../view_pay_in_slip/presentation/ui/view_pay_in_slip_screen.dart';
 import "home_screen.dart";
 
 class CollectionBottomNavigationView extends StatefulWidget {
@@ -69,10 +71,7 @@ class _CollectionBottomNavigationViewState
     ),
     BottomNavigationBarItem(
       icon: Column(
-        children: [
-          Icon(Icons.food_bank),
-          SizedBox(height: Constants.kSize8)
-        ],
+        children: [Icon(Icons.food_bank), SizedBox(height: Constants.kSize8)],
       ),
       label: kDeposition,
     ),
@@ -128,8 +127,9 @@ class _CollectionBottomNavigationViewState
                   SectionContainer(
                     navigatorKey: depositionNavigatorKey,
                     childWidget: BlocProvider(
-                      create: (context) => HomeScreenBloc(),
-                      child: HomeScreen(onToggleButtonTapped: (_) {}),
+                      create: (context) =>
+                          ViewPayInSlipBloc()..add(GetViewPaySlipEvent()),
+                      child: ViewPayInSlipScreen(),
                     ),
                   ),
                   SectionContainer(

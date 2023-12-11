@@ -16,8 +16,10 @@ class ViewPayInSlipRepositoryImpl extends ViewPayInSlipRepository {
   final NetworkConnectivityInfo networkInfo;
   late final ViewPayInSlipApi _viewPayInSlipApi;
 
-  ViewPayInSlipRepositoryImpl(
-      {required this.networkInfo, ViewPayInSlipApi? viewPayInSlipApi}) {
+  ViewPayInSlipRepositoryImpl({
+    required this.networkInfo,
+    ViewPayInSlipApi? viewPayInSlipApi,
+  }) {
     _viewPayInSlipApi =
         viewPayInSlipApi ?? ViewPayInSlipApi(CollectionNetworkClient().dio);
   }

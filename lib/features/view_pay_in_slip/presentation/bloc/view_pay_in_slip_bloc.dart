@@ -35,6 +35,7 @@ class ViewPayInSlipBloc extends Bloc<ViewPayInSlipEvent, ViewPayInSlipState> {
   //Fetch Pay In Slips API Calls
   FutureOr<void> _fetchViewPayInSlips(
       ViewPayInSlipEvent event, Emitter<ViewPayInSlipState> emit) async {
+    emit(ViewPayInSlipInitialState());
     final Result<ViewPayInSlipDataEntity> result =
         await viewPayInSlipRepository.fetchViewPayInSlips();
     if (result is Success<ViewPayInSlipDataEntity>) {
@@ -48,6 +49,7 @@ class ViewPayInSlipBloc extends Bloc<ViewPayInSlipEvent, ViewPayInSlipState> {
 
   FutureOr<void> _getFilterViewPayInSlips(
       OnTapFliterViewPaySlipTypeEvent event, Emitter<ViewPayInSlipState> emit) {
+    emit(ViewPayInSlipInitialState());
     emit(
       ViewPayInSlipLoadedState(event.viewPayInSlipType == ViewPayInSlipType.all
           ? listViewPayInSlips

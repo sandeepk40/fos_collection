@@ -69,8 +69,9 @@ class ViewPayInSlipCardWidget extends StatelessWidget {
                         ),
                         child: Text(
                           viewPayInSlipEntity.pisCreationDate ?? "",
-                          style: AppFonts.georamaRegular10.copyWith(
-                            color: context.getColor(AppColor.primary_dark_grey),
+                          style: AppFonts.georamaRegular12.copyWith(
+                            fontSize: 10,
+                            // color: context.getColor(AppColor.primary_dark_grey),
                           ),
                           textAlign: TextAlign.right,
                         ))
@@ -92,17 +93,17 @@ class ViewPayInSlipCardWidget extends StatelessWidget {
           Positioned(
             right: Constants.kPadding20,
             top: Constants.kPadding14,
-            child: IconButton(
-              icon: Icon(
-                FOSIcons.arrow_icon,
-                size: Constants.kSize16,
-                color: context.getColor(AppColor.secondary_blue),
-                semanticLabel: "menuIcon",
-              ),
-              onPressed: () {
-                //TODO: Kebab Menu refer COL-137 point 3
-              },
-            ),
+            child: RawMaterialButton(
+                constraints: const BoxConstraints.tightFor(
+                  width: Constants.kSize36,
+                  height: Constants.kSize36,
+                ),
+                child: Icon(
+                  FOSIcons.arrow_icon,
+                  color: context.getColor(AppColor.secondary_blue),
+                  size: Constants.kSize18,
+                ),
+                onPressed: () => {}),
           ),
         ],
       ),

@@ -28,6 +28,7 @@ class ViewPayInSlipScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+        key: const ValueKey("view_pay_in_slip_screen_scaffold"),
         backgroundColor: context.getColor(AppColor.primary_background_white),
         appBar: AppBarFullScreenWidget(
           titleWidget: Text(
@@ -65,6 +66,7 @@ class ViewPayInSlipScreen extends StatelessWidget {
                   left: Constants.kPadding10,
                   bottom: Constants.kPadding10),
               child: CustomChipFilterListWidget(
+                key: const ValueKey("view_pay_in_slip_screen_chip_filter"),
                 onChipSelectionCallback: (val) {
                   //TODO: show list depending on pay in slip type (val)
                   BlocProvider.of<ViewPayInSlipBloc>(context).add(
@@ -84,15 +86,21 @@ class ViewPayInSlipScreen extends StatelessWidget {
               child: BlocConsumer<ViewPayInSlipBloc, ViewPayInSlipState>(
                 listener: (context, state) {
                   if (state is ViewPayInSlipFailedState) {
-                    context.showSnackBarView(state.errorMessage);
+                    context.showSnackBarView(
+                      state.errorMessage,
+                    );
                   }
                 },
                 builder: (context, state) {
                   if (state is ViewPayInSlipInitialState) {
-                    return const CustomLoadingIndicator();
+                    return CustomLoadingIndicator(
+                      key: const ValueKey(
+                          "view_pay_in_slip_screen_loading_indicator"),
+                    );
                   } else if (state is ViewPayInSlipLoadedState) {
                     if (state.viewPayInSlips.length > 0) {
                       return ListView.builder(
+                        key: const ValueKey("view_pay_in_slip_screen_listview"),
                         itemCount: state.viewPayInSlips.length,
                         itemBuilder: (BuildContext context, int index) {
                           return ViewPayInSlipCardWidget(
@@ -101,10 +109,16 @@ class ViewPayInSlipScreen extends StatelessWidget {
                         },
                       );
                     } else {
-                      return const NoDataFoundWidget();
+                      return const NoDataFoundWidget(
+                        key: const ValueKey(
+                            "view_pay_in_slip_screen_nodatafound"),
+                      );
                     }
                   } else {
-                    return NoDataFoundWidget();
+                    return NoDataFoundWidget(
+                      key:
+                          const ValueKey("view_pay_in_slip_screen_nodatafound"),
+                    );
                   }
                 },
               ),

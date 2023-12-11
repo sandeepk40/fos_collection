@@ -13,7 +13,8 @@ int kAddMentionTextMinLength = 1;
 int kMaxLength15 = 15;
 String kSearchRegXText = "[0-9a-zA-Z]";
 String kNoHpaFound = "COL10019";
-
+//Create Singleton class to hold app level data
+String? loggedInUserName = "";
 final GlobalKey<NavigatorState> homeNavigatorKey =
 GlobalKey<NavigatorState>(debugLabel: "homeNavigatorKey");
 final GlobalKey<NavigatorState> dispositionNavigatorKey =

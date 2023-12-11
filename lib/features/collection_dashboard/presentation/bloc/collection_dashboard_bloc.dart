@@ -36,9 +36,12 @@ class CollectionDashboardBloc
     this.ptpmomMasterDataRepository =
         ptpmomMasterDataRepository ?? PTPMOMMasterDataRepositoryImpl();
     this._outboundSyncManagerImpl = outboundSyncManagerImpl ?? OutboundSyncManagerImpl();
-    on<CollectionDashboardEvent>((event, emit) {
+    on<CollectionDashboardEvent>((event, emit) async {
       if (event is TabChangeEvent) {
-        emit(state.copyWith(tabIndex: event.tabIndex));
+        emit(state.copyWith(
+            tabIndex: event.tabIndex,
+            isOffline: await getNetworkStatus()
+        ));
       }
     });
 
@@ -58,5 +61,10 @@ class CollectionDashboardBloc
       await this.ptpmomMasterDataRepository.fetchPtpMomConfigurationsData();
       emit(state.copyWith(status: CollectionDashboardStatus.loaded));
     });
+  }
+
+
+  Future<bool> getNetworkStatus() async {
+    return NetworkConnectivityInfo().isConnected();
   }
 }

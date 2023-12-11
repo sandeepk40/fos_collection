@@ -10,21 +10,26 @@ class CollectionDashboardDataState extends CollectionDashboardState {
   CollectionDashboardDataState copyWith(
       {int? tabIndex,
       CollectionDashboardStatus? status,
-      String? errorMessage}) {
+      String? errorMessage,
+      bool? isOffline}) {
     return CollectionDashboardDataState(
-      tabIndex: tabIndex ?? this.tabIndex,
-      status: status ?? this.status,
-      errorMessage: errorMessage ?? this.errorMessage,
-    );
+        tabIndex: tabIndex ?? this.tabIndex,
+        status: status ?? this.status,
+        errorMessage: errorMessage ?? this.errorMessage,
+        isOffline: isOffline ?? this.isOffline);
   }
 
   final int tabIndex;
   final CollectionDashboardStatus? status;
   final String? errorMessage;
+  final bool? isOffline;
 
   const CollectionDashboardDataState(
-      {required this.tabIndex, required this.status, this.errorMessage});
+      {required this.tabIndex,
+      required this.status,
+      this.errorMessage,
+      this.isOffline});
 
   @override
-  List<Object?> get props => [tabIndex, status, errorMessage];
+  List<Object?> get props => [tabIndex, status, errorMessage, isOffline];
 }

@@ -31,7 +31,7 @@ class AllocatedAccountDB extends _AllocatedAccountDB
     bool? newAllocation,
     bool? followUp,
     bool? nbd,
-    double? afc,
+    double? aic,
     bool? partiallyPaid,
     bool? rollBack,
     bool? stabilised,
@@ -71,7 +71,7 @@ class AllocatedAccountDB extends _AllocatedAccountDB
     RealmObjectBase.set(this, 'newAllocation', newAllocation);
     RealmObjectBase.set(this, 'followUp', followUp);
     RealmObjectBase.set(this, 'nbd', nbd);
-    RealmObjectBase.set(this, 'afc', afc);
+    RealmObjectBase.set(this, 'aic', aic);
     RealmObjectBase.set(this, 'partiallyPaid', partiallyPaid);
     RealmObjectBase.set(this, 'rollBack', rollBack);
     RealmObjectBase.set(this, 'stabilised', stabilised);
@@ -220,9 +220,9 @@ class AllocatedAccountDB extends _AllocatedAccountDB
   set nbd(bool? value) => RealmObjectBase.set(this, 'nbd', value);
 
   @override
-  double? get afc => RealmObjectBase.get<double>(this, 'afc') as double?;
+  double? get aic => RealmObjectBase.get<double>(this, 'aic') as double?;
   @override
-  set afc(double? value) => RealmObjectBase.set(this, 'afc', value);
+  set aic(double? value) => RealmObjectBase.set(this, 'aic', value);
 
   @override
   bool? get partiallyPaid =>
@@ -376,7 +376,7 @@ class AllocatedAccountDB extends _AllocatedAccountDB
       SchemaProperty('newAllocation', RealmPropertyType.bool, optional: true),
       SchemaProperty('followUp', RealmPropertyType.bool, optional: true),
       SchemaProperty('nbd', RealmPropertyType.bool, optional: true),
-      SchemaProperty('afc', RealmPropertyType.double, optional: true),
+      SchemaProperty('aic', RealmPropertyType.double, optional: true),
       SchemaProperty('partiallyPaid', RealmPropertyType.bool, optional: true),
       SchemaProperty('rollBack', RealmPropertyType.bool, optional: true),
       SchemaProperty('stabilised', RealmPropertyType.bool, optional: true),

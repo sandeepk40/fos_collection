@@ -7,6 +7,7 @@ import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../core/components/custom_loading_indicator.dart";
+import "../../../../core/components/no_data_found_widget.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../account_filter/domain/entities/category_entity.dart";
 import "../../../../core/extensions/context_extensions.dart";
@@ -239,11 +240,13 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                           listAccounts: state.listAccounts,
                           scrollController: _scrollController,
                           loadMore: state.loadMore)
-                      : (state.status == AllocatedAccountsStatus.searchStarted)?
-                          IgnorePointer():
-                          _NoDataFoundWidget(
-                          searchText: state.searchText,
-                        ),
+                      : (state.status == AllocatedAccountsStatus.searchStarted)
+                          ? IgnorePointer()
+                          : Expanded(
+                            child: NoDataFoundWidget(
+                                searchText: state.searchText,
+                              ),
+                          ),
             ],
           ),
         );
@@ -300,26 +303,6 @@ class AllocatedAccountsListWidget extends StatelessWidget {
             return Container(); // Placeholder at the end
           }
         },
-      ),
-    );
-  }
-}
-
-class _NoDataFoundWidget extends StatelessWidget {
-  final String? searchText;
-  const _NoDataFoundWidget({this.searchText});
-
-  @override
-  Widget build(BuildContext context) {
-    final noRecFoundMsg = (searchText != null && searchText!.isNotEmpty)
-        ? "${AllocatedAccountsConstants.kNoResultFound} $searchText"
-        : "${AllocatedAccountsConstants.kNoRecordFound}";
-    return Expanded(
-      child: Center(
-        child: Text(
-          noRecFoundMsg,
-          style: Theme.of(context).textTheme.titleMedium,
-        ),
       ),
     );
   }

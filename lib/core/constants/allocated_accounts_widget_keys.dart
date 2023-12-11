@@ -13,4 +13,5 @@ class AllocatedAccountsWidgetKeys {
   static final subFilterRadioBoxKey = Key("sub_filter_radio_key");
   static final applyFilterKey = Key("apply_filter_key");
   static final clearAllFilterKey = Key("clear_all_filter_key");
+  static final closeFilterKey = Key("close_filter_key");
 }

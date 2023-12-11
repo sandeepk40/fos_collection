@@ -8,6 +8,7 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../core/components/custom_loading_indicator.dart";
 import "../../../../core/components/no_data_found_widget.dart";
+import "../../../../core/components/search_widget.dart";
 import "../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../account_filter/domain/entities/category_entity.dart";
@@ -18,7 +19,6 @@ import "../../domain/entities/allocated_account_entity.dart";
 import "../bloc/allocated_accounts_bloc.dart";
 import "components/allocated_account_card.dart";
 import "components/chip_filter_widget.dart";
-import "components/search_widget.dart";
 import "../../../widgets/offline_widget.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage.dart";
@@ -84,6 +84,9 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
 
   Widget showSearchWidget() {
     return SearchWidget(
+      searchTextMaxLength: AllocatedAccountsConstants.kMaxLength15,
+      searchFieldHintText: AllocatedAccountsConstants.kSearchFieldHintText,
+      searchRegXText: AllocatedAccountsConstants.kSearchRegXText,
       onClickSearchIcon: (searchText) {
         context
             .read<AllocatedAccountsBloc>()
@@ -136,7 +139,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
               state.isSearched
                   ? IgnorePointer()
                   : IconButton(
-                key:AllocatedAccountsWidgetKeys.mainSearchKey,
+                      key: AllocatedAccountsWidgetKeys.mainSearchKey,
                       icon: Icon(
                         FOSIcons.search_icon,
                         size: Constants.kSize16,
@@ -215,7 +218,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
               Visibility(
                   visible: state.isSearched && state.listAccounts.isNotEmpty,
                   child: Padding(
-                    key:AllocatedAccountsWidgetKeys.searchResultKey,
+                    key: AllocatedAccountsWidgetKeys.searchResultKey,
                     padding: EdgeInsets.only(
                         top: Constants.kPadding20,
                         // left: Constants.kPadding10,
@@ -287,8 +290,7 @@ class AllocatedAccountsListWidget extends StatelessWidget {
         ListView.builder(
           shrinkWrap: true,
           controller: scrollController,
-          itemCount:
-              listAccounts.length,
+          itemCount: listAccounts.length,
           itemBuilder: (BuildContext context, int index) {
             if (index < listAccounts.length) {
               return AllocatedAccountCard(
@@ -299,7 +301,7 @@ class AllocatedAccountsListWidget extends StatelessWidget {
                     return AccountDetailsScreen(
                         hpaNumber: listAccounts[index].loanAccountNumber);
                   }));
-              },
+                },
               );
             } else if (loadMore) {
               return const Center(

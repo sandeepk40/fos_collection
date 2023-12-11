@@ -138,7 +138,8 @@ class CustomerDetailsWidget extends StatelessWidget {
                         // TODO: Handle this case.
                         break;
                       case ContactActionItemType.paymentLink:
-                        // TODO: Handle this case.
+                        performActionOnClick(contactActionItemType!, context,
+                            accountDetailsEntity);
                         break;
                     }
                   },
@@ -186,6 +187,20 @@ Future<dynamic>? performActionOnClick(ContactActionItemType actionItemType,
           return BlocProvider(
             create: (context) =>
                 RecordPtpBloc(hpaNumberSearchEntity: hpaNumberEntity),
+            child: RecordPtpScreen(),
+          );
+        }));
+      }
+    case ContactActionItemType.paymentLink:
+      {
+        RecordPtpHpaSearchEntity hpaNumberEntity =
+            mapToHpaNumberEntity(accountDetailsEntity);
+        return collectionGlobalNavigatorKey.currentState
+            ?.push(MaterialPageRoute(builder: (context) {
+          return BlocProvider(
+            create: (context) => RecordPtpBloc(
+                hpaNumberSearchEntity: hpaNumberEntity,
+                isSendPaymentLinkStatus: true),
             child: RecordPtpScreen(),
           );
         }));

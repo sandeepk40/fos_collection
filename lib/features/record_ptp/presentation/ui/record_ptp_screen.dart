@@ -56,7 +56,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
   @override
   void initState() {
     context.read<RecordPtpBloc>().add(RecordPtpMasterDataEvent());
-    context.read<RecordPtpBloc>().add(RecordPtpMasterDataEvent());
+    context.read<RecordPtpBloc>().add(RecordPtpGetLocationDetailsEvent());
     super.initState();
   }
 
@@ -496,8 +496,10 @@ class RecordPtpMomFields extends StatelessWidget {
           selectedItem: state.selectDispositionEntity?.name ?? "",
           labelText: "Disposition",
           jsonKey: "FC_Disposition",
-          isEditable: (state.selectModeOfContact == kVisit &&
-                  state.selectPersonContactedEntity?.name == kNoContact)
+          isEditable: ((state.selectModeOfContact == kVisit &&
+                      state.selectPersonContactedEntity?.name == kNoContact) ||
+                  (state.isSendPaymentLinkStatus != null &&
+                      state.isSendPaymentLinkStatus!))
               ? false
               : true,
           onDropDownSelection: (String? selection) {
@@ -654,8 +656,8 @@ class AmountFieldWidget extends StatelessWidget {
       value: state.amount != null ? "${state.amount}" : "",
       jsonKey: "FC_Amount",
       labelText: "Currency",
-      isError: true,
-      helperText: state.fieldError?.amount ?? "",
+      // isError: true,
+      // helperText: state.fieldError?.amount ?? "",
       onChanged: (value, isError, helperText) {
         double? selectedValue = double.tryParse(value.replaceAll(",", ""));
         context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(
@@ -1189,7 +1191,9 @@ class SubDispositionWidget extends StatelessWidget {
       selectedItem: state.selectSubDispositionEntity?.name ?? "",
       labelText: kSubDisposition,
       jsonKey: "FC_SubDisposition",
-      isEditable: true,
+      isEditable: (state.selectDispositionEntity?.name == kSendPaymentLink)
+          ? false
+          : true,
       onDropDownSelection: (String? selection) {
         SubDispositionDataOfflineModelEntity? selectedValue;
         try {

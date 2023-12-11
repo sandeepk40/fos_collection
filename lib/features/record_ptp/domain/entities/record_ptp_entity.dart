@@ -63,6 +63,7 @@ class RecordPtpEntity with EquatableMixin {
   bool? isRequestForSupervisorVisit;
   double? longitude;
   double? latitude;
+  bool? isSendPaymentLinkStatus;
 
   @override
   List<Object?> get props => [
@@ -100,6 +101,7 @@ class RecordPtpEntity with EquatableMixin {
         calenderDate,
         latitude,
         longitude,
+        isSendPaymentLinkStatus
       ];
 
   RecordPtpWhichForm? whichFormCase() {

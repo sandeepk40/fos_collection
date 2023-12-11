@@ -1,12 +1,14 @@
+import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
+import "package:dls/widgets/buttons/outlined_buttons/outlined_button_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/extensions/enum_extensions.dart";
 import "package:fos_collection/core/utils/common_utils.dart";
-import "package:fos_collection/features/account_details/presentation/ui/accounts_details_screen.dart";
 import "package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart";
 import "package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart";
+import "package:fos_collection/features/allocated_accounts/presentation/ui/components/allocated_account_card.dart";
 import "package:fos_collection/features/collection_dashboard/presentation/bloc/home/home_screen_bloc.dart";
 import "package:bloc_test/bloc_test.dart" as bloc_test;
 import "package:fos_collection/features/collection_dashboard/presentation/ui/screens/home_screen_search.dart";
@@ -55,6 +57,32 @@ void main() {
     expect(
         find.byKey(const Key("k_home_screen_search_initial")), findsOneWidget);
   });
+
+  testWidgets("renders HomeScreenSearch AppBar OnClick State",
+          (WidgetTester tester) async {
+        final page = HomeScreenSearch();
+        final bloc = HomeScreenSearchBlocMock();
+        try {
+          // arrange
+          mocktail.when(() => bloc.state).thenReturn(
+              HomeScreenCompletedState(status: HomeScreenStatus.initial));
+          //act
+          await tester.pumpWidget(makeTestableWidget(
+            child: page,
+            bloc: bloc,
+          ));
+        } catch (e) {
+          debugPrint(e.toString());
+        }
+        // assert
+        expect(
+            find.byKey(const Key("k_home_screen_search_scaffold")), findsOneWidget);
+        expect(
+            find.byKey(const Key("k_home_screen_search_initial")), findsOneWidget);
+
+        await tester.tap(find.byType(IconButton).first);
+        await tester.pumpAndSettle();
+      });
 
   testWidgets("renders HomeScreenSearch Loading State",
       (WidgetTester tester) async {
@@ -131,7 +159,7 @@ void main() {
                 riskRatingText: CommonUtils.getRiskType(
                         AllocatedAccountsConstants.kVeryLowRisk)
                     .riskTypeText,
-                allocatedUser: true
+                allocatedUser: false
               )
             ],
           ));
@@ -152,5 +180,121 @@ void main() {
         findsOneWidget);
     expect(find.byKey(const Key("k_home_screen_search_account_card")),
         findsOneWidget);
+
+    await tester.tap(find.byType(AllocatedAccountCard));
+    await tester.pumpAndSettle();
   });
+
+  testWidgets("renders HomeScreenSearch Popup RecordPTP/MOM Button Tap State",
+          (WidgetTester tester) async {
+        final page = HomeScreenSearch();
+        final bloc = HomeScreenSearchBlocMock();
+        try {
+          // arrange
+          mocktail.when(() => bloc.state).thenReturn(HomeScreenCompletedState(
+            searchText: "123456",
+            isSearched: true,
+            listAccounts: [
+              AllocatedAccountEntity(
+                  accountName: "Balram",
+                  loanAccountNumber: "LOREM123456354",
+                  amount: "10000",
+                  dDate: "23 Sep 2023",
+                  caseType: CaseType.PD,
+                  ccReferred: true,
+                  openingDPD: "10",
+                  currentDPD: "20",
+                  riskRatingColor: CommonUtils.getRiskType(
+                      AllocatedAccountsConstants.kVeryLowRisk)
+                      .riskTypeColor,
+                  riskRatingText: CommonUtils.getRiskType(
+                      AllocatedAccountsConstants.kVeryLowRisk)
+                      .riskTypeText,
+                  allocatedUser: false
+              )
+            ],
+          ));
+          //act
+          await tester.pumpWidget(makeTestableWidget(
+            child: page,
+            bloc: bloc,
+          ));
+        } catch (e) {
+          debugPrint(e.toString());
+        }
+        // assert
+        expect(
+            find.byKey(const Key("k_home_screen_search_scaffold")), findsOneWidget);
+        expect(find.byKey(const Key("k_home_screen_search_count_text")),
+            findsOneWidget);
+        expect(find.byKey(const Key("k_home_screen_search_accountList")),
+            findsOneWidget);
+        expect(find.byKey(const Key("k_home_screen_search_account_card")),
+            findsOneWidget);
+        await tester.tap(find.byType(AllocatedAccountCard));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key("k_DialogBoxWidget_UserType")),
+            findsOneWidget);
+
+        await tester.tap(find.byType(OutlinedButtonWidget));
+        await tester.pumpAndSettle();
+
+      });
+
+
+  testWidgets("renders HomeScreenSearch Popup Payment Button Tap State",
+          (WidgetTester tester) async {
+        final page = HomeScreenSearch();
+        final bloc = HomeScreenSearchBlocMock();
+        try {
+          // arrange
+          mocktail.when(() => bloc.state).thenReturn(HomeScreenCompletedState(
+            searchText: "123456",
+            isSearched: true,
+            listAccounts: [
+              AllocatedAccountEntity(
+                  accountName: "Balram",
+                  loanAccountNumber: "LOREM123456354",
+                  amount: "10000",
+                  dDate: "23 Sep 2023",
+                  caseType: CaseType.PD,
+                  ccReferred: true,
+                  openingDPD: "10",
+                  currentDPD: "20",
+                  riskRatingColor: CommonUtils.getRiskType(
+                      AllocatedAccountsConstants.kVeryLowRisk)
+                      .riskTypeColor,
+                  riskRatingText: CommonUtils.getRiskType(
+                      AllocatedAccountsConstants.kVeryLowRisk)
+                      .riskTypeText,
+                  allocatedUser: false
+              )
+            ],
+          ));
+          //act
+          await tester.pumpWidget(makeTestableWidget(
+            child: page,
+            bloc: bloc,
+          ));
+        } catch (e) {
+          debugPrint(e.toString());
+        }
+        // assert
+        expect(
+            find.byKey(const Key("k_home_screen_search_scaffold")), findsOneWidget);
+        expect(find.byKey(const Key("k_home_screen_search_count_text")),
+            findsOneWidget);
+        expect(find.byKey(const Key("k_home_screen_search_accountList")),
+            findsOneWidget);
+        expect(find.byKey(const Key("k_home_screen_search_account_card")),
+            findsOneWidget);
+        await tester.tap(find.byType(AllocatedAccountCard));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key("k_DialogBoxWidget_UserType")),
+            findsOneWidget);
+
+        await tester.tap(find.byType(FilledButtonWidget));
+        await tester.pumpAndSettle();
+
+      });
 }

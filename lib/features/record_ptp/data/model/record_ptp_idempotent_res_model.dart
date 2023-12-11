@@ -13,7 +13,7 @@ class RecordPtpIdempotentIdResponseModel {
   @JsonKey(name: "errorCode", defaultValue: "")
   late String? errorCode;
 
-  @JsonKey(name: "errorMessages")
+  @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;
 
   RecordPtpIdempotentIdResponseModel({

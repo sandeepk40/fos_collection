@@ -15,6 +15,7 @@ class RecordPtpHpaSearchEntity extends Equatable {
   final String? clusterId;
   final List<ContactNumberEntity>? contactNumberEntity;
   final List<ContactAddressEntity>? contactAddressEntity;
+  final bool? isCustomerVehicleTracebleStatus;
 
   RecordPtpHpaSearchEntity(
       {this.hpaNumber,
@@ -27,7 +28,8 @@ class RecordPtpHpaSearchEntity extends Equatable {
       this.contactNumberEntity,
       this.customerName,
       this.clusterId,
-      this.customerEmail});
+      this.customerEmail,
+      this.isCustomerVehicleTracebleStatus = false});
 
   @override
   List<Object?> get props => [
@@ -41,7 +43,8 @@ class RecordPtpHpaSearchEntity extends Equatable {
         contactAddressEntity,
         customerName,
         clusterId,
-        customerEmail
+        customerEmail,
+        isCustomerVehicleTracebleStatus
       ];
 
   RecordPtpHpaSearchEntity copyWith() {
@@ -52,8 +55,11 @@ class RecordPtpHpaSearchEntity extends Equatable {
       lineOfBusiness: lineOfBusiness,
       repoStatus: repoStatus,
       legalInitiated: legalInitiated,
-      contactNumberEntity: contactNumberEntity?.map((e) => e.copyWith()).toList(),
-      contactAddressEntity: contactAddressEntity?.map((e) => e.copyWith()).toList(),
+      contactNumberEntity:
+          contactNumberEntity?.map((e) => e.copyWith()).toList(),
+      contactAddressEntity:
+          contactAddressEntity?.map((e) => e.copyWith()).toList(),
+      isCustomerVehicleTracebleStatus: false,
     );
   }
 

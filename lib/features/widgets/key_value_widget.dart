@@ -1,3 +1,4 @@
+import "package:dls/colors/app_colors.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 
@@ -7,11 +8,13 @@ class KeyValueWidget extends StatelessWidget {
     this.value, {
     super.key,
     this.isBold = false,
+    this.color = AppColors.primaryDarkGrey,
   });
 
   final String keyData;
   final String value;
   final bool isBold;
+  final Color color;
 
   @override
   Widget build(BuildContext context) {
@@ -25,8 +28,10 @@ class KeyValueWidget extends StatelessWidget {
           TextSpan(
             text: value,
             style: isBold
-                ? AppFonts.georamaRegular12
-                    .copyWith(fontWeight: FontWeight.w700)
+                ? AppFonts.georamaRegular12.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: color,
+                  )
                 : AppFonts.georamaRegular12,
           ),
         ],

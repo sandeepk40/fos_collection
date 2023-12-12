@@ -278,6 +278,7 @@ const String kColumnDueDay = "dDay";
 const String kColumnAmount = "amount";
 const String kColumnCcReferred = "ccReferred";
 
+const String kAFC = "AFC";
 const String kRollback = "Rollback";
 const String kOpenPTP = "Open PTP";
 const String kBrokenPTP = "Broken PTP";
@@ -368,8 +369,10 @@ const String kHome = "Home";
 const String kPtpMom = "PTP/MOM";
 const String kPayment = "Payment";
 const String kDeposition = "Deposition";
+const String kAllPayInSlips = "All Pay-In Slips";
 const String kMore = "More";
 const String kNoResultsFoundFor = "No Results Found for";
+
 const String kNoResultsFound = "No Results Found";
 const String kSelectOneTask = "Select one Task";
 const String kMenuIconLabel = "menuIcon";
@@ -381,11 +384,22 @@ const String kQuickPay = "Quick pay";
 
 const String error = "error";
 const String noContactDetailFound = "No contact details found for this account";
-
 //Deposition constants
 const String kCash = "Cash";
 const String kDd = "DD";
 const String kCheque = "Cheque";
+
+const String kAll = "All";
+const String kCreated = "Created";
+const String kRejected = "Rejected";
+const String kPending = "Pending";
+const String kCompleted = "Completed";
+
+const String kStatus = "Status";
+const String kTotalAmount = "Total amount";
+const String kBank = "Bank";
+const String kReason = "Reason";
+
 const String kConfirm = "Confirm";
 const String kTotalReceipts = "Total receipts";
 const String kReceiptNo = "Receipt no.";

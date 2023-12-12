@@ -255,6 +255,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
       //     await _accountDetailsApi.fetchPaymentHistory(
       //         hpaNumber: paymentHistoryRequestModel?.hpaNumber ?? "");
 
+      //TODO: uncomment above commented api call to verify api is working and also remove below mock response..
       PaymentHistoryResponseModel response = PaymentHistoryResponseModel(status: "success",
         paymentHistoryData: [PaymentHistoryData(
             currentNACHMandateStatus: false,

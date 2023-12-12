@@ -1164,6 +1164,7 @@ class VehicleImageWidget extends StatelessWidget {
         title: kVehicleImage,
         subTitle: kCaptureAdditionalVehicleImages,
         toolTiptext: kVehicleTooltip,
+        isCameraOnly: state.selectModeOfContact == kVisit ? true : false,
         imageList: state.selectedVehicleImages,
         onCaptureSuccess: (imageList) {
           context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(

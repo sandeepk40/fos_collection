@@ -5,6 +5,7 @@ import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
 import 'package:meta/meta.dart';
 
+import "../../../../core/constants/app_strings.dart";
 import "../../../allocated_accountsync/domain/repository/ptp_mom_master_data_repository.dart";
 import "../../../record_ptp/domain/entities/record_ptp_entity.dart";
 import "../../../record_ptp/domain/entities/record_ptp_hpa_search_entity.dart";
@@ -30,7 +31,7 @@ class CollectPaymentBloc extends Bloc<CollectPaymentEvent, CollectPaymentDataSta
 
   FutureOr<void> _initialSetup(initialCollectPaymentEvent event,
       Emitter<CollectPaymentDataState> emit) async {
-    paymentEntity.transactionList =[TransactionType("Installment amount", 0,"")];
+    paymentEntity.transactionList =[TransactionType(kInstallmentAmount, 0,"")];
     paymentEntity.denominationList =[DenominationEntity("500", 0, 0)];
     emit(state.copyWith(key: UniqueKey(),paymentEntity: paymentEntity));
   }

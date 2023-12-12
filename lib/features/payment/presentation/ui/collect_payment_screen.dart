@@ -71,7 +71,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
               // if (state.selectModeOfContact?.isNotEmpty ?? false) {
               // _onBackButtonPopup();
               // } else {
-              // Navigator.of(context).pop();
+               Navigator.of(context).pop();
               // }
             },
           ),
@@ -92,7 +92,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
 
           },
           builder: (context, state) {
-            overdueAmountController.text = state.paymentEntity?.totalOverdueAmount ?? "0";
+            overdueAmountController.text = state.paymentEntity?.recordPtpEntity?.hpaNumberEntity?.overDueAmount ?? "0";
             notesAndCoinsCollectController.text = "${state.paymentEntity?.totalNoteAndCoins ?? 0}";
             receivedAmountController.text = "${state.paymentEntity?.totalReceivedAmount ?? 0}";
             transactAmountController.text = "${state.paymentEntity?.totalTransactionAmount ?? 0}";
@@ -141,8 +141,8 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                               trailingIcon: Icon(FOSIcons.info_blue, color: AppColors.secondaryBlue,),
                             ),
 
-                            DropdownWidget(dropdownItems: ["Cash"],
-                              selectedItem: "Cash",
+                            DropdownWidget(dropdownItems: [state.paymentEntity?.recordPtpEntity?.selectSubDispositionEntity?.name ?? ""],
+                              selectedItem: state.paymentEntity?.recordPtpEntity?.selectSubDispositionEntity?.name ?? "",
                               labelText: kPaymentMode,
                               jsonKey: "FC_PaymentMode",
                               isEditable: false,
@@ -204,7 +204,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                 color: context.getColor(AppColor.primary_light_grey1),
                               ),
                             ),
-                            if(state.paymentEntity?.paymentMode?.contains("Cash")==true)
+                            if(state.paymentEntity?.recordPtpEntity?.selectSubDispositionEntity?.name.contains("Cash")==true)
                             PaymentCashWidgets(
                                 denominationList: state.paymentEntity?.denominationList,
                                 overdueAmountController: overdueAmountController,
@@ -346,7 +346,6 @@ class PaymentCashWidgets extends StatelessWidget {
           ),
         ),
         Padding(padding: EdgeInsets.all(Constants.kPadding15)),
-
       ],
     );
   }

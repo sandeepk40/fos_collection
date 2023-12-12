@@ -19,11 +19,10 @@ part 'collect_payment_state.dart';
 
 class CollectPaymentBloc extends Bloc<CollectPaymentEvent, CollectPaymentDataState> {
   CollectionPaymentEntity paymentEntity = CollectionPaymentEntity();
-  late RecordPtpEntity recordPtpEntity;
   CollectPaymentBloc(RecordPtpEntity recordPtpMomEntity, {RecordPtpRepository? recordPtpMomRepository,
     PTPMOMMasterDataRepository? masterDataRepositoryObj,
   }) : super(CollectPaymentDataState()) {
-    recordPtpEntity = recordPtpMomEntity;
+    paymentEntity.recordPtpEntity = recordPtpMomEntity
     on<initialCollectPaymentEvent>(_initialSetup);
     on<CollectPaymentFieldChangeEvent>(_getFieldChange);
 

@@ -4,6 +4,7 @@ import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";
 
 import "../../../../core/constants/app_strings.dart";
+import "../../../../injection_container.dart";
 import "../../../allocated_accountsync/data/repository_impl/allocated_accountsync_manager_impl.dart";
 import "../../../allocated_accountsync/data/repository_impl/allocated_accountsync_repository_impl.dart";
 import "../../../allocated_accountsync/data/repository_impl/outbound_sync_manager_impl.dart";
@@ -20,12 +21,12 @@ class CollectionDashboardBloc
   late AllocatedAccountSyncManager accountSyncManager;
   late NetworkConnectivityInfo connectivityInfo;
   late PTPMOMMasterDataRepository ptpmomMasterDataRepository;
-  late OutboundSyncManager outboundSyncManager;
+  // late OutboundSyncManager outboundSyncManager;
 
   CollectionDashboardBloc(
       {NetworkConnectivityInfo? connectivityInfo,
       AllocatedAccountSyncManager? accountSyncManager,
-      PTPMOMMasterDataRepository? ptpmomMasterDataRepository, required this.outboundSyncManager})
+      PTPMOMMasterDataRepository? ptpmomMasterDataRepository})
       : super(const CollectionDashboardDataState(
             tabIndex: 0, status: CollectionDashboardStatus.intial)) {
     this.connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo();
@@ -46,7 +47,7 @@ class CollectionDashboardBloc
 
     on<StartAccountSyncEvent>((event, emit) async {
 
-      await outboundSyncManager.execute();
+      sl<IsolateOutboundSyncManager>().executeOutbound();
 
       if (!await this.connectivityInfo.isConnected()) {
         emit(state.copyWith(

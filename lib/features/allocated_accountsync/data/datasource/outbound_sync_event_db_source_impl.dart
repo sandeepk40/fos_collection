@@ -18,6 +18,8 @@ abstract class OutboundSyncEventDBSource {
   RecordPtpDB? getPtpRecord({required String id});
 
   bool deletePtpRecord({required RecordPtpDB dbModel});
+
+  RecordPtpDB? getPaymentRecord({required String id});
 }
 
 class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
@@ -110,4 +112,9 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
   }
 
 //-------------
+
+  @override
+  RecordPtpDB? getPaymentRecord({required String id}) {
+    return realm.find<RecordPtpDB>(id);
+  }
 }

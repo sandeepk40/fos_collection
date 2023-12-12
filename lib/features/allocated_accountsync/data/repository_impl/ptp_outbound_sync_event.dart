@@ -11,11 +11,11 @@ import "../models/record_ptp_db.dart";
 import "../models/record_ptp_request_mapper.dart";
 import "outbound_sync_event.dart";
 
-class PtpOutboundSyncEvent implements OutboundSyncEvent {
+class PtpOutboundSyncEventImpl implements PtpOutboundSyncEvent {
   late RecordPtpApi _recordPtpApi;
   late OutboundSyncEventDBSource dbSource;
 
-  PtpOutboundSyncEvent(
+  PtpOutboundSyncEventImpl(
       {RecordPtpApi? recordPtpApi, required this.dbSource}) {
     _recordPtpApi = recordPtpApi ?? RecordPtpApi(CollectionNetworkClient().dio);
   }

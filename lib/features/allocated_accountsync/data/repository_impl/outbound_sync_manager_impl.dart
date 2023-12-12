@@ -1,9 +1,11 @@
 import "dart:isolate";
 
 import "package:flutter/cupertino.dart";
+import "package:get_it/get_it.dart";
 import "package:realm/realm.dart";
 
 import "../../../../core/constants/app_constants.dart";
+import "../../../../injection_container.dart";
 import "../datasource/outbound_sync_event_db_source_impl.dart";
 import "../models/outbound_sync_event_db.dart";
 import "../models/record_ptp_db.dart";
@@ -15,34 +17,57 @@ abstract class OutboundSyncManager {
   Future<void> execute();
 }
 
-class OutboundSyncManagerImpl implements OutboundSyncManager {
-  late OutboundSyncEvent ptpOutboundSyncEvent;
-  late OutboundSyncEvent paymentOutboundSyncEvent;
-  late OutboundSyncEventDBSource dbSource;
-
+class IsolateOutboundSyncManager {
   bool isStartSync = false;
 
+  Future<void> executeOutbound() async {
+    if (!isStartSync) {
+      // final receivePort = ReceivePort();
+      // await Isolate.spawn(executeOutboundStart, [sl, receivePort.sendPort]);
+      // receivePort.listen((message) {
+      //   isStartSync = false;
+      // });
+      await executeOutboundStart([sl]);
+      isStartSync = false;
+    }
+  }
+
+  Future<void> executeOutboundStart(List<dynamic> args) async {
+    // SendPort sendPort = args[1];
+    var slTemp = args[0] as GetIt;
+    OutboundSyncManager manager = slTemp<OutboundSyncManager>();
+    await manager.execute();
+    // sendPort.send(true);
+  }
+}
+
+class OutboundSyncManagerImpl implements OutboundSyncManager {
+  late PtpOutboundSyncEvent ptpOutboundSyncEvent;
+  late PaymentOutboundSyncEvent paymentOutboundSyncEvent;
+  late OutboundSyncEventDBSource dbSource;
+
+  // bool isStartSync = false;
+
   OutboundSyncManagerImpl({
-    OutboundSyncEvent? ptpOutboundSyncEvent,
-    OutboundSyncEvent? paymentOutboundSyncEvent,
+    PtpOutboundSyncEvent? ptpOutboundSyncEvent,
+    PaymentOutboundSyncEvent? paymentOutboundSyncEvent,
     required this.dbSource,
   }) {
     this.ptpOutboundSyncEvent =
-        ptpOutboundSyncEvent ?? PtpOutboundSyncEvent(dbSource: dbSource);
+        ptpOutboundSyncEvent ?? PtpOutboundSyncEventImpl(dbSource: dbSource);
     this.paymentOutboundSyncEvent = paymentOutboundSyncEvent ??
-        PaymentOutboundSyncEvent(dbSource: dbSource);
+        PaymentOutboundSyncEventImpl(dbSource: dbSource);
   }
 
+  @override
   Future<void> execute() async {
     // Synchronization is in progress
-    if (isStartSync) {
-      return;
-    }
-    isStartSync = true;
-    // final receivePort = ReceivePort();
-    // await Isolate.spawn(startedSync, receivePort.sendPort);
+    // if (isStartSync) {
+    //   return;
+    // }
+    // isStartSync = true;
     await _startedSync();
-    isStartSync = false;
+    // isStartSync = false;
   }
 
   Future<void> _startedSync() async {

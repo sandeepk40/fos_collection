@@ -28,6 +28,9 @@ import "../../../account_details/domain/entities/contact_number_entity.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
+import "../../../payment/presentation/bloc/collect_payment_bloc.dart";
+import "../../../payment/presentation/ui/collect_payment_screen.dart";
+import "../../domain/entities/record_ptp_entity.dart";
 import "../../domain/entities/record_ptp_enums.dart";
 import "../bloc/record_ptp_bloc.dart";
 import "components/fc_contact_address_widget.dart";
@@ -243,10 +246,12 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                         builder: (context, state) {
                           bool? isShowSubmit;
                           String? buttonTitle;
+                          RecordPtpEntity? recordPtpEntity;
                           if (state is RecordPtpDataState) {
                             isShowSubmit = state.isSubmitEnable;
                             buttonTitle = CommonUtils.getRecordPTPButtonTitle(
                                 state.selectDispositionEntity?.name ?? "");
+                            recordPtpEntity =context.read<RecordPtpBloc>().recordPtpMomEntity;
                           }
                           return FilledButtonWidget(
                             onButtonPress: isShowSubmit == true
@@ -255,6 +260,14 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                       case kViewSOA:
                                         break;
                                       case kProceed:
+                                          Navigator.push(
+                                          context,
+                                          MaterialPageRoute(builder: (context) =>
+                                              BlocProvider(create: (context) =>
+                                                  CollectPaymentBloc( recordPtpEntity!),
+                                            child: CollectPaymentScreen(),
+                                          ),),
+                                          );
                                         break;
                                       default:
                                         context
@@ -384,7 +397,6 @@ class _HpaNumberWidgetState extends State<HpaNumberWidget> {
     if (!widget.isFromLandingPage) {
       searchHpaNumberController.text = widget.hpaNumber;
     }
-
     return OutlinedTextFieldWidget(
       maxChars: kMaxLength15,
       isMandatory: true,

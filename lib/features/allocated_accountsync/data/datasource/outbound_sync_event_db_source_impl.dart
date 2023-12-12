@@ -53,9 +53,11 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
   @override
   bool addPtpRecord({required RecordPtpDB dbModel}) {
     try {
-      realm.write(() => realm.add(dbModel));
-      realm.write(() => realm.add(OutboundSyncEventDB(
-          dbModel.id, DatabaseConstants.ptp, DatabaseConstants.created)));
+      realm.write(() {
+        realm.add(dbModel);
+        realm.add(OutboundSyncEventDB(
+            dbModel.id, DatabaseConstants.ptp, DatabaseConstants.created));
+      });
       return true;
     } catch (err) {
       return false;

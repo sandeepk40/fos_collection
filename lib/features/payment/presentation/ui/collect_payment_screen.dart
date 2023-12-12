@@ -8,6 +8,7 @@ import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_currency_widget.dart";
+import "package:dls/widgets/text_field/outlined_text_field_date_picker_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
 import 'package:flutter/material.dart';
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -40,12 +41,36 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
       TextEditingController();
   TextEditingController receivedAmountController = TextEditingController();
   TextEditingController transactAmountController = TextEditingController();
+  TextEditingController bankNameTextcontroller = TextEditingController();
   TextEditingController amountToBeReturnedController = TextEditingController();
+  TextEditingController accountHolderNameTextController =
+      TextEditingController();
+  TextEditingController accountNumberTextController = TextEditingController();
+  TextEditingController confirmAccountNumberTextController =
+      TextEditingController();
+  TextEditingController ddChequeNumberTextController = TextEditingController();
+  TextEditingController ifscTextController = TextEditingController();
 
   @override
   void initState() {
     super.initState();
     context.read<CollectPaymentBloc>().add(initialCollectPaymentEvent());
+  }
+
+  @override
+  void dispose() {
+    overdueAmountController.dispose();
+    notesAndCoinsCollectController.dispose();
+    receivedAmountController.dispose();
+    transactAmountController.dispose();
+    amountToBeReturnedController.dispose();
+    accountHolderNameTextController.dispose();
+    accountNumberTextController.dispose();
+    confirmAccountNumberTextController.dispose();
+    ddChequeNumberTextController.dispose();
+    ifscTextController.dispose();
+    bankNameTextcontroller.dispose();
+    super.dispose();
   }
 
   @override
@@ -101,6 +126,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                 "${state.paymentEntity?.totalTransactionAmount ?? 0}";
             amountToBeReturnedController.text =
                 "${state.paymentEntity?.amountToBeRefunded ?? 0}";
+            bankNameTextcontroller.text = "HDFC Malad Branch";
             return Container(
               color: AppColors.primaryBackgroundWhite,
               child: Column(
@@ -248,22 +274,32 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                   transactAmountController:
                                       transactAmountController),
                             } else if (state.paymentEntity?.recordPtpEntity
-                                    ?.selectSubDispositionEntity?.name
-                                    .contains(kCheque) ==
-                                true) ...{
-                              ChequeInstrumentDetailsWidgets(
-                                denominationList:
-                                    state.paymentEntity?.denominationList,
-                                overdueAmountController:
-                                    overdueAmountController,
-                                notesAndCoinsCollectController:
-                                    notesAndCoinsCollectController,
-                                receivedAmountController:
-                                    receivedAmountController,
-                                transactAmountController:
+                                        ?.selectSubDispositionEntity?.name
+                                        .contains(kCheque) ==
+                                    true ||
+                                state.paymentEntity?.recordPtpEntity
+                                        ?.selectSubDispositionEntity?.name
+                                        .contains(kDD) ==
+                                    true) ...{
+                              DDChequeInstrumentDetailsWidgets(
+                                accountHolderNameTextController:
+                                    accountHolderNameTextController,
+                                accountNumberTextController:
+                                    accountNumberTextController,
+                                confirmAccountNumberTextController:
+                                    confirmAccountNumberTextController,
+                                ddChequeNumberTextController:
+                                    ddChequeNumberTextController,
+                                ifscTextController: ifscTextController,
+                                totalTransactAmountTextController:
                                     transactAmountController,
-                                amountToBeReturnedController:
-                                    amountToBeReturnedController,
+                                bankNameTextcontroller: bankNameTextcontroller,
+                                subDispositionType: state
+                                        .paymentEntity
+                                        ?.recordPtpEntity
+                                        ?.selectSubDispositionEntity
+                                        ?.name ??
+                                    "",
                               ),
                             }
                           ],
@@ -308,6 +344,7 @@ class PaymentCashWidgets extends StatelessWidget {
   TextEditingController notesAndCoinsCollectController;
   TextEditingController receivedAmountController;
   TextEditingController transactAmountController;
+
   PaymentCashWidgets({
     super.key,
     required this.denominationList,
@@ -405,73 +442,171 @@ class PaymentCashWidgets extends StatelessWidget {
   }
 }
 
-class ChequeInstrumentDetailsWidgets extends StatelessWidget {
-  final List<DenominationEntity>? denominationList;
-  TextEditingController overdueAmountController;
-  TextEditingController notesAndCoinsCollectController;
-  TextEditingController receivedAmountController;
-  TextEditingController transactAmountController;
-  TextEditingController amountToBeReturnedController;
-  ChequeInstrumentDetailsWidgets({
+class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
+  TextEditingController accountHolderNameTextController;
+  TextEditingController accountNumberTextController;
+  TextEditingController confirmAccountNumberTextController;
+  TextEditingController ddChequeNumberTextController;
+  TextEditingController ifscTextController;
+  TextEditingController totalTransactAmountTextController;
+  TextEditingController bankNameTextcontroller;
+  String subDispositionType;
+
+  DDChequeInstrumentDetailsWidgets({
     super.key,
-    required this.denominationList,
-    required this.overdueAmountController,
-    required this.notesAndCoinsCollectController,
-    required this.receivedAmountController,
-    required this.transactAmountController,
-    required this.amountToBeReturnedController,
+    required this.accountHolderNameTextController,
+    required this.accountNumberTextController,
+    required this.confirmAccountNumberTextController,
+    required this.ddChequeNumberTextController,
+    required this.ifscTextController,
+    required this.totalTransactAmountTextController,
+    required this.bankNameTextcontroller,
+    required this.subDispositionType,
   });
 
   @override
   Widget build(BuildContext context) {
     return Wrap(
       children: [
-        OutlinedTextFieldWidgetV2(
-          labelText: kAccountHolderName,
-          isMandatory: false,
-          hintText: "",
-          textEditingController: notesAndCoinsCollectController,
+        Padding(
+          padding: const EdgeInsets.all(Constants.kPadding16),
+          child: Text(
+            kInstrumentDetails,
+            style: AppFonts.georamaRegular14,
+          ),
         ),
         OutlinedTextFieldWidgetV2(
-          labelText: kAccountNumber,
-          isMandatory: false,
+          labelText: kAccountHolderName,
+          isMandatory: true,
           hintText: "",
-          textEditingController: receivedAmountController,
+          textEditingController: accountHolderNameTextController,
+        ),
+        OutlinedTextFieldWidgetV2(
+          obscureText: true,
+          obscuringCharacter: "X",
+          labelText: kAccountNumber,
+          maxChars: kMaxLength16,
+          maxLines: 1,
+          isMandatory: true,
+          hintText: "",
+          textEditingController: accountNumberTextController,
         ),
         OutlinedTextFieldWidgetV2(
           labelText: kConfirmAccountNumber,
-          isMandatory: false,
+          isMandatory: true,
           hintText: "",
-          textEditingController: transactAmountController,
+          textEditingController: confirmAccountNumberTextController,
         ),
         OutlinedTextFieldWidgetV2(
-          labelText: kChequeNumber,
-          isMandatory: false,
+          keyBoardType: TextInputType.number,
+          labelText:
+              subDispositionType.contains(kCheque) ? kChequeNumber : kDDNumber,
+          isMandatory: true,
           hintText: "",
-          textEditingController: transactAmountController,
+          textEditingController: ddChequeNumberTextController,
         ),
-        OutlinedTextFieldWidgetV2(
-          labelText: kChequeDate,
-          isMandatory: false,
-          hintText: "",
-          textEditingController: transactAmountController,
+        OutlinedTextFieldDatePickerWidget(
+          title: kChequeDate,
+          subtitle: kChequeDate,
+          isMandatory: true,
+          isEditable: true,
+          fieldLength: 12,
+          value: "12/05/2023",
+          fieldRules: [],
+          // jsonKey: JsonKey.followUpDate.name,
+          valRegex: "",
+          onChanged: (String value) {
+            context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(
+                  selectField: RecordPtpFieldSelect.calenderDate,
+                  calenderDate: value,
+                ));
+          },
         ),
-        OutlinedTextFieldWidgetV2(
-          labelText: kIFSCCode,
-          isMandatory: false,
-          hintText: "",
-          textEditingController: transactAmountController,
-        ),
-        Padding(padding: EdgeInsets.all(Constants.kPadding10)),
+        OutlinedTextFieldWidgetWithLoader(
+            isShowLoader: false, onEditingComplete: (value) {
+
+        }),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: Constants.kPadding16),
+          padding: const EdgeInsets.only(
+              left: Constants.kPadding20,
+              right: Constants.kPadding20,
+              top: Constants.kSize2),
+          child: Text(
+            bankNameTextcontroller.text,
+            style: AppFonts.georamaRegular12
+                .copyWith(color: context.getColor(AppColor.primary_grey)),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(
+              top: Constants.kPadding32,
+              bottom: Constants.kPadding10,
+              left: Constants.kPadding16,
+              right: Constants.kPadding16),
           child: Divider(
             thickness: kValueOne,
             color: context.getColor(AppColor.primary_light_grey1),
           ),
         ),
-        Padding(padding: EdgeInsets.all(Constants.kPadding10)),
+        OutlinedTextFieldWidgetV2(
+          labelText: kTotalTransactionAmount,
+          isMandatory: true,
+          hintText: "",
+          prefixText: "${kRupees} ",
+          textEditingController: totalTransactAmountTextController,
+          readOnly: true,
+          editEnabled: false,
+        ),
       ],
+    );
+  }
+}
+
+class OutlinedTextFieldWidgetWithLoader extends StatefulWidget {
+  bool isShowLoader;
+  Function(String) onEditingComplete;
+
+  OutlinedTextFieldWidgetWithLoader(
+      {required this.isShowLoader, required this.onEditingComplete});
+
+  @override
+  State<OutlinedTextFieldWidgetWithLoader> createState() =>
+      _OutlinedTextFieldWidgetWithLoaderState();
+}
+
+class _OutlinedTextFieldWidgetWithLoaderState
+    extends State<OutlinedTextFieldWidgetWithLoader> {
+  TextEditingController ifscTextController = TextEditingController();
+
+  @override
+  void dispose() {
+    ifscTextController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return OutlinedTextFieldWidgetV2(
+      labelText: kIFSCCode,
+      isMandatory: true,
+      onEditingComplete: () {
+        widget.onEditingComplete(ifscTextController.text);
+      },
+      trailingIcon: widget.isShowLoader
+          ? Center(
+              heightFactor: 1,
+              widthFactor: 1,
+              child: SizedBox(
+                height: Constants.kSize20,
+                width: Constants.kSize20,
+                child: CircularProgressIndicator(
+                  strokeWidth: Constants.kSize2,
+                ),
+              ),
+            )
+          : const IgnorePointer(),
+      hintText: "",
+      textEditingController: ifscTextController,
     );
   }
 }

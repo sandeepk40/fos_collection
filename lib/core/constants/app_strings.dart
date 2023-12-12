@@ -241,6 +241,7 @@ const String kQuickPay = "Quick pay";
 
 //Payments
 const String kDenominationDetails = "Denomination details";
+const String kInstrumentDetails = "Instrument details";
 const String kValue = "Value";
 const String kCount = "Count";
 const String kPlusAdd = "+ Add";
@@ -258,7 +259,9 @@ const String kAccountHolderName = "Account holder name";
 const String kAccountNumber = "Account number";
 const String kConfirmAccountNumber = "Confirm account number";
 const String kCheque = "Cheque";
+const String kDD = "DD";
 const String kChequeNumber = "Cheque number";
+const String kDDNumber = "DD number";
 const String kChequeDate = "Cheque date";
 const String kIFSCCode = "IFSC Code";
 
@@ -402,6 +405,7 @@ const String kBackButtonLabel = "backButton";
 const String kRaise_a_Ticket = "Raise a Ticket";
 const String kAdd_Address = "Add address";
 const String kQuickUtilities = "Quick Utilities";
+const String kRupees = "₹";
 
 const String error = "error";
 const String noContactDetailFound = "No contact details found for this account";

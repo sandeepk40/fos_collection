@@ -13,6 +13,7 @@ import "../../../../network/network_service.dart";
 import "../../data/datasource/remote/deposition_list_api.dart";
 import "../../data/model/create_pay_in_slip_request_model.dart";
 import "../../data/repository_imp/deposition_repository_impl.dart";
+import "../../domain/entities/create_pay_in_slip_entity.dart";
 import '../../domain/repositories/deposition_list_repository.dart';
 import "../../domain/entities/deposition_unbatched_payment_entity.dart";
 
@@ -21,6 +22,7 @@ part 'deposition_state.dart';
 
 class DepositionBloc extends Bloc<DepositionEvent, DepositionState> {
   DepositionUnBatchedPaymentEntity? depositionUnBatchedPaymentEntity;
+  CreatePayInSlipEntity? createPayInSlipEntity;
   late DepositionUnBatchedPaymentRepository
       depositionUnBatchedPaymentRepository;
 
@@ -31,12 +33,14 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionState> {
         DepositionRepositoryImpl(
           networkInfo: NetworkConnectivityInfo(),
           // depositionListApi: DepositionListApi(CollectionNetworkClient().dio),
-          depositionListApi: DepositionListApi(Dio(
-            BaseOptions(
-              baseUrl: "http://10.53.200.17:3001/",
-              responseType: ResponseType.json,
+          depositionListApi: DepositionListApi(
+            Dio(
+              BaseOptions(
+                baseUrl: "http://10.53.200.17:3001/",
+                responseType: ResponseType.json,
+              ),
             ),
-          )),
+          ),
         );
     on<GetDepositionUnBatchedPaymentsEvent>(
         _getDepositionUnBatchedPaymentsEvent);
@@ -81,5 +85,17 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionState> {
 
   FutureOr<void> _confirmDepositionUnBatchedPaymentsEvent(
       ConfirmDepositionUnBatchedPaymentsEvent event,
-      Emitter<DepositionState> emit) async {}
+      Emitter<DepositionState> emit) async {
+    emit(DepositionInitialState());
+    final Result<CreatePayInSlipEntity> result =
+        await depositionUnBatchedPaymentRepository
+            .createPayInSlip(event.createPayInSlipRequestModel);
+    if (result is Success<CreatePayInSlipEntity>) {
+      createPayInSlipEntity = result.data;
+      emit(CreatedPayInSlipCompletedSlipState(
+          createPayInSlipEntity: createPayInSlipEntity));
+    } else if (result is Fail) {
+      handleDepositionFailure(emit, result as Fail);
+    }
+  }
 }

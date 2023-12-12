@@ -1,13 +1,19 @@
-import "package:equatable/equatable.dart";
+import "package:json_annotation/json_annotation.dart";
+part "create_pay_in_slip_request_model.g.dart";
 
-class CreatePayInSlipRequestModel extends Equatable {
+@JsonSerializable()
+class CreatePayInSlipRequestModel {
   final String paymentMode;
   final List<int> paymentCollectionsIds;
+
+
   CreatePayInSlipRequestModel({
     required this.paymentMode,
     required this.paymentCollectionsIds,
   });
 
-  @override
-  List<Object?> get props => [paymentMode, paymentCollectionsIds];
+  factory CreatePayInSlipRequestModel.fromJson(Map<String, dynamic> json) =>
+      _$CreatePayInSlipRequestModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$CreatePayInSlipRequestModelToJson(this);
 }

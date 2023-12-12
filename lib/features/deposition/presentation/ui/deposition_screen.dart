@@ -179,6 +179,14 @@ class DepositionScreen extends StatelessWidget {
                                                 paymentCollectionsIds:
                                                     paymentCollectionsIdList)),
                                   );
+                                  //TODO: update code after integrating actual api
+                                  if (state
+                                      is CreatedPayInSlipCompletedSlipState) {
+
+                                    if (kDebugMode) {
+                                      print("******"); //TODO:
+                                    }
+                                  }
                                 },
                               ),
                             ],
@@ -189,7 +197,8 @@ class DepositionScreen extends StatelessWidget {
               ],
             );
           } else if (state is DepositionLoadingState ||
-              state is DepositionInitialState) {
+              state is DepositionInitialState ||
+              state is CreatedPayInSlipLoadingState) {
             return CustomLoadingIndicator();
           } else {
             return Center(

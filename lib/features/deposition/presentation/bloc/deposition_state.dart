@@ -31,3 +31,16 @@ class DepositionCompletedState extends DepositionState {
 
   const DepositionCompletedState({this.depositionUnBatchedPaymentEntity});
 }
+
+class CreatedPayInSlipLoadingState extends DepositionState {}
+
+class CreatedPayInSlipCompletedSlipState extends DepositionState {
+  final CreatePayInSlipEntity? createPayInSlipEntity;
+
+  @override
+  List<Object> get props => [
+        {createPayInSlipEntity}
+      ];
+
+  const CreatedPayInSlipCompletedSlipState({this.createPayInSlipEntity});
+}

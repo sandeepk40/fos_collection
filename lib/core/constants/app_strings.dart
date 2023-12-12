@@ -257,11 +257,10 @@ const String kAmountToBeReturned = "Amount to be returned";
 const String kAccountHolderName = "Account holder name";
 const String kAccountNumber = "Account number";
 const String kConfirmAccountNumber = "Confirm account number";
+const String kCheque = "Cheque";
 const String kChequeNumber = "Cheque number";
 const String kChequeDate = "Cheque date";
 const String kIFSCCode = "IFSC Code";
-
-
 
 //Address Types:
 const String kOfficeAddressType = "OFFICE";

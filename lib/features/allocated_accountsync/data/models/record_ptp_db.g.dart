@@ -32,11 +32,11 @@ class RecordPtpDB extends $RecordPtpDB
     bool? isFIRSeen,
     String? visitTypeProof,
     String? mentionText,
-    Iterable<String> vehicleImages = const [],
-    Iterable<String> insuranceClaimFormImages = const [],
-    Iterable<String> firImages = const [],
-    Iterable<String> deathCertificateImages = const [],
-    Iterable<String> visitProofImages = const [],
+    Iterable<RecordPtpFileDB> vehicleImages = const [],
+    Iterable<RecordPtpFileDB> insuranceClaimFormImages = const [],
+    Iterable<RecordPtpFileDB> firImages = const [],
+    Iterable<RecordPtpFileDB> deathCertificateImages = const [],
+    Iterable<RecordPtpFileDB> visitProofImages = const [],
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'hpaNumber', hpaNumber);
@@ -61,16 +61,20 @@ class RecordPtpDB extends $RecordPtpDB
     RealmObjectBase.set(this, 'isFIRSeen', isFIRSeen);
     RealmObjectBase.set(this, 'visitTypeProof', visitTypeProof);
     RealmObjectBase.set(this, 'mentionText', mentionText);
-    RealmObjectBase.set<RealmList<String>>(
-        this, 'vehicleImages', RealmList<String>(vehicleImages));
-    RealmObjectBase.set<RealmList<String>>(this, 'insuranceClaimFormImages',
-        RealmList<String>(insuranceClaimFormImages));
-    RealmObjectBase.set<RealmList<String>>(
-        this, 'firImages', RealmList<String>(firImages));
-    RealmObjectBase.set<RealmList<String>>(this, 'deathCertificateImages',
-        RealmList<String>(deathCertificateImages));
-    RealmObjectBase.set<RealmList<String>>(
-        this, 'visitProofImages', RealmList<String>(visitProofImages));
+    RealmObjectBase.set<RealmList<RecordPtpFileDB>>(
+        this, 'vehicleImages', RealmList<RecordPtpFileDB>(vehicleImages));
+    RealmObjectBase.set<RealmList<RecordPtpFileDB>>(
+        this,
+        'insuranceClaimFormImages',
+        RealmList<RecordPtpFileDB>(insuranceClaimFormImages));
+    RealmObjectBase.set<RealmList<RecordPtpFileDB>>(
+        this, 'firImages', RealmList<RecordPtpFileDB>(firImages));
+    RealmObjectBase.set<RealmList<RecordPtpFileDB>>(
+        this,
+        'deathCertificateImages',
+        RealmList<RecordPtpFileDB>(deathCertificateImages));
+    RealmObjectBase.set<RealmList<RecordPtpFileDB>>(
+        this, 'visitProofImages', RealmList<RecordPtpFileDB>(visitProofImages));
   }
 
   RecordPtpDB._();
@@ -185,10 +189,11 @@ class RecordPtpDB extends $RecordPtpDB
       RealmObjectBase.set(this, 'vehicleIsWith', value);
 
   @override
-  RealmList<String> get vehicleImages =>
-      RealmObjectBase.get<String>(this, 'vehicleImages') as RealmList<String>;
+  RealmList<RecordPtpFileDB> get vehicleImages =>
+      RealmObjectBase.get<RecordPtpFileDB>(this, 'vehicleImages')
+          as RealmList<RecordPtpFileDB>;
   @override
-  set vehicleImages(covariant RealmList<String> value) =>
+  set vehicleImages(covariant RealmList<RecordPtpFileDB> value) =>
       throw RealmUnsupportedSetError();
 
   @override
@@ -213,11 +218,11 @@ class RecordPtpDB extends $RecordPtpDB
       RealmObjectBase.set(this, 'isInsuranceClaimSeen', value);
 
   @override
-  RealmList<String> get insuranceClaimFormImages =>
-      RealmObjectBase.get<String>(this, 'insuranceClaimFormImages')
-          as RealmList<String>;
+  RealmList<RecordPtpFileDB> get insuranceClaimFormImages =>
+      RealmObjectBase.get<RecordPtpFileDB>(this, 'insuranceClaimFormImages')
+          as RealmList<RecordPtpFileDB>;
   @override
-  set insuranceClaimFormImages(covariant RealmList<String> value) =>
+  set insuranceClaimFormImages(covariant RealmList<RecordPtpFileDB> value) =>
       throw RealmUnsupportedSetError();
 
   @override
@@ -226,18 +231,19 @@ class RecordPtpDB extends $RecordPtpDB
   set isFIRSeen(bool? value) => RealmObjectBase.set(this, 'isFIRSeen', value);
 
   @override
-  RealmList<String> get firImages =>
-      RealmObjectBase.get<String>(this, 'firImages') as RealmList<String>;
+  RealmList<RecordPtpFileDB> get firImages =>
+      RealmObjectBase.get<RecordPtpFileDB>(this, 'firImages')
+          as RealmList<RecordPtpFileDB>;
   @override
-  set firImages(covariant RealmList<String> value) =>
+  set firImages(covariant RealmList<RecordPtpFileDB> value) =>
       throw RealmUnsupportedSetError();
 
   @override
-  RealmList<String> get deathCertificateImages =>
-      RealmObjectBase.get<String>(this, 'deathCertificateImages')
-          as RealmList<String>;
+  RealmList<RecordPtpFileDB> get deathCertificateImages =>
+      RealmObjectBase.get<RecordPtpFileDB>(this, 'deathCertificateImages')
+          as RealmList<RecordPtpFileDB>;
   @override
-  set deathCertificateImages(covariant RealmList<String> value) =>
+  set deathCertificateImages(covariant RealmList<RecordPtpFileDB> value) =>
       throw RealmUnsupportedSetError();
 
   @override
@@ -248,11 +254,11 @@ class RecordPtpDB extends $RecordPtpDB
       RealmObjectBase.set(this, 'visitTypeProof', value);
 
   @override
-  RealmList<String> get visitProofImages =>
-      RealmObjectBase.get<String>(this, 'visitProofImages')
-          as RealmList<String>;
+  RealmList<RecordPtpFileDB> get visitProofImages =>
+      RealmObjectBase.get<RecordPtpFileDB>(this, 'visitProofImages')
+          as RealmList<RecordPtpFileDB>;
   @override
-  set visitProofImages(covariant RealmList<String> value) =>
+  set visitProofImages(covariant RealmList<RecordPtpFileDB> value) =>
       throw RealmUnsupportedSetError();
 
   @override
@@ -292,7 +298,8 @@ class RecordPtpDB extends $RecordPtpDB
       SchemaProperty('contactNumber', RealmPropertyType.string, optional: true),
       SchemaProperty('isVehicleSeen', RealmPropertyType.bool, optional: true),
       SchemaProperty('vehicleIsWith', RealmPropertyType.string, optional: true),
-      SchemaProperty('vehicleImages', RealmPropertyType.string,
+      SchemaProperty('vehicleImages', RealmPropertyType.object,
+          linkTarget: 'RecordPtpFileDB',
           collectionType: RealmCollectionType.list),
       SchemaProperty('personContacted', RealmPropertyType.string,
           optional: true),
@@ -300,18 +307,75 @@ class RecordPtpDB extends $RecordPtpDB
           optional: true),
       SchemaProperty('isInsuranceClaimSeen', RealmPropertyType.bool,
           optional: true),
-      SchemaProperty('insuranceClaimFormImages', RealmPropertyType.string,
+      SchemaProperty('insuranceClaimFormImages', RealmPropertyType.object,
+          linkTarget: 'RecordPtpFileDB',
           collectionType: RealmCollectionType.list),
       SchemaProperty('isFIRSeen', RealmPropertyType.bool, optional: true),
-      SchemaProperty('firImages', RealmPropertyType.string,
+      SchemaProperty('firImages', RealmPropertyType.object,
+          linkTarget: 'RecordPtpFileDB',
           collectionType: RealmCollectionType.list),
-      SchemaProperty('deathCertificateImages', RealmPropertyType.string,
+      SchemaProperty('deathCertificateImages', RealmPropertyType.object,
+          linkTarget: 'RecordPtpFileDB',
           collectionType: RealmCollectionType.list),
       SchemaProperty('visitTypeProof', RealmPropertyType.string,
           optional: true),
-      SchemaProperty('visitProofImages', RealmPropertyType.string,
+      SchemaProperty('visitProofImages', RealmPropertyType.object,
+          linkTarget: 'RecordPtpFileDB',
           collectionType: RealmCollectionType.list),
       SchemaProperty('mentionText', RealmPropertyType.string, optional: true),
+    ]);
+  }
+}
+
+class RecordPtpFileDB extends _RecordPtpFileDB
+    with RealmEntity, RealmObjectBase, RealmObject {
+  RecordPtpFileDB(
+    String filePath,
+    String fileName, {
+    String? fileUrl,
+  }) {
+    RealmObjectBase.set(this, 'filePath', filePath);
+    RealmObjectBase.set(this, 'fileName', fileName);
+    RealmObjectBase.set(this, 'fileUrl', fileUrl);
+  }
+
+  RecordPtpFileDB._();
+
+  @override
+  String get filePath =>
+      RealmObjectBase.get<String>(this, 'filePath') as String;
+  @override
+  set filePath(String value) => RealmObjectBase.set(this, 'filePath', value);
+
+  @override
+  String get fileName =>
+      RealmObjectBase.get<String>(this, 'fileName') as String;
+  @override
+  set fileName(String value) => RealmObjectBase.set(this, 'fileName', value);
+
+  @override
+  String? get fileUrl =>
+      RealmObjectBase.get<String>(this, 'fileUrl') as String?;
+  @override
+  set fileUrl(String? value) => RealmObjectBase.set(this, 'fileUrl', value);
+
+  @override
+  Stream<RealmObjectChanges<RecordPtpFileDB>> get changes =>
+      RealmObjectBase.getChanges<RecordPtpFileDB>(this);
+
+  @override
+  RecordPtpFileDB freeze() =>
+      RealmObjectBase.freezeObject<RecordPtpFileDB>(this);
+
+  static SchemaObject get schema => _schema ??= _initSchema();
+  static SchemaObject? _schema;
+  static SchemaObject _initSchema() {
+    RealmObjectBase.registerFactory(RecordPtpFileDB._);
+    return const SchemaObject(
+        ObjectType.realmObject, RecordPtpFileDB, 'RecordPtpFileDB', [
+      SchemaProperty('filePath', RealmPropertyType.string, primaryKey: true),
+      SchemaProperty('fileName', RealmPropertyType.string),
+      SchemaProperty('fileUrl', RealmPropertyType.string, optional: true),
     ]);
   }
 }

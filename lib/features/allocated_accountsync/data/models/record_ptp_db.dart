@@ -28,18 +28,27 @@ class $RecordPtpDB {
   late bool? isVehicleSeen;
   late String? vehicleIsWith;
 
-  late List<String> vehicleImages;
+  late List<_RecordPtpFileDB> vehicleImages;
   late String? personContacted;
 
   late String? subDisposition;
 
   late bool? isInsuranceClaimSeen;
-  late List<String> insuranceClaimFormImages;
+  late List<_RecordPtpFileDB> insuranceClaimFormImages;
   late bool? isFIRSeen;
-  late List<String> firImages;
-  late List<String> deathCertificateImages;
+  late List<_RecordPtpFileDB> firImages;
+  late List<_RecordPtpFileDB> deathCertificateImages;
 
   late String? visitTypeProof;
-  late List<String> visitProofImages;
+  late List<_RecordPtpFileDB> visitProofImages;
   late String? mentionText;
+}
+
+@RealmModel()
+class _RecordPtpFileDB {
+  @PrimaryKey()
+  late String filePath;
+
+  late String fileName;
+  late String? fileUrl;
 }

@@ -15,10 +15,12 @@ class BureauHistoryEntity {
       this.writtenOff = false,
       this.suitFiledAndWilfulDefaulter = false,
       this.bureauAddress,
-      this.bureauContactDetails});
+      this.bureauContactDetails,
+      this.bureauAsOnDate});
   String? offUsLastPaymentDate;
   double? offUsLastPaymentAmount;
   String? offUsDefaultDate;
+  String? bureauAsOnDate;
   int? offUsDefaultDPD;
   String? productType;
   bool writtenOff;

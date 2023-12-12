@@ -49,6 +49,7 @@ class RecordPtpDataState extends RecordPtpState {
     List<DateTime>? ptpDateList,
     bool? noRecordFound,
     String? searchedHpaNumber,
+    bool? isSendPaymentLinkStatus,
   }) {
     return RecordPtpDataState(
       key: key ?? this.key,
@@ -125,6 +126,8 @@ class RecordPtpDataState extends RecordPtpState {
       noRecordFound: noRecordFound ?? this.noRecordFound,
       searchedHpaNumber: searchedHpaNumber ?? this.searchedHpaNumber,
       calenderDate: calenderDate ?? this.calenderDate,
+      isSendPaymentLinkStatus:
+          isSendPaymentLinkStatus ?? this.isSendPaymentLinkStatus,
     );
   }
 
@@ -185,6 +188,7 @@ class RecordPtpDataState extends RecordPtpState {
   final RecordPtpAlert? recordPtpMomAlert;
   final bool? isRequestForSupervisorVisit;
   List<DateTime>? ptpDateList;
+  bool? isSendPaymentLinkStatus;
 
   RecordPtpDataState({
     required this.key,
@@ -230,6 +234,7 @@ class RecordPtpDataState extends RecordPtpState {
     this.isRequestForSupervisorVisit,
     this.ptpDateList,
     this.calenderDate,
+    this.isSendPaymentLinkStatus,
   });
 
   @override
@@ -278,5 +283,6 @@ class RecordPtpDataState extends RecordPtpState {
         noRecordFound,
         searchedHpaNumber,
         calenderDate,
+        isSendPaymentLinkStatus
       ];
 }

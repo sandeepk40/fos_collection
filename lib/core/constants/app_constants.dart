@@ -19,8 +19,8 @@ int kPageSize = 10;
 String? loggedInUserName = "";
 final GlobalKey<NavigatorState> homeNavigatorKey =
 GlobalKey<NavigatorState>(debugLabel: "homeNavigatorKey");
-final GlobalKey<NavigatorState> ptpNavigator =
-GlobalKey<NavigatorState>(debugLabel: "ptpNavigator");
+final GlobalKey<NavigatorState> dispositionNavigatorKey =
+GlobalKey<NavigatorState>(debugLabel: "dispositionNavigatorKey");
 final GlobalKey<NavigatorState> paymentNavigatorKey =
 GlobalKey<NavigatorState>(debugLabel: "paymentNavigatorKey");
 final GlobalKey<NavigatorState> depositionNavigatorKey =

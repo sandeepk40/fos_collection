@@ -37,22 +37,15 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
   TextEditingController notesAndCoinsCollectController =  TextEditingController();
   TextEditingController receivedAmountController =  TextEditingController();
   TextEditingController transactAmountController =  TextEditingController();
+  TextEditingController amountToBeReturnedController =  TextEditingController();
 
   @override
   void initState() {
     super.initState();
     context
         .read<CollectPaymentBloc>()
-        .add(CollectPaymentFieldChangeEvent(
-      selectField: CollectPaymentEnum.denominationList,
-      denominationList: [DenominationEntity("500", 0, 0)],
-    ));
-    context
-        .read<CollectPaymentBloc>()
-        .add(CollectPaymentFieldChangeEvent(
-        selectField: CollectPaymentEnum.transactionList,
-        transactionList: [TransactionType("name", 0)]
-    ));
+        .add(initialCollectPaymentEvent());
+
   }
   @override
   Widget build(BuildContext context) {
@@ -60,7 +53,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
         key: const ValueKey("k_record_ptp_mom_scaffold"),
         appBar: AppBarFullScreenWidget(
           titleWidget: Text(
-            kRecordPtpMom,
+            kCollectPayment,
             style: AppFonts.georamaMedium16,
           ),
           centerTitle: false,
@@ -102,7 +95,8 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
             overdueAmountController.text = state.paymentEntity?.totalOverdueAmount ?? "0";
             notesAndCoinsCollectController.text = "${state.paymentEntity?.totalNoteAndCoins ?? 0}";
             receivedAmountController.text = "${state.paymentEntity?.totalReceivedAmount ?? 0}";
-            transactAmountController.text = "${state.paymentEntity?.totalTransactionAmount}" ?? "0";
+            transactAmountController.text = "${state.paymentEntity?.totalTransactionAmount ?? 0}";
+            amountToBeReturnedController.text = "${state.paymentEntity?.amountToBeRefunded ?? 0}";
             return Container(
               color: AppColors.primaryBackgroundWhite,
               child: Column(
@@ -171,7 +165,6 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                 color: context.getColor(AppColor.primary_light_grey1),
                               ),
                             ),
-
                             TransactionWidget(
                               transactionList: state.paymentEntity?.transactionList ?? [],
                               onValueChanged: (index, entity) {
@@ -185,8 +178,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                               },
                               onDeletePressed: (value) {
                                 state.paymentEntity?.transactionList?.removeWhere((item) =>
-                                item.value == value);
-
+                                item.name == value);
                                 context
                                     .read<CollectPaymentBloc>()
                                     .add(CollectPaymentFieldChangeEvent(
@@ -196,7 +188,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                               },
                               onAddPressed: (value) {
                                 state.paymentEntity?.transactionList?.add(
-                                    TransactionType("",0));
+                                    TransactionType("",0,""));
                                 context
                                     .read<CollectPaymentBloc>()
                                     .add(CollectPaymentFieldChangeEvent(
@@ -205,8 +197,6 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                 ));
                               },
                             ),
-
-                            Padding(padding: EdgeInsets.all(Constants.kPadding10)),
                             Padding(
                               padding: const EdgeInsets.symmetric(horizontal: Constants.kPadding16),
                               child: Divider(
@@ -214,13 +204,14 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                 color: context.getColor(AppColor.primary_light_grey1),
                               ),
                             ),
-
+                            if(state.paymentEntity?.paymentMode?.contains("Cash")==true)
                             PaymentCashWidgets(
                                 denominationList: state.paymentEntity?.denominationList,
                                 overdueAmountController: overdueAmountController,
                                 notesAndCoinsCollectController: notesAndCoinsCollectController,
                                 receivedAmountController: receivedAmountController,
                                 transactAmountController: transactAmountController),
+
 
                           ],
                         ),
@@ -310,6 +301,13 @@ class PaymentCashWidgets extends StatelessWidget {
             ));
           },
         ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: Constants.kPadding16),
+          child: Divider(
+            thickness: kValueOne,
+            color: context.getColor(AppColor.primary_light_grey1),
+          ),
+        ),
         OutlinedTextFieldWidgetV2(
           labelText: kTotalNotesCoins,
           isMandatory: false, hintText: "",
@@ -339,7 +337,7 @@ class PaymentCashWidgets extends StatelessWidget {
           readOnly: true,
           editEnabled: false,
         ),
-        Padding(padding: EdgeInsets.all(Constants.kPadding10)),
+        Padding(padding: EdgeInsets.all(Constants.kPadding5)),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: Constants.kPadding16),
           child: Divider(
@@ -347,7 +345,7 @@ class PaymentCashWidgets extends StatelessWidget {
             color: context.getColor(AppColor.primary_light_grey1),
           ),
         ),
-        Padding(padding: EdgeInsets.all(Constants.kPadding10)),
+        Padding(padding: EdgeInsets.all(Constants.kPadding15)),
 
       ],
     );
@@ -359,6 +357,7 @@ class ChequeInstrumentDetailsWidgets extends StatelessWidget {
   TextEditingController notesAndCoinsCollectController;
   TextEditingController receivedAmountController;
   TextEditingController transactAmountController;
+  TextEditingController amountToBeReturnedController;
   ChequeInstrumentDetailsWidgets({
     super.key,
     required this.denominationList,
@@ -366,6 +365,7 @@ class ChequeInstrumentDetailsWidgets extends StatelessWidget {
     required this.notesAndCoinsCollectController,
     required this.receivedAmountController,
     required this.transactAmountController,
+    required this.amountToBeReturnedController,
   });
 
   @override

@@ -37,7 +37,7 @@ void main() {
         mockNetworkConnectivityInfo = MockNetworkConnectivityInfo(),
         accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
           networkInfo: mockNetworkConnectivityInfo,
-          accountDetailsApi: mockAccountDetailsApi,
+          accountDetailsApi: mockAccountDetailsApi, onlineCallApi: null,
         )
       });
 

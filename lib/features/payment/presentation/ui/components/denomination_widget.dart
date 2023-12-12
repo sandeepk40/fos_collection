@@ -29,9 +29,9 @@ class DenominationWidget extends StatelessWidget {
             children: [
               Expanded(
                 child: Padding(
-                padding: const EdgeInsets.all(Constants.kPadding24),
+                padding: const EdgeInsets.all(Constants.kPadding16),
                 child: Text(
-                  kDenominationDetails, style: AppFonts.georamaRegular16,),
+                  kDenominationDetails, style: AppFonts.georamaRegular14,),
         ),
               ),
             ],

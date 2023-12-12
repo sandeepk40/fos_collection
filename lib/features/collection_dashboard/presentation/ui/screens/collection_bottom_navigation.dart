@@ -11,6 +11,8 @@ import "../../../../../core/components/section_container.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../hpa_search/presentation/bloc/hpa_search_bloc.dart";
+import "../../../../payment/presentation/ui/collect_payment_screen.dart";
+import "../../../../payment/presentation/bloc/collect_payment_bloc.dart";
 import "../../../../hpa_search/presentation/ui/hpa_search_screen.dart";
 import "../../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../../../record_ptp/presentation/ui/record_ptp_screen.dart";
@@ -110,11 +112,11 @@ class _CollectionBottomNavigationViewState
                     ),
                   ),
                   SectionContainer(
-                    navigatorKey: ptpNavigator,
+                    navigatorKey: dispositionNavigatorKey,
                     childWidget: BlocProvider(
-                      create: (context) => HpaSearchBloc(),
-                      child: HpaSearchScreen(
-                          navigationFrom: NavigationFrom.ptpMomBottomTab),
+                      create: (context) => RecordPtpBloc(),
+                      child: RecordPtpScreen(
+                      ),
                     ),
                   ),
                   SectionContainer(

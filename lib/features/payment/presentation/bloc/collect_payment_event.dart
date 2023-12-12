@@ -17,4 +17,9 @@ class CollectPaymentFieldChangeEvent extends CollectPaymentEvent{
   @override
   List<Object?> get props => [selectField,denominationList,transactionList];
 }
+class initialCollectPaymentEvent extends CollectPaymentEvent{
+  @override
+  List<Object?> get props => [];
+
+}
 

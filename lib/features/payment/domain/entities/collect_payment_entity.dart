@@ -2,6 +2,7 @@ import "dart:core";
 
 import "package:equatable/equatable.dart";
 import "package:fos_collection/features/payment/domain/entities/transaction_type_entity.dart";
+import "../../../record_ptp/domain/entities/record_ptp_entity.dart";
 import "denomination_entity.dart";
 
 class CollectionPaymentEntity extends Equatable{
@@ -9,6 +10,8 @@ class CollectionPaymentEntity extends Equatable{
   String? totalOverdueAmount = "432342";
   String? paymentMode = "Cash";
   String? mobilenumber = "";
+  int? amountToBeCollected = 0;
+  int? amountToBeReturned = 0;
   List<String>? transactionTypeDropdownList =[];
   List<TransactionType>? transactionList =[];
   List<DenominationEntity>? denominationList =[];
@@ -17,6 +20,7 @@ class CollectionPaymentEntity extends Equatable{
   int? totalTransactionAmount = 0;
   String? amountToBeRefunded = "0";
   bool? isSubmit = false;
+  RecordPtpEntity? recordPtpEntity;
   CollectionPaymentEntity({
     this.hpaNumber,
     this.totalOverdueAmount,
@@ -30,7 +34,7 @@ class CollectionPaymentEntity extends Equatable{
     this.totalTransactionAmount,
     this.amountToBeRefunded,
     this.isSubmit,
-
+    this.recordPtpEntity,
   });
 
   CollectionPaymentEntity copyWith(

@@ -6,6 +6,7 @@ import "package:flutter/cupertino.dart";
 import 'package:meta/meta.dart';
 
 import "../../../allocated_accountsync/domain/repository/ptp_mom_master_data_repository.dart";
+import "../../../record_ptp/domain/entities/record_ptp_entity.dart";
 import "../../../record_ptp/domain/entities/record_ptp_hpa_search_entity.dart";
 import "../../../record_ptp/domain/repositories/record_ptp_repository.dart";
 import "../../domain/entities/collect_payment_entity.dart";
@@ -17,32 +18,43 @@ part 'collect_payment_event.dart';
 part 'collect_payment_state.dart';
 
 class CollectPaymentBloc extends Bloc<CollectPaymentEvent, CollectPaymentDataState> {
-  CollectionPaymentEntity payentEntity = CollectionPaymentEntity();
-
-  CollectPaymentBloc({RecordPtpRepository? recordPtpMomRepository,
+  CollectionPaymentEntity paymentEntity = CollectionPaymentEntity();
+  late RecordPtpEntity recordPtpEntity;
+  CollectPaymentBloc(RecordPtpEntity recordPtpMomEntity, {RecordPtpRepository? recordPtpMomRepository,
     PTPMOMMasterDataRepository? masterDataRepositoryObj,
   }) : super(CollectPaymentDataState()) {
+    recordPtpEntity = recordPtpMomEntity;
+    on<initialCollectPaymentEvent>(_initialSetup);
     on<CollectPaymentFieldChangeEvent>(_getFieldChange);
+
+  }
+
+  FutureOr<void> _initialSetup(initialCollectPaymentEvent event,
+      Emitter<CollectPaymentDataState> emit) async {
+    paymentEntity.transactionList =[TransactionType("Installment amount", 0,"")];
+    paymentEntity.denominationList =[DenominationEntity("500", 0, 0)];
+    emit(state.copyWith(key: UniqueKey(),paymentEntity: paymentEntity));
   }
 
   FutureOr<void> _getFieldChange(CollectPaymentFieldChangeEvent event,
-      Emitter<CollectPaymentDataState> emit) async {
-    switch (event.selectField) {
-      case CollectPaymentEnum.denominationList:
-        {
-          payentEntity.denominationList = event.denominationList;
-          payentEntity.totalNoteAndCoins = payentEntity.denominationList?.fold<int>(0, (sum, item) => sum + item.quantity);
-          payentEntity.totalReceivedAmount = payentEntity.denominationList?.fold<int>(0, (sum, item) => sum + item.total);
-       break;
-        }
-      case CollectPaymentEnum.transactionList:
-        {
-          payentEntity.transactionList = event.transactionList;
-          payentEntity.totalTransactionAmount = payentEntity.transactionList?.fold<int>(0,(sum, item) => sum +  item.value);
-        break;
-        }
+        Emitter<CollectPaymentDataState> emit) async {
+      switch (event.selectField) {
+        case CollectPaymentEnum.denominationList:
+          {
+            paymentEntity.denominationList = event.denominationList;
+            paymentEntity.totalNoteAndCoins = paymentEntity.denominationList?.fold<int>(0, (sum, item) => sum + item.quantity);
+            paymentEntity.totalReceivedAmount = paymentEntity.denominationList?.fold<int>(0, (sum, item) => sum + item.total);
+
+            break;
+          }
+        case CollectPaymentEnum.transactionList:
+          {
+            paymentEntity.transactionList = event.transactionList;
+            paymentEntity.amountToBeCollected = paymentEntity.transactionList?.fold<int>(0,(sum, item) => sum +  item.value) ?? 0;
+            break;
+          }
+      }
+      emit(state.copyWith(key: UniqueKey(),paymentEntity: paymentEntity));
     }
-    emit(state.copyWith(key: UniqueKey(),paymentEntity: payentEntity));
-  }
 
 }

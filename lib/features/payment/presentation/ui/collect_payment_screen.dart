@@ -316,7 +316,6 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                         CollectPaymentDataState>(
                       builder: (context, state) {
                         bool? isShowSubmit = state.isSubmitEnable;
-
                         return FilledButtonWidget(
                           onButtonPress: isShowSubmit == true
                               ? () {
@@ -464,6 +463,14 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
     required this.subDispositionType,
   });
 
+  void updateDataChangeEvent(BuildContext context,
+      CollectPaymentEnum collectPaymentEnum, String value) {
+    context.read<CollectPaymentBloc>().add(CollectPaymentFieldChangeEvent(
+          selectField: CollectPaymentEnum.accountHolderName,
+          selectedFieldValue: value,
+        ));
+  }
+
   @override
   Widget build(BuildContext context) {
     return Wrap(
@@ -478,6 +485,10 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
         OutlinedTextFieldWidgetV2(
           labelText: kAccountHolderName,
           isMandatory: true,
+          onEditingComplete: () {
+            updateDataChangeEvent(context, CollectPaymentEnum.accountHolderName,
+                accountHolderNameTextController.text);
+          },
           hintText: "",
           textEditingController: accountHolderNameTextController,
         ),
@@ -487,6 +498,10 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
           labelText: kAccountNumber,
           maxChars: kMaxLength16,
           maxLines: 1,
+          onEditingComplete: () {
+            updateDataChangeEvent(context, CollectPaymentEnum.accountNumber,
+                accountNumberTextController.text);
+          },
           isMandatory: true,
           hintText: "",
           textEditingController: accountNumberTextController,
@@ -494,6 +509,12 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
         OutlinedTextFieldWidgetV2(
           labelText: kConfirmAccountNumber,
           isMandatory: true,
+          onEditingComplete: () {
+            updateDataChangeEvent(
+                context,
+                CollectPaymentEnum.confirmAccountNumber,
+                confirmAccountNumberTextController.text);
+          },
           hintText: "",
           textEditingController: confirmAccountNumberTextController,
         ),
@@ -502,6 +523,10 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
           labelText:
               subDispositionType.contains(kCheque) ? kChequeNumber : kDDNumber,
           isMandatory: true,
+          onEditingComplete: () {
+            updateDataChangeEvent(context, CollectPaymentEnum.ddChequeNumber,
+                ddChequeNumberTextController.text);
+          },
           hintText: "",
           textEditingController: ddChequeNumberTextController,
         ),
@@ -511,21 +536,20 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
           isMandatory: true,
           isEditable: true,
           fieldLength: 12,
-          value: "12/05/2023",
+          value: "",
           fieldRules: [],
           // jsonKey: JsonKey.followUpDate.name,
           valRegex: "",
           onChanged: (String value) {
-            context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(
-                  selectField: RecordPtpFieldSelect.calenderDate,
-                  calenderDate: value,
-                ));
+            updateDataChangeEvent(
+                context, CollectPaymentEnum.calenderDate, value);
           },
         ),
         OutlinedTextFieldWidgetWithLoader(
-            isShowLoader: false, onEditingComplete: (value) {
-
-        }),
+            isShowLoader: false,
+            onEditingComplete: (value) {
+              updateDataChangeEvent(context, CollectPaymentEnum.ifsc, value);
+            }),
         Padding(
           padding: const EdgeInsets.only(
               left: Constants.kPadding20,

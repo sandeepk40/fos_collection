@@ -26,7 +26,6 @@ class CollectPaymentBloc extends Bloc<CollectPaymentEvent, CollectPaymentDataSta
     paymentEntity.recordPtpEntity = recordPtpMomEntity;
     on<initialCollectPaymentEvent>(_initialSetup);
     on<CollectPaymentFieldChangeEvent>(_getFieldChange);
-
   }
 
   FutureOr<void> _initialSetup(initialCollectPaymentEvent event,
@@ -44,13 +43,46 @@ class CollectPaymentBloc extends Bloc<CollectPaymentEvent, CollectPaymentDataSta
             paymentEntity.denominationList = event.denominationList;
             paymentEntity.totalNoteAndCoins = paymentEntity.denominationList?.fold<int>(0, (sum, item) => sum + item.quantity);
             paymentEntity.totalReceivedAmount = paymentEntity.denominationList?.fold<int>(0, (sum, item) => sum + item.total);
-
             break;
           }
         case CollectPaymentEnum.transactionList:
           {
             paymentEntity.transactionList = event.transactionList;
             paymentEntity.amountToBeCollected = paymentEntity.transactionList?.fold<int>(0,(sum, item) => sum +  item.value) ?? 0;
+            break;
+          }
+        case CollectPaymentEnum.accountHolderName:
+          {
+            paymentEntity.accountHolderName = event.selectedFieldValue;
+            break;
+          }
+        case CollectPaymentEnum.accountNumber:
+          {
+            paymentEntity.accountNumber = event.selectedFieldValue;
+            break;
+          }
+        case CollectPaymentEnum.confirmAccountNumber:
+          {
+            paymentEntity.confirmAccountNumber = event.selectedFieldValue;
+            break;
+          }
+        case CollectPaymentEnum.ddChequeNumber:
+          {
+            if(paymentEntity.recordPtpEntity!.selectSubDispositionEntity!.name.contains(kCheque)){
+              paymentEntity.chequeNumber = event.selectedFieldValue;
+            }else if(paymentEntity.recordPtpEntity!.selectSubDispositionEntity!.name.contains(kDD)){
+              paymentEntity.ddNumber = event.selectedFieldValue;
+            }
+            break;
+          }
+        case CollectPaymentEnum.ifsc:
+          {
+            paymentEntity.ifsc = event.selectedFieldValue;
+            break;
+          }
+        case CollectPaymentEnum.calenderDate:
+          {
+            paymentEntity.calenderDate = event.selectedFieldValue;
             break;
           }
       }

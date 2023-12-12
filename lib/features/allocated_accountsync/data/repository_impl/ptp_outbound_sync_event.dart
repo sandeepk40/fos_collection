@@ -42,7 +42,7 @@ class PtpOutboundSyncEventImpl implements PtpOutboundSyncEvent {
         dbSource.updateSyncEvent(
           id: id,
           syncStatus: DatabaseConstants.completed,
-          syncError: result.data.recordPtpMomResponseData?.message,
+          syncError: null,
         );
       } else if (result is Fail) {
         if (result.errorCode == "error") {

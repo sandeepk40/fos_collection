@@ -29,7 +29,7 @@ class CoBorrowerGuarantorWidget extends StatelessWidget {
         break;
     }
 
-    return coBorrowerGuarantorList != null
+    return coBorrowerGuarantorList != null || coBorrowerGuarantorList!.isNotEmpty
         ? ListView.builder(
             shrinkWrap: true,
             itemCount: coBorrowerGuarantorList?.length,

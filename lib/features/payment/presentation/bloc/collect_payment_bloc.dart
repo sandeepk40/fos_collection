@@ -22,7 +22,7 @@ class CollectPaymentBloc extends Bloc<CollectPaymentEvent, CollectPaymentDataSta
   CollectPaymentBloc(RecordPtpEntity recordPtpMomEntity, {RecordPtpRepository? recordPtpMomRepository,
     PTPMOMMasterDataRepository? masterDataRepositoryObj,
   }) : super(CollectPaymentDataState()) {
-    paymentEntity.recordPtpEntity = recordPtpMomEntity
+    paymentEntity.recordPtpEntity = recordPtpMomEntity;
     on<initialCollectPaymentEvent>(_initialSetup);
     on<CollectPaymentFieldChangeEvent>(_getFieldChange);
 

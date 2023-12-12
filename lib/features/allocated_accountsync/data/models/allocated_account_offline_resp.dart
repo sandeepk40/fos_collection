@@ -187,8 +187,8 @@ class AllocatedAccountOfflineModel {
   @JsonKey(name: "legalInitiated", defaultValue: false)
   final bool? legalInitiated;
 
-  @JsonKey(name: "aic", defaultValue: false)
-  final double? afc;
+  @JsonKey(name: "aic", defaultValue: 0.0)
+  final double? aic;
 
   @JsonKey(name: "vehicleRegNumber", defaultValue: "")
   final String? vehicleRegNumber;
@@ -239,7 +239,7 @@ class AllocatedAccountOfflineModel {
       this.disposalLossAmount,
       this.newAllocation,
       this.legalInitiated,
-      this.afc,
+      this.aic,
       this.vehicleRegNumber});
 
   factory AllocatedAccountOfflineModel.fromJson(Map<String, dynamic> json) =>

@@ -15,10 +15,10 @@ AllocatedAccountRespModel _$AllocatedAccountRespModelFromJson(
           : AllocatedAccountDataResp.fromJson(
               json['data'] as Map<String, dynamic>),
       errorCode: json['errorCode'] as String? ?? '',
-      errorResponse: json['errorMessages'] == null
+      errorResponse: json['errorResponse'] == null
           ? null
           : ErrorResponse.fromJson(
-              json['errorMessages'] as Map<String, dynamic>),
+              json['errorResponse'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$AllocatedAccountRespModelToJson(
@@ -27,7 +27,7 @@ Map<String, dynamic> _$AllocatedAccountRespModelToJson(
       'status': instance.status,
       'data': instance.data,
       'errorCode': instance.errorCode,
-      'errorMessages': instance.errorResponse,
+      'errorResponse': instance.errorResponse,
     };
 
 AllocatedAccountDataResp _$AllocatedAccountDataRespFromJson(
@@ -70,6 +70,7 @@ AllocatedAccountModel _$AllocatedAccountModelFromJson(
       disposalLossAmount:
           (json['disposalLossAmount'] as num?)?.toDouble() ?? 0.0,
       disposalLossDate: json['disposalLossDate'] as String? ?? '',
+      allocatedUser: json['allocatedUser'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$AllocatedAccountModelToJson(
@@ -93,4 +94,5 @@ Map<String, dynamic> _$AllocatedAccountModelToJson(
       'currentDPD': instance.currentDPD,
       'accountStatus': instance.accountStatus,
       'disposalLossDate': instance.disposalLossDate,
+      'allocatedUser': instance.allocatedUser,
     };

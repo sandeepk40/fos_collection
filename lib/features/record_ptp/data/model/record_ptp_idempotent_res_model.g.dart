@@ -15,10 +15,10 @@ RecordPtpIdempotentIdResponseModel _$RecordPtpIdempotentIdResponseModelFromJson(
           : RecordPtpIdempotentIdResponseData.fromJson(
               json['data'] as Map<String, dynamic>),
       errorCode: json['errorCode'] as String? ?? '',
-      errorResponse: json['errorMessages'] == null
+      errorResponse: json['errorResponse'] == null
           ? null
           : ErrorResponse.fromJson(
-              json['errorMessages'] as Map<String, dynamic>),
+              json['errorResponse'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$RecordPtpIdempotentIdResponseModelToJson(
@@ -27,7 +27,7 @@ Map<String, dynamic> _$RecordPtpIdempotentIdResponseModelToJson(
       'status': instance.status,
       'data': instance.data,
       'errorCode': instance.errorCode,
-      'errorMessages': instance.errorResponse,
+      'errorResponse': instance.errorResponse,
     };
 
 RecordPtpIdempotentIdResponseData _$RecordPtpIdempotentIdResponseDataFromJson(

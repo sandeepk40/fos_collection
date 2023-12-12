@@ -14,10 +14,10 @@ AccountDetailsResponseModel _$AccountDetailsResponseModelFromJson(
           ? null
           : AccountData.fromJson(json['data'] as Map<String, dynamic>),
       errorCode: json['errorCode'] as String? ?? '',
-      errorResponse: json['errorMessages'] == null
+      errorResponse: json['errorResponse'] == null
           ? null
           : ErrorResponse.fromJson(
-              json['errorMessages'] as Map<String, dynamic>),
+              json['errorResponse'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$AccountDetailsResponseModelToJson(
@@ -26,7 +26,7 @@ Map<String, dynamic> _$AccountDetailsResponseModelToJson(
       'status': instance.status,
       'data': instance.accountData,
       'errorCode': instance.errorCode,
-      'errorMessages': instance.errorResponse,
+      'errorResponse': instance.errorResponse,
     };
 
 AccountData _$AccountDataFromJson(Map<String, dynamic> json) => AccountData(
@@ -368,6 +368,7 @@ Map<String, dynamic> _$BureauHistoryToJson(BureauHistory instance) =>
 VehicleDetails _$VehicleDetailsFromJson(Map<String, dynamic> json) =>
     VehicleDetails(
       serialNumber: json['serialNumber'] as String? ?? '',
+      makeAndModel: json['vehicleMakeAndModel'] as String? ?? '',
       rcUpdated: json['rcUpdated'] as bool? ?? false,
       vehicleColour: json['vehicleColour'] as String? ?? '',
       vehicleManufacturingYear: json['vehicleManufacturingYear'] as int? ?? 0,
@@ -376,6 +377,7 @@ VehicleDetails _$VehicleDetailsFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$VehicleDetailsToJson(VehicleDetails instance) =>
     <String, dynamic>{
       'serialNumber': instance.serialNumber,
+      'vehicleMakeAndModel': instance.makeAndModel,
       'rcUpdated': instance.rcUpdated,
       'vehicleColour': instance.vehicleColour,
       'vehicleManufacturingYear': instance.vehicleManufacturingYear,

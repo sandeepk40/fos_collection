@@ -1,6 +1,7 @@
 import "package:dio/dio.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/account_details/data/datasource/remote/account_details_api.dart";
+import "package:fos_collection/features/account_details/data/datasource/remote/online_call_api.dart";
 import "package:fos_collection/features/account_details/data/model/account_details_request_model.dart";
 import "package:fos_collection/features/account_details/data/model/account_details_response_model.dart";
 import "package:fos_collection/features/account_details/data/model/payment_history_request_model.dart";
@@ -22,6 +23,10 @@ class MockAccountDetailsApi extends Mock implements AccountDetailsApi {
   MockAccountDetailsApi(MockDio mockDio);
 }
 
+class MockOnlineCallApi extends Mock implements OnlineCallApi {
+  MockOnlineCallApi(MockDio mockDio);
+}
+
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {}
 
@@ -29,6 +34,7 @@ class MockDio extends Mock implements Dio {}
 
 void main() {
   late MockAccountDetailsApi mockAccountDetailsApi;
+  late MockOnlineCallApi onlineCallApi;
   late AccountDetailsRepositoryImpl accountDetailsRepositoryImpl;
   late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
   late MockDio mockDio;
@@ -40,6 +46,7 @@ void main() {
         accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
           networkInfo: mockNetworkConnectivityInfo,
           accountDetailsApi: mockAccountDetailsApi,
+          onlineCallApi: MockOnlineCallApi(mockDio),
         )
       });
 
@@ -160,6 +167,7 @@ void main() {
               constitution: "",
               entityName: ""),
           bureauHistory: BureauHistory(
+              bureauAsOnDate: "",
               productType: "",
               offUsDefaultDate: "",
               offUsDefaultDPD: 0,

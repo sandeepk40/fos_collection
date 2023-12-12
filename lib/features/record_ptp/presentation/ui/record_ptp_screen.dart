@@ -41,6 +41,7 @@ import "components/textarea_with_character_count.dart";
 import "package:localization/localization.dart";
 import "../../../widgets/custom_dialog_box_widget.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
+import "view_soa_screen.dart";
 // import "package:MF_FOS/utilities/global_variables.dart";
 
 class RecordPtpScreen extends StatefulWidget {
@@ -256,6 +257,12 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                 ? () {
                                     switch (buttonTitle) {
                                       case kViewSOA:
+                                        collectionGlobalNavigatorKey
+                                            .currentState
+                                            ?.push(MaterialPageRoute(
+                                                builder: (context) {
+                                          return ViewSOAScreen();
+                                        }));
                                         break;
                                       case kProceed:
                                         if (disposition == kSendPaymentLink) {
@@ -284,8 +291,8 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                     child: Center(
                       child: ImageViewWidget(
                         asset: AppAsset.circular_loader,
-                        height: 60,
-                        width: 60,
+                        height: Constants.kSize60,
+                        width: Constants.kSize60,
                       ),
                     ),
                   )

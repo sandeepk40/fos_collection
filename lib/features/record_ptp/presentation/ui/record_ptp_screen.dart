@@ -1176,9 +1176,17 @@ class VehicleImageWidget extends StatelessWidget {
         title: kVehicleImage,
         subTitle: kCaptureAdditionalVehicleImages,
         toolTiptext: kVehicleTooltip,
-        isCameraOnly: state.selectDispositionEntity?.name == kSendPaymentLink
-            ? true
-            : false,
+        isCameraOnly: (state.selectModeOfContact == kVisit &&
+                ((state.selectDispositionEntity?.name == kCanNotPay &&
+                        state.selectSubDispositionEntity?.name ==
+                            kCustomerExpired) ||
+                    ((state.selectDispositionEntity?.name == kCanNotPay ||
+                            state.selectDispositionEntity?.name ==
+                                kWillNotPay) &&
+                        state.selectSubDispositionEntity?.name ==
+                            kInsuranceClaimPending)))
+            ? false
+            : true,
         imageList: state.selectedVehicleImages,
         onCaptureSuccess: (imageList) {
           context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(

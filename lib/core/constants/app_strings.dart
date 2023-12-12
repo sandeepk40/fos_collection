@@ -244,7 +244,6 @@ const String kValue = "Value";
 const String kCount = "Count";
 const String kPlusAdd = "+ Add";
 
-
 //Address Types:
 const String kOfficeAddressType = "OFFICE";
 const String kPermanentAddressType = "PERMANENT";
@@ -322,6 +321,16 @@ const String kDueDayAscending = "Due day (Ascending)";
 const String kAgeingHighToLow = "Ageing (High to low)";
 const String kTotalOverdueAmountHighToLow =
     "Total Overdue Amount (High to low)";
+/*
+ "Due date (Ascending)": "Duedate",
+    "Due day (Ascending)": "Dueday",
+    "Ageing (High to low)": "Ageing",
+    "Total Overdue Amount (High to low)": "TotalOverdueAmt"
+ */
+const String kDueDateAscendingSort = "Duedate";
+const String kDueDayAscendingSort = "Dueday";
+const String kAgeingHighToLowSort = "Ageing";
+const String kTotalOverdueAmountHighToLowSort = "TotalOverdueAmt";
 
 const String kMapKeyCollectionStatus = "CollectionStatus";
 const String kMapKeyAgeing = "Ageing";

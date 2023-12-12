@@ -26,27 +26,28 @@ import "components/denomination_widget.dart";
 import "components/transaction_widget.dart";
 
 class CollectPaymentScreen extends StatefulWidget {
-  const CollectPaymentScreen({super.key,});
+  const CollectPaymentScreen({
+    super.key,
+  });
 
   @override
   State<CollectPaymentScreen> createState() => _CollectPaymentScreenState();
 }
 
 class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
-  TextEditingController overdueAmountController =  TextEditingController();
-  TextEditingController notesAndCoinsCollectController =  TextEditingController();
-  TextEditingController receivedAmountController =  TextEditingController();
-  TextEditingController transactAmountController =  TextEditingController();
-  TextEditingController amountToBeReturnedController =  TextEditingController();
+  TextEditingController overdueAmountController = TextEditingController();
+  TextEditingController notesAndCoinsCollectController =
+      TextEditingController();
+  TextEditingController receivedAmountController = TextEditingController();
+  TextEditingController transactAmountController = TextEditingController();
+  TextEditingController amountToBeReturnedController = TextEditingController();
 
   @override
   void initState() {
     super.initState();
-    context
-        .read<CollectPaymentBloc>()
-        .add(initialCollectPaymentEvent());
-
+    context.read<CollectPaymentBloc>().add(initialCollectPaymentEvent());
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -71,7 +72,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
               // if (state.selectModeOfContact?.isNotEmpty ?? false) {
               // _onBackButtonPopup();
               // } else {
-               Navigator.of(context).pop();
+              Navigator.of(context).pop();
               // }
             },
           ),
@@ -88,15 +89,18 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
           ],
         ),
         body: BlocConsumer<CollectPaymentBloc, CollectPaymentDataState>(
-          listener: (context, state) {
-
-          },
+          listener: (context, state) {},
           builder: (context, state) {
-            overdueAmountController.text = state.paymentEntity?.recordPtpEntity?.hpaNumberEntity?.overDueAmount ?? "0";
-            notesAndCoinsCollectController.text = "${state.paymentEntity?.totalNoteAndCoins ?? 0}";
-            receivedAmountController.text = "${state.paymentEntity?.totalReceivedAmount ?? 0}";
-            transactAmountController.text = "${state.paymentEntity?.totalTransactionAmount ?? 0}";
-            amountToBeReturnedController.text = "${state.paymentEntity?.amountToBeRefunded ?? 0}";
+            overdueAmountController.text =
+                state.paymentEntity?.totalOverdueAmount ?? "0";
+            notesAndCoinsCollectController.text =
+                "${state.paymentEntity?.totalNoteAndCoins ?? 0}";
+            receivedAmountController.text =
+                "${state.paymentEntity?.totalReceivedAmount ?? 0}";
+            transactAmountController.text =
+                "${state.paymentEntity?.totalTransactionAmount ?? 0}";
+            amountToBeReturnedController.text =
+                "${state.paymentEntity?.amountToBeRefunded ?? 0}";
             return Container(
               color: AppColors.primaryBackgroundWhite,
               child: Column(
@@ -133,86 +137,135 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                             ),
                             OutlinedTextFieldWidgetV2(
                               labelText: kTotalOverdueAmount,
-                              isMandatory: false, hintText: "",
+                              isMandatory: false,
+                              hintText: "",
                               textEditingController: overdueAmountController,
                               inputText: "12123123",
                               readOnly: true,
                               editEnabled: false,
-                              trailingIcon: Icon(FOSIcons.info_blue, color: AppColors.secondaryBlue,),
+                              trailingIcon: Icon(
+                                FOSIcons.info_blue,
+                                color: AppColors.secondaryBlue,
+                              ),
                             ),
-
-                            DropdownWidget(dropdownItems: [state.paymentEntity?.recordPtpEntity?.selectSubDispositionEntity?.name ?? ""],
-                              selectedItem: state.paymentEntity?.recordPtpEntity?.selectSubDispositionEntity?.name ?? "",
+                            DropdownWidget(
+                              dropdownItems: [
+                                state.paymentEntity?.recordPtpEntity
+                                        ?.selectSubDispositionEntity?.name ??
+                                    ""
+                              ],
+                              selectedItem: state.paymentEntity?.recordPtpEntity
+                                      ?.selectSubDispositionEntity?.name ??
+                                  "",
                               labelText: kPaymentMode,
                               jsonKey: "FC_PaymentMode",
                               isEditable: false,
                               isMandatory: true,
-                              onDropDownSelection: (p0) {},),
-
-                            DropdownWidget(dropdownItems: ["9890473764"],
+                              onDropDownSelection: (p0) {},
+                            ),
+                            DropdownWidget(
+                              dropdownItems: ["9890473764"],
                               selectedItem: "9890473764",
                               labelText: kMobileNo,
                               jsonKey: "FC_MobileNo",
                               isEditable: false,
                               isMandatory: true,
-                              onDropDownSelection: (p0) {},),
-
-                            Padding(padding: EdgeInsets.all(Constants.kPadding10)),
+                              onDropDownSelection: (p0) {},
+                            ),
                             Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: Constants.kPadding16),
+                                padding: EdgeInsets.all(Constants.kPadding10)),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: Constants.kPadding16),
                               child: Divider(
                                 thickness: kValueOne,
-                                color: context.getColor(AppColor.primary_light_grey1),
+                                color: context
+                                    .getColor(AppColor.primary_light_grey1),
                               ),
                             ),
                             TransactionWidget(
-                              transactionList: state.paymentEntity?.transactionList ?? [],
+                              transactionList:
+                                  state.paymentEntity?.transactionList ?? [],
                               onValueChanged: (index, entity) {
-                                state.paymentEntity?.transactionList?[index] = entity;
+                                state.paymentEntity?.transactionList?[index] =
+                                    entity;
                                 context
                                     .read<CollectPaymentBloc>()
                                     .add(CollectPaymentFieldChangeEvent(
-                                  selectField: CollectPaymentEnum.transactionList,
-                                  transactionList: state.paymentEntity?.transactionList,
-                                ));
+                                      selectField:
+                                          CollectPaymentEnum.transactionList,
+                                      transactionList:
+                                          state.paymentEntity?.transactionList,
+                                    ));
                               },
                               onDeletePressed: (value) {
-                                state.paymentEntity?.transactionList?.removeWhere((item) =>
-                                item.name == value);
+                                state.paymentEntity?.transactionList
+                                    ?.removeWhere((item) => item.name == value);
                                 context
                                     .read<CollectPaymentBloc>()
                                     .add(CollectPaymentFieldChangeEvent(
-                                  selectField: CollectPaymentEnum.transactionList,
-                                  transactionList: state.paymentEntity?.transactionList,
-                                ));
+                                      selectField:
+                                          CollectPaymentEnum.transactionList,
+                                      transactionList:
+                                          state.paymentEntity?.transactionList,
+                                    ));
                               },
                               onAddPressed: (value) {
-                                state.paymentEntity?.transactionList?.add(
-                                    TransactionType("",0,""));
+                                state.paymentEntity?.transactionList
+                                    ?.add(TransactionType("", 0, ""));
                                 context
                                     .read<CollectPaymentBloc>()
                                     .add(CollectPaymentFieldChangeEvent(
-                                  selectField: CollectPaymentEnum.denominationList,
-                                  transactionList: state.paymentEntity?.transactionList,
-                                ));
+                                      selectField:
+                                          CollectPaymentEnum.denominationList,
+                                      transactionList:
+                                          state.paymentEntity?.transactionList,
+                                    ));
                               },
                             ),
                             Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: Constants.kPadding16),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: Constants.kPadding16),
                               child: Divider(
                                 thickness: kValueOne,
-                                color: context.getColor(AppColor.primary_light_grey1),
+                                color: context
+                                    .getColor(AppColor.primary_light_grey1),
                               ),
                             ),
-                            if(state.paymentEntity?.recordPtpEntity?.selectSubDispositionEntity?.name.contains("Cash")==true)
-                            PaymentCashWidgets(
-                                denominationList: state.paymentEntity?.denominationList,
-                                overdueAmountController: overdueAmountController,
-                                notesAndCoinsCollectController: notesAndCoinsCollectController,
-                                receivedAmountController: receivedAmountController,
-                                transactAmountController: transactAmountController),
-
-
+                            if (state.paymentEntity?.recordPtpEntity
+                                    ?.selectSubDispositionEntity?.name
+                                    .contains("Cash") ==
+                                true) ...{
+                              PaymentCashWidgets(
+                                  denominationList:
+                                      state.paymentEntity?.denominationList,
+                                  overdueAmountController:
+                                      overdueAmountController,
+                                  notesAndCoinsCollectController:
+                                      notesAndCoinsCollectController,
+                                  receivedAmountController:
+                                      receivedAmountController,
+                                  transactAmountController:
+                                      transactAmountController),
+                            } else if (state.paymentEntity?.recordPtpEntity
+                                    ?.selectSubDispositionEntity?.name
+                                    .contains(kCheque) ==
+                                true) ...{
+                              ChequeInstrumentDetailsWidgets(
+                                denominationList:
+                                    state.paymentEntity?.denominationList,
+                                overdueAmountController:
+                                    overdueAmountController,
+                                notesAndCoinsCollectController:
+                                    notesAndCoinsCollectController,
+                                receivedAmountController:
+                                    receivedAmountController,
+                                transactAmountController:
+                                    transactAmountController,
+                                amountToBeReturnedController:
+                                    amountToBeReturnedController,
+                              ),
+                            }
                           ],
                         ),
                       ),
@@ -223,17 +276,18 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                         left: Constants.kPadding20,
                         right: Constants.kPadding20,
                         bottom: Constants.kPadding20),
-                    child: BlocBuilder<CollectPaymentBloc, CollectPaymentDataState>(
+                    child: BlocBuilder<CollectPaymentBloc,
+                        CollectPaymentDataState>(
                       builder: (context, state) {
                         bool? isShowSubmit = state.isSubmitEnable;
 
                         return FilledButtonWidget(
                           onButtonPress: isShowSubmit == true
                               ? () {
-                            context
-                                .read<RecordPtpBloc>()
-                                .add(RecordPtpFieldSubmitEvent());
-                          }
+                                  context
+                                      .read<RecordPtpBloc>()
+                                      .add(RecordPtpFieldSubmitEvent());
+                                }
                               : null,
                           title: kSubmit,
                         );
@@ -244,13 +298,12 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
               ),
             );
           },
-        )
-    );
+        ));
   }
 }
 
 class PaymentCashWidgets extends StatelessWidget {
-  List<DenominationEntity>? denominationList =[];
+  List<DenominationEntity>? denominationList = [];
   TextEditingController overdueAmountController;
   TextEditingController notesAndCoinsCollectController;
   TextEditingController receivedAmountController;
@@ -275,30 +328,28 @@ class PaymentCashWidgets extends StatelessWidget {
             context
                 .read<CollectPaymentBloc>()
                 .add(CollectPaymentFieldChangeEvent(
-              selectField: CollectPaymentEnum.denominationList,
-              denominationList: denominationList,
-            ));
+                  selectField: CollectPaymentEnum.denominationList,
+                  denominationList: denominationList,
+                ));
           },
           onDeletePressed: (value) {
-            denominationList?.removeWhere((item) =>
-            item.value == value);
+            denominationList?.removeWhere((item) => item.value == value);
 
             context
                 .read<CollectPaymentBloc>()
                 .add(CollectPaymentFieldChangeEvent(
-              selectField: CollectPaymentEnum.denominationList,
-              denominationList: denominationList,
-            ));
+                  selectField: CollectPaymentEnum.denominationList,
+                  denominationList: denominationList,
+                ));
           },
           onAddPressed: (value) {
-            denominationList?.add(
-                DenominationEntity(value, 0, 0));
+            denominationList?.add(DenominationEntity(value, 0, 0));
             context
                 .read<CollectPaymentBloc>()
                 .add(CollectPaymentFieldChangeEvent(
-              selectField: CollectPaymentEnum.denominationList,
-              denominationList: denominationList,
-            ));
+                  selectField: CollectPaymentEnum.denominationList,
+                  denominationList: denominationList,
+                ));
           },
         ),
         Padding(
@@ -310,29 +361,32 @@ class PaymentCashWidgets extends StatelessWidget {
         ),
         OutlinedTextFieldWidgetV2(
           labelText: kTotalNotesCoins,
-          isMandatory: false, hintText: "",
+          isMandatory: false,
+          hintText: "",
           textEditingController: notesAndCoinsCollectController,
           readOnly: true,
           editEnabled: false,
         ),
         OutlinedTextFieldWidgetV2(
           labelText: kTotalReceivedAmount,
-          isMandatory: false, hintText: "",
+          isMandatory: false,
+          hintText: "",
           textEditingController: receivedAmountController,
           readOnly: true,
           editEnabled: false,
         ),
         OutlinedTextFieldWidgetV2(
           labelText: kTotalTransactionAmount,
-          isMandatory: false, hintText: "",
+          isMandatory: false,
+          hintText: "",
           textEditingController: transactAmountController,
           readOnly: true,
           editEnabled: false,
         ),
-
         OutlinedTextFieldWidgetV2(
           labelText: kAmountToBeReturned,
-          isMandatory: false, hintText: "",
+          isMandatory: false,
+          hintText: "",
           textEditingController: transactAmountController,
           readOnly: true,
           editEnabled: false,
@@ -350,6 +404,7 @@ class PaymentCashWidgets extends StatelessWidget {
     );
   }
 }
+
 class ChequeInstrumentDetailsWidgets extends StatelessWidget {
   final List<DenominationEntity>? denominationList;
   TextEditingController overdueAmountController;
@@ -371,36 +426,40 @@ class ChequeInstrumentDetailsWidgets extends StatelessWidget {
   Widget build(BuildContext context) {
     return Wrap(
       children: [
-
         OutlinedTextFieldWidgetV2(
           labelText: kAccountHolderName,
-          isMandatory: false, hintText: "",
+          isMandatory: false,
+          hintText: "",
           textEditingController: notesAndCoinsCollectController,
         ),
         OutlinedTextFieldWidgetV2(
           labelText: kAccountNumber,
-          isMandatory: false, hintText: "",
+          isMandatory: false,
+          hintText: "",
           textEditingController: receivedAmountController,
         ),
         OutlinedTextFieldWidgetV2(
           labelText: kConfirmAccountNumber,
-          isMandatory: false, hintText: "",
+          isMandatory: false,
+          hintText: "",
           textEditingController: transactAmountController,
         ),
-
         OutlinedTextFieldWidgetV2(
           labelText: kChequeNumber,
-          isMandatory: false, hintText: "",
+          isMandatory: false,
+          hintText: "",
           textEditingController: transactAmountController,
         ),
         OutlinedTextFieldWidgetV2(
           labelText: kChequeDate,
-          isMandatory: false, hintText: "",
+          isMandatory: false,
+          hintText: "",
           textEditingController: transactAmountController,
         ),
         OutlinedTextFieldWidgetV2(
           labelText: kIFSCCode,
-          isMandatory: false, hintText: "",
+          isMandatory: false,
+          hintText: "",
           textEditingController: transactAmountController,
         ),
         Padding(padding: EdgeInsets.all(Constants.kPadding10)),
@@ -412,9 +471,7 @@ class ChequeInstrumentDetailsWidgets extends StatelessWidget {
           ),
         ),
         Padding(padding: EdgeInsets.all(Constants.kPadding10)),
-
       ],
     );
   }
 }
-

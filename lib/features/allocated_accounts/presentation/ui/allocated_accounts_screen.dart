@@ -6,6 +6,7 @@ import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:fos_collection/features/allocated_accounts/presentation/ui/components/contact_list_bottom_sheet.dart";
 import "../../../../core/components/custom_loading_indicator.dart";
 import "../../../../core/components/no_data_found_widget.dart";
 import "../../../../core/components/search_widget.dart";
@@ -116,8 +117,16 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
   Widget build(BuildContext context) {
     return BlocConsumer<AllocatedAccountsBloc,
         AllocatedAccountsWithFilterDataState>(listener: (context, state) {
-      if (state.status == AllocatedAccountsStatus.failure) {
-        context.showSnackBarView("Error");
+      if (state.status == AllocatedAccountsStatus.failure ||
+          state.status == AllocatedAccountsStatus.callFailure) {
+        context.showSnackBarView(
+            state.onlineCallResponseModel?.messages?.first ?? "Error");
+      }
+      if (state.status == AllocatedAccountsStatus.noDataFound) {
+        context.showSnackBarView(state.errorMessage.toString());
+      }
+      if (state.status == AllocatedAccountsStatus.contactListBottomSheet) {
+        showContactListBottomSheet(context, state.contactNumberListEntity);
       }
     }, builder: (context, state) {
       if (state.status == AllocatedAccountsStatus.initial ||
@@ -265,6 +274,25 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
     return NetworkConnectivityInfo().isConnected();
   }
 
+  void showContactListBottomSheet(
+      BuildContext allocatedScreenContext, List<ContactNumberEntity> contactNumberListEntity) {
+    showModalBottomSheet(
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(15), topRight: Radius.circular(15)),
+      ),
+      context: allocatedScreenContext,
+      builder: (context) {
+        return BlocProvider.value(
+          value: BlocProvider.of<AllocatedAccountsBloc>(allocatedScreenContext),
+          child:ContactListBottomSheet(
+            contactNumberListEntity: contactNumberListEntity,
+          ),
+        );
+      },
+    );
+  }
+
   @override
   void dispose() {
     _scrollController.dispose();
@@ -302,8 +330,13 @@ class AllocatedAccountsListWidget extends StatelessWidget {
                         hpaNumber: listAccounts[index].loanAccountNumber);
                   }));
                 },
-                onCallIconTap: (){
-
+                onCallIconTap: () {
+                  if(listAccounts[index].contactNumberList != null){
+                    context.read<AllocatedAccountsBloc>().add(
+                        DecideOnlineCallEvent(
+                            contactNumberEntity:
+                            listAccounts[index].contactNumberList!));
+                  }
                 },
               );
             } else if (loadMore) {

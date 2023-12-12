@@ -1,7 +1,9 @@
 import "dart:async";
 import "package:equatable/equatable.dart";
 import "package:bloc/bloc.dart";
+import "package:url_launcher/url_launcher.dart";
 import "../../../../core/constants/app_strings.dart";
+import "../../../account_details/data/model/online_call_response_model.dart";
 import "../../../account_filter/data/datasource/local/allocated_accounts_filters_db_datasource.dart";
 import "../../../account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
 import "../../../account_filter/data/repository_imp/allocated_accounts_filters_repository_impl.dart";
@@ -36,6 +38,8 @@ class AllocatedAccountsBloc
   String? searchText;
   List<CategoryEntity> filterMasterList = [];
   List<SubCategoryEntity> selectedCollectionStatusList = [];
+  List<ContactNumberEntity> contactNumberListEntity = [];
+  OnlineCallResponseModel? callResponseModel;
 
   AllocatedAccountsBloc(
       [AllocatedAccountsRepository? accountListingRepo,
@@ -59,6 +63,90 @@ class AllocatedAccountsBloc
     on<UpdateSelectedCollectionChipEvent>(_onCollectionChipTapped);
     on<UpdateDataOnApplyFilterEvent>(_onApplyFilterDataUpdateEvent);
     on<FilterRefreshEvent>(_onFilterRefreshEvent);
+    on<DecideOnlineCallEvent>(_decideOnlineCall);
+    on<MultipleContactsCallEvent>(_onlineCall);
+  }
+
+  FutureOr<void> _onlineCall(MultipleContactsCallEvent event,
+      Emitter<AllocatedAccountsWithFilterDataState> emit) async {
+    await _selectOnlineOfflineCallType(event.selectedContactNumber, emit);
+  }
+
+  FutureOr<void> _decideOnlineCall(DecideOnlineCallEvent event,
+      Emitter<AllocatedAccountsWithFilterDataState> emit) async {
+    if (checkForNumberOfContacts(event.contactNumberEntity) == 1) {
+      var selectedValue;
+      selectedValue = event.contactNumberEntity
+          .firstWhere((element) => element.contactNumber?.isNotEmpty == true)
+          .contactNumber;
+      if (event.contactNumberEntity
+          .any((element) => element.invalidContactNumber ?? false)) {
+        contactNumberListEntity.clear();
+        var primaryContact = event.contactNumberEntity.firstWhere((element) =>
+            element.primaryBorrowerContactNumberType == kPrimaryNumber);
+        var alternateContact = event.contactNumberEntity.firstWhere((element) =>
+            element.primaryBorrowerContactNumberType == kAlternateNumber);
+        if (primaryContact.contactNumber?.isNotEmpty ?? false) {
+          contactNumberListEntity.add(primaryContact);
+        }
+        if (alternateContact.contactNumber?.isNotEmpty ?? false) {
+          contactNumberListEntity.add(alternateContact);
+        }
+        _updateFilterAndAllocatedAccountsData(
+            emit, AllocatedAccountsStatus.contactListBottomSheet);
+        return;
+      }
+      await _selectOnlineOfflineCallType(selectedValue, emit);
+    } else if (checkForNumberOfContacts(event.contactNumberEntity) > 1) {
+      contactNumberListEntity.clear();
+      List<ContactNumberEntity> tempContactList = [];
+      tempContactList.add(event.contactNumberEntity.firstWhere((element) =>
+          element.primaryBorrowerContactNumberType == kPrimaryNumber));
+      tempContactList.add(event.contactNumberEntity.firstWhere((element) =>
+          element.primaryBorrowerContactNumberType == kAlternateNumber));
+      contactNumberListEntity.addAll(tempContactList);
+      _updateFilterAndAllocatedAccountsData(
+          emit, AllocatedAccountsStatus.contactListBottomSheet);
+    } else {
+      emit(state.copyWith(
+          errorMessage: noContactDetailFound,
+          status: AllocatedAccountsStatus.noDataFound));
+    }
+  }
+
+  int checkForNumberOfContacts(List<ContactNumberEntity> contactNumberEntity) {
+    int contactCount = 0;
+    for (var list in contactNumberEntity) {
+      if (list.contactNumber?.isNotEmpty == true) {
+        contactCount++;
+      }
+    }
+    return contactCount;
+  }
+
+  FutureOr<void> _selectOnlineOfflineCallType(String contactNumber,
+      Emitter<AllocatedAccountsWithFilterDataState> emit) async {
+    var networkInfo = await getNetworkStatus();
+    if (networkInfo == false) {
+      var parsedUrl = Uri.parse(kPhoneCallAction + contactNumber);
+      await launchUrl(parsedUrl);
+    } else {
+      await _onlineCallClick(contactNumber, emit);
+    }
+  }
+
+  FutureOr<void> _onlineCallClick(String customerNumber,
+      Emitter<AllocatedAccountsWithFilterDataState> emit) async {
+    //emit(state.copyWith(status: AllocatedAccountsStatus.loading));
+    callResponseModel = await accountListingRepository.requestOnlineCall(
+        customerNumber: customerNumber);
+    if (callResponseModel?.status?.toLowerCase() != error) {
+      _updateFilterAndAllocatedAccountsData(
+          emit, AllocatedAccountsStatus.success);
+    } else {
+      _updateFilterAndAllocatedAccountsData(
+          emit, AllocatedAccountsStatus.callFailure);
+    }
   }
 
   //Page Load first event
@@ -190,7 +278,9 @@ class AllocatedAccountsBloc
       Emitter<AllocatedAccountsWithFilterDataState> emit,
       AllocatedAccountsStatus status,
       {bool isSearchEnabled = false,
-      String searchText = ""}) async {
+      String searchText = "",
+      String contactNumber = "",
+      String errorMessage = ""}) async {
     FilterCategoryEntity listItemSort = FilterCategoryEntity(
         categoryName: AllocatedAccountsConstants.kSortBy,
         filterCategoryType: FilterCategoryType.sort);
@@ -219,7 +309,11 @@ class AllocatedAccountsBloc
         isSearched: isSearchEnabled,
         status: status,
         loadMore: loadMoreStatus,
-        searchText: searchText));
+        searchText: searchText,
+        contactNumber: contactNumber,
+        contactNumberListEntity: contactNumberListEntity,
+        onlineCallResponseModel: callResponseModel,
+        errorMessage: errorMessage));
   }
 
   void _updateMasterFilterListFromCollectionChips(
@@ -415,5 +509,9 @@ class AllocatedAccountsBloc
         }
       }
     }
+  }
+
+  Future<bool> getNetworkStatus() async {
+    return NetworkConnectivityInfo().isConnected();
   }
 }

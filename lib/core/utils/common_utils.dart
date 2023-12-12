@@ -10,7 +10,6 @@ import "../../features/allocated_accounts/allocated_accounts_constants.dart";
 import "package:intl/intl.dart";
 
 class CommonUtils {
-
   static RiskType getRiskType(String riskRating) {
     switch (riskRating.toLowerCase()) {
       case AllocatedAccountsConstants.kVeryLowRisk:
@@ -194,6 +193,11 @@ class CommonUtils {
       kHaveYouSeenVehicle,
     ];
 
+    uiControls[kCollectPayment + kVisitText] = [
+      kAddComments,
+      kHaveYouSeenVehicle,
+    ];
+
     uiControls[kSendPaymentLink + kCallText] = [
       kAddComments,
     ];
@@ -324,6 +328,8 @@ class CommonUtils {
       case kPaymentDoneByCustomer:
         return kViewSOA;
       case kSendPaymentLink:
+        return kProceed;
+      case kCollectPayment:
         return kProceed;
       default:
         return kSubmit;

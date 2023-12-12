@@ -8,6 +8,7 @@ import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../core/components/no_data_found_widget.dart";
 import "../../../../core/components/search_widget_component.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
@@ -96,31 +97,12 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
             },
             builder: (context, state) {
               if (state.noRecordFound == true) {
-                return Column(
-                  children: [
-                    Image.asset(
-                      context.getAsset(AppAsset.no_data_found_img),
-                      package: "dls",
-                    ),
-                    Expanded(
-                      key: ValueKey("k_NoRecordFound"),
-                      child: Center(
-                        child: Text.rich(
-                          TextSpan(
-                            text: kNoResultsFoundFor,
-                            style: AppFonts.georamaRegular16,
-                            children: <InlineSpan>[
-                              TextSpan(
-                                text: " '${state.searchedHpaNumber}'",
-                                style: AppFonts.georamaSemiBold16,
-                              ),
-                            ],
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
-                    ),
-                  ],
+                return Center(
+                  key: ValueKey("k_NoRecordFound"),
+                  child: NoDataFoundWidget(
+                    noDataWidgetKey: const ValueKey("k_NoRecordFound"),
+                    searchText: state.searchedHpaNumber,
+                  ),
                 );
               } else {
                 if (state.hpaSearchStatus == HpaSearchStatus.loading) {

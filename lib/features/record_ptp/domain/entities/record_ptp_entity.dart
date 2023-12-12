@@ -187,6 +187,12 @@ class RecordPtpEntity with EquatableMixin {
         selectPersonContactedEntity != null &&
         selectSubDispositionEntity != null) {
       return RecordPtpWhichForm.sendPaymentLinkVisit;
+    } else if (selectModeOfContact == kVisit &&
+        selectDispositionEntity != null &&
+        selectDispositionEntity!.name == kCollectPayment &&
+        selectPersonContactedEntity != null &&
+        selectSubDispositionEntity != null) {
+      return RecordPtpWhichForm.collectPaymentVisit;
     }
 
     return null;
@@ -439,6 +445,21 @@ class RecordPtpEntity with EquatableMixin {
         data["comments"] = comments ?? "";
         break;
       case RecordPtpWhichForm.sendPaymentLinkVisit:
+        data["personContacted"] = selectPersonContactedEntity?.name ?? "";
+        data["subDisposition"] = selectSubDispositionEntity?.name ?? "";
+        data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
+        data["comments"] = comments ?? "";
+        data["isVehicleSeen"] =
+            selectedVehicleSeenOption == kYes ? true : false;
+        if (selectedVehicleSeenOption == kYes) {
+          data["vehicleIsWith"] = selectVehicleWithEntity?.name ?? "";
+          if (selectedVehicleImages.isNotEmpty) {
+            data["vehicleImage"] =
+                CommonUtils.convertImagesToBase64(selectedVehicleImages);
+          }
+        }
+        break;
+      case RecordPtpWhichForm.collectPaymentVisit:
         data["personContacted"] = selectPersonContactedEntity?.name ?? "";
         data["subDisposition"] = selectSubDispositionEntity?.name ?? "";
         data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";

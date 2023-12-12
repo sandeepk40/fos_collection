@@ -243,8 +243,11 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                         builder: (context, state) {
                           bool? isShowSubmit;
                           String? buttonTitle;
+                          String? disposition;
                           if (state is RecordPtpDataState) {
                             isShowSubmit = state.isSubmitEnable;
+                            disposition =
+                                state.selectDispositionEntity?.name ?? "";
                             buttonTitle = CommonUtils.getRecordPTPButtonTitle(
                                 state.selectDispositionEntity?.name ?? "");
                           }
@@ -255,6 +258,9 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                       case kViewSOA:
                                         break;
                                       case kProceed:
+                                        if (disposition == kSendPaymentLink) {
+                                        } else if (disposition ==
+                                            kCollectPayment) {}
                                         break;
                                       default:
                                         context
@@ -1163,6 +1169,9 @@ class VehicleImageWidget extends StatelessWidget {
         title: kVehicleImage,
         subTitle: kCaptureAdditionalVehicleImages,
         toolTiptext: kVehicleTooltip,
+        isCameraOnly: state.selectDispositionEntity?.name == kSendPaymentLink
+            ? true
+            : false,
         imageList: state.selectedVehicleImages,
         onCaptureSuccess: (imageList) {
           context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(

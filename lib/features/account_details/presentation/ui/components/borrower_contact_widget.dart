@@ -14,8 +14,14 @@ import "custom_radio_button.dart";
 class BorrowerContactWidget extends StatefulWidget {
   final BorrowerDetailsEntity borrowerDetailsEntity;
   final ContactActionItemType actionItemType;
+  final Function? onCallButtonTapped;
 
-  BorrowerContactWidget(this.borrowerDetailsEntity, this.actionItemType);
+  BorrowerContactWidget(
+      {Key? key,
+      required this.borrowerDetailsEntity,
+      required this.actionItemType,
+      this.onCallButtonTapped})
+      : super(key: key);
 
   @override
   BorrowerContactWidgetState createState() =>
@@ -65,7 +71,113 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
         // TODO: Handle this case.
         break;
     }
-    return BlocConsumer<AccountDetailsBloc, AccountDetailsState>(
+    return Wrap(
+      children: [
+        Padding(
+            padding: const EdgeInsets.fromLTRB(10, 25, 10, 25),
+            child: Text(
+              kSelectAContact,
+              style: TextStyle(
+                  color: context.getColor(AppColor.primary_black),
+                  fontWeight: FontWeight.w600,
+                  fontSize: 18),
+            )),
+        CustomRadioButton(
+          actualValue: mobile_number,
+          label: "$kPrimaryContact\n\n$mobile_number",
+          fontSize: 18.0,
+          group: selectedValue,
+          radioColor: context.getColor(AppColor.primary_black),
+          textColor: context.getColor(AppColor.primary_black),
+          onPressed: () => {
+            setState(() {
+              selectedValue = mobile_number;
+            })
+          },
+        ),
+        Visibility(
+            visible: borrowerDetailsEntity.contactNumbers
+                    ?.firstWhere(
+                        (element) => element.phoneNumber == mobile_number)
+                    .isContactNumberValid ==
+                true,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.warning,
+                  color: AppColors.darkErrorRed,
+                ),
+                Text(
+                  kWrongContactNumber,
+                  style: TextStyle(
+                      color: AppColors.darkErrorRed,
+                      fontWeight: FontWeight.bold),
+                )
+              ],
+            )),
+        const Padding(
+          padding: const EdgeInsets.all(10.0),
+          child: Divider(
+            thickness: 1,
+            color: kLightGreyColor,
+          ),
+        ),
+        CustomRadioButton(
+          actualValue: alt_mobile_number,
+          label: "$kAlternateContact\n\n$alt_mobile_number",
+          fontSize: 18.0,
+          group: selectedValue,
+          radioColor: context.getColor(AppColor.primary_black),
+          textColor: context.getColor(AppColor.primary_black),
+          onPressed: () => {
+            setState(() {
+              selectedValue = alt_mobile_number;
+            })
+          },
+        ),
+        Visibility(
+            visible: borrowerDetailsEntity.contactNumbers
+                    ?.firstWhere(
+                        (element) => element.phoneNumber == mobile_number)
+                    .isContactNumberValid ==
+                true,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.warning,
+                  color: AppColors.darkErrorRed,
+                ),
+                Text(
+                  kWrongContactNumber,
+                  style: TextStyle(
+                      color: AppColors.darkErrorRed,
+                      fontWeight: FontWeight.bold),
+                )
+              ],
+            )),
+        Padding(
+          padding: const EdgeInsets.all(10.0),
+          child: SizedBox(
+            width: double.infinity,
+            child: CustomButton(
+              borderColor: kLightGreyColor,
+              label: buttonText,
+              style: TextStyle(color: context.getColor(AppColor.primary_white)),
+              backgroundColor: MaterialStateColor.resolveWith(
+                  (states) => context.getColor(AppColor.primary_black)),
+              onPressed: () {
+                if (selectedValue.isNotEmpty) {
+                  widget.onCallButtonTapped!();
+                }
+              },
+            ),
+          ),
+        ),
+      ],
+    );
+    /* return BlocConsumer<AccountDetailsBloc, AccountDetailsState>(
         listener: (context, state) {
       if (state is SelectedCustomerNumber) {
         if (state.actionType == ContactActionItemType.call) {
@@ -75,106 +187,8 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
         }
       }
     }, builder: (context, state) {
-      return Wrap(
-        children: [
-          Padding(
-              padding: const EdgeInsets.fromLTRB(10, 25, 10, 25),
-              child: Text(
-                kSelectAContact,
-                style: TextStyle(
-                    color: context.getColor(AppColor.primary_black),
-                    fontWeight: FontWeight.w600,
-                    fontSize: 18),
-              )),
-          CustomRadioButton(
-            actualValue: mobile_number,
-            label:
-                "$kPrimaryContact\n\n$mobile_number",
-            fontSize: 18.0,
-            group: selectedValue,
-            radioColor: context.getColor(AppColor.primary_black),
-            textColor: context.getColor(AppColor.primary_black),
-            onPressed: () => {
-              setState(() {
-                selectedValue = mobile_number;
-              })
-            },
-          ),
-          Visibility(
-              visible: borrowerDetailsEntity.contactNumbers?.firstWhere((element) => element.phoneNumber ==  mobile_number)
-                  .isContactNumberValid == true,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.warning,
-                    color: AppColors.darkErrorRed,
-                  ),
-                  Text(
-                    kWrongContactNumber,
-                    style: TextStyle(
-                        color: AppColors.darkErrorRed,
-                        fontWeight: FontWeight.bold),
-                  )
-                ],
-              )),
-          const Padding(
-            padding: const EdgeInsets.all(10.0),
-            child: Divider(
-              thickness: 1,
-              color: kLightGreyColor,
-            ),
-          ),
-          CustomRadioButton(
-            actualValue: alt_mobile_number,
-            label:
-                "$kAlternateContact\n\n$alt_mobile_number",
-            fontSize: 18.0,
-            group: selectedValue,
-            radioColor: context.getColor(AppColor.primary_black),
-            textColor: context.getColor(AppColor.primary_black),
-            onPressed: () => {
-              setState(() {
-                selectedValue = alt_mobile_number;
-              })
-            },
-          ),
-          Visibility(
-              visible: borrowerDetailsEntity.contactNumbers?.firstWhere((element) => element.phoneNumber ==  mobile_number)
-                  .isContactNumberValid == true,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.warning,
-                    color: AppColors.darkErrorRed,
-                  ),
-                  Text(
-                    kWrongContactNumber,
-                    style: TextStyle(
-                        color: AppColors.darkErrorRed,
-                        fontWeight: FontWeight.bold),
-                  )
-                ],
-              )),
-          Padding(
-            padding: const EdgeInsets.all(10.0),
-            child: SizedBox(
-              width: double.infinity,
-              child: CustomButton(
-                borderColor: kLightGreyColor,
-                label: buttonText,
-                style:
-                    TextStyle(color: context.getColor(AppColor.primary_white)),
-                backgroundColor: MaterialStateColor.resolveWith(
-                    (states) => context.getColor(AppColor.primary_black)),
-                onPressed: doAction,
-              ),
-            ),
-          ),
-        ],
-      );
-    });
+
+    });*/
   }
 
   Future<void> doAction() async {

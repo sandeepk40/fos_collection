@@ -181,7 +181,7 @@ class _TransactionRowState extends State<_TransactionRow> {
           ),
           Padding(
             padding: EdgeInsets.only(top: 8, bottom: 8, right: Constants.kPadding24),
-            child: TextButton(
+            child: Text(
               kAdd,
               style: AppFonts.georamaSemiBold16.copyWith(
                 color: context.getColor(AppColor.secondary_blue),

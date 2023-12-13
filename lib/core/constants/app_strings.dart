@@ -432,7 +432,6 @@ const String kCurrentNACHMandateStatus = "Current NACH Mandate Status";
 const String kLastReceiptIssuedMobileNo = "Last Receipt Issued Mobile No.";
 const String kReceiptNo = "Receipt no.";
 const String kMode = "Mode";
-const String kMobileNo = "MObile no.";
 const String kPrintReceipt = "Print receipt";
 const String kResendReceipt = "Resend receipt";
 const String kFail = "failure";

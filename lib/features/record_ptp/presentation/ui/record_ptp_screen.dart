@@ -249,8 +249,9 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                           String? disposition;
                           if (state is RecordPtpDataState) {
                             isShowSubmit = state.isSubmitEnable;
-                            hpaNo=state.hpaNumberEntity;
-                            contactNo=state.contactEntities.elementAt(0).phoneNumber;
+                            hpaNo=state.searchedHpaNumber;
+                           // contactNo=state.contactEntities.elementAt(0).phoneNumber;
+                            contactNo='9786543452';
                             disposition =
                                 state.selectDispositionEntity?.name ?? "";
                             buttonTitle = CommonUtils.getRecordPTPButtonTitle(

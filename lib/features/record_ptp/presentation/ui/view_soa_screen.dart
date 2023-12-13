@@ -1,9 +1,13 @@
+import "dart:convert";
+import "dart:typed_data";
+
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:flutter/material.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
+import "package:flutter_inappwebview/flutter_inappwebview.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 
 class ViewSOAScreen extends StatelessWidget {
@@ -14,8 +18,8 @@ class ViewSOAScreen extends StatelessWidget {
     required this.empCode,
   }) : super(key: key);
   final Function? submitButtonTapped;
-  final String contractNo;
-  final String empCode;
+  final String? contractNo;
+  final String? empCode;
 
   @override
   Widget build(BuildContext context) {
@@ -54,9 +58,7 @@ class ViewSOAScreen extends StatelessWidget {
                   }
               ),
               onWebViewCreated: (controller) {
-                if(controller.hashCode){
 
-                }
               },
             ),
           ),

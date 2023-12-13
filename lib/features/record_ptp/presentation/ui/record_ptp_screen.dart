@@ -261,7 +261,15 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                             .currentState
                                             ?.push(MaterialPageRoute(
                                                 builder: (context) {
-                                          return ViewSOAScreen();
+                                          return BlocProvider(
+                                            create: (context) =>
+                                                RecordPtpBloc(),
+                                            child: ViewSOAScreen(
+                                                submitButtonTapped: () {
+                                              context.read<RecordPtpBloc>().add(
+                                                  RecordPtpFieldSubmitEvent());
+                                            }),
+                                          );
                                         }));
                                         break;
                                       case kProceed:

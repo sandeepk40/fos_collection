@@ -7,7 +7,8 @@ import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 
 class ViewSOAScreen extends StatelessWidget {
-  const ViewSOAScreen({super.key});
+  const ViewSOAScreen({super.key, this.submitButtonTapped});
+  final Function? submitButtonTapped;
 
   @override
   Widget build(BuildContext context) {
@@ -32,15 +33,24 @@ class ViewSOAScreen extends StatelessWidget {
           },
         ),
       ),
-      body: Padding(
-        padding: const EdgeInsets.only(
-            left: Constants.kPadding20,
-            right: Constants.kPadding20,
-            bottom: Constants.kPadding20),
-        child: FilledButtonWidget(
-          onButtonPress: () {},
-          title: kSubmit,
-        ),
+      body: Column(
+        children: [
+          Expanded(
+            child: SizedBox(),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(
+                left: Constants.kPadding20,
+                right: Constants.kPadding20,
+                bottom: Constants.kPadding20),
+            child: FilledButtonWidget(
+              onButtonPress: () {
+                submitButtonTapped!();
+              },
+              title: kSubmit,
+            ),
+          ),
+        ],
       ),
     );
   }

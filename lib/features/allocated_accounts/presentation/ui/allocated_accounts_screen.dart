@@ -7,10 +7,7 @@ import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../core/components/custom_loading_indicator.dart";
-import "../../../../core/components/no_data_found_widget.dart";
 import "../../../../core/components/search_widget.dart";
-import "../../../../core/constants/allocated_accounts_widget_keys.dart";
-import "../../../../core/constants/app_constants.dart";
 import "../../../account_filter/domain/entities/category_entity.dart";
 import "../../../../core/extensions/context_extensions.dart";
 import "../../../account_details/presentation/ui/accounts_details_screen.dart";
@@ -30,7 +27,8 @@ class AllocatedAccountsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: BlocProvider(
-        create: (context) => AllocatedAccountsBloc(),
+        create: (context) =>
+            AllocatedAccountsBloc()..add(GetAllocatedAccountsEvent()),
         child: const AllocatedAccountsView(),
       ),
     );
@@ -50,7 +48,6 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
   @override
   void initState() {
     super.initState();
-    context.read<AllocatedAccountsBloc>().add(GetAllocatedAccountsEvent());
     _scrollController.addListener(_loadMoreData);
   }
 
@@ -84,9 +81,6 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
 
   Widget showSearchWidget() {
     return SearchWidget(
-      searchTextMaxLength: AllocatedAccountsConstants.kMaxLength15,
-      searchFieldHintText: AllocatedAccountsConstants.kSearchFieldHintText,
-      searchRegXText: AllocatedAccountsConstants.kSearchRegXText,
       onClickSearchIcon: (searchText) {
         context
             .read<AllocatedAccountsBloc>()
@@ -139,7 +133,6 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
               state.isSearched
                   ? IgnorePointer()
                   : IconButton(
-                      key: AllocatedAccountsWidgetKeys.mainSearchKey,
                       icon: Icon(
                         FOSIcons.search_icon,
                         size: Constants.kSize16,
@@ -165,7 +158,6 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
             ],
             leadingIcon: IconButton(
               icon: Icon(
-                key: AllocatedAccountsWidgetKeys.searchResultBackKey,
                 FOSIcons.back_icon,
                 size: Constants.kSize16,
                 color: context.getColor(AppColor.primary_dark_grey),
@@ -218,7 +210,6 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
               Visibility(
                   visible: state.isSearched && state.listAccounts.isNotEmpty,
                   child: Padding(
-                    key: AllocatedAccountsWidgetKeys.searchResultKey,
                     padding: EdgeInsets.only(
                         top: Constants.kPadding20,
                         // left: Constants.kPadding10,
@@ -232,7 +223,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                           TextSpan(
                             text:
                                 "${AllocatedAccountsConstants.AllocatedAccountSearchResultText2} ${state.searchText}",
-                            style: Theme.of(context).textTheme.bodyLarge,
+                            style: Theme.of(context).textTheme.labelLarge,
                           ),
                         ],
                       ),
@@ -243,18 +234,14 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
               (state.status == AllocatedAccountsStatus.filterSearchLoading)
                   ? Expanded(child: const CustomLoadingIndicator())
                   : (state.listAccounts.isNotEmpty)
-                      ? Expanded(
-                          child: AllocatedAccountsListWidget(
-                              listAccounts: state.listAccounts,
-                              scrollController: _scrollController,
-                              loadMore: state.loadMore),
-                        )
+                      ? AllocatedAccountsListWidget(
+                          listAccounts: state.listAccounts,
+                          scrollController: _scrollController,
+                          loadMore: state.loadMore)
                       : (state.status == AllocatedAccountsStatus.searchStarted)
                           ? IgnorePointer()
-                          : Expanded(
-                              child: NoDataFoundWidget(
-                                searchText: state.searchText,
-                              ),
+                          : _NoDataFoundWidget(
+                              searchText: state.searchText,
                             ),
             ],
           ),
@@ -287,31 +274,63 @@ class AllocatedAccountsListWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView.builder(
-      shrinkWrap: true,
-      controller: scrollController,
-      itemCount: listAccounts.length,
-      padding: EdgeInsets.only(bottom: 24),
-      itemBuilder: (BuildContext context, int index) {
-        if (index < listAccounts.length) {
-          return AllocatedAccountCard(
-            accountListingEntity: listAccounts[index],
-            onTapCard: () {
-              collectionGlobalNavigatorKey.currentState
-                  ?.push(MaterialPageRoute(builder: (context) {
-                return AccountDetailsScreen(
-                    hpaNumber: listAccounts[index].loanAccountNumber);
-              }));
-            },
-          );
-        } else if (loadMore) {
-          return const Center(
-            child: CircularProgressIndicator(),
-          );
-        } else {
-          return IgnorePointer(); // Placeholder at the end
-        }
-      },
+    return Expanded(
+      child: ListView.builder(
+        controller: scrollController,
+        itemCount:
+            listAccounts.length + AllocatedAccountsConstants.kDefaultValueOne,
+        itemBuilder: (BuildContext context, int index) {
+          if (index < listAccounts.length) {
+            return AllocatedAccountCard(
+              accountName: listAccounts[index].accountName,
+              loanAccountNumber: listAccounts[index].loanAccountNumber,
+              amount: listAccounts[index].amount,
+              currentDemand: listAccounts[index].currentDemand,
+              riskType: listAccounts[index].riskType,
+              dDate: listAccounts[index].dDate,
+              ccReferred: listAccounts[index].ccReferred,
+              openingDPD: listAccounts[index].openingDPD,
+              currentDPD: listAccounts[index].currentDPD,
+              lastEmiDate: listAccounts[index].lastEmiDate,
+              caseType: listAccounts[index].caseType,
+              riskRatingText: listAccounts[index].riskRatingText,
+              riskRatingColor: listAccounts[index].riskRatingColor,
+              onTapCard: () {
+                Navigator.push(context, MaterialPageRoute(builder: (context) {
+                  return AccountDetailsScreen(
+                      hpaNumber: listAccounts[index].loanAccountNumber);
+                }));
+              },
+            );
+          } else if (loadMore) {
+            return const Center(
+              child: CircularProgressIndicator(),
+            );
+          } else {
+            return Container(); // Placeholder at the end
+          }
+        },
+      ),
+    );
+  }
+}
+
+class _NoDataFoundWidget extends StatelessWidget {
+  final String? searchText;
+  const _NoDataFoundWidget({this.searchText});
+
+  @override
+  Widget build(BuildContext context) {
+    final noRecFoundMsg = (searchText != null && searchText!.isNotEmpty)
+        ? "${AllocatedAccountsConstants.kNoResultFound} $searchText"
+        : "${AllocatedAccountsConstants.kNoRecordFound}";
+    return Expanded(
+      child: Center(
+        child: Text(
+          noRecFoundMsg,
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+      ),
     );
   }
 }

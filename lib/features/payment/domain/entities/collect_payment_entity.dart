@@ -7,10 +7,6 @@ import "../../../record_ptp/domain/entities/record_ptp_entity.dart";
 import "denomination_entity.dart";
 
 class CollectionPaymentEntity extends Equatable {
-  String? hpaNumber = "123123";
-  String? totalOverdueAmount = "432342";
-  String? paymentMode = "Cash";
-  String? mobilenumber = "";
   int? amountToBeCollected = 0;
   int? amountToBeReturned = 0;
   List<String>? transactionTypeDropdownList = [];
@@ -20,48 +16,45 @@ class CollectionPaymentEntity extends Equatable {
   int? totalReceivedAmount = 0;
   int? totalTransactionAmount = 0;
   String? amountToBeRefunded = "0";
-  String accountHolderName;
-  String accountNumber;
+  String? accountHolderName;
+  String? accountNumber;
   String confirmAccountNumber;
-  String ddNumber;
-  String chequeNumber;
-  String calenderDate;
-  String ifsc;
-  String bankName;
+  String? ddNumber;
+  String? chequeNumber;
+  String? calenderDate;
+  String? ifsc;
+  String? bankName;
+  String? branchName;
+  int? totalNoOfCoinsAndNotes;
   bool? isSubmit = false;
-  RecordPtpEntity? recordPtpEntity;
+  RecordPtpEntity recordPtpEntity;
   CollectionPaymentFieldError? collectionPaymentFieldError;
 
-  CollectionPaymentEntity({
-    this.hpaNumber,
-    this.totalOverdueAmount,
-    this.paymentMode,
-    this.mobilenumber,
-    this.transactionTypeDropdownList,
-    this.transactionList,
-    this.denominationList,
-    this.totalNoteAndCoins,
-    this.totalReceivedAmount,
-    this.totalTransactionAmount,
-    this.amountToBeRefunded,
-    this.isSubmit,
-    this.recordPtpEntity,
-    this.accountHolderName = "",
-    this.accountNumber = "",
-    this.confirmAccountNumber = "",
-    this.ddNumber = "",
-    this.bankName = "",
-    this.chequeNumber = "",
-    this.calenderDate = "",
-    this.ifsc = "",
-    this.collectionPaymentFieldError
-  });
+  CollectionPaymentEntity(
+      {this.transactionTypeDropdownList,
+      this.transactionList,
+      this.denominationList,
+      this.totalNoteAndCoins,
+      this.totalReceivedAmount,
+      this.totalTransactionAmount,
+      this.amountToBeRefunded,
+      this.isSubmit,
+      required this.recordPtpEntity,
+      this.accountHolderName = "",
+      this.accountNumber = "",
+      this.confirmAccountNumber = "",
+      this.ddNumber = "",
+      this.bankName = "",
+      this.branchName = "",
+      this.chequeNumber = "",
+      this.calenderDate = "",
+      this.ifsc = "",
+      this.totalNoOfCoinsAndNotes,
+      this.collectionPaymentFieldError});
 
   CollectionPaymentEntity copyWith(
     String? hpaNumber,
     String? totalOverdueAmount,
-    String? paymentMode,
-    String? mobilenumber,
     List<String>? transactionTypeDropdownList,
     List<TransactionType>? transactionList,
     List<DenominationEntity>? denominationList,
@@ -79,10 +72,6 @@ class CollectionPaymentEntity extends Equatable {
     bool? isSubmit,
   ) {
     return CollectionPaymentEntity(
-      hpaNumber: hpaNumber ?? this.hpaNumber,
-      totalOverdueAmount: totalOverdueAmount ?? this.totalOverdueAmount,
-      paymentMode: paymentMode ?? this.paymentMode,
-      mobilenumber: mobilenumber ?? this.mobilenumber,
       transactionTypeDropdownList:
           transactionTypeDropdownList ?? this.transactionTypeDropdownList,
       transactionList: transactionList ?? this.transactionList,
@@ -99,15 +88,12 @@ class CollectionPaymentEntity extends Equatable {
       ddNumber: ddNumber ?? this.ddNumber,
       chequeNumber: chequeNumber ?? this.chequeNumber,
       ifsc: ifsc ?? this.ifsc,
+      recordPtpEntity: this.recordPtpEntity,
     );
   }
 
   @override
   List<Object?> get props => [
-        hpaNumber,
-        totalOverdueAmount,
-        paymentMode,
-        mobilenumber,
         transactionTypeDropdownList,
         transactionList,
         denominationList,

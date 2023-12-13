@@ -18,7 +18,7 @@ part 'collect_payment_state.dart';
 
 class CollectPaymentBloc
     extends Bloc<CollectPaymentEvent, CollectPaymentDataState> {
-  CollectionPaymentEntity paymentEntity = CollectionPaymentEntity();
+  late CollectionPaymentEntity paymentEntity;
 
   late TextEditingController accountHolderNameTextController;
   late TextEditingController accountNumberTextController;
@@ -41,7 +41,8 @@ class CollectPaymentBloc
     bankNameTextcontroller.text = "HDFC Malad Branch";
     paymentEntity.bankName = "HDFC Malad Branch";
     addListenerFormFields();
-    paymentEntity.recordPtpEntity = recordPtpMomEntity;
+    paymentEntity =
+        CollectionPaymentEntity(recordPtpEntity: recordPtpMomEntity);
     on<initialCollectPaymentEvent>(_initialSetup);
     on<CollectPaymentFieldChangeEvent>(_getFieldChange);
   }
@@ -127,32 +128,32 @@ class CollectPaymentBloc
           errorMessage: kAccountNumberDoesNotMatched,
           collectPaymentEnum: CollectPaymentEnum.confirmAccountNumber);
     }
-    if (paymentEntity.accountHolderName.isEmpty) {
+    if (paymentEntity.accountHolderName?.isEmpty ?? true) {
       isDataValid = false;
     }
-    if (paymentEntity.accountNumber.isEmpty) {
+    if (paymentEntity.accountNumber?.isEmpty ?? true) {
       isDataValid = false;
     }
     if (paymentEntity.confirmAccountNumber.isEmpty) {
       isDataValid = false;
     }
-    if (paymentEntity.calenderDate.isEmpty) {
+    if (paymentEntity.calenderDate?.isEmpty ?? true) {
       isDataValid = false;
     }
-    if (paymentEntity.ifsc.isEmpty) {
+    if (paymentEntity.ifsc?.isEmpty ?? true) {
       isDataValid = false;
     }
-    if (paymentEntity.bankName.isEmpty) {
+    if (paymentEntity.bankName?.isEmpty ?? true) {
       isDataValid = false;
     }
     if (paymentEntity.recordPtpEntity!.selectSubDispositionEntity!.name
         .contains(kCheque)) {
-      if (paymentEntity.chequeNumber.isEmpty) {
+      if (paymentEntity.chequeNumber?.isEmpty ?? true) {
         isDataValid = false;
       }
     } else if (paymentEntity.recordPtpEntity!.selectSubDispositionEntity!.name
         .contains(kDD)) {
-      if (paymentEntity.ddNumber.isEmpty) {
+      if (paymentEntity.ddNumber?.isEmpty ?? true) {
         isDataValid = false;
       }
     }

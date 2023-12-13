@@ -1,5 +1,5 @@
 import "../datasource/outbound_sync_event_db_source_impl.dart";
-import "outbound_sync_event.dart";
+import '../../domain/repository/outbound_sync_event.dart';
 
 class PaymentOutboundSyncEventImpl implements PaymentOutboundSyncEvent {
   late OutboundSyncEventDBSource dbSource;

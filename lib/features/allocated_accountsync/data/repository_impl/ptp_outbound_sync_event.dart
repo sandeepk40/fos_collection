@@ -9,7 +9,7 @@ import "../../../record_ptp/data/model/record_ptp_response_model.dart";
 import "../datasource/outbound_sync_event_db_source_impl.dart";
 import "../models/record_ptp_db.dart";
 import "../models/record_ptp_request_mapper.dart";
-import "outbound_sync_event.dart";
+import '../../domain/repository/outbound_sync_event.dart';
 
 class PtpOutboundSyncEventImpl implements PtpOutboundSyncEvent {
   late RecordPtpApi _recordPtpApi;

@@ -1,27 +1,19 @@
-import "dart:isolate";
-
-import "package:flutter/cupertino.dart";
 import "package:get_it/get_it.dart";
-import "package:realm/realm.dart";
-
 import "../../../../core/constants/app_constants.dart";
 import "../../../../injection_container.dart";
+import "../../domain/repository/outbound_sync_manager.dart";
 import "../datasource/outbound_sync_event_db_source_impl.dart";
 import "../models/outbound_sync_event_db.dart";
-import "../models/record_ptp_db.dart";
-import "outbound_sync_event.dart";
+import "../../domain/repository/outbound_sync_event.dart";
 import "payment_outbound_sync_event.dart";
 import "ptp_outbound_sync_event.dart";
-
-abstract class OutboundSyncManager {
-  Future<void> execute();
-}
 
 class IsolateOutboundSyncManager {
   bool isStartSync = false;
 
   Future<void> executeOutbound() async {
-    if (!isStartSync) {
+    if (isStartSync == false) {
+      isStartSync = true;
       // final receivePort = ReceivePort();
       // await Isolate.spawn(executeOutboundStart, [sl, receivePort.sendPort]);
       // receivePort.listen((message) {
@@ -72,21 +64,21 @@ class OutboundSyncManagerImpl implements OutboundSyncManager {
 
   Future<void> _startedSync() async {
     //TODO: Remove it
-    debugPrint("startedSync: start");
-    dbSource.deleteAllOutboundSyncEvent();
-    var unique = ObjectId().toString();
-    dbSource.addPtpRecord(
-      dbModel: RecordPtpDB(
-        unique,
-        "hpaNumber1",
-        "contactMode1",
-        "disposition1",
-        "actionCode1",
-        "customerEmail1",
-        "clusterId1",
-        "customerName1",
-      ),
-    );
+    // debugPrint("startedSync: start");
+    // dbSource.deleteAllOutboundSyncEvent();
+    // var unique = ObjectId().toString();
+    // dbSource.addPtpRecord(
+    //   dbModel: RecordPtpDB(
+    //     unique,
+    //     "hpaNumber1",
+    //     "contactMode1",
+    //     "disposition1",
+    //     "actionCode1",
+    //     "customerEmail1",
+    //     "clusterId1",
+    //     "customerName1",
+    //   ),
+    // );
     //<-
     // check is there any pending hpa number available
     List<OutboundSyncEventDB> allSyncEvents = dbSource.getAllSyncEvents();
@@ -112,7 +104,7 @@ class OutboundSyncManagerImpl implements OutboundSyncManager {
       }
     }
     // end iteration to get hpa number
-    debugPrint("startedSync: end");
+    // debugPrint("startedSync: end");
   }
 
   List<OutboundSyncEventDB> _checkPending(

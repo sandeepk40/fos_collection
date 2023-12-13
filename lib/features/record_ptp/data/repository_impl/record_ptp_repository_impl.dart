@@ -5,6 +5,8 @@ import "../../../../core/constants/app_strings.dart";
 import "../../../account_details/data/datasource/remote/account_details_api.dart";
 import "../../../account_details/data/model/account_details_response_model.dart";
 import "../../../account_details/domain/entities/contact_address_entity.dart";
+import "../../../allocated_accountsync/data/datasource/outbound_sync_event_db_source_impl.dart";
+import "../../../allocated_accountsync/data/models/record_ptp_request_mapper.dart";
 import "../../domain/entities/record_ptp_entity.dart";
 import "../../domain/entities/record_ptp_hpa_search_entity.dart";
 import "../../../../network/network_service.dart";
@@ -20,15 +22,18 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
   final NetworkConnectivityInfo networkInfo;
   late RecordPtpApi _recordPtpMomApi;
   late AccountDetailsApi _accountDetailsApi;
+  late OutboundSyncEventDBSource _dataSource;
 
   RecordPtpMomRepositoryImpl(
       {required this.networkInfo,
       RecordPtpApi? recordPtpMomApi,
-      AccountDetailsApi? accountDetailsApi}) {
+      AccountDetailsApi? accountDetailsApi,
+      OutboundSyncEventDBSource? dataSource}) {
     _recordPtpMomApi = recordPtpMomApi ??
         RecordPtpApi(CollectionNetworkClient().dio); //DioHelper.getDioClient()
     _accountDetailsApi =
         accountDetailsApi ?? AccountDetailsApi(CollectionNetworkClient().dio);
+    _dataSource = dataSource ?? OutboundSyncEventDBSourceImpl();
   }
 
   @override
@@ -86,8 +91,13 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
   @override
   Future<Result<RecordPtpResponseModel>> recordPtpMom(
       {RecordPtpEntity? recordPtpEntity}) async {
+    if (recordPtpEntity == null) {
+      return Result.failure(ErrorResponse("", [kPtpFailure]));
+    }
+    var requestBody = recordPtpEntity.toJson();
     if (await networkInfo.isConnected() == false) {
-      return Result.failure(ErrorResponse("", [noInternetConnection]));
+      return recordPtpInOffline(requestBody: requestBody);
+      // return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
       int? idempotentId;
@@ -102,24 +112,33 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
         case APIStatus.failure:
           return Result.failure(idempotentIdResponseModel.errorResponse);
       }
-      if (recordPtpEntity != null) {
-        RecordPtpResponseModel response = await _recordPtpMomApi.recordPtp(
-            idempotencyId: idempotentId,
-            requestValues: (recordPtpEntity!.toJson()));
-        switch (checkResponseStatus(response.status?.toLowerCase() ?? "")) {
-          case APIStatus.success:
-            return Result.success(response);
-          case APIStatus.failure:
-            List<String> messages = [];
-            messages.add(response.recordPtpMomResponseData?.message ?? "");
-            ErrorResponse errorResponse = ErrorResponse("", messages);
-            return Result.failure(errorResponse);
-        }
-      } else {
-        return Result.failure(ErrorResponse("", [kPtpFailure]));
+
+      RecordPtpResponseModel response = await _recordPtpMomApi.recordPtp(
+          idempotencyId: idempotentId, requestValues: requestBody);
+      switch (checkResponseStatus(response.status?.toLowerCase() ?? "")) {
+        case APIStatus.success:
+          return Result.success(response);
+        case APIStatus.failure:
+          if (response.status != "error") {
+            return recordPtpInOffline(requestBody: requestBody);
+          }
+          List<String> messages = [];
+          messages.add(response.recordPtpMomResponseData?.message ?? "");
+          ErrorResponse errorResponse = ErrorResponse("", messages);
+          return Result.failure(errorResponse);
       }
     } catch (e) {
       return Result.apiFailure(e);
     }
+  }
+
+  Result<RecordPtpResponseModel> recordPtpInOffline(
+      {required Map<String, dynamic> requestBody}) {
+    var dbModel = RecordPtpRequestMapper.createRecordPtp(requestBody);
+    _dataSource.addPtpRecord(dbModel: dbModel);
+    return Result.success(RecordPtpResponseModel(
+        status: "success",
+        recordPtpMomResponseData:
+            RecordPtpMomResponseData(message: kPtpRecordedSuccessfully)));
   }
 }

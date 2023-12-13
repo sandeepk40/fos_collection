@@ -236,6 +236,7 @@ const String kPTPScheduledFor = "PTP scheduled for";
 const String kFollowUpScheduledFor = "Follow up scheduled for";
 const String kViewSOA = "View SOA";
 const String kProceed = "Proceed";
+const String kQuickPay = "Quick pay";
 
 //Address Types:
 const String kOfficeAddressType = "OFFICE";
@@ -314,6 +315,11 @@ const String kDueDayAscending = "Due day (Ascending)";
 const String kAgeingHighToLow = "Ageing (High to low)";
 const String kTotalOverdueAmountHighToLow =
     "Total Overdue Amount (High to low)";
+
+const String kDueDateAscendingSort = "Duedate";
+const String kDueDayAscendingSort = "Dueday";
+const String kAgeingHighToLowSort = "Ageing";
+const String kTotalOverdueAmountHighToLowSort = "TotalOverdueAmt";
 
 const String kMapKeyCollectionStatus = "CollectionStatus";
 const String kMapKeyAgeing = "Ageing";

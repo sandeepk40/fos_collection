@@ -105,3 +105,8 @@ class RecordPtpFieldSubmitEvent extends RecordPtpEvent {
   @override
   List<Object?> get props => [];
 }
+
+class RecordPtpGetLocationDetailsEvent extends RecordPtpEvent {
+  @override
+  List<Object?> get props => [];
+}

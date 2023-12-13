@@ -15,6 +15,7 @@ void main() {
   );
   AccountDetailsEntity getBureauHistoryDetails() {
     BureauHistoryEntity bureauHistoryEntity = BureauHistoryEntity(
+      bureauAsOnDate: "",
       writtenOff: false,
       suitFiledAndWilfulDefaulter: true,
       offUsLastPaymentDate: "",

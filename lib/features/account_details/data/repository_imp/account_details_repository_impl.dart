@@ -277,20 +277,21 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
 
   @override
   Future<OnlineCallResponseModel> requestOnlineCall(
-      {String? customerNumber}) async {
+      {String? customerNumber, String? repContactNumber}) async {
     if (await networkInfo.isConnected() == false) {
       return OnlineCallResponseModel();
     }
     try {
-      LeadsDatabaseConnector databaseConnector =
+      /*LeadsDatabaseConnector databaseConnector =
           LeadsDatabaseConnectorImpl(buildNumber: databaseSchemaVersion);
       var list = databaseConnector.queryAllLeads();
 
       /// TODO Fetch Agent number from API and change this value
-      var agentNumber = list.isNotEmpty ? list.first.mobileNumber : "";
+      var agentNumber = list.isNotEmpty ? list.first.mobileNumber : "";*/
       final OnlineCallRequestModel requestModel = OnlineCallRequestModel(
-        agent_number:
-            agentNumber.length == 10 ? "+91$agentNumber" : agentNumber,
+        agent_number: repContactNumber!.length == 10
+            ? "+91$repContactNumber"
+            : repContactNumber,
         customer_number: customerNumber?.length == 10
             ? "+91${customerNumber ?? ""}"
             : customerNumber ?? "",

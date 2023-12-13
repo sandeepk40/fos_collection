@@ -35,7 +35,7 @@ class _OnlineCallApi implements OnlineCallApi {
     )
             .compose(
               _dio.options,
-              'collections/v1/account/makeACall',
+              'collections/v1/knowlarity/call',
               queryParameters: queryParameters,
               data: _data,
             )

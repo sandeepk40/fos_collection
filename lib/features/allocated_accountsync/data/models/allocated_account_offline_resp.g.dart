@@ -74,7 +74,7 @@ AllocatedAccountOfflineModel _$AllocatedAccountOfflineModelFromJson(
       partiallyPaid: json['partiallyPaid'] as bool? ?? false,
       unpaidForThisMonth: json['unpaidForThisMonth'] as bool? ?? false,
       lastRecieptDate: json['lastRecieptDate'] as String? ?? '',
-      nextDueDay: json['nextDueDay'] as String? ?? 0,
+      nextDueDay: json['nextDueDay'] as String? ?? '0',
       ageing: json['ageing'] as int? ?? 0,
       paymentFrequency: json['paymentFrequency'] as String? ?? '',
       disposalLossDate: json['disposalLossDate'] as String? ?? '',

@@ -54,6 +54,34 @@ class AllocatedAccountOfflineEntityMapper {
                   normalised: e?.normalised,
                   stabilised: e?.stabilised,
                   vehicleRegNumber: e?.vehicleRegNumber,
+                  lineOfBusiness: e?.lineOfBusiness,
+                  contractStatus: e?.contractStatus,
+                  clusterId: e?.clusterId,
+                  customerEmail: e?.customerEmail,
+                  customerName: e?.customerName,
+                  repoStatus: e?.repoStatus,
+                  totalOverdue: e?.totalOverdue,
+                  contactAddressDBList: e?.contactAddressEntityList
+                          ?.map((e) => ContactAddressListDB(
+                              e.primaryBorrowerAddressId,
+                              primaryBorrowerAddressType:
+                                  e.primaryBorrowerAddressType,
+                              addressLine1: e.addressLine1,
+                              addressLine2: e.addressLine2,
+                              addressLine3: e.addressLine3,
+                              state: e.state,
+                              city: e.city))
+                          .toList() ??
+                      [],
+                  contactNumberDBList: e?.contactNumberEntityList
+                          ?.map((e) => ContactNumberListDB(
+                              e.primaryBorrowerContactNumberId,
+                              primaryBorrowerContactNumberType:
+                                  e.primaryBorrowerContactNumberType,
+                              contactNumber: e.contactNumber,
+                              invalidContactNumber: e.invalidContactNumber))
+                          .toList() ??
+                      [],
                 ))
             .toList() ??
         [];
@@ -72,55 +100,80 @@ class AllocatedAccountOfflineEntityMapper {
       // DateTime? ccReferredDate = parseDateFromString(e.ccReferredDate);
 
       return AllocatedAccountOfflineEntity(
-        firstName: e?.firstName,
-        middleName: e?.middleName,
-        lastName: e?.lastName,
-        loanAccountNumber: e?.loanAccountNumber,
-        accountStatus: caseType,
-        amount: (caseType == CaseType.DL)
-            ? e?.disposalLossAmount ?? 0.0
-            : e?.overdueDemand ?? 0.0,
-        currentDemand: e?.currentDemand,
-        riskRating: getRiskType(e?.riskRating),
-        dDate: caseType == CaseType.DL
-            ? dlDate
-            : (caseType == CaseType.BD ? bdDate : dueDate),
-        openingDpd: int.tryParse(e?.openingDPD ?? ""),
-        currentDpd: int.tryParse(e?.currentDPD ?? ""),
-        lastEmiDate: lastEMIDate,
-        openPTP: e?.openPTP,
-        brokenPTP: e?.brokenPTP,
-        assetClassificationNPA: e?.assetClassificationNPA,
-        fullyPaid: e?.fullyPaid,
-        partiallyPaid: e?.partiallyPaid,
-        unpaidForThisMonth: e?.unpaidForThisMonth,
-        nextDueDay: parseIntOrNull(e?.nextDueDay),
-        ageing: e?.ageing,
-        paymentFrequency: getPaymentFrequency(e?.paymentFrequency ?? ""),
-        nachStatus: e?.nachStatus,
-        nonStarter: e?.nonStarter,
-        supervisorVisitNeeded: e?.supervisorVisit,
-        isPresettlementApproved: e?.isPresettlementApproved,
-        isSettlementApproved: e?.isSettlementApproved,
-        ccReferred: e?.isCCReferred,
-        thirtyPlusSixMonthOnBook: e?.thirtyPlusSixOnBooks,
-        isFollowup: e?.isFollowup,
-        forwardFlow: e?.forwardFlow,
-        rollBack: e?.rollBack,
-        normalised: e?.normalised,
-        stabilised: e?.stabilised,
-        lastTwoMonthNoMovement: e?.lastTwoMonthNoMovement,
-        lastThreeMonthNoMovement: e?.lastThreeMonthNoMovement,
-        newAllocation: e?.newAllocation,
-        legalInitiated: e?.legalInitiated,
-        aic: e?.aic,
-        // fatherName: e.fatherName,
-        // allocationDate: allocationDate,
-        // lastRecieptDate: lastRecieptDate,
-        // totalOutstanding: e.totalOutstanding,
-        // ccReferredDate: ccReferredDate,
-        vehicleRegNumber: e?.vehicleRegNumber,
-      );
+          firstName: e?.firstName,
+          middleName: e?.middleName,
+          lastName: e?.lastName,
+          loanAccountNumber: e?.loanAccountNumber,
+          accountStatus: caseType,
+          amount: (caseType == CaseType.DL)
+              ? e?.disposalLossAmount ?? 0.0
+              : e?.overdueDemand ?? 0.0,
+          currentDemand: e?.currentDemand,
+          riskRating: getRiskType(e?.riskRating),
+          dDate: caseType == CaseType.DL
+              ? dlDate
+              : (caseType == CaseType.BD ? bdDate : dueDate),
+          openingDpd: int.tryParse(e?.openingDPD ?? ""),
+          currentDpd: int.tryParse(e?.currentDPD ?? ""),
+          lastEmiDate: lastEMIDate,
+          openPTP: e?.openPTP,
+          brokenPTP: e?.brokenPTP,
+          assetClassificationNPA: e?.assetClassificationNPA,
+          fullyPaid: e?.fullyPaid,
+          partiallyPaid: e?.partiallyPaid,
+          unpaidForThisMonth: e?.unpaidForThisMonth,
+          nextDueDay: parseIntOrNull(e?.nextDueDay),
+          ageing: e?.ageing,
+          paymentFrequency: getPaymentFrequency(e?.paymentFrequency ?? ""),
+          nachStatus: e?.nachStatus,
+          nonStarter: e?.nonStarter,
+          supervisorVisitNeeded: e?.supervisorVisit,
+          isPresettlementApproved: e?.isPresettlementApproved,
+          isSettlementApproved: e?.isSettlementApproved,
+          ccReferred: e?.isCCReferred,
+          thirtyPlusSixMonthOnBook: e?.thirtyPlusSixOnBooks,
+          isFollowup: e?.isFollowup,
+          forwardFlow: e?.forwardFlow,
+          rollBack: e?.rollBack,
+          normalised: e?.normalised,
+          stabilised: e?.stabilised,
+          lastTwoMonthNoMovement: e?.lastTwoMonthNoMovement,
+          lastThreeMonthNoMovement: e?.lastThreeMonthNoMovement,
+          newAllocation: e?.newAllocation,
+          legalInitiated: e?.legalInitiated,
+          aic: e?.aic,
+          // fatherName: e.fatherName,
+          // allocationDate: allocationDate,
+          // lastRecieptDate: lastRecieptDate,
+          // totalOutstanding: e.totalOutstanding,
+          // ccReferredDate: ccReferredDate,
+          vehicleRegNumber: e?.vehicleRegNumber,
+          lineOfBusiness: e?.lineOfBusiness,
+          contractStatus: e?.contractStatus,
+          clusterId: e?.clusterId,
+          customerEmail: e?.customerEmail,
+          customerName: e?.customerName,
+          repoStatus: e?.repoStatus,
+          totalOverdue: e?.totalOverdue,
+          contactNumberEntityList: e?.contactNumberList
+              ?.map((e) => ContactNumberEntity(
+                  primaryBorrowerContactNumberId:
+                      e.primaryBorrowerContactNumberId,
+                  primaryBorrowerContactNumberType:
+                      e.primaryBorrowerContactNumberType,
+                  contactNumber: e.contactNumber,
+                  invalidContactNumber: e.invalidContactNumber))
+              .toList(),
+          contactAddressEntityList: e?.contactAddressList
+              ?.map((e) => ContactAddressEntity(
+                  primaryBorrowerAddressId: e.primaryBorrowerAddressId,
+                  primaryBorrowerAddressType: e.primaryBorrowerAddressType,
+                  addressLine1: e.addressLine1,
+                  addressLine2: e.addressLine2,
+                  addressLine3: e.addressLine3,
+                  state: e.state,
+                  city: e.city))
+              .toList());
     }).toList();
   }
 

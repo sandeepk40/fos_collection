@@ -46,6 +46,8 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
         Realm(Configuration.local(
           [
             AllocatedAccountDB.schema,
+            ContactNumberListDB.schema,
+            ContactAddressListDB.schema
           ],
           schemaVersion: databaseSchemaVersion,
         ));

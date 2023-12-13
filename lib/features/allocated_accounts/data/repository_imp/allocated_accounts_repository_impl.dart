@@ -32,7 +32,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
       {required this.networkInfo,
       required this.accountListingDbDataSource,
       AllocatedAccountApi? allocatedAccountApi,
-        OnlineCallApi? onlineCallApi}) {
+      OnlineCallApi? onlineCallApi}) {
     _allocatedAccountApi = allocatedAccountApi ??
         AllocatedAccountApi(CollectionNetworkClient().dio);
     _onlineCallApi =
@@ -112,7 +112,8 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
   List<AllocatedAccountEntity> mapAccountListingOfflineEntity(
       List<AllocatedAccountDB> accountListing) {
     return accountListing
-        .map((account) => AllocatedAccountEntity(
+        .map(
+          (account) => AllocatedAccountEntity(
             loanAccountNumber: account.hpaNumber,
             accountName:
                 '${account.firstName.toString()} ${(account.middleName ?? "")} ${account.lastName}',
@@ -135,7 +136,41 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             riskRatingText:
                 CommonUtils.getRiskType(account.riskRating).riskTypeText,
             riskRatingColor:
-                CommonUtils.getRiskType(account.riskRating).riskTypeColor))
+                CommonUtils.getRiskType(account.riskRating).riskTypeColor,
+            legalInitiated: account.legalInitiated,
+            vehicleRegNumber: account.vehicleRegNumber,
+            lineOfBusiness: account.lineOfBusiness,
+            contractStatus: account.contractStatus,
+            clusterId: account.clusterId,
+            customerEmail: account.customerEmail,
+            customerName: account.customerName,
+            repoStatus: account.repoStatus,
+            totalOverdue: account.totalOverdue,
+            contactNumberList: account.contactNumberDBList
+                .map(
+                  (e) => ContactNumberEntity(
+                      primaryBorrowerContactNumberId:
+                          e.primaryBorrowerContactNumberId,
+                      primaryBorrowerContactNumberType:
+                          e.primaryBorrowerContactNumberType,
+                      contactNumber: e.contactNumber,
+                      invalidContactNumber: e.invalidContactNumber),
+                )
+                .toList(),
+            contactAddressList: account.contactAddressDBList
+                .map(
+                  (e) => ContactAddressEntity(
+                      primaryBorrowerAddressId: e.primaryBorrowerAddressId,
+                      primaryBorrowerAddressType: e.primaryBorrowerAddressType,
+                      addressLine1: e.addressLine1,
+                      addressLine2: e.addressLine2,
+                      addressLine3: e.addressLine3,
+                      state: e.state,
+                      city: e.city),
+                )
+                .toList(),
+          ),
+        )
         .toList();
   }
 
@@ -183,27 +218,33 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             allocatedUser: account.allocatedUser,
             contactNumberList: account.contactNumberList
                 ?.map((e) => ContactNumberEntity(
-              primaryBorrowerContactNumberId: e.primaryBorrowerContactNumberId,
-              primaryBorrowerContactNumberType: e.primaryBorrowerContactNumberType,
-              contactNumber: e.contactNumber,
-              invalidContactNumber: e.invalidContactNumber
-            ))
+                    primaryBorrowerContactNumberId:
+                        e.primaryBorrowerContactNumberId,
+                    primaryBorrowerContactNumberType:
+                        e.primaryBorrowerContactNumberType,
+                    contactNumber: e.contactNumber,
+                    invalidContactNumber: e.invalidContactNumber))
                 .toList()))
         .toList();
   }
 
   @override
-  Future<OnlineCallResponseModel> requestOnlineCall({String? customerNumber, String? agentNumber}) async{
+  Future<OnlineCallResponseModel> requestOnlineCall(
+      {String? customerNumber, String? agentNumber}) async {
     if (await networkInfo.isConnected() == false) {
       return OnlineCallResponseModel();
     }
     try {
       final OnlineCallRequestModel requestModel = OnlineCallRequestModel(
-        agent_number: agentNumber!.length == 10 ? "+91$agentNumber" : agentNumber,
-        customer_number: customerNumber?.length == 10 ? "+91${customerNumber??""}" : customerNumber??"",
+        agent_number:
+            agentNumber!.length == 10 ? "+91$agentNumber" : agentNumber,
+        customer_number: customerNumber?.length == 10
+            ? "+91${customerNumber ?? ""}"
+            : customerNumber ?? "",
       );
-      OnlineCallResponseModel response = await _onlineCallApi.requestOnlineCall(onlineCallRequestModel: requestModel);
-      switch (checkResponseStatus(response.status??"" .toLowerCase())) {
+      OnlineCallResponseModel response = await _onlineCallApi.requestOnlineCall(
+          onlineCallRequestModel: requestModel);
+      switch (checkResponseStatus(response.status ?? "".toLowerCase())) {
         case APIStatus.success:
           return response;
         case APIStatus.failure:

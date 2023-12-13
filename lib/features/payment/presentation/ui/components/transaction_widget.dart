@@ -118,7 +118,6 @@ class _TransactionRow extends StatefulWidget {
   List<String> insurancelist;
 
   int index;
-
   _TransactionRow(
       {super.key,
       required this.index,
@@ -150,33 +149,27 @@ class _TransactionRowState extends State<_TransactionRow> {
   @override
   Widget build(BuildContext context) {
     return Wrap(children: [
-      Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
+      if (widget.index > 0) ...{
+        Row(children: [
           Expanded(
-            flex: 4,
-            child: DropdownWidget(
-                dropdownItems: widget.list,
-                selectedItem: widget.transactionTypeEntity.name,
-                labelText: kTransactionType,
-                jsonKey: "fc_denomination",
-                isEditable: true,
-                onDropDownSelection: (value) {
-                  if (value != null) {
-                    setState(() {
-                      widget.transactionTypeEntity.name = value!;
-                    });
-                  }
-                }),
+            child: Padding(
+              padding: EdgeInsets.only(left: Constants.kPadding16, right: 8),
+              child: Text(
+                "${kTransactionType} ${widget.index + 1}",
+                style: AppFonts.georamaSemiBold16.copyWith(
+                  color: context.getColor(AppColor.secondary_blue),
+                ),
+              ),
+            ),
           ),
           Padding(
-            padding: EdgeInsets.only(top: 8, right: 8),
+            padding: EdgeInsets.only(top: Constants.kPadding2, right: Constants.kPadding2),
             child: IconButton(
               key: ValueKey("k_delete_button"),
               icon: Icon(
                 FOSIcons.delete,
-                size: Constants.kSize20,
-                color: Colors.black,
+                size: Constants.kSize18,
+                color: Colors.blue,
                 semanticLabel: "deleteButton",
               ),
               onPressed: () {
@@ -184,7 +177,35 @@ class _TransactionRowState extends State<_TransactionRow> {
               },
             ),
           ),
-        ],
+          Padding(
+            padding: EdgeInsets.only(top: 8, bottom: 8, right: Constants.kPadding24),
+            child: Text(
+              kDelete,
+              style: AppFonts.georamaSemiBold16.copyWith(
+                color: context.getColor(AppColor.secondary_blue),
+              ),
+            ),
+          )
+        ])
+      } else
+        SizedBox(
+          width: 1,
+        ),
+      Expanded(
+        flex: 4,
+        child: DropdownWidget(
+            dropdownItems: widget.list,
+            selectedItem: widget.transactionTypeEntity.name,
+            labelText: kTransactionType,
+            jsonKey: "fc_denomination",
+            isEditable: true,
+            onDropDownSelection: (value) {
+              if (value != null) {
+                setState(() {
+                  widget.transactionTypeEntity.name = value!;
+                });
+              }
+            }),
       ),
       widget.transactionTypeEntity.name.contains("Insuran") == true
           ? DropdownWidget(

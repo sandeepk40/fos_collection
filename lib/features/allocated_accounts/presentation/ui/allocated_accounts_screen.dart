@@ -7,6 +7,7 @@ import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_collection/features/allocated_accounts/presentation/ui/components/contact_list_bottom_sheet.dart";
+import "package:fos_collection/features/allocated_accounts/presentation/ui/components/transperent_loader_widget.dart";
 import "../../../../core/components/custom_loading_indicator.dart";
 import "../../../../core/components/no_data_found_widget.dart";
 import "../../../../core/components/search_widget.dart";
@@ -192,79 +193,90 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
               },
             ),
           ),
-          body: Column(
+          body: Stack(
             children: [
-              FutureBuilder<bool>(
-                future: getNetworkStatus(),
-                builder: (context, snapshot) {
-                  if (snapshot.connectionState == ConnectionState.waiting ||
-                      snapshot.hasError) {
-                    return const SizedBox();
-                  } else {
-                    return snapshot.requireData
-                        ? const SizedBox()
-                        : OfflineWidget(localStorage: Storage.localManager);
-                  }
-                },
-              ),
-              Visibility(
-                visible: !state.isSearched,
-                child: Padding(
-                  padding: EdgeInsets.only(
-                      top: Constants.kPadding20,
-                      left: Constants.kPadding10,
-                      bottom: Constants.kPadding10),
-                  child: ChipFilterWidget(
-                      state.filterListWithSelectedItems,
-                      state.collectionStatusList,
-                      state.selectedFilterCount,
-                      state.searchFilterModel!,
-                      selectedFilterClosure,
-                      applyFiltersClosure,
-                      onCloseFilter),
-                ),
-              ),
-              Visibility(
-                  visible: state.isSearched && state.listAccounts.isNotEmpty,
-                  child: Padding(
-                    key: AllocatedAccountsWidgetKeys.searchResultKey,
-                    padding: EdgeInsets.only(
-                        top: Constants.kPadding20,
-                        // left: Constants.kPadding10,
-                        bottom: Constants.kPadding10),
-                    child: Text.rich(
-                      TextSpan(
-                        text:
-                            "${state.totalAllocatedAccounts} ${AllocatedAccountsConstants.AllocatedAccountSearchResultText1} ",
-                        style: Theme.of(context).textTheme.bodyLarge,
-                        children: <InlineSpan>[
+              Column(
+                children: [
+                  FutureBuilder<bool>(
+                    future: getNetworkStatus(),
+                    builder: (context, snapshot) {
+                      if (snapshot.connectionState == ConnectionState.waiting ||
+                          snapshot.hasError) {
+                        return const SizedBox();
+                      } else {
+                        return snapshot.requireData
+                            ? const SizedBox()
+                            : OfflineWidget(localStorage: Storage.localManager);
+                      }
+                    },
+                  ),
+                  Visibility(
+                    visible: !state.isSearched,
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                          top: Constants.kPadding20,
+                          left: Constants.kPadding10,
+                          bottom: Constants.kPadding10),
+                      child: ChipFilterWidget(
+                          state.filterListWithSelectedItems,
+                          state.collectionStatusList,
+                          state.selectedFilterCount,
+                          state.searchFilterModel!,
+                          selectedFilterClosure,
+                          applyFiltersClosure,
+                          onCloseFilter),
+                    ),
+                  ),
+                  Visibility(
+                      visible:
+                          state.isSearched && state.listAccounts.isNotEmpty,
+                      child: Padding(
+                        key: AllocatedAccountsWidgetKeys.searchResultKey,
+                        padding: EdgeInsets.only(
+                            top: Constants.kPadding20,
+                            // left: Constants.kPadding10,
+                            bottom: Constants.kPadding10),
+                        child: Text.rich(
                           TextSpan(
                             text:
-                                "${AllocatedAccountsConstants.AllocatedAccountSearchResultText2} ${state.searchText}",
+                                "${state.totalAllocatedAccounts} ${AllocatedAccountsConstants.AllocatedAccountSearchResultText1} ",
                             style: Theme.of(context).textTheme.bodyLarge,
-                          ),
-                        ],
-                      ),
-                      style: Theme.of(context).textTheme.bodySmall,
-                      textAlign: TextAlign.left,
-                    ),
-                  )),
-              (state.status == AllocatedAccountsStatus.filterSearchLoading)
-                  ? Expanded(child: const CustomLoadingIndicator())
-                  : (state.listAccounts.isNotEmpty)
-                      ? Expanded(
-                          child: AllocatedAccountsListWidget(
-                              listAccounts: state.listAccounts,
-                              scrollController: _scrollController,
-                              loadMore: state.loadMore),
-                        )
-                      : (state.status == AllocatedAccountsStatus.searchStarted)
-                          ? IgnorePointer()
-                          : Expanded(
-                              child: NoDataFoundWidget(
-                                searchText: state.searchText,
+                            children: <InlineSpan>[
+                              TextSpan(
+                                text:
+                                    "${AllocatedAccountsConstants.AllocatedAccountSearchResultText2} ${state.searchText}",
+                                style: Theme.of(context).textTheme.bodyLarge,
                               ),
-                            ),
+                            ],
+                          ),
+                          style: Theme.of(context).textTheme.bodySmall,
+                          textAlign: TextAlign.left,
+                        ),
+                      )),
+                  (state.status == AllocatedAccountsStatus.filterSearchLoading)
+                      ? Expanded(child: const CustomLoadingIndicator())
+                      : (state.listAccounts.isNotEmpty)
+                          ? Expanded(
+                              child: AllocatedAccountsListWidget(
+                                  listAccounts: state.listAccounts,
+                                  scrollController: _scrollController,
+                                  loadMore: state.loadMore),
+                            )
+                          : (state.status ==
+                                  AllocatedAccountsStatus.searchStarted)
+                              ? IgnorePointer()
+                              : Expanded(
+                                  child: NoDataFoundWidget(
+                                    searchText: state.searchText,
+                                  ),
+                                ),
+                ],
+              ),
+              Visibility(
+                visible: state.status ==
+                    AllocatedAccountsStatus.callFunctionLoading,
+                child: TransparentLoaderWidget(),
+              ),
             ],
           ),
         );
@@ -285,11 +297,13 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
       ),
       context: allocatedScreenContext,
       builder: (context) {
-        return BlocProvider.value(
-          value: BlocProvider.of<AllocatedAccountsBloc>(allocatedScreenContext),
-          child: ContactListBottomSheet(
-            contactNumberListEntity: contactNumberListEntity,
-          ),
+        return ContactListBottomSheet(
+          contactNumberListEntity: contactNumberListEntity,
+          onCallButtonTap: (selectContact) {
+            allocatedScreenContext.read<AllocatedAccountsBloc>().add(
+                OnlineOfflineContactsCallEvent(
+                    selectedContactNumber: selectContact.toString()));
+          },
         );
       },
     );
@@ -333,9 +347,8 @@ class AllocatedAccountsListWidget extends StatelessWidget {
             },
             onCallIconTap: () {
               if (listAccounts[index].contactNumberList != null) {
-                context.read<AllocatedAccountsBloc>().add(
-                    DecideOnlineCallEvent(
-                        contactNumberEntity:
+                context.read<AllocatedAccountsBloc>().add(DecideOnlineCallEvent(
+                    contactNumberEntity:
                         listAccounts[index].contactNumberList!));
               }
             },

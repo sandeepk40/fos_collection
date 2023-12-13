@@ -6,7 +6,7 @@ enum AllocatedAccountsStatus {
   loading,
   filterSearchLoading,
   searchStarted,
-  callFunctionalityLoading,
+  callFunctionLoading,
   contactListBottomSheet,
   callFailure,
   noDataFound,

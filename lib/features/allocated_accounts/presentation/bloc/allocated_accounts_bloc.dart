@@ -137,7 +137,8 @@ class AllocatedAccountsBloc
 
   FutureOr<void> _onlineCallClick(String customerNumber,
       Emitter<AllocatedAccountsWithFilterDataState> emit) async {
-    //emit(state.copyWith(status: AllocatedAccountsStatus.loading));
+    _updateFilterAndAllocatedAccountsData(
+        emit, AllocatedAccountsStatus.callFunctionLoading);
     callResponseModel = await accountListingRepository.requestOnlineCall(
         customerNumber: customerNumber);
     if (callResponseModel?.status?.toLowerCase() != error) {

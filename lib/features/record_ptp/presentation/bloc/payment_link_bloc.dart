@@ -2,19 +2,28 @@ import "dart:async";
 
 import "package:flutter/cupertino.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:fos_collection/features/record_ptp/presentation/bloc/record_ptp_bloc.dart";
+import "package:network/repository/models/result.dart";
 
+import "../../../../core/constants/app_strings.dart";
+import "../../data/model/record_ptp_response_model.dart";
 import "../../domain/entities/record_ptp_entity.dart";
+import "../../domain/repositories/record_ptp_repository.dart";
 import "payment_link_event.dart";
 import "payment_link_state.dart";
 
 class PaymentLinkBloc extends Bloc<PaymentLinkEvent, PaymentLinkDataState> {
   RecordPtpEntity? ptpEntity;
+  late RecordPtpRepository recordPtpMomRepository;
 
-  PaymentLinkBloc({RecordPtpEntity? recordPtpMomEntity})
+  PaymentLinkBloc(
+      {RecordPtpEntity? recordPtpMomEntity,
+      RecordPtpRepository? recordPtpMomRepository})
       : super(PaymentLinkDataState()) {
     ptpEntity = recordPtpMomEntity;
     on<InitialPaymentLinkEvent>(_initialSetup);
     on<PaymentLinkFieldChangeEvent>(_getFieldChange);
+    on<PaymentLinkSubmitEvent>(_submitButtonClicked);
   }
 
   FutureOr<void> _initialSetup(
@@ -32,6 +41,38 @@ class PaymentLinkBloc extends Bloc<PaymentLinkEvent, PaymentLinkDataState> {
         key: UniqueKey(),
         isSubmitEnable: validateContact(),
         ptpEntity: ptpEntity));
+  }
+
+  FutureOr<void> _submitButtonClicked(
+      PaymentLinkSubmitEvent event, Emitter<PaymentLinkDataState> emit) async {
+    emit(state.copyWith(showLoader: true));
+    final Result<RecordPtpResponseModel> result =
+        await recordPtpMomRepository.recordPtpMom(recordPtpEntity: ptpEntity);
+    if (result is Success<RecordPtpResponseModel>) {
+      handleRecordPtpSuccess(emit, result);
+    } else if (result is Fail) {
+      handleRecordPtpMomFailure(emit, result as Fail);
+    }
+  }
+
+  void handleRecordPtpMomFailure(
+      Emitter<PaymentLinkDataState> emit, Fail result) {
+    emit(state.copyWith(
+      showLoader: false,
+      recordPtpMomAlert: RecordPtpAlert(
+          isSuccess: false,
+          title: kPtpFailure,
+          description: result.errorMessage ?? ""),
+    ));
+  }
+
+  void handleRecordPtpSuccess(Emitter<PaymentLinkDataState> emit,
+      Success<RecordPtpResponseModel> result) {
+    emit(state.copyWith(
+      showLoader: false,
+      recordPtpMomAlert: RecordPtpAlert(
+          isSuccess: true, title: kPaymentLinkSuccessMsgTitle, description: ""),
+    ));
   }
 
   bool validateContact() {

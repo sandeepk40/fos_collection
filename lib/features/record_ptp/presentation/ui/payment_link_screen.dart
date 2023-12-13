@@ -1,3 +1,4 @@
+import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
@@ -6,16 +7,20 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
-import "package:dls/widgets/drop_down/drop_down_widget.dart";
+import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_collection/features/record_ptp/presentation/ui/components/fc_contact_mobile_widget.dart";
+import "package:fos_collection/features/record_ptp/presentation/ui/components/mode_of_contact_widget.dart";
+import "package:localization/localization.dart";
 
 import "../../../../core/components/search_widget_component.dart";
+import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../account_details/domain/entities/contact_number_entity.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
+import "../../../widgets/custom_dialog_box_widget.dart";
 import "../bloc/payment_link_bloc.dart";
 import "../bloc/payment_link_event.dart";
 import "../bloc/payment_link_state.dart";
@@ -48,125 +53,196 @@ class _PaymentLinkScreenState extends State<PaymentLinkScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        key: const ValueKey("k_record_ptp_mom_scaffold"),
-        appBar: AppBarFullScreenWidget(
-          titleWidget: Text(
-            kPaymentLinkNavBarTitle,
-            style: AppFonts.georamaMedium16,
-          ),
-          centerTitle: false,
-          automaticallyImplyLeading: false,
-          leadingIcon: IconButton(
-            key: ValueKey("k_back_button"),
-            icon: Icon(
-              FOSIcons.back_icon,
-              size: Constants.kSize16,
-              color: Colors.black,
-              semanticLabel: "backButton",
-            ),
-            onPressed: () {
-              Navigator.pop(context, false);
-            },
-          ),
-          trailingIcons: [
-            IconButton(
-              icon: Icon(
-                FOSIcons.kebab_menu,
-                size: Constants.kSize16,
-                color: context.getColor(AppColor.primary_dark_grey),
-                semanticLabel: "menuIcon",
-              ),
-              onPressed: () {},
-            )
-          ],
+      key: const ValueKey("k_record_ptp_mom_scaffold"),
+      appBar: AppBarFullScreenWidget(
+        titleWidget: Text(
+          kPaymentLinkNavBarTitle,
+          style: AppFonts.georamaMedium16,
         ),
-        body: BlocConsumer<PaymentLinkBloc, PaymentLinkDataState>(
-          listener: (context, state) {},
-          builder: (context, state) {
-            overdueAmountController.text =
-                state.recordPtpEntity?.hpaNumberEntity?.overDueAmount ?? "0";
-            return Container(
-              color: AppColors.primaryBackgroundWhite,
-              child: Column(
-                children: [
-                  Expanded(
-                    child: SingleChildScrollView(
-                      child: Container(
-                        margin: EdgeInsets.only(
-                          left: Constants.kPadding20,
-                          right: Constants.kPadding20,
-                          top: Constants.kPadding16,
-                          bottom: Constants.kPadding40,
-                        ),
-                        padding: EdgeInsets.symmetric(
-                            vertical: Constants.kPadding12),
-                        decoration: BoxDecoration(
-                          color: AppColors.primaryWhite,
-                          borderRadius: BorderRadius.circular(10),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.grey.withOpacity(0.3),
-                              blurRadius: 10.0,
-                            ),
-                          ],
-                        ),
-                        child: Wrap(
-                          children: [
-                            SearchWidgetComponent(
-                              key: ValueKey(kpaymentHpa),
-                              hpaNumber: state.recordPtpEntity?.hpaNumberEntity
-                                      ?.hpaNumber ??
-                                  "",
-                              isDisbaleSearch: true,
-                              label: kHpa,
-                              isOutLinedSearchBox: true,
-                            ),
-                            OutlinedTextFieldWidgetV2(
-                              labelText: kTotalOverdueAmount,
-                              isMandatory: false,
-                              hintText: "",
-                              textEditingController: overdueAmountController,
-                              inputText: state.recordPtpEntity?.hpaNumberEntity
-                                      ?.overDueAmount ??
-                                  "",
-                              readOnly: true,
-                              editEnabled: false,
-                              trailingIcon: Icon(
-                                FOSIcons.info_blue,
-                                color: AppColors.secondaryBlue,
+        centerTitle: false,
+        automaticallyImplyLeading: false,
+        leadingIcon: IconButton(
+          key: ValueKey("k_back_button"),
+          icon: Icon(
+            FOSIcons.back_icon,
+            size: Constants.kSize16,
+            color: Colors.black,
+            semanticLabel: "backButton",
+          ),
+          onPressed: () {
+            Navigator.pop(context, false);
+          },
+        ),
+        trailingIcons: [
+          IconButton(
+            icon: Icon(
+              FOSIcons.kebab_menu,
+              size: Constants.kSize16,
+              color: context.getColor(AppColor.primary_dark_grey),
+              semanticLabel: "menuIcon",
+            ),
+            onPressed: () {},
+          )
+        ],
+      ),
+      body: BlocConsumer<PaymentLinkBloc, PaymentLinkDataState>(
+        listener: (context, state) {
+          if (state.recordPtpMomAlert != null) {
+            _recordDialogPopup(state.recordPtpMomAlert!);
+          }
+        },
+        builder: (context, state) {
+          overdueAmountController.text =
+              state.recordPtpEntity?.hpaNumberEntity?.overDueAmount ?? "0";
+          return Container(
+            color: AppColors.primaryBackgroundWhite,
+            child: Stack(
+              children: [
+                Column(
+                  children: [
+                    Expanded(
+                      child: SingleChildScrollView(
+                        child: Container(
+                          margin: EdgeInsets.only(
+                            left: Constants.kPadding20,
+                            right: Constants.kPadding20,
+                            top: Constants.kPadding16,
+                            bottom: Constants.kPadding40,
+                          ),
+                          padding: EdgeInsets.symmetric(
+                              vertical: Constants.kPadding12),
+                          decoration: BoxDecoration(
+                            color: AppColors.primaryWhite,
+                            borderRadius: BorderRadius.circular(10),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.grey.withOpacity(0.3),
+                                blurRadius: 10.0,
                               ),
-                            ),
-                            MobileNumberWidget(state: state),
-                          ],
+                            ],
+                          ),
+                          child: Wrap(
+                            children: [
+                              SearchWidgetComponent(
+                                key: ValueKey(kpaymentHpa),
+                                hpaNumber: state.recordPtpEntity
+                                        ?.hpaNumberEntity?.hpaNumber ??
+                                    "",
+                                isDisbaleSearch: true,
+                                label: kHpa,
+                                isOutLinedSearchBox: true,
+                              ),
+                              OutlinedTextFieldWidgetV2(
+                                labelText: kTotalOverdueAmount,
+                                isMandatory: false,
+                                hintText: "",
+                                textEditingController: overdueAmountController,
+                                inputText: state.recordPtpEntity
+                                        ?.hpaNumberEntity?.overDueAmount ??
+                                    "",
+                                readOnly: true,
+                                editEnabled: false,
+                                trailingIcon: Icon(
+                                  FOSIcons.info_blue,
+                                  color: AppColors.secondaryBlue,
+                                ),
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.only(
+                                    top: Constants.kPadding20),
+                                child: ModeOfContactWidget(
+                                  key: ValueKey("k_ModeOfContactWidget"),
+                                  title: kModeOfContact,
+                                  isMandatory: true,
+                                  titleTextStyle: AppFonts.georamaRegular14,
+                                  radioOptions:
+                                      state.recordPtpEntity?.modeOfContact,
+                                  selectedOption: state
+                                      .recordPtpEntity?.selectModeOfContact,
+                                  onSelected: (selectedValue) {},
+                                ),
+                              ),
+                              MobileNumberWidget(state: state),
+                            ],
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(
-                        left: Constants.kPadding20,
-                        right: Constants.kPadding20,
-                        bottom: Constants.kPadding20),
-                    child: BlocBuilder<PaymentLinkBloc, PaymentLinkDataState>(
-                      builder: (context, state) {
-                        bool? isShowSubmit = state.isSubmitEnable;
-                        return FilledButtonWidget(
-                          onButtonPress: isShowSubmit == true
-                              ? () {
-                                  widget.onTappedSubmit!();
-                                  Navigator.pop(context, true);
-                                }
-                              : null,
-                          title: kSubmit,
-                        );
-                      },
+                    Padding(
+                      padding: const EdgeInsets.only(
+                          left: Constants.kPadding20,
+                          right: Constants.kPadding20,
+                          bottom: Constants.kPadding20),
+                      child: BlocBuilder<PaymentLinkBloc, PaymentLinkDataState>(
+                        builder: (context, state) {
+                          bool? isShowSubmit = state.isSubmitEnable;
+                          return FilledButtonWidget(
+                            onButtonPress: isShowSubmit == true
+                                ? () {
+                                    widget.onTappedSubmit!();
+                                    Navigator.pop(context, true);
+                                  }
+                                : null,
+                            title: kSubmit,
+                          );
+                        },
+                      ),
                     ),
-                  ),
+                  ],
+                ),
+                if (state.showLoader == true) ...[
+                  Container(
+                    key: ValueKey("k_showLoader_ImageViewWidget"),
+                    color: Colors.transparent,
+                    child: Center(
+                      child: ImageViewWidget(
+                        asset: AppAsset.circular_loader,
+                        height: Constants.kSize60,
+                        width: Constants.kSize60,
+                      ),
+                    ),
+                  )
                 ],
-              ),
-            );
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  void _recordDialogPopup(RecordPtpAlert alert) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return CustomDialogBoxWidget(
+          key: ValueKey("k_DialogBoxWidget_OnSubmit"),
+          image: alert.isSuccess
+              ? AppAsset.document_success
+              : AppAsset.document_failed,
+          title: alert.title,
+          subTitle: RichText(
+            textAlign: TextAlign.center,
+            text: TextSpan(
+                text: alert.description,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontSize: Constants.kSize14,
+                    color: context.getColor(AppColor.primary_black))),
+          ),
+          primaryButtonTitle: getTranslated(context, "ok_text"),
+          onPrimaryButtonClick: () {
+            Navigator.of(context).pop();
+            collectionGlobalNavigatorKey.currentState?.pop();
           },
-        ));
+          isCloseButtonVisible: true,
+          onCloseButtonClick: () {
+            Navigator.of(context).pop();
+            collectionGlobalNavigatorKey.currentState?.pop();
+          },
+        );
+      },
+      barrierDismissible: false,
+    );
   }
 }
 

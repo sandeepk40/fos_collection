@@ -209,6 +209,8 @@ const String kPersonContactedKey = "PersonContacted";
 const String kTitle = "title";
 const String kDesc = "description";
 const String kMomSuccessMsgTitle = "MOM recorded successfully.";
+const String kPaymentLinkSuccessMsgTitle =
+    "Payment link sent and MOM recorded successfully";
 const String kFollowUpSuccessMsgTitle = "Follow up scheduled successfully.";
 const String kPtpBranchSuccessMsgTitle =
     "Branch location link sent and PTP recorded successfully.";

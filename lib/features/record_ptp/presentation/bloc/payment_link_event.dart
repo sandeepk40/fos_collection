@@ -20,3 +20,8 @@ class InitialPaymentLinkEvent extends PaymentLinkEvent {
   @override
   List<Object?> get props => [];
 }
+
+class PaymentLinkSubmitEvent extends PaymentLinkEvent {
+  @override
+  List<Object?> get props => [];
+}

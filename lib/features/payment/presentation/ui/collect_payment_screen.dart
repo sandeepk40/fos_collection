@@ -16,6 +16,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../core/components/search_widget_component.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
+import "../../../record_ptp/domain/entities/record_ptp_entity.dart";
 import "../../../record_ptp/domain/entities/record_ptp_enums.dart";
 import "../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../../record_ptp/presentation/ui/record_ptp_screen.dart";
@@ -54,7 +55,10 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
   @override
   void initState() {
     super.initState();
-    context.read<CollectPaymentBloc>().add(initialCollectPaymentEvent());
+    context
+        .read<CollectPaymentBloc>()
+        .add(initialCollectPaymentEvent());
+
   }
 
   @override
@@ -117,7 +121,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
           listener: (context, state) {},
           builder: (context, state) {
             overdueAmountController.text =
-                state.paymentEntity?.totalOverdueAmount ?? "0";
+                state.paymentEntity?.recordPtpEntity?.hpaNumberEntity?.overDueAmount ?? "0";
             notesAndCoinsCollectController.text =
                 "${state.paymentEntity?.totalNoteAndCoins ?? 0}";
             receivedAmountController.text =
@@ -156,7 +160,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                           children: [
                             SearchWidgetComponent(
                               key: ValueKey(kpaymentHpa),
-                              hpaNumber: "123456",
+                              hpaNumber: state.paymentEntity?.recordPtpEntity?.hpaNumberEntity?.hpaNumber ?? "",
                               isDisbaleSearch: true,
                               label: kHpa,
                               isOutLinedSearchBox: true,
@@ -166,7 +170,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                               isMandatory: false,
                               hintText: "",
                               textEditingController: overdueAmountController,
-                              inputText: "12123123",
+                              inputText: state.paymentEntity?.recordPtpEntity?.hpaNumberEntity?.overDueAmount ?? "",
                               readOnly: true,
                               editEnabled: false,
                               trailingIcon: Icon(
@@ -198,6 +202,9 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                               isMandatory: true,
                               onDropDownSelection: (p0) {},
                             ),
+
+                            Padding(
+                                padding: EdgeInsets.all(Constants.kPadding10)),
                             Padding(
                                 padding: EdgeInsets.all(Constants.kPadding10)),
                             Padding(
@@ -260,7 +267,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                             ),
                             if (state.paymentEntity?.recordPtpEntity
                                     ?.selectSubDispositionEntity?.name
-                                    .contains("Cash") ==
+                                    .contains(kCash) ==
                                 true) ...{
                               PaymentCashWidgets(
                                   denominationList:
@@ -273,7 +280,8 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                       receivedAmountController,
                                   transactAmountController:
                                       transactAmountController),
-                            } else if (state.paymentEntity?.recordPtpEntity
+                            } else
+                            if (state.paymentEntity?.recordPtpEntity
                                         ?.selectSubDispositionEntity?.name
                                         .contains(kCheque) ==
                                     true ||
@@ -323,6 +331,58 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
             );
           },
         ));
+  }
+}
+
+class AccountInfoWidget extends StatelessWidget {
+  RecordPtpEntity recordPtpEntity;
+  AccountInfoWidget({super.key, required this.recordPtpEntity});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      child: Wrap(
+        children: [
+          Row(
+            children: [
+              Text(kAmountOverdue),
+              Text("${recordPtpEntity?.hpaNumberEntity?.overDueAmount}")
+            ],
+          ),
+          Row(
+            children: [
+              Text(kCurrentDemand),
+              Text("1200")
+            ],
+          ), Row(
+            children: [
+              Text(kAIC),
+              Text("400")
+            ],
+          ), Row(
+            children: [
+              Text(kLegalCharges),
+              Text("5000")
+            ],
+          ), Row(
+            children: [
+              Text(kChequeReturnCharges),
+              Text("3900")
+            ],
+          ), Row(
+            children: [
+              Text(kVehicleReleaseCharges),
+              Text("2000")
+            ],
+          ), Row(
+            children: [
+              Text(kAmountOverdue),
+              Text("12123")
+            ],
+          ),
+        ],
+      ),
+    );
   }
 }
 
@@ -626,3 +686,5 @@ class _OutlinedTextFieldWidgetWithLoaderState
     );
   }
 }
+
+

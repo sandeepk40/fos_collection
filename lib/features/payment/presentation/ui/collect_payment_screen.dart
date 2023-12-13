@@ -529,6 +529,9 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
             isShowLoader: false,
             onTextChangeListener: (value) {
               updateDataChangeEvent(context, CollectPaymentEnum.ifsc, value);
+              if(value.length == 11){
+
+              }
             }),
         Padding(
           padding: const EdgeInsets.only(
@@ -603,6 +606,8 @@ class _OutlinedTextFieldWidgetWithLoaderState
     return OutlinedTextFieldWidgetV2(
       labelText: kIFSCCode,
       isMandatory: true,
+      maxLines: 1,
+      maxChars: 11,
       trailingIcon: widget.isShowLoader
           ? Center(
               heightFactor: 1,

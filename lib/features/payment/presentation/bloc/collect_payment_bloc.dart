@@ -1,8 +1,11 @@
 import 'dart:async';
 import 'package:bloc/bloc.dart';
+import "package:database/master/master_database_connector.dart";
+import "package:database/master/master_database_connector_impl.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
 import 'package:meta/meta.dart';
+import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../allocated_accountsync/domain/repository/ptp_mom_master_data_repository.dart";
 import "../../../record_ptp/domain/entities/record_ptp_entity.dart";
@@ -26,11 +29,13 @@ class CollectPaymentBloc
   late TextEditingController ddChequeNumberTextController;
   late TextEditingController totalTransactAmountTextController;
   late TextEditingController bankNameTextcontroller;
+  late MasterDatabaseConnector _masterDatabaseConnector;
 
   CollectPaymentBloc(
     RecordPtpEntity recordPtpMomEntity, {
     RecordPtpRepository? recordPtpMomRepository,
     PTPMOMMasterDataRepository? masterDataRepositoryObj,
+    MasterDatabaseConnector? masterDatabaseConnector,
   }) : super(CollectPaymentDataState()) {
     accountHolderNameTextController = TextEditingController();
     accountNumberTextController = TextEditingController();
@@ -44,6 +49,9 @@ class CollectPaymentBloc
     paymentEntity.recordPtpEntity = recordPtpMomEntity;
     on<initialCollectPaymentEvent>(_initialSetup);
     on<CollectPaymentFieldChangeEvent>(_getFieldChange);
+
+    _masterDatabaseConnector = masterDatabaseConnector ??
+        MasterDatabaseConnectorImpl(buildNumber: databaseSchemaVersion);
   }
 
   void addListenerFormFields() {
@@ -161,5 +169,14 @@ class CollectPaymentBloc
         paymentEntity: paymentEntity,
         collectionPaymentFieldError: collectionPaymentFieldError,
         isSubmitEnable: isDataValid));
+  }
+
+  Future<List<String>> getNEFTCodeMasterResponse(String searchString) async {
+    try {
+      return _masterDatabaseConnector.queryNEFTCodeInBankMaster(
+          searchString: searchString);
+    } catch (e) {
+      return [];
+    }
   }
 }

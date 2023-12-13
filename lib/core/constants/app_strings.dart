@@ -263,6 +263,7 @@ const String kDD = "DD";
 const String kChequeNumber = "Cheque number";
 const String kDDNumber = "DD number";
 const String kChequeDate = "Cheque date";
+const String kDdDate = "DD date";
 const String kIFSCCode = "IFSC Code";
 
 //Address Types:
@@ -406,6 +407,8 @@ const String kRaise_a_Ticket = "Raise a Ticket";
 const String kAdd_Address = "Add address";
 const String kQuickUtilities = "Quick Utilities";
 const String kRupees = "₹";
+const String kAccountNumberDoesNotMatched = "Account number does not matched";
+
 
 const String error = "error";
 const String noContactDetailFound = "No contact details found for this account";

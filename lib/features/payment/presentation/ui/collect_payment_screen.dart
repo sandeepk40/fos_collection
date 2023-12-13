@@ -282,6 +282,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                         .contains(kDD) ==
                                     true) ...{
                               DDChequeInstrumentDetailsWidgets(
+                                collectPaymentDataState: state,
                                 accountHolderNameTextController:
                                     accountHolderNameTextController,
                                 accountNumberTextController:
@@ -450,6 +451,7 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
   TextEditingController totalTransactAmountTextController;
   TextEditingController bankNameTextcontroller;
   String subDispositionType;
+  CollectPaymentDataState collectPaymentDataState;
 
   DDChequeInstrumentDetailsWidgets({
     super.key,
@@ -461,14 +463,16 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
     required this.totalTransactAmountTextController,
     required this.bankNameTextcontroller,
     required this.subDispositionType,
+    required this.collectPaymentDataState,
   });
 
-  void updateDataChangeEvent(BuildContext context,
-      CollectPaymentEnum collectPaymentEnum, String value) {
+  void updateDataChangeEvent(
+      BuildContext context, CollectPaymentEnum collectPaymentEnum, String value,
+      {bool checkValidation = false}) {
     context.read<CollectPaymentBloc>().add(CollectPaymentFieldChangeEvent(
-          selectField: CollectPaymentEnum.accountHolderName,
-          selectedFieldValue: value,
-        ));
+        selectField: CollectPaymentEnum.accountHolderName,
+        selectedFieldValue: value,
+        checkValidation: checkValidation));
   }
 
   @override
@@ -513,7 +517,9 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
             updateDataChangeEvent(
                 context,
                 CollectPaymentEnum.confirmAccountNumber,
-                confirmAccountNumberTextController.text);
+                confirmAccountNumberTextController.text,
+                checkValidation: true
+            );
           },
           hintText: "",
           textEditingController: confirmAccountNumberTextController,
@@ -531,8 +537,9 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
           textEditingController: ddChequeNumberTextController,
         ),
         OutlinedTextFieldDatePickerWidget(
-          title: kChequeDate,
-          subtitle: kChequeDate,
+          title: subDispositionType.contains(kCheque) ? kChequeDate : kDdDate,
+          subtitle:
+              subDispositionType.contains(kCheque) ? kChequeDate : kDdDate,
           isMandatory: true,
           isEditable: true,
           fieldLength: 12,

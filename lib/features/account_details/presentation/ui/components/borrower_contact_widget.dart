@@ -14,14 +14,13 @@ import "custom_radio_button.dart";
 class BorrowerContactWidget extends StatefulWidget {
   final BorrowerDetailsEntity borrowerDetailsEntity;
   final ContactActionItemType actionItemType;
-  final Function? onCallButtonTapped;
+  final Function(ContactActionItemType actionItemType, String? mobileNumber)?
+      onCallButtonTapped;
 
   BorrowerContactWidget(
-      {Key? key,
-      required this.borrowerDetailsEntity,
+      {required this.borrowerDetailsEntity,
       required this.actionItemType,
-      this.onCallButtonTapped})
-      : super(key: key);
+      this.onCallButtonTapped});
 
   @override
   BorrowerContactWidgetState createState() =>
@@ -169,7 +168,9 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
                   (states) => context.getColor(AppColor.primary_black)),
               onPressed: () {
                 if (selectedValue.isNotEmpty) {
-                  widget.onCallButtonTapped!();
+                  widget.onCallButtonTapped!(
+                      widget.actionItemType, selectedValue);
+                  Navigator.pop(context);
                 }
               },
             ),

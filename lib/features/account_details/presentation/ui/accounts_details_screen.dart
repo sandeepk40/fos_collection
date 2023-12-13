@@ -173,7 +173,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                     if (state is AccountDetailsOnlineCallSuccessState) {
                       msg = "Placed the call";
                     } else if (state is AccountDetailsOnlineCallFailureState) {
-                      msg = "Failed to place call";
+                      msg = state.errorMessage; //"Failed to place call";
                     } else if (state is NoContactDetailFoundState) {
                       msg = state.errorMessage;
                     }
@@ -325,7 +325,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   }
 
   Future<dynamic>? showWrongContact(
-      BuildContext context, String contactNumber) {
+      BuildContext buildContext, String contactNumber) {
     return showModalBottomSheet(
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
@@ -333,7 +333,14 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
       ),
       context: context,
       builder: (context) {
-        return WrongSingleContactWidget(contactNumber);
+        return WrongSingleContactWidget(
+          contactNumber: contactNumber,
+          onCallTapped: (contactNumber) {
+            buildContext
+                .read<AccountDetailsBloc>()
+                .add(OnlineCallClickEvent(customerNumber: contactNumber));
+          },
+        );
       },
     );
   }
@@ -348,24 +355,19 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
           return showModalBottomSheet(
             shape: const RoundedRectangleBorder(
               borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(15), topRight: Radius.circular(15)),
+                  topLeft: Radius.circular(Constants.kPadding16),
+                  topRight: Radius.circular(Constants.kPadding16)),
             ),
             context: context,
             builder: (context) {
-              return BlocProvider.value(
-                value: BlocProvider.of<AccountDetailsBloc>(buildContext),
-                child: BorrowerContactWidget(
-                    actionItemType:
-                        actionItemType ?? ContactActionItemType.call,
-                    borrowerDetailsEntity:
-                        accountDetailsEntity!.borrowerDetailsEntity!,
-                    onCallButtonTapped: (actionType) {
-                      context.read<AccountDetailsBloc>().add(DecideOnlineCall(
-                          borrowerDetailsEntity:
-                              accountDetailsEntity!.borrowerDetailsEntity!,
-                          contactActionItemType: actionItemType));
-                    }),
-              );
+              return BorrowerContactWidget(
+                  borrowerDetailsEntity:
+                      accountDetailsEntity!.borrowerDetailsEntity!,
+                  actionItemType: actionItemType ?? ContactActionItemType.call,
+                  onCallButtonTapped: (actionType, mobileNumber) {
+                    buildContext.read<AccountDetailsBloc>().add(
+                        OnlineCallClickEvent(customerNumber: mobileNumber));
+                  });
             },
           );
         }

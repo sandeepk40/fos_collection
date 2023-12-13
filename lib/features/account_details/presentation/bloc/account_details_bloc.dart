@@ -5,6 +5,7 @@ import "package:equatable/equatable.dart";
 import "package:flutter/foundation.dart";
 import "package:url_launcher/url_launcher.dart";
 import "../../../../core/collection_enums.dart";
+import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../data/datasource/remote/online_call_api.dart";
 import "../../data/model/online_call_response_model.dart";
@@ -105,16 +106,32 @@ class AccountDetailsBloc
 
   FutureOr<void> _onlineCallClick(
       OnlineCallClickEvent event, Emitter<AccountDetailsState> emit) async {
-    final OnlineCallResponseModel result = await accountDetailsRepository
-        .requestOnlineCall(customerNumber: event.customerNumber);
-    if (result.status?.toLowerCase() != error) {
-      emit(AccountDetailsOnlineCallSuccessState(
-          onlineCallResponseModel: result));
-      emit(AccountDetailsCompletedState(
-          accountDetailsEntity:
-              accountDetailsEntity ?? AccountDetailsEntity()));
+    var networkInfo = NetworkConnectivityInfo();
+    if (networkInfo.isConnected() == false) {
+      var parsedUrl = Uri.parse(kPhoneCallAction + event.customerNumber!);
+      await launchUrl(parsedUrl);
+      return;
+    }
+    if (loggedInUserMobileNumber!.isNotEmpty) {
+      final OnlineCallResponseModel result =
+          await accountDetailsRepository.requestOnlineCall(
+              customerNumber: event.customerNumber,
+              repContactNumber: loggedInUserMobileNumber);
+      if (result.status?.toLowerCase() != error) {
+        emit(AccountDetailsOnlineCallSuccessState(
+            onlineCallResponseModel: result));
+        emit(AccountDetailsCompletedState(
+            accountDetailsEntity:
+                accountDetailsEntity ?? AccountDetailsEntity()));
+      } else {
+        emit(AccountDetailsOnlineCallFailureState(result.messages ?? [].first));
+        emit(AccountDetailsCompletedState(
+            accountDetailsEntity:
+                accountDetailsEntity ?? AccountDetailsEntity()));
+      }
     } else {
-      emit(AccountDetailsOnlineCallFailureState(result.messages ?? [].first));
+      emit(AccountDetailsOnlineCallFailureState(
+          "Agent mobile number is not found. Please check."));
       emit(AccountDetailsCompletedState(
           accountDetailsEntity:
               accountDetailsEntity ?? AccountDetailsEntity()));

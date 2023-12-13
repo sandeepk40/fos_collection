@@ -8,9 +8,9 @@ import "custom_button.dart";
 import "custom_radio_button.dart";
 
 class WrongSingleContactWidget extends StatefulWidget {
-  final String contactNumber;
-
-  WrongSingleContactWidget(this.contactNumber);
+  final String? contactNumber;
+  final Function(String? mobileNumber)? onCallTapped;
+  WrongSingleContactWidget({this.contactNumber, this.onCallTapped});
 
   @override
   WrongSingleContactWidgetState createState() =>
@@ -18,7 +18,7 @@ class WrongSingleContactWidget extends StatefulWidget {
 }
 
 class WrongSingleContactWidgetState extends State<WrongSingleContactWidget> {
-  final String contactNumber;
+  final String? contactNumber;
 
   WrongSingleContactWidgetState(this.contactNumber);
   String selectedValue = "";
@@ -27,54 +27,66 @@ class WrongSingleContactWidgetState extends State<WrongSingleContactWidget> {
   Widget build(BuildContext context) {
     String buttonText = kCallNow;
 
-      return Wrap(
-        children: [
-          Padding(
-              padding: const EdgeInsets.fromLTRB(10, 25, 10, 25),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(Icons.warning,color: AppColors.darkErrorRed,),
-                  Text(kWrongContactNumber, style: TextStyle(color: AppColors.darkErrorRed, fontWeight: FontWeight.bold),)
-                ],
-              )),
-          CustomRadioButton(
-            actualValue: contactNumber,
-            label: contactNumber,
-            fontSize: 18.0,
-            group: selectedValue,
-            radioColor: context.getColor(AppColor.primary_black),
-            textColor: context.getColor(AppColor.primary_black),
-            onPressed: () => {
-              setState(() {
-                selectedValue = contactNumber;
-              })
-            },
-          ),
-          Padding(
-            padding: const EdgeInsets.all(10.0),
-            child: SizedBox(
-              width: double.infinity,
-              child: CustomButton(
-                borderColor: kLightGreyColor,
-                label: buttonText,
-                style:
-                TextStyle(color: context.getColor(AppColor.primary_white)),
-                backgroundColor: MaterialStateColor.resolveWith(
-                        (states) => context.getColor(AppColor.primary_black)),
-                onPressed: doAction,
-              ),
+    return Wrap(
+      children: [
+        Padding(
+            padding: const EdgeInsets.fromLTRB(10, 25, 10, 25),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.warning,
+                  color: AppColors.darkErrorRed,
+                ),
+                Text(
+                  kWrongContactNumber,
+                  style: TextStyle(
+                      color: AppColors.darkErrorRed,
+                      fontWeight: FontWeight.bold),
+                )
+              ],
+            )),
+        CustomRadioButton(
+          actualValue: contactNumber,
+          label: contactNumber,
+          fontSize: 18.0,
+          group: selectedValue,
+          radioColor: context.getColor(AppColor.primary_black),
+          textColor: context.getColor(AppColor.primary_black),
+          onPressed: () => {
+            setState(() {
+              selectedValue = contactNumber ?? "";
+            })
+          },
+        ),
+        Padding(
+          padding: const EdgeInsets.all(10.0),
+          child: SizedBox(
+            width: double.infinity,
+            child: CustomButton(
+              borderColor: kLightGreyColor,
+              label: buttonText,
+              style: TextStyle(color: context.getColor(AppColor.primary_white)),
+              backgroundColor: MaterialStateColor.resolveWith(
+                  (states) => context.getColor(AppColor.primary_black)),
+              onPressed: () {
+                if (selectedValue.isNotEmpty) {
+                  widget.onCallTapped!(selectedValue);
+                  Navigator.pop(context);
+                }
+              },
             ),
           ),
-        ],
-      );
+        ),
+      ],
+    );
   }
 
   Future<void> doAction() async {
     if (selectedValue == "") {
       return;
     }
-          // context.read<AccountDetailsBloc>().add(
-          //     DecideOnlineCall(borrowerDetailsEntity: borrowerDetailsEntity,contactActionItemType: actionItemType));
+    // context.read<AccountDetailsBloc>().add(
+    //     DecideOnlineCall(borrowerDetailsEntity: borrowerDetailsEntity,contactActionItemType: actionItemType));
   }
 }

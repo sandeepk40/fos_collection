@@ -274,8 +274,8 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
     return NetworkConnectivityInfo().isConnected();
   }
 
-  void showContactListBottomSheet(
-      BuildContext allocatedScreenContext, List<ContactNumberEntity> contactNumberListEntity) {
+  void showContactListBottomSheet(BuildContext allocatedScreenContext,
+      List<ContactNumberEntity> contactNumberListEntity) {
     showModalBottomSheet(
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
@@ -285,7 +285,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
       builder: (context) {
         return BlocProvider.value(
           value: BlocProvider.of<AllocatedAccountsBloc>(allocatedScreenContext),
-          child:ContactListBottomSheet(
+          child: ContactListBottomSheet(
             contactNumberListEntity: contactNumberListEntity,
           ),
         );
@@ -331,11 +331,11 @@ class AllocatedAccountsListWidget extends StatelessWidget {
                   }));
                 },
                 onCallIconTap: () {
-                  if(listAccounts[index].contactNumberList != null){
+                  if (listAccounts[index].contactNumberList != null) {
                     context.read<AllocatedAccountsBloc>().add(
                         DecideOnlineCallEvent(
                             contactNumberEntity:
-                            listAccounts[index].contactNumberList!));
+                                listAccounts[index].contactNumberList!));
                   }
                 },
               );

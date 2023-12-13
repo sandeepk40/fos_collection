@@ -49,9 +49,9 @@ class DecideOnlineCallEvent extends AllocatedAccountsEvent {
   List<Object> get props => [contactNumberEntity];
 }
 
-class MultipleContactsCallEvent extends AllocatedAccountsEvent{
+class OnlineOfflineContactsCallEvent extends AllocatedAccountsEvent{
   final String selectedContactNumber;
-  const MultipleContactsCallEvent({required this.selectedContactNumber});
+  const OnlineOfflineContactsCallEvent({required this.selectedContactNumber});
   @override
   List<Object> get props => [selectedContactNumber];
 }

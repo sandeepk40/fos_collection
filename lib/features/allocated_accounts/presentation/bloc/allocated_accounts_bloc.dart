@@ -63,16 +63,16 @@ class AllocatedAccountsBloc
     on<UpdateSelectedCollectionChipEvent>(_onCollectionChipTapped);
     on<UpdateDataOnApplyFilterEvent>(_onApplyFilterDataUpdateEvent);
     on<FilterRefreshEvent>(_onFilterRefreshEvent);
-    on<DecideOnlineCallEvent>(_decideOnlineCall);
-    on<MultipleContactsCallEvent>(_onlineCall);
+    on<DecideOnlineCallEvent>(_selectContactsForCall);
+    on<OnlineOfflineContactsCallEvent>(_selectOnlineOfflineCall);
   }
 
-  FutureOr<void> _onlineCall(MultipleContactsCallEvent event,
+  FutureOr<void> _selectOnlineOfflineCall(OnlineOfflineContactsCallEvent event,
       Emitter<AllocatedAccountsWithFilterDataState> emit) async {
     await _selectOnlineOfflineCallType(event.selectedContactNumber, emit);
   }
 
-  FutureOr<void> _decideOnlineCall(DecideOnlineCallEvent event,
+  FutureOr<void> _selectContactsForCall(DecideOnlineCallEvent event,
       Emitter<AllocatedAccountsWithFilterDataState> emit) async {
     if (checkForNumberOfContacts(event.contactNumberEntity) == 1) {
       var selectedValue;

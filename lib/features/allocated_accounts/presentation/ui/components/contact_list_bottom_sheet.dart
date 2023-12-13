@@ -106,7 +106,7 @@ class _ContactListBottomSheetState extends State<ContactListBottomSheet> {
               onPressed: () {
                 if (selectedContactNumber.isNotEmpty) {
                   context.read<AllocatedAccountsBloc>().add(
-                      MultipleContactsCallEvent(
+                      OnlineOfflineContactsCallEvent(
                           selectedContactNumber: selectedContactNumber));
                   Navigator.pop(context);
                 }

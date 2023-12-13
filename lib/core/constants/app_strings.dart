@@ -348,6 +348,11 @@ const String kAgeingHighToLow = "Ageing (High to low)";
 const String kTotalOverdueAmountHighToLow =
     "Total Overdue Amount (High to low)";
 
+const String kDueDateAscendingSort = "Duedate";
+const String kDueDayAscendingSort = "Dueday";
+const String kAgeingHighToLowSort = "Ageing";
+const String kTotalOverdueAmountHighToLowSort = "TotalOverdueAmt";
+
 const String kMapKeyCollectionStatus = "CollectionStatus";
 const String kMapKeyAgeing = "Ageing";
 const String kMapKeyRollRate = "Rollrate";

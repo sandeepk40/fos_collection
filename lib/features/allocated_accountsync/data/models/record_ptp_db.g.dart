@@ -32,6 +32,8 @@ class RecordPtpDB extends $RecordPtpDB
     bool? isFIRSeen,
     String? visitTypeProof,
     String? mentionText,
+    double? lat,
+    double? long,
     Iterable<RecordPtpFileDB> vehicleImages = const [],
     Iterable<RecordPtpFileDB> insuranceClaimFormImages = const [],
     Iterable<RecordPtpFileDB> firImages = const [],
@@ -61,6 +63,8 @@ class RecordPtpDB extends $RecordPtpDB
     RealmObjectBase.set(this, 'isFIRSeen', isFIRSeen);
     RealmObjectBase.set(this, 'visitTypeProof', visitTypeProof);
     RealmObjectBase.set(this, 'mentionText', mentionText);
+    RealmObjectBase.set(this, 'lat', lat);
+    RealmObjectBase.set(this, 'long', long);
     RealmObjectBase.set<RealmList<RecordPtpFileDB>>(
         this, 'vehicleImages', RealmList<RecordPtpFileDB>(vehicleImages));
     RealmObjectBase.set<RealmList<RecordPtpFileDB>>(
@@ -269,6 +273,16 @@ class RecordPtpDB extends $RecordPtpDB
       RealmObjectBase.set(this, 'mentionText', value);
 
   @override
+  double? get lat => RealmObjectBase.get<double>(this, 'lat') as double?;
+  @override
+  set lat(double? value) => RealmObjectBase.set(this, 'lat', value);
+
+  @override
+  double? get long => RealmObjectBase.get<double>(this, 'long') as double?;
+  @override
+  set long(double? value) => RealmObjectBase.set(this, 'long', value);
+
+  @override
   Stream<RealmObjectChanges<RecordPtpDB>> get changes =>
       RealmObjectBase.getChanges<RecordPtpDB>(this);
 
@@ -323,6 +337,8 @@ class RecordPtpDB extends $RecordPtpDB
           linkTarget: 'RecordPtpFileDB',
           collectionType: RealmCollectionType.list),
       SchemaProperty('mentionText', RealmPropertyType.string, optional: true),
+      SchemaProperty('lat', RealmPropertyType.double, optional: true),
+      SchemaProperty('long', RealmPropertyType.double, optional: true),
     ]);
   }
 }

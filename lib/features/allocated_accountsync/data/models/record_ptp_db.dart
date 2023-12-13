@@ -42,6 +42,9 @@ class $RecordPtpDB {
   late String? visitTypeProof;
   late List<_RecordPtpFileDB> visitProofImages;
   late String? mentionText;
+
+  late double? lat;
+  late double? long;
 }
 
 @RealmModel()

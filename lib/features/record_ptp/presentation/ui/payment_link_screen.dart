@@ -7,6 +7,7 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
+import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
 import "package:flutter/material.dart";
@@ -161,6 +162,21 @@ class _PaymentLinkScreenState extends State<PaymentLinkScreen> {
                                       .recordPtpEntity?.selectModeOfContact,
                                   onSelected: (selectedValue) {},
                                 ),
+                              ),
+                              DropdownWidget(
+                                dropdownItems: [
+                                  state.recordPtpEntity
+                                          ?.selectSubDispositionEntity?.name ??
+                                      ""
+                                ],
+                                selectedItem: state.recordPtpEntity
+                                        ?.selectSubDispositionEntity?.name ??
+                                    "",
+                                labelText: kPaymentMode,
+                                jsonKey: "FC_PaymentMode",
+                                isEditable: false,
+                                isMandatory: true,
+                                onDropDownSelection: (value) {},
                               ),
                               MobileNumberWidget(state: state),
                             ],

@@ -7,6 +7,7 @@ import "package:meta/meta.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
+import "../../../../../core/constants/app_constants.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../allocated_accounts/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "../../../../allocated_accounts/data/datasource/remote/allocated_account_api.dart";
@@ -110,6 +111,8 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
       {bool isSearchEnabled = false,
       String searchText = "",
       UserInfoEntity? userInfoEntity}) async {
+    //TODO - moved to Singleton class
+    loggedInUserMobileNumber = userInfoEntity?.userDataEntity?.mobileNo;
     emit(state.copyWith(
         listAccounts: listAccounts,
         isSearched: isSearchEnabled,

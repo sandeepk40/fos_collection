@@ -2,6 +2,7 @@ import "dart:async";
 import "package:equatable/equatable.dart";
 import "package:bloc/bloc.dart";
 import "package:url_launcher/url_launcher.dart";
+import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../account_details/data/model/online_call_response_model.dart";
 import "../../../account_filter/data/datasource/local/allocated_accounts_filters_db_datasource.dart";
@@ -131,16 +132,23 @@ class AllocatedAccountsBloc
       var parsedUrl = Uri.parse(kPhoneCallAction + contactNumber);
       await launchUrl(parsedUrl);
     } else {
-      await _onlineCallClick(contactNumber, emit);
+      if(loggedInUserMobileNumber!.isNotEmpty){
+        await _onlineCallClick(contactNumber,loggedInUserMobileNumber!, emit);
+      }else{
+        _updateFilterAndAllocatedAccountsData(
+            emit,
+            errorMessage: noAgentDetailFound,
+            AllocatedAccountsStatus.noDataFound);
+      }
     }
   }
 
-  FutureOr<void> _onlineCallClick(String customerNumber,
+  FutureOr<void> _onlineCallClick(String customerNumber, String agentNumber,
       Emitter<AllocatedAccountsWithFilterDataState> emit) async {
     _updateFilterAndAllocatedAccountsData(
         emit, AllocatedAccountsStatus.callFunctionLoading);
     callResponseModel = await accountListingRepository.requestOnlineCall(
-        customerNumber: customerNumber);
+        customerNumber: customerNumber, agentNumber: agentNumber);
     if (callResponseModel?.status?.toLowerCase() != error) {
       _updateFilterAndAllocatedAccountsData(
           emit, AllocatedAccountsStatus.success);

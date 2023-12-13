@@ -193,21 +193,13 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
   }
 
   @override
-  Future<OnlineCallResponseModel> requestOnlineCall({String? customerNumber}) async{
+  Future<OnlineCallResponseModel> requestOnlineCall({String? customerNumber, String? agentNumber}) async{
     if (await networkInfo.isConnected() == false) {
       return OnlineCallResponseModel();
     }
     try {
-      LeadsDatabaseConnector databaseConnector =
-      LeadsDatabaseConnectorImpl(
-          buildNumber: databaseSchemaVersion);
-      var list =
-      databaseConnector.queryAllLeads();
-
-      /// TODO Fetch Agent number from API and change this value
-      var agentNumber = list.isNotEmpty ? list.first.mobileNumber:"";
       final OnlineCallRequestModel requestModel = OnlineCallRequestModel(
-        agent_number: agentNumber.length == 10 ? "+91$agentNumber" : agentNumber,
+        agent_number: agentNumber!.length == 10 ? "+91$agentNumber" : agentNumber,
         customer_number: customerNumber?.length == 10 ? "+91${customerNumber??""}" : customerNumber??"",
       );
       OnlineCallResponseModel response = await _onlineCallApi.requestOnlineCall(onlineCallRequestModel: requestModel);

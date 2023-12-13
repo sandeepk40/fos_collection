@@ -6,5 +6,5 @@ import "package:network/repository/models/result.dart";
 abstract class AllocatedAccountsRepository {
   Future<Result<AllocatedAccountDataEntity>> fetchAllocatedAccounts(
       AllocatedAccountsReqEntity? accountListingReqModel);
-  Future<OnlineCallResponseModel> requestOnlineCall({String? customerNumber});
+  Future<OnlineCallResponseModel> requestOnlineCall({String? customerNumber, String? agentNumber});
 }

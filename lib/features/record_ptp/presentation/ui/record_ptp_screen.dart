@@ -243,10 +243,14 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                       child: BlocBuilder<RecordPtpBloc, RecordPtpState>(
                         builder: (context, state) {
                           bool? isShowSubmit;
+                          String? hpaNo;
+                          String? contactNo;
                           String? buttonTitle;
                           String? disposition;
                           if (state is RecordPtpDataState) {
                             isShowSubmit = state.isSubmitEnable;
+                            hpaNo=state.hpaNumberEntity;
+                            contactNo=state.contactEntities.elementAt(0).phoneNumber;
                             disposition =
                                 state.selectDispositionEntity?.name ?? "";
                             buttonTitle = CommonUtils.getRecordPTPButtonTitle(
@@ -265,6 +269,8 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                             create: (context) =>
                                                 RecordPtpBloc(),
                                             child: ViewSOAScreen(
+                                              contractNo: hpaNo,
+                                              empCode: contactNo,  
                                                 submitButtonTapped: () {
                                               context.read<RecordPtpBloc>().add(
                                                   RecordPtpFieldSubmitEvent());

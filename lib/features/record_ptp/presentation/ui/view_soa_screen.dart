@@ -7,8 +7,15 @@ import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 
 class ViewSOAScreen extends StatelessWidget {
-  const ViewSOAScreen({super.key, this.submitButtonTapped});
+  const ViewSOAScreen({
+    Key? key,
+    this.submitButtonTapped,
+    required this.contractNo,
+    required this.empCode,
+  }) : super(key: key);
   final Function? submitButtonTapped;
+  final String contractNo;
+  final String empCode;
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +43,22 @@ class ViewSOAScreen extends StatelessWidget {
       body: Column(
         children: [
           Expanded(
-            child: SizedBox(),
+            child: InAppWebView(
+              initialUrlRequest: URLRequest(
+                  url: Uri.parse("https://commonwebapp.mahindrafs.com/SOA_Mobile/SOA_Mobile/GenSOA"),
+                  method: 'POST',
+                  body: Uint8List.fromList(utf8.encode("contractNo=${this.contractNo}&empcode=${this.empCode}&fromDate=10-12-2023"
+                      "&appn_no=81675039015&signature=HRFhBomVNSPA1UNqB+d4LHSqyh8=")),
+                  headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                  }
+              ),
+              onWebViewCreated: (controller) {
+                if(controller.hashCode){
+
+                }
+              },
+            ),
           ),
           Padding(
             padding: const EdgeInsets.only(

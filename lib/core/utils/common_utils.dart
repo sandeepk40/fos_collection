@@ -96,12 +96,12 @@ class CommonUtils {
       kAddComments
     ];
     if ((state.selectModeOfContact == kVisit &&
-            state.selectDispositionEntity?.name == kPromiseToPay &&
-            state.hpaNumberEntity?.contractStatus == kDL) ||
+        state.selectDispositionEntity?.name == kPromiseToPay &&
+        state.hpaNumberEntity?.contractStatus == kDL) ||
         (state.selectModeOfContact == kVisit &&
             state.selectDispositionEntity?.name == kPromiseToPay &&
             (state.hpaNumberEntity?.repoStatus ==
-                    kRepossessionAndPoliceIntimation ||
+                kRepossessionAndPoliceIntimation ||
                 state.hpaNumberEntity?.repoStatus ==
                     kRepossessionPostIntimationToCustomer ||
                 state.hpaNumberEntity?.repoStatus ==
@@ -319,7 +319,7 @@ class CommonUtils {
   static List<String> getControllerListWithSubDisposition(
       String key, String subDisposition, String proofOfVisit) {
     Map<String, dynamic> uiControls =
-        getMappingValues(subDisposition, proofOfVisit);
+    getMappingValues(subDisposition, proofOfVisit);
     return uiControls[key]?.cast<String>() ?? [];
   }
 

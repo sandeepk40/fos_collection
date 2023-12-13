@@ -1,5 +1,5 @@
 import "dart:io";
-
+import 'package:path/path.dart';
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
@@ -8,6 +8,7 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:dotted_border/dotted_border.dart";
+import "package:file_picker/file_picker.dart";
 import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:image_picker/image_picker.dart";
@@ -85,7 +86,7 @@ class ImageCaptureWidget extends StatelessWidget {
   }
 
   Future<String?> _showBottomSheet(BuildContext context) async {
-    List<String> options = [kCamera, kGallery];
+    List<String> options = [kCamera, kGallery, kPdf];
     String? result = await showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -103,12 +104,17 @@ class ImageCaptureWidget extends StatelessWidget {
             child: FcCaptureOptionsWidget(
                 listOptions: options,
                 onOptionSelection: (option) {
-                  imageSource = option.contains(kCamera)
-                      ? ImageSource.camera
-                      : ImageSource.gallery;
-                  _onImageButtonPressed(context, imageSource);
-                })),
+                  if (option.contains(kPdf)) {
+                    _onPdfCapturePressed();
+                  } else {
+                    imageSource = option.contains(kCamera)
+                        ? ImageSource.camera
+                        : ImageSource.gallery;
+                    _onImageButtonPressed(context, imageSource);
+                  }
+                })
       ),
+    )
     );
 
     return result;
@@ -132,6 +138,18 @@ class ImageCaptureWidget extends StatelessWidget {
       } catch (e) {
         debugPrint(e.toString());
       }
+    }
+  }
+
+  Future<void> _onPdfCapturePressed() async {
+    FilePickerResult? result = await FilePicker.platform.pickFiles();
+
+    if (result != null) {
+      File file = File(result.files.single.path!);
+      _setImageFileListFromFile(XFile(file.path,name: basename(file.path)));
+
+    } else {
+      // User canceled the picker
     }
   }
 }
@@ -182,6 +200,7 @@ class ImageGalleryWidget extends StatelessWidget {
                           width: double.infinity,
                           height: double.infinity,
                           fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) => Icon(FOSIcons.assignment,size: 60, color: AppColors.primaryBlack,),
                         ),
                       ),
                     ),

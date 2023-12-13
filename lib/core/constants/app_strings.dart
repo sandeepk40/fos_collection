@@ -55,11 +55,9 @@ const String kPeakAgeing = "Peak ageing";
 const String kAmountCollectedTillDate = "Amount collected till date";
 const String kNoOfInstallmentsPaid = "No of installments paid";
 const String kTotalOverdue = "Total overdue";
-const String kChequeReturnCharges = "Cheque return charges";
+const String kPaymentMode = "Payment Mode";
 const String kAIC = "AIC";
-const String kLegalCharges = "Legal charges";
 const String kVehicleReleaseCharges = "Vehicle release charges";
-const String kCashHandlingCharges = "Cash handling charges";
 const String kNPACategory = "NPA category";
 const String kDisposalLossDate = "Disposal loss date";
 const String kDeliquencyString = "Deliquency string\n(last 6 months)";
@@ -138,6 +136,7 @@ const String kCaptureAdditionalImages = "Capture additional images";
 const String kUploadMax4Images = "You can upload max 4 images.";
 const String kCamera = "Camera";
 const String kGallery = "Gallery";
+const String kPdf = "Pdf";
 const String kVehicleTooltip =
     "Capture vehicle for all 4 sides \n(Front, back and both sides)";
 const String kAdd = "Add";
@@ -240,9 +239,37 @@ const String kQuickPay = "Quick pay";
 
 //Payments
 const String kDenominationDetails = "Denomination details";
+const String kInstrumentDetails = "Instrument details";
 const String kValue = "Value";
 const String kCount = "Count";
 const String kPlusAdd = "+ Add";
+
+const String kpaymentHpa = "payment_hpa";
+const String kTotalOverdueAmount = "Total overdue amount";
+const String kOverdueAmount = "Overdue amount";
+const String kCurrentDemand = "AIC";
+const String kLegalCharges = "Legal charges";
+const String kChequeReturnCharges = "Cheque return charges";
+const String kVehicleReturnCharges = "Vehicle return charges";
+const String kCashHandlingCharges = "Cash handling charges";
+const String kMobileNo = "Mobile no";
+const String kTransactionType = "Transaction type";
+const String kTotalNotesCoins = "Total no of notes & coins";
+const String kTotalReceivedAmount = "Total received amount";
+const String kTotalTransactionAmount = "Total transaction amount";
+const String kAmountToBeCollected = "Amount to be collected";
+const String kAmountToBeReturned = "Amount to be returned";
+const String kAccountHolderName = "Account holder name";
+const String kAccountNumber = "Account number";
+const String kConfirmAccountNumber = "Confirm account number";
+const String kCheque = "Cheque";
+const String kDD = "DD";
+const String kCash = "Cash";
+const String kChequeNumber = "Cheque number";
+const String kDDNumber = "DD number";
+const String kChequeDate = "Cheque date";
+const String kDdDate = "DD date";
+const String kIFSCCode = "IFSC Code";
 
 //Address Types:
 const String kOfficeAddressType = "OFFICE";
@@ -394,6 +421,8 @@ const String kBackButtonLabel = "backButton";
 const String kRaise_a_Ticket = "Raise a Ticket";
 const String kAdd_Address = "Add address";
 const String kQuickUtilities = "Quick Utilities";
+const String kRupees = "₹";
+const String kAccountNumberDoesNotMatched = "Account number does not matched";
 
 const String error = "error";
 const String noContactDetailFound = "No contact details found for this account";

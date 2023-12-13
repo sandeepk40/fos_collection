@@ -72,6 +72,34 @@ class _PTPMOMMasterDataApi implements PTPMOMMasterDataApi {
     return value;
   }
 
+  @override
+  Future<ReceiptNumberResponseModel> getReceiptNumber(
+      {required String requestType}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'accountType': requestType};
+    final _headers = <String, dynamic>{};
+    final Map<String, dynamic>? _data = null;
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ReceiptNumberResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'collections/v1/payment/get-receipt-number',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
+    final value = ReceiptNumberResponseModel.fromJson(_result.data!);
+    return value;
+  }
+
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {
     if (T != dynamic &&
         !(requestOptions.responseType == ResponseType.bytes ||

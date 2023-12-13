@@ -17,6 +17,7 @@ import "../../domain/repositories/payment_repository.dart";
 import "../datasource/remote/collect_payment_api.dart";
 import "../model/collect_payment_req_model.dart";
 import "../model/collect_payment_res_model.dart";
+import "../model/receipt_number_res_model.dart";
 
 class PaymentRepositoryImpl extends PaymentRepository {
   final NetworkConnectivityInfo networkInfo;

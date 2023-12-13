@@ -1,6 +1,7 @@
 import "dart:core";
 
 import "package:equatable/equatable.dart";
+import "package:fos_collection/features/payment/domain/entities/collect_payment_enum.dart";
 import "package:fos_collection/features/payment/domain/entities/transaction_type_entity.dart";
 import "../../../record_ptp/domain/entities/record_ptp_entity.dart";
 import "denomination_entity.dart";
@@ -19,15 +20,16 @@ class CollectionPaymentEntity extends Equatable {
   int? totalReceivedAmount = 0;
   int? totalTransactionAmount = 0;
   String? amountToBeRefunded = "0";
-  String? accountHolderName;
-  String? accountNumber;
-  String? confirmAccountNumber;
-  String? ddNumber;
-  String? chequeNumber;
-  String? calenderDate;
-  String? ifsc;
+  String accountHolderName;
+  String accountNumber;
+  String confirmAccountNumber;
+  String ddNumber;
+  String chequeNumber;
+  String calenderDate;
+  String ifsc;
   bool? isSubmit = false;
   RecordPtpEntity? recordPtpEntity;
+  CollectionPaymentFieldError? collectionPaymentFieldError;
 
   CollectionPaymentEntity({
     this.hpaNumber,
@@ -43,13 +45,14 @@ class CollectionPaymentEntity extends Equatable {
     this.amountToBeRefunded,
     this.isSubmit,
     this.recordPtpEntity,
-    this.accountHolderName,
-    this.accountNumber,
-    this.confirmAccountNumber,
-    this.ddNumber,
-    this.chequeNumber,
-    this.calenderDate,
-    this.ifsc,
+    this.accountHolderName = "",
+    this.accountNumber = "",
+    this.confirmAccountNumber = "",
+    this.ddNumber = "",
+    this.chequeNumber = "",
+    this.calenderDate = "",
+    this.ifsc = "",
+    this.collectionPaymentFieldError
   });
 
   CollectionPaymentEntity copyWith(
@@ -119,4 +122,15 @@ class CollectionPaymentEntity extends Equatable {
         calenderDate,
         ifsc,
       ];
+}
+
+class CollectionPaymentFieldError extends Equatable {
+  String errorMessage;
+  CollectPaymentEnum collectPaymentEnum;
+
+  CollectionPaymentFieldError(
+      {required this.errorMessage, required this.collectPaymentEnum});
+
+  @override
+  List<Object?> get props => [errorMessage, collectPaymentEnum];
 }

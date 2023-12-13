@@ -16,14 +16,14 @@ import "../../data/repository_impl/payment_repository_impl.dart";
 import "../../domain/entities/payment_hpa_search_entity.dart";
 import "../../domain/repositories/payment_repository.dart";
 
-part 'payment_event.dart';
+part 'payment_landing_event.dart';
 
-part 'payment_state.dart';
+part 'payment_landing_state.dart';
 
-class PaymentBloc extends Bloc<PaymentEvent, PaymentDataState> {
+class PaymentLandingBloc extends Bloc<PaymentEvent, PaymentDataState> {
   late PaymentRepository paymentRepository;
 
-  PaymentBloc({PaymentRepository? paymentRepository})
+  PaymentLandingBloc({PaymentRepository? paymentRepository})
       : super(PaymentDataState()) {
     this.paymentRepository = paymentRepository ??
         PaymentRepositoryImpl(

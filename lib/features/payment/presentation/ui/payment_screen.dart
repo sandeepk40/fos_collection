@@ -4,27 +4,23 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
+import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
+import "package:dls/widgets/buttons/outlined_buttons/outlined_button_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "../../../../core/components/search_widget_component.dart";
-import "../../../allocated_accounts/domain/entities/allocated_account_entity.dart";
+import "../../../../core/constants/app_constants.dart";
+import "../../../account_details/presentation/ui/accounts_details_screen.dart";
 import "../../../allocated_accounts/presentation/ui/components/allocated_account_card.dart";
-import "../../domain/entities/payment_hpa_search_entity.dart";
-import "../bloc/payment_bloc.dart";
+import "../../../hpa_search/domain/entities/hpa_search_entity.dart";
+import "../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
+import "../../../record_ptp/presentation/ui/record_ptp_screen.dart";
 
-class PaymentScreen extends StatefulWidget {
-  const PaymentScreen({Key? key}) : super(key: key);
+class PaymentScreen extends StatelessWidget {
+  HpaSearchAccountEntity hpaSearchEntity;
 
-  @override
-  State<PaymentScreen> createState() => _PaymentScreenState();
-}
-
-class _PaymentScreenState extends State<PaymentScreen> {
-  @override
-  void initState() {
-    super.initState();
-  }
+  PaymentScreen({required this.hpaSearchEntity});
 
   @override
   Widget build(BuildContext context) {
@@ -46,7 +42,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
             semanticLabel: "backButton",
           ),
           onPressed: () {
-            Navigator.of(context).pop();
+            collectionGlobalNavigatorKey.currentState?.pop();
           },
         ),
         trailingIcons: [
@@ -64,57 +60,85 @@ class _PaymentScreenState extends State<PaymentScreen> {
       body: Column(
         children: [
           SearchWidgetComponent(
+            isDisbaleSearch: true,
+            hpaNumber: hpaSearchEntity.loanAccountNumber,
             hint: kSelectHpa,
             label: kHpa,
             isOutLinedSearchBox: true,
           ),
-          BlocConsumer<PaymentBloc, PaymentDataState>(
-            listener: (context, state) {},
-            builder: (context, state) {
-              if (state.noRecordFound == true) {
-                return Expanded(
-                  child: Text.rich(
-                    TextSpan(
-                      text: kNoResultsFoundFor,
-                      style: AppFonts.georamaRegular16,
-                      children: <InlineSpan>[
-                        TextSpan(
-                          text: " '${state.searchedHpaNumber}'",
-                          style: AppFonts.georamaSemiBold16,
-                        ),
-                      ],
+          SizedBox(height: Constants.kSize10),
+          Expanded(
+            child: Column(
+              children: [
+                Expanded(
+                    child: Column(
+                  children: [
+                    AllocatedAccountCard(
+                      accountName: hpaSearchEntity.accountName,
+                      loanAccountNumber: hpaSearchEntity.loanAccountNumber,
+                      amount: hpaSearchEntity.amount,
+                      currentDemand: hpaSearchEntity.currentDemand,
+                      riskType: hpaSearchEntity.riskType,
+                      dDate: hpaSearchEntity.dDate,
+                      ccReferred: hpaSearchEntity.ccReferred,
+                      openingDPD: hpaSearchEntity.openingDPD,
+                      currentDPD: hpaSearchEntity.currentDPD,
+                      lastEmiDate: hpaSearchEntity.lastEmiDate,
+                      caseType: hpaSearchEntity.caseType,
+                      riskRatingText: hpaSearchEntity.riskRatingText,
+                      riskRatingColor: hpaSearchEntity.riskRatingColor,
+                      onTapCard: () {
+                        if (hpaSearchEntity.allocatedUser == true) {
+                          collectionGlobalNavigatorKey.currentState
+                              ?.push(MaterialPageRoute(builder: (context) {
+                            return AccountDetailsScreen(
+                                hpaNumber: hpaSearchEntity.loanAccountNumber);
+                          }));
+                        }
+                      },
                     ),
-                    textAlign: TextAlign.center,
+                  ],
+                )),
+                Padding(
+                  padding: const EdgeInsets.all(Constants.kSize20),
+                  child: Row(
+                    children: [
+                      Expanded(
+                          child: OutlinedButtonWidget(
+                        title: kSendPaymentLink,
+                        onButtonPress: () {
+                          openRecordPtpScreen();
+                        },
+                      )),
+                      SizedBox(width: Constants.kSize20),
+                      Expanded(
+                          child: FilledButtonWidget(
+                        onButtonPress: () {
+                          openRecordPtpScreen();
+                        },
+                        title: kCollectPayment,
+                      )),
+                    ],
                   ),
-                );
-              }
-              if (state.paymentHpaSearchEntity != null) {
-                return Expanded(
-                    child: AllocatedAccountCard(
-                  accountName: state.paymentHpaSearchEntity!.accountName,
-                  loanAccountNumber:
-                      state.paymentHpaSearchEntity!.loanAccountNumber,
-                  amount: state.paymentHpaSearchEntity!.amount,
-                  currentDemand: state.paymentHpaSearchEntity!.currentDemand,
-                  riskType: state.paymentHpaSearchEntity!.riskType,
-                  dDate: state.paymentHpaSearchEntity!.dDate,
-                  ccReferred: state.paymentHpaSearchEntity!.ccReferred,
-                  openingDPD: state.paymentHpaSearchEntity!.openingDPD,
-                  currentDPD: state.paymentHpaSearchEntity!.currentDPD,
-                  lastEmiDate: state.paymentHpaSearchEntity!.lastEmiDate,
-                  caseType: state.paymentHpaSearchEntity!.caseType,
-                  riskRatingText: state.paymentHpaSearchEntity!.riskRatingText,
-                  riskRatingColor:
-                      state.paymentHpaSearchEntity!.riskRatingColor,
-                  onTapCard: () {},
-                ));
-              } else {
-                return SizedBox();
-              }
-            },
+                ),
+                SizedBox(height: Constants.kSize10),
+              ],
+            ),
           ),
         ],
       ),
     );
+  }
+
+  void openRecordPtpScreen() {
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (context) {
+      return BlocProvider(
+        create: (context) => RecordPtpBloc(
+            prefilledHpaNumber: hpaSearchEntity.loanAccountNumber,
+            isSendPaymentLinkStatus: true),
+        child: RecordPtpScreen(),
+      );
+    }));
   }
 }

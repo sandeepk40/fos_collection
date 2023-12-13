@@ -28,7 +28,11 @@ import "../../../account_details/domain/entities/contact_number_entity.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
+import "../../../payment/presentation/bloc/collect_payment_bloc.dart";
+import "../../../payment/presentation/ui/collect_payment_screen.dart";
+import "../../domain/entities/record_ptp_entity.dart";
 import "../../domain/entities/record_ptp_enums.dart";
+import "../bloc/payment_link_bloc.dart";
 import "../bloc/record_ptp_bloc.dart";
 import "components/fc_contact_address_widget.dart";
 import "components/fc_contact_mobile_widget.dart";
@@ -41,12 +45,12 @@ import "components/textarea_with_character_count.dart";
 import "package:localization/localization.dart";
 import "../../../widgets/custom_dialog_box_widget.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
+import "payment_link_screen.dart";
+import "view_soa_screen.dart";
 // import "package:MF_FOS/utilities/global_variables.dart";
 
 class RecordPtpScreen extends StatefulWidget {
-  final bool isFromLandingPage;
-
-  RecordPtpScreen({super.key, this.isFromLandingPage = false});
+  RecordPtpScreen({super.key});
 
   @override
   State<RecordPtpScreen> createState() => _RecordPtpScreenState();
@@ -72,7 +76,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
         ),
         centerTitle: false,
         automaticallyImplyLeading: false,
-        leadingIcon: !widget.isFromLandingPage
+        leadingIcon: !context.read<RecordPtpBloc>().isHpaEnable
             ? IconButton(
                 key: ValueKey("k_back_button"),
                 icon: Icon(
@@ -164,8 +168,9 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                   children: [
                                     HpaNumberWidget(
                                       key: ValueKey("k_HpaNumberWidget"),
-                                      isFromLandingPage:
-                                          widget.isFromLandingPage,
+                                      isFromLandingPage: context
+                                          .read<RecordPtpBloc>()
+                                          .isHpaEnable,
                                       hpaNumber:
                                           state.hpaNumberEntity?.hpaNumber ??
                                               "",
@@ -244,18 +249,74 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                         builder: (context, state) {
                           bool? isShowSubmit;
                           String? buttonTitle;
+                          String? disposition;
+                          RecordPtpEntity? recordPtpEntity;
                           if (state is RecordPtpDataState) {
                             isShowSubmit = state.isSubmitEnable;
+                            disposition =
+                                state.selectDispositionEntity?.name ?? "";
                             buttonTitle = CommonUtils.getRecordPTPButtonTitle(
                                 state.selectDispositionEntity?.name ?? "");
+                            recordPtpEntity = context
+                                .read<RecordPtpBloc>()
+                                .recordPtpMomEntity;
                           }
                           return FilledButtonWidget(
                             onButtonPress: isShowSubmit == true
-                                ? () {
+                                ? () async {
                                     switch (buttonTitle) {
                                       case kViewSOA:
+                                        collectionGlobalNavigatorKey
+                                            .currentState
+                                            ?.push(MaterialPageRoute(
+                                                builder: (context) {
+                                          return BlocProvider(
+                                            create: (context) =>
+                                                RecordPtpBloc(),
+                                            child: ViewSOAScreen(
+                                                submitButtonTapped: () {
+                                              context.read<RecordPtpBloc>().add(
+                                                  RecordPtpFieldSubmitEvent());
+                                            }),
+                                          );
+                                        }));
                                         break;
                                       case kProceed:
+                                        if (disposition == kSendPaymentLink) {
+                                          await Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (context) =>
+                                                  BlocProvider(
+                                                create: (context) =>
+                                                    PaymentLinkBloc(
+                                                        recordPtpMomEntity:
+                                                            recordPtpEntity),
+                                                child: PaymentLinkScreen(
+                                                    onTappedSubmit: () {}),
+                                              ),
+                                            ),
+                                          ).then((value) {
+                                            if (value) {
+                                              context.read<RecordPtpBloc>().add(
+                                                  RecordPtpFieldSubmitEvent());
+                                            }
+                                          });
+                                        } else if (disposition ==
+                                            kCollectPayment) {
+                                          Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (context) =>
+                                                  BlocProvider(
+                                                create: (context) =>
+                                                    CollectPaymentBloc(
+                                                        recordPtpEntity!),
+                                                child: CollectPaymentScreen(),
+                                              ),
+                                            ),
+                                          );
+                                        }
                                         break;
                                       default:
                                         context
@@ -279,8 +340,8 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                     child: Center(
                       child: ImageViewWidget(
                         asset: AppAsset.circular_loader,
-                        height: 60,
-                        width: 60,
+                        height: Constants.kSize60,
+                        width: Constants.kSize60,
                       ),
                     ),
                   )
@@ -385,7 +446,6 @@ class _HpaNumberWidgetState extends State<HpaNumberWidget> {
     if (!widget.isFromLandingPage) {
       searchHpaNumberController.text = widget.hpaNumber;
     }
-
     return OutlinedTextFieldWidget(
       maxChars: kMaxLength15,
       isMandatory: true,
@@ -1164,6 +1224,7 @@ class VehicleImageWidget extends StatelessWidget {
         title: kVehicleImage,
         subTitle: kCaptureAdditionalVehicleImages,
         toolTiptext: kVehicleTooltip,
+        isCameraOnly: state.selectModeOfContact == kVisit ? true : false,
         imageList: state.selectedVehicleImages,
         onCaptureSuccess: (imageList) {
           context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(

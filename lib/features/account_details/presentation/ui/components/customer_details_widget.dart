@@ -115,18 +115,9 @@ class CustomerDetailsWidget extends StatelessWidget {
                           // TODO: Handle this case.
                           break;
                         case ContactActionItemType.recordPTPMOM:
-                          {
-                            RecordPtpHpaSearchEntity hpaNumberEntity =
-                                mapToHpaNumberEntity(accountDetailsEntity);
-                            return Navigator.push(context,
-                                MaterialPageRoute(builder: (context) {
-                              return BlocProvider(
-                                create: (context) => RecordPtpBloc(
-                                    hpaNumberSearchEntity: hpaNumberEntity),
-                                child: RecordPtpScreen(),
-                              );
-                            }));
-                          }
+                          performActionOnClick(contactActionItemType!, context,
+                              accountDetailsEntity);
+                          break;
                         case ContactActionItemType.collectPayment:
                           // TODO: Handle this case.
                           break;

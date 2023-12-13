@@ -293,15 +293,13 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                                         recordPtpMomEntity:
                                                             recordPtpEntity),
                                                 child: PaymentLinkScreen(
-                                                    onTappedSubmit: () {}),
+                                                  selectedModeContact:
+                                                      recordPtpEntity
+                                                          ?.selectModeOfContact,
+                                                ),
                                               ),
                                             ),
-                                          ).then((value) {
-                                            if (value) {
-                                              context.read<RecordPtpBloc>().add(
-                                                  RecordPtpFieldSubmitEvent());
-                                            }
-                                          });
+                                          );
                                         } else if (disposition ==
                                             kCollectPayment) {
                                           Navigator.push(

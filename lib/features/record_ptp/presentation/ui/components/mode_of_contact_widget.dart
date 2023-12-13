@@ -11,6 +11,7 @@ class ModeOfContactWidget extends StatelessWidget {
   final selectedOption;
   final TextStyle? titleTextStyle;
   final Function(String)? onSelected;
+  final bool? isEnabled;
 
   ModeOfContactWidget({
     Key? key,
@@ -18,6 +19,7 @@ class ModeOfContactWidget extends StatelessWidget {
     this.isMandatory = false,
     this.radioOptions,
     this.selectedOption,
+    this.isEnabled = true,
     this.titleTextStyle = const TextStyle(),
     this.onSelected,
   }) : super(key: key);
@@ -53,6 +55,7 @@ class ModeOfContactWidget extends StatelessWidget {
           ),
         ),
         RadioButtonWidget(
+            isEnabled: isEnabled,
             optionsList: radioOptions ?? [],
             onOptionSelected: (p0) => {onSelected?.call(p0)},
             selectedOption: selectedOption)

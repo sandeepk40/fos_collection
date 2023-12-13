@@ -9,6 +9,7 @@ import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
+import "package:dls/widgets/radiobutton/radio_button_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -29,8 +30,8 @@ import "../bloc/record_ptp_bloc.dart";
 import "components/fc_text_field_widget.dart";
 
 class PaymentLinkScreen extends StatefulWidget {
-  const PaymentLinkScreen({super.key, this.onTappedSubmit});
-  final Function? onTappedSubmit;
+  PaymentLinkScreen({super.key, this.selectedModeContact});
+  final String? selectedModeContact;
 
   @override
   State<PaymentLinkScreen> createState() => _PaymentLinkScreenState();
@@ -114,11 +115,12 @@ class _PaymentLinkScreenState extends State<PaymentLinkScreen> {
                               vertical: Constants.kPadding12),
                           decoration: BoxDecoration(
                             color: AppColors.primaryWhite,
-                            borderRadius: BorderRadius.circular(10),
+                            borderRadius: BorderRadius.circular(
+                                Constants.kBorderRadius10),
                             boxShadow: [
                               BoxShadow(
                                 color: Colors.grey.withOpacity(0.3),
-                                blurRadius: 10.0,
+                                blurRadius: Constants.kBorderRadius10,
                               ),
                             ],
                           ),
@@ -151,16 +153,18 @@ class _PaymentLinkScreenState extends State<PaymentLinkScreen> {
                               Padding(
                                 padding: const EdgeInsets.only(
                                     top: Constants.kPadding20),
-                                child: ModeOfContactWidget(
-                                  key: ValueKey("k_ModeOfContactWidget"),
-                                  title: kModeOfContact,
-                                  isMandatory: true,
-                                  titleTextStyle: AppFonts.georamaRegular14,
-                                  radioOptions:
-                                      state.recordPtpEntity?.modeOfContact,
-                                  selectedOption: state
-                                      .recordPtpEntity?.selectModeOfContact,
-                                  onSelected: (selectedValue) {},
+                                child: AbsorbPointer(
+                                  absorbing: true,
+                                  child: ModeOfContactWidget(
+                                    isEnabled: false,
+                                    key: ValueKey("k_ModeOfContactWidget"),
+                                    title: kModeOfContact,
+                                    isMandatory: true,
+                                    titleTextStyle: AppFonts.georamaRegular14,
+                                    radioOptions: [kCall, kVisit],
+                                    selectedOption: widget.selectedModeContact,
+                                    onSelected: (selectedValue) {},
+                                  ),
                                 ),
                               ),
                               DropdownWidget(
@@ -195,8 +199,9 @@ class _PaymentLinkScreenState extends State<PaymentLinkScreen> {
                           return FilledButtonWidget(
                             onButtonPress: isShowSubmit == true
                                 ? () {
-                                    widget.onTappedSubmit!();
-                                    Navigator.pop(context, true);
+                                    context
+                                        .read<PaymentLinkBloc>()
+                                        .add(PaymentLinkSubmitEvent());
                                   }
                                 : null,
                             title: kSubmit,

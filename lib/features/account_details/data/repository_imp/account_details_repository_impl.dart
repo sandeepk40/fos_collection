@@ -1,8 +1,8 @@
 import "package:database/leads/leads_database_connector.dart";
+import "package:fos_collection/features/account_details/data/datasource/remote/payment_history_api.dart";
 
 import "../../../../core/constants/app_constants.dart";
 import "../datasource/remote/online_call_api.dart";
-import "package:network/endpoints/common/error_response.dart";
 
 import "../../domain/entities/contact_address_entity.dart";
 import "../../domain/entities/collateral_details_entity.dart";
@@ -36,15 +36,19 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
   final NetworkConnectivityInfo networkInfo;
   late final AccountDetailsApi _accountDetailsApi;
   late final OnlineCallApi _onlineCallApi;
+  late final PaymentHistoryApi _paymentHistoryApi;
 
   AccountDetailsRepositoryImpl(
       {required this.networkInfo,
       required AccountDetailsApi? accountDetailsApi,
-      required OnlineCallApi? onlineCallApi}) {
+      required OnlineCallApi? onlineCallApi,
+      required PaymentHistoryApi paymentHistoryApi}) {
     _accountDetailsApi =
         accountDetailsApi ?? AccountDetailsApi(CollectionNetworkClient().dio);
     _onlineCallApi =
         onlineCallApi ?? OnlineCallApi(CollectionNetworkClient().dio);
+    _paymentHistoryApi =
+        paymentHistoryApi ?? PaymentHistoryApi(CollectionNetworkClient().dio);
   }
 
   @override
@@ -306,43 +310,20 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
 
   @override
   Future<Result<PaymentHistoryEntity>> fetchPaymentHistory(
-      {PaymentHistoryRequestModel? paymentHistoryRequestModel}) async {
+      {String? hpaNumber}) async {
     if (await networkInfo.isConnected() == false) {
       return Result.success(PaymentHistoryEntity());
     }
     try {
-      // PaymentHistoryResponseModel response =
-      //     await _accountDetailsApi.fetchPaymentHistory(
-      //         hpaNumber: paymentHistoryRequestModel?.hpaNumber ?? "");
-
-      //TODO: uncomment above commented api call to verify api is working and also remove below mock response..
-      PaymentHistoryResponseModel response = PaymentHistoryResponseModel(status: "success",
-        paymentHistoryData: [PaymentHistoryData(
-            currentNACHMandateStatus: false,
-            paymentHistory: [
-              PaymentsData(
-                  mobileNo: "9845634567",
-                  paymentMode: "Cash",
-                  receiptNo: "1004260261",
-                  amount: 15000.00,
-                  paymentDate: "05 Feb 2023"
-              ),
-              PaymentsData(
-                  mobileNo: "9445634564",
-                  paymentMode: "Cash",
-                  receiptNo: "1004260262",
-                  amount: 25000.00,
-                  paymentDate: "05 Jan 2023"
-              ),
-            ]
-        )],);
+      PaymentHistoryResponseModel response = await _paymentHistoryApi
+          .fetchPaymentHistory(hpaNumber: hpaNumber ?? "");
 
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
           return Result.success(mapPaymentHistoryEntity(
               response.paymentHistoryData?.first ?? PaymentHistoryData()));
         case APIStatus.failure:
-          return Result.failure(ErrorResponse("", [""]));
+          return Result.failure(response.errorResponse);
       }
     } catch (e) {
       return Result.apiFailure(e);
@@ -356,8 +337,8 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
             paymentHistoryData.paymentHistory?.first.mobileNo,
         currentNACHMandateStatus:
             (paymentHistoryData.currentNACHMandateStatus ?? false)
-                ? "Active"
-                : "Inactive",
+                ? kActive
+                : kInActive,
         payments: paymentHistoryData.paymentHistory
             ?.map((e) => PaymentHistoryItemEntity(
                 receiptNo: e.receiptNo,

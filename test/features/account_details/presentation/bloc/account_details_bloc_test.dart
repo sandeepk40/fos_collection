@@ -32,6 +32,24 @@ void main() {
       AccountDetailsRequestModel(hpaNumber: "12345");
   PaymentHistoryRequestModel paymentHistoryRequestModel =
       PaymentHistoryRequestModel(hpaNumber: "12345");
+  String hpaNo = "12345";
+  PaymentHistoryEntity paymentHistoryEntity = PaymentHistoryEntity(
+      currentNACHMandateStatus: "Inactive",
+      lastReceiptIssuedMobileNo: "9845634567",
+      payments: [
+        PaymentHistoryItemEntity(
+            mobileNo: "9845634567",
+            paymentMode: "Cash",
+            receiptNo: "1004260261",
+            amount: 15000.00,
+            paymentDate: "05 Feb 2023"),
+        PaymentHistoryItemEntity(
+            mobileNo: "9445634564",
+            paymentMode: "Cash",
+            receiptNo: "1004260262",
+            amount: 25000.00,
+            paymentDate: "05 Jan 2023")
+      ]);
 
   List<CoBorrowerEntity> coBorrowerDetails({String title = ""}) {
     List<CoBorrowerEntity> coBorrowers = [
@@ -150,26 +168,6 @@ void main() {
         representativeEmailId: "",
       );
     }
-
-    PaymentHistoryEntity paymentHistoryEntity = PaymentHistoryEntity(
-        currentNACHMandateStatus: "Inactive",
-        lastReceiptIssuedMobileNo: "9845634567",
-        payments: [
-          PaymentHistoryItemEntity(
-              mobileNo: "9845634567",
-              paymentMode: "Cash",
-              receiptNo: "1004260261",
-              amount: 15000.00,
-              paymentDate: "05 Feb 2023"
-          ),
-          PaymentHistoryItemEntity(
-              mobileNo: "9445634564",
-              paymentMode: "Cash",
-              receiptNo: "1004260262",
-              amount: 25000.00,
-              paymentDate: "05 Jan 2023"
-          )
-        ]);
 
     AccountDetailsEntity entity = AccountDetailsEntity(
         borrowerDetailsEntity: borrowerEntity,
@@ -292,22 +290,23 @@ void main() {
       accountDetailsEntity.accordionsEntity![5] =
           accountDetailsEntity.accordionsEntity![5].copyWith(isExpanded: true);
       accountDetailsBloc.accountDetailsEntity = accountDetailsEntity;
-      accountDetailsBloc.hpaNumber = paymentHistoryRequestModel.hpaNumber;
+      accountDetailsBloc.hpaNumber = hpaNo;
       accountDetailsBloc.add(const AccountAccordionExpandEvent(
           isExpanded: true,
           accordionIndex: 5,
           accordionType: AccAccordionType.paymentHistory));
-      var paymentHistoryEntity = accountDetailsEntity.paymentHistoryEntity;
-      paymentHistoryEntity = paymentHistoryEntity?.copyWith(isLoading: true);
-      var entity = accountDetailsEntity.copyWith(
-          paymentHistoryEntity: paymentHistoryEntity);
-      when(() => mockAccountDetailsRepository.fetchPaymentHistory(
-              paymentHistoryRequestModel: paymentHistoryRequestModel))
+      accountDetailsBloc.accountDetailsEntity?.paymentHistoryEntity = null;
+      var paymentHistoryEnty = paymentHistoryEntity.copyWith(isLoading: false);
+      when(() => mockAccountDetailsRepository
+              .fetchPaymentHistory(hpaNumber: hpaNo))
           .thenAnswer((_) => Future.value(
-                Success(paymentHistoryEntity!),
+                Success(paymentHistoryEnty),
               ));
+      accountDetailsEntity = accountDetailsEntity.copyWith(
+          paymentHistoryEntity: PaymentHistoryEntity(isLoading: true));
       final expectedStates = [
-        AccountDetailsCompletedState(accountDetailsEntity: entity),
+        AccountDetailsCompletedState(
+            accountDetailsEntity: accountDetailsEntity),
       ];
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
     });
@@ -319,24 +318,25 @@ void main() {
       accountDetailsEntity.accordionsEntity![5] =
           accountDetailsEntity.accordionsEntity![5].copyWith(isExpanded: true);
       accountDetailsBloc.accountDetailsEntity = accountDetailsEntity;
-      accountDetailsBloc.hpaNumber = paymentHistoryRequestModel.hpaNumber;
+      accountDetailsBloc.hpaNumber = hpaNo;
       accountDetailsBloc.add(const AccountAccordionExpandEvent(
           isExpanded: true,
           accordionIndex: 5,
           accordionType: AccAccordionType.paymentHistory));
-      var paymentHistoryEntity = accountDetailsEntity.paymentHistoryEntity;
-      paymentHistoryEntity = paymentHistoryEntity?.copyWith(isLoading: true);
-      var entity = accountDetailsEntity.copyWith(
-          paymentHistoryEntity: paymentHistoryEntity);
-      when(() => mockAccountDetailsRepository.fetchPaymentHistory(
-              paymentHistoryRequestModel: paymentHistoryRequestModel))
+      accountDetailsBloc.accountDetailsEntity?.paymentHistoryEntity = null;
+      when(() => mockAccountDetailsRepository
+              .fetchPaymentHistory(hpaNumber: hpaNo))
           .thenAnswer((_) => Future.value(
                 Fail(ErrorResponse("", [""])),
               ));
+      accountDetailsEntity = accountDetailsEntity.copyWith(
+          paymentHistoryEntity: PaymentHistoryEntity(isLoading: true));
       var failureEntity = PaymentHistoryEntity(status: kFail);
-      var accDetailsEntity = accountDetailsEntity.copyWith(paymentHistoryEntity: failureEntity);
+      var accDetailsEntity =
+          accountDetailsEntity.copyWith(paymentHistoryEntity: failureEntity);
       final expectedStates = [
-        AccountDetailsCompletedState(accountDetailsEntity: entity),
+        AccountDetailsCompletedState(
+            accountDetailsEntity: accountDetailsEntity),
         AccountDetailsCompletedState(accountDetailsEntity: accDetailsEntity),
       ];
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));

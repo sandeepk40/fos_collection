@@ -135,7 +135,8 @@ class PaymentScreen extends StatelessWidget {
         ?.push(MaterialPageRoute(builder: (context) {
       return BlocProvider(
         create: (context) => RecordPtpBloc(
-            prefilledHpaNumber: hpaSearchEntity.loanAccountNumber),
+            prefilledHpaNumber: hpaSearchEntity.loanAccountNumber,
+            hpaSearchEntity: hpaSearchEntity),
         child: RecordPtpScreen(),
       );
     }));

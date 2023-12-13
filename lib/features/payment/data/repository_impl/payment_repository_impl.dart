@@ -1,4 +1,3 @@
-import "package:fos_collection/features/payment/data/datasource/remote/payment_api.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/utils/connectivity_info.dart";
 
@@ -10,18 +9,19 @@ import "../../../record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "package:network/repository/models/result.dart";
 import "../../domain/entities/payment_hpa_search_entity.dart";
 import "../../domain/repositories/payment_repository.dart";
+import "../datasource/remote/collect_payment_api.dart";
 
 class PaymentRepositoryImpl extends PaymentRepository {
   final NetworkConnectivityInfo networkInfo;
-  late PaymentApi _paymentApi;
+  late CollectPaymentApi _paymentApi;
   late AccountDetailsApi _accountDetailsApi;
 
   PaymentRepositoryImpl(
       {required this.networkInfo,
-      PaymentApi? paymentApi,
+        CollectPaymentApi? paymentApi,
       AccountDetailsApi? accountDetailsApi}) {
-    _paymentApi = paymentApi ??
-        PaymentApi(CollectionNetworkClient().dio); //DioHelper.getDioClient()
+    // _paymentApi = paymentApi ??
+    //     CollectPaymentApi(CollectionNetworkClient().dio); //DioHelper.getDioClient()
     _accountDetailsApi =
         accountDetailsApi ?? AccountDetailsApi(CollectionNetworkClient().dio);
   }

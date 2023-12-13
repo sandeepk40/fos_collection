@@ -2,6 +2,7 @@ import "dart:async";
 import "package:bloc/bloc.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
+import "../../../hpa_search/domain/entities/hpa_search_entity.dart";
 import "../../domain/entities/record_ptp_enums.dart";
 import "../../../../core/constants/app_constants.dart";
 import "package:image_picker/image_picker.dart";
@@ -49,6 +50,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   late RecordPtpRepository recordPtpMomRepository;
   late PTPMOMMasterDataRepository masterDataRepository;
   bool isHpaEnable;
+  HpaSearchAccountEntity? hpaSearchEntity;
   String prefilledHpaNumber;
   RecordPtpEntity recordPtpMomEntity = RecordPtpEntity();
   PtpMomFieldError? fieldError;
@@ -62,6 +64,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     bool? isSendPaymentLinkStatus,
     PTPMOMMasterDataRepository? masterDataRepositoryObj,
     this.isHpaEnable = false,
+    this.hpaSearchEntity ,
     this.prefilledHpaNumber = "",
   }) : super(RecordPtpDataState(key: UniqueKey())) {
     if (hpaNumberSearchEntity != null) {
@@ -71,6 +74,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       recordPtpMomEntity.addressEntities =
           hpaNumberSearchEntity.contactAddressEntity ?? [];
     }
+    recordPtpMomEntity.hpaSearchEntity = hpaSearchEntity;
     recordPtpMomEntity.isSendPaymentLinkStatus = isSendPaymentLinkStatus;
     masterDataRepository =
         masterDataRepositoryObj ?? PTPMOMMasterDataRepositoryImpl();

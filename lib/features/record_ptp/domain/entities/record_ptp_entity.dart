@@ -2,6 +2,7 @@ import "dart:convert";
 import "dart:ffi";
 
 import "package:equatable/equatable.dart";
+import "../../../hpa_search/domain/entities/hpa_search_entity.dart";
 import "record_ptp_enums.dart";
 import "package:flutter/cupertino.dart";
 import "package:image_picker/image_picker.dart";
@@ -21,6 +22,7 @@ class RecordPtpEntity with EquatableMixin {
 
   List<String> modeOfContact = [];
   String? selectModeOfContact;
+  HpaSearchAccountEntity? hpaSearchEntity;
 
   List<ConfigurationsDataCommonEntity> personContactedEntities = [];
   ConfigurationsDataCommonEntity? selectPersonContactedEntity;

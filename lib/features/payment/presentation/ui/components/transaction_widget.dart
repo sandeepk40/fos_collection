@@ -16,6 +16,7 @@ class TransactionWidget extends StatelessWidget {
   Function(int, TransactionType) onValueChanged;
   Function(String) onDeletePressed;
   Function(String) onAddPressed;
+  String accountType;
   List<String> list = [
     "Installment amount",
     "AIC",
@@ -30,6 +31,7 @@ class TransactionWidget extends StatelessWidget {
 
   TransactionWidget(
       {super.key,
+      required this.accountType,
       required this.transactionList,
       required this.onValueChanged,
       required this.onDeletePressed,
@@ -80,7 +82,7 @@ class TransactionWidget extends StatelessWidget {
             );
           },
         ),
-        Padding(
+        (accountType.contains(kAutofin) && (transactionList?.length ?? 0)<list.length)? Padding(
           padding: const EdgeInsets.only(bottom: Constants.kSize16),
           child: TextButton(
             key: ValueKey("addNewDenominationItem"),
@@ -104,7 +106,7 @@ class TransactionWidget extends StatelessWidget {
               ],
             ),
           ),
-        ),
+        ) : SizedBox(height: 0,),
       ]),
     );
   }
@@ -179,8 +181,8 @@ class _TransactionRowState extends State<_TransactionRow> {
           ),
           Padding(
             padding: EdgeInsets.only(top: 8, bottom: 8, right: Constants.kPadding24),
-            child: Text(
-              kDelete,
+            child: TextButton(
+              kAdd,
               style: AppFonts.georamaSemiBold16.copyWith(
                 color: context.getColor(AppColor.secondary_blue),
               ),

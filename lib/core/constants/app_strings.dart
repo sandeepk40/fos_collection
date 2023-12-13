@@ -262,6 +262,7 @@ const String kAccountHolderName = "Account holder name";
 const String kAccountNumber = "Account number";
 const String kConfirmAccountNumber = "Confirm account number";
 const String kCheque = "Cheque";
+const String kAutofin = "AUTOFIN";
 const String kDD = "DD";
 const String kCash = "Cash";
 const String kChequeNumber = "Cheque number";

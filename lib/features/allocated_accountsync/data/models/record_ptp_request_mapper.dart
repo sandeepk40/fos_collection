@@ -1,3 +1,6 @@
+import "package:realm/realm.dart";
+
+import "../../../record_ptp/domain/entities/record_ptp_enums.dart";
 import "record_ptp_db.dart";
 
 class RecordPtpRequestMapper {
@@ -28,6 +31,8 @@ class RecordPtpRequestMapper {
   static const String visitTypeProof = "visitTypeProof";
   static const String imageProof = "imageProof";
   static const String mentionText = "mentionText";
+  static const String lat = "lat"; //TODO: may change value
+  static const String long = "long"; //TODO: may change value
 
   static Map<String, dynamic> toJson({required RecordPtpDB dbModel}) {
     Map<String, dynamic> data = {
@@ -95,7 +100,54 @@ class RecordPtpRequestMapper {
     if (dbModel.mentionText != null) {
       data[mentionText] = dbModel.mentionText;
     }
+    if (dbModel.lat != null) {
+      data[lat] = dbModel.lat;
+    }
+    if (dbModel.long != null) {
+      data[long] = dbModel.long;
+    }
     return data;
+  }
+
+  static RecordPtpDB createRecordPtp(Map<String, dynamic> json) {
+    var vehicleImageList = json[vehicleImage] as List<String>?;
+    var insuranceClaimFormImageList = json[insuranceClaimFormImage] as List<String>?;
+    var firList  = json[fir] as List<String>?;
+    var deathCertificateImageList = json[deathCertificateImage] as List<String>?;
+    var imageProofList = json[imageProof] as List<String>?;
+
+    return RecordPtpDB(
+      ObjectId().toString(),
+      json[hpaNo] as String? ?? "",
+      json[contactMode] as String? ?? "",
+      json[disposition] as String? ?? "",
+      json[actionCode] as String? ?? "",
+      json[customerEmail] as String? ?? "",
+      json[clusterId] as String? ?? "",
+      json[customerName] as String? ?? "",
+      ptpAmount: json[ptpAmount] as double?,
+      ptpDate: json[ptpDate] as String?,
+      time: json[time] as String?,
+      address: json[address] as String?,
+      comments: json[comments] as String?,
+      followUpDate: json[followUpDate] as String?,
+      contactNumber: json[contactNo] as String?,
+      isVehicleSeen: json[isVehicleSeen] as bool?,
+      vehicleIsWith: json[vehicleIsWith] as String?,
+      vehicleImages: [],
+      personContacted: json[personContacted] as String?,
+      subDisposition: json[subDisposition] as String?,
+      isInsuranceClaimSeen: json[isInsuranceClaimSeen] as bool?,
+      insuranceClaimFormImages: [],
+      isFIRSeen: json[isFIRSeen] as bool?,
+      firImages: [],
+      deathCertificateImages: [],
+      visitTypeProof: json[visitTypeProof] as String?,
+      visitProofImages: [],
+      mentionText: json[mentionText] as String?,
+      lat: json[lat] as double?,
+      long: json[long] as double?,
+    );
   }
 
 /*

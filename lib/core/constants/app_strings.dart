@@ -236,6 +236,7 @@ const String kFollowUpScheduledFor = "Follow up scheduled for";
 const String kViewSOA = "View SOA";
 const String kProceed = "Proceed";
 const String kQuickPay = "Quick pay";
+const String kPaymentLinkNavBarTitle = "Payment Link";
 
 //Payments
 const String kDenominationDetails = "Denomination details";

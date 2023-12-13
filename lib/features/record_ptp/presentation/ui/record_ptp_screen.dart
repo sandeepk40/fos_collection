@@ -32,6 +32,7 @@ import "../../../payment/presentation/bloc/collect_payment_bloc.dart";
 import "../../../payment/presentation/ui/collect_payment_screen.dart";
 import "../../domain/entities/record_ptp_entity.dart";
 import "../../domain/entities/record_ptp_enums.dart";
+import "../bloc/payment_link_bloc.dart";
 import "../bloc/record_ptp_bloc.dart";
 import "components/fc_contact_address_widget.dart";
 import "components/fc_contact_mobile_widget.dart";
@@ -44,6 +45,7 @@ import "components/textarea_with_character_count.dart";
 import "package:localization/localization.dart";
 import "../../../widgets/custom_dialog_box_widget.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
+import "payment_link_screen.dart";
 import "view_soa_screen.dart";
 // import "package:MF_FOS/utilities/global_variables.dart";
 
@@ -261,7 +263,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                           }
                           return FilledButtonWidget(
                             onButtonPress: isShowSubmit == true
-                                ? () {
+                                ? () async {
                                     switch (buttonTitle) {
                                       case kViewSOA:
                                         collectionGlobalNavigatorKey
@@ -281,19 +283,40 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                         break;
                                       case kProceed:
                                         if (disposition == kSendPaymentLink) {
-                                        } else if (disposition ==
-                                            kCollectPayment) {}
-                                        Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder: (context) => BlocProvider(
-                                              create: (context) =>
-                                                  CollectPaymentBloc(
-                                                      recordPtpEntity!),
-                                              child: CollectPaymentScreen(),
+                                          await Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (context) =>
+                                                  BlocProvider(
+                                                create: (context) =>
+                                                    PaymentLinkBloc(
+                                                        recordPtpMomEntity:
+                                                            recordPtpEntity),
+                                                child: PaymentLinkScreen(
+                                                    onTappedSubmit: () {}),
+                                              ),
                                             ),
-                                          ),
-                                        );
+                                          ).then((value) {
+                                            if (value) {
+                                              context.read<RecordPtpBloc>().add(
+                                                  RecordPtpFieldSubmitEvent());
+                                            }
+                                          });
+                                        } else if (disposition ==
+                                            kCollectPayment) {
+                                          Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (context) =>
+                                                  BlocProvider(
+                                                create: (context) =>
+                                                    CollectPaymentBloc(
+                                                        recordPtpEntity!),
+                                                child: CollectPaymentScreen(),
+                                              ),
+                                            ),
+                                          );
+                                        }
                                         break;
                                       default:
                                         context

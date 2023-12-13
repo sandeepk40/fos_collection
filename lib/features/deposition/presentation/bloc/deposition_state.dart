@@ -10,8 +10,6 @@ abstract class DepositionState extends Equatable {
 
 class DepositionInitialState extends DepositionState {}
 
-class DepositionLoadingState extends DepositionState {}
-
 class DepositionFailedState extends DepositionState {
   const DepositionFailedState(this.errorMessage);
 
@@ -31,21 +29,6 @@ class DepositionCompletedState extends DepositionState {
 
   const DepositionCompletedState({this.depositionUnBatchedPaymentEntity});
 }
-
-class CreatedPayInSlipLoadingState extends DepositionState {}
-
-class CreatedPayInSlipCompletedSlipState extends DepositionState {
-  final CreatePayInSlipEntity? createPayInSlipEntity;
-
-  @override
-  List<Object> get props => [
-        {createPayInSlipEntity}
-      ];
-
-  const CreatedPayInSlipCompletedSlipState({this.createPayInSlipEntity});
-}
-
-class CreatedPayInSlipLoadingState extends DepositionState {}
 
 class CreatedPayInSlipCompletedSlipState extends DepositionState {
   final CreatePayInSlipEntity? createPayInSlipEntity;

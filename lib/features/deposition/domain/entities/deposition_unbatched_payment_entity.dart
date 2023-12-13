@@ -49,16 +49,25 @@ class ReceiptDataEntity extends Equatable {
       this.branch,
       this.receiptDate,
       this.customerName,
-      this.receiptAmount});
-  final int? receiptNo;
+      this.receiptAmount,
+      this.accountType});
+  final String? receiptNo;
   final String? hpaNo;
   final double? receiptAmount;
   final String? receiptDate;
   final String? customerName;
   final String? branch;
+  final String? accountType;
   @override
-  List<Object?> get props =>
-      [receiptNo, hpaNo, branch, receiptDate, customerName, receiptAmount];
+  List<Object?> get props => [
+        receiptNo,
+        hpaNo,
+        branch,
+        receiptDate,
+        customerName,
+        receiptAmount,
+        accountType
+      ];
 }
 
 class UnBatchedPaymentTypeEntity extends Equatable {

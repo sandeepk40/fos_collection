@@ -10,8 +10,8 @@ CreatePayInSlipRequestModel _$CreatePayInSlipRequestModelFromJson(
         Map<String, dynamic> json) =>
     CreatePayInSlipRequestModel(
       paymentMode: json['paymentMode'] as String,
-      paymentCollectionsIds: (json['paymentCollectionsIds'] as List<dynamic>)
-          .map((e) => e as int)
+      paymentCollections: (json['paymentCollections'] as List<dynamic>)
+          .map((e) => PaymentCollections.fromJson(e as Map<String, dynamic>))
           .toList(),
     );
 
@@ -19,5 +19,27 @@ Map<String, dynamic> _$CreatePayInSlipRequestModelToJson(
         CreatePayInSlipRequestModel instance) =>
     <String, dynamic>{
       'paymentMode': instance.paymentMode,
-      'paymentCollectionsIds': instance.paymentCollectionsIds,
+      'paymentCollections': instance.paymentCollections,
+    };
+
+PaymentCollections _$PaymentCollectionsFromJson(Map<String, dynamic> json) =>
+    PaymentCollections(
+      receiptNo: json['receiptNo'] as String,
+      receiptDate: json['receiptDate'] as String?,
+      receiptAmount: (json['receiptAmount'] as num).toDouble(),
+      customerName: json['customerName'] as String?,
+      accountType: json['accountType'] as String?,
+      branch: json['branch'] as String?,
+      hpaNo: json['hpaNo'] as String?,
+    );
+
+Map<String, dynamic> _$PaymentCollectionsToJson(PaymentCollections instance) =>
+    <String, dynamic>{
+      'receiptNo': instance.receiptNo,
+      'receiptDate': instance.receiptDate,
+      'receiptAmount': instance.receiptAmount,
+      'customerName': instance.customerName,
+      'accountType': instance.accountType,
+      'branch': instance.branch,
+      'hpaNo': instance.hpaNo,
     };

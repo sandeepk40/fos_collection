@@ -48,42 +48,56 @@ class DepositionRepositoryImpl extends DepositionUnBatchedPaymentRepository {
       DepositionListData? depositionListData) {
     return DepositionUnBatchedPaymentEntity(
       selectedFilterType: DepositionChipFilterType.cash,
-      cashListDetails: UnBatchedPaymentTypeEntity(
-          paymentTypeList: depositionListData?.cashList
-              ?.map((e) => ReceiptDataEntity(
-                  receiptNo: e.receiptNo,
-                  branch: e.branch,
-                  hpaNo: e.hpaNo,
-                  customerName: e.customerName,
-                  receiptAmount: e.receiptAmount,
-                  receiptDate: e.receiptDate))
-              .toList(),
-          totalAmount: depositionListData?.totalCashAmount,
-          totalReceipts: depositionListData?.totalCashReceipts),
-      dDListDetails: UnBatchedPaymentTypeEntity(
-          paymentTypeList: depositionListData?.DDList
-              ?.map((e) => ReceiptDataEntity(
-                  receiptNo: e.receiptNo,
-                  branch: e.branch,
-                  hpaNo: e.hpaNo,
-                  customerName: e.customerName,
-                  receiptAmount: e.receiptAmount,
-                  receiptDate: e.receiptDate))
-              .toList(),
-          totalAmount: depositionListData?.totalDDAmount,
-          totalReceipts: depositionListData?.totalDDReceipts),
-      chequeListDetails: UnBatchedPaymentTypeEntity(
-          paymentTypeList: depositionListData?.chequeList
-              ?.map((e) => ReceiptDataEntity(
-                  receiptNo: e.receiptNo,
-                  branch: e.branch,
-                  hpaNo: e.hpaNo,
-                  customerName: e.customerName,
-                  receiptAmount: e.receiptAmount,
-                  receiptDate: e.receiptDate))
-              .toList(),
-          totalAmount: depositionListData?.totalChequeAmount,
-          totalReceipts: depositionListData?.totalChequeReceipts),
+      cashListDetails: depositionListData?.cashList != null
+          ? UnBatchedPaymentTypeEntity(
+              paymentTypeList: depositionListData?.cashList
+                  ?.map((e) => ReceiptDataEntity(
+                      receiptNo: e.receiptNo,
+                      branch: e.branch,
+                      hpaNo: e.hpaNo,
+                      customerName: e.customerName,
+                      receiptAmount: e.receiptAmount,
+                      accountType: e.accountType,
+                      receiptDate: e.receiptDate))
+                  .toList(),
+              totalAmount: depositionListData?.totalCashAmount,
+              totalReceipts: depositionListData?.totalCashReceipts)
+          : null,
+      dDListDetails: depositionListData?.DDList != null
+          ? UnBatchedPaymentTypeEntity(
+              paymentTypeList: depositionListData?.DDList
+                  ?.map(
+                    (e) => ReceiptDataEntity(
+                        receiptNo: e.receiptNo,
+                        branch: e.branch,
+                        hpaNo: e.hpaNo,
+                        customerName: e.customerName,
+                        receiptAmount: e.receiptAmount,
+                        accountType: e.accountType,
+                        receiptDate: e.receiptDate),
+                  )
+                  .toList(),
+              totalAmount: depositionListData?.totalDDAmount,
+              totalReceipts: depositionListData?.totalDDReceipts)
+          : null,
+      chequeListDetails: depositionListData?.chequeList != null
+          ? UnBatchedPaymentTypeEntity(
+              paymentTypeList: depositionListData?.chequeList
+                  ?.map(
+                    (e) => ReceiptDataEntity(
+                      receiptNo: e.receiptNo,
+                      branch: e.branch,
+                      hpaNo: e.hpaNo,
+                      customerName: e.customerName,
+                      receiptAmount: e.receiptAmount,
+                      receiptDate: e.receiptDate,
+                      accountType: e.accountType,
+                    ),
+                  )
+                  .toList(),
+              totalAmount: depositionListData?.totalChequeAmount,
+              totalReceipts: depositionListData?.totalChequeReceipts)
+          : null,
     );
   }
 

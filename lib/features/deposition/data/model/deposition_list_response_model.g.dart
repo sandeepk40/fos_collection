@@ -65,11 +65,12 @@ Map<String, dynamic> _$DepositionListDataToJson(DepositionListData instance) =>
     };
 
 ReceiptData _$ReceiptDataFromJson(Map<String, dynamic> json) => ReceiptData(
-      receiptNo: json['receiptNo'] as int? ?? 0,
+      receiptNo: json['receiptNo'] as String? ?? '',
       hpaNo: json['hpaNo'] as String? ?? '',
       receiptAmount: (json['receiptAmount'] as num?)?.toDouble() ?? 0.0,
       receiptDate: json['receiptDate'] as String? ?? '',
       customerName: json['customerName'] as String? ?? '',
+      accountType: json['accountType'] as String? ?? '',
       branch: json['branch'] as String? ?? '',
     );
 
@@ -80,5 +81,6 @@ Map<String, dynamic> _$ReceiptDataToJson(ReceiptData instance) =>
       'receiptAmount': instance.receiptAmount,
       'receiptDate': instance.receiptDate,
       'customerName': instance.customerName,
+      'accountType': instance.accountType,
       'branch': instance.branch,
     };

@@ -24,7 +24,7 @@ void main() {
                   customerName: "Sharad Dusane",
                   hpaNo: "6564050",
                   branch: "JNP",
-                  receiptNo: 1004260262),
+                  receiptNo: "1004260262"),
             ));
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: materialAppWrapper(

@@ -20,7 +20,6 @@ import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../bloc/home/home_screen_bloc.dart";
 
 class HomeScreenSearch extends StatelessWidget {
-
   const HomeScreenSearch({super.key});
 
   @override
@@ -65,15 +64,16 @@ class HomeScreenSearch extends StatelessWidget {
               key: const ValueKey("k_home_screen_search_initial"),
             );
           } else if (state.status == HomeScreenStatus.searchLoading) {
-            return Center(child: const CustomLoadingIndicator(
-              key:  const ValueKey("k_home_screen_search_loading_indicator"),
+            return Center(
+                child: const CustomLoadingIndicator(
+              key: const ValueKey("k_home_screen_search_loading_indicator"),
             ));
           } else if (state.listAccounts.isNotEmpty) {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Visibility(
-                    key:  const ValueKey("k_home_screen_search_count_text"),
+                    key: const ValueKey("k_home_screen_search_count_text"),
                     visible: state.isSearched && state.listAccounts.isNotEmpty,
                     child: Padding(
                       padding: EdgeInsets.only(
@@ -98,13 +98,14 @@ class HomeScreenSearch extends StatelessWidget {
                       ),
                     )),
                 AccountsListSearchWidget(
-                    accountListKey:  const ValueKey("k_home_screen_search_accountList"),
+                    accountListKey:
+                        const ValueKey("k_home_screen_search_accountList"),
                     listAccounts: state.listAccounts)
               ],
             );
           } else {
             return NoDataFoundWidget(
-              noDataWidgetKey:  const ValueKey("k_home_screen_search_no_data"),
+              noDataWidgetKey: const ValueKey("k_home_screen_search_no_data"),
               searchText: state.searchText,
             );
           }
@@ -128,20 +129,33 @@ class HomeScreenSearch extends StatelessWidget {
 class AccountsListSearchWidget extends StatelessWidget {
   final List<AllocatedAccountEntity> listAccounts;
   final Key? accountListKey;
-  const AccountsListSearchWidget({required this.listAccounts,this.accountListKey});
+  const AccountsListSearchWidget(
+      {required this.listAccounts, this.accountListKey});
 
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
-      key:  accountListKey,
+      key: accountListKey,
       shrinkWrap: true,
       itemCount:
           listAccounts.length + AllocatedAccountsConstants.kDefaultValueOne,
       itemBuilder: (BuildContext context, int index) {
         if (index < listAccounts.length) {
           return AllocatedAccountCard(
+            accountName: listAccounts[index].accountName,
+            loanAccountNumber: listAccounts[index].loanAccountNumber,
+            amount: listAccounts[index].amount,
+            currentDemand: listAccounts[index].currentDemand,
+            riskType: listAccounts[index].riskType,
+            dDate: listAccounts[index].dDate,
+            ccReferred: listAccounts[index].ccReferred,
+            openingDPD: listAccounts[index].openingDPD,
+            currentDPD: listAccounts[index].currentDPD,
+            lastEmiDate: listAccounts[index].lastEmiDate,
+            caseType: listAccounts[index].caseType,
+            riskRatingText: listAccounts[index].riskRatingText,
+            riskRatingColor: listAccounts[index].riskRatingColor,
             key: const ValueKey("k_home_screen_search_account_card"),
-            accountListingEntity: listAccounts[index],
             onTapCard: () {
               if (listAccounts[index].allocatedUser != null &&
                   !listAccounts[index].allocatedUser!) {

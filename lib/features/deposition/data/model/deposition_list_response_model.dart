@@ -77,8 +77,8 @@ class DepositionListData {
 
 @JsonSerializable()
 class ReceiptData {
-  @JsonKey(name: "receiptNo", defaultValue: 0)
-  late int? receiptNo;
+  @JsonKey(name: "receiptNo", defaultValue: "")
+  late String? receiptNo;
 
   @JsonKey(name: "hpaNo", defaultValue: "")
   late String? hpaNo;
@@ -92,6 +92,9 @@ class ReceiptData {
   @JsonKey(name: "customerName", defaultValue: "")
   late String? customerName;
 
+  @JsonKey(name: "accountType", defaultValue: "")
+  late String? accountType;
+
   @JsonKey(name: "branch", defaultValue: "")
   late String? branch;
 
@@ -101,6 +104,7 @@ class ReceiptData {
       this.receiptAmount,
       this.receiptDate,
       this.customerName,
+      this.accountType,
       this.branch});
 
   factory ReceiptData.fromJson(Map<String, dynamic> json) =>

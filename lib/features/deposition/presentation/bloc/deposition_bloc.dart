@@ -32,15 +32,15 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionState> {
     depositionUnBatchedPaymentRepository = depositionUnBatchedPaymentRepo ??
         DepositionRepositoryImpl(
           networkInfo: NetworkConnectivityInfo(),
-          // depositionListApi: DepositionListApi(CollectionNetworkClient().dio),
-          depositionListApi: DepositionListApi(
-            Dio(
-              BaseOptions(
-                baseUrl: "http://10.53.200.17:3001/",
-                responseType: ResponseType.json,
-              ),
-            ),
-          ),
+          depositionListApi: DepositionListApi(CollectionNetworkClient().dio),
+          // depositionListApi: DepositionListApi(
+          //   Dio(
+          //     BaseOptions(
+          //       baseUrl: "http://10.53.200.17:3001/",
+          //       responseType: ResponseType.json,
+          //     ),
+          //   ),
+          // ),
         );
     on<GetDepositionUnBatchedPaymentsEvent>(
         _getDepositionUnBatchedPaymentsEvent);

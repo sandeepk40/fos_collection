@@ -12,49 +12,51 @@ class AllocatedAccountOfflineEntityMapper {
     DateTime currentDate = DateTime.now();
     currentDate =
         DateTime(currentDate.year, currentDate.month, currentDate.day);
-    return accounts?.map((e) => AllocatedAccountDB(
-              e?.firstName,
-              e?.lastName,
-              e?.amount,
-              e?.riskRating?.dbValue ?? "",
-              currentDate,
-              e?.loanAccountNumber,
-              e?.accountStatus?.dbValue ?? "",
-              middleName: e?.middleName,
-              currentDemand: e?.currentDemand,
-              dDate: e?.dDate,
-              openingDpd: e?.openingDpd,
-              currentDpd: e?.currentDpd,
-              ccReferred: e?.ccReferred,
-              lastEmiDate: e?.lastEmiDate,
-              frequency: e?.paymentFrequency?.dbValue,
-              ageing: e?.ageing,
-              dDay: e?.nextDueDay,
-              openPTP: e?.openPTP,
-              brokenPTP: e?.brokenPTP,
-              newAllocation: e?.newAllocation,
-              followUp: e?.isFollowup,
-              nbd: e?.assetClassificationNPA,
-              fullyPaid: e?.fullyPaid,
-              partiallyPaid: e?.partiallyPaid,
-              unpaidThisMonth: e?.unpaidForThisMonth,
-              lastTwoMonthNoMovement: e?.lastTwoMonthNoMovement,
-              lastThreeMonthNoMovement: e?.lastThreeMonthNoMovement,
-              supervisorVisitNeeded: e?.supervisorVisitNeeded,
-              preApprovedSettlementOffer: e?.isPresettlementApproved,
-              approvedSettlement: e?.isSettlementApproved,
-              legalInitiated: e?.legalInitiated,
-              nachActive: e?.nachStatus,
-              nonStarter: e?.nonStarter,
-              monthOnBook36: e?.thirtyPlusSixMonthOnBook,
-              aic: e?.aic,
-              forwardFlow: e?.forwardFlow,
-              rollBack: e?.rollBack,
-              normalised: e?.normalised,
-              stabilised: e?.stabilised,
-              vehicleRegNumber: e?.vehicleRegNumber,
-            ))
-        .toList() ?? [];
+    return accounts
+            ?.map((e) => AllocatedAccountDB(
+                  e?.firstName ?? "",
+                  e?.lastName ?? "",
+                  e?.amount ?? 0.0,
+                  e?.riskRating?.dbValue ?? "",
+                  currentDate,
+                  e?.accountStatus?.dbValue ?? "",
+                  e?.loanAccountNumber ?? "",
+                  middleName: e?.middleName,
+                  currentDemand: e?.currentDemand,
+                  dDate: e?.dDate,
+                  openingDpd: e?.openingDpd,
+                  currentDpd: e?.currentDpd,
+                  ccReferred: e?.ccReferred,
+                  lastEmiDate: e?.lastEmiDate,
+                  frequency: e?.paymentFrequency?.dbValue,
+                  ageing: e?.ageing,
+                  dDay: e?.nextDueDay,
+                  openPTP: e?.openPTP,
+                  brokenPTP: e?.brokenPTP,
+                  newAllocation: e?.newAllocation,
+                  followUp: e?.isFollowup,
+                  nbd: e?.assetClassificationNPA,
+                  fullyPaid: e?.fullyPaid,
+                  partiallyPaid: e?.partiallyPaid,
+                  unpaidThisMonth: e?.unpaidForThisMonth,
+                  lastTwoMonthNoMovement: e?.lastTwoMonthNoMovement,
+                  lastThreeMonthNoMovement: e?.lastThreeMonthNoMovement,
+                  supervisorVisitNeeded: e?.supervisorVisitNeeded,
+                  preApprovedSettlementOffer: e?.isPresettlementApproved,
+                  approvedSettlement: e?.isSettlementApproved,
+                  legalInitiated: e?.legalInitiated,
+                  nachActive: e?.nachStatus,
+                  nonStarter: e?.nonStarter,
+                  monthOnBook36: e?.thirtyPlusSixMonthOnBook,
+                  aic: e?.aic,
+                  forwardFlow: e?.forwardFlow,
+                  rollBack: e?.rollBack,
+                  normalised: e?.normalised,
+                  stabilised: e?.stabilised,
+                  vehicleRegNumber: e?.vehicleRegNumber,
+                ))
+            .toList() ??
+        [];
   }
 
   static List<AllocatedAccountOfflineEntity>? mapToEntity(
@@ -187,10 +189,10 @@ class AllocatedAccountOfflineEntityMapper {
   }
 
   static int? parseIntOrNull(String? nextDueDay) {
-    if(nextDueDay == null) {
+    if (nextDueDay == null) {
       return null;
     } else {
-      double dueDay =  double.parse(nextDueDay);
+      double dueDay = double.parse(nextDueDay);
       return dueDay.toInt();
     }
   }

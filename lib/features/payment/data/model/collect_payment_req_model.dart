@@ -3,10 +3,20 @@ import "../../domain/entities/collect_payment_entity.dart";
 
 class CollectPaymentRequestMapper {
   static String paymentMode = "paymentMode";
-  // mobileNumber
-  /// transactionDetails   // transactionType, insuranceType, amountTobeCollected
 
-  /// denominationDetails // value, count, Amount
+  // mobileNumber
+  static String transactionDetails =
+      "transactionDetails"; // transactionType, insuranceType, amountTobeCollected
+  static String transactionType = "transactionType";
+  static String insuranceType = "insuranceType";
+  static String amountTobeCollected = "amountTobeCollected";
+
+  static String denominationDetails =
+      "denominationDetails"; // value, count, Amount
+
+  static String value = "value";
+  static String count = "count";
+  static String Amount = "Amount";
 
   static String accountHolderName = "accountHolderName";
   static String accountNumber = "accountNumber";
@@ -24,21 +34,35 @@ class CollectPaymentRequestMapper {
 
   static Map<String, dynamic> toJson(CollectionPaymentEntity paymentEntity) {
     var collectPaymentMap = (paymentEntity.recordPtpEntity?.toJson() ?? {});
-    if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name ==
-        kCash) {
+    String selectSubDispositionType =
+        paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name;
+    if (selectSubDispositionType == kCash) {
       collectPaymentMap[totalNoOfCoinsAndNotes] =
           paymentEntity.totalNoOfCoinsAndNotes;
       collectPaymentMap[totalReceivedAmount] =
           paymentEntity.totalReceivedAmount;
       collectPaymentMap[amountToBeReturned] = paymentEntity.amountToBeReturned;
+
+      List<Map<String, dynamic>> listDenominationDetails = [];
+      paymentEntity.denominationList?.forEach(
+        (element) {
+          Map<String, dynamic> denominationDetails = {
+            value: element.value,
+            count: element.quantity,
+            Amount: element.total,
+          };
+          listDenominationDetails.add(denominationDetails);
+        },
+      );
+
+      if (transactionDetails.length > 0) {
+        collectPaymentMap[denominationDetails] = listDenominationDetails;
+      }
     } else {
-      if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name ==
-          kDD) {
+      if (selectSubDispositionType == kDD) {
         collectPaymentMap[ddNumber] = paymentEntity.ddNumber;
         collectPaymentMap[ddDate] = paymentEntity.calenderDate;
-      } else if (paymentEntity
-              .recordPtpEntity.selectSubDispositionEntity!.name ==
-          kCheque) {
+      } else if (selectSubDispositionType == kCheque) {
         collectPaymentMap[chequeNumber] = paymentEntity.chequeNumber;
         collectPaymentMap[chequeDate] = paymentEntity.calenderDate;
       }
@@ -47,6 +71,21 @@ class CollectPaymentRequestMapper {
       collectPaymentMap[ifscCode] = paymentEntity.ifsc;
       collectPaymentMap[bankName] = paymentEntity.bankName;
       collectPaymentMap[branchName] = paymentEntity.branchName;
+
+      List<Map<String, dynamic>> listTransactionDetails = [];
+      paymentEntity.transactionList?.forEach(
+        (element) {
+          Map<String, dynamic> transactionDetail = {
+            transactionType: element.name,
+            insuranceType: element.insurance,
+            amountTobeCollected: element.value,
+          };
+          listTransactionDetails.add(transactionDetail);
+        },
+      );
+      if (transactionDetails.length > 0) {
+        collectPaymentMap[transactionDetails] = listTransactionDetails;
+      }
     }
     collectPaymentMap[totalTransactionAmount] =
         paymentEntity.totalTransactionAmount;

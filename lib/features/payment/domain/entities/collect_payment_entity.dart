@@ -27,6 +27,7 @@ class CollectionPaymentEntity extends Equatable {
   String chequeNumber;
   String calenderDate;
   String ifsc;
+  String bankName;
   bool? isSubmit = false;
   RecordPtpEntity? recordPtpEntity;
   CollectionPaymentFieldError? collectionPaymentFieldError;
@@ -49,6 +50,7 @@ class CollectionPaymentEntity extends Equatable {
     this.accountNumber = "",
     this.confirmAccountNumber = "",
     this.ddNumber = "",
+    this.bankName = "",
     this.chequeNumber = "",
     this.calenderDate = "",
     this.ifsc = "",

@@ -1,14 +1,11 @@
 import 'dart:async';
-
 import 'package:bloc/bloc.dart';
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
 import 'package:meta/meta.dart';
-
 import "../../../../core/constants/app_strings.dart";
 import "../../../allocated_accountsync/domain/repository/ptp_mom_master_data_repository.dart";
 import "../../../record_ptp/domain/entities/record_ptp_entity.dart";
-import "../../../record_ptp/domain/entities/record_ptp_hpa_search_entity.dart";
 import "../../../record_ptp/domain/repositories/record_ptp_repository.dart";
 import "../../domain/entities/collect_payment_entity.dart";
 import "../../domain/entities/collect_payment_enum.dart";
@@ -23,14 +20,58 @@ class CollectPaymentBloc
     extends Bloc<CollectPaymentEvent, CollectPaymentDataState> {
   CollectionPaymentEntity paymentEntity = CollectionPaymentEntity();
 
+  late TextEditingController accountHolderNameTextController;
+  late TextEditingController accountNumberTextController;
+  late TextEditingController confirmAccountNumberTextController;
+  late TextEditingController ddChequeNumberTextController;
+  late TextEditingController totalTransactAmountTextController;
+  late TextEditingController bankNameTextcontroller;
+
   CollectPaymentBloc(
     RecordPtpEntity recordPtpMomEntity, {
     RecordPtpRepository? recordPtpMomRepository,
     PTPMOMMasterDataRepository? masterDataRepositoryObj,
   }) : super(CollectPaymentDataState()) {
+    accountHolderNameTextController = TextEditingController();
+    accountNumberTextController = TextEditingController();
+    confirmAccountNumberTextController = TextEditingController();
+    ddChequeNumberTextController = TextEditingController();
+    totalTransactAmountTextController = TextEditingController();
+    bankNameTextcontroller = TextEditingController();
+    bankNameTextcontroller.text = "HDFC Malad Branch";
+    paymentEntity.bankName = "HDFC Malad Branch";
+    addListenerFormFields();
     paymentEntity.recordPtpEntity = recordPtpMomEntity;
     on<initialCollectPaymentEvent>(_initialSetup);
     on<CollectPaymentFieldChangeEvent>(_getFieldChange);
+  }
+
+  void addListenerFormFields() {
+    accountHolderNameTextController.addListener(() {
+      paymentEntity.accountHolderName =
+          accountHolderNameTextController.text.toString();
+      add(CollectPaymentFieldChangeEvent());
+    });
+    accountNumberTextController.addListener(() {
+      paymentEntity.accountNumber = accountNumberTextController.text.toString();
+      add(CollectPaymentFieldChangeEvent());
+    });
+    confirmAccountNumberTextController.addListener(() {
+      paymentEntity.confirmAccountNumber =
+          confirmAccountNumberTextController.text.toString();
+      add(CollectPaymentFieldChangeEvent());
+    });
+    ddChequeNumberTextController.addListener(() {
+      if (paymentEntity.recordPtpEntity!.selectSubDispositionEntity!.name
+          .contains(kCheque)) {
+        paymentEntity.chequeNumber =
+            ddChequeNumberTextController.text.toString();
+      } else if (paymentEntity.recordPtpEntity!.selectSubDispositionEntity!.name
+          .contains(kDD)) {
+        paymentEntity.ddNumber = ddChequeNumberTextController.text.toString();
+      }
+      add(CollectPaymentFieldChangeEvent());
+    });
   }
 
   FutureOr<void> _initialSetup(initialCollectPaymentEvent event,
@@ -62,31 +103,9 @@ class CollectPaymentBloc
               0;
           break;
         }
-      case CollectPaymentEnum.accountHolderName:
+      case CollectPaymentEnum.calenderDate:
         {
-          paymentEntity.accountHolderName = event.selectedFieldValue ?? "";
-          break;
-        }
-      case CollectPaymentEnum.accountNumber:
-        {
-          paymentEntity.accountNumber = event.selectedFieldValue ?? "";
-          break;
-        }
-      case CollectPaymentEnum.confirmAccountNumber:
-        {
-          paymentEntity.confirmAccountNumber = event.selectedFieldValue ?? "";
-          break;
-        }
-      case CollectPaymentEnum.ddChequeNumber:
-        {
-          if (paymentEntity.recordPtpEntity!.selectSubDispositionEntity!.name
-              .contains(kCheque)) {
-            paymentEntity.chequeNumber = event.selectedFieldValue ?? "";
-          } else if (paymentEntity
-              .recordPtpEntity!.selectSubDispositionEntity!.name
-              .contains(kDD)) {
-            paymentEntity.ddNumber = event.selectedFieldValue ?? "";
-          }
+          paymentEntity.calenderDate = event.selectedFieldValue ?? "";
           break;
         }
       case CollectPaymentEnum.ifsc:
@@ -94,15 +113,53 @@ class CollectPaymentBloc
           paymentEntity.ifsc = event.selectedFieldValue ?? "";
           break;
         }
-      case CollectPaymentEnum.calenderDate:
-        {
-          paymentEntity.calenderDate = event.selectedFieldValue ?? "";
-          break;
-        }
+    }
+    _checkValidationsAndEmit();
+  }
+
+  void _checkValidationsAndEmit() {
+    CollectionPaymentFieldError? collectionPaymentFieldError;
+    bool isDataValid = true;
+    if (paymentEntity.accountNumber != paymentEntity.confirmAccountNumber &&
+        paymentEntity.confirmAccountNumber.isNotEmpty) {
+      isDataValid = false;
+      collectionPaymentFieldError = CollectionPaymentFieldError(
+          errorMessage: kAccountNumberDoesNotMatched,
+          collectPaymentEnum: CollectPaymentEnum.confirmAccountNumber);
+    }
+    if (paymentEntity.accountHolderName.isEmpty) {
+      isDataValid = false;
+    }
+    if (paymentEntity.accountNumber.isEmpty) {
+      isDataValid = false;
+    }
+    if (paymentEntity.confirmAccountNumber.isEmpty) {
+      isDataValid = false;
+    }
+    if (paymentEntity.calenderDate.isEmpty) {
+      isDataValid = false;
+    }
+    if (paymentEntity.ifsc.isEmpty) {
+      isDataValid = false;
+    }
+    if (paymentEntity.bankName.isEmpty) {
+      isDataValid = false;
+    }
+    if (paymentEntity.recordPtpEntity!.selectSubDispositionEntity!.name
+        .contains(kCheque)) {
+      if (paymentEntity.chequeNumber.isEmpty) {
+        isDataValid = false;
+      }
+    } else if (paymentEntity.recordPtpEntity!.selectSubDispositionEntity!.name
+        .contains(kDD)) {
+      if (paymentEntity.ddNumber.isEmpty) {
+        isDataValid = false;
+      }
     }
     emit(state.copyWith(
-      key: UniqueKey(),
-      paymentEntity: paymentEntity,
-    ));
+        key: UniqueKey(),
+        paymentEntity: paymentEntity,
+        collectionPaymentFieldError: collectionPaymentFieldError,
+        isSubmitEnable: isDataValid));
   }
 }

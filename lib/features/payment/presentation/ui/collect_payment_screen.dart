@@ -283,18 +283,6 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                     true) ...{
                               DDChequeInstrumentDetailsWidgets(
                                 collectPaymentDataState: state,
-                                accountHolderNameTextController:
-                                    accountHolderNameTextController,
-                                accountNumberTextController:
-                                    accountNumberTextController,
-                                confirmAccountNumberTextController:
-                                    confirmAccountNumberTextController,
-                                ddChequeNumberTextController:
-                                    ddChequeNumberTextController,
-                                ifscTextController: ifscTextController,
-                                totalTransactAmountTextController:
-                                    transactAmountController,
-                                bankNameTextcontroller: bankNameTextcontroller,
                                 subDispositionType: state
                                         .paymentEntity
                                         ?.recordPtpEntity
@@ -443,25 +431,11 @@ class PaymentCashWidgets extends StatelessWidget {
 }
 
 class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
-  TextEditingController accountHolderNameTextController;
-  TextEditingController accountNumberTextController;
-  TextEditingController confirmAccountNumberTextController;
-  TextEditingController ddChequeNumberTextController;
-  TextEditingController ifscTextController;
-  TextEditingController totalTransactAmountTextController;
-  TextEditingController bankNameTextcontroller;
   String subDispositionType;
   CollectPaymentDataState collectPaymentDataState;
 
   DDChequeInstrumentDetailsWidgets({
     super.key,
-    required this.accountHolderNameTextController,
-    required this.accountNumberTextController,
-    required this.confirmAccountNumberTextController,
-    required this.ddChequeNumberTextController,
-    required this.ifscTextController,
-    required this.totalTransactAmountTextController,
-    required this.bankNameTextcontroller,
     required this.subDispositionType,
     required this.collectPaymentDataState,
   });
@@ -470,7 +444,7 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
       BuildContext context, CollectPaymentEnum collectPaymentEnum, String value,
       {bool checkValidation = false}) {
     context.read<CollectPaymentBloc>().add(CollectPaymentFieldChangeEvent(
-        selectField: CollectPaymentEnum.accountHolderName,
+        selectField: collectPaymentEnum,
         selectedFieldValue: value,
         checkValidation: checkValidation));
   }
@@ -489,12 +463,10 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
         OutlinedTextFieldWidgetV2(
           labelText: kAccountHolderName,
           isMandatory: true,
-          onEditingComplete: () {
-            updateDataChangeEvent(context, CollectPaymentEnum.accountHolderName,
-                accountHolderNameTextController.text);
-          },
           hintText: "",
-          textEditingController: accountHolderNameTextController,
+          textEditingController: context
+              .read<CollectPaymentBloc>()
+              .accountHolderNameTextController,
         ),
         OutlinedTextFieldWidgetV2(
           obscureText: true,
@@ -502,39 +474,40 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
           labelText: kAccountNumber,
           maxChars: kMaxLength16,
           maxLines: 1,
-          onEditingComplete: () {
-            updateDataChangeEvent(context, CollectPaymentEnum.accountNumber,
-                accountNumberTextController.text);
-          },
           isMandatory: true,
           hintText: "",
-          textEditingController: accountNumberTextController,
+          textEditingController:
+              context.read<CollectPaymentBloc>().accountNumberTextController,
         ),
         OutlinedTextFieldWidgetV2(
+          isError:
+              collectPaymentDataState.collectionPaymentFieldError != null &&
+                  collectPaymentDataState
+                          .collectionPaymentFieldError!.collectPaymentEnum ==
+                      CollectPaymentEnum.confirmAccountNumber,
+          helperText:
+              collectPaymentDataState.collectionPaymentFieldError != null &&
+                      collectPaymentDataState.collectionPaymentFieldError!
+                              .collectPaymentEnum ==
+                          CollectPaymentEnum.confirmAccountNumber
+                  ? collectPaymentDataState
+                      .collectionPaymentFieldError!.errorMessage
+                  : "",
           labelText: kConfirmAccountNumber,
           isMandatory: true,
-          onEditingComplete: () {
-            updateDataChangeEvent(
-                context,
-                CollectPaymentEnum.confirmAccountNumber,
-                confirmAccountNumberTextController.text,
-                checkValidation: true
-            );
-          },
           hintText: "",
-          textEditingController: confirmAccountNumberTextController,
+          textEditingController: context
+              .read<CollectPaymentBloc>()
+              .confirmAccountNumberTextController,
         ),
         OutlinedTextFieldWidgetV2(
           keyBoardType: TextInputType.number,
           labelText:
               subDispositionType.contains(kCheque) ? kChequeNumber : kDDNumber,
           isMandatory: true,
-          onEditingComplete: () {
-            updateDataChangeEvent(context, CollectPaymentEnum.ddChequeNumber,
-                ddChequeNumberTextController.text);
-          },
           hintText: "",
-          textEditingController: ddChequeNumberTextController,
+          textEditingController:
+              context.read<CollectPaymentBloc>().ddChequeNumberTextController,
         ),
         OutlinedTextFieldDatePickerWidget(
           title: subDispositionType.contains(kCheque) ? kChequeDate : kDdDate,
@@ -554,7 +527,7 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
         ),
         OutlinedTextFieldWidgetWithLoader(
             isShowLoader: false,
-            onEditingComplete: (value) {
+            onTextChangeListener: (value) {
               updateDataChangeEvent(context, CollectPaymentEnum.ifsc, value);
             }),
         Padding(
@@ -563,7 +536,7 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
               right: Constants.kPadding20,
               top: Constants.kSize2),
           child: Text(
-            bankNameTextcontroller.text,
+            context.read<CollectPaymentBloc>().bankNameTextcontroller.text,
             style: AppFonts.georamaRegular12
                 .copyWith(color: context.getColor(AppColor.primary_grey)),
           ),
@@ -584,7 +557,9 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
           isMandatory: true,
           hintText: "",
           prefixText: "${kRupees} ",
-          textEditingController: totalTransactAmountTextController,
+          textEditingController: context
+              .read<CollectPaymentBloc>()
+              .totalTransactAmountTextController,
           readOnly: true,
           editEnabled: false,
         ),
@@ -595,10 +570,10 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
 
 class OutlinedTextFieldWidgetWithLoader extends StatefulWidget {
   bool isShowLoader;
-  Function(String) onEditingComplete;
+  Function(String) onTextChangeListener;
 
   OutlinedTextFieldWidgetWithLoader(
-      {required this.isShowLoader, required this.onEditingComplete});
+      {required this.isShowLoader, required this.onTextChangeListener});
 
   @override
   State<OutlinedTextFieldWidgetWithLoader> createState() =>
@@ -608,6 +583,14 @@ class OutlinedTextFieldWidgetWithLoader extends StatefulWidget {
 class _OutlinedTextFieldWidgetWithLoaderState
     extends State<OutlinedTextFieldWidgetWithLoader> {
   TextEditingController ifscTextController = TextEditingController();
+
+  @override
+  void initState() {
+    ifscTextController.addListener(() {
+      widget.onTextChangeListener(ifscTextController.text.toString());
+    });
+    super.initState();
+  }
 
   @override
   void dispose() {
@@ -620,9 +603,6 @@ class _OutlinedTextFieldWidgetWithLoaderState
     return OutlinedTextFieldWidgetV2(
       labelText: kIFSCCode,
       isMandatory: true,
-      onEditingComplete: () {
-        widget.onEditingComplete(ifscTextController.text);
-      },
       trailingIcon: widget.isShowLoader
           ? Center(
               heightFactor: 1,

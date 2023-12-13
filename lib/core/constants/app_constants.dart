@@ -11,8 +11,11 @@ int kPleaseMentionedMaxLength = 50;
 int kAddCommentsMinLength = 5;
 int kAddMentionTextMinLength = 1;
 int kMaxLength15 = 15;
+int kMaxLength16 = 16;
 String kSearchRegXText = "[0-9a-zA-Z]";
 String kNoHpaFound = "COL10019";
+int kPageSize = 10;
+
 //Create Singleton class to hold app level data
 String? loggedInUserName = "";
 final GlobalKey<NavigatorState> homeNavigatorKey =
@@ -27,6 +30,11 @@ final GlobalKey<NavigatorState> moreNavigatorKey =
 GlobalKey<NavigatorState>(debugLabel: "moreNavigatorKey");
 final GlobalKey<NavigatorState> collectionGlobalNavigatorKey =
 GlobalKey<NavigatorState>(debugLabel: "collectionGlobalNavigatorKey");
+
+enum NavigationFrom{
+  paymentBottomTab,
+  ptpMomBottomTab,
+}
 
 class LocalStorageKey {
   static const String lastAllocAccSyncDate = "fe_lastAllocAccSyncDate";

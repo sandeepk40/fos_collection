@@ -1,13 +1,15 @@
+import "package:database/master/master_database_connector.dart";
+import "package:database/master/master_database_connector_impl.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/utils/connectivity_info.dart";
 
+import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/utils/network_helper.dart";
 import "../../../../network/network_service.dart";
 import "../../../account_details/data/datasource/remote/account_details_api.dart";
-import "../../../account_details/data/model/account_details_response_model.dart";
-import "../../../record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "package:network/repository/models/result.dart";
+import "../../../record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "../../../record_ptp/data/model/record_ptp_idempotent_res_model.dart";
 import "../../domain/entities/collect_payment_entity.dart";
 import "../../domain/entities/payment_hpa_search_entity.dart";
@@ -21,17 +23,22 @@ class PaymentRepositoryImpl extends PaymentRepository {
   late RecordPtpApi _recordPtpApi;
   late CollectPaymentApi _paymentApi;
   late AccountDetailsApi _accountDetailsApi;
+  late MasterDatabaseConnector _masterDatabaseConnector;
 
-  PaymentRepositoryImpl(
-      {required this.networkInfo,
-      RecordPtpApi? recordPtpApi,
-      CollectPaymentApi? paymentApi,
-      AccountDetailsApi? accountDetailsApi}) {
+  PaymentRepositoryImpl({
+    required this.networkInfo,
+    RecordPtpApi? recordPtpApi,
+    CollectPaymentApi? paymentApi,
+    AccountDetailsApi? accountDetailsApi,
+    MasterDatabaseConnector? masterDatabaseConnector,
+  }) {
     _recordPtpApi = recordPtpApi ?? RecordPtpApi(CollectionNetworkClient().dio);
     _paymentApi = paymentApi ?? CollectPaymentApi(DioHelper.getDioClient());
     //DioHelper.getDioClient() // CollectionNetworkClient().dio
     _accountDetailsApi =
         accountDetailsApi ?? AccountDetailsApi(CollectionNetworkClient().dio);
+    _masterDatabaseConnector = masterDatabaseConnector ??
+        MasterDatabaseConnectorImpl(buildNumber: databaseSchemaVersion);
   }
 
   Future<Result<CollectPaymentResponseModel>> collectPayment(
@@ -98,16 +105,13 @@ class PaymentRepositoryImpl extends PaymentRepository {
     return Result.apiFailure(ErrorResponse("", []));
   }
 
-// PaymentHpaSearchEntity mapAccountDetailsEntity(
-//     AccountDetailsData? accountData) {
-//   return PaymentHpaSearchEntity(
-//       accountName: "",
-//       loanAccountNumber: "",
-//       amount: "",
-//       dDate: "",
-//       ccReferred: null,
-//       caseType: null,
-//       riskRatingText: "",
-//       riskRatingColor: null);
-// }
+  @override
+  Future<List<String>> getNEFTCodeMasterResponse(String searchString) async {
+    try {
+      return _masterDatabaseConnector.queryNEFTCodeInBankMaster(
+          searchString: searchString);
+    } catch (e) {
+      return [];
+    }
+  }
 }

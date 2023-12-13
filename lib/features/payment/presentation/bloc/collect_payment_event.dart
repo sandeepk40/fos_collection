@@ -24,7 +24,16 @@ class CollectPaymentFieldChangeEvent extends CollectPaymentEvent {
       [selectField, denominationList, transactionList, checkValidation];
 }
 
-class initialCollectPaymentEvent extends CollectPaymentEvent {
+class SearchIfscCodeEvent extends CollectPaymentEvent {
+  String ifscCode;
+
+  SearchIfscCodeEvent(this.ifscCode);
+
+  @override
+  List<Object?> get props => [];
+}
+
+class InitialCollectPaymentEvent extends CollectPaymentEvent {
   @override
   List<Object?> get props => [];
 }

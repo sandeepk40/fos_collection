@@ -19,13 +19,14 @@ class _CollectPaymentApi implements CollectPaymentApi {
   String? baseUrl;
 
   @override
-  Future<InvalidType> getReceiptNumber({required String requestType}) async {
+  Future<ReceiptNumberResponseModel> getReceiptNumber(
+      {required String requestType}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{r'accountType': requestType};
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
-    final _result = await _dio
-        .fetch<Map<String, dynamic>>(_setStreamType<InvalidType>(Options(
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ReceiptNumberResponseModel>(Options(
       method: 'GET',
       headers: _headers,
       extra: _extra,
@@ -41,12 +42,12 @@ class _CollectPaymentApi implements CollectPaymentApi {
               _dio.options.baseUrl,
               baseUrl,
             ))));
-    final value = InvalidType.fromJson(_result.data!);
+    final value = ReceiptNumberResponseModel.fromJson(_result.data!);
     return value;
   }
 
   @override
-  Future<InvalidType> submitPayment({
+  Future<CollectPaymentResponseModel> submitPayment({
     required int idempotencyId,
     required Map<String, dynamic> requestValues,
   }) async {
@@ -56,8 +57,8 @@ class _CollectPaymentApi implements CollectPaymentApi {
     _headers.removeWhere((k, v) => v == null);
     final _data = <String, dynamic>{};
     _data.addAll(requestValues);
-    final _result = await _dio
-        .fetch<Map<String, dynamic>>(_setStreamType<InvalidType>(Options(
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<CollectPaymentResponseModel>(Options(
       method: 'POST',
       headers: _headers,
       extra: _extra,
@@ -73,7 +74,7 @@ class _CollectPaymentApi implements CollectPaymentApi {
               _dio.options.baseUrl,
               baseUrl,
             ))));
-    final value = InvalidType.fromJson(_result.data!);
+    final value = CollectPaymentResponseModel.fromJson(_result.data!);
     return value;
   }
 

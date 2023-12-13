@@ -216,6 +216,9 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                               ),
                             ),
                             TransactionWidget(
+                              accountType: state.paymentEntity?.recordPtpEntity
+                                      ?.hpaSearchEntity?.accountType ??
+                                  "",
                               transactionList:
                                   state.paymentEntity?.transactionList ?? [],
                               onValueChanged: (index, entity) {

@@ -38,6 +38,7 @@ void main() {
     var resModel1 = AllocatedAccountModel(
         loanAccountNumber: "",
         firstName: "",
+        accountType: "FINONE",
         middleName: "",
         fatherName: "",
         lastName: "",

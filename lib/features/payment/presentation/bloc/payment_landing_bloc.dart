@@ -10,6 +10,10 @@ import "package:network/utils/connectivity_info.dart";
 import "../../../../network/network_service.dart";
 import "../../../account_details/data/datasource/remote/account_details_api.dart";
 import "../../../account_details/data/model/account_details_request_model.dart";
+<<<<<<< HEAD
+=======
+import "../../../allocated_accounts/domain/entities/allocated_account_entity.dart";
+>>>>>>> payment_mahesh
 import "../../data/datasource/remote/collect_payment_api.dart";
 import "../../data/repository_impl/payment_repository_impl.dart";
 import "../../domain/entities/payment_hpa_search_entity.dart";
@@ -27,7 +31,11 @@ class PaymentLandingBloc extends Bloc<PaymentEvent, PaymentDataState> {
     this.paymentRepository = paymentRepository ??
         PaymentRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
+<<<<<<< HEAD
             paymentApi: CollectPaymentApi(CollectionNetworkClient().dio),
+=======
+            // paymentApi: CollectPaymentApi(CollectionNetworkClient().dio),
+>>>>>>> payment_mahesh
             accountDetailsApi:
                 AccountDetailsApi(CollectionNetworkClient().dio));
 

@@ -38,5 +38,21 @@ class UpdateSelectedCollectionChipEvent extends AllocatedAccountsEvent {
   @override
   List<Object> get props => [selectedCollectionChip];
 }
+
 class FilterRefreshEvent extends AllocatedAccountsEvent {}
 
+class DecideOnlineCallEvent extends AllocatedAccountsEvent {
+  final List<ContactNumberEntity> contactNumberEntity;
+
+  const DecideOnlineCallEvent({required this.contactNumberEntity});
+
+  @override
+  List<Object> get props => [contactNumberEntity];
+}
+
+class OnlineOfflineContactsCallEvent extends AllocatedAccountsEvent {
+  final String selectedContactNumber;
+  const OnlineOfflineContactsCallEvent({required this.selectedContactNumber});
+  @override
+  List<Object> get props => [selectedContactNumber];
+}

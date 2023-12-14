@@ -14,23 +14,23 @@ import "../../../../widgets/key_value_widget.dart";
 class AllocatedAccountCard extends StatelessWidget {
   const AllocatedAccountCard(
       {super.key,
-      required this.accountName,
-      required this.loanAccountNumber,
-      required this.amount,
-      this.currentDemand,
-      this.riskType,
-      required this.dDate,
-      required this.ccReferred,
-      this.openingDPD,
-      this.currentDPD,
-      this.lastEmiDate,
-      required this.caseType,
-      required this.riskRatingText,
-      required this.riskRatingColor,
-      this.onRowTap,
-      this.onTapCard});
+        required this.accountName,
+        required this.loanAccountNumber,
+        required this.amount,
+        this.currentDemand,
+        this.riskType,
+        required this.dDate,
+        required this.ccReferred,
+        this.openingDPD,
+        this.currentDPD,
+        this.lastEmiDate,
+        required this.caseType,
+        required this.riskRatingText,
+        required this.riskRatingColor,
+        this.onCallIconTap,
+        this.onTapCard});
 
-  final Function? onRowTap;
+  final Function()? onCallIconTap;
   final Function()? onTapCard;
   final String accountName;
   final String loanAccountNumber;
@@ -71,8 +71,8 @@ class AllocatedAccountCard extends StatelessWidget {
                     accountName,
                     style: AppFonts.georamaSemiBold14.copyWith(
                         color: (caseType == CaseType.BD ||
-                                caseType == CaseType.DL ||
-                                caseType == CaseType.NPC)
+                            caseType == CaseType.DL ||
+                            caseType == CaseType.NPC)
                             ? context.getColor(AppColor.primary_red)
                             : context.getColor(AppColor.primary_dark_grey)),
                   ),
@@ -96,9 +96,9 @@ class AllocatedAccountCard extends StatelessWidget {
                         caseType == CaseType.DL || caseType == CaseType.BD
                             ? const SizedBox()
                             : KeyValueWidget(
-                                "${AllocatedAccountsConstants.kCurrentDemand} ",
-                                currentDemand.toString(),
-                                isBold: true),
+                            "${AllocatedAccountsConstants.kCurrentDemand} ",
+                            currentDemand.toString(),
+                            isBold: true),
                       ],
                     ),
                   ],
@@ -109,9 +109,9 @@ class AllocatedAccountCard extends StatelessWidget {
                   title: riskRatingText,
                   isCCReferred: ccReferred,
                   riskTypeEnum:
-                      (caseType == CaseType.BD || caseType == CaseType.DL)
-                          ? RiskType.none
-                          : riskType ?? RiskType.none,
+                  (caseType == CaseType.BD || caseType == CaseType.DL)
+                      ? RiskType.none
+                      : riskType ?? RiskType.none,
                 ),
                 const SizedBox(height: Constants.kPadding8),
                 Container(
@@ -122,13 +122,13 @@ class AllocatedAccountCard extends StatelessWidget {
                   padding: const EdgeInsets.only(right: Constants.kPadding20),
                   child: caseType == CaseType.BD || caseType == CaseType.DL
                       ? _BottomBadDebtSection(
-                          caseType: caseType,
-                          dDate: dDate,
-                          lastEmiDate: lastEmiDate)
+                      caseType: caseType,
+                      dDate: dDate,
+                      lastEmiDate: lastEmiDate)
                       : _BottomDueDateSection(
-                          dDate: dDate,
-                          openingDPD: openingDPD,
-                          currentDPD: currentDPD),
+                      dDate: dDate,
+                      openingDPD: openingDPD,
+                      currentDPD: currentDPD),
                 )
               ],
             ),
@@ -148,7 +148,7 @@ class AllocatedAccountCard extends StatelessWidget {
                   color: context.getColor(AppColor.secondary_blue),
                   size: Constants.kSize18,
                 ),
-                onPressed: () => onRowTap!()),
+                onPressed: () => onCallIconTap!()),
           ),
         ],
       ),
@@ -158,15 +158,15 @@ class AllocatedAccountCard extends StatelessWidget {
   ShapeDecoration _getCardDecoration(BuildContext context) {
     var borderColor = ccReferred
         ? (caseType == CaseType.BD ||
-                caseType == CaseType.DL ||
-                caseType == CaseType.NPC)
-            ? context.getColor(AppColor.primary_red)
-            : context.getColor(AppColor.primary_dark_grey)
+        caseType == CaseType.DL ||
+        caseType == CaseType.NPC)
+        ? context.getColor(AppColor.primary_red)
+        : context.getColor(AppColor.primary_dark_grey)
         : (caseType == CaseType.BD ||
-                caseType == CaseType.DL ||
-                caseType == CaseType.NPC)
-            ? context.getColor(AppColor.primary_red)
-            : Colors.transparent;
+        caseType == CaseType.DL ||
+        caseType == CaseType.NPC)
+        ? context.getColor(AppColor.primary_red)
+        : Colors.transparent;
     return ShapeDecoration(
       color: context.getColor(AppColor.primary_white),
       shape: RoundedRectangleBorder(

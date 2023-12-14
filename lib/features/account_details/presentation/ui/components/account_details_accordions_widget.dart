@@ -4,6 +4,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/collection_enums.dart";
 import "linked_loan_details_widget.dart";
 import "loan_details_widget.dart";
+import "payment_history_widget.dart";
 import "vehicle_collateral_details_widget.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../domain/entities/accordion_entity.dart";
@@ -42,13 +43,16 @@ class AccountDetailsAccordionsWidget extends StatelessWidget {
     return AccordionWidget(
       onExpansionChanged: (isExpanded) {
         context.read<AccountDetailsBloc>().add(AccountAccordionExpandEvent(
-            isExpanded: isExpanded, accordionIndex: index));
+            isExpanded: isExpanded,
+            accordionIndex: index,
+            accordionType: entity.accordionsEntity![index].accordionType));
       },
       isEnable: accordions[index].isEnable && !(entity.isOffline ?? false),
       title: accordions[index].title,
       content: accordionItemContent(index, entity),
       isExpanded: accordions[index].isExpanded,
-      contentHeight: setContentHeight(entity.accordionsEntity![index].accordionType),
+      contentHeight:
+          setContentHeight(entity.accordionsEntity![index].accordionType),
     );
   }
 
@@ -70,8 +74,7 @@ class AccountDetailsAccordionsWidget extends StatelessWidget {
         // TODO: Handle this case.
         break;
       case AccAccordionType.paymentHistory:
-        // TODO: Handle this case.
-        break;
+        return PaymentHistoryWidget(accountDetailsEntity: entity);
       case AccAccordionType.locationHistory:
         // TODO: Handle this case.
         break;
@@ -85,8 +88,10 @@ class AccountDetailsAccordionsWidget extends StatelessWidget {
 
   double? setContentHeight(AccAccordionType content) {
     switch (content) {
-      case AccAccordionType.vehicleCollateralDetails: return 210;
-      default: return null;
+      case AccAccordionType.vehicleCollateralDetails:
+        return 210;
+      default:
+        return null;
     }
   }
 }

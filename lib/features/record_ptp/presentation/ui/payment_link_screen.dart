@@ -30,8 +30,7 @@ import "../bloc/record_ptp_bloc.dart";
 import "components/fc_text_field_widget.dart";
 
 class PaymentLinkScreen extends StatefulWidget {
-  PaymentLinkScreen({super.key, this.selectedModeContact});
-  final String? selectedModeContact;
+  PaymentLinkScreen({super.key});
 
   @override
   State<PaymentLinkScreen> createState() => _PaymentLinkScreenState();
@@ -153,16 +152,18 @@ class _PaymentLinkScreenState extends State<PaymentLinkScreen> {
                               Padding(
                                 padding: const EdgeInsets.only(
                                     top: Constants.kPadding20),
-                                child: AbsorbPointer(
-                                  absorbing: true,
+                                child: IgnorePointer(
+                                  ignoring: true,
                                   child: ModeOfContactWidget(
                                     isEnabled: false,
                                     key: ValueKey("k_ModeOfContactWidget"),
                                     title: kModeOfContact,
                                     isMandatory: true,
                                     titleTextStyle: AppFonts.georamaRegular14,
-                                    radioOptions: [kCall, kVisit],
-                                    selectedOption: widget.selectedModeContact,
+                                    radioOptions:
+                                        state.recordPtpEntity?.modeOfContact,
+                                    selectedOption: state
+                                        .recordPtpEntity?.selectModeOfContact,
                                     onSelected: (selectedValue) {},
                                   ),
                                 ),

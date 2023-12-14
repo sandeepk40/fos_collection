@@ -93,16 +93,11 @@ class AllocatedAccountsBloc
       if (event.contactNumberEntity
           .any((element) => element.invalidContactNumber ?? false)) {
         contactNumberListEntity.clear();
-        var primaryContact = event.contactNumberEntity.firstWhere((element) =>
-            element.primaryBorrowerContactNumberType == kPrimaryNumber);
-        var alternateContact = event.contactNumberEntity.firstWhere((element) =>
-            element.primaryBorrowerContactNumberType == kAlternateNumber);
-        if (primaryContact.contactNumber?.isNotEmpty ?? false) {
-          contactNumberListEntity.add(primaryContact);
-        }
-        if (alternateContact.contactNumber?.isNotEmpty ?? false) {
-          contactNumberListEntity.add(alternateContact);
-        }
+        List<ContactNumberEntity> tempContactList = [];
+        tempContactList.addAll(event.contactNumberEntity);
+        tempContactList.retainWhere(
+            (element) => element.contactNumber?.isNotEmpty ?? false);
+        contactNumberListEntity.addAll(tempContactList);
         _updateFilterAndAllocatedAccountsData(
             emit, AllocatedAccountsStatus.contactListBottomSheet);
         return;
@@ -111,10 +106,9 @@ class AllocatedAccountsBloc
     } else if (checkForNumberOfContacts(event.contactNumberEntity) > 1) {
       contactNumberListEntity.clear();
       List<ContactNumberEntity> tempContactList = [];
-      tempContactList.add(event.contactNumberEntity.firstWhere((element) =>
-          element.primaryBorrowerContactNumberType == kPrimaryNumber));
-      tempContactList.add(event.contactNumberEntity.firstWhere((element) =>
-          element.primaryBorrowerContactNumberType == kAlternateNumber));
+      tempContactList.addAll(event.contactNumberEntity);
+      tempContactList
+          .retainWhere((element) => element.contactNumber?.isNotEmpty ?? false);
       contactNumberListEntity.addAll(tempContactList);
       _updateFilterAndAllocatedAccountsData(
           emit, AllocatedAccountsStatus.contactListBottomSheet);
@@ -162,7 +156,7 @@ class AllocatedAccountsBloc
     if (callResponseModel?.status?.toLowerCase() != error) {
       _updateFilterAndAllocatedAccountsData(
           emit,
-          message: kCallPlaced,
+          message: callResponseModel?.data?.success?.message ?? kCallPlaced,
           AllocatedAccountsStatus.callApiSuccess);
     } else {
       _updateFilterAndAllocatedAccountsData(

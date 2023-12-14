@@ -220,6 +220,8 @@ RecordPtpHpaSearchEntity mapToHpaNumberEntity(
     AccountDetailsEntity accountDetailsEntity) {
   return RecordPtpHpaSearchEntity(
     hpaNumber: accountDetailsEntity.hpaNumber,
+    overDueAmount:
+        accountDetailsEntity.loanDetailsEntity?.totalOverdue.toString(),
     contactNumberEntity:
         accountDetailsEntity.borrowerDetailsEntity?.contactNumbers,
     contactAddressEntity:
@@ -231,6 +233,14 @@ RecordPtpHpaSearchEntity mapToHpaNumberEntity(
     //TODO: Need to add here not coming from API
     customerName: accountDetailsEntity.borrowerDetailsEntity?.name(),
     clusterId: accountDetailsEntity.borrowerDetailsEntity?.clusterId,
-    legalInitiated: "", //TODO: Need to add here
+    legalInitiated: "",
+    chequeReturnCharges:
+        accountDetailsEntity.loanDetailsEntity?.chequeReturnCharges,
+    aic: accountDetailsEntity.loanDetailsEntity?.aic,
+    legalCharges: accountDetailsEntity.loanDetailsEntity?.legalCharges,
+    vehicleReleaseCharges:
+        accountDetailsEntity.loanDetailsEntity?.vehicleReleaseCharges,
+    cashHandlingCharges:
+        accountDetailsEntity.loanDetailsEntity?.cashHandlingCharges,
   );
 }

@@ -16,6 +16,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_collection/features/record_ptp/presentation/ui/components/fc_contact_mobile_widget.dart";
 import "package:fos_collection/features/record_ptp/presentation/ui/components/mode_of_contact_widget.dart";
 import "package:localization/localization.dart";
+import "package:realm/realm.dart";
 
 import "../../../../core/components/search_widget_component.dart";
 import "../../../../core/constants/app_constants.dart";
@@ -23,6 +24,7 @@ import "../../../../core/constants/app_strings.dart";
 import "../../../account_details/domain/entities/contact_number_entity.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../../widgets/custom_dialog_box_widget.dart";
+import "../../domain/entities/record_ptp_entity.dart";
 import "../bloc/payment_link_bloc.dart";
 import "../bloc/payment_link_event.dart";
 import "../bloc/payment_link_state.dart";
@@ -149,6 +151,8 @@ class _PaymentLinkScreenState extends State<PaymentLinkScreen> {
                                   color: AppColors.secondaryBlue,
                                 ),
                               ),
+                              OverDueDetailWidget(
+                                  recordPtpEntity: state.recordPtpEntity),
                               Padding(
                                 padding: const EdgeInsets.only(
                                     top: Constants.kPadding20),
@@ -264,6 +268,89 @@ class _PaymentLinkScreenState extends State<PaymentLinkScreen> {
         );
       },
       barrierDismissible: false,
+    );
+  }
+}
+
+class OverDueDetailWidget extends StatelessWidget {
+  RecordPtpEntity? recordPtpEntity;
+  OverDueDetailWidget({super.key, required this.recordPtpEntity});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: EdgeInsets.only(
+        left: Constants.kPadding20,
+        right: Constants.kPadding20,
+        top: Constants.kPadding32,
+        bottom: Constants.kPadding32,
+      ),
+      decoration: BoxDecoration(
+        color: context.getColor(AppColor.primary_white),
+        borderRadius: BorderRadius.circular(Constants.kBorderRadius10),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.grey.withOpacity(0.3),
+            blurRadius: Constants.kBorderRadius10,
+          ),
+        ],
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(Constants.kPadding16),
+        child: Wrap(
+          children: [
+            Row(
+              children: [
+                Expanded(child: Text(kCurrentDemand)),
+                Text("${recordPtpEntity?.hpaNumberEntity?.overDueAmount ?? 0}")
+              ],
+            ),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(kOverDueDemand),
+                Text("${recordPtpEntity?.hpaNumberEntity?.overDueAmount ?? 0}")
+              ],
+            ),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(kAIC),
+                Text("${recordPtpEntity?.hpaNumberEntity?.aic.toString()}")
+              ],
+            ),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(kLegalCharges),
+                Text(
+                    "${recordPtpEntity?.hpaNumberEntity?.legalCharges.toString()}")
+              ],
+            ),
+            Row(
+              children: [
+                Text(kChequeReturnCharges),
+                Text(
+                    "${recordPtpEntity?.hpaNumberEntity?.chequeReturnCharges.toString()}")
+              ],
+            ),
+            Row(
+              children: [
+                Text(kVehicleReleaseCharges),
+                Text(
+                    "${recordPtpEntity?.hpaNumberEntity?.vehicleReleaseCharges.toString()}")
+              ],
+            ),
+            Row(
+              children: [
+                Text(kCashHandlingCharges),
+                Text(
+                    "${recordPtpEntity?.hpaNumberEntity?.cashHandlingCharges.toString()}")
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

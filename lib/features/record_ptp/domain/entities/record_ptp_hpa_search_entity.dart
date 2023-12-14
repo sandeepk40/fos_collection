@@ -16,6 +16,11 @@ class RecordPtpHpaSearchEntity extends Equatable {
   final List<ContactNumberEntity>? contactNumberEntity;
   final List<ContactAddressEntity>? contactAddressEntity;
   final bool? isCustomerVehicleTracebleStatus;
+  final double? chequeReturnCharges;
+  final double? aic;
+  final double? legalCharges;
+  final double? vehicleReleaseCharges;
+  final double? cashHandlingCharges;
 
   RecordPtpHpaSearchEntity(
       {this.hpaNumber,
@@ -29,7 +34,12 @@ class RecordPtpHpaSearchEntity extends Equatable {
       this.customerName,
       this.clusterId,
       this.customerEmail,
-      this.isCustomerVehicleTracebleStatus = false});
+      this.isCustomerVehicleTracebleStatus = false,
+      this.chequeReturnCharges,
+      this.aic,
+      this.cashHandlingCharges,
+      this.legalCharges,
+      this.vehicleReleaseCharges});
 
   @override
   List<Object?> get props => [
@@ -44,23 +54,32 @@ class RecordPtpHpaSearchEntity extends Equatable {
         customerName,
         clusterId,
         customerEmail,
-        isCustomerVehicleTracebleStatus
+        isCustomerVehicleTracebleStatus,
+        chequeReturnCharges,
+        aic,
+        cashHandlingCharges,
+        legalCharges,
+        vehicleReleaseCharges
       ];
 
   RecordPtpHpaSearchEntity copyWith() {
     return RecordPtpHpaSearchEntity(
-      hpaNumber: hpaNumber,
-      overDueAmount: overDueAmount,
-      contractStatus: contractStatus,
-      lineOfBusiness: lineOfBusiness,
-      repoStatus: repoStatus,
-      legalInitiated: legalInitiated,
-      contactNumberEntity:
-          contactNumberEntity?.map((e) => e.copyWith()).toList(),
-      contactAddressEntity:
-          contactAddressEntity?.map((e) => e.copyWith()).toList(),
-      isCustomerVehicleTracebleStatus: false,
-    );
+        hpaNumber: hpaNumber,
+        overDueAmount: overDueAmount,
+        contractStatus: contractStatus,
+        lineOfBusiness: lineOfBusiness,
+        repoStatus: repoStatus,
+        legalInitiated: legalInitiated,
+        contactNumberEntity:
+            contactNumberEntity?.map((e) => e.copyWith()).toList(),
+        contactAddressEntity:
+            contactAddressEntity?.map((e) => e.copyWith()).toList(),
+        isCustomerVehicleTracebleStatus: false,
+        chequeReturnCharges: chequeReturnCharges,
+        aic: aic,
+        cashHandlingCharges: cashHandlingCharges,
+        legalCharges: legalCharges,
+        vehicleReleaseCharges: vehicleReleaseCharges);
   }
 
   double oveDueAmountInDouble() {

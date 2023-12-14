@@ -32,27 +32,9 @@ import "../bloc/payment_link_state.dart";
 import "../bloc/record_ptp_bloc.dart";
 import "components/fc_text_field_widget.dart";
 
-class PaymentLinkScreen extends StatefulWidget {
+class PaymentLinkScreen extends StatelessWidget {
   PaymentLinkScreen({super.key});
-
-  @override
-  State<PaymentLinkScreen> createState() => _PaymentLinkScreenState();
-}
-
-class _PaymentLinkScreenState extends State<PaymentLinkScreen> {
   TextEditingController overdueAmountController = TextEditingController();
-
-  @override
-  void initState() {
-    super.initState();
-    context.read<PaymentLinkBloc>().add(InitialPaymentLinkEvent());
-  }
-
-  @override
-  void dispose() {
-    overdueAmountController.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -92,7 +74,7 @@ class _PaymentLinkScreenState extends State<PaymentLinkScreen> {
       body: BlocConsumer<PaymentLinkBloc, PaymentLinkDataState>(
         listener: (context, state) {
           if (state.recordPtpMomAlert != null) {
-            _recordDialogPopup(state.recordPtpMomAlert!);
+            _recordDialogPopup(state.recordPtpMomAlert!, context);
           }
         },
         builder: (context, state) {
@@ -142,7 +124,8 @@ class _PaymentLinkScreenState extends State<PaymentLinkScreen> {
                                   labelText: kTotalOverdueAmount,
                                   isMandatory: false,
                                   hintText: "",
-                                  textEditingController: overdueAmountController,
+                                  textEditingController:
+                                      overdueAmountController,
                                   inputText: state.recordPtpEntity
                                           ?.hpaNumberEntity?.overDueAmount ??
                                       "",
@@ -154,30 +137,36 @@ class _PaymentLinkScreenState extends State<PaymentLinkScreen> {
                                   ),
                                 ),
                                 onTap: () {
-                                  context.read<PaymentLinkBloc>().add(PaymentLinkOverDueInfoTappedEvent());
+                                  context
+                                      .read<PaymentLinkBloc>()
+                                      .add(PaymentLinkOverDueInfoTappedEvent());
                                 },
                               ),
-                              if ((state.showInfoView ?? false) && (double.parse(state.recordPtpEntity?.hpaNumberEntity?.overDueAmount ?? "0") > 0))...[
+                              if ((state.showInfoView ?? false) &&
+                                  (double.parse(state
+                                              .recordPtpEntity
+                                              ?.hpaNumberEntity
+                                              ?.overDueAmount ??
+                                          "0") >
+                                      0)) ...[
                                 OverDueDetailWidget(
                                     recordPtpEntity: state.recordPtpEntity),
                               ],
                               Padding(
                                 padding: const EdgeInsets.only(
                                     top: Constants.kPadding20),
-                                child: IgnorePointer(
-                                  ignoring: true,
-                                  child: ModeOfContactWidget(
-                                    isEnabled: false,
-                                    key: ValueKey("k_ModeOfContactWidget"),
-                                    title: kModeOfContact,
-                                    isMandatory: true,
-                                    titleTextStyle: AppFonts.georamaRegular14,
-                                    radioOptions:
-                                        state.recordPtpEntity?.modeOfContact,
-                                    selectedOption: state
-                                        .recordPtpEntity?.selectModeOfContact,
-                                    onSelected: (selectedValue) {},
-                                  ),
+                                child: ModeOfContactWidget(
+                                  isEnabled: false,
+                                  key: ValueKey(state
+                                      .recordPtpEntity?.selectModeOfContact),
+                                  title: kModeOfContact,
+                                  isMandatory: true,
+                                  titleTextStyle: AppFonts.georamaRegular14,
+                                  radioOptions:
+                                      state.recordPtpEntity?.modeOfContact,
+                                  selectedOption: state
+                                      .recordPtpEntity?.selectModeOfContact,
+                                  onSelected: (selectedValue) {},
                                 ),
                               ),
                               DropdownWidget(
@@ -245,9 +234,9 @@ class _PaymentLinkScreenState extends State<PaymentLinkScreen> {
     );
   }
 
-  void _recordDialogPopup(RecordPtpAlert alert) {
+  void _recordDialogPopup(RecordPtpAlert alert, BuildContext buildContext) {
     showDialog(
-      context: context,
+      context: buildContext,
       builder: (BuildContext context) {
         return CustomDialogBoxWidget(
           key: ValueKey("k_DialogBoxWidget_OnSubmit"),
@@ -266,7 +255,8 @@ class _PaymentLinkScreenState extends State<PaymentLinkScreen> {
           primaryButtonTitle: getTranslated(context, "ok_text"),
           onPrimaryButtonClick: () {
             Navigator.of(context).pop();
-            collectionGlobalNavigatorKey.currentState?.popUntil((route) => route.settings.name == AppRouteNames.accountDetails);
+            collectionGlobalNavigatorKey.currentState?.popUntil(
+                (route) => route.settings.name == AppRouteNames.accountDetails);
           },
           isCloseButtonVisible: true,
           onCloseButtonClick: () {
@@ -306,18 +296,42 @@ class OverDueDetailWidget extends StatelessWidget {
         ],
       ),
       child: Padding(
-        padding: const EdgeInsets.only(left: Constants.kPadding16, right: Constants.kPadding40
-        , top: Constants.kPadding16, bottom: Constants.kPadding16),
+        padding: const EdgeInsets.only(
+            left: Constants.kPadding16,
+            right: Constants.kPadding40,
+            top: Constants.kPadding16,
+            bottom: Constants.kPadding16),
         child: Wrap(
           runSpacing: Constants.kSize8,
           children: [
-            OverDueDetailKeyValueWidget(keyString: kCurrentDemand, valueString: "${recordPtpEntity?.hpaNumberEntity?.overDueAmount ?? 0}"),
-            OverDueDetailKeyValueWidget(keyString: kOverDueDemand, valueString: "${recordPtpEntity?.hpaNumberEntity?.overDueAmount ?? 0}"),
-            OverDueDetailKeyValueWidget(keyString: kAIC, valueString: "${recordPtpEntity?.hpaNumberEntity?.aic.toString()}"),
-            OverDueDetailKeyValueWidget(keyString: kLegalCharges, valueString: "${recordPtpEntity?.hpaNumberEntity?.chequeReturnCharges.toString()}"),
-            OverDueDetailKeyValueWidget(keyString: kChequeReturnCharges, valueString: "${recordPtpEntity?.hpaNumberEntity?.overDueAmount ?? 0}"),
-            OverDueDetailKeyValueWidget(keyString: kVehicleReleaseCharges, valueString: "${recordPtpEntity?.hpaNumberEntity?.vehicleReleaseCharges.toString()}"),
-            OverDueDetailKeyValueWidget(keyString: kCashHandlingCharges, valueString: "${recordPtpEntity?.hpaNumberEntity?.cashHandlingCharges.toString()}"),
+            OverDueDetailKeyValueWidget(
+                keyString: kCurrentDemand,
+                valueString:
+                    "${recordPtpEntity?.hpaNumberEntity?.overdueDemand.toString()}"),
+            OverDueDetailKeyValueWidget(
+                keyString: kOverDueDemand,
+                valueString:
+                    "${recordPtpEntity?.hpaNumberEntity?.currentDemand.toString()}"),
+            OverDueDetailKeyValueWidget(
+                keyString: kAIC,
+                valueString:
+                    "${recordPtpEntity?.hpaNumberEntity?.aic.toString()}"),
+            OverDueDetailKeyValueWidget(
+                keyString: kLegalCharges,
+                valueString:
+                    "${recordPtpEntity?.hpaNumberEntity?.chequeReturnCharges.toString()}"),
+            OverDueDetailKeyValueWidget(
+                keyString: kChequeReturnCharges,
+                valueString:
+                    "${recordPtpEntity?.hpaNumberEntity?.overDueAmount ?? 0}"),
+            OverDueDetailKeyValueWidget(
+                keyString: kVehicleReleaseCharges,
+                valueString:
+                    "${recordPtpEntity?.hpaNumberEntity?.vehicleReleaseCharges.toString()}"),
+            OverDueDetailKeyValueWidget(
+                keyString: kCashHandlingCharges,
+                valueString:
+                    "${recordPtpEntity?.hpaNumberEntity?.cashHandlingCharges.toString()}"),
           ],
         ),
       ),
@@ -326,7 +340,8 @@ class OverDueDetailWidget extends StatelessWidget {
 }
 
 class OverDueDetailKeyValueWidget extends StatelessWidget {
-  const OverDueDetailKeyValueWidget({super.key, this.keyString, this.valueString});
+  const OverDueDetailKeyValueWidget(
+      {super.key, this.keyString, this.valueString});
   final String? keyString;
   final String? valueString;
 
@@ -334,14 +349,16 @@ class OverDueDetailKeyValueWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Expanded(child: Text(
+        Expanded(
+          child: Text(
             keyString ?? "",
-          style: AppFonts.georamaRegular12,
-        ),
+            style: AppFonts.georamaRegular12,
+          ),
         ),
         Text(
-            valueString ?? "",
-          style: AppFonts.georamaRegular12.copyWith(fontWeight: FontWeight.w700),
+          valueString ?? "",
+          style:
+              AppFonts.georamaRegular12.copyWith(fontWeight: FontWeight.w700),
         )
       ],
     );

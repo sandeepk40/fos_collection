@@ -205,6 +205,8 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                   : 0.0,
               tenure: accountDetailsData.loanDetails?.loanTenure,
               totalOverdue: accountDetailsData.loanDetails?.totalOverdue,
+              currentDemand: accountDetailsData.loanDetails?.currentDemand,
+              overdueDemand: accountDetailsData.loanDetails?.overdueDemand,
               vehicleReleaseCharges:
                   accountDetailsData.loanDetails?.vehicleReleaseCharges,
               hpa: accountDetailsData.loanAccountNumber,

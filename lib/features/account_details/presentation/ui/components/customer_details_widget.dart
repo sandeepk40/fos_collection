@@ -242,5 +242,7 @@ RecordPtpHpaSearchEntity mapToHpaNumberEntity(
         accountDetailsEntity.loanDetailsEntity?.vehicleReleaseCharges,
     cashHandlingCharges:
         accountDetailsEntity.loanDetailsEntity?.cashHandlingCharges,
+    currentDemand: accountDetailsEntity.loanDetailsEntity?.currentDemand,
+    overdueDemand: accountDetailsEntity.loanDetailsEntity?.overdueDemand,
   );
 }

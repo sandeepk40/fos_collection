@@ -21,25 +21,30 @@ class RecordPtpHpaSearchEntity extends Equatable {
   final double? legalCharges;
   final double? vehicleReleaseCharges;
   final double? cashHandlingCharges;
+  final double? currentDemand;
+  final double? overdueDemand;
 
-  RecordPtpHpaSearchEntity(
-      {this.hpaNumber,
-      this.overDueAmount,
-      this.legalInitiated,
-      this.contractStatus,
-      this.repoStatus,
-      this.lineOfBusiness,
-      this.contactAddressEntity,
-      this.contactNumberEntity,
-      this.customerName,
-      this.clusterId,
-      this.customerEmail,
-      this.isCustomerVehicleTracebleStatus = false,
-      this.chequeReturnCharges,
-      this.aic,
-      this.cashHandlingCharges,
-      this.legalCharges,
-      this.vehicleReleaseCharges});
+  RecordPtpHpaSearchEntity({
+    this.hpaNumber,
+    this.overDueAmount,
+    this.legalInitiated,
+    this.contractStatus,
+    this.repoStatus,
+    this.lineOfBusiness,
+    this.contactAddressEntity,
+    this.contactNumberEntity,
+    this.customerName,
+    this.clusterId,
+    this.customerEmail,
+    this.isCustomerVehicleTracebleStatus = false,
+    this.chequeReturnCharges,
+    this.aic,
+    this.cashHandlingCharges,
+    this.legalCharges,
+    this.vehicleReleaseCharges,
+    this.currentDemand,
+    this.overdueDemand,
+  });
 
   @override
   List<Object?> get props => [
@@ -59,27 +64,32 @@ class RecordPtpHpaSearchEntity extends Equatable {
         aic,
         cashHandlingCharges,
         legalCharges,
-        vehicleReleaseCharges
+        vehicleReleaseCharges,
+        currentDemand,
+        overdueDemand
       ];
 
   RecordPtpHpaSearchEntity copyWith() {
     return RecordPtpHpaSearchEntity(
-        hpaNumber: hpaNumber,
-        overDueAmount: overDueAmount,
-        contractStatus: contractStatus,
-        lineOfBusiness: lineOfBusiness,
-        repoStatus: repoStatus,
-        legalInitiated: legalInitiated,
-        contactNumberEntity:
-            contactNumberEntity?.map((e) => e.copyWith()).toList(),
-        contactAddressEntity:
-            contactAddressEntity?.map((e) => e.copyWith()).toList(),
-        isCustomerVehicleTracebleStatus: false,
-        chequeReturnCharges: chequeReturnCharges,
-        aic: aic,
-        cashHandlingCharges: cashHandlingCharges,
-        legalCharges: legalCharges,
-        vehicleReleaseCharges: vehicleReleaseCharges);
+      hpaNumber: hpaNumber,
+      overDueAmount: overDueAmount,
+      contractStatus: contractStatus,
+      lineOfBusiness: lineOfBusiness,
+      repoStatus: repoStatus,
+      legalInitiated: legalInitiated,
+      contactNumberEntity:
+          contactNumberEntity?.map((e) => e.copyWith()).toList(),
+      contactAddressEntity:
+          contactAddressEntity?.map((e) => e.copyWith()).toList(),
+      isCustomerVehicleTracebleStatus: false,
+      chequeReturnCharges: chequeReturnCharges,
+      aic: aic,
+      cashHandlingCharges: cashHandlingCharges,
+      legalCharges: legalCharges,
+      vehicleReleaseCharges: vehicleReleaseCharges,
+      overdueDemand: overdueDemand,
+      currentDemand: currentDemand,
+    );
   }
 
   double oveDueAmountInDouble() {

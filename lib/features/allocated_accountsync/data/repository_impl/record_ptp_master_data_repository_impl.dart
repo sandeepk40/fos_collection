@@ -19,8 +19,8 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
       [PTPMOMMasterDataApi? ptpMomMasterDataApi,
       PTPMOMMasterDataDBSource? pTPMOMMasterDataDBSource]) {
     _ptpMomMasterDataApi = ptpMomMasterDataApi ??
-        PTPMOMMasterDataApi(
-            CollectionNetworkClient().dio); // CollectionNetworkClient().dio // DioHelper.getDioClientMockoon()
+        PTPMOMMasterDataApi(CollectionNetworkClient()
+            .dio); // CollectionNetworkClient().dio // DioHelper.getDioClientMockoon()
     _pTPMOMMasterDataDBSource =
         pTPMOMMasterDataDBSource ?? PTPMOMMasterDataDBSourceImpl();
   }
@@ -151,8 +151,8 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
       ConfigurationsResponseListDataDB configDB = collectionDB.configListData
           .firstWhere((element) => element.configName == configName);
       return configDB.configValues
-              .map((e) => ConfigurationsDataCommonEntity(e))
-              .toList();
+          .map((e) => ConfigurationsDataCommonEntity(e))
+          .toList();
     }
     return [];
   }

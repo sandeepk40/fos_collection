@@ -100,7 +100,7 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
     }
     var requestBody = recordPtpEntity.toJson();
     if (await networkInfo.isConnected() == false) {
-      return recordPtpInOffline(recordPtpEntity: recordPtpEntity);
+      return await recordPtpInOffline(recordPtpEntity: recordPtpEntity);
       // return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
@@ -124,7 +124,7 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
           return Result.success(response);
         case APIStatus.failure:
           if (response.status != "error") {
-            return recordPtpInOffline(recordPtpEntity: recordPtpEntity);
+            return await recordPtpInOffline(recordPtpEntity: recordPtpEntity);
           }
           List<String> messages = [];
           messages.add(response.recordPtpMomResponseData?.message ?? "");

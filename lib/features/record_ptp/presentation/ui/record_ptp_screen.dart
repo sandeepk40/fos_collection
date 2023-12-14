@@ -292,9 +292,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                                 create: (context) =>
                                                     PaymentLinkBloc(
                                                         recordPtpMomEntity:
-                                                            recordPtpEntity)
-                                                      ..add(
-                                                          InitialPaymentLinkEvent()),
+                                                            recordPtpEntity),
                                                 child: PaymentLinkScreen(),
                                               ),
                                             ),

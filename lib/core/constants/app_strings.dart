@@ -433,7 +433,8 @@ const String kResendReceipt = "Resend receipt";
 const String kFail = "failure";
 const String kActive = "Active";
 const String kInActive = "Inactive";
-const String noAgentDetailFound = "Agent mobile number is not found. Please check.";
+const String noAgentDetailFound =
+    "Agent mobile number is not found. Please check.";
 const String kCallPlaced = "Call successfully placed";
 //Deposition constants
 const String kDd = "DD";

@@ -249,7 +249,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                           String? disposition;
                           if (state is RecordPtpDataState) {
                             isShowSubmit = state.isSubmitEnable;
-                            hpaNo=state.searchedHpaNumber;
+                            hpaNo=state.hpaNumberEntity?.hpaNumber;
                            // contactNo=state.contactEntities.elementAt(0).phoneNumber;
                             contactNo='9786543452';
                             disposition =

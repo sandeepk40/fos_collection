@@ -12,6 +12,7 @@ import "../../data/model/online_call_response_model.dart";
 import "../../data/datasource/remote/account_details_api.dart";
 import "../../data/model/account_details_request_model.dart";
 import "../../data/repository_imp/account_details_repository_impl.dart";
+import "../../data/repository_imp/payment_history_repository_impl.dart";
 import "../../domain/entities/accordion_entity.dart";
 import "../../domain/entities/account_details_entity.dart";
 import "../../domain/entities/borrower_details_entity.dart";
@@ -22,6 +23,8 @@ import "package:meta/meta.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
+import "../../domain/repositories/payment_history_repository.dart";
+
 part "account_details_event.dart";
 part "account_details_state.dart";
 
@@ -29,15 +32,23 @@ class AccountDetailsBloc
     extends Bloc<AccountDetailsEvent, AccountDetailsState> {
   AccountDetailsEntity? accountDetailsEntity;
   late AccountDetailsRepository accountDetailsRepository;
+  late PaymentHistoryRepository paymentHistoryRepository;
   late String hpaNumber;
 
-  AccountDetailsBloc([AccountDetailsRepository? accountDetailsRepo])
+  AccountDetailsBloc(
+      [AccountDetailsRepository? accountDetailsRepo,
+      PaymentHistoryRepository? paymentHistoryRepo])
       : super(AccountDetailsInitialState()) {
     accountDetailsRepository = accountDetailsRepo ??
         AccountDetailsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
             accountDetailsApi: AccountDetailsApi(CollectionNetworkClient().dio),
             onlineCallApi: OnlineCallApi(CollectionNetworkClient().dio),
+            paymentHistoryApi:
+                PaymentHistoryApi(CollectionNetworkClient().dio));
+    paymentHistoryRepository = paymentHistoryRepo ??
+        PaymentHistoryRepositoryImpl(
+            networkInfo: NetworkConnectivityInfo(),
             paymentHistoryApi:
                 PaymentHistoryApi(CollectionNetworkClient().dio));
     on<GetAccountDetailsEvent>(_getAccountDetails);
@@ -144,7 +155,9 @@ class AccountDetailsBloc
 
     if (event.accordionType == AccAccordionType.paymentHistory &&
         event.isExpanded &&
-        accountDetailsEntity?.paymentHistoryEntity == null) {
+        (accountDetailsEntity?.paymentHistoryEntity == null ||
+            (accountDetailsEntity?.paymentHistoryEntity != null &&
+                accountDetailsEntity?.paymentHistoryEntity?.status == kFail))) {
       await getPaymentHistory(emit);
     } else {
       emit(AccountDetailsCompletedState(
@@ -204,7 +217,7 @@ class AccountDetailsBloc
         paymentHistoryEntity: paymentHistoryEntity.copyWith(isLoading: true));
     emit(AccountDetailsCompletedState(
         accountDetailsEntity: accountDetailsEntity!));
-    final Result<PaymentHistoryEntity> result = await accountDetailsRepository
+    final Result<PaymentHistoryEntity> result = await paymentHistoryRepository
         .fetchPaymentHistory(hpaNumber: hpaNumber);
     if (result is Success<PaymentHistoryEntity>) {
       accountDetailsEntity =

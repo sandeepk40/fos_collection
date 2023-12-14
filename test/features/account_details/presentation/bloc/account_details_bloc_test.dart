@@ -11,6 +11,7 @@ import "package:fos_collection/features/account_details/domain/entities/customer
 import "package:fos_collection/features/account_details/domain/entities/guarantor_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/payment_history_entity.dart";
 import "package:fos_collection/features/account_details/domain/repositories/account_details_repository.dart";
+import "package:fos_collection/features/account_details/domain/repositories/payment_history_repository.dart";
 import "package:fos_collection/features/account_details/presentation/bloc/account_details_bloc.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/endpoints/common/error_response.dart";
@@ -20,11 +21,15 @@ import "package:network/utils/connectivity_info.dart";
 class MockAccountDetailsRepository extends Mock
     implements AccountDetailsRepository {}
 
+class MockPaymentHistoryRepository extends Mock
+    implements PaymentHistoryRepository {}
+
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {}
 
 void main() {
   late MockAccountDetailsRepository mockAccountDetailsRepository;
+  late MockPaymentHistoryRepository mockPaymentHistoryRepository;
   late AccountDetailsBloc accountDetailsBloc;
   late AccountDetailsEntity accountDetailsEntity;
 
@@ -188,7 +193,9 @@ void main() {
 
   setUp(() {
     mockAccountDetailsRepository = MockAccountDetailsRepository();
-    accountDetailsBloc = AccountDetailsBloc(mockAccountDetailsRepository);
+    mockPaymentHistoryRepository = MockPaymentHistoryRepository();
+    accountDetailsBloc = AccountDetailsBloc(
+        mockAccountDetailsRepository, mockPaymentHistoryRepository);
     accountDetailsEntity = getAccountDetails();
     accountDetailsEntity = accountDetailsEntity.copyWith(
         accordionsEntity: accountDetailsEntity.getAccordions());
@@ -297,7 +304,7 @@ void main() {
           accordionType: AccAccordionType.paymentHistory));
       accountDetailsBloc.accountDetailsEntity?.paymentHistoryEntity = null;
       var paymentHistoryEnty = paymentHistoryEntity.copyWith(isLoading: false);
-      when(() => mockAccountDetailsRepository
+      when(() => mockPaymentHistoryRepository
               .fetchPaymentHistory(hpaNumber: hpaNo))
           .thenAnswer((_) => Future.value(
                 Success(paymentHistoryEnty),
@@ -324,7 +331,7 @@ void main() {
           accordionIndex: 5,
           accordionType: AccAccordionType.paymentHistory));
       accountDetailsBloc.accountDetailsEntity?.paymentHistoryEntity = null;
-      when(() => mockAccountDetailsRepository
+      when(() => mockPaymentHistoryRepository
               .fetchPaymentHistory(hpaNumber: hpaNo))
           .thenAnswer((_) => Future.value(
                 Fail(ErrorResponse("", [""])),

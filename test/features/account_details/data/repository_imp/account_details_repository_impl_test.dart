@@ -7,6 +7,7 @@ import "package:fos_collection/features/account_details/data/model/account_detai
 import "package:fos_collection/features/account_details/data/model/account_details_response_model.dart";
 import "package:fos_collection/features/account_details/data/model/payment_history_response_model.dart";
 import "package:fos_collection/features/account_details/data/repository_imp/account_details_repository_impl.dart";
+import "package:fos_collection/features/account_details/data/repository_imp/payment_history_repository_impl.dart";
 import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/co_borrower_guarantor_entity.dart";
@@ -40,10 +41,11 @@ void main() {
   late MockAccountDetailsApi mockAccountDetailsApi;
   late MockOnlineCallApi onlineCallApi;
   late AccountDetailsRepositoryImpl accountDetailsRepositoryImpl;
+  late PaymentHistoryRepositoryImpl paymentHistoryRepositoryImpl;
   late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
   late MockDio mockDio;
   late MockPaymentHistoryApi mockPaymentHistoryApi;
-  String hpaNo="1234";
+  String hpaNo = "1234";
 
   setUp(() => {
         mockDio = MockDio(),
@@ -55,7 +57,10 @@ void main() {
           accountDetailsApi: mockAccountDetailsApi,
           onlineCallApi: MockOnlineCallApi(mockDio),
           paymentHistoryApi: mockPaymentHistoryApi,
-        )
+        ),
+        paymentHistoryRepositoryImpl = PaymentHistoryRepositoryImpl(
+            networkInfo: mockNetworkConnectivityInfo,
+            paymentHistoryApi: mockPaymentHistoryApi)
       });
 
   group("Account Details", () {
@@ -283,19 +288,21 @@ void main() {
           .thenAnswer((_) => Future.value(true));
       when(() => mockPaymentHistoryApi.fetchPaymentHistory(hpaNumber: hpaNo))
           .thenAnswer((_) => Future.value(expectedResponse));
-      final result = await accountDetailsRepositoryImpl.fetchPaymentHistory(hpaNumber:hpaNo);
+      final result = await paymentHistoryRepositoryImpl.fetchPaymentHistory(
+          hpaNumber: hpaNo);
       expect(result.status, Status.Success);
     });
 
     test("Payment History Failure Status", () async {
-      var expectedResponse = PaymentHistoryResponseModel(
-          status: kFail, paymentHistoryData: []);
+      var expectedResponse =
+          PaymentHistoryResponseModel(status: kFail, paymentHistoryData: []);
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
       when(() => mockPaymentHistoryApi.fetchPaymentHistory())
           .thenAnswer((_) => Future.value(expectedResponse));
-      final result = await accountDetailsRepositoryImpl.fetchPaymentHistory(hpaNumber: null);
+      final result = await paymentHistoryRepositoryImpl.fetchPaymentHistory(
+          hpaNumber: null);
       expect(result.status, Status.Failure);
     });
   });

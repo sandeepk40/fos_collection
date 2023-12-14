@@ -29,14 +29,10 @@ import "package:network/utils/connectivity_info.dart";
 import "../model/online_call_request_model.dart";
 import "../model/online_call_response_model.dart";
 
-import "../model/payment_history_request_model.dart";
-import "../model/payment_history_response_model.dart";
-
 class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
   final NetworkConnectivityInfo networkInfo;
   late final AccountDetailsApi _accountDetailsApi;
   late final OnlineCallApi _onlineCallApi;
-  late final PaymentHistoryApi _paymentHistoryApi;
 
   AccountDetailsRepositoryImpl(
       {required this.networkInfo,
@@ -47,8 +43,6 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
         accountDetailsApi ?? AccountDetailsApi(CollectionNetworkClient().dio);
     _onlineCallApi =
         onlineCallApi ?? OnlineCallApi(CollectionNetworkClient().dio);
-    _paymentHistoryApi =
-        paymentHistoryApi ?? PaymentHistoryApi(CollectionNetworkClient().dio);
   }
 
   @override
@@ -306,46 +300,5 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
     } catch (e) {
       return OnlineCallResponseModel();
     }
-  }
-
-  @override
-  Future<Result<PaymentHistoryEntity>> fetchPaymentHistory(
-      {String? hpaNumber}) async {
-    if (await networkInfo.isConnected() == false) {
-      return Result.success(PaymentHistoryEntity());
-    }
-    try {
-      PaymentHistoryResponseModel response = await _paymentHistoryApi
-          .fetchPaymentHistory(hpaNumber: hpaNumber ?? "");
-
-      switch (checkResponseStatus(response.status.toLowerCase())) {
-        case APIStatus.success:
-          return Result.success(mapPaymentHistoryEntity(
-              response.paymentHistoryData?.first ?? PaymentHistoryData()));
-        case APIStatus.failure:
-          return Result.failure(response.errorResponse);
-      }
-    } catch (e) {
-      return Result.apiFailure(e);
-    }
-  }
-
-  PaymentHistoryEntity mapPaymentHistoryEntity(
-      PaymentHistoryData paymentHistoryData) {
-    return PaymentHistoryEntity(
-        lastReceiptIssuedMobileNo:
-            paymentHistoryData.paymentHistory?.first.mobileNo,
-        currentNACHMandateStatus:
-            (paymentHistoryData.currentNACHMandateStatus ?? false)
-                ? kActive
-                : kInActive,
-        payments: paymentHistoryData.paymentHistory
-            ?.map((e) => PaymentHistoryItemEntity(
-                receiptNo: e.receiptNo,
-                paymentDate: e.paymentDate,
-                paymentMode: e.paymentMode,
-                amount: e.amount,
-                mobileNo: e.mobileNo))
-            .toList());
   }
 }

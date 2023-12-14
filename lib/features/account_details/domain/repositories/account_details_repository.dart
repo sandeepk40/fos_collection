@@ -7,5 +7,5 @@ abstract class AccountDetailsRepository {
   Future<Result<AccountDetailsEntity>> fetchAccountDetails(
       {AccountDetailsRequestModel? accountDetailsRequestModel});
   Future<OnlineCallResponseModel> requestOnlineCall(
-      {String? customerNumber});
+      {String? customerNumber, String? repContactNumber});
 }

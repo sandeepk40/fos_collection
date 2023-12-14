@@ -416,7 +416,6 @@ const String kDeposition = "Deposition";
 const String kAllPayInSlips = "All Pay-In Slips";
 const String kMore = "More";
 const String kNoResultsFoundFor = "No Results Found for";
-
 const String kNoResultsFound = "No Results Found";
 const String kSelectOneTask = "Select one Task";
 const String kMenuIconLabel = "menuIcon";
@@ -429,6 +428,16 @@ const String kAccountNumberDoesNotMatched = "Account number does not matched";
 
 const String error = "error";
 const String noContactDetailFound = "No contact details found for this account";
+const String kSOA = "SOA";
+const String kCurrentNACHMandateStatus = "Current NACH Mandate Status";
+const String kLastReceiptIssuedMobileNo = "Last Receipt Issued Mobile No.";
+const String kReceiptNo = "Receipt no.";
+const String kMode = "Mode";
+const String kPrintReceipt = "Print receipt";
+const String kResendReceipt = "Resend receipt";
+const String kFail = "failure";
+const String kActive = "Active";
+const String kInActive = "Inactive";
 //Deposition constants
 const String kDd = "DD";
 

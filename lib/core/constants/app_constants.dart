@@ -18,18 +18,19 @@ int kPageSize = 10;
 
 //Create Singleton class to hold app level data
 String? loggedInUserName = "";
+String? loggedInUserMobileNumber = "";
 final GlobalKey<NavigatorState> homeNavigatorKey =
-GlobalKey<NavigatorState>(debugLabel: "homeNavigatorKey");
+    GlobalKey<NavigatorState>(debugLabel: "homeNavigatorKey");
 final GlobalKey<NavigatorState> dispositionNavigatorKey =
-GlobalKey<NavigatorState>(debugLabel: "dispositionNavigatorKey");
+    GlobalKey<NavigatorState>(debugLabel: "dispositionNavigatorKey");
 final GlobalKey<NavigatorState> paymentNavigatorKey =
-GlobalKey<NavigatorState>(debugLabel: "paymentNavigatorKey");
+    GlobalKey<NavigatorState>(debugLabel: "paymentNavigatorKey");
 final GlobalKey<NavigatorState> depositionNavigatorKey =
-GlobalKey<NavigatorState>(debugLabel: "depositionNavigatorKey");
+    GlobalKey<NavigatorState>(debugLabel: "depositionNavigatorKey");
 final GlobalKey<NavigatorState> moreNavigatorKey =
-GlobalKey<NavigatorState>(debugLabel: "moreNavigatorKey");
+    GlobalKey<NavigatorState>(debugLabel: "moreNavigatorKey");
 final GlobalKey<NavigatorState> collectionGlobalNavigatorKey =
-GlobalKey<NavigatorState>(debugLabel: "collectionGlobalNavigatorKey");
+    GlobalKey<NavigatorState>(debugLabel: "collectionGlobalNavigatorKey");
 
 enum NavigationFrom{
   paymentBottomTab,

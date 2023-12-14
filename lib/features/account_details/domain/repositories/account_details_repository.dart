@@ -6,5 +6,6 @@ import "package:network/repository/models/result.dart";
 abstract class AccountDetailsRepository {
   Future<Result<AccountDetailsEntity>> fetchAccountDetails(
       {AccountDetailsRequestModel? accountDetailsRequestModel});
-  Future<OnlineCallResponseModel> requestOnlineCall({String? customerNumber});
+  Future<OnlineCallResponseModel> requestOnlineCall(
+      {String? customerNumber, String? repContactNumber});
 }

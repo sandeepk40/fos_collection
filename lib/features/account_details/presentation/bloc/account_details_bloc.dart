@@ -5,6 +5,7 @@ import "package:equatable/equatable.dart";
 import "package:flutter/foundation.dart";
 import "package:url_launcher/url_launcher.dart";
 import "../../../../core/collection_enums.dart";
+import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../data/datasource/remote/online_call_api.dart";
 import "../../data/datasource/remote/payment_history_api.dart";
@@ -110,9 +111,9 @@ class AccountDetailsBloc
         emit(
             SelectedCustomerNumber(selectedValue, event.contactActionItemType));
       }
-    } else if (checkForSingleContact(event.borrowerDetailsEntity) == 2) {
-      emit(ShowBottomSheet(true, event.contactActionItemType));
-    } else {
+    }else if(checkForSingleContact(event.borrowerDetailsEntity) == 2){
+      emit(ShowBottomSheet(true,event.contactActionItemType));
+    }else{
       emit(NoContactDetailFoundState(noContactDetailFound));
     }
     emit(AccountDetailsCompletedState(
@@ -121,8 +122,9 @@ class AccountDetailsBloc
 
   FutureOr<void> _onlineCallClick(
       OnlineCallClickEvent event, Emitter<AccountDetailsState> emit) async {
-    final OnlineCallResponseModel result = await accountDetailsRepository
-        .requestOnlineCall(customerNumber: event.customerNumber);
+    final OnlineCallResponseModel result =
+        await accountDetailsRepository.requestOnlineCall(
+            customerNumber: event.customerNumber);
     if (result.status?.toLowerCase() != error) {
       emit(AccountDetailsOnlineCallSuccessState(
           onlineCallResponseModel: result));
@@ -185,6 +187,7 @@ class AccountDetailsBloc
     accountDetailsEntity = entity;
     emit(AccountDetailsCompletedState(accountDetailsEntity: entity));
   }
+
 
   int checkForSingleContact(BorrowerDetailsEntity? borrowerDetailsEntity) {
     int contactCount = 0;

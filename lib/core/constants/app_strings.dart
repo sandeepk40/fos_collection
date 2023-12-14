@@ -454,7 +454,6 @@ const String kReason = "Reason";
 
 const String kConfirm = "Confirm";
 const String kTotalReceipts = "Total receipts";
-const String kReceiptNo = "Receipt no.";
 const String kReceiptAmount = "Receipt amount";
 const String kCustomerName = "Customer name";
 const String kReceiptDate = "Receipt date";

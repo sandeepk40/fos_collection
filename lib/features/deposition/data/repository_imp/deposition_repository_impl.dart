@@ -5,33 +5,30 @@ import "package:network/utils/connectivity_info.dart";
 import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../network/network_service.dart";
-import "../../domain/entities/create_pay_in_slip_entity.dart";
-import "../../domain/entities/deposition_unbatched_payment_entity.dart";
+import "../../domain/entities/unbatched_payment_entity.dart";
 import "../../domain/repositories/deposition_list_repository.dart";
-import "../datasource/remote/deposition_list_api.dart";
-import "../model/create_pay_in_slip_request_model.dart";
-import "../model/create_pay_in_slip_response_model.dart";
+import "../datasource/remote/unbatched_deposition_api.dart";
 import "../model/deposition_list_response_model.dart";
 
 class DepositionRepositoryImpl extends DepositionUnBatchedPaymentRepository {
   final NetworkConnectivityInfo networkInfo;
-  late final DepositionListApi _depositionListApi;
+  late final UnBatchedDepositionApi _unBatchedDepositionApi;
 
   DepositionRepositoryImpl(
-      {required this.networkInfo, DepositionListApi? depositionListApi}) {
-    _depositionListApi =
-        depositionListApi ?? DepositionListApi(CollectionNetworkClient().dio);
+      {required this.networkInfo,
+      UnBatchedDepositionApi? unBatchedDepositionApi}) {
+    _unBatchedDepositionApi = unBatchedDepositionApi ??
+        UnBatchedDepositionApi(CollectionNetworkClient().dio);
   }
 
   @override
-  Future<Result<DepositionUnBatchedPaymentEntity>>
-      fetchUnBatchedPayments() async {
+  Future<Result<UnBatchedPaymentEntity>> fetchUnBatchedPayments() async {
     if (await networkInfo.isConnected() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
       DepositionListResponseModel response =
-          await _depositionListApi.fetchUnBatchedPaymentsList();
+          await _unBatchedDepositionApi.fetchUnBatchedPaymentsList();
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
           return Result.success(
@@ -44,9 +41,9 @@ class DepositionRepositoryImpl extends DepositionUnBatchedPaymentRepository {
     }
   }
 
-  DepositionUnBatchedPaymentEntity mapDepositionListEntity(
+  UnBatchedPaymentEntity mapDepositionListEntity(
       DepositionListData? depositionListData) {
-    return DepositionUnBatchedPaymentEntity(
+    return UnBatchedPaymentEntity(
       selectedFilterType: DepositionChipFilterType.cash,
       cashListDetails: depositionListData?.cashList != null
           ? UnBatchedPaymentTypeEntity(
@@ -99,27 +96,5 @@ class DepositionRepositoryImpl extends DepositionUnBatchedPaymentRepository {
               totalReceipts: depositionListData?.totalChequeReceipts)
           : null,
     );
-  }
-
-  @override
-  Future<Result<CreatePayInSlipEntity>> createPayInSlip(
-      CreatePayInSlipRequestModel createPayInSlipRequestModel) async {
-    if (await networkInfo.isConnected() == false) {
-      return Result.failure(ErrorResponse("", [noInternetConnection]));
-    }
-    try {
-      CreatePayInSlipResponseModel response =
-          await _depositionListApi.createPayInSlip(
-              createPayInSlipRequestModel: createPayInSlipRequestModel);
-      switch (checkResponseStatus(response.status.toLowerCase())) {
-        case APIStatus.success:
-          return Result.success(CreatePayInSlipEntity(
-              status: response.status, message: response.data.message ?? ""));
-        case APIStatus.failure:
-          return Result.failure(response.errorResponse);
-      }
-    } catch (e) {
-      return Result.apiFailure(e);
-    }
   }
 }

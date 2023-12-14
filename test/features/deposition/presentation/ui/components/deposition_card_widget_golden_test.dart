@@ -1,7 +1,7 @@
 import "package:dls/theme/app_theme.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/deposition/domain/entities/deposition_unbatched_payment_entity.dart";
-import "package:fos_collection/features/deposition/presentation/ui/components/deposition_screen_card_widget.dart";
+import "package:fos_collection/features/deposition/domain/entities/unbatched_payment_entity.dart";
+import "package:fos_collection/features/deposition/presentation/ui/components/deposition_card_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {
@@ -12,12 +12,12 @@ void main() {
   );
 
   testGoldens(
-    "Deposition Screen Card widget Test",
+    "Deposition Card widget Test",
     (tester) async {
       builder
         ..addScenario(
-            "Deposition Screen Card",
-            DepositionScreenCardWidget(
+            "Deposition Card",
+            DepositionCardWidget(
               receiptDataEntity: ReceiptDataEntity(
                   receiptDate: "19 Jun 2023",
                   receiptAmount: 10000,
@@ -30,8 +30,7 @@ void main() {
           wrapper: materialAppWrapper(
             theme: AppTheme.lightTheme,
           ));
-      await screenMatchesGolden(
-          tester, "deposition_screen_card_widget_golden_test");
+      await screenMatchesGolden(tester, "deposition_card_widget_golden_test");
     },
   );
 }

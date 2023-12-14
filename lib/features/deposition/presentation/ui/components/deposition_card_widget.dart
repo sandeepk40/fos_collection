@@ -5,11 +5,11 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 
 import "../../../../../core/constants/app_strings.dart";
-import "../../../domain/entities/deposition_unbatched_payment_entity.dart";
+import "../../../domain/entities/unbatched_payment_entity.dart";
 
-class DepositionScreenCardWidget extends StatelessWidget {
+class DepositionCardWidget extends StatelessWidget {
   final ReceiptDataEntity? receiptDataEntity;
-  const DepositionScreenCardWidget({Key? key, this.receiptDataEntity})
+  const DepositionCardWidget({Key? key, this.receiptDataEntity})
       : super(key: key);
 
   @override

@@ -2,8 +2,8 @@ import "package:equatable/equatable.dart";
 
 import "../../../../core/collection_enums.dart";
 
-class DepositionUnBatchedPaymentEntity extends Equatable {
-  DepositionUnBatchedPaymentEntity(
+class UnBatchedPaymentEntity extends Equatable {
+  UnBatchedPaymentEntity(
       {this.cashListDetails,
       this.dDListDetails,
       this.chequeListDetails,
@@ -13,12 +13,12 @@ class DepositionUnBatchedPaymentEntity extends Equatable {
   final UnBatchedPaymentTypeEntity? chequeListDetails;
   DepositionChipFilterType? selectedFilterType;
 
-  DepositionUnBatchedPaymentEntity copyWith(
+  UnBatchedPaymentEntity copyWith(
       {UnBatchedPaymentTypeEntity? cashListDetails,
       UnBatchedPaymentTypeEntity? dDListDetails,
       UnBatchedPaymentTypeEntity? chequeListDetails,
       DepositionChipFilterType? selectedFilterType}) {
-    return DepositionUnBatchedPaymentEntity(
+    return UnBatchedPaymentEntity(
         cashListDetails: cashListDetails ?? this.cashListDetails,
         dDListDetails: dDListDetails ?? this.dDListDetails,
         chequeListDetails: chequeListDetails ?? this.chequeListDetails,

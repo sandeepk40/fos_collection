@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'deposition_list_api.dart';
+part of 'create_pay_in_slip_api.dart';
 
 // **************************************************************************
 // RetrofitGenerator
@@ -8,8 +8,8 @@ part of 'deposition_list_api.dart';
 
 // ignore_for_file: unnecessary_brace_in_string_interps,no_leading_underscores_for_local_identifiers
 
-class _DepositionListApi implements DepositionListApi {
-  _DepositionListApi(
+class _CreatePayInSlipApi implements CreatePayInSlipApi {
+  _CreatePayInSlipApi(
     this._dio, {
     this.baseUrl,
   });
@@ -17,33 +17,6 @@ class _DepositionListApi implements DepositionListApi {
   final Dio _dio;
 
   String? baseUrl;
-
-  @override
-  Future<DepositionListResponseModel> fetchUnBatchedPaymentsList() async {
-    const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{};
-    final Map<String, dynamic>? _data = null;
-    final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<DepositionListResponseModel>(Options(
-      method: 'GET',
-      headers: _headers,
-      extra: _extra,
-    )
-            .compose(
-              _dio.options,
-              'collections/v1/deposition',
-              queryParameters: queryParameters,
-              data: _data,
-            )
-            .copyWith(
-                baseUrl: _combineBaseUrls(
-              _dio.options.baseUrl,
-              baseUrl,
-            ))));
-    final value = DepositionListResponseModel.fromJson(_result.data!);
-    return value;
-  }
 
   @override
   Future<CreatePayInSlipResponseModel> createPayInSlip(
@@ -62,7 +35,7 @@ class _DepositionListApi implements DepositionListApi {
     )
             .compose(
               _dio.options,
-              'collections/v1/createPayInSlip',
+              'collections/v1/payinslip/create',
               queryParameters: queryParameters,
               data: _data,
             )

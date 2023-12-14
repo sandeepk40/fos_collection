@@ -1,42 +1,48 @@
-part of 'deposition_bloc.dart';
+part of "deposition_bloc.dart";
 
-@immutable
+enum DepositionStatus {
+  initial,
+  unBatchedSuccess,
+  createPayInSlipSuccess,
+  failure,
+  none,
+}
+
 abstract class DepositionState extends Equatable {
   const DepositionState();
-
-  @override
-  List<Object> get props => [];
 }
 
-class DepositionInitialState extends DepositionState {}
+class DepositionDataState extends DepositionState {
+  DepositionDataState copyWith({
+    Key? key,
+    final DepositionStatus? depositionState,
+    final String? errorMessage,
+    final UnBatchedPaymentEntity? unBatchedPaymentEntity,
+    final CreatePayInSlipEntity? createPayInSlipEntity,
+  }) {
+    return DepositionDataState(
+        key: key ?? this.key,
+        depositionState: depositionState ?? this.depositionState,
+        unBatchedPaymentEntity:
+            unBatchedPaymentEntity?.copyWith() ?? this.unBatchedPaymentEntity,
+        createPayInSlipEntity:
+            createPayInSlipEntity?.copyWith() ?? this.createPayInSlipEntity);
+  }
 
-class DepositionFailedState extends DepositionState {
-  const DepositionFailedState(this.errorMessage);
-
-  final String errorMessage;
-
-  @override
-  List<Object> get props => [errorMessage];
-}
-
-class DepositionCompletedState extends DepositionState {
-  final DepositionUnBatchedPaymentEntity? depositionUnBatchedPaymentEntity;
-
-  @override
-  List<Object> get props => [
-        {depositionUnBatchedPaymentEntity}
-      ];
-
-  const DepositionCompletedState({this.depositionUnBatchedPaymentEntity});
-}
-
-class CreatedPayInSlipCompletedSlipState extends DepositionState {
+  final DepositionStatus depositionState;
+  final Key? key;
+  final String? errorMessage;
+  final UnBatchedPaymentEntity? unBatchedPaymentEntity;
   final CreatePayInSlipEntity? createPayInSlipEntity;
 
-  @override
-  List<Object> get props => [
-        {createPayInSlipEntity}
-      ];
+  const DepositionDataState(
+      {this.depositionState = DepositionStatus.initial,
+      this.key,
+      this.errorMessage,
+      this.unBatchedPaymentEntity,
+      this.createPayInSlipEntity});
 
-  const CreatedPayInSlipCompletedSlipState({this.createPayInSlipEntity});
+  @override
+  List<Object?> get props =>
+      [depositionState, key, unBatchedPaymentEntity, createPayInSlipEntity];
 }

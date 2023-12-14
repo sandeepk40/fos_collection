@@ -7,29 +7,27 @@ import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "components/deposition_card_widget.dart";
 import "../../../../core/components/custom_loading_indicator.dart";
 import "../../../../core/components/no_data_found_widget.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/extensions/context_extensions.dart";
-import "../../../view_pay_in_slip/presentation/bloc/view_pay_in_slip_bloc.dart";
-import "../../../view_pay_in_slip/presentation/ui/view_pay_in_slip_screen.dart";
+
 import "../../../widgets/custom_dialog_box_widget.dart";
 import "../../data/model/create_pay_in_slip_request_model.dart";
 import "../../domain/entities/create_pay_in_slip_entity.dart";
-import "../../domain/entities/deposition_unbatched_payment_entity.dart";
+import "../../domain/entities/unbatched_payment_entity.dart";
 import "../bloc/deposition_bloc.dart";
-import "components/deposition_screen_card_widget.dart";
 import "../../../../core/extensions/enum_extensions.dart";
-import "../../../../core/utils/common_utils.dart";
 import "components/chip_filter_list_widget.dart";
 import "../../../../core/collection_enums.dart";
 
 import "../../../../core/constants/app_strings.dart";
 
-class DepositionScreen extends StatelessWidget {
+class UnBatchedDepositionScreen extends StatelessWidget {
   final Function(int) onToggleButtonTapped;
 
-  DepositionScreen({Key? key, required this.onToggleButtonTapped})
+  UnBatchedDepositionScreen({Key? key, required this.onToggleButtonTapped})
       : super(key: key);
   UnBatchedPaymentTypeEntity? unBatchedPaymentListEntity;
   CreatePayInSlipEntity? createPayInSlipEntity;
@@ -67,12 +65,13 @@ class DepositionScreen extends StatelessWidget {
               })
         ],
       ),
-      body: BlocConsumer<DepositionBloc, DepositionState>(
+      body: BlocConsumer<DepositionBloc, DepositionDataState>(
         listener: (context, state) {
-          if (state is DepositionFailedState) {
-            context.showSnackBarView(state.errorMessage);
+          if (state.depositionState == DepositionStatus.failure) {
+            context.showSnackBarView(state.errorMessage ?? kFailedText);
           }
-          if (state is CreatedPayInSlipCompletedSlipState) {
+          if (state.depositionState ==
+              DepositionStatus.createPayInSlipSuccess) {
             createPayInSlipEntity = state.createPayInSlipEntity;
             //TODO: update code after integrating actual api
             if (createPayInSlipEntity?.status.toLowerCase() == kSuccess) {
@@ -106,15 +105,16 @@ class DepositionScreen extends StatelessWidget {
             }
           }
         },
-        buildWhen: (preState, curState) {
-          return curState is DepositionCompletedState;
+        buildWhen: (preState, currentState) {
+          return currentState.depositionState ==
+              DepositionStatus.unBatchedSuccess;
         },
         builder: (context, state) {
-          if (state is DepositionCompletedState) {
-            unBatchedPaymentListEntity = state.depositionUnBatchedPaymentEntity
-                ?.getUnBatchedPaymentTypeEntityByType(state
-                        .depositionUnBatchedPaymentEntity?.selectedFilterType ??
-                    DepositionChipFilterType.cash);
+          if (state.depositionState == DepositionStatus.unBatchedSuccess) {
+            unBatchedPaymentListEntity = state.unBatchedPaymentEntity
+                ?.getUnBatchedPaymentTypeEntityByType(
+                    state.unBatchedPaymentEntity?.selectedFilterType ??
+                        DepositionChipFilterType.cash);
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -129,7 +129,7 @@ class DepositionScreen extends StatelessWidget {
                       BlocProvider.of<DepositionBloc>(context).add(
                         OnTapDepositionChipFilterTypeEvent(
                           depositionChipFilterType:
-                              CommonUtils.getDepositionFilterChipType(val),
+                              getDepositionFilterChipType(val),
                         ),
                       );
                     },
@@ -159,7 +159,7 @@ class DepositionScreen extends StatelessWidget {
                                         left: Constants.kPadding16,
                                         right: Constants.kPadding16,
                                         bottom: Constants.kPadding16),
-                                    child: DepositionScreenCardWidget(
+                                    child: DepositionCardWidget(
                                         receiptDataEntity:
                                             unBatchedPaymentListEntity
                                                 ?.paymentTypeList?[index]),
@@ -236,7 +236,7 @@ class DepositionScreen extends StatelessWidget {
                                               createPayInSlipRequestModel:
                                                   CreatePayInSlipRequestModel(
                                                       paymentMode: state
-                                                              .depositionUnBatchedPaymentEntity
+                                                              .unBatchedPaymentEntity
                                                               ?.selectedFilterType
                                                               ?.name
                                                               .toLowerCase() ??
@@ -256,7 +256,7 @@ class DepositionScreen extends StatelessWidget {
                     : Center(child: NoDataFoundWidget()),
               ],
             );
-          } else if (state is DepositionInitialState) {
+          } else if (state.depositionState == DepositionStatus.initial) {
             return CustomLoadingIndicator();
           } else {
             return Center(
@@ -273,5 +273,19 @@ class DepositionScreen extends StatelessWidget {
         },
       ),
     );
+  }
+
+  DepositionChipFilterType getDepositionFilterChipType(String filterType) {
+    switch (filterType) {
+      case kCash:
+        return DepositionChipFilterType.cash;
+      case kDd:
+        return DepositionChipFilterType.dD;
+      case kCheque:
+        return DepositionChipFilterType.cheque;
+
+      default:
+        return DepositionChipFilterType.cash;
+    }
   }
 }

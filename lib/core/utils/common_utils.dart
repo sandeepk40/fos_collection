@@ -113,12 +113,12 @@ class CommonUtils {
       kAddComments
     ];
     if ((state.selectModeOfContact == kVisit &&
-        state.selectDispositionEntity?.name == kPromiseToPay &&
-        state.hpaNumberEntity?.contractStatus == kDL) ||
+            state.selectDispositionEntity?.name == kPromiseToPay &&
+            state.hpaNumberEntity?.contractStatus == kDL) ||
         (state.selectModeOfContact == kVisit &&
             state.selectDispositionEntity?.name == kPromiseToPay &&
             (state.hpaNumberEntity?.repoStatus ==
-                kRepossessionAndPoliceIntimation ||
+                    kRepossessionAndPoliceIntimation ||
                 state.hpaNumberEntity?.repoStatus ==
                     kRepossessionPostIntimationToCustomer ||
                 state.hpaNumberEntity?.repoStatus ==
@@ -336,7 +336,7 @@ class CommonUtils {
   static List<String> getControllerListWithSubDisposition(
       String key, String subDisposition, String proofOfVisit) {
     Map<String, dynamic> uiControls =
-    getMappingValues(subDisposition, proofOfVisit);
+        getMappingValues(subDisposition, proofOfVisit);
     return uiControls[key]?.cast<String>() ?? [];
   }
 
@@ -350,21 +350,6 @@ class CommonUtils {
         return kProceed;
       default:
         return kSubmit;
-    }
-  }
-
-  static DepositionChipFilterType getDepositionFilterChipType(
-      String filterType) {
-    switch (filterType) {
-      case kCash:
-        return DepositionChipFilterType.cash;
-      case kDd:
-        return DepositionChipFilterType.dD;
-      case kCheque:
-        return DepositionChipFilterType.cheque;
-
-      default:
-        return DepositionChipFilterType.cash;
     }
   }
 }

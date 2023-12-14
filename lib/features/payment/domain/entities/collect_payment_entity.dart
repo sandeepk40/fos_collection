@@ -7,13 +7,13 @@ import "../../../record_ptp/domain/entities/record_ptp_entity.dart";
 import "denomination_entity.dart";
 
 class CollectionPaymentEntity extends Equatable {
-  int? amountToBeCollected = 0;
+  double? amountToBeCollected = 0;
   int? amountToBeReturned = 0;
   List<String>? transactionTypeDropdownList = [];
   List<TransactionType>? transactionList = [];
   List<DenominationEntity>? denominationList = [];
   int? totalNoteAndCoins = 0;
-  int? totalReceivedAmount = 0;
+  double? totalReceivedAmount = 0;
   int? totalTransactionAmount = 0;
   String? amountToBeRefunded = "0";
   String? accountHolderName;
@@ -59,7 +59,7 @@ class CollectionPaymentEntity extends Equatable {
     List<TransactionType>? transactionList,
     List<DenominationEntity>? denominationList,
     int? totalNoteAndCoins,
-    int? totalReceivedAmount,
+    double? totalReceivedAmount,
     int? totalTransactionAmount,
     String? amountToBeRefunded,
     String? accountHolderName,

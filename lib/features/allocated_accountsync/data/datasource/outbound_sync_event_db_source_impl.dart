@@ -1,8 +1,9 @@
 import "package:realm/realm.dart";
 
 import "../../../../core/constants/app_constants.dart";
+import "../models/collect_payment_db.dart";
+import "../models/collect_payment_receipt_no_db.dart";
 import "../models/outbound_sync_event_db.dart";
-import "../models/record_payment_db.dart";
 import "../models/record_ptp_db.dart";
 
 abstract class OutboundSyncEventDBSource {
@@ -10,7 +11,7 @@ abstract class OutboundSyncEventDBSource {
 
   bool addPtpRecord({required RecordPtpDB dbModel});
 
-  List<OutboundSyncEventDB> getAllSyncEvents();
+  List<OutboundSyncEventDB> getPendingSyncEvents();
 
   bool updateSyncEvent(
       {required String id, required String syncStatus, String? syncError});
@@ -19,7 +20,9 @@ abstract class OutboundSyncEventDBSource {
 
   // bool deletePtpRecord({required RecordPtpDB dbModel});
 
-  RecordPtpDB? getPaymentRecord({required String id});
+  CollectPaymentDB? getPaymentRecord({required String id});
+
+  bool updateReceiptNoToAssigned({required String receiptNo});
 }
 
 class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
@@ -32,9 +35,10 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
             OutboundSyncEventDB.schema,
             RecordPtpDB.schema,
             RecordPtpFileDB.schema,
-            RecordPaymentDB.schema,
-            RecordPaymentTransactionDB.schema,
-            RecordPaymentDenominationDB.schema,
+            CollectPaymentDB.schema,
+            CollectPaymentTransactionDB.schema,
+            CollectPaymentDenominationDB.schema,
+            CollectPaymentReceiptNoDB.schema,
           ],
           schemaVersion: databaseSchemaVersion,
         ));
@@ -68,8 +72,9 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
   }
 
   @override
-  List<OutboundSyncEventDB> getAllSyncEvents() {
-    return realm.all<OutboundSyncEventDB>().toList();
+  List<OutboundSyncEventDB> getPendingSyncEvents() {
+    return realm.query<OutboundSyncEventDB>(
+        "syncStatus == \$0", [DatabaseConstants.created]).toList();
   }
 
   @override
@@ -117,7 +122,23 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
   //-------------
 
   @override
-  RecordPtpDB? getPaymentRecord({required String id}) {
-    return realm.find<RecordPtpDB>(id);
+  CollectPaymentDB? getPaymentRecord({required String id}) {
+    return realm.find<CollectPaymentDB>(id);
+  }
+
+  @override
+  bool updateReceiptNoToAssigned({required String receiptNo}) {
+    try {
+      CollectPaymentReceiptNoDB? dbModel =
+          realm.find<CollectPaymentReceiptNoDB>(receiptNo);
+      if (dbModel != null) {
+        realm.write(() {
+          dbModel.status = DatabaseConstants.assigned;
+        });
+      }
+      return true;
+    } catch (_) {
+      return false;
+    }
   }
 }

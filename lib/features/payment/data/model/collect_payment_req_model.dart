@@ -1,7 +1,15 @@
+import "package:realm/realm.dart";
+
 import "../../../../core/constants/app_strings.dart";
+import "../../../../core/utils/file_handler.dart";
+import "../../../allocated_accountsync/data/models/collect_payment_db.dart";
 import "../../domain/entities/collect_payment_entity.dart";
 
 class CollectPaymentRequestMapper {
+  late FileHandler fileHandler;
+
+  CollectPaymentRequestMapper({required this.fileHandler});
+
   static String paymentMode = "paymentMode";
 
   // mobileNumber
@@ -16,7 +24,7 @@ class CollectPaymentRequestMapper {
 
   static String value = "value";
   static String count = "count";
-  static String Amount = "Amount";
+  static String amount = "Amount";
 
   static String accountHolderName = "accountHolderName";
   static String accountNumber = "accountNumber";
@@ -33,7 +41,7 @@ class CollectPaymentRequestMapper {
   static String amountToBeReturned = "amountToBeReturned";
 
   static Map<String, dynamic> toJson(CollectionPaymentEntity paymentEntity) {
-    var collectPaymentMap = (paymentEntity.recordPtpEntity?.toJson() ?? {});
+    var collectPaymentMap = paymentEntity.recordPtpEntity.toJson();
     String selectSubDispositionType =
         paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name;
     if (selectSubDispositionType == kCash) {
@@ -49,13 +57,13 @@ class CollectPaymentRequestMapper {
           Map<String, dynamic> denominationDetails = {
             value: element.value,
             count: element.quantity,
-            Amount: element.total,
+            amount: element.total,
           };
           listDenominationDetails.add(denominationDetails);
         },
       );
 
-      if (transactionDetails.length > 0) {
+      if (transactionDetails.isNotEmpty) {
         collectPaymentMap[denominationDetails] = listDenominationDetails;
       }
     } else {
@@ -83,12 +91,26 @@ class CollectPaymentRequestMapper {
           listTransactionDetails.add(transactionDetail);
         },
       );
-      if (transactionDetails.length > 0) {
+      if (transactionDetails.isNotEmpty) {
         collectPaymentMap[transactionDetails] = listTransactionDetails;
       }
     }
     collectPaymentMap[totalTransactionAmount] =
         paymentEntity.totalTransactionAmount;
     return collectPaymentMap;
+  }
+
+  Future<Map<String, dynamic>> toJsonFromOffline(
+      {required CollectPaymentDB dbModel, required String receiptNo}) async {
+    //TODO: Need to implement
+    return {};
+  }
+
+  Future<CollectPaymentDB> createCollectPayment(
+      {required CollectionPaymentEntity paymentEntity}) async {
+    //TODO: Need to implement
+    return CollectPaymentDB(
+      ObjectId().toString(),
+    );
   }
 }

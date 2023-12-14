@@ -1,14 +1,22 @@
-import "package:fos_collection/core/constants/app_constants.dart";
-import "package:fos_collection/features/allocated_accountsync/data/models/ptp_mom_config_collections_data_db.dart";
-import "package:fos_collection/features/allocated_accountsync/data/models/ptp_mom_disposition_data_db.dart";
+import "../../../../core/constants/app_constants.dart";
+import "../models/collect_payment_receipt_no_db.dart";
+import "../models/ptp_mom_config_collections_data_db.dart";
+import "../models/ptp_mom_disposition_data_db.dart";
 import "package:realm/realm.dart";
 
 abstract class PTPMOMMasterDataDBSource {
   bool storeDispositionData(List<PTPMOMDispositionDataDB> dispositionDb);
+
   bool storeConfigCollectionsData(
       List<PTPMOMConfigCollectionsDataDB> configCollectionsDb);
+
   List<PTPMOMDispositionDataDB> getDispositionData();
+
   List<PTPMOMConfigCollectionsDataDB> getConfigCollectionsData();
+
+  bool addAllReceiptNo({required List<String> allReceiptNo});
+
+  List<CollectPaymentReceiptNoDB> getAllUnassignedReceiptNo();
 }
 
 class PTPMOMMasterDataDBSourceImpl implements PTPMOMMasterDataDBSource {
@@ -21,7 +29,8 @@ class PTPMOMMasterDataDBSourceImpl implements PTPMOMMasterDataDBSource {
             PTPMOMDispositionDataDB.schema,
             PTPMOMSubDispositionDataDB.schema,
             PTPMOMConfigCollectionsDataDB.schema,
-            ConfigurationsResponseListDataDB.schema
+            ConfigurationsResponseListDataDB.schema,
+            CollectPaymentReceiptNoDB.schema,
           ],
           schemaVersion: databaseSchemaVersion,
         ));
@@ -63,5 +72,23 @@ class PTPMOMMasterDataDBSourceImpl implements PTPMOMMasterDataDBSource {
     var configCollectionsList =
         realm.all<PTPMOMConfigCollectionsDataDB>().toList();
     return configCollectionsList;
+  }
+
+  @override
+  bool addAllReceiptNo({required List<String> allReceiptNo}) {
+    try {
+      realm.write(() => realm.addAll<CollectPaymentReceiptNoDB>(
+          allReceiptNo.map((e) =>
+              CollectPaymentReceiptNoDB(e, DatabaseConstants.unassigned))));
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  @override
+  List<CollectPaymentReceiptNoDB> getAllUnassignedReceiptNo() {
+    return realm.query<CollectPaymentReceiptNoDB>(
+        "status == \$0", [DatabaseConstants.unassigned]).toList();
   }
 }

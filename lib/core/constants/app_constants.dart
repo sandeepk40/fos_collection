@@ -55,6 +55,8 @@ class DatabaseConstants {
   static const String completed = "Completed";
   static const String ptp = "Ptp";
   static const String payment = "Payment";
+  static const String assigned = "Assigned";
+  static const String unassigned = "Unassigned";
 }
 
 class FileConstants {

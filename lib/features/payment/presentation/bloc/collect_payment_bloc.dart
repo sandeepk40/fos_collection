@@ -79,14 +79,14 @@ class CollectPaymentBloc
           paymentEntity.totalNoteAndCoins = paymentEntity.denominationList
               ?.fold<int>(0, (sum, item) => sum + item.quantity);
           paymentEntity.totalReceivedAmount = paymentEntity.denominationList
-              ?.fold<int>(0, (sum, item) => sum + item.total);
+              ?.fold<double>(0, (sum, item) => sum + item.total);
           break;
         }
       case CollectPaymentEnum.transactionList:
         {
           paymentEntity.transactionList = event.transactionList;
           paymentEntity.amountToBeCollected = paymentEntity.transactionList
-                  ?.fold<int>(0, (sum, item) => sum + item.value) ??
+                  ?.fold<double>(0, (sum, item) => sum + item.value) ??
               0;
           break;
         }

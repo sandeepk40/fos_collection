@@ -2,10 +2,10 @@ import "package:realm/realm.dart";
 
 import "record_ptp_db.dart";
 
-part "record_payment_db.g.dart";
+part "collect_payment_db.g.dart";
 
 @RealmModel()
-class $RecordPaymentDB {
+class _CollectPaymentDB {
   @PrimaryKey()
   late String id;
 
@@ -14,10 +14,10 @@ class $RecordPaymentDB {
 
   //-- Collection Payment
   late double? totalOverdueAmount;
-  late String? mobileNumber;
+  late String? mobileNumber; //TODO: need to check to remove
 
-  late List<_RecordPaymentTransactionDB> transactions;
-  late List<_RecordPaymentDenominationDB> denominations;
+  late List<_CollectPaymentTransactionDB> transactions;
+  late List<_CollectPaymentDenominationDB> denominations;
 
   late int? totalNoOfCoinsAndNotes;
   late double? totalReceivedAmount;
@@ -33,10 +33,11 @@ class $RecordPaymentDB {
   late String? ddNumber;
   late String? ddDate;
   late double? totalTransactionAmount;
+  late String? loanAccountType;
 }
 
 @RealmModel()
-class _RecordPaymentTransactionDB {
+class _CollectPaymentTransactionDB {
   @PrimaryKey()
   late ObjectId id;
 
@@ -46,7 +47,7 @@ class _RecordPaymentTransactionDB {
 }
 
 @RealmModel()
-class _RecordPaymentDenominationDB {
+class _CollectPaymentDenominationDB {
   @PrimaryKey()
   late ObjectId id;
 

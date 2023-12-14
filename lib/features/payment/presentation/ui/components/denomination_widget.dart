@@ -127,8 +127,10 @@ class _DenominationRowState extends State<_DenominationRow> {
     amountController.addListener(() {
 
             if(amountController.text.isNotEmpty) {
-              int total = int.parse(amountController.text) * listValues[list.indexOf(widget.denominationEntity.value)];
-              totalAmountController.text = "$total";
+        double total = ((int.tryParse(amountController.text) ?? 0) *
+                listValues[list.indexOf(widget.denominationEntity.value)])
+            .toDouble();
+        totalAmountController.text = "$total";
               widget.denominationEntity.total = total;
               widget.denominationEntity.value = list[widget.index];
               widget.denominationEntity.quantity = int.parse(amountController.text);

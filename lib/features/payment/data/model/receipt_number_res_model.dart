@@ -1,4 +1,5 @@
 import "package:json_annotation/json_annotation.dart";
+import "package:network/endpoints/common/error_response.dart";
 part "receipt_number_res_model.g.dart";
 
 @JsonSerializable()
@@ -9,7 +10,18 @@ class ReceiptNumberResponseModel {
   @JsonKey(name: "data")
   late ReceiptNumberResponseData? data;
 
-  ReceiptNumberResponseModel({required this.status, required this.data});
+  @JsonKey(name: "errorCode", defaultValue: "")
+  late String? errorCode;
+
+  @JsonKey(name: "errorResponse")
+  ErrorResponse? errorResponse;
+
+  ReceiptNumberResponseModel({
+    required this.status,
+    required this.data,
+    this.errorCode = "",
+    this.errorResponse,
+  });
 
   factory ReceiptNumberResponseModel.fromJson(Map<String, dynamic> json) =>
       _$ReceiptNumberResponseModelFromJson(json);

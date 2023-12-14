@@ -81,9 +81,7 @@ class OutboundSyncManagerImpl implements OutboundSyncManager {
     // );
     //<-
     // check is there any pending hpa number available
-    List<OutboundSyncEventDB> allSyncEvents = dbSource.getAllSyncEvents();
-    List<OutboundSyncEventDB> pendingSyncEvents =
-        _checkPending(syncEvents: allSyncEvents);
+    List<OutboundSyncEventDB> pendingSyncEvents = dbSource.getPendingSyncEvents();
     // start iteration to get hpa number
     var awaitCount = 10;
     List<Future<void>> awaitList = [];
@@ -105,16 +103,5 @@ class OutboundSyncManagerImpl implements OutboundSyncManager {
     }
     // end iteration to get hpa number
     // debugPrint("startedSync: end");
-  }
-
-  List<OutboundSyncEventDB> _checkPending(
-      {required List<OutboundSyncEventDB> syncEvents}) {
-    List<OutboundSyncEventDB> pendingRecords = [];
-    for (var element in syncEvents) {
-      if (element.syncStatus == DatabaseConstants.created) {
-        pendingRecords.add(element);
-      }
-    }
-    return pendingRecords;
   }
 }

@@ -1,14 +1,14 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'record_payment_receipt_no_db.dart';
+part of 'collect_payment_receipt_no_db.dart';
 
 // **************************************************************************
 // RealmObjectGenerator
 // **************************************************************************
 
-class RecordPaymentReceiptNoDB extends _RecordPaymentReceiptNoDB
+class CollectPaymentReceiptNoDB extends _CollectPaymentReceiptNoDB
     with RealmEntity, RealmObjectBase, RealmObject {
-  RecordPaymentReceiptNoDB(
+  CollectPaymentReceiptNoDB(
     String receiptNo,
     String status,
   ) {
@@ -16,7 +16,7 @@ class RecordPaymentReceiptNoDB extends _RecordPaymentReceiptNoDB
     RealmObjectBase.set(this, 'status', status);
   }
 
-  RecordPaymentReceiptNoDB._();
+  CollectPaymentReceiptNoDB._();
 
   @override
   String get receiptNo =>
@@ -30,19 +30,19 @@ class RecordPaymentReceiptNoDB extends _RecordPaymentReceiptNoDB
   set status(String value) => RealmObjectBase.set(this, 'status', value);
 
   @override
-  Stream<RealmObjectChanges<RecordPaymentReceiptNoDB>> get changes =>
-      RealmObjectBase.getChanges<RecordPaymentReceiptNoDB>(this);
+  Stream<RealmObjectChanges<CollectPaymentReceiptNoDB>> get changes =>
+      RealmObjectBase.getChanges<CollectPaymentReceiptNoDB>(this);
 
   @override
-  RecordPaymentReceiptNoDB freeze() =>
-      RealmObjectBase.freezeObject<RecordPaymentReceiptNoDB>(this);
+  CollectPaymentReceiptNoDB freeze() =>
+      RealmObjectBase.freezeObject<CollectPaymentReceiptNoDB>(this);
 
   static SchemaObject get schema => _schema ??= _initSchema();
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
-    RealmObjectBase.registerFactory(RecordPaymentReceiptNoDB._);
-    return const SchemaObject(ObjectType.realmObject, RecordPaymentReceiptNoDB,
-        'RecordPaymentReceiptNoDB', [
+    RealmObjectBase.registerFactory(CollectPaymentReceiptNoDB._);
+    return const SchemaObject(ObjectType.realmObject, CollectPaymentReceiptNoDB,
+        'CollectPaymentReceiptNoDB', [
       SchemaProperty('receiptNo', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('status', RealmPropertyType.string),
     ]);

@@ -5,6 +5,7 @@ import "../../../../core/constants/app_strings.dart";
 import "../../../payment/data/model/receipt_number_res_model.dart";
 import "../datasource/ptp_mom_master_data_api.dart";
 import "../datasource/ptp_mom_master_data_db_source_impl.dart";
+import "../models/collect_payment_receipt_no_db.dart";
 import "../models/ptp_mom_config_collections_data_db.dart";
 import "../models/ptp_mom_config_collections_data_response.dart";
 import "record_ptp_master_data_entity_mapper.dart";
@@ -165,21 +166,32 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
     return [];
   }
 
-  Future<Result<ReceiptNumberResponseModel>> getReceiptNumber(
-      {required String requestType}) async {
+  @override
+  Future<Result<String>> getReceiptNumber() async {
+    List<CollectPaymentReceiptNoDB> receiptNos =
+        _pTPMOMMasterDataDBSource.getAllUnassignedReceiptNo();
+    if (receiptNos.length > 5) {
+      return Result.success(receiptNos[0].receiptNo);
+    }
+
     if (await _networkInfo.isConnected() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
       ReceiptNumberResponseModel response =
-          await _ptpMomMasterDataApi.getReceiptNumber(requestType: requestType);
+          await _ptpMomMasterDataApi.getReceiptNumber(requestType: ""); //TODO: requestType need to set
       switch (checkResponseStatus(response.status?.toLowerCase() ?? "")) {
         case APIStatus.success:
-          return Result.success(response);
+          var list = response.data?.receiptNumbers ?? [];
+          _pTPMOMMasterDataDBSource.addAllReceiptNo(allReceiptNo: list);
+          if (list.isNotEmpty) {
+            return Result.success(list[0]);
+          } else {
+            return Result.failure(ErrorResponse("", [kFailedText]));
+          }
         case APIStatus.failure:
-          ErrorResponse errorResponse =
-              ErrorResponse("", ["Something went wrong"]);
-          return Result.failure(errorResponse);
+          return Result.failure(response.errorResponse ??
+              ErrorResponse("", [kFailedText]));
       }
     } catch (e) {
       return Result.apiFailure(e);

@@ -56,7 +56,6 @@ void main() {
           networkInfo: mockNetworkConnectivityInfo,
           accountDetailsApi: mockAccountDetailsApi,
           onlineCallApi: MockOnlineCallApi(mockDio),
-          paymentHistoryApi: mockPaymentHistoryApi,
         ),
         paymentHistoryRepositoryImpl = PaymentHistoryRepositoryImpl(
             networkInfo: mockNetworkConnectivityInfo,

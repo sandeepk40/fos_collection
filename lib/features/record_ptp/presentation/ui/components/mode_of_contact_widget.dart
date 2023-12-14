@@ -55,7 +55,7 @@ class ModeOfContactWidget extends StatelessWidget {
           ),
         ),
         RadioButtonWidget(
-            isEnabled: isEnabled,
+            //isEnabled: isEnabled,
             optionsList: radioOptions ?? [],
             onOptionSelected: (p0) => {onSelected?.call(p0)},
             selectedOption: selectedOption)

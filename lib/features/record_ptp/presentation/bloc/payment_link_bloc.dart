@@ -35,6 +35,7 @@ class PaymentLinkBloc extends Bloc<PaymentLinkEvent, PaymentLinkDataState> {
     on<InitialPaymentLinkEvent>(_initialSetup);
     on<PaymentLinkFieldChangeEvent>(_getFieldChange);
     on<PaymentLinkSubmitEvent>(_submitButtonClicked);
+    on<PaymentLinkOverDueInfoTappedEvent>(_infoButtonClicked);
   }
 
   FutureOr<void> _initialSetup(
@@ -51,6 +52,14 @@ class PaymentLinkBloc extends Bloc<PaymentLinkEvent, PaymentLinkDataState> {
     emit(state.copyWith(
         key: UniqueKey(),
         isSubmitEnable: validateContact(),
+        ptpEntity: ptpEntity));
+  }
+
+  FutureOr<void> _infoButtonClicked(
+      PaymentLinkOverDueInfoTappedEvent event, Emitter<PaymentLinkDataState> emit) async {
+    emit(state.copyWith(
+        key: UniqueKey(),
+        showInfoView: !(state.showInfoView ?? false),
         ptpEntity: ptpEntity));
   }
 

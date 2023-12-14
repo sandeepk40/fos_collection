@@ -14,6 +14,7 @@ class PaymentLinkDataState {
   Key? key;
   bool? isSubmitEnable;
   bool? showLoader;
+  bool? showInfoView;
   RecordPtpAlert? recordPtpMomAlert;
 
   PaymentLinkDataState copyWith({
@@ -22,6 +23,7 @@ class PaymentLinkDataState {
     bool? isSubmitEnable,
     bool? showLoader,
     RecordPtpAlert? recordPtpMomAlert,
+    bool? showInfoView,
   }) {
     return PaymentLinkDataState(
       key: key,
@@ -29,6 +31,7 @@ class PaymentLinkDataState {
       isSubmitEnable: isSubmitEnable ?? this.isSubmitEnable,
       showLoader: showLoader ?? this.showLoader,
       recordPtpMomAlert: recordPtpMomAlert ?? this.recordPtpMomAlert,
+      showInfoView: showInfoView ?? this.showInfoView
     );
   }
 
@@ -37,9 +40,9 @@ class PaymentLinkDataState {
       this.recordPtpEntity,
       this.isSubmitEnable,
       this.showLoader,
-      this.recordPtpMomAlert});
+      this.recordPtpMomAlert, this.showInfoView});
 
   @override
   List<Object?> get props =>
-      [key, recordPtpEntity, isSubmitEnable, showLoader, recordPtpMomAlert];
+      [key, recordPtpEntity, isSubmitEnable, showLoader, recordPtpMomAlert, showInfoView];
 }

@@ -11,6 +11,7 @@ import "../../../../core/components/no_data_found_widget.dart";
 import "../../../../core/components/search_widget.dart";
 import "../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../core/constants/app_constants.dart";
+import "../../../../core/constants/app_route.dart";
 import "../../../account_filter/domain/entities/category_entity.dart";
 import "../../../../core/extensions/context_extensions.dart";
 import "../../../account_details/presentation/ui/accounts_details_screen.dart";
@@ -309,11 +310,12 @@ class AllocatedAccountsListWidget extends StatelessWidget {
             riskRatingText: listAccounts[index].riskRatingText,
             riskRatingColor: listAccounts[index].riskRatingColor,
             onTapCard: () {
-              collectionGlobalNavigatorKey.currentState
-                  ?.push(MaterialPageRoute(builder: (context) {
-                return AccountDetailsScreen(
-                    hpaNumber: listAccounts[index].loanAccountNumber);
-              }));
+              collectionGlobalNavigatorKey.currentState?.push(MaterialPageRoute(
+                  settings: RouteSettings(name: AppRouteNames.accountDetails),
+                  builder: (context) {
+                    return AccountDetailsScreen(
+                        hpaNumber: listAccounts[index].loanAccountNumber);
+                  }));
             },
           );
         } else if (loadMore) {

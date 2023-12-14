@@ -20,6 +20,7 @@ import "package:realm/realm.dart";
 
 import "../../../../core/components/search_widget_component.dart";
 import "../../../../core/constants/app_constants.dart";
+import "../../../../core/constants/app_route.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../account_details/domain/entities/contact_number_entity.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
@@ -136,23 +137,30 @@ class _PaymentLinkScreenState extends State<PaymentLinkScreen> {
                                 label: kHpa,
                                 isOutLinedSearchBox: true,
                               ),
-                              OutlinedTextFieldWidgetV2(
-                                labelText: kTotalOverdueAmount,
-                                isMandatory: false,
-                                hintText: "",
-                                textEditingController: overdueAmountController,
-                                inputText: state.recordPtpEntity
-                                        ?.hpaNumberEntity?.overDueAmount ??
-                                    "",
-                                readOnly: true,
-                                editEnabled: false,
-                                trailingIcon: Icon(
-                                  FOSIcons.info_blue,
-                                  color: AppColors.secondaryBlue,
+                              GestureDetector(
+                                child: OutlinedTextFieldWidgetV2(
+                                  labelText: kTotalOverdueAmount,
+                                  isMandatory: false,
+                                  hintText: "",
+                                  textEditingController: overdueAmountController,
+                                  inputText: state.recordPtpEntity
+                                          ?.hpaNumberEntity?.overDueAmount ??
+                                      "",
+                                  readOnly: true,
+                                  editEnabled: false,
+                                  trailingIcon: Icon(
+                                    FOSIcons.info_blue,
+                                    color: AppColors.secondaryBlue,
+                                  ),
                                 ),
+                                onTap: () {
+                                  context.read<PaymentLinkBloc>().add(PaymentLinkOverDueInfoTappedEvent());
+                                },
                               ),
-                              OverDueDetailWidget(
-                                  recordPtpEntity: state.recordPtpEntity),
+                              if ((state.showInfoView ?? false) && (double.parse(state.recordPtpEntity?.hpaNumberEntity?.overDueAmount ?? "0") > 0))...[
+                                OverDueDetailWidget(
+                                    recordPtpEntity: state.recordPtpEntity),
+                              ],
                               Padding(
                                 padding: const EdgeInsets.only(
                                     top: Constants.kPadding20),
@@ -258,12 +266,14 @@ class _PaymentLinkScreenState extends State<PaymentLinkScreen> {
           primaryButtonTitle: getTranslated(context, "ok_text"),
           onPrimaryButtonClick: () {
             Navigator.of(context).pop();
-            collectionGlobalNavigatorKey.currentState?.pop();
+            collectionGlobalNavigatorKey.currentState?.popUntil((route) => route.settings.name == AppRouteNames.accountDetails);
           },
           isCloseButtonVisible: true,
           onCloseButtonClick: () {
             Navigator.of(context).pop();
-            collectionGlobalNavigatorKey.currentState?.pop();
+            collectionGlobalNavigatorKey.currentState?.popUntil((route) {
+              return route.settings.name == AppRouteNames.accountDetails;
+            });
           },
         );
       },
@@ -283,7 +293,7 @@ class OverDueDetailWidget extends StatelessWidget {
         left: Constants.kPadding20,
         right: Constants.kPadding20,
         top: Constants.kPadding32,
-        bottom: Constants.kPadding32,
+        bottom: Constants.kPadding16,
       ),
       decoration: BoxDecoration(
         color: context.getColor(AppColor.primary_white),
@@ -296,61 +306,44 @@ class OverDueDetailWidget extends StatelessWidget {
         ],
       ),
       child: Padding(
-        padding: const EdgeInsets.all(Constants.kPadding16),
+        padding: const EdgeInsets.only(left: Constants.kPadding16, right: Constants.kPadding40
+        , top: Constants.kPadding16, bottom: Constants.kPadding16),
         child: Wrap(
+          runSpacing: Constants.kSize8,
           children: [
-            Row(
-              children: [
-                Expanded(child: Text(kCurrentDemand)),
-                Text("${recordPtpEntity?.hpaNumberEntity?.overDueAmount ?? 0}")
-              ],
-            ),
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(kOverDueDemand),
-                Text("${recordPtpEntity?.hpaNumberEntity?.overDueAmount ?? 0}")
-              ],
-            ),
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(kAIC),
-                Text("${recordPtpEntity?.hpaNumberEntity?.aic.toString()}")
-              ],
-            ),
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(kLegalCharges),
-                Text(
-                    "${recordPtpEntity?.hpaNumberEntity?.legalCharges.toString()}")
-              ],
-            ),
-            Row(
-              children: [
-                Text(kChequeReturnCharges),
-                Text(
-                    "${recordPtpEntity?.hpaNumberEntity?.chequeReturnCharges.toString()}")
-              ],
-            ),
-            Row(
-              children: [
-                Text(kVehicleReleaseCharges),
-                Text(
-                    "${recordPtpEntity?.hpaNumberEntity?.vehicleReleaseCharges.toString()}")
-              ],
-            ),
-            Row(
-              children: [
-                Text(kCashHandlingCharges),
-                Text(
-                    "${recordPtpEntity?.hpaNumberEntity?.cashHandlingCharges.toString()}")
-              ],
-            ),
+            OverDueDetailKeyValueWidget(keyString: kCurrentDemand, valueString: "${recordPtpEntity?.hpaNumberEntity?.overDueAmount ?? 0}"),
+            OverDueDetailKeyValueWidget(keyString: kOverDueDemand, valueString: "${recordPtpEntity?.hpaNumberEntity?.overDueAmount ?? 0}"),
+            OverDueDetailKeyValueWidget(keyString: kAIC, valueString: "${recordPtpEntity?.hpaNumberEntity?.aic.toString()}"),
+            OverDueDetailKeyValueWidget(keyString: kLegalCharges, valueString: "${recordPtpEntity?.hpaNumberEntity?.chequeReturnCharges.toString()}"),
+            OverDueDetailKeyValueWidget(keyString: kChequeReturnCharges, valueString: "${recordPtpEntity?.hpaNumberEntity?.overDueAmount ?? 0}"),
+            OverDueDetailKeyValueWidget(keyString: kVehicleReleaseCharges, valueString: "${recordPtpEntity?.hpaNumberEntity?.vehicleReleaseCharges.toString()}"),
+            OverDueDetailKeyValueWidget(keyString: kCashHandlingCharges, valueString: "${recordPtpEntity?.hpaNumberEntity?.cashHandlingCharges.toString()}"),
           ],
         ),
       ),
+    );
+  }
+}
+
+class OverDueDetailKeyValueWidget extends StatelessWidget {
+  const OverDueDetailKeyValueWidget({super.key, this.keyString, this.valueString});
+  final String? keyString;
+  final String? valueString;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(child: Text(
+            keyString ?? "",
+          style: AppFonts.georamaRegular12,
+        ),
+        ),
+        Text(
+            valueString ?? "",
+          style: AppFonts.georamaRegular12.copyWith(fontWeight: FontWeight.w700),
+        )
+      ],
     );
   }
 }

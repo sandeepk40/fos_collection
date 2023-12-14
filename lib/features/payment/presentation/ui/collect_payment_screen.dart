@@ -358,23 +358,23 @@ class AccountInfoWidget extends StatelessWidget {
           Row(
             children: [
               Text(kAmountOverdue),
-              Text("${recordPtpEntity?.hpaNumberEntity?.overDueAmount}")
+              Text("${recordPtpEntity?.hpaNumberEntity?.overDueAmount ?? 0}")
             ],
           ),
           Row(
             children: [
               Text(kCurrentDemand),
-              Text("1200")
+              Text("${recordPtpEntity?.hpaSearchEntity?.currentDemand ?? 0}")
             ],
           ), Row(
             children: [
               Text(kAIC),
-              Text("400")
+              Text("${recordPtpEntity?.hpaSearchEntity?.amount ?? 0}")
             ],
           ), Row(
             children: [
               Text(kLegalCharges),
-              Text("5000")
+              Text("${recordPtpEntity?.hpaSearchEntity?.amount ?? 0}")
             ],
           ), Row(
             children: [

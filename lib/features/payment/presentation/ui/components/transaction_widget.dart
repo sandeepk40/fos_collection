@@ -6,8 +6,10 @@ import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
 import 'package:flutter/material.dart';
+import "package:localization/localization.dart";
 
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../domain/entities/denomination_entity.dart";
 import "../../../domain/entities/transaction_type_entity.dart";
 
@@ -175,10 +177,15 @@ class _TransactionRowState extends State<_TransactionRow> {
                 semanticLabel: "deleteButton",
               ),
               onPressed: () {
-                widget.onDeletePressed.call(widget.transactionTypeEntity.name);
+               _onDeleteButtonPopup();
               },
             ),
           ),
+          GestureDetector(
+            onTap: (){
+              _onDeleteButtonPopup();
+            },
+            child:
           Padding(
             padding: EdgeInsets.only(top: 8, bottom: 8, right: Constants.kPadding24),
             child: Text(
@@ -187,6 +194,7 @@ class _TransactionRowState extends State<_TransactionRow> {
                 color: context.getColor(AppColor.secondary_blue),
               ),
             ),
+          ),
           )
         ])
       } else
@@ -242,5 +250,35 @@ class _TransactionRowState extends State<_TransactionRow> {
       ),
     ]);
     ;
+  }
+
+  void _onDeleteButtonPopup() {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return CustomDialogBoxWidget(
+          key: ValueKey("k_DialogBoxWidget_OnBackPress"),
+          title: kAlert,
+          subTitle: RichText(
+            textAlign: TextAlign.center,
+            text: TextSpan(
+                text: kDoyouWantToDeleteRecord,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontSize: Constants.kSize14,
+                    color: context.getColor(AppColor.primary_black))),
+          ),
+          primaryButtonTitle: getTranslated(context, "ok_text"),
+          onPrimaryButtonClick: () {
+            Navigator.of(context).pop();
+            widget.onDeletePressed.call(widget.transactionTypeEntity.name);
+            },
+          isCloseButtonVisible: true,
+          onCloseButtonClick: () {
+            Navigator.of(context).pop();
+          },
+        );
+      },
+      barrierDismissible: false,
+    );
   }
 }

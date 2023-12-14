@@ -1,11 +1,15 @@
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
 import 'package:flutter/material.dart';
+import "package:localization/localization.dart";
 
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../domain/entities/denomination_entity.dart";
 
 class DenominationWidget extends StatelessWidget {
@@ -182,7 +186,7 @@ class _DenominationRowState extends State<_DenominationRow> {
                     semanticLabel: "deleteButton",
                   ),
                   onPressed: () {
-                    widget.onDeletePressed.call(widget.denominationEntity.value);
+                    _onDeleteButtonPopup();
                   },
                 ),
               ),
@@ -197,6 +201,34 @@ class _DenominationRowState extends State<_DenominationRow> {
           SizedBox(height: Constants.kSize80,),
 
         ]);;
+  }
+  void _onDeleteButtonPopup() {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return CustomDialogBoxWidget(
+          key: ValueKey("k_DialogBoxWidget_OnBackPress"),
+          title: kAlert,
+          subTitle: RichText(
+            textAlign: TextAlign.center,
+            text: TextSpan(
+                text: kDoyouWantToDeleteRecord,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontSize: Constants.kSize14,
+                    color: context.getColor(AppColor.primary_black))),
+          ),
+          primaryButtonTitle: getTranslated(context, "ok_text"),
+          onPrimaryButtonClick: () {
+            Navigator.of(context).pop();
+            widget.onDeletePressed.call(widget.denominationEntity.value);          },
+          isCloseButtonVisible: true,
+          onCloseButtonClick: () {
+            Navigator.of(context).pop();
+          },
+        );
+      },
+      barrierDismissible: false,
+    );
   }
 }
 

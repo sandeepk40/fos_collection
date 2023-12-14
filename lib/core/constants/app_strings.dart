@@ -270,6 +270,7 @@ const String kDDNumber = "DD number";
 const String kChequeDate = "Cheque date";
 const String kDdDate = "DD date";
 const String kIFSCCode = "IFSC Code";
+const String kDoyouWantToDeleteRecord = "Do you want to delete this record?";
 
 //Address Types:
 const String kOfficeAddressType = "OFFICE";

@@ -143,6 +143,16 @@ class CollectPaymentBloc
     List<CollectionPaymentFieldError>? listCollectionPaymentFieldError = [];
     bool isDataValid = true;
 
+    if (paymentEntity.transactionList != null &&
+        paymentEntity.transactionList?.isNotEmpty == true) {
+      for (var i = 0; i < paymentEntity.transactionList!.length; i++) {
+        if (paymentEntity.transactionList![i].value == 0) {
+          isDataValid = false;
+          break;
+        }
+      }
+    }
+
     String accountNumber = paymentEntity.accountNumber ?? "";
     if (accountNumber.isNotEmpty && accountNumber.length > kMaxLength16) {
       isDataValid = false;

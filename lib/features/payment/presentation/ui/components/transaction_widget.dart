@@ -13,7 +13,7 @@ import "../../../domain/entities/transaction_type_entity.dart";
 
 class TransactionWidget extends StatelessWidget {
   late List<TransactionType>? transactionList;
-  Function(int, TransactionType) onValueChanged;
+  Function onValueChanged;
   Function(String) onDeletePressed;
   Function(String) onAddPressed;
   String accountType;
@@ -46,14 +46,26 @@ class TransactionWidget extends StatelessWidget {
           physics: ScrollPhysics(),
           itemCount: transactionList!.length,
           itemBuilder: (context, index) {
+            List<String> filterList = index != 0
+                ? list.where((element) {
+                    // Check if the element is not present in the transactionList
+                    return transactionList?.any((transactionType) =>
+                            transactionType.name == element) !=
+                        true;
+                  }).toList()
+                : list;
+            if (index != 0) {
+              filterList.insert(
+                  0, transactionList![transactionList!.length - 1].name);
+            }
             return _TransactionRow(
               key: ValueKey(index),
               index: index,
               transactionTypeEntity: transactionList![index],
               insurancelist: insuranceList,
-              list: list,
-              onValueChanged: (idx, value) {
-                onValueChanged(idx, value);
+              list: filterList,
+              onValueChanged: () {
+                onValueChanged.call();
               },
               onDeletePressed: (value) {
                 onDeletePressed(value);
@@ -89,7 +101,11 @@ class TransactionWidget extends StatelessWidget {
                 child: TextButton(
                   key: ValueKey("addNewDenominationItem"),
                   onPressed: () {
-                    onAddPressed(list[transactionList!.length]);
+                    List<String> filterList = list;
+                    transactionList!.forEach((element) {
+                      filterList.remove(element.name);
+                    });
+                    onAddPressed(filterList.first);
                   },
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.end,
@@ -121,7 +137,7 @@ class TransactionWidget extends StatelessWidget {
 
 class _TransactionRow extends StatefulWidget {
   TransactionType transactionTypeEntity;
-  Function(int, TransactionType) onValueChanged;
+  Function onValueChanged;
   Function(String) onDeletePressed;
   List<String> list;
   List<String> insurancelist;
@@ -150,9 +166,9 @@ class _TransactionRowState extends State<_TransactionRow> {
     amountController = TextEditingController();
     amountController.text = "0";
     amountController.addListener(() {
-      if (amountController.text.isNotEmpty) {
-        widget.transactionTypeEntity.name = widget.list[widget.index];
-      }
+      widget.transactionTypeEntity.value =
+          int.tryParse(amountController.text) ?? 0;
+      widget.onValueChanged.call();
     });
   }
 
@@ -163,7 +179,8 @@ class _TransactionRowState extends State<_TransactionRow> {
         Row(children: [
           Expanded(
             child: Padding(
-              padding: EdgeInsets.only(left: Constants.kPadding16, right: Constants.kSize8),
+              padding: EdgeInsets.only(
+                  left: Constants.kPadding16, right: Constants.kSize8),
               child: Text(
                 "${kTransactionType} ${widget.index + 1}",
                 style: AppFonts.georamaSemiBold16.copyWith(
@@ -185,8 +202,7 @@ class _TransactionRowState extends State<_TransactionRow> {
             },
           ),
           Padding(
-            padding:
-                EdgeInsets.only(right: Constants.kPadding24),
+            padding: EdgeInsets.only(right: Constants.kPadding24),
             child: Text(
               kDelete,
               style: AppFonts.georamaMedium14.copyWith(
@@ -237,6 +253,7 @@ class _TransactionRowState extends State<_TransactionRow> {
         height: Constants.kSize40,
       ),
       OutlinedTextFieldWidgetV2(
+        keyBoardType: TextInputType.number,
         hintText: "",
         labelText: kAmount,
         textEditingController: amountController,

@@ -224,17 +224,10 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                   "",
                               transactionList:
                                   state.paymentEntity?.transactionList ?? [],
-                              onValueChanged: (index, entity) {
-                                state.paymentEntity?.transactionList?[index] =
-                                    entity;
+                              onValueChanged: () {
                                 context
                                     .read<CollectPaymentBloc>()
-                                    .add(CollectPaymentFieldChangeEvent(
-                                      selectField:
-                                          CollectPaymentEnum.transactionList,
-                                      transactionList:
-                                          state.paymentEntity?.transactionList,
-                                    ));
+                                    .add(CollectPaymentFieldChangeEvent());
                               },
                               onDeletePressed: (value) {
                                 state.paymentEntity?.transactionList
@@ -250,7 +243,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                               },
                               onAddPressed: (value) {
                                 state.paymentEntity?.transactionList
-                                    ?.add(TransactionType("", 0, ""));
+                                    ?.add(TransactionType(value, 0, ""));
                                 context
                                     .read<CollectPaymentBloc>()
                                     .add(CollectPaymentFieldChangeEvent(
@@ -569,9 +562,7 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
       BuildContext context, CollectPaymentEnum collectPaymentEnum, String value,
       {bool checkValidation = false}) {
     context.read<CollectPaymentBloc>().add(CollectPaymentFieldChangeEvent(
-        selectField: collectPaymentEnum,
-        selectedFieldValue: value,
-        checkValidation: checkValidation));
+        selectField: collectPaymentEnum, selectedFieldValue: value));
   }
 
   @override

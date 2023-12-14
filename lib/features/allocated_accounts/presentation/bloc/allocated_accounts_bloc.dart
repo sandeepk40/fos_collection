@@ -4,7 +4,6 @@ import "package:bloc/bloc.dart";
 import "package:url_launcher/url_launcher.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
-import "../../../account_details/data/model/online_call_response_model.dart";
 import "../../../account_filter/data/datasource/local/allocated_accounts_filters_db_datasource.dart";
 import "../../../account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
 import "../../../account_filter/data/repository_imp/allocated_accounts_filters_repository_impl.dart";
@@ -13,7 +12,10 @@ import "../../../account_filter/domain/repositories/allocated_accounts_filters_r
 import "../../allocated_accounts_constants.dart";
 import "../../data/datasource/local/allocated_accounts_db_datasource.dart";
 import "../../data/datasource/remote/allocated_account_api.dart";
+import "../../data/datasource/remote/online_call_api.dart";
+import "../../data/model/online_call_model/online_call_response_model.dart";
 import "../../data/repository_imp/allocated_accounts_repository_impl.dart";
+import "../../data/repository_imp/online_call_repository_impl.dart";
 import "../../domain/entities/allocated_account_entity.dart";
 import "../../domain/entities/allocated_account_request_entity.dart";
 import "../../domain/entities/filter_category_entity.dart";
@@ -23,6 +25,8 @@ import "../../../../network/network_service.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
+import "../../domain/repositories/online_call_repository.dart";
+
 part "allocated_accounts_event.dart";
 part "allocated_accounts_state.dart";
 
@@ -30,6 +34,7 @@ class AllocatedAccountsBloc
     extends Bloc<AllocatedAccountsEvent, AllocatedAccountsWithFilterDataState> {
   late AllocatedAccountsRepository accountListingRepository;
   late AllocatedAccountsFiltersRepository filterRepository;
+  late OnlineCallRepository onlineCallRepository;
 
   int currentPage = 1;
   int totalAllocatedAccounts = 0;
@@ -44,9 +49,14 @@ class AllocatedAccountsBloc
 
   AllocatedAccountsBloc(
       [AllocatedAccountsRepository? accountListingRepo,
-      AllocatedAccountsFiltersRepository? filterRepositoryRepo])
+      AllocatedAccountsFiltersRepository? filterRepositoryRepo,
+      OnlineCallRepository? onlineCallRepo])
       : super(AllocatedAccountsWithFilterDataState(
             status: AllocatedAccountsStatus.initial)) {
+    onlineCallRepository = onlineCallRepo ??
+        OnlineCallRepositoryImpl(
+            networkInfo: NetworkConnectivityInfo(),
+            onlineCallApi: OnlineCallApi(CollectionNetworkClient().dio));
     accountListingRepository = accountListingRepo ??
         AllocatedAccountsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
@@ -110,7 +120,7 @@ class AllocatedAccountsBloc
           emit, AllocatedAccountsStatus.contactListBottomSheet);
     } else {
       emit(state.copyWith(
-          errorMessage: noContactDetailFound,
+          message: noContactDetailFound,
           status: AllocatedAccountsStatus.noDataFound));
     }
   }
@@ -132,12 +142,12 @@ class AllocatedAccountsBloc
       var parsedUrl = Uri.parse(kPhoneCallAction + contactNumber);
       await launchUrl(parsedUrl);
     } else {
-      if(loggedInUserMobileNumber!.isNotEmpty){
-        await _onlineCallClick(contactNumber,loggedInUserMobileNumber!, emit);
-      }else{
+      if (loggedInUserMobileNumber!.isNotEmpty) {
+        await _onlineCallClick(contactNumber, loggedInUserMobileNumber!, emit);
+      } else {
         _updateFilterAndAllocatedAccountsData(
             emit,
-            errorMessage: noAgentDetailFound,
+            message: noAgentDetailFound,
             AllocatedAccountsStatus.noDataFound);
       }
     }
@@ -147,11 +157,13 @@ class AllocatedAccountsBloc
       Emitter<AllocatedAccountsWithFilterDataState> emit) async {
     _updateFilterAndAllocatedAccountsData(
         emit, AllocatedAccountsStatus.callFunctionLoading);
-    callResponseModel = await accountListingRepository.requestOnlineCall(
+    callResponseModel = await onlineCallRepository.requestOnlineCall(
         customerNumber: customerNumber, agentNumber: agentNumber);
     if (callResponseModel?.status?.toLowerCase() != error) {
       _updateFilterAndAllocatedAccountsData(
-          emit, AllocatedAccountsStatus.success);
+          emit,
+          message: kCallPlaced,
+          AllocatedAccountsStatus.callApiSuccess);
     } else {
       _updateFilterAndAllocatedAccountsData(
           emit, AllocatedAccountsStatus.callFailure);
@@ -292,7 +304,7 @@ class AllocatedAccountsBloc
       {bool isSearchEnabled = false,
       String searchText = "",
       String contactNumber = "",
-      String errorMessage = ""}) async {
+      String message = ""}) async {
     FilterCategoryEntity listItemSort = FilterCategoryEntity(
         categoryName: AllocatedAccountsConstants.kSortBy,
         filterCategoryType: FilterCategoryType.sort);
@@ -325,7 +337,7 @@ class AllocatedAccountsBloc
         contactNumber: contactNumber,
         contactNumberListEntity: contactNumberListEntity,
         onlineCallResponseModel: callResponseModel,
-        errorMessage: errorMessage));
+        message: message));
   }
 
   void _updateMasterFilterListFromCollectionChips(

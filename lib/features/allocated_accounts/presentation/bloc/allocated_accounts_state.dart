@@ -7,6 +7,7 @@ enum AllocatedAccountsStatus {
   filterSearchLoading,
   searchStarted,
   callFunctionLoading,
+  callApiSuccess,
   contactListBottomSheet,
   callFailure,
   noDataFound,
@@ -73,7 +74,7 @@ class AllocatedAccountsWithFilterDataState extends AllocatedAccountsState {
       this.totalAllocatedAccounts = 0,
       this.searchText = "",
       this.contactNumber = "",
-      this.errorMessage = "",
+      this.message = "",
       this.isSearched = false,
       this.contactNumberListEntity = const [],
       this.onlineCallResponseModel,
@@ -88,7 +89,7 @@ class AllocatedAccountsWithFilterDataState extends AllocatedAccountsState {
   final bool isSearched;
   final String searchText;
   final String? contactNumber;
-  final String? errorMessage;
+  final String? message;
   final List<ContactNumberEntity> contactNumberListEntity;
   final AllocatedAccountsStatus status;
   final OnlineCallResponseModel? onlineCallResponseModel;
@@ -104,7 +105,7 @@ class AllocatedAccountsWithFilterDataState extends AllocatedAccountsState {
       bool? isSearched,
       String? searchText,
       String? contactNumber,
-      String? errorMessage,
+      String? message,
       List<ContactNumberEntity>? contactNumberListEntity,
       OnlineCallResponseModel? onlineCallResponseModel,
       AllocatedAccountsStatus? status}) {
@@ -121,7 +122,7 @@ class AllocatedAccountsWithFilterDataState extends AllocatedAccountsState {
         isSearched: isSearched ?? this.isSearched,
         searchText: searchText ?? this.searchText,
         contactNumber: contactNumber ?? this.contactNumber,
-        errorMessage: errorMessage ?? this.errorMessage,
+        message: message ?? this.message,
         contactNumberListEntity:
             contactNumberListEntity ?? this.contactNumberListEntity,
         onlineCallResponseModel:
@@ -141,7 +142,7 @@ class AllocatedAccountsWithFilterDataState extends AllocatedAccountsState {
         isSearched,
         searchText,
         contactNumber,
-        errorMessage,
+        message,
         contactNumberListEntity,
         onlineCallResponseModel,
         status

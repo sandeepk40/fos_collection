@@ -1,13 +1,8 @@
-import "package:database/leads/leads_database_connector.dart";
 
 import "../../../../core/collection_enums.dart";
-import "../../../../core/constants/app_constants.dart";
 import "../../../../core/extensions/enum_extensions.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../../core/utils/date_time_helper.dart";
-import "../../../account_details/data/datasource/remote/online_call_api.dart";
-import "../../../account_details/data/model/online_call_request_model.dart";
-import "../../../account_details/data/model/online_call_response_model.dart";
 import "../../allocated_accounts_constants.dart";
 import "../datasource/local/allocated_accounts_db_datasource.dart";
 import "../datasource/remote/allocated_account_api.dart";
@@ -26,17 +21,13 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
   final NetworkConnectivityInfo networkInfo;
   final AllocatedAccountsDbDataSource accountListingDbDataSource;
   late final AllocatedAccountApi _allocatedAccountApi;
-  late final OnlineCallApi _onlineCallApi;
 
   AllocatedAccountsRepositoryImpl(
       {required this.networkInfo,
       required this.accountListingDbDataSource,
-      AllocatedAccountApi? allocatedAccountApi,
-      OnlineCallApi? onlineCallApi}) {
+      AllocatedAccountApi? allocatedAccountApi}) {
     _allocatedAccountApi = allocatedAccountApi ??
         AllocatedAccountApi(CollectionNetworkClient().dio);
-    _onlineCallApi =
-        onlineCallApi ?? OnlineCallApi(CollectionNetworkClient().dio);
   }
 
   AllocatedAccountDataEntity fetchAllocatedAccountListingOffline(
@@ -226,32 +217,5 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                     invalidContactNumber: e.invalidContactNumber))
                 .toList()))
         .toList();
-  }
-
-  @override
-  Future<OnlineCallResponseModel> requestOnlineCall(
-      {String? customerNumber, String? agentNumber}) async {
-    if (await networkInfo.isConnected() == false) {
-      return OnlineCallResponseModel();
-    }
-    try {
-      final OnlineCallRequestModel requestModel = OnlineCallRequestModel(
-        agent_number:
-            agentNumber!.length == 10 ? "+91$agentNumber" : agentNumber,
-        customer_number: customerNumber?.length == 10
-            ? "+91${customerNumber ?? ""}"
-            : customerNumber ?? "",
-      );
-      OnlineCallResponseModel response = await _onlineCallApi.requestOnlineCall(
-          onlineCallRequestModel: requestModel);
-      switch (checkResponseStatus(response.status ?? "".toLowerCase())) {
-        case APIStatus.success:
-          return response;
-        case APIStatus.failure:
-          return response;
-      }
-    } catch (e) {
-      return OnlineCallResponseModel();
-    }
   }
 }

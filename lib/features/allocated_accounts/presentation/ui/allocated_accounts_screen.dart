@@ -123,8 +123,9 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
         context.showSnackBarView(
             state.onlineCallResponseModel?.messages?.first ?? "Error");
       }
-      if (state.status == AllocatedAccountsStatus.noDataFound) {
-        context.showSnackBarView(state.errorMessage.toString());
+      if (state.status == AllocatedAccountsStatus.noDataFound ||
+          state.status == AllocatedAccountsStatus.callApiSuccess) {
+        context.showSnackBarView(state.message.toString());
       }
       if (state.status == AllocatedAccountsStatus.contactListBottomSheet) {
         showContactListBottomSheet(context, state.contactNumberListEntity);
@@ -273,8 +274,8 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                 ],
               ),
               Visibility(
-                visible: state.status ==
-                    AllocatedAccountsStatus.callFunctionLoading,
+                visible:
+                    state.status == AllocatedAccountsStatus.callFunctionLoading,
                 child: TransparentLoaderWidget(),
               ),
             ],

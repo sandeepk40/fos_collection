@@ -82,31 +82,38 @@ class TransactionWidget extends StatelessWidget {
             );
           },
         ),
-        (accountType.contains(kAutofin) && (transactionList?.length ?? 0)<list.length)? Padding(
-          padding: const EdgeInsets.only(bottom: Constants.kSize16),
-          child: TextButton(
-            key: ValueKey("addNewDenominationItem"),
-            onPressed: () {
-              onAddPressed(list[transactionList!.length]);
-            },
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                Icon(
-                  FOSIcons.plus_icon,
-                  size: Constants.kSize14,
-                  color: context.getColor(AppColor.secondary_blue),
+        (accountType.contains(kAutofin) &&
+                (transactionList?.length ?? 0) < list.length)
+            ? Padding(
+                padding: const EdgeInsets.only(bottom: Constants.kSize16),
+                child: TextButton(
+                  key: ValueKey("addNewDenominationItem"),
+                  onPressed: () {
+                    onAddPressed(list[transactionList!.length]);
+                  },
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Icon(
+                        FOSIcons.plus_icon,
+                        size: Constants.kSize14,
+                        color: context.getColor(AppColor.secondary_blue),
+                      ),
+                      Text(
+                        "  ${kAdd}",
+                        style: AppFonts.georamaMedium14.copyWith(
+                            color: context.getColor(AppColor.secondary_blue)),
+                      ),
+                      SizedBox(
+                        width: Constants.kSize16,
+                      )
+                    ],
+                  ),
                 ),
-                Text(
-                  "  ${kAdd}",
-                  style: AppFonts.georamaMedium14.copyWith(
-                      color: context.getColor(AppColor.secondary_blue)),
-                ),
-                SizedBox(width: Constants.kSize16,)
-              ],
-            ),
-          ),
-        ) : SizedBox(height: 0,),
+              )
+            : SizedBox(
+                height: 0,
+              ),
       ]),
     );
   }
@@ -120,6 +127,7 @@ class _TransactionRow extends StatefulWidget {
   List<String> insurancelist;
 
   int index;
+
   _TransactionRow(
       {super.key,
       required this.index,
@@ -155,35 +163,33 @@ class _TransactionRowState extends State<_TransactionRow> {
         Row(children: [
           Expanded(
             child: Padding(
-              padding: EdgeInsets.only(left: Constants.kPadding16, right: 8),
+              padding: EdgeInsets.only(left: Constants.kPadding16, right: Constants.kSize8),
               child: Text(
                 "${kTransactionType} ${widget.index + 1}",
                 style: AppFonts.georamaSemiBold16.copyWith(
-                  color: context.getColor(AppColor.secondary_blue),
+                  color: context.getColor(AppColor.primary_dark_black),
                 ),
               ),
             ),
           ),
-          Padding(
-            padding: EdgeInsets.only(top: Constants.kPadding2, right: Constants.kPadding2),
-            child: IconButton(
-              key: ValueKey("k_delete_button"),
-              icon: Icon(
-                FOSIcons.delete,
-                size: Constants.kSize18,
-                color: Colors.blue,
-                semanticLabel: "deleteButton",
-              ),
-              onPressed: () {
-                widget.onDeletePressed.call(widget.transactionTypeEntity.name);
-              },
+          IconButton(
+            key: ValueKey("k_delete_button"),
+            icon: Icon(
+              FOSIcons.delete,
+              size: Constants.kSize18,
+              color: Colors.blue,
+              semanticLabel: "deleteButton",
             ),
+            onPressed: () {
+              widget.onDeletePressed.call(widget.transactionTypeEntity.name);
+            },
           ),
           Padding(
-            padding: EdgeInsets.only(top: 8, bottom: 8, right: Constants.kPadding24),
+            padding:
+                EdgeInsets.only(right: Constants.kPadding24),
             child: Text(
-              kAdd,
-              style: AppFonts.georamaSemiBold16.copyWith(
+              kDelete,
+              style: AppFonts.georamaMedium14.copyWith(
                 color: context.getColor(AppColor.secondary_blue),
               ),
             ),

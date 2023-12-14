@@ -54,7 +54,8 @@ class CollectPaymentBloc
     final List<String> result =
         await paymentRepository.getNEFTCodeMasterResponse(event.ifscCode);
     if (result.isNotEmpty) {
-      paymentEntity.bankName = "HDFC Mandal Branch";
+      paymentEntity.bankName = "HDFC Bank";
+      paymentEntity.branchName = "HDFC Mandal Branch";
       _checkValidationsAndEmit(isValidIfsc: true);
     } else {
       _checkValidationsAndEmit(isValidIfsc: false);
@@ -179,9 +180,11 @@ class CollectPaymentBloc
 
     if (paymentEntity.ifsc?.isNotEmpty == true && !isValidIfsc) {
       isDataValid = false;
-      collectionPaymentFieldError = CollectionPaymentFieldError(
-          errorMessage: kIfscCodeNotValid,
-          collectPaymentEnum: CollectPaymentEnum.ifsc);
+      if (paymentEntity.ifsc?.length == 11) {
+        collectionPaymentFieldError = CollectionPaymentFieldError(
+            errorMessage: kIfscCodeNotValid,
+            collectPaymentEnum: CollectPaymentEnum.ifsc);
+      }
     }
 
     emit(state.copyWith(

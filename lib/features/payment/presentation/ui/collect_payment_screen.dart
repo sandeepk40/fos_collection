@@ -217,7 +217,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                             ),
                             TransactionWidget(
                               accountType: state.paymentEntity?.recordPtpEntity
-                                      ?.hpaSearchEntity?.accountType ??
+                                      .hpaSearchEntity?.accountType ??
                                   "",
                               transactionList:
                                   state.paymentEntity?.transactionList ?? [],
@@ -259,8 +259,8 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                               },
                             ),
                             Padding(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: Constants.kPadding16),
+                              padding: const EdgeInsets.only(
+                                  right: Constants.kPadding16, left: Constants.kPadding16),
                               child: Divider(
                                 thickness: kValueOne,
                                 color: context
@@ -620,6 +620,8 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
                 context
                     .read<CollectPaymentBloc>()
                     .add(SearchIfscCodeEvent(value));
+              } else {
+                collectPaymentDataState.paymentEntity?.bankName = "";
               }
             }),
         Padding(
@@ -628,7 +630,7 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
               right: Constants.kPadding20,
               top: Constants.kSize2),
           child: Text(
-            bankNameTextcontroller.text,
+            collectPaymentDataState.paymentEntity?.bankName ?? "",
             style: AppFonts.georamaRegular12
                 .copyWith(color: context.getColor(AppColor.primary_grey)),
           ),

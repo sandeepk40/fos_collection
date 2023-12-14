@@ -1,5 +1,7 @@
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
@@ -29,7 +31,7 @@ class DenominationWidget extends StatelessWidget {
             children: [
               Expanded(
                 child: Padding(
-                padding: const EdgeInsets.all(Constants.kPadding16),
+                padding: const EdgeInsets.only(right: Constants.kPadding16,left: Constants.kPadding16, top: Constants.kPadding16),
                 child: Text(
                   kDenominationDetails, style: AppFonts.georamaRegular14,),
         ),
@@ -70,22 +72,30 @@ class DenominationWidget extends StatelessWidget {
                 );
             },
           ),
-          Align(
-            alignment: Alignment.centerRight,
-            child: Padding(
-              padding: const EdgeInsets.all(Constants.kPadding8),
-              child: TextButton(
-                key: ValueKey("addNewDenominationItem"),
-                onPressed: () {
-                  onAddPressed(list[denominationList!.length]);
-                },
-                child: Text(
-                  kPlusAdd,
-                  style: TextStyle(
-                      color: Colors.lightBlue,
-                      fontFamily: AppFonts.georamaMedium12.fontFamily,
-                      fontSize: AppFonts.georamaRegular16.fontSize),
-                ),
+          Padding(
+            padding: const EdgeInsets.only(bottom: Constants.kSize16),
+            child: TextButton(
+              key: ValueKey("addNewDenominationItem"),
+              onPressed: () {
+                onAddPressed(list[denominationList!.length]);
+              },
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Icon(
+                    FOSIcons.plus_icon,
+                    size: Constants.kSize14,
+                    color: context.getColor(AppColor.secondary_blue),
+                  ),
+                  Text(
+                    "  ${kAdd}",
+                    style: AppFonts.georamaMedium14.copyWith(
+                        color: context.getColor(AppColor.secondary_blue)),
+                  ),
+                  SizedBox(
+                    width: Constants.kSize16,
+                  )
+                ],
               ),
             ),
           ),

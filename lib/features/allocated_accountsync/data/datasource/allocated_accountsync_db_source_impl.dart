@@ -17,6 +17,8 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
         Realm(Configuration.local(
           [
             AllocatedAccountDB.schema,
+            ContactNumberListDB.schema,
+            ContactAddressListDB.schema
           ],
           schemaVersion: databaseSchemaVersion,
         ));

@@ -8,6 +8,7 @@ import "package:fos_collection/features/account_details/domain/entities/customer
 import "package:fos_collection/features/account_details/domain/entities/guarantor_entity.dart";
 import "package:fos_collection/features/account_details/domain/repositories/account_details_repository.dart";
 import "package:fos_collection/features/account_details/presentation/bloc/account_details_bloc.dart";
+import "package:fos_collection/features/allocated_accounts/domain/repositories/online_call_repository.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
@@ -16,11 +17,14 @@ import "package:network/utils/connectivity_info.dart";
 class MockAccountDetailsRepository extends Mock
     implements AccountDetailsRepository {}
 
+class MockOnlineCallRepository extends Mock implements OnlineCallRepository{}
+
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {}
 
 void main() {
   late MockAccountDetailsRepository mockAccountDetailsRepository;
+  late MockOnlineCallRepository mockOnlineCallRepository;
   late AccountDetailsBloc accountDetailsBloc;
   late AccountDetailsEntity accountDetailsEntity;
 
@@ -161,7 +165,8 @@ void main() {
 
   setUp(() {
     mockAccountDetailsRepository = MockAccountDetailsRepository();
-    accountDetailsBloc = AccountDetailsBloc(mockAccountDetailsRepository);
+    mockOnlineCallRepository = MockOnlineCallRepository();
+    accountDetailsBloc = AccountDetailsBloc(mockAccountDetailsRepository,mockOnlineCallRepository);
     accountDetailsEntity = getAccountDetails();
     accountDetailsEntity = accountDetailsEntity.copyWith(
         accordionsEntity: accountDetailsEntity.getAccordions());

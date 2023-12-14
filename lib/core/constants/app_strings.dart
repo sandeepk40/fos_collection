@@ -386,3 +386,5 @@ const String kQuickUtilities = "Quick Utilities";
 
 const String error = "error";
 const String noContactDetailFound = "No contact details found for this account";
+const String noAgentDetailFound = "Agent mobile number is not found. Please check.";
+const String kCallPlaced = "Call successfully placed";

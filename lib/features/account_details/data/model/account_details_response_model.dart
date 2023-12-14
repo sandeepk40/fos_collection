@@ -47,6 +47,9 @@ class AccountDetailsData {
   @JsonKey(name: "loanAccountNumber", defaultValue: "")
   String? loanAccountNumber;
 
+  @JsonKey(name: "accountType", defaultValue: "")
+  String? accountType;
+
   @JsonKey(name: "primaryBorrower")
   PrimaryBorrower? primaryBorrower;
 
@@ -70,6 +73,7 @@ class AccountDetailsData {
 
   AccountDetailsData(
       {this.loanAccountNumber,
+        this.accountType,
       this.primaryBorrower,
       this.coBorrowers,
       this.loanDetails,

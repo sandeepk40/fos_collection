@@ -1,4 +1,8 @@
+import "package:network/endpoints/common/error_response.dart";
+import "package:network/utils/connectivity_info.dart";
+
 import "../../../../core/constants/app_strings.dart";
+import "../../../payment/data/model/receipt_number_res_model.dart";
 import "../datasource/ptp_mom_master_data_api.dart";
 import "../datasource/ptp_mom_master_data_db_source_impl.dart";
 import "../models/ptp_mom_config_collections_data_db.dart";
@@ -14,15 +18,19 @@ import "../models/ptp_mom_master_data_offline_resp.dart";
 class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
   late final PTPMOMMasterDataApi _ptpMomMasterDataApi;
   late final PTPMOMMasterDataDBSource _pTPMOMMasterDataDBSource;
+  late final NetworkConnectivityInfo _networkInfo;
 
-  PTPMOMMasterDataRepositoryImpl(
-      [PTPMOMMasterDataApi? ptpMomMasterDataApi,
-      PTPMOMMasterDataDBSource? pTPMOMMasterDataDBSource]) {
+  PTPMOMMasterDataRepositoryImpl([
+    PTPMOMMasterDataApi? ptpMomMasterDataApi,
+    PTPMOMMasterDataDBSource? pTPMOMMasterDataDBSource,
+    NetworkConnectivityInfo? networkInfo,
+  ]) {
     _ptpMomMasterDataApi = ptpMomMasterDataApi ??
-        PTPMOMMasterDataApi(
-            CollectionNetworkClient().dio); // CollectionNetworkClient().dio // DioHelper.getDioClientMockoon()
+        PTPMOMMasterDataApi(CollectionNetworkClient()
+            .dio); // CollectionNetworkClient().dio // DioHelper.getDioClientMockoon()
     _pTPMOMMasterDataDBSource =
         pTPMOMMasterDataDBSource ?? PTPMOMMasterDataDBSourceImpl();
+    _networkInfo = networkInfo ?? NetworkConnectivityInfo();
   }
 
   @override
@@ -151,9 +159,30 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
       ConfigurationsResponseListDataDB configDB = collectionDB.configListData
           .firstWhere((element) => element.configName == configName);
       return configDB.configValues
-              .map((e) => ConfigurationsDataCommonEntity(e))
-              .toList();
+          .map((e) => ConfigurationsDataCommonEntity(e))
+          .toList();
     }
     return [];
+  }
+
+  Future<Result<ReceiptNumberResponseModel>> getReceiptNumber(
+      {required String requestType}) async {
+    if (await _networkInfo.isConnected() == false) {
+      return Result.failure(ErrorResponse("", [noInternetConnection]));
+    }
+    try {
+      ReceiptNumberResponseModel response =
+          await _ptpMomMasterDataApi.getReceiptNumber(requestType: requestType);
+      switch (checkResponseStatus(response.status?.toLowerCase() ?? "")) {
+        case APIStatus.success:
+          return Result.success(response);
+        case APIStatus.failure:
+          ErrorResponse errorResponse =
+              ErrorResponse("", ["Something went wrong"]);
+          return Result.failure(errorResponse);
+      }
+    } catch (e) {
+      return Result.apiFailure(e);
+    }
   }
 }

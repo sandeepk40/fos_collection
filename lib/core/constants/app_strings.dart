@@ -264,6 +264,7 @@ const String kAccountHolderName = "Account holder name";
 const String kAccountNumber = "Account number";
 const String kConfirmAccountNumber = "Confirm account number";
 const String kCheque = "Cheque";
+const String kAutofin = "AUTOFIN";
 const String kDD = "DD";
 const String kCash = "Cash";
 const String kChequeNumber = "Cheque number";
@@ -424,6 +425,7 @@ const String kAdd_Address = "Add address";
 const String kQuickUtilities = "Quick Utilities";
 const String kRupees = "₹";
 const String kAccountNumberDoesNotMatched = "Account number does not matched";
+const String kIfscCodeNotValid = "IFSC code Not Valid";
 
 const String error = "error";
 const String noContactDetailFound = "No contact details found for this account";

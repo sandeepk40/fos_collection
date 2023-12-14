@@ -3,7 +3,6 @@ import "package:retrofit/http.dart";
 
 import "../../model/create_pay_in_slip_request_model.dart";
 import "../../model/create_pay_in_slip_response_model.dart";
-import "../../model/deposition_list_response_model.dart";
 part "create_pay_in_slip_api.g.dart";
 
 @RestApi()

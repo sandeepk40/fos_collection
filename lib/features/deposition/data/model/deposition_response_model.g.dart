@@ -1,14 +1,14 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'deposition_list_response_model.dart';
+part of 'deposition_response_model.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator
 // **************************************************************************
 
-DepositionListResponseModel _$DepositionListResponseModelFromJson(
+DepositionResponseModel _$DepositionResponseModelFromJson(
         Map<String, dynamic> json) =>
-    DepositionListResponseModel(
+    DepositionResponseModel(
       status: json['status'] as String? ?? '',
       depositionListData: json['data'] == null
           ? null
@@ -20,8 +20,8 @@ DepositionListResponseModel _$DepositionListResponseModelFromJson(
               json['errorMessages'] as Map<String, dynamic>),
     );
 
-Map<String, dynamic> _$DepositionListResponseModelToJson(
-        DepositionListResponseModel instance) =>
+Map<String, dynamic> _$DepositionResponseModelToJson(
+        DepositionResponseModel instance) =>
     <String, dynamic>{
       'status': instance.status,
       'data': instance.depositionListData,

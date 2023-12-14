@@ -8,11 +8,7 @@ enum DepositionStatus {
   none,
 }
 
-abstract class DepositionState extends Equatable {
-  const DepositionState();
-}
-
-class DepositionDataState extends DepositionState {
+class DepositionDataState extends Equatable {
   DepositionDataState copyWith({
     Key? key,
     final DepositionStatus? depositionState,

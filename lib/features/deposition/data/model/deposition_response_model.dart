@@ -1,9 +1,9 @@
 import "package:json_annotation/json_annotation.dart";
 import "package:network/endpoints/common/error_response.dart";
-part "deposition_list_response_model.g.dart";
+part "deposition_response_model.g.dart";
 
 @JsonSerializable()
-class DepositionListResponseModel {
+class DepositionResponseModel {
   @JsonKey(name: "status", defaultValue: "")
   late String status;
 
@@ -16,17 +16,17 @@ class DepositionListResponseModel {
   @JsonKey(name: "errorMessages")
   ErrorResponse? errorResponse;
 
-  DepositionListResponseModel({
+  DepositionResponseModel({
     required this.status,
     required this.depositionListData,
     this.errorCode = "",
     this.errorResponse,
   });
 
-  factory DepositionListResponseModel.fromJson(Map<String, dynamic> json) =>
-      _$DepositionListResponseModelFromJson(json);
+  factory DepositionResponseModel.fromJson(Map<String, dynamic> json) =>
+      _$DepositionResponseModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$DepositionListResponseModelToJson(this);
+  Map<String, dynamic> toJson() => _$DepositionResponseModelToJson(this);
 }
 
 @JsonSerializable()

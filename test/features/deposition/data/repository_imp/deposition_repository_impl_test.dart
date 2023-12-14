@@ -1,7 +1,7 @@
 import "package:dio/dio.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/deposition/data/datasource/remote/unbatched_deposition_api.dart";
-import "package:fos_collection/features/deposition/data/model/deposition_list_response_model.dart";
+import "package:fos_collection/features/deposition/data/model/deposition_response_model.dart";
 import "package:fos_collection/features/deposition/data/repository_imp/deposition_repository_impl.dart";
 import "package:fos_collection/features/deposition/domain/entities/unbatched_payment_entity.dart";
 import "package:mocktail/mocktail.dart";
@@ -35,9 +35,9 @@ void main() {
       });
 
   group("Get UnBatched payment list ", () {
-    DepositionListResponseModel getDepositionListRespModel() {
-      DepositionListResponseModel depositionListResponseModel =
-          DepositionListResponseModel(
+    DepositionResponseModel getDepositionListRespModel() {
+      DepositionResponseModel depositionListResponseModel =
+          DepositionResponseModel(
               status: "success",
               depositionListData: DepositionListData(
                   cashList: [
@@ -93,9 +93,8 @@ void main() {
     });
 
     test("Fetch Deposition list when Network is not connected", () async {
-      DepositionListResponseModel depositionListResponseModel =
-          DepositionListResponseModel(
-              status: "failure", depositionListData: null);
+      DepositionResponseModel depositionListResponseModel =
+          DepositionResponseModel(status: "failure", depositionListData: null);
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(false));
@@ -109,9 +108,8 @@ void main() {
     });
 
     test("Fetch Deposition list when API failure", () async {
-      DepositionListResponseModel depositionListResponseModel =
-          DepositionListResponseModel(
-              status: "failure", depositionListData: null);
+      DepositionResponseModel depositionListResponseModel =
+          DepositionResponseModel(status: "failure", depositionListData: null);
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));

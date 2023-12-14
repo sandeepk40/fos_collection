@@ -8,7 +8,7 @@ import "../../../../network/network_service.dart";
 import "../../domain/entities/unbatched_payment_entity.dart";
 import "../../domain/repositories/deposition_list_repository.dart";
 import "../datasource/remote/unbatched_deposition_api.dart";
-import "../model/deposition_list_response_model.dart";
+import "../model/deposition_response_model.dart";
 
 class DepositionRepositoryImpl extends DepositionUnBatchedPaymentRepository {
   final NetworkConnectivityInfo networkInfo;
@@ -27,7 +27,7 @@ class DepositionRepositoryImpl extends DepositionUnBatchedPaymentRepository {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
-      DepositionListResponseModel response =
+      DepositionResponseModel response =
           await _unBatchedDepositionApi.fetchUnBatchedPaymentsList();
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:

@@ -65,13 +65,14 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
     }
   }
 
-  void _handleDepositionFailure(Emitter<DepositionState> emit, Fail failure) {
+  void _handleDepositionFailure(
+      Emitter<DepositionDataState> emit, Fail failure) {
     emit(state.copyWith(
         depositionState: DepositionStatus.failure,
         errorMessage: failure.errorMessage ?? ""));
   }
 
-  void _handleDepositionSuccess(Emitter<DepositionState> emit,
+  void _handleDepositionSuccess(Emitter<DepositionDataState> emit,
       UnBatchedPaymentEntity depositionUnBatchedPaymentEntity) {
     UnBatchedPaymentEntity entity = depositionUnBatchedPaymentEntity;
     emit(state.copyWith(
@@ -80,7 +81,8 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
   }
 
   FutureOr<void> _onTapDepositionChipFilterTypeEvent(
-      OnTapDepositionChipFilterTypeEvent event, Emitter<DepositionState> emit) {
+      OnTapDepositionChipFilterTypeEvent event,
+      Emitter<DepositionDataState> emit) {
     emit(state.copyWith(
       depositionState: DepositionStatus.initial,
     ));
@@ -93,7 +95,7 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
 
   FutureOr<void> _confirmDepositionUnBatchedPaymentsEvent(
       ConfirmDepositionUnBatchedPaymentsEvent event,
-      Emitter<DepositionState> emit) async {
+      Emitter<DepositionDataState> emit) async {
     emit(state.copyWith(
       depositionState: DepositionStatus.initial,
     ));

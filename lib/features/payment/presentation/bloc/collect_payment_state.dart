@@ -9,27 +9,27 @@ class CollectPaymentDataState {
   CollectionPaymentEntity? paymentEntity;
   Key? key;
   bool? isSubmitEnable;
-  CollectionPaymentFieldError? collectionPaymentFieldError;
+  List<CollectionPaymentFieldError>? listCollectionPaymentFieldError;
 
   CollectPaymentDataState copyWith({
     Key? key,
     CollectionPaymentEntity? paymentEntity,
-    CollectionPaymentFieldError? collectionPaymentFieldError,
+    List<CollectionPaymentFieldError>? listCollectionPaymentFieldError,
     bool? isSubmitEnable,
   }) {
     return CollectPaymentDataState(
         key: key,
         paymentEntity: paymentEntity ?? this.paymentEntity,
         isSubmitEnable: isSubmitEnable ?? this.isSubmitEnable,
-        collectionPaymentFieldError: collectionPaymentFieldError);
+        listCollectionPaymentFieldError: listCollectionPaymentFieldError);
   }
 
   CollectPaymentDataState(
       {this.key,
       this.paymentEntity,
-      this.collectionPaymentFieldError,
+      this.listCollectionPaymentFieldError,
       this.isSubmitEnable = false});
 
   @override
-  List<Object?> get props => [key, paymentEntity, collectionPaymentFieldError];
+  List<Object?> get props => [key, paymentEntity, listCollectionPaymentFieldError];
 }

@@ -1,3 +1,5 @@
+import "dart:developer";
+
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
@@ -19,6 +21,7 @@ import "../../../record_ptp/domain/entities/record_ptp_entity.dart";
 import "../../../record_ptp/domain/entities/record_ptp_enums.dart";
 import "../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../../record_ptp/presentation/ui/record_ptp_screen.dart";
+import "../../domain/entities/collect_payment_entity.dart";
 import "../../domain/entities/collect_payment_enum.dart";
 import "../../domain/entities/denomination_entity.dart";
 import "../../domain/entities/transaction_type_entity.dart";
@@ -260,7 +263,8 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                             ),
                             Padding(
                               padding: const EdgeInsets.only(
-                                  right: Constants.kPadding16, left: Constants.kPadding16),
+                                  right: Constants.kPadding16,
+                                  left: Constants.kPadding16),
                               child: Divider(
                                 thickness: kValueOne,
                                 color: context
@@ -490,6 +494,36 @@ class PaymentCashWidgets extends StatelessWidget {
   }
 }
 
+bool fieldErrorExist(List<CollectionPaymentFieldError>? list,
+    CollectPaymentEnum collectPaymentEnum) {
+  bool isErrorExist = false;
+  if (list == null || list.isEmpty) {
+    return isErrorExist;
+  }
+  isErrorExist =
+      list.any((item) => item.collectPaymentEnum == collectPaymentEnum);
+  return isErrorExist;
+}
+
+String fieldErrorHelperText(List<CollectionPaymentFieldError>? list,
+    CollectPaymentEnum collectPaymentEnum) {
+  String errorMessage = "";
+  if (list == null || list.isEmpty) {
+    return "";
+  }
+  CollectionPaymentFieldError? collectionPaymentFieldError;
+  try {
+    collectionPaymentFieldError = list
+        .firstWhere((item) => item.collectPaymentEnum == collectPaymentEnum);
+  } catch (e) {
+    log("Item not found in the list");
+  }
+  errorMessage = collectionPaymentFieldError != null
+      ? collectionPaymentFieldError.errorMessage
+      : "";
+  return errorMessage;
+}
+
 class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
   String subDispositionType;
   CollectPaymentDataState collectPaymentDataState;
@@ -559,29 +593,27 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
           textEditingController: accountHolderNameTextController,
         ),
         OutlinedTextFieldWidgetV2(
+          isError: fieldErrorExist(
+              collectPaymentDataState.listCollectionPaymentFieldError,
+              CollectPaymentEnum.accountNumber),
+          helperText: fieldErrorHelperText(
+              collectPaymentDataState.listCollectionPaymentFieldError,
+              CollectPaymentEnum.accountNumber),
           obscureText: true,
           obscuringCharacter: "X",
           labelText: kAccountNumber,
-          maxChars: kMaxLength16,
           maxLines: 1,
           isMandatory: true,
           hintText: "",
           textEditingController: accountNumberTextController,
         ),
         OutlinedTextFieldWidgetV2(
-          isError:
-              collectPaymentDataState.collectionPaymentFieldError != null &&
-                  collectPaymentDataState
-                          .collectionPaymentFieldError!.collectPaymentEnum ==
-                      CollectPaymentEnum.confirmAccountNumber,
-          helperText:
-              collectPaymentDataState.collectionPaymentFieldError != null &&
-                      collectPaymentDataState.collectionPaymentFieldError!
-                              .collectPaymentEnum ==
-                          CollectPaymentEnum.confirmAccountNumber
-                  ? collectPaymentDataState
-                      .collectionPaymentFieldError!.errorMessage
-                  : "",
+          isError: fieldErrorExist(
+              collectPaymentDataState.listCollectionPaymentFieldError,
+              CollectPaymentEnum.confirmAccountNumber),
+          helperText: fieldErrorHelperText(
+              collectPaymentDataState.listCollectionPaymentFieldError,
+              CollectPaymentEnum.confirmAccountNumber),
           labelText: kConfirmAccountNumber,
           isMandatory: true,
           hintText: "",
@@ -620,8 +652,6 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
                 context
                     .read<CollectPaymentBloc>()
                     .add(SearchIfscCodeEvent(value));
-              } else {
-                collectPaymentDataState.paymentEntity?.bankName = "";
               }
             }),
         Padding(
@@ -696,19 +726,12 @@ class _OutlinedTextFieldWidgetWithLoaderState
   @override
   Widget build(BuildContext context) {
     return OutlinedTextFieldWidgetV2(
-      isError:
-          widget.collectPaymentDataState.collectionPaymentFieldError != null &&
-              widget.collectPaymentDataState.collectionPaymentFieldError!
-                      .collectPaymentEnum ==
-                  CollectPaymentEnum.ifsc,
-      helperText:
-          widget.collectPaymentDataState.collectionPaymentFieldError != null &&
-                  widget.collectPaymentDataState.collectionPaymentFieldError!
-                          .collectPaymentEnum ==
-                      CollectPaymentEnum.ifsc
-              ? widget.collectPaymentDataState.collectionPaymentFieldError!
-                  .errorMessage
-              : "",
+      isError: fieldErrorExist(
+          widget.collectPaymentDataState.listCollectionPaymentFieldError,
+          CollectPaymentEnum.ifsc),
+      helperText: fieldErrorHelperText(
+          widget.collectPaymentDataState.listCollectionPaymentFieldError,
+          CollectPaymentEnum.ifsc),
       labelText: kIFSCCode,
       isMandatory: true,
       maxLines: 1,

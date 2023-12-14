@@ -30,6 +30,7 @@ class CollectPaymentBloc
   late CollectionPaymentEntity paymentEntity;
 
   late PaymentRepository paymentRepository;
+  bool isValidIfsc = false;
 
   CollectPaymentBloc(RecordPtpEntity recordPtpMomEntity,
       {RecordPtpRepository? recordPtpMomRepository,
@@ -54,12 +55,13 @@ class CollectPaymentBloc
     final List<String> result =
         await paymentRepository.getNEFTCodeMasterResponse(event.ifscCode);
     if (result.isNotEmpty) {
+      isValidIfsc = true;
       paymentEntity.bankName = "HDFC Bank";
       paymentEntity.branchName = "HDFC Mandal Branch";
-      _checkValidationsAndEmit(isValidIfsc: true);
     } else {
-      _checkValidationsAndEmit(isValidIfsc: false);
+      isValidIfsc = false;
     }
+    _checkValidationsAndEmit();
   }
 
   FutureOr<void> _initialSetup(InitialCollectPaymentEvent event,
@@ -118,11 +120,11 @@ class CollectPaymentBloc
         }
       case CollectPaymentEnum.ddChequeNumber:
         {
-          if (paymentEntity.recordPtpEntity!.selectSubDispositionEntity!.name
+          if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
               .contains(kCheque)) {
             paymentEntity.chequeNumber = event.selectedFieldValue ?? "";
           } else if (paymentEntity
-              .recordPtpEntity!.selectSubDispositionEntity!.name
+              .recordPtpEntity.selectSubDispositionEntity!.name
               .contains(kDD)) {
             paymentEntity.ddNumber = event.selectedFieldValue ?? "";
           }
@@ -137,16 +139,30 @@ class CollectPaymentBloc
     _checkValidationsAndEmit();
   }
 
-  void _checkValidationsAndEmit({bool isValidIfsc = false}) {
-    CollectionPaymentFieldError? collectionPaymentFieldError;
+  void _checkValidationsAndEmit() {
+    List<CollectionPaymentFieldError>? listCollectionPaymentFieldError = [];
     bool isDataValid = true;
+
+    String accountNumber = paymentEntity.accountNumber ?? "";
+    if (accountNumber.isNotEmpty && accountNumber.length > kMaxLength16) {
+      isDataValid = false;
+      CollectionPaymentFieldError collectionPaymentFieldError =
+          CollectionPaymentFieldError(
+              errorMessage: kAccountNumberCannotMoreThan16Digit,
+              collectPaymentEnum: CollectPaymentEnum.accountNumber);
+      listCollectionPaymentFieldError.add(collectionPaymentFieldError);
+    }
+
     if (paymentEntity.accountNumber != paymentEntity.confirmAccountNumber &&
         paymentEntity.confirmAccountNumber.isNotEmpty) {
       isDataValid = false;
-      collectionPaymentFieldError = CollectionPaymentFieldError(
-          errorMessage: kAccountNumberDoesNotMatched,
-          collectPaymentEnum: CollectPaymentEnum.confirmAccountNumber);
+      CollectionPaymentFieldError collectionPaymentFieldError =
+          CollectionPaymentFieldError(
+              errorMessage: kAccountNumberDoesNotMatched,
+              collectPaymentEnum: CollectPaymentEnum.confirmAccountNumber);
+      listCollectionPaymentFieldError.add(collectionPaymentFieldError);
     }
+
     if (paymentEntity.accountHolderName?.isEmpty ?? true) {
       isDataValid = false;
     }
@@ -166,31 +182,39 @@ class CollectPaymentBloc
       isDataValid = false;
     }
 
-    if (paymentEntity.recordPtpEntity!.selectSubDispositionEntity!.name
+    if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
         .contains(kCheque)) {
       if (paymentEntity.chequeNumber?.isEmpty ?? true) {
         isDataValid = false;
       }
-    } else if (paymentEntity.recordPtpEntity!.selectSubDispositionEntity!.name
+    } else if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
         .contains(kDD)) {
       if (paymentEntity.ddNumber?.isEmpty ?? true) {
         isDataValid = false;
       }
     }
 
+    if (paymentEntity.ifsc != null && paymentEntity.ifsc!.length < 11) {
+      isValidIfsc = false;
+      paymentEntity.bankName = "";
+      paymentEntity.branchName = "";
+    }
+
     if (paymentEntity.ifsc?.isNotEmpty == true && !isValidIfsc) {
       isDataValid = false;
       if (paymentEntity.ifsc?.length == 11) {
-        collectionPaymentFieldError = CollectionPaymentFieldError(
-            errorMessage: kIfscCodeNotValid,
-            collectPaymentEnum: CollectPaymentEnum.ifsc);
+        CollectionPaymentFieldError collectionPaymentFieldError =
+            CollectionPaymentFieldError(
+                errorMessage: kIfscCodeNotValid,
+                collectPaymentEnum: CollectPaymentEnum.ifsc);
+        listCollectionPaymentFieldError.add(collectionPaymentFieldError);
       }
     }
 
     emit(state.copyWith(
         key: UniqueKey(),
         paymentEntity: paymentEntity,
-        collectionPaymentFieldError: collectionPaymentFieldError,
+        listCollectionPaymentFieldError: listCollectionPaymentFieldError,
         isSubmitEnable: isDataValid));
   }
 }

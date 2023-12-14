@@ -209,14 +209,14 @@ class RecordPtpEntity with EquatableMixin {
     }
     switch (whichCase) {
       case RecordPtpWhichForm.promiseToPayCall:
-        data["ptpAmount"] = amount?.toInt();
+        data["ptpAmount"] = amount?.toDouble();
         data["ptpDate"] = DateTimeHelper.changeDateFormatRecordPtp(date);
         data["time"] = time;
         data["address"] = selectAddressEntity?.address().toString();
         data["comments"] = comments ?? "";
         break;
       case RecordPtpWhichForm.promiseToPayWalkInBranchCall:
-        data["ptpAmount"] = amount?.toInt();
+        data["ptpAmount"] = amount?.toDouble();
         data["ptpDate"] = DateTimeHelper.changeDateFormatRecordPtp(date);
         data["comments"] = comments ?? "";
         break;
@@ -231,7 +231,7 @@ class RecordPtpEntity with EquatableMixin {
         break;
       case RecordPtpWhichForm.promiseToPayVisit:
         data["personContacted"] = selectPersonContactedEntity?.name ?? "";
-        data["ptpAmount"] = amount?.toInt();
+        data["ptpAmount"] = amount?.toDouble();
         data["ptpDate"] = DateTimeHelper.changeDateFormatRecordPtp(date);
         data["time"] = time;
         data["address"] = selectAddressEntity?.address().toString();
@@ -249,7 +249,7 @@ class RecordPtpEntity with EquatableMixin {
         break;
       case RecordPtpWhichForm.promiseToPayWalkInBranchVisit:
         data["personContacted"] = selectPersonContactedEntity?.name ?? "";
-        data["ptpAmount"] = amount?.toInt();
+        data["ptpAmount"] = amount?.toDouble();
         data["ptpDate"] = DateTimeHelper.changeDateFormatRecordPtp(date);
         data["comments"] = comments ?? "";
         data["isVehicleSeen"] =

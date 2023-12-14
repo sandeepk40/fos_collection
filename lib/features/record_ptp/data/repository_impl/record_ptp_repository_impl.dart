@@ -2,6 +2,7 @@ import "package:fos_collection/features/record_ptp/data/model/record_ptp_idempot
 
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
+import "../../../../core/utils/file_handler.dart";
 import "../../../account_details/data/datasource/remote/account_details_api.dart";
 import "../../../account_details/data/model/account_details_response_model.dart";
 import "../../../account_details/domain/entities/contact_address_entity.dart";
@@ -23,17 +24,20 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
   late RecordPtpApi _recordPtpMomApi;
   late AccountDetailsApi _accountDetailsApi;
   late OutboundSyncEventDBSource _dataSource;
+  late FileHandler _fileHandler;
 
   RecordPtpMomRepositoryImpl(
       {required this.networkInfo,
       RecordPtpApi? recordPtpMomApi,
       AccountDetailsApi? accountDetailsApi,
-      OutboundSyncEventDBSource? dataSource}) {
+      OutboundSyncEventDBSource? dataSource,
+      FileHandler? fileHandler}) {
     _recordPtpMomApi = recordPtpMomApi ??
         RecordPtpApi(CollectionNetworkClient().dio); //DioHelper.getDioClient()
     _accountDetailsApi =
         accountDetailsApi ?? AccountDetailsApi(CollectionNetworkClient().dio);
     _dataSource = dataSource ?? OutboundSyncEventDBSourceImpl();
+    _fileHandler = fileHandler ?? FileHandler(fileSystem: FileSystem());
   }
 
   @override
@@ -96,7 +100,7 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
     }
     var requestBody = recordPtpEntity.toJson();
     if (await networkInfo.isConnected() == false) {
-      return recordPtpInOffline(requestBody: requestBody);
+      return recordPtpInOffline(recordPtpEntity: recordPtpEntity);
       // return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
@@ -120,7 +124,7 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
           return Result.success(response);
         case APIStatus.failure:
           if (response.status != "error") {
-            return recordPtpInOffline(requestBody: requestBody);
+            return recordPtpInOffline(recordPtpEntity: recordPtpEntity);
           }
           List<String> messages = [];
           messages.add(response.recordPtpMomResponseData?.message ?? "");
@@ -132,9 +136,10 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
     }
   }
 
-  Result<RecordPtpResponseModel> recordPtpInOffline(
-      {required Map<String, dynamic> requestBody}) {
-    var dbModel = RecordPtpRequestMapper.createRecordPtp(requestBody);
+  Future<Result<RecordPtpResponseModel>> recordPtpInOffline(
+      {required RecordPtpEntity recordPtpEntity}) async {
+    var dbModel = await RecordPtpRequestMapper(fileHandler: _fileHandler).createRecordPtp(
+        recordPtpEntity: recordPtpEntity);
     _dataSource.addPtpRecord(dbModel: dbModel);
     return Result.success(RecordPtpResponseModel(
         status: "success",

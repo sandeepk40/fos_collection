@@ -47,3 +47,7 @@ class DatabaseConstants {
   static const String ptp = "Ptp";
   static const String payment = "Payment";
 }
+
+class FileConstants {
+  static const String recordPtpImagePath = "fos_collection/record_ptp/images";
+}

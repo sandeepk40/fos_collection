@@ -2,6 +2,7 @@ import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 
 import "../../../../core/constants/app_constants.dart";
+import "../../../../core/utils/file_handler.dart";
 import "../../../../network/network_service.dart";
 import "../../../record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "../../../record_ptp/data/model/record_ptp_idempotent_res_model.dart";
@@ -14,10 +15,12 @@ import '../../domain/repository/outbound_sync_event.dart';
 class PtpOutboundSyncEventImpl implements PtpOutboundSyncEvent {
   late RecordPtpApi _recordPtpApi;
   late OutboundSyncEventDBSource dbSource;
+  late FileHandler _fileHandler;
 
   PtpOutboundSyncEventImpl(
-      {RecordPtpApi? recordPtpApi, required this.dbSource}) {
+      {RecordPtpApi? recordPtpApi, required this.dbSource, FileHandler? fileHandler}) {
     _recordPtpApi = recordPtpApi ?? RecordPtpApi(CollectionNetworkClient().dio);
+    _fileHandler = fileHandler ?? FileHandler(fileSystem: FileSystem());
   }
 
   @override
@@ -77,7 +80,7 @@ class PtpOutboundSyncEventImpl implements PtpOutboundSyncEvent {
   Future<Result<RecordPtpResponseModel>> _recordPtpRequest(
       {required int idempotentId, required RecordPtpDB dbModel}) async {
     // Database to entity model mapper
-    var requestBody = RecordPtpRequestMapper.toJson(dbModel: dbModel);
+    var requestBody = await RecordPtpRequestMapper(fileHandler: _fileHandler).toJson(dbModel: dbModel);
     try {
       RecordPtpResponseModel response = await _recordPtpApi.recordPtp(
           idempotencyId: idempotentId, requestValues: requestBody);

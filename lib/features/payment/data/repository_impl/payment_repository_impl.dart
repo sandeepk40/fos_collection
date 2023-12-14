@@ -18,7 +18,7 @@ class PaymentRepositoryImpl extends PaymentRepository {
 
   PaymentRepositoryImpl(
       {required this.networkInfo,
-        PaymentApi? paymentApi,
+      PaymentApi? paymentApi,
       AccountDetailsApi? accountDetailsApi}) {
     _paymentApi = paymentApi ??
         PaymentApi(CollectionNetworkClient().dio); //DioHelper.getDioClient()
@@ -29,27 +29,39 @@ class PaymentRepositoryImpl extends PaymentRepository {
   @override
   Future<Result<PaymentHpaSearchEntity>> searchHpaNumber(
       {String? hpaNumber}) async {
-    if (await networkInfo.isConnected() == false) {
-      return Result.failure(ErrorResponse("", [noInternetConnection]));
-    }
-    try {
-      AccountDetailsResponseModel response = await _accountDetailsApi
-          .fetchAccountDetails(hpaNumber: hpaNumber ?? "");
-      switch (checkResponseStatus(response.status.toLowerCase())) {
-        case APIStatus.success:
-          return Result.success(mapAccountDetailsEntity(
-              response.accountData?.accountDetails?.first ??
-                  AccountDetailsData()));
-        case APIStatus.failure:
-          return Result.failure(response.errorResponse);
-      }
-    } catch (e) {
-      return Result.apiFailure(e);
-    }
+    // if (await networkInfo.isConnected() == false) {
+    //   return Result.failure(ErrorResponse("", [noInternetConnection]));
+    // }
+    // try {
+    //   AccountDetailsResponseModel response = await _accountDetailsApi
+    //       .fetchAccountDetails(hpaNumber: hpaNumber ?? "");
+    //   switch (checkResponseStatus(response.status.toLowerCase())) {
+    //     case APIStatus.success:
+    //       return Result.success(mapAccountDetailsEntity(
+    //           response.accountData?.accountDetails?.first ??
+    //               AccountDetailsData()));
+    //     case APIStatus.failure:
+    //       return Result.failure(response.errorResponse);
+    //   }
+    // } catch (e) {
+    //   return Result.apiFailure(e);
+    // }
+
+    return Result.apiFailure(ErrorResponse("",[]));
+
+
   }
 
-  PaymentHpaSearchEntity mapAccountDetailsEntity(
-      AccountDetailsData? accountData) {
-    return PaymentHpaSearchEntity();
-  }
+  // PaymentHpaSearchEntity mapAccountDetailsEntity(
+  //     AccountDetailsData? accountData) {
+  //   return PaymentHpaSearchEntity(
+  //       accountName: "",
+  //       loanAccountNumber: "",
+  //       amount: "",
+  //       dDate: "",
+  //       ccReferred: null,
+  //       caseType: null,
+  //       riskRatingText: "",
+  //       riskRatingColor: null);
+  // }
 }

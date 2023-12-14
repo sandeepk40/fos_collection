@@ -16,11 +16,13 @@ class GetAccountDetailsEvent extends AccountDetailsEvent {
 class DecideOnlineCall extends AccountDetailsEvent {
   final BorrowerDetailsEntity? borrowerDetailsEntity;
   final ContactActionItemType? contactActionItemType;
-  const DecideOnlineCall({required this.borrowerDetailsEntity, required this.contactActionItemType});
+  const DecideOnlineCall(
+      {required this.borrowerDetailsEntity,
+      required this.contactActionItemType});
 }
 
 class OnlineCallClickEvent extends AccountDetailsEvent {
-  final String customerNumber;
+  final String? customerNumber;
   const OnlineCallClickEvent({required this.customerNumber});
 }
 
@@ -31,6 +33,14 @@ class noContactDetailsPresent extends AccountDetailsEvent {
 class AccountAccordionExpandEvent extends AccountDetailsEvent {
   final bool isExpanded;
   final int accordionIndex;
+  final AccAccordionType accordionType;
+
   const AccountAccordionExpandEvent(
-      {required this.isExpanded, required this.accordionIndex});
+      {required this.isExpanded, required this.accordionIndex,required this.accordionType});
 }
+
+
+class GetSOAPdfEvent extends AccountDetailsEvent {
+  const GetSOAPdfEvent();
+}
+

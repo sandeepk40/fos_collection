@@ -40,7 +40,9 @@ enum RecordPtpWhichForm {
   paymentDoneByCustomerCall,
   paymentDoneByCustomerVisit,
   sendPaymentLinkCall,
-  sendPaymentLinkVisit
+  sendPaymentLinkVisit,
+  collectPaymentCall,
+  collectPaymentVisit,
 }
 
 enum RecordPtpStateStatus { initial, updateField, loading }

@@ -10,19 +10,20 @@ import "package:network/utils/connectivity_info.dart";
 import "../../../../network/network_service.dart";
 import "../../../account_details/data/datasource/remote/account_details_api.dart";
 import "../../../account_details/data/model/account_details_request_model.dart";
+import "../../../allocated_accounts/domain/entities/allocated_account_entity.dart";
 import "../../data/datasource/remote/payment_api.dart";
 import "../../data/repository_impl/payment_repository_impl.dart";
 import "../../domain/entities/payment_hpa_search_entity.dart";
 import "../../domain/repositories/payment_repository.dart";
 
-part 'payment_event.dart';
+part 'payment_landing_event.dart';
 
-part 'payment_state.dart';
+part 'payment_landing_state.dart';
 
-class PaymentBloc extends Bloc<PaymentEvent, PaymentDataState> {
+class PaymentLandingBloc extends Bloc<PaymentEvent, PaymentDataState> {
   late PaymentRepository paymentRepository;
 
-  PaymentBloc({PaymentRepository? paymentRepository})
+  PaymentLandingBloc({PaymentRepository? paymentRepository})
       : super(PaymentDataState()) {
     this.paymentRepository = paymentRepository ??
         PaymentRepositoryImpl(

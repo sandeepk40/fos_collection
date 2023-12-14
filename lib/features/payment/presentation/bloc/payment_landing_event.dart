@@ -1,4 +1,5 @@
-part of 'payment_bloc.dart';
+part of "payment_landing_bloc.dart";
+
 
 @immutable
 abstract class PaymentEvent {}

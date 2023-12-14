@@ -1,3 +1,5 @@
+import "package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart";
+
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../allocated_accountsync/data/models/allocated_account_db.dart";
 import "package:realm/realm.dart";
@@ -144,12 +146,12 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
     var dbEntries = mapFilterFieldAndValues.values;
     query?.forEach((key, value) {
       if (value != null) {
-        var valueList = value.toString().split(",");
+        var valueList = Uri.decodeComponent(value).toString().split(",");
         for (var element in valueList) {
           var elementValue = element.trim();
           if (key.toString().toLowerCase() ==
               "$kColumnRiskRating".toLowerCase()) {
-            buildQuery += "$kColumnRiskRating = '$elementValue Risk' OR ";
+            buildQuery += "$kColumnRiskRating = '$elementValue' OR ";
           } else if (key.toString().toLowerCase() ==
               "$kKeyFrequencyOfPayments".toLowerCase()) {
             buildQuery += "$kColumnFrequency = '$elementValue' OR ";
@@ -206,16 +208,17 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
   }
 
   String sortBy(value) {
-    if (value.toString().toLowerCase() == "$kDueDateAscending".toLowerCase()) {
+    if (value.toString().toLowerCase() ==
+        "$kDueDateAscendingSort".toLowerCase()) {
       return " TRUEPREDICATE SORT ($kColumnDueDate ASC)";
     } else if (value.toString().toLowerCase() ==
-        "$kDueDayAscending".toLowerCase()) {
+        "$kDueDayAscendingSort".toLowerCase()) {
       return " TRUEPREDICATE SORT ($kColumnDueDay ASC)";
     } else if (value.toString().toLowerCase() ==
-        "$kAgeingHighToLow".toLowerCase()) {
+        "$kAgeingHighToLowSort".toLowerCase()) {
       return " TRUEPREDICATE SORT ($kKeyAgeing DESC)";
     } else if (value.toString().toLowerCase() ==
-        "$kTotalOverdueAmountHighToLow".toLowerCase()) {
+        "$kTotalOverdueAmountHighToLowSort".toLowerCase()) {
       return " TRUEPREDICATE SORT ($kColumnAmount DESC)";
     } else {
       return "";

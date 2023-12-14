@@ -159,7 +159,7 @@ class AccountsListSearchWidget extends StatelessWidget {
             onTapCard: () {
               if (listAccounts[index].allocatedUser != null &&
                   !listAccounts[index].allocatedUser!) {
-                _allocatedNonAllocatedUserPopup(
+                _nonAllocatedUserPopup(
                     context, listAccounts[index].loanAccountNumber);
               } else {
                 Navigator.push(context, MaterialPageRoute(builder: (context) {
@@ -176,7 +176,7 @@ class AccountsListSearchWidget extends StatelessWidget {
     );
   }
 
-  void _allocatedNonAllocatedUserPopup(BuildContext context, String hpaNumber) {
+  void _nonAllocatedUserPopup(BuildContext context, String hpaNumber) {
     showDialog(
       context: context,
       builder: (BuildContext context) {

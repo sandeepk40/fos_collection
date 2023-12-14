@@ -1,12 +1,6 @@
-import "package:database/leads/leads_database_connector.dart";
-import "package:fos_collection/features/account_details/data/datasource/remote/payment_history_api.dart";
-
-import "../../../../core/constants/app_constants.dart";
 import "../datasource/remote/online_call_api.dart";
-
 import "../../domain/entities/contact_address_entity.dart";
 import "../../domain/entities/collateral_details_entity.dart";
-import "../../domain/entities/payment_history_entity.dart";
 import "../../domain/entities/repayment_schedule_entity.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../domain/entities/bureau_history_entity.dart";
@@ -37,8 +31,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
   AccountDetailsRepositoryImpl(
       {required this.networkInfo,
       required AccountDetailsApi? accountDetailsApi,
-      required OnlineCallApi? onlineCallApi,
-      required PaymentHistoryApi paymentHistoryApi}) {
+      required OnlineCallApi? onlineCallApi,}) {
     _accountDetailsApi =
         accountDetailsApi ?? AccountDetailsApi(CollectionNetworkClient().dio);
     _onlineCallApi =

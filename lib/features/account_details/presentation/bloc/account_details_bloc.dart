@@ -44,9 +44,7 @@ class AccountDetailsBloc
         AccountDetailsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
             accountDetailsApi: AccountDetailsApi(CollectionNetworkClient().dio),
-            onlineCallApi: OnlineCallApi(CollectionNetworkClient().dio),
-            paymentHistoryApi:
-                PaymentHistoryApi(CollectionNetworkClient().dio));
+            onlineCallApi: OnlineCallApi(CollectionNetworkClient().dio));
     paymentHistoryRepository = paymentHistoryRepo ??
         PaymentHistoryRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),

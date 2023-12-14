@@ -349,12 +349,7 @@ const String kDueDayAscending = "Due day (Ascending)";
 const String kAgeingHighToLow = "Ageing (High to low)";
 const String kTotalOverdueAmountHighToLow =
     "Total Overdue Amount (High to low)";
-/*
- "Due date (Ascending)": "Duedate",
-    "Due day (Ascending)": "Dueday",
-    "Ageing (High to low)": "Ageing",
-    "Total Overdue Amount (High to low)": "TotalOverdueAmt"
- */
+
 const String kDueDateAscendingSort = "Duedate";
 const String kDueDayAscendingSort = "Dueday";
 const String kAgeingHighToLowSort = "Ageing";
@@ -437,3 +432,5 @@ const String kResendReceipt = "Resend receipt";
 const String kFail = "failure";
 const String kActive = "Active";
 const String kInActive = "Inactive";
+const String noAgentDetailFound = "Agent mobile number is not found. Please check.";
+const String kCallPlaced = "Call successfully placed";

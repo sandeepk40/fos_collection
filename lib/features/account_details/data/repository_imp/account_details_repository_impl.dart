@@ -1,4 +1,3 @@
-import "../datasource/remote/online_call_api.dart";
 import "../../domain/entities/contact_address_entity.dart";
 import "../../domain/entities/collateral_details_entity.dart";
 import "../../domain/entities/repayment_schedule_entity.dart";
@@ -20,22 +19,15 @@ import "../../../../network/network_service.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
-import "../model/online_call_request_model.dart";
-import "../model/online_call_response_model.dart";
-
 class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
   final NetworkConnectivityInfo networkInfo;
   late final AccountDetailsApi _accountDetailsApi;
-  late final OnlineCallApi _onlineCallApi;
 
   AccountDetailsRepositoryImpl(
       {required this.networkInfo,
-      required AccountDetailsApi? accountDetailsApi,
-      required OnlineCallApi? onlineCallApi,}) {
+      required AccountDetailsApi? accountDetailsApi}) {
     _accountDetailsApi =
         accountDetailsApi ?? AccountDetailsApi(CollectionNetworkClient().dio);
-    _onlineCallApi =
-        onlineCallApi ?? OnlineCallApi(CollectionNetworkClient().dio);
   }
 
   @override
@@ -260,39 +252,5 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                   .toString())
           : null,
     );
-  }
-
-  @override
-  Future<OnlineCallResponseModel> requestOnlineCall(
-      {String? customerNumber, String? repContactNumber}) async {
-    if (await networkInfo.isConnected() == false) {
-      return OnlineCallResponseModel();
-    }
-    try {
-      /*LeadsDatabaseConnector databaseConnector =
-          LeadsDatabaseConnectorImpl(buildNumber: databaseSchemaVersion);
-      var list = databaseConnector.queryAllLeads();
-
-      /// TODO Fetch Agent number from API and change this value
-      var agentNumber = list.isNotEmpty ? list.first.mobileNumber : "";*/
-      final OnlineCallRequestModel requestModel = OnlineCallRequestModel(
-        agent_number: repContactNumber!.length == 10
-            ? "+91$repContactNumber"
-            : repContactNumber,
-        customer_number: customerNumber?.length == 10
-            ? "+91${customerNumber ?? ""}"
-            : customerNumber ?? "",
-      );
-      OnlineCallResponseModel response = await _onlineCallApi.requestOnlineCall(
-          onlineCallRequestModel: requestModel);
-      switch (checkResponseStatus(response.status ?? "".toLowerCase())) {
-        case APIStatus.success:
-          return response;
-        case APIStatus.failure:
-          return response;
-      }
-    } catch (e) {
-      return OnlineCallResponseModel();
-    }
   }
 }

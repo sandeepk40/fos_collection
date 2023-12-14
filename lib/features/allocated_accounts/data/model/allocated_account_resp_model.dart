@@ -109,6 +109,9 @@ class AllocatedAccountModel {
   @JsonKey(name: "allocatedUser", defaultValue: false)
   final bool? allocatedUser;
 
+  @JsonKey(name: "contactNumber", defaultValue: [])
+  final List<ContactNumberListModel>? contactNumberList;
+
   AllocatedAccountModel(
       {required this.loanAccountNumber,
       this.firstName,
@@ -128,10 +131,38 @@ class AllocatedAccountModel {
       this.dlDate,
       this.disposalLossAmount,
       this.disposalLossDate,
-      this.allocatedUser});
+      this.allocatedUser,
+      this.contactNumberList});
 
   factory AllocatedAccountModel.fromJson(Map<String, dynamic> json) =>
       _$AllocatedAccountModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$AllocatedAccountModelToJson(this);
+}
+
+@JsonSerializable()
+class ContactNumberListModel {
+  @JsonKey(name: "primaryBorrowerContactNumberId", defaultValue: 0)
+  final int? primaryBorrowerContactNumberId;
+
+  @JsonKey(name: "primaryBorrowerContactNumberType", defaultValue: "")
+  final String? primaryBorrowerContactNumberType;
+
+  @JsonKey(name: "contactNumber", defaultValue: "")
+  final String? contactNumber;
+
+  @JsonKey(name: "invalidContactNumber", defaultValue: false)
+  final bool? invalidContactNumber;
+
+  ContactNumberListModel({
+    this.primaryBorrowerContactNumberId,
+    this.primaryBorrowerContactNumberType,
+    this.contactNumber,
+    this.invalidContactNumber,
+  });
+
+  factory ContactNumberListModel.fromJson(Map<String, dynamic> json) =>
+      _$ContactNumberListModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$ContactNumberListModelToJson(this);
 }

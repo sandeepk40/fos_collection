@@ -217,6 +217,7 @@ void main() {
       contactNumberListEntity: listContactNumberEntity,
       accountDetailsRepo: mockAccountDetailsRepository,
       onlineCallRepo: mockOnlineCallRepository,
+      paymentHistoryRepo: mockPaymentHistoryRepository,
     );
     accountDetailsEntity = getAccountDetails();
     accountDetailsEntity = accountDetailsEntity.copyWith(

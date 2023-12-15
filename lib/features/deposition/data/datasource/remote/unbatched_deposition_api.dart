@@ -7,6 +7,6 @@ part "unbatched_deposition_api.g.dart";
 abstract class UnBatchedDepositionApi {
   factory UnBatchedDepositionApi(Dio dio) = _UnBatchedDepositionApi;
 
-  @GET("collections/v1/bff/payment/unbatched")
+  @GET("collections/v1/payment/unbatched")
   Future<DepositionResponseModel> fetchUnBatchedPaymentsList();
 }

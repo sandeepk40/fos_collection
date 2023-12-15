@@ -9,7 +9,7 @@ part "create_pay_in_slip_api.g.dart";
 abstract class CreatePayInSlipApi {
   factory CreatePayInSlipApi(Dio dio) = _CreatePayInSlipApi;
 
-  @POST("collections/v1/payinslip/create")
+  @POST("collections/v1/payment/payinslip/create")
   Future<CreatePayInSlipResponseModel> createPayInSlip(
       {@Body()
           required CreatePayInSlipRequestModel createPayInSlipRequestModel});

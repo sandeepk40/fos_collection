@@ -42,3 +42,7 @@ enum PTPMoMFields {
   deathCertificate,
   none
 }
+
+enum DepositionChipFilterType { cash, dD, cheque }
+
+enum ViewPayInSlipType { all, created, rejected, pending, completed }

@@ -10,12 +10,17 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
 import "../../../../../core/components/search_widget.dart";
+import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../account_details/presentation/ui/accounts_details_screen.dart";
 import "../../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../../../allocated_accounts/domain/entities/allocated_account_entity.dart";
 import "../../../../allocated_accounts/presentation/ui/components/allocated_account_card.dart";
+import "../../../../hpa_search/presentation/bloc/hpa_search_bloc.dart";
+import "../../../../hpa_search/presentation/ui/hpa_search_screen.dart";
+import "../../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
+import "../../../../record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../bloc/home/home_screen_bloc.dart";
 
@@ -159,7 +164,7 @@ class AccountsListSearchWidget extends StatelessWidget {
             onTapCard: () {
               if (listAccounts[index].allocatedUser != null &&
                   !listAccounts[index].allocatedUser!) {
-                _allocatedNonAllocatedUserPopup(
+                _nonAllocatedUserPopup(
                     context, listAccounts[index].loanAccountNumber);
               } else {
                 Navigator.push(context, MaterialPageRoute(builder: (context) {
@@ -176,7 +181,7 @@ class AccountsListSearchWidget extends StatelessWidget {
     );
   }
 
-  void _allocatedNonAllocatedUserPopup(BuildContext context, String hpaNumber) {
+  void _nonAllocatedUserPopup(BuildContext context, String hpaNumber) {
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -188,9 +193,25 @@ class AccountsListSearchWidget extends StatelessWidget {
           secondaryButtonTitle: kPayment,
           onPrimaryButtonClick: () {
             Navigator.pop(context);
+            collectionGlobalNavigatorKey.currentState
+                ?.push(MaterialPageRoute(builder: (context) {
+              return BlocProvider(
+                create: (context) =>
+                    RecordPtpBloc(prefilledHpaNumber: hpaNumber),
+                child: RecordPtpScreen(),
+              );
+            }));
           },
           onSecondaryButtonClick: () {
             Navigator.pop(context);
+            collectionGlobalNavigatorKey.currentState
+                ?.push(MaterialPageRoute(builder: (context) {
+              return BlocProvider(
+                create: (context) => HpaSearchBloc(),
+                child: HpaSearchScreen(
+                    navigationFrom: NavigationFrom.paymentBottomTab),
+              );
+            }));
           },
           isCloseButtonVisible: true,
           onCloseButtonClick: () {

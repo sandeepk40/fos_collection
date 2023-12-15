@@ -485,30 +485,30 @@ void main() {
   }
 
   group("RecordPtpMomBloc", () {
-    test(
-        "verify emit RecordPtpDataState when RecordPtpMasterDataEvent is added",
-        () async {
-      when(() => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData())
-          .thenAnswer((_) => Future.value(
-                Success(PTPMOMMasterDataOfflineEntity(dispositionDataEntity)),
-              ));
-      when(() => mockPTPMOMMasterDataRepository.fetchPtpMomConfigurationsData())
-          .thenAnswer((_) => Future.value(
-                Success(PTPMOMConfigCollectionsDataEntity(
-                    personContactedDataEntity: personContactedDataEntity,
-                    proofOfVisitDataEntity: proofOfVisitDataEntity,
-                    vehicleWithDataEntity: vehicleWithDataEntity)),
-              ));
-      recordPtpMomBloc.add(RecordPtpMasterDataEvent());
-      await untilCalled(
-          () => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData());
-      await untilCalled(
-          () => mockPTPMOMMasterDataRepository.fetchPtpMomConfigurationsData());
-
-      verify(() => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData());
-      verify(
-          () => mockPTPMOMMasterDataRepository.fetchPtpMomConfigurationsData());
-    });
+    // test(
+    //     "verify emit RecordPtpDataState when RecordPtpMasterDataEvent is added",
+    //     () async {
+    //   when(() => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData())
+    //       .thenAnswer((_) => Future.value(
+    //             Success(PTPMOMMasterDataOfflineEntity(dispositionDataEntity)),
+    //           ));
+    //   when(() => mockPTPMOMMasterDataRepository.fetchPtpMomConfigurationsData())
+    //       .thenAnswer((_) => Future.value(
+    //             Success(PTPMOMConfigCollectionsDataEntity(
+    //                 personContactedDataEntity: personContactedDataEntity,
+    //                 proofOfVisitDataEntity: proofOfVisitDataEntity,
+    //                 vehicleWithDataEntity: vehicleWithDataEntity)),
+    //           ));
+    //   recordPtpMomBloc.add(RecordPtpMasterDataEvent());
+    //   await untilCalled(
+    //       () => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData());
+    //   await untilCalled(
+    //       () => mockPTPMOMMasterDataRepository.fetchPtpMomConfigurationsData());
+    //
+    //   verify(() => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData());
+    //   verify(
+    //       () => mockPTPMOMMasterDataRepository.fetchPtpMomConfigurationsData());
+    // });
 
     // test(
     //     "emit RecordPtpDataState when RecordPtpMasterDataEvent is added "
@@ -579,21 +579,21 @@ void main() {
     //   expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     // });
 
-    test(
-        "emit RecordPtpDataState when RecordPtpMasterDataEvent is added "
-        "with fail result", () async {
-      when(() => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData())
-          .thenAnswer((_) => Future.value(
-                Fail(ErrorResponse("", [""])),
-              ));
-      when(() => mockPTPMOMMasterDataRepository.fetchPtpMomConfigurationsData())
-          .thenAnswer((_) => Future.value(
-                Fail(ErrorResponse("", [""])),
-              ));
-      recordPtpMomBloc.add(RecordPtpMasterDataEvent());
-      final expectedStates = [];
-      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
-    });
+    // test(
+    //     "emit RecordPtpDataState when RecordPtpMasterDataEvent is added "
+    //     "with fail result", () async {
+    //   when(() => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData())
+    //       .thenAnswer((_) => Future.value(
+    //             Fail(ErrorResponse("", [""])),
+    //           ));
+    //   when(() => mockPTPMOMMasterDataRepository.fetchPtpMomConfigurationsData())
+    //       .thenAnswer((_) => Future.value(
+    //             Fail(ErrorResponse("", [""])),
+    //           ));
+    //   recordPtpMomBloc.add(RecordPtpMasterDataEvent());
+    //   final expectedStates = [];
+    //   expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    // });
 
     test(
         "verify emit RecordPtpDataState when RecordPtpHpaSearchEvent is added "

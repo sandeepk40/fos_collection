@@ -6,9 +6,11 @@ import "package:url_launcher/url_launcher.dart";
 import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
-import "../../data/datasource/remote/online_call_api.dart";
+import "../../../allocated_accounts/data/datasource/remote/online_call_api.dart";
+import "../../../allocated_accounts/data/model/online_call_model/online_call_response_model.dart";
+import "../../../allocated_accounts/data/repository_imp/online_call_repository_impl.dart";
+import "../../../allocated_accounts/domain/repositories/online_call_repository.dart";
 import "../../data/datasource/remote/payment_history_api.dart";
-import "../../data/model/online_call_response_model.dart";
 import "../../data/datasource/remote/account_details_api.dart";
 import "../../data/model/account_details_request_model.dart";
 import "../../data/repository_imp/account_details_repository_impl.dart";
@@ -33,15 +35,21 @@ class AccountDetailsBloc
   late AccountDetailsRepository accountDetailsRepository;
   late PaymentHistoryRepository paymentHistoryRepository;
   late String hpaNumber;
+  late OnlineCallRepository onlineCallRepository;
 
   AccountDetailsBloc(
       [AccountDetailsRepository? accountDetailsRepo,
-      PaymentHistoryRepository? paymentHistoryRepo])
+      PaymentHistoryRepository? paymentHistoryRepo,
+      OnlineCallRepository? onlineCallRepo])
       : super(AccountDetailsInitialState()) {
     accountDetailsRepository = accountDetailsRepo ??
         AccountDetailsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
-            accountDetailsApi: AccountDetailsApi(CollectionNetworkClient().dio),
+            accountDetailsApi:
+                AccountDetailsApi(CollectionNetworkClient().dio));
+    onlineCallRepository = onlineCallRepo ??
+        OnlineCallRepositoryImpl(
+            networkInfo: NetworkConnectivityInfo(),
             onlineCallApi: OnlineCallApi(CollectionNetworkClient().dio));
     paymentHistoryRepository = paymentHistoryRepo ??
         PaymentHistoryRepositoryImpl(
@@ -127,9 +135,9 @@ class AccountDetailsBloc
     }
     if (loggedInUserMobileNumber!.isNotEmpty) {
       final OnlineCallResponseModel result =
-          await accountDetailsRepository.requestOnlineCall(
+          await onlineCallRepository.requestOnlineCall(
               customerNumber: event.customerNumber,
-              repContactNumber: loggedInUserMobileNumber);
+              agentNumber: loggedInUserMobileNumber);
       if (result.status?.toLowerCase() != error) {
         emit(AccountDetailsOnlineCallSuccessState(
             onlineCallResponseModel: result));

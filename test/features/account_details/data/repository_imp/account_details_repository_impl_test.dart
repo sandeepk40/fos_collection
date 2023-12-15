@@ -1,19 +1,19 @@
 import "package:dio/dio.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/account_details/data/datasource/remote/account_details_api.dart";
-import "package:fos_collection/features/account_details/data/datasource/remote/online_call_api.dart";
 import "package:fos_collection/features/account_details/data/datasource/remote/payment_history_api.dart";
 import "package:fos_collection/features/account_details/data/model/account_details_request_model.dart";
 import "package:fos_collection/features/account_details/data/model/account_details_response_model.dart";
 import "package:fos_collection/features/account_details/data/model/payment_history_response_model.dart";
 import "package:fos_collection/features/account_details/data/repository_imp/account_details_repository_impl.dart";
 import "package:fos_collection/features/account_details/data/repository_imp/payment_history_repository_impl.dart";
+import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/co_borrower_guarantor_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/guarantor_entity.dart";
-import "package:network/repository/models/result.dart";
-import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/features/allocated_accounts/data/datasource/remote/online_call_api.dart";
 import "package:mocktail/mocktail.dart";
+import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
 class MockAccountDetailsApi extends Mock implements AccountDetailsApi {
@@ -46,12 +46,14 @@ void main() {
         mockDio = MockDio(),
         mockAccountDetailsApi = MockAccountDetailsApi(mockDio),
         mockPaymentHistoryApi = MockPaymentHistoryApi(mockDio),
-        mockNetworkConnectivityInfo = MockNetworkConnectivityInfo(),
+
+    mockNetworkConnectivityInfo = MockNetworkConnectivityInfo(),
         accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
           networkInfo: mockNetworkConnectivityInfo,
           accountDetailsApi: mockAccountDetailsApi,
-          onlineCallApi: MockOnlineCallApi(mockDio),
-        ),
+
+          ),
+
         paymentHistoryRepositoryImpl = PaymentHistoryRepositoryImpl(
             networkInfo: mockNetworkConnectivityInfo,
             paymentHistoryApi: mockPaymentHistoryApi)

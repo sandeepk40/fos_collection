@@ -209,6 +209,8 @@ const String kPersonContactedKey = "PersonContacted";
 const String kTitle = "title";
 const String kDesc = "description";
 const String kMomSuccessMsgTitle = "MOM recorded successfully.";
+const String kPaymentLinkSuccessMsgTitle =
+    "Payment link sent and MOM recorded successfully";
 const String kFollowUpSuccessMsgTitle = "Follow up scheduled successfully.";
 const String kPtpBranchSuccessMsgTitle =
     "Branch location link sent and PTP recorded successfully.";
@@ -248,7 +250,8 @@ const String kPlusAdd = "+ Add";
 const String kpaymentHpa = "payment_hpa";
 const String kTotalOverdueAmount = "Total overdue amount";
 const String kOverdueAmount = "Overdue amount";
-const String kCurrentDemand = "AIC";
+const String kOverDueDemand = "Overdue demand";
+const String kCurrentDemand = "Current demand";
 const String kLegalCharges = "Legal charges";
 const String kChequeReturnCharges = "Cheque return charges";
 const String kVehicleReturnCharges = "Vehicle return charges";

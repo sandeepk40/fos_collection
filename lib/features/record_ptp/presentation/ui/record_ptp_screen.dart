@@ -33,6 +33,7 @@ import "../../../payment/presentation/ui/collect_payment_screen.dart";
 import "../../domain/entities/record_ptp_entity.dart";
 import "../../domain/entities/record_ptp_enums.dart";
 import "../bloc/payment_link_bloc.dart";
+import "../bloc/payment_link_event.dart";
 import "../bloc/record_ptp_bloc.dart";
 import "components/fc_contact_address_widget.dart";
 import "components/fc_contact_mobile_widget.dart";
@@ -291,17 +292,13 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                                 create: (context) =>
                                                     PaymentLinkBloc(
                                                         recordPtpMomEntity:
-                                                            recordPtpEntity),
-                                                child: PaymentLinkScreen(
-                                                    onTappedSubmit: () {}),
+                                                            recordPtpEntity)
+                                                      ..add(
+                                                          InitialPaymentLinkEvent()),
+                                                child: PaymentLinkScreen(),
                                               ),
                                             ),
-                                          ).then((value) {
-                                            if (value) {
-                                              context.read<RecordPtpBloc>().add(
-                                                  RecordPtpFieldSubmitEvent());
-                                            }
-                                          });
+                                          );
                                         } else if (disposition ==
                                             kCollectPayment) {
                                           Navigator.push(

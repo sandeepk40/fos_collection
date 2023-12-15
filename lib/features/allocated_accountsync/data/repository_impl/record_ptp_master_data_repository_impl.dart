@@ -36,7 +36,7 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
           case APIStatus.success:
             List<DispositionDataOfflineModelEntity> dispositionEntity =
                 PTPMOMMasterDataEntityMapper.mapToDispositionEntity(
-                    response.data?.dispositionData);
+                    response.dispositionData);
             // Save into database
             final dispositionDbModel =
                 PTPMOMMasterDataEntityMapper.mapToDispositionDbModel(

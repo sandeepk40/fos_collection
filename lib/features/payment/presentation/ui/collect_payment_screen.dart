@@ -405,14 +405,10 @@ class PaymentCashWidgets extends StatelessWidget {
       children: [
         DenominationWidget(
           denominationList: denominationList ?? [],
-          onValueChanged: (index, entity) {
-            denominationList?[index] = entity;
+          onValueChanged: () {
             context
                 .read<CollectPaymentBloc>()
-                .add(CollectPaymentFieldChangeEvent(
-                  selectField: CollectPaymentEnum.denominationList,
-                  denominationList: denominationList,
-                ));
+                .add(CollectPaymentFieldChangeEvent());
           },
           onDeletePressed: (value) {
             denominationList?.removeWhere((item) => item.value == value);

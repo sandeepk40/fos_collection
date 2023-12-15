@@ -143,6 +143,20 @@ class CollectPaymentBloc
     List<CollectionPaymentFieldError>? listCollectionPaymentFieldError = [];
     bool isDataValid = true;
 
+
+    if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
+        .contains(kCash)) {
+      if (paymentEntity.denominationList != null &&
+          paymentEntity.denominationList?.isNotEmpty == true) {
+        for (var i = 0; i < paymentEntity.denominationList!.length; i++) {
+          if (paymentEntity.denominationList![i].quantity == 0) {
+            isDataValid = false;
+            break;
+          }
+        }
+      }
+    }
+
     if (paymentEntity.transactionList != null &&
         paymentEntity.transactionList?.isNotEmpty == true) {
       for (var i = 0; i < paymentEntity.transactionList!.length; i++) {
@@ -153,71 +167,75 @@ class CollectPaymentBloc
       }
     }
 
-    String accountNumber = paymentEntity.accountNumber ?? "";
-    if (accountNumber.isNotEmpty && accountNumber.length > kMaxLength16) {
-      isDataValid = false;
-      CollectionPaymentFieldError collectionPaymentFieldError =
-          CollectionPaymentFieldError(
-              errorMessage: kAccountNumberCannotMoreThan16Digit,
-              collectPaymentEnum: CollectPaymentEnum.accountNumber);
-      listCollectionPaymentFieldError.add(collectionPaymentFieldError);
-    }
-
-    if (paymentEntity.accountNumber != paymentEntity.confirmAccountNumber &&
-        paymentEntity.confirmAccountNumber.isNotEmpty) {
-      isDataValid = false;
-      CollectionPaymentFieldError collectionPaymentFieldError =
-          CollectionPaymentFieldError(
-              errorMessage: kAccountNumberDoesNotMatched,
-              collectPaymentEnum: CollectPaymentEnum.confirmAccountNumber);
-      listCollectionPaymentFieldError.add(collectionPaymentFieldError);
-    }
-
-    if (paymentEntity.accountHolderName?.isEmpty ?? true) {
-      isDataValid = false;
-    }
-    if (paymentEntity.accountNumber?.isEmpty ?? true) {
-      isDataValid = false;
-    }
-    if (paymentEntity.confirmAccountNumber.isEmpty) {
-      isDataValid = false;
-    }
-    if (paymentEntity.calenderDate?.isEmpty ?? true) {
-      isDataValid = false;
-    }
-    if (paymentEntity.ifsc?.isEmpty ?? true) {
-      isDataValid = false;
-    }
-    if (paymentEntity.bankName?.isEmpty ?? true) {
-      isDataValid = false;
-    }
-
     if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
-        .contains(kCheque)) {
-      if (paymentEntity.chequeNumber?.isEmpty ?? true) {
-        isDataValid = false;
-      }
-    } else if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
+        .contains(kCheque) || paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
         .contains(kDD)) {
-      if (paymentEntity.ddNumber?.isEmpty ?? true) {
+      String accountNumber = paymentEntity.accountNumber ?? "";
+      if (accountNumber.isNotEmpty && accountNumber.length > kMaxLength16) {
+        isDataValid = false;
+        CollectionPaymentFieldError collectionPaymentFieldError =
+        CollectionPaymentFieldError(
+            errorMessage: kAccountNumberCannotMoreThan16Digit,
+            collectPaymentEnum: CollectPaymentEnum.accountNumber);
+        listCollectionPaymentFieldError.add(collectionPaymentFieldError);
+      }
+
+      if (paymentEntity.accountNumber != paymentEntity.confirmAccountNumber &&
+          paymentEntity.confirmAccountNumber.isNotEmpty) {
+        isDataValid = false;
+        CollectionPaymentFieldError collectionPaymentFieldError =
+        CollectionPaymentFieldError(
+            errorMessage: kAccountNumberDoesNotMatched,
+            collectPaymentEnum: CollectPaymentEnum.confirmAccountNumber);
+        listCollectionPaymentFieldError.add(collectionPaymentFieldError);
+      }
+
+      if (paymentEntity.accountHolderName?.isEmpty ?? true) {
         isDataValid = false;
       }
-    }
+      if (paymentEntity.accountNumber?.isEmpty ?? true) {
+        isDataValid = false;
+      }
+      if (paymentEntity.confirmAccountNumber.isEmpty) {
+        isDataValid = false;
+      }
+      if (paymentEntity.calenderDate?.isEmpty ?? true) {
+        isDataValid = false;
+      }
+      if (paymentEntity.ifsc?.isEmpty ?? true) {
+        isDataValid = false;
+      }
+      if (paymentEntity.bankName?.isEmpty ?? true) {
+        isDataValid = false;
+      }
 
-    if (paymentEntity.ifsc != null && paymentEntity.ifsc!.length < 11) {
-      isValidIfsc = false;
-      paymentEntity.bankName = "";
-      paymentEntity.branchName = "";
-    }
+      if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
+          .contains(kCheque)) {
+        if (paymentEntity.chequeNumber?.isEmpty ?? true) {
+          isDataValid = false;
+        }
+      } else if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
+          .contains(kDD)) {
+        if (paymentEntity.ddNumber?.isEmpty ?? true) {
+          isDataValid = false;
+        }
+      }
 
-    if (paymentEntity.ifsc?.isNotEmpty == true && !isValidIfsc) {
-      isDataValid = false;
-      if (paymentEntity.ifsc?.length == 11) {
-        CollectionPaymentFieldError collectionPaymentFieldError =
-            CollectionPaymentFieldError(
-                errorMessage: kIfscCodeNotValid,
-                collectPaymentEnum: CollectPaymentEnum.ifsc);
-        listCollectionPaymentFieldError.add(collectionPaymentFieldError);
+      if (paymentEntity.ifsc != null && paymentEntity.ifsc!.length < 11) {
+        isValidIfsc = false;
+        paymentEntity.bankName = "";
+        paymentEntity.branchName = "";
+      }
+
+      if (paymentEntity.ifsc?.isNotEmpty == true && !isValidIfsc) {
+        isDataValid = false;
+        if (paymentEntity.ifsc?.length == 11) {
+          CollectionPaymentFieldError collectionPaymentFieldError =
+          CollectionPaymentFieldError(
+              errorMessage: kIfscCodeNotValid,
+              collectPaymentEnum: CollectPaymentEnum.ifsc);
+          listCollectionPaymentFieldError.add(collectionPaymentFieldError);
+        }
       }
     }
 

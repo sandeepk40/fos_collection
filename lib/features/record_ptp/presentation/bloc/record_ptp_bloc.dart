@@ -36,8 +36,8 @@ class RecordPtpAlert {
 
   const RecordPtpAlert(
       {required this.isSuccess,
-      required this.title,
-      required this.description});
+        required this.title,
+        required this.description});
 
   RecordPtpAlert copyWith() {
     return RecordPtpAlert(
@@ -48,7 +48,8 @@ class RecordPtpAlert {
 class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   late RecordPtpRepository recordPtpMomRepository;
   late PTPMOMMasterDataRepository masterDataRepository;
-
+  bool isHpaEnable;
+  String prefilledHpaNumber;
   RecordPtpEntity recordPtpMomEntity = RecordPtpEntity();
   PtpMomFieldError? fieldError;
   bool isSubmitEnable = false;
@@ -60,6 +61,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     RecordPtpHpaSearchEntity? hpaNumberSearchEntity,
     bool? isSendPaymentLinkStatus,
     PTPMOMMasterDataRepository? masterDataRepositoryObj,
+    this.isHpaEnable = false,
+    this.prefilledHpaNumber = "",
   }) : super(RecordPtpDataState(key: UniqueKey())) {
     if (hpaNumberSearchEntity != null) {
       recordPtpMomEntity.hpaNumberEntity = hpaNumberSearchEntity;
@@ -76,7 +79,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             networkInfo: NetworkConnectivityInfo(),
             recordPtpMomApi: RecordPtpApi(CollectionNetworkClient().dio),
             accountDetailsApi:
-                AccountDetailsApi(CollectionNetworkClient().dio));
+            AccountDetailsApi(CollectionNetworkClient().dio));
     on<RecordPtpMasterDataEvent>(_getMasterData);
     on<RecordPtpHpaSearchEvent>(_getAccountDetails);
     on<RecordPtpFieldChangeEvent>(_getFieldChange);
@@ -101,7 +104,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     }
 
     Result<dynamic> configurationDataResult =
-        await masterDataRepository.fetchPtpMomConfigurationsData();
+    await masterDataRepository.fetchPtpMomConfigurationsData();
     if (configurationDataResult is Success<PTPMOMConfigCollectionsDataEntity>) {
       recordPtpMomEntity.personContactedEntities =
           configurationDataResult.data.personContactedDataEntity ?? [];
@@ -111,6 +114,13 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           configurationDataResult.data.proofOfVisitDataEntity ?? [];
       _updateUIBasedOnFields(emit);
     } else if (result is Fail) {
+      emit(state.copyWith(showLoader: false));
+    }
+
+    if (!isHpaEnable && recordPtpMomEntity.hpaNumberEntity == null) {
+      // recordPtpMomEntity.hpaNumberEntity = RecordPtpHpaSearchEntity(hpaNumber: prefilledHpaNumber);
+      emit(state.copyWith(showLoader: true));
+      await getAccountDetailsApi(prefilledHpaNumber, emit);
       emit(state.copyWith(showLoader: false));
     }
   }
@@ -165,14 +175,18 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   FutureOr<void> _getAccountDetails(
       RecordPtpHpaSearchEvent event, Emitter<RecordPtpDataState> emit) async {
-    final Result<RecordPtpHpaSearchEntity> result =
-        await recordPtpMomRepository.searchAccountDetailsHpaNumber(
-            hpaNumber: event.accountDetailsRequestModel?.hpaNumber);
+    await getAccountDetailsApi(
+        event.accountDetailsRequestModel?.hpaNumber ?? "", emit);
+  }
+
+  Future<void> getAccountDetailsApi(
+      String hpaNumber, Emitter<RecordPtpDataState> emit) async {
+    final Result<RecordPtpHpaSearchEntity> result = await recordPtpMomRepository
+        .searchAccountDetailsHpaNumber(hpaNumber: hpaNumber);
     if (result is Success<RecordPtpHpaSearchEntity>) {
       handleAccountDetailsSuccess(emit, result.data);
     } else if (result is Fail) {
-      handleAccountDetailsFailure(emit, result as Fail,
-          event.accountDetailsRequestModel?.hpaNumber ?? "");
+      handleAccountDetailsFailure(emit, result as Fail, hpaNumber);
     }
   }
 
@@ -375,7 +389,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   Map<String, dynamic> _getDialogData(
       String? dispositionName, DateTime? selectedDate) {
     String? selectedDateString =
-        DateTimeHelper.changeDateFormatRecordPtpPopup(selectedDate);
+    DateTimeHelper.changeDateFormatRecordPtpPopup(selectedDate);
     Map<String, dynamic> dialogDetailsMap = {};
     switch (dispositionName) {
       case kPromiseToPay:
@@ -489,7 +503,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     //TODO: Super Visor Visit need to implement
     bool isSubDispositionValid = validateSubDisposition();
     bool isHaveYouSeenInsuranceClaimFormValid =
-        validateHaveInsuranceClaimForm();
+    validateHaveInsuranceClaimForm();
     bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
     if (isHaveYouSeenTheVehicleValid) {
       bool isVehicleValid = validateVehicleWith();
@@ -542,12 +556,12 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     bool isDateValid = validatePTPDate();
     bool isAddressValid = validateAddress();
     if ((state.selectModeOfContact == kVisit &&
-            state.selectDispositionEntity?.name == kPromiseToPay &&
-            state.hpaNumberEntity?.contractStatus == kDL) ||
+        state.selectDispositionEntity?.name == kPromiseToPay &&
+        state.hpaNumberEntity?.contractStatus == kDL) ||
         (state.selectModeOfContact == kVisit &&
             state.selectDispositionEntity?.name == kPromiseToPay &&
             (state.hpaNumberEntity?.repoStatus ==
-                    kRepossessionAndPoliceIntimation ||
+                kRepossessionAndPoliceIntimation ||
                 state.hpaNumberEntity?.repoStatus ==
                     kRepossessionPostIntimationToCustomer ||
                 state.hpaNumberEntity?.repoStatus ==
@@ -630,7 +644,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         bool isAddressValid = validateAddress();
         bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
         if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
-                kCustomerShifted ||
+            kCustomerShifted ||
             recordPtpMomEntity.selectSubDispositionEntity?.name ==
                 kAddressNotFoundText ||
             recordPtpMomEntity.selectSubDispositionEntity?.name ==
@@ -715,6 +729,14 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           return isSubDispositionValid && isVehicleValid;
         }
         return isSubDispositionValid && isHaveYouSeenTheVehicleValid;
+      case RecordPtpWhichForm.collectPaymentVisit:
+        bool isSubDispositionValid = validateSubDisposition();
+        bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
+        if (isHaveYouSeenTheVehicleValid) {
+          bool isVehicleValid = validateVehicleWith();
+          return isSubDispositionValid && isVehicleValid;
+        }
+        return isSubDispositionValid && isHaveYouSeenTheVehicleValid;
       default:
         break;
     }
@@ -742,18 +764,18 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       selectModeOfContact: recordPtpMomEntity.selectModeOfContact,
       personContactedEntities: recordPtpMomEntity.personContactedEntities,
       selectPersonContactedEntity:
-          recordPtpMomEntity.selectPersonContactedEntity,
+      recordPtpMomEntity.selectPersonContactedEntity,
       dispositionEntities: recordPtpMomEntity.dispositionEntities,
       selectDispositionEntity:
-          (recordPtpMomEntity.selectPersonContactedEntity?.name == kNoContact)
-              ? DispositionDataOfflineModelEntity(
-                  kCustomerNonContactble,
-                  "",
-                  recordPtpMomEntity.dispositionEntities
-                      .map((e) => e.subDispositionDataEntity)
-                      .expand((list) => list)
-                      .toList())
-              : recordPtpMomEntity.selectDispositionEntity,
+      (recordPtpMomEntity.selectPersonContactedEntity?.name == kNoContact)
+          ? DispositionDataOfflineModelEntity(
+          kCustomerNonContactble,
+          "",
+          recordPtpMomEntity.dispositionEntities
+              .map((e) => e.subDispositionDataEntity)
+              .expand((list) => list)
+              .toList())
+          : recordPtpMomEntity.selectDispositionEntity,
       subDispositionEntities: recordPtpMomEntity.dispositionEntities
           .map((e) => e.subDispositionDataEntity)
           .expand((list) => list)
@@ -770,7 +792,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       mentionText: recordPtpMomEntity.mentionText,
       haveYouSeenVehicleOptions: recordPtpMomEntity.haveYouSeenVehicleOptions,
       selectedSeenInsuranceClaimOption:
-          recordPtpMomEntity.selectedInsuranceClaimFormOption,
+      recordPtpMomEntity.selectedInsuranceClaimFormOption,
       selectedVehicleSeenOption: recordPtpMomEntity.selectedVehicleSeenOption,
       selectedSeenFIROption: recordPtpMomEntity.selectedHaveSeenFIROption,
       vehicleWithEntities: recordPtpMomEntity.vehicleWithEntities,
@@ -779,14 +801,14 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       selectProofOfVisitEntity: recordPtpMomEntity.selectProofOfVisitEntity,
       selectedVehicleImages: recordPtpMomEntity.selectedVehicleImages,
       selectedDeathCertificateImages:
-          recordPtpMomEntity.selectedDeathCertificateImages,
+      recordPtpMomEntity.selectedDeathCertificateImages,
       selectedInsuranceClaimFormImages:
-          recordPtpMomEntity.selectedInsuranceClaimFormImages,
+      recordPtpMomEntity.selectedInsuranceClaimFormImages,
       selectedProofOfImages: recordPtpMomEntity.selectedProofOfImages,
       selectedFIRImages: recordPtpMomEntity.selectedFIRImages,
       fieldError: fieldError,
       isRequestForSupervisorVisit:
-          recordPtpMomEntity.isRequestForSupervisorVisit,
+      recordPtpMomEntity.isRequestForSupervisorVisit,
       isSubmitEnable: isSubmitEnable,
       showLoader: false,
       ptpDateList: ptpDateList ?? _getPTPDateList(),

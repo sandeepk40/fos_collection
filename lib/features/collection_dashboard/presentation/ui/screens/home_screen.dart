@@ -82,77 +82,76 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget getHomeScreenWidget(HomeScreenCompletedState state) {
-    if (state.status == HomeScreenStatus.initial ||
+    /*if (state.status == HomeScreenStatus.initial ||
         state.status == HomeScreenStatus.loading) {
       return CustomLoadingIndicator(key:  const ValueKey("k_home_screen_loading_indicator"),
       );
     } else if (state.status == HomeScreenStatus.failure) {
       return SizedBox(
           key:  const ValueKey("k_home_screen_failure"));
-    } else {
-      return Column(
-        key: const ValueKey("k_home_screen_data_view"),
-        children: [
-          const SizedBox(height: Constants.kSize16),
-          FutureBuilder<bool>(
-            future: NetworkConnectivityInfo().isConnected(),
-            builder: (context, snapshot) {
-              if (snapshot.connectionState == ConnectionState.waiting) {
-                return const SizedBox();
-              } else if (snapshot.hasError) {
-                return const SizedBox();
-              } else {
-                return snapshot.requireData
-                    ? const SizedBox()
-                    : OfflineWidget(localStorage: Storage.localManager);
-              }
-            },
-          ),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                  horizontal: Constants.kPadding20,
-                  vertical: Constants.kPadding10),
-              child: Column(
-                children: [
-                  Expanded(
-                    child: Container(
-                      decoration: BoxDecoration(
-                          border:
-                              Border.all(color: AppColors.primaryDarkBlack)),
-                      child: Center(
-                          child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text("Udaan Logo Home Screen",
-                              style: AppFonts.georamaSemiBold16),
-                          Text("Under Construction",
-                              style: AppFonts.georamaRegular14),
-                        ],
-                      )),
-                    ),
+    } else {*/
+    return Column(
+      key: const ValueKey("k_home_screen_data_view"),
+      children: [
+        const SizedBox(height: Constants.kSize16),
+        FutureBuilder<bool>(
+          future: NetworkConnectivityInfo().isConnected(),
+          builder: (context, snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return const SizedBox();
+            } else if (snapshot.hasError) {
+              return const SizedBox();
+            } else {
+              return snapshot.requireData
+                  ? const SizedBox()
+                  : OfflineWidget(localStorage: Storage.localManager);
+            }
+          },
+        ),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+                horizontal: Constants.kPadding20,
+                vertical: Constants.kPadding10),
+            child: Column(
+              children: [
+                Expanded(
+                  child: Container(
+                    decoration: BoxDecoration(
+                        border: Border.all(color: AppColors.primaryDarkBlack)),
+                    child: Center(
+                        child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text("Udaan Logo Home Screen",
+                            style: AppFonts.georamaSemiBold16),
+                        Text("Under Construction",
+                            style: AppFonts.georamaRegular14),
+                      ],
+                    )),
                   ),
-                  const SizedBox(height: Constants.kSize16),
-                  const QuickUtilitiesHeader(),
-                  const SizedBox(height: Constants.kSize16),
-                  QuickUtilitiesDetails(
-                    onPressedTile: (index) {
-                      if (index == 0) {
-                        Navigator.push(context,
-                            MaterialPageRoute(builder: (context) {
-                          return AllocatedAccountsPage();
-                        }));
-                      }
-                    },
-                  ),
-                  const SizedBox(height: Constants.kSize16),
-                ],
-              ),
+                ),
+                const SizedBox(height: Constants.kSize16),
+                const QuickUtilitiesHeader(),
+                const SizedBox(height: Constants.kSize16),
+                QuickUtilitiesDetails(
+                  onPressedTile: (index) {
+                    if (index == 0) {
+                      Navigator.push(context,
+                          MaterialPageRoute(builder: (context) {
+                        return AllocatedAccountsPage();
+                      }));
+                    }
+                  },
+                ),
+                const SizedBox(height: Constants.kSize16),
+              ],
             ),
           ),
-        ],
-      );
-    }
+        ),
+      ],
+    );
+    //}
   }
 }
 

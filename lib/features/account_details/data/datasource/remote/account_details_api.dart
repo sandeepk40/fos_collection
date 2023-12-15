@@ -11,4 +11,5 @@ abstract class AccountDetailsApi {
   Future<AccountDetailsResponseModel> fetchAccountDetails({
     @Query("hpaNo") String? hpaNumber,
   });
+
 }

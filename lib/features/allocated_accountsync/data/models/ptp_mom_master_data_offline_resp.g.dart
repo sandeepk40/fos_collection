@@ -10,10 +10,10 @@ PTPMOMMasterDataOfflineResp _$PTPMOMMasterDataOfflineRespFromJson(
         Map<String, dynamic> json) =>
     PTPMOMMasterDataOfflineResp(
       status: json['status'] as String?,
-      data: json['data'] == null
-          ? null
-          : PTPMOMMasterDataOfflineDataResp.fromJson(
-              json['data'] as Map<String, dynamic>),
+      dispositionData: (json['data'] as List<dynamic>?)
+          ?.map((e) => DispositionDataOfflineModelResp.fromJson(
+              e as Map<String, dynamic>))
+          .toList(),
       errorCode: json['errorCode'] as String? ?? "",
       errorResponse: json['errorResponse'] == null
           ? null
@@ -25,24 +25,9 @@ Map<String, dynamic> _$PTPMOMMasterDataOfflineRespToJson(
         PTPMOMMasterDataOfflineResp instance) =>
     <String, dynamic>{
       'status': instance.status,
-      'data': instance.data,
+      'data': instance.dispositionData,
       'errorCode': instance.errorCode,
       'errorResponse': instance.errorResponse,
-    };
-
-PTPMOMMasterDataOfflineDataResp _$PTPMOMMasterDataOfflineDataRespFromJson(
-        Map<String, dynamic> json) =>
-    PTPMOMMasterDataOfflineDataResp(
-      dispositionData: (json['disposition'] as List<dynamic>?)
-          ?.map((e) => DispositionDataOfflineModelResp.fromJson(
-              e as Map<String, dynamic>))
-          .toList(),
-    );
-
-Map<String, dynamic> _$PTPMOMMasterDataOfflineDataRespToJson(
-        PTPMOMMasterDataOfflineDataResp instance) =>
-    <String, dynamic>{
-      'disposition': instance.dispositionData,
     };
 
 DispositionDataOfflineModelResp _$DispositionDataOfflineModelRespFromJson(

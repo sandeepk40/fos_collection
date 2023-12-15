@@ -6,14 +6,15 @@ import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:fos_collection/features/allocated_accounts/presentation/ui/components/contact_list_bottom_sheet.dart";
-import "package:fos_collection/features/allocated_accounts/presentation/ui/components/transperent_loader_widget.dart";
+import "components/contact_list_bottom_sheet.dart";
+import "components/transperent_loader_widget.dart";
 import "../../../../core/components/custom_loading_indicator.dart";
 import "../../../../core/components/no_data_found_widget.dart";
 import "../../../../core/components/search_widget.dart";
 import "../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../account_details/domain/entities/contact_number_entity.dart";
+import "../../../../core/constants/app_route.dart";
 import "../../../account_filter/domain/entities/category_entity.dart";
 import "../../../../core/extensions/context_extensions.dart";
 import "../../../account_details/presentation/ui/accounts_details_screen.dart";
@@ -295,7 +296,8 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
     showModalBottomSheet(
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(15), topRight: Radius.circular(15)),
+            topLeft: Radius.circular(Constants.kPadding16),
+            topRight: Radius.circular(Constants.kPadding16)),
       ),
       context: allocatedScreenContext,
       builder: (context) {
@@ -339,7 +341,19 @@ class AllocatedAccountsListWidget extends StatelessWidget {
       itemBuilder: (BuildContext context, int index) {
         if (index < listAccounts.length) {
           return AllocatedAccountCard(
-            accountListingEntity: listAccounts[index],
+            accountName: listAccounts[index].accountName,
+            loanAccountNumber: listAccounts[index].loanAccountNumber,
+            amount: listAccounts[index].amount,
+            currentDemand: listAccounts[index].currentDemand,
+            riskType: listAccounts[index].riskType,
+            dDate: listAccounts[index].dDate,
+            ccReferred: listAccounts[index].ccReferred,
+            openingDPD: listAccounts[index].openingDPD,
+            currentDPD: listAccounts[index].currentDPD,
+            lastEmiDate: listAccounts[index].lastEmiDate,
+            caseType: listAccounts[index].caseType,
+            riskRatingText: listAccounts[index].riskRatingText,
+            riskRatingColor: listAccounts[index].riskRatingColor,
             onTapCard: () {
               collectionGlobalNavigatorKey.currentState
                   ?.push(MaterialPageRoute(builder: (context) {

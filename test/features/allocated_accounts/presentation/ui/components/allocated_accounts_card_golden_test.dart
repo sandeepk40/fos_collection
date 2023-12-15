@@ -19,21 +19,21 @@ void main() {
       {bool isCCReferred = false,
       RiskType risktype = RiskType.none,
       required CaseType caseType}) {
-    AllocatedAccountEntity accountListingEntity = AllocatedAccountEntity(
-        accountName: "Rakesh Nair",
-        loanAccountNumber: "LOREM123456354",
-        amount: "10000.0",
-        currentDemand: "10000.0",
-        riskType: RiskType.mediumRisk,
-        riskRatingText: risktype.riskTypeText,
-        riskRatingColor: risktype.riskTypeColor,
-        ccReferred: isCCReferred,
-        openingDPD: "10",
-        currentDPD: "10",
-        dDate: "05 Jun 23",
-        lastEmiDate: "05 Jun 23",
-        caseType: caseType);
-    return AllocatedAccountCard(accountListingEntity: accountListingEntity);
+    return AllocatedAccountCard(
+      accountName: "Rakesh Nair",
+      loanAccountNumber: "LOREM123456354",
+      amount: "10000.0",
+      currentDemand: "10000.0",
+      riskType: RiskType.mediumRisk,
+      riskRatingText: risktype.riskTypeText,
+      riskRatingColor: risktype.riskTypeColor,
+      ccReferred: isCCReferred,
+      openingDPD: "10",
+      currentDPD: "10",
+      dDate: "05 Jun 23",
+      lastEmiDate: "05 Jun 23",
+      caseType: caseType,
+    );
   }
 
   testGoldens(
@@ -161,7 +161,7 @@ void main() {
       {bool isCCReferred = false,
       RiskType risktype = RiskType.none,
       required CaseType caseType}) {
-    AllocatedAccountEntity accountListingEntity = AllocatedAccountEntity(
+    return AllocatedAccountCard(
         accountName: "Rakesh Nair",
         loanAccountNumber: "LOREM123456354",
         amount: "10000.0",
@@ -174,7 +174,6 @@ void main() {
         currentDPD: "10",
         dDate: "05 Jun 23",
         caseType: CaseType.PD);
-    return AllocatedAccountCard(accountListingEntity: accountListingEntity);
   }
 
   testGoldens(

@@ -34,6 +34,14 @@ class noContactDetailsPresent extends AccountDetailsEvent {
 class AccountAccordionExpandEvent extends AccountDetailsEvent {
   final bool isExpanded;
   final int accordionIndex;
+  final AccAccordionType accordionType;
+
   const AccountAccordionExpandEvent(
-      {required this.isExpanded, required this.accordionIndex});
+      {required this.isExpanded, required this.accordionIndex,required this.accordionType});
 }
+
+
+class GetSOAPdfEvent extends AccountDetailsEvent {
+  const GetSOAPdfEvent();
+}
+

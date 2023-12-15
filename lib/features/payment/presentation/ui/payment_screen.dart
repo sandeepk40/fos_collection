@@ -92,7 +92,9 @@ class PaymentScreen extends StatelessWidget {
                           collectionGlobalNavigatorKey.currentState
                               ?.push(MaterialPageRoute(builder: (context) {
                             return AccountDetailsScreen(
-                                hpaNumber: hpaSearchEntity.loanAccountNumber);
+                              hpaNumber: hpaSearchEntity.loanAccountNumber,
+                              listContactNumber: [],
+                            );
                           }));
                         }
                       },

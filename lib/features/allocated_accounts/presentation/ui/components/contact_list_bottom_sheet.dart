@@ -64,7 +64,7 @@ class ContactListBottomSheet extends StatelessWidget {
                               selectedContactNumberNotifier?.value =
                                   entity.type!,
                               selectedContactNumberType = entity.type,
-                              selectedContactNumber = entity.type!
+                              selectedContactNumber = entity.phoneNumber!
                             },
                           ),
                           Visibility(

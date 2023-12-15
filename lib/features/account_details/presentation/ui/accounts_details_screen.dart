@@ -181,7 +181,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                   listener: (context, state) {
                     var msg = "";
                     if (state is AccountDetailsOnlineCallSuccessState) {
-                      msg = "Placed the call";
+                      msg = kCallPlaced;
                     } else if (state is AccountDetailsOnlineCallFailureState) {
                       msg = state.errorMessage; //"Failed to place call";
                     } else if (state is NoContactDetailFoundState) {

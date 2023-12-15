@@ -16,7 +16,6 @@ void main() {
   AccountDetailsEntity getBureauHistoryDetails() {
     BureauHistoryEntity bureauHistoryEntity = BureauHistoryEntity(
       bureauAsOnDate: "",
-      writtenOff: false,
       suitFiledAndWilfulDefaulter: true,
       offUsLastPaymentDate: "",
       offUsLastPaymentAmount: 0.0,
@@ -44,7 +43,7 @@ void main() {
       builder.addScenario(
         "BureauHistory",
         BureauHistoryWidget(
-          accountDetailsEntity: getBureauHistoryDetails(),
+          bureauHistoryEntity: getBureauHistoryDetails().bureauHistoryEntity,
         ),
       );
       await tester.pumpWidgetBuilder(builder.build(),

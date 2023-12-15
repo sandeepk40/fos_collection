@@ -2,49 +2,48 @@ import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
-import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
-
 import "../../../../../core/constants/app_strings.dart";
+import "../../../domain/entities/payment_history_entity.dart";
 import "no_data_found_widget.dart";
 import "payment_history_list_widget.dart";
 import "table_widget.dart";
 
 class PaymentHistoryWidget extends StatelessWidget {
-  const PaymentHistoryWidget({super.key, required this.accountDetailsEntity});
-  final AccountDetailsEntity accountDetailsEntity;
+  const PaymentHistoryWidget(
+      {super.key, required this.paymentHistoryEntity, required this.isOffline});
+  final PaymentHistoryEntity? paymentHistoryEntity;
+  final bool isOffline;
   @override
   Widget build(BuildContext context) {
-    return accountDetailsEntity.paymentHistoryEntity != null
-        ? accountDetailsEntity.paymentHistoryEntity?.isLoading ?? false
+    return paymentHistoryEntity != null
+        ? paymentHistoryEntity?.isLoading ?? false
             ? Center(child: CircularProgressIndicator())
             : Padding(
                 padding: const EdgeInsets.all(Constants.kPadding10),
-                child:
-                    accountDetailsEntity.paymentHistoryEntity?.status == kFail
-                        ? Center(
-                            child: Text(
-                              kFailedText,
-                              style: TextStyle(
-                                  color: context.getColor(
-                                    AppColor.primary_disabled_grey,
-                                  ),
-                                  fontSize: Constants.kSize16),
-                            ),
-                          )
-                        : SingleChildScrollView(
-                            child: Column(
-                              children: [
-                                PaymentHistoryListWidget(
-                                    accountDetailsEntity: accountDetailsEntity),
-                                //SizedBox(height: Constants.kPadding4),
-                                TableWidget(
-                                  keyValueHash: accountDetailsEntity
-                                      .paymentHistoryEntity!
-                                      .paymentHistoryDetails()!,
-                                )
-                              ],
-                            ),
-                          ),
+                child: paymentHistoryEntity?.status == kFail
+                    ? Center(
+                        child: Text(
+                          kFailedText,
+                          style: TextStyle(
+                              color: context.getColor(
+                                AppColor.primary_disabled_grey,
+                              ),
+                              fontSize: Constants.kSize16),
+                        ),
+                      )
+                    : SingleChildScrollView(
+                        child: Column(
+                          children: [
+                            PaymentHistoryListWidget(
+                                paymentHistoryEntity: paymentHistoryEntity),
+                            //SizedBox(height: Constants.kPadding4),
+                            TableWidget(
+                              keyValueHash: paymentHistoryEntity!
+                                  .paymentHistoryDetails()!,
+                            )
+                          ],
+                        ),
+                      ),
               )
         : NoDataFoundWidget();
   }
@@ -60,7 +59,7 @@ class PaymentHistoryWidget extends StatelessWidget {
   }
 
   void onViewTap(BuildContext context) {
-    if (accountDetailsEntity.isOffline ?? false) {
+    if (isOffline) {
       return;
     }
   }

@@ -36,7 +36,8 @@ void main() {
     (tester) async {
       builder.addScenario(
           "Payment History List",
-          PaymentHistoryListWidget(accountDetailsEntity: entity));
+          PaymentHistoryListWidget(
+              paymentHistoryEntity: entity.paymentHistoryEntity));
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: materialAppWrapper(
             theme: AppTheme.lightTheme,

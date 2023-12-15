@@ -24,7 +24,6 @@ void main() {
                 width: 340,
                 child: BlueNudge(
                   description: "Sample1",
-                  linkText: "",
                 )))
         ..addScenario(
             "Blue Nudge with non empty link",

@@ -58,7 +58,6 @@ void main() {
                   contentHeight: 50,
                   content: const Text("Accordion Content"),
                   isExpanded: true,
-                  isEnable: true,
                 ),
                 AccordionWidget(
                   title: "Accordion 2 Collapsed",

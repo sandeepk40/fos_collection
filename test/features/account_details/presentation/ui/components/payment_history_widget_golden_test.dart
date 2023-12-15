@@ -1,6 +1,5 @@
 import "package:dls/theme/app_theme.dart";
 import "package:flutter/src/widgets/basic.dart";
-import "package:flutter/src/widgets/container.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
@@ -34,16 +33,10 @@ void main() {
             paymentDate: "05 Jan 2023")
       ]));
 
-  AccountDetailsEntity getLoadingState() {
-    var paymentEntity = entity.paymentHistoryEntity;
-    return entity.copyWith(
-        paymentHistoryEntity: paymentEntity?.copyWith(isLoading: true));
-  }
 
-  AccountDetailsEntity getErrorState() {
+  PaymentHistoryEntity? getErrorState() {
     var paymentEntity = entity.paymentHistoryEntity;
-    return entity.copyWith(
-        paymentHistoryEntity: paymentEntity?.copyWith(status: kFail));
+    return paymentEntity?.copyWith(status: kFail);
   }
 
   testGoldens(
@@ -54,7 +47,8 @@ void main() {
             "Payment History Table",
             Expanded(
               child: PaymentHistoryWidget(
-                accountDetailsEntity: entity,
+                paymentHistoryEntity: entity.paymentHistoryEntity,
+                isOffline: false,
               ),
             ))
         ..addScenario(
@@ -62,7 +56,8 @@ void main() {
             SizedBox(
               height: 200,
               child: PaymentHistoryWidget(
-                accountDetailsEntity: getErrorState(),
+                paymentHistoryEntity: getErrorState(),
+                isOffline: false,
               ),
             ));
 

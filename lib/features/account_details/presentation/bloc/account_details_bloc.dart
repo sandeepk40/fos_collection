@@ -1,5 +1,4 @@
 import "dart:async";
-
 import "package:bloc/bloc.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/foundation.dart";
@@ -23,7 +22,6 @@ import "../../../../network/network_service.dart";
 import "package:meta/meta.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
-
 import "../../domain/repositories/payment_history_repository.dart";
 
 part "account_details_event.dart";
@@ -65,15 +63,15 @@ class AccountDetailsBloc
         await accountDetailsRepository.fetchAccountDetails(
             accountDetailsRequestModel: event.accountDetailsRequestModel);
     if (result is Success<AccountDetailsEntity>) {
-      handleAccountDetailsSuccess(emit, result.data);
+      _handleAccountDetailsSuccess(emit, result.data);
     } else if (result is Fail) {
-      handleAccountDetailsFailure(emit, result as Fail);
+      _handleAccountDetailsFailure(emit, result as Fail);
     }
   }
 
   FutureOr<void> _decideOnlineCall(
       DecideOnlineCall event, Emitter<AccountDetailsState> emit) async {
-    if (checkForSingleContact(event.borrowerDetailsEntity) == 1) {
+    if (_checkForSingleContact(event.borrowerDetailsEntity) == 1) {
       var selectedValue;
       var item = event.borrowerDetailsEntity ?? BorrowerDetailsEntity();
       if (item.isIndividual == true) {
@@ -109,7 +107,7 @@ class AccountDetailsBloc
         emit(
             SelectedCustomerNumber(selectedValue, event.contactActionItemType));
       }
-    } else if (checkForSingleContact(event.borrowerDetailsEntity) == 2) {
+    } else if (_checkForSingleContact(event.borrowerDetailsEntity) == 2) {
       emit(ShowBottomSheet(
           true, event.contactActionItemType, accountDetailsEntity));
     } else {
@@ -174,7 +172,7 @@ class AccountDetailsBloc
         (accountDetailsEntity?.paymentHistoryEntity == null ||
             (accountDetailsEntity?.paymentHistoryEntity != null &&
                 accountDetailsEntity?.paymentHistoryEntity?.status == kFail))) {
-      await getPaymentHistory(emit);
+      await _getPaymentHistory(emit);
     } else {
       emit(AccountDetailsCompletedState(
         accountDetailsEntity: accountDetailsEntity!,
@@ -182,12 +180,12 @@ class AccountDetailsBloc
     }
   }
 
-  void handleAccountDetailsFailure(
+  void _handleAccountDetailsFailure(
       Emitter<AccountDetailsState> emit, Fail failure) {
     emit(AccountDetailsFailedState(failure.errorMessage ?? ""));
   }
 
-  void handleAccountDetailsSuccess(
+  void _handleAccountDetailsSuccess(
       Emitter<AccountDetailsState> emit, AccountDetailsEntity accEntity) {
     AccountDetailsEntity entity = accEntity;
     var customerDetailsEntity = entity.customerDetailsEntity;
@@ -202,8 +200,7 @@ class AccountDetailsBloc
     emit(AccountDetailsCompletedState(accountDetailsEntity: entity));
   }
 
-
-  int checkForSingleContact(BorrowerDetailsEntity? borrowerDetailsEntity) {
+  int _checkForSingleContact(BorrowerDetailsEntity? borrowerDetailsEntity) {
     int contactCount = 0;
     if (borrowerDetailsEntity?.isIndividual == true) {
       var mobileNumber = borrowerDetailsEntity?.mobileNumber ?? "";
@@ -227,7 +224,7 @@ class AccountDetailsBloc
     return contactCount;
   }
 
-  Future<void> getPaymentHistory(Emitter<AccountDetailsState> emit) async {
+  Future<void> _getPaymentHistory(Emitter<AccountDetailsState> emit) async {
     var paymentHistoryEntity =
         accountDetailsEntity?.paymentHistoryEntity ?? PaymentHistoryEntity();
     accountDetailsEntity = accountDetailsEntity?.copyWith(
@@ -242,7 +239,6 @@ class AccountDetailsBloc
       emit(AccountDetailsCompletedState(
           accountDetailsEntity: accountDetailsEntity!));
     } else if (result is Fail) {
-      var failure = result as Fail;
       accountDetailsEntity = accountDetailsEntity?.copyWith(
           paymentHistoryEntity: PaymentHistoryEntity(status: kFail));
       emit(AccountDetailsCompletedState(

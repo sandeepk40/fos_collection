@@ -1,6 +1,7 @@
 import "package:dls/assets/constants.dart";
 import "package:flutter/material.dart";
 import "../../../domain/entities/account_details_entity.dart";
+import "../../../domain/entities/bureau_history_entity.dart";
 import "no_data_found_widget.dart";
 import "table_widget.dart";
 
@@ -9,13 +10,12 @@ import "../bureau_address_view.dart";
 import "../bureau_contact_number_view.dart";
 
 class BureauHistoryWidget extends StatelessWidget {
-  const BureauHistoryWidget({Key? key, required this.accountDetailsEntity})
+  const BureauHistoryWidget({Key? key, required this.bureauHistoryEntity})
       : super(key: key);
-  final AccountDetailsEntity accountDetailsEntity;
-
+  final BureauHistoryEntity? bureauHistoryEntity;
   @override
   Widget build(BuildContext context) {
-    return accountDetailsEntity.bureauHistoryEntity != null
+    return bureauHistoryEntity != null
         ? Padding(
             padding: EdgeInsets.all(Constants.kSize16),
             child: SingleChildScrollView(
@@ -26,15 +26,14 @@ class BureauHistoryWidget extends StatelessWidget {
                     child: Padding(
                       padding: EdgeInsets.only(bottom: Constants.kSize24),
                       child: Text(
-                        "Bureau details as on ${accountDetailsEntity.bureauHistoryEntity?.bureauAsOnDate}",
+                        "Bureau details as on ${bureauHistoryEntity?.bureauAsOnDate}",
                         style: Theme.of(context).textTheme.bodySmall,
                         textAlign: TextAlign.left,
                       ),
                     ),
                   ),
                   TableWidget(
-                      keyValueHash: accountDetailsEntity.bureauHistoryEntity!
-                          .getBureauHistoryData(),
+                      keyValueHash: bureauHistoryEntity!.getBureauHistoryData(),
                       callBacksMap: getCallBacksMap()),
                 ],
               ),
@@ -60,8 +59,7 @@ class BureauHistoryWidget extends StatelessWidget {
   void onViewTapAddress(BuildContext context) {
     Navigator.push(context, MaterialPageRoute(builder: (context) {
       return BureauAddressView(
-        bureauAddressEntity:
-            accountDetailsEntity.bureauHistoryEntity?.bureauAddress,
+        bureauAddressEntity: bureauHistoryEntity?.bureauAddress,
       );
     }));
   }
@@ -69,8 +67,7 @@ class BureauHistoryWidget extends StatelessWidget {
   void onViewTapContact(BuildContext context) {
     Navigator.push(context, MaterialPageRoute(builder: (context) {
       return BureauContactNumberView(
-        bureauContactDetailsEntity:
-            accountDetailsEntity.bureauHistoryEntity?.bureauContactDetails,
+        bureauContactDetailsEntity: bureauHistoryEntity?.bureauContactDetails,
       );
     }));
   }

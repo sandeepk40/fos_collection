@@ -55,10 +55,8 @@ class ContactListBottomSheet extends StatelessWidget {
                           CustomRadioButton(
                             actualValue:
                                 entity.primaryBorrowerContactNumberType,
-                            label: entity.primaryBorrowerContactNumberType ==
-                                    kPrimaryNumber
-                                ? "$kPrimaryContact\n\n${entity.contactNumber}"
-                                : "$kAlternateContact\n\n${entity.contactNumber}",
+                            label:
+                                "${entity.primaryBorrowerContactNumberType} \n\n ${entity.contactNumber}",
                             fontSize: Constants.kSize18,
                             group: selectedContactNumberType,
                             radioColor:

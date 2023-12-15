@@ -26,7 +26,7 @@ class PTPMOMMasterDataEntityMapper {
           configListData: configListModel.configDataEntity
                   ?.map((e) => ConfigurationsResponseListDataDB(
                       '${id++}', e.ConfigName,
-                      configValues: e.configListEntity!))
+                      configValues: e.configListEntity ?? []))
                   .toList() ??
               [])
     ];
@@ -36,11 +36,15 @@ class PTPMOMMasterDataEntityMapper {
       List<DispositionDataOfflineModelResp>? dispositionModel) {
     return dispositionModel!
         .map((e) => DispositionDataOfflineModelEntity(
-            e.name!,
-            e.actionCode!,
-            e.subDispositionData!
+            e.name ?? "",
+            e.actionCode ?? "",
+            (e.subDispositionData ??
+                    [
+                      SubDispositionDataOfflineModelResp(
+                          name: "", actionCode: "", contactMode: "")
+                    ])
                 .map((e) => SubDispositionDataOfflineModelEntity(
-                    e.name!, e.actionCode!, e.contactMode!))
+                    e.name ?? "", e.actionCode ?? "", e.contactMode ?? ""))
                 .toList()))
         .toList();
   }
@@ -48,7 +52,8 @@ class PTPMOMMasterDataEntityMapper {
   static List<ConfigurationsDataEntity> mapToConfigListEntity(
       List<ConfigurationsResponseList>? configListModel) {
     return configListModel!
-        .map((e) => ConfigurationsDataEntity(e.configName!, e.configValues))
+        .map(
+            (e) => ConfigurationsDataEntity(e.configName ?? "", e.configValues))
         .toList();
   }
 

@@ -16,20 +16,35 @@ class RecordPtpHpaSearchEntity extends Equatable {
   final List<ContactNumberEntity>? contactNumberEntity;
   final List<ContactAddressEntity>? contactAddressEntity;
   final bool? isCustomerVehicleTracebleStatus;
+  final double? chequeReturnCharges;
+  final double? aic;
+  final double? legalCharges;
+  final double? vehicleReleaseCharges;
+  final double? cashHandlingCharges;
+  final double? currentDemand;
+  final double? overdueDemand;
 
-  RecordPtpHpaSearchEntity(
-      {this.hpaNumber,
-      this.overDueAmount,
-      this.legalInitiated,
-      this.contractStatus,
-      this.repoStatus,
-      this.lineOfBusiness,
-      this.contactAddressEntity,
-      this.contactNumberEntity,
-      this.customerName,
-      this.clusterId,
-      this.customerEmail,
-      this.isCustomerVehicleTracebleStatus = false});
+  RecordPtpHpaSearchEntity({
+    this.hpaNumber,
+    this.overDueAmount,
+    this.legalInitiated,
+    this.contractStatus,
+    this.repoStatus,
+    this.lineOfBusiness,
+    this.contactAddressEntity,
+    this.contactNumberEntity,
+    this.customerName,
+    this.clusterId,
+    this.customerEmail,
+    this.isCustomerVehicleTracebleStatus = false,
+    this.chequeReturnCharges,
+    this.aic,
+    this.cashHandlingCharges,
+    this.legalCharges,
+    this.vehicleReleaseCharges,
+    this.currentDemand,
+    this.overdueDemand,
+  });
 
   @override
   List<Object?> get props => [
@@ -44,7 +59,14 @@ class RecordPtpHpaSearchEntity extends Equatable {
         customerName,
         clusterId,
         customerEmail,
-        isCustomerVehicleTracebleStatus
+        isCustomerVehicleTracebleStatus,
+        chequeReturnCharges,
+        aic,
+        cashHandlingCharges,
+        legalCharges,
+        vehicleReleaseCharges,
+        currentDemand,
+        overdueDemand
       ];
 
   RecordPtpHpaSearchEntity copyWith() {
@@ -60,6 +82,13 @@ class RecordPtpHpaSearchEntity extends Equatable {
       contactAddressEntity:
           contactAddressEntity?.map((e) => e.copyWith()).toList(),
       isCustomerVehicleTracebleStatus: false,
+      chequeReturnCharges: chequeReturnCharges,
+      aic: aic,
+      cashHandlingCharges: cashHandlingCharges,
+      legalCharges: legalCharges,
+      vehicleReleaseCharges: vehicleReleaseCharges,
+      overdueDemand: overdueDemand,
+      currentDemand: currentDemand,
     );
   }
 

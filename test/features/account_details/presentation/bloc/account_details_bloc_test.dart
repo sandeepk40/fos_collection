@@ -4,6 +4,7 @@ import "package:fos_collection/features/account_details/domain/entities/account_
 import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/co_borrower_guarantor_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/contact_number_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/customer_details_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/guarantor_entity.dart";
 import "package:fos_collection/features/account_details/domain/repositories/account_details_repository.dart";
@@ -17,7 +18,7 @@ import "package:network/utils/connectivity_info.dart";
 class MockAccountDetailsRepository extends Mock
     implements AccountDetailsRepository {}
 
-class MockOnlineCallRepository extends Mock implements OnlineCallRepository{}
+class MockOnlineCallRepository extends Mock implements OnlineCallRepository {}
 
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {}
@@ -69,6 +70,20 @@ void main() {
     ];
     return coBorrowers;
   }
+
+  List<ContactNumberEntity> listContactNumberEntity = [
+    ContactNumberEntity(
+        id: 650,
+        isContactNumberValid: false,
+        phoneNumber: "8057575453",
+        type: "PRIMARYMOBILENO"),
+    ContactNumberEntity(
+        id: 2044,
+        isContactNumberValid: false,
+        phoneNumber: "8095770008",
+        type: "ALTERNATEMOBILENO")
+  ];
+
   List<GuarantorEntity> guarantorDetails({String title = ""}) {
     List<GuarantorEntity> guarantor = [
       GuarantorEntity(
@@ -107,6 +122,7 @@ void main() {
     ];
     return guarantor;
   }
+
   AccountDetailsEntity getAccountDetails(
       {bool isIndividual = false, bool isExpanded = false}) {
     BorrowerDetailsEntity borrowerEntity;
@@ -166,7 +182,11 @@ void main() {
   setUp(() {
     mockAccountDetailsRepository = MockAccountDetailsRepository();
     mockOnlineCallRepository = MockOnlineCallRepository();
-    accountDetailsBloc = AccountDetailsBloc(mockAccountDetailsRepository,mockOnlineCallRepository);
+    accountDetailsBloc = AccountDetailsBloc(
+      contactNumberListEntity: listContactNumberEntity,
+      accountDetailsRepo: mockAccountDetailsRepository,
+      onlineCallRepo: mockOnlineCallRepository,
+    );
     accountDetailsEntity = getAccountDetails();
     accountDetailsEntity = accountDetailsEntity.copyWith(
         accordionsEntity: accountDetailsEntity.getAccordions());

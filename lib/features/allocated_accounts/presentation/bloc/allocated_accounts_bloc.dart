@@ -4,6 +4,7 @@ import "package:bloc/bloc.dart";
 import "package:url_launcher/url_launcher.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
+import "../../../account_details/domain/entities/contact_number_entity.dart";
 import "../../../account_filter/data/datasource/local/allocated_accounts_filters_db_datasource.dart";
 import "../../../account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
 import "../../../account_filter/data/repository_imp/allocated_accounts_filters_repository_impl.dart";
@@ -88,15 +89,15 @@ class AllocatedAccountsBloc
     if (checkForNumberOfContacts(event.contactNumberEntity) == 1) {
       var selectedValue;
       selectedValue = event.contactNumberEntity
-          .firstWhere((element) => element.contactNumber?.isNotEmpty == true)
-          .contactNumber;
+          .firstWhere((element) => element.phoneNumber?.isNotEmpty == true)
+          .phoneNumber;
       if (event.contactNumberEntity
-          .any((element) => element.invalidContactNumber ?? false)) {
+          .any((element) => element.isContactNumberValid ?? false)) {
         contactNumberListEntity.clear();
         List<ContactNumberEntity> tempContactList = [];
         tempContactList.addAll(event.contactNumberEntity);
-        tempContactList.retainWhere(
-            (element) => element.contactNumber?.isNotEmpty ?? false);
+        tempContactList
+            .retainWhere((element) => element.phoneNumber?.isNotEmpty ?? false);
         contactNumberListEntity.addAll(tempContactList);
         _updateFilterAndAllocatedAccountsData(
             emit, AllocatedAccountsStatus.contactListBottomSheet);
@@ -108,7 +109,7 @@ class AllocatedAccountsBloc
       List<ContactNumberEntity> tempContactList = [];
       tempContactList.addAll(event.contactNumberEntity);
       tempContactList
-          .retainWhere((element) => element.contactNumber?.isNotEmpty ?? false);
+          .retainWhere((element) => element.phoneNumber?.isNotEmpty ?? false);
       contactNumberListEntity.addAll(tempContactList);
       _updateFilterAndAllocatedAccountsData(
           emit, AllocatedAccountsStatus.contactListBottomSheet);
@@ -122,7 +123,7 @@ class AllocatedAccountsBloc
   int checkForNumberOfContacts(List<ContactNumberEntity> contactNumberEntity) {
     int contactCount = 0;
     for (var list in contactNumberEntity) {
-      if (list.contactNumber?.isNotEmpty == true) {
+      if (list.phoneNumber?.isNotEmpty == true) {
         contactCount++;
       }
     }

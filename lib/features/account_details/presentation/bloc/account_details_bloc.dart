@@ -3,6 +3,7 @@ import "dart:async";
 import "package:bloc/bloc.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/foundation.dart";
+import "package:fos_collection/features/account_details/domain/entities/contact_number_entity.dart";
 import "package:url_launcher/url_launcher.dart";
 import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
@@ -31,10 +32,13 @@ class AccountDetailsBloc
   AccountDetailsEntity? accountDetailsEntity;
   late AccountDetailsRepository accountDetailsRepository;
   late OnlineCallRepository onlineCallRepository;
+  late List<ContactNumberEntity> contactNumberListEntity;
+  List<ContactNumberEntity> filterContactNumberListEntity = [];
 
   AccountDetailsBloc(
-      [AccountDetailsRepository? accountDetailsRepo,
-      OnlineCallRepository? onlineCallRepo])
+      {required this.contactNumberListEntity,
+      AccountDetailsRepository? accountDetailsRepo,
+      OnlineCallRepository? onlineCallRepo})
       : super(AccountDetailsInitialState()) {
     accountDetailsRepository = accountDetailsRepo ??
         AccountDetailsRepositoryImpl(
@@ -48,7 +52,7 @@ class AccountDetailsBloc
     on<GetAccountDetailsEvent>(_getAccountDetails);
     on<AccountAccordionExpandEvent>(_onExpansionChanged);
     on<OnlineCallClickEvent>(_onlineCallClick);
-    on<DecideOnlineCall>(_decideOnlineCall);
+    on<DecideOnlineCall>(_selectContactsForCall);
     on<noContactDetailsPresent>(_noContactDetailsPresent);
   }
 
@@ -65,52 +69,53 @@ class AccountDetailsBloc
     }
   }
 
-  FutureOr<void> _decideOnlineCall(
+  FutureOr<void> _selectContactsForCall(
       DecideOnlineCall event, Emitter<AccountDetailsState> emit) async {
-    if (checkForSingleContact(event.borrowerDetailsEntity) == 1) {
+    if (checkForNumberOfContacts(contactNumberListEntity) == 1) {
       var selectedValue;
-      var item = event.borrowerDetailsEntity ?? BorrowerDetailsEntity();
-      if (item.isIndividual == true) {
-        if (item.mobileNumber.toString().isNotEmpty) {
-          selectedValue = item.mobileNumber.toString();
-        }
-        if (item.altMobileNumber.toString().isNotEmpty) {
-          selectedValue = item.altMobileNumber.toString();
-        }
-      } else {
-        if (item.representativeMobileNo.toString().isNotEmpty) {
-          selectedValue = item.representativeMobileNo.toString();
-        }
-        if (item.officePhoneNo.toString().isNotEmpty) {
-          selectedValue = item.officePhoneNo.toString();
-        }
-      }
-      if (event.borrowerDetailsEntity?.contactNumbers
-              ?.firstWhere((element) => element.phoneNumber == selectedValue)
-              .isContactNumberValid ==
-          false) {
-        emit(ShowWrongContactBottomSheet(true, selectedValue));
+      selectedValue = contactNumberListEntity
+          .firstWhere((element) => element.phoneNumber?.isNotEmpty == true)
+          .phoneNumber;
+      if (contactNumberListEntity
+          .any((element) => element.isContactNumberValid ?? false)) {
+        filterContactNumberListEntity.clear();
+        List<ContactNumberEntity> tempContactList = [];
+        tempContactList.addAll(contactNumberListEntity);
+        tempContactList
+            .retainWhere((element) => element.phoneNumber?.isNotEmpty ?? false);
+        filterContactNumberListEntity.addAll(tempContactList);
+        emit(ShowBottomSheet(event.contactActionItemType, accountDetailsEntity,
+            filterContactNumberListEntity));
         emit(AccountDetailsCompletedState(
             accountDetailsEntity:
                 accountDetailsEntity ?? AccountDetailsEntity()));
         return;
       }
-      var networkInfo = NetworkConnectivityInfo();
-      if (networkInfo.isConnected() == false) {
-        var parsedUrl = Uri.parse(kPhoneCallAction + selectedValue);
-        await launchUrl(parsedUrl);
-      } else {
-        emit(
-            SelectedCustomerNumber(selectedValue, event.contactActionItemType));
-      }
-    } else if (checkForSingleContact(event.borrowerDetailsEntity) == 2) {
-      emit(ShowBottomSheet(
-          true, event.contactActionItemType, accountDetailsEntity));
+      await _selectOnlineOfflineCallType(selectedValue, event, emit);
+    } else if (checkForNumberOfContacts(contactNumberListEntity) > 1) {
+      filterContactNumberListEntity.clear();
+      List<ContactNumberEntity> tempContactList = [];
+      tempContactList.addAll(contactNumberListEntity);
+      tempContactList
+          .retainWhere((element) => element.phoneNumber?.isNotEmpty ?? false);
+      filterContactNumberListEntity.addAll(tempContactList);
+      emit(ShowBottomSheet(event.contactActionItemType, accountDetailsEntity,
+          filterContactNumberListEntity));
     } else {
       emit(NoContactDetailFoundState(noContactDetailFound));
     }
     emit(AccountDetailsCompletedState(
         accountDetailsEntity: accountDetailsEntity ?? AccountDetailsEntity()));
+  }
+
+  int checkForNumberOfContacts(List<ContactNumberEntity> contactNumberEntity) {
+    int contactCount = 0;
+    for (var list in contactNumberEntity) {
+      if (list.phoneNumber?.isNotEmpty == true) {
+        contactCount++;
+      }
+    }
+    return contactCount;
   }
 
   FutureOr<void> _onlineCallClick(
@@ -139,8 +144,7 @@ class AccountDetailsBloc
                 accountDetailsEntity ?? AccountDetailsEntity()));
       }
     } else {
-      emit(AccountDetailsOnlineCallFailureState(
-          "Agent mobile number is not found. Please check."));
+      emit(AccountDetailsOnlineCallFailureState(noAgentDetailFound));
       emit(AccountDetailsCompletedState(
           accountDetailsEntity:
               accountDetailsEntity ?? AccountDetailsEntity()));
@@ -152,6 +156,30 @@ class AccountDetailsBloc
     emit(NoContactDetailFoundState(noContactDetailFound));
     emit(AccountDetailsCompletedState(
         accountDetailsEntity: accountDetailsEntity ?? AccountDetailsEntity()));
+  }
+
+  FutureOr<void> _selectOnlineOfflineCallType(
+    String contactNumber,
+    DecideOnlineCall event,
+    Emitter<AccountDetailsState> emit,
+  ) async {
+    var networkInfo = await getNetworkStatus();
+    if (networkInfo == false) {
+      var parsedUrl = Uri.parse(kPhoneCallAction + contactNumber);
+      await launchUrl(parsedUrl);
+    } else {
+      if (loggedInUserMobileNumber!.isNotEmpty) {
+        emit(
+            SelectedCustomerNumber(contactNumber, event.contactActionItemType));
+        // await _onlineCallClick(contactNumber, loggedInUserMobileNumber!, emit);
+      } else {
+        emit(AccountDetailsOnlineCallFailureState(
+            "Agent mobile number is not found. Please check."));
+        emit(AccountDetailsCompletedState(
+            accountDetailsEntity:
+                accountDetailsEntity ?? AccountDetailsEntity()));
+      }
+    }
   }
 
   FutureOr<void> _onExpansionChanged(
@@ -187,27 +215,7 @@ class AccountDetailsBloc
     emit(AccountDetailsCompletedState(accountDetailsEntity: entity));
   }
 
-  int checkForSingleContact(BorrowerDetailsEntity? borrowerDetailsEntity) {
-    int contactCount = 0;
-    if (borrowerDetailsEntity?.isIndividual == true) {
-      var mobileNumber = borrowerDetailsEntity?.mobileNumber ?? "";
-      var altNumber = borrowerDetailsEntity?.altMobileNumber ?? "";
-      if (mobileNumber.isNotEmpty) {
-        contactCount++;
-      }
-      if (altNumber.isNotEmpty) {
-        contactCount++;
-      }
-    } else {
-      var mobileNumber = borrowerDetailsEntity?.representativeMobileNo ?? "";
-      var altNumber = borrowerDetailsEntity?.officePhoneNo ?? "";
-      if (mobileNumber.isNotEmpty) {
-        contactCount++;
-      }
-      if (altNumber.isNotEmpty) {
-        contactCount++;
-      }
-    }
-    return contactCount;
+  Future<bool> getNetworkStatus() async {
+    return NetworkConnectivityInfo().isConnected();
   }
 }

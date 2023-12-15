@@ -10,12 +10,14 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
+import "../../../allocated_accounts/presentation/ui/components/contact_list_bottom_sheet.dart";
 import "../../../record_ptp/domain/entities/record_ptp_hpa_search_entity.dart";
 import "../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../../record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../data/model/account_details_request_model.dart";
 import "../../domain/entities/account_details_entity.dart";
 import "../../domain/entities/borrower_details_entity.dart";
+import "../../domain/entities/contact_number_entity.dart";
 import "../bloc/account_details_bloc.dart";
 import "components/account_details_accordions_widget.dart";
 import "components/borrower_contact_widget.dart";
@@ -24,18 +26,22 @@ import "components/wrong_single_contact_widget.dart";
 
 class AccountDetailsScreen extends StatelessWidget {
   final String hpaNumber;
+  final List<ContactNumberEntity> listContactNumber;
 
-  const AccountDetailsScreen({super.key, required this.hpaNumber});
+  const AccountDetailsScreen(
+      {super.key, required this.hpaNumber, required this.listContactNumber});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => AccountDetailsBloc()
-        ..add(GetAccountDetailsEvent(
-            accountDetailsRequestModel:
-                AccountDetailsRequestModel(hpaNumber: hpaNumber))),
+      create: (context) =>
+          AccountDetailsBloc(contactNumberListEntity: listContactNumber)
+            ..add(GetAccountDetailsEvent(
+                accountDetailsRequestModel:
+                    AccountDetailsRequestModel(hpaNumber: hpaNumber))),
       child: AccountDetailsView(
         hpaNumber: hpaNumber,
+        listContactNumber: listContactNumber,
       ),
     );
   }
@@ -43,8 +49,12 @@ class AccountDetailsScreen extends StatelessWidget {
 
 class AccountDetailsView extends StatefulWidget {
   final String hpaNumber;
-  const AccountDetailsView({Key? key, required this.hpaNumber})
-      : super(key: key);
+  final List<ContactNumberEntity> listContactNumber;
+  const AccountDetailsView({
+    Key? key,
+    required this.hpaNumber,
+    required this.listContactNumber,
+  }) : super(key: key);
 
   @override
   State<AccountDetailsView> createState() => _AccountDetailsViewState();
@@ -182,13 +192,10 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                       ScaffoldMessenger.of(context).showSnackBar(snackBar);
                     }
                     if (state is ShowBottomSheet) {
-                      if (state.showBottomSheet) {
-                        performActionOnClick(state.actionType, context,
-                            state.accountDetailsEntity);
-                      }
-                    } else if (state is ShowWrongContactBottomSheet &&
-                        state.showBottomSheet) {
-                      showWrongContact(context, state.contactNumber ?? "");
+                      performActionOnClick(
+                          state.actionType, context, state.accountDetailsEntity,
+                          listContactNumberEntity:
+                              state.listContactNumberEntity);
                     } else if (state is SelectedCustomerNumber) {
                       if (state.actionType == ContactActionItemType.call) {
                         context.read<AccountDetailsBloc>().add(
@@ -210,13 +217,14 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                 switch (actionType) {
                                   case ContactActionItemType.call:
                                     {
-                                      context.read<AccountDetailsBloc>().add(
-                                          DecideOnlineCall(
-                                              borrowerDetailsEntity: state
-                                                  .accountDetailsEntity
-                                                  .borrowerDetailsEntity,
-                                              contactActionItemType:
-                                                  actionType));
+                                      context
+                                          .read<AccountDetailsBloc>()
+                                          .add(DecideOnlineCall(
+                                            borrowerDetailsEntity: state
+                                                .accountDetailsEntity
+                                                .borrowerDetailsEntity,
+                                            contactActionItemType: actionType,
+                                          ));
                                       break;
                                     }
                                   case ContactActionItemType.whatsApp:
@@ -346,31 +354,29 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   }
 
   Future<dynamic>? performActionOnClick(ContactActionItemType? actionItemType,
-      BuildContext buildContext, AccountDetailsEntity? accountDetailsEntity) {
+      BuildContext buildContext, AccountDetailsEntity? accountDetailsEntity,
+      {List<ContactNumberEntity>? listContactNumberEntity}) {
     switch (actionItemType) {
       case ContactActionItemType.sms:
       case ContactActionItemType.whatsApp:
       case ContactActionItemType.call:
-        if (accountDetailsEntity?.borrowerDetailsEntity != null) {
-          return showModalBottomSheet(
-            shape: const RoundedRectangleBorder(
-              borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(Constants.kPadding16),
-                  topRight: Radius.circular(Constants.kPadding16)),
-            ),
-            context: context,
-            builder: (context) {
-              return BorrowerContactWidget(
-                  borrowerDetailsEntity:
-                      accountDetailsEntity!.borrowerDetailsEntity!,
-                  actionItemType: actionItemType ?? ContactActionItemType.call,
-                  onCallButtonTapped: (actionType, mobileNumber) {
-                    buildContext.read<AccountDetailsBloc>().add(
-                        OnlineCallClickEvent(customerNumber: mobileNumber));
-                  });
-            },
-          );
-        }
+        showModalBottomSheet(
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(15), topRight: Radius.circular(15)),
+          ),
+          context: buildContext,
+          builder: (context) {
+            return ContactListBottomSheet(
+              contactNumberListEntity: listContactNumberEntity,
+              onCallButtonTap: (selectContact) {
+                buildContext
+                    .read<AccountDetailsBloc>()
+                    .add(OnlineCallClickEvent(customerNumber: selectContact));
+              },
+            );
+          },
+        );
         break;
       case ContactActionItemType.recordPTPMOM:
         if (accountDetailsEntity != null) {

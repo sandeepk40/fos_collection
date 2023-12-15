@@ -3,11 +3,9 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
-import "package:flutter_bloc/flutter_bloc.dart";
-import "package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart";
-
 import "../../../../../core/constants/app_colors.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../account_details/domain/entities/contact_number_entity.dart";
 import "../../../../account_details/presentation/ui/components/custom_button.dart";
 import "../../../../account_details/presentation/ui/components/custom_radio_button.dart";
 
@@ -53,12 +51,10 @@ class ContactListBottomSheet extends StatelessWidget {
                       return Wrap(
                         children: [
                           CustomRadioButton(
-                            actualValue:
-                                entity.primaryBorrowerContactNumberType,
-                            label: entity.primaryBorrowerContactNumberType ==
-                                    kPrimaryNumber
-                                ? "$kPrimaryContact\n\n${entity.contactNumber}"
-                                : "$kAlternateContact\n\n${entity.contactNumber}",
+                            actualValue: entity.type,
+                            label: entity.type == kPrimaryNumber
+                                ? "$kPrimaryContact\n\n${entity.phoneNumber}"
+                                : "$kAlternateContact\n\n${entity.phoneNumber}",
                             fontSize: Constants.kSize18,
                             group: selectedContactNumberType,
                             radioColor:
@@ -66,14 +62,13 @@ class ContactListBottomSheet extends StatelessWidget {
                             textColor: context.getColor(AppColor.primary_black),
                             onPressed: () => {
                               selectedContactNumberNotifier?.value =
-                                  entity.primaryBorrowerContactNumberType!,
-                              selectedContactNumberType =
-                                  entity.primaryBorrowerContactNumberType,
-                              selectedContactNumber = entity.contactNumber!
+                                  entity.type!,
+                              selectedContactNumberType = entity.type,
+                              selectedContactNumber = entity.type!
                             },
                           ),
                           Visibility(
-                              visible: entity.invalidContactNumber == true,
+                              visible: entity.isContactNumberValid == true,
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [

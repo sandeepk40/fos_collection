@@ -1,6 +1,7 @@
 import "package:equatable/equatable.dart";
 import "package:flutter/material.dart";
 import "../../../../core/collection_enums.dart";
+import "../../../account_details/domain/entities/contact_number_entity.dart";
 
 class AllocatedAccountDataEntity {
   final List<AllocatedAccountEntity> allocatedAccounts;
@@ -91,27 +92,6 @@ class AllocatedAccountEntity with EquatableMixin {
         repoStatus,
         totalOverdue,
         contactAddressList
-      ];
-}
-
-class ContactNumberEntity with EquatableMixin {
-  final int? primaryBorrowerContactNumberId;
-  final String? primaryBorrowerContactNumberType;
-  final String? contactNumber;
-  final bool? invalidContactNumber;
-
-  ContactNumberEntity(
-      {this.primaryBorrowerContactNumberId,
-      this.primaryBorrowerContactNumberType,
-      this.contactNumber,
-      this.invalidContactNumber});
-
-  @override
-  List<Object?> get props => [
-        primaryBorrowerContactNumberId,
-        primaryBorrowerContactNumberType,
-        contactNumber,
-        invalidContactNumber
       ];
 }
 

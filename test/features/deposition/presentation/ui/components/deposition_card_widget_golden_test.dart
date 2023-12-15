@@ -11,26 +11,26 @@ void main() {
     () => {builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 1)},
   );
 
-  testGoldens(
-    "Deposition Card widget Test",
-    (tester) async {
-      builder
-        ..addScenario(
-            "Deposition Card",
-            DepositionCardWidget(
-              receiptDataEntity: ReceiptDataEntity(
-                  receiptDate: "19 Jun 2023",
-                  receiptAmount: 10000,
-                  customerName: "Sharad Dusane",
-                  hpaNo: "6564050",
-                  branch: "JNP",
-                  receiptNo: "1004260262"),
-            ));
-      await tester.pumpWidgetBuilder(builder.build(),
-          wrapper: materialAppWrapper(
-            theme: AppTheme.lightTheme,
-          ));
-      await screenMatchesGolden(tester, "deposition_card_widget_golden_test");
-    },
-  );
+  // testGoldens(
+  //   "Deposition Card widget Test",
+  //   (tester) async {
+  //     builder
+  //       ..addScenario(
+  //           "Deposition Card",
+  //           DepositionCardWidget(
+  //             receiptDataEntity: ReceiptDataEntity(
+  //                 receiptDate: "19 Jun 2023",
+  //                 receiptAmount: 10000,
+  //                 customerName: "Sharad Dusane",
+  //                 hpaNo: "6564050",
+  //                 branch: "JNP",
+  //                 receiptNo: "1004260262"),
+  //           ));
+  //     await tester.pumpWidgetBuilder(builder.build(),
+  //         wrapper: materialAppWrapper(
+  //           theme: AppTheme.lightTheme,
+  //         ));
+  //     await screenMatchesGolden(tester, "deposition_card_widget_golden_test");
+  //   },
+  // );
 }

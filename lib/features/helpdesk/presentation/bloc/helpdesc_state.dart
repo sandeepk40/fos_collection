@@ -12,7 +12,8 @@ class HelpDescInitialState extends HelpDescState {}
 
 class HelpDescLoadedState extends HelpDescState {
   final RaiseATicketData data;
-  const HelpDescLoadedState({required this.data});
+  final Key state_key;
+  const HelpDescLoadedState({required this.data,required this.state_key});
   @override
-  List<Object> get props => [data];
+  List<Object> get props => [data,state_key];
 }

@@ -43,7 +43,7 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: NewDashboardAppBar(
         hasBellIcon: true,
         selectedToggle: [false, true],
-        onPressed: widget.onPressBusiness,
+        onPressed: widget.onPressBusiness, userLoggedInName: "",
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),

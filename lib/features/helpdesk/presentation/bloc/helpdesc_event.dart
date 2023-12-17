@@ -17,3 +17,22 @@ class SetSelectedIssue extends HelpDescEvent {
   @override
   List<Object?> get props => [selectedIssue,selectedIndex];
 }
+class SetSelectedSubIssue extends HelpDescEvent {
+  String selectedSubIssue;
+  SetSelectedSubIssue(this.selectedSubIssue);
+  @override
+  List<Object?> get props => [selectedSubIssue];
+}
+class SetMediaList extends HelpDescEvent {
+  List<XFile> fileList;
+  SetMediaList(this.fileList);
+  @override
+  List<Object?> get props => [fileList];
+}
+class RemovedMediaItem extends HelpDescEvent {
+  int index;
+  List<XFile> fileList;
+  RemovedMediaItem(this.index,this.fileList);
+  @override
+  List<Object?> get props => [index,fileList];
+}

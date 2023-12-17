@@ -1,3 +1,5 @@
+import "package:image_picker/image_picker.dart";
+
 import "issue_data.dart";
 
 class RaiseATicketData{
@@ -5,4 +7,5 @@ class RaiseATicketData{
   String selectedIssue="";
   int selectedIssuePosition=-1;
   String selectedSubIssue = "";
+  List<XFile> files = [];
 }

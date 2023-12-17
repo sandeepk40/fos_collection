@@ -1,9 +1,14 @@
 
+import "dart:math";
+
 import "package:bloc/bloc.dart";
 import "package:equatable/equatable.dart";
+import "package:flutter/material.dart";
+import "package:image_picker/image_picker.dart";
 import "package:meta/meta.dart";
 import "package:network/utils/connectivity_info.dart";
 
+import "../../../../core/constants/app_strings.dart";
 import "../../data/model/issue_data.dart";
 import "../../data/model/raise_a_ticket_data.dart";
 
@@ -13,33 +18,58 @@ part "helpdesc_state.dart";
 class HelpDescBloc extends Bloc<HelpDescEvent, HelpDescState> {
 
   var data = RaiseATicketData();
+  int count =-1;
 
   HelpDescBloc() : super(HelpDescInitialState())  {
     on<GetInitialValues>(_getInitialValues);
     on<SetSelectedIssue>(_setSelectedIssue);
+    on<SetSelectedSubIssue>(_setSelectedSubIssue);
+    on<SetMediaList>(_setMediaList);
+    on<RemovedMediaItem>(_removeMediaItem);
   }
 
   Future<void> _getInitialValues(GetInitialValues event,
       Emitter<HelpDescState> emit) async {
     addDataForIssueList();
-    emit(HelpDescLoadedState(data:data));
+    emit(HelpDescLoadedState(data:data,state_key: ValueKey(count)));
   }
 
   Future<void> _setSelectedIssue(SetSelectedIssue event,
       Emitter<HelpDescState> emit) async {
-    await addDataForIssueList();
+    count = event.selectedIndex;
     data.selectedIssue = event.selectedIssue;
+    data.selectedSubIssue = "";
     data.selectedIssuePosition = event.selectedIndex;
-    emit(HelpDescLoadedState(data:data));
+    emit(HelpDescLoadedState(data:data,state_key: ValueKey(count)));
+  }
+
+
+  Future<void> _setSelectedSubIssue(SetSelectedSubIssue event,
+      Emitter<HelpDescState> emit) async {
+    count = 10;
+    data.selectedSubIssue = event.selectedSubIssue;
+    emit(HelpDescLoadedState(data:data,state_key: ValueKey(count)));
+  }
+  Future<void> _setMediaList(SetMediaList event,
+      Emitter<HelpDescState> emit) async {
+    count = Random().nextInt(90) + 10;
+    data.files.addAll(event.fileList);
+    emit(HelpDescLoadedState(data:data,state_key: ValueKey(count)));
+  }
+
+  Future<void> _removeMediaItem(RemovedMediaItem event,
+      Emitter<HelpDescState> emit) async {
+    count = Random().nextInt(90) + 10;
+    data.files.addAll(event.fileList);
+    data.files.removeAt(event.index);
+    emit(HelpDescLoadedState(data:data,state_key: ValueKey(count)));
   }
 
 
   Future<void> addDataForIssueList() async{
-    var value = IssueData("Technical", ["Login and authentication issue","Application performance issue","Application crashes and freezes","De-register device","Other issue, specify below"]);
+    var value = IssueData(issueType1, [loginIssue,appPerformanceIssue,crashIssue,deRegisterIssue,otherIssue]);
     data.issueList.add(value);
-    value = IssueData("Functional", ["Login and authentication issue","Application performance issue","Application crashes and freezes","De-register device","Other issue, specify below"]);
-    data.issueList.add(value);
-    value = IssueData("Other Issues", ["Login and authentication issue","Application performance issue","Application crashes and freezes","De-register device","Other issue, specify below"]);
+    value = IssueData(issueType2, [receiptIssue,qrIssue,soaIssue,otherIssue]);
     data.issueList.add(value);
   }
 

@@ -131,6 +131,7 @@ const String kCaptureAdditionalImages = "Capture additional images";
 const String kUploadMax4Images = "You can upload max 4 images.";
 const String kCamera = "Camera";
 const String kGallery = "Gallery";
+const String kPdf = "Pdf";
 const String kVehicleTooltip =
     "Capture vehicle for all 4 sides \n(Front, back and both sides)";
 const String kAdd = "Add";
@@ -363,3 +364,27 @@ const String kDeposition = "Deposition";
 const String kMore = "More";
 const String kNoResultsFoundFor = "No Results Found for";
 const String kRaiseATicket = "Raise a ticket";
+
+const String issueType1 = "Technical issue";
+const String issueType2 = "Collection functional issues";
+
+const String loginIssue = "Login and authentication problems";
+const String appPerformanceIssue = "Application performance issue";
+const String crashIssue = "Application crashes and freezes";
+const String deRegisterIssue = "De-register device";
+const String otherIssue = "Other issue, specify below";
+
+const String receiptIssue = "Payment receipt message not getting triggered to the customer";
+const String qrIssue = "QR code not getting generated";
+const String soaIssue = "Payment received but not reflecting in SOA";
+
+
+const String kAddAttachment = "Add Attachment";
+const String kAcceptedFormats = "Acceptable file formats:";
+const String kPdfFormats = ".pdf";
+const String kJPGFormats = ".jpg, .jpeg";
+const String kPNGFormats = ".png";
+const String kTiffFormats = ".tiff";
+
+
+

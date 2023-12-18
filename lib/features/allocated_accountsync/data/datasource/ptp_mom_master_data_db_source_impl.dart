@@ -16,6 +16,8 @@ abstract class PTPMOMMasterDataDBSource {
 
   bool addAllAutoFinReceiptNo({required List<String> allReceiptNo});
 
+  bool updateReceiptNumbersAssigned({required String receiptNumber});
+
   bool addAllFinnOneReceiptNo({required List<String> allReceiptNo});
 
   List<CollectPaymentReceiptNoDB> getAllAutoFinUnassignedReceiptNo();
@@ -102,5 +104,18 @@ class PTPMOMMasterDataDBSourceImpl implements PTPMOMMasterDataDBSource {
     return realm.query<CollectPaymentReceiptNoDB>(
         "status == \$0 AND accountType == \$1 LIMIT(6)",
         [DatabaseConstants.unassigned, DatabaseConstants.finnOne]).toList();
+  }
+
+  @override
+  bool updateReceiptNumbersAssigned({required String receiptNumber}) {
+    var receiptObj = realm.find<CollectPaymentReceiptNoDB>(receiptNumber);
+    try {
+      realm.write(() {
+        receiptObj?.status = DatabaseConstants.assigned;
+      });
+      return true;
+    }catch(_){
+      return false;
+    }
   }
 }

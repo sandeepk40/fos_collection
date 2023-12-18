@@ -72,6 +72,8 @@ class CollectPaymentBloc
       final Result<CollectPaymentResponseModel> result =
           await paymentRepository.submitCollectPayment(paymentEntity);
       if (result is Success<CollectPaymentResponseModel>) {
+        masterDataRepository.updateReceiptNumbersAssigned(
+            receiptNumber: paymentEntity.paymentReceiptNumber ?? "");
         handleCollectPaymentSuccess(emit, result.data);
       } else if (result is Fail) {
         handleCollectPaymentFailure(emit, result as Fail);

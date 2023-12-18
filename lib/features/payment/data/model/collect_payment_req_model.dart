@@ -34,6 +34,7 @@ class CollectPaymentRequestMapper {
   static String branchName = "branchName";
   static String ddNumber = "ddNumber";
   static String ddDate = "ddDate";
+  static String loanAccountType = "loanAccountType";
   static String totalNoOfCoinsAndNotes = "totalNoOfCoinsAndNotes";
   static String totalReceivedAmount = "totalReceivedAmount";
   static String totalTransactionAmount = "totalTransactionAmount";
@@ -45,10 +46,10 @@ class CollectPaymentRequestMapper {
         paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name;
     if (selectSubDispositionType == kCash) {
       collectPaymentMap[totalNoOfCoinsAndNotes] =
-          paymentEntity.totalNoOfCoinsAndNotes;
+          paymentEntity.totalNoteAndCoins;
       collectPaymentMap[totalReceivedAmount] =
           paymentEntity.totalReceivedAmount;
-      collectPaymentMap[amountToBeReturned] = paymentEntity.amountToBeReturned;
+      collectPaymentMap[amountToBeReturned] = paymentEntity.amountToBeRefunded;
 
       List<Map<String, dynamic>> listDenominationDetails = [];
       paymentEntity.denominationList?.forEach(
@@ -90,13 +91,14 @@ class CollectPaymentRequestMapper {
           listTransactionDetails.add(transactionDetail);
         },
       );
-      if (transactionDetails.length > 0) {
+      if (transactionDetails.isNotEmpty) {
         collectPaymentMap[transactionDetails] = listTransactionDetails;
       }
     }
     collectPaymentMap[totalTransactionAmount] =
         paymentEntity.totalTransactionAmount;
     collectPaymentMap[receiptNo] = paymentEntity.paymentReceiptNumber;
+    collectPaymentMap[loanAccountType] = paymentEntity.recordPtpEntity.hpaSearchEntity?.accountType;
     return collectPaymentMap;
   }
 

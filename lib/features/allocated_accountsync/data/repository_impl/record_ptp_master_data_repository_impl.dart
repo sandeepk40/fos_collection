@@ -222,4 +222,10 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
       return Result.apiFailure(e);
     }
   }
+
+  @override
+  bool updateReceiptNumbersAssigned({required String receiptNumber}) {
+    return dataSource.updateReceiptNumbersAssigned(receiptNumber: receiptNumber);
+  }
+
 }

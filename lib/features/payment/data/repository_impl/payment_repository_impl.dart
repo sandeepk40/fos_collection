@@ -23,7 +23,6 @@ class PaymentRepositoryImpl extends PaymentRepository {
   final NetworkConnectivityInfo networkInfo;
   late RecordPtpApi _recordPtpApi;
   late CollectPaymentApi _paymentApi;
-  late RecordPtpApi _recordPtpMomApi;
   late MasterDatabaseConnector _masterDatabaseConnector;
 
   PaymentRepositoryImpl({
@@ -74,7 +73,7 @@ class PaymentRepositoryImpl extends PaymentRepository {
 
       int? idempotentId;
       RecordPtpIdempotentIdResponseModel idempotentIdResponseModel =
-      await _recordPtpMomApi.createRecordPtpUniqueIdempotentId(
+      await _recordPtpApi.createRecordPtpUniqueIdempotentId(
           requestType: "disposition");
       switch (checkResponseStatus(
           idempotentIdResponseModel.status?.toLowerCase() ?? "")) {

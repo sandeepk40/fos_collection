@@ -695,6 +695,9 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
           textEditingController: confirmAccountNumberTextController,
         ),
         OutlinedTextFieldWidgetV2(
+          obscureText: true,
+          obscuringCharacter: "X",
+          maxLines: 1,
           keyBoardType: TextInputType.number,
           labelText:
               subDispositionType.contains(kCheque) ? kChequeNumber : kDDNumber,
@@ -735,7 +738,7 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
               right: Constants.kPadding20,
               top: Constants.kSize2),
           child: Text(
-            collectPaymentDataState.paymentEntity?.branchName ?? "",
+            "${collectPaymentDataState.paymentEntity?.bankName} ${collectPaymentDataState.paymentEntity?.branchName}",
             style: AppFonts.georamaRegular12
                 .copyWith(color: context.getColor(AppColor.primary_grey)),
           ),
@@ -801,6 +804,8 @@ class _OutlinedTextFieldWidgetWithLoaderState
   @override
   Widget build(BuildContext context) {
     return OutlinedTextFieldWidgetV2(
+      obscureText: true,
+      obscuringCharacter: "X",
       helperIconData: FOSIcons.error_icon,
       isError: fieldErrorExist(
           widget.collectPaymentDataState.listCollectionPaymentFieldError,

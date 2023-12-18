@@ -52,8 +52,8 @@ AllocatedAccountModel _$AllocatedAccountModelFromJson(
         Map<String, dynamic> json) =>
     AllocatedAccountModel(
       loanAccountNumber: json['loanAccountNumber'] as String? ?? '',
-          accountType: json['accountType'] as String? ?? '',
-          firstName: json['firstName'] as String? ?? '',
+      accountType: json['accountType'] as String? ?? '',
+      firstName: json['firstName'] as String? ?? '',
       middleName: json['middleName'] as String? ?? '',
       fatherName: json['fatherName'] as String? ?? '',
       lastName: json['lastName'] as String? ?? '',
@@ -83,6 +83,7 @@ Map<String, dynamic> _$AllocatedAccountModelToJson(
         AllocatedAccountModel instance) =>
     <String, dynamic>{
       'loanAccountNumber': instance.loanAccountNumber,
+      'accountType': instance.accountType,
       'firstName': instance.firstName,
       'middleName': instance.middleName,
       'fatherName': instance.fatherName,

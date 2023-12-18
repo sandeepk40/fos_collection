@@ -3,7 +3,7 @@ import "../../domain/entities/collateral_details_entity.dart";
 import "../../domain/entities/repayment_schedule_entity.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../domain/entities/bureau_history_entity.dart";
-import "../../domain/entities/contact_number_entity.dart";
+import '../../../../core/entity/contact_number_entity.dart';
 import "../../domain/entities/guarantor_entity.dart";
 import "../../domain/entities/linked_loan_entity.dart";
 import "../../domain/entities/loan_details_entity.dart";

@@ -5,6 +5,7 @@ import "package:bloc/bloc.dart";
 import "package:url_launcher/url_launcher.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
+import '../../../../core/entity/contact_number_entity.dart';
 import "../../../account_filter/data/datasource/local/allocated_accounts_filters_db_datasource.dart";
 import "../../../account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
 import "../../../account_filter/data/repository_imp/allocated_accounts_filters_repository_impl.dart";
@@ -89,15 +90,15 @@ class AllocatedAccountsBloc
     if (checkForNumberOfContacts(event.contactNumberEntity) == 1) {
       var selectedValue;
       selectedValue = event.contactNumberEntity
-          .firstWhere((element) => element.contactNumber?.isNotEmpty == true)
-          .contactNumber;
+          .firstWhere((element) => element.phoneNumber?.isNotEmpty == true)
+          .phoneNumber;
       if (event.contactNumberEntity
-          .any((element) => element.invalidContactNumber ?? false)) {
+          .any((element) => element.isContactNumberValid ?? false)) {
         contactNumberListEntity.clear();
         List<ContactNumberEntity> tempContactList = [];
         tempContactList.addAll(event.contactNumberEntity);
-        tempContactList.retainWhere(
-            (element) => element.contactNumber?.isNotEmpty ?? false);
+        tempContactList
+            .retainWhere((element) => element.phoneNumber?.isNotEmpty ?? false);
         contactNumberListEntity.addAll(tempContactList);
         _updateFilterAndAllocatedAccountsData(
             emit, AllocatedAccountsStatus.contactListBottomSheet);
@@ -109,10 +110,11 @@ class AllocatedAccountsBloc
       List<ContactNumberEntity> tempContactList = [];
       tempContactList.addAll(event.contactNumberEntity);
       tempContactList
-          .retainWhere((element) => element.contactNumber?.isNotEmpty ?? false);
+          .retainWhere((element) => element.phoneNumber?.isNotEmpty ?? false);
       contactNumberListEntity.addAll(tempContactList);
-      _updateFilterAndAllocatedAccountsData(
-          emit, AllocatedAccountsStatus.contactListBottomSheet);
+      // _updateFilterAndAllocatedAccountsData(
+      //     emit, AllocatedAccountsStatus.contactListBottomSheet);
+      emit(state.copyWith(status: AllocatedAccountsStatus.contactListBottomSheet));
     } else {
       emit(state.copyWith(
           message: noContactDetailFound,
@@ -123,7 +125,7 @@ class AllocatedAccountsBloc
   int checkForNumberOfContacts(List<ContactNumberEntity> contactNumberEntity) {
     int contactCount = 0;
     for (var list in contactNumberEntity) {
-      if (list.contactNumber?.isNotEmpty == true) {
+      if (list.phoneNumber?.isNotEmpty == true) {
         contactCount++;
       }
     }
@@ -150,16 +152,20 @@ class AllocatedAccountsBloc
 
   FutureOr<void> _onlineCallClick(String customerNumber, String agentNumber,
       Emitter<AllocatedAccountsWithFilterDataState> emit) async {
-    _updateFilterAndAllocatedAccountsData(
-        emit, AllocatedAccountsStatus.callFunctionLoading);
+    //_updateFilterAndAllocatedAccountsData(
+    //    emit, AllocatedAccountsStatus.callFunctionLoading);
+    emit(state.copyWith(status: AllocatedAccountsStatus.callFunctionLoading));
+
     final result = await onlineCallRepository.requestOnlineCall(
         customerNumber: customerNumber, agentNumber: agentNumber);
     if (result is Success<OnlineCallResponseModel>) {
       callResponseModel = result.data;
-      _updateFilterAndAllocatedAccountsData(
-          emit,
-          message: callResponseModel?.data?.success?.message ?? kCallPlaced,
-          AllocatedAccountsStatus.callApiSuccess);
+      // _updateFilterAndAllocatedAccountsData(
+      //     emit,
+      //     message: callResponseModel?.data?.success?.message ?? kCallPlaced,
+      //     AllocatedAccountsStatus.callApiSuccess);
+      emit(state.copyWith(message: callResponseModel?.data?.success?.message ?? kCallPlaced,
+          status: AllocatedAccountsStatus.callApiSuccess));
     } else if (result is Fail) {
       var failure = result as Fail;
       _updateFilterAndAllocatedAccountsData(
@@ -533,7 +539,7 @@ class AllocatedAccountsBloc
 
   Future<bool> getNetworkStatus() async {
     if (Platform.environment.containsKey('FLUTTER_TEST')) {
-      return true;
+        return true;
     }
     return NetworkConnectivityInfo().isConnected();
   }

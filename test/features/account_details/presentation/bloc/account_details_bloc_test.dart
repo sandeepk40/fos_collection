@@ -7,6 +7,7 @@ import "package:fos_collection/features/account_details/domain/entities/account_
 import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/co_borrower_guarantor_entity.dart";
+import 'package:fos_collection/core/entity/contact_number_entity.dart';
 import "package:fos_collection/features/account_details/domain/entities/customer_details_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/guarantor_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/payment_history_entity.dart";
@@ -98,6 +99,19 @@ void main() {
     ];
     return coBorrowers;
   }
+
+  List<ContactNumberEntity> listContactNumberEntity = [
+    ContactNumberEntity(
+        id: 650,
+        isContactNumberValid: false,
+        phoneNumber: "8057575453",
+        type: "PRIMARYMOBILENO"),
+    ContactNumberEntity(
+        id: 2044,
+        isContactNumberValid: false,
+        phoneNumber: "8095770008",
+        type: "ALTERNATEMOBILENO")
+  ];
 
   List<GuarantorEntity> guarantorDetails({String title = ""}) {
     List<GuarantorEntity> guarantor = [
@@ -199,8 +213,11 @@ void main() {
     mockAccountDetailsRepository = MockAccountDetailsRepository();
     mockPaymentHistoryRepository = MockPaymentHistoryRepository();
     mockOnlineCallRepository = MockOnlineCallRepository();
-    accountDetailsBloc = AccountDetailsBloc(mockAccountDetailsRepository,
-        mockPaymentHistoryRepository, mockOnlineCallRepository);
+    accountDetailsBloc = AccountDetailsBloc(
+      accountDetailsRepo: mockAccountDetailsRepository,
+      onlineCallRepo: mockOnlineCallRepository,
+      paymentHistoryRepo: mockPaymentHistoryRepository,
+    );
     accountDetailsEntity = getAccountDetails();
     accountDetailsEntity = accountDetailsEntity.copyWith(
         accordionsEntity: accountDetailsEntity.getAccordions());

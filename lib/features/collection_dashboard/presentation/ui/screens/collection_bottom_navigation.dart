@@ -110,9 +110,8 @@ class _CollectionBottomNavigationViewState
                     }),
                   ),
                   SectionContainer(
-                    navigatorKey: dispositionNavigatorKey,
-                    childWidget:
-                    BlocProvider(
+                    navigatorKey: ptpRecordNavigatorKey,
+                    childWidget: BlocProvider(
                       create: (context) => HpaSearchBloc(),
                       child: HpaSearchScreen(
                           navigationFrom: NavigationFrom.ptpMomBottomTab),

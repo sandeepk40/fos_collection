@@ -46,6 +46,8 @@ import "package:localization/localization.dart";
 import "../../../widgets/custom_dialog_box_widget.dart";
 import "payment_link_screen.dart";
 import "view_soa_screen.dart";
+import "package:fos_collection/features/record_ptp/record_ptp_constants.dart";
+
 // import "package:MF_FOS/utilities/global_variables.dart";
 
 class RecordPtpScreen extends StatefulWidget {
@@ -186,6 +188,8 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                         child: ModeOfContactWidget(
                                           key:
                                               ValueKey("k_ModeOfContactWidget"),
+                                          isEnabled:
+                                              state.isModeOfContactEnable,
                                           title: kModeOfContact,
                                           isMandatory: true,
                                           titleTextStyle:
@@ -529,8 +533,7 @@ class RecordPtpMomFields extends StatelessWidget {
       children: [
         if (state.selectModeOfContact == kVisit) ...[
           DropdownWidget(
-            dropdownItems:
-                state.personContactedEntities.map((e) => e.name ?? "").toList(),
+            dropdownItems: _getPersonContactDropDownValues(),
             selectedItem: state.selectPersonContactedEntity?.name ?? "",
             labelText: "Person contacted",
             jsonKey: "FC_Person_contacted",
@@ -552,14 +555,16 @@ class RecordPtpMomFields extends StatelessWidget {
         ],
         // DropDownSummaryWidget
         DropdownWidget(
-          dropdownItems: state.dispositionEntities.map((e) => e.name).toList(),
+          dropdownItems: _getDispositionDropDownValues(),
           selectedItem: state.selectDispositionEntity?.name ?? "",
           labelText: "Disposition",
           jsonKey: "FC_Disposition",
           isEditable: ((state.selectModeOfContact == kVisit &&
                       state.selectPersonContactedEntity?.name == kNoContact) ||
                   (state.isSendPaymentLinkStatus != null &&
-                      state.isSendPaymentLinkStatus!))
+                      state.isSendPaymentLinkStatus!) ||
+                  (state.isCollectPaymentStatus != null &&
+                      state.isCollectPaymentStatus!))
               ? false
               : true,
           isRemoveFloatingOverlay: true,
@@ -605,6 +610,24 @@ class RecordPtpMomFields extends StatelessWidget {
   String handleDispositionChange(
       String selectedDisposition, String selectedContactMode) {
     return "$selectedDisposition${(selectedContactMode.contains(kCallText) ? kCallText : kVisitText)}";
+  }
+
+  List<String> _getPersonContactDropDownValues() {
+    List<String> personContactNameList =
+        state.personContactedEntities.map((e) => e.name ?? "").toList();
+    if (state.selectDispositionEntity?.name == kCollectPayment) {
+      personContactNameList.remove(kNoContact);
+    }
+    return personContactNameList;
+  }
+
+  List<String> _getDispositionDropDownValues() {
+    List<String> dispositionNameList =
+        state.dispositionEntities.map((e) => e.name).toList();
+    if (state.selectModeOfContact == kCall) {
+      dispositionNameList.remove(kCollectPayment);
+    }
+    return dispositionNameList;
   }
 }
 
@@ -1258,6 +1281,16 @@ class SubDispositionWidget extends StatelessWidget {
           ? false
           : true,
       isRemoveFloatingOverlay: true,
+      helperText: (state.selectSubDispositionEntity?.name == kCash &&
+              (state.hpaNumberEntity?.currentDemand ?? 0) <=
+                  RecordPtpConstants.kDailyCashCollectionLimit)
+          ? RecordPtpConstants.kDailyCashLimitErrorMessage
+          : "",
+      isError: (state.selectSubDispositionEntity?.name == kCash &&
+              (state.hpaNumberEntity?.currentDemand ?? 0) <=
+                  RecordPtpConstants.kDailyCashCollectionLimit)
+          ? true
+          : false,
       onDropDownSelection: (String? selection) {
         SubDispositionDataOfflineModelEntity? selectedValue;
         try {

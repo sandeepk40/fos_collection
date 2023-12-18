@@ -21,8 +21,8 @@ String? loggedInUserName = "";
 String? loggedInUserMobileNumber = "";
 final GlobalKey<NavigatorState> homeNavigatorKey =
     GlobalKey<NavigatorState>(debugLabel: "homeNavigatorKey");
-final GlobalKey<NavigatorState> dispositionNavigatorKey =
-    GlobalKey<NavigatorState>(debugLabel: "dispositionNavigatorKey");
+final GlobalKey<NavigatorState> ptpRecordNavigatorKey =
+    GlobalKey<NavigatorState>(debugLabel: "ptpRecordNavigatorKey");
 final GlobalKey<NavigatorState> paymentNavigatorKey =
     GlobalKey<NavigatorState>(debugLabel: "paymentNavigatorKey");
 final GlobalKey<NavigatorState> depositionNavigatorKey =
@@ -32,7 +32,7 @@ final GlobalKey<NavigatorState> moreNavigatorKey =
 final GlobalKey<NavigatorState> collectionGlobalNavigatorKey =
     GlobalKey<NavigatorState>(debugLabel: "collectionGlobalNavigatorKey");
 
-enum NavigationFrom{
+enum NavigationFrom {
   paymentBottomTab,
   ptpMomBottomTab,
 }

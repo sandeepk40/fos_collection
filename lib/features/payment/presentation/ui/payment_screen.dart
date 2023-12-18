@@ -11,6 +11,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "../../../../core/components/search_widget_component.dart";
 import "../../../../core/constants/app_constants.dart";
+import "../../../../core/constants/app_route.dart";
 import "../../../account_details/presentation/ui/accounts_details_screen.dart";
 import "../../../allocated_accounts/presentation/ui/components/allocated_account_card.dart";
 import "../../../hpa_search/domain/entities/hpa_search_entity.dart";
@@ -107,14 +108,16 @@ class PaymentScreen extends StatelessWidget {
                           child: OutlinedButtonWidget(
                         title: kSendPaymentLink,
                         onButtonPress: () {
-                          openRecordPtpScreen();
+                          openRecordPtpScreen(
+                              isSendPayment: true, isCollectPayment: false);
                         },
                       )),
                       SizedBox(width: Constants.kSize20),
                       Expanded(
                           child: FilledButtonWidget(
                         onButtonPress: () {
-                          openRecordPtpScreen();
+                          openRecordPtpScreen(
+                              isSendPayment: false, isCollectPayment: true);
                         },
                         title: kCollectPayment,
                       )),
@@ -130,13 +133,14 @@ class PaymentScreen extends StatelessWidget {
     );
   }
 
-  void openRecordPtpScreen() {
+  void openRecordPtpScreen({bool? isSendPayment, bool? isCollectPayment}) {
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {
       return BlocProvider(
         create: (context) => RecordPtpBloc(
             prefilledHpaNumber: hpaSearchEntity.loanAccountNumber,
-            isSendPaymentLinkStatus: true),
+            isSendPaymentLinkStatus: isSendPayment,
+            isCollectPaymentStatus: isCollectPayment),
         child: RecordPtpScreen(),
       );
     }));

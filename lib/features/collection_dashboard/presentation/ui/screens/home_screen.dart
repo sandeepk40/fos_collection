@@ -19,19 +19,35 @@ import "../../../../widgets/offline_widget.dart";
 import "../widgets/home_quick_utilities.dart";
 import "../../bloc/home/home_screen_bloc.dart";
 
-class HomeScreen extends StatefulWidget {
+class HomeScreen extends StatelessWidget {
   final Function(int) onToggleButtonTapped;
 
   HomeScreen({Key? key, required this.onToggleButtonTapped}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: BlocProvider(
+        create: (context) => HomeScreenBloc(),
+        child:  HomeScreenView(onToggleButtonTapped:onToggleButtonTapped),
+      ),
+    );
+  }
+}
+
+class HomeScreenView extends StatefulWidget {
+  final Function(int) onToggleButtonTapped;
+
+  HomeScreenView({Key? key, required this.onToggleButtonTapped}) : super(key: key);
 
   final iconButton = IconButton(
       icon: const Icon(Icons.menu), tooltip: "BackIcon", onPressed: () {});
 
   @override
-  State<HomeScreen> createState() => _HomeScreenState();
+  State<HomeScreenView> createState() => _HomeScreenViewState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
+class _HomeScreenViewState extends State<HomeScreenView> {
   bool isSwitched = true;
   final tileColors = [
     AppColors.primaryLightRed1,
@@ -137,8 +153,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 QuickUtilitiesDetails(
                   onPressedTile: (index) {
                     if (index == 0) {
-                      Navigator.push(context,
-                          MaterialPageRoute(builder: (context) {
+                      collectionGlobalNavigatorKey.currentState
+                          ?.push(MaterialPageRoute(builder: (context) {
                         return AllocatedAccountsPage();
                       }));
                     }

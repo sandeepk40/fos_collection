@@ -24,16 +24,39 @@ import "../../../../core/collection_enums.dart";
 
 import "../../../../core/constants/app_strings.dart";
 
-class UnBatchedDepositionScreen extends StatelessWidget {
-  final Function(int) onToggleButtonTapped;
-
-  UnBatchedDepositionScreen({Key? key, required this.onToggleButtonTapped})
-      : super(key: key);
-  UnBatchedPaymentTypeEntity? unBatchedPaymentListEntity;
-  CreatePayInSlipEntity? createPayInSlipEntity;
+class DepositionScreen extends StatelessWidget {
+  const DepositionScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    return Scaffold(
+      body: BlocProvider(
+        create: (context) => DepositionBloc(),
+        child: UnbatchedDepositionView(),
+      ),
+    );
+  }
+}
+
+class UnbatchedDepositionView extends StatefulWidget {
+  const UnbatchedDepositionView({Key? key}) : super(key: key);
+
+  @override
+  State<UnbatchedDepositionView> createState() =>
+      _UnbatchedDepositionViewState();
+}
+
+class _UnbatchedDepositionViewState extends State<UnbatchedDepositionView> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<DepositionBloc>().add(GetDepositionUnBatchedPaymentsEvent());
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    UnBatchedPaymentTypeEntity? unBatchedPaymentListEntity;
+    CreatePayInSlipEntity? createPayInSlipEntity;
     return Scaffold(
       backgroundColor: context.getColor(AppColor.primary_background_white),
       appBar: AppBarFullScreenWidget(

@@ -5,6 +5,7 @@ import "package:network/authorization/authorization_interceptor.dart";
 import "package:network/encryption/encryption_interceptor.dart";
 import "package:network/error_handler/error_interceptor.dart";
 import "package:network/networkmanager/firebase_performance_interceptor.dart";
+import "package:network_logger/network_logger.dart";
 
 int DEVELOPER_CLICK_COUNT_VALUE = 0;
 String USER_ID = "";
@@ -44,6 +45,8 @@ class CollectionNetworkClient {
         isEncryptionEnabled: isEncryptionEnabled, analytics: FirebaseAnalytics.instance, rsaKey: _rsaKey));
     _dio.interceptors.add(ErrorInterceptor(analytics: FirebaseAnalytics.instance));
     _dio.interceptors.add(FirebasePerformanceInterceptor());
+    //TODO Network Logger Remove it for Production Build
+    _dio.interceptors.add(DioNetworkLogger());
   }
 
   Dio get dio => _dio;

@@ -13,7 +13,7 @@ import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_date_picker_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
-import 'package:flutter/material.dart';
+import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:localization/localization.dart";
 
@@ -22,9 +22,6 @@ import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../record_ptp/domain/entities/record_ptp_entity.dart";
-import "../../../record_ptp/domain/entities/record_ptp_enums.dart";
-import "../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
-import "../../../record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../widgets/custom_dialog_box_widget.dart";
 import "../../domain/entities/collect_payment_entity.dart";
 import "../../domain/entities/collect_payment_enum.dart";
@@ -209,7 +206,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                   hpaNumber: state
                                           .paymentEntity
                                           ?.recordPtpEntity
-                                          ?.hpaNumberEntity
+                                          .hpaNumberEntity
                                           ?.hpaNumber ??
                                       "",
                                   isDisbaleSearch: true,
@@ -218,14 +215,13 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                 ),
                                 OutlinedTextFieldWidgetV2(
                                   labelText: kTotalOverdueAmount,
-                                  isMandatory: false,
                                   hintText: "",
                                   textEditingController:
                                       overdueAmountController,
                                   inputText: state
                                           .paymentEntity
                                           ?.recordPtpEntity
-                                          ?.hpaNumberEntity
+                                          .hpaNumberEntity
                                           ?.overDueAmount ??
                                       "",
                                   readOnly: true,
@@ -237,17 +233,14 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                 ),
                                 DropdownWidget(
                                   dropdownItems: [
-                                    state
-                                            .paymentEntity
-                                            ?.recordPtpEntity
-                                            ?.selectSubDispositionEntity
-                                            ?.name ??
+                                    state.paymentEntity?.recordPtpEntity
+                                            .selectSubDispositionEntity?.name ??
                                         ""
                                   ],
                                   selectedItem: state
                                           .paymentEntity
                                           ?.recordPtpEntity
-                                          ?.selectSubDispositionEntity
+                                          .selectSubDispositionEntity
                                           ?.name ??
                                       "",
                                   labelText: kPaymentMode,
@@ -333,7 +326,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                   ),
                                 ),
                                 if (state.paymentEntity?.recordPtpEntity
-                                        ?.selectSubDispositionEntity?.name
+                                        .selectSubDispositionEntity?.name
                                         .contains(kCash) ==
                                     true) ...{
                                   PaymentCashWidgets(
@@ -350,11 +343,11 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                       transactAmountController:
                                           transactAmountController),
                                 } else if (state.paymentEntity?.recordPtpEntity
-                                            ?.selectSubDispositionEntity?.name
+                                            .selectSubDispositionEntity?.name
                                             .contains(kCheque) ==
                                         true ||
                                     state.paymentEntity?.recordPtpEntity
-                                            ?.selectSubDispositionEntity?.name
+                                            .selectSubDispositionEntity?.name
                                             .contains(kDD) ==
                                         true) ...{
                                   DDChequeInstrumentDetailsWidgets(
@@ -362,7 +355,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                     subDispositionType: state
                                             .paymentEntity
                                             ?.recordPtpEntity
-                                            ?.selectSubDispositionEntity
+                                            .selectSubDispositionEntity
                                             ?.name ??
                                         "",
                                     accountHolderNameTextController:
@@ -442,25 +435,25 @@ class AccountInfoWidget extends StatelessWidget {
           Row(
             children: [
               Text(kAmountOverdue),
-              Text("${recordPtpEntity?.hpaNumberEntity?.overDueAmount ?? 0}")
+              Text("${recordPtpEntity.hpaNumberEntity?.overDueAmount ?? 0}")
             ],
           ),
           Row(
             children: [
               Text(kCurrentDemand),
-              Text("${recordPtpEntity?.hpaSearchEntity?.currentDemand ?? 0}")
+              Text("${recordPtpEntity.hpaSearchEntity?.currentDemand ?? 0}")
             ],
           ),
           Row(
             children: [
               Text(kAIC),
-              Text("${recordPtpEntity?.hpaSearchEntity?.amount ?? 0}")
+              Text("${recordPtpEntity.hpaSearchEntity?.amount ?? 0}")
             ],
           ),
           Row(
             children: [
               Text(kLegalCharges),
-              Text("${recordPtpEntity?.hpaSearchEntity?.amount ?? 0}")
+              Text("${recordPtpEntity.hpaSearchEntity?.amount ?? 0}")
             ],
           ),
           Row(
@@ -536,7 +529,6 @@ class PaymentCashWidgets extends StatelessWidget {
         ),
         OutlinedTextFieldWidgetV2(
           labelText: kTotalNotesCoins,
-          isMandatory: false,
           hintText: "",
           textEditingController: notesAndCoinsCollectController,
           readOnly: true,
@@ -544,7 +536,6 @@ class PaymentCashWidgets extends StatelessWidget {
         ),
         OutlinedTextFieldWidgetV2(
           labelText: kTotalReceivedAmount,
-          isMandatory: false,
           hintText: "",
           textEditingController: receivedAmountController,
           readOnly: true,
@@ -552,7 +543,6 @@ class PaymentCashWidgets extends StatelessWidget {
         ),
         OutlinedTextFieldWidgetV2(
           labelText: kTotalTransactionAmount,
-          isMandatory: false,
           hintText: "",
           textEditingController: transactAmountController,
           readOnly: true,
@@ -560,7 +550,6 @@ class PaymentCashWidgets extends StatelessWidget {
         ),
         OutlinedTextFieldWidgetV2(
           labelText: kAmountToBeReturned,
-          isMandatory: false,
           hintText: "",
           textEditingController: amountToBeReturnedController,
           readOnly: true,
@@ -746,7 +735,7 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
               right: Constants.kPadding20,
               top: Constants.kSize2),
           child: Text(
-            collectPaymentDataState.paymentEntity?.bankName ?? "",
+            collectPaymentDataState.paymentEntity?.branchName ?? "",
             style: AppFonts.georamaRegular12
                 .copyWith(color: context.getColor(AppColor.primary_grey)),
           ),
@@ -766,7 +755,7 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
           labelText: kTotalTransactionAmount,
           isMandatory: true,
           hintText: "",
-          prefixText: "${kRupees} ",
+          prefixText: "$kRupees ",
           textEditingController: totalTransactAmountTextController,
           readOnly: true,
           editEnabled: false,

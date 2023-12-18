@@ -23,6 +23,7 @@ class PaymentRepositoryImpl extends PaymentRepository {
   final NetworkConnectivityInfo networkInfo;
   late RecordPtpApi _recordPtpApi;
   late CollectPaymentApi _paymentApi;
+  late RecordPtpApi _recordPtpMomApi;
   late MasterDatabaseConnector _masterDatabaseConnector;
 
   PaymentRepositoryImpl({
@@ -35,46 +36,6 @@ class PaymentRepositoryImpl extends PaymentRepository {
     _paymentApi = paymentApi ?? CollectPaymentApi(DioHelper.getDioClient());
     _masterDatabaseConnector = masterDatabaseConnector ??
         MasterDatabaseConnectorImpl(buildNumber: databaseSchemaVersion);
-  }
-
-  Future<Result<CollectPaymentResponseModel>> collectPayment(
-      {required CollectionPaymentEntity? collectPaymentEntity}) async {
-    if (collectPaymentEntity == null) {
-      return Result.failure(ErrorResponse("", [kPtpFailure]));
-    }
-    if (await networkInfo.isConnected() == false) {
-      return Result.failure(ErrorResponse("", [noInternetConnection]));
-    }
-    try {
-      int? idempotentId;
-      RecordPtpIdempotentIdResponseModel idempotentIdResponseModel =
-          await _recordPtpApi.createRecordPtpUniqueIdempotentId(
-              requestType: "disposition");
-      switch (checkResponseStatus(
-          idempotentIdResponseModel.status?.toLowerCase() ?? "")) {
-        case APIStatus.success:
-          idempotentId = idempotentIdResponseModel.data?.idempotenetId ?? 0;
-          break;
-        case APIStatus.failure:
-          return Result.failure(idempotentIdResponseModel.errorResponse);
-      }
-
-      CollectPaymentResponseModel response = await _paymentApi.submitPayment(
-          idempotencyId: idempotentId,
-          requestValues:
-              (CollectPaymentRequestMapper.toJson(collectPaymentEntity)));
-      switch (checkResponseStatus(response.status?.toLowerCase() ?? "")) {
-        case APIStatus.success:
-          return Result.success(response);
-        case APIStatus.failure:
-          List<String> messages = [];
-          messages.add(response.data?.message ?? "");
-          ErrorResponse errorResponse = ErrorResponse("", messages);
-          return Result.failure(errorResponse);
-      }
-    } catch (e) {
-      return Result.apiFailure(e);
-    }
   }
 
   @override
@@ -94,17 +55,40 @@ class PaymentRepositoryImpl extends PaymentRepository {
   }
 
   @override
+  Future<String> getBranchNameMasterResponse(String searchString) async {
+    try {
+      return _masterDatabaseConnector.queryBranchNameInBankMaster(
+          neftCode: searchString);
+    } catch (e) {
+      return "";
+    }
+  }
+
+  @override
   Future<Result<CollectPaymentResponseModel>> submitCollectPayment(
-      String receiptNumber,
       CollectionPaymentEntity collectionPaymentEntity) async {
     if (await networkInfo.isConnected() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
+
+      int? idempotentId;
+      RecordPtpIdempotentIdResponseModel idempotentIdResponseModel =
+      await _recordPtpMomApi.createRecordPtpUniqueIdempotentId(
+          requestType: "disposition");
+      switch (checkResponseStatus(
+          idempotentIdResponseModel.status?.toLowerCase() ?? "")) {
+        case APIStatus.success:
+          idempotentId = idempotentIdResponseModel.data?.idempotenetId ?? 0;
+          break;
+        case APIStatus.failure:
+          return Result.failure(idempotentIdResponseModel.errorResponse);
+      }
+
       CollectPaymentResponseModel response = await _paymentApi.submitPayment(
-          idempotencyId: 0,
+          idempotencyId: idempotentId,
           requestValues:
-              CollectPaymentRequestMapper.toJson(collectionPaymentEntity));
+          CollectPaymentRequestMapper.toJson(collectionPaymentEntity));
       switch (checkResponseStatus(response.status.toLowerCase() ?? "")) {
         case APIStatus.success:
           return Result.success(response);

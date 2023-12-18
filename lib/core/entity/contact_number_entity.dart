@@ -1,4 +1,4 @@
-import "../../../../core/constants/app_strings.dart";
+import '../constants/app_strings.dart';
 
 class ContactNumberEntity {
   int? id;

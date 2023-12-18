@@ -31,7 +31,7 @@ void main() {
     mockApi = MockPTPMOMMasterDataApi();
     mockDBSource = MockPTPMOMMasterDataDBSource();
     mockPTPMOMMasterDataRepositoryImpl =
-        PTPMOMMasterDataRepositoryImpl(mockApi, mockDBSource);
+        PTPMOMMasterDataRepositoryImpl(ptpMomMasterDataApi: mockApi, dataSource: mockDBSource);
     bloc = CollectionDashboardBloc(
         connectivityInfo: mockNetworkConnectivityInfo,
         accountSyncManager: mockAllocatedAccountSyncManager,

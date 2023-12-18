@@ -10,9 +10,11 @@ class CollectPaymentReceiptNoDB extends _CollectPaymentReceiptNoDB
     with RealmEntity, RealmObjectBase, RealmObject {
   CollectPaymentReceiptNoDB(
     String receiptNo,
+    String accountType,
     String status,
   ) {
     RealmObjectBase.set(this, 'receiptNo', receiptNo);
+    RealmObjectBase.set(this, 'accountType', accountType);
     RealmObjectBase.set(this, 'status', status);
   }
 
@@ -23,6 +25,13 @@ class CollectPaymentReceiptNoDB extends _CollectPaymentReceiptNoDB
       RealmObjectBase.get<String>(this, 'receiptNo') as String;
   @override
   set receiptNo(String value) => RealmObjectBase.set(this, 'receiptNo', value);
+
+  @override
+  String get accountType =>
+      RealmObjectBase.get<String>(this, 'accountType') as String;
+  @override
+  set accountType(String value) =>
+      RealmObjectBase.set(this, 'accountType', value);
 
   @override
   String get status => RealmObjectBase.get<String>(this, 'status') as String;
@@ -44,6 +53,7 @@ class CollectPaymentReceiptNoDB extends _CollectPaymentReceiptNoDB
     return const SchemaObject(ObjectType.realmObject, CollectPaymentReceiptNoDB,
         'CollectPaymentReceiptNoDB', [
       SchemaProperty('receiptNo', RealmPropertyType.string, primaryKey: true),
+      SchemaProperty('accountType', RealmPropertyType.string),
       SchemaProperty('status', RealmPropertyType.string),
     ]);
   }

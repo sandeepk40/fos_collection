@@ -73,10 +73,11 @@ class _PTPMOMMasterDataApi implements PTPMOMMasterDataApi {
   }
 
   @override
-  Future<ReceiptNumberResponseModel> getReceiptNumber(
-      {required String requestType}) async {
+  Future<ReceiptNumberResponseModel> getReceiptNumbers(
+      {String? accountType}) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'accountType': requestType};
+    final queryParameters = <String, dynamic>{r'accountType': accountType};
+    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
@@ -87,7 +88,7 @@ class _PTPMOMMasterDataApi implements PTPMOMMasterDataApi {
     )
             .compose(
               _dio.options,
-              'collections/v1/payment/get-receipt-number',
+              'collections/v1/payment/get-receipt-numbers',
               queryParameters: queryParameters,
               data: _data,
             )

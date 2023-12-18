@@ -33,14 +33,34 @@ Map<String, dynamic> _$ReceiptNumberResponseModelToJson(
 ReceiptNumberResponseData _$ReceiptNumberResponseDataFromJson(
         Map<String, dynamic> json) =>
     ReceiptNumberResponseData(
-      receiptNumbers: (json['receiptNumbers'] as List<dynamic>?)
-              ?.map((e) => e as String)
-              .toList() ??
-          [],
+      receiptNumbers: json['receiptNumbers'] == null
+          ? null
+          : ReceiptNumberResponseDataDetail.fromJson(
+              json['receiptNumbers'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$ReceiptNumberResponseDataToJson(
         ReceiptNumberResponseData instance) =>
     <String, dynamic>{
       'receiptNumbers': instance.receiptNumbers,
+    };
+
+ReceiptNumberResponseDataDetail _$ReceiptNumberResponseDataDetailFromJson(
+        Map<String, dynamic> json) =>
+    ReceiptNumberResponseDataDetail(
+      autoFin: (json['AUTOFIN'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          [],
+      finnOne: (json['FINNONE'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          [],
+    );
+
+Map<String, dynamic> _$ReceiptNumberResponseDataDetailToJson(
+        ReceiptNumberResponseDataDetail instance) =>
+    <String, dynamic>{
+      'AUTOFIN': instance.autoFin,
+      'FINNONE': instance.finnOne,
     };

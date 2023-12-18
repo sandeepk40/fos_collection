@@ -31,8 +31,8 @@ class ReceiptNumberResponseModel {
 
 @JsonSerializable()
 class ReceiptNumberResponseData {
-  @JsonKey(name: "receiptNumbers", defaultValue: [])
-  List<String> receiptNumbers;
+  @JsonKey(name: "receiptNumbers")
+  ReceiptNumberResponseDataDetail? receiptNumbers;
 
   ReceiptNumberResponseData({required this.receiptNumbers});
 
@@ -40,4 +40,20 @@ class ReceiptNumberResponseData {
       _$ReceiptNumberResponseDataFromJson(json);
 
   Map<String, dynamic> toJson() => _$ReceiptNumberResponseDataToJson(this);
+}
+
+@JsonSerializable()
+class ReceiptNumberResponseDataDetail {
+  @JsonKey(name: "AUTOFIN", defaultValue: [])
+  List<String>? autoFin;
+
+  @JsonKey(name: "FINNONE", defaultValue: [])
+  List<String>? finnOne;
+
+  ReceiptNumberResponseDataDetail({this.autoFin, this.finnOne});
+
+  factory ReceiptNumberResponseDataDetail.fromJson(Map<String, dynamic> json) =>
+      _$ReceiptNumberResponseDataDetailFromJson(json);
+
+  Map<String, dynamic> toJson() => _$ReceiptNumberResponseDataDetailToJson(this);
 }

@@ -2,6 +2,9 @@ import "dart:async";
 import "package:bloc/bloc.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
+import "package:realm/realm.dart";
+import "../../../../injection_container.dart";
+import "../../../allocated_accountsync/data/datasource/ptp_mom_master_data_db_source_impl.dart";
 import "../../../hpa_search/domain/entities/hpa_search_entity.dart";
 import "../../domain/entities/record_ptp_enums.dart";
 import "../../../../core/constants/app_constants.dart";
@@ -26,6 +29,7 @@ import "../../data/repository_impl/record_ptp_repository_impl.dart";
 import "../../domain/entities/record_ptp_entity.dart";
 import "../../domain/repositories/record_ptp_repository.dart";
 import 'package:geolocator/geolocator.dart';
+
 part "record_ptp_event.dart";
 
 part "record_ptp_state.dart";
@@ -64,7 +68,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     bool? isSendPaymentLinkStatus,
     PTPMOMMasterDataRepository? masterDataRepositoryObj,
     this.isHpaEnable = false,
-    this.hpaSearchEntity ,
+    this.hpaSearchEntity,
     this.prefilledHpaNumber = "",
   }) : super(RecordPtpDataState(key: UniqueKey())) {
     if (hpaNumberSearchEntity != null) {
@@ -76,8 +80,9 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     }
     recordPtpMomEntity.hpaSearchEntity = hpaSearchEntity;
     recordPtpMomEntity.isSendPaymentLinkStatus = isSendPaymentLinkStatus;
-    masterDataRepository =
-        masterDataRepositoryObj ?? PTPMOMMasterDataRepositoryImpl();
+    masterDataRepository = masterDataRepositoryObj ??
+        PTPMOMMasterDataRepositoryImpl(
+            dataSource: PTPMOMMasterDataDBSourceImpl(realm: sl<Realm>()));
     this.recordPtpMomRepository = recordPtpMomRepository ??
         RecordPtpMomRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),

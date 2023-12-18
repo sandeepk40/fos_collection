@@ -7,5 +7,6 @@ class _CollectPaymentReceiptNoDB {
   @PrimaryKey()
   late String receiptNo;
 
+  late String accountType;
   late String status;
 }

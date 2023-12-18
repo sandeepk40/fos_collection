@@ -1,9 +1,12 @@
+import "package:fos_collection/features/allocated_accountsync/data/repository_impl/record_ptp_master_data_repository_impl.dart";
 import "package:get_it/get_it.dart";
 import "package:realm/realm.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../injection_container.dart";
 import "../../domain/repository/outbound_sync_manager.dart";
+import "../../domain/repository/ptp_mom_master_data_repository.dart";
 import "../datasource/outbound_sync_event_db_source_impl.dart";
+import "../datasource/ptp_mom_master_data_db_source_impl.dart";
 import "../models/outbound_sync_event_db.dart";
 import "../../domain/repository/outbound_sync_event.dart";
 import "../models/record_ptp_db.dart";
@@ -29,7 +32,16 @@ class IsolateOutboundSyncManager {
   Future<void> executeOutboundStart(List<dynamic> args) async {
     // SendPort sendPort = args[1];
     var sharedSL = args[0] as GetIt;
-    OutboundSyncManager manager = OutboundSyncManagerImpl(dbSource: OutboundSyncEventDBSourceImpl(realm: sharedSL<Realm>()));
+    OutboundSyncEventDBSource dataSource =
+        OutboundSyncEventDBSourceImpl(realm: sharedSL<Realm>());
+    OutboundSyncManager manager = OutboundSyncManagerImpl(
+        dbSource: dataSource,
+        ptpOutboundSyncEvent: PtpOutboundSyncEventImpl(dbSource: dataSource),
+        paymentOutboundSyncEvent: PaymentOutboundSyncEventImpl(
+            masterRepository: PTPMOMMasterDataRepositoryImpl(
+                dataSource:
+                    PTPMOMMasterDataDBSourceImpl(realm: sharedSL<Realm>())),
+            dbSource: dataSource));
     await manager.execute();
     // sendPort.send(true);
   }
@@ -43,15 +55,10 @@ class OutboundSyncManagerImpl implements OutboundSyncManager {
   // bool isStartSync = false;
 
   OutboundSyncManagerImpl({
-    PtpOutboundSyncEvent? ptpOutboundSyncEvent,
-    PaymentOutboundSyncEvent? paymentOutboundSyncEvent,
+    required this.ptpOutboundSyncEvent,
+    required this.paymentOutboundSyncEvent,
     required this.dbSource,
-  }) {
-    this.ptpOutboundSyncEvent =
-        ptpOutboundSyncEvent ?? PtpOutboundSyncEventImpl(dbSource: dbSource);
-    this.paymentOutboundSyncEvent = paymentOutboundSyncEvent ??
-        PaymentOutboundSyncEventImpl(dbSource: dbSource);
-  }
+  });
 
   @override
   Future<void> execute() async {
@@ -83,7 +90,8 @@ class OutboundSyncManagerImpl implements OutboundSyncManager {
     // );
     //<-
     // check is there any pending hpa number available
-    List<OutboundSyncEventDB> pendingSyncEvents = dbSource.getPendingSyncEvents();
+    List<OutboundSyncEventDB> pendingSyncEvents =
+        dbSource.getPendingSyncEvents();
     // start iteration to get hpa number
     var awaitCount = 10;
     List<Future<void>> awaitList = [];

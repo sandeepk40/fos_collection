@@ -1,10 +1,12 @@
 import "package:equatable/equatable.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:network/utils/connectivity_info.dart";
+import "package:realm/realm.dart";
 import "package:storage/storage_manager.dart";
 
 import "../../../../core/constants/app_strings.dart";
 import "../../../../injection_container.dart";
+import "../../../allocated_accountsync/data/datasource/ptp_mom_master_data_db_source_impl.dart";
 import "../../../allocated_accountsync/data/repository_impl/allocated_accountsync_manager_impl.dart";
 import "../../../allocated_accountsync/data/repository_impl/allocated_accountsync_repository_impl.dart";
 import "../../../allocated_accountsync/data/repository_impl/outbound_sync_manager_impl.dart";
@@ -21,6 +23,7 @@ class CollectionDashboardBloc
   late AllocatedAccountSyncManager accountSyncManager;
   late NetworkConnectivityInfo connectivityInfo;
   late PTPMOMMasterDataRepository ptpmomMasterDataRepository;
+
   // late OutboundSyncManager outboundSyncManager;
 
   CollectionDashboardBloc(
@@ -34,19 +37,17 @@ class CollectionDashboardBloc
         AllocatedAccountSyncManagerImpl(
             accountSyncRepository: AllocatedAccountSyncRepositoryImpl(),
             storage: Storage.localManager);
-    this.ptpmomMasterDataRepository =
-        ptpmomMasterDataRepository ?? PTPMOMMasterDataRepositoryImpl();
+    this.ptpmomMasterDataRepository = ptpmomMasterDataRepository ??
+        PTPMOMMasterDataRepositoryImpl(
+            dataSource: PTPMOMMasterDataDBSourceImpl(realm: sl<Realm>()));
     on<CollectionDashboardEvent>((event, emit) async {
       if (event is TabChangeEvent) {
         emit(state.copyWith(
-            tabIndex: event.tabIndex,
-            isOffline: await getNetworkStatus()
-        ));
+            tabIndex: event.tabIndex, isOffline: await getNetworkStatus()));
       }
     });
 
     on<StartAccountSyncEvent>((event, emit) async {
-
       sl<IsolateOutboundSyncManager>().executeOutbound();
 
       if (!await this.connectivityInfo.isConnected()) {
@@ -59,10 +60,10 @@ class CollectionDashboardBloc
       await this.accountSyncManager.startAccountSync();
       await this.ptpmomMasterDataRepository.fetchPtpMomMasterData();
       await this.ptpmomMasterDataRepository.fetchPtpMomConfigurationsData();
+      await this.ptpmomMasterDataRepository.getReceiptNumbers();
       emit(state.copyWith(status: CollectionDashboardStatus.loaded));
     });
   }
-
 
   Future<bool> getNetworkStatus() async {
     return NetworkConnectivityInfo().isConnected();

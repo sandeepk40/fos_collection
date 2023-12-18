@@ -17,20 +17,19 @@ import "../models/collect_payment_db.dart";
 import "record_ptp_master_data_repository_impl.dart";
 
 class PaymentOutboundSyncEventImpl implements PaymentOutboundSyncEvent {
-  late PTPMOMMasterDataRepository _masterRepository;
+  late PTPMOMMasterDataRepository masterRepository;
   late RecordPtpApi _recordPtpApi;
   late CollectPaymentApi _paymentApi;
   late OutboundSyncEventDBSource dbSource;
   late FileHandler _fileHandler;
 
   PaymentOutboundSyncEventImpl({
-    PTPMOMMasterDataRepository? masterRepository,
+    required this.masterRepository,
     RecordPtpApi? recordPtpApi,
     CollectPaymentApi? paymentApi,
     required this.dbSource,
     FileHandler? fileHandler,
   }) {
-    _masterRepository = masterRepository ?? PTPMOMMasterDataRepositoryImpl();
     _recordPtpApi = recordPtpApi ?? RecordPtpApi(CollectionNetworkClient().dio);
     _paymentApi = paymentApi ??
         CollectPaymentApi(
@@ -54,7 +53,8 @@ class PaymentOutboundSyncEventImpl implements PaymentOutboundSyncEvent {
       }
 
       String? receiptNo;
-      final Result receiptNoResult = await _masterRepository.getReceiptNumber();
+      final Result receiptNoResult = await masterRepository.getReceiptNumbers(
+          accountType: dbModel.loanAccountType);
       if (receiptNoResult is Success<String>) {
         receiptNo = receiptNoResult.data;
       }

@@ -14,27 +14,19 @@ abstract class PTPMOMMasterDataDBSource {
 
   List<PTPMOMConfigCollectionsDataDB> getConfigCollectionsData();
 
-  bool addAllReceiptNo({required List<String> allReceiptNo});
+  bool addAllAutoFinReceiptNo({required List<String> allReceiptNo});
 
-  List<CollectPaymentReceiptNoDB> getAllUnassignedReceiptNo();
+  bool addAllFinnOneReceiptNo({required List<String> allReceiptNo});
+
+  List<CollectPaymentReceiptNoDB> getAllAutoFinUnassignedReceiptNo();
+
+  List<CollectPaymentReceiptNoDB> getAllFinnOneUnassignedReceiptNo();
 }
 
 class PTPMOMMasterDataDBSourceImpl implements PTPMOMMasterDataDBSource {
   late Realm realm;
 
-  PTPMOMMasterDataDBSourceImpl([Realm? realmObject]) {
-    realm = realmObject ??
-        Realm(Configuration.local(
-          [
-            PTPMOMDispositionDataDB.schema,
-            PTPMOMSubDispositionDataDB.schema,
-            PTPMOMConfigCollectionsDataDB.schema,
-            ConfigurationsResponseListDataDB.schema,
-            CollectPaymentReceiptNoDB.schema,
-          ],
-          schemaVersion: databaseSchemaVersion,
-        ));
-  }
+  PTPMOMMasterDataDBSourceImpl({required this.realm});
 
   @override
   bool storeDispositionData(List<PTPMOMDispositionDataDB> dispositionDb) {
@@ -75,11 +67,11 @@ class PTPMOMMasterDataDBSourceImpl implements PTPMOMMasterDataDBSource {
   }
 
   @override
-  bool addAllReceiptNo({required List<String> allReceiptNo}) {
+  bool addAllAutoFinReceiptNo({required List<String> allReceiptNo}) {
     try {
       realm.write(() => realm.addAll<CollectPaymentReceiptNoDB>(
-          allReceiptNo.map((e) =>
-              CollectPaymentReceiptNoDB(e, DatabaseConstants.unassigned))));
+          allReceiptNo.map((e) => CollectPaymentReceiptNoDB(
+              e, DatabaseConstants.autoFin, DatabaseConstants.unassigned))));
       return true;
     } catch (_) {
       return false;
@@ -87,8 +79,28 @@ class PTPMOMMasterDataDBSourceImpl implements PTPMOMMasterDataDBSource {
   }
 
   @override
-  List<CollectPaymentReceiptNoDB> getAllUnassignedReceiptNo() {
+  bool addAllFinnOneReceiptNo({required List<String> allReceiptNo}) {
+    try {
+      realm.write(() => realm.addAll<CollectPaymentReceiptNoDB>(
+          allReceiptNo.map((e) => CollectPaymentReceiptNoDB(
+              e, DatabaseConstants.finnOne, DatabaseConstants.unassigned))));
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  @override
+  List<CollectPaymentReceiptNoDB> getAllAutoFinUnassignedReceiptNo() {
     return realm.query<CollectPaymentReceiptNoDB>(
-        "status == \$0", [DatabaseConstants.unassigned]).toList();
+        "status == \$0 AND accountType == \$1 LIMIT(6)",
+        [DatabaseConstants.unassigned, DatabaseConstants.autoFin]).toList();
+  }
+
+  @override
+  List<CollectPaymentReceiptNoDB> getAllFinnOneUnassignedReceiptNo() {
+    return realm.query<CollectPaymentReceiptNoDB>(
+        "status == \$0 AND accountType == \$1 LIMIT(6)",
+        [DatabaseConstants.unassigned, DatabaseConstants.finnOne]).toList();
   }
 }

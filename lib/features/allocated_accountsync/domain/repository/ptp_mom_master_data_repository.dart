@@ -6,5 +6,5 @@ abstract class PTPMOMMasterDataRepository {
   Future<Result<PTPMOMMasterDataOfflineEntity>> fetchPtpMomMasterData();
   Future<Result<PTPMOMConfigCollectionsDataEntity>>
       fetchPtpMomConfigurationsData();
-  Future<Result<String>> getReceiptNumber();
+  Future<Result<String>> getReceiptNumbers({String? accountType});
 }

@@ -209,6 +209,8 @@ const String kPersonContactedKey = "PersonContacted";
 const String kTitle = "title";
 const String kDesc = "description";
 const String kMomSuccessMsgTitle = "MOM recorded successfully.";
+const String kPaymentLinkSuccessMsgTitle =
+    "Payment link sent and MOM recorded successfully";
 const String kFollowUpSuccessMsgTitle = "Follow up scheduled successfully.";
 const String kPtpBranchSuccessMsgTitle =
     "Branch location link sent and PTP recorded successfully.";
@@ -236,6 +238,7 @@ const String kFollowUpScheduledFor = "Follow up scheduled for";
 const String kViewSOA = "View SOA";
 const String kProceed = "Proceed";
 const String kQuickPay = "Quick pay";
+const String kPaymentLinkNavBarTitle = "Payment Link";
 
 //Payments
 const String kDenominationDetails = "Denomination details";
@@ -243,10 +246,12 @@ const String kInstrumentDetails = "Instrument details";
 const String kValue = "Value";
 const String kCount = "Count";
 const String kPlusAdd = "+ Add";
+
 const String kpaymentHpa = "payment_hpa";
 const String kTotalOverdueAmount = "Total overdue amount";
 const String kOverdueAmount = "Overdue amount";
-const String kCurrentDemand = "AIC";
+const String kOverDueDemand = "Overdue demand";
+const String kCurrentDemand = "Current demand";
 const String kLegalCharges = "Legal charges";
 const String kChequeReturnCharges = "Cheque return charges";
 const String kVehicleReturnCharges = "Vehicle return charges";
@@ -350,6 +355,11 @@ const String kAgeingHighToLow = "Ageing (High to low)";
 const String kTotalOverdueAmountHighToLow =
     "Total Overdue Amount (High to low)";
 
+const String kDueDateAscendingSort = "Duedate";
+const String kDueDayAscendingSort = "Dueday";
+const String kAgeingHighToLowSort = "Ageing";
+const String kTotalOverdueAmountHighToLowSort = "TotalOverdueAmt";
+
 const String kMapKeyCollectionStatus = "CollectionStatus";
 const String kMapKeyAgeing = "Ageing";
 const String kMapKeyRollRate = "Rollrate";
@@ -403,6 +413,7 @@ const String kHome = "Home";
 const String kPtpMom = "PTP/MOM";
 const String kPayment = "Payment";
 const String kDeposition = "Deposition";
+const String kAllPayInSlips = "All Pay-In Slips";
 const String kMore = "More";
 const String kNoResultsFoundFor = "No Results Found for";
 const String kNoResultsFound = "No Results Found";
@@ -417,6 +428,42 @@ const String kAccountNumberDoesNotMatched = "Account number does not matched";
 const String kAccountNumberCannotMoreThan16Digit = "Account number cannot be more than 16 digits";
 const String kIfscCodeNotValid = "IFSC code Not Valid";
 
-
 const String error = "error";
 const String noContactDetailFound = "No contact details found for this account";
+const String kSOA = "SOA";
+const String kCurrentNACHMandateStatus = "Current NACH Mandate Status";
+const String kLastReceiptIssuedMobileNo = "Last Receipt Issued Mobile No.";
+const String kReceiptNo = "Receipt no.";
+const String kMode = "Mode";
+const String kPrintReceipt = "Print receipt";
+const String kResendReceipt = "Resend receipt";
+const String kFail = "failure";
+const String kActive = "Active";
+const String kInActive = "Inactive";
+const String noAgentDetailFound =
+    "Agent mobile number is not found. Please check.";
+const String kCallPlaced = "Call successfully placed";
+//Deposition constants
+const String kDd = "DD";
+
+const String kAll = "All";
+const String kCreated = "Created";
+const String kRejected = "Rejected";
+const String kPending = "Pending";
+const String kCompleted = "Completed";
+
+const String kStatus = "Status";
+const String kTotalAmount = "Total amount";
+const String kBank = "Bank";
+const String kReason = "Reason";
+
+const String kConfirm = "Confirm";
+const String kTotalReceipts = "Total receipts";
+const String kReceiptAmount = "Receipt amount";
+const String kCustomerName = "Customer name";
+const String kReceiptDate = "Receipt date";
+const String kBranch = "Branch";
+const String kViewAllPayInSlips = "View all Pay-in Slips";
+const String kHelpdesk = "Helpdesk";
+const String kSuccess = "success";
+const String kDepositPayInSlip = "Deposit pay-in slip";

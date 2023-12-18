@@ -10,14 +10,12 @@ import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/section_container.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../deposition/presentation/ui/deposition_screen.dart";
 import "../../../../hpa_search/presentation/bloc/hpa_search_bloc.dart";
-import "../../../../payment/presentation/ui/collect_payment_screen.dart";
-import "../../../../payment/presentation/bloc/collect_payment_bloc.dart";
 import "../../../../hpa_search/presentation/ui/hpa_search_screen.dart";
-import "../../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
-import "../../../../record_ptp/presentation/ui/record_ptp_screen.dart";
+import "../../../../more/presentation/ui/more_screen.dart";
 import "../../bloc/collection_dashboard_bloc.dart";
-import "../../bloc/home/home_screen_bloc.dart";
+
 import "home_screen.dart";
 
 class CollectionBottomNavigationView extends StatefulWidget {
@@ -74,7 +72,10 @@ class _CollectionBottomNavigationViewState
     ),
     BottomNavigationBarItem(
       icon: Column(
-        children: [Icon(FOSIcons.bank_line), SizedBox(height: Constants.kSize8)],
+        children: [
+          Icon(FOSIcons.bank_line),
+          SizedBox(height: Constants.kSize8)
+        ],
       ),
       label: kDeposition,
     ),
@@ -104,19 +105,17 @@ class _CollectionBottomNavigationViewState
                 children: [
                   SectionContainer(
                     navigatorKey: homeNavigatorKey,
-                    childWidget: BlocProvider(
-                      create: (context) => HomeScreenBloc(),
-                      child: HomeScreen(onToggleButtonTapped: (value) {
-                        widget.onCollectionToggleCallback(value);
-                      }),
-                    ),
+                    childWidget: HomeScreen(onToggleButtonTapped: (value) {
+                      widget.onCollectionToggleCallback(value);
+                    }),
                   ),
                   SectionContainer(
                     navigatorKey: dispositionNavigatorKey,
-                    childWidget: BlocProvider(
-                      create: (context) => RecordPtpBloc(),
-                      child: RecordPtpScreen(
-                      ),
+                    childWidget:
+                    BlocProvider(
+                      create: (context) => HpaSearchBloc(),
+                      child: HpaSearchScreen(
+                          navigationFrom: NavigationFrom.ptpMomBottomTab),
                     ),
                   ),
                   SectionContainer(
@@ -129,17 +128,11 @@ class _CollectionBottomNavigationViewState
                   ),
                   SectionContainer(
                     navigatorKey: depositionNavigatorKey,
-                    childWidget: BlocProvider(
-                      create: (context) => HomeScreenBloc(),
-                      child: HomeScreen(onToggleButtonTapped: (_) {}),
-                    ),
+                    childWidget: DepositionScreen(),
                   ),
                   SectionContainer(
                     navigatorKey: moreNavigatorKey,
-                    childWidget: BlocProvider(
-                      create: (context) => HomeScreenBloc(),
-                      child: HomeScreen(onToggleButtonTapped: (_) {}),
-                    ),
+                    childWidget: MoreScreen(),
                   ),
                 ],
               ),

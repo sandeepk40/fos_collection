@@ -476,6 +476,21 @@ class RecordPtpEntity with EquatableMixin {
           }
         }
         break;
+      case RecordPtpWhichForm.collectPaymentVisit:
+        data["personContacted"] = selectPersonContactedEntity?.name ?? "";
+        data["subDisposition"] = selectSubDispositionEntity?.name ?? "";
+        data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
+        data["comments"] = comments ?? "";
+        data["isVehicleSeen"] =
+            selectedVehicleSeenOption == kYes ? true : false;
+        if (selectedVehicleSeenOption == kYes) {
+          data["vehicleIsWith"] = selectVehicleWithEntity?.name ?? "";
+          if (selectedVehicleImages.isNotEmpty) {
+            data["vehicleImage"] =
+                CommonUtils.convertImagesToBase64(selectedVehicleImages);
+          }
+        }
+        break;
       default:
         break;
     }

@@ -1,23 +1,35 @@
 import "package:dio/dio.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/account_details/data/datasource/remote/account_details_api.dart";
+import "package:fos_collection/features/account_details/data/datasource/remote/payment_history_api.dart";
 import "package:fos_collection/features/account_details/data/model/account_details_request_model.dart";
 import "package:fos_collection/features/account_details/data/model/account_details_response_model.dart";
+import "package:fos_collection/features/account_details/data/model/payment_history_response_model.dart";
 import "package:fos_collection/features/account_details/data/repository_imp/account_details_repository_impl.dart";
+import "package:fos_collection/features/account_details/data/repository_imp/payment_history_repository_impl.dart";
+import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
-import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/co_borrower_guarantor_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/customer_details_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/guarantor_entity.dart";
-import "package:network/repository/models/result.dart";
-import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/features/allocated_accounts/data/datasource/remote/online_call_api.dart";
 import "package:mocktail/mocktail.dart";
+import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart"
-    as borrower_details;
+as borrower_details;
 
 class MockAccountDetailsApi extends Mock implements AccountDetailsApi {
   MockAccountDetailsApi(MockDio mockDio);
+}
+
+class MockOnlineCallApi extends Mock implements OnlineCallApi {
+  MockOnlineCallApi(MockDio mockDio);
+}
+
+class MockPaymentHistoryApi extends Mock implements PaymentHistoryApi {
+  MockPaymentHistoryApi(MockDio mockDio);
 }
 
 class MockNetworkConnectivityInfo extends Mock
@@ -28,17 +40,28 @@ class MockDio extends Mock implements Dio {}
 void main() {
   late MockAccountDetailsApi mockAccountDetailsApi;
   late AccountDetailsRepositoryImpl accountDetailsRepositoryImpl;
+  late PaymentHistoryRepositoryImpl paymentHistoryRepositoryImpl;
   late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
   late MockDio mockDio;
+  late MockPaymentHistoryApi mockPaymentHistoryApi;
+  late MockOnlineCallApi onlineCallApi;
+  String hpaNo = "1234";
 
   setUp(() => {
         mockDio = MockDio(),
         mockAccountDetailsApi = MockAccountDetailsApi(mockDio),
-        mockNetworkConnectivityInfo = MockNetworkConnectivityInfo(),
+        mockPaymentHistoryApi = MockPaymentHistoryApi(mockDio),
+
+    mockNetworkConnectivityInfo = MockNetworkConnectivityInfo(),
         accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
           networkInfo: mockNetworkConnectivityInfo,
-          accountDetailsApi: mockAccountDetailsApi, onlineCallApi: null,
-        )
+          accountDetailsApi: mockAccountDetailsApi,
+
+          ),
+
+        paymentHistoryRepositoryImpl = PaymentHistoryRepositoryImpl(
+            networkInfo: mockNetworkConnectivityInfo,
+            paymentHistoryApi: mockPaymentHistoryApi)
       });
 
   group("Account Details", () {
@@ -158,6 +181,7 @@ void main() {
               constitution: "",
               entityName: ""),
           bureauHistory: BureauHistory(
+              bureauAsOnDate: "",
               productType: "",
               offUsDefaultDate: "",
               offUsDefaultDPD: 0,
@@ -254,6 +278,32 @@ void main() {
           .thenAnswer((_) => Future.value(expectedResponse));
       final result = await accountDetailsRepositoryImpl.fetchAccountDetails(
           accountDetailsRequestModel: null);
+      expect(result.status, Status.Failure);
+    });
+
+    test("Payment History Success Status", () async {
+      var expectedResponse = PaymentHistoryResponseModel(
+          status: "success", paymentHistoryData: [PaymentHistoryData()]);
+      // Stub the `sound` method.
+      when(() => mockNetworkConnectivityInfo.isConnected())
+          .thenAnswer((_) => Future.value(true));
+      when(() => mockPaymentHistoryApi.fetchPaymentHistory(hpaNumber: hpaNo))
+          .thenAnswer((_) => Future.value(expectedResponse));
+      final result = await paymentHistoryRepositoryImpl.fetchPaymentHistory(
+          hpaNumber: hpaNo);
+      expect(result.status, Status.Success);
+    });
+
+    test("Payment History Failure Status", () async {
+      var expectedResponse =
+          PaymentHistoryResponseModel(status: kFail, paymentHistoryData: []);
+      // Stub the `sound` method.
+      when(() => mockNetworkConnectivityInfo.isConnected())
+          .thenAnswer((_) => Future.value(true));
+      when(() => mockPaymentHistoryApi.fetchPaymentHistory())
+          .thenAnswer((_) => Future.value(expectedResponse));
+      final result = await paymentHistoryRepositoryImpl.fetchPaymentHistory(
+          hpaNumber: null);
       expect(result.status, Status.Failure);
     });
   });

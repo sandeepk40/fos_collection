@@ -3,6 +3,7 @@ import "package:bloc/bloc.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
 import "../../../hpa_search/domain/entities/hpa_search_entity.dart";
+import "../../../allocated_accounts/domain/entities/allocated_account_entity.dart" as Account;
 import "../../domain/entities/record_ptp_enums.dart";
 import "../../../../core/constants/app_constants.dart";
 import "package:image_picker/image_picker.dart";
@@ -768,7 +769,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       selectModeOfContact: recordPtpMomEntity.selectModeOfContact,
       personContactedEntities: recordPtpMomEntity.personContactedEntities,
       selectPersonContactedEntity:
-          recordPtpMomEntity.selectPersonContactedEntity,
+      recordPtpMomEntity.selectPersonContactedEntity,
       dispositionEntities: recordPtpMomEntity.dispositionEntities,
       selectDispositionEntity:
           (recordPtpMomEntity.selectPersonContactedEntity?.name == kNoContact)

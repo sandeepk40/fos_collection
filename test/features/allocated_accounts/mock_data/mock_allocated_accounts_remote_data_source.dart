@@ -6,7 +6,10 @@ import "package:fos_collection/features/account_filter/data/model/allocated_acco
 import "package:fos_collection/features/account_filter/domain/entities/category_entity.dart";
 import "package:fos_collection/features/allocated_accounts/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "package:fos_collection/features/allocated_accounts/data/datasource/remote/allocated_account_api.dart";
+import "package:fos_collection/features/allocated_accounts/data/datasource/remote/online_call_api.dart";
 import "package:fos_collection/features/allocated_accounts/data/model/allocated_account_resp_model.dart";
+import "package:fos_collection/features/allocated_accounts/data/model/online_call_model/online_call_request_model.dart";
+import "package:fos_collection/features/allocated_accounts/data/model/online_call_model/online_call_response_model.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:realm/realm.dart";
@@ -26,6 +29,18 @@ final filterMasterResponse = json.decode(
 
 final allocatedAccountsNoResponse = json.decode(
     '''{"status":"success","data":{"totalCount":null,"allocatedAccounts":null}}''');
+
+final onlineCallResponse = json.decode(
+    '''{"status":"success","data":{"message":"Call successfully placed","status":"success","call_id":"501b9e18-33fc-4bbc-a92b-443bd2ca4cad"}}''');
+
+class MockOnlineCallApi extends Mock implements OnlineCallApi {
+  @override
+  Future<OnlineCallResponseModel> requestOnlineCall(
+      {OnlineCallRequestModel? onlineCallRequestModel}) async {
+    final value = OnlineCallResponseModel.fromJson(onlineCallResponse);
+    return Future.value(value);
+  }
+}
 
 class MockAllocatedAccountSuccessApi extends Mock
     implements AllocatedAccountApi {

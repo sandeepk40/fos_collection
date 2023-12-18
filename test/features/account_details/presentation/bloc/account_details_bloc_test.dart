@@ -1,13 +1,19 @@
 import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/core/collection_enums.dart";
+import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/account_details/data/model/account_details_request_model.dart";
+import "package:fos_collection/features/account_details/data/model/payment_history_request_model.dart";
 import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/co_borrower_guarantor_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/customer_details_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/guarantor_entity.dart";
+import "package:fos_collection/features/account_details/domain/entities/payment_history_entity.dart";
 import "package:fos_collection/features/account_details/domain/repositories/account_details_repository.dart";
+import "package:fos_collection/features/account_details/domain/repositories/payment_history_repository.dart";
 import "package:fos_collection/features/account_details/presentation/bloc/account_details_bloc.dart";
+import "package:fos_collection/features/allocated_accounts/domain/repositories/online_call_repository.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
@@ -16,16 +22,43 @@ import "package:network/utils/connectivity_info.dart";
 class MockAccountDetailsRepository extends Mock
     implements AccountDetailsRepository {}
 
+class MockPaymentHistoryRepository extends Mock
+    implements PaymentHistoryRepository {}
+
+class MockOnlineCallRepository extends Mock implements OnlineCallRepository {}
+
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {}
 
 void main() {
   late MockAccountDetailsRepository mockAccountDetailsRepository;
+  late MockOnlineCallRepository mockOnlineCallRepository;
+  late MockPaymentHistoryRepository mockPaymentHistoryRepository;
   late AccountDetailsBloc accountDetailsBloc;
   late AccountDetailsEntity accountDetailsEntity;
 
   AccountDetailsRequestModel accountDetailsRequestModel =
       AccountDetailsRequestModel(hpaNumber: "12345");
+  PaymentHistoryRequestModel paymentHistoryRequestModel =
+      PaymentHistoryRequestModel(hpaNumber: "12345");
+  String hpaNo = "12345";
+  PaymentHistoryEntity paymentHistoryEntity = PaymentHistoryEntity(
+      currentNACHMandateStatus: "Inactive",
+      lastReceiptIssuedMobileNo: "9845634567",
+      payments: [
+        PaymentHistoryItemEntity(
+            mobileNo: "9845634567",
+            paymentMode: "Cash",
+            receiptNo: "1004260261",
+            amount: 15000.00,
+            paymentDate: "05 Feb 2023"),
+        PaymentHistoryItemEntity(
+            mobileNo: "9445634564",
+            paymentMode: "Cash",
+            receiptNo: "1004260262",
+            amount: 25000.00,
+            paymentDate: "05 Jan 2023")
+      ]);
 
   List<CoBorrowerEntity> coBorrowerDetails({String title = ""}) {
     List<CoBorrowerEntity> coBorrowers = [
@@ -65,6 +98,7 @@ void main() {
     ];
     return coBorrowers;
   }
+
   List<GuarantorEntity> guarantorDetails({String title = ""}) {
     List<GuarantorEntity> guarantor = [
       GuarantorEntity(
@@ -103,6 +137,7 @@ void main() {
     ];
     return guarantor;
   }
+
   AccountDetailsEntity getAccountDetails(
       {bool isIndividual = false, bool isExpanded = false}) {
     BorrowerDetailsEntity borrowerEntity;
@@ -155,13 +190,17 @@ void main() {
         isOffline: false,
         customerDetailsEntity: customerDetailsEntity,
         borrowerCoBorrowerTabs: entity.getBorrowerCoBorrowerTabs(),
-        accordionsEntity: entity.getAccordions());
+        accordionsEntity: entity.getAccordions(),
+        paymentHistoryEntity: paymentHistoryEntity);
     return entity;
   }
 
   setUp(() {
     mockAccountDetailsRepository = MockAccountDetailsRepository();
-    accountDetailsBloc = AccountDetailsBloc(mockAccountDetailsRepository);
+    mockPaymentHistoryRepository = MockPaymentHistoryRepository();
+    mockOnlineCallRepository = MockOnlineCallRepository();
+    accountDetailsBloc = AccountDetailsBloc(mockAccountDetailsRepository,
+        mockPaymentHistoryRepository, mockOnlineCallRepository);
     accountDetailsEntity = getAccountDetails();
     accountDetailsEntity = accountDetailsEntity.copyWith(
         accordionsEntity: accountDetailsEntity.getAccordions());
@@ -228,7 +267,9 @@ void main() {
           accountDetailsEntity.accordionsEntity![0].copyWith(isExpanded: true);
       accountDetailsBloc.accountDetailsEntity = accountDetailsEntity;
       accountDetailsBloc.add(const AccountAccordionExpandEvent(
-          isExpanded: true, accordionIndex: 0));
+          isExpanded: true,
+          accordionIndex: 0,
+          accordionType: AccAccordionType.borrowerDetails));
 
       final expectedStates = [
         AccountDetailsCompletedState(
@@ -244,10 +285,71 @@ void main() {
           accountDetailsEntity.accordionsEntity![0].copyWith(isExpanded: false);
       accountDetailsBloc.accountDetailsEntity = accountDetailsEntity;
       accountDetailsBloc.add(const AccountAccordionExpandEvent(
-          isExpanded: false, accordionIndex: 0));
+          isExpanded: false,
+          accordionIndex: 0,
+          accordionType: AccAccordionType.borrowerDetails));
       final expectedStates = [
         AccountDetailsCompletedState(
             accountDetailsEntity: accountDetailsEntity),
+      ];
+      expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        'emits AccountDetailsCompletedState when AccountAccordionExpandEvent '
+        'with is Expanded true and AccAccordionType paymentHistory is added '
+        'with fetchPaymentHistory success response', () async {
+      accountDetailsEntity.accordionsEntity![5] =
+          accountDetailsEntity.accordionsEntity![5].copyWith(isExpanded: true);
+      accountDetailsBloc.accountDetailsEntity = accountDetailsEntity;
+      accountDetailsBloc.hpaNumber = hpaNo;
+      accountDetailsBloc.add(const AccountAccordionExpandEvent(
+          isExpanded: true,
+          accordionIndex: 5,
+          accordionType: AccAccordionType.paymentHistory));
+      accountDetailsBloc.accountDetailsEntity?.paymentHistoryEntity = null;
+      var paymentHistoryEnty = paymentHistoryEntity.copyWith(isLoading: false);
+      when(() => mockPaymentHistoryRepository
+              .fetchPaymentHistory(hpaNumber: hpaNo))
+          .thenAnswer((_) => Future.value(
+                Success(paymentHistoryEnty),
+              ));
+      accountDetailsEntity = accountDetailsEntity.copyWith(
+          paymentHistoryEntity: PaymentHistoryEntity(isLoading: true));
+      final expectedStates = [
+        AccountDetailsCompletedState(
+            accountDetailsEntity: accountDetailsEntity),
+      ];
+      expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        'emits AccountDetailsCompletedState when AccountAccordionExpandEvent '
+        'with is Expanded true and AccAccordionType paymentHistory is added '
+        'with fetchPaymentHistory failure response', () async {
+      accountDetailsEntity.accordionsEntity![5] =
+          accountDetailsEntity.accordionsEntity![5].copyWith(isExpanded: true);
+      accountDetailsBloc.accountDetailsEntity = accountDetailsEntity;
+      accountDetailsBloc.hpaNumber = hpaNo;
+      accountDetailsBloc.add(const AccountAccordionExpandEvent(
+          isExpanded: true,
+          accordionIndex: 5,
+          accordionType: AccAccordionType.paymentHistory));
+      accountDetailsBloc.accountDetailsEntity?.paymentHistoryEntity = null;
+      when(() => mockPaymentHistoryRepository
+              .fetchPaymentHistory(hpaNumber: hpaNo))
+          .thenAnswer((_) => Future.value(
+                Fail(ErrorResponse("", [""])),
+              ));
+      accountDetailsEntity = accountDetailsEntity.copyWith(
+          paymentHistoryEntity: PaymentHistoryEntity(isLoading: true));
+      var failureEntity = PaymentHistoryEntity(status: kFail);
+      var accDetailsEntity =
+          accountDetailsEntity.copyWith(paymentHistoryEntity: failureEntity);
+      final expectedStates = [
+        AccountDetailsCompletedState(
+            accountDetailsEntity: accountDetailsEntity),
+        AccountDetailsCompletedState(accountDetailsEntity: accDetailsEntity),
       ];
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
     });

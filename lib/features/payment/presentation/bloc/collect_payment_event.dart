@@ -31,6 +31,12 @@ class SearchIfscCodeEvent extends CollectPaymentEvent {
   List<Object?> get props => [];
 }
 
+class SubmitCollectPaymentEvent extends CollectPaymentEvent {
+  SubmitCollectPaymentEvent();
+  @override
+  List<Object?> get props => [];
+}
+
 class InitialCollectPaymentEvent extends CollectPaymentEvent {
   @override
   List<Object?> get props => [];

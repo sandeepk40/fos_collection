@@ -14,6 +14,7 @@ import "../../../allocated_accountsync/domain/repository/ptp_mom_master_data_rep
 import "../../../record_ptp/domain/entities/record_ptp_entity.dart";
 import "../../../record_ptp/domain/repositories/record_ptp_repository.dart";
 import "../../data/datasource/remote/collect_payment_api.dart";
+import "../../data/model/collect_payment_res_model.dart";
 import "../../data/repository_impl/payment_repository_impl.dart";
 import "../../domain/entities/collect_payment_entity.dart";
 import "../../domain/entities/collect_payment_enum.dart";
@@ -42,6 +43,7 @@ class CollectPaymentBloc
     on<InitialCollectPaymentEvent>(_initialSetup);
     on<CollectPaymentFieldChangeEvent>(_getFieldChange);
     on<SearchIfscCodeEvent>(_searchIfscCode);
+    on<SubmitCollectPaymentEvent>(_submitCollectPayment);
 
     this.paymentRepository = paymentRepository ??
         PaymentRepositoryImpl(
@@ -50,14 +52,39 @@ class CollectPaymentBloc
         );
   }
 
+  FutureOr<void> _submitCollectPayment(SubmitCollectPaymentEvent event,
+      Emitter<CollectPaymentDataState> emit) async {
+    emit(state.copyWith(showLoader: true, succesAlert: false, showMessage: ""));
+    final Result<CollectPaymentResponseModel> result =
+        await paymentRepository.submitCollectPayment("", paymentEntity);
+    if (result is Success<CollectPaymentResponseModel>) {
+      handleCollectPaymentSuccess(emit, result.data);
+    } else if (result is Fail) {
+      handleCollectPaymentFailure(emit, result as Fail);
+    }
+  }
+
+  void handleCollectPaymentFailure(
+      Emitter<CollectPaymentDataState> emit, Fail failure) {
+    emit(state.copyWith(
+        showLoader: false,
+        showMessage: failure.errorMessage,
+        succesAlert: false));
+  }
+
+  void handleCollectPaymentSuccess(Emitter<CollectPaymentDataState> emit,
+      CollectPaymentResponseModel collectPaymentResponseModel) {
+    emit(state.copyWith(showLoader: false, succesAlert: true, showMessage: ""));
+  }
+
   FutureOr<void> _searchIfscCode(
       SearchIfscCodeEvent event, Emitter<CollectPaymentDataState> emit) async {
-    final List<String> result =
-        await paymentRepository.getNEFTCodeMasterResponse(event.ifscCode);
+    final String result =
+        await paymentRepository.getBankNameMasterResponse(event.ifscCode);
     if (result.isNotEmpty) {
       isValidIfsc = true;
-      paymentEntity.bankName = "HDFC Bank";
-      paymentEntity.branchName = "HDFC Mandal Branch";
+      paymentEntity.bankName = result;
+      paymentEntity.branchName = result;
     } else {
       isValidIfsc = false;
     }
@@ -78,19 +105,31 @@ class CollectPaymentBloc
     switch (event.selectField) {
       case CollectPaymentEnum.denominationList:
         {
-          paymentEntity.denominationList = event.denominationList;
           paymentEntity.totalNoteAndCoins = paymentEntity.denominationList
               ?.fold<int>(0, (sum, item) => sum + item.quantity);
           paymentEntity.totalReceivedAmount = paymentEntity.denominationList
-              ?.fold<int>(0, (sum, item) => sum + item.total);
+              ?.fold<double>(0, (sum, item) => sum + item.total);
+          paymentEntity.amountToBeRefunded =
+              paymentEntity.totalReceivedAmount! >
+                      paymentEntity.totalTransactionAmount!
+                  ? (paymentEntity.totalReceivedAmount! -
+                          paymentEntity.totalTransactionAmount!)
+                      .toString()
+                  : "0";
           break;
         }
       case CollectPaymentEnum.transactionList:
         {
-          paymentEntity.transactionList = event.transactionList;
-          paymentEntity.amountToBeCollected = paymentEntity.transactionList
-                  ?.fold<int>(0, (sum, item) => sum + item.value) ??
+          paymentEntity.totalTransactionAmount = paymentEntity.transactionList
+                  ?.fold<double>(0, (sum, item) => sum + item.value) ??
               0;
+          paymentEntity.amountToBeRefunded =
+              paymentEntity.totalReceivedAmount! >
+                      paymentEntity.totalTransactionAmount!
+                  ? (paymentEntity.totalReceivedAmount! -
+                          paymentEntity.totalTransactionAmount!)
+                      .toString()
+                  : "0";
           break;
         }
       case CollectPaymentEnum.calenderDate:
@@ -143,7 +182,6 @@ class CollectPaymentBloc
     List<CollectionPaymentFieldError>? listCollectionPaymentFieldError = [];
     bool isDataValid = true;
 
-
     if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
         .contains(kCash)) {
       if (paymentEntity.denominationList != null &&
@@ -168,15 +206,16 @@ class CollectPaymentBloc
     }
 
     if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
-        .contains(kCheque) || paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
-        .contains(kDD)) {
+            .contains(kCheque) ||
+        paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
+            .contains(kDD)) {
       String accountNumber = paymentEntity.accountNumber ?? "";
       if (accountNumber.isNotEmpty && accountNumber.length > kMaxLength16) {
         isDataValid = false;
         CollectionPaymentFieldError collectionPaymentFieldError =
-        CollectionPaymentFieldError(
-            errorMessage: kAccountNumberCannotMoreThan16Digit,
-            collectPaymentEnum: CollectPaymentEnum.accountNumber);
+            CollectionPaymentFieldError(
+                errorMessage: kAccountNumberCannotMoreThan16Digit,
+                collectPaymentEnum: CollectPaymentEnum.accountNumber);
         listCollectionPaymentFieldError.add(collectionPaymentFieldError);
       }
 
@@ -184,9 +223,9 @@ class CollectPaymentBloc
           paymentEntity.confirmAccountNumber.isNotEmpty) {
         isDataValid = false;
         CollectionPaymentFieldError collectionPaymentFieldError =
-        CollectionPaymentFieldError(
-            errorMessage: kAccountNumberDoesNotMatched,
-            collectPaymentEnum: CollectPaymentEnum.confirmAccountNumber);
+            CollectionPaymentFieldError(
+                errorMessage: kAccountNumberDoesNotMatched,
+                collectPaymentEnum: CollectPaymentEnum.confirmAccountNumber);
         listCollectionPaymentFieldError.add(collectionPaymentFieldError);
       }
 
@@ -231,9 +270,9 @@ class CollectPaymentBloc
         isDataValid = false;
         if (paymentEntity.ifsc?.length == 11) {
           CollectionPaymentFieldError collectionPaymentFieldError =
-          CollectionPaymentFieldError(
-              errorMessage: kIfscCodeNotValid,
-              collectPaymentEnum: CollectPaymentEnum.ifsc);
+              CollectionPaymentFieldError(
+                  errorMessage: kIfscCodeNotValid,
+                  collectPaymentEnum: CollectPaymentEnum.ifsc);
           listCollectionPaymentFieldError.add(collectionPaymentFieldError);
         }
       }

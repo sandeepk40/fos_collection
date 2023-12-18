@@ -9,11 +9,18 @@ class CollectPaymentDataState {
   CollectionPaymentEntity? paymentEntity;
   Key? key;
   bool? isSubmitEnable;
+  bool? showLoader;
+  bool? succesAlert;
+  String? showMessage;
+  String? receiptNumber;
   List<CollectionPaymentFieldError>? listCollectionPaymentFieldError;
 
   CollectPaymentDataState copyWith({
     Key? key,
     CollectionPaymentEntity? paymentEntity,
+    bool? showLoader,
+    String? showMessage,
+    bool? succesAlert,
     List<CollectionPaymentFieldError>? listCollectionPaymentFieldError,
     bool? isSubmitEnable,
   }) {
@@ -21,6 +28,9 @@ class CollectPaymentDataState {
         key: key,
         paymentEntity: paymentEntity ?? this.paymentEntity,
         isSubmitEnable: isSubmitEnable ?? this.isSubmitEnable,
+        showLoader: showLoader ?? false,
+        succesAlert: succesAlert ?? false,
+        showMessage: showMessage ?? "",
         listCollectionPaymentFieldError: listCollectionPaymentFieldError);
   }
 
@@ -28,8 +38,11 @@ class CollectPaymentDataState {
       {this.key,
       this.paymentEntity,
       this.listCollectionPaymentFieldError,
+      this.showLoader = false,
+      this.succesAlert = false,
+      this.showMessage = "",
       this.isSubmitEnable = false});
 
   @override
-  List<Object?> get props => [key, paymentEntity, listCollectionPaymentFieldError];
+  List<Object?> get props => [key, paymentEntity, listCollectionPaymentFieldError,showLoader];
 }

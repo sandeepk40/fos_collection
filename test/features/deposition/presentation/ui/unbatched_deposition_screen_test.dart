@@ -1,0 +1,68 @@
+import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
+import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/features/deposition/data/datasource/remote/create_pay_in_slip_api.dart";
+import "package:fos_collection/features/deposition/data/datasource/remote/unbatched_deposition_api.dart";
+import "package:fos_collection/features/deposition/data/repository_imp/create_pay_in_slip_repository_impl.dart";
+import "package:fos_collection/features/deposition/data/repository_imp/deposition_repository_impl.dart";
+import "package:fos_collection/features/deposition/presentation/bloc/deposition_bloc.dart";
+import "package:fos_collection/features/deposition/presentation/ui/unbatched_deposition_screen.dart";
+import "package:mocktail/mocktail.dart";
+import "package:network/utils/connectivity_info.dart";
+import "../../../common/testable_widget_wrapper.dart";
+import "../../mock_data/mock_unbatched_deposition_api.dart";
+
+class MockUnBatchedDepositionApi extends Mock
+    implements UnBatchedDepositionApi {}
+
+class MockCreatePayInSlipApi extends Mock implements CreatePayInSlipApi {}
+
+class MockNetworkConnectivityInfo extends Mock
+    implements NetworkConnectivityInfo {
+  @override
+  Future<bool> isConnected() async {
+    return true;
+  }
+}
+
+class MockNavigatorObserver extends Mock implements NavigatorObserver {}
+
+void main() {
+  late MockUnBatchedDepositionApi mockUnBatchedDepositionApi;
+  late MockCreatePayInSlipApi mockCreatePayInSlipApi;
+  late DepositionRepositoryImpl depositionRepositoryImpl;
+  late CreatePayInSlipRepositoryImpl createPayInSlipRepositoryImpl;
+  late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
+
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    WidgetsFlutterBinding.ensureInitialized();
+    mockUnBatchedDepositionApi = MockUnBatchedDepositionApi();
+    mockCreatePayInSlipApi = MockCreatePayInSlipApi();
+    mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
+  });
+
+  testWidgets("Un Batched list View with Data", (WidgetTester tester) async {
+    final MockUnBatchedDepositionSuccessApi mockUnBatchedDepositionSuccessApi =
+        MockUnBatchedDepositionSuccessApi();
+    depositionRepositoryImpl = DepositionRepositoryImpl(
+      networkInfo: mockNetworkConnectivityInfo,
+      unBatchedDepositionApi: mockUnBatchedDepositionSuccessApi,
+    );
+    final DepositionBloc depositionBloc =
+        DepositionBloc(depositionRepositoryImpl);
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<DepositionBloc>(
+        create: (_) =>
+            depositionBloc..add(GetDepositionUnBatchedPaymentsEvent()),
+        child: UnBatchedDepositionScreen(onToggleButtonTapped: (_) {}),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    //UnBatchedDepositionScreen
+    expect(find.byType(UnBatchedDepositionScreen), findsWidgets);
+  });
+}

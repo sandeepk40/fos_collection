@@ -7,6 +7,7 @@ import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../core/utils/common_utils.dart";
 import "components/deposition_card_widget.dart";
 import "../../../../core/components/custom_loading_indicator.dart";
 import "../../../../core/components/no_data_found_widget.dart";
@@ -188,24 +189,46 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
                                   children: [
+                                    // ListTile(
+                                    //   title: Text(
+                                    //     "${CommonUtils.formatAmountWithCommas(unBatchedPaymentListEntity?.totalAmount ?? 0.0)}",
+                                    //     style: Theme.of(context)
+                                    //         .textTheme
+                                    //         .displayLarge!
+                                    //         .copyWith(
+                                    //             fontWeight: FontWeight.w700),
+                                    //   ),
+                                    //   subtitle: Text(
+                                    //     "$kTotalReceipts (${unBatchedPaymentListEntity?.totalReceipts})",
+                                    //     style: Theme.of(context)
+                                    //         .textTheme
+                                    //         .bodySmall,
+                                    //   ),
+                                    // ),
+
                                     Column(
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
-                                        Text(
-                                          "${unBatchedPaymentListEntity?.totalAmount}",
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .displayLarge!
-                                              .copyWith(
-                                                  fontWeight: FontWeight.w700),
+                                        Expanded(
+                                          child: Text(
+                                            "${CommonUtils.formatAmountWithCommas(unBatchedPaymentListEntity?.totalAmount ?? 0.0)}",
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displayLarge!
+                                                .copyWith(
+                                                    fontWeight:
+                                                        FontWeight.w700),
+                                          ),
                                         ),
-                                        Text(
-                                          "$kTotalReceipts ${unBatchedPaymentListEntity?.totalReceipts}",
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .bodySmall,
-                                        ),
+                                        Expanded(
+                                          child: Text(
+                                            "$kTotalReceipts (${unBatchedPaymentListEntity?.totalReceipts})",
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .bodySmall,
+                                          ),
+                                        )
                                       ],
                                     ),
                                     FilledButtonWidget(
@@ -218,17 +241,19 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                                             ?.paymentTypeList
                                             ?.map((e) => paymentCollectionsList
                                                 .add(PaymentCollections(
-                                                    hpaNo: e.hpaNo,
+                                                    hpaNO: e.hpaNo ?? "",
                                                     receiptNo:
                                                         e.receiptNo ?? "",
                                                     receiptAmount:
                                                         e.receiptAmount ?? 0.0,
                                                     branch: e.branch,
                                                     customerName:
-                                                        e.customerName,
-                                                    receiptDate: e.receiptDate,
+                                                        e.customerName ?? "",
+                                                    receiptDate:
+                                                        e.receiptDate ?? "",
                                                     accountType:
-                                                        e.accountType)));
+                                                        e.accountType ?? "")))
+                                            .toList();
 
                                         BlocProvider.of<DepositionBloc>(context)
                                             .add(
@@ -239,7 +264,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                                                               .unBatchedPaymentEntity
                                                               ?.selectedFilterType
                                                               ?.name
-                                                              .toLowerCase() ??
+                                                              .toUpperCase() ??
                                                           "",
                                                       paymentCollections:
                                                           paymentCollectionsList)),

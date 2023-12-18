@@ -7,7 +7,6 @@ import "../../../record_ptp/domain/entities/record_ptp_entity.dart";
 import "denomination_entity.dart";
 
 class CollectionPaymentEntity extends Equatable {
-  int? amountToBeReturned = 0;
   List<TransactionType>? transactionList = [];
   List<DenominationEntity>? denominationList = [];
   int? totalNoteAndCoins = 0;
@@ -24,7 +23,6 @@ class CollectionPaymentEntity extends Equatable {
   String? ifsc;
   String? bankName;
   String? branchName;
-  int? totalNoOfCoinsAndNotes;
   bool? isSubmit = false;
   RecordPtpEntity recordPtpEntity;
   CollectionPaymentFieldError? collectionPaymentFieldError;
@@ -48,7 +46,6 @@ class CollectionPaymentEntity extends Equatable {
       this.chequeNumber = "",
       this.calenderDate = "",
       this.ifsc = "",
-      this.totalNoOfCoinsAndNotes,
       this.collectionPaymentFieldError});
 
   CollectionPaymentEntity copyWith(

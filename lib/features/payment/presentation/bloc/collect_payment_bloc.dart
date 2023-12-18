@@ -1,7 +1,5 @@
 import 'dart:async';
 import 'package:bloc/bloc.dart';
-import "package:database/master/master_database_connector.dart";
-import "package:database/master/master_database_connector_impl.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
 import 'package:meta/meta.dart';
@@ -72,6 +70,8 @@ class CollectPaymentBloc
       final Result<CollectPaymentResponseModel> result =
           await paymentRepository.submitCollectPayment(paymentEntity);
       if (result is Success<CollectPaymentResponseModel>) {
+        masterDataRepository.updateReceiptNumbersAssigned(
+            receiptNumber: paymentEntity.paymentReceiptNumber ?? "");
         handleCollectPaymentSuccess(emit, result.data);
       } else if (result is Fail) {
         handleCollectPaymentFailure(emit, result as Fail);

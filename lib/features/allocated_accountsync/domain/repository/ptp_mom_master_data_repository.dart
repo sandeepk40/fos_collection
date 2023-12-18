@@ -7,4 +7,5 @@ abstract class PTPMOMMasterDataRepository {
   Future<Result<PTPMOMConfigCollectionsDataEntity>>
       fetchPtpMomConfigurationsData();
   Future<Result<String>> getReceiptNumbers({String? accountType});
+  bool updateReceiptNumbersAssigned({required String receiptNumber});
 }

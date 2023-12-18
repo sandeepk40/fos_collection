@@ -35,9 +35,7 @@ void main() {
       builder
         ..addScenario(
           "Contact list bottom sheet with valid contact true",
-          SizedBox(
-            width: 700.0,
-            height: 700,
+          Flexible(
             child: ContactListBottomSheet(
               contactNumberListEntity:
                   getContactList(isContactNumberValid: false),
@@ -46,9 +44,7 @@ void main() {
         )
         ..addScenario(
           "Contact list bottom sheet with valid contact false",
-          SizedBox(
-            width: 700.0,
-            height: 700,
+          Flexible(
             child: ContactListBottomSheet(
               contactNumberListEntity:
                   getContactList(isContactNumberValid: true),
@@ -58,9 +54,7 @@ void main() {
         ..addScenario(
         "Contact list bottom sheet with valid contact true"
             " and primary contact selected",
-        SizedBox(
-          width: 700.0,
-          height: 700,
+        Flexible(
           child: ContactListBottomSheet(
             contactNumberListEntity:
             getContactList(isContactNumberValid: false),

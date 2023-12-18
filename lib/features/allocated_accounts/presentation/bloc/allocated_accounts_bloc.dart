@@ -526,7 +526,7 @@ class AllocatedAccountsBloc
   }
 
   Future<bool> getNetworkStatus() async {
-    if (Platform.environment.containsKey('FLUTTER_TEST')) {
+    if (Platform.environment.containsKey("FLUTTER_TEST")) {
         return true;
     }
     return NetworkConnectivityInfo().isConnected();

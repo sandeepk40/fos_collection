@@ -128,7 +128,16 @@ class CustomerDetailsWidget extends StatelessWidget {
                             }));
                           }
                         case ContactActionItemType.collectPayment:
-                          // TODO: Handle this case.
+                          RecordPtpHpaSearchEntity hpaNumberEntity =
+                          mapToHpaNumberEntity(accountDetailsEntity);
+                          return Navigator.push(context,
+                              MaterialPageRoute(builder: (context) {
+                                return BlocProvider(
+                                  create: (context) => RecordPtpBloc(
+                                      hpaNumberSearchEntity: hpaNumberEntity),
+                                  child: RecordPtpScreen(),
+                                );
+                              }));
                           break;
                         case ContactActionItemType.paymentLink:
                           performActionOnClick(contactActionItemType!, context,

@@ -6,14 +6,16 @@ import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
 import 'package:flutter/material.dart';
+import "package:localization/localization.dart";
 
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../domain/entities/denomination_entity.dart";
 import "../../../domain/entities/transaction_type_entity.dart";
 
 class TransactionWidget extends StatelessWidget {
   late List<TransactionType>? transactionList;
-  Function(int, TransactionType) onValueChanged;
+  Function onValueChanged;
   Function(String) onDeletePressed;
   Function(String) onAddPressed;
   String accountType;
@@ -46,14 +48,26 @@ class TransactionWidget extends StatelessWidget {
           physics: ScrollPhysics(),
           itemCount: transactionList!.length,
           itemBuilder: (context, index) {
+            List<String> filterList = index != 0
+                ? list.where((element) {
+                    // Check if the element is not present in the transactionList
+                    return transactionList?.any((transactionType) =>
+                            transactionType.name == element) !=
+                        true;
+                  }).toList()
+                : list;
+            if (index != 0) {
+              filterList.insert(
+                  0, transactionList![transactionList!.length - 1].name);
+            }
             return _TransactionRow(
               key: ValueKey(index),
               index: index,
               transactionTypeEntity: transactionList![index],
               insurancelist: insuranceList,
-              list: list,
-              onValueChanged: (idx, value) {
-                onValueChanged(idx, value);
+              list: filterList,
+              onValueChanged: () {
+                onValueChanged.call();
               },
               onDeletePressed: (value) {
                 onDeletePressed(value);
@@ -82,31 +96,42 @@ class TransactionWidget extends StatelessWidget {
             );
           },
         ),
-        (accountType.contains(kAutofin) && (transactionList?.length ?? 0)<list.length)? Padding(
-          padding: const EdgeInsets.only(bottom: Constants.kSize16),
-          child: TextButton(
-            key: ValueKey("addNewDenominationItem"),
-            onPressed: () {
-              onAddPressed(list[transactionList!.length]);
-            },
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                Icon(
-                  FOSIcons.plus_icon,
-                  size: Constants.kSize14,
-                  color: context.getColor(AppColor.secondary_blue),
+        (accountType.contains(kAutofin) &&
+                (transactionList?.length ?? 0) < list.length)
+            ? Padding(
+                padding: const EdgeInsets.only(bottom: Constants.kSize16),
+                child: TextButton(
+                  key: ValueKey("addNewDenominationItem"),
+                  onPressed: () {
+                    List<String> filterList = list;
+                    transactionList!.forEach((element) {
+                      filterList.remove(element.name);
+                    });
+                    onAddPressed(filterList.first);
+                  },
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Icon(
+                        FOSIcons.plus_icon,
+                        size: Constants.kSize14,
+                        color: context.getColor(AppColor.secondary_blue),
+                      ),
+                      Text(
+                        "  ${kAdd}",
+                        style: AppFonts.georamaMedium14.copyWith(
+                            color: context.getColor(AppColor.secondary_blue)),
+                      ),
+                      SizedBox(
+                        width: Constants.kSize16,
+                      )
+                    ],
+                  ),
                 ),
-                Text(
-                  "  ${kAdd}",
-                  style: AppFonts.georamaMedium14.copyWith(
-                      color: context.getColor(AppColor.secondary_blue)),
-                ),
-                SizedBox(width: Constants.kSize16,)
-              ],
-            ),
-          ),
-        ) : SizedBox(height: 0,),
+              )
+            : SizedBox(
+                height: 0,
+              ),
       ]),
     );
   }
@@ -114,12 +139,13 @@ class TransactionWidget extends StatelessWidget {
 
 class _TransactionRow extends StatefulWidget {
   TransactionType transactionTypeEntity;
-  Function(int, TransactionType) onValueChanged;
+  Function onValueChanged;
   Function(String) onDeletePressed;
   List<String> list;
   List<String> insurancelist;
 
   int index;
+
   _TransactionRow(
       {super.key,
       required this.index,
@@ -142,9 +168,9 @@ class _TransactionRowState extends State<_TransactionRow> {
     amountController = TextEditingController();
     amountController.text = "0";
     amountController.addListener(() {
-      if (amountController.text.isNotEmpty) {
-        widget.transactionTypeEntity.name = widget.list[widget.index];
-      }
+      widget.transactionTypeEntity.value =
+          double.tryParse(amountController.text) ?? 0.0;
+      widget.onValueChanged.call();
     });
   }
 
@@ -155,36 +181,39 @@ class _TransactionRowState extends State<_TransactionRow> {
         Row(children: [
           Expanded(
             child: Padding(
-              padding: EdgeInsets.only(left: Constants.kPadding16, right: 8),
+              padding: EdgeInsets.only(
+                  left: Constants.kPadding16, right: Constants.kSize8),
               child: Text(
                 "${kTransactionType} ${widget.index + 1}",
                 style: AppFonts.georamaSemiBold16.copyWith(
-                  color: context.getColor(AppColor.secondary_blue),
+                  color: context.getColor(AppColor.primary_dark_black),
                 ),
               ),
             ),
           ),
-          Padding(
-            padding: EdgeInsets.only(top: Constants.kPadding2, right: Constants.kPadding2),
-            child: IconButton(
-              key: ValueKey("k_delete_button"),
-              icon: Icon(
-                FOSIcons.delete,
-                size: Constants.kSize18,
-                color: Colors.blue,
-                semanticLabel: "deleteButton",
-              ),
-              onPressed: () {
-                widget.onDeletePressed.call(widget.transactionTypeEntity.name);
-              },
+          IconButton(
+            key: ValueKey("k_delete_button"),
+            icon: Icon(
+              FOSIcons.delete,
+              size: Constants.kSize18,
+              color: Colors.blue,
+              semanticLabel: "deleteButton",
             ),
+            onPressed: () {
+              _onDeleteButtonPopup();
+            },
           ),
-          Padding(
-            padding: EdgeInsets.only(top: 8, bottom: 8, right: Constants.kPadding24),
-            child: Text(
-              kAdd,
-              style: AppFonts.georamaSemiBold16.copyWith(
-                color: context.getColor(AppColor.secondary_blue),
+          GestureDetector(
+            onTap: () {
+              _onDeleteButtonPopup();
+            },
+            child: Padding(
+              padding: EdgeInsets.only(right: Constants.kPadding24),
+              child: Text(
+                kDelete,
+                style: AppFonts.georamaMedium14.copyWith(
+                  color: context.getColor(AppColor.secondary_blue),
+                ),
               ),
             ),
           )
@@ -231,6 +260,7 @@ class _TransactionRowState extends State<_TransactionRow> {
         height: Constants.kSize40,
       ),
       OutlinedTextFieldWidgetV2(
+        keyBoardType: TextInputType.number,
         hintText: "",
         labelText: kAmount,
         textEditingController: amountController,
@@ -242,5 +272,35 @@ class _TransactionRowState extends State<_TransactionRow> {
       ),
     ]);
     ;
+  }
+
+  void _onDeleteButtonPopup() {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return CustomDialogBoxWidget(
+          key: ValueKey("k_DialogBoxWidget_OnBackPress"),
+          title: kAlert,
+          subTitle: RichText(
+            textAlign: TextAlign.center,
+            text: TextSpan(
+                text: kDoyouWantToDeleteRecord,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontSize: Constants.kSize14,
+                    color: context.getColor(AppColor.primary_black))),
+          ),
+          primaryButtonTitle: getTranslated(context, "ok_text"),
+          onPrimaryButtonClick: () {
+            Navigator.of(context).pop();
+            widget.onDeletePressed.call(widget.transactionTypeEntity.name);
+          },
+          isCloseButtonVisible: true,
+          onCloseButtonClick: () {
+            Navigator.of(context).pop();
+          },
+        );
+      },
+      barrierDismissible: false,
+    );
   }
 }

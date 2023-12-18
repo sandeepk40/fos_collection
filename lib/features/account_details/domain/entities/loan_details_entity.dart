@@ -23,6 +23,8 @@ class LoanDetailsEntity {
   double? amountCollectedTillDate;
   int? noOfInstallmentsPaid;
   double? totalOverdue;
+  double? currentDemand;
+  double? overdueDemand;
   double? chequeReturnCharges;
   double? aic;
   double? legalCharges;
@@ -61,6 +63,8 @@ class LoanDetailsEntity {
       this.amountCollectedTillDate,
       this.noOfInstallmentsPaid,
       this.totalOverdue,
+      this.currentDemand,
+      this.overdueDemand,
       this.chequeReturnCharges,
       this.aic,
       this.legalCharges,

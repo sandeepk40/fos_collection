@@ -53,13 +53,10 @@ void main() {
           'Customer Non Contactable', '', subDispositionDataEntity)
     ];
 
-    var responseModel =
-        PTPMOMMasterDataOfflineDataResp(dispositionData: dispositionData);
-
     var responseEntity = PTPMOMMasterDataOfflineEntity(dispositionDataEntity);
 
-    var response =
-        PTPMOMMasterDataOfflineResp(status: "success", data: responseModel);
+    var response = PTPMOMMasterDataOfflineResp(
+        status: "success", dispositionData: dispositionData);
     when(() => mockApi.fetchPtpMomMasterData())
         .thenAnswer((_) => Future.value(response));
     when(() => mockDBSource.storeDispositionData(any()))
@@ -126,11 +123,8 @@ void main() {
           actionCode: "CNC_NT_ANS_CALL")
     ];
 
-    var responseModel =
-        PTPMOMMasterDataOfflineDataResp(dispositionData: dispositionData);
-
-    var response =
-        PTPMOMMasterDataOfflineResp(status: "success", data: responseModel);
+    var response = PTPMOMMasterDataOfflineResp(
+        status: "success", dispositionData: dispositionData);
     when(() => mockApi.fetchPtpMomMasterData())
         .thenAnswer((_) => Future.value(response));
 
@@ -155,11 +149,11 @@ void main() {
         kDispositionStorageFailure);
   });
 
-  test("fetchPTPMOMMasterDataFromAPI, failure => Technical error occurred", () async {
-    var responseModel = PTPMOMMasterDataOfflineDataResp(dispositionData: []);
+  test("fetchPTPMOMMasterDataFromAPI, failure => Technical error occurred",
+      () async {
     // Arrange
     var response =
-        PTPMOMMasterDataOfflineResp(status: "failure", data: responseModel);
+        PTPMOMMasterDataOfflineResp(status: "failure", dispositionData: []);
     when(() => mockApi.fetchPtpMomMasterData())
         .thenAnswer((_) => Future.value(response));
 

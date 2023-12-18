@@ -209,6 +209,8 @@ const String kPersonContactedKey = "PersonContacted";
 const String kTitle = "title";
 const String kDesc = "description";
 const String kMomSuccessMsgTitle = "MOM recorded successfully.";
+const String kPaymentLinkSuccessMsgTitle =
+    "Payment link sent and MOM recorded successfully";
 const String kFollowUpSuccessMsgTitle = "Follow up scheduled successfully.";
 const String kPtpBranchSuccessMsgTitle =
     "Branch location link sent and PTP recorded successfully.";
@@ -248,7 +250,8 @@ const String kPlusAdd = "+ Add";
 const String kpaymentHpa = "payment_hpa";
 const String kTotalOverdueAmount = "Total overdue amount";
 const String kOverdueAmount = "Overdue amount";
-const String kCurrentDemand = "AIC";
+const String kOverDueDemand = "Overdue demand";
+const String kCurrentDemand = "Current demand";
 const String kLegalCharges = "Legal charges";
 const String kChequeReturnCharges = "Cheque return charges";
 const String kVehicleReturnCharges = "Vehicle return charges";
@@ -272,6 +275,7 @@ const String kDDNumber = "DD number";
 const String kChequeDate = "Cheque date";
 const String kDdDate = "DD date";
 const String kIFSCCode = "IFSC Code";
+const String kDoyouWantToDeleteRecord = "Do you want to delete this record?";
 
 //Address Types:
 const String kOfficeAddressType = "OFFICE";
@@ -350,12 +354,7 @@ const String kDueDayAscending = "Due day (Ascending)";
 const String kAgeingHighToLow = "Ageing (High to low)";
 const String kTotalOverdueAmountHighToLow =
     "Total Overdue Amount (High to low)";
-/*
- "Due date (Ascending)": "Duedate",
-    "Due day (Ascending)": "Dueday",
-    "Ageing (High to low)": "Ageing",
-    "Total Overdue Amount (High to low)": "TotalOverdueAmt"
- */
+
 const String kDueDateAscendingSort = "Duedate";
 const String kDueDayAscendingSort = "Dueday";
 const String kAgeingHighToLowSort = "Ageing";
@@ -414,6 +413,7 @@ const String kHome = "Home";
 const String kPtpMom = "PTP/MOM";
 const String kPayment = "Payment";
 const String kDeposition = "Deposition";
+const String kAllPayInSlips = "All Pay-In Slips";
 const String kMore = "More";
 const String kNoResultsFoundFor = "No Results Found for";
 const String kNoResultsFound = "No Results Found";
@@ -425,6 +425,7 @@ const String kAdd_Address = "Add address";
 const String kQuickUtilities = "Quick Utilities";
 const String kRupees = "₹";
 const String kAccountNumberDoesNotMatched = "Account number does not matched";
+const String kAccountNumberCannotMoreThan16Digit = "Account number cannot be more than 16 digits";
 const String kIfscCodeNotValid = "IFSC code Not Valid";
 
 const String error = "error";
@@ -439,3 +440,31 @@ const String kResendReceipt = "Resend receipt";
 const String kFail = "failure";
 const String kActive = "Active";
 const String kInActive = "Inactive";
+const String noAgentDetailFound =
+    "Agent mobile number is not found. Please check.";
+const String kCallPlaced = "Call successfully placed";
+//Deposition constants
+const String kDd = "DD";
+
+const String kAll = "All";
+const String kCreated = "Created";
+const String kRejected = "Rejected";
+const String kPending = "Pending";
+const String kCompleted = "Completed";
+
+const String kStatus = "Status";
+const String kTotalAmount = "Total amount";
+const String kBank = "Bank";
+const String kReason = "Reason";
+
+const String kConfirm = "Confirm";
+const String kTotalReceipts = "Total receipts";
+const String kReceiptAmount = "Receipt amount";
+const String kCustomerName = "Customer name";
+const String kReceiptDate = "Receipt date";
+const String kBranch = "Branch";
+const String kViewAllPayInSlips = "View all Pay-in Slips";
+const String kHelpdesk = "Helpdesk";
+const String kSuccess = "success";
+const String kDepositPayInSlip = "Deposit pay-in slip";
+const String kPaymentReciptGeneratedTitle = "Payment receipt generated and MOM recorded successfully";

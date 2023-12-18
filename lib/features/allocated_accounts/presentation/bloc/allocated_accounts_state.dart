@@ -6,6 +6,11 @@ enum AllocatedAccountsStatus {
   loading,
   filterSearchLoading,
   searchStarted,
+  callFunctionLoading,
+  callApiSuccess,
+  contactListBottomSheet,
+  callFailure,
+  noDataFound,
   failure,
   none,
 }
@@ -68,7 +73,11 @@ class AllocatedAccountsWithFilterDataState extends AllocatedAccountsState {
       this.loadMore = false,
       this.totalAllocatedAccounts = 0,
       this.searchText = "",
+      this.contactNumber = "",
+      this.message = "",
       this.isSearched = false,
+      this.contactNumberListEntity = const [],
+      this.onlineCallResponseModel,
       this.status = AllocatedAccountsStatus.none});
   final List<AllocatedAccountEntity> listAccounts;
   final List<CategoryEntity> filterListWithSelectedItems;
@@ -79,7 +88,11 @@ class AllocatedAccountsWithFilterDataState extends AllocatedAccountsState {
   final int totalAllocatedAccounts;
   final bool isSearched;
   final String searchText;
+  final String? contactNumber;
+  final String? message;
+  final List<ContactNumberEntity> contactNumberListEntity;
   final AllocatedAccountsStatus status;
+  final OnlineCallResponseModel? onlineCallResponseModel;
 
   AllocatedAccountsWithFilterDataState copyWith(
       {List<AllocatedAccountEntity>? listAccounts,
@@ -91,6 +104,10 @@ class AllocatedAccountsWithFilterDataState extends AllocatedAccountsState {
       int? totalAllocatedAccounts,
       bool? isSearched,
       String? searchText,
+      String? contactNumber,
+      String? message,
+      List<ContactNumberEntity>? contactNumberListEntity,
+      OnlineCallResponseModel? onlineCallResponseModel,
       AllocatedAccountsStatus? status}) {
     return AllocatedAccountsWithFilterDataState(
         listAccounts: listAccounts ?? this.listAccounts,
@@ -104,6 +121,12 @@ class AllocatedAccountsWithFilterDataState extends AllocatedAccountsState {
             totalAllocatedAccounts ?? this.totalAllocatedAccounts,
         isSearched: isSearched ?? this.isSearched,
         searchText: searchText ?? this.searchText,
+        contactNumber: contactNumber ?? this.contactNumber,
+        message: message ?? this.message,
+        contactNumberListEntity:
+            contactNumberListEntity ?? this.contactNumberListEntity,
+        onlineCallResponseModel:
+            onlineCallResponseModel ?? this.onlineCallResponseModel,
         status: status ?? this.status);
   }
 
@@ -118,6 +141,10 @@ class AllocatedAccountsWithFilterDataState extends AllocatedAccountsState {
         totalAllocatedAccounts,
         isSearched,
         searchText,
+        contactNumber,
+        message,
+        contactNumberListEntity,
+        onlineCallResponseModel,
         status
       ];
 }

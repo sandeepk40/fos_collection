@@ -27,6 +27,23 @@ class CommonUtils {
     }
   }
 
+  static ViewPayInSlipType getViewPayInSlipType(String type) {
+    switch (type) {
+      case kAll:
+        return ViewPayInSlipType.all;
+      case kCreated:
+        return ViewPayInSlipType.created;
+      case kRejected:
+        return ViewPayInSlipType.rejected;
+      case kPending:
+        return ViewPayInSlipType.pending;
+      case kCompleted:
+        return ViewPayInSlipType.completed;
+      default:
+        return ViewPayInSlipType.all;
+    }
+  }
+
   static List<String> convertImagesToBase64(List<XFile?>? listXFiles) {
     List<String> listImages = [];
     if (listXFiles != null && listXFiles.isNotEmpty) {
@@ -96,12 +113,12 @@ class CommonUtils {
       kAddComments
     ];
     if ((state.selectModeOfContact == kVisit &&
-        state.selectDispositionEntity?.name == kPromiseToPay &&
-        state.hpaNumberEntity?.contractStatus == kDL) ||
+            state.selectDispositionEntity?.name == kPromiseToPay &&
+            state.hpaNumberEntity?.contractStatus == kDL) ||
         (state.selectModeOfContact == kVisit &&
             state.selectDispositionEntity?.name == kPromiseToPay &&
             (state.hpaNumberEntity?.repoStatus ==
-                kRepossessionAndPoliceIntimation ||
+                    kRepossessionAndPoliceIntimation ||
                 state.hpaNumberEntity?.repoStatus ==
                     kRepossessionPostIntimationToCustomer ||
                 state.hpaNumberEntity?.repoStatus ==
@@ -319,7 +336,7 @@ class CommonUtils {
   static List<String> getControllerListWithSubDisposition(
       String key, String subDisposition, String proofOfVisit) {
     Map<String, dynamic> uiControls =
-    getMappingValues(subDisposition, proofOfVisit);
+        getMappingValues(subDisposition, proofOfVisit);
     return uiControls[key]?.cast<String>() ?? [];
   }
 

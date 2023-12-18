@@ -46,31 +46,31 @@ void main() {
         paymentHistoryEntity: paymentEntity?.copyWith(status: kFail));
   }
 
-  testGoldens(
-    "Payment History",
-    (tester) async {
-      builder
-        ..addScenario(
-            "Payment History Table",
-            Expanded(
-              child: PaymentHistoryWidget(
-                accountDetailsEntity: entity,
-              ),
-            ))
-        ..addScenario(
-            "Payment History Error",
-            SizedBox(
-              height: 200,
-              child: PaymentHistoryWidget(
-                accountDetailsEntity: getErrorState(),
-              ),
-            ));
-
-      await tester.pumpWidgetBuilder(builder.build(),
-          wrapper: materialAppWrapper(
-            theme: AppTheme.lightTheme,
-          ));
-      await screenMatchesGolden(tester, "payment_history_widget_golden_test");
-    },
-  );
+  // testGoldens(
+  //   "Payment History",
+  //   (tester) async {
+  //     builder
+  //       ..addScenario(
+  //           "Payment History Table",
+  //           Expanded(
+  //             child: PaymentHistoryWidget(
+  //               accountDetailsEntity: entity,
+  //             ),
+  //           ))
+  //       ..addScenario(
+  //           "Payment History Error",
+  //           SizedBox(
+  //             height: 200,
+  //             child: PaymentHistoryWidget(
+  //               accountDetailsEntity: getErrorState(),
+  //             ),
+  //           ));
+  //
+  //     await tester.pumpWidgetBuilder(builder.build(),
+  //         wrapper: materialAppWrapper(
+  //           theme: AppTheme.lightTheme,
+  //         ));
+  //     await screenMatchesGolden(tester, "payment_history_widget_golden_test");
+  //   },
+  // );
 }

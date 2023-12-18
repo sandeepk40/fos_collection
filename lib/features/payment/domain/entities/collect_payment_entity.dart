@@ -7,14 +7,13 @@ import "../../../record_ptp/domain/entities/record_ptp_entity.dart";
 import "denomination_entity.dart";
 
 class CollectionPaymentEntity extends Equatable {
-  double? amountToBeCollected = 0;
   int? amountToBeReturned = 0;
-  List<String>? transactionTypeDropdownList = [];
   List<TransactionType>? transactionList = [];
   List<DenominationEntity>? denominationList = [];
   int? totalNoteAndCoins = 0;
   double? totalReceivedAmount = 0;
-  int? totalTransactionAmount = 0;
+  String? paymentReceiptNumber = "";
+  double? totalTransactionAmount = 0;
   String? amountToBeRefunded = "0";
   String? accountHolderName;
   String? accountNumber;
@@ -31,13 +30,13 @@ class CollectionPaymentEntity extends Equatable {
   CollectionPaymentFieldError? collectionPaymentFieldError;
 
   CollectionPaymentEntity(
-      {this.transactionTypeDropdownList,
-      this.transactionList,
+      {this.transactionList,
       this.denominationList,
-      this.totalNoteAndCoins,
-      this.totalReceivedAmount,
-      this.totalTransactionAmount,
+      this.totalNoteAndCoins = 0,
+      this.totalReceivedAmount = 0,
+      this.totalTransactionAmount = 0,
       this.amountToBeRefunded,
+      this.paymentReceiptNumber,
       this.isSubmit,
       required this.recordPtpEntity,
       this.accountHolderName = "",
@@ -60,7 +59,7 @@ class CollectionPaymentEntity extends Equatable {
     List<DenominationEntity>? denominationList,
     int? totalNoteAndCoins,
     double? totalReceivedAmount,
-    int? totalTransactionAmount,
+    double? totalTransactionAmount,
     String? amountToBeRefunded,
     String? accountHolderName,
     String? accountNumber,
@@ -68,15 +67,15 @@ class CollectionPaymentEntity extends Equatable {
     String? ddNumber,
     String? chequeNumber,
     String? calenderDate,
+    String? paymentReceiptNumber,
     String? ifsc,
     bool? isSubmit,
   ) {
     return CollectionPaymentEntity(
-      transactionTypeDropdownList:
-          transactionTypeDropdownList ?? this.transactionTypeDropdownList,
       transactionList: transactionList ?? this.transactionList,
       denominationList: denominationList ?? this.denominationList,
       totalNoteAndCoins: totalNoteAndCoins ?? this.totalNoteAndCoins,
+      paymentReceiptNumber: paymentReceiptNumber ?? this.paymentReceiptNumber,
       totalReceivedAmount: totalReceivedAmount ?? this.totalReceivedAmount,
       totalTransactionAmount:
           totalTransactionAmount ?? this.totalTransactionAmount,
@@ -94,7 +93,6 @@ class CollectionPaymentEntity extends Equatable {
 
   @override
   List<Object?> get props => [
-        transactionTypeDropdownList,
         transactionList,
         denominationList,
         totalNoteAndCoins,
@@ -109,6 +107,7 @@ class CollectionPaymentEntity extends Equatable {
         chequeNumber,
         calenderDate,
         ifsc,
+        paymentReceiptNumber,
       ];
 }
 

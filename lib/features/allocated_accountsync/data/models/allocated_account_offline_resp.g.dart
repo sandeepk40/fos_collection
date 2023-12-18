@@ -103,6 +103,23 @@ AllocatedAccountOfflineModel _$AllocatedAccountOfflineModelFromJson(
       legalInitiated: json['legalInitiated'] as bool? ?? false,
       aic: (json['aic'] as num?)?.toDouble() ?? 0.0,
       vehicleRegNumber: json['vehicleRegNumber'] as String? ?? '',
+      lineOfBusiness: json['lineOfBusiness'] as String? ?? '',
+      contractStatus: json['contractStatus'] as String? ?? '',
+      clusterId: json['clusterId'] as String? ?? '',
+      customerEmail: json['customerEmail'] as String? ?? '',
+      customerName: json['customerName'] as String? ?? '',
+      repoStatus: json['repoStatus'] as String? ?? '',
+      totalOverdue: (json['totalOverdue'] as num?)?.toDouble() ?? 0.0,
+      contactNumberList: (json['contactNumbers'] as List<dynamic>?)
+              ?.map((e) =>
+                  ContactNumberListModel.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          [],
+      contactAddressList: (json['contactAddress'] as List<dynamic>?)
+              ?.map((e) =>
+                  ContactAddressListModel.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          [],
     );
 
 Map<String, dynamic> _$AllocatedAccountOfflineModelToJson(
@@ -155,4 +172,59 @@ Map<String, dynamic> _$AllocatedAccountOfflineModelToJson(
       'legalInitiated': instance.legalInitiated,
       'aic': instance.aic,
       'vehicleRegNumber': instance.vehicleRegNumber,
+      'lineOfBusiness': instance.lineOfBusiness,
+      'contractStatus': instance.contractStatus,
+      'clusterId': instance.clusterId,
+      'customerEmail': instance.customerEmail,
+      'customerName': instance.customerName,
+      'repoStatus': instance.repoStatus,
+      'totalOverdue': instance.totalOverdue,
+      'contactNumbers': instance.contactNumberList,
+      'contactAddress': instance.contactAddressList,
+    };
+
+ContactNumberListModel _$ContactNumberListModelFromJson(
+        Map<String, dynamic> json) =>
+    ContactNumberListModel(
+      primaryBorrowerContactNumberId:
+          json['primaryBorrowerContactNumberId'] as int? ?? 0,
+      primaryBorrowerContactNumberType:
+          json['primaryBorrowerContactNumberType'] as String? ?? '',
+      contactNumber: json['contactNumber'] as String? ?? '',
+      invalidContactNumber: json['invalidContactNumber'] as bool? ?? false,
+    );
+
+Map<String, dynamic> _$ContactNumberListModelToJson(
+        ContactNumberListModel instance) =>
+    <String, dynamic>{
+      'primaryBorrowerContactNumberId': instance.primaryBorrowerContactNumberId,
+      'primaryBorrowerContactNumberType':
+          instance.primaryBorrowerContactNumberType,
+      'contactNumber': instance.contactNumber,
+      'invalidContactNumber': instance.invalidContactNumber,
+    };
+
+ContactAddressListModel _$ContactAddressListModelFromJson(
+        Map<String, dynamic> json) =>
+    ContactAddressListModel(
+      primaryBorrowerAddressId: json['primaryBorrowerAddressId'] as int? ?? 0,
+      primaryBorrowerAddressType:
+          json['primaryBorrowerAddressType'] as String? ?? '',
+      addressLine1: json['addressLine1'] as String? ?? '',
+      addressLine2: json['addressLine2'] as String? ?? '',
+      addressLine3: json['addressLine3'] as String? ?? '',
+      state: json['state'] as String? ?? '',
+      city: json['city'] as String? ?? '',
+    );
+
+Map<String, dynamic> _$ContactAddressListModelToJson(
+        ContactAddressListModel instance) =>
+    <String, dynamic>{
+      'primaryBorrowerAddressId': instance.primaryBorrowerAddressId,
+      'primaryBorrowerAddressType': instance.primaryBorrowerAddressType,
+      'addressLine1': instance.addressLine1,
+      'addressLine2': instance.addressLine2,
+      'addressLine3': instance.addressLine3,
+      'city': instance.city,
+      'state': instance.state,
     };

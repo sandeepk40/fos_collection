@@ -15,7 +15,6 @@ import "../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../../record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../data/model/account_details_request_model.dart";
 import "../../domain/entities/account_details_entity.dart";
-import "../../domain/entities/borrower_details_entity.dart";
 import "../bloc/account_details_bloc.dart";
 import "components/account_details_accordions_widget.dart";
 import "components/borrower_contact_widget.dart";
@@ -309,6 +308,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
       AccountDetailsEntity accountDetailsEntity) {
     return RecordPtpHpaSearchEntity(
       hpaNumber: accountDetailsEntity.hpaNumber,
+      overDueAmount:
+          accountDetailsEntity.loanDetailsEntity?.totalOverdue.toString(),
       contactNumberEntity:
           accountDetailsEntity.borrowerDetailsEntity?.contactNumbers,
       contactAddressEntity:
@@ -320,7 +321,17 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
       //TODO: Need to add here not coming from API
       customerName: accountDetailsEntity.borrowerDetailsEntity?.name(),
       clusterId: accountDetailsEntity.borrowerDetailsEntity?.clusterId,
-      legalInitiated: "", //TODO: Need to add here
+      legalInitiated: "",
+      chequeReturnCharges:
+          accountDetailsEntity.loanDetailsEntity?.chequeReturnCharges,
+      aic: accountDetailsEntity.loanDetailsEntity?.aic,
+      legalCharges: accountDetailsEntity.loanDetailsEntity?.legalCharges,
+      vehicleReleaseCharges:
+          accountDetailsEntity.loanDetailsEntity?.vehicleReleaseCharges,
+      cashHandlingCharges:
+          accountDetailsEntity.loanDetailsEntity?.cashHandlingCharges,
+      currentDemand: accountDetailsEntity.loanDetailsEntity?.currentDemand,
+      overdueDemand: accountDetailsEntity.loanDetailsEntity?.overdueDemand,
     );
   }
 

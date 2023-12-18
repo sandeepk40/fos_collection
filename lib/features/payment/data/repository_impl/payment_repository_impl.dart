@@ -23,21 +23,16 @@ class PaymentRepositoryImpl extends PaymentRepository {
   final NetworkConnectivityInfo networkInfo;
   late RecordPtpApi _recordPtpApi;
   late CollectPaymentApi _paymentApi;
-  late AccountDetailsApi _accountDetailsApi;
   late MasterDatabaseConnector _masterDatabaseConnector;
 
   PaymentRepositoryImpl({
     required this.networkInfo,
     RecordPtpApi? recordPtpApi,
     CollectPaymentApi? paymentApi,
-    AccountDetailsApi? accountDetailsApi,
     MasterDatabaseConnector? masterDatabaseConnector,
   }) {
     _recordPtpApi = recordPtpApi ?? RecordPtpApi(CollectionNetworkClient().dio);
     _paymentApi = paymentApi ?? CollectPaymentApi(DioHelper.getDioClient());
-    //DioHelper.getDioClient() // CollectionNetworkClient().dio
-    _accountDetailsApi =
-        accountDetailsApi ?? AccountDetailsApi(CollectionNetworkClient().dio);
     _masterDatabaseConnector = masterDatabaseConnector ??
         MasterDatabaseConnectorImpl(buildNumber: databaseSchemaVersion);
   }
@@ -85,34 +80,42 @@ class PaymentRepositoryImpl extends PaymentRepository {
   @override
   Future<Result<PaymentHpaSearchEntity>> searchHpaNumber(
       {String? hpaNumber}) async {
-    // if (await networkInfo.isConnected() == false) {
-    //   return Result.failure(ErrorResponse("", [noInternetConnection]));
-    // }
-    // try {
-    //   AccountDetailsResponseModel response = await _accountDetailsApi
-    //       .fetchAccountDetails(hpaNumber: hpaNumber ?? "");
-    //   switch (checkResponseStatus(response.status.toLowerCase())) {
-    //     case APIStatus.success:
-    //       return Result.success(mapAccountDetailsEntity(
-    //           response.accountData?.accountDetails?.first ??
-    //               AccountDetailsData()));
-    //     case APIStatus.failure:
-    //       return Result.failure(response.errorResponse);
-    //   }
-    // } catch (e) {
-    //   return Result.apiFailure(e);
-    // }
-
     return Result.apiFailure(ErrorResponse("", []));
   }
 
   @override
-  Future<List<String>> getNEFTCodeMasterResponse(String searchString) async {
+  Future<String> getBankNameMasterResponse(String searchString) async {
     try {
-      return _masterDatabaseConnector.queryNEFTCodeInBankMaster(
-          searchString: searchString);
+      return _masterDatabaseConnector.queryBankNameInBankMaster(
+          neftCode: searchString);
     } catch (e) {
-      return [];
+      return "";
+    }
+  }
+
+  @override
+  Future<Result<CollectPaymentResponseModel>> submitCollectPayment(
+      String receiptNumber,
+      CollectionPaymentEntity collectionPaymentEntity) async {
+    if (await networkInfo.isConnected() == false) {
+      return Result.failure(ErrorResponse("", [noInternetConnection]));
+    }
+    try {
+      CollectPaymentResponseModel response = await _paymentApi.submitPayment(
+          idempotencyId: 0,
+          requestValues:
+              CollectPaymentRequestMapper.toJson(collectionPaymentEntity));
+      switch (checkResponseStatus(response.status.toLowerCase() ?? "")) {
+        case APIStatus.success:
+          return Result.success(response);
+        case APIStatus.failure:
+          List<String> messages = [];
+          messages.add(response.data?.message ?? "");
+          ErrorResponse errorResponse = ErrorResponse("", messages);
+          return Result.failure(errorResponse);
+      }
+    } catch (e) {
+      return Result.apiFailure(e);
     }
   }
 }

@@ -20,7 +20,6 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
-import "../../../../core/extensions/enum_extensions.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../account_details/data/model/account_details_request_model.dart";
 import "../../../account_details/domain/entities/contact_address_entity.dart";
@@ -33,6 +32,7 @@ import "../../../payment/presentation/ui/collect_payment_screen.dart";
 import "../../domain/entities/record_ptp_entity.dart";
 import "../../domain/entities/record_ptp_enums.dart";
 import "../bloc/payment_link_bloc.dart";
+import "../bloc/payment_link_event.dart";
 import "../bloc/record_ptp_bloc.dart";
 import "components/fc_contact_address_widget.dart";
 import "components/fc_contact_mobile_widget.dart";
@@ -44,7 +44,6 @@ import "components/fc_text_field_widget.dart";
 import "components/textarea_with_character_count.dart";
 import "package:localization/localization.dart";
 import "../../../widgets/custom_dialog_box_widget.dart";
-import "../../../../../core/components/no_data_found_widget.dart";
 import "payment_link_screen.dart";
 import "view_soa_screen.dart";
 // import "package:MF_FOS/utilities/global_variables.dart";
@@ -59,9 +58,9 @@ class RecordPtpScreen extends StatefulWidget {
 class _RecordPtpScreenState extends State<RecordPtpScreen> {
   @override
   void initState() {
+    super.initState();
     context.read<RecordPtpBloc>().add(RecordPtpMasterDataEvent());
     context.read<RecordPtpBloc>().add(RecordPtpGetLocationDetailsEvent());
-    super.initState();
   }
 
   @override
@@ -90,7 +89,9 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                   if (state.selectModeOfContact?.isNotEmpty ?? false) {
                     _onBackButtonPopup();
                   } else {
-                    collectionGlobalNavigatorKey.currentState?.pop();
+                    if (collectionGlobalNavigatorKey.currentState!.canPop()) {
+                      collectionGlobalNavigatorKey.currentState?.pop();
+                    }
                   }
                 },
               )
@@ -108,7 +109,9 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                   if (state.selectModeOfContact?.isNotEmpty ?? false) {
                     _onBackButtonPopup();
                   } else {
-                    collectionGlobalNavigatorKey.currentState?.pop();
+                    if (collectionGlobalNavigatorKey.currentState!.canPop()) {
+                      collectionGlobalNavigatorKey.currentState?.pop();
+                    }
                   }
                 },
               ),
@@ -245,7 +248,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                           left: Constants.kPadding20,
                           right: Constants.kPadding20,
                           bottom: Constants.kPadding20),
-                      child: BlocBuilder<RecordPtpBloc, RecordPtpState>(
+                      child: BlocBuilder<RecordPtpBloc, RecordPtpDataState>(
                         builder: (context, state) {
                           bool? isShowSubmit;
                           String? buttonTitle;
@@ -291,17 +294,13 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                                 create: (context) =>
                                                     PaymentLinkBloc(
                                                         recordPtpMomEntity:
-                                                            recordPtpEntity),
-                                                child: PaymentLinkScreen(
-                                                    onTappedSubmit: () {}),
+                                                            recordPtpEntity)
+                                                      ..add(
+                                                          InitialPaymentLinkEvent()),
+                                                child: PaymentLinkScreen(),
                                               ),
                                             ),
-                                          ).then((value) {
-                                            if (value) {
-                                              context.read<RecordPtpBloc>().add(
-                                                  RecordPtpFieldSubmitEvent());
-                                            }
-                                          });
+                                          );
                                         } else if (disposition ==
                                             kCollectPayment) {
                                           Navigator.push(

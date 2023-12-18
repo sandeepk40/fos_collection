@@ -4,7 +4,7 @@ part "collect_payment_res_model.g.dart";
 @JsonSerializable()
 class CollectPaymentResponseModel {
   @JsonKey(name: "status", defaultValue: "")
-  late String? status;
+  late String status;
 
   @JsonKey(name: "data")
   late CollectPaymentResponseData? data;

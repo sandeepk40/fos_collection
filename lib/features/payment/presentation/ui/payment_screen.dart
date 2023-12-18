@@ -88,7 +88,7 @@ class PaymentScreen extends StatelessWidget {
                       riskRatingText: hpaSearchEntity.riskRatingText,
                       riskRatingColor: hpaSearchEntity.riskRatingColor,
                       onTapCard: () {
-                        if(hpaSearchEntity.allocatedUser == true) {
+                        if (hpaSearchEntity.allocatedUser == true) {
                           collectionGlobalNavigatorKey.currentState
                               ?.push(MaterialPageRoute(builder: (context) {
                             return AccountDetailsScreen(
@@ -107,14 +107,14 @@ class PaymentScreen extends StatelessWidget {
                           child: OutlinedButtonWidget(
                         title: kSendPaymentLink,
                         onButtonPress: () {
-                          openRecordPtpScreen();
+                          openRecordPtpScreen(true);
                         },
                       )),
                       SizedBox(width: Constants.kSize20),
                       Expanded(
                           child: FilledButtonWidget(
                         onButtonPress: () {
-                          openRecordPtpScreen();
+                          openRecordPtpScreen(false);
                         },
                         title: kCollectPayment,
                       )),
@@ -130,13 +130,14 @@ class PaymentScreen extends StatelessWidget {
     );
   }
 
-  void openRecordPtpScreen() {
+  void openRecordPtpScreen(bool isSendPaymentLinkStatus) {
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {
       return BlocProvider(
         create: (context) => RecordPtpBloc(
             prefilledHpaNumber: hpaSearchEntity.loanAccountNumber,
-            hpaSearchEntity: hpaSearchEntity),
+            hpaSearchEntity: hpaSearchEntity,
+            isSendPaymentLinkStatus: isSendPaymentLinkStatus),
         child: RecordPtpScreen(),
       );
     }));

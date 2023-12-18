@@ -140,7 +140,7 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
       {required RecordPtpEntity recordPtpEntity}) async {
     var dbModel = await RecordPtpRequestMapper(fileHandler: _fileHandler).createRecordPtp(
         recordPtpEntity: recordPtpEntity);
-    _dataSource.addPtpRecord(dbModel: dbModel);
+    await _dataSource.addPtpRecord(dbModel: dbModel);
     return Result.success(RecordPtpResponseModel(
         status: "success",
         recordPtpMomResponseData:

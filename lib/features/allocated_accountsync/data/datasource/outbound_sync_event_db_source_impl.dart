@@ -7,13 +7,13 @@ import "../models/outbound_sync_event_db.dart";
 import "../models/record_ptp_db.dart";
 
 abstract class OutboundSyncEventDBSource {
-  bool deleteAllOutboundSyncEvent();
+  // Future<bool> deleteAllOutboundSyncEvent();
 
-  bool addPtpRecord({required RecordPtpDB dbModel});
+  Future<bool> addPtpRecord({required RecordPtpDB dbModel});
 
   List<OutboundSyncEventDB> getPendingSyncEvents();
 
-  bool updateSyncEvent(
+  Future<bool> updateSyncEvent(
       {required String id, required String syncStatus, String? syncError});
 
   RecordPtpDB? getPtpRecord({required String id});
@@ -22,7 +22,7 @@ abstract class OutboundSyncEventDBSource {
 
   CollectPaymentDB? getPaymentRecord({required String id});
 
-  bool updateReceiptNoToAssigned({required String receiptNo});
+  Future<bool> updateReceiptNoToAssigned({required String receiptNo});
 }
 
 class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
@@ -44,23 +44,23 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
         ));
   }
 
-  @override
-  bool deleteAllOutboundSyncEvent() {
-    try {
-      realm.write(() {
-        realm.deleteAll<OutboundSyncEventDB>();
-        realm.deleteAll<RecordPtpDB>();
-      });
-      return true;
-    } catch (err) {
-      return false;
-    }
-  }
+  // @override
+  // Future<bool> deleteAllOutboundSyncEvent() async {
+  //   try {
+  //     await realm.writeAsync(() {
+  //       realm.deleteAll<OutboundSyncEventDB>();
+  //       realm.deleteAll<RecordPtpDB>();
+  //     });
+  //     return true;
+  //   } catch (err) {
+  //     return false;
+  //   }
+  // }
 
   @override
-  bool addPtpRecord({required RecordPtpDB dbModel}) {
+  Future<bool> addPtpRecord({required RecordPtpDB dbModel}) async {
     try {
-      realm.write(() {
+      await realm.writeAsync(() {
         realm.add(dbModel);
         realm.add(OutboundSyncEventDB(
             dbModel.id, DatabaseConstants.ptp, DatabaseConstants.created));
@@ -78,12 +78,12 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
   }
 
   @override
-  bool updateSyncEvent(
-      {required String id, required String syncStatus, String? syncError}) {
+  Future<bool> updateSyncEvent(
+      {required String id, required String syncStatus, String? syncError}) async {
     try {
       OutboundSyncEventDB? event = realm.find<OutboundSyncEventDB>(id);
       if (event != null) {
-        realm.write(() {
+        await realm.writeAsync(() {
           event.syncStatus = syncStatus;
           event.syncError = syncError;
         });
@@ -101,24 +101,6 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
     return realm.find<RecordPtpDB>(id);
   }
 
-  /*
-  @override
-  bool deletePtpRecord({required RecordPtpDB dbModel}) {
-    try {
-      OutboundSyncEventDB? event = realm.find<OutboundSyncEventDB>(dbModel.id);
-      realm.write(() {
-        realm.delete(dbModel);
-        if (event != null) {
-          realm.delete(event);
-        }
-      });
-      return true;
-    } catch (err) {
-      return false;
-    }
-  }
-  */
-
   //-------------
 
   @override
@@ -127,12 +109,12 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
   }
 
   @override
-  bool updateReceiptNoToAssigned({required String receiptNo}) {
+  Future<bool> updateReceiptNoToAssigned({required String receiptNo}) async {
     try {
       CollectPaymentReceiptNoDB? dbModel =
           realm.find<CollectPaymentReceiptNoDB>(receiptNo);
       if (dbModel != null) {
-        realm.write(() {
+        await realm.writeAsync(() {
           dbModel.status = DatabaseConstants.assigned;
         });
       }

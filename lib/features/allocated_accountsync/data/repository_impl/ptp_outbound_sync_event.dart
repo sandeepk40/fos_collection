@@ -42,14 +42,14 @@ class PtpOutboundSyncEventImpl implements PtpOutboundSyncEvent {
       if (result is Success<RecordPtpResponseModel>) {
         // Success handling: delete record that had been successful synced.
         // _dbSource.deletePtpRecord(dbModel: dbModel);
-        dbSource.updateSyncEvent(
+        await dbSource.updateSyncEvent(
           id: id,
           syncStatus: DatabaseConstants.completed,
         );
       } else if (result is Fail) {
         if (result.errorCode == "error") {
           // should be "error", not "interceptor error"
-          dbSource.updateSyncEvent(
+          await dbSource.updateSyncEvent(
             id: id,
             syncStatus: DatabaseConstants.failed,
             syncError: result.errorMessage,

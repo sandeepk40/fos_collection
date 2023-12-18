@@ -15,7 +15,6 @@ import "../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../../record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../data/model/account_details_request_model.dart";
 import "../../domain/entities/account_details_entity.dart";
-import "../../domain/entities/borrower_details_entity.dart";
 import "../bloc/account_details_bloc.dart";
 import "components/account_details_accordions_widget.dart";
 import "components/borrower_contact_widget.dart";

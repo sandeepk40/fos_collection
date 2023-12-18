@@ -349,9 +349,9 @@ class AllocatedAccountsListWidget extends StatelessWidget {
             openingDPD: listAccounts[index].openingDPD,
             currentDPD: listAccounts[index].currentDPD,
             lastEmiDate: listAccounts[index].lastEmiDate,
-            caseType: listAccounts[index].caseType,
+            caseType: listAccounts[index].caseType!,
             riskRatingText: listAccounts[index].riskRatingText,
-            riskRatingColor: listAccounts[index].riskRatingColor,
+            riskRatingColor: listAccounts[index].riskRatingColor!,
             onTapCard: () {
               collectionGlobalNavigatorKey.currentState?.push(MaterialPageRoute(
                   settings: RouteSettings(name: AppRouteNames.accountDetails),

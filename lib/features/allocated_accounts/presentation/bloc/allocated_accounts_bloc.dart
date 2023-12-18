@@ -2,6 +2,7 @@ import "dart:async";
 import "dart:io";
 import "package:equatable/equatable.dart";
 import "package:bloc/bloc.dart";
+import "package:network/endpoints/common/error_response.dart";
 import "package:url_launcher/url_launcher.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
@@ -100,8 +101,7 @@ class AllocatedAccountsBloc
         tempContactList
             .retainWhere((element) => element.phoneNumber?.isNotEmpty ?? false);
         contactNumberListEntity.addAll(tempContactList);
-        _updateFilterAndAllocatedAccountsData(
-            emit, AllocatedAccountsStatus.contactListBottomSheet);
+        emit(state.copyWith(status: AllocatedAccountsStatus.contactListBottomSheet));
         return;
       }
       await _selectOnlineOfflineCallType(selectedValue, emit);
@@ -112,8 +112,6 @@ class AllocatedAccountsBloc
       tempContactList
           .retainWhere((element) => element.phoneNumber?.isNotEmpty ?? false);
       contactNumberListEntity.addAll(tempContactList);
-      // _updateFilterAndAllocatedAccountsData(
-      //     emit, AllocatedAccountsStatus.contactListBottomSheet);
       emit(state.copyWith(status: AllocatedAccountsStatus.contactListBottomSheet));
     } else {
       emit(state.copyWith(
@@ -142,34 +140,24 @@ class AllocatedAccountsBloc
       if (loggedInUserMobileNumber!.isNotEmpty) {
         await _onlineCallClick(contactNumber, loggedInUserMobileNumber!, emit);
       } else {
-        _updateFilterAndAllocatedAccountsData(
-            emit,
+        emit(state.copyWith(
             message: noAgentDetailFound,
-            AllocatedAccountsStatus.noDataFound);
+            status: AllocatedAccountsStatus.noDataFound));
       }
     }
   }
 
   FutureOr<void> _onlineCallClick(String customerNumber, String agentNumber,
       Emitter<AllocatedAccountsWithFilterDataState> emit) async {
-    //_updateFilterAndAllocatedAccountsData(
-    //    emit, AllocatedAccountsStatus.callFunctionLoading);
     emit(state.copyWith(status: AllocatedAccountsStatus.callFunctionLoading));
-
     final result = await onlineCallRepository.requestOnlineCall(
         customerNumber: customerNumber, agentNumber: agentNumber);
     if (result is Success<OnlineCallResponseModel>) {
       callResponseModel = result.data;
-      // _updateFilterAndAllocatedAccountsData(
-      //     emit,
-      //     message: callResponseModel?.data?.success?.message ?? kCallPlaced,
-      //     AllocatedAccountsStatus.callApiSuccess);
       emit(state.copyWith(message: callResponseModel?.data?.success?.message ?? kCallPlaced,
           status: AllocatedAccountsStatus.callApiSuccess));
     } else if (result is Fail) {
-      var failure = result as Fail;
-      _updateFilterAndAllocatedAccountsData(
-          emit, message: failure.errorMessage.toString(),AllocatedAccountsStatus.callFailure);
+      emit(state.copyWith(message:kFailedText, status: AllocatedAccountsStatus.callFailure));
     }
   }
 

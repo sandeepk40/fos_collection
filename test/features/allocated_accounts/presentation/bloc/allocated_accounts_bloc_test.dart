@@ -84,10 +84,17 @@ void main() {
     SubCategoryEntity(name: "CollectionStatus")
   ];
 
-  loggedInUserMobileNumber = "9112123434";
   List<ContactNumberEntity> singleContactNumberEntity = [
     ContactNumberEntity(
         isContactNumberValid: false,
+        phoneNumber: "9199191919",
+        type: "PRIMARYMOBILENO",
+        id: 129)
+  ];
+
+  List<ContactNumberEntity> singleContactInvalidNumberEntity = [
+    ContactNumberEntity(
+        isContactNumberValid: true,
         phoneNumber: "9199191919",
         type: "PRIMARYMOBILENO",
         id: 129)
@@ -551,12 +558,13 @@ void main() {
       when(() => mockOnlineCallRepository.requestOnlineCall(
           customerNumber: customerNumber, agentNumber: agentNumber)).thenAnswer(
         (_) => Future.value(
-          OnlineCallResponseModel(status: "success"),
+          Success(OnlineCallResponseModel(status: "success")),
         ),
       );
 
       allocatedAccountsBloc.filterMasterList = filterList;
       // Act
+      loggedInUserMobileNumber = "9112123434";
       allocatedAccountsBloc.add(DecideOnlineCallEvent(
           contactNumberEntity: singleContactNumberEntity));
       final expectedStates = [
@@ -588,6 +596,151 @@ void main() {
     });
 
     test(
+        "Bloc States Verify when DecideOnlineCallEvent is added with single contact invalid",
+            () async {
+          // Arrange
+          when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
+              .thenAnswer(
+                (_) => Future.value(
+              Success(AllocatedAccountDataEntity(
+                listAllocatedAccounts,
+                10,
+              )),
+            ),
+          );
+          when(() => mockAllocatedAccountsFiltersRepository.fetchFilterData())
+              .thenAnswer(
+                (_) => Future.value(
+              filterList,
+            ),
+          );
+
+          when(() => mockOnlineCallRepository.requestOnlineCall(
+              customerNumber: customerNumber, agentNumber: agentNumber)).thenAnswer(
+                (_) => Future.value(
+              Success(OnlineCallResponseModel(status: "success")),
+            ),
+          );
+
+          allocatedAccountsBloc.filterMasterList = filterList;
+          // Act
+          loggedInUserMobileNumber = "9112123434";
+          allocatedAccountsBloc.add(DecideOnlineCallEvent(
+              contactNumberEntity: singleContactInvalidNumberEntity));
+          final expectedStates = [
+            AllocatedAccountsWithFilterDataState(
+                listAccounts: [],
+                filterListWithSelectedItems: [],
+                collectionStatusList: [],
+                selectedFilterCount: 0,
+                searchFilterModel: null,
+                loadMore: false,
+                totalAllocatedAccounts: 0,
+                isSearched: false,
+                searchText: "",
+                status: AllocatedAccountsStatus.contactListBottomSheet),
+          ];
+          expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
+        });
+
+    test(
+        "Bloc States Verify when DecideOnlineCallEvent is added with single contact with no Agent",
+            () async {
+          // Arrange
+          when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
+              .thenAnswer(
+                (_) => Future.value(
+              Success(AllocatedAccountDataEntity(
+                listAllocatedAccounts,
+                10,
+              )),
+            ),
+          );
+          when(() => mockAllocatedAccountsFiltersRepository.fetchFilterData())
+              .thenAnswer(
+                (_) => Future.value(
+              filterList,
+            ),
+          );
+
+          when(() => mockOnlineCallRepository.requestOnlineCall(
+              customerNumber: customerNumber, agentNumber: agentNumber)).thenAnswer(
+                (_) => Future.value(
+              Success(OnlineCallResponseModel(status: "success")),
+            ),
+          );
+
+          allocatedAccountsBloc.filterMasterList = filterList;
+          // Act
+          loggedInUserMobileNumber = "";
+          allocatedAccountsBloc.add(DecideOnlineCallEvent(
+              contactNumberEntity: singleContactNumberEntity));
+          final expectedStates = [
+            AllocatedAccountsWithFilterDataState(
+                listAccounts: [],
+                filterListWithSelectedItems: [],
+                collectionStatusList: [],
+                selectedFilterCount: 0,
+                searchFilterModel: null,
+                loadMore: false,
+                totalAllocatedAccounts: 0,
+                isSearched: false,
+                searchText: "",
+                message: noAgentDetailFound,
+                status: AllocatedAccountsStatus.noDataFound),
+          ];
+          expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
+        });
+    test(
+        "Bloc States Verify when DecideOnlineCallEvent is added with empty contact",
+            () async {
+          // Arrange
+          when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
+              .thenAnswer(
+                (_) => Future.value(
+              Success(AllocatedAccountDataEntity(
+                listAllocatedAccounts,
+                10,
+              )),
+            ),
+          );
+          when(() => mockAllocatedAccountsFiltersRepository.fetchFilterData())
+              .thenAnswer(
+                (_) => Future.value(
+              filterList,
+            ),
+          );
+
+          when(() => mockOnlineCallRepository.requestOnlineCall(
+              customerNumber: customerNumber, agentNumber: agentNumber)).thenAnswer(
+                (_) => Future.value(
+              Success(OnlineCallResponseModel(status: "success")),
+            ),
+          );
+
+          allocatedAccountsBloc.filterMasterList = filterList;
+          // Act
+          loggedInUserMobileNumber = "9112123434";
+          allocatedAccountsBloc.add(DecideOnlineCallEvent(
+              contactNumberEntity: []));
+          final expectedStates = [
+            AllocatedAccountsWithFilterDataState(
+                listAccounts: [],
+                filterListWithSelectedItems: [],
+                collectionStatusList: [],
+                selectedFilterCount: 0,
+                searchFilterModel: null,
+                loadMore: false,
+                totalAllocatedAccounts: 0,
+                isSearched: false,
+                searchText: "",
+                message: noContactDetailFound,
+                status: AllocatedAccountsStatus.noDataFound),
+          ];
+          expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
+        });
+
+    test(
         "Bloc States Verify when DecideOnlineCallEvent is added with multiple contacts",
         () async {
       // Arrange
@@ -610,12 +763,13 @@ void main() {
       when(() => mockOnlineCallRepository.requestOnlineCall(
           customerNumber: customerNumber, agentNumber: agentNumber)).thenAnswer(
         (_) => Future.value(
-          OnlineCallResponseModel(status: "success"),
+          Success(OnlineCallResponseModel(status: "success")),
         ),
       );
 
       allocatedAccountsBloc.filterMasterList = filterList;
       // Act
+      loggedInUserMobileNumber = "9112123434";
       allocatedAccountsBloc.add(DecideOnlineCallEvent(
           contactNumberEntity: multipleContactNumberEntity));
       final expectedStates = [

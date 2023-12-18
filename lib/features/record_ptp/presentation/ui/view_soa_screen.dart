@@ -58,7 +58,7 @@ class ViewSOAScreen extends StatelessWidget {
                   }
               ),
               onWebViewCreated: (controller) {
-
+                                                 
               },
             ),
           ),

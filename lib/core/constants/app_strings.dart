@@ -414,6 +414,7 @@ const String kAdd_Address = "Add address";
 const String kQuickUtilities = "Quick Utilities";
 const String kRupees = "₹";
 const String kAccountNumberDoesNotMatched = "Account number does not matched";
+const String kIfscCodeNotValid = "IFSC code Not Valid";
 
 
 const String error = "error";

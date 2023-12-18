@@ -21,8 +21,7 @@ class CollectPaymentDataState {
         key: key,
         paymentEntity: paymentEntity ?? this.paymentEntity,
         isSubmitEnable: isSubmitEnable ?? this.isSubmitEnable,
-        collectionPaymentFieldError:
-            collectionPaymentFieldError ?? this.collectionPaymentFieldError);
+        collectionPaymentFieldError: collectionPaymentFieldError);
   }
 
   CollectPaymentDataState(

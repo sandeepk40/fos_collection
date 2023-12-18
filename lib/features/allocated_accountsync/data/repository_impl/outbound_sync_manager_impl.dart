@@ -1,15 +1,12 @@
-import "package:fos_collection/features/allocated_accountsync/data/repository_impl/record_ptp_master_data_repository_impl.dart";
-import "package:get_it/get_it.dart";
-import "package:realm/realm.dart";
+import "dart:isolate";
+
+import "record_ptp_master_data_repository_impl.dart";
 import "../../../../core/constants/app_constants.dart";
-import "../../../../injection_container.dart";
 import "../../domain/repository/outbound_sync_manager.dart";
-import "../../domain/repository/ptp_mom_master_data_repository.dart";
 import "../datasource/outbound_sync_event_db_source_impl.dart";
 import "../datasource/ptp_mom_master_data_db_source_impl.dart";
 import "../models/outbound_sync_event_db.dart";
 import "../../domain/repository/outbound_sync_event.dart";
-import "../models/record_ptp_db.dart";
 import "payment_outbound_sync_event.dart";
 import "ptp_outbound_sync_event.dart";
 
@@ -20,27 +17,27 @@ class IsolateOutboundSyncManager {
     if (isStartSync == false) {
       isStartSync = true;
       // final receivePort = ReceivePort();
-      // await Isolate.spawn(executeOutboundStart, [sl, receivePort.sendPort]);
+      // await Isolate.spawn(executeOutboundStart, [receivePort.sendPort]);
       // receivePort.listen((message) {
       //   isStartSync = false;
       // });
-      await executeOutboundStart([sl]);
+      await executeOutboundStart([]);
       isStartSync = false;
     }
   }
 
   Future<void> executeOutboundStart(List<dynamic> args) async {
-    // SendPort sendPort = args[1];
-    var sharedSL = args[0] as GetIt;
+    // SendPort sendPort = args[0];
+
     OutboundSyncEventDBSource dataSource =
-        OutboundSyncEventDBSourceImpl(realm: sharedSL<Realm>());
+        OutboundSyncEventDBSourceImpl();
     OutboundSyncManager manager = OutboundSyncManagerImpl(
         dbSource: dataSource,
         ptpOutboundSyncEvent: PtpOutboundSyncEventImpl(dbSource: dataSource),
         paymentOutboundSyncEvent: PaymentOutboundSyncEventImpl(
             masterRepository: PTPMOMMasterDataRepositoryImpl(
                 dataSource:
-                    PTPMOMMasterDataDBSourceImpl(realm: sharedSL<Realm>())),
+                    PTPMOMMasterDataDBSourceImpl()),
             dbSource: dataSource));
     await manager.execute();
     // sendPort.send(true);

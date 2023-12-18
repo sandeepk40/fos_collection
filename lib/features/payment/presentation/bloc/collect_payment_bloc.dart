@@ -5,10 +5,8 @@ import "package:flutter/cupertino.dart";
 import 'package:meta/meta.dart';
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
-import "package:realm/realm.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
-import "../../../../injection_container.dart";
 import "../../../../network/network_service.dart";
 import "../../../allocated_accountsync/data/datasource/ptp_mom_master_data_db_source_impl.dart";
 import "../../../allocated_accountsync/data/repository_impl/record_ptp_master_data_repository_impl.dart";
@@ -55,7 +53,7 @@ class CollectPaymentBloc
         );
     this.masterDataRepository = masterDataRepository ??
         PTPMOMMasterDataRepositoryImpl(
-            dataSource: PTPMOMMasterDataDBSourceImpl(realm: sl<Realm>()));
+            dataSource: PTPMOMMasterDataDBSourceImpl());
   }
 
   FutureOr<void> _submitCollectPayment(SubmitCollectPaymentEvent event,
@@ -70,7 +68,7 @@ class CollectPaymentBloc
       final Result<CollectPaymentResponseModel> result =
           await paymentRepository.submitCollectPayment(paymentEntity);
       if (result is Success<CollectPaymentResponseModel>) {
-        masterDataRepository.updateReceiptNumbersAssigned(
+        await masterDataRepository.updateReceiptNumbersAssigned(
             receiptNumber: paymentEntity.paymentReceiptNumber ?? "");
         handleCollectPaymentSuccess(emit, result.data);
       } else if (result is Fail) {

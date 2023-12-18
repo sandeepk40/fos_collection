@@ -1,10 +1,8 @@
 import "package:fos_collection/features/record_ptp/data/model/record_ptp_idempotent_res_model.dart";
-import "package:realm/realm.dart";
 
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/utils/file_handler.dart";
-import "../../../../injection_container.dart";
 import "../../../account_details/data/datasource/remote/account_details_api.dart";
 import "../../../account_details/data/model/account_details_response_model.dart";
 import "../../../account_details/domain/entities/contact_address_entity.dart";
@@ -38,7 +36,7 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
         RecordPtpApi(CollectionNetworkClient().dio); //DioHelper.getDioClient()
     _accountDetailsApi =
         accountDetailsApi ?? AccountDetailsApi(CollectionNetworkClient().dio);
-    _dataSource = dataSource ?? OutboundSyncEventDBSourceImpl(realm: sl<Realm>());
+    _dataSource = dataSource ?? OutboundSyncEventDBSourceImpl();
     _fileHandler = fileHandler ?? FileHandler(fileSystem: FileSystem());
   }
 

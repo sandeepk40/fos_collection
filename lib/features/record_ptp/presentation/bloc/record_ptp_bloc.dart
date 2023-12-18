@@ -2,8 +2,6 @@ import "dart:async";
 import "package:bloc/bloc.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
-import "package:realm/realm.dart";
-import "../../../../injection_container.dart";
 import "../../../allocated_accountsync/data/datasource/ptp_mom_master_data_db_source_impl.dart";
 import "../../../hpa_search/domain/entities/hpa_search_entity.dart";
 import "../../../allocated_accounts/domain/entities/allocated_account_entity.dart" as Account;
@@ -83,7 +81,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     recordPtpMomEntity.isSendPaymentLinkStatus = isSendPaymentLinkStatus;
     masterDataRepository = masterDataRepositoryObj ??
         PTPMOMMasterDataRepositoryImpl(
-            dataSource: PTPMOMMasterDataDBSourceImpl(realm: sl<Realm>()));
+            dataSource: PTPMOMMasterDataDBSourceImpl());
     this.recordPtpMomRepository = recordPtpMomRepository ??
         RecordPtpMomRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),

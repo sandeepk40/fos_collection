@@ -198,9 +198,9 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
       switch (checkResponseStatus(response.status?.toLowerCase() ?? "")) {
         case APIStatus.success:
           var finOneList = response.data?.receiptNumbers?.finnOne ?? [];
-          dataSource.addAllFinnOneReceiptNo(allReceiptNo: finOneList);
+          await dataSource.addAllFinnOneReceiptNo(allReceiptNo: finOneList);
           var autoFinList = response.data?.receiptNumbers?.autoFin ?? [];
-          dataSource.addAllAutoFinReceiptNo(allReceiptNo: autoFinList);
+          await dataSource.addAllAutoFinReceiptNo(allReceiptNo: autoFinList);
           if ((accountType?.isEmpty ?? true) &&
               finOneList.isNotEmpty &&
               autoFinList.isNotEmpty) {
@@ -224,7 +224,7 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
   }
 
   @override
-  bool updateReceiptNumbersAssigned({required String receiptNumber}) {
+  Future<bool> updateReceiptNumbersAssigned({required String receiptNumber}) async {
     return dataSource.updateReceiptNumbersAssigned(receiptNumber: receiptNumber);
   }
 

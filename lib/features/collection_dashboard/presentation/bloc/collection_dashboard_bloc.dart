@@ -1,11 +1,9 @@
 import "package:equatable/equatable.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:network/utils/connectivity_info.dart";
-import "package:realm/realm.dart";
 import "package:storage/storage_manager.dart";
 
 import "../../../../core/constants/app_strings.dart";
-import "../../../../injection_container.dart";
 import "../../../allocated_accountsync/data/datasource/ptp_mom_master_data_db_source_impl.dart";
 import "../../../allocated_accountsync/data/repository_impl/allocated_accountsync_manager_impl.dart";
 import "../../../allocated_accountsync/data/repository_impl/allocated_accountsync_repository_impl.dart";
@@ -39,7 +37,7 @@ class CollectionDashboardBloc
             storage: Storage.localManager);
     this.ptpmomMasterDataRepository = ptpmomMasterDataRepository ??
         PTPMOMMasterDataRepositoryImpl(
-            dataSource: PTPMOMMasterDataDBSourceImpl(realm: sl<Realm>()));
+            dataSource: PTPMOMMasterDataDBSourceImpl());
     on<CollectionDashboardEvent>((event, emit) async {
       if (event is TabChangeEvent) {
         emit(state.copyWith(

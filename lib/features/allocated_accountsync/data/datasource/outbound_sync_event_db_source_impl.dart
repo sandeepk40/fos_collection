@@ -28,7 +28,21 @@ abstract class OutboundSyncEventDBSource {
 class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
   late Realm realm;
 
-  OutboundSyncEventDBSourceImpl({required this.realm});
+  OutboundSyncEventDBSourceImpl({Realm? realm}) {
+    this.realm = realm ??
+        Realm(Configuration.local(
+          [
+            OutboundSyncEventDB.schema,
+            RecordPtpDB.schema,
+            RecordPtpFileDB.schema,
+            CollectPaymentDB.schema,
+            CollectPaymentTransactionDB.schema,
+            CollectPaymentDenominationDB.schema,
+            CollectPaymentReceiptNoDB.schema,
+          ],
+          schemaVersion: databaseSchemaVersion,
+        ));
+  }
 
   @override
   bool deleteAllOutboundSyncEvent() {

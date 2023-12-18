@@ -170,9 +170,14 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
         dataSource.getAllAutoFinUnassignedReceiptNo();
     List<CollectPaymentReceiptNoDB> finnOneReceiptNos =
         dataSource.getAllFinnOneUnassignedReceiptNo();
+    var pendingAccountType = accountType;
     if (accountType?.isEmpty ?? true) {
       if (autoFinReceiptNos.length > 5 && finnOneReceiptNos.length > 5) {
         return Result.success(""); // pass which accountType you needed
+      } else if (autoFinReceiptNos.length <= 5) {
+        pendingAccountType = DatabaseConstants.autoFin;
+      } else if (finnOneReceiptNos.length <= 5) {
+        pendingAccountType = DatabaseConstants.finnOne;
       }
     } else if (accountType == DatabaseConstants.autoFin) {
       if (autoFinReceiptNos.length > 5) {
@@ -189,7 +194,7 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
     }
     try {
       ReceiptNumberResponseModel response =
-          await _ptpMomMasterDataApi.getReceiptNumbers(accountType: accountType);
+          await _ptpMomMasterDataApi.getReceiptNumbers(accountType: pendingAccountType);
       switch (checkResponseStatus(response.status?.toLowerCase() ?? "")) {
         case APIStatus.success:
           var finOneList = response.data?.receiptNumbers?.finnOne ?? [];

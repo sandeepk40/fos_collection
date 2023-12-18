@@ -48,7 +48,7 @@ class CollectionDashboardBloc
     });
 
     on<StartAccountSyncEvent>((event, emit) async {
-      sl<IsolateOutboundSyncManager>().executeOutbound();
+      // sl<IsolateOutboundSyncManager>().executeOutbound();
 
       if (!await this.connectivityInfo.isConnected()) {
         emit(state.copyWith(

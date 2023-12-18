@@ -30,6 +30,7 @@ class CollectPaymentRequestMapper {
   static String chequeDate = "chequeDate";
   static String ifscCode = "ifscCode";
   static String bankName = "bankName";
+  static String receiptNo = "receiptNo";
   static String branchName = "branchName";
   static String ddNumber = "ddNumber";
   static String ddDate = "ddDate";
@@ -95,9 +96,9 @@ class CollectPaymentRequestMapper {
     }
     collectPaymentMap[totalTransactionAmount] =
         paymentEntity.totalTransactionAmount;
+    collectPaymentMap[receiptNo] = paymentEntity.paymentReceiptNumber;
     return collectPaymentMap;
   }
-
 
   Future<Map<String, dynamic>> toJsonFromOffline(
       {required CollectPaymentDB dbModel, required String receiptNo}) async {

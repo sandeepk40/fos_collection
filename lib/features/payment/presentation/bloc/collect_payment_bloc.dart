@@ -7,9 +7,13 @@ import "package:flutter/cupertino.dart";
 import 'package:meta/meta.dart';
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
+import "package:realm/realm.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
+import "../../../../injection_container.dart";
 import "../../../../network/network_service.dart";
+import "../../../allocated_accountsync/data/datasource/ptp_mom_master_data_db_source_impl.dart";
+import "../../../allocated_accountsync/data/repository_impl/record_ptp_master_data_repository_impl.dart";
 import "../../../allocated_accountsync/domain/repository/ptp_mom_master_data_repository.dart";
 import "../../../record_ptp/domain/entities/record_ptp_entity.dart";
 import "../../../record_ptp/domain/repositories/record_ptp_repository.dart";
@@ -31,11 +35,12 @@ class CollectPaymentBloc
   late CollectionPaymentEntity paymentEntity;
 
   late PaymentRepository paymentRepository;
+  late PTPMOMMasterDataRepository masterDataRepository;
   bool isValidIfsc = false;
 
   CollectPaymentBloc(RecordPtpEntity recordPtpMomEntity,
       {RecordPtpRepository? recordPtpMomRepository,
-      PTPMOMMasterDataRepository? masterDataRepositoryObj,
+      PTPMOMMasterDataRepository? masterDataRepository,
       PaymentRepository? paymentRepository})
       : super(CollectPaymentDataState()) {
     paymentEntity =
@@ -50,17 +55,29 @@ class CollectPaymentBloc
           networkInfo: NetworkConnectivityInfo(),
           paymentApi: CollectPaymentApi(CollectionNetworkClient().dio),
         );
+    this.masterDataRepository = masterDataRepository ??
+        PTPMOMMasterDataRepositoryImpl(
+            dataSource: PTPMOMMasterDataDBSourceImpl(realm: sl<Realm>()));
   }
 
   FutureOr<void> _submitCollectPayment(SubmitCollectPaymentEvent event,
       Emitter<CollectPaymentDataState> emit) async {
     emit(state.copyWith(showLoader: true, succesAlert: false, showMessage: ""));
-    final Result<CollectPaymentResponseModel> result =
-        await paymentRepository.submitCollectPayment("", paymentEntity);
-    if (result is Success<CollectPaymentResponseModel>) {
-      handleCollectPaymentSuccess(emit, result.data);
-    } else if (result is Fail) {
-      handleCollectPaymentFailure(emit, result as Fail);
+    Result<String> receiptNumberResult =
+        await masterDataRepository.getReceiptNumbers(
+            accountType:
+                paymentEntity.recordPtpEntity.hpaSearchEntity?.accountType);
+    if (receiptNumberResult is Success<String>) {
+      paymentEntity.paymentReceiptNumber = receiptNumberResult.data;
+      final Result<CollectPaymentResponseModel> result =
+          await paymentRepository.submitCollectPayment(paymentEntity);
+      if (result is Success<CollectPaymentResponseModel>) {
+        handleCollectPaymentSuccess(emit, result.data);
+      } else if (result is Fail) {
+        handleCollectPaymentFailure(emit, result as Fail);
+      }
+    } else if (receiptNumberResult is Fail) {
+      handleCollectPaymentFailure(emit, receiptNumberResult as Fail);
     }
   }
 
@@ -79,12 +96,14 @@ class CollectPaymentBloc
 
   FutureOr<void> _searchIfscCode(
       SearchIfscCodeEvent event, Emitter<CollectPaymentDataState> emit) async {
-    final String result =
+    final String bankName =
         await paymentRepository.getBankNameMasterResponse(event.ifscCode);
-    if (result.isNotEmpty) {
+    final String branchName =
+        await paymentRepository.getBranchNameMasterResponse(event.ifscCode);
+    if (bankName.isNotEmpty) {
       isValidIfsc = true;
-      paymentEntity.bankName = result;
-      paymentEntity.branchName = result;
+      paymentEntity.bankName = bankName;
+      paymentEntity.branchName = branchName;
     } else {
       isValidIfsc = false;
     }

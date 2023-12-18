@@ -157,9 +157,9 @@ class AccountsListSearchWidget extends StatelessWidget {
             openingDPD: listAccounts[index].openingDPD,
             currentDPD: listAccounts[index].currentDPD,
             lastEmiDate: listAccounts[index].lastEmiDate,
-            caseType: listAccounts[index].caseType,
+            caseType: listAccounts[index].caseType!,
             riskRatingText: listAccounts[index].riskRatingText,
-            riskRatingColor: listAccounts[index].riskRatingColor,
+            riskRatingColor: listAccounts[index].riskRatingColor!,
             key: const ValueKey("k_home_screen_search_account_card"),
             onTapCard: () {
               if (listAccounts[index].allocatedUser != null &&
@@ -169,7 +169,9 @@ class AccountsListSearchWidget extends StatelessWidget {
               } else {
                 Navigator.push(context, MaterialPageRoute(builder: (context) {
                   return AccountDetailsScreen(
-                      hpaNumber: listAccounts[index].loanAccountNumber);
+                    hpaNumber: listAccounts[index].loanAccountNumber,
+                    contactNumbers: listAccounts[index].contactNumberList ?? [],
+                  );
                 }));
               }
             },

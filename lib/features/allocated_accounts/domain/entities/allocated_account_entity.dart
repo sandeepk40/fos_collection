@@ -1,6 +1,7 @@
 import "package:equatable/equatable.dart";
 import "package:flutter/material.dart";
 import "../../../../core/collection_enums.dart";
+import '../../../../core/entity/contact_number_entity.dart';
 
 class AllocatedAccountDataEntity {
   final List<AllocatedAccountEntity> allocatedAccounts;
@@ -11,19 +12,19 @@ class AllocatedAccountDataEntity {
 
 class AllocatedAccountEntity with EquatableMixin {
   AllocatedAccountEntity(
-      {required this.accountName,
-      required this.loanAccountNumber,
-      required this.amount,
+      {this.accountName = "",
+      this.loanAccountNumber = "",
+      this.amount = "",
       this.currentDemand,
       this.riskType,
-      required this.dDate,
-      required this.ccReferred,
+      this.dDate = "",
+      this.ccReferred = false,
       this.openingDPD,
       this.currentDPD,
       this.lastEmiDate,
-      required this.caseType,
-      required this.riskRatingText,
-      required this.riskRatingColor,
+      this.caseType,
+      this.riskRatingText = "",
+      this.riskRatingColor,
       this.allocatedUser,
       this.vehicleRegNumber,
       this.legalInitiated,
@@ -34,8 +35,8 @@ class AllocatedAccountEntity with EquatableMixin {
       this.customerName,
       this.repoStatus,
       this.totalOverdue,
-      this.contactNumberList,
-      this.contactAddressList});
+      this.contactNumberList = const [],
+      this.contactAddressList = const []});
 
   final String accountName;
   final String loanAccountNumber;
@@ -46,10 +47,10 @@ class AllocatedAccountEntity with EquatableMixin {
   final String? openingDPD;
   final String? currentDPD;
   final RiskType? riskType;
-  final CaseType caseType;
+  final CaseType? caseType;
   final bool ccReferred;
   final String riskRatingText;
-  final Color riskRatingColor;
+  final Color? riskRatingColor;
   final bool? allocatedUser;
   final String? vehicleRegNumber;
   final bool? legalInitiated;
@@ -62,6 +63,60 @@ class AllocatedAccountEntity with EquatableMixin {
   final double? totalOverdue;
   final List<ContactNumberEntity>? contactNumberList;
   final List<ContactAddressEntity>? contactAddressList;
+
+  AllocatedAccountEntity copyWith(
+      {String? accountName,
+      String? loanAccountNumber,
+      String? amount,
+      String? currentDemand,
+      String? lastEmiDate,
+      String? dDate,
+      String? openingDPD,
+      String? currentDPD,
+      RiskType? riskType,
+      CaseType? caseType,
+      bool? ccReferred,
+      String? riskRatingText,
+      Color? riskRatingColor,
+      bool? allocatedUser,
+      String? vehicleRegNumber,
+      bool? legalInitiated,
+      String? lineOfBusiness,
+      String? contractStatus,
+      String? clusterId,
+      String? customerEmail,
+      String? customerName,
+      String? repoStatus,
+      double? totalOverdue,
+      List<ContactNumberEntity>? contactNumberList,
+      List<ContactAddressEntity>? contactAddressList}) {
+    return AllocatedAccountEntity(
+        accountName: accountName ?? this.accountName,
+        loanAccountNumber: loanAccountNumber ?? this.loanAccountNumber,
+        amount: amount ?? this.amount,
+        currentDemand: currentDemand ?? this.currentDemand,
+        lastEmiDate: lastEmiDate ?? this.lastEmiDate,
+        dDate: dDate ?? this.dDate,
+        openingDPD: openingDPD ?? this.openingDPD,
+        currentDPD: currentDPD ?? this.currentDPD,
+        riskType: riskType ?? this.riskType,
+        caseType: caseType ?? this.caseType,
+        ccReferred: ccReferred ?? this.ccReferred,
+        riskRatingText: riskRatingText ?? this.riskRatingText,
+        riskRatingColor: riskRatingColor ?? this.riskRatingColor,
+        allocatedUser: allocatedUser ?? this.allocatedUser,
+        vehicleRegNumber: vehicleRegNumber ?? this.vehicleRegNumber,
+        legalInitiated: legalInitiated ?? this.legalInitiated,
+        lineOfBusiness: lineOfBusiness ?? this.lineOfBusiness,
+        contractStatus: contractStatus ?? this.contractStatus,
+        clusterId: clusterId ?? this.clusterId,
+        customerEmail: customerEmail ?? this.customerEmail,
+        customerName: customerName ?? this.customerName,
+        repoStatus: repoStatus ?? this.repoStatus,
+        totalOverdue: totalOverdue ?? this.totalOverdue,
+        contactNumberList: contactNumberList ?? this.contactNumberList,
+        contactAddressList: contactAddressList ?? this.contactAddressList);
+  }
 
   @override
   // TODO: implement props
@@ -91,27 +146,6 @@ class AllocatedAccountEntity with EquatableMixin {
         repoStatus,
         totalOverdue,
         contactAddressList
-      ];
-}
-
-class ContactNumberEntity with EquatableMixin {
-  final int? primaryBorrowerContactNumberId;
-  final String? primaryBorrowerContactNumberType;
-  final String? contactNumber;
-  final bool? invalidContactNumber;
-
-  ContactNumberEntity(
-      {this.primaryBorrowerContactNumberId,
-      this.primaryBorrowerContactNumberType,
-      this.contactNumber,
-      this.invalidContactNumber});
-
-  @override
-  List<Object?> get props => [
-        primaryBorrowerContactNumberId,
-        primaryBorrowerContactNumberType,
-        contactNumber,
-        invalidContactNumber
       ];
 }
 

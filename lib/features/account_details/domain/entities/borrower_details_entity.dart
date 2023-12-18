@@ -2,7 +2,7 @@ import "dart:collection";
 
 import "../../../../core/constants/app_strings.dart";
 import "contact_address_entity.dart";
-import "contact_number_entity.dart";
+import '../../../../core/entity/contact_number_entity.dart';
 import "../../presentation/ui/components/table_widget.dart";
 
 class BorrowerDetailsEntity {

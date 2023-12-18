@@ -1,8 +1,8 @@
-
 import "../../../../core/collection_enums.dart";
 import "../../../../core/extensions/enum_extensions.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../../core/utils/date_time_helper.dart";
+import '../../../../core/entity/contact_number_entity.dart';
 import "../../allocated_accounts_constants.dart";
 import "../datasource/local/allocated_accounts_db_datasource.dart";
 import "../datasource/remote/allocated_account_api.dart";
@@ -140,12 +140,11 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             contactNumberList: account.contactNumberDBList
                 .map(
                   (e) => ContactNumberEntity(
-                      primaryBorrowerContactNumberId:
-                          e.primaryBorrowerContactNumberId,
-                      primaryBorrowerContactNumberType:
-                          e.primaryBorrowerContactNumberType,
-                      contactNumber: e.contactNumber,
-                      invalidContactNumber: e.invalidContactNumber),
+                    id: e.primaryBorrowerContactNumberId,
+                    type: e.primaryBorrowerContactNumberType,
+                    isContactNumberValid: e.invalidContactNumber ?? true,
+                    phoneNumber: e.contactNumber,
+                  ),
                 )
                 .toList(),
             contactAddressList: account.contactAddressDBList
@@ -208,13 +207,14 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                 CommonUtils.getRiskType(account.riskRating ?? "").riskTypeColor,
             allocatedUser: account.allocatedUser,
             contactNumberList: account.contactNumberList
-                ?.map((e) => ContactNumberEntity(
-                    primaryBorrowerContactNumberId:
-                        e.primaryBorrowerContactNumberId,
-                    primaryBorrowerContactNumberType:
-                        e.primaryBorrowerContactNumberType,
-                    contactNumber: e.contactNumber,
-                    invalidContactNumber: e.invalidContactNumber))
+                ?.map(
+                  (e) => ContactNumberEntity(
+                    id: e.primaryBorrowerContactNumberId,
+                    type: e.primaryBorrowerContactNumberType,
+                    isContactNumberValid: e.invalidContactNumber ?? true,
+                    phoneNumber: e.contactNumber,
+                  ),
+                )
                 .toList()))
         .toList();
   }

@@ -386,5 +386,17 @@ const String kJPGFormats = ".jpg, .jpeg";
 const String kPNGFormats = ".png";
 const String kTiffFormats = ".tiff";
 
+const String kPDF = "PDF";
+const String kTIFF = "TIFF";
+
+const String kUnsupportedFormat = "Unsupported Format,$kAcceptedFormats$kPdfFormats, $kJPGFormats, $kPdfFormats, $kTiffFormats";
+const String kVideoMime = "video/mp4";
+const String kTextMime = "text/plain";
+const String kImageMime = "image/jpeg";
+const String kPNGMime = "image/png";
+const String kTIFFMime = "image/tiff";
+const String kPDFMime = "application/pdf";
+const String kDeleteDialog = "Do you want to delete this item?";
+
 
 

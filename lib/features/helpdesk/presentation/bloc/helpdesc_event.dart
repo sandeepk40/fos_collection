@@ -17,6 +17,12 @@ class SetSelectedIssue extends HelpDescEvent {
   @override
   List<Object?> get props => [selectedIssue,selectedIndex];
 }
+class UpdateComment extends HelpDescEvent {
+  String comments;
+  UpdateComment(this.comments);
+  @override
+  List<Object?> get props => [comments];
+}
 class SetSelectedSubIssue extends HelpDescEvent {
   String selectedSubIssue;
   SetSelectedSubIssue(this.selectedSubIssue);
@@ -35,4 +41,9 @@ class RemovedMediaItem extends HelpDescEvent {
   RemovedMediaItem(this.index,this.fileList);
   @override
   List<Object?> get props => [index,fileList];
+}
+class SubmitEvent extends HelpDescEvent {
+  SubmitEvent();
+  @override
+  List<Object?> get props => [];
 }

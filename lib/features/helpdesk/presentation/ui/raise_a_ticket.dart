@@ -1,21 +1,19 @@
-import "dart:io";
 
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
+import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:dls/colors/app_color.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:flutter_pdfview/flutter_pdfview.dart";
 import "package:image_picker/image_picker.dart";
 
-import "../../../../core/constants/app_colors.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
-import "../../../account_details/presentation/ui/components/custom_button.dart";
+import "../../../../core/extensions/context_extensions.dart";
 import "../../../record_ptp/presentation/ui/components/image_capture_component.dart";
 import "../../../record_ptp/presentation/ui/components/textarea_with_character_count.dart";
 import "../bloc/helpdesc_bloc.dart";
@@ -88,7 +86,8 @@ class RaiseATicketViewState extends State<RaiseATicketView> {
         ),
         body: SingleChildScrollView(
           child: BlocConsumer<HelpDescBloc, HelpDescState>(
-            listener: (context, state) {},
+            listener: (context, state) {
+            },
             builder: (context, state) {
               if (state is HelpDescLoadedState) {
                 return Padding(
@@ -150,7 +149,11 @@ class RaiseATicketViewState extends State<RaiseATicketView> {
                                     state.data.selectedSubIssue == otherIssue
                                         ? true
                                         : false,
-                                onSelected: (selectedValue) {},
+                                onSelected: (selectedValue) {
+                                  context
+                                      .read<HelpDescBloc>()
+                                      .add(UpdateComment(selectedValue));
+                                },
                               ),
                               Divider(
                                 height: Constants.kSize10,
@@ -166,8 +169,12 @@ class RaiseATicketViewState extends State<RaiseATicketView> {
                                 toolTiptext: kInsuranceImageToolTip,
                                 subTitle: kCaptureAdditionalImages,
                                 onCaptureSuccess: (imageList) {
-                                  if (kDebugMode) {
-                                    print(imageList.length);
+                                  for (var element in imageList) {
+                                    if(element.mimeType == kVideoMime || element.mimeType == kTextMime){
+                                      imageList.remove(element);
+                                      context
+                                          .showSnackBarView(kUnsupportedFormat);
+                                    }
                                   }
                                   context
                                       .read<HelpDescBloc>()
@@ -189,17 +196,28 @@ class RaiseATicketViewState extends State<RaiseATicketView> {
                           ),
                         ),
                       ),
-                      SizedBox(
-                        width: double.infinity,
-                        child: CustomButton(
-                          borderColor: kLightGreyColor,
-                          label: kSubmit,
-                          style: TextStyle(
-                              color: context.getColor(AppColor.primary_white)),
-                          backgroundColor: MaterialStateColor.resolveWith(
-                              (states) =>
-                                  context.getColor(AppColor.primary_red)),
-                          onPressed: () {},
+                      Padding(
+                        padding: const EdgeInsets.only(
+                            left: Constants.kPadding20,
+                            right: Constants.kPadding20,
+                            bottom: Constants.kPadding20),
+                        child: BlocBuilder<HelpDescBloc, HelpDescState>(
+                          builder: (context, state) {
+                            bool? isShowSubmit;
+                            if (state is HelpDescLoadedState) {
+                              isShowSubmit = state.data.isSubmitEnabled;
+                            }
+                            return FilledButtonWidget(
+                              onButtonPress: isShowSubmit == true
+                                  ? () {
+                                context
+                                    .read<HelpDescBloc>()
+                                    .add(SubmitEvent());
+                              }
+                                  : null,
+                              title: kSubmit,
+                            );
+                          },
                         ),
                       ),
                     ],
@@ -240,6 +258,10 @@ class RaiseATicketViewState extends State<RaiseATicketView> {
     context
         .read<HelpDescBloc>()
         .add(RemovedMediaItem(index,files));
+  }
+
+  void onSubmit(){
+
   }
 
   @override

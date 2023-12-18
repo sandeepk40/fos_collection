@@ -1,7 +1,7 @@
 import "package:equatable/equatable.dart";
 import "package:flutter/material.dart";
 import "../../../../core/collection_enums.dart";
-import "../../../account_details/domain/entities/contact_number_entity.dart";
+import '../../../../core/entity/contact_number_entity.dart';
 
 class AllocatedAccountDataEntity {
   final List<AllocatedAccountEntity> allocatedAccounts;

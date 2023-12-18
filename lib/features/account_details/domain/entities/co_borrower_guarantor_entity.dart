@@ -2,7 +2,7 @@ import "dart:collection";
 
 import "../../../../core/constants/app_strings.dart";
 import "contact_address_entity.dart";
-import "contact_number_entity.dart";
+import '../../../../core/entity/contact_number_entity.dart';
 import "../../presentation/ui/components/table_widget.dart";
 
 class CoBorrowerEntity {
@@ -33,7 +33,9 @@ class CoBorrowerEntity {
 
   LinkedHashMap<String, List<TableCell>> getDetails(int index) {
     LinkedHashMap<String, List<TableCell>> borrowerTableData = LinkedHashMap();
-    borrowerTableData["${title ?? ""} $index"] = [TableCell(cellText: "", isHeader: true)];
+    borrowerTableData["${title ?? ""} $index"] = [
+      TableCell(cellText: "", isHeader: true)
+    ];
     borrowerTableData[kName] = [TableCell(cellText: name())];
     borrowerTableData[kPermanentAddress] = [
       TableCell(cellText: permanentAddress?.address() ?? "")

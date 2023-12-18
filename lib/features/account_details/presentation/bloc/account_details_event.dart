@@ -13,6 +13,11 @@ class GetAccountDetailsEvent extends AccountDetailsEvent {
   const GetAccountDetailsEvent({required this.accountDetailsRequestModel});
 }
 
+class GetInitialAccountDetailsEvent extends AccountDetailsEvent {
+  final List<ContactNumberEntity> listContactNumbers;
+  const GetInitialAccountDetailsEvent({required this.listContactNumbers});
+}
+
 class DecideOnlineCall extends AccountDetailsEvent {
   final BorrowerDetailsEntity? borrowerDetailsEntity;
   final ContactActionItemType? contactActionItemType;
@@ -37,11 +42,11 @@ class AccountAccordionExpandEvent extends AccountDetailsEvent {
   final AccAccordionType accordionType;
 
   const AccountAccordionExpandEvent(
-      {required this.isExpanded, required this.accordionIndex,required this.accordionType});
+      {required this.isExpanded,
+      required this.accordionIndex,
+      required this.accordionType});
 }
-
 
 class GetSOAPdfEvent extends AccountDetailsEvent {
   const GetSOAPdfEvent();
 }
-

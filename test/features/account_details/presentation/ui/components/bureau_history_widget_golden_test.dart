@@ -3,7 +3,7 @@ import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/bureau_history_entity.dart";
-import "package:fos_collection/features/account_details/domain/entities/contact_number_entity.dart";
+import 'package:fos_collection/core/entity/contact_number_entity.dart';
 import "package:fos_collection/features/account_details/presentation/ui/components/bureau_history_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 

@@ -4,7 +4,7 @@ import "package:bloc/bloc.dart";
 import "package:url_launcher/url_launcher.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
-import "../../../account_details/domain/entities/contact_number_entity.dart";
+import '../../../../core/entity/contact_number_entity.dart';
 import "../../../account_filter/data/datasource/local/allocated_accounts_filters_db_datasource.dart";
 import "../../../account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
 import "../../../account_filter/data/repository_imp/allocated_accounts_filters_repository_impl.dart";

@@ -2,6 +2,7 @@ import "dart:ffi";
 
 import "package:intl/intl.dart";
 import "../../../../core/collection_enums.dart";
+import "../../../../core/entity/contact_number_entity.dart";
 import "../models/allocated_account_db.dart";
 import "../../domain/entities/allocated_account_offline_entity.dart";
 import "../models/allocated_account_offline_resp.dart";
@@ -74,12 +75,10 @@ class AllocatedAccountOfflineEntityMapper {
                           .toList() ??
                       [],
                   contactNumberDBList: e?.contactNumberEntityList
-                          ?.map((e) => ContactNumberListDB(
-                              e.primaryBorrowerContactNumberId,
-                              primaryBorrowerContactNumberType:
-                                  e.primaryBorrowerContactNumberType,
-                              contactNumber: e.contactNumber,
-                              invalidContactNumber: e.invalidContactNumber))
+                          ?.map((e) => ContactNumberListDB(e.id,
+                              primaryBorrowerContactNumberType: e.type,
+                              contactNumber: e.phoneNumber,
+                              invalidContactNumber: e.isContactNumberValid))
                           .toList() ??
                       [],
                 ))
@@ -157,12 +156,10 @@ class AllocatedAccountOfflineEntityMapper {
           totalOverdue: e?.totalOverdue,
           contactNumberEntityList: e?.contactNumberList
               ?.map((e) => ContactNumberEntity(
-                  primaryBorrowerContactNumberId:
-                      e.primaryBorrowerContactNumberId,
-                  primaryBorrowerContactNumberType:
-                      e.primaryBorrowerContactNumberType,
-                  contactNumber: e.contactNumber,
-                  invalidContactNumber: e.invalidContactNumber))
+                  id: e.primaryBorrowerContactNumberId,
+                  type: e.primaryBorrowerContactNumberType,
+                  phoneNumber: e.contactNumber,
+                  isContactNumberValid: e.invalidContactNumber))
               .toList(),
           contactAddressEntityList: e?.contactAddressList
               ?.map((e) => ContactAddressEntity(

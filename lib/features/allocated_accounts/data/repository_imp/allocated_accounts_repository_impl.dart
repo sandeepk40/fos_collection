@@ -2,7 +2,7 @@ import "../../../../core/collection_enums.dart";
 import "../../../../core/extensions/enum_extensions.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../../core/utils/date_time_helper.dart";
-import "../../../account_details/domain/entities/contact_number_entity.dart";
+import '../../../../core/entity/contact_number_entity.dart';
 import "../../allocated_accounts_constants.dart";
 import "../datasource/local/allocated_accounts_db_datasource.dart";
 import "../datasource/remote/allocated_account_api.dart";

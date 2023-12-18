@@ -7,7 +7,7 @@ import "package:fos_collection/features/account_details/domain/entities/account_
 import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/co_borrower_guarantor_entity.dart";
-import "package:fos_collection/features/account_details/domain/entities/contact_number_entity.dart";
+import 'package:fos_collection/core/entity/contact_number_entity.dart';
 import "package:fos_collection/features/account_details/domain/entities/customer_details_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/guarantor_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/payment_history_entity.dart";
@@ -214,7 +214,6 @@ void main() {
     mockPaymentHistoryRepository = MockPaymentHistoryRepository();
     mockOnlineCallRepository = MockOnlineCallRepository();
     accountDetailsBloc = AccountDetailsBloc(
-      contactNumberListEntity: listContactNumberEntity,
       accountDetailsRepo: mockAccountDetailsRepository,
       onlineCallRepo: mockOnlineCallRepository,
       paymentHistoryRepo: mockPaymentHistoryRepository,

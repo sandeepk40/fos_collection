@@ -3,7 +3,7 @@ import "dart:async";
 import "package:bloc/bloc.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/foundation.dart";
-import "package:fos_collection/features/account_details/domain/entities/contact_number_entity.dart";
+import 'package:fos_collection/core/entity/contact_number_entity.dart';
 import "package:url_launcher/url_launcher.dart";
 import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
@@ -43,8 +43,7 @@ class AccountDetailsBloc
   List<ContactNumberEntity> filterContactNumberListEntity = [];
 
   AccountDetailsBloc(
-      {required this.contactNumberListEntity,
-      AccountDetailsRepository? accountDetailsRepo,
+      {AccountDetailsRepository? accountDetailsRepo,
       PaymentHistoryRepository? paymentHistoryRepo,
       OnlineCallRepository? onlineCallRepo})
       : super(AccountDetailsInitialState()) {
@@ -62,11 +61,18 @@ class AccountDetailsBloc
             networkInfo: NetworkConnectivityInfo(),
             paymentHistoryApi:
                 PaymentHistoryApi(CollectionNetworkClient().dio));
+
+    on<GetInitialAccountDetailsEvent>(_getInitialAccountDetails);
     on<GetAccountDetailsEvent>(_getAccountDetails);
     on<AccountAccordionExpandEvent>(_onExpansionChanged);
     on<OnlineCallClickEvent>(_onlineCallClick);
     on<DecideOnlineCall>(_selectContactsForCall);
     on<noContactDetailsPresent>(_noContactDetailsPresent);
+  }
+
+  FutureOr<void> _getInitialAccountDetails(GetInitialAccountDetailsEvent event,
+      Emitter<AccountDetailsState> emit) async {
+    contactNumberListEntity = event.listContactNumbers;
   }
 
   FutureOr<void> _getAccountDetails(

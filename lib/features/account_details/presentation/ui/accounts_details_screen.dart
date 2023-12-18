@@ -8,16 +8,16 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../core/collection_enums.dart";
+import "../../../../core/components/contact_list_bottom_sheet.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
-import "../../../allocated_accounts/presentation/ui/components/contact_list_bottom_sheet.dart";
 import "../../../record_ptp/domain/entities/record_ptp_hpa_search_entity.dart";
 import "../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../../record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../data/model/account_details_request_model.dart";
 import "../../domain/entities/account_details_entity.dart";
 import "../../domain/entities/borrower_details_entity.dart";
-import "../../domain/entities/contact_number_entity.dart";
+import '../../../../core/entity/contact_number_entity.dart';
 import "../bloc/account_details_bloc.dart";
 import "components/account_details_accordions_widget.dart";
 import "components/borrower_contact_widget.dart";
@@ -26,22 +26,22 @@ import "components/wrong_single_contact_widget.dart";
 
 class AccountDetailsScreen extends StatelessWidget {
   final String hpaNumber;
-  final List<ContactNumberEntity> listContactNumber;
+  final List<ContactNumberEntity> contactNumbers;
 
   const AccountDetailsScreen(
-      {super.key, required this.hpaNumber, required this.listContactNumber});
+      {super.key, required this.hpaNumber, required this.contactNumbers});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) =>
-          AccountDetailsBloc(contactNumberListEntity: listContactNumber)
-            ..add(GetAccountDetailsEvent(
-                accountDetailsRequestModel:
-                    AccountDetailsRequestModel(hpaNumber: hpaNumber))),
+      create: (context) => AccountDetailsBloc()
+        ..add(GetInitialAccountDetailsEvent(listContactNumbers: contactNumbers))
+        ..add(GetAccountDetailsEvent(
+            accountDetailsRequestModel:
+                AccountDetailsRequestModel(hpaNumber: hpaNumber))),
       child: AccountDetailsView(
         hpaNumber: hpaNumber,
-        listContactNumber: listContactNumber,
+        listContactNumber: contactNumbers,
       ),
     );
   }

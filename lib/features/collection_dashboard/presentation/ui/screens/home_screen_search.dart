@@ -170,8 +170,7 @@ class AccountsListSearchWidget extends StatelessWidget {
                 Navigator.push(context, MaterialPageRoute(builder: (context) {
                   return AccountDetailsScreen(
                     hpaNumber: listAccounts[index].loanAccountNumber,
-                    listContactNumber:
-                        listAccounts[index].contactNumberList ?? [],
+                    contactNumbers: listAccounts[index].contactNumberList ?? [],
                   );
                 }));
               }

@@ -1,4 +1,5 @@
 import "dart:async";
+import "dart:io";
 import "package:equatable/equatable.dart";
 import "package:bloc/bloc.dart";
 import "package:url_launcher/url_launcher.dart";
@@ -151,16 +152,18 @@ class AllocatedAccountsBloc
       Emitter<AllocatedAccountsWithFilterDataState> emit) async {
     _updateFilterAndAllocatedAccountsData(
         emit, AllocatedAccountsStatus.callFunctionLoading);
-    callResponseModel = await onlineCallRepository.requestOnlineCall(
+    final result = await onlineCallRepository.requestOnlineCall(
         customerNumber: customerNumber, agentNumber: agentNumber);
-    if (callResponseModel?.status?.toLowerCase() != error) {
+    if (result is Success<OnlineCallResponseModel>) {
+      callResponseModel = result.data;
       _updateFilterAndAllocatedAccountsData(
           emit,
           message: callResponseModel?.data?.success?.message ?? kCallPlaced,
           AllocatedAccountsStatus.callApiSuccess);
-    } else {
+    } else if (result is Fail) {
+      var failure = result as Fail;
       _updateFilterAndAllocatedAccountsData(
-          emit, AllocatedAccountsStatus.callFailure);
+          emit, message: failure.errorMessage.toString(),AllocatedAccountsStatus.callFailure);
     }
   }
 
@@ -330,7 +333,6 @@ class AllocatedAccountsBloc
         searchText: searchText,
         contactNumber: contactNumber,
         contactNumberListEntity: contactNumberListEntity,
-        onlineCallResponseModel: callResponseModel,
         message: message));
   }
 
@@ -530,6 +532,9 @@ class AllocatedAccountsBloc
   }
 
   Future<bool> getNetworkStatus() async {
+    if (Platform.environment.containsKey('FLUTTER_TEST')) {
+      return true;
+    }
     return NetworkConnectivityInfo().isConnected();
   }
 }

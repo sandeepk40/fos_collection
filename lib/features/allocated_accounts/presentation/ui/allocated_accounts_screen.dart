@@ -122,7 +122,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
       if (state.status == AllocatedAccountsStatus.failure ||
           state.status == AllocatedAccountsStatus.callFailure) {
         context.showSnackBarView(
-            state.onlineCallResponseModel?.messages?.first ?? "Error");
+            state.message ?? "Error");
       }
       if (state.status == AllocatedAccountsStatus.noDataFound ||
           state.status == AllocatedAccountsStatus.callApiSuccess) {

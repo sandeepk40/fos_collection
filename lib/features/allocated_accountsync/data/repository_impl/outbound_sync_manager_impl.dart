@@ -1,10 +1,12 @@
 import "package:get_it/get_it.dart";
+import "package:realm/realm.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../injection_container.dart";
 import "../../domain/repository/outbound_sync_manager.dart";
 import "../datasource/outbound_sync_event_db_source_impl.dart";
 import "../models/outbound_sync_event_db.dart";
 import "../../domain/repository/outbound_sync_event.dart";
+import "../models/record_ptp_db.dart";
 import "payment_outbound_sync_event.dart";
 import "ptp_outbound_sync_event.dart";
 
@@ -26,8 +28,8 @@ class IsolateOutboundSyncManager {
 
   Future<void> executeOutboundStart(List<dynamic> args) async {
     // SendPort sendPort = args[1];
-    var slTemp = args[0] as GetIt;
-    OutboundSyncManager manager = slTemp<OutboundSyncManager>();
+    var sharedSL = args[0] as GetIt;
+    OutboundSyncManager manager = OutboundSyncManagerImpl(dbSource: OutboundSyncEventDBSourceImpl(realm: sharedSL<Realm>()));
     await manager.execute();
     // sendPort.send(true);
   }

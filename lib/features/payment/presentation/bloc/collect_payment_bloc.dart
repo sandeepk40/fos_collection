@@ -8,6 +8,7 @@ import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
+import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../network/network_service.dart";
 import "../../../allocated_accountsync/data/datasource/ptp_mom_master_data_db_source_impl.dart";
 import "../../../allocated_accountsync/data/repository_impl/record_ptp_master_data_repository_impl.dart";
@@ -219,6 +220,11 @@ class CollectPaymentBloc
       case CollectPaymentEnum.ifsc:
         {
           paymentEntity.ifsc = event.selectedFieldValue ?? "";
+          break;
+        }case CollectPaymentEnum.contact:
+        {
+          state.contactNumberEntity = event.contactNumberEntity;
+          paymentEntity.contactNumber = event?.contactNumberEntity?.phoneNumber;
           break;
         }
     }

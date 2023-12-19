@@ -10,16 +10,18 @@ class CollectPaymentFieldChangeEvent extends CollectPaymentEvent {
   final List<TransactionType>? transactionList;
   final CollectPaymentEnum? selectField;
   final String? selectedFieldValue;
+  final ContactNumberEntity? contactNumberEntity;
 
   CollectPaymentFieldChangeEvent(
       {this.selectField,
       this.selectedFieldValue,
       this.denominationList,
+      this.contactNumberEntity,
       this.transactionList});
 
   @override
   List<Object?> get props =>
-      [selectField, denominationList, transactionList, selectedFieldValue];
+      [selectField, denominationList, transactionList, selectedFieldValue,contactNumberEntity];
 }
 
 class TransactionListEvent extends CollectPaymentEvent {

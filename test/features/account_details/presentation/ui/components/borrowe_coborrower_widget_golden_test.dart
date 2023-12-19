@@ -119,7 +119,6 @@ void main() {
     } else {
       borrwerEntity = BorrowerDetailsEntity(
         borrowerTitle: "Basic Profile",
-        isIndividual: false,
         clusterId: "",
         entityName: "",
         constitution: "",

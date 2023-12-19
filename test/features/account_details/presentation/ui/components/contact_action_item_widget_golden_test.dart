@@ -26,7 +26,6 @@ void main() {
               onTap: (contactActionItemType) {},
               label: "Call",
               contactActionItemType: ContactActionItemType.call,
-              isEnable: true,
             ),
           ));
 

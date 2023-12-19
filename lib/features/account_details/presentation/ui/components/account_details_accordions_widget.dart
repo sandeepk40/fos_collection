@@ -6,7 +6,6 @@ import "linked_loan_details_widget.dart";
 import "loan_details_widget.dart";
 import "payment_history_widget.dart";
 import "vehicle_collateral_details_widget.dart";
-import "../../../../../core/collection_enums.dart";
 import "../../../domain/entities/accordion_entity.dart";
 import "../../../domain/entities/account_details_entity.dart";
 import "../../bloc/account_details_bloc.dart";
@@ -62,11 +61,11 @@ class AccountDetailsAccordionsWidget extends StatelessWidget {
         return BorrowerCoBorrowerWidget(entity: entity);
       case AccAccordionType.loanDetails:
         return LoanDetailsWidget(
-          accountDetailsEntity: entity,
+          loanDetailsEntity: entity.loanDetailsEntity,
         );
       case AccAccordionType.vehicleCollateralDetails:
         return VehicleCollateralDetailsWidget(
-          accountDetailsEntity: entity,
+          collateralDetailsEntity: entity.collateralDetailsEntity,
         );
       case AccAccordionType.linkedLoanDetails:
         return LinkedLoanDetailsWidget(accountDetailsEntity: entity);
@@ -74,13 +73,16 @@ class AccountDetailsAccordionsWidget extends StatelessWidget {
         // TODO: Handle this case.
         break;
       case AccAccordionType.paymentHistory:
-        return PaymentHistoryWidget(accountDetailsEntity: entity);
+        return PaymentHistoryWidget(
+          paymentHistoryEntity: entity.paymentHistoryEntity,
+          isOffline: entity.isOffline ?? false,
+        );
       case AccAccordionType.locationHistory:
         // TODO: Handle this case.
         break;
       case AccAccordionType.bureauHistory:
         return BureauHistoryWidget(
-          accountDetailsEntity: entity,
+          bureauHistoryEntity: entity.bureauHistoryEntity,
         );
     }
     return const SizedBox();

@@ -90,4 +90,38 @@ void main() {
     expect(find.byType(UnBatchedDepositionScreen), findsWidgets);
     expect(find.byType(CustomChipFilterListWidget), findsWidgets);
   });
+
+  // testWidgets("Un Batched list View with Data Manually",
+  //     (WidgetTester tester) async {
+  //   final page = UnBatchedDepositionScreen(onToggleButtonTapped: (_) {});
+  //   final MockUnBatchedDepositionSuccessApi mockUnBatchedDepositionSuccessApi =
+  //       MockUnBatchedDepositionSuccessApi();
+  //   depositionRepositoryImpl = DepositionRepositoryImpl(
+  //     networkInfo: mockNetworkConnectivityInfo,
+  //     unBatchedDepositionApi: mockUnBatchedDepositionSuccessApi,
+  //   );
+  //   final DepositionBloc depositionBloc =
+  //       DepositionBloc(depositionRepositoryImpl);
+  //
+  //   try {
+  //     // arrange
+  //     mocktail
+  //         .when(() => depositionBloc.state)
+  //         .thenReturn(DepositionDataState());
+  //     //act
+  //     await tester.pumpWidget(makeTestableWidget(
+  //       child: page,
+  //       bloc: depositionBloc,
+  //     ));
+  //   } catch (e) {
+  //     debugPrint(e.toString());
+  //   }
+  //   // assert
+  //   expect(find.byKey(const Key("view_pay_in_slip_screen_scaffold")),
+  //       findsOneWidget);
+  //   expect(find.byKey(const Key("view_pay_in_slip_screen_chip_filter")),
+  //       findsOneWidget);
+  //   expect(find.byKey(const Key("view_pay_in_slip_screen_loading_indicator")),
+  //       findsOneWidget);
+  // });
 }

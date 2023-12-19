@@ -1,8 +1,8 @@
-import "package:fos_collection/core/constants/app_strings.dart";
-import "package:fos_collection/features/account_details/data/datasource/remote/payment_history_api.dart";
-import "package:fos_collection/features/account_details/data/model/payment_history_response_model.dart";
-import "package:fos_collection/features/account_details/domain/repositories/payment_history_repository.dart";
-import "package:fos_collection/network/network_service.dart";
+import "../../../../core/constants/app_strings.dart";
+import "../datasource/remote/payment_history_api.dart";
+import "../model/payment_history_response_model.dart";
+import "../../domain/repositories/payment_history_repository.dart";
+import "../../../../network/network_service.dart";
 import "package:network/utils/connectivity_info.dart";
 
 import "../../domain/entities/payment_history_entity.dart";
@@ -14,9 +14,8 @@ class PaymentHistoryRepositoryImpl extends PaymentHistoryRepository {
 
   PaymentHistoryRepositoryImpl(
       {required this.networkInfo,
-      required PaymentHistoryApi paymentHistoryApi}) {
-    _paymentHistoryApi =
-        paymentHistoryApi ?? PaymentHistoryApi(CollectionNetworkClient().dio);
+      required PaymentHistoryApi? paymentHistoryApi}) {
+    _paymentHistoryApi = paymentHistoryApi ?? PaymentHistoryApi(CollectionNetworkClient().dio);
   }
 
   @override

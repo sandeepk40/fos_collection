@@ -2,7 +2,6 @@ import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/account_details/data/model/account_details_request_model.dart";
-import "package:fos_collection/features/account_details/data/model/payment_history_request_model.dart";
 import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
@@ -40,8 +39,7 @@ void main() {
 
   AccountDetailsRequestModel accountDetailsRequestModel =
       AccountDetailsRequestModel(hpaNumber: "12345");
-  PaymentHistoryRequestModel paymentHistoryRequestModel =
-      PaymentHistoryRequestModel(hpaNumber: "12345");
+
   String hpaNo = "12345";
   PaymentHistoryEntity paymentHistoryEntity = PaymentHistoryEntity(
       currentNACHMandateStatus: "Inactive",
@@ -176,7 +174,6 @@ void main() {
     } else {
       borrowerEntity = BorrowerDetailsEntity(
         borrowerTitle: "Basic Profile",
-        isIndividual: false,
         clusterId: "",
         entityName: "",
         constitution: "",
@@ -199,7 +196,7 @@ void main() {
     CustomerDetailsEntity customerDetailsEntity = CustomerDetailsEntity();
     customerDetailsEntity = customerDetailsEntity.copyWith(
         contactActionItemModelList:
-            customerDetailsEntity.getContactActionItems(isOffline: false));
+            customerDetailsEntity.getContactActionItems());
     entity = entity.copyWith(
         isOffline: false,
         customerDetailsEntity: customerDetailsEntity,
@@ -243,7 +240,7 @@ void main() {
     });
 
     test(
-        'emits AccountDetailsCompletedState when GetAccountDetailsEvent is added',
+        "emits AccountDetailsCompletedState when GetAccountDetailsEvent is added",
         () async {
       when(() => mockAccountDetailsRepository.fetchAccountDetails(
               accountDetailsRequestModel: accountDetailsRequestModel))
@@ -278,8 +275,8 @@ void main() {
     });
 
     test(
-        'emits AccountDetailsCompletedState when AccountAccordionExpandEvent '
-        ' with is Expanded true is added', () async {
+        "emits AccountDetailsCompletedState when AccountAccordionExpandEvent "
+        " with is Expanded true is added", () async {
       accountDetailsEntity.accordionsEntity![0] =
           accountDetailsEntity.accordionsEntity![0].copyWith(isExpanded: true);
       accountDetailsBloc.accountDetailsEntity = accountDetailsEntity;
@@ -296,8 +293,8 @@ void main() {
     });
 
     test(
-        'emits AccountDetailsCompletedState when AccountAccordionExpandEvent '
-        ' with is Expanded false is added', () {
+        "emits AccountDetailsCompletedState when AccountAccordionExpandEvent "
+        " with is Expanded false is added", () {
       accountDetailsEntity.accordionsEntity![0] =
           accountDetailsEntity.accordionsEntity![0].copyWith(isExpanded: false);
       accountDetailsBloc.accountDetailsEntity = accountDetailsEntity;
@@ -313,9 +310,9 @@ void main() {
     });
 
     test(
-        'emits AccountDetailsCompletedState when AccountAccordionExpandEvent '
-        'with is Expanded true and AccAccordionType paymentHistory is added '
-        'with fetchPaymentHistory success response', () async {
+        "emits AccountDetailsCompletedState when AccountAccordionExpandEvent "
+        "with is Expanded true and AccAccordionType paymentHistory is added "
+        "with fetchPaymentHistory success response", () async {
       accountDetailsEntity.accordionsEntity![5] =
           accountDetailsEntity.accordionsEntity![5].copyWith(isExpanded: true);
       accountDetailsBloc.accountDetailsEntity = accountDetailsEntity;
@@ -341,9 +338,9 @@ void main() {
     });
 
     test(
-        'emits AccountDetailsCompletedState when AccountAccordionExpandEvent '
-        'with is Expanded true and AccAccordionType paymentHistory is added '
-        'with fetchPaymentHistory failure response', () async {
+        "emits AccountDetailsCompletedState when AccountAccordionExpandEvent "
+        "with is Expanded true and AccAccordionType paymentHistory is added "
+        "with fetchPaymentHistory failure response", () async {
       accountDetailsEntity.accordionsEntity![5] =
           accountDetailsEntity.accordionsEntity![5].copyWith(isExpanded: true);
       accountDetailsBloc.accountDetailsEntity = accountDetailsEntity;

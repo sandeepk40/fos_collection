@@ -100,7 +100,7 @@ class CustomerDetailsWidget extends StatelessWidget {
                         onActionTap!(ContactActionItemType.recordPTPMOM);
                         break;
                       case ContactActionItemType.collectPayment:
-                        // TODO: Handle this case.
+                        onActionTap!(ContactActionItemType.collectPayment);
                         break;
                       case ContactActionItemType.paymentLink:
                         onActionTap!(ContactActionItemType.paymentLink);

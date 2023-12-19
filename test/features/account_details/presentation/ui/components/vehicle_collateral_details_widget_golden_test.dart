@@ -11,10 +11,10 @@ void main() {
   setUp(
     () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},
   );
-  AccountDetailsEntity getVehicleDetails() {
+  CollateralDetailsEntity? getVehicleDetails() {
     AccountDetailsEntity entity = AccountDetailsEntity(
         collateralDetailsEntity: CollateralDetailsEntity());
-    return entity;
+    return entity.collateralDetailsEntity;
   }
 
   testGoldens(
@@ -23,7 +23,7 @@ void main() {
       builder.addScenario(
         "Vehicle/Collateral",
         VehicleCollateralDetailsWidget(
-          accountDetailsEntity: getVehicleDetails(),
+          collateralDetailsEntity: getVehicleDetails(),
         ),
       );
       await tester.pumpWidgetBuilder(builder.build(),

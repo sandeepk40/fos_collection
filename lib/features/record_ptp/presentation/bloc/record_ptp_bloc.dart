@@ -62,6 +62,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     RecordPtpRepository? recordPtpMomRepository,
     RecordPtpHpaSearchEntity? hpaNumberSearchEntity,
     bool? isSendPaymentLinkStatus,
+    bool? isCollectPaymentStatus,
     PTPMOMMasterDataRepository? masterDataRepositoryObj,
     this.isHpaEnable = false,
     this.prefilledHpaNumber = "",
@@ -74,6 +75,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           hpaNumberSearchEntity.contactAddressEntity ?? [];
     }
     recordPtpMomEntity.isSendPaymentLinkStatus = isSendPaymentLinkStatus;
+    recordPtpMomEntity.isCollectPaymentStatus = isCollectPaymentStatus;
     masterDataRepository =
         masterDataRepositoryObj ?? PTPMOMMasterDataRepositoryImpl();
     this.recordPtpMomRepository = recordPtpMomRepository ??
@@ -100,6 +102,16 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       recordPtpMomEntity.selectedVehicleSeenOption = "";
       recordPtpMomEntity.dispositionEntities =
           result.data.dispositionDataEntity;
+      if (recordPtpMomEntity.isCollectPaymentStatus ?? false) {
+        recordPtpMomEntity.selectModeOfContact = kVisit;
+        recordPtpMomEntity.isModeOfContactEnable = false;
+        DispositionDataOfflineModelEntity? selectedValue;
+        try {
+          selectedValue = recordPtpMomEntity.dispositionEntities
+              .firstWhere((element) => element.name == kCollectPayment);
+        } catch (_) {}
+        recordPtpMomEntity.selectDispositionEntity = selectedValue;
+      }
       _updateUIBasedOnFields(emit);
     } else if (result is Fail) {
       emit(state.copyWith(showLoader: false));
@@ -816,6 +828,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       ptpDateList: ptpDateList ?? _getPTPDateList(),
       calenderDate: recordPtpMomEntity.calenderDate,
       isSendPaymentLinkStatus: recordPtpMomEntity.isSendPaymentLinkStatus,
+      isModeOfContactEnable: recordPtpMomEntity.isModeOfContactEnable,
+      isCollectPaymentStatus: recordPtpMomEntity.isCollectPaymentStatus,
     );
   }
 }

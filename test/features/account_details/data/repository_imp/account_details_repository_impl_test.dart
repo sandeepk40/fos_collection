@@ -11,6 +11,7 @@ import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/co_borrower_guarantor_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/guarantor_entity.dart";
+import "package:fos_collection/features/allocated_accounts/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "package:fos_collection/features/allocated_accounts/data/datasource/remote/online_call_api.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/repository/models/result.dart";
@@ -28,6 +29,9 @@ class MockPaymentHistoryApi extends Mock implements PaymentHistoryApi {
   MockPaymentHistoryApi(MockDio mockDio);
 }
 
+class MockAllocatedAccountsDbDataSourceImpl extends Mock
+    implements AllocatedAccountsDbDataSourceImpl {}
+
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {}
 
@@ -38,6 +42,7 @@ void main() {
   late AccountDetailsRepositoryImpl accountDetailsRepositoryImpl;
   late PaymentHistoryRepositoryImpl paymentHistoryRepositoryImpl;
   late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
+  late MockAllocatedAccountsDbDataSourceImpl mockAllocatedAccountsDbDataSource;
   late MockDio mockDio;
   late MockPaymentHistoryApi mockPaymentHistoryApi;
   String hpaNo = "1234";
@@ -46,17 +51,17 @@ void main() {
         mockDio = MockDio(),
         mockAccountDetailsApi = MockAccountDetailsApi(mockDio),
         mockPaymentHistoryApi = MockPaymentHistoryApi(mockDio),
-
-    mockNetworkConnectivityInfo = MockNetworkConnectivityInfo(),
+        mockAllocatedAccountsDbDataSource =
+            MockAllocatedAccountsDbDataSourceImpl(),
+        mockNetworkConnectivityInfo = MockNetworkConnectivityInfo(),
         accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
           networkInfo: mockNetworkConnectivityInfo,
           accountDetailsApi: mockAccountDetailsApi,
-
-          ),
-
+        ),
         paymentHistoryRepositoryImpl = PaymentHistoryRepositoryImpl(
             networkInfo: mockNetworkConnectivityInfo,
-            paymentHistoryApi: mockPaymentHistoryApi)
+            paymentHistoryApi: mockPaymentHistoryApi,
+            accountListingDbDataSource: mockAllocatedAccountsDbDataSource)
       });
 
   group("Account Details", () {
@@ -80,7 +85,6 @@ void main() {
 
     listOfCoBorrower.add(coBorrowerGuarantorEntity);
     listOfGuarantor.add(guarantorEntity);
-
 
     test("Network Status when connected", () async {
       // Stub the `sound` method.
@@ -158,9 +162,7 @@ void main() {
                     addressLine2: "",
                     addressLine1: "")
               ]),
-          linkedLoanDetails: [
-            LinkedLoanDetails()
-          ],
+          linkedLoanDetails: [LinkedLoanDetails()],
           loanDetails: LoanDetails(
             loanAccountNumber: "",
             aic: 0.0,
@@ -194,9 +196,7 @@ void main() {
             peakAgeing: 0,
             totalOverdue: 0.0,
             vehicleReleaseCharges: 0.0,
-            repaymentSchedule: [
-              RepaymentSchedule()
-            ],
+            repaymentSchedule: [RepaymentSchedule()],
           ),
           vehicleDetails: VehicleDetails(
               rcUpdated: true,

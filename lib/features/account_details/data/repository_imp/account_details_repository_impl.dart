@@ -3,7 +3,7 @@ import "../../domain/entities/collateral_details_entity.dart";
 import "../../domain/entities/repayment_schedule_entity.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../domain/entities/bureau_history_entity.dart";
-import "../../domain/entities/contact_number_entity.dart";
+import '../../../../core/entity/contact_number_entity.dart';
 import "../../domain/entities/guarantor_entity.dart";
 import "../../domain/entities/linked_loan_entity.dart";
 import "../../domain/entities/loan_details_entity.dart";
@@ -24,7 +24,8 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
   late final AccountDetailsApi _accountDetailsApi;
 
   AccountDetailsRepositoryImpl(
-      {required this.networkInfo, AccountDetailsApi? accountDetailsApi}) {
+      {required this.networkInfo,
+      required AccountDetailsApi? accountDetailsApi}) {
     _accountDetailsApi =
         accountDetailsApi ?? AccountDetailsApi(CollectionNetworkClient().dio);
   }
@@ -64,177 +65,194 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
   AccountDetailsEntity mapAccountDetailsEntity(
       AccountDetailsData accountDetailsData) {
     return AccountDetailsEntity(
-        hpaNumber: accountDetailsData.loanAccountNumber,
-        isOffline: false,
-        customerDetailsEntity: CustomerDetailsEntity(
-            photo: accountDetailsData.primaryBorrower?.photo ?? "",
-            clusterId: accountDetailsData.primaryBorrower?.clusterId ?? "",
-            firstName: accountDetailsData.primaryBorrower?.firstName ?? "",
-            lastName: accountDetailsData.primaryBorrower?.lastName ?? "",
-            middleName: accountDetailsData.primaryBorrower?.middleName ?? ""),
-        borrowerDetailsEntity: borrower_details.BorrowerDetailsEntity(
-          contactAddress: accountDetailsData.primaryBorrower?.contactAddress
-              ?.map((e) => ContactAddressEntity(
-                  type: e.type,
-                  state: e.state,
-                  city: e.city,
-                  addressLine2: e.addressLine2,
-                  addressLine1: e.addressLine1,
-                  isAddressValid: e.isAddressValid))
-              .toList(),
-          contactNumbers: accountDetailsData.primaryBorrower?.contactNumber
-              ?.map((e) => ContactNumberEntity(
-                  type: e.type,
-                  phoneNumber: e.phoneNumber,
-                  isContactNumberValid: e.isContactNumberValid))
-              .toList(),
-          isIndividual:
-              accountDetailsData.primaryBorrower?.isIndividual ?? false,
-          borrowerTitle: kBorrowerTitle,
+      hpaNumber: accountDetailsData.loanAccountNumber,
+      isOffline: false,
+      customerDetailsEntity: CustomerDetailsEntity(
+          photo: accountDetailsData.primaryBorrower?.photo ?? "",
+          clusterId: accountDetailsData.primaryBorrower?.clusterId ?? "",
           firstName: accountDetailsData.primaryBorrower?.firstName ?? "",
-          middleName: accountDetailsData.primaryBorrower?.middleName ?? "",
           lastName: accountDetailsData.primaryBorrower?.lastName ?? "",
-          fatherName: accountDetailsData.primaryBorrower?.fatherName ?? "",
-          segment: accountDetailsData.primaryBorrower?.segment,
-          segmentSubType: accountDetailsData.primaryBorrower?.segmentSubType,
-          clusterId: accountDetailsData.primaryBorrower?.clusterId,
-          constitution: accountDetailsData.primaryBorrower?.constitution,
-          entityName: accountDetailsData.primaryBorrower?.entityName,
-          representativeDesignation:
-              accountDetailsData.primaryBorrower?.representativeDesignation,
-          representativeEmailId:
-              accountDetailsData.primaryBorrower?.representativeEmail,
-          representativeName:
-              accountDetailsData.primaryBorrower?.representativeName,
-        ),
-        coBorrowerEntity: accountDetailsData.coBorrowers
-            ?.map((e) => CoBorrowerEntity(
-                firstName: e.firstName,
-                lastName: e.lastName,
-                middleName: e.middleName,
-                title: kCoBorrowerTitle,
-                contactAddresses: e.contactAddress
-                    ?.map((e) => ContactAddressEntity(
-                        type: e.type,
-                        state: e.state,
+          middleName: accountDetailsData.primaryBorrower?.middleName ?? ""),
+      borrowerDetailsEntity: borrower_details.BorrowerDetailsEntity(
+        contactAddress: accountDetailsData.primaryBorrower?.contactAddress
+            ?.map((e) => ContactAddressEntity(
+                type: e.type,
+                state: e.state,
+                city: e.city,
+                addressLine2: e.addressLine2,
+                addressLine1: e.addressLine1,
+                isAddressValid: e.isAddressValid))
+            .toList(),
+        contactNumbers: accountDetailsData.primaryBorrower?.contactNumber
+            ?.map((e) => ContactNumberEntity(
+                type: e.type,
+                phoneNumber: e.phoneNumber,
+                isContactNumberValid: e.isContactNumberValid))
+            .toList(),
+        isIndividual: accountDetailsData.primaryBorrower?.isIndividual ?? false,
+        borrowerTitle: kBorrowerTitle,
+        firstName: accountDetailsData.primaryBorrower?.firstName ?? "",
+        middleName: accountDetailsData.primaryBorrower?.middleName ?? "",
+        lastName: accountDetailsData.primaryBorrower?.lastName ?? "",
+        fatherName: accountDetailsData.primaryBorrower?.fatherName ?? "",
+        segment: accountDetailsData.primaryBorrower?.segment,
+        segmentSubType: accountDetailsData.primaryBorrower?.segmentSubType,
+        clusterId: accountDetailsData.primaryBorrower?.clusterId,
+        constitution: accountDetailsData.primaryBorrower?.constitution,
+        entityName: accountDetailsData.primaryBorrower?.entityName,
+        representativeDesignation:
+            accountDetailsData.primaryBorrower?.representativeDesignation,
+        representativeEmailId:
+            accountDetailsData.primaryBorrower?.representativeEmail,
+        representativeName:
+            accountDetailsData.primaryBorrower?.representativeName,
+      ),
+      coBorrowerEntity: accountDetailsData.coBorrowers
+          ?.map((e) => CoBorrowerEntity(
+              firstName: e.firstName,
+              lastName: e.lastName,
+              middleName: e.middleName,
+              title: kCoBorrowerTitle,
+              contactAddresses: e.contactAddress
+                  ?.map((e) => ContactAddressEntity(
+                      type: e.type,
+                      state: e.state,
+                      city: e.city,
+                      addressLine2: e.addressLine2,
+                      addressLine1: e.addressLine1))
+                  .toList(),
+              contactNumbers: e.contactNumber
+                  ?.map((e) => ContactNumberEntity(
+                      type: e.type, phoneNumber: e.phoneNumber))
+                  .toList()))
+          .toList(),
+      guarantorEntity: accountDetailsData.guarantors
+          ?.map((e) => GuarantorEntity(
+              title: kGuarantorTitle,
+              firstName: e.firstName,
+              contactAddresses: e.contactAddress
+                  ?.map((e) => ContactAddressEntity(
+                      type: e.type,
+                      state: e.state,
+                      city: e.city,
+                      addressLine2: e.addressLine2,
+                      addressLine1: e.addressLine1))
+                  .toList(),
+              contactNumbers: e.contactNumber
+                  ?.map((e) => ContactNumberEntity(
+                      type: e.type, phoneNumber: e.phoneNumber))
+                  .toList()))
+          .toList(),
+      loanDetailsEntity: accountDetailsData.loanDetails != null
+          ? LoanDetailsEntity(
+              repaymentScheduleEntity: accountDetailsData
+                  .loanDetails?.repaymentSchedule
+                  ?.map((e) => RepaymentScheduleEntity(
+                      installmentNo: e.installmentNo,
+                      installmentDate: e.installmentDate,
+                      installmentAmount: e.installmentAmount))
+                  .toList(),
+              amountCollectedTillDate:
+                  accountDetailsData.loanDetails?.amountCollectedTillDate,
+              amountFinanced: accountDetailsData.loanDetails?.amountFinanced,
+              aic: accountDetailsData.loanDetails?.aic,
+              npaCategory: accountDetailsData.loanDetails?.npaCategory,
+              peakAgeing: accountDetailsData.loanDetails?.peakAgeing,
+              cashHandlingCharges:
+                  accountDetailsData.loanDetails?.cashHandlingCharges,
+              chequeReturnCharges:
+                  accountDetailsData.loanDetails?.chequeReturnCharges,
+              collectionPropensity:
+                  accountDetailsData.loanDetails?.collectionPropensity,
+              contractStatus: accountDetailsData.loanDetails?.contractStatus,
+              contractType: accountDetailsData.loanDetails?.contractType,
+              currentDPD: accountDetailsData.loanDetails?.currentDPD,
+              deliquencyString:
+                  accountDetailsData.loanDetails?.deliquencyString,
+              disposalLossDate:
+                  accountDetailsData.loanDetails?.disposalLossDate,
+              dueDate: accountDetailsData.loanDetails?.dueDate,
+              dueDay: accountDetailsData.loanDetails?.dueDay,
+              frequency: accountDetailsData.loanDetails?.frequency,
+              futureSOH: accountDetailsData.loanDetails?.futureSOH,
+              instalmentType: accountDetailsData.loanDetails?.instalmentType,
+              legalCharges: accountDetailsData.loanDetails?.legalCharges,
+              lineOfBusiness: accountDetailsData.loanDetails?.lineOfBusiness,
+              loanAmount: accountDetailsData.loanDetails?.loanAmount,
+              loanDate: accountDetailsData.loanDetails?.loanDate,
+              nextInstallmentAmount:
+                  accountDetailsData.loanDetails?.nextInstallmentAmount,
+              nextInstallmentDate:
+                  accountDetailsData.loanDetails?.nextInstallmentDate,
+              noOfInstallments:
+                  accountDetailsData.loanDetails?.noOfInstallments,
+              noOfInstallmentsPaid:
+                  accountDetailsData.loanDetails?.noOfInstallmentsPaid,
+              openingDPD: accountDetailsData.loanDetails?.openingDPD,
+              rate: accountDetailsData.loanDetails?.loanRate != null
+                  ? double.parse(accountDetailsData.loanDetails!.loanRate!)
+                  : 0.0,
+              tenure: accountDetailsData.loanDetails?.loanTenure,
+              totalOverdue: accountDetailsData.loanDetails?.totalOverdue,
+              currentDemand: accountDetailsData.loanDetails?.currentDemand,
+              overdueDemand: accountDetailsData.loanDetails?.overdueDemand,
+              vehicleReleaseCharges:
+                  accountDetailsData.loanDetails?.vehicleReleaseCharges,
+              hpa: accountDetailsData.loanAccountNumber,
+              installmentAmount: 0.00,
+              repoStatus: accountDetailsData.loanDetails?.repoStatus,
+            )
+          : null,
+      linkedLoanEntity: accountDetailsData.linkedLoanDetails
+          ?.map((e) => LinkedLoanEntity(
+              noOfAccounts: e.noOfAccounts,
+              caseCount: e.npcBdDlCaseCount,
+              businessLine: e.businessLine,
+              amountOverdue: e.amountOverdue))
+          .toList(),
+      bureauHistoryEntity: (accountDetailsData.bureauHistory != null &&
+              accountDetailsData.bureauHistory?.offUsLastPaymentAmount !=
+                  null &&
+              accountDetailsData.bureauHistory?.productType != null)
+          ? BureauHistoryEntity(
+              productType: accountDetailsData.bureauHistory?.productType,
+              bureauAddress: accountDetailsData.bureauHistory?.bureauAddress
+                  ?.map((e) => ContactAddressEntity(
                         city: e.city,
+                        addressLine1: e.addressLine1,
                         addressLine2: e.addressLine2,
-                        addressLine1: e.addressLine1))
-                    .toList(),
-                contactNumbers: e.contactNumber
-                    ?.map((e) => ContactNumberEntity(
-                        type: e.type, phoneNumber: e.phoneNumber))
-                    .toList()))
-            .toList(),
-        guarantorEntity: accountDetailsData.guarantors
-            ?.map((e) => GuarantorEntity(
-                title: kGuarantorTitle,
-                firstName: e.firstName,
-                contactAddresses: e.contactAddress
-                    ?.map((e) => ContactAddressEntity(
-                        type: e.type,
                         state: e.state,
-                        city: e.city,
-                        addressLine2: e.addressLine2,
-                        addressLine1: e.addressLine1))
-                    .toList(),
-                contactNumbers: e.contactNumber
-                    ?.map((e) => ContactNumberEntity(
-                        type: e.type, phoneNumber: e.phoneNumber))
-                    .toList()))
-            .toList(),
-        loanDetailsEntity: LoanDetailsEntity(
-          repaymentScheduleEntity: accountDetailsData
-              .loanDetails?.repaymentSchedule
-              ?.map((e) => RepaymentScheduleEntity(
-                  installmentNo: e.installmentNo,
-                  installmentDate: e.installmentDate,
-                  installmentAmount: e.installmentAmount))
-              .toList(),
-          amountCollectedTillDate:
-              accountDetailsData.loanDetails?.amountCollectedTillDate,
-          amountFinanced: accountDetailsData.loanDetails?.amountFinanced,
-          aIC: accountDetailsData.loanDetails?.aic,
-          npaCategory: accountDetailsData.loanDetails?.npaCategory,
-          peakAgeing: accountDetailsData.loanDetails?.peakAgeing,
-          cashHandlingCharges:
-              accountDetailsData.loanDetails?.cashHandlingCharges,
-          chequeReturnCharges:
-              accountDetailsData.loanDetails?.chequeReturnCharges,
-          collectionPropensity:
-              accountDetailsData.loanDetails?.collectionPropensity,
-          contractStatus: accountDetailsData.loanDetails?.contractStatus,
-          contractType: accountDetailsData.loanDetails?.contractType,
-          currentDPD: accountDetailsData.loanDetails?.currentDPD,
-          deliquencyString: accountDetailsData.loanDetails?.deliquencyString,
-          disposalLossDate: accountDetailsData.loanDetails?.disposalLossDate,
-          dueDate: accountDetailsData.loanDetails?.dueDate,
-          dueDay: accountDetailsData.loanDetails?.dueDay,
-          frequency: accountDetailsData.loanDetails?.frequency,
-          futureSOH: accountDetailsData.loanDetails?.futureSOH,
-          instalmentType: accountDetailsData.loanDetails?.instalmentType,
-          legalCharges: accountDetailsData.loanDetails?.legalCharges,
-          lineOfBusiness: accountDetailsData.loanDetails?.lineOfBusiness,
-          loanAmount: accountDetailsData.loanDetails?.loanAmount,
-          loanDate: accountDetailsData.loanDetails?.loanDate,
-          nextInstallmentAmount:
-              accountDetailsData.loanDetails?.nextInstallmentAmount,
-          nextInstallmentDate:
-              accountDetailsData.loanDetails?.nextInstallmentDate,
-          noOfInstallments: accountDetailsData.loanDetails?.noOfInstallments,
-          noOfInstallmentsPaid:
-              accountDetailsData.loanDetails?.noOfInstallmentsPaid,
-          openingDPD: accountDetailsData.loanDetails?.openingDPD,
-          rate: accountDetailsData.loanDetails?.loanRate != null
-              ? double.parse(accountDetailsData.loanDetails!.loanRate!)
-              : 0.0,
-          tenure: accountDetailsData.loanDetails?.loanTenure,
-          totalOverdue: accountDetailsData.loanDetails?.totalOverdue,
-          vehicleReleaseCharges:
-              accountDetailsData.loanDetails?.vehicleReleaseCharges,
-          hpa: accountDetailsData.loanAccountNumber,
-          installmentAmount: 0.00,
-          repoStatus: accountDetailsData.loanDetails?.repoStatus,
-        ),
-        linkedLoanEntity: accountDetailsData.linkedLoanDetails
-            ?.map((e) => LinkedLoanEntity(
-                noOfAccounts: e.noOfAccounts,
-                caseCount: e.npcBdDlCaseCount,
-                businessLine: e.businessLine,
-                amountOverdue: e.amountOverdue))
-            .toList(),
-        bureauHistoryEntity: BureauHistoryEntity(
-          productType: accountDetailsData.bureauHistory?.productType,
-          bureauAddress: accountDetailsData.bureauHistory?.bureauAddress
-              ?.map((e) => ContactAddressEntity(
-                    city: e.city,
-                    addressLine1: e.addressLine1,
-                    addressLine2: e.addressLine2,
-                    state: e.state,
-                  ))
-              .toList(),
-          bureauContactDetails: accountDetailsData
-              .bureauHistory?.bureauContactDetails
-              ?.map((e) =>
-                  ContactNumberEntity(type: e.type, phoneNumber: e.phoneNumber))
-              .toList(),
-          offUsDefaultDate: accountDetailsData.bureauHistory?.offUsDefaultDate,
-          offUsDefaultDPD: accountDetailsData.bureauHistory?.offUsDefaultDPD,
-          offUsLastPaymentAmount:
-              accountDetailsData.bureauHistory?.offUsLastPaymentAmount,
-          offUsLastPaymentDate:
-              accountDetailsData.bureauHistory?.offUsLastPaymentDate,
-          suitFiledAndWilfulDefaulter:
-              accountDetailsData.bureauHistory?.suitFiledAndWilfulDefaulter ??
+                      ))
+                  .toList(),
+              bureauContactDetails: accountDetailsData
+                  .bureauHistory?.bureauContactDetails
+                  ?.map((e) => ContactNumberEntity(
+                      type: e.type, phoneNumber: e.phoneNumber))
+                  .toList(),
+              offUsDefaultDate:
+                  accountDetailsData.bureauHistory?.offUsDefaultDate,
+              offUsDefaultDPD:
+                  accountDetailsData.bureauHistory?.offUsDefaultDPD,
+              offUsLastPaymentAmount:
+                  accountDetailsData.bureauHistory?.offUsLastPaymentAmount,
+              offUsLastPaymentDate:
+                  accountDetailsData.bureauHistory?.offUsLastPaymentDate,
+              suitFiledAndWilfulDefaulter: accountDetailsData
+                      .bureauHistory?.suitFiledAndWilfulDefaulter ??
                   false,
-          writtenOff: accountDetailsData.bureauHistory?.writtenOff ?? false,
-        ),
-        collateralDetailsEntity: CollateralDetailsEntity(
-            rcUpdated: accountDetailsData.vehicleDetails?.rcUpdated,
-            serialNumber: accountDetailsData.vehicleDetails?.serialNumber,
-            vehicleColor: accountDetailsData.vehicleDetails?.vehicleColour,
-            vehicleManufacturingYear: accountDetailsData
-                .vehicleDetails?.vehicleManufacturingYear
-                .toString()));
+              writtenOff: accountDetailsData.bureauHistory?.writtenOff ?? false,
+              bureauAsOnDate: accountDetailsData.bureauHistory?.bureauAsOnDate)
+          : null,
+      collateralDetailsEntity: accountDetailsData.vehicleDetails != null
+          ? CollateralDetailsEntity(
+              makeAndModel: accountDetailsData.vehicleDetails?.makeAndModel,
+              rcUpdated: accountDetailsData.vehicleDetails?.rcUpdated,
+              serialNumber: accountDetailsData.vehicleDetails?.serialNumber,
+              vehicleColor: accountDetailsData.vehicleDetails?.vehicleColour,
+              vehicleManufacturingYear: accountDetailsData
+                  .vehicleDetails?.vehicleManufacturingYear
+                  .toString())
+          : null,
+    );
   }
 }

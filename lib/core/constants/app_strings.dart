@@ -55,11 +55,9 @@ const String kPeakAgeing = "Peak ageing";
 const String kAmountCollectedTillDate = "Amount collected till date";
 const String kNoOfInstallmentsPaid = "No of installments paid";
 const String kTotalOverdue = "Total overdue";
-const String kChequeReturnCharges = "Cheque return charges";
+const String kPaymentMode = "Payment Mode";
 const String kAIC = "AIC";
-const String kLegalCharges = "Legal charges";
 const String kVehicleReleaseCharges = "Vehicle release charges";
-const String kCashHandlingCharges = "Cash handling charges";
 const String kNPACategory = "NPA category";
 const String kDisposalLossDate = "Disposal loss date";
 const String kDeliquencyString = "Deliquency string\n(last 6 months)";
@@ -94,6 +92,7 @@ const String kTenure = "Tenure (months)";
 const String kRate = "Rate (%)";
 const String kTotal = "Total";
 const String kRCNoSerialNo = "RC no./Serial no.";
+const String kMakeAndModel = "Make and model";
 const String kRCUpdated = "RC updated";
 const String kColorOfVehicle = "Colour of vehicle";
 const String kManufacturingYear = "Manufacturing year";
@@ -118,6 +117,12 @@ const String kRepresentativeName = "Representative Name";
 const String kRepresentativeDesignation = "Representative designation";
 const String kRepresentativeMobileNo = "Representative mobile no.";
 const String kRepresentativeEmailId = "Representative email-ID";
+const String kSubtitleText = "Subtitle Text";
+const String kLocationServiceDisabled =
+    "Location services are disabled. Please enable the services";
+const String kLocationPermissionDenied = "Location permissions are denied";
+const String kLocationPermissionPermanentlyDenied =
+    "Location permissions are permanently denied, we cannot request permissions.";
 
 const String FILTER_AND_SORT = "Filter & Sort";
 const String APPLY = "Apply";
@@ -204,6 +209,8 @@ const String kPersonContactedKey = "PersonContacted";
 const String kTitle = "title";
 const String kDesc = "description";
 const String kMomSuccessMsgTitle = "MOM recorded successfully.";
+const String kPaymentLinkSuccessMsgTitle =
+    "Payment link sent and MOM recorded successfully";
 const String kFollowUpSuccessMsgTitle = "Follow up scheduled successfully.";
 const String kPtpBranchSuccessMsgTitle =
     "Branch location link sent and PTP recorded successfully.";
@@ -225,9 +232,48 @@ const String kVehicleAccident = "Vehicle accident";
 const String kInsuranceClaimRejected = "Insurance claim rejected";
 const kUnsavedInfoWantToGoBack =
     "You have unsaved information. Are you sure you want to go back?";
-const kAlert = "Alert";
-const kPTPScheduledFor = "PTP scheduled for";
-const kFollowUpScheduledFor = "Follow up scheduled for";
+const String kAlert = "Alert";
+const String kPTPScheduledFor = "PTP scheduled for";
+const String kFollowUpScheduledFor = "Follow up scheduled for";
+const String kViewSOA = "View SOA";
+const String kProceed = "Proceed";
+const String kQuickPay = "Quick pay";
+const String kPaymentLinkNavBarTitle = "Payment Link";
+
+//Payments
+const String kDenominationDetails = "Denomination details";
+const String kInstrumentDetails = "Instrument details";
+const String kValue = "Value";
+const String kCount = "Count";
+const String kPlusAdd = "+ Add";
+
+const String kpaymentHpa = "payment_hpa";
+const String kTotalOverdueAmount = "Total overdue amount";
+const String kOverdueAmount = "Overdue amount";
+const String kOverDueDemand = "Overdue demand";
+const String kCurrentDemand = "Current demand";
+const String kLegalCharges = "Legal charges";
+const String kChequeReturnCharges = "Cheque return charges";
+const String kVehicleReturnCharges = "Vehicle return charges";
+const String kCashHandlingCharges = "Cash handling charges";
+const String kMobileNo = "Mobile no";
+const String kTransactionType = "Transaction type";
+const String kTotalNotesCoins = "Total no of notes & coins";
+const String kTotalReceivedAmount = "Total received amount";
+const String kTotalTransactionAmount = "Total transaction amount";
+const String kAmountToBeCollected = "Amount to be collected";
+const String kAmountToBeReturned = "Amount to be returned";
+const String kAccountHolderName = "Account holder name";
+const String kAccountNumber = "Account number";
+const String kConfirmAccountNumber = "Confirm account number";
+const String kCheque = "Cheque";
+const String kDD = "DD";
+const String kCash = "Cash";
+const String kChequeNumber = "Cheque number";
+const String kDDNumber = "DD number";
+const String kChequeDate = "Cheque date";
+const String kDdDate = "DD date";
+const String kIFSCCode = "IFSC Code";
 
 //Address Types:
 const String kOfficeAddressType = "OFFICE";
@@ -239,7 +285,7 @@ const String kApply = "Apply";
 const String kClearAll = "Clear all";
 const String kSortByKey = "sortby";
 
-const String kColumnAFC = "afc";
+const String kColumnAIC = "aic";
 const String kColumnRollBack = "rollBack";
 const String kColumnOpenPTP = "openPTP";
 const String kColumnBrokenPTP = "brokenPTP";
@@ -270,7 +316,6 @@ const String kColumnDueDay = "dDay";
 const String kColumnAmount = "amount";
 const String kColumnCcReferred = "ccReferred";
 
-const String kAFC = "AFC";
 const String kRollback = "Rollback";
 const String kOpenPTP = "Open PTP";
 const String kBrokenPTP = "Broken PTP";
@@ -308,6 +353,11 @@ const String kAgeingHighToLow = "Ageing (High to low)";
 const String kTotalOverdueAmountHighToLow =
     "Total Overdue Amount (High to low)";
 
+const String kDueDateAscendingSort = "Duedate";
+const String kDueDayAscendingSort = "Dueday";
+const String kAgeingHighToLowSort = "Ageing";
+const String kTotalOverdueAmountHighToLowSort = "TotalOverdueAmt";
+
 const String kMapKeyCollectionStatus = "CollectionStatus";
 const String kMapKeyAgeing = "Ageing";
 const String kMapKeyRollRate = "Rollrate";
@@ -325,7 +375,7 @@ const String kPrimaryNumber = "PRIMARYMOBILENO";
 const String kAlternateNumber = "ALTERNATEMOBILENO";
 
 //Filters
-const String afcText = "AFC";
+const String aicText = "AIC";
 const String rollBackText = "Rollback";
 const String openPTPText = "Open PTP";
 const String brokenPTPText = "Broken PTP";
@@ -361,8 +411,58 @@ const String kHome = "Home";
 const String kPtpMom = "PTP/MOM";
 const String kPayment = "Payment";
 const String kDeposition = "Deposition";
+const String kAllPayInSlips = "All Pay-In Slips";
 const String kMore = "More";
 const String kNoResultsFoundFor = "No Results Found for";
+const String kNoResultsFound = "No Results Found";
+const String kSelectOneTask = "Select one Task";
+const String kMenuIconLabel = "menuIcon";
+const String kBackButtonLabel = "backButton";
+const String kRaise_a_Ticket = "Raise a Ticket";
+const String kAdd_Address = "Add address";
+const String kQuickUtilities = "Quick Utilities";
+const String kRupees = "₹";
+const String kAccountNumberDoesNotMatched = "Account number does not matched";
+
+const String error = "error";
+const String noContactDetailFound = "No contact details found for this account";
+const String kSOA = "SOA";
+const String kCurrentNACHMandateStatus = "Current NACH Mandate Status";
+const String kLastReceiptIssuedMobileNo = "Last Receipt Issued Mobile No.";
+const String kReceiptNo = "Receipt no.";
+const String kMode = "Mode";
+const String kPrintReceipt = "Print receipt";
+const String kResendReceipt = "Resend receipt";
+const String kFail = "failure";
+const String kActive = "Active";
+const String kInActive = "Inactive";
+const String noAgentDetailFound =
+    "Agent mobile number is not found. Please check.";
+const String kCallPlaced = "Call successfully placed";
+//Deposition constants
+const String kDd = "DD";
+
+const String kAll = "All";
+const String kCreated = "Created";
+const String kRejected = "Rejected";
+const String kPending = "Pending";
+const String kCompleted = "Completed";
+
+const String kStatus = "Status";
+const String kTotalAmount = "Total amount";
+const String kBank = "Bank";
+const String kReason = "Reason";
+
+const String kConfirm = "Confirm";
+const String kTotalReceipts = "Total receipts";
+const String kReceiptAmount = "Receipt amount";
+const String kCustomerName = "Customer name";
+const String kReceiptDate = "Receipt date";
+const String kBranch = "Branch";
+const String kViewAllPayInSlips = "View all Pay-in Slips";
+const String kHelpdesk = "Helpdesk";
+const String kSuccess = "success";
+const String kDepositPayInSlip = "Deposit pay-in slip";
 const String kRaiseATicket = "Raise a ticket";
 
 const String issueType1 = "Technical issue";

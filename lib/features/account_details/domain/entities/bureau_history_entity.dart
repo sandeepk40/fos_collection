@@ -3,7 +3,7 @@ import "../../presentation/ui/components/table_widget.dart";
 
 import "../../../../core/constants/app_strings.dart";
 import "contact_address_entity.dart";
-import "contact_number_entity.dart";
+import '../../../../core/entity/contact_number_entity.dart';
 
 class BureauHistoryEntity {
   BureauHistoryEntity(
@@ -15,10 +15,12 @@ class BureauHistoryEntity {
       this.writtenOff = false,
       this.suitFiledAndWilfulDefaulter = false,
       this.bureauAddress,
-      this.bureauContactDetails});
+      this.bureauContactDetails,
+      this.bureauAsOnDate});
   String? offUsLastPaymentDate;
   double? offUsLastPaymentAmount;
   String? offUsDefaultDate;
+  String? bureauAsOnDate;
   int? offUsDefaultDPD;
   String? productType;
   bool writtenOff;

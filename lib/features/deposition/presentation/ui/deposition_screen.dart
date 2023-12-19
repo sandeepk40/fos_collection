@@ -1,0 +1,314 @@
+import "package:dls/assets/app_asset.dart";
+import "package:dls/assets/constants.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
+import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
+import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
+import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
+import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
+import "components/deposition_card_widget.dart";
+import "../../../../core/components/custom_loading_indicator.dart";
+import "../../../../core/components/no_data_found_widget.dart";
+import "../../../../core/constants/app_constants.dart";
+import "../../../../core/extensions/context_extensions.dart";
+
+import "../../../widgets/custom_dialog_box_widget.dart";
+import "../../data/model/create_pay_in_slip_request_model.dart";
+import "../../domain/entities/create_pay_in_slip_entity.dart";
+import "../../domain/entities/unbatched_payment_entity.dart";
+import "../bloc/deposition_bloc.dart";
+import "../../../../core/extensions/enum_extensions.dart";
+import "components/chip_filter_list_widget.dart";
+import "../../../../core/collection_enums.dart";
+
+import "../../../../core/constants/app_strings.dart";
+
+class DepositionScreen extends StatelessWidget {
+  const DepositionScreen({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: BlocProvider(
+        create: (context) => DepositionBloc(),
+        child: UnbatchedDepositionView(),
+      ),
+    );
+  }
+}
+
+class UnbatchedDepositionView extends StatefulWidget {
+  const UnbatchedDepositionView({Key? key}) : super(key: key);
+
+  @override
+  State<UnbatchedDepositionView> createState() =>
+      _UnbatchedDepositionViewState();
+}
+
+class _UnbatchedDepositionViewState extends State<UnbatchedDepositionView> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<DepositionBloc>().add(GetDepositionUnBatchedPaymentsEvent());
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    UnBatchedPaymentTypeEntity? unBatchedPaymentListEntity;
+    CreatePayInSlipEntity? createPayInSlipEntity;
+    return Scaffold(
+      backgroundColor: context.getColor(AppColor.primary_background_white),
+      appBar: AppBarFullScreenWidget(
+        titleWidget: Padding(
+          padding: const EdgeInsets.only(left: Constants.kPadding16),
+          child: Text(
+            kDeposition,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+        ),
+        centerTitle: false,
+        automaticallyImplyLeading: false,
+        trailingIcons: <Widget>[
+          kebabMenuButton(
+              key: GlobalKey(),
+              popList: [kViewAllPayInSlips, kHelpdesk],
+              onItemSelected: (value) {
+                //TODO: redirect to page according to item
+                //TODO: uncomment this code for drop3 (COL-140)
+                // if (value == 0) {
+                //   collectionGlobalNavigatorKey.currentState
+                //       ?.push(MaterialPageRoute(builder: (context) {
+                //     return BlocProvider(
+                //       create: (context) => ViewPayInSlipBloc(),
+                //       child: ViewPayInSlipScreen(),
+                //     );
+                //   }));
+                // }
+              })
+        ],
+      ),
+      body: BlocConsumer<DepositionBloc, DepositionDataState>(
+        listener: (context, state) {
+          if (state.depositionState == DepositionStatus.failure) {
+            context.showSnackBarView(state.errorMessage ?? kFailedText);
+          }
+          if (state.depositionState ==
+              DepositionStatus.createPayInSlipSuccess) {
+            createPayInSlipEntity = state.createPayInSlipEntity;
+            //TODO: update code after integrating actual api
+            if (createPayInSlipEntity?.status.toLowerCase() == kSuccess) {
+              showDialog(
+                context: collectionGlobalNavigatorKey.currentContext!,
+                builder: (context) {
+                  return CustomDialogBoxWidget(
+                    image: AppAsset.document_success,
+                    primaryButtonTitle: kDepositPayInSlip,
+                    onPrimaryButtonClick: () {
+                      //TODO: on click of deposite pay in slip
+                      Navigator.pop(context);
+                    },
+                    onSecondaryButtonClick: () {
+                      //TODO: uncomment this code for drop3 (COL-140)
+                      // Navigator.pop(context);
+                      // collectionGlobalNavigatorKey.currentState
+                      //     ?.push(MaterialPageRoute(builder: (context) {
+                      //   return BlocProvider(
+                      //     create: (context) => ViewPayInSlipBloc(),
+                      //     child: ViewPayInSlipScreen(),
+                      //   );
+                      // }));
+                    },
+                    secondaryButtonTitle: kViewAllPayInSlips,
+                    title: state.createPayInSlipEntity?.message ?? "",
+                  );
+                },
+                barrierDismissible: true,
+              );
+            }
+          }
+        },
+        buildWhen: (preState, currentState) {
+          return currentState.depositionState ==
+              DepositionStatus.unBatchedSuccess;
+        },
+        builder: (context, state) {
+          if (state.depositionState == DepositionStatus.unBatchedSuccess) {
+            unBatchedPaymentListEntity = state.unBatchedPaymentEntity
+                ?.getUnBatchedPaymentTypeEntityByType(
+                    state.unBatchedPaymentEntity?.selectedFilterType ??
+                        DepositionChipFilterType.cash);
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(
+                      top: Constants.kPadding16,
+                      bottom: Constants.kPadding16,
+                      left: Constants.kPadding8,
+                      right: Constants.kPadding8),
+                  child: CustomChipFilterListWidget(
+                    onChipSelectionCallback: (val) {
+                      BlocProvider.of<DepositionBloc>(context).add(
+                        OnTapDepositionChipFilterTypeEvent(
+                          depositionChipFilterType:
+                              getDepositionFilterChipType(val),
+                        ),
+                      );
+                    },
+                    defaultSelection: kCash,
+                    chipFilterOption: DepositionChipFilterType.values
+                        .map((e) => e.name.capitalize())
+                        .toList(),
+                  ),
+                ),
+                unBatchedPaymentListEntity != null &&
+                        unBatchedPaymentListEntity?.totalReceipts != null &&
+                        unBatchedPaymentListEntity?.totalAmount != null &&
+                        (unBatchedPaymentListEntity?.paymentTypeList != null &&
+                            unBatchedPaymentListEntity!
+                                .paymentTypeList!.isNotEmpty)
+                    ? Expanded(
+                        child: Column(
+                          children: [
+                            Expanded(
+                              flex: 8,
+                              child: ListView.builder(
+                                itemCount: unBatchedPaymentListEntity
+                                    ?.paymentTypeList?.length,
+                                itemBuilder: (context, index) {
+                                  return Container(
+                                    margin: const EdgeInsets.only(
+                                        left: Constants.kPadding16,
+                                        right: Constants.kPadding16,
+                                        bottom: Constants.kPadding16),
+                                    child: DepositionCardWidget(
+                                        receiptDataEntity:
+                                            unBatchedPaymentListEntity
+                                                ?.paymentTypeList?[index]),
+                                  );
+                                },
+                              ),
+                            ),
+                            Expanded(
+                              child: Container(
+                                padding: EdgeInsets.all(Constants.kPadding16),
+                                decoration: BoxDecoration(
+                                  color: context
+                                      .getColor(AppColor.secondary_light_blue2),
+                                  borderRadius:
+                                      BorderRadius.circular(Constants.kSize10),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.grey.withOpacity(0.13),
+                                      spreadRadius: 2,
+                                      blurRadius: 5,
+                                      offset: Offset(0, 0),
+                                    ),
+                                  ],
+                                ),
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          "${unBatchedPaymentListEntity?.totalAmount}",
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displayLarge!
+                                              .copyWith(
+                                                  fontWeight: FontWeight.w700),
+                                        ),
+                                        Text(
+                                          "$kTotalReceipts ${unBatchedPaymentListEntity?.totalReceipts}",
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall,
+                                        ),
+                                      ],
+                                    ),
+                                    FilledButtonWidget(
+                                      title: kConfirm,
+                                      width: Constants.kSize150,
+                                      onButtonPress: () {
+                                        List<PaymentCollections>
+                                            paymentCollectionsList = [];
+                                        unBatchedPaymentListEntity
+                                            ?.paymentTypeList
+                                            ?.map((e) => paymentCollectionsList
+                                                .add(PaymentCollections(
+                                                    hpaNo: e.hpaNo,
+                                                    receiptNo:
+                                                        e.receiptNo ?? "",
+                                                    receiptAmount:
+                                                        e.receiptAmount ?? 0.0,
+                                                    branch: e.branch,
+                                                    customerName:
+                                                        e.customerName,
+                                                    receiptDate: e.receiptDate,
+                                                    accountType:
+                                                        e.accountType)));
+
+                                        BlocProvider.of<DepositionBloc>(context)
+                                            .add(
+                                          ConfirmDepositionUnBatchedPaymentsEvent(
+                                              createPayInSlipRequestModel:
+                                                  CreatePayInSlipRequestModel(
+                                                      paymentMode: state
+                                                              .unBatchedPaymentEntity
+                                                              ?.selectedFilterType
+                                                              ?.name
+                                                              .toLowerCase() ??
+                                                          "",
+                                                      paymentCollections:
+                                                          paymentCollectionsList)),
+                                        );
+                                      },
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            )
+                          ],
+                        ),
+                      )
+                    : Center(child: NoDataFoundWidget()),
+              ],
+            );
+          } else if (state.depositionState == DepositionStatus.initial) {
+            return CustomLoadingIndicator();
+          } else {
+            return Center(
+              child: Text(
+                kFailedText,
+                style: TextStyle(
+                    color: context.getColor(
+                      AppColor.primary_disabled_grey,
+                    ),
+                    fontSize: Constants.kSize16),
+              ),
+            );
+          }
+        },
+      ),
+    );
+  }
+
+  DepositionChipFilterType getDepositionFilterChipType(String filterType) {
+    switch (filterType) {
+      case kCash:
+        return DepositionChipFilterType.cash;
+      case kDd:
+        return DepositionChipFilterType.dD;
+      case kCheque:
+        return DepositionChipFilterType.cheque;
+
+      default:
+        return DepositionChipFilterType.cash;
+    }
+  }
+}

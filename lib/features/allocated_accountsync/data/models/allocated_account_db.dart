@@ -39,11 +39,43 @@ class _AllocatedAccountDB {
   late bool? nachActive;
   late bool? nonStarter;
   late bool? monthOnBook36;
-  late double? afc;
+  late double? aic;
   late bool? forwardFlow;
   late bool? rollBack;
   late bool? normalised;
   late bool? stabilised;
   late DateTime syncDate;
   late String? vehicleRegNumber;
+  late String? lineOfBusiness;
+  late String? contractStatus;
+  late String? clusterId;
+  late String? customerEmail;
+  late String? customerName;
+  late String? repoStatus;
+  late double? totalOverdue;
+  late List<_ContactNumberListDB> contactNumberDBList;
+  late List<_ContactAddressListDB> contactAddressDBList;
+}
+
+@RealmModel()
+class _ContactNumberListDB {
+  @PrimaryKey()
+  late int? primaryBorrowerContactNumberId;
+
+  late String? primaryBorrowerContactNumberType;
+  late String? contactNumber;
+  late bool? invalidContactNumber;
+}
+
+@RealmModel()
+class _ContactAddressListDB {
+  @PrimaryKey()
+  late int? primaryBorrowerAddressId;
+
+  late String? primaryBorrowerAddressType;
+  late String? addressLine1;
+  late String? addressLine2;
+  late String? addressLine3;
+  late String? city;
+  late String? state;
 }

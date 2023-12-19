@@ -4,6 +4,7 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 
+import "../../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../account_filter/domain/entities/category_entity.dart";
 import "../../../../account_filter/presentation/bloc/allocated_accounts_filter_bloc.dart";
 import "../../../../account_filter/presentation/ui/filter_screen.dart";
@@ -42,6 +43,7 @@ class ChipFilterWidget extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             GestureDetector(
+              key: AllocatedAccountsWidgetKeys.filterChipKey,
                 onTap: () async {
                   // Display bottom sheet for filters
                   _tapOnFilterOrSortChip(
@@ -52,6 +54,7 @@ class ChipFilterWidget extends StatelessWidget {
                     selectedFilterCount: selectedFilterCount)),
             SizedBox(width: spaceBetweenItems),
             GestureDetector(
+                key: AllocatedAccountsWidgetKeys.sortChipKey,
                 onTap: () {
                   _tapOnFilterOrSortChip(
                       false, context, filterListWithSelectedItems);

@@ -274,7 +274,7 @@ void main() {
     test("Allocated Account Offline Success Response", () async {
       List<AllocatedAccountDB> list = [];
       AllocatedAccountDB allocatedAccountDB =
-          AllocatedAccountDB("", "", 0, "", DateTime.now(), "", "PD");
+          AllocatedAccountDB("", "", 0, "", DateTime.now(),"PD","");
       list.add(allocatedAccountDB);
       AllocatedAccountsReqEntity allocatedAccountsReqEntity =
           AllocatedAccountsReqEntity();

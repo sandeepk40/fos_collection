@@ -1,6 +1,7 @@
 import "package:equatable/equatable.dart";
 
 import "../../../../core/collection_enums.dart";
+import "../../../../core/entity/contact_number_entity.dart";
 
 class AllocatedAccountOfflineDataEntity with EquatableMixin {
   final List<AllocatedAccountOfflineEntity?>? allocatedAccounts;
@@ -66,7 +67,7 @@ class AllocatedAccountOfflineEntity with EquatableMixin {
   final bool? nachStatus;
   final bool? nonStarter;
   final bool? thirtyPlusSixMonthOnBook;
-  final double? afc;
+  final double? aic;
 
   /* Filter & Sort: 7. Payment Frequency */
   final PaymentFrequencyEnum? paymentFrequency; // Possible values
@@ -81,56 +82,103 @@ class AllocatedAccountOfflineEntity with EquatableMixin {
   // final double? totalOutstanding;
   // final DateTime? ccReferredDate;
   final String? vehicleRegNumber;
+  final String? lineOfBusiness;
+  final String? contractStatus;
+  final String? clusterId;
+  final String? customerEmail;
+  final String? customerName;
+  final String? repoStatus;
+  final double? totalOverdue;
+  final List<ContactNumberEntity>? contactNumberEntityList;
+  final List<ContactAddressEntity>? contactAddressEntityList;
 
-  AllocatedAccountOfflineEntity({
-    this.firstName,
-    this.middleName,
-    this.lastName,
-    this.loanAccountNumber,
-    this.amount,
-    this.currentDemand,
-    this.riskRating,
-    this.dDate,
-    this.ccReferred,
-    this.openingDpd,
-    this.currentDpd,
-    this.lastEmiDate,
-    this.accountStatus,
-    this.newAllocation,
-    this.openPTP,
-    this.brokenPTP,
-    this.assetClassificationNPA,
-    this.fullyPaid,
-    this.partiallyPaid,
-    this.unpaidForThisMonth,
-    this.nextDueDay,
-    this.ageing,
-    this.paymentFrequency,
-    this.nachStatus,
-    this.nonStarter,
-    this.supervisorVisitNeeded,
-    this.isPresettlementApproved,
-    this.isSettlementApproved,
-    this.legalInitiated,
-    this.thirtyPlusSixMonthOnBook,
-    this.afc,
-    this.isFollowup,
-    this.forwardFlow,
-    this.rollBack,
-    this.normalised,
-    this.stabilised,
-    this.lastTwoMonthNoMovement,
-    this.lastThreeMonthNoMovement,
-    // required this.fatherName,
-    // required this.allocationDate,
-    // required this.lastRecieptDate,
-    // required this.totalOutstanding,
-    // required this.ccReferredDate,
-    this.vehicleRegNumber,
-  });
+  AllocatedAccountOfflineEntity(
+      {this.firstName,
+      this.middleName,
+      this.lastName,
+      this.loanAccountNumber,
+      this.amount,
+      this.currentDemand,
+      this.riskRating,
+      this.dDate,
+      this.ccReferred,
+      this.openingDpd,
+      this.currentDpd,
+      this.lastEmiDate,
+      this.accountStatus,
+      this.newAllocation,
+      this.openPTP,
+      this.brokenPTP,
+      this.assetClassificationNPA,
+      this.fullyPaid,
+      this.partiallyPaid,
+      this.unpaidForThisMonth,
+      this.nextDueDay,
+      this.ageing,
+      this.paymentFrequency,
+      this.nachStatus,
+      this.nonStarter,
+      this.supervisorVisitNeeded,
+      this.isPresettlementApproved,
+      this.isSettlementApproved,
+      this.legalInitiated,
+      this.thirtyPlusSixMonthOnBook,
+      this.aic,
+      this.isFollowup,
+      this.forwardFlow,
+      this.rollBack,
+      this.normalised,
+      this.stabilised,
+      this.lastTwoMonthNoMovement,
+      this.lastThreeMonthNoMovement,
+      // required this.fatherName,
+      // required this.allocationDate,
+      // required this.lastRecieptDate,
+      // required this.totalOutstanding,
+      // required this.ccReferredDate,
+      this.vehicleRegNumber,
+      this.lineOfBusiness,
+      this.contractStatus,
+      this.clusterId,
+      this.customerEmail,
+      this.customerName,
+      this.repoStatus,
+      this.totalOverdue,
+      this.contactNumberEntityList,
+      this.contactAddressEntityList});
 
   @override
   List<Object?> get props => [loanAccountNumber];
+}
+
+class ContactAddressEntity with EquatableMixin {
+  final int? primaryBorrowerAddressId;
+  final String? primaryBorrowerAddressType;
+  final String? addressLine1;
+  final String? addressLine2;
+  final String? addressLine3;
+  final String? city;
+  final String? state;
+
+  ContactAddressEntity(
+      {this.primaryBorrowerAddressId,
+      this.primaryBorrowerAddressType,
+      this.addressLine1,
+      this.addressLine2,
+      this.addressLine3,
+      this.city,
+      this.state});
+
+  @override
+  List<Object?> get props => [
+        primaryBorrowerAddressId,
+        primaryBorrowerAddressType,
+        addressLine1,
+        addressLine2,
+        addressLine3,
+        city,
+        state
+      ];
 }
 
 enum PaymentFrequencyEnum { monthly, quarterly, halfYearly }

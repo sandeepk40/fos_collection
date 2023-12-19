@@ -132,7 +132,7 @@
     "officeNumber": "Office Number",
     "representativeMobileNo": "Representative Number",
     "mobile": "Mobile",
-    "afcText": "AFC",
+    "aicText": "AIC",
     "rollBackText": "Rollback",
     "openPTPText": "Open PTP",
     "brokenPTPText": "Broken PTP",

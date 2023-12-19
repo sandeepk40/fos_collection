@@ -4,13 +4,19 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/colors/app_color.dart";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
-//TODO Rampal Remove const and parameterize the SearchWidget so that it can be reusable components
-import "../../../allocated_accounts_constants.dart";
 
 class SearchWidget extends StatefulWidget {
+  SearchWidget(
+      {Key? key,
+      this.searchTextMaxLength,
+      this.searchFieldHintText,
+      this.searchRegXText,
+      this.onClickSearchIcon})
+      : super(key: key);
+  final int? searchTextMaxLength;
+  final String? searchFieldHintText;
+  final String? searchRegXText;
   final Function(String? searchText)? onClickSearchIcon;
-  SearchWidget({Key? key, this.onClickSearchIcon}) : super(key: key);
-
   @override
   State<SearchWidget> createState() => _SearchWidgetState();
 }
@@ -18,6 +24,8 @@ class SearchWidget extends StatefulWidget {
 class _SearchWidgetState extends State<SearchWidget> {
   late TextEditingController? searchController;
   late ValueNotifier<bool> isShowSearchIcon;
+  final double sizeHeight = 50;
+
   @override
   void initState() {
     super.initState();
@@ -30,7 +38,7 @@ class _SearchWidgetState extends State<SearchWidget> {
     return Container(
       margin: const EdgeInsets.only(right: Constants.kPadding12),
       width: double.infinity,
-      height: AllocatedAccountsConstants.kSize50,
+      height: sizeHeight,
       child: Center(
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -45,52 +53,49 @@ class _SearchWidgetState extends State<SearchWidget> {
                   children: [
                     Expanded(
                       child: TextField(
-                        key: const ValueKey(
-                            AllocatedAccountsConstants.kSearchWidgetXIconKey),
+                        key: const ValueKey("search_widget_x_icon"),
                         controller: searchController,
-                        maxLength: AllocatedAccountsConstants.kMaxLength15,
+                        maxLength: widget.searchTextMaxLength,
                         cursorColor: context.getColor(AppColor.primary_black),
                         keyboardType: TextInputType.text,
                         inputFormatters: [
-                          FilteringTextInputFormatter.allow(RegExp(
-                              AllocatedAccountsConstants.kSearchRegXText))
+                          FilteringTextInputFormatter.allow(
+                              RegExp(widget.searchRegXText!))
                         ],
-                        decoration: const InputDecoration(
+                        decoration: InputDecoration(
                             counterText: "",
-                            hintText:
-                                AllocatedAccountsConstants.kSearchFieldHintText,
+                            hintText: widget.searchFieldHintText ?? "",
                             border: InputBorder.none),
                       ),
                     ),
                     ValueListenableBuilder<bool>(
                         valueListenable: isShowSearchIcon,
                         builder: (context, isSearchVisible, child) {
-                        return IconButton(
-                            key: const ValueKey(AllocatedAccountsConstants
-                                .kSearchWidgetSearchIconKey),
-                            icon: Icon(
-                              isSearchVisible
-                                  ? FOSIcons.search_icon
-                                  : FOSIcons.cancel,
-                              size: isSearchVisible
-                                  ? Constants.kSize16
-                                  : Constants.kSize24,
-                              color: context.getColor(AppColor.primary_dark_grey),
-                            ),
-                            onPressed: () {
-                              if (isShowSearchIcon.value &&
-                                  searchController?.text.isNotEmpty == true) {
-                                widget.onClickSearchIcon!(
-                                    searchController?.text.trim());
-                                isShowSearchIcon.value = !isSearchVisible;
-                              } else {
-                                isShowSearchIcon.value = !isSearchVisible;
-                                searchController?.clear();
-                              }
-                              FocusManager.instance.primaryFocus?.unfocus();
-                            });
-                      }
-                    ),
+                          return IconButton(
+                              key: const ValueKey("search_widget_search_icon"),
+                              icon: Icon(
+                                isSearchVisible
+                                    ? FOSIcons.search_icon
+                                    : FOSIcons.cancel,
+                                size: isSearchVisible
+                                    ? Constants.kSize16
+                                    : Constants.kSize24,
+                                color: context
+                                    .getColor(AppColor.primary_dark_grey),
+                              ),
+                              onPressed: () {
+                                if (isShowSearchIcon.value &&
+                                    searchController?.text.isNotEmpty == true) {
+                                  widget.onClickSearchIcon!(
+                                      searchController?.text.trim());
+                                  isShowSearchIcon.value = !isSearchVisible;
+                                } else {
+                                  isShowSearchIcon.value = !isSearchVisible;
+                                  searchController?.clear();
+                                }
+                                FocusManager.instance.primaryFocus?.unfocus();
+                              });
+                        }),
                   ],
                 ),
               ),

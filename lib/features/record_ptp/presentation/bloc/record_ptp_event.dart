@@ -26,6 +26,7 @@ class RecordPtpFieldChangeEvent extends RecordPtpEvent {
   final SubDispositionDataOfflineModelEntity? selectSubDispositionEntity;
   final double? amount;
   final DateTime? date;
+  final String? calenderDate;
   final String? time;
   final ContactAddressEntity? selectAddressEntity;
   final ContactNumberEntity? selectContactEntity;
@@ -67,6 +68,7 @@ class RecordPtpFieldChangeEvent extends RecordPtpEvent {
     this.selectedFIRImages,
     this.selectedDeathCertificateImages,
     this.isSupervisorVisit,
+    this.calenderDate,
   });
 
   @override
@@ -95,10 +97,16 @@ class RecordPtpFieldChangeEvent extends RecordPtpEvent {
         selectedFIRImages,
         selectedDeathCertificateImages,
         isSupervisorVisit,
+        calenderDate,
       ];
 }
 
 class RecordPtpFieldSubmitEvent extends RecordPtpEvent {
+  @override
+  List<Object?> get props => [];
+}
+
+class RecordPtpGetLocationDetailsEvent extends RecordPtpEvent {
   @override
   List<Object?> get props => [];
 }

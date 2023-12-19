@@ -13,7 +13,7 @@ class AccountDetailsResponseModel {
   @JsonKey(name: "errorCode", defaultValue: "")
   late String? errorCode;
 
-  @JsonKey(name: "errorMessages")
+  @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;
 
   AccountDetailsResponseModel({
@@ -295,6 +295,12 @@ class LoanDetails {
   @JsonKey(name: "totalOverdue", defaultValue: 0.00)
   late double? totalOverdue;
 
+  @JsonKey(name: "currentDemand", defaultValue: 0.00)
+  late double? currentDemand;
+
+  @JsonKey(name: "overdueDemand", defaultValue: 0.00)
+  late double? overdueDemand;
+
   @JsonKey(name: "chequeReturnCharges", defaultValue: 0.00)
   late double? chequeReturnCharges;
 
@@ -380,6 +386,8 @@ class LoanDetails {
       this.peakAgeing,
       this.repaymentSchedule,
       this.totalOverdue,
+      this.currentDemand,
+      this.overdueDemand,
       this.vehicleReleaseCharges,
       this.repoStatus});
   factory LoanDetails.fromJson(Map<String, dynamic> json) =>
@@ -520,6 +528,9 @@ class VehicleDetails {
   @JsonKey(name: "serialNumber", defaultValue: "")
   late String? serialNumber;
 
+  @JsonKey(name: "vehicleMakeAndModel", defaultValue: "")
+  late String? makeAndModel;
+
   @JsonKey(name: "rcUpdated", defaultValue: false)
   late bool? rcUpdated;
 
@@ -531,6 +542,7 @@ class VehicleDetails {
 
   VehicleDetails(
       {this.serialNumber,
+      this.makeAndModel,
       this.rcUpdated,
       this.vehicleColour,
       this.vehicleManufacturingYear});

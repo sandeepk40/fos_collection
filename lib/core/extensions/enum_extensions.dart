@@ -1,7 +1,10 @@
+import "package:dls/colors/app_colors.dart";
 import "package:flutter/material.dart";
+import "../../features/collection_dashboard/domain/entities/user_info_entity.dart";
 import "../collection_enums.dart";
 import "../constants/app_colors.dart";
 import "../../features/allocated_accounts/allocated_accounts_constants.dart";
+import "../constants/app_strings.dart";
 
 extension RiskTypeExtension on RiskType {
   String get riskTypeText {
@@ -36,5 +39,56 @@ extension RiskTypeExtension on RiskType {
       default:
         return Colors.transparent;
     }
+  }
+}
+
+extension UserTypeExtension on UserType {
+  bool get userStatus {
+    switch (this) {
+      case UserType.business:
+        return false;
+      case UserType.collection:
+        return false;
+      default:
+        return true;
+    }
+  }
+}
+
+extension ViewPayInSlipTypeExtension on ViewPayInSlipType {
+  String get text {
+    switch (this) {
+      case ViewPayInSlipType.all:
+        return kAll;
+      case ViewPayInSlipType.created:
+        return kCreated;
+      case ViewPayInSlipType.pending:
+        return kPending;
+      case ViewPayInSlipType.rejected:
+        return kRejected;
+      case ViewPayInSlipType.completed:
+        return kCompleted;
+    }
+  }
+
+  Color get color {
+    switch (this) {
+      case ViewPayInSlipType.all:
+        return AppColors.primaryBlack;
+      case ViewPayInSlipType.created:
+        return AppColors.primaryBlack;
+      case ViewPayInSlipType.rejected:
+        return AppColors.primaryRed;
+      case ViewPayInSlipType.pending:
+        return AppColors.secondaryOrange;
+      case ViewPayInSlipType.completed:
+        return AppColors.secondaryDarkGreen;
+    }
+  }
+}
+
+extension StringExtension on String {
+  String capitalize() {
+    return "${this[0].toUpperCase()}${this.substring(1)}";
   }
 }

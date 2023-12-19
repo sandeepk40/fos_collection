@@ -23,8 +23,10 @@ class LoanDetailsEntity {
   double? amountCollectedTillDate;
   int? noOfInstallmentsPaid;
   double? totalOverdue;
+  double? currentDemand;
+  double? overdueDemand;
   double? chequeReturnCharges;
-  double? aIC;
+  double? aic;
   double? legalCharges;
   double? vehicleReleaseCharges;
   double? cashHandlingCharges;
@@ -61,8 +63,10 @@ class LoanDetailsEntity {
       this.amountCollectedTillDate,
       this.noOfInstallmentsPaid,
       this.totalOverdue,
+      this.currentDemand,
+      this.overdueDemand,
       this.chequeReturnCharges,
-      this.aIC,
+      this.aic,
       this.legalCharges,
       this.vehicleReleaseCharges,
       this.cashHandlingCharges,
@@ -133,7 +137,7 @@ class LoanDetailsEntity {
               "${CommonUtils.formatAmountWithCommas(chequeReturnCharges ?? 0.00)}")
     ];
     data[kAIC] = [
-      TableCell(cellText: "${CommonUtils.formatAmountWithCommas(aIC ?? 0.00)}")
+      TableCell(cellText: "${CommonUtils.formatAmountWithCommas(aic ?? 0.00)}")
     ];
     data[kLegalCharges] = [
       TableCell(

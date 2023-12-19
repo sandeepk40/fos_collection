@@ -27,6 +27,23 @@ class CommonUtils {
     }
   }
 
+  static ViewPayInSlipType getViewPayInSlipType(String type) {
+    switch (type) {
+      case kAll:
+        return ViewPayInSlipType.all;
+      case kCreated:
+        return ViewPayInSlipType.created;
+      case kRejected:
+        return ViewPayInSlipType.rejected;
+      case kPending:
+        return ViewPayInSlipType.pending;
+      case kCompleted:
+        return ViewPayInSlipType.completed;
+      default:
+        return ViewPayInSlipType.all;
+    }
+  }
+
   static List<String> convertImagesToBase64(List<XFile?>? listXFiles) {
     List<String> listImages = [];
     if (listXFiles != null && listXFiles.isNotEmpty) {
@@ -184,6 +201,29 @@ class CommonUtils {
       kRequestSuperVisorVisit,
     ];
 
+    uiControls[kPaymentDoneByCustomer + kCallText] = [
+      kAddComments,
+    ];
+
+    uiControls[kPaymentDoneByCustomer + kVisitText] = [
+      kAddComments,
+      kHaveYouSeenVehicle,
+    ];
+
+    uiControls[kCollectPayment + kVisitText] = [
+      kAddComments,
+      kHaveYouSeenVehicle,
+    ];
+
+    uiControls[kSendPaymentLink + kCallText] = [
+      kAddComments,
+    ];
+
+    uiControls[kSendPaymentLink + kVisitText] = [
+      kAddComments,
+      kHaveYouSeenVehicle,
+    ];
+
     if (subDisposition == kCustomerExpired) {
       uiControls[kCanNotPay + kVisitText] = [
         kAddComments,
@@ -288,8 +328,7 @@ class CommonUtils {
     );
   }
 
-  static List<String> getControlsList(
-      String key, RecordPtpDataState state) {
+  static List<String> getControlsList(String key, RecordPtpDataState state) {
     Map<String, dynamic> uiControls = recordPTPUIControlsList(state);
     return uiControls[key]?.cast<String>() ?? [];
   }
@@ -299,5 +338,18 @@ class CommonUtils {
     Map<String, dynamic> uiControls =
         getMappingValues(subDisposition, proofOfVisit);
     return uiControls[key]?.cast<String>() ?? [];
+  }
+
+  static String getRecordPTPButtonTitle(String disposition) {
+    switch (disposition) {
+      case kPaymentDoneByCustomer:
+        return kViewSOA;
+      case kSendPaymentLink:
+        return kProceed;
+      case kCollectPayment:
+        return kProceed;
+      default:
+        return kSubmit;
+    }
   }
 }

@@ -8,17 +8,17 @@ class PTPMOMMasterDataOfflineResp {
   late String? status;
 
   @JsonKey(name: "data")
-  late PTPMOMMasterDataOfflineDataResp? data;
+  late List<DispositionDataOfflineModelResp>? dispositionData;
 
   @JsonKey(name: "errorCode")
   late String? errorCode;
 
-  @JsonKey(name: "errorMessages")
+  @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;
 
   PTPMOMMasterDataOfflineResp({
     required this.status,
-    required this.data,
+    required this.dispositionData,
     this.errorCode = "",
     this.errorResponse,
   });
@@ -27,20 +27,6 @@ class PTPMOMMasterDataOfflineResp {
       _$PTPMOMMasterDataOfflineRespFromJson(json);
 
   Map<String, dynamic> toJson() => _$PTPMOMMasterDataOfflineRespToJson(this);
-}
-
-@JsonSerializable()
-class PTPMOMMasterDataOfflineDataResp {
-  @JsonKey(name: "disposition")
-  late List<DispositionDataOfflineModelResp>? dispositionData;
-
-  PTPMOMMasterDataOfflineDataResp({required this.dispositionData});
-
-  factory PTPMOMMasterDataOfflineDataResp.fromJson(Map<String, dynamic> json) =>
-      _$PTPMOMMasterDataOfflineDataRespFromJson(json);
-
-  Map<String, dynamic> toJson() =>
-      _$PTPMOMMasterDataOfflineDataRespToJson(this);
 }
 
 @JsonSerializable()

@@ -1,7 +1,7 @@
 import "package:equatable/equatable.dart";
 
 import "../../../account_details/domain/entities/contact_address_entity.dart";
-import "../../../account_details/domain/entities/contact_number_entity.dart";
+import '../../../../core/entity/contact_number_entity.dart';
 
 class RecordPtpHpaSearchEntity extends Equatable {
   final String? hpaNumber;
@@ -15,19 +15,36 @@ class RecordPtpHpaSearchEntity extends Equatable {
   final String? clusterId;
   final List<ContactNumberEntity>? contactNumberEntity;
   final List<ContactAddressEntity>? contactAddressEntity;
+  final bool? isCustomerVehicleTracebleStatus;
+  final double? chequeReturnCharges;
+  final double? aic;
+  final double? legalCharges;
+  final double? vehicleReleaseCharges;
+  final double? cashHandlingCharges;
+  final double? currentDemand;
+  final double? overdueDemand;
 
-  RecordPtpHpaSearchEntity(
-      {this.hpaNumber,
-      this.overDueAmount,
-      this.legalInitiated,
-      this.contractStatus,
-      this.repoStatus,
-      this.lineOfBusiness,
-      this.contactAddressEntity,
-      this.contactNumberEntity,
-      this.customerName,
-      this.clusterId,
-      this.customerEmail});
+  RecordPtpHpaSearchEntity({
+    this.hpaNumber,
+    this.overDueAmount,
+    this.legalInitiated,
+    this.contractStatus,
+    this.repoStatus,
+    this.lineOfBusiness,
+    this.contactAddressEntity,
+    this.contactNumberEntity,
+    this.customerName,
+    this.clusterId,
+    this.customerEmail,
+    this.isCustomerVehicleTracebleStatus = false,
+    this.chequeReturnCharges,
+    this.aic,
+    this.cashHandlingCharges,
+    this.legalCharges,
+    this.vehicleReleaseCharges,
+    this.currentDemand,
+    this.overdueDemand,
+  });
 
   @override
   List<Object?> get props => [
@@ -41,7 +58,15 @@ class RecordPtpHpaSearchEntity extends Equatable {
         contactAddressEntity,
         customerName,
         clusterId,
-        customerEmail
+        customerEmail,
+        isCustomerVehicleTracebleStatus,
+        chequeReturnCharges,
+        aic,
+        cashHandlingCharges,
+        legalCharges,
+        vehicleReleaseCharges,
+        currentDemand,
+        overdueDemand
       ];
 
   RecordPtpHpaSearchEntity copyWith() {
@@ -52,8 +77,18 @@ class RecordPtpHpaSearchEntity extends Equatable {
       lineOfBusiness: lineOfBusiness,
       repoStatus: repoStatus,
       legalInitiated: legalInitiated,
-      contactNumberEntity: contactNumberEntity?.map((e) => e.copyWith()).toList(),
-      contactAddressEntity: contactAddressEntity?.map((e) => e.copyWith()).toList(),
+      contactNumberEntity:
+          contactNumberEntity?.map((e) => e.copyWith()).toList(),
+      contactAddressEntity:
+          contactAddressEntity?.map((e) => e.copyWith()).toList(),
+      isCustomerVehicleTracebleStatus: false,
+      chequeReturnCharges: chequeReturnCharges,
+      aic: aic,
+      cashHandlingCharges: cashHandlingCharges,
+      legalCharges: legalCharges,
+      vehicleReleaseCharges: vehicleReleaseCharges,
+      overdueDemand: overdueDemand,
+      currentDemand: currentDemand,
     );
   }
 

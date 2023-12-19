@@ -4,6 +4,10 @@ import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
 import "../../../allocated_accounts/domain/entities/allocated_account_entity.dart"
     as Account;
+import "../../../allocated_accountsync/data/datasource/ptp_mom_master_data_db_source_impl.dart";
+import "../../../hpa_search/domain/entities/hpa_search_entity.dart";
+import "../../../allocated_accounts/domain/entities/allocated_account_entity.dart"
+    as Account;
 import "../../domain/entities/record_ptp_enums.dart";
 import "../../../../core/constants/app_constants.dart";
 import "package:image_picker/image_picker.dart";
@@ -27,6 +31,7 @@ import "../../data/repository_impl/record_ptp_repository_impl.dart";
 import "../../domain/entities/record_ptp_entity.dart";
 import "../../domain/repositories/record_ptp_repository.dart";
 import 'package:geolocator/geolocator.dart';
+
 part "record_ptp_event.dart";
 
 part "record_ptp_state.dart";
@@ -51,6 +56,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   late RecordPtpRepository recordPtpMomRepository;
   late PTPMOMMasterDataRepository masterDataRepository;
   bool isHpaEnable;
+  HpaSearchAccountEntity? hpaSearchEntity;
   String prefilledHpaNumber;
   RecordPtpEntity recordPtpMomEntity = RecordPtpEntity();
   PtpMomFieldError? fieldError;
@@ -65,6 +71,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     bool? isCollectPaymentStatus,
     PTPMOMMasterDataRepository? masterDataRepositoryObj,
     this.isHpaEnable = false,
+    this.hpaSearchEntity,
     this.prefilledHpaNumber = "",
   }) : super(RecordPtpDataState(key: UniqueKey())) {
     if (hpaNumberSearchEntity != null) {
@@ -74,10 +81,12 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       recordPtpMomEntity.addressEntities =
           hpaNumberSearchEntity.contactAddressEntity ?? [];
     }
+    recordPtpMomEntity.hpaSearchEntity = hpaSearchEntity;
     recordPtpMomEntity.isSendPaymentLinkStatus = isSendPaymentLinkStatus;
     recordPtpMomEntity.isCollectPaymentStatus = isCollectPaymentStatus;
-    masterDataRepository =
-        masterDataRepositoryObj ?? PTPMOMMasterDataRepositoryImpl();
+    masterDataRepository = masterDataRepositoryObj ??
+        PTPMOMMasterDataRepositoryImpl(
+            dataSource: PTPMOMMasterDataDBSourceImpl());
     this.recordPtpMomRepository = recordPtpMomRepository ??
         RecordPtpMomRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),

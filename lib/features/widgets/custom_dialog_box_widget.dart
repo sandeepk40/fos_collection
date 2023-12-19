@@ -24,6 +24,7 @@ class CustomDialogBoxWidget extends StatefulWidget {
   final bool isCloseButtonVisible;
   final VoidCallback? onCloseButtonClick;
   final TextStyle? titleTextStyle;
+  final bool isColumnButton;
 
   CustomDialogBoxWidget(
       {Key? key,
@@ -39,7 +40,8 @@ class CustomDialogBoxWidget extends StatefulWidget {
       this.additionalText,
       this.isCloseButtonVisible = false,
       this.onCloseButtonClick,
-      this.titleTextStyle})
+      this.titleTextStyle,
+      this.isColumnButton = false})
       : super(key: key);
 
   @override
@@ -110,7 +112,8 @@ class _CustomDialogBoxWidgetState extends State<CustomDialogBoxWidget> {
                             Theme.of(context).textTheme.displayLarge?.copyWith(
                                 fontSize: Constants.kSize20,
                                 fontWeight: FontWeight.w600,
-                                color: context.getColor(AppColor.primary_black))),
+                                color:
+                                    context.getColor(AppColor.primary_black))),
                   ),
                   widget.subTitle != null
                       ? Padding(
@@ -133,7 +136,30 @@ class _CustomDialogBoxWidgetState extends State<CustomDialogBoxWidget> {
                             child: widget.additionalText,
                           ))
                       : SizedBox.shrink(),
-                  if (widget.primaryButtonTitle != null &&
+                  if (widget.isColumnButton &&
+                      widget.primaryButtonTitle != null &&
+                      widget.secondaryButtonTitle != null)
+                    Padding(
+                      padding:
+                          EdgeInsets.symmetric(horizontal: Constants.kSize72),
+                      child: Column(
+                        children: [
+                          FilledButtonWidget(
+                            title: widget.secondaryButtonTitle ?? "",
+                            width: Constants.kSize128,
+                            onButtonPress: widget.onSecondaryButtonClick,
+                          ),
+                          OutlinedButtonWidget(
+                            title: widget.primaryButtonTitle ?? "",
+                            height: Constants.kSize40,
+                            width: double.maxFinite,
+                            onButtonPress: widget.onPrimaryButtonClick,
+                          ),
+                        ],
+                      ),
+                    ),
+                  if (!widget.isColumnButton &&
+                      widget.primaryButtonTitle != null &&
                       widget.secondaryButtonTitle != null)
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,

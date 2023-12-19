@@ -16,7 +16,7 @@ void main() {
   late MockRealmResults<PTPMOMConfigCollectionsDataDB> configCollectionsMockResults;
   setUp(() {
     mockRealm = MockRealm();
-    dbSourceImpl = PTPMOMMasterDataDBSourceImpl(mockRealm);
+    dbSourceImpl = PTPMOMMasterDataDBSourceImpl(realm: mockRealm);
     dispositionMockResults = MockRealmResults<PTPMOMDispositionDataDB>();
     configCollectionsMockResults = MockRealmResults<PTPMOMConfigCollectionsDataDB>();
   });

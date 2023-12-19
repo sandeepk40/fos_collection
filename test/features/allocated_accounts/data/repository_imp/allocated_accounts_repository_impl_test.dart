@@ -91,6 +91,7 @@ void main() {
         String dlDate = ""}) {
       var resModel1 = AllocatedAccountModel(
           loanAccountNumber: "",
+          accountType: "",
           firstName: "",
           middleName: "",
           fatherName: "",
@@ -214,6 +215,7 @@ void main() {
       var resModel1 = AllocatedAccountModel(
           loanAccountNumber: "LOREM123456354",
           firstName: "",
+          accountType: "",
           middleName: "",
           fatherName: "",
           lastName: "",

@@ -28,7 +28,7 @@ class CreatePayInSlipRepositoryImpl extends CreatePayInSlipRepository {
     }
     try {
       CreatePayInSlipResponseModel response =
-          await _createPayInSlipApi.createPayInSlip(
+          await _createPayInSlipApi.createPayInSlipService(
               createPayInSlipRequestModel: createPayInSlipRequestModel);
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:

@@ -19,7 +19,7 @@ class _CreatePayInSlipApi implements CreatePayInSlipApi {
   String? baseUrl;
 
   @override
-  Future<CreatePayInSlipResponseModel> createPayInSlip(
+  Future<CreatePayInSlipResponseModel> createPayInSlipService(
       {required CreatePayInSlipRequestModel
           createPayInSlipRequestModel}) async {
     const _extra = <String, dynamic>{};
@@ -35,7 +35,7 @@ class _CreatePayInSlipApi implements CreatePayInSlipApi {
     )
             .compose(
               _dio.options,
-              'collections/v1payment/payinslip/create',
+              'collections/v1/payment/payinslip/create',
               queryParameters: queryParameters,
               data: _data,
             )

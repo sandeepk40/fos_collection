@@ -96,7 +96,7 @@ void main() {
             .getUnBatchedPaymentTypeEntityByType(DepositionChipFilterType.cash);
     unBatchedPaymentTypeEntity?.paymentTypeList?.map((e) =>
         paymentCollectionsList.add(PaymentCollections(
-            hpaNo: e.hpaNo,
+            hpaNO: e.hpaNo,
             receiptNo: e.receiptNo ?? "",
             receiptAmount: e.receiptAmount ?? 0.0,
             branch: e.branch,
@@ -110,7 +110,7 @@ void main() {
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockCreatePayInSlipApi.createPayInSlip(
+      when(() => mockCreatePayInSlipApi.createPayInSlipService(
               createPayInSlipRequestModel: createPayInSlipRequestModel))
           .thenAnswer((_) => Future.value(getCreatePayInSlipResponseModel()));
       // act
@@ -126,7 +126,7 @@ void main() {
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(false));
-      when(() => mockCreatePayInSlipApi.createPayInSlip(
+      when(() => mockCreatePayInSlipApi.createPayInSlipService(
               createPayInSlipRequestModel: createPayInSlipRequestModel))
           .thenAnswer((_) => Future.value(createPayInSlipResponseModel));
       // act
@@ -142,7 +142,7 @@ void main() {
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockCreatePayInSlipApi.createPayInSlip(
+      when(() => mockCreatePayInSlipApi.createPayInSlipService(
               createPayInSlipRequestModel: createPayInSlipRequestModel))
           .thenAnswer((_) => Future.value(createPayInSlipResponseModel));
       // act
@@ -156,7 +156,7 @@ void main() {
       // Arrange
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockCreatePayInSlipApi.createPayInSlip(
+      when(() => mockCreatePayInSlipApi.createPayInSlipService(
               createPayInSlipRequestModel: createPayInSlipRequestModel))
           .thenAnswer((_) => throw Exception("Api Error"));
 

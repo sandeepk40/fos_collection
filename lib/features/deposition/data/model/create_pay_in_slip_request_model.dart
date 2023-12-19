@@ -25,7 +25,7 @@ class PaymentCollections {
   final String? customerName;
   final String? accountType;
   final String? branch;
-  final String? hpaNo;
+  final String? hpaNO;
 
   PaymentCollections(
       {required this.receiptNo,
@@ -34,7 +34,7 @@ class PaymentCollections {
       this.customerName,
       this.accountType,
       this.branch,
-      required this.hpaNo});
+      required this.hpaNO});
 
   factory PaymentCollections.fromJson(Map<String, dynamic> json) =>
       _$PaymentCollectionsFromJson(json);

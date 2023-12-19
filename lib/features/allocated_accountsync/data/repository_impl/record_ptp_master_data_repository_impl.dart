@@ -1,6 +1,12 @@
+import "package:network/endpoints/common/error_response.dart";
+import "package:network/utils/connectivity_info.dart";
+
+import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
+import "../../../payment/data/model/receipt_number_res_model.dart";
 import "../datasource/ptp_mom_master_data_api.dart";
 import "../datasource/ptp_mom_master_data_db_source_impl.dart";
+import "../models/collect_payment_receipt_no_db.dart";
 import "../models/ptp_mom_config_collections_data_db.dart";
 import "../models/ptp_mom_config_collections_data_response.dart";
 import "record_ptp_master_data_entity_mapper.dart";
@@ -13,22 +19,24 @@ import "../models/ptp_mom_master_data_offline_resp.dart";
 
 class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
   late final PTPMOMMasterDataApi _ptpMomMasterDataApi;
-  late final PTPMOMMasterDataDBSource _pTPMOMMasterDataDBSource;
+  late final PTPMOMMasterDataDBSource dataSource;
+  late final NetworkConnectivityInfo _networkInfo;
 
-  PTPMOMMasterDataRepositoryImpl(
-      [PTPMOMMasterDataApi? ptpMomMasterDataApi,
-      PTPMOMMasterDataDBSource? pTPMOMMasterDataDBSource]) {
+  PTPMOMMasterDataRepositoryImpl({
+    required this.dataSource,
+    PTPMOMMasterDataApi? ptpMomMasterDataApi,
+    NetworkConnectivityInfo? networkInfo,
+  }) {
     _ptpMomMasterDataApi = ptpMomMasterDataApi ??
         PTPMOMMasterDataApi(CollectionNetworkClient()
             .dio); // CollectionNetworkClient().dio // DioHelper.getDioClientMockoon()
-    _pTPMOMMasterDataDBSource =
-        pTPMOMMasterDataDBSource ?? PTPMOMMasterDataDBSourceImpl();
+    _networkInfo = networkInfo ?? NetworkConnectivityInfo();
   }
 
   @override
   Future<Result<PTPMOMMasterDataOfflineEntity>> fetchPtpMomMasterData() async {
     try {
-      var dispositionData = _pTPMOMMasterDataDBSource.getDispositionData();
+      var dispositionData = dataSource.getDispositionData();
       if (dispositionData.isEmpty) {
         PTPMOMMasterDataOfflineResp response =
             await _ptpMomMasterDataApi.fetchPtpMomMasterData();
@@ -41,8 +49,8 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
             final dispositionDbModel =
                 PTPMOMMasterDataEntityMapper.mapToDispositionDbModel(
                     dispositionEntity);
-            final dispositionDataResult = _pTPMOMMasterDataDBSource
-                .storeDispositionData(dispositionDbModel);
+            final dispositionDataResult =
+                dataSource.storeDispositionData(dispositionDbModel);
             if (!dispositionDataResult) {
               return Result.apiFailure(kDispositionStorageFailure);
             }
@@ -76,8 +84,7 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
   Future<Result<PTPMOMConfigCollectionsDataEntity>>
       fetchPtpMomConfigurationsData() async {
     try {
-      var configCollectionsData =
-          _pTPMOMMasterDataDBSource.getConfigCollectionsData();
+      var configCollectionsData = dataSource.getConfigCollectionsData();
       if (configCollectionsData.isEmpty) {
         PTPMOMConfigCollectionsDataResp response =
             await _ptpMomMasterDataApi.fetchPtpMomCollectionsData();
@@ -106,8 +113,8 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
             final configCollectionsDbModel =
                 PTPMOMMasterDataEntityMapper.mapToConfigListDbModel(dataEntity);
 
-            final configCollectionsDataResult = _pTPMOMMasterDataDBSource
-                .storeConfigCollectionsData(configCollectionsDbModel);
+            final configCollectionsDataResult =
+                dataSource.storeConfigCollectionsData(configCollectionsDbModel);
             if (!configCollectionsDataResult) {
               return Result.apiFailure(kConfigCollectionsDataStorageFailure);
             }
@@ -156,4 +163,69 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
     }
     return [];
   }
+
+  @override
+  Future<Result<String>> getReceiptNumbers({String? accountType}) async {
+    List<CollectPaymentReceiptNoDB> autoFinReceiptNos =
+        dataSource.getAllAutoFinUnassignedReceiptNo();
+    List<CollectPaymentReceiptNoDB> finnOneReceiptNos =
+        dataSource.getAllFinnOneUnassignedReceiptNo();
+    var pendingAccountType = accountType;
+    if (accountType?.isEmpty ?? true) {
+      if (autoFinReceiptNos.length > 5 && finnOneReceiptNos.length > 5) {
+        return Result.success(""); // pass which accountType you needed
+      } else if (autoFinReceiptNos.length <= 5) {
+        pendingAccountType = DatabaseConstants.autoFin;
+      } else if (finnOneReceiptNos.length <= 5) {
+        pendingAccountType = DatabaseConstants.finnOne;
+      }
+    } else if (accountType == DatabaseConstants.autoFin) {
+      if (autoFinReceiptNos.isNotEmpty) {
+        return Result.success(autoFinReceiptNos[0].receiptNo);
+      }
+    } else if (accountType == DatabaseConstants.finnOne) {
+      if (finnOneReceiptNos.isNotEmpty) {
+        return Result.success(finnOneReceiptNos[0].receiptNo);
+      }
+    }
+
+    if (await _networkInfo.isConnected() == false) {
+      return Result.failure(ErrorResponse("", [noInternetConnection]));
+    }
+    try {
+      ReceiptNumberResponseModel response =
+          await _ptpMomMasterDataApi.getReceiptNumbers(accountType: pendingAccountType);
+      switch (checkResponseStatus(response.status?.toLowerCase() ?? "")) {
+        case APIStatus.success:
+          var finOneList = response.data?.receiptNumbers?.finnOne ?? [];
+          await dataSource.addAllFinnOneReceiptNo(allReceiptNo: finOneList);
+          var autoFinList = response.data?.receiptNumbers?.autoFin ?? [];
+          await dataSource.addAllAutoFinReceiptNo(allReceiptNo: autoFinList);
+          if ((accountType?.isEmpty ?? true) &&
+              finOneList.isNotEmpty &&
+              autoFinList.isNotEmpty) {
+            return Result.success(""); // pass which accountType you needed
+          } else if (accountType == DatabaseConstants.finnOne &&
+              finOneList.isNotEmpty) {
+            return Result.success(finOneList[0]);
+          } else if (accountType == DatabaseConstants.autoFin &&
+              autoFinList.isNotEmpty) {
+            return Result.success(autoFinList[0]);
+          } else {
+            return Result.failure(ErrorResponse("", [kFailedText]));
+          }
+        case APIStatus.failure:
+          return Result.failure(
+              response.errorResponse ?? ErrorResponse("", [kFailedText]));
+      }
+    } catch (e) {
+      return Result.apiFailure(e);
+    }
+  }
+
+  @override
+  Future<bool> updateReceiptNumbersAssigned({required String receiptNumber}) async {
+    return dataSource.updateReceiptNumbersAssigned(receiptNumber: receiptNumber);
+  }
+
 }

@@ -1,19 +1,27 @@
 import 'dart:async';
-
 import 'package:bloc/bloc.dart';
+import "package:database/master/tables/bank_master.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
 import 'package:meta/meta.dart';
-
+import "package:network/repository/models/result.dart";
+import "package:network/utils/connectivity_info.dart";
+import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
+import "../../../../network/network_service.dart";
+import "../../../allocated_accountsync/data/datasource/ptp_mom_master_data_db_source_impl.dart";
+import "../../../allocated_accountsync/data/repository_impl/record_ptp_master_data_repository_impl.dart";
 import "../../../allocated_accountsync/domain/repository/ptp_mom_master_data_repository.dart";
 import "../../../record_ptp/domain/entities/record_ptp_entity.dart";
-import "../../../record_ptp/domain/entities/record_ptp_hpa_search_entity.dart";
 import "../../../record_ptp/domain/repositories/record_ptp_repository.dart";
+import "../../data/datasource/remote/collect_payment_api.dart";
+import "../../data/model/collect_payment_res_model.dart";
+import "../../data/repository_impl/payment_repository_impl.dart";
 import "../../domain/entities/collect_payment_entity.dart";
 import "../../domain/entities/collect_payment_enum.dart";
 import "../../domain/entities/denomination_entity.dart";
 import "../../domain/entities/transaction_type_entity.dart";
+import "../../domain/repositories/payment_repository.dart";
 
 part 'collect_payment_event.dart';
 
@@ -21,19 +29,85 @@ part 'collect_payment_state.dart';
 
 class CollectPaymentBloc
     extends Bloc<CollectPaymentEvent, CollectPaymentDataState> {
-  CollectionPaymentEntity paymentEntity = CollectionPaymentEntity();
+  late CollectionPaymentEntity paymentEntity;
 
-  CollectPaymentBloc(
-    RecordPtpEntity recordPtpMomEntity, {
-    RecordPtpRepository? recordPtpMomRepository,
-    PTPMOMMasterDataRepository? masterDataRepositoryObj,
-  }) : super(CollectPaymentDataState()) {
-    paymentEntity.recordPtpEntity = recordPtpMomEntity;
-    on<initialCollectPaymentEvent>(_initialSetup);
+  late PaymentRepository paymentRepository;
+  late PTPMOMMasterDataRepository masterDataRepository;
+  bool isValidIfsc = false;
+
+  CollectPaymentBloc(RecordPtpEntity recordPtpMomEntity,
+      {RecordPtpRepository? recordPtpMomRepository,
+      PTPMOMMasterDataRepository? masterDataRepository,
+      PaymentRepository? paymentRepository})
+      : super(CollectPaymentDataState()) {
+    paymentEntity =
+        CollectionPaymentEntity(recordPtpEntity: recordPtpMomEntity);
+    on<InitialCollectPaymentEvent>(_initialSetup);
     on<CollectPaymentFieldChangeEvent>(_getFieldChange);
+    on<SearchIfscCodeEvent>(_searchIfscCode);
+    on<SubmitCollectPaymentEvent>(_submitCollectPayment);
+
+    this.paymentRepository = paymentRepository ??
+        PaymentRepositoryImpl(
+          networkInfo: NetworkConnectivityInfo(),
+          paymentApi: CollectPaymentApi(CollectionNetworkClient().dio),
+        );
+    this.masterDataRepository = masterDataRepository ??
+        PTPMOMMasterDataRepositoryImpl(
+            dataSource: PTPMOMMasterDataDBSourceImpl());
   }
 
-  FutureOr<void> _initialSetup(initialCollectPaymentEvent event,
+  FutureOr<void> _submitCollectPayment(SubmitCollectPaymentEvent event,
+      Emitter<CollectPaymentDataState> emit) async {
+    emit(state.copyWith(showLoader: true, succesAlert: false, showMessage: ""));
+    Result<String> receiptNumberResult =
+        await masterDataRepository.getReceiptNumbers(
+            accountType:
+                paymentEntity.recordPtpEntity.hpaSearchEntity?.accountType);
+    if (receiptNumberResult is Success<String>) {
+      paymentEntity.paymentReceiptNumber = receiptNumberResult.data;
+      final Result<CollectPaymentResponseModel> result =
+          await paymentRepository.submitCollectPayment(paymentEntity);
+      if (result is Success<CollectPaymentResponseModel>) {
+        await masterDataRepository.updateReceiptNumbersAssigned(
+            receiptNumber: paymentEntity.paymentReceiptNumber ?? "");
+        handleCollectPaymentSuccess(emit, result.data);
+      } else if (result is Fail) {
+        handleCollectPaymentFailure(emit, result as Fail);
+      }
+    } else if (receiptNumberResult is Fail) {
+      handleCollectPaymentFailure(emit, receiptNumberResult as Fail);
+    }
+  }
+
+  void handleCollectPaymentFailure(
+      Emitter<CollectPaymentDataState> emit, Fail failure) {
+    emit(state.copyWith(
+        showLoader: false,
+        showMessage: failure.errorMessage,
+        succesAlert: false));
+  }
+
+  void handleCollectPaymentSuccess(Emitter<CollectPaymentDataState> emit,
+      CollectPaymentResponseModel collectPaymentResponseModel) {
+    emit(state.copyWith(showLoader: false, succesAlert: true, showMessage: ""));
+  }
+
+  FutureOr<void> _searchIfscCode(
+      SearchIfscCodeEvent event, Emitter<CollectPaymentDataState> emit) async {
+    final BankMasterDB? bankMasterDB =
+        await paymentRepository.getBankInBankMasterDb(event.ifscCode);
+    if (bankMasterDB != null) {
+      isValidIfsc = true;
+      paymentEntity.bankName = bankMasterDB.bankName;
+      paymentEntity.branchName = bankMasterDB.bankBranch;
+    } else {
+      isValidIfsc = false;
+    }
+    _checkValidationsAndEmit();
+  }
+
+  FutureOr<void> _initialSetup(InitialCollectPaymentEvent event,
       Emitter<CollectPaymentDataState> emit) async {
     paymentEntity.transactionList = [
       TransactionType(kInstallmentAmount, 0, "")
@@ -47,19 +121,41 @@ class CollectPaymentBloc
     switch (event.selectField) {
       case CollectPaymentEnum.denominationList:
         {
-          paymentEntity.denominationList = event.denominationList;
           paymentEntity.totalNoteAndCoins = paymentEntity.denominationList
               ?.fold<int>(0, (sum, item) => sum + item.quantity);
           paymentEntity.totalReceivedAmount = paymentEntity.denominationList
-              ?.fold<int>(0, (sum, item) => sum + item.total);
+              ?.fold<double>(0, (sum, item) => sum + item.total);
+          paymentEntity.amountToBeRefunded =
+              paymentEntity.totalReceivedAmount! >
+                      paymentEntity.totalTransactionAmount!
+                  ? (paymentEntity.totalReceivedAmount! -
+                          paymentEntity.totalTransactionAmount!)
+                      .toString()
+                  : "0";
           break;
         }
       case CollectPaymentEnum.transactionList:
         {
-          paymentEntity.transactionList = event.transactionList;
-          paymentEntity.amountToBeCollected = paymentEntity.transactionList
-                  ?.fold<int>(0, (sum, item) => sum + item.value) ??
+          paymentEntity.totalTransactionAmount = paymentEntity.transactionList
+                  ?.fold<double>(0, (sum, item) => sum + item.value) ??
               0;
+          paymentEntity.amountToBeRefunded =
+              paymentEntity.totalReceivedAmount! >
+                      paymentEntity.totalTransactionAmount!
+                  ? (paymentEntity.totalReceivedAmount! -
+                          paymentEntity.totalTransactionAmount!)
+                      .toString()
+                  : "0";
+          break;
+        }
+      case CollectPaymentEnum.calenderDate:
+        {
+          paymentEntity.calenderDate = event.selectedFieldValue ?? "";
+          break;
+        }
+      case CollectPaymentEnum.ifsc:
+        {
+          paymentEntity.ifsc = event.selectedFieldValue ?? "";
           break;
         }
       case CollectPaymentEnum.accountHolderName:
@@ -79,11 +175,11 @@ class CollectPaymentBloc
         }
       case CollectPaymentEnum.ddChequeNumber:
         {
-          if (paymentEntity.recordPtpEntity!.selectSubDispositionEntity!.name
+          if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
               .contains(kCheque)) {
             paymentEntity.chequeNumber = event.selectedFieldValue ?? "";
           } else if (paymentEntity
-              .recordPtpEntity!.selectSubDispositionEntity!.name
+              .recordPtpEntity.selectSubDispositionEntity!.name
               .contains(kDD)) {
             paymentEntity.ddNumber = event.selectedFieldValue ?? "";
           }
@@ -94,15 +190,114 @@ class CollectPaymentBloc
           paymentEntity.ifsc = event.selectedFieldValue ?? "";
           break;
         }
-      case CollectPaymentEnum.calenderDate:
-        {
-          paymentEntity.calenderDate = event.selectedFieldValue ?? "";
+    }
+    _checkValidationsAndEmit();
+  }
+
+  void _checkValidationsAndEmit() {
+    List<CollectionPaymentFieldError>? listCollectionPaymentFieldError = [];
+    bool isDataValid = true;
+
+    if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
+        .contains(kCash)) {
+      if (paymentEntity.denominationList != null &&
+          paymentEntity.denominationList?.isNotEmpty == true) {
+        for (var i = 0; i < paymentEntity.denominationList!.length; i++) {
+          if (paymentEntity.denominationList![i].quantity == 0) {
+            isDataValid = false;
+            break;
+          }
+        }
+      }
+    }
+
+    if (paymentEntity.transactionList != null &&
+        paymentEntity.transactionList?.isNotEmpty == true) {
+      for (var i = 0; i < paymentEntity.transactionList!.length; i++) {
+        if (paymentEntity.transactionList![i].value == 0) {
+          isDataValid = false;
           break;
         }
+      }
     }
+
+    if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
+            .contains(kCheque) ||
+        paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
+            .contains(kDD)) {
+      String accountNumber = paymentEntity.accountNumber ?? "";
+      if (accountNumber.isNotEmpty && accountNumber.length > kMaxLength16) {
+        isDataValid = false;
+        CollectionPaymentFieldError collectionPaymentFieldError =
+            CollectionPaymentFieldError(
+                errorMessage: kAccountNumberCannotMoreThan16Digit,
+                collectPaymentEnum: CollectPaymentEnum.accountNumber);
+        listCollectionPaymentFieldError.add(collectionPaymentFieldError);
+      }
+
+      if (paymentEntity.accountNumber != paymentEntity.confirmAccountNumber &&
+          paymentEntity.confirmAccountNumber.isNotEmpty) {
+        isDataValid = false;
+        CollectionPaymentFieldError collectionPaymentFieldError =
+            CollectionPaymentFieldError(
+                errorMessage: kAccountNumberDoesNotMatched,
+                collectPaymentEnum: CollectPaymentEnum.confirmAccountNumber);
+        listCollectionPaymentFieldError.add(collectionPaymentFieldError);
+      }
+
+      if (paymentEntity.accountHolderName?.isEmpty ?? true) {
+        isDataValid = false;
+      }
+      if (paymentEntity.accountNumber?.isEmpty ?? true) {
+        isDataValid = false;
+      }
+      if (paymentEntity.confirmAccountNumber.isEmpty) {
+        isDataValid = false;
+      }
+      if (paymentEntity.calenderDate?.isEmpty ?? true) {
+        isDataValid = false;
+      }
+      if (paymentEntity.ifsc?.isEmpty ?? true) {
+        isDataValid = false;
+      }
+      if (paymentEntity.bankName?.isEmpty ?? true) {
+        isDataValid = false;
+      }
+
+      if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
+          .contains(kCheque)) {
+        if (paymentEntity.chequeNumber?.isEmpty ?? true) {
+          isDataValid = false;
+        }
+      } else if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
+          .contains(kDD)) {
+        if (paymentEntity.ddNumber?.isEmpty ?? true) {
+          isDataValid = false;
+        }
+      }
+
+      if (paymentEntity.ifsc != null && paymentEntity.ifsc!.length < 11) {
+        isValidIfsc = false;
+        paymentEntity.bankName = "";
+        paymentEntity.branchName = "";
+      }
+
+      if (paymentEntity.ifsc?.isNotEmpty == true && !isValidIfsc) {
+        isDataValid = false;
+        if (paymentEntity.ifsc?.length == 11) {
+          CollectionPaymentFieldError collectionPaymentFieldError =
+              CollectionPaymentFieldError(
+                  errorMessage: kIfscCodeNotValid,
+                  collectPaymentEnum: CollectPaymentEnum.ifsc);
+          listCollectionPaymentFieldError.add(collectionPaymentFieldError);
+        }
+      }
+    }
+
     emit(state.copyWith(
-      key: UniqueKey(),
-      paymentEntity: paymentEntity,
-    ));
+        key: UniqueKey(),
+        paymentEntity: paymentEntity,
+        listCollectionPaymentFieldError: listCollectionPaymentFieldError,
+        isSubmitEnable: isDataValid));
   }
 }

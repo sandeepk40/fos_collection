@@ -14,7 +14,7 @@ import "../../../../network/network_service.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
-import "../../../account_details/domain/entities/contact_number_entity.dart";
+import '../../../../core/entity/contact_number_entity.dart';
 import "../../domain/repositories/record_ptp_repository.dart";
 import "../datasource/remote/record_ptp_api.dart";
 import "../model/record_ptp_response_model.dart";

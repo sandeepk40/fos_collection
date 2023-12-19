@@ -12,10 +12,10 @@ void main() {
   setUp(
     () => {builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 0.5)},
   );
-  AccountDetailsEntity getLoanDetails() {
+  LoanDetailsEntity? getLoanDetails() {
     AccountDetailsEntity entity =
         AccountDetailsEntity(loanDetailsEntity: LoanDetailsEntity());
-    return entity;
+    return entity.loanDetailsEntity;
   }
 
   testGoldens(
@@ -27,7 +27,7 @@ void main() {
         SizedBox(
           height: 450,
           child: LoanDetailsWidget(
-            accountDetailsEntity: getLoanDetails(),
+            loanDetailsEntity: getLoanDetails(),
           ),
         ),
       )
@@ -36,7 +36,7 @@ void main() {
         SizedBox(
           height: 450,
           child: LoanDetailsWidget(
-            accountDetailsEntity: AccountDetailsEntity(),
+            loanDetailsEntity: getLoanDetails(),
           ),
         ),
       );

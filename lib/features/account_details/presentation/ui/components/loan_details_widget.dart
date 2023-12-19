@@ -1,27 +1,25 @@
-
 import "package:dls/assets/constants.dart";
 import "package:flutter/material.dart";
 import "../../../../../core/constants/app_strings.dart";
-import "../../../domain/entities/account_details_entity.dart";
+import "../../../domain/entities/loan_details_entity.dart";
 import "../repayment_schedule_view.dart";
 import "no_data_found_widget.dart";
-import "table_widget.dart" as tableWidget;
+import "table_widget.dart" as table_widget;
 
 class LoanDetailsWidget extends StatelessWidget {
-  const LoanDetailsWidget({super.key, required this.accountDetailsEntity});
-  final AccountDetailsEntity accountDetailsEntity;
+  const LoanDetailsWidget({super.key, required this.loanDetailsEntity});
+  final LoanDetailsEntity? loanDetailsEntity;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(Constants.kSize24),
-      child: accountDetailsEntity.loanDetailsEntity != null
+      child: loanDetailsEntity != null
           ? SingleChildScrollView(
               child: Column(
                 children: [
-                  tableWidget.TableWidget(
-                    keyValueHash:
-                        accountDetailsEntity.loanDetailsEntity!.loanDetails(),
+                  table_widget.TableWidget(
+                    keyValueHash: loanDetailsEntity!.loanDetails(),
                     callBacksMap: getCallBacksMap(),
                   ),
                 ],
@@ -44,7 +42,7 @@ class LoanDetailsWidget extends StatelessWidget {
   void onViewTap(BuildContext context) {
     Navigator.push(context, MaterialPageRoute(builder: (context) {
       return RepaymentScheduleView(
-        loanDetailsEntity: accountDetailsEntity.loanDetailsEntity,
+        loanDetailsEntity: loanDetailsEntity,
       );
     }));
   }

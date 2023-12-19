@@ -1,7 +1,7 @@
 import "dart:collection";
 import "package:equatable/equatable.dart";
-import "package:fos_collection/features/account_details/presentation/ui/components/table_widget.dart";
-import 'package:fos_collection/core/constants/app_strings.dart';
+import "../../presentation/ui/components/table_widget.dart";
+import "../../../../core/constants/app_strings.dart";
 
 class PaymentHistoryEntity extends Equatable {
   List<PaymentHistoryItemEntity>? payments;

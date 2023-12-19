@@ -56,6 +56,7 @@ class HpaSearchRepositoryImpl extends HpaSearchRepository {
     return accountListing
         .map((account) => HpaSearchAccountEntity(
             loanAccountNumber: account.loanAccountNumber,
+            accountType: account.accountType,
             allocatedUser: account.allocatedUser,
             accountName: account.firstName.toString() +
                     (account.middleName ?? "") +

@@ -10,7 +10,7 @@ abstract class CreatePayInSlipApi {
   factory CreatePayInSlipApi(Dio dio) = _CreatePayInSlipApi;
 
   @POST("collections/v1/payment/payinslip/create")
-  Future<CreatePayInSlipResponseModel> createPayInSlip(
+  Future<CreatePayInSlipResponseModel> createPayInSlipService(
       {@Body()
           required CreatePayInSlipRequestModel createPayInSlipRequestModel});
 }

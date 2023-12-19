@@ -36,6 +36,7 @@ dependencies:
   file_picker: 5.3.1
   firebase_analytics: 10.4.5
   geolocator: ^10.1.0
+  get_it: ^7.6.0
   network_logger: ^1.0.4
   flutter_localizations:
     sdk: flutter

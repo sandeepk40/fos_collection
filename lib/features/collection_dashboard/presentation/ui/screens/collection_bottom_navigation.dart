@@ -10,7 +10,8 @@ import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/section_container.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
-import "../../../../deposition/presentation/ui/deposition_screen.dart";
+import "../../../../deposition/presentation/bloc/deposition_bloc.dart";
+import "../../../../deposition/presentation/ui/unbatched_deposition_screen.dart";
 import "../../../../hpa_search/presentation/bloc/hpa_search_bloc.dart";
 import "../../../../hpa_search/presentation/ui/hpa_search_screen.dart";
 import "../../../../more/presentation/ui/more_screen.dart";
@@ -127,7 +128,11 @@ class _CollectionBottomNavigationViewState
                   ),
                   SectionContainer(
                     navigatorKey: depositionNavigatorKey,
-                    childWidget: DepositionScreen(),
+                    childWidget: BlocProvider(
+                      create: (context) => DepositionBloc()
+                        ..add(GetDepositionUnBatchedPaymentsEvent()),
+                      child: UnBatchedDepositionScreen(),
+                    ),
                   ),
                   SectionContainer(
                     navigatorKey: moreNavigatorKey,

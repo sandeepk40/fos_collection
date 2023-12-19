@@ -15,6 +15,7 @@ class HpaSearchAccountEntity with EquatableMixin {
   HpaSearchAccountEntity({
     this.allocatedUser,
     required this.accountName,
+    required this.accountType,
     required this.loanAccountNumber,
     required this.amount,
     this.currentDemand,
@@ -31,6 +32,7 @@ class HpaSearchAccountEntity with EquatableMixin {
 
   final String accountName;
   final String loanAccountNumber;
+  final  String accountType;
   final bool? allocatedUser;
   final String amount;
   final String? currentDemand;

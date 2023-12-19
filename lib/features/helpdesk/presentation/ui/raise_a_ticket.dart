@@ -1,15 +1,18 @@
 
+import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
+import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:dls/colors/app_color.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:image_picker/image_picker.dart";
+import "package:localization/localization.dart";
 
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
@@ -210,9 +213,10 @@ class RaiseATicketViewState extends State<RaiseATicketView> {
                             return FilledButtonWidget(
                               onButtonPress: isShowSubmit == true
                                   ? () {
-                                context
-                                    .read<HelpDescBloc>()
-                                    .add(SubmitEvent());
+                                // context
+                                //     .read<HelpDescBloc>()
+                                //     .add(SubmitEvent());
+                                _showSuccessPopUp();
                               }
                                   : null,
                               title: kSubmit,
@@ -260,10 +264,34 @@ class RaiseATicketViewState extends State<RaiseATicketView> {
         .add(RemovedMediaItem(index,files));
   }
 
-  void onSubmit(){
-
+  void _showSuccessPopUp() {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return DialogBoxWidget(
+          image: AppAsset.application_success,
+          title: kTicketRaised,
+          subTitle: RichText(
+              textAlign: TextAlign.center,
+              text: TextSpan(
+                children: [
+                  TextSpan(
+                    text:kTicketId,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        fontSize: Constants.kSize16,
+                        color: context.getColor(AppColor.primary_black)),
+                  ),
+                ],
+              )),
+          primaryButtonTitle: getTranslated(context, "ok_text"),
+          onPrimaryButtonClick: () {
+            Navigator.pop(context);
+          },
+        );
+      },
+      barrierDismissible: false,
+    );
   }
-
   @override
   void dispose() {
     super.dispose();

@@ -1,5 +1,6 @@
 import "package:database/master/master_database_connector.dart";
 import "package:database/master/master_database_connector_impl.dart";
+import "package:database/master/tables/bank_master.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/utils/connectivity_info.dart";
 
@@ -44,22 +45,12 @@ class PaymentRepositoryImpl extends PaymentRepository {
   }
 
   @override
-  Future<String> getBankNameMasterResponse(String searchString) async {
+  Future<BankMasterDB?> getBankInBankMasterDb(String searchString) async {
     try {
-      return _masterDatabaseConnector.queryBankNameInBankMaster(
+      return _masterDatabaseConnector.queryBankInBankMaster(
           neftCode: searchString);
     } catch (e) {
-      return "";
-    }
-  }
-
-  @override
-  Future<String> getBranchNameMasterResponse(String searchString) async {
-    try {
-      return _masterDatabaseConnector.queryBranchNameInBankMaster(
-          neftCode: searchString);
-    } catch (e) {
-      return "";
+      return null;
     }
   }
 

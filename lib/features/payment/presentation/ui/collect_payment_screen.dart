@@ -114,6 +114,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
         key: const ValueKey("k_record_ptp_mom_scaffold"),
+        resizeToAvoidBottomInset: true,
         appBar: AppBarFullScreenWidget(
           titleWidget: Text(
             kCollectPayment,

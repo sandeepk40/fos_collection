@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:bloc/bloc.dart';
+import "package:database/master/tables/bank_master.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
 import 'package:meta/meta.dart';
@@ -94,14 +95,12 @@ class CollectPaymentBloc
 
   FutureOr<void> _searchIfscCode(
       SearchIfscCodeEvent event, Emitter<CollectPaymentDataState> emit) async {
-    final String bankName =
-        await paymentRepository.getBankNameMasterResponse(event.ifscCode);
-    final String branchName =
-        await paymentRepository.getBranchNameMasterResponse(event.ifscCode);
-    if (bankName.isNotEmpty) {
+    final BankMasterDB? bankMasterDB =
+        await paymentRepository.getBankInBankMasterDb(event.ifscCode);
+    if (bankMasterDB != null) {
       isValidIfsc = true;
-      paymentEntity.bankName = bankName;
-      paymentEntity.branchName = branchName;
+      paymentEntity.bankName = bankMasterDB.bankName;
+      paymentEntity.branchName = bankMasterDB.bankBranch;
     } else {
       isValidIfsc = false;
     }

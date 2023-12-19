@@ -43,14 +43,14 @@ void main() {
             placeOfDeposit: "",
           ),
         )
-        ..addScenario(
-          "View Pay In Slip In Rejected Status",
-          getViewPayInSlipCardWidget(
-            ViewPayInSlipType.rejected,
-            reason:
-                "Reason: Pay-in slip & bank acknowledgement slip amount mismatch",
-          ),
-        )
+        // ..addScenario(
+        //   "View Pay In Slip In Rejected Status",
+        //   getViewPayInSlipCardWidget(
+        //     ViewPayInSlipType.rejected,
+        //     reason:
+        //         "Reason: Pay-in slip & bank acknowledgement slip amount mismatch",
+        //   ),
+        // )
         ..addScenario(
           "View Pay In Slip In Pending Status",
           getViewPayInSlipCardWidget(ViewPayInSlipType.pending),

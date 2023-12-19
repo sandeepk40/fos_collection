@@ -33,8 +33,8 @@ class CommonUtils {
         return ViewPayInSlipType.all;
       case kCreated:
         return ViewPayInSlipType.created;
-      case kRejected:
-        return ViewPayInSlipType.rejected;
+      // case kRejected:
+      //   return ViewPayInSlipType.rejected;
       case kPending:
         return ViewPayInSlipType.pending;
       case kCompleted:

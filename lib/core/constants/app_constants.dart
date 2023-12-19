@@ -32,7 +32,7 @@ final GlobalKey<NavigatorState> moreNavigatorKey =
 final GlobalKey<NavigatorState> collectionGlobalNavigatorKey =
     GlobalKey<NavigatorState>(debugLabel: "collectionGlobalNavigatorKey");
 
-enum NavigationFrom{
+enum NavigationFrom {
   paymentBottomTab,
   ptpMomBottomTab,
 }

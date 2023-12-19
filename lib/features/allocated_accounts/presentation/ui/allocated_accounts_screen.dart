@@ -356,13 +356,15 @@ class AllocatedAccountsListWidget extends StatelessWidget {
             riskRatingText: listAccounts[index].riskRatingText,
             riskRatingColor: listAccounts[index].riskRatingColor!,
             onTapCard: () {
-              collectionGlobalNavigatorKey.currentState
-                  ?.push(MaterialPageRoute(builder: (context) {
-                return AccountDetailsScreen(
-                  hpaNumber: listAccounts[index].loanAccountNumber,
-                  contactNumbers: listAccounts[index].contactNumberList ?? [],
-                );
-              }));
+              collectionGlobalNavigatorKey.currentState?.push(MaterialPageRoute(
+                  settings: RouteSettings(name: AppRouteNames.accountDetails),
+                  builder: (context) {
+                    return AccountDetailsScreen(
+                      hpaNumber: listAccounts[index].loanAccountNumber,
+                      contactNumbers:
+                          listAccounts[index].contactNumberList ?? [],
+                    );
+                  }));
             },
             onCallIconTap: () {
               if (listAccounts[index].contactNumberList != null) {

@@ -238,22 +238,12 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                     // TODO: Handle this case.
                                     break;
                                   case ContactActionItemType.recordPTPMOM:
-                                    {
-                                      RecordPtpHpaSearchEntity hpaNumberEntity =
-                                          mapToHpaNumberEntity(
-                                              state.accountDetailsEntity);
-                                      return Navigator.push(context,
-                                          MaterialPageRoute(builder: (context) {
-                                        return BlocProvider(
-                                          create: (context) => RecordPtpBloc(
-                                              hpaNumberSearchEntity:
-                                                  hpaNumberEntity),
-                                          child: RecordPtpScreen(),
-                                        );
-                                      }));
-                                    }
+                                    performActionOnClick(actionType, context,
+                                        state.accountDetailsEntity);
+                                    break;
                                   case ContactActionItemType.collectPayment:
-                                    // TODO: Handle this case.
+                                    performActionOnClick(actionType, context,
+                                        state.accountDetailsEntity);
                                     break;
                                   case ContactActionItemType.paymentLink:
                                     performActionOnClick(actionType, context,
@@ -402,6 +392,18 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
           }));
         }
         break;
+      case ContactActionItemType.collectPayment:
+        RecordPtpHpaSearchEntity hpaNumberEntity =
+            mapToHpaNumberEntity(accountDetailsEntity!);
+        return collectionGlobalNavigatorKey.currentState
+            ?.push(MaterialPageRoute(builder: (context) {
+          return BlocProvider(
+            create: (context) => RecordPtpBloc(
+                hpaNumberSearchEntity: hpaNumberEntity,
+                isCollectPaymentStatus: true),
+            child: RecordPtpScreen(),
+          );
+        }));
       case ContactActionItemType.paymentLink:
         RecordPtpHpaSearchEntity hpaNumberEntity =
             mapToHpaNumberEntity(accountDetailsEntity!);

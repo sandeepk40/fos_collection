@@ -33,7 +33,6 @@ void main() {
             paymentDate: "05 Jan 2023")
       ]));
 
-
   PaymentHistoryEntity? getErrorState() {
     var paymentEntity = entity.paymentHistoryEntity;
     return paymentEntity?.copyWith(status: kFail);
@@ -60,7 +59,6 @@ void main() {
                 isOffline: false,
               ),
             ));
-
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: materialAppWrapper(
             theme: AppTheme.lightTheme,

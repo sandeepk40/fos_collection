@@ -9,14 +9,12 @@ import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
-import "package:dls/widgets/radiobutton/radio_button_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_collection/features/record_ptp/presentation/ui/components/fc_contact_mobile_widget.dart";
 import "package:fos_collection/features/record_ptp/presentation/ui/components/mode_of_contact_widget.dart";
 import "package:localization/localization.dart";
-import "package:realm/realm.dart";
 
 import "../../../../core/components/search_widget_component.dart";
 import "../../../../core/constants/app_constants.dart";
@@ -255,14 +253,16 @@ class PaymentLinkScreen extends StatelessWidget {
           primaryButtonTitle: getTranslated(context, "ok_text"),
           onPrimaryButtonClick: () {
             Navigator.of(context).pop();
-            collectionGlobalNavigatorKey.currentState?.popUntil(
-                (route) => route.settings.name == AppRouteNames.accountDetails);
+            collectionGlobalNavigatorKey.currentState?.popUntil((route) =>
+                route.settings.name == AppRouteNames.accountDetails ||
+                route.isFirst);
           },
           isCloseButtonVisible: true,
           onCloseButtonClick: () {
             Navigator.of(context).pop();
             collectionGlobalNavigatorKey.currentState?.popUntil((route) {
-              return route.settings.name == AppRouteNames.accountDetails;
+              return route.settings.name == AppRouteNames.accountDetails ||
+                  route.isFirst;
             });
           },
         );

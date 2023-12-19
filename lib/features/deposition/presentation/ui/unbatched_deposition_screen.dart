@@ -81,7 +81,8 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                 builder: (context) {
                   return CustomDialogBoxWidget(
                     image: AppAsset.document_success,
-                    primaryButtonTitle: kDepositPayInSlip,
+                    primaryButtonTitle: kViewAllPayInSlips,
+                    isColumnButton: true,
                     onPrimaryButtonClick: () {
                       //TODO: on click of deposite pay in slip
                       Navigator.pop(context);
@@ -97,7 +98,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                       //   );
                       // }));
                     },
-                    secondaryButtonTitle: kViewAllPayInSlips,
+                    secondaryButtonTitle: kDepositPayInSlip,
                     title: state.createPayInSlipEntity?.message ?? "",
                   );
                 },
@@ -189,23 +190,6 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
                                   children: [
-                                    // ListTile(
-                                    //   title: Text(
-                                    //     "${CommonUtils.formatAmountWithCommas(unBatchedPaymentListEntity?.totalAmount ?? 0.0)}",
-                                    //     style: Theme.of(context)
-                                    //         .textTheme
-                                    //         .displayLarge!
-                                    //         .copyWith(
-                                    //             fontWeight: FontWeight.w700),
-                                    //   ),
-                                    //   subtitle: Text(
-                                    //     "$kTotalReceipts (${unBatchedPaymentListEntity?.totalReceipts})",
-                                    //     style: Theme.of(context)
-                                    //         .textTheme
-                                    //         .bodySmall,
-                                    //   ),
-                                    // ),
-
                                     Column(
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,

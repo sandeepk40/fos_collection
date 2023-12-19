@@ -38,6 +38,7 @@ class AllocatedAccountsBloc
   late AllocatedAccountsRepository accountListingRepository;
   late AllocatedAccountsFiltersRepository filterRepository;
   late OnlineCallRepository onlineCallRepository;
+  late NetworkConnectivityInfo connectivityInfo;
 
   int currentPage = 1;
   int totalAllocatedAccounts = 0;
@@ -51,11 +52,13 @@ class AllocatedAccountsBloc
   OnlineCallResponseModel? callResponseModel;
 
   AllocatedAccountsBloc(
-      [AllocatedAccountsRepository? accountListingRepo,
+      {AllocatedAccountsRepository? accountListingRepo,
       AllocatedAccountsFiltersRepository? filterRepositoryRepo,
-      OnlineCallRepository? onlineCallRepo])
+      OnlineCallRepository? onlineCallRepo,
+      NetworkConnectivityInfo? connectivityInfo})
       : super(AllocatedAccountsWithFilterDataState(
             status: AllocatedAccountsStatus.initial)) {
+    this.connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo();
     onlineCallRepository = onlineCallRepo ??
         OnlineCallRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
@@ -101,7 +104,8 @@ class AllocatedAccountsBloc
         tempContactList
             .retainWhere((element) => element.phoneNumber?.isNotEmpty ?? false);
         contactNumberListEntity.addAll(tempContactList);
-        emit(state.copyWith(status: AllocatedAccountsStatus.contactListBottomSheet));
+        emit(state.copyWith(
+            status: AllocatedAccountsStatus.contactListBottomSheet));
         return;
       }
       await _selectOnlineOfflineCallType(selectedValue, emit);
@@ -112,7 +116,8 @@ class AllocatedAccountsBloc
       tempContactList
           .retainWhere((element) => element.phoneNumber?.isNotEmpty ?? false);
       contactNumberListEntity.addAll(tempContactList);
-      emit(state.copyWith(status: AllocatedAccountsStatus.contactListBottomSheet));
+      emit(state.copyWith(
+          status: AllocatedAccountsStatus.contactListBottomSheet));
     } else {
       emit(state.copyWith(
           message: noContactDetailFound,
@@ -154,10 +159,12 @@ class AllocatedAccountsBloc
         customerNumber: customerNumber, agentNumber: agentNumber);
     if (result is Success<OnlineCallResponseModel>) {
       callResponseModel = result.data;
-      emit(state.copyWith(message: callResponseModel?.data?.success?.message ?? kCallPlaced,
+      emit(state.copyWith(
+          message: callResponseModel?.data?.success?.message ?? kCallPlaced,
           status: AllocatedAccountsStatus.callApiSuccess));
     } else if (result is Fail) {
-      emit(state.copyWith(message:kFailedText, status: AllocatedAccountsStatus.callFailure));
+      emit(state.copyWith(
+          message: kFailedText, status: AllocatedAccountsStatus.callFailure));
     }
   }
 
@@ -526,9 +533,6 @@ class AllocatedAccountsBloc
   }
 
   Future<bool> getNetworkStatus() async {
-    if (Platform.environment.containsKey("FLUTTER_TEST")) {
-        return true;
-    }
-    return NetworkConnectivityInfo().isConnected();
+    return connectivityInfo.isConnected();
   }
 }

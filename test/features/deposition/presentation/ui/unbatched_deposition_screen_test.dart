@@ -71,7 +71,7 @@ void main() {
       childWidget: BlocProvider<DepositionBloc>(
         create: (_) =>
             depositionBloc..add(GetDepositionUnBatchedPaymentsEvent()),
-        child: UnBatchedDepositionScreen(onToggleButtonTapped: (_) {}),
+        child: UnBatchedDepositionScreen(),
       ),
     );
     await tester.pumpWidget(widget);

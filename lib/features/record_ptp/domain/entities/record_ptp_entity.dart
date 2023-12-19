@@ -13,7 +13,7 @@ import "record_ptp_hpa_search_entity.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../account_details/domain/entities/contact_address_entity.dart";
-import "../../../account_details/domain/entities/contact_number_entity.dart";
+import '../../../../core/entity/contact_number_entity.dart';
 import "../../../allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
 
 class RecordPtpEntity with EquatableMixin {
@@ -64,45 +64,49 @@ class RecordPtpEntity with EquatableMixin {
   double? longitude;
   double? latitude;
   bool? isSendPaymentLinkStatus;
+  bool? isCollectPaymentStatus;
+  bool? isModeOfContactEnable;
 
   @override
   List<Object?> get props => [
-    hpaNumberEntity,
-    modeOfContact,
-    selectModeOfContact,
-    personContactedEntities,
-    selectPersonContactedEntity,
-    dispositionEntities,
-    selectDispositionEntity,
-    subDispositionEntities,
-    selectSubDispositionEntity,
-    amount,
-    date,
-    time,
-    vehicleWithEntities,
-    selectVehicleWithEntity,
-    addressEntities,
-    selectAddressEntity,
-    contactEntities,
-    selectContactEntity,
-    comments,
-    mentionText,
-    haveYouSeenVehicleOptions,
-    selectedVehicleSeenOption,
-    selectedVehicleImages,
-    selectedProofOfImages,
-    proofOfVisitEntities,
-    selectProofOfVisitEntity,
-    selectedInsuranceClaimFormOption,
-    selectedInsuranceClaimFormImages,
-    selectedHaveSeenFIROption,
-    selectedFIRImages,
-    isRequestForSupervisorVisit,
-    calenderDate,
-    latitude,
-    longitude,
-    isSendPaymentLinkStatus
-  ];
+        hpaNumberEntity,
+        modeOfContact,
+        selectModeOfContact,
+        personContactedEntities,
+        selectPersonContactedEntity,
+        dispositionEntities,
+        selectDispositionEntity,
+        subDispositionEntities,
+        selectSubDispositionEntity,
+        amount,
+        date,
+        time,
+        vehicleWithEntities,
+        selectVehicleWithEntity,
+        addressEntities,
+        selectAddressEntity,
+        contactEntities,
+        selectContactEntity,
+        comments,
+        mentionText,
+        haveYouSeenVehicleOptions,
+        selectedVehicleSeenOption,
+        selectedVehicleImages,
+        selectedProofOfImages,
+        proofOfVisitEntities,
+        selectProofOfVisitEntity,
+        selectedInsuranceClaimFormOption,
+        selectedInsuranceClaimFormImages,
+        selectedHaveSeenFIROption,
+        selectedFIRImages,
+        isRequestForSupervisorVisit,
+        calenderDate,
+        latitude,
+        longitude,
+        isSendPaymentLinkStatus,
+        isCollectPaymentStatus,
+        isModeOfContactEnable,
+      ];
 
   RecordPtpWhichForm? whichFormCase() {
     if (selectModeOfContact == kCall &&
@@ -243,7 +247,7 @@ class RecordPtpEntity with EquatableMixin {
         data["address"] = selectAddressEntity?.address().toString();
         data["comments"] = comments ?? "";
         data["isVehicleSeen"] =
-        selectedVehicleSeenOption == kYes ? true : false;
+            selectedVehicleSeenOption == kYes ? true : false;
         if (selectedVehicleSeenOption == kYes) {
           data["vehicleIsWith"] = selectVehicleWithEntity?.name ?? "";
         }
@@ -259,7 +263,7 @@ class RecordPtpEntity with EquatableMixin {
         data["ptpDate"] = DateTimeHelper.changeDateFormatRecordPtp(date);
         data["comments"] = comments ?? "";
         data["isVehicleSeen"] =
-        selectedVehicleSeenOption == kYes ? true : false;
+            selectedVehicleSeenOption == kYes ? true : false;
         if (selectedVehicleSeenOption == kYes) {
           data["vehicleIsWith"] = selectVehicleWithEntity?.name ?? "";
         }
@@ -279,7 +283,7 @@ class RecordPtpEntity with EquatableMixin {
         }
         data["comments"] = comments ?? "";
         data["isVehicleSeen"] =
-        selectedVehicleSeenOption == kYes ? true : false;
+            selectedVehicleSeenOption == kYes ? true : false;
         if (selectedVehicleSeenOption == kYes) {
           data["vehicleIsWith"] = selectVehicleWithEntity?.name ?? "";
         }
@@ -300,9 +304,9 @@ class RecordPtpEntity with EquatableMixin {
         data["personContacted"] = selectPersonContactedEntity?.name ?? "";
         data["comments"] = comments ?? "";
         data["isVehicleSeen"] =
-        selectedVehicleSeenOption == kYes ? true : false;
+            selectedVehicleSeenOption == kYes ? true : false;
         data["isInsuranceClaimSeen"] =
-        selectedInsuranceClaimFormOption == kYes ? true : false;
+            selectedInsuranceClaimFormOption == kYes ? true : false;
         data["isFIRSeen"] = selectedHaveSeenFIROption == kYes ? true : false;
         if (selectSubDispositionEntity?.name == kInsuranceClaimPending) {
           if (selectedInsuranceClaimFormOption == kYes &&
@@ -343,9 +347,9 @@ class RecordPtpEntity with EquatableMixin {
         data["personContacted"] = selectPersonContactedEntity?.name ?? "";
         data["comments"] = comments ?? "";
         data["isVehicleSeen"] =
-        selectedVehicleSeenOption == kYes ? true : false;
+            selectedVehicleSeenOption == kYes ? true : false;
         data["isInsuranceClaimSeen"] =
-        selectedInsuranceClaimFormOption == kYes ? true : false;
+            selectedInsuranceClaimFormOption == kYes ? true : false;
         data["isFIRSeen"] = selectedHaveSeenFIROption == kYes ? true : false;
         if (selectSubDispositionEntity?.name == kInsuranceClaimPending) {
           if (selectedInsuranceClaimFormOption == kYes &&
@@ -395,7 +399,7 @@ class RecordPtpEntity with EquatableMixin {
           data["imageProof"] =
               CommonUtils.convertImagesToBase64(selectedProofOfImages);
           data["isVehicleSeen"] =
-          selectedVehicleSeenOption == kYes ? true : false;
+              selectedVehicleSeenOption == kYes ? true : false;
           if (selectedVehicleSeenOption == kYes) {
             data["vehicleIsWith"] = selectVehicleWithEntity?.name ?? "";
             if (selectedVehicleImages.isNotEmpty) {
@@ -409,7 +413,7 @@ class RecordPtpEntity with EquatableMixin {
             selectSubDispositionEntity?.name ==
                 kCustomerNotTrackableAndVehicleTraceable) {
           data["isVehicleSeen"] =
-          selectedVehicleSeenOption == kYes ? true : false;
+              selectedVehicleSeenOption == kYes ? true : false;
           if (selectedVehicleSeenOption == kYes) {
             data["vehicleIsWith"] = selectVehicleWithEntity?.name ?? "";
             if (selectedVehicleImages.isNotEmpty) {
@@ -430,7 +434,7 @@ class RecordPtpEntity with EquatableMixin {
         data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
         data["comments"] = comments ?? "";
         data["isVehicleSeen"] =
-        selectedVehicleSeenOption == kYes ? true : false;
+            selectedVehicleSeenOption == kYes ? true : false;
         if (selectedVehicleSeenOption == kYes) {
           data["vehicleIsWith"] = selectVehicleWithEntity?.name ?? "";
           if (selectedVehicleImages.isNotEmpty) {
@@ -450,7 +454,7 @@ class RecordPtpEntity with EquatableMixin {
         data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
         data["comments"] = comments ?? "";
         data["isVehicleSeen"] =
-        selectedVehicleSeenOption == kYes ? true : false;
+            selectedVehicleSeenOption == kYes ? true : false;
         if (selectedVehicleSeenOption == kYes) {
           data["vehicleIsWith"] = selectVehicleWithEntity?.name ?? "";
           if (selectedVehicleImages.isNotEmpty) {
@@ -465,7 +469,7 @@ class RecordPtpEntity with EquatableMixin {
         data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
         data["comments"] = comments ?? "";
         data["isVehicleSeen"] =
-        selectedVehicleSeenOption == kYes ? true : false;
+            selectedVehicleSeenOption == kYes ? true : false;
         if (selectedVehicleSeenOption == kYes) {
           data["vehicleIsWith"] = selectVehicleWithEntity?.name ?? "";
           if (selectedVehicleImages.isNotEmpty) {

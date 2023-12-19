@@ -3,7 +3,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
-import "package:fos_collection/features/account_details/domain/entities/contact_number_entity.dart";
+import 'package:fos_collection/core/entity/contact_number_entity.dart';
 import "package:fos_collection/features/allocated_accountsync/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "package:fos_collection/features/allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "package:fos_collection/features/record_ptp/domain/entities/record_ptp_hpa_search_entity.dart";

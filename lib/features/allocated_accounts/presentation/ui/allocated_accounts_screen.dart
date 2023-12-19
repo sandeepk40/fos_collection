@@ -6,13 +6,15 @@ import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "components/contact_list_bottom_sheet.dart";
-import "components/transperent_loader_widget.dart";
+import "../../../../core/components/contact_list_bottom_sheet.dart";
+import '../../../../core/components/transperent_loader_widget.dart';
 import "../../../../core/components/custom_loading_indicator.dart";
 import "../../../../core/components/no_data_found_widget.dart";
 import "../../../../core/components/search_widget.dart";
 import "../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../core/constants/app_constants.dart";
+import "../../../../core/constants/app_strings.dart";
+import '../../../../core/entity/contact_number_entity.dart';
 import "../../../../core/constants/app_route.dart";
 import "../../../account_filter/domain/entities/category_entity.dart";
 import "../../../../core/extensions/context_extensions.dart";
@@ -122,7 +124,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
       if (state.status == AllocatedAccountsStatus.failure ||
           state.status == AllocatedAccountsStatus.callFailure) {
         context.showSnackBarView(
-            state.onlineCallResponseModel?.messages?.first ?? "Error");
+            state.onlineCallResponseModel?.messages?.first ?? kFailedText);
       }
       if (state.status == AllocatedAccountsStatus.noDataFound ||
           state.status == AllocatedAccountsStatus.callApiSuccess) {
@@ -295,7 +297,8 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
     showModalBottomSheet(
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(Constants.kPadding16), topRight: Radius.circular(Constants.kPadding16)),
+            topLeft: Radius.circular(Constants.kPadding16),
+            topRight: Radius.circular(Constants.kPadding16)),
       ),
       context: allocatedScreenContext,
       builder: (context) {
@@ -349,15 +352,18 @@ class AllocatedAccountsListWidget extends StatelessWidget {
             openingDPD: listAccounts[index].openingDPD,
             currentDPD: listAccounts[index].currentDPD,
             lastEmiDate: listAccounts[index].lastEmiDate,
-            caseType: listAccounts[index].caseType,
+            caseType: listAccounts[index].caseType!,
             riskRatingText: listAccounts[index].riskRatingText,
-            riskRatingColor: listAccounts[index].riskRatingColor,
+            riskRatingColor: listAccounts[index].riskRatingColor!,
             onTapCard: () {
               collectionGlobalNavigatorKey.currentState?.push(MaterialPageRoute(
                   settings: RouteSettings(name: AppRouteNames.accountDetails),
                   builder: (context) {
                     return AccountDetailsScreen(
-                        hpaNumber: listAccounts[index].loanAccountNumber);
+                      hpaNumber: listAccounts[index].loanAccountNumber,
+                      contactNumbers:
+                          listAccounts[index].contactNumberList ?? [],
+                    );
                   }));
             },
             onCallIconTap: () {

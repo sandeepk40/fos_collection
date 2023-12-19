@@ -1,6 +1,5 @@
 import "package:dls/theme/app_theme.dart";
 import "package:flutter/src/widgets/basic.dart";
-import "package:flutter/src/widgets/container.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
@@ -34,43 +33,37 @@ void main() {
             paymentDate: "05 Jan 2023")
       ]));
 
-  AccountDetailsEntity getLoadingState() {
+  PaymentHistoryEntity? getErrorState() {
     var paymentEntity = entity.paymentHistoryEntity;
-    return entity.copyWith(
-        paymentHistoryEntity: paymentEntity?.copyWith(isLoading: true));
+    return paymentEntity?.copyWith(status: kFail);
   }
 
-  AccountDetailsEntity getErrorState() {
-    var paymentEntity = entity.paymentHistoryEntity;
-    return entity.copyWith(
-        paymentHistoryEntity: paymentEntity?.copyWith(status: kFail));
-  }
-
-  // testGoldens(
-  //   "Payment History",
-  //   (tester) async {
-  //     builder
-  //       ..addScenario(
-  //           "Payment History Table",
-  //           Expanded(
-  //             child: PaymentHistoryWidget(
-  //               accountDetailsEntity: entity,
-  //             ),
-  //           ))
-  //       ..addScenario(
-  //           "Payment History Error",
-  //           SizedBox(
-  //             height: 200,
-  //             child: PaymentHistoryWidget(
-  //               accountDetailsEntity: getErrorState(),
-  //             ),
-  //           ));
-  //
-  //     await tester.pumpWidgetBuilder(builder.build(),
-  //         wrapper: materialAppWrapper(
-  //           theme: AppTheme.lightTheme,
-  //         ));
-  //     await screenMatchesGolden(tester, "payment_history_widget_golden_test");
-  //   },
-  // );
+  testGoldens(
+    "Payment History",
+    (tester) async {
+      builder
+        ..addScenario(
+            "Payment History Table",
+            Expanded(
+              child: PaymentHistoryWidget(
+                paymentHistoryEntity: entity.paymentHistoryEntity,
+                isOffline: false,
+              ),
+            ))
+        ..addScenario(
+            "Payment History Error",
+            SizedBox(
+              height: 200,
+              child: PaymentHistoryWidget(
+                paymentHistoryEntity: getErrorState(),
+                isOffline: false,
+              ),
+            ));
+      await tester.pumpWidgetBuilder(builder.build(),
+          wrapper: materialAppWrapper(
+            theme: AppTheme.lightTheme,
+          ));
+      await screenMatchesGolden(tester, "payment_history_widget_golden_test");
+    },
+  );
 }

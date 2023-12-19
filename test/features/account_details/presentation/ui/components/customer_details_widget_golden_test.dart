@@ -10,7 +10,7 @@ import "package:fos_collection/features/account_details/domain/entities/account_
 import "package:fos_collection/features/account_details/domain/entities/contact_action_item_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
 import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
-import "package:fos_collection/features/account_details/domain/entities/contact_number_entity.dart";
+import 'package:fos_collection/core/entity/contact_number_entity.dart';
 import "package:fos_collection/features/account_details/domain/entities/customer_details_entity.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/contact_action_item_widget.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/customer_details_widget.dart";

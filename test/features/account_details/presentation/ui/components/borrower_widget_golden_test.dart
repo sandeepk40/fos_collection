@@ -6,7 +6,7 @@ import "package:fos_collection/features/account_details/domain/entities/contact_
 import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/borrower_widget.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/table_widget.dart"
-    as tableWidget;
+    as table_widget;
 import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {
@@ -16,7 +16,7 @@ void main() {
     () => {builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 1)},
   );
 
-  LinkedHashMap<String, List<tableWidget.TableCell>>? borrowerDetails(
+  LinkedHashMap<String, List<table_widget.TableCell>>? borrowerDetails(
       {bool isIndividual = false}) {
     var entity;
     if (isIndividual) {
@@ -38,7 +38,6 @@ void main() {
           segmentSubType: "");
     } else {
       entity = BorrowerDetailsEntity(
-        isIndividual: false,
         clusterId: "",
         entityName: "",
         constitution: "",
@@ -72,7 +71,7 @@ void main() {
           "Non-Individual",
           Expanded(
             child: BorrowerWidget(
-                borrowerTableData: borrowerDetails(isIndividual: false),
+                borrowerTableData: borrowerDetails(),
                 tableHeading: "Basic Profile"),
           ),
         );

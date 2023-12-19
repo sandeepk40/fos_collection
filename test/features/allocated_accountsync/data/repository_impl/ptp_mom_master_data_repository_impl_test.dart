@@ -25,7 +25,7 @@ void main() {
   setUp(() {
     mockApi = MockPTPMOMMasterDataApi();
     mockDBSource = MockPTPMOMMasterDataDBSource();
-    repositoryImpl = PTPMOMMasterDataRepositoryImpl(mockApi, mockDBSource);
+    repositoryImpl = PTPMOMMasterDataRepositoryImpl(ptpMomMasterDataApi: mockApi, dataSource: mockDBSource);
   });
 
   test("fetchPTPMOMMasterDataFromAPI, success case", () async {

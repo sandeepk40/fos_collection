@@ -45,6 +45,7 @@ Map<String, dynamic> _$AccountDataToJson(AccountData instance) =>
 AccountDetailsData _$AccountDetailsDataFromJson(Map<String, dynamic> json) =>
     AccountDetailsData(
       loanAccountNumber: json['loanAccountNumber'] as String? ?? '',
+      accountType: json['accountType'] as String? ?? '',
       primaryBorrower: json['primaryBorrower'] == null
           ? null
           : PrimaryBorrower.fromJson(
@@ -77,6 +78,7 @@ AccountDetailsData _$AccountDetailsDataFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$AccountDetailsDataToJson(AccountDetailsData instance) =>
     <String, dynamic>{
       'loanAccountNumber': instance.loanAccountNumber,
+      'accountType': instance.accountType,
       'primaryBorrower': instance.primaryBorrower,
       'coborrowers': instance.coBorrowers,
       'loanDetails': instance.loanDetails,

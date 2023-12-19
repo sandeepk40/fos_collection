@@ -2,6 +2,7 @@ import "dart:convert";
 import "dart:ffi";
 
 import "package:equatable/equatable.dart";
+import "../../../hpa_search/domain/entities/hpa_search_entity.dart";
 import "record_ptp_enums.dart";
 import "package:flutter/cupertino.dart";
 import "package:image_picker/image_picker.dart";
@@ -21,6 +22,7 @@ class RecordPtpEntity with EquatableMixin {
 
   List<String> modeOfContact = [];
   String? selectModeOfContact;
+  HpaSearchAccountEntity? hpaSearchEntity;
 
   List<ConfigurationsDataCommonEntity> personContactedEntities = [];
   ConfigurationsDataCommonEntity? selectPersonContactedEntity;
@@ -64,6 +66,8 @@ class RecordPtpEntity with EquatableMixin {
   double? longitude;
   double? latitude;
   bool? isSendPaymentLinkStatus;
+  bool? isCollectPaymentStatus;
+  bool? isModeOfContactEnable;
 
   @override
   List<Object?> get props => [
@@ -101,7 +105,9 @@ class RecordPtpEntity with EquatableMixin {
         calenderDate,
         latitude,
         longitude,
-        isSendPaymentLinkStatus
+        isSendPaymentLinkStatus,
+        isCollectPaymentStatus,
+        isModeOfContactEnable,
       ];
 
   RecordPtpWhichForm? whichFormCase() {
@@ -215,14 +221,14 @@ class RecordPtpEntity with EquatableMixin {
     }
     switch (whichCase) {
       case RecordPtpWhichForm.promiseToPayCall:
-        data["ptpAmount"] = amount?.toInt();
+        data["ptpAmount"] = amount?.toDouble();
         data["ptpDate"] = DateTimeHelper.changeDateFormatRecordPtp(date);
         data["time"] = time;
         data["address"] = selectAddressEntity?.address().toString();
         data["comments"] = comments ?? "";
         break;
       case RecordPtpWhichForm.promiseToPayWalkInBranchCall:
-        data["ptpAmount"] = amount?.toInt();
+        data["ptpAmount"] = amount?.toDouble();
         data["ptpDate"] = DateTimeHelper.changeDateFormatRecordPtp(date);
         data["comments"] = comments ?? "";
         break;
@@ -237,7 +243,7 @@ class RecordPtpEntity with EquatableMixin {
         break;
       case RecordPtpWhichForm.promiseToPayVisit:
         data["personContacted"] = selectPersonContactedEntity?.name ?? "";
-        data["ptpAmount"] = amount?.toInt();
+        data["ptpAmount"] = amount?.toDouble();
         data["ptpDate"] = DateTimeHelper.changeDateFormatRecordPtp(date);
         data["time"] = time;
         data["address"] = selectAddressEntity?.address().toString();
@@ -255,7 +261,7 @@ class RecordPtpEntity with EquatableMixin {
         break;
       case RecordPtpWhichForm.promiseToPayWalkInBranchVisit:
         data["personContacted"] = selectPersonContactedEntity?.name ?? "";
-        data["ptpAmount"] = amount?.toInt();
+        data["ptpAmount"] = amount?.toDouble();
         data["ptpDate"] = DateTimeHelper.changeDateFormatRecordPtp(date);
         data["comments"] = comments ?? "";
         data["isVehicleSeen"] =

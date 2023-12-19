@@ -31,6 +31,7 @@ void main() {
     List<HpaSearchAccountEntity> listAllocatedAccounts = [];
     HpaSearchAccountEntity hpaSearchAccountEntity = HpaSearchAccountEntity(
       accountName: "Balram",
+      accountType: "FINONE",
       loanAccountNumber: "LOREM123456354",
       amount: "10000",
       dDate: "23 Sep 2023",

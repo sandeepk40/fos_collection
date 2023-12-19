@@ -125,7 +125,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
       if (state.status == AllocatedAccountsStatus.failure ||
           state.status == AllocatedAccountsStatus.callFailure) {
         context.showSnackBarView(
-            state.onlineCallResponseModel?.messages?.first ?? "Error");
+            state.onlineCallResponseModel?.messages?.first ?? kFailedText);
       }
       if (state.status == AllocatedAccountsStatus.noDataFound ||
           state.status == AllocatedAccountsStatus.callApiSuccess) {
@@ -382,13 +382,15 @@ class AllocatedAccountsListWidget extends StatelessWidget {
             riskRatingText: listAccounts[index].riskRatingText,
             riskRatingColor: listAccounts[index].riskRatingColor!,
             onTapCard: () {
-              collectionGlobalNavigatorKey.currentState
-                  ?.push(MaterialPageRoute(builder: (context) {
-                return AccountDetailsScreen(
-                  hpaNumber: listAccounts[index].loanAccountNumber,
-                  contactNumbers: listAccounts[index].contactNumberList ?? [],
-                );
-              }));
+              collectionGlobalNavigatorKey.currentState?.push(MaterialPageRoute(
+                  settings: RouteSettings(name: AppRouteNames.accountDetails),
+                  builder: (context) {
+                    return AccountDetailsScreen(
+                      hpaNumber: listAccounts[index].loanAccountNumber,
+                      contactNumbers:
+                          listAccounts[index].contactNumberList ?? [],
+                    );
+                  }));
             },
             onCallIconTap: () {
               if (listAccounts[index].contactNumberList != null) {

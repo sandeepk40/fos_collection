@@ -138,8 +138,8 @@ class AccountDetailsBloc
 
   FutureOr<void> _onlineCallClick(
       OnlineCallClickEvent event, Emitter<AccountDetailsState> emit) async {
-    var networkInfo = NetworkConnectivityInfo();
-    if (networkInfo.isConnected() == false) {
+    var networkInfo = await _getNetworkStatus();
+    if (networkInfo == false) {
       var parsedUrl = Uri.parse(kPhoneCallAction + event.customerNumber!);
       await launchUrl(parsedUrl);
       return;
@@ -156,7 +156,7 @@ class AccountDetailsBloc
             accountDetailsEntity:
                 accountDetailsEntity ?? AccountDetailsEntity()));
       } else {
-        emit(AccountDetailsOnlineCallFailureState(result.messages ?? [].first));
+        emit(AccountDetailsOnlineCallFailureState(kFailedText));
         emit(AccountDetailsCompletedState(
             accountDetailsEntity:
                 accountDetailsEntity ?? AccountDetailsEntity()));

@@ -49,6 +49,8 @@ class RecordPtpDataState extends Equatable {
     this.allocatedAccountDataEntity,
     this.selectedAddressIndex = -1,
     this.selectedPhoneIndex = -1,
+    this.isModeOfContactEnable,
+    this.isCollectPaymentStatus,
   });
   final Key key;
   final RecordPtpStateStatus ptpMomState;
@@ -97,6 +99,8 @@ class RecordPtpDataState extends Equatable {
   final Account.AllocatedAccountDataEntity? allocatedAccountDataEntity;
   final int selectedAddressIndex;
   final int selectedPhoneIndex;
+  final bool? isModeOfContactEnable;
+  bool? isCollectPaymentStatus;
 
   RecordPtpDataState copyWith({
     Key? key,
@@ -146,78 +150,95 @@ class RecordPtpDataState extends Equatable {
     Account.AllocatedAccountDataEntity? allocatedAccountDataEntity,
     int? selectedAddressIndex,
     int? selectedPhoneIndex,
+    bool? isModeOfContactEnable,
+    bool? isCollectPaymentStatus,
   }) {
     return RecordPtpDataState(
-        key: key ?? this.key,
-        ptpMomState: ptpMomState ?? this.ptpMomState,
-        hpaNumberEntity: hpaNumberEntity?.copyWith() ?? this.hpaNumberEntity,
-        modeOfContact: modeOfContact?.toList() ?? this.modeOfContact,
-        selectModeOfContact: selectModeOfContact ?? this.selectModeOfContact,
-        personContactedEntities:
-            personContactedEntities?.map((e) => e.copyWith()).toList() ??
-                this.personContactedEntities,
-        selectPersonContactedEntity: selectPersonContactedEntity?.copyWith() ??
-            this.selectPersonContactedEntity,
-        dispositionEntities: dispositionEntities?.map((e) => e.copyWith()).toList() ??
-            this.dispositionEntities,
-        selectDispositionEntity:
-            selectDispositionEntity?.copyWith() ?? this.selectDispositionEntity,
-        subDispositionEntities:
-            subDispositionEntities?.map((e) => e.copyWith()).toList() ??
-                this.subDispositionEntities,
-        selectSubDispositionEntity: selectSubDispositionEntity?.copyWith() ??
-            this.selectSubDispositionEntity,
-        amount: amount ?? this.amount,
-        date: date ?? this.date,
-        time: time ?? this.time,
-        addressEntities: addressEntities?.map((e) => e.copyWith()).toList() ??
-            this.addressEntities,
-        selectAddressEntity:
-            selectAddressEntity?.copyWith() ?? this.selectAddressEntity,
-        contactEntities: contactEntities?.map((e) => e.copyWith()).toList() ??
-            this.contactEntities,
-        selectContactEntity:
-            selectContactEntity?.copyWith() ?? this.selectContactEntity,
-        comments: comments ?? this.comments,
-        mentionText: mentionText ?? this.mentionText,
-        haveYouSeenVehicleOptions: haveYouSeenVehicleOptions?.toList() ??
-            this.haveYouSeenVehicleOptions,
-        selectedVehicleSeenOption:
-            selectedVehicleSeenOption ?? this.selectedVehicleSeenOption,
-        vehicleWithEntities: vehicleWithEntities?.map((e) => e.copyWith()).toList() ??
-            this.vehicleWithEntities,
-        selectVehicleWithEntity:
-            selectVehicleWithEntity?.copyWith() ?? this.selectVehicleWithEntity,
-        selectedVehicleImages:
-            selectedVehicleImages?.toList() ?? this.selectedVehicleImages,
-        fieldError: fieldError?.copyWith() ?? this.fieldError,
-        isSubmitEnable: isSubmitEnable ?? this.isSubmitEnable,
-        showMessage: showMessage ?? this.showMessage,
-        showLoader: showLoader ?? this.showLoader,
-        proofOfVisitEntities:
-            proofOfVisitEntities?.map((e) => e.copyWith()).toList() ??
-                this.proofOfVisitEntities,
-        selectProofOfVisitEntity: selectProofOfVisitEntity?.copyWith() ??
-            this.selectProofOfVisitEntity,
-        selectedSeenInsuranceClaimOption: selectedSeenInsuranceClaimOption ??
-            this.selectedSeenInsuranceClaimOption,
-        selectedSeenFIROption:
-            selectedSeenFIROption ?? this.selectedSeenFIROption,
-        selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages?.toList() ??
-            this.selectedInsuranceClaimFormImages,
-        selectedProofOfImages: selectedProofOfImages?.toList() ?? this.selectedProofOfImages,
-        selectedFIRImages: selectedFIRImages?.toList() ?? this.selectedFIRImages,
-        recordPtpMomAlert: recordPtpMomAlert?.copyWith() ?? this.recordPtpMomAlert,
-        selectedDeathCertificateImages: selectedDeathCertificateImages?.toList() ?? this.selectedDeathCertificateImages,
-        isRequestForSupervisorVisit: isRequestForSupervisorVisit ?? this.isRequestForSupervisorVisit,
-        ptpDateList: ptpDateList ?? this.ptpDateList,
-        noRecordFound: noRecordFound ?? this.noRecordFound,
-        searchedHpaNumber: searchedHpaNumber ?? this.searchedHpaNumber,
-        calenderDate: calenderDate ?? this.calenderDate,
-        isSendPaymentLinkStatus: isSendPaymentLinkStatus ?? this.isSendPaymentLinkStatus,
-        allocatedAccountDataEntity: allocatedAccountDataEntity ?? this.allocatedAccountDataEntity,
-        selectedAddressIndex: selectedAddressIndex ?? this.selectedAddressIndex,
-        selectedPhoneIndex: selectedPhoneIndex ?? this.selectedPhoneIndex);
+      key: key ?? this.key,
+      ptpMomState: ptpMomState ?? this.ptpMomState,
+      hpaNumberEntity: hpaNumberEntity?.copyWith() ?? this.hpaNumberEntity,
+      modeOfContact: modeOfContact?.toList() ?? this.modeOfContact,
+      selectModeOfContact: selectModeOfContact ?? this.selectModeOfContact,
+      personContactedEntities:
+          personContactedEntities?.map((e) => e.copyWith()).toList() ??
+              this.personContactedEntities,
+      selectPersonContactedEntity: selectPersonContactedEntity?.copyWith() ??
+          this.selectPersonContactedEntity,
+      dispositionEntities:
+          dispositionEntities?.map((e) => e.copyWith()).toList() ??
+              this.dispositionEntities,
+      selectDispositionEntity:
+          selectDispositionEntity?.copyWith() ?? this.selectDispositionEntity,
+      subDispositionEntities:
+          subDispositionEntities?.map((e) => e.copyWith()).toList() ??
+              this.subDispositionEntities,
+      selectSubDispositionEntity: selectSubDispositionEntity?.copyWith() ??
+          this.selectSubDispositionEntity,
+      amount: amount ?? this.amount,
+      date: date ?? this.date,
+      time: time ?? this.time,
+      addressEntities: addressEntities?.map((e) => e.copyWith()).toList() ??
+          this.addressEntities,
+      selectAddressEntity:
+          selectAddressEntity?.copyWith() ?? this.selectAddressEntity,
+      contactEntities: contactEntities?.map((e) => e.copyWith()).toList() ??
+          this.contactEntities,
+      selectContactEntity:
+          selectContactEntity?.copyWith() ?? this.selectContactEntity,
+      comments: comments ?? this.comments,
+      mentionText: mentionText ?? this.mentionText,
+      haveYouSeenVehicleOptions:
+          haveYouSeenVehicleOptions?.toList() ?? this.haveYouSeenVehicleOptions,
+      selectedVehicleSeenOption:
+          selectedVehicleSeenOption ?? this.selectedVehicleSeenOption,
+      vehicleWithEntities:
+          vehicleWithEntities?.map((e) => e.copyWith()).toList() ??
+              this.vehicleWithEntities,
+      selectVehicleWithEntity:
+          selectVehicleWithEntity?.copyWith() ?? this.selectVehicleWithEntity,
+      selectedVehicleImages:
+          selectedVehicleImages?.toList() ?? this.selectedVehicleImages,
+      fieldError: fieldError?.copyWith() ?? this.fieldError,
+      isSubmitEnable: isSubmitEnable ?? this.isSubmitEnable,
+      showMessage: showMessage ?? this.showMessage,
+      showLoader: showLoader ?? this.showLoader,
+      proofOfVisitEntities:
+          proofOfVisitEntities?.map((e) => e.copyWith()).toList() ??
+              this.proofOfVisitEntities,
+      selectProofOfVisitEntity:
+          selectProofOfVisitEntity?.copyWith() ?? this.selectProofOfVisitEntity,
+      selectedSeenInsuranceClaimOption: selectedSeenInsuranceClaimOption ??
+          this.selectedSeenInsuranceClaimOption,
+      selectedSeenFIROption:
+          selectedSeenFIROption ?? this.selectedSeenFIROption,
+      selectedInsuranceClaimFormImages:
+          selectedInsuranceClaimFormImages?.toList() ??
+              this.selectedInsuranceClaimFormImages,
+      selectedProofOfImages:
+          selectedProofOfImages?.toList() ?? this.selectedProofOfImages,
+      selectedFIRImages: selectedFIRImages?.toList() ?? this.selectedFIRImages,
+      recordPtpMomAlert:
+          recordPtpMomAlert?.copyWith() ?? this.recordPtpMomAlert,
+      selectedDeathCertificateImages:
+          selectedDeathCertificateImages?.toList() ??
+              this.selectedDeathCertificateImages,
+      isRequestForSupervisorVisit:
+          isRequestForSupervisorVisit ?? this.isRequestForSupervisorVisit,
+      ptpDateList: ptpDateList ?? this.ptpDateList,
+      noRecordFound: noRecordFound ?? this.noRecordFound,
+      searchedHpaNumber: searchedHpaNumber ?? this.searchedHpaNumber,
+      calenderDate: calenderDate ?? this.calenderDate,
+      isSendPaymentLinkStatus:
+          isSendPaymentLinkStatus ?? this.isSendPaymentLinkStatus,
+      allocatedAccountDataEntity:
+          allocatedAccountDataEntity ?? this.allocatedAccountDataEntity,
+      selectedAddressIndex: selectedAddressIndex ?? this.selectedAddressIndex,
+      selectedPhoneIndex: selectedPhoneIndex ?? this.selectedPhoneIndex,
+      isModeOfContactEnable:
+          isModeOfContactEnable ?? this.isModeOfContactEnable,
+      isCollectPaymentStatus:
+          isCollectPaymentStatus ?? this.isCollectPaymentStatus,
+    );
   }
 
   @override
@@ -267,6 +288,8 @@ class RecordPtpDataState extends Equatable {
         searchedHpaNumber,
         calenderDate,
         isSendPaymentLinkStatus,
-        allocatedAccountDataEntity
+        allocatedAccountDataEntity,
+        isModeOfContactEnable,
+        isCollectPaymentStatus
       ];
 }

@@ -180,11 +180,11 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
         pendingAccountType = DatabaseConstants.finnOne;
       }
     } else if (accountType == DatabaseConstants.autoFin) {
-      if (autoFinReceiptNos.length > 5) {
+      if (autoFinReceiptNos.isNotEmpty) {
         return Result.success(autoFinReceiptNos[0].receiptNo);
       }
     } else if (accountType == DatabaseConstants.finnOne) {
-      if (finnOneReceiptNos.length > 5) {
+      if (finnOneReceiptNos.isNotEmpty) {
         return Result.success(finnOneReceiptNos[0].receiptNo);
       }
     }

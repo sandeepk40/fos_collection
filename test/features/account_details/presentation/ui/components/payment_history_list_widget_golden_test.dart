@@ -31,18 +31,19 @@ void main() {
             mobileNo: "054876467547")
       ]));
 
-  // testGoldens(
-  //   "Payment History",
-  //   (tester) async {
-  //     builder.addScenario(
-  //         "Payment History List",
-  //         PaymentHistoryListWidget(accountDetailsEntity: entity));
-  //     await tester.pumpWidgetBuilder(builder.build(),
-  //         wrapper: materialAppWrapper(
-  //           theme: AppTheme.lightTheme,
-  //         ));
-  //     await screenMatchesGolden(
-  //         tester, "payment_history_list_widget_golden_test");
-  //   },
-  // );
+  testGoldens(
+    "Payment History",
+    (tester) async {
+      builder.addScenario(
+          "Payment History List",
+          PaymentHistoryListWidget(
+              paymentHistoryEntity: entity.paymentHistoryEntity));
+      await tester.pumpWidgetBuilder(builder.build(),
+          wrapper: materialAppWrapper(
+            theme: AppTheme.lightTheme,
+          ));
+      await screenMatchesGolden(
+          tester, "payment_history_list_widget_golden_test");
+    },
+  );
 }

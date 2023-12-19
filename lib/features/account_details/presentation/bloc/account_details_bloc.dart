@@ -1,9 +1,8 @@
 import "dart:async";
-
 import "package:bloc/bloc.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/foundation.dart";
-import 'package:fos_collection/core/entity/contact_number_entity.dart';
+import "../../../../core/entity/contact_number_entity.dart";
 import "package:url_launcher/url_launcher.dart";
 import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
@@ -26,7 +25,6 @@ import "../../../../network/network_service.dart";
 import "package:meta/meta.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
-
 import "../../domain/repositories/payment_history_repository.dart";
 
 part "account_details_event.dart";
@@ -83,15 +81,15 @@ class AccountDetailsBloc
         await accountDetailsRepository.fetchAccountDetails(
             accountDetailsRequestModel: event.accountDetailsRequestModel);
     if (result is Success<AccountDetailsEntity>) {
-      handleAccountDetailsSuccess(emit, result.data);
+      _handleAccountDetailsSuccess(emit, result.data);
     } else if (result is Fail) {
-      handleAccountDetailsFailure(emit, result as Fail);
+      _handleAccountDetailsFailure(emit, result as Fail);
     }
   }
 
   FutureOr<void> _selectContactsForCall(
       DecideOnlineCall event, Emitter<AccountDetailsState> emit) async {
-    if (checkForNumberOfContacts(contactNumberListEntity) == 1) {
+    if (_checkForNumberOfContacts(contactNumberListEntity) == 1) {
       var selectedValue;
       selectedValue = contactNumberListEntity
           .firstWhere((element) => element.phoneNumber?.isNotEmpty == true)
@@ -112,7 +110,7 @@ class AccountDetailsBloc
         return;
       }
       await _selectOnlineOfflineCallType(selectedValue, event, emit);
-    } else if (checkForNumberOfContacts(contactNumberListEntity) > 1) {
+    } else if (_checkForNumberOfContacts(contactNumberListEntity) > 1) {
       filterContactNumberListEntity.clear();
       List<ContactNumberEntity> tempContactList = [];
       tempContactList.addAll(contactNumberListEntity);
@@ -128,7 +126,7 @@ class AccountDetailsBloc
         accountDetailsEntity: accountDetailsEntity ?? AccountDetailsEntity()));
   }
 
-  int checkForNumberOfContacts(List<ContactNumberEntity> contactNumberEntity) {
+  int _checkForNumberOfContacts(List<ContactNumberEntity> contactNumberEntity) {
     int contactCount = 0;
     for (var list in contactNumberEntity) {
       if (list.phoneNumber?.isNotEmpty == true) {
@@ -183,7 +181,7 @@ class AccountDetailsBloc
     DecideOnlineCall event,
     Emitter<AccountDetailsState> emit,
   ) async {
-    var networkInfo = await getNetworkStatus();
+    var networkInfo = await _getNetworkStatus();
     if (networkInfo == false) {
       var parsedUrl = Uri.parse(kPhoneCallAction + contactNumber);
       await launchUrl(parsedUrl);
@@ -216,7 +214,7 @@ class AccountDetailsBloc
         (accountDetailsEntity?.paymentHistoryEntity == null ||
             (accountDetailsEntity?.paymentHistoryEntity != null &&
                 accountDetailsEntity?.paymentHistoryEntity?.status == kFail))) {
-      await getPaymentHistory(emit);
+      await _getPaymentHistory(emit);
     } else {
       emit(AccountDetailsCompletedState(
         accountDetailsEntity: accountDetailsEntity!,
@@ -224,12 +222,12 @@ class AccountDetailsBloc
     }
   }
 
-  void handleAccountDetailsFailure(
+  void _handleAccountDetailsFailure(
       Emitter<AccountDetailsState> emit, Fail failure) {
     emit(AccountDetailsFailedState(failure.errorMessage ?? ""));
   }
 
-  void handleAccountDetailsSuccess(
+  void _handleAccountDetailsSuccess(
       Emitter<AccountDetailsState> emit, AccountDetailsEntity accEntity) {
     AccountDetailsEntity entity = accEntity;
     var customerDetailsEntity = entity.customerDetailsEntity;
@@ -244,11 +242,11 @@ class AccountDetailsBloc
     emit(AccountDetailsCompletedState(accountDetailsEntity: entity));
   }
 
-  Future<bool> getNetworkStatus() async {
+  Future<bool> _getNetworkStatus() async {
     return NetworkConnectivityInfo().isConnected();
   }
 
-  Future<void> getPaymentHistory(Emitter<AccountDetailsState> emit) async {
+  Future<void> _getPaymentHistory(Emitter<AccountDetailsState> emit) async {
     var paymentHistoryEntity =
         accountDetailsEntity?.paymentHistoryEntity ?? PaymentHistoryEntity();
     accountDetailsEntity = accountDetailsEntity?.copyWith(
@@ -263,7 +261,6 @@ class AccountDetailsBloc
       emit(AccountDetailsCompletedState(
           accountDetailsEntity: accountDetailsEntity!));
     } else if (result is Fail) {
-      var failure = result as Fail;
       accountDetailsEntity = accountDetailsEntity?.copyWith(
           paymentHistoryEntity: PaymentHistoryEntity(status: kFail));
       emit(AccountDetailsCompletedState(

@@ -7,8 +7,8 @@ import "package:flutter/material.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "../../../../core/collection_enums.dart";
 import "../../../../core/components/contact_list_bottom_sheet.dart";
+import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../helpdesk/presentation/ui/raise_a_ticket.dart";
@@ -17,11 +17,9 @@ import "../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../../record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../data/model/account_details_request_model.dart";
 import "../../domain/entities/account_details_entity.dart";
-import "../../domain/entities/borrower_details_entity.dart";
-import '../../../../core/entity/contact_number_entity.dart';
+import "../../../../core/entity/contact_number_entity.dart";
 import "../bloc/account_details_bloc.dart";
 import "components/account_details_accordions_widget.dart";
-import "components/borrower_contact_widget.dart";
 import "components/customer_details_widget.dart";
 import "components/wrong_single_contact_widget.dart";
 
@@ -400,7 +398,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
       case ContactActionItemType.recordPTPMOM:
         if (accountDetailsEntity != null) {
           RecordPtpHpaSearchEntity hpaNumberEntity =
-              mapToHpaNumberEntity(accountDetailsEntity!);
+              mapToHpaNumberEntity(accountDetailsEntity);
           return collectionGlobalNavigatorKey.currentState
               ?.push(MaterialPageRoute(builder: (context) {
             return BlocProvider(

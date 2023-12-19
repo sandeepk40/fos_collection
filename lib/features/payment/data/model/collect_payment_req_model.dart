@@ -62,7 +62,7 @@ class CollectPaymentRequestMapper {
       paymentEntity.denominationList?.forEach(
         (element) {
           Map<String, dynamic> denominationDetails = {
-            valueKey: element.value,
+            valueKey: double.tryParse(element.value) ?? 0,
             countKey: element.quantity,
             amountKey: element.total,
           };

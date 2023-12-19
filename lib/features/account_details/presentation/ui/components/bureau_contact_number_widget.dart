@@ -1,7 +1,7 @@
 import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:flutter/material.dart";
-import "../../../domain/entities/contact_number_entity.dart";
+import '../../../../../core/entity/contact_number_entity.dart';
 
 class BureauContactNumberWidget extends StatelessWidget {
   final List<ContactNumberEntity>? contactNumberEntity;

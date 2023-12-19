@@ -13,7 +13,7 @@ import "record_ptp_hpa_search_entity.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../account_details/domain/entities/contact_address_entity.dart";
-import "../../../account_details/domain/entities/contact_number_entity.dart";
+import '../../../../core/entity/contact_number_entity.dart';
 import "../../../allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
 
 class RecordPtpEntity with EquatableMixin {

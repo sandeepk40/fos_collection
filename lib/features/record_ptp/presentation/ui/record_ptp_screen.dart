@@ -23,7 +23,7 @@ import "../../../../core/constants/app_strings.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../account_details/data/model/account_details_request_model.dart";
 import "../../../account_details/domain/entities/contact_address_entity.dart";
-import "../../../account_details/domain/entities/contact_number_entity.dart";
+import '../../../../core/entity/contact_number_entity.dart';
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";

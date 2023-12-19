@@ -34,8 +34,10 @@ void main() {
   testGoldens(
     "Payment History",
     (tester) async {
-      builder.addScenario("Payment History List",
-          PaymentHistoryListWidget(accountDetailsEntity: entity));
+      builder.addScenario(
+          "Payment History List",
+          PaymentHistoryListWidget(
+              paymentHistoryEntity: entity.paymentHistoryEntity));
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: materialAppWrapper(
             theme: AppTheme.lightTheme,

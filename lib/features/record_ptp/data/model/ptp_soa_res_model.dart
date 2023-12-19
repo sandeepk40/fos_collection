@@ -21,7 +21,7 @@ class PtpSOAResponseModel {
   late String? dateOfGeneration;
 
   @JsonKey(name: "imageurl")
-  late String? image;
+  late String image;
 
   @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;

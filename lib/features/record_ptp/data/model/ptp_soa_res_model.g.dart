@@ -11,7 +11,7 @@ PtpSOAResponseModel _$PtpSOAResponseModelFromJson(Map<String, dynamic> json) =>
       status: json['status'] as String? ?? '',
       hpaNo: json['contractNo'] as String?,
       empCode: json['empcode'] as String?,
-      image: json['imageurl'] as String?,
+      image: json['imageurl'] as String,
       fromDate: json['fromDate'] as String?,
       dateOfGeneration: json['dateOfGen'] as String?,
     );

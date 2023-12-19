@@ -2,6 +2,8 @@ import "dart:async";
 import "package:bloc/bloc.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
+import "../../../allocated_accounts/domain/entities/allocated_account_entity.dart"
+    as Account;
 import "../../domain/entities/record_ptp_enums.dart";
 import "../../../../core/constants/app_constants.dart";
 import "package:image_picker/image_picker.dart";
@@ -14,7 +16,7 @@ import "../../../../network/network_service.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/utils/date_time_helper.dart";
 import "../../../account_details/domain/entities/contact_address_entity.dart";
-import "../../../account_details/domain/entities/contact_number_entity.dart";
+import '../../../../core/entity/contact_number_entity.dart';
 import "../../../allocated_accountsync/data/repository_impl/record_ptp_master_data_repository_impl.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
@@ -60,6 +62,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     RecordPtpRepository? recordPtpMomRepository,
     RecordPtpHpaSearchEntity? hpaNumberSearchEntity,
     bool? isSendPaymentLinkStatus,
+    bool? isCollectPaymentStatus,
     PTPMOMMasterDataRepository? masterDataRepositoryObj,
     this.isHpaEnable = false,
     this.prefilledHpaNumber = "",
@@ -72,6 +75,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           hpaNumberSearchEntity.contactAddressEntity ?? [];
     }
     recordPtpMomEntity.isSendPaymentLinkStatus = isSendPaymentLinkStatus;
+    recordPtpMomEntity.isCollectPaymentStatus = isCollectPaymentStatus;
     masterDataRepository =
         masterDataRepositoryObj ?? PTPMOMMasterDataRepositoryImpl();
     this.recordPtpMomRepository = recordPtpMomRepository ??
@@ -98,6 +102,16 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       recordPtpMomEntity.selectedVehicleSeenOption = "";
       recordPtpMomEntity.dispositionEntities =
           result.data.dispositionDataEntity;
+      if (recordPtpMomEntity.isCollectPaymentStatus ?? false) {
+        recordPtpMomEntity.selectModeOfContact = kVisit;
+        recordPtpMomEntity.isModeOfContactEnable = false;
+        DispositionDataOfflineModelEntity? selectedValue;
+        try {
+          selectedValue = recordPtpMomEntity.dispositionEntities
+              .firstWhere((element) => element.name == kCollectPayment);
+        } catch (_) {}
+        recordPtpMomEntity.selectDispositionEntity = selectedValue;
+      }
       _updateUIBasedOnFields(emit);
     } else if (result is Fail) {
       emit(state.copyWith(showLoader: false));
@@ -814,6 +828,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       ptpDateList: ptpDateList ?? _getPTPDateList(),
       calenderDate: recordPtpMomEntity.calenderDate,
       isSendPaymentLinkStatus: recordPtpMomEntity.isSendPaymentLinkStatus,
+      isModeOfContactEnable: recordPtpMomEntity.isModeOfContactEnable,
+      isCollectPaymentStatus: recordPtpMomEntity.isCollectPaymentStatus,
     );
   }
 }

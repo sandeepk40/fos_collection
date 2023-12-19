@@ -33,8 +33,10 @@ dependencies:
   logger: 0.0.1
   dotted_border: ^2.1.0
   image_picker: 1.0.4
+  file_picker: 5.3.1
   firebase_analytics: 10.4.5
   geolocator: ^10.1.0
+  network_logger: ^1.0.4
   flutter_localizations:
     sdk: flutter
   flutter_inappwebview: ^5.8.0

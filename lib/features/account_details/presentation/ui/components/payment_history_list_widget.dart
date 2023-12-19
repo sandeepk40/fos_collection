@@ -1,0 +1,33 @@
+import "package:dls/assets/constants.dart";
+import "package:flutter/material.dart";
+import "../../../domain/entities/payment_history_entity.dart";
+import "payment_history_list_item_widget.dart";
+
+class PaymentHistoryListWidget extends StatelessWidget {
+  const PaymentHistoryListWidget(
+      {super.key, required this.paymentHistoryEntity});
+  final PaymentHistoryEntity? paymentHistoryEntity;
+
+  @override
+  Widget build(BuildContext context) {
+    return paymentHistoryEntity != null
+        ? ListView.builder(
+            physics: const NeverScrollableScrollPhysics(),
+            shrinkWrap: true,
+            itemCount: paymentHistoryEntity?.payments?.length ?? 0,
+            itemBuilder: (context, index) {
+              return Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  PaymentHistoryListItemWidget(
+                      itemEntity: paymentHistoryEntity!.payments![index],
+                      showPrintReceipt: index == 0),
+                  const SizedBox(
+                    height: Constants.kPadding16,
+                  )
+                ],
+              );
+            })
+        : SizedBox();
+  }
+}

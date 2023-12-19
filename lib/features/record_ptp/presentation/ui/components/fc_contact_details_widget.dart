@@ -5,7 +5,7 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 import "../../../../../core/constants/app_colors.dart";
-import "../../../../account_details/domain/entities/contact_number_entity.dart";
+import '../../../../../core/entity/contact_number_entity.dart';
 
 class FcContactDetailsWidget extends StatelessWidget {
   final ContactNumberEntity contactEntity;

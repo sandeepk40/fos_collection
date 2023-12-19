@@ -27,6 +27,23 @@ class CommonUtils {
     }
   }
 
+  static ViewPayInSlipType getViewPayInSlipType(String type) {
+    switch (type) {
+      case kAll:
+        return ViewPayInSlipType.all;
+      case kCreated:
+        return ViewPayInSlipType.created;
+      case kRejected:
+        return ViewPayInSlipType.rejected;
+      case kPending:
+        return ViewPayInSlipType.pending;
+      case kCompleted:
+        return ViewPayInSlipType.completed;
+      default:
+        return ViewPayInSlipType.all;
+    }
+  }
+
   static List<String> convertImagesToBase64(List<XFile?>? listXFiles) {
     List<String> listImages = [];
     if (listXFiles != null && listXFiles.isNotEmpty) {

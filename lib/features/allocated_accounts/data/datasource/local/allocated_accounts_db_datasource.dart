@@ -46,6 +46,8 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
         Realm(Configuration.local(
           [
             AllocatedAccountDB.schema,
+            ContactNumberListDB.schema,
+            ContactAddressListDB.schema
           ],
           schemaVersion: databaseSchemaVersion,
         ));
@@ -151,7 +153,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
           var elementValue = element.trim();
           if (key.toString().toLowerCase() ==
               "$kColumnRiskRating".toLowerCase()) {
-            buildQuery += "$kColumnRiskRating = '$elementValue Risk' OR ";
+            buildQuery += "$kColumnRiskRating = '$elementValue' OR ";
           } else if (key.toString().toLowerCase() ==
               "$kKeyFrequencyOfPayments".toLowerCase()) {
             buildQuery += "$kColumnFrequency = '$elementValue' OR ";

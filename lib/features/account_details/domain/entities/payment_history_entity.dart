@@ -1,1 +1,87 @@
-class PaymentHistoryEntity {}
+import "dart:collection";
+import "package:equatable/equatable.dart";
+import "../../presentation/ui/components/table_widget.dart";
+import "../../../../core/constants/app_strings.dart";
+
+class PaymentHistoryEntity extends Equatable {
+  List<PaymentHistoryItemEntity>? payments;
+  String? lastReceiptIssuedMobileNo;
+  String? currentNACHMandateStatus;
+  bool? isLoading;
+  String? status;
+
+  PaymentHistoryEntity(
+      {this.payments,
+      this.lastReceiptIssuedMobileNo,
+      this.currentNACHMandateStatus,
+      this.isLoading = false,
+      this.status});
+
+  PaymentHistoryEntity copyWith(
+      {List<PaymentHistoryItemEntity>? payments,
+      String? lastReceiptIssuedMobileNo,
+      String? currentNACHMandateStatus,
+      bool? isLoading,
+      String? status}) {
+    return PaymentHistoryEntity(
+        currentNACHMandateStatus:
+            currentNACHMandateStatus ?? this.currentNACHMandateStatus,
+        lastReceiptIssuedMobileNo:
+            lastReceiptIssuedMobileNo ?? this.lastReceiptIssuedMobileNo,
+        payments: payments ?? this.payments,
+        isLoading: isLoading ?? this.isLoading,
+        status: status ?? this.status);
+  }
+
+  LinkedHashMap<String, List<TableCell>>? paymentHistoryDetails() {
+    LinkedHashMap<String, List<TableCell>> paymentHistoryTableData =
+        LinkedHashMap();
+    paymentHistoryTableData[kLastReceiptIssuedMobileNo] = [
+      TableCell(cellText: lastReceiptIssuedMobileNo ?? "")
+    ];
+    paymentHistoryTableData[kSOA] = [
+      TableCell(cellText: kView, isHyperLink: true)
+    ];
+    paymentHistoryTableData[kCurrentNACHMandateStatus] = [
+      TableCell(cellText: currentNACHMandateStatus ?? "")
+    ];
+    return paymentHistoryTableData;
+  }
+
+  @override
+  List<Object?> get props => [
+        payments,
+        lastReceiptIssuedMobileNo,
+        currentNACHMandateStatus,
+        isLoading,
+        status
+      ];
+}
+
+class PaymentHistoryItemEntity extends Equatable {
+  String? receiptNo;
+  String? paymentDate;
+  double? amount;
+  String? paymentMode;
+  String? mobileNo;
+
+  PaymentHistoryItemEntity(
+      {this.receiptNo,
+      this.paymentDate,
+      this.amount,
+      this.paymentMode,
+      this.mobileNo});
+
+  PaymentHistoryItemEntity copyWith() {
+    return PaymentHistoryItemEntity(
+        mobileNo: mobileNo,
+        amount: amount,
+        paymentMode: paymentMode,
+        paymentDate: paymentDate,
+        receiptNo: receiptNo);
+  }
+
+  @override
+  List<Object?> get props =>
+      [mobileNo, amount, paymentMode, paymentDate, receiptNo];
+}

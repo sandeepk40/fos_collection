@@ -1,8 +1,8 @@
 import "package:dio/dio.dart";
-import "../../model/online_call_request_model.dart";
 import "package:retrofit/retrofit.dart";
 
-import "../../model/online_call_response_model.dart";
+import "../../model/online_call_model/online_call_request_model.dart";
+import "../../model/online_call_model/online_call_response_model.dart";
 part "online_call_api.g.dart";
 
 @RestApi()

@@ -1,10 +1,107 @@
 part of "record_ptp_bloc.dart";
 
-abstract class RecordPtpState extends Equatable {
-  const RecordPtpState();
-}
+class RecordPtpDataState extends Equatable {
+  RecordPtpDataState({
+    required this.key,
+    this.ptpMomState = RecordPtpStateStatus.initial,
+    this.hpaNumberEntity,
+    this.searchedHpaNumber = "",
+    this.noRecordFound = false,
+    this.modeOfContact = const [],
+    this.selectModeOfContact,
+    this.personContactedEntities = const [],
+    this.selectPersonContactedEntity,
+    this.dispositionEntities = const [],
+    this.selectDispositionEntity,
+    this.subDispositionEntities = const [],
+    this.selectSubDispositionEntity,
+    this.amount,
+    this.date,
+    this.time,
+    this.addressEntities = const [],
+    this.selectAddressEntity,
+    this.contactEntities = const [],
+    this.selectContactEntity,
+    this.comments,
+    this.mentionText,
+    this.haveYouSeenVehicleOptions = const [],
+    this.selectedVehicleSeenOption,
+    this.vehicleWithEntities = const [],
+    this.selectVehicleWithEntity,
+    this.selectedVehicleImages = const [],
+    this.fieldError,
+    this.isSubmitEnable = false,
+    this.showMessage,
+    this.showLoader,
+    this.proofOfVisitEntities = const [],
+    this.selectProofOfVisitEntity,
+    this.selectedSeenInsuranceClaimOption,
+    this.selectedSeenFIROption,
+    this.selectedInsuranceClaimFormImages = const [],
+    this.selectedProofOfImages = const [],
+    this.selectedFIRImages = const [],
+    this.recordPtpMomAlert,
+    this.selectedDeathCertificateImages = const [],
+    this.isRequestForSupervisorVisit,
+    this.ptpDateList = const [],
+    this.calenderDate,
+    this.isSendPaymentLinkStatus,
+    this.allocatedAccountDataEntity,
+    this.selectedAddressIndex = -1,
+    this.selectedPhoneIndex = -1,
+    this.isModeOfContactEnable,
+    this.isCollectPaymentStatus,
+  });
+  final Key key;
+  final RecordPtpStateStatus ptpMomState;
+  final RecordPtpHpaSearchEntity? hpaNumberEntity;
+  final List<String> modeOfContact;
+  final String? selectModeOfContact;
+  final bool noRecordFound;
+  final String searchedHpaNumber;
+  final List<ConfigurationsDataCommonEntity> personContactedEntities;
+  final ConfigurationsDataCommonEntity? selectPersonContactedEntity;
+  final List<DispositionDataOfflineModelEntity> dispositionEntities;
+  final DispositionDataOfflineModelEntity? selectDispositionEntity;
+  final List<SubDispositionDataOfflineModelEntity> subDispositionEntities;
+  final SubDispositionDataOfflineModelEntity? selectSubDispositionEntity;
+  final double? amount;
+  final DateTime? date;
+  final String? calenderDate;
+  final String? time;
+  final List<ContactAddressEntity> addressEntities;
+  final ContactAddressEntity? selectAddressEntity;
+  final List<ContactNumberEntity> contactEntities;
+  final ContactNumberEntity? selectContactEntity;
+  final String? comments;
+  final String? mentionText;
+  final List<String>? haveYouSeenVehicleOptions;
+  final String? selectedVehicleSeenOption;
+  final String? selectedSeenInsuranceClaimOption;
+  final String? selectedSeenFIROption;
+  final List<ConfigurationsDataCommonEntity> vehicleWithEntities;
+  final ConfigurationsDataCommonEntity? selectVehicleWithEntity;
+  final List<ConfigurationsDataCommonEntity> proofOfVisitEntities;
+  final ConfigurationsDataCommonEntity? selectProofOfVisitEntity;
+  final List<XFile> selectedVehicleImages;
+  final List<XFile> selectedInsuranceClaimFormImages;
+  final List<XFile> selectedFIRImages;
+  final List<XFile> selectedProofOfImages;
+  final List<XFile> selectedDeathCertificateImages;
+  final PtpMomFieldError? fieldError;
+  final bool? showLoader;
+  final bool isSubmitEnable;
+  final String? showMessage;
+  final RecordPtpAlert? recordPtpMomAlert;
+  final bool? isRequestForSupervisorVisit;
+  final List<DateTime>? ptpDateList;
+  final bool? isSendPaymentLinkStatus;
+  final Account.AllocatedAccountDataEntity? allocatedAccountDataEntity;
+  final int selectedAddressIndex;
+  final int selectedPhoneIndex;
+  final bool? isModeOfContactEnable;
+  bool? isCollectPaymentStatus;
 
-class RecordPtpDataState extends RecordPtpState {
   RecordPtpDataState copyWith({
     Key? key,
     RecordPtpHpaSearchEntity? hpaNumberEntity,
@@ -50,6 +147,11 @@ class RecordPtpDataState extends RecordPtpState {
     bool? noRecordFound,
     String? searchedHpaNumber,
     bool? isSendPaymentLinkStatus,
+    Account.AllocatedAccountDataEntity? allocatedAccountDataEntity,
+    int? selectedAddressIndex,
+    int? selectedPhoneIndex,
+    bool? isModeOfContactEnable,
+    bool? isCollectPaymentStatus,
   }) {
     return RecordPtpDataState(
       key: key ?? this.key,
@@ -128,114 +230,16 @@ class RecordPtpDataState extends RecordPtpState {
       calenderDate: calenderDate ?? this.calenderDate,
       isSendPaymentLinkStatus:
           isSendPaymentLinkStatus ?? this.isSendPaymentLinkStatus,
+      allocatedAccountDataEntity:
+          allocatedAccountDataEntity ?? this.allocatedAccountDataEntity,
+      selectedAddressIndex: selectedAddressIndex ?? this.selectedAddressIndex,
+      selectedPhoneIndex: selectedPhoneIndex ?? this.selectedPhoneIndex,
+      isModeOfContactEnable:
+          isModeOfContactEnable ?? this.isModeOfContactEnable,
+      isCollectPaymentStatus:
+          isCollectPaymentStatus ?? this.isCollectPaymentStatus,
     );
   }
-
-  final Key key;
-  final RecordPtpStateStatus ptpMomState;
-
-  final RecordPtpHpaSearchEntity? hpaNumberEntity;
-
-  final List<String> modeOfContact;
-  final String? selectModeOfContact;
-  final bool noRecordFound;
-  final String searchedHpaNumber;
-
-  final List<ConfigurationsDataCommonEntity> personContactedEntities;
-  final ConfigurationsDataCommonEntity? selectPersonContactedEntity;
-
-  final List<DispositionDataOfflineModelEntity> dispositionEntities;
-  final DispositionDataOfflineModelEntity? selectDispositionEntity;
-
-  final List<SubDispositionDataOfflineModelEntity> subDispositionEntities;
-  final SubDispositionDataOfflineModelEntity? selectSubDispositionEntity;
-
-  final double? amount;
-  final DateTime? date;
-  final String? calenderDate;
-  final String? time;
-
-  final List<ContactAddressEntity> addressEntities;
-  final ContactAddressEntity? selectAddressEntity;
-
-  final List<ContactNumberEntity> contactEntities;
-  final ContactNumberEntity? selectContactEntity;
-
-  final String? comments;
-  final String? mentionText;
-
-  final List<String>? haveYouSeenVehicleOptions;
-  final String? selectedVehicleSeenOption;
-  final String? selectedSeenInsuranceClaimOption;
-  final String? selectedSeenFIROption;
-
-  final List<ConfigurationsDataCommonEntity> vehicleWithEntities;
-  final ConfigurationsDataCommonEntity? selectVehicleWithEntity;
-
-  final List<ConfigurationsDataCommonEntity> proofOfVisitEntities;
-  final ConfigurationsDataCommonEntity? selectProofOfVisitEntity;
-
-  final List<XFile> selectedVehicleImages;
-  final List<XFile> selectedInsuranceClaimFormImages;
-  final List<XFile> selectedFIRImages;
-  final List<XFile> selectedProofOfImages;
-  final List<XFile> selectedDeathCertificateImages;
-  final PtpMomFieldError? fieldError;
-  final bool? showLoader;
-  final bool isSubmitEnable;
-  final String? showMessage;
-
-  final RecordPtpAlert? recordPtpMomAlert;
-  final bool? isRequestForSupervisorVisit;
-  List<DateTime>? ptpDateList;
-  bool? isSendPaymentLinkStatus;
-
-  RecordPtpDataState({
-    required this.key,
-    this.ptpMomState = RecordPtpStateStatus.initial,
-    this.hpaNumberEntity,
-    this.searchedHpaNumber = "",
-    this.noRecordFound = false,
-    this.modeOfContact = const [],
-    this.selectModeOfContact,
-    this.personContactedEntities = const [],
-    this.selectPersonContactedEntity,
-    this.dispositionEntities = const [],
-    this.selectDispositionEntity,
-    this.subDispositionEntities = const [],
-    this.selectSubDispositionEntity,
-    this.amount,
-    this.date,
-    this.time,
-    this.addressEntities = const [],
-    this.selectAddressEntity,
-    this.contactEntities = const [],
-    this.selectContactEntity,
-    this.comments,
-    this.mentionText,
-    this.haveYouSeenVehicleOptions = const [],
-    this.selectedVehicleSeenOption,
-    this.vehicleWithEntities = const [],
-    this.selectVehicleWithEntity,
-    this.selectedVehicleImages = const [],
-    this.fieldError,
-    this.isSubmitEnable = false,
-    this.showMessage,
-    this.showLoader,
-    this.proofOfVisitEntities = const [],
-    this.selectProofOfVisitEntity,
-    this.selectedSeenInsuranceClaimOption,
-    this.selectedSeenFIROption,
-    this.selectedInsuranceClaimFormImages = const [],
-    this.selectedProofOfImages = const [],
-    this.selectedFIRImages = const [],
-    this.recordPtpMomAlert,
-    this.selectedDeathCertificateImages = const [],
-    this.isRequestForSupervisorVisit,
-    this.ptpDateList,
-    this.calenderDate,
-    this.isSendPaymentLinkStatus,
-  });
 
   @override
   List<Object?> get props => [
@@ -283,6 +287,9 @@ class RecordPtpDataState extends RecordPtpState {
         noRecordFound,
         searchedHpaNumber,
         calenderDate,
-        isSendPaymentLinkStatus
+        isSendPaymentLinkStatus,
+        allocatedAccountDataEntity,
+        isModeOfContactEnable,
+        isCollectPaymentStatus
       ];
 }

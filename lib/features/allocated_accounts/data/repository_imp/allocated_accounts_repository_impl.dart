@@ -2,6 +2,7 @@ import "../../../../core/collection_enums.dart";
 import "../../../../core/extensions/enum_extensions.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../../core/utils/date_time_helper.dart";
+import '../../../../core/entity/contact_number_entity.dart';
 import "../../allocated_accounts_constants.dart";
 import "../datasource/local/allocated_accounts_db_datasource.dart";
 import "../datasource/remote/allocated_account_api.dart";
@@ -102,7 +103,8 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
   List<AllocatedAccountEntity> mapAccountListingOfflineEntity(
       List<AllocatedAccountDB> accountListing) {
     return accountListing
-        .map((account) => AllocatedAccountEntity(
+        .map(
+          (account) => AllocatedAccountEntity(
             loanAccountNumber: account.hpaNumber,
             accountName:
                 '${account.firstName.toString()} ${(account.middleName ?? "")} ${account.lastName}',
@@ -125,7 +127,40 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             riskRatingText:
                 CommonUtils.getRiskType(account.riskRating).riskTypeText,
             riskRatingColor:
-                CommonUtils.getRiskType(account.riskRating).riskTypeColor))
+                CommonUtils.getRiskType(account.riskRating).riskTypeColor,
+            legalInitiated: account.legalInitiated,
+            vehicleRegNumber: account.vehicleRegNumber,
+            lineOfBusiness: account.lineOfBusiness,
+            contractStatus: account.contractStatus,
+            clusterId: account.clusterId,
+            customerEmail: account.customerEmail,
+            customerName: account.customerName,
+            repoStatus: account.repoStatus,
+            totalOverdue: account.totalOverdue,
+            contactNumberList: account.contactNumberDBList
+                .map(
+                  (e) => ContactNumberEntity(
+                    id: e.primaryBorrowerContactNumberId,
+                    type: e.primaryBorrowerContactNumberType,
+                    isContactNumberValid: e.invalidContactNumber ?? true,
+                    phoneNumber: e.contactNumber,
+                  ),
+                )
+                .toList(),
+            contactAddressList: account.contactAddressDBList
+                .map(
+                  (e) => ContactAddressEntity(
+                      primaryBorrowerAddressId: e.primaryBorrowerAddressId,
+                      primaryBorrowerAddressType: e.primaryBorrowerAddressType,
+                      addressLine1: e.addressLine1,
+                      addressLine2: e.addressLine2,
+                      addressLine3: e.addressLine3,
+                      state: e.state,
+                      city: e.city),
+                )
+                .toList(),
+          ),
+        )
         .toList();
   }
 
@@ -170,7 +205,17 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                 CommonUtils.getRiskType(account.riskRating ?? "").riskTypeText,
             riskRatingColor:
                 CommonUtils.getRiskType(account.riskRating ?? "").riskTypeColor,
-            allocatedUser: account.allocatedUser))
+            allocatedUser: account.allocatedUser,
+            contactNumberList: account.contactNumberList
+                ?.map(
+                  (e) => ContactNumberEntity(
+                    id: e.primaryBorrowerContactNumberId,
+                    type: e.primaryBorrowerContactNumberType,
+                    isContactNumberValid: e.invalidContactNumber ?? true,
+                    phoneNumber: e.contactNumber,
+                  ),
+                )
+                .toList()))
         .toList();
   }
 }

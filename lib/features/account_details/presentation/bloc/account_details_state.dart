@@ -50,17 +50,18 @@ class AccountDetailsFailedState extends AccountDetailsState {
 }
 
 class ShowBottomSheet extends AccountDetailsState {
-  const ShowBottomSheet(this.showBottomSheet,this.actionType);
-
-  final bool showBottomSheet;
+  const ShowBottomSheet(
+      this.actionType, this.accountDetailsEntity, this.listContactNumberEntity);
   final ContactActionItemType? actionType;
+  final AccountDetailsEntity? accountDetailsEntity;
+  final List<ContactNumberEntity> listContactNumberEntity;
 
   @override
-  List<Object> get props => [showBottomSheet];
+  List<Object> get props => [];
 }
 
 class ShowWrongContactBottomSheet extends AccountDetailsState {
-  const ShowWrongContactBottomSheet(this.showBottomSheet,this.contactNumber);
+  const ShowWrongContactBottomSheet(this.showBottomSheet, this.contactNumber);
 
   final bool showBottomSheet;
   final String? contactNumber;
@@ -70,7 +71,7 @@ class ShowWrongContactBottomSheet extends AccountDetailsState {
 }
 
 class SelectedCustomerNumber extends AccountDetailsState {
-  const SelectedCustomerNumber(this.customerNumber,this.actionType);
+  const SelectedCustomerNumber(this.customerNumber, this.actionType);
 
   final String customerNumber;
   final ContactActionItemType? actionType;

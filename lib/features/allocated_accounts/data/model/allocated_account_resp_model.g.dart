@@ -70,7 +70,12 @@ AllocatedAccountModel _$AllocatedAccountModelFromJson(
       disposalLossAmount:
           (json['disposalLossAmount'] as num?)?.toDouble() ?? 0.0,
       disposalLossDate: json['disposalLossDate'] as String? ?? '',
-      allocatedUser: json['allocatedUser'] as bool? ?? false,
+      allocatedUser: json['isAllocatedUser'] as bool? ?? false,
+      contactNumberList: (json['contactNumber'] as List<dynamic>?)
+              ?.map((e) =>
+                  ContactNumberListModel.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          [],
     );
 
 Map<String, dynamic> _$AllocatedAccountModelToJson(
@@ -94,5 +99,27 @@ Map<String, dynamic> _$AllocatedAccountModelToJson(
       'currentDPD': instance.currentDPD,
       'accountStatus': instance.accountStatus,
       'disposalLossDate': instance.disposalLossDate,
-      'allocatedUser': instance.allocatedUser,
+      'isAllocatedUser': instance.allocatedUser,
+      'contactNumber': instance.contactNumberList,
+    };
+
+ContactNumberListModel _$ContactNumberListModelFromJson(
+        Map<String, dynamic> json) =>
+    ContactNumberListModel(
+      primaryBorrowerContactNumberId:
+          json['primaryBorrowerContactNumberId'] as int? ?? 0,
+      primaryBorrowerContactNumberType:
+          json['primaryBorrowerContactNumberType'] as String? ?? '',
+      contactNumber: json['contactNumber'] as String? ?? '',
+      invalidContactNumber: json['invalidContactNumber'] as bool? ?? false,
+    );
+
+Map<String, dynamic> _$ContactNumberListModelToJson(
+        ContactNumberListModel instance) =>
+    <String, dynamic>{
+      'primaryBorrowerContactNumberId': instance.primaryBorrowerContactNumberId,
+      'primaryBorrowerContactNumberType':
+          instance.primaryBorrowerContactNumberType,
+      'contactNumber': instance.contactNumber,
+      'invalidContactNumber': instance.invalidContactNumber,
     };

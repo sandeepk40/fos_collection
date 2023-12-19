@@ -7,26 +7,39 @@ import "package:flutter/material.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../core/components/contact_list_bottom_sheet.dart";
+import "../../../../core/collection_enums.dart";
+import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
+import "../../../record_ptp/domain/entities/record_ptp_hpa_search_entity.dart";
+import "../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
+import "../../../record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../data/model/account_details_request_model.dart";
+import "../../domain/entities/account_details_entity.dart";
+import "../../../../core/entity/contact_number_entity.dart";
 import "../bloc/account_details_bloc.dart";
 import "components/account_details_accordions_widget.dart";
 import "components/customer_details_widget.dart";
+import "components/wrong_single_contact_widget.dart";
 
 class AccountDetailsScreen extends StatelessWidget {
   final String hpaNumber;
+  final List<ContactNumberEntity> contactNumbers;
 
-  const AccountDetailsScreen({super.key, required this.hpaNumber});
+  const AccountDetailsScreen(
+      {super.key, required this.hpaNumber, required this.contactNumbers});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => AccountDetailsBloc()
+        ..add(GetInitialAccountDetailsEvent(listContactNumbers: contactNumbers))
         ..add(GetAccountDetailsEvent(
             accountDetailsRequestModel:
                 AccountDetailsRequestModel(hpaNumber: hpaNumber))),
       child: AccountDetailsView(
         hpaNumber: hpaNumber,
+        listContactNumber: contactNumbers,
       ),
     );
   }
@@ -34,8 +47,12 @@ class AccountDetailsScreen extends StatelessWidget {
 
 class AccountDetailsView extends StatefulWidget {
   final String hpaNumber;
-  const AccountDetailsView({Key? key, required this.hpaNumber})
-      : super(key: key);
+  final List<ContactNumberEntity> listContactNumber;
+  const AccountDetailsView({
+    Key? key,
+    required this.hpaNumber,
+    required this.listContactNumber,
+  }) : super(key: key);
 
   @override
   State<AccountDetailsView> createState() => _AccountDetailsViewState();
@@ -160,18 +177,29 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                 ),
                 BlocConsumer<AccountDetailsBloc, AccountDetailsState>(
                   listener: (context, state) {
-                    var msg="";
+                    var msg = "";
                     if (state is AccountDetailsOnlineCallSuccessState) {
-                      msg = "Placed the call";
-                    }else if(state is AccountDetailsOnlineCallFailureState){
-                      msg = "Failed to place call";
-                    }else if(state is NoContactDetailFoundState){
+                      msg = kCallPlaced;
+                    } else if (state is AccountDetailsOnlineCallFailureState) {
+                      msg = state.errorMessage; //"Failed to place call";
+                    } else if (state is NoContactDetailFoundState) {
                       msg = state.errorMessage;
                     }
-                    if(msg !=""){
-                      var snackBar = SnackBar(
-                          content: Text(msg));
+                    if (msg != "") {
+                      var snackBar = SnackBar(content: Text(msg));
                       ScaffoldMessenger.of(context).showSnackBar(snackBar);
+                    }
+                    if (state is ShowBottomSheet) {
+                      performActionOnClick(
+                          state.actionType, context, state.accountDetailsEntity,
+                          listContactNumberEntity:
+                              state.listContactNumberEntity);
+                    } else if (state is SelectedCustomerNumber) {
+                      if (state.actionType == ContactActionItemType.call) {
+                        context.read<AccountDetailsBloc>().add(
+                            OnlineCallClickEvent(
+                                customerNumber: state.customerNumber));
+                      }
                     }
                   },
                   builder: (context, state) {
@@ -181,9 +209,51 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                         child: Column(
                           children: [
                             CustomerDetailsWidget(
-                                accountDetailsEntity:
-                                    state.accountDetailsEntity,
-                                hpaNumber: widget.hpaNumber),
+                              accountDetailsEntity: state.accountDetailsEntity,
+                              hpaNumber: widget.hpaNumber,
+                              onActionTap: (actionType) {
+                                switch (actionType) {
+                                  case ContactActionItemType.call:
+                                    {
+                                      context
+                                          .read<AccountDetailsBloc>()
+                                          .add(DecideOnlineCall(
+                                            borrowerDetailsEntity: state
+                                                .accountDetailsEntity
+                                                .borrowerDetailsEntity,
+                                            contactActionItemType: actionType,
+                                          ));
+                                      break;
+                                    }
+                                  case ContactActionItemType.whatsApp:
+                                    // TODO: Handle this case.
+                                    break;
+                                  case ContactActionItemType.sms:
+                                    // TODO: Handle this case.
+                                    break;
+                                  case ContactActionItemType.location:
+                                    // TODO: Handle this case.
+                                    break;
+                                  case ContactActionItemType.viewStatCard:
+                                    // TODO: Handle this case.
+                                    break;
+                                  case ContactActionItemType.recordPTPMOM:
+                                    performActionOnClick(actionType, context,
+                                        state.accountDetailsEntity);
+                                    break;
+                                  case ContactActionItemType.collectPayment:
+                                    performActionOnClick(actionType, context,
+                                        state.accountDetailsEntity);
+                                    break;
+                                  case ContactActionItemType.paymentLink:
+                                    performActionOnClick(actionType, context,
+                                        state.accountDetailsEntity);
+                                    break;
+                                  default:
+                                    break;
+                                }
+                              },
+                            ),
                             const SizedBox(
                               height: Constants.kPadding24,
                             ),
@@ -229,6 +299,127 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         ),
       ),
     );
+  }
+
+  RecordPtpHpaSearchEntity mapToHpaNumberEntity(
+      AccountDetailsEntity accountDetailsEntity) {
+    return RecordPtpHpaSearchEntity(
+      hpaNumber: accountDetailsEntity.hpaNumber,
+      overDueAmount:
+          accountDetailsEntity.loanDetailsEntity?.totalOverdue.toString(),
+      contactNumberEntity:
+          accountDetailsEntity.borrowerDetailsEntity?.contactNumbers,
+      contactAddressEntity:
+          accountDetailsEntity.borrowerDetailsEntity?.contactAddress,
+      lineOfBusiness: accountDetailsEntity.loanDetailsEntity?.lineOfBusiness,
+      contractStatus: accountDetailsEntity.loanDetailsEntity?.contractStatus,
+      repoStatus: accountDetailsEntity.loanDetailsEntity?.repoStatus,
+      customerEmail: "",
+      //TODO: Need to add here not coming from API
+      customerName: accountDetailsEntity.borrowerDetailsEntity?.name(),
+      clusterId: accountDetailsEntity.borrowerDetailsEntity?.clusterId,
+      legalInitiated: "",
+      chequeReturnCharges:
+          accountDetailsEntity.loanDetailsEntity?.chequeReturnCharges,
+      aic: accountDetailsEntity.loanDetailsEntity?.aic,
+      legalCharges: accountDetailsEntity.loanDetailsEntity?.legalCharges,
+      vehicleReleaseCharges:
+          accountDetailsEntity.loanDetailsEntity?.vehicleReleaseCharges,
+      cashHandlingCharges:
+          accountDetailsEntity.loanDetailsEntity?.cashHandlingCharges,
+      currentDemand: accountDetailsEntity.loanDetailsEntity?.currentDemand,
+      overdueDemand: accountDetailsEntity.loanDetailsEntity?.overdueDemand,
+    );
+  }
+
+  Future<dynamic>? showWrongContact(
+      BuildContext buildContext, String contactNumber) {
+    return showModalBottomSheet(
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(15), topRight: Radius.circular(15)),
+      ),
+      context: context,
+      builder: (context) {
+        return WrongSingleContactWidget(
+          contactNumber: contactNumber,
+          onCallTapped: (contactNumber) {
+            buildContext
+                .read<AccountDetailsBloc>()
+                .add(OnlineCallClickEvent(customerNumber: contactNumber));
+          },
+        );
+      },
+    );
+  }
+
+  Future<dynamic>? performActionOnClick(ContactActionItemType? actionItemType,
+      BuildContext buildContext, AccountDetailsEntity? accountDetailsEntity,
+      {List<ContactNumberEntity>? listContactNumberEntity}) {
+    switch (actionItemType) {
+      case ContactActionItemType.sms:
+      case ContactActionItemType.whatsApp:
+      case ContactActionItemType.call:
+        showModalBottomSheet(
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(15), topRight: Radius.circular(15)),
+          ),
+          context: buildContext,
+          builder: (context) {
+            return ContactListBottomSheet(
+              contactNumberListEntity: listContactNumberEntity,
+              onCallButtonTap: (selectContact) {
+                buildContext
+                    .read<AccountDetailsBloc>()
+                    .add(OnlineCallClickEvent(customerNumber: selectContact));
+              },
+            );
+          },
+        );
+        break;
+      case ContactActionItemType.recordPTPMOM:
+        if (accountDetailsEntity != null) {
+          RecordPtpHpaSearchEntity hpaNumberEntity =
+              mapToHpaNumberEntity(accountDetailsEntity);
+          return collectionGlobalNavigatorKey.currentState
+              ?.push(MaterialPageRoute(builder: (context) {
+            return BlocProvider(
+              create: (context) =>
+                  RecordPtpBloc(hpaNumberSearchEntity: hpaNumberEntity),
+              child: RecordPtpScreen(),
+            );
+          }));
+        }
+        break;
+      case ContactActionItemType.collectPayment:
+        RecordPtpHpaSearchEntity hpaNumberEntity =
+            mapToHpaNumberEntity(accountDetailsEntity!);
+        return collectionGlobalNavigatorKey.currentState
+            ?.push(MaterialPageRoute(builder: (context) {
+          return BlocProvider(
+            create: (context) => RecordPtpBloc(
+                hpaNumberSearchEntity: hpaNumberEntity,
+                isCollectPaymentStatus: true),
+            child: RecordPtpScreen(),
+          );
+        }));
+      case ContactActionItemType.paymentLink:
+        RecordPtpHpaSearchEntity hpaNumberEntity =
+            mapToHpaNumberEntity(accountDetailsEntity!);
+        return collectionGlobalNavigatorKey.currentState
+            ?.push(MaterialPageRoute(builder: (context) {
+          return BlocProvider(
+            create: (context) => RecordPtpBloc(
+                hpaNumberSearchEntity: hpaNumberEntity,
+                isSendPaymentLinkStatus: true),
+            child: RecordPtpScreen(),
+          );
+        }));
+      default:
+        return null;
+    }
+    return null;
   }
 
   @override

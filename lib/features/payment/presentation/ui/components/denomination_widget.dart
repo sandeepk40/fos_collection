@@ -12,7 +12,8 @@ class DenominationWidget extends StatelessWidget {
   late List<DenominationEntity>? denominationList;
   Function(int,DenominationEntity) onValueChanged;
   Function(String) onDeletePressed;
-  Function() onAddPressed;
+  Function(String) onAddPressed;
+  List<String> list = ["500", "200", "100", "50", "20", "10", "5", "2", "1"];
 
   DenominationWidget({super.key, required this.denominationList,
     required this.onValueChanged,
@@ -22,21 +23,20 @@ class DenominationWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
+      child: Wrap(
         children:[
           Row(
             children: [
               Expanded(
                 child: Padding(
-                padding: const EdgeInsets.all(Constants.kPadding24),
+                padding: const EdgeInsets.all(Constants.kPadding16),
                 child: Text(
-                  kDenominationDetails, style: AppFonts.georamaRegular16,),
+                  kDenominationDetails, style: AppFonts.georamaRegular14,),
         ),
               ),
             ],
           ),
-          ListView.builder(
+          ListView.separated(
               shrinkWrap: true,
               physics: ScrollPhysics(),
             itemCount: denominationList!.length,
@@ -44,13 +44,32 @@ class DenominationWidget extends StatelessWidget {
               return _DenominationRow(key: ValueKey(index),
                 index: index,
                 denominationEntity: denominationList![index],
+                 list: list,
                  onValueChanged: (idx,value){
                     onValueChanged(idx,value);
                   },
               onDeletePressed: (value){
                   onDeletePressed(value);
               },);
-            }),
+            },
+            separatorBuilder: (BuildContext context, int index) {
+                return Padding(
+                  padding: const EdgeInsets.only(top: Constants.kPadding24,
+                      left: Constants.kPadding16,
+                      right: Constants.kPadding16,
+                      bottom: Constants.kPadding16),
+                  child: Row(
+                    children: List.generate(1000~/10, (index) => Expanded(
+                      child: Container(
+                        color: index%2==0?Colors.transparent
+                            :Colors.grey,
+                        height: 1,
+                      ),
+                    )),
+                  ),
+                );
+            },
+          ),
           Align(
             alignment: Alignment.centerRight,
             child: Padding(
@@ -58,7 +77,7 @@ class DenominationWidget extends StatelessWidget {
               child: TextButton(
                 key: ValueKey("addNewDenominationItem"),
                 onPressed: () {
-                  onAddPressed.call();
+                  onAddPressed(list[denominationList!.length]);
                 },
                 child: Text(
                   kPlusAdd,
@@ -81,12 +100,14 @@ class _DenominationRow extends StatefulWidget {
   DenominationEntity denominationEntity;
   Function(int,DenominationEntity) onValueChanged;
   Function(String) onDeletePressed;
+  List<String> list;
   int index;
   _DenominationRow({super.key,
     required this.index,
     required this.denominationEntity,
     required this.onValueChanged,
-    required this.onDeletePressed});
+    required this.onDeletePressed,
+    required this.list});
 
   @override
   State<_DenominationRow> createState() => _DenominationRowState();
@@ -174,21 +195,7 @@ class _DenominationRowState extends State<_DenominationRow> {
             editEnabled: false,
           ),
           SizedBox(height: Constants.kSize80,),
-          Padding(
-            padding: const EdgeInsets.only(top: Constants.kPadding24,
-                left: Constants.kPadding16,
-                right: Constants.kPadding16,
-                bottom: Constants.kPadding16),
-            child: Row(
-              children: List.generate(1000~/10, (index) => Expanded(
-                child: Container(
-                  color: index%2==0?Colors.transparent
-                      :Colors.grey,
-                  height: 1,
-                ),
-              )),
-            ),
-          ),
+
         ]);;
   }
 }

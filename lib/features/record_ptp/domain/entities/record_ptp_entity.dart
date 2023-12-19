@@ -13,7 +13,7 @@ import "record_ptp_hpa_search_entity.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../account_details/domain/entities/contact_address_entity.dart";
-import "../../../account_details/domain/entities/contact_number_entity.dart";
+import '../../../../core/entity/contact_number_entity.dart';
 import "../../../allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
 
 class RecordPtpEntity with EquatableMixin {
@@ -64,6 +64,8 @@ class RecordPtpEntity with EquatableMixin {
   double? longitude;
   double? latitude;
   bool? isSendPaymentLinkStatus;
+  bool? isCollectPaymentStatus;
+  bool? isModeOfContactEnable;
 
   @override
   List<Object?> get props => [
@@ -101,7 +103,9 @@ class RecordPtpEntity with EquatableMixin {
         calenderDate,
         latitude,
         longitude,
-        isSendPaymentLinkStatus
+        isSendPaymentLinkStatus,
+        isCollectPaymentStatus,
+        isModeOfContactEnable,
       ];
 
   RecordPtpWhichForm? whichFormCase() {
@@ -445,6 +449,21 @@ class RecordPtpEntity with EquatableMixin {
         data["comments"] = comments ?? "";
         break;
       case RecordPtpWhichForm.sendPaymentLinkVisit:
+        data["personContacted"] = selectPersonContactedEntity?.name ?? "";
+        data["subDisposition"] = selectSubDispositionEntity?.name ?? "";
+        data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
+        data["comments"] = comments ?? "";
+        data["isVehicleSeen"] =
+            selectedVehicleSeenOption == kYes ? true : false;
+        if (selectedVehicleSeenOption == kYes) {
+          data["vehicleIsWith"] = selectVehicleWithEntity?.name ?? "";
+          if (selectedVehicleImages.isNotEmpty) {
+            data["vehicleImage"] =
+                CommonUtils.convertImagesToBase64(selectedVehicleImages);
+          }
+        }
+        break;
+      case RecordPtpWhichForm.collectPaymentVisit:
         data["personContacted"] = selectPersonContactedEntity?.name ?? "";
         data["subDisposition"] = selectSubDispositionEntity?.name ?? "";
         data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";

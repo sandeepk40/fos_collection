@@ -20,15 +20,19 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
-import "../../../../core/extensions/enum_extensions.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../account_details/data/model/account_details_request_model.dart";
 import "../../../account_details/domain/entities/contact_address_entity.dart";
-import "../../../account_details/domain/entities/contact_number_entity.dart";
+import '../../../../core/entity/contact_number_entity.dart';
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
+import "../../../payment/presentation/bloc/collect_payment_bloc.dart";
+import "../../../payment/presentation/ui/collect_payment_screen.dart";
+import "../../domain/entities/record_ptp_entity.dart";
 import "../../domain/entities/record_ptp_enums.dart";
+import "../bloc/payment_link_bloc.dart";
+import "../bloc/payment_link_event.dart";
 import "../bloc/record_ptp_bloc.dart";
 import "components/fc_contact_address_widget.dart";
 import "components/fc_contact_mobile_widget.dart";
@@ -40,8 +44,10 @@ import "components/fc_text_field_widget.dart";
 import "components/textarea_with_character_count.dart";
 import "package:localization/localization.dart";
 import "../../../widgets/custom_dialog_box_widget.dart";
-import "../../../../../core/components/no_data_found_widget.dart";
+import "payment_link_screen.dart";
 import "view_soa_screen.dart";
+import "package:fos_collection/features/record_ptp/record_ptp_constants.dart";
+
 // import "package:MF_FOS/utilities/global_variables.dart";
 
 class RecordPtpScreen extends StatefulWidget {
@@ -54,9 +60,9 @@ class RecordPtpScreen extends StatefulWidget {
 class _RecordPtpScreenState extends State<RecordPtpScreen> {
   @override
   void initState() {
+    super.initState();
     context.read<RecordPtpBloc>().add(RecordPtpMasterDataEvent());
     context.read<RecordPtpBloc>().add(RecordPtpGetLocationDetailsEvent());
-    super.initState();
   }
 
   @override
@@ -85,7 +91,9 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                   if (state.selectModeOfContact?.isNotEmpty ?? false) {
                     _onBackButtonPopup();
                   } else {
-                    collectionGlobalNavigatorKey.currentState?.pop();
+                    if (collectionGlobalNavigatorKey.currentState!.canPop()) {
+                      collectionGlobalNavigatorKey.currentState?.pop();
+                    }
                   }
                 },
               )
@@ -103,7 +111,9 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                   if (state.selectModeOfContact?.isNotEmpty ?? false) {
                     _onBackButtonPopup();
                   } else {
-                    collectionGlobalNavigatorKey.currentState?.pop();
+                    if (collectionGlobalNavigatorKey.currentState!.canPop()) {
+                      collectionGlobalNavigatorKey.currentState?.pop();
+                    }
                   }
                 },
               ),
@@ -178,6 +188,8 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                         child: ModeOfContactWidget(
                                           key:
                                               ValueKey("k_ModeOfContactWidget"),
+                                          isEnabled:
+                                              state.isModeOfContactEnable,
                                           title: kModeOfContact,
                                           isMandatory: true,
                                           titleTextStyle:
@@ -240,13 +252,14 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                           left: Constants.kPadding20,
                           right: Constants.kPadding20,
                           bottom: Constants.kPadding20),
-                      child: BlocBuilder<RecordPtpBloc, RecordPtpState>(
+                      child: BlocBuilder<RecordPtpBloc, RecordPtpDataState>(
                         builder: (context, state) {
                           bool? isShowSubmit;
                           String? hpaNo;
                           String? contactNo;
                           String? buttonTitle;
                           String? disposition;
+                          RecordPtpEntity? recordPtpEntity;
                           if (state is RecordPtpDataState) {
                             isShowSubmit = state.isSubmitEnable;
                             hpaNo=state.hpaNumberEntity?.hpaNumber;
@@ -256,10 +269,13 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                 state.selectDispositionEntity?.name ?? "";
                             buttonTitle = CommonUtils.getRecordPTPButtonTitle(
                                 state.selectDispositionEntity?.name ?? "");
+                            recordPtpEntity = context
+                                .read<RecordPtpBloc>()
+                                .recordPtpMomEntity;
                           }
                           return FilledButtonWidget(
                             onButtonPress: isShowSubmit == true
-                                ? () {
+                                ? () async {
                                     switch (buttonTitle) {
                                       case kViewSOA:
                                         collectionGlobalNavigatorKey
@@ -281,8 +297,36 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                         break;
                                       case kProceed:
                                         if (disposition == kSendPaymentLink) {
+                                          await Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (context) =>
+                                                  BlocProvider(
+                                                create: (context) =>
+                                                    PaymentLinkBloc(
+                                                        recordPtpMomEntity:
+                                                            recordPtpEntity)
+                                                      ..add(
+                                                          InitialPaymentLinkEvent()),
+                                                child: PaymentLinkScreen(),
+                                              ),
+                                            ),
+                                          );
                                         } else if (disposition ==
-                                            kCollectPayment) {}
+                                            kCollectPayment) {
+                                          Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (context) =>
+                                                  BlocProvider(
+                                                create: (context) =>
+                                                    CollectPaymentBloc(
+                                                        recordPtpEntity!),
+                                                child: CollectPaymentScreen(),
+                                              ),
+                                            ),
+                                          );
+                                        }
                                         break;
                                       default:
                                         context
@@ -412,7 +456,6 @@ class _HpaNumberWidgetState extends State<HpaNumberWidget> {
     if (!widget.isFromLandingPage) {
       searchHpaNumberController.text = widget.hpaNumber;
     }
-
     return OutlinedTextFieldWidget(
       maxChars: kMaxLength15,
       isMandatory: true,
@@ -497,8 +540,7 @@ class RecordPtpMomFields extends StatelessWidget {
       children: [
         if (state.selectModeOfContact == kVisit) ...[
           DropdownWidget(
-            dropdownItems:
-                state.personContactedEntities.map((e) => e.name ?? "").toList(),
+            dropdownItems: _getPersonContactDropDownValues(),
             selectedItem: state.selectPersonContactedEntity?.name ?? "",
             labelText: "Person contacted",
             jsonKey: "FC_Person_contacted",
@@ -520,14 +562,16 @@ class RecordPtpMomFields extends StatelessWidget {
         ],
         // DropDownSummaryWidget
         DropdownWidget(
-          dropdownItems: state.dispositionEntities.map((e) => e.name).toList(),
+          dropdownItems: _getDispositionDropDownValues(),
           selectedItem: state.selectDispositionEntity?.name ?? "",
           labelText: "Disposition",
           jsonKey: "FC_Disposition",
           isEditable: ((state.selectModeOfContact == kVisit &&
                       state.selectPersonContactedEntity?.name == kNoContact) ||
                   (state.isSendPaymentLinkStatus != null &&
-                      state.isSendPaymentLinkStatus!))
+                      state.isSendPaymentLinkStatus!) ||
+                  (state.isCollectPaymentStatus != null &&
+                      state.isCollectPaymentStatus!))
               ? false
               : true,
           isRemoveFloatingOverlay: true,
@@ -573,6 +617,24 @@ class RecordPtpMomFields extends StatelessWidget {
   String handleDispositionChange(
       String selectedDisposition, String selectedContactMode) {
     return "$selectedDisposition${(selectedContactMode.contains(kCallText) ? kCallText : kVisitText)}";
+  }
+
+  List<String> _getPersonContactDropDownValues() {
+    List<String> personContactNameList =
+        state.personContactedEntities.map((e) => e.name ?? "").toList();
+    if (state.selectDispositionEntity?.name == kCollectPayment) {
+      personContactNameList.remove(kNoContact);
+    }
+    return personContactNameList;
+  }
+
+  List<String> _getDispositionDropDownValues() {
+    List<String> dispositionNameList =
+        state.dispositionEntities.map((e) => e.name).toList();
+    if (state.selectModeOfContact == kCall) {
+      dispositionNameList.remove(kCollectPayment);
+    }
+    return dispositionNameList;
   }
 }
 
@@ -1226,6 +1288,16 @@ class SubDispositionWidget extends StatelessWidget {
           ? false
           : true,
       isRemoveFloatingOverlay: true,
+      helperText: (state.selectSubDispositionEntity?.name == kCash &&
+              (state.hpaNumberEntity?.currentDemand ?? 0) <=
+                  RecordPtpConstants.kDailyCashCollectionLimit)
+          ? RecordPtpConstants.kDailyCashLimitErrorMessage
+          : "",
+      isError: (state.selectSubDispositionEntity?.name == kCash &&
+              (state.hpaNumberEntity?.currentDemand ?? 0) <=
+                  RecordPtpConstants.kDailyCashCollectionLimit)
+          ? true
+          : false,
       onDropDownSelection: (String? selection) {
         SubDispositionDataOfflineModelEntity? selectedValue;
         try {

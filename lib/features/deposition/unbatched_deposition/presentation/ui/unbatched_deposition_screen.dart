@@ -16,6 +16,8 @@ import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
+import "../../../view_pay_in_slip/presentation/bloc/view_pay_in_slip_bloc.dart";
+import "../../../view_pay_in_slip/presentation/ui/view_pay_in_slip_screen.dart";
 import "components/deposition_card_widget.dart";
 import "../../data/model/create_pay_in_slip_request_model.dart";
 import "../../domain/entities/create_pay_in_slip_entity.dart";
@@ -48,15 +50,16 @@ class UnBatchedDepositionScreen extends StatelessWidget {
               onItemSelected: (value) {
                 //TODO: redirect to page according to item
                 //TODO: uncomment this code for drop3 (COL-140)
-                // if (value == 0) {
-                //   collectionGlobalNavigatorKey.currentState
-                //       ?.push(MaterialPageRoute(builder: (context) {
-                //     return BlocProvider(
-                //       create: (context) => ViewPayInSlipBloc(),
-                //       child: ViewPayInSlipScreen(),
-                //     );
-                //   }));
-                // }
+                if (value == 0) {
+                  collectionGlobalNavigatorKey.currentState
+                      ?.push(MaterialPageRoute(builder: (context) {
+                    return BlocProvider(
+                      create: (context) =>
+                          ViewPayInSlipBloc()..add(GetViewPaySlipEvent()),
+                      child: ViewPayInSlipScreen(),
+                    );
+                  }));
+                }
               })
         ],
       ),

@@ -21,8 +21,8 @@ String? loggedInUserName = "";
 String? loggedInUserMobileNumber = "";
 final GlobalKey<NavigatorState> homeNavigatorKey =
     GlobalKey<NavigatorState>(debugLabel: "homeNavigatorKey");
-final GlobalKey<NavigatorState> ptpRecordNavigatorKey =
-    GlobalKey<NavigatorState>(debugLabel: "ptpRecordNavigatorKey");
+final GlobalKey<NavigatorState> dispositionNavigatorKey =
+    GlobalKey<NavigatorState>(debugLabel: "dispositionNavigatorKey");
 final GlobalKey<NavigatorState> paymentNavigatorKey =
     GlobalKey<NavigatorState>(debugLabel: "paymentNavigatorKey");
 final GlobalKey<NavigatorState> depositionNavigatorKey =

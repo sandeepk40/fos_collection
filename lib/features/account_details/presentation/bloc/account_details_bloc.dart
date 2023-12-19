@@ -158,8 +158,7 @@ class AccountDetailsBloc
             accountDetailsEntity:
                 accountDetailsEntity ?? AccountDetailsEntity()));
       } else if(result is Fail) {
-        var failure = result as Fail;
-        emit(AccountDetailsOnlineCallFailureState(failure.errorMessage ?? [].first));
+        emit(AccountDetailsOnlineCallFailureState(kFailedText));
         emit(AccountDetailsCompletedState(
             accountDetailsEntity:
                 accountDetailsEntity ?? AccountDetailsEntity()));

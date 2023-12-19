@@ -787,6 +787,65 @@ void main() {
       ];
       expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
     });
+
+    test(
+        "Bloc States Verify when OnlineOfflineContactsCallEvent is added",
+            () async {
+          // Arrange
+          when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
+              .thenAnswer(
+                (_) => Future.value(
+              Success(AllocatedAccountDataEntity(
+                listAllocatedAccounts,
+                10,
+              )),
+            ),
+          );
+          when(() => mockAllocatedAccountsFiltersRepository.fetchFilterData())
+              .thenAnswer(
+                (_) => Future.value(
+              filterList,
+            ),
+          );
+
+          when(() => mockOnlineCallRepository.requestOnlineCall(
+              customerNumber: customerNumber, agentNumber: agentNumber)).thenAnswer(
+                (_) => Future.value(
+              Success(OnlineCallResponseModel(status: "success")),
+            ),
+          );
+
+          allocatedAccountsBloc.filterMasterList = filterList;
+          // Act
+          loggedInUserMobileNumber = "9112123434";
+          allocatedAccountsBloc.add(OnlineOfflineContactsCallEvent(selectedContactNumber: customerNumber));
+          final expectedStates = [
+            AllocatedAccountsWithFilterDataState(
+                listAccounts: [],
+                filterListWithSelectedItems: [],
+                collectionStatusList: [],
+                selectedFilterCount: 0,
+                searchFilterModel: null,
+                loadMore: false,
+                totalAllocatedAccounts: 0,
+                isSearched: false,
+                searchText: "",
+                status: AllocatedAccountsStatus.callFunctionLoading),
+            AllocatedAccountsWithFilterDataState(
+                listAccounts: [],
+                filterListWithSelectedItems: [],
+                collectionStatusList: [],
+                selectedFilterCount: 0,
+                searchFilterModel: null,
+                loadMore: false,
+                totalAllocatedAccounts: 0,
+                isSearched: false,
+                searchText: "",
+                message: kCallPlaced,
+                status: AllocatedAccountsStatus.callApiSuccess),
+          ];
+          expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
+        });
   });
 
   test("check updated accounts list", () {

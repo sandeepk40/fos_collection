@@ -30,7 +30,7 @@ PaymentCollections _$PaymentCollectionsFromJson(Map<String, dynamic> json) =>
       customerName: json['customerName'] as String?,
       accountType: json['accountType'] as String?,
       branch: json['branch'] as String?,
-      hpaNo: json['hpaNo'] as String?,
+      hpaNO: json['hpaNO'] as String?,
     );
 
 Map<String, dynamic> _$PaymentCollectionsToJson(PaymentCollections instance) =>
@@ -41,5 +41,5 @@ Map<String, dynamic> _$PaymentCollectionsToJson(PaymentCollections instance) =>
       'customerName': instance.customerName,
       'accountType': instance.accountType,
       'branch': instance.branch,
-      'hpaNo': instance.hpaNo,
+      'hpaNO': instance.hpaNO,
     };

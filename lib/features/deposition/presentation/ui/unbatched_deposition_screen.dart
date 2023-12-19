@@ -7,6 +7,7 @@ import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../core/utils/common_utils.dart";
 import "components/deposition_card_widget.dart";
 import "../../../../core/components/custom_loading_indicator.dart";
 import "../../../../core/components/no_data_found_widget.dart";
@@ -24,39 +25,12 @@ import "../../../../core/collection_enums.dart";
 
 import "../../../../core/constants/app_strings.dart";
 
-class DepositionScreen extends StatelessWidget {
-  const DepositionScreen({Key? key}) : super(key: key);
-
+class UnBatchedDepositionScreen extends StatelessWidget {
+  UnBatchedDepositionScreen({Key? key}) : super(key: key);
+  UnBatchedPaymentTypeEntity? unBatchedPaymentListEntity;
+  CreatePayInSlipEntity? createPayInSlipEntity;
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: BlocProvider(
-        create: (context) => DepositionBloc(),
-        child: UnbatchedDepositionView(),
-      ),
-    );
-  }
-}
-
-class UnbatchedDepositionView extends StatefulWidget {
-  const UnbatchedDepositionView({Key? key}) : super(key: key);
-
-  @override
-  State<UnbatchedDepositionView> createState() =>
-      _UnbatchedDepositionViewState();
-}
-
-class _UnbatchedDepositionViewState extends State<UnbatchedDepositionView> {
-  @override
-  void initState() {
-    super.initState();
-    context.read<DepositionBloc>().add(GetDepositionUnBatchedPaymentsEvent());
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    UnBatchedPaymentTypeEntity? unBatchedPaymentListEntity;
-    CreatePayInSlipEntity? createPayInSlipEntity;
     return Scaffold(
       backgroundColor: context.getColor(AppColor.primary_background_white),
       appBar: AppBarFullScreenWidget(
@@ -103,7 +77,8 @@ class _UnbatchedDepositionViewState extends State<UnbatchedDepositionView> {
                 builder: (context) {
                   return CustomDialogBoxWidget(
                     image: AppAsset.document_success,
-                    primaryButtonTitle: kDepositPayInSlip,
+                    primaryButtonTitle: kViewAllPayInSlips,
+                    isColumnButton: true,
                     onPrimaryButtonClick: () {
                       //TODO: on click of deposite pay in slip
                       Navigator.pop(context);
@@ -119,7 +94,7 @@ class _UnbatchedDepositionViewState extends State<UnbatchedDepositionView> {
                       //   );
                       // }));
                     },
-                    secondaryButtonTitle: kViewAllPayInSlips,
+                    secondaryButtonTitle: kDepositPayInSlip,
                     title: state.createPayInSlipEntity?.message ?? "",
                   );
                 },
@@ -215,20 +190,25 @@ class _UnbatchedDepositionViewState extends State<UnbatchedDepositionView> {
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
-                                        Text(
-                                          "${unBatchedPaymentListEntity?.totalAmount}",
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .displayLarge!
-                                              .copyWith(
-                                                  fontWeight: FontWeight.w700),
+                                        Expanded(
+                                          child: Text(
+                                            "${CommonUtils.formatAmountWithCommas(unBatchedPaymentListEntity?.totalAmount ?? 0.0)}",
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displayLarge!
+                                                .copyWith(
+                                                    fontWeight:
+                                                        FontWeight.w700),
+                                          ),
                                         ),
-                                        Text(
-                                          "$kTotalReceipts ${unBatchedPaymentListEntity?.totalReceipts}",
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .bodySmall,
-                                        ),
+                                        Expanded(
+                                          child: Text(
+                                            "$kTotalReceipts (${unBatchedPaymentListEntity?.totalReceipts})",
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .bodySmall,
+                                          ),
+                                        )
                                       ],
                                     ),
                                     FilledButtonWidget(
@@ -241,17 +221,19 @@ class _UnbatchedDepositionViewState extends State<UnbatchedDepositionView> {
                                             ?.paymentTypeList
                                             ?.map((e) => paymentCollectionsList
                                                 .add(PaymentCollections(
-                                                    hpaNo: e.hpaNo,
+                                                    hpaNO: e.hpaNo ?? "",
                                                     receiptNo:
                                                         e.receiptNo ?? "",
                                                     receiptAmount:
                                                         e.receiptAmount ?? 0.0,
                                                     branch: e.branch,
                                                     customerName:
-                                                        e.customerName,
-                                                    receiptDate: e.receiptDate,
+                                                        e.customerName ?? "",
+                                                    receiptDate:
+                                                        e.receiptDate ?? "",
                                                     accountType:
-                                                        e.accountType)));
+                                                        e.accountType ?? "")))
+                                            .toList();
 
                                         BlocProvider.of<DepositionBloc>(context)
                                             .add(
@@ -262,7 +244,7 @@ class _UnbatchedDepositionViewState extends State<UnbatchedDepositionView> {
                                                               .unBatchedPaymentEntity
                                                               ?.selectedFilterType
                                                               ?.name
-                                                              .toLowerCase() ??
+                                                              .toUpperCase() ??
                                                           "",
                                                       paymentCollections:
                                                           paymentCollectionsList)),

@@ -42,6 +42,7 @@ class AccountDetailsScreen extends StatelessWidget {
 
 class AccountDetailsView extends StatefulWidget {
   final String hpaNumber;
+
   const AccountDetailsView({Key? key, required this.hpaNumber})
       : super(key: key);
 
@@ -246,7 +247,19 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                       }));
                                     }
                                   case ContactActionItemType.collectPayment:
-                                    // TODO: Handle this case.
+                                    collectionGlobalNavigatorKey.currentState
+                                        ?.push(MaterialPageRoute(
+                                            builder: (context) {
+                                      return BlocProvider(
+                                        create: (context) => RecordPtpBloc(
+                                            prefilledHpaNumber: state
+                                                    .accountDetailsEntity
+                                                    .hpaNumber ??
+                                                "",
+                                            isSendPaymentLinkStatus: false),
+                                        child: RecordPtpScreen(),
+                                      );
+                                    }));
                                     break;
                                   case ContactActionItemType.paymentLink:
                                     performActionOnClick(actionType, context,

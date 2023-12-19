@@ -110,17 +110,17 @@ class RaiseATicketViewState extends State<RaiseATicketView> {
                                     .map((element) => element.issueName)
                                     .toList(),
                                 selectedItem: state.data.selectedIssue,
-                                labelText: "Issue Type",
-                                jsonKey: "",
+                                labelText: kIssueType,
+                                jsonKey: kEmptyString,
                                 isEditable: true,
                                 isMandatory: true,
                                 onDropDownSelection: (String? selected) {
                                   int index = state.data.issueList
                                       .map((element) => element.issueName)
                                       .toList()
-                                      .indexOf(selected ?? "");
+                                      .indexOf(selected ?? kEmptyString);
                                   context.read<HelpDescBloc>().add(
-                                      SetSelectedIssue(selected ?? "", index));
+                                      SetSelectedIssue(selected ?? kEmptyString, index));
                                 },
                               ),
                               DropdownWidget(
@@ -133,14 +133,14 @@ class RaiseATicketViewState extends State<RaiseATicketView> {
                                             .subIssues
                                         : [],
                                 selectedItem: state.data.selectedSubIssue,
-                                labelText: "Sub Issue Type",
-                                jsonKey: "",
+                                labelText: kSubIssueType,
+                                jsonKey: kEmptyString,
                                 isEditable: true,
                                 isMandatory: true,
                                 onDropDownSelection: (String? selected) {
                                   context
                                       .read<HelpDescBloc>()
-                                      .add(SetSelectedSubIssue(selected ?? ""));
+                                      .add(SetSelectedSubIssue(selected ?? kEmptyString));
                                 },
                               ),
                               TextAreaWithCharacterCountWidget(
@@ -227,17 +227,8 @@ class RaiseATicketViewState extends State<RaiseATicketView> {
                     ],
                   ),
                 );
-              } else if (state is HelpDescInitialState) {
-                return Positioned.fill(
-                  child: Container(
-                    height: double.infinity,
-                    padding: const EdgeInsets.all(Constants.kSize24),
-                    child: const Center(
-                      child: CircularProgressIndicator(),
-                    ),
-                  ),
-                );
-              } else {
+              }
+              else {
                 return Positioned.fill(
                   child: Center(
                     child: Text(

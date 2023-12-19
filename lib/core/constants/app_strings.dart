@@ -479,6 +479,9 @@ const String qrIssue = "QR code not getting generated";
 const String soaIssue = "Payment received but not reflecting in SOA";
 
 
+const String kIssueType = "Issue Type";
+const String kEmptyString = "";
+const String kSubIssueType = "Sub Issue Type";
 const String kAddAttachment = "Add Attachment";
 const String kAcceptedFormats = "Acceptable file formats:";
 const String kPdfFormats = ".pdf";

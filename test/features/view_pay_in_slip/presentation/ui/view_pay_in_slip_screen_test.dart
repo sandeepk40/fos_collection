@@ -23,13 +23,12 @@ void main() {
   List<ViewPayInSlipEntity> listViewPayInSlipEntity = [
     ViewPayInSlipEntity(
       payInSlipNo: 75628889423937490,
-      status: ViewPayInSlipType.rejected.text,
-      statusType: ViewPayInSlipType.rejected,
-      statusColor: ViewPayInSlipType.rejected.color,
+      status: ViewPayInSlipType.pending.text,
+      statusType: ViewPayInSlipType.pending,
+      statusColor: ViewPayInSlipType.pending.color,
       totalAmount: 50000,
       pisCreationDate: "24 May 2023",
       placeOfDeposit: "HDFC - CA - 002323223",
-      reason: "Pay-in slip & bank acknowledgement slip amount mismatch",
     ),
     ViewPayInSlipEntity(
       payInSlipNo: 76738889423937877,

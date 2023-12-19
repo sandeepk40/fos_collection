@@ -48,19 +48,18 @@ void main() {
   List<ViewPayInSlipEntity> listViewPayInSlipEntity = [
     ViewPayInSlipEntity(
       payInSlipNo: 75628889423937490,
-      status: ViewPayInSlipType.rejected.text,
-      statusType: ViewPayInSlipType.rejected,
-      statusColor: ViewPayInSlipType.rejected.color,
-      totalAmount: 50000,
-      pisCreationDate: "24 May 2023",
-      placeOfDeposit: "HDFC - CA - 002323223",
-      reason: "Pay-in slip & bank acknowledgement slip amount mismatch",
-    ),
-    ViewPayInSlipEntity(
-      payInSlipNo: 76738889423937877,
       status: ViewPayInSlipType.pending.text,
       statusType: ViewPayInSlipType.pending,
       statusColor: ViewPayInSlipType.pending.color,
+      totalAmount: 50000,
+      pisCreationDate: "24 May 2023",
+      placeOfDeposit: "HDFC - CA - 002323223",
+    ),
+    ViewPayInSlipEntity(
+      payInSlipNo: 76738889423937877,
+      status: ViewPayInSlipType.completed.text,
+      statusType: ViewPayInSlipType.completed,
+      statusColor: ViewPayInSlipType.completed.color,
       totalAmount: 88000,
       pisCreationDate: "10 September 2023",
       placeOfDeposit: "KOTAK - CA - 002323223",
@@ -68,16 +67,15 @@ void main() {
     ),
   ];
 
-  List<ViewPayInSlipEntity> rejectedViewPayInSlipEntity = [
+  List<ViewPayInSlipEntity> pendingViewPayInSlipEntity = [
     ViewPayInSlipEntity(
       payInSlipNo: 75628889423937490,
-      status: ViewPayInSlipType.rejected.text,
-      statusType: ViewPayInSlipType.rejected,
-      statusColor: ViewPayInSlipType.rejected.color,
+      status: ViewPayInSlipType.pending.text,
+      statusType: ViewPayInSlipType.pending,
+      statusColor: ViewPayInSlipType.pending.color,
       totalAmount: 50000,
       pisCreationDate: "24 May 2023",
       placeOfDeposit: "HDFC - CA - 002323223",
-      reason: "Pay-in slip & bank acknowledgement slip amount mismatch",
     ),
   ];
 
@@ -138,7 +136,7 @@ void main() {
     });
 
     test(
-        "emits ViewPayInSlipLoadedState when OnTapFliterViewPaySlipTypeEvent triggered with Rejected type",
+        "emits ViewPayInSlipLoadedState when OnTapFliterViewPaySlipTypeEvent triggered with Pending type",
         () async {
       // Arrange
       when(() => mockViewPayInSlipRepositoryImpl.fetchViewPayInSlips())
@@ -150,7 +148,7 @@ void main() {
         ViewPayInSlipInitialState(),
         ViewPayInSlipLoadedState(listViewPayInSlipEntity),
         ViewPayInSlipInitialState(),
-        ViewPayInSlipLoadedState(rejectedViewPayInSlipEntity),
+        ViewPayInSlipLoadedState(pendingViewPayInSlipEntity),
       ];
       expectLater(viewPayInSlipBloc.stream, emitsInOrder(expectedStates));
 
@@ -159,7 +157,7 @@ void main() {
       await untilCalled(
           () => mockViewPayInSlipRepositoryImpl.fetchViewPayInSlips());
       viewPayInSlipBloc
-          .add(OnTapFliterViewPaySlipTypeEvent(ViewPayInSlipType.rejected));
+          .add(OnTapFliterViewPaySlipTypeEvent(ViewPayInSlipType.pending));
     });
 
     test(

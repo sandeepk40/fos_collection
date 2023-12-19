@@ -7,6 +7,8 @@ import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart";
 
+import "../constants/app_constants.dart";
+
 class SearchWidgetComponent extends StatefulWidget {
   final Function(String? searchText)? onClickSearchIcon;
   final String label;
@@ -124,7 +126,11 @@ class _SearchWidgetState extends State<SearchWidgetComponent> {
             ),
           )
         : OutlinedTextFieldWidget(
+            maxChars: kMaxLength15,
             isMandatory: true,
+            inputFormatters: [
+              FilteringTextInputFormatter.allow(RegExp(kSearchRegXText))
+            ],
             labelText: widget.label ?? "",
             hintText: widget.hint ?? "",
             onChanged: (value) {

@@ -44,3 +44,23 @@ class LocalStorageKey {
   static const String inProgressAllocAccCurrentPageNumber =
       "fe_inProgressAllocAccCurrentPageNumber";
 }
+
+class NetworkConstants {
+  static const String error = "error";
+}
+
+class DatabaseConstants {
+  static const String created = "Created";
+  static const String failed = "Failed";
+  static const String completed = "Completed";
+  static const String ptp = "Ptp";
+  static const String payment = "Payment";
+  static const String assigned = "Assigned";
+  static const String unassigned = "Unassigned";
+  static const String finnOne = "FINNONE";
+  static const String autoFin = "AUTOFIN";
+}
+
+class FileConstants {
+  static const String recordPtpImagePath = "fos_collection/record_ptp/images";
+}

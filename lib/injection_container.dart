@@ -1,7 +1,7 @@
-import "package:get_it/get_it.dart";
+
 import "features/allocated_accountsync/data/repository_impl/outbound_sync_manager_impl.dart";
 
-final sl = GetIt.instance;
+
 
 void init() {
   // sl.registerLazySingleton<Realm>(
@@ -40,6 +40,6 @@ void init() {
   // sl.registerLazySingleton<OutboundSyncManager>(() => OutboundSyncManagerImpl(
   //     dbSource: OutboundSyncEventDBSourceImpl(realm: sl<Realm>())));
 
-  sl.registerLazySingleton<IsolateOutboundSyncManager>(
-      () => IsolateOutboundSyncManager());
+  // sl.registerLazySingleton<IsolateOutboundSyncManager>(
+  //     () => IsolateOutboundSyncManager());
 }

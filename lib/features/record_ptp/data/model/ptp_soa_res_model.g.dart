@@ -14,6 +14,10 @@ PtpSOAResponseModel _$PtpSOAResponseModelFromJson(Map<String, dynamic> json) =>
       image: json['imageurl'] as String,
       fromDate: json['fromDate'] as String?,
       dateOfGeneration: json['dateOfGen'] as String?,
+      errorResponse: json['errorResponse'] == null
+          ? null
+          : ErrorResponse.fromJson(
+              json['errorResponse'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$PtpSOAResponseModelToJson(
@@ -25,4 +29,5 @@ Map<String, dynamic> _$PtpSOAResponseModelToJson(
       'empcode': instance.empCode,
       'dateOfGen': instance.dateOfGeneration,
       'imageurl': instance.image,
+      'errorResponse': instance.errorResponse,
     };

@@ -19,11 +19,11 @@ class _PtpSOADataApi implements PtpSOADataApi {
   String? baseUrl;
 
   @override
-  Future<PtpSOAResponseModel> fetchSOADetails(
+  Future<PtpSOAResponseModel> fetchSOADetails({
     String? accountNo,
     String? userID,
     String? soaDate,
-  ) async {
+  }) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
       r'ContractNo': accountNo,
@@ -41,7 +41,7 @@ class _PtpSOADataApi implements PtpSOADataApi {
     )
             .compose(
               _dio.options,
-              'https://api.mmfsl.com/services/v1/GetSOA',
+              'collections/v1/GetSOA',
               queryParameters: queryParameters,
               data: _data,
             )

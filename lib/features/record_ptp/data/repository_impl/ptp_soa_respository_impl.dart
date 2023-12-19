@@ -10,30 +10,30 @@ import "../model/ptp_soa_res_model.dart";
 
 class PtpSOARepositoryImpl extends PtpSOARepository {
   final NetworkConnectivityInfo networkInfo;
-  late final PtpSOADataApi ptpSOADataApi;
+  late PtpSOADataApi _ptpSOADataApi;
   PtpSOARepositoryImpl(
-      {required this.networkInfo,
-        PtpSOADataApi? ptpSOADataApi}) {
-    ptpSOADataApi = ptpSOADataApi ??
-        PtpSOADataApi(ServiceNetworkClient().dio); //DioHelper.getDioClient()
+      {required this.networkInfo, PtpSOADataApi? ptpSOADataApi}) {
+    _ptpSOADataApi = ptpSOADataApi ??
+        PtpSOADataApi(CollectionNetworkClient().dio); //DioHelper.getDioClient()
   }
 
   @override
-  Future<Result<PtpSOAResponseModel>> fetchSOADetails(String? contractNo, String? userId, String? soaDate) async {
+  Future<Result<PtpSOAResponseModel>> fetchSOADetails(
+      String? contractNo, String? userId, String? soaDate) async {
+    if (await networkInfo.isConnected() == false) {
+      return Result.failure(ErrorResponse("", [noInternetConnection]));
+    }
     try {
-      PtpSOAResponseModel response =
-      await ptpSOADataApi.fetchSOADetails(contractNo,userId,soaDate);
-      switch (checkResponseStatus(
-          response.status?.toLowerCase() ?? "")) {
+      PtpSOAResponseModel response = await _ptpSOADataApi.fetchSOADetails(
+          accountNo: contractNo, userID: userId, soaDate: soaDate);
+      switch (checkResponseStatus(response.status?.toLowerCase() ?? "")) {
         case APIStatus.success:
           return Result.success(response);
-          break;
         case APIStatus.failure:
           return Result.failure(response.errorResponse);
       }
-  }
-    catch (e) {
+    } catch (e) {
       return Result.apiFailure(e);
     }
-}
   }
+}

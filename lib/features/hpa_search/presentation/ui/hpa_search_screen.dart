@@ -33,6 +33,7 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       key: const ValueKey("k_hpa_search_scaffold"),
+      resizeToAvoidBottomInset: true,
       appBar: AppBarFullScreenWidget(
         titleWidget: Padding(
           padding: const EdgeInsets.only(left: Constants.kSize20),

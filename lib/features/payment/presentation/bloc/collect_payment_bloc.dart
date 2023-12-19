@@ -62,7 +62,7 @@ class CollectPaymentBloc
 
   FutureOr<void> _infoButtonClicked(PaymentOverDueInfoTappedEvent event,
       Emitter<CollectPaymentDataState> emit) async {
-    emit(state.copyWith(key: UniqueKey(), showInfoView: true));
+    emit(state.copyWith(key: UniqueKey(), showInfoView: !(state.showInfoView ?? false)));
   }
 
   FutureOr<void> _transactionList(
@@ -159,26 +159,24 @@ class CollectPaymentBloc
               ?.fold<int>(0, (sum, item) => sum + item.quantity);
           paymentEntity.totalReceivedAmount = paymentEntity.denominationList
               ?.fold<double>(0, (sum, item) => sum + item.total);
-          paymentEntity.amountToBeRefunded =
+          paymentEntity.amountToBeReturned =
               paymentEntity.totalReceivedAmount! >
                       paymentEntity.totalTransactionAmount!
                   ? (paymentEntity.totalReceivedAmount! -
                           paymentEntity.totalTransactionAmount!)
-                      .toString()
-                  : "0";
+                  : 0;
           break;
         }
       case CollectPaymentEnum.transactionList:
         {paymentEntity.totalTransactionAmount = paymentEntity.transactionList
                   ?.fold<double>(0, (sum, item) => sum + item.value) ??
               0;
-          paymentEntity.amountToBeRefunded =
+          paymentEntity.amountToBeReturned =
               paymentEntity.totalReceivedAmount! >
                       paymentEntity.totalTransactionAmount!
                   ? (paymentEntity.totalReceivedAmount! -
                           paymentEntity.totalTransactionAmount!)
-                      .toString()
-                  : "0";
+                  : 0;
           break;
         }
       case CollectPaymentEnum.calenderDate:

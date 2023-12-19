@@ -13,7 +13,7 @@ class CollectionPaymentEntity extends Equatable {
   double? totalReceivedAmount = 0;
   String? paymentReceiptNumber = "";
   double? totalTransactionAmount = 0;
-  String? amountToBeRefunded = "0";
+  double? amountToBeReturned = 0;
   String? accountHolderName;
   String? accountNumber;
   String confirmAccountNumber;
@@ -33,7 +33,7 @@ class CollectionPaymentEntity extends Equatable {
       this.totalNoteAndCoins = 0,
       this.totalReceivedAmount = 0,
       this.totalTransactionAmount = 0,
-      this.amountToBeRefunded,
+      this.amountToBeReturned,
       this.paymentReceiptNumber,
       this.isSubmit,
       required this.recordPtpEntity,
@@ -57,7 +57,7 @@ class CollectionPaymentEntity extends Equatable {
     int? totalNoteAndCoins,
     double? totalReceivedAmount,
     double? totalTransactionAmount,
-    String? amountToBeRefunded,
+    double? amountToBeReturned,
     String? accountHolderName,
     String? accountNumber,
     String? confirmAccountNumber,
@@ -76,7 +76,7 @@ class CollectionPaymentEntity extends Equatable {
       totalReceivedAmount: totalReceivedAmount ?? this.totalReceivedAmount,
       totalTransactionAmount:
           totalTransactionAmount ?? this.totalTransactionAmount,
-      amountToBeRefunded: amountToBeRefunded ?? this.amountToBeRefunded,
+      amountToBeReturned: amountToBeReturned ?? this.amountToBeReturned,
       isSubmit: isSubmit ?? this.isSubmit,
       accountHolderName: accountHolderName ?? this.accountHolderName,
       accountNumber: accountNumber ?? this.accountNumber,
@@ -95,7 +95,7 @@ class CollectionPaymentEntity extends Equatable {
         totalNoteAndCoins,
         totalReceivedAmount,
         totalTransactionAmount,
-        amountToBeRefunded,
+        amountToBeReturned,
         isSubmit,
         accountHolderName,
         accountNumber,

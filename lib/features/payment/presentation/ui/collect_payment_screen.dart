@@ -173,7 +173,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
             transactAmountController.text =
                 "${state.paymentEntity?.totalTransactionAmount ?? 0}";
             amountToBeReturnedController.text =
-                "${state.paymentEntity?.amountToBeRefunded ?? 0}";
+                "${state.paymentEntity?.amountToBeReturned ?? 0}";
             return Stack(
               children: [
                 Container(
@@ -266,8 +266,8 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                   onDropDownSelection: (p0) {},
                                 ),
                                 DropdownWidget(
-                                  dropdownItems: ["9890473764"],
-                                  selectedItem: "9890473764",
+                                  dropdownItems: [state.paymentEntity?.recordPtpEntity.contactEntities.first.phoneNumber ?? ""],
+                                  selectedItem: state.paymentEntity?.recordPtpEntity.contactEntities.first.phoneNumber ?? "",
                                   labelText: kMobileNo,
                                   jsonKey: "FC_MobileNo",
                                   isEditable: false,

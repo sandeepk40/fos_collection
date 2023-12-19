@@ -25,7 +25,7 @@ class _CollectPaymentDB {
 
   late String? accountHolderName;
   late String? accountNumber;
-  late int? chequeNumber;
+  late String? chequeNumber;
   late String? chequeDate;
   late String? ifscCode;
   late String? bankName;
@@ -51,7 +51,7 @@ class _CollectPaymentDenominationDB {
   @PrimaryKey()
   late ObjectId id;
 
-  late int denominationValue;
+  late double denominationValue;
   late int quantity;
   late double amount;
 }

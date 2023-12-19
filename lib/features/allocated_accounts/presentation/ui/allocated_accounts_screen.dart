@@ -13,11 +13,13 @@ import "../../../../core/components/no_data_found_widget.dart";
 import "../../../../core/components/search_widget.dart";
 import "../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../core/constants/app_constants.dart";
+import "../../../../core/constants/app_strings.dart";
 import '../../../../core/entity/contact_number_entity.dart';
 import "../../../../core/constants/app_route.dart";
 import "../../../account_filter/domain/entities/category_entity.dart";
 import "../../../../core/extensions/context_extensions.dart";
 import "../../../account_details/presentation/ui/accounts_details_screen.dart";
+import "../../../helpdesk/presentation/ui/raise_a_ticket.dart";
 import "../../allocated_accounts_constants.dart";
 import "../../domain/entities/allocated_account_entity.dart";
 import "../bloc/allocated_accounts_bloc.dart";
@@ -166,14 +168,39 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                                 isSearchWidgetEnabled: true));
                       },
                     ),
-              IconButton(
-                icon: Icon(
-                  FOSIcons.kebab_menu,
-                  size: Constants.kSize16,
-                  color: context.getColor(AppColor.primary_dark_grey),
-                  semanticLabel: AllocatedAccountsConstants.kMenuIconLabel,
+              PopupMenuButton(
+                itemBuilder: (context) {
+                  return [
+                    PopupMenuItem<int>(
+                      value: 0,
+                      child: Text(kRaise_a_Ticket),
+                    ),
+                    PopupMenuItem<int>(
+                      value: 1,
+                      child: Text(kAddContactNumber),
+                    ),
+                    PopupMenuItem<int>(
+                      value: 2,
+                      child: Text(kAdd_Address),
+                    ),
+                  ];
+                },
+                onSelected: (value) {
+                  switch(value){
+                    case 0: {
+                      Navigator.push(context,MaterialPageRoute(builder: (context) => const RaiseATicket()));
+                    }
+                  }
+                },
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(8, 0, 8, 0),
+                  child: Icon(
+                    FOSIcons.kebab_menu,
+                    size: Constants.kSize16,
+                    color: context.getColor(AppColor.primary_dark_grey),
+                    semanticLabel: "menuIcon",
+                  ),
                 ),
-                onPressed: () {},
               ),
             ],
             leadingIcon: IconButton(

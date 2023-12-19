@@ -49,7 +49,7 @@ class HelpDescBloc extends Bloc<HelpDescEvent, HelpDescState> {
 
   Future<void> _setSelectedSubIssue(SetSelectedSubIssue event,
       Emitter<HelpDescState> emit) async {
-    count = 10;
+    count = Random().nextInt(90) + 10;
     checkSubmitValid();
     data.selectedSubIssue = event.selectedSubIssue;
     emit(HelpDescLoadedState(data:data,state_key: ValueKey(count)));

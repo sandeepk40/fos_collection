@@ -46,6 +46,8 @@ class CollectPaymentBloc
     on<CollectPaymentFieldChangeEvent>(_getFieldChange);
     on<SearchIfscCodeEvent>(_searchIfscCode);
     on<SubmitCollectPaymentEvent>(_submitCollectPayment);
+    on<TransactionListEvent>(_transactionList);
+    on<DenominationListEvent>(_denominationList);
 
     this.paymentRepository = paymentRepository ??
         PaymentRepositoryImpl(
@@ -55,6 +57,32 @@ class CollectPaymentBloc
     this.masterDataRepository = masterDataRepository ??
         PTPMOMMasterDataRepositoryImpl(
             dataSource: PTPMOMMasterDataDBSourceImpl());
+  }
+
+  FutureOr<void> _transactionList(
+      TransactionListEvent event, Emitter<CollectPaymentDataState> emit) async {
+    if (event.isAdd) {
+      state.paymentEntity?.transactionList
+          ?.add(TransactionType(event.value, 0, ""));
+    }
+    if (event.isDelete) {
+      paymentEntity.transactionList
+          ?.removeWhere(
+              (item) => item.name == event.value);
+    }
+  }
+
+  FutureOr<void> _denominationList(DenominationListEvent event,
+      Emitter<CollectPaymentDataState> emit) async {
+    if (event.isAdd) {
+      state.paymentEntity?.denominationList
+          ?.add(DenominationEntity(event.value, 0, 0));
+    }
+    if (event.isDelete) {
+      paymentEntity.denominationList
+          ?.removeWhere(
+              (item) => item.value == event.value);
+    }
   }
 
   FutureOr<void> _submitCollectPayment(SubmitCollectPaymentEvent event,
@@ -135,8 +163,7 @@ class CollectPaymentBloc
           break;
         }
       case CollectPaymentEnum.transactionList:
-        {
-          paymentEntity.totalTransactionAmount = paymentEntity.transactionList
+        {paymentEntity.totalTransactionAmount = paymentEntity.transactionList
                   ?.fold<double>(0, (sum, item) => sum + item.value) ??
               0;
           paymentEntity.amountToBeRefunded =

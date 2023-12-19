@@ -19,7 +19,31 @@ class CollectPaymentFieldChangeEvent extends CollectPaymentEvent {
 
   @override
   List<Object?> get props =>
-      [selectField, denominationList, transactionList];
+      [selectField, denominationList, transactionList, selectedFieldValue];
+}
+
+class TransactionListEvent extends CollectPaymentEvent {
+  bool isAdd;
+  bool isDelete;
+  String value;
+
+  TransactionListEvent(
+      {this.isAdd = false, this.isDelete = false, this.value = ""});
+
+  @override
+  List<Object?> get props => [isAdd, isDelete, value];
+}
+
+class DenominationListEvent extends CollectPaymentEvent {
+  bool isAdd;
+  bool isDelete;
+  String value;
+
+  DenominationListEvent(
+      {this.isAdd = false, this.isDelete = false, this.value = ""});
+
+  @override
+  List<Object?> get props => [value, isAdd, isDelete];
 }
 
 class SearchIfscCodeEvent extends CollectPaymentEvent {
@@ -33,6 +57,7 @@ class SearchIfscCodeEvent extends CollectPaymentEvent {
 
 class SubmitCollectPaymentEvent extends CollectPaymentEvent {
   SubmitCollectPaymentEvent();
+
   @override
   List<Object?> get props => [];
 }

@@ -60,6 +60,7 @@ class TransactionWidget extends StatelessWidget {
               filterList.insert(
                   0, transactionList![transactionList!.length - 1].name);
             }
+
             return _TransactionRow(
               key: ValueKey(index),
               index: index,
@@ -172,6 +173,12 @@ class _TransactionRowState extends State<_TransactionRow> {
           double.tryParse(amountController.text) ?? 0.0;
       widget.onValueChanged.call();
     });
+  }
+
+  @override
+  void dispose() {
+    amountController.dispose();
+    super.dispose();
   }
 
   @override

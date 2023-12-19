@@ -291,21 +291,20 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                                 .transactionList));
                                   },
                                   onDeletePressed: (value) {
-                                    state.paymentEntity?.transactionList
-                                        ?.removeWhere(
-                                            (item) => item.name == value);
-                                    context
-                                        .read<CollectPaymentBloc>()
-                                        .add(CollectPaymentFieldChangeEvent(
-                                          selectField: CollectPaymentEnum
-                                              .transactionList,
-                                          transactionList: state
-                                              .paymentEntity?.transactionList,
-                                        ));
+                                    context.read<CollectPaymentBloc>().add(
+                                        TransactionListEvent(
+                                            isDelete: true, value: value));
+                                    context.read<CollectPaymentBloc>().add(
+                                        CollectPaymentFieldChangeEvent(
+                                            selectField: CollectPaymentEnum
+                                                .transactionList,
+                                            transactionList: state.paymentEntity
+                                                ?.transactionList));
                                   },
                                   onAddPressed: (value) {
-                                    state.paymentEntity?.transactionList
-                                        ?.add(TransactionType(value, 0, ""));
+                                    context.read<CollectPaymentBloc>().add(
+                                        TransactionListEvent(
+                                            isAdd: true, value: value));
                                     context
                                         .read<CollectPaymentBloc>()
                                         .add(CollectPaymentFieldChangeEvent(
@@ -502,8 +501,9 @@ class PaymentCashWidgets extends StatelessWidget {
                     selectField: CollectPaymentEnum.denominationList));
           },
           onDeletePressed: (value) {
-            denominationList?.removeWhere((item) => item.value == value);
-
+            context
+                .read<CollectPaymentBloc>()
+                .add(DenominationListEvent(isDelete: true, value: value));
             context
                 .read<CollectPaymentBloc>()
                 .add(CollectPaymentFieldChangeEvent(
@@ -512,7 +512,9 @@ class PaymentCashWidgets extends StatelessWidget {
                 ));
           },
           onAddPressed: (value) {
-            denominationList?.add(DenominationEntity(value, 0, 0));
+            context
+                .read<CollectPaymentBloc>()
+                .add(DenominationListEvent(isAdd: true, value: value));
             context
                 .read<CollectPaymentBloc>()
                 .add(CollectPaymentFieldChangeEvent(

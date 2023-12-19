@@ -19,7 +19,7 @@ class _CreatePayInSlipApi implements CreatePayInSlipApi {
   String? baseUrl;
 
   @override
-  Future<CreatePayInSlipResponseModel> createPayInSlip(
+  Future<CreatePayInSlipResponseModel> createPayInSlipService(
       {required CreatePayInSlipRequestModel
           createPayInSlipRequestModel}) async {
     const _extra = <String, dynamic>{};

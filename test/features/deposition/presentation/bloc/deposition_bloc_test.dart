@@ -66,7 +66,8 @@ void main() {
           mockNetworkConnectivityInfo,
           mockCreatePayInSlipApi,
         ),
-        depositionBloc = DepositionBloc(mockDepositionRepositoryImpl)
+        depositionBloc = DepositionBloc(
+            mockDepositionRepositoryImpl, mockCreatePayInSlipRepositoryImpl)
       });
 
   UnBatchedPaymentEntity unBatchedPaymentEntity = UnBatchedPaymentEntity(
@@ -132,166 +133,166 @@ void main() {
       CreatePayInSlipRequestModel(
           paymentMode: kCash, paymentCollections: paymentCollectionsList);
 
-  // group("Deposition UnBatched payment list Bloc Testing", () {
-  //   test(
-  //       "emits DepositionCompletedState when GetDepositionUnBatchedPaymentsEvent is added and verify function called",
-  //       () async {
-  //     // Arrange
-  //     when(() => mockDepositionRepositoryImpl.fetchUnBatchedPayments())
-  //         .thenAnswer((_) => Future.value(Success(unBatchedPaymentEntity)));
-  //     // Act
-  //     depositionBloc.add(GetDepositionUnBatchedPaymentsEvent());
-  //     await untilCalled(
-  //         () => mockDepositionRepositoryImpl.fetchUnBatchedPayments());
-  //     // Assert
-  //     verify(() => mockDepositionRepositoryImpl.fetchUnBatchedPayments());
-  //   });
-  //
-  //   test(
-  //       "emits DepositionCompletedState when GetDepositionUnBatchedPaymentsEvent is added",
-  //       () async {
-  //     // Arrange
-  //     when(() => mockDepositionRepositoryImpl.fetchUnBatchedPayments())
-  //         .thenAnswer((_) => Future.value(Success(unBatchedPaymentEntity)));
-  //
-  //     //assert Later
-  //     final expectedStates = [
-  //       DepositionDataState(depositionState: DepositionStatus.initial),
-  //       DepositionDataState(
-  //           depositionState: DepositionStatus.unBatchedSuccess,
-  //           unBatchedPaymentEntity: unBatchedPaymentEntity)
-  //     ];
-  //     expectLater(depositionBloc.stream, emitsInOrder(expectedStates));
-  //
-  //     // Act
-  //     depositionBloc.add(GetDepositionUnBatchedPaymentsEvent());
-  //     await untilCalled(
-  //         () => mockDepositionRepositoryImpl.fetchUnBatchedPayments());
-  //   });
-  //
-  //   test(
-  //       "emits DepositionFailedState when GetDepositionUnBatchedPaymentsEvent is added and Failed",
-  //       () async {
-  //     // Arrange
-  //     when(() => mockDepositionRepositoryImpl.fetchUnBatchedPayments())
-  //         .thenAnswer((_) => Future.value(Fail(ErrorResponse("", ["Error"]))));
-  //
-  //     // Assert Later
-  //     final expectedStates = [
-  //       DepositionDataState(depositionState: DepositionStatus.initial),
-  //       DepositionDataState(
-  //           depositionState: DepositionStatus.failure, errorMessage: "Error"),
-  //     ];
-  //     expectLater(depositionBloc.stream, emitsInOrder(expectedStates));
-  //
-  //     // Act
-  //     depositionBloc.add(GetDepositionUnBatchedPaymentsEvent());
-  //     await untilCalled(
-  //         () => mockDepositionRepositoryImpl.fetchUnBatchedPayments());
-  //   });
-  //
-  //   test(
-  //       "emits DepositionCompletedState when OnTapDepositionChipFilterTypeEvent triggered with cash type",
-  //       () async {
-  //     // Arrange
-  //     when(() => mockDepositionRepositoryImpl.fetchUnBatchedPayments())
-  //         .thenAnswer((_) => Future.value(Success(unBatchedPaymentEntity)));
-  //
-  //     //assert Later
-  //     final expectedStates = [
-  //       DepositionDataState(depositionState: DepositionStatus.initial),
-  //       DepositionDataState(
-  //           depositionState: DepositionStatus.unBatchedSuccess,
-  //           unBatchedPaymentEntity: unBatchedPaymentEntity)
-  //     ];
-  //     expectLater(depositionBloc.stream, emitsInOrder(expectedStates));
-  //
-  //     //action
-  //     depositionBloc.add(GetDepositionUnBatchedPaymentsEvent());
-  //     await untilCalled(
-  //         () => mockDepositionRepositoryImpl.fetchUnBatchedPayments());
-  //     depositionBloc.add(OnTapDepositionChipFilterTypeEvent(
-  //         depositionChipFilterType: DepositionChipFilterType.cash));
-  //   });
-  //   test(
-  //       "emits CreatedPayInSlipCompletedSlipState when ConfirmDepositionUnBatchedPaymentsEvent is added and verify function called",
-  //       () async {
-  //     // Arrange
-  //     when(() => mockCreatePayInSlipRepositoryImpl
-  //             .createPayInSlip(createPayInSlipRequestModel))
-  //         .thenAnswer((_) => Future.value(Success(createPayInSlipEntity)));
-  //     // Act
-  //     depositionBloc.add(ConfirmDepositionUnBatchedPaymentsEvent(
-  //         createPayInSlipRequestModel: createPayInSlipRequestModel));
-  //     await untilCalled(() => mockCreatePayInSlipRepositoryImpl
-  //         .createPayInSlip(createPayInSlipRequestModel));
-  //     // Assert
-  //     verify(() => mockCreatePayInSlipRepositoryImpl
-  //         .createPayInSlip(createPayInSlipRequestModel));
-  //   });
-  // });
-  // group("Create  Pay-In Slip Bloc Testing", () {
-  //   test(
-  //       "emits CreatedPayInSlipCompletedSlipState when ConfirmDepositionUnBatchedPaymentsEvent is added and verify function called",
-  //       () async {
-  //     // Arrange
-  //     when(() => mockCreatePayInSlipRepositoryImpl
-  //             .createPayInSlip(createPayInSlipRequestModel))
-  //         .thenAnswer((_) => Future.value(Success(createPayInSlipEntity)));
-  //     // Act
-  //     depositionBloc.add(ConfirmDepositionUnBatchedPaymentsEvent(
-  //         createPayInSlipRequestModel: createPayInSlipRequestModel));
-  //     await untilCalled(() => mockCreatePayInSlipRepositoryImpl
-  //         .createPayInSlip(createPayInSlipRequestModel));
-  //     // Assert
-  //     verify(() => mockCreatePayInSlipRepositoryImpl
-  //         .createPayInSlip(createPayInSlipRequestModel));
-  //   });
-  //   test(
-  //       "emits CreatedPayInSlipCompletedSlipState when ConfirmDepositionUnBatchedPaymentsEvent is added",
-  //       () async {
-  //     // Arrange
-  //     when(() => mockCreatePayInSlipRepositoryImpl
-  //             .createPayInSlip(createPayInSlipRequestModel))
-  //         .thenAnswer((_) => Future.value(Success(createPayInSlipEntity)));
-  //
-  //     //assert Later
-  //     final expectedStates = [
-  //       DepositionDataState(depositionState: DepositionStatus.initial),
-  //       DepositionDataState(
-  //           depositionState: DepositionStatus.createPayInSlipSuccess,
-  //           createPayInSlipEntity: createPayInSlipEntity)
-  //     ];
-  //     expectLater(depositionBloc.stream, emitsInOrder(expectedStates));
-  //
-  //     // Act
-  //     depositionBloc.add(ConfirmDepositionUnBatchedPaymentsEvent(
-  //         createPayInSlipRequestModel: createPayInSlipRequestModel));
-  //     await untilCalled(() => mockCreatePayInSlipRepositoryImpl
-  //         .createPayInSlip(createPayInSlipRequestModel));
-  //   });
-  //
-  //   test(
-  //       "emits DepositionFailedState when ConfirmDepositionUnBatchedPaymentsEvent is added and Failed",
-  //       () async {
-  //     // Arrange
-  //     when(() => mockCreatePayInSlipRepositoryImpl
-  //             .createPayInSlip(createPayInSlipRequestModel))
-  //         .thenAnswer((_) => Future.value(Fail(ErrorResponse("", ["Error"]))));
-  //
-  //     // Assert Later
-  //     final expectedStates = [
-  //       DepositionDataState(depositionState: DepositionStatus.initial),
-  //       DepositionDataState(
-  //           depositionState: DepositionStatus.failure, errorMessage: "Error")
-  //     ];
-  //     expectLater(depositionBloc.stream, emitsInOrder(expectedStates));
-  //
-  //     // Act
-  //     depositionBloc.add(ConfirmDepositionUnBatchedPaymentsEvent(
-  //         createPayInSlipRequestModel: createPayInSlipRequestModel));
-  //     await untilCalled(() => mockCreatePayInSlipRepositoryImpl
-  //         .createPayInSlip(createPayInSlipRequestModel));
-  //   });
-  // });
+  group("Deposition UnBatched payment list Bloc Testing", () {
+    test(
+        "emits DepositionCompletedState when GetDepositionUnBatchedPaymentsEvent is added and verify function called",
+        () async {
+      // Arrange
+      when(() => mockDepositionRepositoryImpl.fetchUnBatchedPayments())
+          .thenAnswer((_) => Future.value(Success(unBatchedPaymentEntity)));
+      // Act
+      depositionBloc.add(GetDepositionUnBatchedPaymentsEvent());
+      await untilCalled(
+          () => mockDepositionRepositoryImpl.fetchUnBatchedPayments());
+      // Assert
+      verify(() => mockDepositionRepositoryImpl.fetchUnBatchedPayments());
+    });
+
+    test(
+        "emits DepositionCompletedState when GetDepositionUnBatchedPaymentsEvent is added",
+        () async {
+      // Arrange
+      when(() => mockDepositionRepositoryImpl.fetchUnBatchedPayments())
+          .thenAnswer((_) => Future.value(Success(unBatchedPaymentEntity)));
+
+      var initialState = depositionBloc.state
+          .copyWith(depositionState: DepositionStatus.initial);
+      var unBatchedSuccessState = depositionBloc.state.copyWith(
+          depositionState: DepositionStatus.unBatchedSuccess,
+          unBatchedPaymentEntity: unBatchedPaymentEntity);
+      //assert Later
+      final expectedStates = [initialState, unBatchedSuccessState];
+      expectLater(depositionBloc.stream, emitsInOrder(expectedStates));
+
+      // Act
+      depositionBloc.add(GetDepositionUnBatchedPaymentsEvent());
+      await untilCalled(
+          () => mockDepositionRepositoryImpl.fetchUnBatchedPayments());
+    });
+
+    test(
+        "emits DepositionFailedState when GetDepositionUnBatchedPaymentsEvent is added and Failed",
+        () async {
+      // Arrange
+      when(() => mockDepositionRepositoryImpl.fetchUnBatchedPayments())
+          .thenAnswer((_) => Future.value(Fail(ErrorResponse("", ["Error"]))));
+      var initialState = depositionBloc.state
+          .copyWith(depositionState: DepositionStatus.initial);
+      var failureState = depositionBloc.state.copyWith(
+          depositionState: DepositionStatus.failure, errorMessage: "Error");
+      // Assert Later
+      final expectedStates = [
+        initialState,
+        failureState,
+      ];
+      expectLater(depositionBloc.stream, emitsInOrder(expectedStates));
+
+      // Act
+      depositionBloc.add(GetDepositionUnBatchedPaymentsEvent());
+      await untilCalled(
+          () => mockDepositionRepositoryImpl.fetchUnBatchedPayments());
+    });
+
+    test(
+        "emits DepositionCompletedState when OnTapDepositionChipFilterTypeEvent triggered with cash type",
+        () async {
+      // Arrange
+      when(() => mockDepositionRepositoryImpl.fetchUnBatchedPayments())
+          .thenAnswer((_) => Future.value(Success(unBatchedPaymentEntity)));
+      var initialState = depositionBloc.state
+          .copyWith(depositionState: DepositionStatus.initial);
+      var unBatchedSuccessState = depositionBloc.state.copyWith(
+          depositionState: DepositionStatus.unBatchedSuccess,
+          unBatchedPaymentEntity: unBatchedPaymentEntity);
+      //assert Later
+      final expectedStates = [initialState, unBatchedSuccessState];
+      expectLater(depositionBloc.stream, emitsInOrder(expectedStates));
+
+      //action
+      depositionBloc.add(GetDepositionUnBatchedPaymentsEvent());
+      await untilCalled(
+          () => mockDepositionRepositoryImpl.fetchUnBatchedPayments());
+      depositionBloc.add(OnTapDepositionChipFilterTypeEvent(
+          depositionChipFilterType: DepositionChipFilterType.cash));
+    });
+    test(
+        "emits CreatedPayInSlipCompletedSlipState when ConfirmDepositionUnBatchedPaymentsEvent is added and verify function called",
+        () async {
+      // Arrange
+      when(() => mockCreatePayInSlipRepositoryImpl
+              .createPayInSlip(createPayInSlipRequestModel))
+          .thenAnswer((_) => Future.value(Success(createPayInSlipEntity)));
+      // Act
+      depositionBloc.add(ConfirmDepositionUnBatchedPaymentsEvent(
+          createPayInSlipRequestModel: createPayInSlipRequestModel));
+      await untilCalled(() => mockCreatePayInSlipRepositoryImpl
+          .createPayInSlip(createPayInSlipRequestModel));
+      // Assert
+      verify(() => mockCreatePayInSlipRepositoryImpl
+          .createPayInSlip(createPayInSlipRequestModel));
+    });
+  });
+  group("Create  Pay-In Slip Bloc Testing", () {
+    test(
+        "emits CreatedPayInSlipCompletedSlipState when ConfirmDepositionUnBatchedPaymentsEvent is added and verify function called",
+        () async {
+      // Arrange
+      when(() => mockCreatePayInSlipRepositoryImpl
+              .createPayInSlip(createPayInSlipRequestModel))
+          .thenAnswer((_) => Future.value(Success(createPayInSlipEntity)));
+      // Act
+      depositionBloc.add(ConfirmDepositionUnBatchedPaymentsEvent(
+          createPayInSlipRequestModel: createPayInSlipRequestModel));
+      await untilCalled(() => mockCreatePayInSlipRepositoryImpl
+          .createPayInSlip(createPayInSlipRequestModel));
+      // Assert
+      verify(() => mockCreatePayInSlipRepositoryImpl
+          .createPayInSlip(createPayInSlipRequestModel));
+    });
+    test(
+        "emits CreatedPayInSlipCompletedSlipState when ConfirmDepositionUnBatchedPaymentsEvent is added",
+        () async {
+      // Arrange
+      when(() => mockCreatePayInSlipRepositoryImpl
+              .createPayInSlip(createPayInSlipRequestModel))
+          .thenAnswer((_) => Future.value(Success(createPayInSlipEntity)));
+      var initialState = depositionBloc.state
+          .copyWith(depositionState: DepositionStatus.initial);
+      var createPayInSlipSuccessState = depositionBloc.state.copyWith(
+          depositionState: DepositionStatus.createPayInSlipSuccess,
+          createPayInSlipEntity: createPayInSlipEntity);
+      //assert Later
+      final expectedStates = [initialState, createPayInSlipSuccessState];
+      expectLater(depositionBloc.stream, emitsInOrder(expectedStates));
+
+      // Act
+      depositionBloc.add(ConfirmDepositionUnBatchedPaymentsEvent(
+          createPayInSlipRequestModel: createPayInSlipRequestModel));
+      await untilCalled(() => mockCreatePayInSlipRepositoryImpl
+          .createPayInSlip(createPayInSlipRequestModel));
+    });
+
+    test(
+        "emits DepositionFailedState when ConfirmDepositionUnBatchedPaymentsEvent is added and Failed",
+        () async {
+      // Arrange
+      when(() => mockCreatePayInSlipRepositoryImpl
+              .createPayInSlip(createPayInSlipRequestModel))
+          .thenAnswer((_) => Future.value(Fail(ErrorResponse("", ["Error"]))));
+
+      var initialState = depositionBloc.state
+          .copyWith(depositionState: DepositionStatus.initial);
+      var failureState = depositionBloc.state.copyWith(
+          depositionState: DepositionStatus.failure, errorMessage: "Error");
+      // Assert Later
+      final expectedStates = [initialState, failureState];
+      expectLater(depositionBloc.stream, emitsInOrder(expectedStates));
+
+      // Act
+      depositionBloc.add(ConfirmDepositionUnBatchedPaymentsEvent(
+          createPayInSlipRequestModel: createPayInSlipRequestModel));
+      await untilCalled(() => mockCreatePayInSlipRepositoryImpl
+          .createPayInSlip(createPayInSlipRequestModel));
+    });
+  });
 }

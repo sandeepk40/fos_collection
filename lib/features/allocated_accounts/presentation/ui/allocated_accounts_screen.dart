@@ -13,6 +13,7 @@ import "../../../../core/components/no_data_found_widget.dart";
 import "../../../../core/components/search_widget.dart";
 import "../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../core/constants/app_constants.dart";
+import "../../../../core/constants/app_strings.dart";
 import '../../../../core/entity/contact_number_entity.dart';
 import "../../../../core/constants/app_route.dart";
 import "../../../account_filter/domain/entities/category_entity.dart";
@@ -123,7 +124,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
       if (state.status == AllocatedAccountsStatus.failure ||
           state.status == AllocatedAccountsStatus.callFailure) {
         context.showSnackBarView(
-            state.onlineCallResponseModel?.messages?.first ?? "Error");
+            state.onlineCallResponseModel?.messages?.first ?? kFailedText);
       }
       if (state.status == AllocatedAccountsStatus.noDataFound ||
           state.status == AllocatedAccountsStatus.callApiSuccess) {

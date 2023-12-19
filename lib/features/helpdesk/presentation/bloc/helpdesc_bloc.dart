@@ -41,7 +41,7 @@ class HelpDescBloc extends Bloc<HelpDescEvent, HelpDescState> {
     count = event.selectedIndex;
     checkSubmitValid();
     data.selectedIssue = event.selectedIssue;
-    data.selectedSubIssue = "";
+    data.selectedSubIssue = kEmptyString;
     data.selectedIssuePosition = event.selectedIndex;
     emit(HelpDescLoadedState(data:data,state_key: ValueKey(count)));
   }
@@ -74,7 +74,6 @@ class HelpDescBloc extends Bloc<HelpDescEvent, HelpDescState> {
       Emitter<HelpDescState> emit) async {
     count = Random().nextInt(90) + 10;
     data.files.clear();
-    checkSubmitValid();
     data.files.addAll(event.fileList);
     data.files.removeAt(event.index);
     emit(HelpDescLoadedState(data:data,state_key: ValueKey(count)));

@@ -48,6 +48,7 @@ class CollectPaymentBloc
     on<SubmitCollectPaymentEvent>(_submitCollectPayment);
     on<TransactionListEvent>(_transactionList);
     on<DenominationListEvent>(_denominationList);
+    on<PaymentOverDueInfoTappedEvent>(_infoButtonClicked);
 
     this.paymentRepository = paymentRepository ??
         PaymentRepositoryImpl(
@@ -57,6 +58,11 @@ class CollectPaymentBloc
     this.masterDataRepository = masterDataRepository ??
         PTPMOMMasterDataRepositoryImpl(
             dataSource: PTPMOMMasterDataDBSourceImpl());
+  }
+
+  FutureOr<void> _infoButtonClicked(PaymentOverDueInfoTappedEvent event,
+      Emitter<CollectPaymentDataState> emit) async {
+    emit(state.copyWith(key: UniqueKey(), showInfoView: true));
   }
 
   FutureOr<void> _transactionList(

@@ -34,6 +34,11 @@ class TransactionListEvent extends CollectPaymentEvent {
   List<Object?> get props => [isAdd, isDelete, value];
 }
 
+class PaymentOverDueInfoTappedEvent extends CollectPaymentEvent {
+  @override
+  List<Object?> get props => [];
+}
+
 class DenominationListEvent extends CollectPaymentEvent {
   bool isAdd;
   bool isDelete;

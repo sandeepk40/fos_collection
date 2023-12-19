@@ -11,6 +11,7 @@ class CollectPaymentDataState {
   bool? isSubmitEnable;
   bool? showLoader;
   bool? succesAlert;
+  bool? showInfoView;
   String? showMessage;
   String? receiptNumber;
   List<CollectionPaymentFieldError>? listCollectionPaymentFieldError;
@@ -21,6 +22,7 @@ class CollectPaymentDataState {
     bool? showLoader,
     String? showMessage,
     bool? succesAlert,
+    bool? showInfoView,
     List<CollectionPaymentFieldError>? listCollectionPaymentFieldError,
     bool? isSubmitEnable,
   }) {
@@ -30,6 +32,7 @@ class CollectPaymentDataState {
         isSubmitEnable: isSubmitEnable ?? this.isSubmitEnable,
         showLoader: showLoader ?? false,
         succesAlert: succesAlert ?? false,
+        showInfoView: showInfoView ?? false,
         showMessage: showMessage ?? "",
         listCollectionPaymentFieldError: listCollectionPaymentFieldError);
   }
@@ -41,8 +44,18 @@ class CollectPaymentDataState {
       this.showLoader = false,
       this.succesAlert = false,
       this.showMessage = "",
+      this.showInfoView = false,
       this.isSubmitEnable = false});
 
   @override
-  List<Object?> get props => [key, paymentEntity, listCollectionPaymentFieldError,showLoader];
+  List<Object?> get props => [
+        key,
+        paymentEntity,
+        listCollectionPaymentFieldError,
+        showLoader,
+        showInfoView,
+        succesAlert,
+        showLoader,
+        showMessage
+      ];
 }

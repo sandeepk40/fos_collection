@@ -253,14 +253,16 @@ class PaymentLinkScreen extends StatelessWidget {
           primaryButtonTitle: getTranslated(context, "ok_text"),
           onPrimaryButtonClick: () {
             Navigator.of(context).pop();
-            collectionGlobalNavigatorKey.currentState?.popUntil(
-                (route) => route.settings.name == AppRouteNames.accountDetails);
+            collectionGlobalNavigatorKey.currentState?.popUntil((route) =>
+                route.settings.name == AppRouteNames.accountDetails ||
+                route.isFirst);
           },
           isCloseButtonVisible: true,
           onCloseButtonClick: () {
             Navigator.of(context).pop();
             collectionGlobalNavigatorKey.currentState?.popUntil((route) {
-              return route.settings.name == AppRouteNames.accountDetails;
+              return route.settings.name == AppRouteNames.accountDetails ||
+                  route.isFirst;
             });
           },
         );

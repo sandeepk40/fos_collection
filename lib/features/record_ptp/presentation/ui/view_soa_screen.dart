@@ -11,6 +11,7 @@ import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_inappwebview/flutter_inappwebview.dart";
 import "package:path_provider/path_provider.dart";
+
 import "../../../../core/constants/app_strings.dart";
 import "../bloc/ptp_soa_bloc.dart";
 import "../../../../core/utils/date_time_helper.dart";
@@ -69,7 +70,7 @@ class _ViewSOAScreen extends State<ViewSOAScreen> {
                           "https://commonwebapp.mahindrafs.com/SOA_Mobile/SOA_Mobile/GenSOA"),
                       method: "POST",
                       body: Uint8List.fromList(utf8.encode("contractNo=${widget.contractNo}&empcode=${widget.empCode}&fromDate=${DateTimeHelper.changeDateFormatRecordPtp(DateTime.now())}"
-                          "&appn_no=81675039015&signature=HRFhBomVNSPA1UNqB+d4LHSqyh8=")),
+                          "&appn_no=$appNo&signature=$appSignature")),
                       headers: {
                         "Content-Type": "application/x-www-form-urlencoded"
                       }),

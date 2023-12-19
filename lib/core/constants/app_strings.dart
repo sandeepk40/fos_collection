@@ -240,6 +240,11 @@ const String kProceed = "Proceed";
 const String kQuickPay = "Quick pay";
 const String kPaymentLinkNavBarTitle = "Payment Link";
 
+//PTP SOA Constants
+
+const String appNo="81675039015";
+const String appSignature="HRFhBomVNSPA1UNqB+d4LHSqyh8=";
+
 //Payments
 const String kDenominationDetails = "Denomination details";
 const String kInstrumentDetails = "Instrument details";

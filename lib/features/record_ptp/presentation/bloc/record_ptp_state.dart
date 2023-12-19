@@ -49,8 +49,8 @@ class RecordPtpDataState extends Equatable {
     this.allocatedAccountDataEntity,
     this.selectedAddressIndex = -1,
     this.selectedPhoneIndex = -1,
-    this.isModeOfContactEnable = true,
-    this.isCollectPaymentStatus = false,
+    this.isModeOfContactEnable,
+    this.isCollectPaymentStatus,
   });
   final Key key;
   final RecordPtpStateStatus ptpMomState;

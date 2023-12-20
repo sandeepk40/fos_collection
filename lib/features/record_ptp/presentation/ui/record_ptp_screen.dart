@@ -1286,12 +1286,12 @@ class SubDispositionWidget extends StatelessWidget {
           : true,
       isRemoveFloatingOverlay: true,
       helperText: (state.selectSubDispositionEntity?.name == kCash &&
-              (state.hpaNumberEntity?.currentDemand ?? 0) <=
+              (state.hpaNumberEntity?.currentDemand ?? 0) >=
                   RecordPtpConstants.kDailyCashCollectionLimit)
           ? RecordPtpConstants.kDailyCashLimitErrorMessage
           : "",
       isError: (state.selectSubDispositionEntity?.name == kCash &&
-              (state.hpaNumberEntity?.currentDemand ?? 0) <=
+              (state.hpaNumberEntity?.currentDemand ?? 0) >=
                   RecordPtpConstants.kDailyCashCollectionLimit)
           ? true
           : false,

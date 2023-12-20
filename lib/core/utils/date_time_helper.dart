@@ -32,6 +32,15 @@ class DateTimeHelper {
     return formattedDate;
   }
 
+  static DateTime getDateFromString(String? dateString) {
+    if (dateString == null) {
+      return DateTime.now();
+    }
+    final outputFormat = DateFormat("dd/MM/yyyy");
+    DateTime date = outputFormat.parse(dateString);
+    return date;
+  }
+
   static List<DateTime> getNextCalenderDays(
       int numberOfDays, DateTime dateTime, bool isOnlyCurrentMonth) {
     List<DateTime> daysList = [];

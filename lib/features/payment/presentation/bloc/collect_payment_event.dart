@@ -10,21 +10,66 @@ class CollectPaymentFieldChangeEvent extends CollectPaymentEvent {
   final List<TransactionType>? transactionList;
   final CollectPaymentEnum? selectField;
   final String? selectedFieldValue;
-  final bool? checkValidation;
+  final ContactNumberEntity? contactNumberEntity;
 
   CollectPaymentFieldChangeEvent(
       {this.selectField,
       this.selectedFieldValue,
       this.denominationList,
-      this.transactionList,
-      this.checkValidation});
+      this.contactNumberEntity,
+      this.transactionList});
 
   @override
   List<Object?> get props =>
-      [selectField, denominationList, transactionList, checkValidation];
+      [selectField, denominationList, transactionList, selectedFieldValue,contactNumberEntity];
 }
 
-class initialCollectPaymentEvent extends CollectPaymentEvent {
+class TransactionListEvent extends CollectPaymentEvent {
+  bool isAdd;
+  bool isDelete;
+  String value;
+
+  TransactionListEvent(
+      {this.isAdd = false, this.isDelete = false, this.value = ""});
+
+  @override
+  List<Object?> get props => [isAdd, isDelete, value];
+}
+
+class PaymentOverDueInfoTappedEvent extends CollectPaymentEvent {
+  @override
+  List<Object?> get props => [];
+}
+
+class DenominationListEvent extends CollectPaymentEvent {
+  bool isAdd;
+  bool isDelete;
+  String value;
+
+  DenominationListEvent(
+      {this.isAdd = false, this.isDelete = false, this.value = ""});
+
+  @override
+  List<Object?> get props => [value, isAdd, isDelete];
+}
+
+class SearchIfscCodeEvent extends CollectPaymentEvent {
+  String ifscCode;
+
+  SearchIfscCodeEvent(this.ifscCode);
+
+  @override
+  List<Object?> get props => [];
+}
+
+class SubmitCollectPaymentEvent extends CollectPaymentEvent {
+  SubmitCollectPaymentEvent();
+
+  @override
+  List<Object?> get props => [];
+}
+
+class InitialCollectPaymentEvent extends CollectPaymentEvent {
   @override
   List<Object?> get props => [];
 }

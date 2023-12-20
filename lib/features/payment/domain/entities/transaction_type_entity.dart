@@ -1,7 +1,7 @@
-class TransactionType{
-String name;
-String? insurance;
-int value;
+class TransactionType {
+  String name;
+  String? insurance;
+  double value;
 
-TransactionType(this.name,this.value, this.insurance);
+  TransactionType(this.name, this.value, this.insurance);
 }

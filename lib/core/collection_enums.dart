@@ -45,4 +45,10 @@ enum PTPMoMFields {
 
 enum DepositionChipFilterType { cash, dD, cheque }
 
-enum ViewPayInSlipType { all, created, rejected, pending, completed }
+enum ViewPayInSlipType {
+  all,
+  created,
+  pending,
+  completed,
+//  rejected,
+}

@@ -272,6 +272,7 @@ const String kAccountHolderName = "Account holder name";
 const String kAccountNumber = "Account number";
 const String kConfirmAccountNumber = "Confirm account number";
 const String kCheque = "Cheque";
+const String kAutofin = "AUTOFIN";
 const String kDD = "DD";
 const String kCash = "Cash";
 const String kChequeNumber = "Cheque number";
@@ -279,6 +280,7 @@ const String kDDNumber = "DD number";
 const String kChequeDate = "Cheque date";
 const String kDdDate = "DD date";
 const String kIFSCCode = "IFSC Code";
+const String kDoyouWantToDeleteRecord = "Do you want to delete this record?";
 
 //Address Types:
 const String kOfficeAddressType = "OFFICE";
@@ -428,6 +430,8 @@ const String kAdd_Address = "Add address";
 const String kQuickUtilities = "Quick Utilities";
 const String kRupees = "₹";
 const String kAccountNumberDoesNotMatched = "Account number does not matched";
+const String kAccountNumberCannotMoreThan16Digit = "Account number cannot be more than 16 digits";
+const String kIfscCodeNotValid = "IFSC code Not Valid";
 
 const String error = "error";
 const String noContactDetailFound = "No contact details found for this account";
@@ -468,3 +472,4 @@ const String kViewAllPayInSlips = "View all Pay-in Slips";
 const String kHelpdesk = "Helpdesk";
 const String kSuccess = "success";
 const String kDepositPayInSlip = "Deposit pay-in slip";
+const String kPaymentReciptGeneratedTitle = "Payment receipt generated and MOM recorded successfully";

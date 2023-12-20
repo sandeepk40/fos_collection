@@ -11,8 +11,10 @@ class CollectPaymentDataState {
   bool? isSubmitEnable;
   bool? showLoader;
   bool? succesAlert;
+  bool? showInfoView;
   String? showMessage;
   String? receiptNumber;
+  ContactNumberEntity? contactNumberEntity;
   List<CollectionPaymentFieldError>? listCollectionPaymentFieldError;
 
   CollectPaymentDataState copyWith({
@@ -21,8 +23,10 @@ class CollectPaymentDataState {
     bool? showLoader,
     String? showMessage,
     bool? succesAlert,
+    bool? showInfoView,
     List<CollectionPaymentFieldError>? listCollectionPaymentFieldError,
     bool? isSubmitEnable,
+    ContactNumberEntity? contactNumberEntity,
   }) {
     return CollectPaymentDataState(
         key: key,
@@ -30,7 +34,9 @@ class CollectPaymentDataState {
         isSubmitEnable: isSubmitEnable ?? this.isSubmitEnable,
         showLoader: showLoader ?? false,
         succesAlert: succesAlert ?? false,
+        showInfoView: showInfoView ?? false,
         showMessage: showMessage ?? "",
+        contactNumberEntity: contactNumberEntity ?? null,
         listCollectionPaymentFieldError: listCollectionPaymentFieldError);
   }
 
@@ -41,8 +47,20 @@ class CollectPaymentDataState {
       this.showLoader = false,
       this.succesAlert = false,
       this.showMessage = "",
+      this.showInfoView = false,
+      this.contactNumberEntity,
       this.isSubmitEnable = false});
 
   @override
-  List<Object?> get props => [key, paymentEntity, listCollectionPaymentFieldError,showLoader];
+  List<Object?> get props => [
+        key,
+        paymentEntity,
+        listCollectionPaymentFieldError,
+        showLoader,
+        showInfoView,
+        succesAlert,
+        showLoader,
+        showMessage,
+        contactNumberEntity
+      ];
 }

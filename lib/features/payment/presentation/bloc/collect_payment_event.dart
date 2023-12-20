@@ -10,16 +10,47 @@ class CollectPaymentFieldChangeEvent extends CollectPaymentEvent {
   final List<TransactionType>? transactionList;
   final CollectPaymentEnum? selectField;
   final String? selectedFieldValue;
+  final ContactNumberEntity? contactNumberEntity;
 
   CollectPaymentFieldChangeEvent(
       {this.selectField,
       this.selectedFieldValue,
       this.denominationList,
+      this.contactNumberEntity,
       this.transactionList});
 
   @override
   List<Object?> get props =>
-      [selectField, denominationList, transactionList];
+      [selectField, denominationList, transactionList, selectedFieldValue,contactNumberEntity];
+}
+
+class TransactionListEvent extends CollectPaymentEvent {
+  bool isAdd;
+  bool isDelete;
+  String value;
+
+  TransactionListEvent(
+      {this.isAdd = false, this.isDelete = false, this.value = ""});
+
+  @override
+  List<Object?> get props => [isAdd, isDelete, value];
+}
+
+class PaymentOverDueInfoTappedEvent extends CollectPaymentEvent {
+  @override
+  List<Object?> get props => [];
+}
+
+class DenominationListEvent extends CollectPaymentEvent {
+  bool isAdd;
+  bool isDelete;
+  String value;
+
+  DenominationListEvent(
+      {this.isAdd = false, this.isDelete = false, this.value = ""});
+
+  @override
+  List<Object?> get props => [value, isAdd, isDelete];
 }
 
 class SearchIfscCodeEvent extends CollectPaymentEvent {
@@ -33,6 +64,7 @@ class SearchIfscCodeEvent extends CollectPaymentEvent {
 
 class SubmitCollectPaymentEvent extends CollectPaymentEvent {
   SubmitCollectPaymentEvent();
+
   @override
   List<Object?> get props => [];
 }

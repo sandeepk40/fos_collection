@@ -8,6 +8,7 @@ import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
+import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../network/network_service.dart";
 import "../../../allocated_accountsync/data/datasource/ptp_mom_master_data_db_source_impl.dart";
 import "../../../allocated_accountsync/data/repository_impl/record_ptp_master_data_repository_impl.dart";
@@ -46,6 +47,9 @@ class CollectPaymentBloc
     on<CollectPaymentFieldChangeEvent>(_getFieldChange);
     on<SearchIfscCodeEvent>(_searchIfscCode);
     on<SubmitCollectPaymentEvent>(_submitCollectPayment);
+    on<TransactionListEvent>(_transactionList);
+    on<DenominationListEvent>(_denominationList);
+    on<PaymentOverDueInfoTappedEvent>(_infoButtonClicked);
 
     this.paymentRepository = paymentRepository ??
         PaymentRepositoryImpl(
@@ -55,6 +59,37 @@ class CollectPaymentBloc
     this.masterDataRepository = masterDataRepository ??
         PTPMOMMasterDataRepositoryImpl(
             dataSource: PTPMOMMasterDataDBSourceImpl());
+  }
+
+  FutureOr<void> _infoButtonClicked(PaymentOverDueInfoTappedEvent event,
+      Emitter<CollectPaymentDataState> emit) async {
+    emit(state.copyWith(key: UniqueKey(), showInfoView: !(state.showInfoView ?? false)));
+  }
+
+  FutureOr<void> _transactionList(
+      TransactionListEvent event, Emitter<CollectPaymentDataState> emit) async {
+    if (event.isAdd) {
+      state.paymentEntity?.transactionList
+          ?.add(TransactionType(event.value, 0, ""));
+    }
+    if (event.isDelete) {
+      paymentEntity.transactionList
+          ?.removeWhere(
+              (item) => item.name == event.value);
+    }
+  }
+
+  FutureOr<void> _denominationList(DenominationListEvent event,
+      Emitter<CollectPaymentDataState> emit) async {
+    if (event.isAdd) {
+      state.paymentEntity?.denominationList
+          ?.add(DenominationEntity(event.value, 0, 0));
+    }
+    if (event.isDelete) {
+      paymentEntity.denominationList
+          ?.removeWhere(
+              (item) => item.value == event.value);
+    }
   }
 
   FutureOr<void> _submitCollectPayment(SubmitCollectPaymentEvent event,
@@ -125,27 +160,24 @@ class CollectPaymentBloc
               ?.fold<int>(0, (sum, item) => sum + item.quantity);
           paymentEntity.totalReceivedAmount = paymentEntity.denominationList
               ?.fold<double>(0, (sum, item) => sum + item.total);
-          paymentEntity.amountToBeRefunded =
+          paymentEntity.amountToBeReturned =
               paymentEntity.totalReceivedAmount! >
                       paymentEntity.totalTransactionAmount!
                   ? (paymentEntity.totalReceivedAmount! -
                           paymentEntity.totalTransactionAmount!)
-                      .toString()
-                  : "0";
+                  : 0;
           break;
         }
       case CollectPaymentEnum.transactionList:
-        {
-          paymentEntity.totalTransactionAmount = paymentEntity.transactionList
+        {paymentEntity.totalTransactionAmount = paymentEntity.transactionList
                   ?.fold<double>(0, (sum, item) => sum + item.value) ??
               0;
-          paymentEntity.amountToBeRefunded =
+          paymentEntity.amountToBeReturned =
               paymentEntity.totalReceivedAmount! >
                       paymentEntity.totalTransactionAmount!
                   ? (paymentEntity.totalReceivedAmount! -
                           paymentEntity.totalTransactionAmount!)
-                      .toString()
-                  : "0";
+                  : 0;
           break;
         }
       case CollectPaymentEnum.calenderDate:
@@ -188,6 +220,11 @@ class CollectPaymentBloc
       case CollectPaymentEnum.ifsc:
         {
           paymentEntity.ifsc = event.selectedFieldValue ?? "";
+          break;
+        }case CollectPaymentEnum.contact:
+        {
+          state.contactNumberEntity = event.contactNumberEntity;
+          paymentEntity.contactNumber = event?.contactNumberEntity?.phoneNumber;
           break;
         }
     }

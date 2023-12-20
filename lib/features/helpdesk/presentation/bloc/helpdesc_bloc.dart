@@ -8,7 +8,7 @@ import "package:image_picker/image_picker.dart";
 import "package:meta/meta.dart";
 
 import "../../../../core/constants/app_strings.dart";
-import "../../data/model/issue_data.dart";
+import "../../data/model/helpdesk_issue_data_model.dart";
 import "../../data/model/raise_a_ticket_data.dart";
 
 part "helpdesc_event.dart";
@@ -86,9 +86,9 @@ class HelpDescBloc extends Bloc<HelpDescEvent, HelpDescState> {
   }
 
   Future<void> addDataForIssueList() async{
-    var value = IssueData(kIssueType1, [kLoginIssue,kAppPerformanceIssue,kCrashIssue,kDeRegisterIssue,kOtherIssue]);
+    var value = Issue_SubIssue_Data(issueName: kIssueType1,subIssues: [kLoginIssue,kAppPerformanceIssue,kCrashIssue,kDeRegisterIssue,kOtherIssue]);
     data.issueList.add(value);
-    value = IssueData(kIssueType2, [kReceiptIssue,kQRIssue,kSOAIssue,kOtherIssue]);
+    value = Issue_SubIssue_Data(issueName: kIssueType2,subIssues:  [kReceiptIssue,kQRIssue,kSOAIssue,kOtherIssue]);
     data.issueList.add(value);
   }
 

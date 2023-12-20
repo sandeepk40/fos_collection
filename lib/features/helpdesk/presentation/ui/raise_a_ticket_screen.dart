@@ -129,7 +129,7 @@ class RaiseATicketViewState extends State<RaiseATicketView> {
                                         ? state
                                             .data
                                             .issueList[state
-                                                .data.selectedIssuePosition]
+                                                .data.selectedIssuePosition]?
                                             .subIssues
                                         : [],
                                 selectedItem: state.data.selectedSubIssue,

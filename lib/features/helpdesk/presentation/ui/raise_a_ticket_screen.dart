@@ -19,7 +19,7 @@ import "../../../../core/extensions/context_extensions.dart";
 import "../../../record_ptp/presentation/ui/components/image_capture_component.dart";
 import "../../../record_ptp/presentation/ui/components/textarea_with_character_count.dart";
 import "../bloc/helpdesc_bloc.dart";
-import "media_widget.dart";
+import "../ui/component/media_widget.dart";
 
 class RaiseATicket extends StatelessWidget {
   const RaiseATicket({super.key});
@@ -97,6 +97,7 @@ class RaiseATicketViewState extends State<RaiseATicketView> {
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
                       Card(
+                        color: Colors.white,
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(10)),
                         child: Container(
@@ -148,7 +149,7 @@ class RaiseATicketViewState extends State<RaiseATicketView> {
                                 maxLength: kAddCommentsMaxLength,
                                 labelText: kAddComments,
                                 isMandatory:
-                                    state.data.selectedSubIssue == otherIssue
+                                    state.data.selectedSubIssue == kOtherIssue
                                         ? true
                                         : false,
                                 onSelected: (selectedValue) {

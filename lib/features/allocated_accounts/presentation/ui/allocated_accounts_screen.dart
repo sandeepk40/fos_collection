@@ -19,7 +19,7 @@ import "../../../../core/constants/app_route.dart";
 import "../../../account_filter/domain/entities/category_entity.dart";
 import "../../../../core/extensions/context_extensions.dart";
 import "../../../account_details/presentation/ui/accounts_details_screen.dart";
-import "../../../helpdesk/presentation/ui/raise_a_ticket.dart";
+import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../allocated_accounts_constants.dart";
 import "../../domain/entities/allocated_account_entity.dart";
 import "../bloc/allocated_accounts_bloc.dart";

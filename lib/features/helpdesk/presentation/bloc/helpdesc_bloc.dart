@@ -39,10 +39,10 @@ class HelpDescBloc extends Bloc<HelpDescEvent, HelpDescState> {
   Future<void> _setSelectedIssue(SetSelectedIssue event,
       Emitter<HelpDescState> emit) async {
     count = event.selectedIndex;
-    checkSubmitValid();
     data.selectedIssue = event.selectedIssue;
     data.selectedSubIssue = kEmptyString;
     data.selectedIssuePosition = event.selectedIndex;
+    checkSubmitValid();
     emit(HelpDescLoadedState(data:data,state_key: ValueKey(count)));
   }
 
@@ -50,8 +50,8 @@ class HelpDescBloc extends Bloc<HelpDescEvent, HelpDescState> {
   Future<void> _setSelectedSubIssue(SetSelectedSubIssue event,
       Emitter<HelpDescState> emit) async {
     count = Random().nextInt(90) + 10;
-    checkSubmitValid();
     data.selectedSubIssue = event.selectedSubIssue;
+    checkSubmitValid();
     emit(HelpDescLoadedState(data:data,state_key: ValueKey(count)));
   }
   Future<void> _setMediaList(SetMediaList event,
@@ -65,8 +65,8 @@ class HelpDescBloc extends Bloc<HelpDescEvent, HelpDescState> {
   Future<void> _updateComments(UpdateComment event,
       Emitter<HelpDescState> emit) async {
     count = Random().nextInt(90) + 10;
-    checkSubmitValid();
     data.comments = event.comments;
+    checkSubmitValid();
     emit(HelpDescLoadedState(data:data,state_key: ValueKey(count)));
   }
 

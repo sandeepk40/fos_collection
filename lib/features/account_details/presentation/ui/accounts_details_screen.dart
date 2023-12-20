@@ -11,6 +11,7 @@ import "../../../../core/components/contact_list_bottom_sheet.dart";
 import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
+import "../../../helpdesk/presentation/ui/raise_a_ticket.dart";
 import "../../../record_ptp/domain/entities/record_ptp_hpa_search_entity.dart";
 import "../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../../record_ptp/presentation/ui/record_ptp_screen.dart";
@@ -130,9 +131,19 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                 ),
               ];
             },
-            onSelected: (value) {},
+            onSelected: (value) {
+              switch(value){
+                case 0: {
+                  collectionGlobalNavigatorKey.currentState?.push(MaterialPageRoute(
+                      settings: RouteSettings(name: AppRouteNames.accountDetails),
+                      builder: (context) {
+                        return RaiseATicket();
+                      }));
+                }
+              }
+            },
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(8, 0, 8, 0),
+              padding: const EdgeInsets.only(left: Constants.kSize8,right: Constants.kSize8),
               child: Icon(
                 FOSIcons.kebab_menu,
                 size: Constants.kSize16,

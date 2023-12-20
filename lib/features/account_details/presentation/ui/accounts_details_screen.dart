@@ -143,7 +143,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
               }
             },
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(8, 0, 8, 0),
+              padding: const EdgeInsets.only(left: Constants.kSize8,right: Constants.kSize8),
               child: Icon(
                 FOSIcons.kebab_menu,
                 size: Constants.kSize16,

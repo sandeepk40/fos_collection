@@ -1,4 +1,3 @@
-
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
@@ -89,8 +88,7 @@ class RaiseATicketViewState extends State<RaiseATicketView> {
         ),
         body: SingleChildScrollView(
           child: BlocConsumer<HelpDescBloc, HelpDescState>(
-            listener: (context, state) {
-            },
+            listener: (context, state) {},
             builder: (context, state) {
               if (state is HelpDescLoadedState) {
                 return Padding(
@@ -120,7 +118,8 @@ class RaiseATicketViewState extends State<RaiseATicketView> {
                                       .toList()
                                       .indexOf(selected ?? kEmptyString);
                                   context.read<HelpDescBloc>().add(
-                                      SetSelectedIssue(selected ?? kEmptyString, index));
+                                      SetSelectedIssue(
+                                          selected ?? kEmptyString, index));
                                 },
                               ),
                               DropdownWidget(
@@ -138,9 +137,9 @@ class RaiseATicketViewState extends State<RaiseATicketView> {
                                 isEditable: true,
                                 isMandatory: true,
                                 onDropDownSelection: (String? selected) {
-                                  context
-                                      .read<HelpDescBloc>()
-                                      .add(SetSelectedSubIssue(selected ?? kEmptyString));
+                                  context.read<HelpDescBloc>().add(
+                                      SetSelectedSubIssue(
+                                          selected ?? kEmptyString));
                                 },
                               ),
                               TextAreaWithCharacterCountWidget(
@@ -161,40 +160,50 @@ class RaiseATicketViewState extends State<RaiseATicketView> {
                               Divider(
                                 height: Constants.kSize10,
                               ),
-                           state.data.files.isNotEmpty ? MediaWidget(state.data.files, onDeleted:(value,files){
-                             onDeleted(value,files);
-                           }) : SizedBox(),
-                              Divider(height: Constants.kSize10,),
-                              (state.data.files.length < kMaxFileLength) ?
-                              ImageCaptureWidget(
-                                isFileUpload: true,
-                                title: kAddAttachment,
-                                toolTiptext: kInsuranceImageToolTip,
-                                subTitle: kCaptureAdditionalImages,
-                                onCaptureSuccess: (imageList) {
-                                  for (var element in imageList) {
-                                    if(element.mimeType == kVideoMime || element.mimeType == kTextMime){
-                                      imageList.remove(element);
-                                      context
-                                          .showSnackBarView(kUnsupportedFormat);
-                                    }
-                                  }
-                                  context
-                                      .read<HelpDescBloc>()
-                                      .add(SetMediaList(imageList));
-                                },
-                                onImageDeleted: (imageList) {},
-                                imageList: [],
-                              ) : SizedBox(),
-                              Divider(height: Constants.kSize10,),
-                              (state.data.files.length < kMaxFileLength) ?
-                              Text(
-                                "$kAcceptedFormats $kPdfFormats, $kJPGFormats, $kPNGFormats, $kTiffFormats . Maximum size per image: ${Constants.kSize2} MB",
-                                style: TextStyle(
-                                    fontSize: Constants.kSize8,
-                                    color: context
-                                        .getColor(AppColor.dark_error_red)),
-                              ): SizedBox()
+                              state.data.files.isNotEmpty
+                                  ? MediaWidget(state.data.files,
+                                      onDeleted: (value, files) {
+                                      onDeleted(value, files);
+                                    })
+                                  : SizedBox(),
+                              Divider(
+                                height: Constants.kSize10,
+                              ),
+                              (state.data.files.length < kMaxFileLength)
+                                  ? ImageCaptureWidget(
+                                      isFileUpload: true,
+                                      title: kAddAttachment,
+                                      toolTiptext: kInsuranceImageToolTip,
+                                      subTitle: kCaptureAdditionalImages,
+                                      onCaptureSuccess: (imageList) {
+                                        for (var element in imageList) {
+                                          if (element.mimeType == kVideoMime ||
+                                              element.mimeType == kTextMime) {
+                                            imageList.remove(element);
+                                            context.showSnackBarView(
+                                                kUnsupportedFormat);
+                                          }
+                                        }
+                                        context
+                                            .read<HelpDescBloc>()
+                                            .add(SetMediaList(imageList));
+                                      },
+                                      onImageDeleted: (imageList) {},
+                                      imageList: [],
+                                    )
+                                  : SizedBox(),
+                              Divider(
+                                height: Constants.kSize10,
+                              ),
+                              (state.data.files.length < kMaxFileLength)
+                                  ? Text(
+                                      "$kAcceptedFormats $kPdfFormats, $kJPGFormats, $kPNGFormats, $kTiffFormats . Maximum size per image: ${Constants.kSize2} MB",
+                                      style: TextStyle(
+                                          fontSize: Constants.kSize8,
+                                          color: context.getColor(
+                                              AppColor.dark_error_red)),
+                                    )
+                                  : SizedBox()
                             ],
                           ),
                         ),
@@ -213,11 +222,11 @@ class RaiseATicketViewState extends State<RaiseATicketView> {
                             return FilledButtonWidget(
                               onButtonPress: isShowSubmit == true
                                   ? () {
-                                // context
-                                //     .read<HelpDescBloc>()
-                                //     .add(SubmitEvent());
-                                _showSuccessPopUp();
-                              }
+                                      // context
+                                      //     .read<HelpDescBloc>()
+                                      //     .add(SubmitEvent());
+                                      _showSuccessPopUp();
+                                    }
                                   : null,
                               title: kSubmit,
                             );
@@ -227,8 +236,7 @@ class RaiseATicketViewState extends State<RaiseATicketView> {
                     ],
                   ),
                 );
-              }
-              else {
+              } else {
                 return Positioned.fill(
                   child: Center(
                     child: Text(
@@ -249,10 +257,8 @@ class RaiseATicketViewState extends State<RaiseATicketView> {
     );
   }
 
-  void onDeleted(int index, List<XFile> files){
-    context
-        .read<HelpDescBloc>()
-        .add(RemovedMediaItem(index,files));
+  void onDeleted(int index, List<XFile> files) {
+    context.read<HelpDescBloc>().add(RemovedMediaItem(index, files));
   }
 
   void _showSuccessPopUp() {
@@ -267,7 +273,7 @@ class RaiseATicketViewState extends State<RaiseATicketView> {
               text: TextSpan(
                 children: [
                   TextSpan(
-                    text:kTicketId,
+                    text: kTicketId,
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         fontSize: Constants.kSize16,
                         color: context.getColor(AppColor.primary_black)),
@@ -283,6 +289,7 @@ class RaiseATicketViewState extends State<RaiseATicketView> {
       barrierDismissible: false,
     );
   }
+
   @override
   void dispose() {
     super.dispose();

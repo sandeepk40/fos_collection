@@ -25,7 +25,7 @@ class CollectionNetworkClient {
     var config = Config.manager;
     late String baseUrl;
 
-    baseUrl = "https://api-dev.mmfsl.com/"; //TODO config.get(ConfigKeys.collectionBaseUrl);.
+    baseUrl = "https://api-dev.mmfsl.com/collections/v1/"; //TODO config.get(ConfigKeys.collectionBaseUrl);.
     _rsaKey = config.get(ConfigKeys.rsaKey);
     isEncryptionEnabled =
     config.get(ConfigKeys.isEncryptionEnabled) == "false" ? false : true;

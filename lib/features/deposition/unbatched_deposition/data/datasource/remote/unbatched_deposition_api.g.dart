@@ -32,7 +32,7 @@ class _UnBatchedDepositionApi implements UnBatchedDepositionApi {
     )
             .compose(
               _dio.options,
-              'collections/v1/payment/unbatched',
+              'payment/unbatched',
               queryParameters: queryParameters,
               data: _data,
             )

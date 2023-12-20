@@ -46,8 +46,6 @@ class CollectionDashboardBloc
     });
 
     on<StartAccountSyncEvent>((event, emit) async {
-      // sl<IsolateOutboundSyncManager>().executeOutbound();
-
       if (!await this.connectivityInfo.isConnected()) {
         emit(state.copyWith(
             errorMessage: noInternetConnection,
@@ -55,6 +53,7 @@ class CollectionDashboardBloc
         return;
       }
       emit(state.copyWith(status: CollectionDashboardStatus.loading));
+      IsolateOutboundSyncManager.shared.executeOutbound();
       await this.accountSyncManager.startAccountSync();
       await this.ptpmomMasterDataRepository.fetchPtpMomMasterData();
       await this.ptpmomMasterDataRepository.fetchPtpMomConfigurationsData();

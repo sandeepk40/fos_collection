@@ -40,7 +40,7 @@ class PaymentOutboundSyncEventImpl implements PaymentOutboundSyncEvent {
   @override
   Future<void> execute({required String id}) async {
     // await Future.delayed(const Duration(seconds: 5));
-    var dbModel = dbSource.getPaymentRecord(id: id);
+    var dbModel = dbSource.getCollectPayment(id: id);
     if (dbModel != null) {
       // Execute api
       int? idempotentId;

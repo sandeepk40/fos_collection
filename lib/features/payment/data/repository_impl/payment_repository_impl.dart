@@ -6,10 +6,12 @@ import "package:network/utils/connectivity_info.dart";
 
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
+import "../../../../core/utils/file_handler.dart";
 import "../../../../core/utils/network_helper.dart";
 import "../../../../network/network_service.dart";
 import "../../../account_details/data/datasource/remote/account_details_api.dart";
 import "package:network/repository/models/result.dart";
+import "../../../allocated_accountsync/data/datasource/outbound_sync_event_db_source_impl.dart";
 import "../../../allocated_accountsync/data/datasource/ptp_mom_master_data_api.dart";
 import "../../../allocated_accountsync/data/datasource/ptp_mom_master_data_db_source_impl.dart";
 import "../../../allocated_accountsync/data/repository_impl/record_ptp_master_data_repository_impl.dart";
@@ -30,6 +32,8 @@ class PaymentRepositoryImpl extends PaymentRepository {
   late CollectPaymentApi _paymentApi;
   late MasterDatabaseConnector _masterDatabaseConnector;
   late PTPMOMMasterDataRepository masterDataRepository;
+  late OutboundSyncEventDBSource _dataSource;
+  late FileHandler _fileHandler;
 
   PaymentRepositoryImpl({
     required this.networkInfo,
@@ -37,6 +41,8 @@ class PaymentRepositoryImpl extends PaymentRepository {
     CollectPaymentApi? paymentApi,
     MasterDatabaseConnector? masterDatabaseConnector,
     PTPMOMMasterDataRepository? masterDataRepository,
+    OutboundSyncEventDBSource? dataSource,
+    FileHandler? fileHandler,
   }) {
     _recordPtpApi = recordPtpApi ?? RecordPtpApi(CollectionNetworkClient().dio);
     _paymentApi = paymentApi ?? CollectPaymentApi(DioHelper.getDioClient());
@@ -46,6 +52,8 @@ class PaymentRepositoryImpl extends PaymentRepository {
     this.masterDataRepository = masterDataRepository ??
         PTPMOMMasterDataRepositoryImpl(
             dataSource: PTPMOMMasterDataDBSourceImpl());
+    _dataSource = dataSource ?? OutboundSyncEventDBSourceImpl();
+    _fileHandler = fileHandler ?? FileHandler(fileSystem: FileSystem());
   }
 
   @override
@@ -68,13 +76,13 @@ class PaymentRepositoryImpl extends PaymentRepository {
   Future<Result<CollectPaymentResponseModel>> submitCollectPayment(
       CollectionPaymentEntity collectionPaymentEntity) async {
     if (await networkInfo.isConnected() == false) {
+      // return collectPaymentInOffline(paymentEntity: collectionPaymentEntity);
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
-      Result receiptNumberResult = await masterDataRepository
-          .getReceiptNumbers(
-              accountType: collectionPaymentEntity
-                  .recordPtpEntity.hpaSearchEntity?.accountType);
+      Result receiptNumberResult = await masterDataRepository.getReceiptNumbers(
+          accountType: collectionPaymentEntity
+              .recordPtpEntity.hpaSearchEntity?.accountType);
       if (receiptNumberResult is Success<String>) {
         collectionPaymentEntity.paymentReceiptNumber = receiptNumberResult.data;
       } else if (receiptNumberResult is Fail) {
@@ -106,6 +114,10 @@ class PaymentRepositoryImpl extends PaymentRepository {
                   collectionPaymentEntity.paymentReceiptNumber ?? "");
           return Result.success(response);
         case APIStatus.failure:
+          // if (response.status != "error") {
+          //   return collectPaymentInOffline(
+          //       paymentEntity: collectionPaymentEntity);
+          // }
           List<String> messages = [];
           messages.add(response.data?.message ?? "");
           ErrorResponse errorResponse = ErrorResponse("", messages);
@@ -115,4 +127,15 @@ class PaymentRepositoryImpl extends PaymentRepository {
       return Result.apiFailure(e);
     }
   }
+
+  // Future<Result<CollectPaymentResponseModel>> collectPaymentInOffline(
+  //     {required CollectionPaymentEntity paymentEntity}) async {
+  //   var dbModel = await CollectPaymentRequestMapper(fileHandler: _fileHandler)
+  //       .createCollectPayment(paymentEntity: paymentEntity);
+  //   await _dataSource.addCollectPayment(dbModel: dbModel);
+  //   return Result.success(CollectPaymentResponseModel(
+  //       status: "success",
+  //       data:
+  //           CollectPaymentResponseData(message: kPaymentReciptGeneratedTitle)));
+  // }
 }

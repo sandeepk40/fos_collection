@@ -1,5 +1,9 @@
 import "dart:isolate";
 
+import "package:realm/realm.dart";
+
+import "../models/collect_payment_db.dart";
+import "../models/record_ptp_db.dart";
 import "record_ptp_master_data_repository_impl.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../domain/repository/outbound_sync_manager.dart";
@@ -10,9 +14,16 @@ import "../../domain/repository/outbound_sync_event.dart";
 import "payment_outbound_sync_event.dart";
 import "ptp_outbound_sync_event.dart";
 
-class IsolateOutboundSyncManager {
+abstract class IsolateOutboundSyncManager {
+  static IsolateOutboundSyncManager shared = IsolateOutboundSyncManagerImpl();
+
+  Future<void> executeOutbound();
+}
+
+class IsolateOutboundSyncManagerImpl implements IsolateOutboundSyncManager {
   bool isStartSync = false;
 
+  @override
   Future<void> executeOutbound() async {
     if (isStartSync == false) {
       isStartSync = true;
@@ -29,16 +40,17 @@ class IsolateOutboundSyncManager {
   Future<void> executeOutboundStart(List<dynamic> args) async {
     // SendPort sendPort = args[0];
 
-    OutboundSyncEventDBSource dataSource =
-        OutboundSyncEventDBSourceImpl();
+    OutboundSyncEventDBSource dataSource = OutboundSyncEventDBSourceImpl();
     OutboundSyncManager manager = OutboundSyncManagerImpl(
+      dbSource: dataSource,
+      ptpOutboundSyncEvent: PtpOutboundSyncEventImpl(dbSource: dataSource),
+      paymentOutboundSyncEvent: PaymentOutboundSyncEventImpl(
+        masterRepository: PTPMOMMasterDataRepositoryImpl(
+          dataSource: PTPMOMMasterDataDBSourceImpl(),
+        ),
         dbSource: dataSource,
-        ptpOutboundSyncEvent: PtpOutboundSyncEventImpl(dbSource: dataSource),
-        paymentOutboundSyncEvent: PaymentOutboundSyncEventImpl(
-            masterRepository: PTPMOMMasterDataRepositoryImpl(
-                dataSource:
-                    PTPMOMMasterDataDBSourceImpl()),
-            dbSource: dataSource));
+      ),
+    );
     await manager.execute();
     // sendPort.send(true);
   }
@@ -72,10 +84,10 @@ class OutboundSyncManagerImpl implements OutboundSyncManager {
     //TODO: Remove it
     // debugPrint("startedSync: start");
     // dbSource.deleteAllOutboundSyncEvent();
-    // var unique = ObjectId().toString();
+    // var unique1 = ObjectId().toString();
     // dbSource.addPtpRecord(
     //   dbModel: RecordPtpDB(
-    //     unique,
+    //     unique1,
     //     "hpaNumber1",
     //     "contactMode1",
     //     "disposition1",
@@ -83,6 +95,23 @@ class OutboundSyncManagerImpl implements OutboundSyncManager {
     //     "customerEmail1",
     //     "clusterId1",
     //     "customerName1",
+    //   ),
+    // );
+    // var unique2 = ObjectId().toString();
+    // var unique22 = ObjectId().toString();
+    // dbSource.addCollectPayment(
+    //   dbModel: CollectPaymentDB(
+    //     unique2,
+    //     recordPtpDB: RecordPtpDB(
+    //       unique22,
+    //       "hpaNumber1",
+    //       "contactMode1",
+    //       "disposition1",
+    //       "actionCode1",
+    //       "customerEmail1",
+    //       "clusterId1",
+    //       "customerName1",
+    //     ),
     //   ),
     // );
     //<-

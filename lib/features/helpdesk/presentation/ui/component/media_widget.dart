@@ -7,22 +7,12 @@ import "package:image_picker/image_picker.dart";
 
 import "../../../../core/constants/app_strings.dart";
 
-class MediaWidget extends StatefulWidget {
+class MediaWidget extends StatelessWidget {
   final Function(int, List<XFile>) onDeleted;
-  final List<XFile> files;
+  final List<XFile> fileList;
 
-  const MediaWidget(this.files, {Key? key, required this.onDeleted})
+  const MediaWidget(this.fileList, {Key? key, required this.onDeleted})
       : super(key: key);
-
-  @override
-  State<MediaWidget> createState() => _MediaWidgetState();
-}
-
-class _MediaWidgetState extends State<MediaWidget> {
-  @override
-  void initState() {
-    super.initState();
-  }
 
   @override
   void dispose() {
@@ -34,7 +24,7 @@ class _MediaWidgetState extends State<MediaWidget> {
     return ListView.builder(
         physics: const NeverScrollableScrollPhysics(),
         shrinkWrap: true,
-        itemCount: widget.files.length,
+        itemCount: widget.fileList.length,
         itemBuilder: (context, index) {
           return Card(
             elevation: Constants.kSize8,
@@ -55,10 +45,10 @@ class _MediaWidgetState extends State<MediaWidget> {
                 ),
                 Padding(
                   padding: const EdgeInsets.all(16.0),
-                  child: (widget.files[index].mimeType == kImageMime ||
-                      widget.files[index].mimeType == "" ||
-                      widget.files[index].mimeType == kPNGMime) ? Image.file(
-                      File(widget.files[index].path)) : Container(
+                  child: (widget.fileList[index].mimeType == kImageMime ||
+                      widget.fileList[index].mimeType == "" ||
+                      widget.fileList[index].mimeType == kPNGMime) ? Image.file(
+                      File(widget.fileList[index].path)) : Container(
                     width: double.infinity,
                     height: Constants.kSize150,
                     child:Container(
@@ -67,7 +57,7 @@ class _MediaWidgetState extends State<MediaWidget> {
                       decoration: BoxDecoration(border: Border.all()), //       <--- BoxDecoration here
                       child: Center(
                         child: Text(
-                          widget.files[index].mimeType == kPDFMime ? kPDF : kTIFF,
+                          widget.fileList[index].mimeType == kPDFMime ? kPDF : kTIFF,
                           style: TextStyle(fontSize: 30.0,color: AppColors.primaryDarkBlack),
                         ),
                       ),
@@ -96,6 +86,6 @@ class _MediaWidgetState extends State<MediaWidget> {
   }
 
   void deleteItem(int index) {
-    widget.onDeleted(index, widget.files);
+    widget.onDeleted(index, widget.fileList);
   }
 }

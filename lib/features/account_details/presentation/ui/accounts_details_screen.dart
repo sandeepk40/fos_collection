@@ -134,7 +134,11 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
             onSelected: (value) {
               switch(value){
                 case 0: {
-                  Navigator.push(context,MaterialPageRoute(builder: (context) => const RaiseATicket()));
+                  collectionGlobalNavigatorKey.currentState?.push(MaterialPageRoute(
+                      settings: RouteSettings(name: AppRouteNames.accountDetails),
+                      builder: (context) {
+                        return RaiseATicket();
+                      }));
                 }
               }
             },

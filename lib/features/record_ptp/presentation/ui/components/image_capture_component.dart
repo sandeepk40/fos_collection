@@ -26,7 +26,7 @@ class ImageCaptureWidget extends StatelessWidget {
   final bool isCameraOnly;
   final String? toolTiptext;
   final bool? isImageMandatory;
-  final bool? isFileUpload;
+  final bool isFileUpload;
 
   ImageCaptureWidget(
       {Key? key,

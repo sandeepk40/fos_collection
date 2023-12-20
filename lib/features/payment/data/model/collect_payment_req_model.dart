@@ -206,6 +206,12 @@ class CollectPaymentRequestMapper {
     if (dbModel.loanAccountType != null) {
       collectPaymentMap[loanAccountTypeKey] = dbModel.loanAccountType;
     }
+    if (dbModel.totalOverdueAmount != null) {
+      collectPaymentMap[totalOverdueAmountKey] = dbModel.totalOverdueAmount;
+    }
+    if (dbModel.mobileNumber != null) {
+      collectPaymentMap[mobileNumberKey] = dbModel.mobileNumber;
+    }
     return collectPaymentMap;
   }
 
@@ -220,8 +226,8 @@ class CollectPaymentRequestMapper {
     return CollectPaymentDB(
       ObjectId().toString(),
       recordPtpDB: recordPtpDB,
-      // totalOverdueAmount: ,
-      // mobileNumber: ,
+      totalOverdueAmount: collectPaymentMap[totalOverdueAmountKey] as double?,
+      mobileNumber: collectPaymentMap[mobileNumberKey] as String?,
       totalNoOfCoinsAndNotes:
           collectPaymentMap[totalNoOfCoinsAndNotesKey] as int?,
       totalReceivedAmount: collectPaymentMap[totalReceivedAmountKey] as double?,
@@ -255,8 +261,8 @@ class CollectPaymentRequestMapper {
       transactionList.add(
         CollectPaymentTransactionDB(
           ObjectId(),
-          map[transactionTypeKey] as String? ?? "",
-          map[amountTobeCollectedKey] as double? ?? 0,
+          (map[transactionTypeKey] as String?) ?? "",
+          (map[amountTobeCollectedKey] as double?) ?? 0,
           insuranceType: map[insuranceTypeKey] as String?,
         ),
       );
@@ -271,9 +277,9 @@ class CollectPaymentRequestMapper {
       denominationList.add(
         CollectPaymentDenominationDB(
           ObjectId(),
-          map[valueKey] as double? ?? 0,
-          map[countKey] as int? ?? 0,
-          map[amountKey] as double? ?? 0,
+          (map[valueKey] as double?) ?? 0,
+          (map[countKey] as int?) ?? 0,
+          (map[amountKey] as double?) ?? 0,
         ),
       );
     }

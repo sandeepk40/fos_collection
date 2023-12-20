@@ -64,8 +64,8 @@ extension ViewPayInSlipTypeExtension on ViewPayInSlipType {
         return kCreated;
       case ViewPayInSlipType.pending:
         return kPending;
-      case ViewPayInSlipType.rejected:
-        return kRejected;
+      // case ViewPayInSlipType.rejected:
+      //   return kRejected;
       case ViewPayInSlipType.completed:
         return kCompleted;
     }
@@ -77,8 +77,8 @@ extension ViewPayInSlipTypeExtension on ViewPayInSlipType {
         return AppColors.primaryBlack;
       case ViewPayInSlipType.created:
         return AppColors.primaryBlack;
-      case ViewPayInSlipType.rejected:
-        return AppColors.primaryRed;
+      // case ViewPayInSlipType.rejected:
+      //   return AppColors.primaryRed;
       case ViewPayInSlipType.pending:
         return AppColors.secondaryOrange;
       case ViewPayInSlipType.completed:

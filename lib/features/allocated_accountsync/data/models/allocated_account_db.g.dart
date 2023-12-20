@@ -14,52 +14,52 @@ class AllocatedAccountDB extends _AllocatedAccountDB
     double amount,
     String riskRating,
     DateTime syncDate,
-    String accountStatus,
-    String hpaNumber, {
-    double? aic,
+    String hpaNumber,
+    String accountStatus, {
     String? middleName,
     double? currentDemand,
     DateTime? dDate,
     int? openingDpd,
     int? currentDpd,
     bool? ccReferred,
-    DateTime? lastEmiDate,
-    bool? rollBack,
-    String? vehicleRegNumber,
-    String? contractStatus,
-    String? repoStatus,
+    bool? forwardFlow,
+    String? lineOfBusiness,
+    String? customerName,
+    double? totalOverdue,
     bool? brokenPTP,
     bool? newAllocation,
     bool? followUp,
     bool? nbd,
-    bool? fullyPaid,
-    bool? forwardFlow,
-    bool? unpaidThisMonth,
-    bool? normalised,
-    String? lineOfBusiness,
-    bool? preApprovedSettlementOffer,
-    String? clusterId,
-    String? customerName,
-    double? totalOverdue,
-    bool? nonStarter,
-    bool? stabilised,
+    double? aic,
     bool? partiallyPaid,
-    bool? lastTwoMonthNoMovement,
-    String? frequency,
-    bool? lastThreeMonthNoMovement,
-    String? customerEmail,
+    bool? rollBack,
+    bool? stabilised,
+    String? vehicleRegNumber,
     bool? supervisorVisitNeeded,
+    String? contractStatus,
+    String? customerEmail,
+    String? repoStatus,
+    bool? nachActive,
+    bool? normalised,
+    bool? fullyPaid,
+    DateTime? lastEmiDate,
+    bool? unpaidThisMonth,
+    bool? lastTwoMonthNoMovement,
+    String? clusterId,
+    bool? lastThreeMonthNoMovement,
+    String? frequency,
+    bool? preApprovedSettlementOffer,
     int? ageing,
     bool? approvedSettlement,
-    int? dDay,
     bool? legalInitiated,
-    bool? nachActive,
+    int? dDay,
+    bool? nonStarter,
     bool? openPTP,
     bool? monthOnBook36,
+    Iterable<PaymentHistoryListDB> paymentHistoryDBList = const [],
     Iterable<ContactNumberListDB> contactNumberDBList = const [],
     Iterable<ContactAddressListDB> contactAddressDBList = const [],
   }) {
-    RealmObjectBase.set(this, 'aic', aic);
     RealmObjectBase.set(this, 'firstName', firstName);
     RealmObjectBase.set(this, 'middleName', middleName);
     RealmObjectBase.set(this, 'lastName', lastName);
@@ -70,44 +70,49 @@ class AllocatedAccountDB extends _AllocatedAccountDB
     RealmObjectBase.set(this, 'openingDpd', openingDpd);
     RealmObjectBase.set(this, 'currentDpd', currentDpd);
     RealmObjectBase.set(this, 'ccReferred', ccReferred);
-    RealmObjectBase.set(this, 'lastEmiDate', lastEmiDate);
-    RealmObjectBase.set(this, 'rollBack', rollBack);
-    RealmObjectBase.set(this, 'vehicleRegNumber', vehicleRegNumber);
-    RealmObjectBase.set(this, 'contractStatus', contractStatus);
-    RealmObjectBase.set(this, 'repoStatus', repoStatus);
+    RealmObjectBase.set(this, 'forwardFlow', forwardFlow);
+    RealmObjectBase.set(this, 'syncDate', syncDate);
+    RealmObjectBase.set(this, 'lineOfBusiness', lineOfBusiness);
+    RealmObjectBase.set(this, 'customerName', customerName);
+    RealmObjectBase.set(this, 'totalOverdue', totalOverdue);
+    RealmObjectBase.set(this, 'hpaNumber', hpaNumber);
     RealmObjectBase.set(this, 'brokenPTP', brokenPTP);
     RealmObjectBase.set(this, 'newAllocation', newAllocation);
     RealmObjectBase.set(this, 'followUp', followUp);
     RealmObjectBase.set(this, 'nbd', nbd);
-    RealmObjectBase.set(this, 'fullyPaid', fullyPaid);
-    RealmObjectBase.set(this, 'forwardFlow', forwardFlow);
-    RealmObjectBase.set(this, 'unpaidThisMonth', unpaidThisMonth);
-    RealmObjectBase.set(this, 'normalised', normalised);
-    RealmObjectBase.set(this, 'syncDate', syncDate);
-    RealmObjectBase.set(this, 'lineOfBusiness', lineOfBusiness);
-    RealmObjectBase.set(
-        this, 'preApprovedSettlementOffer', preApprovedSettlementOffer);
-    RealmObjectBase.set(this, 'clusterId', clusterId);
-    RealmObjectBase.set(this, 'customerName', customerName);
-    RealmObjectBase.set(this, 'totalOverdue', totalOverdue);
-    RealmObjectBase.set(this, 'nonStarter', nonStarter);
-    RealmObjectBase.set(this, 'stabilised', stabilised);
+    RealmObjectBase.set(this, 'aic', aic);
     RealmObjectBase.set(this, 'partiallyPaid', partiallyPaid);
+    RealmObjectBase.set(this, 'rollBack', rollBack);
+    RealmObjectBase.set(this, 'stabilised', stabilised);
+    RealmObjectBase.set(this, 'vehicleRegNumber', vehicleRegNumber);
+    RealmObjectBase.set(this, 'supervisorVisitNeeded', supervisorVisitNeeded);
+    RealmObjectBase.set(this, 'contractStatus', contractStatus);
+    RealmObjectBase.set(this, 'customerEmail', customerEmail);
+    RealmObjectBase.set(this, 'repoStatus', repoStatus);
+    RealmObjectBase.set(this, 'nachActive', nachActive);
+    RealmObjectBase.set(this, 'normalised', normalised);
+    RealmObjectBase.set(this, 'fullyPaid', fullyPaid);
+    RealmObjectBase.set(this, 'lastEmiDate', lastEmiDate);
+    RealmObjectBase.set(this, 'unpaidThisMonth', unpaidThisMonth);
     RealmObjectBase.set(this, 'accountStatus', accountStatus);
     RealmObjectBase.set(this, 'lastTwoMonthNoMovement', lastTwoMonthNoMovement);
-    RealmObjectBase.set(this, 'frequency', frequency);
+    RealmObjectBase.set(this, 'clusterId', clusterId);
     RealmObjectBase.set(
         this, 'lastThreeMonthNoMovement', lastThreeMonthNoMovement);
-    RealmObjectBase.set(this, 'customerEmail', customerEmail);
-    RealmObjectBase.set(this, 'supervisorVisitNeeded', supervisorVisitNeeded);
+    RealmObjectBase.set(this, 'frequency', frequency);
+    RealmObjectBase.set(
+        this, 'preApprovedSettlementOffer', preApprovedSettlementOffer);
     RealmObjectBase.set(this, 'ageing', ageing);
     RealmObjectBase.set(this, 'approvedSettlement', approvedSettlement);
-    RealmObjectBase.set(this, 'dDay', dDay);
     RealmObjectBase.set(this, 'legalInitiated', legalInitiated);
-    RealmObjectBase.set(this, 'hpaNumber', hpaNumber);
-    RealmObjectBase.set(this, 'nachActive', nachActive);
+    RealmObjectBase.set(this, 'dDay', dDay);
+    RealmObjectBase.set(this, 'nonStarter', nonStarter);
     RealmObjectBase.set(this, 'openPTP', openPTP);
     RealmObjectBase.set(this, 'monthOnBook36', monthOnBook36);
+    RealmObjectBase.set<RealmList<PaymentHistoryListDB>>(
+        this,
+        'paymentHistoryDBList',
+        RealmList<PaymentHistoryListDB>(paymentHistoryDBList));
     RealmObjectBase.set<RealmList<ContactNumberListDB>>(
         this,
         'contactNumberDBList',
@@ -121,9 +126,12 @@ class AllocatedAccountDB extends _AllocatedAccountDB
   AllocatedAccountDB._();
 
   @override
-  double? get aic => RealmObjectBase.get<double>(this, 'aic') as double?;
+  RealmList<PaymentHistoryListDB> get paymentHistoryDBList =>
+      RealmObjectBase.get<PaymentHistoryListDB>(this, 'paymentHistoryDBList')
+          as RealmList<PaymentHistoryListDB>;
   @override
-  set aic(double? value) => RealmObjectBase.set(this, 'aic', value);
+  set paymentHistoryDBList(covariant RealmList<PaymentHistoryListDB> value) =>
+      throw RealmUnsupportedSetError();
 
   @override
   String get firstName =>
@@ -186,45 +194,44 @@ class AllocatedAccountDB extends _AllocatedAccountDB
   set ccReferred(bool? value) => RealmObjectBase.set(this, 'ccReferred', value);
 
   @override
-  DateTime? get lastEmiDate =>
-      RealmObjectBase.get<DateTime>(this, 'lastEmiDate') as DateTime?;
+  bool? get forwardFlow =>
+      RealmObjectBase.get<bool>(this, 'forwardFlow') as bool?;
   @override
-  set lastEmiDate(DateTime? value) =>
-      RealmObjectBase.set(this, 'lastEmiDate', value);
+  set forwardFlow(bool? value) =>
+      RealmObjectBase.set(this, 'forwardFlow', value);
 
   @override
-  bool? get rollBack => RealmObjectBase.get<bool>(this, 'rollBack') as bool?;
+  DateTime get syncDate =>
+      RealmObjectBase.get<DateTime>(this, 'syncDate') as DateTime;
   @override
-  set rollBack(bool? value) => RealmObjectBase.set(this, 'rollBack', value);
+  set syncDate(DateTime value) => RealmObjectBase.set(this, 'syncDate', value);
 
   @override
-  String? get vehicleRegNumber =>
-      RealmObjectBase.get<String>(this, 'vehicleRegNumber') as String?;
+  String? get lineOfBusiness =>
+      RealmObjectBase.get<String>(this, 'lineOfBusiness') as String?;
   @override
-  set vehicleRegNumber(String? value) =>
-      RealmObjectBase.set(this, 'vehicleRegNumber', value);
+  set lineOfBusiness(String? value) =>
+      RealmObjectBase.set(this, 'lineOfBusiness', value);
 
   @override
-  String? get contractStatus =>
-      RealmObjectBase.get<String>(this, 'contractStatus') as String?;
+  String? get customerName =>
+      RealmObjectBase.get<String>(this, 'customerName') as String?;
   @override
-  set contractStatus(String? value) =>
-      RealmObjectBase.set(this, 'contractStatus', value);
+  set customerName(String? value) =>
+      RealmObjectBase.set(this, 'customerName', value);
 
   @override
-  String? get repoStatus =>
-      RealmObjectBase.get<String>(this, 'repoStatus') as String?;
+  double? get totalOverdue =>
+      RealmObjectBase.get<double>(this, 'totalOverdue') as double?;
   @override
-  set repoStatus(String? value) =>
-      RealmObjectBase.set(this, 'repoStatus', value);
+  set totalOverdue(double? value) =>
+      RealmObjectBase.set(this, 'totalOverdue', value);
 
   @override
-  RealmList<ContactNumberListDB> get contactNumberDBList =>
-      RealmObjectBase.get<ContactNumberListDB>(this, 'contactNumberDBList')
-          as RealmList<ContactNumberListDB>;
+  String get hpaNumber =>
+      RealmObjectBase.get<String>(this, 'hpaNumber') as String;
   @override
-  set contactNumberDBList(covariant RealmList<ContactNumberListDB> value) =>
-      throw RealmUnsupportedSetError();
+  set hpaNumber(String value) => RealmObjectBase.set(this, 'hpaNumber', value);
 
   @override
   bool? get brokenPTP => RealmObjectBase.get<bool>(this, 'brokenPTP') as bool?;
@@ -249,83 +256,21 @@ class AllocatedAccountDB extends _AllocatedAccountDB
   set nbd(bool? value) => RealmObjectBase.set(this, 'nbd', value);
 
   @override
-  bool? get fullyPaid => RealmObjectBase.get<bool>(this, 'fullyPaid') as bool?;
+  double? get aic => RealmObjectBase.get<double>(this, 'aic') as double?;
   @override
-  set fullyPaid(bool? value) => RealmObjectBase.set(this, 'fullyPaid', value);
+  set aic(double? value) => RealmObjectBase.set(this, 'aic', value);
 
   @override
-  bool? get forwardFlow =>
-      RealmObjectBase.get<bool>(this, 'forwardFlow') as bool?;
+  bool? get partiallyPaid =>
+      RealmObjectBase.get<bool>(this, 'partiallyPaid') as bool?;
   @override
-  set forwardFlow(bool? value) =>
-      RealmObjectBase.set(this, 'forwardFlow', value);
+  set partiallyPaid(bool? value) =>
+      RealmObjectBase.set(this, 'partiallyPaid', value);
 
   @override
-  bool? get unpaidThisMonth =>
-      RealmObjectBase.get<bool>(this, 'unpaidThisMonth') as bool?;
+  bool? get rollBack => RealmObjectBase.get<bool>(this, 'rollBack') as bool?;
   @override
-  set unpaidThisMonth(bool? value) =>
-      RealmObjectBase.set(this, 'unpaidThisMonth', value);
-
-  @override
-  bool? get normalised =>
-      RealmObjectBase.get<bool>(this, 'normalised') as bool?;
-  @override
-  set normalised(bool? value) => RealmObjectBase.set(this, 'normalised', value);
-
-  @override
-  DateTime get syncDate =>
-      RealmObjectBase.get<DateTime>(this, 'syncDate') as DateTime;
-  @override
-  set syncDate(DateTime value) => RealmObjectBase.set(this, 'syncDate', value);
-
-  @override
-  String? get lineOfBusiness =>
-      RealmObjectBase.get<String>(this, 'lineOfBusiness') as String?;
-  @override
-  set lineOfBusiness(String? value) =>
-      RealmObjectBase.set(this, 'lineOfBusiness', value);
-
-  @override
-  bool? get preApprovedSettlementOffer =>
-      RealmObjectBase.get<bool>(this, 'preApprovedSettlementOffer') as bool?;
-  @override
-  set preApprovedSettlementOffer(bool? value) =>
-      RealmObjectBase.set(this, 'preApprovedSettlementOffer', value);
-
-  @override
-  String? get clusterId =>
-      RealmObjectBase.get<String>(this, 'clusterId') as String?;
-  @override
-  set clusterId(String? value) => RealmObjectBase.set(this, 'clusterId', value);
-
-  @override
-  String? get customerName =>
-      RealmObjectBase.get<String>(this, 'customerName') as String?;
-  @override
-  set customerName(String? value) =>
-      RealmObjectBase.set(this, 'customerName', value);
-
-  @override
-  double? get totalOverdue =>
-      RealmObjectBase.get<double>(this, 'totalOverdue') as double?;
-  @override
-  set totalOverdue(double? value) =>
-      RealmObjectBase.set(this, 'totalOverdue', value);
-
-  @override
-  bool? get nonStarter =>
-      RealmObjectBase.get<bool>(this, 'nonStarter') as bool?;
-  @override
-  set nonStarter(bool? value) => RealmObjectBase.set(this, 'nonStarter', value);
-
-  @override
-  RealmList<ContactAddressListDB> get contactAddressDBList =>
-      RealmObjectBase.get<ContactAddressListDB>(this, 'contactAddressDBList')
-          as RealmList<ContactAddressListDB>;
-  @override
-  set contactAddressDBList(covariant RealmList<ContactAddressListDB> value) =>
-      throw RealmUnsupportedSetError();
+  set rollBack(bool? value) => RealmObjectBase.set(this, 'rollBack', value);
 
   @override
   bool? get stabilised =>
@@ -334,11 +279,78 @@ class AllocatedAccountDB extends _AllocatedAccountDB
   set stabilised(bool? value) => RealmObjectBase.set(this, 'stabilised', value);
 
   @override
-  bool? get partiallyPaid =>
-      RealmObjectBase.get<bool>(this, 'partiallyPaid') as bool?;
+  String? get vehicleRegNumber =>
+      RealmObjectBase.get<String>(this, 'vehicleRegNumber') as String?;
   @override
-  set partiallyPaid(bool? value) =>
-      RealmObjectBase.set(this, 'partiallyPaid', value);
+  set vehicleRegNumber(String? value) =>
+      RealmObjectBase.set(this, 'vehicleRegNumber', value);
+
+  @override
+  bool? get supervisorVisitNeeded =>
+      RealmObjectBase.get<bool>(this, 'supervisorVisitNeeded') as bool?;
+  @override
+  set supervisorVisitNeeded(bool? value) =>
+      RealmObjectBase.set(this, 'supervisorVisitNeeded', value);
+
+  @override
+  String? get contractStatus =>
+      RealmObjectBase.get<String>(this, 'contractStatus') as String?;
+  @override
+  set contractStatus(String? value) =>
+      RealmObjectBase.set(this, 'contractStatus', value);
+
+  @override
+  String? get customerEmail =>
+      RealmObjectBase.get<String>(this, 'customerEmail') as String?;
+  @override
+  set customerEmail(String? value) =>
+      RealmObjectBase.set(this, 'customerEmail', value);
+
+  @override
+  String? get repoStatus =>
+      RealmObjectBase.get<String>(this, 'repoStatus') as String?;
+  @override
+  set repoStatus(String? value) =>
+      RealmObjectBase.set(this, 'repoStatus', value);
+
+  @override
+  bool? get nachActive =>
+      RealmObjectBase.get<bool>(this, 'nachActive') as bool?;
+  @override
+  set nachActive(bool? value) => RealmObjectBase.set(this, 'nachActive', value);
+
+  @override
+  RealmList<ContactNumberListDB> get contactNumberDBList =>
+      RealmObjectBase.get<ContactNumberListDB>(this, 'contactNumberDBList')
+          as RealmList<ContactNumberListDB>;
+  @override
+  set contactNumberDBList(covariant RealmList<ContactNumberListDB> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
+  bool? get normalised =>
+      RealmObjectBase.get<bool>(this, 'normalised') as bool?;
+  @override
+  set normalised(bool? value) => RealmObjectBase.set(this, 'normalised', value);
+
+  @override
+  bool? get fullyPaid => RealmObjectBase.get<bool>(this, 'fullyPaid') as bool?;
+  @override
+  set fullyPaid(bool? value) => RealmObjectBase.set(this, 'fullyPaid', value);
+
+  @override
+  DateTime? get lastEmiDate =>
+      RealmObjectBase.get<DateTime>(this, 'lastEmiDate') as DateTime?;
+  @override
+  set lastEmiDate(DateTime? value) =>
+      RealmObjectBase.set(this, 'lastEmiDate', value);
+
+  @override
+  bool? get unpaidThisMonth =>
+      RealmObjectBase.get<bool>(this, 'unpaidThisMonth') as bool?;
+  @override
+  set unpaidThisMonth(bool? value) =>
+      RealmObjectBase.set(this, 'unpaidThisMonth', value);
 
   @override
   String get accountStatus =>
@@ -355,10 +367,10 @@ class AllocatedAccountDB extends _AllocatedAccountDB
       RealmObjectBase.set(this, 'lastTwoMonthNoMovement', value);
 
   @override
-  String? get frequency =>
-      RealmObjectBase.get<String>(this, 'frequency') as String?;
+  String? get clusterId =>
+      RealmObjectBase.get<String>(this, 'clusterId') as String?;
   @override
-  set frequency(String? value) => RealmObjectBase.set(this, 'frequency', value);
+  set clusterId(String? value) => RealmObjectBase.set(this, 'clusterId', value);
 
   @override
   bool? get lastThreeMonthNoMovement =>
@@ -368,18 +380,17 @@ class AllocatedAccountDB extends _AllocatedAccountDB
       RealmObjectBase.set(this, 'lastThreeMonthNoMovement', value);
 
   @override
-  String? get customerEmail =>
-      RealmObjectBase.get<String>(this, 'customerEmail') as String?;
+  String? get frequency =>
+      RealmObjectBase.get<String>(this, 'frequency') as String?;
   @override
-  set customerEmail(String? value) =>
-      RealmObjectBase.set(this, 'customerEmail', value);
+  set frequency(String? value) => RealmObjectBase.set(this, 'frequency', value);
 
   @override
-  bool? get supervisorVisitNeeded =>
-      RealmObjectBase.get<bool>(this, 'supervisorVisitNeeded') as bool?;
+  bool? get preApprovedSettlementOffer =>
+      RealmObjectBase.get<bool>(this, 'preApprovedSettlementOffer') as bool?;
   @override
-  set supervisorVisitNeeded(bool? value) =>
-      RealmObjectBase.set(this, 'supervisorVisitNeeded', value);
+  set preApprovedSettlementOffer(bool? value) =>
+      RealmObjectBase.set(this, 'preApprovedSettlementOffer', value);
 
   @override
   int? get ageing => RealmObjectBase.get<int>(this, 'ageing') as int?;
@@ -394,9 +405,12 @@ class AllocatedAccountDB extends _AllocatedAccountDB
       RealmObjectBase.set(this, 'approvedSettlement', value);
 
   @override
-  int? get dDay => RealmObjectBase.get<int>(this, 'dDay') as int?;
+  RealmList<ContactAddressListDB> get contactAddressDBList =>
+      RealmObjectBase.get<ContactAddressListDB>(this, 'contactAddressDBList')
+          as RealmList<ContactAddressListDB>;
   @override
-  set dDay(int? value) => RealmObjectBase.set(this, 'dDay', value);
+  set contactAddressDBList(covariant RealmList<ContactAddressListDB> value) =>
+      throw RealmUnsupportedSetError();
 
   @override
   bool? get legalInitiated =>
@@ -406,16 +420,15 @@ class AllocatedAccountDB extends _AllocatedAccountDB
       RealmObjectBase.set(this, 'legalInitiated', value);
 
   @override
-  String get hpaNumber =>
-      RealmObjectBase.get<String>(this, 'hpaNumber') as String;
+  int? get dDay => RealmObjectBase.get<int>(this, 'dDay') as int?;
   @override
-  set hpaNumber(String value) => RealmObjectBase.set(this, 'hpaNumber', value);
+  set dDay(int? value) => RealmObjectBase.set(this, 'dDay', value);
 
   @override
-  bool? get nachActive =>
-      RealmObjectBase.get<bool>(this, 'nachActive') as bool?;
+  bool? get nonStarter =>
+      RealmObjectBase.get<bool>(this, 'nonStarter') as bool?;
   @override
-  set nachActive(bool? value) => RealmObjectBase.set(this, 'nachActive', value);
+  set nonStarter(bool? value) => RealmObjectBase.set(this, 'nonStarter', value);
 
   @override
   bool? get openPTP => RealmObjectBase.get<bool>(this, 'openPTP') as bool?;
@@ -443,7 +456,9 @@ class AllocatedAccountDB extends _AllocatedAccountDB
     RealmObjectBase.registerFactory(AllocatedAccountDB._);
     return const SchemaObject(
         ObjectType.realmObject, AllocatedAccountDB, 'AllocatedAccountDB', [
-      SchemaProperty('aic', RealmPropertyType.double, optional: true),
+      SchemaProperty('paymentHistoryDBList', RealmPropertyType.object,
+          linkTarget: 'PaymentHistoryListDB',
+          collectionType: RealmCollectionType.list),
       SchemaProperty('firstName', RealmPropertyType.string),
       SchemaProperty('middleName', RealmPropertyType.string, optional: true),
       SchemaProperty('lastName', RealmPropertyType.string),
@@ -454,55 +469,56 @@ class AllocatedAccountDB extends _AllocatedAccountDB
       SchemaProperty('openingDpd', RealmPropertyType.int, optional: true),
       SchemaProperty('currentDpd', RealmPropertyType.int, optional: true),
       SchemaProperty('ccReferred', RealmPropertyType.bool, optional: true),
-      SchemaProperty('lastEmiDate', RealmPropertyType.timestamp,
+      SchemaProperty('forwardFlow', RealmPropertyType.bool, optional: true),
+      SchemaProperty('syncDate', RealmPropertyType.timestamp),
+      SchemaProperty('lineOfBusiness', RealmPropertyType.string,
           optional: true),
-      SchemaProperty('rollBack', RealmPropertyType.bool, optional: true),
-      SchemaProperty('vehicleRegNumber', RealmPropertyType.string,
-          optional: true),
-      SchemaProperty('contractStatus', RealmPropertyType.string,
-          optional: true),
-      SchemaProperty('repoStatus', RealmPropertyType.string, optional: true),
-      SchemaProperty('contactNumberDBList', RealmPropertyType.object,
-          linkTarget: 'ContactNumberListDB',
-          collectionType: RealmCollectionType.list),
+      SchemaProperty('customerName', RealmPropertyType.string, optional: true),
+      SchemaProperty('totalOverdue', RealmPropertyType.double, optional: true),
+      SchemaProperty('hpaNumber', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('brokenPTP', RealmPropertyType.bool, optional: true),
       SchemaProperty('newAllocation', RealmPropertyType.bool, optional: true),
       SchemaProperty('followUp', RealmPropertyType.bool, optional: true),
       SchemaProperty('nbd', RealmPropertyType.bool, optional: true),
-      SchemaProperty('fullyPaid', RealmPropertyType.bool, optional: true),
-      SchemaProperty('forwardFlow', RealmPropertyType.bool, optional: true),
-      SchemaProperty('unpaidThisMonth', RealmPropertyType.bool, optional: true),
-      SchemaProperty('normalised', RealmPropertyType.bool, optional: true),
-      SchemaProperty('syncDate', RealmPropertyType.timestamp),
-      SchemaProperty('lineOfBusiness', RealmPropertyType.string,
-          optional: true),
-      SchemaProperty('preApprovedSettlementOffer', RealmPropertyType.bool,
-          optional: true),
-      SchemaProperty('clusterId', RealmPropertyType.string, optional: true),
-      SchemaProperty('customerName', RealmPropertyType.string, optional: true),
-      SchemaProperty('totalOverdue', RealmPropertyType.double, optional: true),
-      SchemaProperty('nonStarter', RealmPropertyType.bool, optional: true),
-      SchemaProperty('contactAddressDBList', RealmPropertyType.object,
-          linkTarget: 'ContactAddressListDB',
-          collectionType: RealmCollectionType.list),
-      SchemaProperty('stabilised', RealmPropertyType.bool, optional: true),
+      SchemaProperty('aic', RealmPropertyType.double, optional: true),
       SchemaProperty('partiallyPaid', RealmPropertyType.bool, optional: true),
+      SchemaProperty('rollBack', RealmPropertyType.bool, optional: true),
+      SchemaProperty('stabilised', RealmPropertyType.bool, optional: true),
+      SchemaProperty('vehicleRegNumber', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('supervisorVisitNeeded', RealmPropertyType.bool,
+          optional: true),
+      SchemaProperty('contractStatus', RealmPropertyType.string,
+          optional: true),
+      SchemaProperty('customerEmail', RealmPropertyType.string, optional: true),
+      SchemaProperty('repoStatus', RealmPropertyType.string, optional: true),
+      SchemaProperty('nachActive', RealmPropertyType.bool, optional: true),
+      SchemaProperty('contactNumberDBList', RealmPropertyType.object,
+          linkTarget: 'ContactNumberListDB',
+          collectionType: RealmCollectionType.list),
+      SchemaProperty('normalised', RealmPropertyType.bool, optional: true),
+      SchemaProperty('fullyPaid', RealmPropertyType.bool, optional: true),
+      SchemaProperty('lastEmiDate', RealmPropertyType.timestamp,
+          optional: true),
+      SchemaProperty('unpaidThisMonth', RealmPropertyType.bool, optional: true),
       SchemaProperty('accountStatus', RealmPropertyType.string),
       SchemaProperty('lastTwoMonthNoMovement', RealmPropertyType.bool,
           optional: true),
-      SchemaProperty('frequency', RealmPropertyType.string, optional: true),
+      SchemaProperty('clusterId', RealmPropertyType.string, optional: true),
       SchemaProperty('lastThreeMonthNoMovement', RealmPropertyType.bool,
           optional: true),
-      SchemaProperty('customerEmail', RealmPropertyType.string, optional: true),
-      SchemaProperty('supervisorVisitNeeded', RealmPropertyType.bool,
+      SchemaProperty('frequency', RealmPropertyType.string, optional: true),
+      SchemaProperty('preApprovedSettlementOffer', RealmPropertyType.bool,
           optional: true),
       SchemaProperty('ageing', RealmPropertyType.int, optional: true),
       SchemaProperty('approvedSettlement', RealmPropertyType.bool,
           optional: true),
-      SchemaProperty('dDay', RealmPropertyType.int, optional: true),
+      SchemaProperty('contactAddressDBList', RealmPropertyType.object,
+          linkTarget: 'ContactAddressListDB',
+          collectionType: RealmCollectionType.list),
       SchemaProperty('legalInitiated', RealmPropertyType.bool, optional: true),
-      SchemaProperty('hpaNumber', RealmPropertyType.string, primaryKey: true),
-      SchemaProperty('nachActive', RealmPropertyType.bool, optional: true),
+      SchemaProperty('dDay', RealmPropertyType.int, optional: true),
+      SchemaProperty('nonStarter', RealmPropertyType.bool, optional: true),
       SchemaProperty('openPTP', RealmPropertyType.bool, optional: true),
       SchemaProperty('monthOnBook36', RealmPropertyType.bool, optional: true),
     ]);
@@ -675,6 +691,87 @@ class ContactAddressListDB extends _ContactAddressListDB
       SchemaProperty('addressLine3', RealmPropertyType.string, optional: true),
       SchemaProperty('city', RealmPropertyType.string, optional: true),
       SchemaProperty('state', RealmPropertyType.string, optional: true),
+    ]);
+  }
+}
+
+class PaymentHistoryListDB extends _PaymentHistoryListDB
+    with RealmEntity, RealmObjectBase, RealmObject {
+  PaymentHistoryListDB(
+    int? paymentId, {
+    String? receiptNo,
+    String? paymentDate,
+    double? amount,
+    String? paymentMode,
+    String? mobileNo,
+  }) {
+    RealmObjectBase.set(this, 'paymentId', paymentId);
+    RealmObjectBase.set(this, 'receiptNo', receiptNo);
+    RealmObjectBase.set(this, 'paymentDate', paymentDate);
+    RealmObjectBase.set(this, 'amount', amount);
+    RealmObjectBase.set(this, 'paymentMode', paymentMode);
+    RealmObjectBase.set(this, 'mobileNo', mobileNo);
+  }
+
+  PaymentHistoryListDB._();
+
+  @override
+  int? get paymentId => RealmObjectBase.get<int>(this, 'paymentId') as int?;
+  @override
+  set paymentId(int? value) => RealmObjectBase.set(this, 'paymentId', value);
+
+  @override
+  String? get receiptNo =>
+      RealmObjectBase.get<String>(this, 'receiptNo') as String?;
+  @override
+  set receiptNo(String? value) => RealmObjectBase.set(this, 'receiptNo', value);
+
+  @override
+  String? get paymentDate =>
+      RealmObjectBase.get<String>(this, 'paymentDate') as String?;
+  @override
+  set paymentDate(String? value) =>
+      RealmObjectBase.set(this, 'paymentDate', value);
+
+  @override
+  double? get amount => RealmObjectBase.get<double>(this, 'amount') as double?;
+  @override
+  set amount(double? value) => RealmObjectBase.set(this, 'amount', value);
+
+  @override
+  String? get paymentMode =>
+      RealmObjectBase.get<String>(this, 'paymentMode') as String?;
+  @override
+  set paymentMode(String? value) =>
+      RealmObjectBase.set(this, 'paymentMode', value);
+
+  @override
+  String? get mobileNo =>
+      RealmObjectBase.get<String>(this, 'mobileNo') as String?;
+  @override
+  set mobileNo(String? value) => RealmObjectBase.set(this, 'mobileNo', value);
+
+  @override
+  Stream<RealmObjectChanges<PaymentHistoryListDB>> get changes =>
+      RealmObjectBase.getChanges<PaymentHistoryListDB>(this);
+
+  @override
+  PaymentHistoryListDB freeze() =>
+      RealmObjectBase.freezeObject<PaymentHistoryListDB>(this);
+
+  static SchemaObject get schema => _schema ??= _initSchema();
+  static SchemaObject? _schema;
+  static SchemaObject _initSchema() {
+    RealmObjectBase.registerFactory(PaymentHistoryListDB._);
+    return const SchemaObject(
+        ObjectType.realmObject, PaymentHistoryListDB, 'PaymentHistoryListDB', [
+      SchemaProperty('paymentId', RealmPropertyType.int,
+          optional: true, primaryKey: true),
+      SchemaProperty('receiptNo', RealmPropertyType.string, optional: true),
+      SchemaProperty('paymentDate', RealmPropertyType.string, optional: true),
+      SchemaProperty('amount', RealmPropertyType.double, optional: true),
+      SchemaProperty('paymentMode', RealmPropertyType.string, optional: true),
+      SchemaProperty('mobileNo', RealmPropertyType.string, optional: true),
     ]);
   }
 }

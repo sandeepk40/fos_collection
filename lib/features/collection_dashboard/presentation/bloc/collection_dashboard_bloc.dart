@@ -4,8 +4,10 @@ import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";
 
 import "../../../../core/constants/app_strings.dart";
+import "../../../allocated_accountsync/data/datasource/ptp_mom_master_data_db_source_impl.dart";
 import "../../../allocated_accountsync/data/repository_impl/allocated_accountsync_manager_impl.dart";
 import "../../../allocated_accountsync/data/repository_impl/allocated_accountsync_repository_impl.dart";
+import "../../../allocated_accountsync/data/repository_impl/outbound_sync_manager_impl.dart";
 import "../../../allocated_accountsync/data/repository_impl/record_ptp_master_data_repository_impl.dart";
 import "../../../allocated_accountsync/domain/repository/allocated_accountsync_manager.dart";
 import "../../../allocated_accountsync/domain/repository/ptp_mom_master_data_repository.dart";
@@ -20,6 +22,8 @@ class CollectionDashboardBloc
   late NetworkConnectivityInfo connectivityInfo;
   late PTPMOMMasterDataRepository ptpmomMasterDataRepository;
 
+  // late OutboundSyncManager outboundSyncManager;
+
   CollectionDashboardBloc(
       {NetworkConnectivityInfo? connectivityInfo,
       AllocatedAccountSyncManager? accountSyncManager,
@@ -31,18 +35,19 @@ class CollectionDashboardBloc
         AllocatedAccountSyncManagerImpl(
             accountSyncRepository: AllocatedAccountSyncRepositoryImpl(),
             storage: Storage.localManager);
-    this.ptpmomMasterDataRepository =
-        ptpmomMasterDataRepository ?? PTPMOMMasterDataRepositoryImpl();
-
+    this.ptpmomMasterDataRepository = ptpmomMasterDataRepository ??
+        PTPMOMMasterDataRepositoryImpl(
+            dataSource: PTPMOMMasterDataDBSourceImpl());
     on<CollectionDashboardEvent>((event, emit) async {
       if (event is TabChangeEvent) {
         emit(state.copyWith(
-            tabIndex: event.tabIndex,
-            isOffline: await getNetworkStatus()
-        ));
+            tabIndex: event.tabIndex, isOffline: await getNetworkStatus()));
       }
     });
+
     on<StartAccountSyncEvent>((event, emit) async {
+      // sl<IsolateOutboundSyncManager>().executeOutbound();
+
       if (!await this.connectivityInfo.isConnected()) {
         emit(state.copyWith(
             errorMessage: noInternetConnection,
@@ -53,11 +58,12 @@ class CollectionDashboardBloc
       await this.accountSyncManager.startAccountSync();
       await this.ptpmomMasterDataRepository.fetchPtpMomMasterData();
       await this.ptpmomMasterDataRepository.fetchPtpMomConfigurationsData();
+      await this.ptpmomMasterDataRepository.getReceiptNumbers();
       emit(state.copyWith(status: CollectionDashboardStatus.loaded));
     });
   }
 
-  Future<bool> getNetworkStatus() async{
+  Future<bool> getNetworkStatus() async {
     return NetworkConnectivityInfo().isConnected();
   }
 }

@@ -52,6 +52,7 @@ AllocatedAccountModel _$AllocatedAccountModelFromJson(
         Map<String, dynamic> json) =>
     AllocatedAccountModel(
       loanAccountNumber: json['loanAccountNumber'] as String? ?? '',
+      accountType: json['accountType'] as String? ?? '',
       firstName: json['firstName'] as String? ?? '',
       middleName: json['middleName'] as String? ?? '',
       fatherName: json['fatherName'] as String? ?? '',
@@ -70,7 +71,7 @@ AllocatedAccountModel _$AllocatedAccountModelFromJson(
       disposalLossAmount:
           (json['disposalLossAmount'] as num?)?.toDouble() ?? 0.0,
       disposalLossDate: json['disposalLossDate'] as String? ?? '',
-      allocatedUser: json['allocatedUser'] as bool? ?? false,
+      allocatedUser: json['isAllocatedUser'] as bool? ?? false,
       contactNumberList: (json['contactNumber'] as List<dynamic>?)
               ?.map((e) =>
                   ContactNumberListModel.fromJson(e as Map<String, dynamic>))
@@ -82,6 +83,7 @@ Map<String, dynamic> _$AllocatedAccountModelToJson(
         AllocatedAccountModel instance) =>
     <String, dynamic>{
       'loanAccountNumber': instance.loanAccountNumber,
+      'accountType': instance.accountType,
       'firstName': instance.firstName,
       'middleName': instance.middleName,
       'fatherName': instance.fatherName,
@@ -99,7 +101,7 @@ Map<String, dynamic> _$AllocatedAccountModelToJson(
       'currentDPD': instance.currentDPD,
       'accountStatus': instance.accountStatus,
       'disposalLossDate': instance.disposalLossDate,
-      'allocatedUser': instance.allocatedUser,
+      'isAllocatedUser': instance.allocatedUser,
       'contactNumber': instance.contactNumberList,
     };
 

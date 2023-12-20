@@ -4,6 +4,10 @@ import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
 import "../../../allocated_accounts/domain/entities/allocated_account_entity.dart"
     as Account;
+import "../../../allocated_accountsync/data/datasource/ptp_mom_master_data_db_source_impl.dart";
+import "../../../hpa_search/domain/entities/hpa_search_entity.dart";
+import "../../../allocated_accounts/domain/entities/allocated_account_entity.dart"
+    as Account;
 import "../../domain/entities/record_ptp_enums.dart";
 import "../../../../core/constants/app_constants.dart";
 import "package:image_picker/image_picker.dart";
@@ -27,6 +31,8 @@ import "../../data/repository_impl/record_ptp_repository_impl.dart";
 import "../../domain/entities/record_ptp_entity.dart";
 import "../../domain/repositories/record_ptp_repository.dart";
 import 'package:geolocator/geolocator.dart';
+
+import "../../record_ptp_constants.dart";
 part "record_ptp_event.dart";
 
 part "record_ptp_state.dart";
@@ -51,6 +57,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   late RecordPtpRepository recordPtpMomRepository;
   late PTPMOMMasterDataRepository masterDataRepository;
   bool isHpaEnable;
+  HpaSearchAccountEntity? hpaSearchEntity;
   String prefilledHpaNumber;
   RecordPtpEntity recordPtpMomEntity = RecordPtpEntity();
   PtpMomFieldError? fieldError;
@@ -62,8 +69,10 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     RecordPtpRepository? recordPtpMomRepository,
     RecordPtpHpaSearchEntity? hpaNumberSearchEntity,
     bool? isSendPaymentLinkStatus,
+    bool? isCollectPaymentStatus,
     PTPMOMMasterDataRepository? masterDataRepositoryObj,
     this.isHpaEnable = false,
+    this.hpaSearchEntity,
     this.prefilledHpaNumber = "",
   }) : super(RecordPtpDataState(key: UniqueKey())) {
     if (hpaNumberSearchEntity != null) {
@@ -73,9 +82,12 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       recordPtpMomEntity.addressEntities =
           hpaNumberSearchEntity.contactAddressEntity ?? [];
     }
+    recordPtpMomEntity.hpaSearchEntity = hpaSearchEntity;
     recordPtpMomEntity.isSendPaymentLinkStatus = isSendPaymentLinkStatus;
-    masterDataRepository =
-        masterDataRepositoryObj ?? PTPMOMMasterDataRepositoryImpl();
+    recordPtpMomEntity.isCollectPaymentStatus = isCollectPaymentStatus;
+    masterDataRepository = masterDataRepositoryObj ??
+        PTPMOMMasterDataRepositoryImpl(
+            dataSource: PTPMOMMasterDataDBSourceImpl());
     this.recordPtpMomRepository = recordPtpMomRepository ??
         RecordPtpMomRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
@@ -100,6 +112,16 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       recordPtpMomEntity.selectedVehicleSeenOption = "";
       recordPtpMomEntity.dispositionEntities =
           result.data.dispositionDataEntity;
+      if (recordPtpMomEntity.isCollectPaymentStatus ?? false) {
+        recordPtpMomEntity.selectModeOfContact = kVisit;
+        recordPtpMomEntity.isModeOfContactEnable = false;
+        DispositionDataOfflineModelEntity? selectedValue;
+        try {
+          selectedValue = recordPtpMomEntity.dispositionEntities
+              .firstWhere((element) => element.name == kCollectPayment);
+        } catch (_) {}
+        recordPtpMomEntity.selectDispositionEntity = selectedValue;
+      }
       _updateUIBasedOnFields(emit);
     } else if (result is Fail) {
       emit(state.copyWith(showLoader: false));
@@ -120,7 +142,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     }
 
     if (!isHpaEnable && recordPtpMomEntity.hpaNumberEntity == null) {
-      // recordPtpMomEntity.hpaNumberEntity = RecordPtpHpaSearchEntity(hpaNumber: prefilledHpaNumber);
       emit(state.copyWith(showLoader: true));
       await getAccountDetailsApi(prefilledHpaNumber, emit);
       emit(state.copyWith(showLoader: false));
@@ -501,6 +522,14 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     return true;
   }
 
+  bool validateCollectPaymentWithCash() {
+    return (recordPtpMomEntity.selectSubDispositionEntity?.name == kCash &&
+            ((recordPtpMomEntity.hpaNumberEntity?.currentDemand ?? 0) >=
+                RecordPtpConstants.kDailyCashCollectionLimit))
+        ? false
+        : true;
+  }
+
   bool validateInsurancePending() {
     //TODO: Super Visor Visit need to implement
     bool isSubDispositionValid = validateSubDisposition();
@@ -734,11 +763,16 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       case RecordPtpWhichForm.collectPaymentVisit:
         bool isSubDispositionValid = validateSubDisposition();
         bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
+        bool isCollectPaymentCashValid = validateCollectPaymentWithCash();
         if (isHaveYouSeenTheVehicleValid) {
           bool isVehicleValid = validateVehicleWith();
-          return isSubDispositionValid && isVehicleValid;
+          return isSubDispositionValid &&
+              isVehicleValid &&
+              isCollectPaymentCashValid;
         }
-        return isSubDispositionValid && isHaveYouSeenTheVehicleValid;
+        return isSubDispositionValid &&
+            isHaveYouSeenTheVehicleValid &&
+            isCollectPaymentCashValid;
       default:
         break;
     }
@@ -816,6 +850,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       ptpDateList: ptpDateList ?? _getPTPDateList(),
       calenderDate: recordPtpMomEntity.calenderDate,
       isSendPaymentLinkStatus: recordPtpMomEntity.isSendPaymentLinkStatus,
+      isModeOfContactEnable: recordPtpMomEntity.isModeOfContactEnable,
+      isCollectPaymentStatus: recordPtpMomEntity.isCollectPaymentStatus,
     );
   }
 }

@@ -16,7 +16,7 @@ class ContactListBottomSheet extends StatelessWidget {
       this.onCallButtonTap,
       this.selectedContactNumberNotifier,
       this.selectedContactNumber = "",
-      this.id});
+      this.id = ""});
 
   final List<ContactNumberEntity>? contactNumberListEntity;
   final Function(String? selectContact)? onCallButtonTap;
@@ -51,19 +51,20 @@ class ContactListBottomSheet extends StatelessWidget {
                       return Wrap(
                         children: [
                           CustomRadioButton(
-                            actualValue: entity.phoneNumber!,
+                            actualValue: entity.id?.toString() ?? "",
                             label: entity.type == kPrimaryNumber
                                 ? "$kPrimaryContact\n\n${entity.phoneNumber}"
                                 : "$kAlternateContact\n\n${entity.phoneNumber}",
                             fontSize: Constants.kSize18,
-                            group: selectedContactNumber,
+                            group: id ?? "",
                             radioColor:
                                 context.getColor(AppColor.primary_black),
                             textColor: context.getColor(AppColor.primary_black),
                             onPressed: () => {
                               selectedContactNumberNotifier?.value =
-                                  entity.phoneNumber!,
-                              selectedContactNumber = entity.phoneNumber!
+                                  entity.id?.toString() ?? "",
+                              selectedContactNumber = entity.phoneNumber!,
+                              id = entity.id?.toString() ?? ""
                             },
                           ),
                           Visibility(

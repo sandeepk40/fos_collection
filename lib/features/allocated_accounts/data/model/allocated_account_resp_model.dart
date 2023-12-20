@@ -55,6 +55,9 @@ class AllocatedAccountModel {
   @JsonKey(name: "loanAccountNumber", defaultValue: "")
   final String loanAccountNumber;
 
+  @JsonKey(name: "accountType", defaultValue: "")
+  final String accountType;
+
   @JsonKey(name: "firstName", defaultValue: "")
   final String? firstName;
 
@@ -106,7 +109,7 @@ class AllocatedAccountModel {
   @JsonKey(name: "disposalLossDate", defaultValue: "")
   final String? disposalLossDate;
 
-  @JsonKey(name: "allocatedUser", defaultValue: false)
+  @JsonKey(name: "isAllocatedUser", defaultValue: false)
   final bool? allocatedUser;
 
   @JsonKey(name: "contactNumber", defaultValue: [])
@@ -114,6 +117,7 @@ class AllocatedAccountModel {
 
   AllocatedAccountModel(
       {required this.loanAccountNumber,
+      required this.accountType,
       this.firstName,
       this.middleName,
       this.fatherName,

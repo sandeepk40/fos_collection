@@ -1,7 +1,7 @@
 class TransactionType{
 String name;
 String? insurance;
-int value;
+double value;
 
 TransactionType(this.name,this.value, this.insurance);
 }

@@ -1,6 +1,9 @@
 import "dart:convert";
 import "dart:io";
 import "package:flutter/material.dart";
+import "package:fos_collection/core/utils/date_time_helper.dart";
+import "package:storage/storage_manager.dart";
+import "../constants/app_constants.dart";
 import "../constants/app_strings.dart";
 import "../../features/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "package:image_picker/image_picker.dart";
@@ -33,14 +36,35 @@ class CommonUtils {
         return ViewPayInSlipType.all;
       case kCreated:
         return ViewPayInSlipType.created;
-      case kRejected:
-        return ViewPayInSlipType.rejected;
+      // case kRejected:
+      //   return ViewPayInSlipType.rejected;
       case kPending:
         return ViewPayInSlipType.pending;
       case kCompleted:
         return ViewPayInSlipType.completed;
       default:
         return ViewPayInSlipType.all;
+    }
+  }
+
+  static Future<String> getLastSyncDate(Storage localStorage) async {
+    DateTime? lastSyncDate =
+        await localStorage.getItem(key: LocalStorageKey.lastAllocAccSyncDate);
+    if (lastSyncDate != null) {
+      String period = lastSyncDate.hour < 12 ? "AM" : "PM";
+      int hourIn12HourFormat = 0;
+      if (lastSyncDate.hour > 0) {
+        hourIn12HourFormat = lastSyncDate.hour > 12
+            ? lastSyncDate.hour - 12
+            : lastSyncDate.hour == 0
+                ? 12
+                : lastSyncDate.hour;
+      }
+      String formattedHour = hourIn12HourFormat.toString().padLeft(2, "0");
+      String formattedMinute = lastSyncDate.minute.toString().padLeft(2, "0");
+      return "${DateFormat(DateTimeHelper.dateFormat_ddMMMyyyy).format(lastSyncDate)} | $formattedHour:$formattedMinute $period";
+    } else {
+      return "";
     }
   }
 

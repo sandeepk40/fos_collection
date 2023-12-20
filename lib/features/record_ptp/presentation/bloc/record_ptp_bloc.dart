@@ -400,7 +400,12 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       Success<RecordPtpResponseModel> result) {
     Map<String, dynamic> map = _getDialogData(
         recordPtpMomEntity.selectDispositionEntity?.name,
-        recordPtpMomEntity.date);
+        recordPtpMomEntity.hpaNumberEntity?.lineOfBusiness == kBFE
+            ? DateTimeHelper.changeDateFormatRecordPtpPopup(
+                DateTimeHelper.getDateFromString(
+                    recordPtpMomEntity.calenderDate))
+            : DateTimeHelper.changeDateFormatRecordPtpPopup(
+                recordPtpMomEntity.date));
 
     emit(state.copyWith(
       showLoader: false,
@@ -410,9 +415,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   }
 
   Map<String, dynamic> _getDialogData(
-      String? dispositionName, DateTime? selectedDate) {
-    String? selectedDateString =
-        DateTimeHelper.changeDateFormatRecordPtpPopup(selectedDate);
+      String? dispositionName, String? selectedDateString) {
     Map<String, dynamic> dialogDetailsMap = {};
     switch (dispositionName) {
       case kPromiseToPay:

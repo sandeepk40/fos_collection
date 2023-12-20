@@ -10,6 +10,10 @@ import "../../../../core/utils/network_helper.dart";
 import "../../../../network/network_service.dart";
 import "../../../account_details/data/datasource/remote/account_details_api.dart";
 import "package:network/repository/models/result.dart";
+import "../../../allocated_accountsync/data/datasource/ptp_mom_master_data_api.dart";
+import "../../../allocated_accountsync/data/datasource/ptp_mom_master_data_db_source_impl.dart";
+import "../../../allocated_accountsync/data/repository_impl/record_ptp_master_data_repository_impl.dart";
+import "../../../allocated_accountsync/domain/repository/ptp_mom_master_data_repository.dart";
 import "../../../record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "../../../record_ptp/data/model/record_ptp_idempotent_res_model.dart";
 import "../../domain/entities/collect_payment_entity.dart";
@@ -25,17 +29,23 @@ class PaymentRepositoryImpl extends PaymentRepository {
   late RecordPtpApi _recordPtpApi;
   late CollectPaymentApi _paymentApi;
   late MasterDatabaseConnector _masterDatabaseConnector;
+  late PTPMOMMasterDataRepository masterDataRepository;
 
   PaymentRepositoryImpl({
     required this.networkInfo,
     RecordPtpApi? recordPtpApi,
     CollectPaymentApi? paymentApi,
     MasterDatabaseConnector? masterDatabaseConnector,
+    PTPMOMMasterDataRepository? masterDataRepository,
   }) {
     _recordPtpApi = recordPtpApi ?? RecordPtpApi(CollectionNetworkClient().dio);
     _paymentApi = paymentApi ?? CollectPaymentApi(DioHelper.getDioClient());
     _masterDatabaseConnector = masterDatabaseConnector ??
         MasterDatabaseConnectorImpl(buildNumber: databaseSchemaVersion);
+
+    this.masterDataRepository = masterDataRepository ??
+        PTPMOMMasterDataRepositoryImpl(
+            dataSource: PTPMOMMasterDataDBSourceImpl());
   }
 
   @override
@@ -61,11 +71,21 @@ class PaymentRepositoryImpl extends PaymentRepository {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
+      Result receiptNumberResult = await masterDataRepository
+          .getReceiptNumbers(
+              accountType: collectionPaymentEntity
+                  .recordPtpEntity.hpaSearchEntity?.accountType);
+      if (receiptNumberResult is Success<String>) {
+        collectionPaymentEntity.paymentReceiptNumber = receiptNumberResult.data;
+      } else if (receiptNumberResult is Fail) {
+        return Result.failure(ErrorResponse(receiptNumberResult.errorCode ?? "",
+            [receiptNumberResult.errorMessage ?? ""]));
+      }
 
       int? idempotentId;
       RecordPtpIdempotentIdResponseModel idempotentIdResponseModel =
-      await _recordPtpApi.createRecordPtpUniqueIdempotentId(
-          requestType: "disposition");
+          await _recordPtpApi.createRecordPtpUniqueIdempotentId(
+              requestType: "disposition");
       switch (checkResponseStatus(
           idempotentIdResponseModel.status?.toLowerCase() ?? "")) {
         case APIStatus.success:
@@ -78,9 +98,12 @@ class PaymentRepositoryImpl extends PaymentRepository {
       CollectPaymentResponseModel response = await _paymentApi.submitPayment(
           idempotencyId: idempotentId,
           requestValues:
-          CollectPaymentRequestMapper.toJson(collectionPaymentEntity));
+              CollectPaymentRequestMapper.toJson(collectionPaymentEntity));
       switch (checkResponseStatus(response.status.toLowerCase() ?? "")) {
         case APIStatus.success:
+          await masterDataRepository.updateReceiptNumbersAssigned(
+              receiptNumber:
+                  collectionPaymentEntity.paymentReceiptNumber ?? "");
           return Result.success(response);
         case APIStatus.failure:
           List<String> messages = [];

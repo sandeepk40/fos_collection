@@ -33,12 +33,10 @@ class CollectPaymentBloc
   late CollectionPaymentEntity paymentEntity;
 
   late PaymentRepository paymentRepository;
-  late PTPMOMMasterDataRepository masterDataRepository;
   bool isValidIfsc = false;
 
   CollectPaymentBloc(RecordPtpEntity recordPtpMomEntity,
       {RecordPtpRepository? recordPtpMomRepository,
-      PTPMOMMasterDataRepository? masterDataRepository,
       PaymentRepository? paymentRepository})
       : super(CollectPaymentDataState()) {
     paymentEntity =
@@ -56,9 +54,6 @@ class CollectPaymentBloc
           networkInfo: NetworkConnectivityInfo(),
           paymentApi: CollectPaymentApi(CollectionNetworkClient().dio),
         );
-    this.masterDataRepository = masterDataRepository ??
-        PTPMOMMasterDataRepositoryImpl(
-            dataSource: PTPMOMMasterDataDBSourceImpl());
   }
 
   FutureOr<void> _infoButtonClicked(PaymentOverDueInfoTappedEvent event,
@@ -95,23 +90,12 @@ class CollectPaymentBloc
   FutureOr<void> _submitCollectPayment(SubmitCollectPaymentEvent event,
       Emitter<CollectPaymentDataState> emit) async {
     emit(state.copyWith(showLoader: true, succesAlert: false, showMessage: ""));
-    Result<String> receiptNumberResult =
-        await masterDataRepository.getReceiptNumbers(
-            accountType:
-                paymentEntity.recordPtpEntity.hpaSearchEntity?.accountType);
-    if (receiptNumberResult is Success<String>) {
-      paymentEntity.paymentReceiptNumber = receiptNumberResult.data;
-      final Result<CollectPaymentResponseModel> result =
-          await paymentRepository.submitCollectPayment(paymentEntity);
-      if (result is Success<CollectPaymentResponseModel>) {
-        await masterDataRepository.updateReceiptNumbersAssigned(
-            receiptNumber: paymentEntity.paymentReceiptNumber ?? "");
-        handleCollectPaymentSuccess(emit, result.data);
-      } else if (result is Fail) {
-        handleCollectPaymentFailure(emit, result as Fail);
-      }
-    } else if (receiptNumberResult is Fail) {
-      handleCollectPaymentFailure(emit, receiptNumberResult as Fail);
+    final Result<CollectPaymentResponseModel> result =
+        await paymentRepository.submitCollectPayment(paymentEntity);
+    if (result is Success<CollectPaymentResponseModel>) {
+      handleCollectPaymentSuccess(emit, result.data);
+    } else if (result is Fail) {
+      handleCollectPaymentFailure(emit, result as Fail);
     }
   }
 

@@ -18,7 +18,7 @@ class CollectPaymentDB extends _CollectPaymentDB
     double? amountToBeReturned,
     String? accountHolderName,
     String? accountNumber,
-    int? chequeNumber,
+    String? chequeNumber,
     String? chequeDate,
     String? ifscCode,
     String? bankName,
@@ -136,10 +136,10 @@ class CollectPaymentDB extends _CollectPaymentDB
       RealmObjectBase.set(this, 'accountNumber', value);
 
   @override
-  int? get chequeNumber =>
-      RealmObjectBase.get<int>(this, 'chequeNumber') as int?;
+  String? get chequeNumber =>
+      RealmObjectBase.get<String>(this, 'chequeNumber') as String?;
   @override
-  set chequeNumber(int? value) =>
+  set chequeNumber(String? value) =>
       RealmObjectBase.set(this, 'chequeNumber', value);
 
   @override
@@ -228,7 +228,7 @@ class CollectPaymentDB extends _CollectPaymentDB
       SchemaProperty('accountHolderName', RealmPropertyType.string,
           optional: true),
       SchemaProperty('accountNumber', RealmPropertyType.string, optional: true),
-      SchemaProperty('chequeNumber', RealmPropertyType.int, optional: true),
+      SchemaProperty('chequeNumber', RealmPropertyType.string, optional: true),
       SchemaProperty('chequeDate', RealmPropertyType.string, optional: true),
       SchemaProperty('ifscCode', RealmPropertyType.string, optional: true),
       SchemaProperty('bankName', RealmPropertyType.string, optional: true),
@@ -311,7 +311,7 @@ class CollectPaymentDenominationDB extends _CollectPaymentDenominationDB
     with RealmEntity, RealmObjectBase, RealmObject {
   CollectPaymentDenominationDB(
     ObjectId id,
-    int denominationValue,
+    double denominationValue,
     int quantity,
     double amount,
   ) {
@@ -329,10 +329,10 @@ class CollectPaymentDenominationDB extends _CollectPaymentDenominationDB
   set id(ObjectId value) => RealmObjectBase.set(this, 'id', value);
 
   @override
-  int get denominationValue =>
-      RealmObjectBase.get<int>(this, 'denominationValue') as int;
+  double get denominationValue =>
+      RealmObjectBase.get<double>(this, 'denominationValue') as double;
   @override
-  set denominationValue(int value) =>
+  set denominationValue(double value) =>
       RealmObjectBase.set(this, 'denominationValue', value);
 
   @override
@@ -360,7 +360,7 @@ class CollectPaymentDenominationDB extends _CollectPaymentDenominationDB
     return const SchemaObject(ObjectType.realmObject,
         CollectPaymentDenominationDB, 'CollectPaymentDenominationDB', [
       SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
-      SchemaProperty('denominationValue', RealmPropertyType.int),
+      SchemaProperty('denominationValue', RealmPropertyType.double),
       SchemaProperty('quantity', RealmPropertyType.int),
       SchemaProperty('amount', RealmPropertyType.double),
     ]);

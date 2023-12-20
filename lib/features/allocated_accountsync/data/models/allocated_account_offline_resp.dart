@@ -220,6 +220,9 @@ class AllocatedAccountOfflineModel {
   @JsonKey(name: "contactAddress", defaultValue: [])
   final List<ContactAddressListModel>? contactAddressList;
 
+  @JsonKey(name: "paymentHistory",defaultValue: [])
+  late List<PaymentHistoryOfflineModel>? paymentHistory;
+
   AllocatedAccountOfflineModel(
       {required this.firstName,
       this.middleName,
@@ -276,7 +279,8 @@ class AllocatedAccountOfflineModel {
       this.repoStatus,
       this.totalOverdue,
       this.contactNumberList,
-      this.contactAddressList});
+      this.contactAddressList,
+      this.paymentHistory});
 
   factory AllocatedAccountOfflineModel.fromJson(Map<String, dynamic> json) =>
       _$AllocatedAccountOfflineModelFromJson(json);
@@ -347,4 +351,38 @@ class ContactAddressListModel {
       _$ContactAddressListModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$ContactAddressListModelToJson(this);
+}
+
+
+@JsonSerializable()
+class PaymentHistoryOfflineModel {
+  @JsonKey(name: "paymentId", defaultValue: 0)
+  late int? paymentId;
+
+  @JsonKey(name: "receiptNo", defaultValue: "")
+  late String? receiptNo;
+
+  @JsonKey(name: "amount", defaultValue: 0.00)
+  late double? amount;
+
+  @JsonKey(name: "date", defaultValue: "")
+  late String? paymentDate;
+
+  @JsonKey(name: "mode", defaultValue: "")
+  late String? paymentMode;
+
+  @JsonKey(name: "mobileNumber", defaultValue: "")
+  late String? mobileNo;
+
+  PaymentHistoryOfflineModel(
+      {this.receiptNo,
+        this.paymentMode,
+        this.mobileNo,
+        this.amount,
+        this.paymentDate});
+
+  factory PaymentHistoryOfflineModel.fromJson(Map<String, dynamic> json) =>
+      _$PaymentHistoryOfflineModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$PaymentHistoryOfflineModelToJson(this);
 }

@@ -18,7 +18,8 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
           [
             AllocatedAccountDB.schema,
             ContactNumberListDB.schema,
-            ContactAddressListDB.schema
+            ContactAddressListDB.schema,
+            PaymentHistoryListDB.schema
           ],
           schemaVersion: databaseSchemaVersion,
         ));
@@ -26,7 +27,7 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
 
   @override
   bool storeAllocatedAccounts(List<AllocatedAccountDB> accounts) {
-    if(accounts.isEmpty){
+    if (accounts.isEmpty) {
       return false;
     }
 

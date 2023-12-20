@@ -23,6 +23,7 @@ class CollectionPaymentEntity extends Equatable {
   String? ifsc;
   String? bankName;
   String? branchName;
+  String? contactNumber;
   bool? isSubmit = false;
   RecordPtpEntity recordPtpEntity;
   CollectionPaymentFieldError? collectionPaymentFieldError;
@@ -46,6 +47,7 @@ class CollectionPaymentEntity extends Equatable {
       this.chequeNumber = "",
       this.calenderDate = "",
       this.ifsc = "",
+      this.contactNumber,
       this.collectionPaymentFieldError});
 
   CollectionPaymentEntity copyWith(
@@ -66,6 +68,7 @@ class CollectionPaymentEntity extends Equatable {
     String? calenderDate,
     String? paymentReceiptNumber,
     String? ifsc,
+    String? contactNumber,
     bool? isSubmit,
   ) {
     return CollectionPaymentEntity(
@@ -84,6 +87,7 @@ class CollectionPaymentEntity extends Equatable {
       ddNumber: ddNumber ?? this.ddNumber,
       chequeNumber: chequeNumber ?? this.chequeNumber,
       ifsc: ifsc ?? this.ifsc,
+      contactNumber: contactNumber ?? this.contactNumber,
       recordPtpEntity: this.recordPtpEntity,
     );
   }
@@ -105,6 +109,7 @@ class CollectionPaymentEntity extends Equatable {
         calenderDate,
         ifsc,
         paymentReceiptNumber,
+        contactNumber,
       ];
 }
 

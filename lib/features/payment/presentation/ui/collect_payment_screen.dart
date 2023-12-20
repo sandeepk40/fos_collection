@@ -20,8 +20,12 @@ import "package:localization/localization.dart";
 import "../../../../core/components/search_widget_component.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
+import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/utils/common_utils.dart";
+import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../../record_ptp/domain/entities/record_ptp_entity.dart";
+import "../../../record_ptp/presentation/ui/components/fc_contact_mobile_widget.dart";
+import "../../../record_ptp/presentation/ui/components/fc_text_field_widget.dart";
 import "../../../record_ptp/presentation/ui/payment_link_screen.dart";
 import "../../../widgets/custom_dialog_box_widget.dart";
 import "../../domain/entities/collect_payment_entity.dart";
@@ -164,7 +168,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
           },
           builder: (context, state) {
             overdueAmountController.text = state.paymentEntity?.recordPtpEntity
-                    .hpaNumberEntity?.overDueAmount ??
+                    .hpaNumberEntity?.overdueDemand?.toString() ??
                 "0";
             notesAndCoinsCollectController.text =
                 "${state.paymentEntity?.totalNoteAndCoins ?? 0}";
@@ -223,7 +227,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                     textEditingController:
                                     overdueAmountController,
                                     inputText: state.paymentEntity?.recordPtpEntity
-                                        .hpaNumberEntity?.overDueAmount ??
+                                        .hpaNumberEntity?.overdueDemand.toString() ??
                                         "",
                                     readOnly: true,
                                     editEnabled: false,
@@ -265,15 +269,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                   isMandatory: true,
                                   onDropDownSelection: (p0) {},
                                 ),
-                                DropdownWidget(
-                                  dropdownItems: [state.paymentEntity?.recordPtpEntity.contactEntities.first.phoneNumber ?? ""],
-                                  selectedItem: state.paymentEntity?.recordPtpEntity.contactEntities.first.phoneNumber ?? "",
-                                  labelText: kMobileNo,
-                                  jsonKey: "FC_MobileNo",
-                                  isEditable: false,
-                                  isMandatory: true,
-                                  onDropDownSelection: (p0) {},
-                                ),
+                                ContactNumberWidget(state: state),
                                 Padding(
                                     padding:
                                         EdgeInsets.all(Constants.kPadding10)),
@@ -801,6 +797,71 @@ class _OutlinedTextFieldWidgetWithLoaderState
           : const IgnorePointer(),
       hintText: "",
       textEditingController: ifscTextController,
+    );
+  }
+}
+
+class ContactNumberWidget extends StatelessWidget {
+  ContactNumberWidget({super.key, required this.state});
+
+  final TextEditingController chooseContactTextController =
+  TextEditingController();
+  final CollectPaymentDataState state;
+
+  @override
+  Widget build(BuildContext context) {
+    chooseContactTextController.text =
+        state.paymentEntity?.contactNumber ?? kChooseContactNumber;
+
+    return GestureDetector(
+      onTap: () {
+        _showBottomSheetContact(context, state.paymentEntity?.recordPtpEntity?.contactEntities ?? []);
+      },
+      child: FcTextField(
+        isMandatory: true,
+        labelText: kChooseContactNumber,
+        hintText: "",
+        readOnly: true,
+        disabledBackgroundWhite: true,
+        editEnabled: false,
+        textEditingController: chooseContactTextController,
+        trailingIcon: IconButton(
+          icon: Icon(
+            FOSIcons.drop_down_down_arrow,
+            size: Constants.kSize16,
+            color: context.getColor(AppColor.primary_dark_grey),
+            semanticLabel: AllocatedAccountsConstants.kMenuIconLabel,
+          ),
+          onPressed: () {},
+        ),
+      ),
+    );
+  }
+
+  void _showBottomSheetContact(
+      BuildContext buildContext, List<ContactNumberEntity> listContactsEntity) {
+    showModalBottomSheet(
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(Constants.kSize16),
+            topRight: Radius.circular(Constants.kSize16)),
+      ),
+      useSafeArea: true,
+      isScrollControlled: true,
+      context: buildContext,
+      builder: (context) {
+        return FcContactMobileWidget(
+          listContactEntity: listContactsEntity,
+          onTapContactItem: (contactNumberEntity) {
+            buildContext.read<CollectPaymentBloc>().add(
+              CollectPaymentFieldChangeEvent(
+                selectField: CollectPaymentEnum.contact,
+                contactNumberEntity: contactNumberEntity,
+              ),
+            );
+          },
+        );
+      },
     );
   }
 }

@@ -64,13 +64,15 @@ class PaymentHistoryItemEntity extends Equatable {
   double? amount;
   String? paymentMode;
   String? mobileNo;
+  int? paymentId;
 
   PaymentHistoryItemEntity(
       {this.receiptNo,
       this.paymentDate,
       this.amount,
       this.paymentMode,
-      this.mobileNo});
+      this.mobileNo,
+      this.paymentId});
 
   PaymentHistoryItemEntity copyWith() {
     return PaymentHistoryItemEntity(
@@ -78,10 +80,11 @@ class PaymentHistoryItemEntity extends Equatable {
         amount: amount,
         paymentMode: paymentMode,
         paymentDate: paymentDate,
-        receiptNo: receiptNo);
+        receiptNo: receiptNo,
+        paymentId: paymentId);
   }
 
   @override
   List<Object?> get props =>
-      [mobileNo, amount, paymentMode, paymentDate, receiptNo];
+      [mobileNo, amount, paymentMode, paymentDate, receiptNo,paymentId];
 }

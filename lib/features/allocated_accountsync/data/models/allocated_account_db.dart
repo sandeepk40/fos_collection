@@ -55,6 +55,7 @@ class _AllocatedAccountDB {
   late double? totalOverdue;
   late List<_ContactNumberListDB> contactNumberDBList;
   late List<_ContactAddressListDB> contactAddressDBList;
+  late List<_PaymentHistoryListDB> paymentHistoryDBList;
 }
 
 @RealmModel()
@@ -78,4 +79,15 @@ class _ContactAddressListDB {
   late String? addressLine3;
   late String? city;
   late String? state;
+}
+
+@RealmModel()
+class _PaymentHistoryListDB {
+  @PrimaryKey()
+  late int? paymentId;
+  late String? receiptNo;
+  late String? paymentDate;
+  late double? amount;
+  late String? paymentMode;
+  late String? mobileNo;
 }

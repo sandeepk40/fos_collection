@@ -17,7 +17,7 @@ class AcknowledgementSlipImageWidget extends StatelessWidget {
         title: kAcknowledgementSlip,
         subTitle: "",
         toolTiptext: kAcknowledgementSlipTooltip,
-        imageList: [],
+        imageList: selectedAcknowledgementSlipImages,
         isImageMandatory: true,
         onCaptureSuccess: (imageList) {
           selectedAcknowledgementSlipImages.add(imageList.first);

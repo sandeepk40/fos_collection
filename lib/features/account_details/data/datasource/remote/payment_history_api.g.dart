@@ -34,7 +34,7 @@ class _PaymentHistoryApi implements PaymentHistoryApi {
     )
             .compose(
               _dio.options,
-              'collections/v1/payment/paymenthistory',
+              'payment/paymenthistory',
               queryParameters: queryParameters,
               data: _data,
             )

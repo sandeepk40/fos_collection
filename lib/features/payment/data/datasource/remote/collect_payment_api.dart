@@ -9,7 +9,7 @@ part "collect_payment_api.g.dart";
 abstract class CollectPaymentApi {
   factory CollectPaymentApi(Dio dio) = _CollectPaymentApi;
 
-  @POST("collections/v1/payment/submitpayment")
+  @POST("payment/submitpayment")
   Future<CollectPaymentResponseModel> submitPayment({
     @Header("idempotencyId") required int idempotencyId,
     @Body() required Map<String, dynamic> requestValues,

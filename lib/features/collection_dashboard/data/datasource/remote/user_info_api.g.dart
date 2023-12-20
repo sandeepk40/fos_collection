@@ -32,7 +32,7 @@ class _UserInfoApi implements UserInfoApi {
     )
             .compose(
               _dio.options,
-              'collections/v1/users/user',
+              'users/user',
               queryParameters: queryParameters,
               data: _data,
             )

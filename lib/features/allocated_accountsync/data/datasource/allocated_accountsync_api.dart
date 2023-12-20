@@ -9,7 +9,7 @@ part "allocated_accountsync_api.g.dart";
 abstract class AllocatedAccountSyncApi {
   factory AllocatedAccountSyncApi(Dio dio) = _AllocatedAccountSyncApi;
 
-  @GET("collections/v1/account/allocatedaccountsforoffline")
+  @GET("account/allocatedaccountsforoffline")
   Future<AllocatedAccountOfflineResp> fetchAllocatedAccountsForOffline(
     @Query("lastSynchDate") String? lastSyncDate,
     @Query("pageNumber") int? pageNumber,

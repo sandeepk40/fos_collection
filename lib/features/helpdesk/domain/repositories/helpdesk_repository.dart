@@ -1,0 +1,9 @@
+import "package:database/master/tables/bank_master.dart";
+import "package:network/repository/models/result.dart";
+import "../../data/model/collect_payment_res_model.dart";
+import "../entities/collect_payment_entity.dart";
+
+abstract class HelpdeskRepository {
+  Future<Result<HelpDeskCreateTicketResponseModel>> createTicket(
+      HelpdeskCreateTicketRequestModel helpdeskCreateTicketRequestModel);
+}

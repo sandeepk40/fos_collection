@@ -46,13 +46,19 @@ class AccountDetailsAccordionsWidget extends StatelessWidget {
             accordionIndex: index,
             accordionType: entity.accordionsEntity![index].accordionType));
       },
-      isEnable: accordions[index].isEnable && !(entity.isOffline ?? false),
+      isEnable: accordions[index].isEnable &&
+          (!(entity.isOffline ?? false) || isEnableOffline(entity, index)),
       title: accordions[index].title,
       content: accordionItemContent(index, entity),
       isExpanded: accordions[index].isExpanded,
       contentHeight:
           setContentHeight(entity.accordionsEntity![index].accordionType),
     );
+  }
+
+  bool isEnableOffline(AccountDetailsEntity entity, int index) {
+    return entity.accordionsEntity![index].accordionType ==
+        AccAccordionType.paymentHistory;
   }
 
   Widget accordionItemContent(int index, AccountDetailsEntity entity) {

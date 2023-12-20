@@ -1,14 +1,10 @@
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
-import "package:dls/colors/app_color.dart";
-import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 import "../../core/constants/app_colors.dart";
-import "../../core/constants/app_constants.dart";
-import "../../core/utils/date_time_helper.dart";
+import "../../core/utils/common_utils.dart";
 import "../allocated_accounts/allocated_accounts_constants.dart";
-import "package:intl/intl.dart";
 import "package:storage/storage_manager.dart";
 
 class OfflineWidget extends StatelessWidget {
@@ -44,7 +40,7 @@ class OfflineWidget extends StatelessWidget {
                     ),
                     const SizedBox(height: Constants.kSize5),
                     FutureBuilder<String>(
-                      future: getLastSyncDate(),
+                      future: CommonUtils.getLastSyncDate(localStorage),
                       builder: (context, snapshot) {
                         if (snapshot.connectionState ==
                             ConnectionState.waiting) {
@@ -67,13 +63,5 @@ class OfflineWidget extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  Future<String> getLastSyncDate() async {
-    DateTime? lastSyncDate =
-        await localStorage.getItem(key: LocalStorageKey.lastAllocAccSyncDate);
-    return lastSyncDate != null
-        ? DateFormat(DateTimeHelper.dateFormat_ddMMMyyyy).format(lastSyncDate)
-        : "";
   }
 }

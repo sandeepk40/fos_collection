@@ -13,7 +13,7 @@ class CollectionPaymentEntity extends Equatable {
   double? totalReceivedAmount = 0;
   String? paymentReceiptNumber = "";
   double? totalTransactionAmount = 0;
-  String? amountToBeRefunded = "0";
+  double? amountToBeReturned = 0;
   String? accountHolderName;
   String? accountNumber;
   String confirmAccountNumber;
@@ -23,6 +23,7 @@ class CollectionPaymentEntity extends Equatable {
   String? ifsc;
   String? bankName;
   String? branchName;
+  String? contactNumber;
   bool? isSubmit = false;
   RecordPtpEntity recordPtpEntity;
   CollectionPaymentFieldError? collectionPaymentFieldError;
@@ -33,7 +34,7 @@ class CollectionPaymentEntity extends Equatable {
       this.totalNoteAndCoins = 0,
       this.totalReceivedAmount = 0,
       this.totalTransactionAmount = 0,
-      this.amountToBeRefunded,
+      this.amountToBeReturned,
       this.paymentReceiptNumber,
       this.isSubmit,
       required this.recordPtpEntity,
@@ -46,6 +47,7 @@ class CollectionPaymentEntity extends Equatable {
       this.chequeNumber = "",
       this.calenderDate = "",
       this.ifsc = "",
+      this.contactNumber,
       this.collectionPaymentFieldError});
 
   CollectionPaymentEntity copyWith(
@@ -57,7 +59,7 @@ class CollectionPaymentEntity extends Equatable {
     int? totalNoteAndCoins,
     double? totalReceivedAmount,
     double? totalTransactionAmount,
-    String? amountToBeRefunded,
+    double? amountToBeReturned,
     String? accountHolderName,
     String? accountNumber,
     String? confirmAccountNumber,
@@ -66,6 +68,7 @@ class CollectionPaymentEntity extends Equatable {
     String? calenderDate,
     String? paymentReceiptNumber,
     String? ifsc,
+    String? contactNumber,
     bool? isSubmit,
   ) {
     return CollectionPaymentEntity(
@@ -76,7 +79,7 @@ class CollectionPaymentEntity extends Equatable {
       totalReceivedAmount: totalReceivedAmount ?? this.totalReceivedAmount,
       totalTransactionAmount:
           totalTransactionAmount ?? this.totalTransactionAmount,
-      amountToBeRefunded: amountToBeRefunded ?? this.amountToBeRefunded,
+      amountToBeReturned: amountToBeReturned ?? this.amountToBeReturned,
       isSubmit: isSubmit ?? this.isSubmit,
       accountHolderName: accountHolderName ?? this.accountHolderName,
       accountNumber: accountNumber ?? this.accountNumber,
@@ -84,6 +87,7 @@ class CollectionPaymentEntity extends Equatable {
       ddNumber: ddNumber ?? this.ddNumber,
       chequeNumber: chequeNumber ?? this.chequeNumber,
       ifsc: ifsc ?? this.ifsc,
+      contactNumber: contactNumber ?? this.contactNumber,
       recordPtpEntity: this.recordPtpEntity,
     );
   }
@@ -95,7 +99,7 @@ class CollectionPaymentEntity extends Equatable {
         totalNoteAndCoins,
         totalReceivedAmount,
         totalTransactionAmount,
-        amountToBeRefunded,
+        amountToBeReturned,
         isSubmit,
         accountHolderName,
         accountNumber,
@@ -105,6 +109,7 @@ class CollectionPaymentEntity extends Equatable {
         calenderDate,
         ifsc,
         paymentReceiptNumber,
+        contactNumber,
       ];
 }
 

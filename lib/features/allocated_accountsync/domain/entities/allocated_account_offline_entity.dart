@@ -2,6 +2,7 @@ import "package:equatable/equatable.dart";
 
 import "../../../../core/collection_enums.dart";
 import "../../../../core/entity/contact_number_entity.dart";
+import "../../../account_details/domain/entities/payment_history_entity.dart";
 
 class AllocatedAccountOfflineDataEntity with EquatableMixin {
   final List<AllocatedAccountOfflineEntity?>? allocatedAccounts;
@@ -91,6 +92,7 @@ class AllocatedAccountOfflineEntity with EquatableMixin {
   final double? totalOverdue;
   final List<ContactNumberEntity>? contactNumberEntityList;
   final List<ContactAddressEntity>? contactAddressEntityList;
+  final List<PaymentHistoryItemEntity>? paymentHistoryItemEntityList;
 
   AllocatedAccountOfflineEntity(
       {this.firstName,
@@ -145,7 +147,8 @@ class AllocatedAccountOfflineEntity with EquatableMixin {
       this.repoStatus,
       this.totalOverdue,
       this.contactNumberEntityList,
-      this.contactAddressEntityList});
+      this.contactAddressEntityList,
+      this.paymentHistoryItemEntityList});
 
   @override
   List<Object?> get props => [loanAccountNumber];

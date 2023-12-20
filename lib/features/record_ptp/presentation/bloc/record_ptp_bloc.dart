@@ -32,6 +32,7 @@ import "../../domain/entities/record_ptp_entity.dart";
 import "../../domain/repositories/record_ptp_repository.dart";
 import 'package:geolocator/geolocator.dart';
 
+import "../../record_ptp_constants.dart";
 part "record_ptp_event.dart";
 
 part "record_ptp_state.dart";
@@ -141,7 +142,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     }
 
     if (!isHpaEnable && recordPtpMomEntity.hpaNumberEntity == null) {
-      // recordPtpMomEntity.hpaNumberEntity = RecordPtpHpaSearchEntity(hpaNumber: prefilledHpaNumber);
       emit(state.copyWith(showLoader: true));
       await getAccountDetailsApi(prefilledHpaNumber, emit);
       emit(state.copyWith(showLoader: false));
@@ -400,7 +400,12 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       Success<RecordPtpResponseModel> result) {
     Map<String, dynamic> map = _getDialogData(
         recordPtpMomEntity.selectDispositionEntity?.name,
-        recordPtpMomEntity.date);
+        recordPtpMomEntity.hpaNumberEntity?.lineOfBusiness == kBFE
+            ? DateTimeHelper.changeDateFormatRecordPtpPopup(
+                DateTimeHelper.getDateFromString(
+                    recordPtpMomEntity.calenderDate))
+            : DateTimeHelper.changeDateFormatRecordPtpPopup(
+                recordPtpMomEntity.date));
 
     emit(state.copyWith(
       showLoader: false,
@@ -410,9 +415,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   }
 
   Map<String, dynamic> _getDialogData(
-      String? dispositionName, DateTime? selectedDate) {
-    String? selectedDateString =
-        DateTimeHelper.changeDateFormatRecordPtpPopup(selectedDate);
+      String? dispositionName, String? selectedDateString) {
     Map<String, dynamic> dialogDetailsMap = {};
     switch (dispositionName) {
       case kPromiseToPay:
@@ -520,6 +523,14 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       return false;
     }
     return true;
+  }
+
+  bool validateCollectPaymentWithCash() {
+    return (recordPtpMomEntity.selectSubDispositionEntity?.name == kCash &&
+            ((recordPtpMomEntity.hpaNumberEntity?.currentDemand ?? 0) >=
+                RecordPtpConstants.kDailyCashCollectionLimit))
+        ? false
+        : true;
   }
 
   bool validateInsurancePending() {
@@ -755,11 +766,16 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       case RecordPtpWhichForm.collectPaymentVisit:
         bool isSubDispositionValid = validateSubDisposition();
         bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
+        bool isCollectPaymentCashValid = validateCollectPaymentWithCash();
         if (isHaveYouSeenTheVehicleValid) {
           bool isVehicleValid = validateVehicleWith();
-          return isSubDispositionValid && isVehicleValid;
+          return isSubDispositionValid &&
+              isVehicleValid &&
+              isCollectPaymentCashValid;
         }
-        return isSubDispositionValid && isHaveYouSeenTheVehicleValid;
+        return isSubDispositionValid &&
+            isHaveYouSeenTheVehicleValid &&
+            isCollectPaymentCashValid;
       default:
         break;
     }

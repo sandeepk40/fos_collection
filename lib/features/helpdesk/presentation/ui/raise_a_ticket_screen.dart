@@ -18,29 +18,29 @@ import "../../../../core/constants/app_strings.dart";
 import "../../../../core/extensions/context_extensions.dart";
 import "../../../record_ptp/presentation/ui/components/image_capture_component.dart";
 import "../../../record_ptp/presentation/ui/components/textarea_with_character_count.dart";
-import "../bloc/helpdesc_bloc.dart";
 import "../ui/component/media_widget.dart";
+import "../bloc/helpdesk_bloc.dart";
 
-class RaiseATicket extends StatelessWidget {
-  const RaiseATicket({super.key});
+class RaiseATicketScreen extends StatelessWidget {
+  const RaiseATicketScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => HelpDescBloc(),
-      child: RaiseATicketView(),
+      create: (context) => HelpDeskBloc(),
+      child: RaiseATicketScreenView(),
     );
   }
 }
 
-class RaiseATicketView extends StatefulWidget {
-  const RaiseATicketView({Key? key}) : super(key: key);
+class RaiseATicketScreenView extends StatefulWidget {
+  const RaiseATicketScreenView({Key? key}) : super(key: key);
 
   @override
-  State<RaiseATicketView> createState() => RaiseATicketViewState();
+  State<RaiseATicketScreenView> createState() => RaiseATicketScreenViewState();
 }
 
-class RaiseATicketViewState extends State<RaiseATicketView> {
+class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
   bool showBackToTopButton = false;
 
   @override
@@ -53,7 +53,7 @@ class RaiseATicketViewState extends State<RaiseATicketView> {
     final TextEditingController addCommentTextController =
         TextEditingController();
     return BlocProvider(
-      create: (context) => HelpDescBloc()..add(GetInitialValues()),
+      create: (context) => HelpDeskBloc()..add(GetInitialValues()),
       child: Scaffold(
         backgroundColor: context.getColor(AppColor.primary_background_white),
         appBar: AppBarFullScreenWidget(
@@ -87,10 +87,10 @@ class RaiseATicketViewState extends State<RaiseATicketView> {
           ),
         ),
         body: SingleChildScrollView(
-          child: BlocConsumer<HelpDescBloc, HelpDescState>(
+          child: BlocConsumer<HelpDeskBloc, HelpDeskState>(
             listener: (context, state) {},
             builder: (context, state) {
-              if (state is HelpDescLoadedState) {
+              if (state is HelpDeskLoadedState) {
                 return Padding(
                   padding: const EdgeInsets.all(16.0),
                   child: Column(
@@ -118,7 +118,7 @@ class RaiseATicketViewState extends State<RaiseATicketView> {
                                       .map((element) => element.issueName)
                                       .toList()
                                       .indexOf(selected ?? kEmptyString);
-                                  context.read<HelpDescBloc>().add(
+                                  context.read<HelpDeskBloc>().add(
                                       SetSelectedIssue(
                                           selected ?? kEmptyString, index));
                                 },
@@ -129,8 +129,7 @@ class RaiseATicketViewState extends State<RaiseATicketView> {
                                         ? state
                                             .data
                                             .issueList[state
-                                                .data.selectedIssuePosition]?
-                                            .subIssues
+                                                .data.selectedIssuePosition].subIssues
                                         : [],
                                 selectedItem: state.data.selectedSubIssue,
                                 labelText: kSubIssueType,
@@ -138,7 +137,7 @@ class RaiseATicketViewState extends State<RaiseATicketView> {
                                 isEditable: true,
                                 isMandatory: true,
                                 onDropDownSelection: (String? selected) {
-                                  context.read<HelpDescBloc>().add(
+                                  context.read<HelpDeskBloc>().add(
                                       SetSelectedSubIssue(
                                           selected ?? kEmptyString));
                                 },
@@ -154,7 +153,7 @@ class RaiseATicketViewState extends State<RaiseATicketView> {
                                         : false,
                                 onSelected: (selectedValue) {
                                   context
-                                      .read<HelpDescBloc>()
+                                      .read<HelpDeskBloc>()
                                       .add(UpdateComment(selectedValue));
                                 },
                               ),
@@ -186,7 +185,7 @@ class RaiseATicketViewState extends State<RaiseATicketView> {
                                           }
                                         }
                                         context
-                                            .read<HelpDescBloc>()
+                                            .read<HelpDeskBloc>()
                                             .add(SetMediaList(imageList));
                                       },
                                       onImageDeleted: (imageList) {},
@@ -214,17 +213,17 @@ class RaiseATicketViewState extends State<RaiseATicketView> {
                             left: Constants.kPadding20,
                             right: Constants.kPadding20,
                             bottom: Constants.kPadding20),
-                        child: BlocBuilder<HelpDescBloc, HelpDescState>(
+                        child: BlocBuilder<HelpDeskBloc, HelpDeskState>(
                           builder: (context, state) {
                             bool? isShowSubmit;
-                            if (state is HelpDescLoadedState) {
+                            if (state is HelpDeskLoadedState) {
                               isShowSubmit = state.data.isSubmitEnabled;
                             }
                             return FilledButtonWidget(
                               onButtonPress: isShowSubmit == true
                                   ? () {
                                       // context
-                                      //     .read<HelpDescBloc>()
+                                      //     .read<HelpDeskBloc>()
                                       //     .add(SubmitEvent());
                                       _showSuccessPopUp();
                                     }
@@ -259,7 +258,7 @@ class RaiseATicketViewState extends State<RaiseATicketView> {
   }
 
   void onDeleted(int index, List<XFile> files) {
-    context.read<HelpDescBloc>().add(RemovedMediaItem(index, files));
+    context.read<HelpDeskBloc>().add(RemovedMediaItem(index, files));
   }
 
   void _showSuccessPopUp() {

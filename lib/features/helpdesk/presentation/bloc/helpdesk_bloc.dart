@@ -11,15 +11,15 @@ import "../../../../core/constants/app_strings.dart";
 import "../../data/model/helpdesk_issue_data_model.dart";
 import "../../data/model/raise_a_ticket_data.dart";
 
-part "helpdesc_event.dart";
-part "helpdesc_state.dart";
+part "helpdesk_event.dart";
+part "helpdesk_state.dart";
 
-class HelpDescBloc extends Bloc<HelpDescEvent, HelpDescState> {
+class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskState> {
 
   var data = RaiseATicketData();
   int count =-1;
 
-  HelpDescBloc() : super(HelpDescInitialState())  {
+  HelpDeskBloc() : super(HelpDeskLoadedState(data:this.data,count:this.count))  {
     on<GetInitialValues>(_getInitialValues);
     on<SetSelectedIssue>(_setSelectedIssue);
     on<SetSelectedSubIssue>(_setSelectedSubIssue);
@@ -30,59 +30,59 @@ class HelpDescBloc extends Bloc<HelpDescEvent, HelpDescState> {
   }
 
   Future<void> _getInitialValues(GetInitialValues event,
-      Emitter<HelpDescState> emit) async {
+      Emitter<HelpDeskState> emit) async {
     addDataForIssueList();
     checkSubmitValid();
-    emit(HelpDescLoadedState(data:data,state_key: ValueKey(count)));
+    emit(HelpDeskLoadedState(data:data,state_key: ValueKey(count)));
   }
 
   Future<void> _setSelectedIssue(SetSelectedIssue event,
-      Emitter<HelpDescState> emit) async {
+      Emitter<HelpDeskState> emit) async {
     count = event.selectedIndex;
     data.selectedIssue = event.selectedIssue;
     data.selectedSubIssue = kEmptyString;
     data.selectedIssuePosition = event.selectedIndex;
     checkSubmitValid();
-    emit(HelpDescLoadedState(data:data,state_key: ValueKey(count)));
+    emit(HelpDeskLoadedState(data:data,state_key: ValueKey(count)));
   }
 
 
   Future<void> _setSelectedSubIssue(SetSelectedSubIssue event,
-      Emitter<HelpDescState> emit) async {
+      Emitter<HelpDeskState> emit) async {
     count = Random().nextInt(90) + 10;
     data.selectedSubIssue = event.selectedSubIssue;
     checkSubmitValid();
-    emit(HelpDescLoadedState(data:data,state_key: ValueKey(count)));
+    emit(HelpDeskLoadedState(data:data,state_key: ValueKey(count)));
   }
   Future<void> _setMediaList(SetMediaList event,
-      Emitter<HelpDescState> emit) async {
+      Emitter<HelpDeskState> emit) async {
     count = Random().nextInt(90) + 10;
     checkSubmitValid();
     data.files.addAll(event.fileList);
-    emit(HelpDescLoadedState(data:data,state_key: ValueKey(count)));
+    emit(HelpDeskLoadedState(data:data,state_key: ValueKey(count)));
   }
 
   Future<void> _updateComments(UpdateComment event,
-      Emitter<HelpDescState> emit) async {
+      Emitter<HelpDeskState> emit) async {
     count = Random().nextInt(90) + 10;
     data.comments = event.comments;
     checkSubmitValid();
-    emit(HelpDescLoadedState(data:data,state_key: ValueKey(count)));
+    emit(HelpDeskLoadedState(data:data,state_key: ValueKey(count)));
   }
 
   Future<void> _removeMediaItem(RemovedMediaItem event,
-      Emitter<HelpDescState> emit) async {
+      Emitter<HelpDeskState> emit) async {
     count = Random().nextInt(90) + 10;
     data.files.clear();
     data.files.addAll(event.fileList);
     data.files.removeAt(event.index);
-    emit(HelpDescLoadedState(data:data,state_key: ValueKey(count)));
+    emit(HelpDeskLoadedState(data:data,state_key: ValueKey(count)));
   }
 
   Future<void> _submitEvent(SubmitEvent event,
-      Emitter<HelpDescState> emit) async {
+      Emitter<HelpDeskState> emit) async {
     count = Random().nextInt(90) + 10;
-    // emit(HelpDescLoadedState(data:data,state_key: ValueKey(count)));
+    // emit(HelpDeskLoadedState(data:data,state_key: ValueKey(count)));
   }
 
   Future<void> addDataForIssueList() async{

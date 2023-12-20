@@ -33,11 +33,12 @@ class AccountDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => AccountDetailsBloc()
-        ..add(GetInitialAccountDetailsEvent(listContactNumbers: contactNumbers))
-        ..add(GetAccountDetailsEvent(
-            accountDetailsRequestModel:
-                AccountDetailsRequestModel(hpaNumber: hpaNumber))),
+      create: (context) =>
+      AccountDetailsBloc()
+        ..add(GetInitialAccountDetailsEvent(
+            listContactNumbers: contactNumbers))..add(GetAccountDetailsEvent(
+          accountDetailsRequestModel:
+          AccountDetailsRequestModel(hpaNumber: hpaNumber))),
       child: AccountDetailsView(
         hpaNumber: hpaNumber,
         listContactNumber: contactNumbers,
@@ -49,6 +50,7 @@ class AccountDetailsScreen extends StatelessWidget {
 class AccountDetailsView extends StatefulWidget {
   final String hpaNumber;
   final List<ContactNumberEntity> listContactNumber;
+
   const AccountDetailsView({
     Key? key,
     required this.hpaNumber,
@@ -90,224 +92,205 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: context.getColor(AppColor.primary_background_white),
-      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
-      floatingActionButton: showBackToTopButton
-          ? Container(
-              margin: EdgeInsets.only(right: Constants.kSize8),
-              child: FloatingActionButton(
-                onPressed: scrollToTop,
-                backgroundColor: context.getColor(AppColor.primary_white),
-                foregroundColor: context.getColor(AppColor.secondary_blue),
-                child: Icon(
-                  FOSIcons.up_arrow_vector,
-                  size: Constants.kSize14,
-                ),
-              ),
-            )
-          : SizedBox(),
-      appBar: AppBarFullScreenWidget(
-        titleWidget: Text(
-          kAccountDetailsTitle,
-          style: Theme.of(context).textTheme.titleMedium,
-        ),
-        centerTitle: false,
-        automaticallyImplyLeading: false,
-        trailingIcons: <Widget>[
-          PopupMenuButton(
-            itemBuilder: (context) {
-              return [
-                PopupMenuItem<int>(
-                  value: 0,
-                  child: Text(kRaise_a_Ticket),
-                ),
-                PopupMenuItem<int>(
-                  value: 1,
-                  child: Text(kAddContactNumber),
-                ),
-                PopupMenuItem<int>(
-                  value: 2,
-                  child: Text(kAdd_Address),
-                ),
-              ];
-            },
-            onSelected: (value) {
-              switch(value){
-                case 0: {
-                  collectionGlobalNavigatorKey.currentState?.push(MaterialPageRoute(
-                      builder: (context) {
-                        return RaiseATicket();
-                      }));
-                }
-              }
-            },
-            child: Padding(
-              padding: const EdgeInsets.only(left: Constants.kSize8,right: Constants.kSize8),
-              child: Icon(
-                FOSIcons.kebab_menu,
-                size: Constants.kSize16,
-                color: context.getColor(AppColor.primary_dark_grey),
-                semanticLabel: "menuIcon",
-              ),
+        backgroundColor: context.getColor(AppColor.primary_background_white),
+        floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
+        floatingActionButton: showBackToTopButton
+            ? Container(
+          margin: EdgeInsets.only(right: Constants.kSize8),
+          child: FloatingActionButton(
+            onPressed: scrollToTop,
+            backgroundColor: context.getColor(AppColor.primary_white),
+            foregroundColor: context.getColor(AppColor.secondary_blue),
+            child: Icon(
+              FOSIcons.up_arrow_vector,
+              size: Constants.kSize14,
             ),
           ),
+        )
+            : SizedBox(),
+        appBar: AppBarFullScreenWidget(
+            titleWidget: Text(
+              kAccountDetailsTitle,
+              style: Theme
+                  .of(context)
+                  .textTheme
+                  .titleMedium,
+            ),
+            centerTitle: false,
+            automaticallyImplyLeading: false,
+            trailingIcons: <Widget>[
+            kebabMenuButton(key: GlobalKey(),
+            popList: [kRaise_a_Ticket, kAddContactNumber, kAdd_Address],
+            onItemSelected: (onItemSelected) {
+              switch (onItemSelected) {
+                case 0:
+                  {
+                    collectionGlobalNavigatorKey.currentState?.push(
+                        MaterialPageRoute(
+                            builder: (context) {
+                              return RaiseATicketScreen();
+                            }));
+                  }
+              }
+            }),
         ],
         leadingIcon: IconButton(
-          icon: Icon(
-            FOSIcons.back_icon,
-            size: Constants.kSize16,
-            color: context.getColor(AppColor.primary_dark_grey),
-            semanticLabel: "backButton",
-          ),
-          onPressed: () {
-            Navigator.pop(context);
-          },
-        ),
-      ),
-      body: SingleChildScrollView(
-        controller: _scrollController,
-        child: Column(
-          children: [
-            Stack(
-              alignment: Alignment.topCenter,
-              children: [
-                Container(
-                  height: 360,
-                  width: MediaQuery.of(context).size.width,
-                  decoration: BoxDecoration(
-                    image: DecorationImage(
-                      image: AssetImage(
-                          context
-                              .getAsset(AppAsset.offer_details_background)
-                              .toString(),
-                          package: "dls"),
-                      fit: BoxFit.fill,
-                    ),
-                  ),
-                ),
-                BlocConsumer<AccountDetailsBloc, AccountDetailsState>(
-                  listener: (context, state) {
-                    var msg = "";
-                    if (state is AccountDetailsOnlineCallSuccessState) {
-                      msg = kCallPlaced;
-                    } else if (state is AccountDetailsOnlineCallFailureState) {
-                      msg = state.errorMessage; //"Failed to place call";
-                    } else if (state is NoContactDetailFoundState) {
-                      msg = state.errorMessage;
-                    }
-                    if (msg != "") {
-                      var snackBar = SnackBar(content: Text(msg));
-                      ScaffoldMessenger.of(context).showSnackBar(snackBar);
-                    }
-                    if (state is ShowBottomSheet) {
-                      performActionOnClick(
-                          state.actionType, context, state.accountDetailsEntity,
-                          listContactNumberEntity:
-                              state.listContactNumberEntity);
-                    } else if (state is SelectedCustomerNumber) {
-                      if (state.actionType == ContactActionItemType.call) {
-                        context.read<AccountDetailsBloc>().add(
-                            OnlineCallClickEvent(
-                                customerNumber: state.customerNumber));
-                      }
-                    }
-                  },
-                  builder: (context, state) {
-                    if (state is AccountDetailsCompletedState) {
-                      return Container(
-                        padding: const EdgeInsets.all(Constants.kSize24),
-                        child: Column(
-                          children: [
-                            CustomerDetailsWidget(
-                              accountDetailsEntity: state.accountDetailsEntity,
-                              hpaNumber: widget.hpaNumber,
-                              onActionTap: (actionType) {
-                                switch (actionType) {
-                                  case ContactActionItemType.call:
-                                    {
-                                      context
-                                          .read<AccountDetailsBloc>()
-                                          .add(DecideOnlineCall(
-                                            borrowerDetailsEntity: state
-                                                .accountDetailsEntity
-                                                .borrowerDetailsEntity,
-                                            contactActionItemType: actionType,
-                                          ));
-                                      break;
-                                    }
-                                  case ContactActionItemType.whatsApp:
-                                    // TODO: Handle this case.
-                                    break;
-                                  case ContactActionItemType.sms:
-                                    // TODO: Handle this case.
-                                    break;
-                                  case ContactActionItemType.location:
-                                    // TODO: Handle this case.
-                                    break;
-                                  case ContactActionItemType.viewStatCard:
-                                    // TODO: Handle this case.
-                                    break;
-                                  case ContactActionItemType.recordPTPMOM:
-                                    performActionOnClick(actionType, context,
-                                        state.accountDetailsEntity);
-                                    break;
-                                  case ContactActionItemType.collectPayment:
-                                    performActionOnClick(actionType, context,
-                                        state.accountDetailsEntity);
-                                    break;
-                                  case ContactActionItemType.paymentLink:
-                                    performActionOnClick(actionType, context,
-                                        state.accountDetailsEntity);
-                                    break;
-                                  default:
-                                    break;
-                                }
-                              },
-                            ),
-                            const SizedBox(
-                              height: Constants.kPadding24,
-                            ),
-                            AccountDetailsAccordionsWidget(
-                              entity: state.accountDetailsEntity,
-                            ),
-                            const SizedBox(
-                              height: Constants.kSize48,
-                            ),
-                          ],
-                        ),
-                      );
-                    } else if (state is AccountDetailsLoadingState ||
-                        state is AccountDetailsInitialState) {
-                      return Positioned.fill(
-                        child: Container(
-                          height: double.infinity,
-                          padding: const EdgeInsets.all(Constants.kSize24),
-                          child: const Center(
-                            child: CircularProgressIndicator(),
-                          ),
-                        ),
-                      );
-                    } else {
-                      return Positioned.fill(
-                        child: Center(
-                          child: Text(
-                            kFailedText,
-                            style: TextStyle(
-                                color: context.getColor(
-                                  AppColor.primary_disabled_grey,
-                                ),
-                                fontSize: Constants.kSize16),
-                          ),
-                        ),
-                      );
-                    }
-                  },
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
+        icon: Icon(
+        FOSIcons.back_icon,
+        size: Constants.kSize16,
+        color: context.getColor(AppColor.primary_dark_grey),
+    semanticLabel: "backButton",
+    ),
+    onPressed: () {
+    Navigator.pop(context);
+    },
+    ),
+    ),
+    body: SingleChildScrollView(
+    controller: _scrollController,
+    child: Column(
+    children: [
+    Stack(
+    alignment: Alignment.topCenter,
+    children: [
+    Container(
+    height: 360,
+    width: MediaQuery.of(context).size.width,
+    decoration: BoxDecoration(
+    image: DecorationImage(
+    image: AssetImage(
+    context
+        .getAsset(AppAsset.offer_details_background)
+        .toString(),
+    package: "dls"),
+    fit: BoxFit.fill,
+    ),
+    ),
+    ),
+    BlocConsumer<AccountDetailsBloc, AccountDetailsState>(
+    listener: (context, state) {
+    var msg = "";
+    if (state is AccountDetailsOnlineCallSuccessState) {
+    msg = kCallPlaced;
+    } else if (state is AccountDetailsOnlineCallFailureState) {
+    msg = state.errorMessage; //"Failed to place call";
+    } else if (state is NoContactDetailFoundState) {
+    msg = state.errorMessage;
+    }
+    if (msg != "") {
+    var snackBar = SnackBar(content: Text(msg));
+    ScaffoldMessenger.of(context).showSnackBar(snackBar);
+    }
+    if (state is ShowBottomSheet) {
+    performActionOnClick(
+    state.actionType, context, state.accountDetailsEntity,
+    listContactNumberEntity:
+    state.listContactNumberEntity);
+    } else if (state is SelectedCustomerNumber) {
+    if (state.actionType == ContactActionItemType.call) {
+    context.read<AccountDetailsBloc>().add(
+    OnlineCallClickEvent(
+    customerNumber: state.customerNumber));
+    }
+    }
+    },
+    builder: (context, state) {
+    if (state is AccountDetailsCompletedState) {
+    return Container(
+    padding: const EdgeInsets.all(Constants.kSize24),
+    child: Column(
+    children: [
+    CustomerDetailsWidget(
+    accountDetailsEntity: state.accountDetailsEntity,
+    hpaNumber: widget.hpaNumber,
+    onActionTap: (actionType) {
+    switch (actionType) {
+    case ContactActionItemType.call:
+    {
+    context
+        .read<AccountDetailsBloc>()
+        .add(DecideOnlineCall(
+    borrowerDetailsEntity: state
+        .accountDetailsEntity
+        .borrowerDetailsEntity,
+    contactActionItemType: actionType,
+    ));
+    break;
+    }
+    case ContactActionItemType.whatsApp:
+    // TODO: Handle this case.
+    break;
+    case ContactActionItemType.sms:
+    // TODO: Handle this case.
+    break;
+    case ContactActionItemType.location:
+    // TODO: Handle this case.
+    break;
+    case ContactActionItemType.viewStatCard:
+    // TODO: Handle this case.
+    break;
+    case ContactActionItemType.recordPTPMOM:
+    performActionOnClick(actionType, context,
+    state.accountDetailsEntity);
+    break;
+    case ContactActionItemType.collectPayment:
+    performActionOnClick(actionType, context,
+    state.accountDetailsEntity);
+    break;
+    case ContactActionItemType.paymentLink:
+    performActionOnClick(actionType, context,
+    state.accountDetailsEntity);
+    break;
+    default:
+    break;
+    }
+    },
+    ),
+    const SizedBox(
+    height: Constants.kPadding24,
+    ),
+    AccountDetailsAccordionsWidget(
+    entity: state.accountDetailsEntity,
+    ),
+    const SizedBox(
+    height: Constants.kSize48,
+    ),
+    ],
+    ),
+    );
+    } else if (state is AccountDetailsLoadingState ||
+    state is AccountDetailsInitialState) {
+    return Positioned.fill(
+    child: Container(
+    height: double.infinity,
+    padding: const EdgeInsets.all(Constants.kSize24),
+    child: const Center(
+    child: CircularProgressIndicator(),
+    ),
+    ),
+    );
+    } else {
+    return Positioned.fill(
+    child: Center(
+    child: Text(
+    kFailedText,
+    style: TextStyle(
+    color: context.getColor(
+    AppColor.primary_disabled_grey,
+    ),
+    fontSize: Constants.kSize16),
+    ),
+    ),
+    );
+    }
+    },
+    ),
+    ],
+    ),
+    ],
+    ),
+    )
+    ,
     );
   }
 
@@ -316,11 +299,11 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     return RecordPtpHpaSearchEntity(
       hpaNumber: accountDetailsEntity.hpaNumber,
       overDueAmount:
-          accountDetailsEntity.loanDetailsEntity?.totalOverdue.toString(),
+      accountDetailsEntity.loanDetailsEntity?.totalOverdue.toString(),
       contactNumberEntity:
-          accountDetailsEntity.borrowerDetailsEntity?.contactNumbers,
+      accountDetailsEntity.borrowerDetailsEntity?.contactNumbers,
       contactAddressEntity:
-          accountDetailsEntity.borrowerDetailsEntity?.contactAddress,
+      accountDetailsEntity.borrowerDetailsEntity?.contactAddress,
       lineOfBusiness: accountDetailsEntity.loanDetailsEntity?.lineOfBusiness,
       contractStatus: accountDetailsEntity.loanDetailsEntity?.contractStatus,
       repoStatus: accountDetailsEntity.loanDetailsEntity?.repoStatus,
@@ -330,20 +313,20 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
       clusterId: accountDetailsEntity.borrowerDetailsEntity?.clusterId,
       legalInitiated: "",
       chequeReturnCharges:
-          accountDetailsEntity.loanDetailsEntity?.chequeReturnCharges,
+      accountDetailsEntity.loanDetailsEntity?.chequeReturnCharges,
       aic: accountDetailsEntity.loanDetailsEntity?.aic,
       legalCharges: accountDetailsEntity.loanDetailsEntity?.legalCharges,
       vehicleReleaseCharges:
-          accountDetailsEntity.loanDetailsEntity?.vehicleReleaseCharges,
+      accountDetailsEntity.loanDetailsEntity?.vehicleReleaseCharges,
       cashHandlingCharges:
-          accountDetailsEntity.loanDetailsEntity?.cashHandlingCharges,
+      accountDetailsEntity.loanDetailsEntity?.cashHandlingCharges,
       currentDemand: accountDetailsEntity.loanDetailsEntity?.currentDemand,
       overdueDemand: accountDetailsEntity.loanDetailsEntity?.overdueDemand,
     );
   }
 
-  Future<dynamic>? showWrongContact(
-      BuildContext buildContext, String contactNumber) {
+  Future<dynamic>? showWrongContact(BuildContext buildContext,
+      String contactNumber) {
     return showModalBottomSheet(
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
@@ -391,7 +374,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
       case ContactActionItemType.recordPTPMOM:
         if (accountDetailsEntity != null) {
           RecordPtpHpaSearchEntity hpaNumberEntity =
-              mapToHpaNumberEntity(accountDetailsEntity);
+          mapToHpaNumberEntity(accountDetailsEntity);
           return collectionGlobalNavigatorKey.currentState
               ?.push(MaterialPageRoute(builder: (context) {
             return BlocProvider(
@@ -404,25 +387,27 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         break;
       case ContactActionItemType.collectPayment:
         RecordPtpHpaSearchEntity hpaNumberEntity =
-            mapToHpaNumberEntity(accountDetailsEntity!);
+        mapToHpaNumberEntity(accountDetailsEntity!);
         return collectionGlobalNavigatorKey.currentState
             ?.push(MaterialPageRoute(builder: (context) {
           return BlocProvider(
-            create: (context) => RecordPtpBloc(
-                hpaNumberSearchEntity: hpaNumberEntity,
-                isCollectPaymentStatus: true),
+            create: (context) =>
+                RecordPtpBloc(
+                    hpaNumberSearchEntity: hpaNumberEntity,
+                    isCollectPaymentStatus: true),
             child: RecordPtpScreen(),
           );
         }));
       case ContactActionItemType.paymentLink:
         RecordPtpHpaSearchEntity hpaNumberEntity =
-            mapToHpaNumberEntity(accountDetailsEntity!);
+        mapToHpaNumberEntity(accountDetailsEntity!);
         return collectionGlobalNavigatorKey.currentState
             ?.push(MaterialPageRoute(builder: (context) {
           return BlocProvider(
-            create: (context) => RecordPtpBloc(
-                hpaNumberSearchEntity: hpaNumberEntity,
-                isSendPaymentLinkStatus: true),
+            create: (context) =>
+                RecordPtpBloc(
+                    hpaNumberSearchEntity: hpaNumberEntity,
+                    isSendPaymentLinkStatus: true),
             child: RecordPtpScreen(),
           );
         }));

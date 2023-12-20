@@ -12,6 +12,8 @@ import "../../data/model/raise_a_ticket_data.dart";
 import "../../domain/repositories/helpdesk_repository.dart";
 import "../../data/repository_impl/helpdesk_repository_impl.dart";
 import "../../data/datasource/helpdesk_create_ticket_api.dart";
+import "package:network/utils/connectivity_info.dart";
+import "../../../../network/network_service.dart";
 
 part "helpdesk_event.dart";
 
@@ -22,8 +24,8 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskState> {
   late HelpdeskRepository repository;
   int count = -1;
 
-  HelpDeskBloc({HelpdeskRepository helpdeskRepository})
-      : super(HelpDeskLoadedState(data:data, state_key:ValueKey<count>)) {
+  HelpDeskBloc({HelpdeskRepository? helpdeskRepository})
+      : super(HelpDeskInitialState()) {
     repository = helpdeskRepository ?? HelpdeskRepositoryImpl(networkInfo: NetworkConnectivityInfo(),helpdeskCreateTicketApi: HelpdeskCreateTicketApi(CollectionNetworkClient().dio));
     on<GetInitialValues>(_getInitialValues);
     on<SetSelectedIssue>(_setSelectedIssue);
@@ -86,7 +88,7 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskState> {
 
   Future<void> _submitEvent(
       SubmitEvent event, Emitter<HelpDeskState> emit) async {
-   var request =  HelpdeskCreateTicketRequestModel(email: "xyz@gmail.com", applicationName: "FOS_APP", subCategory1: data.selectedIssue, subCategory2: data.selectedSubIssue);
+   var request =  HelpdeskCreateTicketRequestModel(email: "dineshbabu.nandhagopal@techmahindra.com", applicationName: "FOS_APP", subCategory1: data.selectedIssue, subCategory2: data.selectedSubIssue);
     final HelpDeskCreateTicketResponseModel result =
     await repository.createTicket(request);
     // emit(HelpDeskLoadedState(data:data,state_key: ValueKey(count)));

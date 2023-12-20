@@ -19,25 +19,22 @@ class _HelpdeskCreateTicketApi implements HelpdeskCreateTicketApi {
   String? baseUrl;
 
   @override
-  Future<InvalidType> createTicket({
-    required int idempotencyId,
-    required Map<String, dynamic> requestValues,
-  }) async {
+  Future<HelpDeskCreateTicketResponseModel> createTicket(
+      HelpdeskCreateTicketRequestModel helpdeskCreateTicketRequestModel) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{r'idempotencyId': idempotencyId};
-    _headers.removeWhere((k, v) => v == null);
+    final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
-    _data.addAll(requestValues);
-    final _result = await _dio
-        .fetch<Map<String, dynamic>>(_setStreamType<InvalidType>(Options(
+    _data.addAll(helpdeskCreateTicketRequestModel.toJson());
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<HelpDeskCreateTicketResponseModel>(Options(
       method: 'POST',
       headers: _headers,
       extra: _extra,
     )
             .compose(
               _dio.options,
-              'collections/v1/helpdesk',
+              'helpdesk',
               queryParameters: queryParameters,
               data: _data,
             )
@@ -46,7 +43,7 @@ class _HelpdeskCreateTicketApi implements HelpdeskCreateTicketApi {
               _dio.options.baseUrl,
               baseUrl,
             ))));
-    final value = InvalidType.fromJson(_result.data!);
+    final value = HelpDeskCreateTicketResponseModel.fromJson(_result.data!);
     return value;
   }
 

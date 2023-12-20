@@ -89,9 +89,12 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskState> {
   Future<void> _submitEvent(
       SubmitEvent event, Emitter<HelpDeskState> emit) async {
    var request =  HelpdeskCreateTicketRequestModel(email: "dineshbabu.nandhagopal@techmahindra.com", applicationName: "FOS_APP", subCategory1: data.selectedIssue, subCategory2: data.selectedSubIssue);
-    final HelpDeskCreateTicketResponseModel result =
-    await repository.createTicket(request);
-    // emit(HelpDeskLoadedState(data:data,state_key: ValueKey(count)));
+   final Result<HelpDeskCreateTicketResponseModel> resultCreateTicket = await repository.createTicket(request);
+   if (resultCreateTicket is Success<HelpDeskCreateTicketResponseModel>) {
+     emit(HelpDeskLoadedState(data:data,state_key: ValueKey(count)));
+   } else if (resultCreateTicket is Fail) {
+     handleCollectPaymentFailure(emit, receiptNumberResult as Fail);
+   }
   }
 
   Future<void> addDataForIssueList() async {

@@ -20,22 +20,24 @@ class HelpdeskRepositoryImpl extends HelpdeskRepository {
   }
 
   @override
-  Future<HelpDeskCreateTicketResponseModel> createTicket(
-      HelpdeskCreateTicketRequestModel helpdeskCreateTicketRequestModel) async{
+  Future<Result<HelpDeskCreateTicketResponseModel>> createTicket(
+      HelpDeskCreateTicketRequestModel helpDeskCreateTicketRequestModel) async {
     if (await networkInfo.isConnected() == false) {
-     // return Result.failure(ErrorResponse("", [noInternetConnection]));
-      return HelpDeskCreateTicketResponseModel(serviceRequest: ServiceRequest(id:0));
+      return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
-
     try {
-      int? idempotentId;
-      HelpDeskCreateTicketResponseModel response =
-      await _helpdeskCreateTicketApi.createTicket(helpdeskCreateTicketRequestModel) ?? HelpDeskCreateTicketResponseModel(serviceRequest: ServiceRequest(id:0));
-
+      HelpDeskCreateTicketResponseModel response = await _helpdeskCreateTicketApi.createTicket(helpDeskCreateTicketRequestModel);
+      switch (checkResponseStatus(response.status.toLowerCase() ?? "")) {
+        case APIStatus.success:
+          return Result.success(response);
+        case APIStatus.failure:
+          List<String> messages = [];
+          messages.add(response.data?.message ?? "");
+          ErrorResponse errorResponse = ErrorResponse("", messages);
+          return Result.failure(errorResponse);
+      }
     } catch (e) {
-      //return Result.apiFailure(e);
-      return HelpDeskCreateTicketResponseModel(serviceRequest: ServiceRequest(id:0));
+      return Result.apiFailure(e);
     }
-
   }
 }

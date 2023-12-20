@@ -10,7 +10,7 @@ abstract class HelpdeskCreateTicketApi {
   factory HelpdeskCreateTicketApi(Dio dio) = _HelpdeskCreateTicketApi;
 
   @POST("helpdesk")
-  Future<HelpDeskCreateTicketResponseModel> createTicket(
+  Future<Result<HelpDeskCreateTicketResponseModel>> createTicket(
     @Body()  HelpdeskCreateTicketRequestModel helpdeskCreateTicketRequestModel
   );
 }

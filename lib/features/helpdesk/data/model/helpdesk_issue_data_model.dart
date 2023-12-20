@@ -2,5 +2,5 @@ class IssueData{
   String issueName = "";
   List<String> subIssues = [];
 
-  IssueData(this.issueName,this.subIssues);
+  IssueData({required this.issueName,this.subIssues});
 }

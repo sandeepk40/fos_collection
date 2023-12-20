@@ -19,7 +19,7 @@ class _HelpdeskCreateTicketApi implements HelpdeskCreateTicketApi {
   String? baseUrl;
 
   @override
-  Future<HelpDeskCreateTicketResponseModel> createTicket(
+  Future<HelpdeskCreateTicketResponseModel> createTicket(
       HelpdeskCreateTicketRequestModel helpdeskCreateTicketRequestModel) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -27,14 +27,14 @@ class _HelpdeskCreateTicketApi implements HelpdeskCreateTicketApi {
     final _data = <String, dynamic>{};
     _data.addAll(helpdeskCreateTicketRequestModel.toJson());
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<HelpDeskCreateTicketResponseModel>(Options(
+        _setStreamType<HelpdeskCreateTicketResponseModel>(Options(
       method: 'POST',
       headers: _headers,
       extra: _extra,
     )
             .compose(
               _dio.options,
-              'helpdesk',
+              'collections/v1/helpdesk/ticket/create',
               queryParameters: queryParameters,
               data: _data,
             )
@@ -43,7 +43,7 @@ class _HelpdeskCreateTicketApi implements HelpdeskCreateTicketApi {
               _dio.options.baseUrl,
               baseUrl,
             ))));
-    final value = HelpDeskCreateTicketResponseModel.fromJson(_result.data!);
+    final value = HelpdeskCreateTicketResponseModel.fromJson(_result.data!);
     return value;
   }
 

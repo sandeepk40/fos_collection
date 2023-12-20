@@ -6,9 +6,9 @@ part of 'helpdesk_create_ticket_response_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-HelpDeskCreateTicketResponseModel _$HelpDeskCreateTicketResponseModelFromJson(
+HelpdeskCreateTicketResponseModel _$HelpdeskCreateTicketResponseModelFromJson(
         Map<String, dynamic> json) =>
-    HelpDeskCreateTicketResponseModel(
+    HelpdeskCreateTicketResponseModel(
       status: json['status'] as String? ?? '',
       data: json['data'] == null
           ? null
@@ -20,8 +20,8 @@ HelpDeskCreateTicketResponseModel _$HelpDeskCreateTicketResponseModelFromJson(
               json['errorResponse'] as Map<String, dynamic>),
     );
 
-Map<String, dynamic> _$HelpDeskCreateTicketResponseModelToJson(
-        HelpDeskCreateTicketResponseModel instance) =>
+Map<String, dynamic> _$HelpdeskCreateTicketResponseModelToJson(
+        HelpdeskCreateTicketResponseModel instance) =>
     <String, dynamic>{
       'status': instance.status,
       'data': instance.data,

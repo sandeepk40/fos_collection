@@ -3,7 +3,7 @@ import "package:network/endpoints/common/error_response.dart";
 part "helpdesk_create_ticket_response_model.g.dart";
 
 @JsonSerializable()
-class HelpDeskCreateTicketResponseModel {
+class HelpdeskCreateTicketResponseModel {
 
   @JsonKey(name: "status", defaultValue: "")
   late String? status;
@@ -17,19 +17,19 @@ class HelpDeskCreateTicketResponseModel {
   @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;
 
-  HelpDeskCreateTicketResponseModel({
+  HelpdeskCreateTicketResponseModel({
     required this.status,
     required this.data,
     this.errorCode = "",
     this.errorResponse,
   });
 
-  factory HelpDeskCreateTicketResponseModel.fromJson(
+  factory HelpdeskCreateTicketResponseModel.fromJson(
       Map<String, dynamic> json) =>
-      _$HelpDeskCreateTicketResponseModelFromJson(json);
+      _$HelpdeskCreateTicketResponseModelFromJson(json);
 
   Map<String, dynamic> toJson() =>
-      _$HelpDeskCreateTicketResponseModelToJson(this);
+      _$HelpdeskCreateTicketResponseModelToJson(this);
 }
 
 @JsonSerializable()

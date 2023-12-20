@@ -5,6 +5,6 @@ import "../../data/model/helpdesk_create_ticket_response_model.dart";
 import "../../data/model/helpdesk_create_ticket_request_model.dart";
 
 abstract class HelpdeskRepository {
-  Future<Result<HelpDeskCreateTicketResponseModel>> createTicket(
+  Future<Result<HelpdeskCreateTicketResponseModel>> createTicket(
       HelpdeskCreateTicketRequestModel helpdeskCreateTicketRequestModel);
 }

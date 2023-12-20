@@ -4,6 +4,7 @@ import "package:equatable/equatable.dart";
 import "package:flutter/material.dart";
 import "package:image_picker/image_picker.dart";
 import "package:meta/meta.dart";
+import "package:network/repository/models/result.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../data/model/helpdesk_issue_data_model.dart";
 import "../../data/model/helpdesk_create_ticket_response_model.dart";
@@ -89,11 +90,11 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskState> {
   Future<void> _submitEvent(
       SubmitEvent event, Emitter<HelpDeskState> emit) async {
    var request =  HelpdeskCreateTicketRequestModel(email: "dineshbabu.nandhagopal@techmahindra.com", applicationName: "FOS_APP", subCategory1: data.selectedIssue, subCategory2: data.selectedSubIssue);
-   final Result<HelpDeskCreateTicketResponseModel> resultCreateTicket = await repository.createTicket(request);
-   if (resultCreateTicket is Success<HelpDeskCreateTicketResponseModel>) {
-     emit(HelpDeskLoadedState(data:data,state_key: ValueKey(count)));
+   final Result<HelpdeskCreateTicketResponseModel> resultCreateTicket = await repository.createTicket(request);
+   if (resultCreateTicket is Success<HelpdeskCreateTicketResponseModel>) {
+     handleCreateTicketSuccess(emit,resultCreateTicket as HelpdeskCreateTicketResponseModel);
    } else if (resultCreateTicket is Fail) {
-     handleCollectPaymentFailure(emit, receiptNumberResult as Fail);
+    handleCreateTicketFailure(emit, resultCreateTicket as Fail);
    }
   }
 
@@ -121,5 +122,17 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskState> {
       isValid = false;
     }
     data.isSubmitEnabled = isValid;
+  }
+
+  void handleCreateTicketFailure(
+      Emitter<HelpDeskState> emit, Fail failure) {
+     /* emit(state.copyWith(
+        showLoader: false,
+        showMessage: failure.errorMessage,
+        succesAlert: false));*/
+  }
+
+  void handleCreateTicketSuccess(Emitter<HelpDeskState> emit, HelpdeskCreateTicketResponseModel helpdeskCreateTicketResponseModel) {
+   // emit(state.copyWith(showLoader: false, succesAlert: true, showMessage: "SR-${helpdeskCreateTicketResponseModel.data.ticketId}"));
   }
 }

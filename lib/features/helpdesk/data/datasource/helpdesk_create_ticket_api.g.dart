@@ -34,7 +34,7 @@ class _HelpdeskCreateTicketApi implements HelpdeskCreateTicketApi {
     )
             .compose(
               _dio.options,
-              'collections/v1/helpdesk/ticket/create',
+              'helpdesk/ticket/create',
               queryParameters: queryParameters,
               data: _data,
             )

@@ -10,7 +10,7 @@ part "helpdesk_create_ticket_api.g.dart";
 abstract class HelpdeskCreateTicketApi {
   factory HelpdeskCreateTicketApi(Dio dio) = _HelpdeskCreateTicketApi;
 
-  @POST("collections/v1/helpdesk/ticket/create")
+  @POST("helpdesk/ticket/create")
   Future<HelpdeskCreateTicketResponseModel> createTicket(
     @Body()  HelpdeskCreateTicketRequestModel helpdeskCreateTicketRequestModel
   );

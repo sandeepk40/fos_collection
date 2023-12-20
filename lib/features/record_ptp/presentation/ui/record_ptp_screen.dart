@@ -27,6 +27,7 @@ import '../../../../core/entity/contact_number_entity.dart';
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
+import "../../../common/soa/component/bloc/soa_bloc.dart";
 import "../../../payment/presentation/bloc/collect_payment_bloc.dart";
 import "../../../payment/presentation/ui/collect_payment_screen.dart";
 import "../../domain/entities/record_ptp_entity.dart";
@@ -284,11 +285,10 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                             ?.push(MaterialPageRoute(
                                                 builder: (context) {
                                           return BlocProvider(
-                                            create: (context) => PtpSOABloc(),
+                                            create: (context) => SOABloc(),
                                             child: ViewSOAScreen(
                                                 contractNo: hpaNo,
-                                                empCode: contactNo,
-                                                submitButtonTapped: () {}),
+                                                empCode: contactNo),
                                           );
                                         }));
                                         break;

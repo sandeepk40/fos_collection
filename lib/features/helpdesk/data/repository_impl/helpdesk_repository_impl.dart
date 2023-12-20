@@ -1,6 +1,8 @@
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:fos_collection/features/helpdesk/domain/repositories/helpdesk_repository.dart";
+import "package:fos_collection/features/helpdesk/data/datasource/helpdesk_create_ticket_api.dart";
+import "package:fos_collection/features/helpdesk/data/model/helpdesk_create_ticket_request_model.dart";
 
 class HelpdeskRepositoryImpl extends HelpdeskRepository {
   final NetworkConnectivityInfo networkInfo;
@@ -22,31 +24,9 @@ class HelpdeskRepositoryImpl extends HelpdeskRepository {
 
     try {
       int? idempotentId;
-      RecordPtpIdempotentIdResponseModel idempotentIdResponseModel =
-      await _recordPtpApi.createRecordPtpUniqueIdempotentId(
-          requestType: "disposition");
-      switch (checkResponseStatus(
-          idempotentIdResponseModel.status?.toLowerCase() ?? "")) {
-        case APIStatus.success:
-          idempotentId = idempotentIdResponseModel.data?.idempotenetId ?? 0;
-          break;
-        case APIStatus.failure:
-          return Result.failure(idempotentIdResponseModel.errorResponse);
-      }
+      HelpDeskCreateTicketResponseModel response =
+      await _helpdeskCreateTicketApi.createTicket(helpdeskCreateTicketRequestModel);
 
-      CollectPaymentResponseModel response = await _paymentApi.submitPayment(
-          idempotencyId: idempotentId,
-          requestValues:
-          CollectPaymentRequestMapper.toJson(collectionPaymentEntity));
-      switch (checkResponseStatus(response.status.toLowerCase() ?? "")) {
-        case APIStatus.success:
-          return Result.success(response);
-        case APIStatus.failure:
-          List<String> messages = [];
-          messages.add(response.data?.message ?? "");
-          ErrorResponse errorResponse = ErrorResponse("", messages);
-          return Result.failure(errorResponse);
-      }
     } catch (e) {
       return Result.apiFailure(e);
     }

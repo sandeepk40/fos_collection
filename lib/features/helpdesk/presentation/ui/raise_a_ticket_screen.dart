@@ -222,10 +222,10 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                             return FilledButtonWidget(
                               onButtonPress: isShowSubmit == true
                                   ? () {
-                                      // context
-                                      //     .read<HelpDeskBloc>()
-                                      //     .add(SubmitEvent());
-                                      _showSuccessPopUp();
+                                      context
+                                          .read<HelpDeskBloc>()
+                                          .add(SubmitEvent());
+                                      // _showSuccessPopUp();
                                     }
                                   : null,
                               title: kSubmit,

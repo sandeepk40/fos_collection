@@ -1,10 +1,10 @@
 import "package:image_picker/image_picker.dart";
 
 import "../../../../core/constants/app_strings.dart";
-import "issue_data.dart";
+import "helpdesk_issue_data_model.dart";
 
 class RaiseATicketData{
-  List<IssueData> issueList = [];
+  List<Issue_SubIssue_Data> issueList = [];
   String selectedIssue="";
   String comments="";
   int selectedIssuePosition=-1;

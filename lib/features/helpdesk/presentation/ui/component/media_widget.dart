@@ -13,7 +13,7 @@ class MediaWidget extends StatelessWidget {
 
   const MediaWidget(this.fileList, {Key? key, required this.onDeleted})
       : super(key: key);
-  
+
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
@@ -71,14 +71,15 @@ class MediaWidget extends StatelessWidget {
           return AlertDialog(
             title: const Text(kDeleteDialog),
             actions: [
-              ElevatedButton(onPressed: () {
-                deleteItem(index);
-                Navigator.of(context).pop();
-              }, child: const Text(kYes))
+              ElevatedButton(
+                  onPressed: () {
+                    deleteItem(index);
+                    Navigator.of(context).pop();
+                  },
+                  child: const Text(kYes))
             ],
           );
-        }
-    );
+        });
   }
 
   void deleteItem(int index) {

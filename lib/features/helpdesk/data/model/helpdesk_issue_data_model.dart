@@ -1,6 +1,6 @@
-class IssueData{
+class Issue_SubIssue_Data{
   String issueName = "";
   List<String> subIssues = [];
 
-  IssueData({required this.issueName,this.subIssues});
+  Issue_SubIssue_Data({required this.issueName,required this.subIssues});
 }

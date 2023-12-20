@@ -470,18 +470,18 @@ const String kDepositPayInSlip = "Deposit pay-in slip";
 const String kPaymentReciptGeneratedTitle = "Payment receipt generated and MOM recorded successfully";
 const String kRaiseATicket = "Raise a ticket";
 
-const String issueType1 = "Technical issue";
-const String issueType2 = "Collection functional issues";
+const String kIssueType1 = "Technical issue";
+const String kIssueType2 = "Collection functional issues";
 
-const String loginIssue = "Login and authentication problems";
-const String appPerformanceIssue = "Application performance issue";
-const String crashIssue = "Application crashes and freezes";
-const String deRegisterIssue = "De-register device";
-const String otherIssue = "Other issue, specify below";
+const String kLoginIssue = "Login and authentication problems";
+const String kAppPerformanceIssue = "Application performance issue";
+const String kCrashIssue = "Application crashes and freezes";
+const String kDeRegisterIssue = "De-register device";
+const String kOtherIssue = "Other issue, specify below";
 
-const String receiptIssue = "Payment receipt message not getting triggered to the customer";
-const String qrIssue = "QR code not getting generated";
-const String soaIssue = "Payment received but not reflecting in SOA";
+const String kReceiptIssue = "Payment receipt message not getting triggered to the customer";
+const String kQRIssue = "QR code not getting generated";
+const String kSOAIssue = "Payment received but not reflecting in SOA";
 
 
 const String kIssueType = "Issue Type";

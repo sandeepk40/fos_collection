@@ -86,20 +86,19 @@ class HelpDescBloc extends Bloc<HelpDescEvent, HelpDescState> {
   }
 
   Future<void> addDataForIssueList() async{
-    var value = IssueData(issueType1, [loginIssue,appPerformanceIssue,crashIssue,deRegisterIssue,otherIssue]);
+    var value = IssueData(kIssueType1, [kLoginIssue,kAppPerformanceIssue,kCrashIssue,kDeRegisterIssue,kOtherIssue]);
     data.issueList.add(value);
-    value = IssueData(issueType2, [receiptIssue,qrIssue,soaIssue,otherIssue]);
+    value = IssueData(kIssueType2, [kReceiptIssue,kQRIssue,kSOAIssue,kOtherIssue]);
     data.issueList.add(value);
   }
 
   void checkSubmitValid(){
-    bool isValid = false;
-    if(data.selectedIssue.isNotEmpty ){
-      isValid = true;
-    }else if(data.selectedSubIssue.isNotEmpty){
-      isValid = true;
-    }else if(data.selectedSubIssue == otherIssue && data.comments.isNotEmpty){
-      isValid = true;
+    bool isValid = true;
+    if(data.selectedIssue.isEmpty || data.selectedSubIssue.isEmpty){
+      isValid = false;
+    }
+    if(data.selectedSubIssue == kOtherIssue && data.comments.isEmpty){
+      isValid = false;
     }
     data.isSubmitEnabled =  isValid;
   }

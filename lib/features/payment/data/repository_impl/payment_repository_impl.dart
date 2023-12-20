@@ -74,7 +74,7 @@ class PaymentRepositoryImpl extends PaymentRepository {
       Result receiptNumberResult = await masterDataRepository
           .getReceiptNumbers(
               accountType: collectionPaymentEntity
-                  .recordPtpEntity.hpaSearchEntity?.accountType);
+                  .recordPtpEntity.hpaNumberEntity?.accountType);
       if (receiptNumberResult is Success<String>) {
         collectionPaymentEntity.paymentReceiptNumber = receiptNumberResult.data;
       } else if (receiptNumberResult is Fail) {

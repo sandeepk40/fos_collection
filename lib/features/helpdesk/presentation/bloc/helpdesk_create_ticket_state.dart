@@ -1,4 +1,11 @@
-part of "helpdesk_bloc.dart";
+part of "helpdesk_create_ticket_bloc.dart";
+
+
+enum HelpDeskCreateTicketStatus {
+  success,
+  popScreen,
+  none,
+}
 
 @immutable
 abstract class HelpDeskState extends Equatable {
@@ -16,8 +23,9 @@ class HelpDeskInitialState extends HelpDeskState {
 
 class HelpDeskLoadedState extends HelpDeskState {
   final RaiseATicketData data;
+  final HelpDeskCreateTicketStatus status;
   final Key state_key;
-  const HelpDeskLoadedState({required this.data,required this.state_key});
+  const HelpDeskLoadedState({required this.data,required this.state_key,required this.status});
   @override
-  List<Object> get props => [data,state_key];
+  List<Object> get props => [data,state_key,status];
 }

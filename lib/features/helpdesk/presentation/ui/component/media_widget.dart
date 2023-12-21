@@ -35,14 +35,15 @@ class MediaWidget extends StatelessWidget {
                     },
                     child: Align(
                       alignment: Alignment.topRight,
-                      child: Icon(Icons.more_horiz),
+                      child: Icon(Icons.more_horiz, color: Colors.grey,),
                     ),
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.all(16.0),
+                  padding: const EdgeInsets.all(Constants.kSize15),
                   child: (fileList[index].mimeType == kImageMime ||
                       fileList[index].mimeType == "" ||
+                      fileList[index].mimeType == null ||
                       fileList[index].mimeType == kPNGMime) ? Image.file(
                       File(fileList[index].path)) : Container(
                     width: double.infinity,

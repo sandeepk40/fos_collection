@@ -41,7 +41,7 @@ class _SOADataApi implements SOADataApi {
     )
             .compose(
               _dio.options,
-              'collections/v1/account/soaaccountdetails',
+              'account/soaaccountdetails',
               queryParameters: queryParameters,
               data: _data,
             )

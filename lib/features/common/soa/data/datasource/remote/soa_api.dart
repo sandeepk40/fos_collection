@@ -7,7 +7,7 @@ part "soa_api.g.dart";
 abstract class SOADataApi {
   factory SOADataApi(Dio dio) = _SOADataApi;
 
-  @GET("collections/v1/account/soaaccountdetails")
+  @GET("account/soaaccountdetails")
   Future<SOAResponseModel> fetchSOADetails({
     @Query("ContractNo") String? accountNo,
     @Query("EmpCode") String? userID,

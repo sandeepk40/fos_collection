@@ -32,7 +32,7 @@ class _PTPMOMMasterDataApi implements PTPMOMMasterDataApi {
     )
             .compose(
               _dio.options,
-              'collections/v1/api/v1/disposition-master',
+              'api/v1/disposition-master',
               queryParameters: queryParameters,
               data: _data,
             )
@@ -59,7 +59,7 @@ class _PTPMOMMasterDataApi implements PTPMOMMasterDataApi {
     )
             .compose(
               _dio.options,
-              'collections/v1/api/v1/config/collections',
+              'api/v1/config/collections',
               queryParameters: queryParameters,
               data: _data,
             )
@@ -88,7 +88,7 @@ class _PTPMOMMasterDataApi implements PTPMOMMasterDataApi {
     )
             .compose(
               _dio.options,
-              'collections/v1/api/v1/payment/get-receipt-numbers',
+              'api/v1/payment/get-receipt-numbers',
               queryParameters: queryParameters,
               data: _data,
             )

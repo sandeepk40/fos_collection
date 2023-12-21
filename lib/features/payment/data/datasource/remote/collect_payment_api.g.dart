@@ -37,7 +37,7 @@ class _CollectPaymentApi implements CollectPaymentApi {
     )
             .compose(
               _dio.options,
-              'collections/v1/payment/submitpayment',
+              'payment/submitpayment',
               queryParameters: queryParameters,
               data: _data,
             )

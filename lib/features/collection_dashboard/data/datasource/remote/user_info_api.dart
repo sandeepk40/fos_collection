@@ -9,6 +9,6 @@ part "user_info_api.g.dart";
 abstract class UserInfoApi {
   factory UserInfoApi(Dio dio) = _UserInfoApi;
 
-  @GET("collections/v1/users/user")
+  @GET("users/user")
   Future<UserInfoResponseModel> fetchLandingCollectionsData();
 }

@@ -10,13 +10,13 @@ part "ptp_mom_master_data_api.g.dart";
 abstract class PTPMOMMasterDataApi {
   factory PTPMOMMasterDataApi(Dio dio) = _PTPMOMMasterDataApi;
 
-  @GET("collections/v1/api/v1/disposition-master")
+  @GET("api/v1/disposition-master")
   Future<PTPMOMMasterDataOfflineResp> fetchPtpMomMasterData();
 
-  @GET("collections/v1/api/v1/config/collections")
+  @GET("api/v1/config/collections")
   Future<PTPMOMConfigCollectionsDataResp> fetchPtpMomCollectionsData();
 
-  @GET("collections/v1/api/v1/payment/get-receipt-numbers")
+  @GET("api/v1/payment/get-receipt-numbers")
   Future<ReceiptNumberResponseModel> getReceiptNumbers({
     @Query("accountType") String? accountType,
   });

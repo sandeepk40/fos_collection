@@ -37,7 +37,7 @@ class _RecordPtpApi implements RecordPtpApi {
     )
             .compose(
               _dio.options,
-              'collections/v1/disposition/record-disposition',
+              'disposition/record-disposition',
               queryParameters: queryParameters,
               data: _data,
             )
@@ -66,7 +66,7 @@ class _RecordPtpApi implements RecordPtpApi {
     )
             .compose(
               _dio.options,
-              'collections/v1/Idempotent/create',
+              'Idempotent/create',
               queryParameters: queryParameters,
               data: _data,
             )

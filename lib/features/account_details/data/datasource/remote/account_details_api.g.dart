@@ -34,7 +34,7 @@ class _AccountDetailsApi implements AccountDetailsApi {
     )
             .compose(
               _dio.options,
-              'collections/v1/account/accountdetails',
+              'account/accountdetails',
               queryParameters: queryParameters,
               data: _data,
             )

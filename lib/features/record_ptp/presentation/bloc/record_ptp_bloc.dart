@@ -33,6 +33,7 @@ import "../../domain/repositories/record_ptp_repository.dart";
 import 'package:geolocator/geolocator.dart';
 
 import "../../record_ptp_constants.dart";
+
 part "record_ptp_event.dart";
 
 part "record_ptp_state.dart";
@@ -57,7 +58,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   late RecordPtpRepository recordPtpMomRepository;
   late PTPMOMMasterDataRepository masterDataRepository;
   bool isHpaEnable;
-  HpaSearchAccountEntity? hpaSearchEntity;
   String prefilledHpaNumber;
   RecordPtpEntity recordPtpMomEntity = RecordPtpEntity();
   PtpMomFieldError? fieldError;
@@ -72,7 +72,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     bool? isCollectPaymentStatus,
     PTPMOMMasterDataRepository? masterDataRepositoryObj,
     this.isHpaEnable = false,
-    this.hpaSearchEntity,
     this.prefilledHpaNumber = "",
   }) : super(RecordPtpDataState(key: UniqueKey())) {
     if (hpaNumberSearchEntity != null) {
@@ -82,7 +81,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       recordPtpMomEntity.addressEntities =
           hpaNumberSearchEntity.contactAddressEntity ?? [];
     }
-    recordPtpMomEntity.hpaSearchEntity = hpaSearchEntity;
     recordPtpMomEntity.isSendPaymentLinkStatus = isSendPaymentLinkStatus;
     recordPtpMomEntity.isCollectPaymentStatus = isCollectPaymentStatus;
     masterDataRepository = masterDataRepositoryObj ??

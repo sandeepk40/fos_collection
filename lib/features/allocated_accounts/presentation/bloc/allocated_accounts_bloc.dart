@@ -1,6 +1,8 @@
 import "dart:async";
+import "dart:io";
 import "package:equatable/equatable.dart";
 import "package:bloc/bloc.dart";
+import "package:network/endpoints/common/error_response.dart";
 import "package:url_launcher/url_launcher.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
@@ -36,6 +38,7 @@ class AllocatedAccountsBloc
   late AllocatedAccountsRepository accountListingRepository;
   late AllocatedAccountsFiltersRepository filterRepository;
   late OnlineCallRepository onlineCallRepository;
+  late NetworkConnectivityInfo connectivityInfo;
 
   int currentPage = 1;
   int totalAllocatedAccounts = 0;
@@ -49,11 +52,13 @@ class AllocatedAccountsBloc
   OnlineCallResponseModel? callResponseModel;
 
   AllocatedAccountsBloc(
-      [AllocatedAccountsRepository? accountListingRepo,
+      {AllocatedAccountsRepository? accountListingRepo,
       AllocatedAccountsFiltersRepository? filterRepositoryRepo,
-      OnlineCallRepository? onlineCallRepo])
+      OnlineCallRepository? onlineCallRepo,
+      NetworkConnectivityInfo? connectivityInfo})
       : super(AllocatedAccountsWithFilterDataState(
             status: AllocatedAccountsStatus.initial)) {
+    this.connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo();
     onlineCallRepository = onlineCallRepo ??
         OnlineCallRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
@@ -99,8 +104,8 @@ class AllocatedAccountsBloc
         tempContactList
             .retainWhere((element) => element.phoneNumber?.isNotEmpty ?? false);
         contactNumberListEntity.addAll(tempContactList);
-        _updateFilterAndAllocatedAccountsData(
-            emit, AllocatedAccountsStatus.contactListBottomSheet);
+        emit(state.copyWith(
+            status: AllocatedAccountsStatus.contactListBottomSheet));
         return;
       }
       await _selectOnlineOfflineCallType(selectedValue, emit);
@@ -111,8 +116,8 @@ class AllocatedAccountsBloc
       tempContactList
           .retainWhere((element) => element.phoneNumber?.isNotEmpty ?? false);
       contactNumberListEntity.addAll(tempContactList);
-      _updateFilterAndAllocatedAccountsData(
-          emit, AllocatedAccountsStatus.contactListBottomSheet);
+      emit(state.copyWith(
+          status: AllocatedAccountsStatus.contactListBottomSheet));
     } else {
       emit(state.copyWith(
           message: noContactDetailFound,
@@ -140,28 +145,26 @@ class AllocatedAccountsBloc
       if (loggedInUserMobileNumber!.isNotEmpty) {
         await _onlineCallClick(contactNumber, loggedInUserMobileNumber!, emit);
       } else {
-        _updateFilterAndAllocatedAccountsData(
-            emit,
+        emit(state.copyWith(
             message: noAgentDetailFound,
-            AllocatedAccountsStatus.noDataFound);
+            status: AllocatedAccountsStatus.noDataFound));
       }
     }
   }
 
   FutureOr<void> _onlineCallClick(String customerNumber, String agentNumber,
       Emitter<AllocatedAccountsWithFilterDataState> emit) async {
-    _updateFilterAndAllocatedAccountsData(
-        emit, AllocatedAccountsStatus.callFunctionLoading);
-    callResponseModel = await onlineCallRepository.requestOnlineCall(
+    emit(state.copyWith(status: AllocatedAccountsStatus.callFunctionLoading));
+    final result = await onlineCallRepository.requestOnlineCall(
         customerNumber: customerNumber, agentNumber: agentNumber);
-    if (callResponseModel?.status?.toLowerCase() != error) {
-      _updateFilterAndAllocatedAccountsData(
-          emit,
+    if (result is Success<OnlineCallResponseModel>) {
+      callResponseModel = result.data;
+      emit(state.copyWith(
           message: callResponseModel?.data?.success?.message ?? kCallPlaced,
-          AllocatedAccountsStatus.callApiSuccess);
-    } else {
-      _updateFilterAndAllocatedAccountsData(
-          emit, AllocatedAccountsStatus.callFailure);
+          status: AllocatedAccountsStatus.callApiSuccess));
+    } else if (result is Fail) {
+      emit(state.copyWith(
+          message: kFailedText, status: AllocatedAccountsStatus.callFailure));
     }
   }
 
@@ -331,7 +334,6 @@ class AllocatedAccountsBloc
         searchText: searchText,
         contactNumber: contactNumber,
         contactNumberListEntity: contactNumberListEntity,
-        onlineCallResponseModel: callResponseModel,
         message: message));
   }
 
@@ -531,6 +533,6 @@ class AllocatedAccountsBloc
   }
 
   Future<bool> getNetworkStatus() async {
-    return NetworkConnectivityInfo().isConnected();
+    return connectivityInfo.isConnected();
   }
 }

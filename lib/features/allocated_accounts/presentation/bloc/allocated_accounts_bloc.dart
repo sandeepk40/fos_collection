@@ -2,6 +2,7 @@ import "dart:async";
 import "dart:io";
 import "package:equatable/equatable.dart";
 import "package:bloc/bloc.dart";
+import "package:flutter/cupertino.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:url_launcher/url_launcher.dart";
 import "../../../../core/constants/app_constants.dart";
@@ -41,6 +42,7 @@ class AllocatedAccountsBloc
   late NetworkConnectivityInfo connectivityInfo;
 
   int currentPage = 1;
+  int counter = 0;
   int totalAllocatedAccounts = 0;
   List<AllocatedAccountEntity> listAccounts = [];
   AllocatedAccountsReqEntity? accountsReqEntity;
@@ -105,6 +107,7 @@ class AllocatedAccountsBloc
             .retainWhere((element) => element.phoneNumber?.isNotEmpty ?? false);
         contactNumberListEntity.addAll(tempContactList);
         emit(state.copyWith(
+            key: ValueKey(counter++),
             status: AllocatedAccountsStatus.contactListBottomSheet));
         return;
       }
@@ -117,6 +120,7 @@ class AllocatedAccountsBloc
           .retainWhere((element) => element.phoneNumber?.isNotEmpty ?? false);
       contactNumberListEntity.addAll(tempContactList);
       emit(state.copyWith(
+          key: ValueKey(counter++),
           status: AllocatedAccountsStatus.contactListBottomSheet));
     } else {
       emit(state.copyWith(

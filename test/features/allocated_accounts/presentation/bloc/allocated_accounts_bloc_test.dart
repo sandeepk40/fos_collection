@@ -1,5 +1,6 @@
 import "dart:async";
 
+import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
@@ -636,19 +637,10 @@ void main() {
       loggedInUserMobileNumber = "9112123434";
       allocatedAccountsBloc.add(DecideOnlineCallEvent(
           contactNumberEntity: singleContactInvalidNumberEntity));
-      final expectedStates = [
-        AllocatedAccountsWithFilterDataState(
-            listAccounts: [],
-            filterListWithSelectedItems: [],
-            collectionStatusList: [],
-            selectedFilterCount: 0,
-            searchFilterModel: null,
-            loadMore: false,
-            totalAllocatedAccounts: 0,
-            isSearched: false,
-            searchText: "",
-            status: AllocatedAccountsStatus.contactListBottomSheet),
-      ];
+      var contactListBottomSheetState = allocatedAccountsBloc.state.copyWith(
+          key: ValueKey(allocatedAccountsBloc.counter),
+          status: AllocatedAccountsStatus.contactListBottomSheet);
+      final expectedStates = [contactListBottomSheetState];
       expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
     });
 
@@ -782,18 +774,11 @@ void main() {
       loggedInUserMobileNumber = "9112123434";
       allocatedAccountsBloc.add(DecideOnlineCallEvent(
           contactNumberEntity: multipleContactNumberEntity));
+      var contactListBottomSheetState = allocatedAccountsBloc.state.copyWith(
+          key: ValueKey(allocatedAccountsBloc.counter),
+          status: AllocatedAccountsStatus.contactListBottomSheet);
       final expectedStates = [
-        AllocatedAccountsWithFilterDataState(
-            listAccounts: [],
-            filterListWithSelectedItems: [],
-            collectionStatusList: [],
-            selectedFilterCount: 0,
-            searchFilterModel: null,
-            loadMore: false,
-            totalAllocatedAccounts: 0,
-            isSearched: false,
-            searchText: "",
-            status: AllocatedAccountsStatus.contactListBottomSheet),
+        contactListBottomSheetState,
       ];
       expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
     });

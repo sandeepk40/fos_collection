@@ -9,7 +9,7 @@ class HelpdeskCreateTicketResponseModel {
   late String? status;
 
   @JsonKey(name: "data")
-  late TicketId? data;
+  late Data? data;
 
   @JsonKey(name: "errorCode", defaultValue: "")
   late String? errorCode;
@@ -33,17 +33,33 @@ class HelpdeskCreateTicketResponseModel {
 }
 
 @JsonSerializable()
-class TicketId {
-  @JsonKey(name: "TicketId")
-  int? ticketId;
+class Data {
+  @JsonKey(name: "service_request")
+  ServiceRequest? serviceRequest;
 
-  TicketId({
-    required this.ticketId,
+  Data({
+    required this.serviceRequest,
   });
 
 
-  factory TicketId.fromJson(Map<String, dynamic> json) =>
-      _$TicketIdFromJson(json);
+  factory Data.fromJson(Map<String, dynamic> json) =>
+      _$DataFromJson(json);
 
-  Map<String, dynamic> toJson() => _$TicketIdToJson(this);
+  Map<String, dynamic> toJson() => _$DataToJson(this);
+}
+
+@JsonSerializable()
+class ServiceRequest {
+  @JsonKey(name: "id")
+  int? id;
+
+  ServiceRequest({
+    required this.id,
+  });
+
+
+  factory ServiceRequest.fromJson(Map<String, dynamic> json) =>
+      _$ServiceRequestFromJson(json);
+
+  Map<String, dynamic> toJson() => _$ServiceRequestToJson(this);
 }

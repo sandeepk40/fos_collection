@@ -133,6 +133,7 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskState> {
   }
 
   void handleCreateTicketSuccess(Emitter<HelpDeskState> emit, HelpdeskCreateTicketResponseModel helpdeskCreateTicketResponseModel) {
+    String ticketId = "SR-${helpdeskCreateTicketResponseModel.data?.serviceRequest?.id ?? ""}";
    // emit(state.copyWith(showLoader: false, succesAlert: true, showMessage: "SR-${helpdeskCreateTicketResponseModel.data.ticketId}"));
   }
 }

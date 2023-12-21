@@ -26,13 +26,13 @@ part "helpdesk_create_ticket_event.dart";
 
 part "helpdesk_create_ticket_state.dart";
 
-class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskState> {
+class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
   var data = RaiseATicketData();
   late HelpdeskRepository repository;
   int count = -1;
 
   HelpDeskBloc({HelpdeskRepository? helpdeskRepository})
-      : super(HelpDeskInitialState()) {
+      : super(HelpDeskLoadedState()) {
     repository = helpdeskRepository ??
         HelpdeskRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
@@ -49,62 +49,60 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskState> {
   }
 
   Future<void> _getInitialValues(
-      GetInitialValues event, Emitter<HelpDeskState> emit) async {
+      GetInitialValues event, Emitter<HelpDeskLoadedState> emit) async {
     await _addDataForIssueList();
     _checkSubmitValid();
-    emit(HelpDeskLoadedState(data: data, state_key: ValueKey(count),status: HelpDeskCreateTicketStatus.none));
+    emit(state.copyWith(data: data, state_key: ValueKey(count),status: HelpDeskCreateTicketStatus.none));
   }
 
   Future<void> _setSelectedIssue(
-      OnSelectedIssue event, Emitter<HelpDeskState> emit) async {
+      OnSelectedIssue event, Emitter<HelpDeskLoadedState> emit) async {
     count = event.selectedIndex;
     data.selectedIssue = event.selectedIssue;
     data.selectedSubIssue = kEmptyString;
     data.selectedIssuePosition = event.selectedIndex;
     _checkSubmitValid();
-    emit(HelpDeskLoadedState(data: data, state_key: ValueKey(count),status: HelpDeskCreateTicketStatus.none));
+    emit(state.copyWith(data: data, state_key: ValueKey(count),status: HelpDeskCreateTicketStatus.none));
   }
 
   Future<void> _setSelectedSubIssue(
-      OnSelectedSubIssue event, Emitter<HelpDeskState> emit) async {
+      OnSelectedSubIssue event, Emitter<HelpDeskLoadedState> emit) async {
     count = Random().nextInt(90) + 10;
     data.selectedSubIssue = event.selectedSubIssue;
     _checkSubmitValid();
-    emit(HelpDeskLoadedState(data: data, state_key: ValueKey(count),status: HelpDeskCreateTicketStatus.none));
+    emit(state.copyWith(data: data, state_key: ValueKey(count),status: HelpDeskCreateTicketStatus.none));
   }
 
   Future<void> _setMediaList(
-      UpdateMediaList event, Emitter<HelpDeskState> emit) async {
+      UpdateMediaList event, Emitter<HelpDeskLoadedState> emit) async {
     count = Random().nextInt(90) + 10;
     data.files.addAll(event.fileList);
-    emit(HelpDeskLoadedState(data: data, state_key: ValueKey(count),status: HelpDeskCreateTicketStatus.none));
+    emit(state.copyWith(data: data, state_key: ValueKey(count),status: HelpDeskCreateTicketStatus.none));
   }
 
   Future<void> _updateComments(
-      OnCommentUpdated event, Emitter<HelpDeskState> emit) async {
+      OnCommentUpdated event, Emitter<HelpDeskLoadedState> emit) async {
     count = Random().nextInt(90) + 10;
     data.comments = event.comments;
     _checkSubmitValid();
-    emit(HelpDeskLoadedState(data: data, state_key: ValueKey(count),status: HelpDeskCreateTicketStatus.none));
+    emit(state.copyWith(data: data, state_key: ValueKey(count),status: HelpDeskCreateTicketStatus.none));
   }
 
   Future<void> _removeMediaItem(
-      OnMediaItemRemoved event, Emitter<HelpDeskState> emit) async {
+      OnMediaItemRemoved event, Emitter<HelpDeskLoadedState> emit) async {
     count = Random().nextInt(90) + 10;
-    data.files.clear();
-    data.files.addAll(event.fileList);
     data.files.removeAt(event.index);
-    emit(HelpDeskLoadedState(data: data, state_key: ValueKey(count),status: HelpDeskCreateTicketStatus.none));
+    emit(state.copyWith(data: data, state_key: ValueKey(count),status: HelpDeskCreateTicketStatus.none));
   }
 
   Future<void> _onSuccessPopDismiss(
-      OnSuccessPopDismiss event, Emitter<HelpDeskState> emit) async {
+      OnSuccessPopDismiss event, Emitter<HelpDeskLoadedState> emit) async {
     count = kPopScreenFlag;
-    emit(HelpDeskLoadedState(data: data, state_key: ValueKey(count),status: HelpDeskCreateTicketStatus.popScreen));
+    emit(state.copyWith(data: data, state_key: ValueKey(count),status: HelpDeskCreateTicketStatus.popScreen));
   }
 
   Future<void> _submitEvent(
-      OnSubmitEvent event, Emitter<HelpDeskState> emit) async {
+      OnSubmitEvent event, Emitter<HelpDeskLoadedState> emit) async {
     var attachment = [];
     for (var file in data.files) {
       attachment.add(await imageToBase64(file));
@@ -156,16 +154,16 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskState> {
     data.isSubmitEnabled = isValid;
   }
 
-  void handleCreateTicketFailure(Emitter<HelpDeskState> emit, Fail failure) {
+  void handleCreateTicketFailure(Emitter<HelpDeskLoadedState> emit, Fail failure) {
 
   }
 
-  void handleCreateTicketSuccess(Emitter<HelpDeskState> emit,
+  void handleCreateTicketSuccess(Emitter<HelpDeskLoadedState> emit,
       HelpdeskCreateTicketResponseModel helpdeskCreateTicketResponseModel) {
     String ticketId =
         "SR-${helpdeskCreateTicketResponseModel.data?.serviceRequest?.id ?? ""}";
     data.ticketId = ticketId;
-    emit(HelpDeskLoadedState(data: data, state_key: ValueKey(100),status: HelpDeskCreateTicketStatus.success));
+    emit(state.copyWith(data: data, state_key: ValueKey(100),status: HelpDeskCreateTicketStatus.success));
   }
 
   Future<String> imageToBase64(XFile file) async {

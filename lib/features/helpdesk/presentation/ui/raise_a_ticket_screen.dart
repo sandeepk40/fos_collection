@@ -94,8 +94,11 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
           child: BlocConsumer<HelpDeskBloc, HelpDeskState>(
             listener: (context, state) {
               if(state is HelpDeskLoadedState){
+                if(state.status==HelpDeskCreateTicketStatus.popScreen){
+                  Navigator.pop(context);
+                }
                 if(state.data.ticketId.isNotEmpty){
-                  _showSuccessPopUp();
+                  _showSuccessPopUp(state.data.ticketId);
                 }
               }
             },
@@ -270,7 +273,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
     context.read<HelpDeskBloc>().add(OnMediaItemRemoved(index, files));
   }
 
-  void _showSuccessPopUp() {
+  void _showSuccessPopUp(String ticketId) {
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -282,7 +285,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
               text: TextSpan(
                 children: [
                   TextSpan(
-                    text: kTicketId,
+                    text: kTicketId+ticketId,
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         fontSize: Constants.kSize16,
                         color: context.getColor(AppColor.primary_black)),
@@ -291,6 +294,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
               )),
           primaryButtonTitle: getTranslated(context, "ok_text"),
           onPrimaryButtonClick: () {
+            context.read<HelpDeskBloc>().add(OnSuccessPopDismiss());
             Navigator.pop(context);
           },
         );

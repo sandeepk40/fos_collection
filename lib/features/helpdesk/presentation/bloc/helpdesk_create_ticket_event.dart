@@ -47,3 +47,8 @@ class OnSubmitEvent extends HelpDeskEvent {
   @override
   List<Object?> get props => [];
 }
+class OnSuccessPopDismiss extends HelpDeskEvent {
+  OnSuccessPopDismiss();
+  @override
+  List<Object?> get props => [];
+}

@@ -1,4 +1,4 @@
-part of "helpdesk_bloc.dart";
+part of "helpdesk_create_ticket_bloc.dart";
 
 @immutable
 abstract class HelpDeskState extends Equatable {

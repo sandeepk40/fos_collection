@@ -19,7 +19,7 @@ import "../../../../core/extensions/context_extensions.dart";
 import "../../../record_ptp/presentation/ui/components/image_capture_component.dart";
 import "../../../record_ptp/presentation/ui/components/textarea_with_character_count.dart";
 import "../ui/component/media_widget.dart";
-import "../bloc/helpdesk_bloc.dart";
+import "../bloc/helpdesk_create_ticket_bloc.dart";
 
 class RaiseATicketScreen extends StatelessWidget {
   const RaiseATicketScreen({super.key});
@@ -27,7 +27,7 @@ class RaiseATicketScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => HelpDeskBloc(),
+      create: (context) => HelpDeskBloc()..add(GetInitialValues()),
       child: RaiseATicketScreenView(),
     );
   }
@@ -42,19 +42,23 @@ class RaiseATicketScreenView extends StatefulWidget {
 
 class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
   bool showBackToTopButton = false;
+  late TextEditingController addCommentTextController;
 
   @override
   void initState() {
     super.initState();
+    addCommentTextController = TextEditingController();
+  }
+  @override
+  void dispose() {
+    super.dispose();
+    addCommentTextController.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final TextEditingController addCommentTextController =
-        TextEditingController();
-    return BlocProvider(
-      create: (context) => HelpDeskBloc()..add(GetInitialValues()),
-      child: Scaffold(
+
+    return Scaffold(
         backgroundColor: context.getColor(AppColor.primary_background_white),
         appBar: AppBarFullScreenWidget(
           titleWidget: Text(
@@ -88,7 +92,13 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
         ),
         body: SingleChildScrollView(
           child: BlocConsumer<HelpDeskBloc, HelpDeskState>(
-            listener: (context, state) {},
+            listener: (context, state) {
+              if(state is HelpDeskLoadedState){
+                if(state.data.ticketId.isNotEmpty){
+                  _showSuccessPopUp();
+                }
+              }
+            },
             builder: (context, state) {
               if (state is HelpDeskLoadedState) {
                 return Padding(
@@ -119,7 +129,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                                       .toList()
                                       .indexOf(selected ?? kEmptyString);
                                   context.read<HelpDeskBloc>().add(
-                                      SetSelectedIssue(
+                                      OnSelectedIssue(
                                           selected ?? kEmptyString, index));
                                 },
                               ),
@@ -138,7 +148,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                                 isMandatory: true,
                                 onDropDownSelection: (String? selected) {
                                   context.read<HelpDeskBloc>().add(
-                                      SetSelectedSubIssue(
+                                      OnSelectedSubIssue(
                                           selected ?? kEmptyString));
                                 },
                               ),
@@ -154,7 +164,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                                 onSelected: (selectedValue) {
                                   context
                                       .read<HelpDeskBloc>()
-                                      .add(UpdateComment(selectedValue));
+                                      .add(OnCommentUpdated(selectedValue));
                                 },
                               ),
                               Divider(
@@ -186,7 +196,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                                         }
                                         context
                                             .read<HelpDeskBloc>()
-                                            .add(SetMediaList(imageList));
+                                            .add(UpdateMediaList(imageList));
                                       },
                                       onImageDeleted: (imageList) {},
                                       imageList: [],
@@ -224,7 +234,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                                   ? () {
                                       context
                                           .read<HelpDeskBloc>()
-                                          .add(SubmitEvent());
+                                          .add(OnSubmitEvent());
                                       // _showSuccessPopUp();
                                     }
                                   : null,
@@ -253,12 +263,11 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
             },
           ),
         ),
-      ),
-    );
+      );
   }
 
   void onDeleted(int index, List<XFile> files) {
-    context.read<HelpDeskBloc>().add(RemovedMediaItem(index, files));
+    context.read<HelpDeskBloc>().add(OnMediaItemRemoved(index, files));
   }
 
   void _showSuccessPopUp() {
@@ -290,8 +299,4 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
     );
   }
 
-  @override
-  void dispose() {
-    super.dispose();
-  }
 }

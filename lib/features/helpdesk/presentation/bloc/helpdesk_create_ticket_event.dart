@@ -1,4 +1,4 @@
-part of "helpdesk_bloc.dart";
+part of "helpdesk_create_ticket_bloc.dart";
 
 @immutable
 abstract class HelpDeskEvent extends Equatable {
@@ -10,40 +10,40 @@ class GetInitialValues extends HelpDeskEvent {
   @override
   List<Object?> get props => [];
 }
-class SetSelectedIssue extends HelpDeskEvent {
+class OnSelectedIssue extends HelpDeskEvent {
   int selectedIndex;
   String selectedIssue;
-  SetSelectedIssue(this.selectedIssue,this.selectedIndex);
+  OnSelectedIssue(this.selectedIssue,this.selectedIndex);
   @override
   List<Object?> get props => [selectedIssue,selectedIndex];
 }
-class UpdateComment extends HelpDeskEvent {
+class OnCommentUpdated extends HelpDeskEvent {
   String comments;
-  UpdateComment(this.comments);
+  OnCommentUpdated(this.comments);
   @override
   List<Object?> get props => [comments];
 }
-class SetSelectedSubIssue extends HelpDeskEvent {
+class OnSelectedSubIssue extends HelpDeskEvent {
   String selectedSubIssue;
-  SetSelectedSubIssue(this.selectedSubIssue);
+  OnSelectedSubIssue(this.selectedSubIssue);
   @override
   List<Object?> get props => [selectedSubIssue];
 }
-class SetMediaList extends HelpDeskEvent {
+class UpdateMediaList extends HelpDeskEvent {
   List<XFile> fileList;
-  SetMediaList(this.fileList);
+  UpdateMediaList(this.fileList);
   @override
   List<Object?> get props => [fileList];
 }
-class RemovedMediaItem extends HelpDeskEvent {
+class OnMediaItemRemoved extends HelpDeskEvent {
   int index;
   List<XFile> fileList;
-  RemovedMediaItem(this.index,this.fileList);
+  OnMediaItemRemoved(this.index,this.fileList);
   @override
   List<Object?> get props => [index,fileList];
 }
-class SubmitEvent extends HelpDeskEvent {
-  SubmitEvent();
+class OnSubmitEvent extends HelpDeskEvent {
+  OnSubmitEvent();
   @override
   List<Object?> get props => [];
 }

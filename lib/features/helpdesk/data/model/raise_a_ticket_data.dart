@@ -4,11 +4,12 @@ import "../../../../core/constants/app_strings.dart";
 import "helpdesk_issue_data_model.dart";
 
 class RaiseATicketData{
-  List<Issue_SubIssue_Data> issueList = [];
+  List<IssueSubIssueData> issueList = [];
   String selectedIssue="";
   String comments="";
   int selectedIssuePosition=-1;
   String selectedSubIssue = "";
+  String ticketId = "";
   bool isSubmitEnabled = false;
   List<XFile> files = [];
 }

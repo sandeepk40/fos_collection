@@ -3,6 +3,7 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
+import "package:fos_collection/core/constants/allocated_accounts_widget_keys.dart";
 import "package:fos_collection/core/extensions/enum_extensions.dart";
 import "package:fos_collection/features/deposition/view_pay_in_slip/domain/entities/view_pay_in_slip_entity.dart";
 import "package:fos_collection/features/deposition/view_pay_in_slip/presentation/bloc/view_pay_in_slip_bloc.dart";
@@ -114,7 +115,7 @@ void main() {
       debugPrint(e.toString());
     }
     // assert
-    expect(find.byKey(const Key("view_pay_in_slip_screen_nodatafound")),
-        findsOneWidget);
+    expect(
+        find.byKey(AllocatedAccountsWidgetKeys.noDataFoundKey), findsOneWidget);
   });
 }

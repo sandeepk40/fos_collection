@@ -13,7 +13,7 @@ import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
-import "../../../unbatched_deposition/presentation/ui/components/chip_filter_list_widget.dart";
+import "../../../common/components/chip_filter_list_widget.dart";
 import "../bloc/view_pay_in_slip_bloc.dart";
 import 'components/view_pay_in_slip_card_widget.dart';
 
@@ -106,16 +106,10 @@ class ViewPayInSlipScreen extends StatelessWidget {
                         },
                       );
                     } else {
-                      return const NoDataFoundWidget(
-                        noDataWidgetKey: const ValueKey(
-                            "view_pay_in_slip_screen_nodatafound"),
-                      );
+                      return const NoDataFoundWidget();
                     }
                   } else {
-                    return NoDataFoundWidget(
-                      noDataWidgetKey:
-                          const ValueKey("view_pay_in_slip_screen_nodatafound"),
-                    );
+                    return NoDataFoundWidget();
                   }
                 },
               ),

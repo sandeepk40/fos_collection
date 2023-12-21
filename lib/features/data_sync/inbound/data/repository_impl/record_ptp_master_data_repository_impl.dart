@@ -1,12 +1,13 @@
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/utils/connectivity_info.dart";
 
-import "../../../../core/constants/app_constants.dart";
-import "../../../../core/constants/app_strings.dart";
-import "../../../payment/data/model/receipt_number_res_model.dart";
+import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/app_strings.dart";
+import "../../../../../network/network_service.dart";
+import "../../../../payment/data/model/receipt_number_res_model.dart";
+import "../../../outbound/data/models/collect_payment_receipt_no_db.dart";
 import "../datasource/ptp_mom_master_data_api.dart";
 import "../datasource/ptp_mom_master_data_db_source_impl.dart";
-import "../models/collect_payment_receipt_no_db.dart";
 import "../models/ptp_mom_config_collections_data_db.dart";
 import "../models/ptp_mom_config_collections_data_response.dart";
 import "record_ptp_master_data_entity_mapper.dart";
@@ -14,7 +15,6 @@ import "../../domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "../../domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "../../domain/repository/ptp_mom_master_data_repository.dart";
 import "package:network/repository/models/result.dart";
-import "../../../../network/network_service.dart";
 import "../models/ptp_mom_master_data_offline_resp.dart";
 
 class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {

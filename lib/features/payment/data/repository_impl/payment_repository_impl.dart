@@ -3,19 +3,17 @@ import "package:database/master/master_database_connector_impl.dart";
 import "package:database/master/tables/bank_master.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/utils/connectivity_info.dart";
+import "package:network/repository/models/result.dart";
 
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/utils/file_handler.dart";
 import "../../../../core/utils/network_helper.dart";
 import "../../../../network/network_service.dart";
-import "../../../account_details/data/datasource/remote/account_details_api.dart";
-import "package:network/repository/models/result.dart";
-import "../../../allocated_accountsync/data/datasource/outbound_sync_event_db_source_impl.dart";
-import "../../../allocated_accountsync/data/datasource/ptp_mom_master_data_api.dart";
-import "../../../allocated_accountsync/data/datasource/ptp_mom_master_data_db_source_impl.dart";
-import "../../../allocated_accountsync/data/repository_impl/record_ptp_master_data_repository_impl.dart";
-import "../../../allocated_accountsync/domain/repository/ptp_mom_master_data_repository.dart";
+import "../../../data_sync/inbound/data/datasource/ptp_mom_master_data_db_source_impl.dart";
+import "../../../data_sync/inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
+import "../../../data_sync/outbound/data/datasource/outbound_sync_event_db_source_impl.dart";
+import "../../../data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
 import "../../../record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "../../../record_ptp/data/model/record_ptp_idempotent_res_model.dart";
 import "../../domain/entities/collect_payment_entity.dart";
@@ -24,7 +22,6 @@ import "../../domain/repositories/payment_repository.dart";
 import "../datasource/remote/collect_payment_api.dart";
 import "../model/collect_payment_req_model.dart";
 import "../model/collect_payment_res_model.dart";
-import "../model/receipt_number_res_model.dart";
 
 class PaymentRepositoryImpl extends PaymentRepository {
   final NetworkConnectivityInfo networkInfo;
@@ -108,7 +105,7 @@ class PaymentRepositoryImpl extends PaymentRepository {
           idempotencyId: idempotentId,
           requestValues:
               CollectPaymentRequestMapper.toJson(collectionPaymentEntity));
-      switch (checkResponseStatus(response.status.toLowerCase() ?? "")) {
+      switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
           await masterDataRepository.updateReceiptNumbersAssigned(
               receiptNumber:

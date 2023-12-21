@@ -10,7 +10,7 @@ import "../model/allocated_account_resp_model.dart";
 import "../../domain/entities/allocated_account_entity.dart";
 import "../../domain/entities/allocated_account_request_entity.dart";
 import "../../domain/repositories/allocated_accounts_repository.dart";
-import "../../../allocated_accountsync/data/models/allocated_account_db.dart";
+import '../../../data_sync/inbound/data/models/allocated_account_db.dart';
 import "../../../../network/network_service.dart";
 import "package:intl/intl.dart";
 import "package:network/repository/models/result.dart";

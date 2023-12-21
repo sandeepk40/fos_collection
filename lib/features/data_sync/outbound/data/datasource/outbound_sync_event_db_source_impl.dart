@@ -1,8 +1,7 @@
 import "package:realm/realm.dart";
 
-import "../../../../core/constants/app_constants.dart";
-import "../../../../core/utils/file_handler.dart";
-import "../../../allocated_accounts/data/model/online_call_model/online_call_response_model.dart";
+import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/utils/file_handler.dart";
 import "../models/collect_payment_db.dart";
 import "../models/collect_payment_receipt_no_db.dart";
 import "../models/outbound_sync_event_db.dart";

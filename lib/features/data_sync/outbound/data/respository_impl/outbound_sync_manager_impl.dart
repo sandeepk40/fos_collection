@@ -1,60 +1,8 @@
-import "dart:isolate";
-
-import "package:realm/realm.dart";
-
-import "../models/collect_payment_db.dart";
-import "../models/record_ptp_db.dart";
-import "record_ptp_master_data_repository_impl.dart";
-import "../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/app_constants.dart";
 import "../../domain/repository/outbound_sync_manager.dart";
 import "../datasource/outbound_sync_event_db_source_impl.dart";
-import "../datasource/ptp_mom_master_data_db_source_impl.dart";
 import "../models/outbound_sync_event_db.dart";
 import "../../domain/repository/outbound_sync_event.dart";
-import "payment_outbound_sync_event.dart";
-import "ptp_outbound_sync_event.dart";
-
-abstract class IsolateOutboundSyncManager {
-  static IsolateOutboundSyncManager shared = IsolateOutboundSyncManagerImpl();
-
-  Future<void> executeOutbound();
-}
-
-class IsolateOutboundSyncManagerImpl implements IsolateOutboundSyncManager {
-  bool isStartSync = false;
-
-  @override
-  Future<void> executeOutbound() async {
-    if (isStartSync == false) {
-      isStartSync = true;
-      // final receivePort = ReceivePort();
-      // await Isolate.spawn(executeOutboundStart, [receivePort.sendPort]);
-      // receivePort.listen((message) {
-      //   isStartSync = false;
-      // });
-      await executeOutboundStart([]);
-      isStartSync = false;
-    }
-  }
-
-  Future<void> executeOutboundStart(List<dynamic> args) async {
-    // SendPort sendPort = args[0];
-
-    OutboundSyncEventDBSource dataSource = OutboundSyncEventDBSourceImpl();
-    OutboundSyncManager manager = OutboundSyncManagerImpl(
-      dbSource: dataSource,
-      ptpOutboundSyncEvent: PtpOutboundSyncEventImpl(dbSource: dataSource),
-      paymentOutboundSyncEvent: PaymentOutboundSyncEventImpl(
-        masterRepository: PTPMOMMasterDataRepositoryImpl(
-          dataSource: PTPMOMMasterDataDBSourceImpl(),
-        ),
-        dbSource: dataSource,
-      ),
-    );
-    await manager.execute();
-    // sendPort.send(true);
-  }
-}
 
 class OutboundSyncManagerImpl implements OutboundSyncManager {
   late PtpOutboundSyncEvent ptpOutboundSyncEvent;

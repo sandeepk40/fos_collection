@@ -1,8 +1,8 @@
 import "package:equatable/equatable.dart";
 
-import "../../../../core/collection_enums.dart";
-import "../../../../core/entity/contact_number_entity.dart";
-import "../../../account_details/domain/entities/payment_history_entity.dart";
+import '../../../../../core/collection_enums.dart';
+import '../../../../../core/entity/contact_number_entity.dart';
+import '../../../../account_details/domain/entities/payment_history_entity.dart';
 
 class AllocatedAccountOfflineDataEntity with EquatableMixin {
   final List<AllocatedAccountOfflineEntity?>? allocatedAccounts;

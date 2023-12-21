@@ -1,11 +1,11 @@
 import "package:network/repository/models/result.dart";
 import "package:storage/storage_manager.dart";
 
-import "../../../../core/constants/app_constants.dart";
-import "../../../../core/utils/date_time_helper.dart";
-import "../../domain/entities/allocated_account_offline_entity.dart";
-import "../../domain/repository/allocated_accountsync_manager.dart";
-import "../../domain/repository/allocated_accountsync_repository.dart";
+import '../../../../../core/constants/app_constants.dart';
+import '../../../../../core/utils/date_time_helper.dart';
+import '../../domain/entities/allocated_account_offline_entity.dart';
+import '../../domain/repository/allocated_accountsync_manager.dart';
+import '../../domain/repository/allocated_accountsync_repository.dart';
 
 class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
   late AllocatedAccountSyncRepository accountSyncRepository;

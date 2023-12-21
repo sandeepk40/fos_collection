@@ -1,10 +1,10 @@
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/allocated_accountsync/data/models/allocated_account_offline_resp.dart";
-import "package:fos_collection/features/allocated_accountsync/domain/entities/allocated_account_offline_entity.dart";
+import 'package:fos_collection/features/data_sync/inbound/data/models/allocated_account_offline_resp.dart';
+import "package:fos_collection/features/data_sync/inbound/data/repository_impl/allocated_accountsync_repository_impl.dart";
+import 'package:fos_collection/features/data_sync/inbound/domain/entities/allocated_account_offline_entity.dart';
 import "package:mocktail/mocktail.dart";
-import "package:fos_collection/features/allocated_accountsync/data/datasource/allocated_accountsync_api.dart";
-import "package:fos_collection/features/allocated_accountsync/data/datasource/allocated_accountsync_db_source_impl.dart";
-import "package:fos_collection/features/allocated_accountsync/data/repository_impl/allocated_accountsync_repository_impl.dart";
+import 'package:fos_collection/features/data_sync/inbound/data/datasource/allocated_accountsync_api.dart';
+import 'package:fos_collection/features/data_sync/inbound/data/datasource/allocated_accountsync_db_source_impl.dart';
 import "package:network/repository/models/result.dart";
 
 class MockAllocatedAccountSyncApi extends Mock

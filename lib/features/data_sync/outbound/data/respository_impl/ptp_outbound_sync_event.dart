@@ -1,16 +1,16 @@
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 
-import "../../../../core/constants/app_constants.dart";
-import "../../../../core/utils/file_handler.dart";
-import "../../../../network/network_service.dart";
-import "../../../record_ptp/data/datasource/remote/record_ptp_api.dart";
-import "../../../record_ptp/data/model/record_ptp_idempotent_res_model.dart";
-import "../../../record_ptp/data/model/record_ptp_response_model.dart";
+import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/utils/file_handler.dart";
+import "../../../../../network/network_service.dart";
+import "../../../../record_ptp/data/datasource/remote/record_ptp_api.dart";
+import "../../../../record_ptp/data/model/record_ptp_idempotent_res_model.dart";
+import "../../../../record_ptp/data/model/record_ptp_response_model.dart";
 import "../datasource/outbound_sync_event_db_source_impl.dart";
 import "../models/record_ptp_db.dart";
 import "../models/record_ptp_request_mapper.dart";
-import '../../domain/repository/outbound_sync_event.dart';
+import "../../domain/repository/outbound_sync_event.dart";
 
 class PtpOutboundSyncEventImpl implements PtpOutboundSyncEvent {
   late RecordPtpApi _recordPtpApi;

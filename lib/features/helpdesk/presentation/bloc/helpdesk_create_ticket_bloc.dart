@@ -117,8 +117,7 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskState> {
           subCategory2: data.selectedSubIssue,
           briefDescription: data.comments,
           attachments: attachment);
-      final Result<HelpdeskCreateTicketResponseModel> resultCreateTicket =
-      await repository.createTicket(request);
+      final Result<HelpdeskCreateTicketResponseModel> resultCreateTicket = await repository.createTicket(request);
       if (resultCreateTicket is Success<HelpdeskCreateTicketResponseModel>) {
         handleCreateTicketSuccess(
             emit, resultCreateTicket as HelpdeskCreateTicketResponseModel);

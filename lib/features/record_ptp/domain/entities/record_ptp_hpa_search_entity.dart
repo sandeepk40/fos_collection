@@ -11,6 +11,7 @@ class RecordPtpHpaSearchEntity extends Equatable {
   final String? repoStatus;
   final String? legalInitiated;
   final String? customerName;
+  final String? accountType;
   final String? customerEmail;
   final String? clusterId;
   final List<ContactNumberEntity>? contactNumberEntity;
@@ -44,6 +45,7 @@ class RecordPtpHpaSearchEntity extends Equatable {
     this.vehicleReleaseCharges,
     this.currentDemand,
     this.overdueDemand,
+    this.accountType,
   });
 
   @override
@@ -66,7 +68,8 @@ class RecordPtpHpaSearchEntity extends Equatable {
         legalCharges,
         vehicleReleaseCharges,
         currentDemand,
-        overdueDemand
+        overdueDemand,
+        accountType,
       ];
 
   RecordPtpHpaSearchEntity copyWith() {
@@ -89,6 +92,7 @@ class RecordPtpHpaSearchEntity extends Equatable {
       vehicleReleaseCharges: vehicleReleaseCharges,
       overdueDemand: overdueDemand,
       currentDemand: currentDemand,
+      accountType: accountType,
     );
   }
 

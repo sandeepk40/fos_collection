@@ -72,6 +72,7 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
       AccountDetailsData? accountData) {
     return RecordPtpHpaSearchEntity(
       hpaNumber: accountData?.loanAccountNumber,
+      accountType: accountData?.accountType,
       overDueAmount: accountData?.loanDetails?.totalOverdue.toString(),
       lineOfBusiness: accountData?.loanDetails?.lineOfBusiness,
       contractStatus: accountData?.loanDetails?.contractStatus,

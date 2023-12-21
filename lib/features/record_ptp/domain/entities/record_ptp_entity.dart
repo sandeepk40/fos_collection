@@ -22,7 +22,6 @@ class RecordPtpEntity with EquatableMixin {
 
   List<String> modeOfContact = [];
   String? selectModeOfContact;
-  HpaSearchAccountEntity? hpaSearchEntity;
 
   List<ConfigurationsDataCommonEntity> personContactedEntities = [];
   ConfigurationsDataCommonEntity? selectPersonContactedEntity;

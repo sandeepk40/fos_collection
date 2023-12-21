@@ -20,6 +20,7 @@ import "payment_history_entity.dart";
 
 class AccountDetailsEntity extends Equatable {
   String? hpaNumber;
+  String? accountType;
   CustomerDetailsEntity? customerDetailsEntity;
   PaymentHistoryEntity? paymentHistoryEntity;
   BorrowerDetailsEntity? borrowerDetailsEntity;
@@ -36,6 +37,7 @@ class AccountDetailsEntity extends Equatable {
 
   AccountDetailsEntity(
       {this.hpaNumber,
+      this.accountType,
       this.customerDetailsEntity,
       this.paymentHistoryEntity,
       this.borrowerDetailsEntity,
@@ -60,6 +62,7 @@ class AccountDetailsEntity extends Equatable {
       bool? isOffline}) {
     return AccountDetailsEntity(
         hpaNumber: hpaNumber ?? "",
+        accountType: accountType ?? "",
         isOffline: isOffline ?? this.isOffline,
         borrowerDetailsEntity: borrowerDetailsEntity,
         borrowerCoBorrowerTabs:
@@ -163,5 +166,5 @@ class AccountDetailsEntity extends Equatable {
   }
 
   @override
-  List<Object?> get props => [accordionsEntity,paymentHistoryEntity];
+  List<Object?> get props => [accordionsEntity, paymentHistoryEntity];
 }

@@ -289,7 +289,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                   accountType: state
                                           .paymentEntity
                                           ?.recordPtpEntity
-                                          .hpaSearchEntity
+                                          .hpaNumberEntity
                                           ?.accountType ??
                                       "",
                                   transactionList:

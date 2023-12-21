@@ -317,6 +317,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
           accountDetailsEntity.loanDetailsEntity?.cashHandlingCharges,
       currentDemand: accountDetailsEntity.loanDetailsEntity?.currentDemand,
       overdueDemand: accountDetailsEntity.loanDetailsEntity?.overdueDemand,
+      accountType: accountDetailsEntity.accountType,
     );
   }
 

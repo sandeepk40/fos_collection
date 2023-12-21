@@ -106,7 +106,7 @@ class CollectPaymentRequestMapper {
         paymentEntity.totalTransactionAmount;
     collectPaymentMap[receiptNoKey] = paymentEntity.paymentReceiptNumber;
     collectPaymentMap[loanAccountTypeKey] =
-        paymentEntity.recordPtpEntity.hpaSearchEntity?.accountType;
+        paymentEntity.recordPtpEntity.hpaNumberEntity?.accountType;
     collectPaymentMap[totalOverdueAmountKey] = double.tryParse(paymentEntity.recordPtpEntity
         .hpaNumberEntity?.overDueAmount ?? "");
     collectPaymentMap[mobileNumberKey] = paymentEntity.contactNumber;

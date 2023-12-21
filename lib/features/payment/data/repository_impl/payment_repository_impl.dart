@@ -80,9 +80,10 @@ class PaymentRepositoryImpl extends PaymentRepository {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
-      Result receiptNumberResult = await masterDataRepository.getReceiptNumbers(
-          accountType: collectionPaymentEntity
-              .recordPtpEntity.hpaSearchEntity?.accountType);
+      Result receiptNumberResult = await masterDataRepository
+          .getReceiptNumbers(
+              accountType: collectionPaymentEntity
+                  .recordPtpEntity.hpaNumberEntity?.accountType);
       if (receiptNumberResult is Success<String>) {
         collectionPaymentEntity.paymentReceiptNumber = receiptNumberResult.data;
       } else if (receiptNumberResult is Fail) {

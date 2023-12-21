@@ -307,11 +307,11 @@ class OverDueDetailWidget extends StatelessWidget {
             OverDueDetailKeyValueWidget(
                 keyString: kCurrentDemand,
                 valueString:
-                    "${recordPtpEntity?.hpaNumberEntity?.overdueDemand.toString()}"),
+                    "${recordPtpEntity?.hpaNumberEntity?.currentDemand.toString()}"),
             OverDueDetailKeyValueWidget(
                 keyString: kOverDueDemand,
                 valueString:
-                    "${recordPtpEntity?.hpaNumberEntity?.currentDemand.toString()}"),
+                    "${recordPtpEntity?.hpaNumberEntity?.overdueDemand.toString()}"),
             OverDueDetailKeyValueWidget(
                 keyString: kAIC,
                 valueString:
@@ -319,11 +319,11 @@ class OverDueDetailWidget extends StatelessWidget {
             OverDueDetailKeyValueWidget(
                 keyString: kLegalCharges,
                 valueString:
-                    "${recordPtpEntity?.hpaNumberEntity?.chequeReturnCharges.toString()}"),
+                    "${recordPtpEntity?.hpaNumberEntity?.legalCharges.toString()}"),
             OverDueDetailKeyValueWidget(
                 keyString: kChequeReturnCharges,
                 valueString:
-                    "${recordPtpEntity?.hpaNumberEntity?.overDueAmount ?? 0}"),
+                    "${recordPtpEntity?.hpaNumberEntity?.chequeReturnCharges ?? 0}"),
             OverDueDetailKeyValueWidget(
                 keyString: kVehicleReleaseCharges,
                 valueString:

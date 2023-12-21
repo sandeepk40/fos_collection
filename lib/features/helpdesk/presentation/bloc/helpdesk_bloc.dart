@@ -1,4 +1,7 @@
 import "dart:math";
+import 'dart:io';
+import 'dart:convert';
+import 'dart:typed_data';
 import "package:bloc/bloc.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/material.dart";
@@ -27,7 +30,11 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskState> {
 
   HelpDeskBloc({HelpdeskRepository? helpdeskRepository})
       : super(HelpDeskInitialState()) {
-    repository = helpdeskRepository ?? HelpdeskRepositoryImpl(networkInfo: NetworkConnectivityInfo(),helpdeskCreateTicketApi: HelpdeskCreateTicketApi(CollectionNetworkClient().dio));
+    repository = helpdeskRepository ??
+        HelpdeskRepositoryImpl(
+            networkInfo: NetworkConnectivityInfo(),
+            helpdeskCreateTicketApi:
+                HelpdeskCreateTicketApi(CollectionNetworkClient().dio));
     on<GetInitialValues>(_getInitialValues);
     on<SetSelectedIssue>(_setSelectedIssue);
     on<SetSelectedSubIssue>(_setSelectedSubIssue);
@@ -89,13 +96,25 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskState> {
 
   Future<void> _submitEvent(
       SubmitEvent event, Emitter<HelpDeskState> emit) async {
-   var request =  HelpdeskCreateTicketRequestModel(email: "dineshbabu.nandhagopal@techmahindra.com", applicationName: "FOS_APP", subCategory1: data.selectedIssue, subCategory2: data.selectedSubIssue);
-   final Result<HelpdeskCreateTicketResponseModel> resultCreateTicket = await repository.createTicket(request);
-   if (resultCreateTicket is Success<HelpdeskCreateTicketResponseModel>) {
-     handleCreateTicketSuccess(emit,resultCreateTicket as HelpdeskCreateTicketResponseModel);
-   } else if (resultCreateTicket is Fail) {
-    handleCreateTicketFailure(emit, resultCreateTicket as Fail);
-   }
+    var attachment = [];
+    for (var file in data.files) {
+      attachment.add(await ImagetoBase64(file));
+    }
+    var request = HelpdeskCreateTicketRequestModel(
+        email: "dineshbabu.nandhagopal@techmahindra.com",
+        applicationName: "FOS_APP",
+        subCategory1: data.selectedIssue,
+        subCategory2: data.selectedSubIssue,
+        briefDescription: data.comments,
+        attachments: attachment);
+    final Result<HelpdeskCreateTicketResponseModel> resultCreateTicket =
+        await repository.createTicket(request);
+    if (resultCreateTicket is Success<HelpdeskCreateTicketResponseModel>) {
+      handleCreateTicketSuccess(
+          emit, resultCreateTicket as HelpdeskCreateTicketResponseModel);
+    } else if (resultCreateTicket is Fail) {
+      handleCreateTicketFailure(emit, resultCreateTicket as Fail);
+    }
   }
 
   Future<void> addDataForIssueList() async {
@@ -124,9 +143,8 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskState> {
     data.isSubmitEnabled = isValid;
   }
 
-  void handleCreateTicketFailure(
-      Emitter<HelpDeskState> emit, Fail failure) {
-     /* emit(state.copyWith(
+  void handleCreateTicketFailure(Emitter<HelpDeskState> emit, Fail failure) {
+    /* emit(state.copyWith(
         showLoader: false,
         showMessage: failure.errorMessage,
         succesAlert: false));*/
@@ -135,5 +153,14 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskState> {
   void handleCreateTicketSuccess(Emitter<HelpDeskState> emit, HelpdeskCreateTicketResponseModel helpdeskCreateTicketResponseModel) {
     String ticketId = "SR-${helpdeskCreateTicketResponseModel.data?.serviceRequest?.id ?? ""}";
    // emit(state.copyWith(showLoader: false, succesAlert: true, showMessage: "SR-${helpdeskCreateTicketResponseModel.data.ticketId}"));
+  }
+
+  Future<String> ImagetoBase64(XFile file) async {
+    File _imageFile = File(file.path);
+    // Read bytes from the file object
+    Uint8List _bytes = await _imageFile.readAsBytes();
+    // base64 encode the bytes
+    String _base64String = base64.encode(_bytes);
+    return _base64String;
   }
 }

@@ -1,7 +1,6 @@
 import "dart:async";
 import "dart:convert";
 import "dart:io";
-import "package:flutter/foundation.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "soa_state.dart";
 import "package:network/repository/models/result.dart";
@@ -9,7 +8,7 @@ import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/utils/date_time_helper.dart";
 import "../../../../../network/network_service.dart";
 import "../../data/datasource/remote/soa_api.dart";
-import "../../data/repository_impl/soa_respository_impl.dart";
+import "../../data/repository_impl/soa_repository_impl.dart";
 import "../../domain/entities/soa_entity.dart";
 import "../../domain/repositories/soa_repository.dart";
 import "../soa_constants.dart";
@@ -35,7 +34,7 @@ class SOABloc extends Bloc<SOAEvent, SOADataState> {
     final Result<SOAEntity> result = await soaRepository.fetchSOADetails(
         event.contractNo,
         event.empCode,
-        DateTimeHelper.getDateFormatForViewSOA(DateTime.now()));
+        DateTimeHelper.getDateddMMMyyyyFormat(DateTime.now()));
     if (result is Success<SOAEntity>) {
       await _handleSuccess(emit, result.data);
     } else if (result is Fail) {

@@ -1,7 +1,7 @@
 class SOAConstants {
   static const String kSoaWebConfigURL =
       "https://commonwebapp.mahindrafs.com/SOA_Mobile/SOA_Mobile/GenSOA";
-  static const String kSoaWebRequestMethodType = "POST";
+  static const String kPostMethod = "POST";
   static const String kContractNoKey = "contractNo";
   static const String kEmpcodeKey = "empcode";
   static const String kFromDateKey = "fromDate";
@@ -12,4 +12,5 @@ class SOAConstants {
       "application/x-www-form-urlencoded";
   static const String kAppNoValue = "81675039015";
   static const String kAppSignatureValue = "HRFhBomVNSPA1UNqB+d4LHSqyh8=";
+  static const String kSOAPdfName = "soa.pdf";
 }

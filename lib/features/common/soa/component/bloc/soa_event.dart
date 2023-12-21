@@ -10,8 +10,7 @@ abstract class SOAEvent extends Equatable {
 class GetSOADetailsEvent extends SOAEvent {
   final String? contractNo;
   final String? empCode;
-  final String? date;
-  const GetSOADetailsEvent({this.contractNo, this.empCode, this.date});
+  const GetSOADetailsEvent({this.contractNo, this.empCode});
   @override
-  List<Object?> get props => [contractNo, empCode, date];
+  List<Object?> get props => [contractNo, empCode];
 }

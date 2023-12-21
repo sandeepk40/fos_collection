@@ -40,9 +40,9 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   flutter_inappwebview: ^5.8.0
+  flutter_pdfview: ^1.2.7
 
 dependency_overrides:
-  syncfusion_flutter_pdfviewer:
   pdf_thumbnail:
 
 dev_dependencies:

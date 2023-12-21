@@ -2,9 +2,12 @@ import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
+import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../core/constants/app_strings.dart";
-import "../../../common/soa/component/widget/soa_screen.dart";
+import "../../../common/soa/component/widget/soa_widget.dart";
+import "../bloc/record_ptp_bloc.dart";
 
 class ViewSOAScreen extends StatelessWidget {
   const ViewSOAScreen({super.key, this.contractNo, this.empCode});
@@ -34,9 +37,29 @@ class ViewSOAScreen extends StatelessWidget {
           },
         ),
       ),
-      body: SOAWidget(
-        contractNo: contractNo,
-        empCode: empCode,
+      body: Column(
+        children: [
+          Expanded(
+            child: SOAWidget(
+              contractNo: contractNo,
+              empCode: empCode,
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(
+                left: Constants.kPadding20,
+                right: Constants.kPadding20,
+                bottom: Constants.kPadding20),
+            child: FilledButtonWidget(
+              onButtonPress: () {
+                BlocProvider.of<RecordPtpBloc>(context)
+                    .add(RecordPtpFieldSubmitEvent());
+                Navigator.pop(context);
+              },
+              title: kSubmit,
+            ),
+          ),
+        ],
       ),
     );
   }

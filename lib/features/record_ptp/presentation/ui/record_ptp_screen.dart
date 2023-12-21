@@ -34,7 +34,6 @@ import "../../domain/entities/record_ptp_entity.dart";
 import "../../domain/entities/record_ptp_enums.dart";
 import "../bloc/payment_link_bloc.dart";
 import "../bloc/payment_link_event.dart";
-import "../bloc/ptp_soa_bloc.dart";
 import "../bloc/record_ptp_bloc.dart";
 import "components/fc_contact_address_widget.dart";
 import "components/fc_contact_mobile_widget.dart";
@@ -282,15 +281,28 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                       case kViewSOA:
                                         collectionGlobalNavigatorKey
                                             .currentState
-                                            ?.push(MaterialPageRoute(
-                                                builder: (context) {
-                                          return BlocProvider(
-                                            create: (context) => SOABloc(),
-                                            child: ViewSOAScreen(
-                                                contractNo: hpaNo,
-                                                empCode: contactNo),
-                                          );
-                                        }));
+                                            ?.push(
+                                          MaterialPageRoute(
+                                            builder: (buildContext) {
+                                              return MultiBlocProvider(
+                                                providers: [
+                                                  BlocProvider.value(
+                                                      value: BlocProvider.of<
+                                                              RecordPtpBloc>(
+                                                          context)),
+                                                  BlocProvider<SOABloc>(
+                                                    create: (BuildContext
+                                                            context) =>
+                                                        SOABloc(),
+                                                  ),
+                                                ],
+                                                child: ViewSOAScreen(
+                                                    contractNo: hpaNo,
+                                                    empCode: contactNo),
+                                              );
+                                            },
+                                          ),
+                                        );
                                         break;
                                       case kProceed:
                                         if (disposition == kSendPaymentLink) {

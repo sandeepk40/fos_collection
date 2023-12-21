@@ -1,5 +1,8 @@
 import "package:equatable/equatable.dart";
 
+import "../../data/model/soa_res_model.dart";
+import "../../domain/entities/soa_entity.dart";
+
 enum SOAStatus {
   initial,
   success,
@@ -15,17 +18,20 @@ abstract class SOAState extends Equatable {
 }
 
 class SOADataState extends SOAState {
-  const SOADataState({this.status = SOAStatus.none});
+  const SOADataState({this.status = SOAStatus.none, this.filePath});
   final SOAStatus status;
+  final String? filePath;
 
   SOADataState copyWith({
     SOAStatus? status,
+    String? filePath,
   }) {
     return SOADataState(
       status: status ?? this.status,
+      filePath: filePath ?? this.filePath,
     );
   }
 
   @override
-  List<Object?> get props => <Object?>[status];
+  List<Object?> get props => <Object?>[status, filePath];
 }

@@ -23,6 +23,15 @@ class DateTimeHelper {
     return formattedDate;
   }
 
+  static String getDateFormatForViewSOA(DateTime? dateTime) {
+    if (dateTime == null) {
+      return "";
+    }
+    final outputFormat = DateFormat("dd-MMM-yyyy");
+    final formattedDate = outputFormat.format(dateTime);
+    return formattedDate;
+  }
+
   static String changeDateFormatRecordPtpPopup(DateTime? dateTime) {
     if (dateTime == null) {
       return "";

@@ -27,6 +27,7 @@ import '../../../../core/entity/contact_number_entity.dart';
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
+import "../../../common/soa/component/bloc/soa_bloc.dart";
 import "../../../payment/presentation/bloc/collect_payment_bloc.dart";
 import "../../../payment/presentation/ui/collect_payment_screen.dart";
 import "../../domain/entities/record_ptp_entity.dart";
@@ -255,11 +256,22 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                       child: BlocBuilder<RecordPtpBloc, RecordPtpDataState>(
                         builder: (context, state) {
                           bool? isShowSubmit;
+                          String? hpaNo;
+                          String? contactNo;
                           String? buttonTitle;
                           String? disposition;
                           RecordPtpEntity? recordPtpEntity;
                           if (state is RecordPtpDataState) {
                             isShowSubmit = state.isSubmitEnable;
+                            hpaNo = state.hpaNumberEntity?.hpaNumber;
+                            ContactNumberEntity contactNumberEntity;
+                            if (state.contactEntities.length>0){
+                              contactNumberEntity = state.contactEntities
+                                  .firstWhere((element) =>
+                              element.type == kPrimaryNumber);
+                              contactNo = contactNumberEntity.phoneNumber;
+                            }
+
                             disposition =
                                 state.selectDispositionEntity?.name ?? "";
                             buttonTitle = CommonUtils.getRecordPTPButtonTitle(
@@ -275,18 +287,28 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                       case kViewSOA:
                                         collectionGlobalNavigatorKey
                                             .currentState
-                                            ?.push(MaterialPageRoute(
-                                                builder: (context) {
-                                          return BlocProvider(
-                                            create: (context) =>
-                                                RecordPtpBloc(),
-                                            child: ViewSOAScreen(
-                                                submitButtonTapped: () {
-                                              context.read<RecordPtpBloc>().add(
-                                                  RecordPtpFieldSubmitEvent());
-                                            }),
-                                          );
-                                        }));
+                                            ?.push(
+                                          MaterialPageRoute(
+                                            builder: (buildContext) {
+                                              return MultiBlocProvider(
+                                                providers: [
+                                                  BlocProvider.value(
+                                                      value: BlocProvider.of<
+                                                              RecordPtpBloc>(
+                                                          context)),
+                                                  BlocProvider<SOABloc>(
+                                                    create: (BuildContext
+                                                            context) =>
+                                                        SOABloc(),
+                                                  ),
+                                                ],
+                                                child: ViewSOAScreen(
+                                                    contractNo: hpaNo,
+                                                    empCode: contactNo),
+                                              );
+                                            },
+                                          ),
+                                        );
                                         break;
                                       case kProceed:
                                         if (disposition == kSendPaymentLink) {

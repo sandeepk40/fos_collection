@@ -1,4 +1,5 @@
 import "dart:developer";
+import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
@@ -11,7 +12,9 @@ import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:image_picker/image_picker.dart";
+import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../bloc/bank_branch_deposition_bloc.dart";
 import "components/acknowledgment_slip_image_widget.dart";
 import "components/bank_branch_deposition_key_value_widget.dart";
@@ -186,7 +189,29 @@ class BankBranchDepositionScreen extends StatelessWidget {
                   right: Constants.kPadding20,
                   bottom: Constants.kPadding20),
               child: FilledButtonWidget(
-                onButtonPress: () {},
+                onButtonPress: () {
+                  //TODO: update code after integrating actual api
+                  showDialog(
+                    context: collectionGlobalNavigatorKey.currentContext!,
+                    builder: (context) {
+                      return CustomDialogBoxWidget(
+                        image: AppAsset.document_success,
+                        primaryButtonTitle: kOk,
+                        isCloseButtonVisible: true,
+                        onCloseButtonClick: () {
+                          Navigator.pop(context);
+                        },
+                        onPrimaryButtonClick: () {
+                          //TODO: on click of deposite pay in slip
+                          Navigator.pop(context);
+                        },
+                        title:
+                            "Details updated successfully for cashier acknowledgement",
+                      );
+                    },
+                    barrierDismissible: true,
+                  );
+                },
                 title: kSubmit,
               )),
         ],

@@ -6,7 +6,7 @@ enum BankBranchDepositionStateStatus {
   getBankBranchDepositionDetail,
   getBank,
   getMMFSLBankBranch,
-  submitDeposition,
+  submitDepositionSuccess,
   failure,
 }
 

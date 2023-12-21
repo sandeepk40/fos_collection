@@ -425,7 +425,8 @@ const String kAdd_Address = "Add address";
 const String kQuickUtilities = "Quick Utilities";
 const String kRupees = "₹";
 const String kAccountNumberDoesNotMatched = "Account number does not matched";
-const String kAccountNumberCannotMoreThan16Digit = "Account number cannot be more than 16 digits";
+const String kAccountNumberCannotMoreThan16Digit =
+    "Account number cannot be more than 16 digits";
 const String kIfscCodeNotValid = "IFSC code Not Valid";
 
 const String error = "error";
@@ -467,7 +468,8 @@ const String kViewAllPayInSlips = "View all Pay-in Slips";
 const String kHelpdesk = "Helpdesk";
 const String kSuccess = "success";
 const String kDepositPayInSlip = "Deposit pay-in slip";
-const String kPaymentReciptGeneratedTitle = "Payment receipt generated and MOM recorded successfully";
+const String kPaymentReciptGeneratedTitle =
+    "Payment receipt generated and MOM recorded successfully";
 const String kBankBranchDepositionTitle = "Bank/Branch Deposition";
 const String kPayInSlipNumber = "Pay-In slip no.";
 const String kPayInSlipAmount = "Pay-In slip amount.";
@@ -476,8 +478,8 @@ const String kPlaceOfDeposit = "Place of Deposit";
 const String kMFFSLBranch = "MMFSL Branch";
 const String kBankAccount = "Bank account";
 const String kAcknowledgementSlip = "Acknowledgment slip";
-const String kEnsureAmountAndSlipIsCorrectInfo = "Ensure the pay-in slip amount and acknowledgement slip is Correct";
+const String kEnsureAmountAndSlipIsCorrectInfo =
+    "Ensure the pay-in slip amount and acknowledgement slip is Correct";
 const String kAcknowledgementSlipTooltip =
     "Acceptable file formats: .pdf, .jpeg, .png, .tiff. Maximum size per image: 2 MB";
-
-
+const String kOk = "Ok";

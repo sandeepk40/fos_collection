@@ -16,6 +16,7 @@ import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
+import "../../../bank_branch_deposition/presentation/bloc/bank_branch_deposition_bloc.dart";
 import "../../../bank_branch_deposition/presentation/ui/bank_branch_deposition_screen.dart";
 import "../../../view_pay_in_slip/presentation/bloc/view_pay_in_slip_bloc.dart";
 import "../../../view_pay_in_slip/presentation/ui/view_pay_in_slip_screen.dart";
@@ -60,10 +61,13 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                       child: ViewPayInSlipScreen(),
                     );
                   }));
-                }else{
+                } else {
                   collectionGlobalNavigatorKey.currentState
                       ?.push(MaterialPageRoute(builder: (context) {
-                    return BankBranchDepositionScreen();
+                    return BlocProvider(
+                      create: (context) => BankBranchDepositionBloc(),
+                      child: BankBranchDepositionScreen(),
+                    );
                   }));
                 }
               })

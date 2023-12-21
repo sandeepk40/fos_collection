@@ -90,8 +90,6 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
   Future<void> _removeMediaItem(
       OnMediaItemRemoved event, Emitter<HelpDeskLoadedState> emit) async {
     count = Random().nextInt(90) + 10;
-    data.files.clear();
-    data.files.addAll(event.fileList);
     data.files.removeAt(event.index);
     emit(state.copyWith(data: data, state_key: ValueKey(count),status: HelpDeskCreateTicketStatus.none));
   }

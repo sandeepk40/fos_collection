@@ -16,14 +16,16 @@ import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
+import "../../../bank_branch_deposition/presentation/bloc/bank_branch_deposition_bloc.dart";
+import "../../../bank_branch_deposition/presentation/ui/bank_branch_deposition_screen.dart";
+import "../../../common/components/chip_filter_list_widget.dart";
 import "../../../view_pay_in_slip/presentation/bloc/view_pay_in_slip_bloc.dart";
 import "../../../view_pay_in_slip/presentation/ui/view_pay_in_slip_screen.dart";
-import "components/deposition_card_widget.dart";
+import '../../../common/components/deposition_card_widget.dart';
 import "../../data/model/create_pay_in_slip_request_model.dart";
 import "../../domain/entities/create_pay_in_slip_entity.dart";
 import "../../domain/entities/unbatched_payment_entity.dart";
 import "../bloc/deposition_bloc.dart";
-import "components/chip_filter_list_widget.dart";
 
 class UnBatchedDepositionScreen extends StatelessWidget {
   UnBatchedDepositionScreen({Key? key}) : super(key: key);
@@ -57,6 +59,14 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                       create: (context) =>
                           ViewPayInSlipBloc()..add(GetViewPaySlipEvent()),
                       child: ViewPayInSlipScreen(),
+                    );
+                  }));
+                } else {
+                  collectionGlobalNavigatorKey.currentState
+                      ?.push(MaterialPageRoute(builder: (context) {
+                    return BlocProvider(
+                      create: (context) => BankBranchDepositionBloc(),
+                      child: BankBranchDepositionScreen(),
                     );
                   }));
                 }

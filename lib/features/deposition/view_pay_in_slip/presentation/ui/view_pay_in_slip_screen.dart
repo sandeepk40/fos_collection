@@ -14,6 +14,7 @@ import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
+import "../../../common/components/chip_filter_list_widget.dart";
 import "../../../pis_details/data/model/pis_details_request_model.dart";
 import "../../../pis_details/presentation/bloc/pis_details_bloc.dart";
 import "../../../pis_details/presentation/ui/pis_details_screen.dart";

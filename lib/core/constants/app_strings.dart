@@ -470,6 +470,21 @@ const String kSuccess = "success";
 const String kDepositPayInSlip = "Deposit pay-in slip";
 const String kPaymentReciptGeneratedTitle =
     "Payment receipt generated and MOM recorded successfully";
+const String kBankBranchDepositionTitle = "Bank/Branch Deposition";
+const String kPayInSlipNumber = "Pay-In slip no.";
+const String kPayInSlipAmount = "Pay-In slip amount.";
+const String kTotalNumberOfReceipts = "Total no. of receipts";
+const String kPlaceOfDeposit = "Place of Deposit";
+const String kMFFSLBranch = "MMFSL Branch";
+const String kBankAccount = "Bank account";
+const String kAcknowledgementSlip = "Acknowledgment slip";
+const String kEnsureAmountAndSlipIsCorrectInfo =
+    "Ensure the pay-in slip amount and acknowledgement slip is Correct";
+const String kAcknowledgementSlipTooltip =
+    "Acceptable file formats: .pdf, .jpeg, .png, .tiff. Maximum size per image: 2 MB";
+const String kOk = "Ok";
+const String kPaymentReciptGeneratedTitle =
+    "Payment receipt generated and MOM recorded successfully";
 const String kPlaceOfDeposit = "Place of deposit";
 const String kAcknowledgmentSlip = "Acknowledgment slip";
 const String kReceipts = "Receipts";

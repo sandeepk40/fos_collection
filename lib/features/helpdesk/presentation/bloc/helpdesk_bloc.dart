@@ -18,6 +18,8 @@ import "../../data/repository_impl/helpdesk_repository_impl.dart";
 import "../../data/datasource/helpdesk_create_ticket_api.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../network/network_service.dart";
+import "../../../../../core/constants/app_constants.dart";
+import "package:network/endpoints/common/error_response.dart";
 
 part "helpdesk_event.dart";
 
@@ -100,21 +102,26 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskState> {
     for (var file in data.files) {
       attachment.add(await imageToBase64(file));
     }
-    var request = HelpdeskCreateTicketRequestModel(
-        email: "dineshbabu.nandhagopal@techmahindra.com",
-        applicationName: "FOS_APP",
-        subCategory1: data.selectedIssue,
-        subCategory2: data.selectedSubIssue,
-        briefDescription: data.comments,
-        attachments: attachment);
-    final Result<HelpdeskCreateTicketResponseModel> resultCreateTicket =
-        await repository.createTicket(request);
-    if (resultCreateTicket is Success<HelpdeskCreateTicketResponseModel>) {
-      handleCreateTicketSuccess(
-          emit, resultCreateTicket as HelpdeskCreateTicketResponseModel);
-    } else if (resultCreateTicket is Fail) {
-      handleCreateTicketFailure(emit, resultCreateTicket as Fail);
+    if(loggedInUserEmail?.isNotEmpty == true){
+      var request = HelpdeskCreateTicketRequestModel(
+          email: loggedInUserEmail ?? "",
+          applicationName: "FOS_APP",
+          subCategory1: data.selectedIssue,
+          subCategory2: data.selectedSubIssue,
+          briefDescription: data.comments,
+          attachments: attachment);
+      final Result<HelpdeskCreateTicketResponseModel> resultCreateTicket =
+      await repository.createTicket(request);
+      if (resultCreateTicket is Success<HelpdeskCreateTicketResponseModel>) {
+        handleCreateTicketSuccess(
+            emit, resultCreateTicket as HelpdeskCreateTicketResponseModel);
+      } else if (resultCreateTicket is Fail) {
+        handleCreateTicketFailure(emit, resultCreateTicket as Fail);
+      }
+    } else {
+      handleCreateTicketFailure(emit, Fail(ErrorResponse("user_email_error",<String>['FOS APP lacks information- email'])));
     }
+
   }
 
   Future<void> addDataForIssueList() async {

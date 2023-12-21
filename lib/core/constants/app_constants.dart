@@ -23,6 +23,7 @@ String kObscuringCharacterX = "X";
 //Create Singleton class to hold app level data
 String? loggedInUserName = "";
 String? loggedInUserMobileNumber = "";
+String? loggedInUserEmail = "";
 final GlobalKey<NavigatorState> homeNavigatorKey =
     GlobalKey<NavigatorState>(debugLabel: "homeNavigatorKey");
 final GlobalKey<NavigatorState> dispositionNavigatorKey =

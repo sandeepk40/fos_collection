@@ -174,6 +174,9 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
     if (accountType?.isEmpty ?? true) {
       if (autoFinReceiptNos.length > 5 && finnOneReceiptNos.length > 5) {
         return Result.success(""); // pass which accountType you needed
+      } else if (autoFinReceiptNos.length <= 5 &&
+          finnOneReceiptNos.length <= 5) {
+        pendingAccountType = accountType;
       } else if (autoFinReceiptNos.length <= 5) {
         pendingAccountType = DatabaseConstants.autoFin;
       } else if (finnOneReceiptNos.length <= 5) {
@@ -193,8 +196,8 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
-      ReceiptNumberResponseModel response =
-          await _ptpMomMasterDataApi.getReceiptNumbers(accountType: pendingAccountType);
+      ReceiptNumberResponseModel response = await _ptpMomMasterDataApi
+          .getReceiptNumbers(accountType: pendingAccountType);
       switch (checkResponseStatus(response.status?.toLowerCase() ?? "")) {
         case APIStatus.success:
           var finOneList = response.data?.receiptNumbers?.finnOne ?? [];
@@ -224,8 +227,9 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
   }
 
   @override
-  Future<bool> updateReceiptNumbersAssigned({required String receiptNumber}) async {
-    return dataSource.updateReceiptNumbersAssigned(receiptNumber: receiptNumber);
+  Future<bool> updateReceiptNumbersAssigned(
+      {required String receiptNumber}) async {
+    return dataSource.updateReceiptNumbersAssigned(
+        receiptNumber: receiptNumber);
   }
-
 }

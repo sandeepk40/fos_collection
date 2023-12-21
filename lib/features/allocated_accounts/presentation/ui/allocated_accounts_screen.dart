@@ -28,6 +28,8 @@ import "components/chip_filter_widget.dart";
 import "../../../widgets/offline_widget.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage.dart";
+import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
+
 
 class AllocatedAccountsPage extends StatelessWidget {
   const AllocatedAccountsPage({super.key});
@@ -168,40 +170,20 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                                 isSearchWidgetEnabled: true));
                       },
                     ),
-              PopupMenuButton(
-                itemBuilder: (context) {
-                  return [
-                    PopupMenuItem<int>(
-                      value: 0,
-                      child: Text(kRaise_a_Ticket),
-                    ),
-                    PopupMenuItem<int>(
-                      value: 1,
-                      child: Text(kAddContactNumber),
-                    ),
-                    PopupMenuItem<int>(
-                      value: 2,
-                      child: Text(kAdd_Address),
-                    ),
-                  ];
-                },
-                onSelected: (value) {
-                  switch(value){
-                    case 0: {
-                      Navigator.push(context,MaterialPageRoute(builder: (context) => const RaiseATicketScreen()));
+              kebabMenuButton(key: GlobalKey(),
+                  popList: [kRaise_a_Ticket, kAddContactNumber, kAdd_Address],
+                  onItemSelected: (onItemSelected) {
+                    switch (onItemSelected) {
+                      case 0:
+                        {
+                          collectionGlobalNavigatorKey.currentState?.push(
+                              MaterialPageRoute(
+                                  builder: (context) {
+                                    return RaiseATicketScreen();
+                                  }));
+                        }
                     }
-                  }
-                },
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(8, 0, 8, 0),
-                  child: Icon(
-                    FOSIcons.kebab_menu,
-                    size: Constants.kSize16,
-                    color: context.getColor(AppColor.primary_dark_grey),
-                    semanticLabel: "menuIcon",
-                  ),
-                ),
-              ),
+                  }),
             ],
             leadingIcon: IconButton(
               icon: Icon(

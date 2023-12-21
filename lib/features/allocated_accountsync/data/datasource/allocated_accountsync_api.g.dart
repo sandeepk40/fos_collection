@@ -41,7 +41,7 @@ class _AllocatedAccountSyncApi implements AllocatedAccountSyncApi {
     )
             .compose(
               _dio.options,
-              'collections/v1/account/allocatedaccountsforoffline',
+              'account/allocatedaccountsforoffline',
               queryParameters: queryParameters,
               data: _data,
             )

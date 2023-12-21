@@ -147,17 +147,17 @@ class AccountDetailsBloc
       return;
     }
     if (loggedInUserMobileNumber!.isNotEmpty) {
-      final OnlineCallResponseModel result =
+      final result =
           await onlineCallRepository.requestOnlineCall(
               customerNumber: event.customerNumber,
               agentNumber: loggedInUserMobileNumber);
-      if (result.status?.toLowerCase() != error) {
+      if (result is Success<OnlineCallResponseModel>) {
         emit(AccountDetailsOnlineCallSuccessState(
-            onlineCallResponseModel: result));
+            onlineCallResponseModel: result.data));
         emit(AccountDetailsCompletedState(
             accountDetailsEntity:
                 accountDetailsEntity ?? AccountDetailsEntity()));
-      } else {
+      } else if(result is Fail) {
         emit(AccountDetailsOnlineCallFailureState(kFailedText));
         emit(AccountDetailsCompletedState(
             accountDetailsEntity:

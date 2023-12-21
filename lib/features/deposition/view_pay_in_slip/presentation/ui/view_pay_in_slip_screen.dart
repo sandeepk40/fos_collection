@@ -18,7 +18,6 @@ import "../../../common/components/chip_filter_list_widget.dart";
 import "../../../pis_details/data/model/pis_details_request_model.dart";
 import "../../../pis_details/presentation/bloc/pis_details_bloc.dart";
 import "../../../pis_details/presentation/ui/pis_details_screen.dart";
-import "../../../unbatched_deposition/presentation/ui/components/chip_filter_list_widget.dart";
 import "../bloc/view_pay_in_slip_bloc.dart";
 import "components/view_pay_in_slip_card_widget.dart";
 
@@ -100,7 +99,7 @@ class ViewPayInSlipScreen extends StatelessWidget {
                         "view_pay_in_slip_screen_loading_indicator"),
                   );
                 } else if (state is ViewPayInSlipLoadedState) {
-                  if (state.viewPayInSlips.length > 0) {
+                  if (state.viewPayInSlips.isNotEmpty) {
                     return ListView.builder(
                       key: const ValueKey("view_pay_in_slip_screen_listview"),
                       itemCount: state.viewPayInSlips.length,

@@ -483,9 +483,6 @@ const String kEnsureAmountAndSlipIsCorrectInfo =
 const String kAcknowledgementSlipTooltip =
     "Acceptable file formats: .pdf, .jpeg, .png, .tiff. Maximum size per image: 2 MB";
 const String kOk = "Ok";
-const String kPaymentReciptGeneratedTitle =
-    "Payment receipt generated and MOM recorded successfully";
-const String kPlaceOfDeposit = "Place of deposit";
 const String kAcknowledgmentSlip = "Acknowledgment slip";
 const String kReceipts = "Receipts";
 const String kPayInSlipDetail = "Pay-In Slip Detail";

@@ -425,7 +425,8 @@ const String kAdd_Address = "Add address";
 const String kQuickUtilities = "Quick Utilities";
 const String kRupees = "₹";
 const String kAccountNumberDoesNotMatched = "Account number does not matched";
-const String kAccountNumberCannotMoreThan16Digit = "Account number cannot be more than 16 digits";
+const String kAccountNumberCannotMoreThan16Digit =
+    "Account number cannot be more than 16 digits";
 const String kIfscCodeNotValid = "IFSC code Not Valid";
 
 const String error = "error";
@@ -467,4 +468,9 @@ const String kViewAllPayInSlips = "View all Pay-in Slips";
 const String kHelpdesk = "Helpdesk";
 const String kSuccess = "success";
 const String kDepositPayInSlip = "Deposit pay-in slip";
-const String kPaymentReciptGeneratedTitle = "Payment receipt generated and MOM recorded successfully";
+const String kPaymentReciptGeneratedTitle =
+    "Payment receipt generated and MOM recorded successfully";
+const String kPlaceOfDeposit = "Place of deposit";
+const String kAcknowledgmentSlip = "Acknowledgment slip";
+const String kReceipts = "Receipts";
+const String kPayInSlipDetail = "Pay-In Slip Detail";

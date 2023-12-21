@@ -85,15 +85,14 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                       Navigator.pop(context);
                     },
                     onSecondaryButtonClick: () {
-                      //TODO: uncomment this code for drop3 (COL-140)
-                      // Navigator.pop(context);
-                      // collectionGlobalNavigatorKey.currentState
-                      //     ?.push(MaterialPageRoute(builder: (context) {
-                      //   return BlocProvider(
-                      //     create: (context) => ViewPayInSlipBloc(),
-                      //     child: ViewPayInSlipScreen(),
-                      //   );
-                      // }));
+                      Navigator.pop(context);
+                      collectionGlobalNavigatorKey.currentState
+                          ?.push(MaterialPageRoute(builder: (context) {
+                        return BlocProvider(
+                          create: (context) => ViewPayInSlipBloc(),
+                          child: ViewPayInSlipScreen(),
+                        );
+                      }));
                     },
                     secondaryButtonTitle: kDepositPayInSlip,
                     title: state.createPayInSlipEntity?.message ?? "",

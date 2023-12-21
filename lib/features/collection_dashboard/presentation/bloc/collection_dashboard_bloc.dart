@@ -53,7 +53,7 @@ class CollectionDashboardBloc
         return;
       }
       emit(state.copyWith(status: CollectionDashboardStatus.loading));
-      IsolateOutboundSyncManager.shared.executeOutbound();
+      await IsolateOutboundSyncManager.shared.executeOutbound();
       await this.accountSyncManager.startAccountSync();
       await this.ptpmomMasterDataRepository.fetchPtpMomMasterData();
       await this.ptpmomMasterDataRepository.fetchPtpMomConfigurationsData();

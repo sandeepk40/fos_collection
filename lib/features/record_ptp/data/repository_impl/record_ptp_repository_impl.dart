@@ -101,8 +101,8 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
     }
     var requestBody = recordPtpEntity.toJson();
     if (await networkInfo.isConnected() == false) {
-      // return await recordPtpInOffline(recordPtpEntity: recordPtpEntity);
-      return Result.failure(ErrorResponse("", [noInternetConnection]));
+      return await recordPtpInOffline(recordPtpEntity: recordPtpEntity);
+      // return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
       int? idempotentId;
@@ -124,9 +124,9 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
         case APIStatus.success:
           return Result.success(response);
         case APIStatus.failure:
-          // if (response.status != "error") {
-          //   return await recordPtpInOffline(recordPtpEntity: recordPtpEntity);
-          // }
+          if (response.status != "error") {
+            return await recordPtpInOffline(recordPtpEntity: recordPtpEntity);
+          }
           List<String> messages = [];
           messages.add(response.recordPtpMomResponseData?.message ?? "");
           ErrorResponse errorResponse = ErrorResponse("", messages);
@@ -137,14 +137,14 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
     }
   }
 
-  // Future<Result<RecordPtpResponseModel>> recordPtpInOffline(
-  //     {required RecordPtpEntity recordPtpEntity}) async {
-  //   var dbModel = await RecordPtpRequestMapper(fileHandler: _fileHandler).createRecordPtp(
-  //       recordPtpEntity: recordPtpEntity);
-  //   await _dataSource.addPtpRecord(dbModel: dbModel);
-  //   return Result.success(RecordPtpResponseModel(
-  //       status: "success",
-  //       recordPtpMomResponseData:
-  //           RecordPtpMomResponseData(message: kPtpRecordedSuccessfully)));
-  // }
+  Future<Result<RecordPtpResponseModel>> recordPtpInOffline(
+      {required RecordPtpEntity recordPtpEntity}) async {
+    var dbModel = await RecordPtpRequestMapper(fileHandler: _fileHandler).createRecordPtp(
+        recordPtpEntity: recordPtpEntity);
+    await _dataSource.addPtpRecord(dbModel: dbModel);
+    return Result.success(RecordPtpResponseModel(
+        status: "success",
+        recordPtpMomResponseData:
+            RecordPtpMomResponseData(message: kPtpRecordedSuccessfully)));
+  }
 }

@@ -61,19 +61,19 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
           if (dbModel != null) {
             FileHandler fileHandler = FileHandler(fileSystem: FileSystem());
             for (var element in dbModel.vehicleImages) {
-              fileHandler.deleteFileFromDocumentDir(lastFilePath: element.filePath);
+              await fileHandler.deleteFileFromDocumentDir(lastFilePath: element.filePath);
             }
             for (var element in dbModel.visitProofImages) {
-              fileHandler.deleteFileFromDocumentDir(lastFilePath: element.filePath);
+              await fileHandler.deleteFileFromDocumentDir(lastFilePath: element.filePath);
             }
             for (var element in dbModel.insuranceClaimFormImages) {
-              fileHandler.deleteFileFromDocumentDir(lastFilePath: element.filePath);
+              await fileHandler.deleteFileFromDocumentDir(lastFilePath: element.filePath);
             }
             for (var element in dbModel.firImages) {
-              fileHandler.deleteFileFromDocumentDir(lastFilePath: element.filePath);
+              await fileHandler.deleteFileFromDocumentDir(lastFilePath: element.filePath);
             }
             for (var element in dbModel.deathCertificateImages) {
-              fileHandler.deleteFileFromDocumentDir(lastFilePath: element.filePath);
+              await fileHandler.deleteFileFromDocumentDir(lastFilePath: element.filePath);
             }
             await deletePtpRecord(dbModel: dbModel);
           }
@@ -83,6 +83,7 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
             await deleteCollectPayment(dbModel: dbModel);
           }
         }
+        await _deleteSyncEvent(dbModel: event);
       }
       return true;
     } catch (err) {
@@ -90,7 +91,20 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
     }
   }
 
-  @override
+
+
+  Future<bool> _deleteSyncEvent({required OutboundSyncEventDB dbModel}) async {
+    try {
+      await realm.writeAsync(() {
+        realm.delete(dbModel);
+      });
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+    @override
   List<OutboundSyncEventDB> getPendingSyncEvents() {
     return realm.query<OutboundSyncEventDB>(
         "syncStatus == \$0", [DatabaseConstants.created]).toList();

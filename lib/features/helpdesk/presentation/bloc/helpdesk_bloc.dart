@@ -98,7 +98,7 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskState> {
       SubmitEvent event, Emitter<HelpDeskState> emit) async {
     var attachment = [];
     for (var file in data.files) {
-      attachment.add(await ImagetoBase64(file));
+      attachment.add(await imageToBase64(file));
     }
     var request = HelpdeskCreateTicketRequestModel(
         email: "dineshbabu.nandhagopal@techmahindra.com",
@@ -155,7 +155,7 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskState> {
    // emit(state.copyWith(showLoader: false, succesAlert: true, showMessage: "SR-${helpdeskCreateTicketResponseModel.data.ticketId}"));
   }
 
-  Future<String> ImagetoBase64(XFile file) async {
+  Future<String> imageToBase64(XFile file) async {
     File _imageFile = File(file.path);
     // Read bytes from the file object
     Uint8List _bytes = await _imageFile.readAsBytes();

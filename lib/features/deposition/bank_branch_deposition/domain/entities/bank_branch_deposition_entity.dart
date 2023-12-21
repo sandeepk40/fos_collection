@@ -12,6 +12,8 @@ class BankBranchDepositionEntity with EquatableMixin {
   final double payInSlipAmount;
   final int totalNoOFReceipts;
   final String mode;
+  late String placeOfDeposit;
+
   @override
   List<Object?> get props => [
         payInSlipNo,

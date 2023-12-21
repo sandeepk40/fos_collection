@@ -9,15 +9,17 @@ import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
 import "package:image_picker/image_picker.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../bloc/bank_branch_deposition_bloc.dart";
 import "components/acknowledgment_slip_image_widget.dart";
 import "components/bank_branch_deposition_key_value_widget.dart";
 import "components/place_of_deposit_widget.dart";
 
 class BankBranchDepositionScreen extends StatelessWidget {
   BankBranchDepositionScreen({super.key});
-  final String paymentMode = kDD;
+  final String paymentMode = kCash;
   List<String> placeOfDepositList = [kBank, kMFFSLBranch];
   final List<String> bankAccountList = [
     "HDFC - CA - 57500000466620",
@@ -25,6 +27,7 @@ class BankBranchDepositionScreen extends StatelessWidget {
     "SBI - CA - 57500000466120"
   ];
   final List<XFile> selectedAcknowledgementSlipImages = [];
+  late String selectedPlaceOfDeposit = "";
 
   @override
   Widget build(BuildContext context) {
@@ -61,130 +64,132 @@ class BankBranchDepositionScreen extends StatelessWidget {
           },
         ),
       ),
-      body: Container(
-        color: AppColors.primaryBackgroundWhite,
-        child: Stack(
-          children: [
-            Column(
-              children: [
-                Expanded(
-                  child: SingleChildScrollView(
-                    child: Container(
-                        margin: const EdgeInsets.all(Constants.kPadding20),
-                        decoration: BoxDecoration(
-                          color: AppColors.primaryWhite,
-                          borderRadius: BorderRadius.circular(10),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.grey.withOpacity(0.3),
-                              blurRadius: 10.0,
-                            ),
-                          ],
-                        ),
-                        child: Column(
-                          children: [
-                            const SizedBox(height: Constants.kSize20),
-                            BankBranchDepositionKeyValueWidget(
-                              "$kPayInSlipNumber",
-                              "75628889423176129",
-                              bottomPadding: Constants.kPadding10,
-                            ),
-                            BankBranchDepositionKeyValueWidget(
-                              "$kPayInSlipAmount",
-                              "₹30,000",
-                              bottomPadding: Constants.kPadding10,
-                            ),
-                            BankBranchDepositionKeyValueWidget(
-                              "$kTotalNumberOfReceipts",
-                              "3",
-                              bottomPadding: Constants.kPadding10,
-                            ),
-                            BankBranchDepositionKeyValueWidget(
-                              "$kMode",
-                              paymentMode,
-                            ),
-                            Padding(
-                              padding:
-                                  const EdgeInsets.all(Constants.kPadding20),
-                              child: Divider(
-                                  thickness: 1,
-                                  color: AppColors.primaryLightGrey1),
-                            ),
-                            PlaceOfDepositWidget(
-                                title: kPlaceOfDeposit,
-                                radioOptions: placeOfDepositList,
-                                selectedOption: placeOfDepositList.first,
-                                onSelected: (selectedValue) {
-                                  log(selectedValue);
-                                },
-                                isEnabled: paymentMode != kCash),
-                            if (paymentMode == kCash) ...[
-                              DropdownWidget(
-                                dropdownItems: bankAccountList,
-                                selectedItem: bankAccountList.first,
-                                labelText: kBankAccount,
-                                jsonKey: "FC_BankAccount",
-                                isEditable: true,
-                                isRemoveFloatingOverlay: true,
-                                onDropDownSelection: (String? selection) {},
-                                isMandatory: true,
-                              ),
-                              const SizedBox(height: Constants.kSize12),
-                              AcknowledgementSlipImageWidget(
-                                  selectedAcknowledgementSlipImages:
-                                      selectedAcknowledgementSlipImages),
-                              Padding(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: Constants.kSize20),
-                                child: Row(
-                                  children: [
-                                    Icon(
-                                      color: context
-                                          .getColor(AppColor.secondary_blue),
-                                      FOSIcons.info_blue,
-                                      size: Constants.kPadding26,
-                                    ),
-                                    const SizedBox(width: Constants.kSize4),
-                                    Expanded(
-                                      child: Text(
-                                        kEnsureAmountAndSlipIsCorrectInfo,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .bodySmall,
-                                      ),
-                                    )
-                                  ],
-                                ),
-                              ),
-                            ] else
-                              DropdownWidget(
-                                dropdownItems: bankAccountList,
-                                selectedItem: "",
-                                labelText: kBranch,
-                                jsonKey: "FC_Branch",
-                                isEditable: true,
-                                isRemoveFloatingOverlay: true,
-                                onDropDownSelection: (String? selection) {},
-                                isMandatory: true,
-                              ),
-                            const SizedBox(height: Constants.kSize40),
-                          ],
-                        )),
+      body: Column(
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              child: Container(
+                  margin: const EdgeInsets.all(Constants.kPadding20),
+                  decoration: BoxDecoration(
+                    color: AppColors.primaryWhite,
+                    borderRadius: BorderRadius.circular(10),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.grey.withOpacity(0.3),
+                        blurRadius: 10.0,
+                      ),
+                    ],
                   ),
-                ),
-                Padding(
-                    padding: const EdgeInsets.only(
-                        left: Constants.kPadding20,
-                        right: Constants.kPadding20,
-                        bottom: Constants.kPadding20),
-                    child: FilledButtonWidget(
-                      onButtonPress: () {},
-                      title: kSubmit,
-                    )),
-              ],
+                  child: BlocConsumer<BankBranchDepositionBloc,
+                      BankBranchDepositionState>(
+                    listener: (context, state) {
+                      // TODO: implement listener
+                    },
+                    builder: (context, state) {
+                      return Column(
+                        children: [
+                          const SizedBox(height: Constants.kSize20),
+                          BankBranchDepositionKeyValueWidget(
+                            "$kPayInSlipNumber",
+                            "75628889423176129",
+                            bottomPadding: Constants.kPadding10,
+                          ),
+                          BankBranchDepositionKeyValueWidget(
+                            "$kPayInSlipAmount",
+                            "₹30,000",
+                            bottomPadding: Constants.kPadding10,
+                          ),
+                          BankBranchDepositionKeyValueWidget(
+                            "$kTotalNumberOfReceipts",
+                            "3",
+                            bottomPadding: Constants.kPadding10,
+                          ),
+                          BankBranchDepositionKeyValueWidget(
+                            "$kMode",
+                            paymentMode,
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.all(Constants.kPadding20),
+                            child: Divider(
+                                thickness: 1,
+                                color: AppColors.primaryLightGrey1),
+                          ),
+                          PlaceOfDepositWidget(
+                              title: kPlaceOfDeposit,
+                              radioOptions: placeOfDepositList,
+                              selectedOption: selectedPlaceOfDeposit,
+                              onSelected: (selectedValue) {
+                                selectedPlaceOfDeposit = selectedValue;
+                              },
+                              isEnabled: paymentMode == kCash),
+                          if (selectedPlaceOfDeposit == kBank) ...[
+                            DropdownWidget(
+                              dropdownItems: bankAccountList,
+                              selectedItem: bankAccountList.first,
+                              labelText: kBankAccount,
+                              jsonKey: "FC_BankAccount",
+                              isEditable: true,
+                              isRemoveFloatingOverlay: true,
+                              onDropDownSelection: (String? selection) {},
+                              isMandatory: true,
+                            ),
+                            const SizedBox(height: Constants.kSize12),
+                            AcknowledgementSlipImageWidget(
+                                selectedAcknowledgementSlipImages:
+                                    selectedAcknowledgementSlipImages),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: Constants.kSize20),
+                              child: Row(
+                                children: [
+                                  Icon(
+                                    color: context
+                                        .getColor(AppColor.secondary_blue),
+                                    FOSIcons.info_blue,
+                                    size: Constants.kPadding26,
+                                  ),
+                                  const SizedBox(width: Constants.kSize4),
+                                  Expanded(
+                                    child: Text(
+                                      kEnsureAmountAndSlipIsCorrectInfo,
+                                      style:
+                                          Theme.of(context).textTheme.bodySmall,
+                                    ),
+                                  )
+                                ],
+                              ),
+                            ),
+                          ] else if (selectedPlaceOfDeposit ==
+                              kMFFSLBranch) ...[
+                            DropdownWidget(
+                              dropdownItems: bankAccountList,
+                              selectedItem: "",
+                              labelText: kBranch,
+                              jsonKey: "FC_Branch",
+                              isEditable: true,
+                              isRemoveFloatingOverlay: true,
+                              onDropDownSelection: (String? selection) {},
+                              isMandatory: true,
+                            ),
+                            const SizedBox(height: Constants.kSize40),
+                          ] else
+                            IgnorePointer(),
+                        ],
+                      );
+                    },
+                  )),
             ),
-          ],
-        ),
+          ),
+          Padding(
+              padding: const EdgeInsets.only(
+                  left: Constants.kPadding20,
+                  right: Constants.kPadding20,
+                  bottom: Constants.kPadding20),
+              child: FilledButtonWidget(
+                onButtonPress: () {},
+                title: kSubmit,
+              )),
+        ],
       ),
     );
   }

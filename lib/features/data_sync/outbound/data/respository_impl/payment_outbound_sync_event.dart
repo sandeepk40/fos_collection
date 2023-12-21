@@ -73,7 +73,7 @@ class PaymentOutboundSyncEventImpl implements PaymentOutboundSyncEvent {
         await dbSource.updateReceiptNoToAssigned(receiptNo: receiptNo);
       } else if (result is Fail) {
         if (result.errorCode == "error") {
-          // should be "error", not "interceptor error"
+          // should be "error", not "interceptor error" or "ERROR"
           await dbSource.updateSyncEvent(
             id: id,
             syncStatus: DatabaseConstants.failed,

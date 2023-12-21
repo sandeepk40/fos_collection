@@ -67,7 +67,7 @@ class OutboundSyncManagerImpl implements OutboundSyncManager {
     List<OutboundSyncEventDB> pendingSyncEvents =
         dbSource.getPendingSyncEvents();
     // start iteration to get hpa number
-    var awaitCount = 10;
+    var awaitCount = 5;
     List<Future<void>> awaitList = [];
     for (var syncEvent in pendingSyncEvents) {
       // start all ptp sync for specific hpa number

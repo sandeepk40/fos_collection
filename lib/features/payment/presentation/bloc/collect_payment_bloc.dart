@@ -60,6 +60,7 @@ class CollectPaymentBloc
   FutureOr<void> _failurePayment(
       FailurePaymentEvent event, Emitter<CollectPaymentDataState> emit) async {
     emit(state.copyWith(
+        key: UniqueKey(),
         showLoader: false,
         showMessage: event.errorMessage,
         succesAlert: false));
@@ -99,31 +100,44 @@ class CollectPaymentBloc
       Emitter<CollectPaymentDataState> emit) async {
     if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
         .contains(kDynamicQR)) {
-      emit(state.copyWith(showDynamicQrCode: true));
-    } else {
-      emit(state.copyWith(
-          showLoader: true, succesAlert: false, showMessage: ""));
-      final Result<CollectPaymentResponseModel> result =
-          await paymentRepository.submitCollectPayment(paymentEntity);
-      if (result is Success<CollectPaymentResponseModel>) {
-        handleCollectPaymentSuccess(emit, result.data);
-      } else if (result is Fail) {
-        handleCollectPaymentFailure(emit, result as Fail);
+      if (event.callSubmitApiDynamicQr) {
+        await callSubmitApi(emit);
+      } else {
+        emit(state.copyWith(key: UniqueKey(), showDynamicQrCode: true));
       }
+    } else {
+      await callSubmitApi(emit);
     }
   }
 
-  void handleCollectPaymentFailure(
-      Emitter<CollectPaymentDataState> emit, Fail failure) {
+  FutureOr<void> callSubmitApi(Emitter<CollectPaymentDataState> emit) async {
     emit(state.copyWith(
-        showLoader: false,
-        showMessage: failure.errorMessage,
-        succesAlert: false));
+        key: UniqueKey(),
+        showLoader: true,
+        succesAlert: false,
+        showMessage: ""));
+    final Result result =
+        await paymentRepository.submitCollectPayment(paymentEntity);
+    if (result is Success<CollectPaymentResponseModel>) {
+      await handleCollectPaymentSuccess(emit, result.data);
+    } else if (result is Fail) {
+      await handleCollectPaymentFailure(emit, result.errorMessage ?? "");
+    }
   }
 
-  void handleCollectPaymentSuccess(Emitter<CollectPaymentDataState> emit,
-      CollectPaymentResponseModel collectPaymentResponseModel) {
-    emit(state.copyWith(showLoader: false, succesAlert: true, showMessage: ""));
+  FutureOr<void> handleCollectPaymentFailure(
+      Emitter<CollectPaymentDataState> emit, String errorMessage) async {
+    emit(state.copyWith(key: UniqueKey(), showMessage: errorMessage));
+  }
+
+  FutureOr<void> handleCollectPaymentSuccess(
+      Emitter<CollectPaymentDataState> emit,
+      CollectPaymentResponseModel collectPaymentResponseModel) async {
+    emit(state.copyWith(
+        key: UniqueKey(),
+        showLoader: false,
+        succesAlert: true,
+        showMessage: ""));
   }
 
   FutureOr<void> _searchIfscCode(
@@ -245,7 +259,7 @@ class CollectPaymentBloc
     List<CollectionPaymentFieldError>? listCollectionPaymentFieldError = [];
     bool isDataValid = true;
 
-    if(paymentEntity.contactNumber?.isEmpty ?? true){
+    if (paymentEntity.contactNumber?.isEmpty ?? true) {
       isDataValid = false;
     }
 

@@ -85,22 +85,31 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
     super.dispose();
   }
 
-  void _collectPaymentSuccessDialogPopup(String receiptNumber) {
+  void _collectPaymentSuccessDialogPopup(
+      String receiptNumber, CollectPaymentDataState collectPaymentDataState) {
     showDialog(
       context: context,
       builder: (BuildContext context) {
         return CustomDialogBoxWidget(
           key: ValueKey("k_DialogBoxWidget_OnSubmit"),
           image: AppAsset.document_success,
-          title: kPaymentReciptGeneratedTitle,
-          subTitle: RichText(
-            textAlign: TextAlign.center,
-            text: TextSpan(
-                text: "$kReceiptNo $receiptNumber",
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    fontSize: Constants.kSize14,
-                    color: context.getColor(AppColor.primary_black))),
-          ),
+          title: collectPaymentDataState.paymentEntity!.recordPtpEntity
+                  .selectSubDispositionEntity!.name
+                  .contains(kDynamicQR)
+              ? kMomSuccessMsgTitle
+              : kPaymentReciptGeneratedTitle,
+          subTitle: collectPaymentDataState.paymentEntity!.recordPtpEntity
+                  .selectSubDispositionEntity!.name
+                  .contains(kDynamicQR)
+              ? null
+              : RichText(
+                  textAlign: TextAlign.center,
+                  text: TextSpan(
+                      text: "$kReceiptNo $receiptNumber",
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          fontSize: Constants.kSize14,
+                          color: context.getColor(AppColor.primary_black))),
+                ),
           primaryButtonTitle: getTranslated(context, "ok_text"),
           onPrimaryButtonClick: () {
             Navigator.of(context).pop();
@@ -125,26 +134,29 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
             topLeft: Radius.circular(Constants.kSize16),
             topRight: Radius.circular(Constants.kSize16)),
       ),
-      useSafeArea: false,
-      isScrollControlled: false,
+      useSafeArea: true,
+      isScrollControlled: true,
       context: buildContext,
       builder: (context) {
-        return BlocProvider(
-          create: (context) => DynamicQrCodeBloc()
-            ..add(DynamicQrCodeDataEvent(
-                hpaNumber: collectPaymentDataState
-                    .paymentEntity!.recordPtpEntity.hpaNumberEntity!.hpaNumber
-                    .toString(),
-                mobileNumber:
-                    collectPaymentDataState.paymentEntity!.contactNumber ?? "",
-                amount: "10")),
-          child: DynamicQrCodeWidget(
-            onSuccessPayment: (sucess) {
-              context
-                  .read<CollectPaymentBloc>()
-                  .add(SubmitCollectPaymentEvent());
-            },
-            onFailurePayment: (error) {},
+        return SizedBox(
+          height: MediaQuery.of(context).size.height * 0.75,
+          child: BlocProvider(
+            create: (context) => DynamicQrCodeBloc()
+              ..add(DynamicQrCodeDataEvent(
+                  hpaNumber: collectPaymentDataState
+                      .paymentEntity!.recordPtpEntity.hpaNumberEntity!.hpaNumber
+                      .toString(),
+                  mobileNumber:
+                      collectPaymentDataState.paymentEntity!.contactNumber ??
+                          "",
+                  amount: "10")),
+            child: DynamicQrCodeWidget(
+              onSuccessPayment: (sucess) {
+                buildContext.read<CollectPaymentBloc>().add(
+                    SubmitCollectPaymentEvent(callSubmitApiDynamicQr: true));
+              },
+              onFailurePayment: (error) {},
+            ),
           ),
         );
       },
@@ -199,7 +211,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
             }
             if (state.succesAlert == true) {
               _collectPaymentSuccessDialogPopup(
-                  state.paymentEntity?.paymentReceiptNumber ?? "");
+                  state.paymentEntity?.paymentReceiptNumber ?? "", state);
             }
             if (state.showDynamicQrCode == true) {
               _showDynamicQrCodeBottomSheet(context, state);

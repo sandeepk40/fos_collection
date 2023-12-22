@@ -43,6 +43,7 @@ class CollectPaymentRequestMapper {
   static String totalReceivedAmountKey = "totalReceivedAmount";
   static String totalTransactionAmountKey = "totalTransactionAmount";
   static String amountToBeReturnedKey = "amountToBeReturned";
+
   // Need to confirm
   static String totalOverdueAmountKey = "totalOverdueAmount";
 
@@ -86,29 +87,30 @@ class CollectPaymentRequestMapper {
       collectPaymentMap[ifscCodeKey] = paymentEntity.ifsc;
       collectPaymentMap[bankNameKey] = paymentEntity.bankName;
       collectPaymentMap[branchNameKey] = paymentEntity.branchName;
-
-      List<Map<String, dynamic>> listTransactionDetails = [];
-      paymentEntity.transactionList?.forEach(
-        (element) {
-          Map<String, dynamic> transactionDetail = {
-            transactionTypeKey: element.name,
-            insuranceTypeKey: element.insurance,
-            amountTobeCollectedKey: element.value,
-          };
-          listTransactionDetails.add(transactionDetail);
-        },
-      );
-      if (listTransactionDetails.isNotEmpty) {
-        collectPaymentMap[transactionDetailsKey] = listTransactionDetails;
-      }
     }
+
+    List<Map<String, dynamic>> listTransactionDetails = [];
+    paymentEntity.transactionList?.forEach(
+      (element) {
+        Map<String, dynamic> transactionDetail = {
+          transactionTypeKey: element.name,
+          insuranceTypeKey: element.insurance,
+          amountTobeCollectedKey: element.value,
+        };
+        listTransactionDetails.add(transactionDetail);
+      },
+    );
+    if (listTransactionDetails.isNotEmpty) {
+      collectPaymentMap[transactionDetailsKey] = listTransactionDetails;
+    }
+
     collectPaymentMap[totalTransactionAmountKey] =
         paymentEntity.totalTransactionAmount;
     collectPaymentMap[receiptNoKey] = paymentEntity.paymentReceiptNumber;
     collectPaymentMap[loanAccountTypeKey] =
         paymentEntity.recordPtpEntity.hpaNumberEntity?.accountType;
-    collectPaymentMap[totalOverdueAmountKey] = double.tryParse(paymentEntity.recordPtpEntity
-        .hpaNumberEntity?.overDueAmount ?? "");
+    collectPaymentMap[totalOverdueAmountKey] = double.tryParse(
+        paymentEntity.recordPtpEntity.hpaNumberEntity?.overDueAmount ?? "");
     collectPaymentMap[mobileNumberKey] = paymentEntity.contactNumber;
     return collectPaymentMap;
   }

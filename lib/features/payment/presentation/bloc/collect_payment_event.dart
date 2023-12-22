@@ -77,7 +77,10 @@ class FailurePaymentEvent extends CollectPaymentEvent {
 }
 
 class SubmitCollectPaymentEvent extends CollectPaymentEvent {
-  SubmitCollectPaymentEvent();
+
+  final bool callSubmitApiDynamicQr;
+
+  SubmitCollectPaymentEvent({this.callSubmitApiDynamicQr = false});
 
   @override
   List<Object?> get props => [];

@@ -1,3 +1,4 @@
+import "dart:async";
 import "dart:convert";
 import "dart:typed_data";
 
@@ -12,6 +13,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_inappwebview/flutter_inappwebview.dart";
 
 import "../../../../../core/constants/api_config.dart";
+import "../../../../../core/constants/app_constants.dart";
 import "../../bloc/dynamic_qr_code_bloc.dart";
 
 class DynamicQrCodeWidget extends StatelessWidget {
@@ -23,14 +25,6 @@ class DynamicQrCodeWidget extends StatelessWidget {
       required this.onSuccessPayment,
       required this.onFailurePayment})
       : super(key: key);
-
-  String dynamicQrCodeUrl(DynamicQrCodeDataState dynamicQrCodeDataState) {
-    // String url =
-    //     "${CollectionAppConfig.kPaymentDynamicQrCodePageUrl}contract=${dynamicQrCodeDataState.hpaNumber}&mobvi=${dynamicQrCodeDataState.mobileNumber}&amount=${dynamicQrCodeDataState.amount}";
-    String url =
-        "${CollectionAppConfig.kPaymentDynamicQrCodePageUrl}";
-    return url;
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -67,25 +61,27 @@ class DynamicQrCodeWidget extends StatelessWidget {
                   Flexible(
                     child: InAppWebView(
                       initialUrlRequest: URLRequest(
-                        url: Uri.parse(dynamicQrCodeUrl(state)),
-                        method: CollectionAppConfig.getMethod,
-                        body: Uint8List.fromList(utf8.encode(
-                            "${"contract"}=${"7239293"}&${"mobvi"}=${"8107221621"}&${"amount"}=10")),
-                        // headers: {
-                        //   SOAConstants.kSoaWebRequestHeaderKey:
-                        //   SOAConstants.kSoaWebRequestHeaderValue
-                        // }
-                      ),
+                          url: Uri.parse(
+                              CollectionAppConfig.kPaymentDynamicQrCodePageUrl),
+                          method: CollectionAppConfig.postMethod,
+                          body: Uint8List.fromList(utf8.encode(
+                              "${CollectionAppConfig.contractParam}=${state.hpaNumber}&${CollectionAppConfig.mobviParam}=${state.mobileNumber}&${CollectionAppConfig.amountParam}=${state.amount}")),
+                          headers: {
+                            CollectionAppConfig.contentType:
+                                CollectionAppConfig.requestHeaderValue
+                          }),
                       onWebViewCreated: (controller) {},
                       onLoadStart: (controller, url) async {
                         debugPrint("Load Start URL: $url");
                       },
                       onLoadStop: (controller, url) async {
                         String urlString = url.toString();
-                        if (urlString.contains("SUCCESS")) {
+                        if (urlString.contains(
+                            CollectionAppConfig.sucessPayemntDynamicQRUrl)) {
                           Navigator.of(context).pop();
                           onSuccessPayment("");
-                        } else if (urlString.contains("Fail")) {
+                        } else if (urlString.contains(
+                            CollectionAppConfig.failurePayemntDynamicQRUrl)) {
                           onFailurePayment("");
                         }
                       },

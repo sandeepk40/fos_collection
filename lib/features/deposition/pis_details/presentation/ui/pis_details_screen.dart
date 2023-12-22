@@ -231,7 +231,7 @@ class PISDetailsScreen extends StatelessWidget {
                                         left: Constants.kSize12),
                                     //TODO: update img name one api will ready
                                     child: Text(
-                                        "${state.pisDetailsEntity?.imgSlipName}",
+                                        "${state.pisDetailsEntity?.imgSlipName}.png",
                                         style: Theme.of(context)
                                             .textTheme
                                             .bodySmall),

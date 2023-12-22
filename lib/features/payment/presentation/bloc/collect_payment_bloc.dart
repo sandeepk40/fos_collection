@@ -9,10 +9,14 @@ import "package:network/utils/connectivity_info.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/entity/contact_number_entity.dart";
+import "../../../../core/utils/common_utils.dart";
 import "../../../../network/network_service.dart";
 import "../../../allocated_accountsync/data/datasource/ptp_mom_master_data_db_source_impl.dart";
 import "../../../allocated_accountsync/data/repository_impl/record_ptp_master_data_repository_impl.dart";
 import "../../../allocated_accountsync/domain/repository/ptp_mom_master_data_repository.dart";
+import "../../../record_ptp/data/datasource/remote/record_ptp_api.dart";
+import "../../../record_ptp/data/model/record_ptp_response_model.dart";
+import "../../../record_ptp/data/repository_impl/record_ptp_repository_impl.dart";
 import "../../../record_ptp/domain/entities/record_ptp_entity.dart";
 import "../../../record_ptp/domain/repositories/record_ptp_repository.dart";
 import "../../data/datasource/remote/collect_payment_api.dart";
@@ -31,7 +35,7 @@ part 'collect_payment_state.dart';
 class CollectPaymentBloc
     extends Bloc<CollectPaymentEvent, CollectPaymentDataState> {
   late CollectionPaymentEntity paymentEntity;
-
+  late RecordPtpRepository recordPtpMomRepository;
   late PaymentRepository paymentRepository;
   bool isValidIfsc = false;
 
@@ -54,6 +58,12 @@ class CollectPaymentBloc
         PaymentRepositoryImpl(
           networkInfo: NetworkConnectivityInfo(),
           paymentApi: CollectPaymentApi(CollectionNetworkClient().dio),
+        );
+
+    this.recordPtpMomRepository = recordPtpMomRepository ??
+        RecordPtpMomRepositoryImpl(
+          networkInfo: NetworkConnectivityInfo(),
+          recordPtpMomApi: RecordPtpApi(CollectionNetworkClient().dio),
         );
   }
 
@@ -100,14 +110,41 @@ class CollectPaymentBloc
       Emitter<CollectPaymentDataState> emit) async {
     if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
         .contains(kDynamicQR)) {
-      if (event.callSubmitApiDynamicQr) {
-        await callSubmitApi(emit);
+      if (event.callRecordMomApi) {
+        await callRecordMom(emit);
       } else {
         emit(state.copyWith(key: UniqueKey(), showDynamicQrCode: true));
       }
     } else {
       await callSubmitApi(emit);
     }
+  }
+
+  FutureOr<void> callRecordMom(Emitter<CollectPaymentDataState> emit) async {
+    emit(state.copyWith(
+        key: UniqueKey(),
+        showLoader: true,
+        succesAlert: false,
+        showMessage: ""));
+    paymentEntity.recordPtpEntity.transactionType =
+        paymentEntity.transactionList;
+    final Result result = await recordPtpMomRepository.recordPtpMom(
+        recordPtpEntity: paymentEntity.recordPtpEntity);
+    if (result is Success<RecordPtpResponseModel>) {
+      await handleRecordPtpMomSuccess(emit, result.data);
+    } else if (result is Fail) {
+      await handleCollectPaymentFailure(emit, result.errorMessage ?? "");
+    }
+  }
+
+  FutureOr<void> handleRecordPtpMomSuccess(
+      Emitter<CollectPaymentDataState> emit,
+      RecordPtpResponseModel recordPtpResponseModel) async {
+    emit(state.copyWith(
+        key: UniqueKey(),
+        showLoader: false,
+        succesAlert: true,
+        showMessage: ""));
   }
 
   FutureOr<void> callSubmitApi(Emitter<CollectPaymentDataState> emit) async {
@@ -161,11 +198,18 @@ class CollectPaymentBloc
         paymentEntity.recordPtpEntity.hpaNumberEntity?.accountType ==
             kAutofin) {
       paymentEntity.transactionList = [
-        TransactionType(kInstallmentAmount, 0, "")
+        TransactionType(
+            kInstallmentAmount,
+            paymentEntity.recordPtpEntity.hpaNumberEntity?.currentDemand ?? 0,
+            "")
       ];
     } else {
       paymentEntity.transactionList = [
-        TransactionType(kTotalOverdueAmount, 0, "")
+        TransactionType(
+            kTotalOverdueAmount,
+            CommonUtils.computeTotalOverDueAmount(
+                paymentEntity.recordPtpEntity),
+            "")
       ];
     }
 
@@ -247,6 +291,8 @@ class CollectPaymentBloc
         }
       case CollectPaymentEnum.contact:
         {
+          state.paymentEntity?.recordPtpEntity.selectContactEntity =
+              event.contactNumberEntity;
           state.contactNumberEntity = event.contactNumberEntity;
           paymentEntity.contactNumber = event?.contactNumberEntity?.phoneNumber;
           break;

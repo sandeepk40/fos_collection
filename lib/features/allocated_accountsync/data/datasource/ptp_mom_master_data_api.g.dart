@@ -88,7 +88,7 @@ class _PTPMOMMasterDataApi implements PTPMOMMasterDataApi {
     )
             .compose(
               _dio.options,
-              'api/v1/payment/get-receipt-numbers',
+              'payment/get-receipt-numbers',
               queryParameters: queryParameters,
               data: _data,
             )

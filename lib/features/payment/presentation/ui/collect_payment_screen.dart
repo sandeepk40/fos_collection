@@ -149,11 +149,14 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                   mobileNumber:
                       collectPaymentDataState.paymentEntity!.contactNumber ??
                           "",
-                  amount: "10")),
+                  amount: collectPaymentDataState
+                      .paymentEntity!.totalTransactionAmount
+                      .toString())),
             child: DynamicQrCodeWidget(
               onSuccessPayment: (sucess) {
-                buildContext.read<CollectPaymentBloc>().add(
-                    SubmitCollectPaymentEvent(callSubmitApiDynamicQr: true));
+                buildContext
+                    .read<CollectPaymentBloc>()
+                    .add(SubmitCollectPaymentEvent(callRecordMomApi: true));
               },
               onFailurePayment: (error) {},
             ),
@@ -218,8 +221,11 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
             }
           },
           builder: (context, state) {
-            overdueAmountController.text = CommonUtils.computeTotalOverDueAmount(state.paymentEntity?.recordPtpEntity).toString() ??
-                "0";
+            overdueAmountController.text =
+                CommonUtils.computeTotalOverDueAmount(
+                            state.paymentEntity?.recordPtpEntity)
+                        .toString() ??
+                    "0";
             notesAndCoinsCollectController.text =
                 "${state.paymentEntity?.totalNoteAndCoins ?? 0}";
             receivedAmountController.text =
@@ -275,8 +281,12 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                     isMandatory: false,
                                     hintText: "",
                                     textEditingController:
-                                    overdueAmountController,
-                                    inputText: CommonUtils.computeTotalOverDueAmount(state.paymentEntity?.recordPtpEntity).toString(),
+                                        overdueAmountController,
+                                    inputText:
+                                        CommonUtils.computeTotalOverDueAmount(
+                                                state.paymentEntity
+                                                    ?.recordPtpEntity)
+                                            .toString(),
                                     readOnly: true,
                                     editEnabled: false,
                                     trailingIcon: Icon(
@@ -337,6 +347,12 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                   ),
                                 ),
                                 TransactionWidget(
+                                  subDispostion: state
+                                          .paymentEntity
+                                          ?.recordPtpEntity
+                                          .selectSubDispositionEntity
+                                          ?.name ??
+                                      "",
                                   accountType: state
                                           .paymentEntity
                                           ?.recordPtpEntity
@@ -377,16 +393,20 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                         ));
                                   },
                                 ),
-                                Padding(
-                                  padding: const EdgeInsets.only(
-                                      right: Constants.kPadding16,
-                                      left: Constants.kPadding16),
-                                  child: Divider(
-                                    thickness: kValueOne,
-                                    color: context
-                                        .getColor(AppColor.primary_light_grey1),
-                                  ),
-                                ),
+                                state.paymentEntity?.recordPtpEntity
+                                            .selectSubDispositionEntity?.name ==
+                                        kDynamicQR
+                                    ? SizedBox()
+                                    : Padding(
+                                        padding: const EdgeInsets.only(
+                                            right: Constants.kPadding16,
+                                            left: Constants.kPadding16),
+                                        child: Divider(
+                                          thickness: kValueOne,
+                                          color: context.getColor(
+                                              AppColor.primary_light_grey1),
+                                        ),
+                                      ),
                                 if (state.paymentEntity?.recordPtpEntity
                                         .selectSubDispositionEntity?.name
                                         .contains(kCash) ==
@@ -432,20 +452,6 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                         transactAmountController,
                                     bankNameTextcontroller:
                                         bankNameTextcontroller,
-                                  ),
-                                } else if (state.paymentEntity?.recordPtpEntity
-                                        .selectSubDispositionEntity?.name
-                                        .contains(kDynamicQR) ==
-                                    true) ...{
-                                  OutlinedTextFieldWidgetV2(
-                                    labelText: kTotalTransactionAmount,
-                                    isMandatory: true,
-                                    hintText: "",
-                                    prefixText: "$kRupees ",
-                                    textEditingController:
-                                        transactAmountController,
-                                    readOnly: true,
-                                    editEnabled: false,
                                   ),
                                 }
                               ],

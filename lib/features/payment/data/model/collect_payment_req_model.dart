@@ -1,3 +1,5 @@
+import "dart:ffi";
+
 import "package:realm/realm.dart";
 
 import "../../../../core/constants/app_strings.dart";
@@ -106,7 +108,7 @@ class CollectPaymentRequestMapper {
 
     collectPaymentMap[totalTransactionAmountKey] =
         paymentEntity.totalTransactionAmount;
-    collectPaymentMap[receiptNoKey] = paymentEntity.paymentReceiptNumber;
+    collectPaymentMap[receiptNoKey] = int.parse(paymentEntity.paymentReceiptNumber ?? "0");
     collectPaymentMap[loanAccountTypeKey] =
         paymentEntity.recordPtpEntity.hpaNumberEntity?.accountType;
     collectPaymentMap[totalOverdueAmountKey] = double.tryParse(

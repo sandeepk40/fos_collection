@@ -19,6 +19,7 @@ class TransactionWidget extends StatelessWidget {
   Function(String) onDeletePressed;
   Function(String) onAddPressed;
   String accountType;
+  String subDispostion;
   List<String> list = [
     "Total overdue amount",
     "Installment amount",
@@ -35,6 +36,7 @@ class TransactionWidget extends StatelessWidget {
   TransactionWidget(
       {super.key,
       required this.accountType,
+      required this.subDispostion,
       required this.transactionList,
       required this.onValueChanged,
       required this.onDeletePressed,
@@ -68,6 +70,7 @@ class TransactionWidget extends StatelessWidget {
               transactionTypeEntity: transactionList![index],
               insurancelist: insuranceList,
               list: filterList,
+              subDispostion: subDispostion,
               onValueChanged: () {
                 onValueChanged.call();
               },
@@ -99,7 +102,8 @@ class TransactionWidget extends StatelessWidget {
           },
         ),
         (accountType.contains(kAutofin) &&
-                (transactionList?.length ?? 0) < list.length)
+                    (transactionList?.length ?? 0) < list.length) &&
+                !subDispostion.contains(kDynamicQR)
             ? Padding(
                 padding: const EdgeInsets.only(bottom: Constants.kSize16),
                 child: TextButton(
@@ -145,6 +149,7 @@ class _TransactionRow extends StatefulWidget {
   Function(String) onDeletePressed;
   List<String> list;
   List<String> insurancelist;
+  String subDispostion;
 
   int index;
 
@@ -155,6 +160,7 @@ class _TransactionRow extends StatefulWidget {
       required this.onValueChanged,
       required this.onDeletePressed,
       required this.insurancelist,
+      required this.subDispostion,
       required this.list});
 
   @override
@@ -243,13 +249,14 @@ class _TransactionRowState extends State<_TransactionRow> {
             selectedItem: widget.transactionTypeEntity.name,
             labelText: kTransactionType,
             jsonKey: "fc_denomination",
-            isEditable: true,
+            isEditable:
+                widget.subDispostion.contains(kDynamicQR) ? false : true,
             onDropDownSelection: (value) {
               if (value != null) {
                 setState(() {
-                  if(value == kInsurance){
+                  if (value == kInsurance) {
                     widget.transactionTypeEntity.insurance = kMls;
-                  }else{
+                  } else {
                     widget.transactionTypeEntity.insurance = "";
                   }
                   widget.transactionTypeEntity.name = value;

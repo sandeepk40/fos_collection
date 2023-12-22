@@ -77,6 +77,13 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
       lineOfBusiness: accountData?.loanDetails?.lineOfBusiness,
       contractStatus: accountData?.loanDetails?.contractStatus,
       repoStatus: accountData?.loanDetails?.repoStatus,
+      aic: accountData?.loanDetails?.aic,
+      legalCharges: accountData?.loanDetails?.legalCharges,
+      vehicleReleaseCharges: accountData?.loanDetails?.vehicleReleaseCharges,
+      cashHandlingCharges: accountData?.loanDetails?.cashHandlingCharges,
+      currentDemand: accountData?.loanDetails?.currentDemand,
+      overdueDemand: accountData?.loanDetails?.overdueDemand,
+      chequeReturnCharges: accountData?.loanDetails?.chequeReturnCharges,
       contactAddressEntity: accountData?.primaryBorrower?.contactAddress
           ?.map((e) => ContactAddressEntity(
               type: e.type,

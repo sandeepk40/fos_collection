@@ -218,7 +218,7 @@ class PISDetailsScreen extends StatelessWidget {
                                     child: ClipRRect(
                                       borderRadius: BorderRadius.circular(4),
                                       child: state.pisDetailsEntity?.imgSlip !=
-                                                  null ||
+                                                  null &&
                                               state.pisDetailsEntity!.imgSlip!
                                                   .isNotEmpty
                                           ? Image.memory(

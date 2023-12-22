@@ -2,20 +2,24 @@ import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
-import "package:flutter/material.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
-import "package:fos_collection/core/constants/app_strings.dart";
+import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../core/constants/app_strings.dart";
+import "../../../common/soa/component/widget/soa_widget.dart";
+import "../bloc/record_ptp_bloc.dart";
 
 class ViewSOAScreen extends StatelessWidget {
-  const ViewSOAScreen({super.key, this.submitButtonTapped});
-  final Function? submitButtonTapped;
+  const ViewSOAScreen({super.key, this.contractNo, this.empCode});
+  final String? contractNo;
+  final String? empCode;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBarFullScreenWidget(
         titleWidget: Text(
-          "SOA",
+          kSOA,
           style: AppFonts.georamaMedium16,
         ),
         centerTitle: false,
@@ -36,7 +40,10 @@ class ViewSOAScreen extends StatelessWidget {
       body: Column(
         children: [
           Expanded(
-            child: SizedBox(),
+            child: SOAWidget(
+              contractNo: contractNo,
+              empCode: empCode,
+            ),
           ),
           Padding(
             padding: const EdgeInsets.only(
@@ -45,7 +52,9 @@ class ViewSOAScreen extends StatelessWidget {
                 bottom: Constants.kPadding20),
             child: FilledButtonWidget(
               onButtonPress: () {
-                submitButtonTapped!();
+                BlocProvider.of<RecordPtpBloc>(context)
+                    .add(RecordPtpFieldSubmitEvent());
+                Navigator.pop(context);
               },
               title: kSubmit,
             ),

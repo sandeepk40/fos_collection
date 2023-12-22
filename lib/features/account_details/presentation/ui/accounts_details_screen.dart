@@ -1,6 +1,7 @@
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
+import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:dls/assets/app_asset_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:flutter/material.dart";
@@ -11,6 +12,7 @@ import "../../../../core/components/contact_list_bottom_sheet.dart";
 import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
+import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../record_ptp/domain/entities/record_ptp_hpa_search_entity.dart";
 import "../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../../record_ptp/presentation/ui/record_ptp_screen.dart";
@@ -113,34 +115,20 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         centerTitle: false,
         automaticallyImplyLeading: false,
         trailingIcons: <Widget>[
-          PopupMenuButton(
-            itemBuilder: (context) {
-              return [
-                PopupMenuItem<int>(
-                  value: 0,
-                  child: Text(kRaise_a_Ticket),
-                ),
-                PopupMenuItem<int>(
-                  value: 1,
-                  child: Text(kAddContactNumber),
-                ),
-                PopupMenuItem<int>(
-                  value: 2,
-                  child: Text(kAdd_Address),
-                ),
-              ];
-            },
-            onSelected: (value) {},
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(8, 0, 8, 0),
-              child: Icon(
-                FOSIcons.kebab_menu,
-                size: Constants.kSize16,
-                color: context.getColor(AppColor.primary_dark_grey),
-                semanticLabel: "menuIcon",
-              ),
-            ),
-          ),
+          kebabMenuButton(key: GlobalKey(),
+              popList: [kRaise_a_Ticket, kAddContactNumber, kAdd_Address],
+              onItemSelected: (onItemSelected) {
+                switch (onItemSelected) {
+                  case 0:
+                    {
+                      collectionGlobalNavigatorKey.currentState?.push(
+                          MaterialPageRoute(
+                              builder: (context) {
+                                return RaiseATicketScreen();
+                              }));
+                    }
+                }
+              }),
         ],
         leadingIcon: IconButton(
           icon: Icon(

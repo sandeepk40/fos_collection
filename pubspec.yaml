@@ -37,9 +37,10 @@ dependencies:
   firebase_analytics: 10.4.5
   geolocator: ^10.1.0
   network_logger: ^1.0.4
-  flutter_inappwebview: ^5.8.0
   flutter_localizations:
     sdk: flutter
+  flutter_inappwebview: ^5.8.0
+  flutter_pdfview: ^1.2.7
 
 dev_dependencies:
   golden_toolkit: 0.15.0

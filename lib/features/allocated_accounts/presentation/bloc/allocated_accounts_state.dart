@@ -77,7 +77,8 @@ class AllocatedAccountsWithFilterDataState extends AllocatedAccountsState {
       this.message = "",
       this.isSearched = false,
       this.contactNumberListEntity = const [],
-      this.status = AllocatedAccountsStatus.none});
+      this.status = AllocatedAccountsStatus.none,
+      this.key});
   final List<AllocatedAccountEntity> listAccounts;
   final List<CategoryEntity> filterListWithSelectedItems;
   final List<SubCategoryEntity> collectionStatusList;
@@ -91,6 +92,7 @@ class AllocatedAccountsWithFilterDataState extends AllocatedAccountsState {
   final String? message;
   final List<ContactNumberEntity> contactNumberListEntity;
   final AllocatedAccountsStatus status;
+  final Key? key;
 
   AllocatedAccountsWithFilterDataState copyWith(
       {List<AllocatedAccountEntity>? listAccounts,
@@ -105,7 +107,8 @@ class AllocatedAccountsWithFilterDataState extends AllocatedAccountsState {
       String? contactNumber,
       String? message,
       List<ContactNumberEntity>? contactNumberListEntity,
-      AllocatedAccountsStatus? status}) {
+      AllocatedAccountsStatus? status,
+      Key? key}) {
     return AllocatedAccountsWithFilterDataState(
         listAccounts: listAccounts ?? this.listAccounts,
         filterListWithSelectedItems:
@@ -122,7 +125,8 @@ class AllocatedAccountsWithFilterDataState extends AllocatedAccountsState {
         message: message ?? this.message,
         contactNumberListEntity:
             contactNumberListEntity ?? this.contactNumberListEntity,
-        status: status ?? this.status);
+        status: status ?? this.status,
+        key: key ?? this.key);
   }
 
   @override
@@ -139,6 +143,7 @@ class AllocatedAccountsWithFilterDataState extends AllocatedAccountsState {
         contactNumber,
         message,
         contactNumberListEntity,
-        status
+        status,
+        key
       ];
 }

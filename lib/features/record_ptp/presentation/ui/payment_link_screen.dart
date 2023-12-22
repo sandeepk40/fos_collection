@@ -21,6 +21,7 @@ import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_route.dart";
 import "../../../../core/constants/app_strings.dart";
 import '../../../../core/entity/contact_number_entity.dart';
+import "../../../../core/utils/common_utils.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../../widgets/custom_dialog_box_widget.dart";
 import "../../domain/entities/record_ptp_entity.dart";
@@ -78,7 +79,7 @@ class PaymentLinkScreen extends StatelessWidget {
         },
         builder: (context, state) {
           overdueAmountController.text =
-              state.recordPtpEntity?.hpaNumberEntity?.overDueAmount ?? "0";
+              CommonUtils.computeTotalOverDueAmount(state.recordPtpEntity).toString();
           return Container(
             color: AppColors.primaryBackgroundWhite,
             child: Stack(
@@ -125,9 +126,7 @@ class PaymentLinkScreen extends StatelessWidget {
                                   hintText: "",
                                   textEditingController:
                                       overdueAmountController,
-                                  inputText: state.recordPtpEntity
-                                          ?.hpaNumberEntity?.overDueAmount ??
-                                      "",
+                                  inputText: CommonUtils.computeTotalOverDueAmount(state.recordPtpEntity).toString(),
                                   readOnly: true,
                                   editEnabled: false,
                                   trailingIcon: Icon(
@@ -307,75 +306,53 @@ class OverDueDetailWidget extends StatelessWidget {
           runSpacing: Constants.kSize8,
           children: [
             Visibility(
-              visible: recordPtpEntity?.hpaNumberEntity?.currentDemand !=
-                      null &&
-                  (recordPtpEntity?.hpaNumberEntity?.currentDemand ?? 0 > 0) ==
-                      true,
+              visible: (recordPtpEntity?.hpaNumberEntity?.currentDemand  ?? 0) > 0 ,
               child: OverDueDetailKeyValueWidget(
                   keyString: kCurrentDemand,
                   valueString:
-                      "${recordPtpEntity?.hpaNumberEntity?.currentDemand.toString()}"),
+                  "${recordPtpEntity?.hpaNumberEntity?.currentDemand.toString()}"),
             ),
             Visibility(
-              visible: recordPtpEntity?.hpaNumberEntity?.overdueDemand !=
-                      null &&
-                  (recordPtpEntity?.hpaNumberEntity?.overdueDemand ?? 0 > 0) ==
-                      true,
+              visible: (recordPtpEntity?.hpaNumberEntity?.overdueDemand ?? 0) > 0,
               child: OverDueDetailKeyValueWidget(
                   keyString: kOverDueDemand,
                   valueString:
-                      "${recordPtpEntity?.hpaNumberEntity?.overdueDemand.toString()}"),
+                  "${recordPtpEntity?.hpaNumberEntity?.overdueDemand.toString()}"),
             ),
             Visibility(
-              visible: recordPtpEntity?.hpaNumberEntity?.aic != null &&
-                  (recordPtpEntity?.hpaNumberEntity?.aic ?? 0 > 0) == true,
+              visible: (recordPtpEntity?.hpaNumberEntity?.aic ?? 0) > 0 ,
               child: OverDueDetailKeyValueWidget(
                   keyString: kAIC,
                   valueString:
-                      "${recordPtpEntity?.hpaNumberEntity?.aic.toString()}"),
+                  "${recordPtpEntity?.hpaNumberEntity?.aic.toString()}"),
             ),
             Visibility(
-              visible: recordPtpEntity?.hpaNumberEntity?.legalCharges != null &&
-                  (recordPtpEntity?.hpaNumberEntity?.legalCharges ?? 0 > 0) ==
-                      true,
+              visible: (recordPtpEntity?.hpaNumberEntity?.legalCharges  ?? 0) > 0 ,
               child: OverDueDetailKeyValueWidget(
                   keyString: kLegalCharges,
                   valueString:
-                      "${recordPtpEntity?.hpaNumberEntity?.legalCharges.toString()}"),
+                  "${recordPtpEntity?.hpaNumberEntity?.legalCharges.toString()}"),
             ),
             Visibility(
-              visible: recordPtpEntity?.hpaNumberEntity?.chequeReturnCharges !=
-                      null &&
-                  (recordPtpEntity?.hpaNumberEntity?.chequeReturnCharges ??
-                          0 > 0) ==
-                      true,
+              visible: (recordPtpEntity?.hpaNumberEntity?.chequeReturnCharges  ?? 0) > 0,
               child: OverDueDetailKeyValueWidget(
                   keyString: kChequeReturnCharges,
                   valueString:
-                      "${recordPtpEntity?.hpaNumberEntity?.chequeReturnCharges ?? 0}"),
+                  "${recordPtpEntity?.hpaNumberEntity?.chequeReturnCharges ?? 0}"),
             ),
             Visibility(
-              visible: recordPtpEntity
-                          ?.hpaNumberEntity?.vehicleReleaseCharges !=
-                      null &&
-                  (recordPtpEntity?.hpaNumberEntity?.vehicleReleaseCharges ??
-                          0 > 0) ==
-                      true,
+              visible: (recordPtpEntity?.hpaNumberEntity?.vehicleReleaseCharges  ?? 0) > 0,
               child: OverDueDetailKeyValueWidget(
                   keyString: kVehicleReleaseCharges,
                   valueString:
-                      "${recordPtpEntity?.hpaNumberEntity?.vehicleReleaseCharges.toString()}"),
+                  "${recordPtpEntity?.hpaNumberEntity?.vehicleReleaseCharges.toString()}"),
             ),
             Visibility(
-              visible: recordPtpEntity?.hpaNumberEntity?.cashHandlingCharges !=
-                      null &&
-                  (recordPtpEntity?.hpaNumberEntity?.cashHandlingCharges ??
-                          0 > 0) ==
-                      true,
+              visible: (recordPtpEntity?.hpaNumberEntity?.cashHandlingCharges ?? 0) > 0,
               child: OverDueDetailKeyValueWidget(
                   keyString: kCashHandlingCharges,
                   valueString:
-                      "${recordPtpEntity?.hpaNumberEntity?.cashHandlingCharges.toString()}"),
+                  "${recordPtpEntity?.hpaNumberEntity?.cashHandlingCharges.toString()}"),
             ),
           ],
         ),

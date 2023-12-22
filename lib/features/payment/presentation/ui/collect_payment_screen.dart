@@ -218,9 +218,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
             }
           },
           builder: (context, state) {
-            overdueAmountController.text = state.paymentEntity?.recordPtpEntity
-                    .hpaNumberEntity?.overdueDemand
-                    ?.toString() ??
+            overdueAmountController.text = CommonUtils.computeTotalOverDueAmount(state.paymentEntity?.recordPtpEntity).toString() ??
                 "0";
             notesAndCoinsCollectController.text =
                 "${state.paymentEntity?.totalNoteAndCoins ?? 0}";
@@ -277,14 +275,8 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                     isMandatory: false,
                                     hintText: "",
                                     textEditingController:
-                                        overdueAmountController,
-                                    inputText: state
-                                            .paymentEntity
-                                            ?.recordPtpEntity
-                                            .hpaNumberEntity
-                                            ?.overdueDemand
-                                            .toString() ??
-                                        "",
+                                    overdueAmountController,
+                                    inputText: CommonUtils.computeTotalOverDueAmount(state.paymentEntity?.recordPtpEntity).toString(),
                                     readOnly: true,
                                     editEnabled: false,
                                     trailingIcon: Icon(

@@ -8,6 +8,8 @@ class CustomRadioButton extends StatefulWidget {
   final Color? radioColor;
   final Color? textColor;
   final VoidCallback? onPressed;
+  final bool? isSubtitleVisible;
+  final Widget? subTitleWidget;
 
   const CustomRadioButton({
     Key? key,
@@ -18,6 +20,8 @@ class CustomRadioButton extends StatefulWidget {
     this.onPressed,
     this.radioColor,
     this.textColor,
+    this.isSubtitleVisible = false,
+    this.subTitleWidget
   }) : super(key: key);
 
   @override
@@ -34,6 +38,10 @@ class CustomRadioButtonState extends State<CustomRadioButton> {
               color: widget.textColor,
               fontWeight: FontWeight.w600,
               fontSize: widget.fontSize!),
+        ),
+        subtitle: Visibility(
+          visible: widget.isSubtitleVisible ?? false,
+          child: widget.subTitleWidget ?? SizedBox(),
         ),
         leading: Radio<String>(
           fillColor:

@@ -475,8 +475,8 @@ const String kPaymentReciptGeneratedTitle =
     "Payment receipt generated and MOM recorded successfully";
 const String kRaiseATicket = "Raise a ticket";
 
-const String kIssueType1 = "Technical issue";
-const String kIssueType2 = "Collection functional issues";
+const String kIssueType1 = "Technical issues";
+const String kIssueType2 = "Collections issues";
 
 const String kLoginIssue = "Login and authentication problems";
 const String kAppPerformanceIssue = "Application performance issue";
@@ -486,7 +486,7 @@ const String kOtherIssue = "Other issue, specify below";
 
 const String kReceiptIssue =
     "Payment receipt message not getting triggered to the customer";
-const String kQRIssue = "QR code not getting generated";
+const String kQRIssue = "QR code not generated";
 const String kSOAIssue = "Payment received but not reflecting in SOA";
 
 const String kIssueType = "Issue Type";
@@ -512,4 +512,4 @@ const String kTIFFMime = "image/tiff";
 const String kPDFMime = "application/pdf";
 const String kDeleteDialog = "Do you want to delete this item?";
 const String kTicketRaised = "Your ticket has been raised successfully";
-const String kTicketId = "Ticket ID:";
+const String kTicketId = "Ticket ID: ";

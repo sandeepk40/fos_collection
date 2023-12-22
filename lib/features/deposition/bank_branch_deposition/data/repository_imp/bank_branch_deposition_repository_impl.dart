@@ -42,7 +42,10 @@ class BankBranchDepositionRepositoryImpl
           return Result.failure(response.errorResponse);
       }*/
       return Result.success(BankBranchDepositionEntity(
-          payInSlipNo: 0, payInSlipAmount: 0, totalNoOFReceipts: 0, mode: ""));
+          payInSlipNo: 0,
+          payInSlipAmount: 0,
+          totalNoOfReceipts: 0,
+          paymentMode: ""));
     } catch (e) {
       return Result.apiFailure(e);
     }

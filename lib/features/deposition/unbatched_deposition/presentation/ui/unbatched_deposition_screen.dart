@@ -16,6 +16,7 @@ import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
+import "../../../bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
 import "../../../bank_branch_deposition/presentation/bloc/bank_branch_deposition_bloc.dart";
 import "../../../bank_branch_deposition/presentation/ui/bank_branch_deposition_screen.dart";
 import "../../../common/components/chip_filter_list_widget.dart";
@@ -64,9 +65,13 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                 } else {
                   collectionGlobalNavigatorKey.currentState
                       ?.push(MaterialPageRoute(builder: (context) {
-                    return BlocProvider(
-                      create: (context) => BankBranchDepositionBloc(),
-                      child: BankBranchDepositionScreen(),
+                    return BankBranchDepositionScreen(
+                      bankBranchDepositionEntity: BankBranchDepositionEntity(
+                        payInSlipNo: 9090,
+                        payInSlipAmount: 5000,
+                        totalNoOfReceipts: 3,
+                        paymentMode: "Cash",
+                      ),
                     );
                   }));
                 }

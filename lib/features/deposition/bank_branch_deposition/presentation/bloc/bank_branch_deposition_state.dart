@@ -3,23 +3,43 @@ part of "bank_branch_deposition_bloc.dart";
 enum BankBranchDepositionStateStatus {
   initial,
   loading,
-  getBankBranchDepositionDetail,
-  getBank,
-  getMMFSLBankBranch,
+  selectePlaceOfDepositType,
   submitDepositionSuccess,
   failure,
 }
 
 class BankBranchDepositionState extends Equatable {
-  final BankBranchDepositionStateStatus depositionState;
+  BankBranchDepositionState copyWith({
+    Key? key,
+    final BankBranchDepositionStateStatus? depositionState,
+    final BankBranchDepositionEntity? bankBranchDepositionEntity,
+  }) {
+    return BankBranchDepositionState(
+      key: key ?? this.key,
+      depositionState: depositionState,
+      bankBranchDepositionEntity: bankBranchDepositionEntity,
+    );
+  }
+
+  final Key? key;
+  final BankBranchDepositionStateStatus? depositionState;
+  final BankBranchDepositionEntity? bankBranchDepositionEntity;
 
   BankBranchDepositionState({
+    this.key,
     this.depositionState = BankBranchDepositionStateStatus.initial,
+    this.bankBranchDepositionEntity,
   });
 
   @override
   // TODO: implement props
   List<Object?> get props => [
         depositionState,
+        bankBranchDepositionEntity,
       ];
+}
+
+enum PlaceOfDepositType {
+  bank,
+  mmfslBranch,
 }

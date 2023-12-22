@@ -27,6 +27,7 @@ import '../../../../core/entity/contact_number_entity.dart';
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
+import "../../../common/ptp_disposition_constants.dart";
 import "../../../common/soa/component/bloc/soa_bloc.dart";
 import "../../../payment/presentation/bloc/collect_payment_bloc.dart";
 import "../../../payment/presentation/ui/collect_payment_screen.dart";
@@ -47,7 +48,6 @@ import "package:localization/localization.dart";
 import "../../../widgets/custom_dialog_box_widget.dart";
 import "payment_link_screen.dart";
 import "view_soa_screen.dart";
-import "package:fos_collection/features/record_ptp/record_ptp_constants.dart";
 
 // import "package:MF_FOS/utilities/global_variables.dart";
 
@@ -265,10 +265,10 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                             isShowSubmit = state.isSubmitEnable;
                             hpaNo = state.hpaNumberEntity?.hpaNumber;
                             ContactNumberEntity contactNumberEntity;
-                            if (state.contactEntities.length>0){
+                            if (state.contactEntities.length > 0) {
                               contactNumberEntity = state.contactEntities
                                   .firstWhere((element) =>
-                              element.type == kPrimaryNumber);
+                                      element.type == kPrimaryNumber);
                               contactNo = contactNumberEntity.phoneNumber;
                             }
 
@@ -1305,12 +1305,12 @@ class SubDispositionWidget extends StatelessWidget {
       isRemoveFloatingOverlay: true,
       helperText: (state.selectSubDispositionEntity?.name == kCash &&
               (state.hpaNumberEntity?.currentDemand ?? 0) >=
-                  RecordPtpConstants.kDailyCashCollectionLimit)
-          ? RecordPtpConstants.kDailyCashLimitErrorMessage
+                  DispositionConfig.kDailyCashCollectionLimit)
+          ? DispositionConfig.kDailyCashLimitErrorMessage
           : "",
       isError: (state.selectSubDispositionEntity?.name == kCash &&
               (state.hpaNumberEntity?.currentDemand ?? 0) >=
-                  RecordPtpConstants.kDailyCashCollectionLimit)
+                  DispositionConfig.kDailyCashCollectionLimit)
           ? true
           : false,
       onDropDownSelection: (String? selection) {

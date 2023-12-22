@@ -5,6 +5,7 @@ import "package:flutter/cupertino.dart";
 import "../../../allocated_accounts/domain/entities/allocated_account_entity.dart"
     as Account;
 import "../../../allocated_accountsync/data/datasource/ptp_mom_master_data_db_source_impl.dart";
+import "../../../common/ptp_disposition_constants.dart";
 import "../../../hpa_search/domain/entities/hpa_search_entity.dart";
 import "../../../allocated_accounts/domain/entities/allocated_account_entity.dart"
     as Account;
@@ -31,8 +32,6 @@ import "../../data/repository_impl/record_ptp_repository_impl.dart";
 import "../../domain/entities/record_ptp_entity.dart";
 import "../../domain/repositories/record_ptp_repository.dart";
 import 'package:geolocator/geolocator.dart';
-
-import "../../record_ptp_constants.dart";
 
 part "record_ptp_event.dart";
 
@@ -526,7 +525,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   bool validateCollectPaymentWithCash() {
     return (recordPtpMomEntity.selectSubDispositionEntity?.name == kCash &&
             ((recordPtpMomEntity.hpaNumberEntity?.currentDemand ?? 0) >=
-                RecordPtpConstants.kDailyCashCollectionLimit))
+                DispositionConfig.kDailyCashCollectionLimit))
         ? false
         : true;
   }

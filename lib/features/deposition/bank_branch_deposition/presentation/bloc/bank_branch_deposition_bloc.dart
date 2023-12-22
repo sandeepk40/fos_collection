@@ -60,13 +60,5 @@ class BankBranchDepositionBloc
       depositionState: BankBranchDepositionStateStatus.searchBankBranchAndCode,
       bankBranchDepositionEntity: bankBranchDepositionEntity,
     ));
-    // if (bankMasterDB != null) {
-    //   isValidIfsc = true;
-    //   paymentEntity.bankName = bankMasterDB.bankName;
-    //   paymentEntity.branchName = bankMasterDB.bankBranch;
-    // } else {
-    //   isValidIfsc = false;
-    // }
-    // _checkValidationsAndEmit();
   }
 }

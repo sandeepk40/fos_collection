@@ -1,3 +1,5 @@
+import "package:dls/assets/app_asset.dart";
+import "package:dls/assets/app_asset_context_extension.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
@@ -11,10 +13,13 @@ import "package:flutter_bloc/flutter_bloc.dart";
 
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
+import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
+import "../../../bank_branch_deposition/presentation/bloc/bank_branch_deposition_bloc.dart";
+import "../../../bank_branch_deposition/presentation/ui/bank_branch_deposition_screen.dart";
 import "../../../common/components/deposition_card_widget.dart";
 import "../../../view_pay_in_slip/domain/entities/view_pay_in_slip_entity.dart";
 import "../bloc/pis_details_bloc.dart";
@@ -212,14 +217,24 @@ class PISDetailsScreen extends StatelessWidget {
                                     height: Constants.kSize128,
                                     child: ClipRRect(
                                       borderRadius: BorderRadius.circular(4),
-                                      child: Image.memory(
-                                        CommonUtils.convertBase64ToImage(
-                                            state.pisDetailsEntity?.imgSlip ??
-                                                ""),
-                                        width: double.infinity,
-                                        height: double.infinity,
-                                        fit: BoxFit.cover,
-                                      ),
+                                      child: state.pisDetailsEntity?.imgSlip !=
+                                                  null ||
+                                              state.pisDetailsEntity!.imgSlip!
+                                                  .isNotEmpty
+                                          ? Image.memory(
+                                              CommonUtils.convertBase64ToImage(
+                                                  state.pisDetailsEntity
+                                                          ?.imgSlip ??
+                                                      ""),
+                                              width: double.infinity,
+                                              height: double.infinity,
+                                              fit: BoxFit.cover,
+                                            )
+                                          : Image.asset(
+                                              context.getAsset(
+                                                  AppAsset.no_data_found_img),
+                                              package: "dls",
+                                            ),
                                     ),
                                   ),
                                   const SizedBox(height: Constants.kSize15),
@@ -228,7 +243,7 @@ class PISDetailsScreen extends StatelessWidget {
                                         left: Constants.kSize12),
                                     //TODO: update img name one api will ready
                                     child: Text(
-                                        "${state.pisDetailsEntity?.imgSlipName}",
+                                        "${state.pisDetailsEntity?.imgSlipName}.png",
                                         style: Theme.of(context)
                                             .textTheme
                                             .bodySmall),
@@ -275,7 +290,13 @@ class PISDetailsScreen extends StatelessWidget {
                       title: kDepositPayInSlip,
                       width: Constants.kSize150,
                       onButtonPress: () {
-                        //TODO: COL-468
+                        collectionGlobalNavigatorKey.currentState
+                            ?.push(MaterialPageRoute(builder: (context) {
+                          return BlocProvider(
+                            create: (context) => BankBranchDepositionBloc(),
+                            child: BankBranchDepositionScreen(),
+                          );
+                        }));
                       },
                     ),
                 ],

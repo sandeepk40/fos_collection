@@ -516,6 +516,7 @@ const String kTIFFMime = "image/tiff";
 const String kPDFMime = "application/pdf";
 const String kDeleteDialog = "Do you want to delete this item?";
 const String kTicketRaised = "Your ticket has been raised successfully";
+const String kTicketId = "Ticket ID:";
 
 const String kBankBranchDepositionTitle = "Bank/Branch Deposition";
 const String kPayInSlipNumber = "Pay-In slip no.";
@@ -529,5 +530,3 @@ const String kEnsureAmountAndSlipIsCorrectInfo =
     "Ensure the pay-in slip amount and acknowledgement slip is Correct";
 const String kAcknowledgementSlipTooltip =
     "Acceptable file formats: .pdf, .jpeg, .png, .tiff. Maximum size per image: 2 MB";
-
-const String kTicketId = "Ticket ID: ";

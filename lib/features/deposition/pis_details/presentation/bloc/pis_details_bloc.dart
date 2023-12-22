@@ -24,9 +24,7 @@ class PISDetailsBloc extends Bloc<PISDetailsEvent, PISDetailsState> {
     pisDetailsRepository = pisDetailsRepo ??
         PISDetailsRepositoryImpl(
           networkInfo: NetworkConnectivityInfo(),
-          pisDetailsApi: PISDetailsApi(DioHelper.getDioClientMockoon()),
-          //TODO: update it with actual Api Dio object once api will ready
-          //  pisDetailsApi: PISDetailsApi(CollectionNetworkClient().dio),
+          pisDetailsApi: PISDetailsApi(CollectionNetworkClient().dio),
         );
 
     on<GetPISDetailsEvent>(_getPISDetailsEvent);

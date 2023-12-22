@@ -1,11 +1,15 @@
 import "dart:async";
+import "dart:math";
 
 import "package:bloc/bloc.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/material.dart";
 import "package:meta/meta.dart";
+import "package:network/utils/connectivity_info.dart";
 
+import "../../data/repository_imp/bank_branch_deposition_repository_impl.dart";
 import "../../domain/entities/bank_branch_deposition_entity.dart";
+import "../../domain/repositories/bank_branch_deposition_repository.dart";
 
 part "bank_branch_deposition_event.dart";
 part "bank_branch_deposition_state.dart";
@@ -13,13 +17,21 @@ part "bank_branch_deposition_state.dart";
 class BankBranchDepositionBloc
     extends Bloc<BankBranchDepositionEvent, BankBranchDepositionState> {
   final BankBranchDepositionEntity bankBranchDepositionEntity;
+  late BankBranchDepositionRepository bankBranchDepositionRepository;
 
-  BankBranchDepositionBloc(this.bankBranchDepositionEntity)
+  BankBranchDepositionBloc(this.bankBranchDepositionEntity,
+      {BankBranchDepositionRepository? bankBranchDepositionRepository})
       : super(BankBranchDepositionState(
           key: UniqueKey(),
           depositionState: BankBranchDepositionStateStatus.initial,
         )) {
     on<SelectPlaceOfDepositEvent>(_selectPlaceOfDeposit);
+    on<SearchBankBranchAndCode>(_searchBankBranchAndCode);
+
+    this.bankBranchDepositionRepository = bankBranchDepositionRepository ??
+        BankBranchDepositionRepositoryImpl(
+          networkInfo: NetworkConnectivityInfo(),
+        );
   }
 
   FutureOr<void> _selectPlaceOfDeposit(SelectPlaceOfDepositEvent event,
@@ -33,5 +45,29 @@ class BankBranchDepositionBloc
           BankBranchDepositionStateStatus.selectePlaceOfDepositType,
       bankBranchDepositionEntity: bankBranchDepositionEntity,
     ));
+  }
+
+  FutureOr<void> _searchBankBranchAndCode(SearchBankBranchAndCode event,
+      Emitter<BankBranchDepositionState> emit) async {
+    emit(state.copyWith(
+      depositionState: BankBranchDepositionStateStatus.initial,
+    ));
+    final List<String> listBankBranchAndCode =
+        await bankBranchDepositionRepository
+            .getBankBranchAndCodeListInMasterDb(event.searchString);
+    bankBranchDepositionEntity.listBankBranchAndCode = listBankBranchAndCode;
+    debugPrint('Data: $listBankBranchAndCode');
+    emit(state.copyWith(
+      depositionState: BankBranchDepositionStateStatus.searchBankBranchAndCode,
+      bankBranchDepositionEntity: bankBranchDepositionEntity,
+    ));
+    // if (bankMasterDB != null) {
+    //   isValidIfsc = true;
+    //   paymentEntity.bankName = bankMasterDB.bankName;
+    //   paymentEntity.branchName = bankMasterDB.bankBranch;
+    // } else {
+    //   isValidIfsc = false;
+    // }
+    // _checkValidationsAndEmit();
   }
 }

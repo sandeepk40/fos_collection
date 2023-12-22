@@ -8,3 +8,9 @@ class SelectPlaceOfDepositEvent extends BankBranchDepositionEvent {
 
   SelectPlaceOfDepositEvent(this.placeOfDepositType);
 }
+
+class SearchBankBranchAndCode extends BankBranchDepositionEvent {
+  final String searchString;
+
+  SearchBankBranchAndCode(this.searchString);
+}

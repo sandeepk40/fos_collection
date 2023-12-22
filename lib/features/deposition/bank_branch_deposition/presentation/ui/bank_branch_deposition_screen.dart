@@ -167,65 +167,69 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                                       placeOfDepositType));
                             },
                           ),
-                          if (state.depositionState ==
-                              BankBranchDepositionStateStatus
-                                  .selectePlaceOfDepositType)
-                            if (state.bankBranchDepositionEntity
-                                    ?.placeOfDepositType ==
-                                PlaceOfDepositType.bank) ...[
-                              DropdownWidget(
-                                dropdownItems: bankAccountList,
-                                selectedItem: bankAccountList.first,
-                                labelText: kBankAccount,
-                                jsonKey: "FC_BankAccount",
-                                isEditable: true,
-                                isRemoveFloatingOverlay: true,
-                                onDropDownSelection: (String? selection) {},
-                                isMandatory: true,
+                          // if (state.depositionState ==
+                          //     BankBranchDepositionStateStatus
+                          //         .selectePlaceOfDepositType)
+                          if (state.bankBranchDepositionEntity
+                                  ?.placeOfDepositType ==
+                              PlaceOfDepositType.bank) ...[
+                            DropdownWidget(
+                              dropdownItems: bankAccountList,
+                              selectedItem: bankAccountList.first,
+                              labelText: kBankAccount,
+                              jsonKey: "FC_BankAccount",
+                              isEditable: true,
+                              isRemoveFloatingOverlay: true,
+                              onDropDownSelection: (String? selection) {},
+                              isMandatory: true,
+                            ),
+                            const SizedBox(height: Constants.kSize12),
+                            AcknowledgementSlipImageWidget(
+                                selectedAcknowledgementSlipImages:
+                                    selectedAcknowledgementSlipImages),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: Constants.kSize20,
                               ),
-                              const SizedBox(height: Constants.kSize12),
-                              AcknowledgementSlipImageWidget(
-                                  selectedAcknowledgementSlipImages:
-                                      selectedAcknowledgementSlipImages),
-                              Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: Constants.kSize20,
-                                ),
-                                child: Row(
-                                  children: [
-                                    Icon(
-                                      color: context
-                                          .getColor(AppColor.secondary_blue),
-                                      FOSIcons.info_blue,
-                                      size: Constants.kPadding26,
+                              child: Row(
+                                children: [
+                                  Icon(
+                                    color: context
+                                        .getColor(AppColor.secondary_blue),
+                                    FOSIcons.info_blue,
+                                    size: Constants.kPadding26,
+                                  ),
+                                  const SizedBox(width: Constants.kSize4),
+                                  Expanded(
+                                    child: Text(
+                                      kEnsureAmountAndSlipIsCorrectInfo,
+                                      style:
+                                          Theme.of(context).textTheme.bodySmall,
                                     ),
-                                    const SizedBox(width: Constants.kSize4),
-                                    Expanded(
-                                      child: Text(
-                                        kEnsureAmountAndSlipIsCorrectInfo,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .bodySmall,
-                                      ),
-                                    )
-                                  ],
-                                ),
+                                  )
+                                ],
                               ),
-                              const SizedBox(height: Constants.kSize20),
-                            ] else if (state.bankBranchDepositionEntity
-                                    ?.placeOfDepositType ==
-                                PlaceOfDepositType.mmfslBranch) ...[
-                              Padding(
-                                padding: EdgeInsets.all(Constants.kSize20),
-                                child: TextFieldSearch(
-                                    label: "Branch",
-                                    initialList: ["Sanjay", "Shah", "Bhansali"],
-                                    controller:
-                                        mmfslBranchTextEditingController),
-                              ),
-                              const SizedBox(height: Constants.kSize20),
-                            ] else
-                              IgnorePointer(),
+                            ),
+                            const SizedBox(height: Constants.kSize20),
+                          ] else if (state.bankBranchDepositionEntity
+                                  ?.placeOfDepositType ==
+                              PlaceOfDepositType.mmfslBranch)
+                            Padding(
+                              padding: EdgeInsets.all(Constants.kSize20),
+                              child: TextFieldSearch(
+                                  label: kBranch,
+                                  onChange: (val) {
+                                    BlocProvider.of<BankBranchDepositionBloc>(
+                                            context)
+                                        .add(SearchBankBranchAndCode(val));
+                                  },
+                                  initialList: state.bankBranchDepositionEntity
+                                          ?.listBankBranchAndCode ??
+                                      [],
+                                  controller: mmfslBranchTextEditingController),
+                            )
+                          else
+                            IgnorePointer(),
                         ],
                       );
                     },

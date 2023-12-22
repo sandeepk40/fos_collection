@@ -32,19 +32,23 @@ class TextFieldSearch extends StatefulWidget {
   /// The number of matched items that are viewable in results
   final int itemsInView;
 
+  /// On change event
+  final Function(String)? onChange;
+
   /// Creates a TextFieldSearch for displaying selected elements and retrieving a selected element
-  const TextFieldSearch(
-      {Key? key,
-      this.initialList,
-      required this.label,
-      required this.controller,
-      this.textStyle,
-      this.getSelectedValue,
-      this.decoration,
-      this.scrollbarDecoration,
-      this.itemsInView = 3,
-      this.minStringLength = 2})
-      : super(key: key);
+  const TextFieldSearch({
+    Key? key,
+    this.initialList,
+    required this.label,
+    required this.controller,
+    this.textStyle,
+    this.getSelectedValue,
+    this.decoration,
+    this.scrollbarDecoration,
+    this.itemsInView = 3,
+    this.minStringLength = 2,
+    this.onChange,
+  }) : super(key: key);
 
   @override
   _TextFieldSearchState createState() => _TextFieldSearchState();
@@ -398,6 +402,7 @@ class _TextFieldSearchState extends State<TextFieldSearch> {
         ),
         onChanged: (String value) {
           // every time we make a change to the input, update the list
+          widget.onChange?.call(value);
           _debouncer.run1(() {
             setState(() {
               updateList();

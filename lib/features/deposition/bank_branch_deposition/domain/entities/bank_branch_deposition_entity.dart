@@ -15,6 +15,7 @@ class BankBranchDepositionEntity with EquatableMixin {
   final int totalNoOfReceipts;
   final String paymentMode;
   late PlaceOfDepositType placeOfDepositType;
+  List<String> listBankBranchAndCode = [];
 
   @override
   List<Object?> get props => [
@@ -23,5 +24,6 @@ class BankBranchDepositionEntity with EquatableMixin {
         totalNoOfReceipts,
         paymentMode,
         placeOfDepositType,
+        listBankBranchAndCode,
       ];
 }

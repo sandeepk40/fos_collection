@@ -1,6 +1,10 @@
+import "package:database/master/master_database_connector.dart";
+import "package:database/master/master_database_connector_impl.dart";
+import "package:database/master/tables/bank_master.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/utils/connectivity_info.dart";
 
+import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../network/network_service.dart";
 import "../../domain/entities/bank_branch_deposition_entity.dart";
@@ -13,13 +17,17 @@ class BankBranchDepositionRepositoryImpl
     extends BankBranchDepositionRepository {
   final NetworkConnectivityInfo networkInfo;
   late final BankBranchDepositionApi _bankBranchDepositionApi;
+  late MasterDatabaseConnector _masterDatabaseConnector;
 
   BankBranchDepositionRepositoryImpl({
     required this.networkInfo,
     BankBranchDepositionApi? bankBranchDepositionApi,
+    MasterDatabaseConnector? masterDatabaseConnector,
   }) {
-    // _bankBranchDepositionApi =
-    //     bankBranchDepositionApi ?? BankBranchDepositionApi(/*CollectionNetworkClient().dio*/);
+    // _bankBranchDepositionApi = bankBranchDepositionApi ??
+    //     BankBranchDepositionApi(CollectionNetworkClient().dio);
+    _masterDatabaseConnector = masterDatabaseConnector ??
+        MasterDatabaseConnectorImpl(buildNumber: databaseSchemaVersion);
   }
   @override
   Future<Result<BankBranchDepositionEntity>>
@@ -48,6 +56,17 @@ class BankBranchDepositionRepositoryImpl
           paymentMode: ""));
     } catch (e) {
       return Result.apiFailure(e);
+    }
+  }
+
+  @override
+  Future<List<String>> getBankBranchAndCodeListInMasterDb(
+      String searchString) async {
+    try {
+      return _masterDatabaseConnector.queryBankBranchAndCodeListInMaster(
+          searchString: searchString);
+    } catch (e) {
+      return [];
     }
   }
 }

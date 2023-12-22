@@ -5,8 +5,8 @@ import "package:retrofit/http.dart";
 
 @RestApi()
 abstract class BankBranchDepositionApi {
-  /* factory BankBranchDepositionApi(Dio dio) = _BankBranchDepositionApi;
+  // factory BankBranchDepositionApi(Dio dio) = _BankBranchDepositionApi;
 
-  @GET("viewpayslips")
-  Future<ViewPayInSlipRespModel> getBankBranchDeposition();*/
+  // @GET("viewpayslips")
+  // Future<ViewPayInSlipRespModel> getBankBranchDeposition();
 }

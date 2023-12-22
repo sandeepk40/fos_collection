@@ -32,6 +32,7 @@ import "components/fc_text_field_widget.dart";
 
 class PaymentLinkScreen extends StatelessWidget {
   PaymentLinkScreen({super.key});
+
   TextEditingController overdueAmountController = TextEditingController();
 
   @override
@@ -274,6 +275,7 @@ class PaymentLinkScreen extends StatelessWidget {
 
 class OverDueDetailWidget extends StatelessWidget {
   RecordPtpEntity? recordPtpEntity;
+
   OverDueDetailWidget({super.key, required this.recordPtpEntity});
 
   @override
@@ -304,34 +306,77 @@ class OverDueDetailWidget extends StatelessWidget {
         child: Wrap(
           runSpacing: Constants.kSize8,
           children: [
-            OverDueDetailKeyValueWidget(
-                keyString: kCurrentDemand,
-                valueString:
-                    "${recordPtpEntity?.hpaNumberEntity?.currentDemand.toString()}"),
-            OverDueDetailKeyValueWidget(
-                keyString: kOverDueDemand,
-                valueString:
-                    "${recordPtpEntity?.hpaNumberEntity?.overdueDemand.toString()}"),
-            OverDueDetailKeyValueWidget(
-                keyString: kAIC,
-                valueString:
-                    "${recordPtpEntity?.hpaNumberEntity?.aic.toString()}"),
-            OverDueDetailKeyValueWidget(
-                keyString: kLegalCharges,
-                valueString:
-                    "${recordPtpEntity?.hpaNumberEntity?.legalCharges.toString()}"),
-            OverDueDetailKeyValueWidget(
-                keyString: kChequeReturnCharges,
-                valueString:
-                    "${recordPtpEntity?.hpaNumberEntity?.chequeReturnCharges ?? 0}"),
-            OverDueDetailKeyValueWidget(
-                keyString: kVehicleReleaseCharges,
-                valueString:
-                    "${recordPtpEntity?.hpaNumberEntity?.vehicleReleaseCharges.toString()}"),
-            OverDueDetailKeyValueWidget(
-                keyString: kCashHandlingCharges,
-                valueString:
-                    "${recordPtpEntity?.hpaNumberEntity?.cashHandlingCharges.toString()}"),
+            Visibility(
+              visible: recordPtpEntity?.hpaNumberEntity?.currentDemand !=
+                      null &&
+                  (recordPtpEntity?.hpaNumberEntity?.currentDemand ?? 0 > 0) ==
+                      true,
+              child: OverDueDetailKeyValueWidget(
+                  keyString: kCurrentDemand,
+                  valueString:
+                      "${recordPtpEntity?.hpaNumberEntity?.currentDemand.toString()}"),
+            ),
+            Visibility(
+              visible: recordPtpEntity?.hpaNumberEntity?.overdueDemand !=
+                      null &&
+                  (recordPtpEntity?.hpaNumberEntity?.overdueDemand ?? 0 > 0) ==
+                      true,
+              child: OverDueDetailKeyValueWidget(
+                  keyString: kOverDueDemand,
+                  valueString:
+                      "${recordPtpEntity?.hpaNumberEntity?.overdueDemand.toString()}"),
+            ),
+            Visibility(
+              visible: recordPtpEntity?.hpaNumberEntity?.aic != null &&
+                  (recordPtpEntity?.hpaNumberEntity?.aic ?? 0 > 0) == true,
+              child: OverDueDetailKeyValueWidget(
+                  keyString: kAIC,
+                  valueString:
+                      "${recordPtpEntity?.hpaNumberEntity?.aic.toString()}"),
+            ),
+            Visibility(
+              visible: recordPtpEntity?.hpaNumberEntity?.legalCharges != null &&
+                  (recordPtpEntity?.hpaNumberEntity?.legalCharges ?? 0 > 0) ==
+                      true,
+              child: OverDueDetailKeyValueWidget(
+                  keyString: kLegalCharges,
+                  valueString:
+                      "${recordPtpEntity?.hpaNumberEntity?.legalCharges.toString()}"),
+            ),
+            Visibility(
+              visible: recordPtpEntity?.hpaNumberEntity?.chequeReturnCharges !=
+                      null &&
+                  (recordPtpEntity?.hpaNumberEntity?.chequeReturnCharges ??
+                          0 > 0) ==
+                      true,
+              child: OverDueDetailKeyValueWidget(
+                  keyString: kChequeReturnCharges,
+                  valueString:
+                      "${recordPtpEntity?.hpaNumberEntity?.chequeReturnCharges ?? 0}"),
+            ),
+            Visibility(
+              visible: recordPtpEntity
+                          ?.hpaNumberEntity?.vehicleReleaseCharges !=
+                      null &&
+                  (recordPtpEntity?.hpaNumberEntity?.vehicleReleaseCharges ??
+                          0 > 0) ==
+                      true,
+              child: OverDueDetailKeyValueWidget(
+                  keyString: kVehicleReleaseCharges,
+                  valueString:
+                      "${recordPtpEntity?.hpaNumberEntity?.vehicleReleaseCharges.toString()}"),
+            ),
+            Visibility(
+              visible: recordPtpEntity?.hpaNumberEntity?.cashHandlingCharges !=
+                      null &&
+                  (recordPtpEntity?.hpaNumberEntity?.cashHandlingCharges ??
+                          0 > 0) ==
+                      true,
+              child: OverDueDetailKeyValueWidget(
+                  keyString: kCashHandlingCharges,
+                  valueString:
+                      "${recordPtpEntity?.hpaNumberEntity?.cashHandlingCharges.toString()}"),
+            ),
           ],
         ),
       ),
@@ -342,6 +387,7 @@ class OverDueDetailWidget extends StatelessWidget {
 class OverDueDetailKeyValueWidget extends StatelessWidget {
   const OverDueDetailKeyValueWidget(
       {super.key, this.keyString, this.valueString});
+
   final String? keyString;
   final String? valueString;
 

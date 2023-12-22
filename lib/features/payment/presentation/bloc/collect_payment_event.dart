@@ -20,8 +20,13 @@ class CollectPaymentFieldChangeEvent extends CollectPaymentEvent {
       this.transactionList});
 
   @override
-  List<Object?> get props =>
-      [selectField, denominationList, transactionList, selectedFieldValue,contactNumberEntity];
+  List<Object?> get props => [
+        selectField,
+        denominationList,
+        transactionList,
+        selectedFieldValue,
+        contactNumberEntity
+      ];
 }
 
 class TransactionListEvent extends CollectPaymentEvent {
@@ -60,6 +65,15 @@ class SearchIfscCodeEvent extends CollectPaymentEvent {
 
   @override
   List<Object?> get props => [];
+}
+
+class FailurePaymentEvent extends CollectPaymentEvent {
+  String errorMessage;
+
+  FailurePaymentEvent({required this.errorMessage});
+
+  @override
+  List<Object?> get props => [errorMessage];
 }
 
 class SubmitCollectPaymentEvent extends CollectPaymentEvent {

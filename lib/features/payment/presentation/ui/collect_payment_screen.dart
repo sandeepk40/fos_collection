@@ -33,7 +33,9 @@ import "../../domain/entities/collect_payment_enum.dart";
 import "../../domain/entities/denomination_entity.dart";
 import "../../domain/entities/transaction_type_entity.dart";
 import "../bloc/collect_payment_bloc.dart";
+import "../bloc/dynamic_qr_code_bloc.dart";
 import "components/denomination_widget.dart";
+import "components/dynamic_qr_code_widget.dart";
 import "components/transaction_widget.dart";
 
 class CollectPaymentScreen extends StatefulWidget {
@@ -115,6 +117,40 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
     );
   }
 
+  void _showDynamicQrCodeBottomSheet(BuildContext buildContext,
+      CollectPaymentDataState collectPaymentDataState) {
+    showModalBottomSheet(
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(Constants.kSize16),
+            topRight: Radius.circular(Constants.kSize16)),
+      ),
+      useSafeArea: false,
+      isScrollControlled: false,
+      context: buildContext,
+      builder: (context) {
+        return BlocProvider(
+          create: (context) => DynamicQrCodeBloc()
+            ..add(DynamicQrCodeDataEvent(
+                hpaNumber: collectPaymentDataState
+                    .paymentEntity!.recordPtpEntity.hpaNumberEntity!.hpaNumber
+                    .toString(),
+                mobileNumber:
+                    collectPaymentDataState.paymentEntity!.contactNumber ?? "",
+                amount: "10")),
+          child: DynamicQrCodeWidget(
+            onSuccessPayment: (sucess) {
+              context
+                  .read<CollectPaymentBloc>()
+                  .add(SubmitCollectPaymentEvent());
+            },
+            onFailurePayment: (error) {},
+          ),
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -165,10 +201,14 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
               _collectPaymentSuccessDialogPopup(
                   state.paymentEntity?.paymentReceiptNumber ?? "");
             }
+            if (state.showDynamicQrCode == true) {
+              _showDynamicQrCodeBottomSheet(context, state);
+            }
           },
           builder: (context, state) {
             overdueAmountController.text = state.paymentEntity?.recordPtpEntity
-                    .hpaNumberEntity?.overdueDemand?.toString() ??
+                    .hpaNumberEntity?.overdueDemand
+                    ?.toString() ??
                 "0";
             notesAndCoinsCollectController.text =
                 "${state.paymentEntity?.totalNoteAndCoins ?? 0}";
@@ -225,9 +265,13 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                     isMandatory: false,
                                     hintText: "",
                                     textEditingController:
-                                    overdueAmountController,
-                                    inputText: state.paymentEntity?.recordPtpEntity
-                                        .hpaNumberEntity?.overdueDemand.toString() ??
+                                        overdueAmountController,
+                                    inputText: state
+                                            .paymentEntity
+                                            ?.recordPtpEntity
+                                            .hpaNumberEntity
+                                            ?.overdueDemand
+                                            .toString() ??
                                         "",
                                     readOnly: true,
                                     editEnabled: false,
@@ -243,13 +287,16 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                   },
                                 ),
                                 if ((state.showInfoView ?? false) &&
-                                    (double.parse(state.paymentEntity?.recordPtpEntity
-                                        ?.hpaNumberEntity
-                                        ?.overDueAmount ??
-                                        "0") >
+                                    (double.parse(state
+                                                .paymentEntity
+                                                ?.recordPtpEntity
+                                                ?.hpaNumberEntity
+                                                ?.overDueAmount ??
+                                            "0") >
                                         0)) ...[
                                   OverDueDetailWidget(
-                                      recordPtpEntity: state.paymentEntity?.recordPtpEntity),
+                                      recordPtpEntity:
+                                          state.paymentEntity?.recordPtpEntity),
                                 ],
                                 DropdownWidget(
                                   dropdownItems: [
@@ -381,6 +428,20 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                         transactAmountController,
                                     bankNameTextcontroller:
                                         bankNameTextcontroller,
+                                  ),
+                                } else if (state.paymentEntity?.recordPtpEntity
+                                        .selectSubDispositionEntity?.name
+                                        .contains(kDynamicQR) ==
+                                    true) ...{
+                                  OutlinedTextFieldWidgetV2(
+                                    labelText: kTotalTransactionAmount,
+                                    isMandatory: true,
+                                    hintText: "",
+                                    prefixText: "$kRupees ",
+                                    textEditingController:
+                                        transactAmountController,
+                                    readOnly: true,
+                                    editEnabled: false,
                                   ),
                                 }
                               ],
@@ -805,7 +866,7 @@ class ContactNumberWidget extends StatelessWidget {
   ContactNumberWidget({super.key, required this.state});
 
   final TextEditingController chooseContactTextController =
-  TextEditingController();
+      TextEditingController();
   final CollectPaymentDataState state;
 
   @override
@@ -815,7 +876,8 @@ class ContactNumberWidget extends StatelessWidget {
 
     return GestureDetector(
       onTap: () {
-        _showBottomSheetContact(context, state.paymentEntity?.recordPtpEntity?.contactEntities ?? []);
+        _showBottomSheetContact(context,
+            state.paymentEntity?.recordPtpEntity?.contactEntities ?? []);
       },
       child: FcTextField(
         isMandatory: true,
@@ -854,11 +916,11 @@ class ContactNumberWidget extends StatelessWidget {
           listContactEntity: listContactsEntity,
           onTapContactItem: (contactNumberEntity) {
             buildContext.read<CollectPaymentBloc>().add(
-              CollectPaymentFieldChangeEvent(
-                selectField: CollectPaymentEnum.contact,
-                contactNumberEntity: contactNumberEntity,
-              ),
-            );
+                  CollectPaymentFieldChangeEvent(
+                    selectField: CollectPaymentEnum.contact,
+                    contactNumberEntity: contactNumberEntity,
+                  ),
+                );
           },
         );
       },

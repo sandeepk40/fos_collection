@@ -47,6 +47,7 @@ class CollectPaymentBloc
     on<SubmitCollectPaymentEvent>(_submitCollectPayment);
     on<TransactionListEvent>(_transactionList);
     on<DenominationListEvent>(_denominationList);
+    on<FailurePaymentEvent>(_failurePayment);
     on<PaymentOverDueInfoTappedEvent>(_infoButtonClicked);
 
     this.paymentRepository = paymentRepository ??
@@ -56,9 +57,18 @@ class CollectPaymentBloc
         );
   }
 
+  FutureOr<void> _failurePayment(
+      FailurePaymentEvent event, Emitter<CollectPaymentDataState> emit) async {
+    emit(state.copyWith(
+        showLoader: false,
+        showMessage: event.errorMessage,
+        succesAlert: false));
+  }
+
   FutureOr<void> _infoButtonClicked(PaymentOverDueInfoTappedEvent event,
       Emitter<CollectPaymentDataState> emit) async {
-    emit(state.copyWith(key: UniqueKey(), showInfoView: !(state.showInfoView ?? false)));
+    emit(state.copyWith(
+        key: UniqueKey(), showInfoView: !(state.showInfoView ?? false)));
   }
 
   FutureOr<void> _transactionList(
@@ -69,8 +79,7 @@ class CollectPaymentBloc
     }
     if (event.isDelete) {
       paymentEntity.transactionList
-          ?.removeWhere(
-              (item) => item.name == event.value);
+          ?.removeWhere((item) => item.name == event.value);
     }
   }
 
@@ -82,20 +91,25 @@ class CollectPaymentBloc
     }
     if (event.isDelete) {
       paymentEntity.denominationList
-          ?.removeWhere(
-              (item) => item.value == event.value);
+          ?.removeWhere((item) => item.value == event.value);
     }
   }
 
   FutureOr<void> _submitCollectPayment(SubmitCollectPaymentEvent event,
       Emitter<CollectPaymentDataState> emit) async {
-    emit(state.copyWith(showLoader: true, succesAlert: false, showMessage: ""));
-    final Result<CollectPaymentResponseModel> result =
-        await paymentRepository.submitCollectPayment(paymentEntity);
-    if (result is Success<CollectPaymentResponseModel>) {
-      handleCollectPaymentSuccess(emit, result.data);
-    } else if (result is Fail) {
-      handleCollectPaymentFailure(emit, result as Fail);
+    if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
+        .contains(kDynamicQR)) {
+      emit(state.copyWith(showDynamicQrCode: true));
+    } else {
+      emit(state.copyWith(
+          showLoader: true, succesAlert: false, showMessage: ""));
+      final Result<CollectPaymentResponseModel> result =
+          await paymentRepository.submitCollectPayment(paymentEntity);
+      if (result is Success<CollectPaymentResponseModel>) {
+        handleCollectPaymentSuccess(emit, result.data);
+      } else if (result is Fail) {
+        handleCollectPaymentFailure(emit, result as Fail);
+      }
     }
   }
 
@@ -128,9 +142,19 @@ class CollectPaymentBloc
 
   FutureOr<void> _initialSetup(InitialCollectPaymentEvent event,
       Emitter<CollectPaymentDataState> emit) async {
-    paymentEntity.transactionList = [
-      TransactionType(kInstallmentAmount, 0, "")
-    ];
+    if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
+            .contains(kDynamicQR) &&
+        paymentEntity.recordPtpEntity.hpaNumberEntity?.accountType ==
+            kAutofin) {
+      paymentEntity.transactionList = [
+        TransactionType(kInstallmentAmount, 0, "")
+      ];
+    } else {
+      paymentEntity.transactionList = [
+        TransactionType(kTotalOverdueAmount, 0, "")
+      ];
+    }
+
     paymentEntity.denominationList = [DenominationEntity("500", 0, 0)];
     emit(state.copyWith(key: UniqueKey(), paymentEntity: paymentEntity));
   }
@@ -148,19 +172,20 @@ class CollectPaymentBloc
               paymentEntity.totalReceivedAmount! >
                       paymentEntity.totalTransactionAmount!
                   ? (paymentEntity.totalReceivedAmount! -
-                          paymentEntity.totalTransactionAmount!)
+                      paymentEntity.totalTransactionAmount!)
                   : 0;
           break;
         }
       case CollectPaymentEnum.transactionList:
-        {paymentEntity.totalTransactionAmount = paymentEntity.transactionList
+        {
+          paymentEntity.totalTransactionAmount = paymentEntity.transactionList
                   ?.fold<double>(0, (sum, item) => sum + item.value) ??
               0;
           paymentEntity.amountToBeReturned =
               paymentEntity.totalReceivedAmount! >
                       paymentEntity.totalTransactionAmount!
                   ? (paymentEntity.totalReceivedAmount! -
-                          paymentEntity.totalTransactionAmount!)
+                      paymentEntity.totalTransactionAmount!)
                   : 0;
           break;
         }
@@ -205,7 +230,8 @@ class CollectPaymentBloc
         {
           paymentEntity.ifsc = event.selectedFieldValue ?? "";
           break;
-        }case CollectPaymentEnum.contact:
+        }
+      case CollectPaymentEnum.contact:
         {
           state.contactNumberEntity = event.contactNumberEntity;
           paymentEntity.contactNumber = event?.contactNumberEntity?.phoneNumber;
@@ -218,6 +244,10 @@ class CollectPaymentBloc
   void _checkValidationsAndEmit() {
     List<CollectionPaymentFieldError>? listCollectionPaymentFieldError = [];
     bool isDataValid = true;
+
+    if(paymentEntity.contactNumber?.isEmpty ?? true){
+      isDataValid = false;
+    }
 
     if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
         .contains(kCash)) {

@@ -20,6 +20,7 @@ class TransactionWidget extends StatelessWidget {
   Function(String) onAddPressed;
   String accountType;
   List<String> list = [
+    "Total overdue amount",
     "Installment amount",
     "AIC",
     "Legal charges",
@@ -246,23 +247,30 @@ class _TransactionRowState extends State<_TransactionRow> {
             onDropDownSelection: (value) {
               if (value != null) {
                 setState(() {
-                  widget.transactionTypeEntity.name = value!;
+                  if(value == kInsurance){
+                    widget.transactionTypeEntity.insurance = kMls;
+                  }else{
+                    widget.transactionTypeEntity.insurance = "";
+                  }
+                  widget.transactionTypeEntity.name = value;
                 });
               }
             }),
       ),
-      widget.transactionTypeEntity.name.contains("Insuran") == true
+      widget.transactionTypeEntity.name.contains(kInsurance) == true
           ? DropdownWidget(
               dropdownItems: widget.insurancelist,
-              selectedItem: widget.transactionTypeEntity.insurance ??
-                  widget.insurancelist[widget.index],
+              selectedItem: widget.transactionTypeEntity.insurance != null &&
+                      widget.transactionTypeEntity.insurance!.isNotEmpty
+                  ? widget.transactionTypeEntity.insurance.toString()
+                  : widget.insurancelist[widget.index],
               labelText: kTransactionType,
               jsonKey: "fc_denomination",
               isEditable: true,
               onDropDownSelection: (value) {
                 if (value != null) {
                   setState(() {
-                    widget.transactionTypeEntity.insurance = value!;
+                    widget.transactionTypeEntity.insurance = value;
                   });
                 }
               })
@@ -275,7 +283,7 @@ class _TransactionRowState extends State<_TransactionRow> {
       OutlinedTextFieldWidgetV2(
         keyBoardType: TextInputType.number,
         hintText: "",
-        labelText: kAmount,
+        labelText: kAmountToBeCollected,
         textEditingController: amountController,
         editEnabled: true,
         isMandatory: true,

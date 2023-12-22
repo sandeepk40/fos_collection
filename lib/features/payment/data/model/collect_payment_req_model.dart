@@ -3,102 +3,113 @@ import "package:realm/realm.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/utils/file_handler.dart";
 import "../../../allocated_accountsync/data/models/collect_payment_db.dart";
+import "../../../allocated_accountsync/data/models/record_ptp_request_mapper.dart";
 import "../../domain/entities/collect_payment_entity.dart";
 
 class CollectPaymentRequestMapper {
-  CollectPaymentRequestMapper({required FileHandler fileHandler});
+  late FileHandler fileHandler;
 
-  static String paymentMode = "paymentMode";
+  CollectPaymentRequestMapper({required this.fileHandler});
 
-  // mobileNumber
-  static String transactionDetails =
+  // Not used in ptp -> addressVisitied, numberContacted
+  // Value already getting in ptp -> paymentMode, mobileNumber
+  static String mobileNumberKey = "mobileNumber"; //TODO: Need to set the value
+
+  static String transactionDetailsKey =
       "transactionDetails"; // transactionType, insuranceType, amountTobeCollected
-  static String transactionType = "transactionType";
-  static String insuranceType = "insuranceType";
-  static String amountTobeCollected = "amountTobeCollected";
+  static String transactionTypeKey = "transactionType";
+  static String insuranceTypeKey = "insuranceType";
+  static String amountTobeCollectedKey = "amountTobeCollected";
 
-  static String denominationDetails =
+  static String denominationDetailsKey =
       "denominationDetails"; // value, count, Amount
 
-  static String value = "value";
-  static String count = "count";
-  static String Amount = "Amount";
+  static String valueKey = "value";
+  static String countKey = "count";
+  static String amountKey = "Amount";
 
-  static String accountHolderName = "accountHolderName";
-  static String accountNumber = "accountNumber";
-  static String chequeNumber = "chequeNumber";
-  static String chequeDate = "chequeDate";
-  static String ifscCode = "ifscCode";
-  static String bankName = "bankName";
-  static String receiptNo = "receiptNo";
-  static String branchName = "branchName";
-  static String ddNumber = "ddNumber";
-  static String ddDate = "ddDate";
-  static String loanAccountType = "loanAccountType";
-  static String totalNoOfCoinsAndNotes = "totalNoOfCoinsAndNotes";
-  static String totalReceivedAmount = "totalReceivedAmount";
-  static String totalTransactionAmount = "totalTransactionAmount";
-  static String amountToBeReturned = "amountToBeReturned";
+  static String accountHolderNameKey = "accountHolderName";
+  static String accountNumberKey = "accountNumber";
+  static String chequeNumberKey = "chequeNumber";
+  static String chequeDateKey = "chequeDate";
+  static String ifscCodeKey = "ifscCode";
+  static String bankNameKey = "bankName";
+  static String receiptNoKey = "receiptNo";
+  static String branchNameKey = "branchName";
+  static String ddNumberKey = "ddNumber";
+  static String ddDateKey = "ddDate";
+  static String loanAccountTypeKey = "loanAccountType";
+  static String totalNoOfCoinsAndNotesKey = "totalNoOfCoinsAndNotes";
+  static String totalReceivedAmountKey = "totalReceivedAmount";
+  static String totalTransactionAmountKey = "totalTransactionAmount";
+  static String amountToBeReturnedKey = "amountToBeReturned";
+  // Need to confirm
+  static String totalOverdueAmountKey = "totalOverdueAmount";
 
   static Map<String, dynamic> toJson(CollectionPaymentEntity paymentEntity) {
-    var collectPaymentMap = (paymentEntity.recordPtpEntity.toJson() ?? {});
+    var collectPaymentMap = paymentEntity.recordPtpEntity.toJson();
     String selectSubDispositionType =
         paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name;
     if (selectSubDispositionType == kCash) {
-      collectPaymentMap[totalNoOfCoinsAndNotes] =
+      collectPaymentMap[totalNoOfCoinsAndNotesKey] =
           paymentEntity.totalNoteAndCoins;
-      collectPaymentMap[totalReceivedAmount] =
+      collectPaymentMap[totalReceivedAmountKey] =
           paymentEntity.totalReceivedAmount;
-      collectPaymentMap[amountToBeReturned] = paymentEntity.amountToBeRefunded;
+      collectPaymentMap[amountToBeReturnedKey] =
+          paymentEntity.amountToBeReturned;
 
       List<Map<String, dynamic>> listDenominationDetails = [];
       paymentEntity.denominationList?.forEach(
         (element) {
           Map<String, dynamic> denominationDetails = {
-            value: element.value,
-            count: element.quantity,
-            Amount: element.total,
+            valueKey: double.tryParse(element.value) ?? 0,
+            countKey: element.quantity,
+            amountKey: element.total,
           };
           listDenominationDetails.add(denominationDetails);
         },
       );
 
-      if (transactionDetails.length > 0) {
-        collectPaymentMap[denominationDetails] = listDenominationDetails;
+      if (listDenominationDetails.isNotEmpty) {
+        collectPaymentMap[denominationDetailsKey] = listDenominationDetails;
       }
     } else {
       if (selectSubDispositionType == kDD) {
-        collectPaymentMap[ddNumber] = paymentEntity.ddNumber;
-        collectPaymentMap[ddDate] = paymentEntity.calenderDate;
+        collectPaymentMap[ddNumberKey] = paymentEntity.ddNumber;
+        collectPaymentMap[ddDateKey] = paymentEntity.calenderDate;
       } else if (selectSubDispositionType == kCheque) {
-        collectPaymentMap[chequeNumber] = paymentEntity.chequeNumber;
-        collectPaymentMap[chequeDate] = paymentEntity.calenderDate;
+        collectPaymentMap[chequeNumberKey] = paymentEntity.chequeNumber;
+        collectPaymentMap[chequeDateKey] = paymentEntity.calenderDate;
       }
-      collectPaymentMap[accountHolderName] = paymentEntity.accountHolderName;
-      collectPaymentMap[accountNumber] = paymentEntity.accountNumber;
-      collectPaymentMap[ifscCode] = paymentEntity.ifsc;
-      collectPaymentMap[bankName] = paymentEntity.bankName;
-      collectPaymentMap[branchName] = paymentEntity.branchName;
+      collectPaymentMap[accountHolderNameKey] = paymentEntity.accountHolderName;
+      collectPaymentMap[accountNumberKey] = paymentEntity.accountNumber;
+      collectPaymentMap[ifscCodeKey] = paymentEntity.ifsc;
+      collectPaymentMap[bankNameKey] = paymentEntity.bankName;
+      collectPaymentMap[branchNameKey] = paymentEntity.branchName;
 
       List<Map<String, dynamic>> listTransactionDetails = [];
       paymentEntity.transactionList?.forEach(
         (element) {
           Map<String, dynamic> transactionDetail = {
-            transactionType: element.name,
-            insuranceType: element.insurance,
-            amountTobeCollected: element.value,
+            transactionTypeKey: element.name,
+            insuranceTypeKey: element.insurance,
+            amountTobeCollectedKey: element.value,
           };
           listTransactionDetails.add(transactionDetail);
         },
       );
-      if (transactionDetails.isNotEmpty) {
-        collectPaymentMap[transactionDetails] = listTransactionDetails;
+      if (listTransactionDetails.isNotEmpty) {
+        collectPaymentMap[transactionDetailsKey] = listTransactionDetails;
       }
     }
-    collectPaymentMap[totalTransactionAmount] =
+    collectPaymentMap[totalTransactionAmountKey] =
         paymentEntity.totalTransactionAmount;
-    collectPaymentMap[receiptNo] = paymentEntity.paymentReceiptNumber;
-    collectPaymentMap[loanAccountType] = paymentEntity.recordPtpEntity.hpaSearchEntity?.accountType;
+    collectPaymentMap[receiptNoKey] = paymentEntity.paymentReceiptNumber;
+    collectPaymentMap[loanAccountTypeKey] =
+        paymentEntity.recordPtpEntity.hpaNumberEntity?.accountType;
+    collectPaymentMap[totalOverdueAmountKey] = double.tryParse(paymentEntity.recordPtpEntity
+        .hpaNumberEntity?.overDueAmount ?? "");
+    collectPaymentMap[mobileNumberKey] = paymentEntity.contactNumber;
     return collectPaymentMap;
   }
 

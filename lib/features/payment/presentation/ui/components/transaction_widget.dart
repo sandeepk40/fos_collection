@@ -60,8 +60,9 @@ class TransactionWidget extends StatelessWidget {
               filterList.insert(
                   0, transactionList![transactionList!.length - 1].name);
             }
+
             return _TransactionRow(
-              key: ValueKey(index),
+              // key: ValueKey(index),
               index: index,
               transactionTypeEntity: transactionList![index],
               insurancelist: insuranceList,
@@ -175,7 +176,19 @@ class _TransactionRowState extends State<_TransactionRow> {
   }
 
   @override
+  void dispose() {
+    amountController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    if (double.parse(
+            amountController.text.isNotEmpty ? amountController.text : "0") !=
+        widget.transactionTypeEntity.value) {
+      amountController.text =
+          widget.transactionTypeEntity.value.toStringAsFixed(0);
+    }
     return Wrap(children: [
       if (widget.index > 0) ...{
         Row(children: [

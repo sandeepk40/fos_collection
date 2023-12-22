@@ -7,6 +7,7 @@ import "package:url_launcher/url_launcher.dart";
 import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
+import "../../../allocated_accounts/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "../../../allocated_accounts/data/datasource/remote/online_call_api.dart";
 import "../../../allocated_accounts/data/model/online_call_model/online_call_response_model.dart";
 import "../../../allocated_accounts/data/repository_imp/online_call_repository_impl.dart";
@@ -57,6 +58,7 @@ class AccountDetailsBloc
     paymentHistoryRepository = paymentHistoryRepo ??
         PaymentHistoryRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
+            accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
             paymentHistoryApi:
                 PaymentHistoryApi(CollectionNetworkClient().dio));
 
@@ -145,17 +147,17 @@ class AccountDetailsBloc
       return;
     }
     if (loggedInUserMobileNumber!.isNotEmpty) {
-      final OnlineCallResponseModel result =
+      final result =
           await onlineCallRepository.requestOnlineCall(
               customerNumber: event.customerNumber,
               agentNumber: loggedInUserMobileNumber);
-      if (result.status?.toLowerCase() != error) {
+      if (result is Success<OnlineCallResponseModel>) {
         emit(AccountDetailsOnlineCallSuccessState(
-            onlineCallResponseModel: result));
+            onlineCallResponseModel: result.data));
         emit(AccountDetailsCompletedState(
             accountDetailsEntity:
                 accountDetailsEntity ?? AccountDetailsEntity()));
-      } else {
+      } else if(result is Fail) {
         emit(AccountDetailsOnlineCallFailureState(kFailedText));
         emit(AccountDetailsCompletedState(
             accountDetailsEntity:

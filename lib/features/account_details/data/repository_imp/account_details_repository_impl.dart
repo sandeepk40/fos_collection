@@ -66,6 +66,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
       AccountDetailsData accountDetailsData) {
     return AccountDetailsEntity(
       hpaNumber: accountDetailsData.loanAccountNumber,
+      accountType: accountDetailsData.accountType,
       isOffline: false,
       customerDetailsEntity: CustomerDetailsEntity(
           photo: accountDetailsData.primaryBorrower?.photo ?? "",

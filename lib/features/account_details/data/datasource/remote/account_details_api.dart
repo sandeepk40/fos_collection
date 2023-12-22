@@ -7,9 +7,8 @@ part "account_details_api.g.dart";
 abstract class AccountDetailsApi {
   factory AccountDetailsApi(Dio dio) = _AccountDetailsApi;
 
-  @GET("collections/v1/account/accountdetails")
+  @GET("account/accountdetails")
   Future<AccountDetailsResponseModel> fetchAccountDetails({
     @Query("hpaNo") String? hpaNumber,
   });
-
 }

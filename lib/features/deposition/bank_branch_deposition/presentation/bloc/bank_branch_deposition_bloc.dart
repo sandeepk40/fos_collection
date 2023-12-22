@@ -56,7 +56,6 @@ class BankBranchDepositionBloc
         await bankBranchDepositionRepository
             .getBankBranchAndCodeListInMasterDb(event.searchString);
     bankBranchDepositionEntity.listBankBranchAndCode = listBankBranchAndCode;
-    debugPrint('Data: $listBankBranchAndCode');
     emit(state.copyWith(
       depositionState: BankBranchDepositionStateStatus.searchBankBranchAndCode,
       bankBranchDepositionEntity: bankBranchDepositionEntity,

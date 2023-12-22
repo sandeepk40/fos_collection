@@ -35,7 +35,7 @@ class _CreatePayInSlipApi implements CreatePayInSlipApi {
     )
             .compose(
               _dio.options,
-              'collections/v1/payment/payinslip/create',
+              'payment/payinslip/create',
               queryParameters: queryParameters,
               data: _data,
             )

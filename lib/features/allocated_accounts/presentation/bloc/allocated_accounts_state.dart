@@ -77,8 +77,8 @@ class AllocatedAccountsWithFilterDataState extends AllocatedAccountsState {
       this.message = "",
       this.isSearched = false,
       this.contactNumberListEntity = const [],
-      this.onlineCallResponseModel,
-      this.status = AllocatedAccountsStatus.none});
+      this.status = AllocatedAccountsStatus.none,
+      this.key});
   final List<AllocatedAccountEntity> listAccounts;
   final List<CategoryEntity> filterListWithSelectedItems;
   final List<SubCategoryEntity> collectionStatusList;
@@ -92,7 +92,7 @@ class AllocatedAccountsWithFilterDataState extends AllocatedAccountsState {
   final String? message;
   final List<ContactNumberEntity> contactNumberListEntity;
   final AllocatedAccountsStatus status;
-  final OnlineCallResponseModel? onlineCallResponseModel;
+  final Key? key;
 
   AllocatedAccountsWithFilterDataState copyWith(
       {List<AllocatedAccountEntity>? listAccounts,
@@ -107,8 +107,8 @@ class AllocatedAccountsWithFilterDataState extends AllocatedAccountsState {
       String? contactNumber,
       String? message,
       List<ContactNumberEntity>? contactNumberListEntity,
-      OnlineCallResponseModel? onlineCallResponseModel,
-      AllocatedAccountsStatus? status}) {
+      AllocatedAccountsStatus? status,
+      Key? key}) {
     return AllocatedAccountsWithFilterDataState(
         listAccounts: listAccounts ?? this.listAccounts,
         filterListWithSelectedItems:
@@ -125,9 +125,8 @@ class AllocatedAccountsWithFilterDataState extends AllocatedAccountsState {
         message: message ?? this.message,
         contactNumberListEntity:
             contactNumberListEntity ?? this.contactNumberListEntity,
-        onlineCallResponseModel:
-            onlineCallResponseModel ?? this.onlineCallResponseModel,
-        status: status ?? this.status);
+        status: status ?? this.status,
+        key: key ?? this.key);
   }
 
   @override
@@ -144,7 +143,7 @@ class AllocatedAccountsWithFilterDataState extends AllocatedAccountsState {
         contactNumber,
         message,
         contactNumberListEntity,
-        onlineCallResponseModel,
-        status
+        status,
+        key
       ];
 }

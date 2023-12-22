@@ -47,7 +47,8 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
           [
             AllocatedAccountDB.schema,
             ContactNumberListDB.schema,
-            ContactAddressListDB.schema
+            ContactAddressListDB.schema,
+            PaymentHistoryListDB.schema
           ],
           schemaVersion: databaseSchemaVersion,
         ));

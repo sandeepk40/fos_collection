@@ -1,5 +1,6 @@
 import "dart:io";
 import 'package:path/path.dart';
+import 'package:mime/mime.dart';
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
@@ -25,6 +26,7 @@ class ImageCaptureWidget extends StatelessWidget {
   final bool isCameraOnly;
   final String? toolTiptext;
   final bool? isImageMandatory;
+  final bool isFileUpload;
 
   ImageCaptureWidget(
       {Key? key,
@@ -35,6 +37,7 @@ class ImageCaptureWidget extends StatelessWidget {
       required this.onImageDeleted,
       this.toolTiptext = "",
       this.isImageMandatory = false,
+      this.isFileUpload = false,
       this.isCameraOnly = false})
       : super(key: key);
 
@@ -73,7 +76,8 @@ class ImageCaptureWidget extends StatelessWidget {
                 child: ClipRRect(
                     child: EmptyCaptureWidget(
                   title,
-                  _showBottomSheet,
+                      isFileUpload : isFileUpload,
+                      _showBottomSheet,
                   toolTiptext,
                   isCameraOnly: isCameraOnly,
                   onImageButtonPressed: (context, imageSource) =>
@@ -88,34 +92,32 @@ class ImageCaptureWidget extends StatelessWidget {
   Future<String?> _showBottomSheet(BuildContext context) async {
     List<String> options = [kCamera, kGallery, kPdf];
     String? result = await showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      isDismissible: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius:
-            BorderRadius.vertical(top: Radius.circular(Constants.kPadding14)),
-      ),
-      builder: (context) => DraggableScrollableSheet(
-        initialChildSize: 0.3,
-        minChildSize: 0.2,
-        maxChildSize: 0.9,
-        expand: false,
-        builder: (context, scrollController) => SafeArea(
-            child: FcCaptureOptionsWidget(
-                listOptions: options,
-                onOptionSelection: (option) {
-                  if (option.contains(kPdf)) {
-                    _onPdfCapturePressed();
-                  } else {
-                    imageSource = option.contains(kCamera)
-                        ? ImageSource.camera
-                        : ImageSource.gallery;
-                    _onImageButtonPressed(context, imageSource);
-                  }
-                })
-      ),
-    )
-    );
+        context: context,
+        isScrollControlled: true,
+        isDismissible: true,
+        shape: const RoundedRectangleBorder(
+          borderRadius:
+              BorderRadius.vertical(top: Radius.circular(Constants.kPadding14)),
+        ),
+        builder: (context) => DraggableScrollableSheet(
+              initialChildSize: 0.3,
+              minChildSize: 0.2,
+              maxChildSize: 0.9,
+              expand: false,
+              builder: (context, scrollController) => SafeArea(
+                  child: FcCaptureOptionsWidget(
+                      listOptions: options,
+                      onOptionSelection: (option) {
+                        if (option.contains(kPdf)) {
+                          _onPdfCapturePressed();
+                        } else {
+                          imageSource = option.contains(kCamera)
+                              ? ImageSource.camera
+                              : ImageSource.gallery;
+                          _onImageButtonPressed(context, imageSource);
+                        }
+                      })),
+            ));
 
     return result;
   }
@@ -140,19 +142,18 @@ class ImageCaptureWidget extends StatelessWidget {
       }
     }
   }
+Future<void> _onPdfCapturePressed() async {
+  FilePickerResult? result = await FilePicker.platform.pickFiles();
+  if (result != null) {
+    File file = File(result.files.single.path!);
+    _setImageFileListFromFile(XFile(file.path,name: basename(file.path),mimeType: lookupMimeType(file.path)));
 
-  Future<void> _onPdfCapturePressed() async {
-    FilePickerResult? result = await FilePicker.platform.pickFiles();
-
-    if (result != null) {
-      File file = File(result.files.single.path!);
-      _setImageFileListFromFile(XFile(file.path,name: basename(file.path)));
-
-    } else {
-      // User canceled the picker
-    }
+  } else {
+    // User canceled the picker
   }
 }
+}
+
 
 class ImageGalleryWidget extends StatelessWidget {
   final List<XFile> imageList;
@@ -340,12 +341,14 @@ class EmptyCaptureWidget extends StatelessWidget {
   final String? toolTipText;
   final bool? isCameraOnly;
   final bool? isImageMandatory;
+  final bool? isFileUpload;
   final Function(BuildContext) onCaptureImageCLicked;
   final Function(BuildContext, ImageSource? imageSource)? onImageButtonPressed;
 
   EmptyCaptureWidget(this.title, this.onCaptureImageCLicked, this.toolTipText,
       {super.key,
       this.isCameraOnly,
+      this.isFileUpload,
       this.onImageButtonPressed,
       this.isImageMandatory});
 
@@ -386,7 +389,7 @@ class EmptyCaptureWidget extends StatelessWidget {
               verticalOffset: Constants.kSize5,
               waitDuration: Duration(seconds: 5),
               preferBelow: false,
-              child: Icon(
+              child:isFileUpload ?? false ? SizedBox() : Icon(
                 color: context.getColor(AppColor.secondary_blue),
                 FOSIcons.info_blue,
                 size: Constants.kPadding26,
@@ -401,7 +404,12 @@ class EmptyCaptureWidget extends StatelessWidget {
         ),
         Padding(
           padding: const EdgeInsets.only(top: Constants.kElevation20),
-          child: Icon(
+          child: isFileUpload?? false?
+          new RotationTransition(
+            turns: new AlwaysStoppedAnimation(Constants.kSize32 / Constants.kSiz350),
+            child: new Icon(Icons.attach_file_outlined,size: Constants.kPadding26,color: AppColors.primaryDarkGrey,),
+          )
+              : Icon(
             FOSIcons.camera_icon,
             size: Constants.kPadding26,
             color: context.getColor(AppColor.primary_black),

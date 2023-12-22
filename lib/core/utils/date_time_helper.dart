@@ -23,6 +23,15 @@ class DateTimeHelper {
     return formattedDate;
   }
 
+  static String getDateddMMMyyyyFormat(DateTime? dateTime) {
+    if (dateTime == null) {
+      return "";
+    }
+    final outputFormat = DateFormat("dd-MMM-yyyy");
+    final formattedDate = outputFormat.format(dateTime);
+    return formattedDate;
+  }
+
   static String changeDateFormatRecordPtpPopup(DateTime? dateTime) {
     if (dateTime == null) {
       return "";
@@ -30,6 +39,15 @@ class DateTimeHelper {
     final outputFormat = DateFormat("dd MMM yyyy, EEEE");
     final formattedDate = outputFormat.format(dateTime);
     return formattedDate;
+  }
+
+  static DateTime getDateFromString(String? dateString) {
+    if (dateString == null) {
+      return DateTime.now();
+    }
+    final outputFormat = DateFormat("dd/MM/yyyy");
+    DateTime date = outputFormat.parse(dateString);
+    return date;
   }
 
   static List<DateTime> getNextCalenderDays(

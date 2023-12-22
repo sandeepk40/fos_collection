@@ -7,14 +7,18 @@ int kEndTime = 19;
 int kNextOneMonth = 30;
 double kValueOne = 1;
 int kAddCommentsMaxLength = 500;
+int kMaxFileLength = 4;
 int kPleaseMentionedMaxLength = 50;
 int kAddCommentsMinLength = 5;
 int kAddMentionTextMinLength = 1;
+int kMaxLines1 = 1;
 int kMaxLength15 = 15;
 int kMaxLength16 = 16;
+int kIfscCodeLength11 = 11;
 String kSearchRegXText = "[0-9a-zA-Z]";
 String kNoHpaFound = "COL10019";
 int kPageSize = 10;
+String kObscuringCharacterX = "X";
 
 //Create Singleton class to hold app level data
 String? loggedInUserName = "";

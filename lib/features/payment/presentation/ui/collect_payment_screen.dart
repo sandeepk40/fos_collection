@@ -20,8 +20,13 @@ import "package:localization/localization.dart";
 import "../../../../core/components/search_widget_component.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
+import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/utils/common_utils.dart";
+import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../../record_ptp/domain/entities/record_ptp_entity.dart";
+import "../../../record_ptp/presentation/ui/components/fc_contact_mobile_widget.dart";
+import "../../../record_ptp/presentation/ui/components/fc_text_field_widget.dart";
+import "../../../record_ptp/presentation/ui/payment_link_screen.dart";
 import "../../../widgets/custom_dialog_box_widget.dart";
 import "../../domain/entities/collect_payment_entity.dart";
 import "../../domain/entities/collect_payment_enum.dart";
@@ -163,7 +168,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
           },
           builder: (context, state) {
             overdueAmountController.text = state.paymentEntity?.recordPtpEntity
-                    .hpaNumberEntity?.overDueAmount ??
+                    .hpaNumberEntity?.overdueDemand?.toString() ??
                 "0";
             notesAndCoinsCollectController.text =
                 "${state.paymentEntity?.totalNoteAndCoins ?? 0}";
@@ -172,7 +177,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
             transactAmountController.text =
                 "${state.paymentEntity?.totalTransactionAmount ?? 0}";
             amountToBeReturnedController.text =
-                "${state.paymentEntity?.amountToBeRefunded ?? 0}";
+                "${state.paymentEntity?.amountToBeReturned ?? 0}";
             return Stack(
               children: [
                 Container(
@@ -214,24 +219,38 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                   label: kHpa,
                                   isOutLinedSearchBox: true,
                                 ),
-                                OutlinedTextFieldWidgetV2(
-                                  labelText: kTotalOverdueAmount,
-                                  hintText: "",
-                                  textEditingController:
-                                      overdueAmountController,
-                                  inputText: state
-                                          .paymentEntity
-                                          ?.recordPtpEntity
-                                          .hpaNumberEntity
-                                          ?.overDueAmount ??
-                                      "",
-                                  readOnly: true,
-                                  editEnabled: false,
-                                  trailingIcon: Icon(
-                                    FOSIcons.info_blue,
-                                    color: AppColors.secondaryBlue,
+                                GestureDetector(
+                                  child: OutlinedTextFieldWidgetV2(
+                                    labelText: kTotalOverdueAmount,
+                                    isMandatory: false,
+                                    hintText: "",
+                                    textEditingController:
+                                    overdueAmountController,
+                                    inputText: state.paymentEntity?.recordPtpEntity
+                                        .hpaNumberEntity?.overdueDemand.toString() ??
+                                        "",
+                                    readOnly: true,
+                                    editEnabled: false,
+                                    trailingIcon: Icon(
+                                      FOSIcons.info_blue,
+                                      color: AppColors.secondaryBlue,
+                                    ),
                                   ),
+                                  onTap: () {
+                                    context
+                                        .read<CollectPaymentBloc>()
+                                        .add(PaymentOverDueInfoTappedEvent());
+                                  },
                                 ),
+                                if ((state.showInfoView ?? false) &&
+                                    (double.parse(state.paymentEntity?.recordPtpEntity
+                                        ?.hpaNumberEntity
+                                        ?.overDueAmount ??
+                                        "0") >
+                                        0)) ...[
+                                  OverDueDetailWidget(
+                                      recordPtpEntity: state.paymentEntity?.recordPtpEntity),
+                                ],
                                 DropdownWidget(
                                   dropdownItems: [
                                     state.paymentEntity?.recordPtpEntity
@@ -250,15 +269,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                   isMandatory: true,
                                   onDropDownSelection: (p0) {},
                                 ),
-                                DropdownWidget(
-                                  dropdownItems: ["9890473764"],
-                                  selectedItem: "9890473764",
-                                  labelText: kMobileNo,
-                                  jsonKey: "FC_MobileNo",
-                                  isEditable: false,
-                                  isMandatory: true,
-                                  onDropDownSelection: (p0) {},
-                                ),
+                                ContactNumberWidget(state: state),
                                 Padding(
                                     padding:
                                         EdgeInsets.all(Constants.kPadding10)),
@@ -278,7 +289,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                   accountType: state
                                           .paymentEntity
                                           ?.recordPtpEntity
-                                          .hpaSearchEntity
+                                          .hpaNumberEntity
                                           ?.accountType ??
                                       "",
                                   transactionList:
@@ -291,21 +302,20 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                                 .transactionList));
                                   },
                                   onDeletePressed: (value) {
-                                    state.paymentEntity?.transactionList
-                                        ?.removeWhere(
-                                            (item) => item.name == value);
-                                    context
-                                        .read<CollectPaymentBloc>()
-                                        .add(CollectPaymentFieldChangeEvent(
-                                          selectField: CollectPaymentEnum
-                                              .transactionList,
-                                          transactionList: state
-                                              .paymentEntity?.transactionList,
-                                        ));
+                                    context.read<CollectPaymentBloc>().add(
+                                        TransactionListEvent(
+                                            isDelete: true, value: value));
+                                    context.read<CollectPaymentBloc>().add(
+                                        CollectPaymentFieldChangeEvent(
+                                            selectField: CollectPaymentEnum
+                                                .transactionList,
+                                            transactionList: state.paymentEntity
+                                                ?.transactionList));
                                   },
                                   onAddPressed: (value) {
-                                    state.paymentEntity?.transactionList
-                                        ?.add(TransactionType(value, 0, ""));
+                                    context.read<CollectPaymentBloc>().add(
+                                        TransactionListEvent(
+                                            isAdd: true, value: value));
                                     context
                                         .read<CollectPaymentBloc>()
                                         .add(CollectPaymentFieldChangeEvent(
@@ -423,55 +433,6 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
   }
 }
 
-class AccountInfoWidget extends StatelessWidget {
-  RecordPtpEntity recordPtpEntity;
-
-  AccountInfoWidget({super.key, required this.recordPtpEntity});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      child: Wrap(
-        children: [
-          Row(
-            children: [
-              Text(kAmountOverdue),
-              Text("${recordPtpEntity.hpaNumberEntity?.overDueAmount ?? 0}")
-            ],
-          ),
-          Row(
-            children: [
-              Text(kCurrentDemand),
-              Text("${recordPtpEntity.hpaSearchEntity?.currentDemand ?? 0}")
-            ],
-          ),
-          Row(
-            children: [
-              Text(kAIC),
-              Text("${recordPtpEntity.hpaSearchEntity?.amount ?? 0}")
-            ],
-          ),
-          Row(
-            children: [
-              Text(kLegalCharges),
-              Text("${recordPtpEntity.hpaSearchEntity?.amount ?? 0}")
-            ],
-          ),
-          Row(
-            children: [Text(kChequeReturnCharges), Text("3900")],
-          ),
-          Row(
-            children: [Text(kVehicleReleaseCharges), Text("2000")],
-          ),
-          Row(
-            children: [Text(kAmountOverdue), Text("12123")],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class PaymentCashWidgets extends StatelessWidget {
   List<DenominationEntity>? denominationList = [];
   TextEditingController overdueAmountController;
@@ -502,8 +463,9 @@ class PaymentCashWidgets extends StatelessWidget {
                     selectField: CollectPaymentEnum.denominationList));
           },
           onDeletePressed: (value) {
-            denominationList?.removeWhere((item) => item.value == value);
-
+            context
+                .read<CollectPaymentBloc>()
+                .add(DenominationListEvent(isDelete: true, value: value));
             context
                 .read<CollectPaymentBloc>()
                 .add(CollectPaymentFieldChangeEvent(
@@ -512,7 +474,9 @@ class PaymentCashWidgets extends StatelessWidget {
                 ));
           },
           onAddPressed: (value) {
-            denominationList?.add(DenominationEntity(value, 0, 0));
+            context
+                .read<CollectPaymentBloc>()
+                .add(DenominationListEvent(isAdd: true, value: value));
             context
                 .read<CollectPaymentBloc>()
                 .add(CollectPaymentFieldChangeEvent(
@@ -675,7 +639,7 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
               collectPaymentDataState.listCollectionPaymentFieldError,
               CollectPaymentEnum.accountNumber),
           obscureText: true,
-          obscuringCharacter: "X",
+          obscuringCharacter: kObscuringCharacterX,
           labelText: kAccountNumber,
           maxLines: 1,
           isMandatory: true,
@@ -697,7 +661,7 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
         ),
         OutlinedTextFieldWidgetV2(
           obscureText: true,
-          obscuringCharacter: "X",
+          obscuringCharacter: kObscuringCharacterX,
           maxLines: 1,
           keyBoardType: TextInputType.number,
           labelText:
@@ -727,7 +691,7 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
             isShowLoader: false,
             onTextChangeListener: (value) {
               updateDataChangeEvent(context, CollectPaymentEnum.ifsc, value);
-              if (value.length == 11) {
+              if (value.length == kIfscCodeLength11) {
                 context
                     .read<CollectPaymentBloc>()
                     .add(SearchIfscCodeEvent(value));
@@ -790,10 +754,10 @@ class _OutlinedTextFieldWidgetWithLoaderState
 
   @override
   void initState() {
+    super.initState();
     ifscTextController.addListener(() {
       widget.onTextChangeListener(ifscTextController.text.toString());
     });
-    super.initState();
   }
 
   @override
@@ -806,7 +770,7 @@ class _OutlinedTextFieldWidgetWithLoaderState
   Widget build(BuildContext context) {
     return OutlinedTextFieldWidgetV2(
       obscureText: true,
-      obscuringCharacter: "X",
+      obscuringCharacter: kObscuringCharacterX,
       helperIconData: FOSIcons.error_icon,
       isError: fieldErrorExist(
           widget.collectPaymentDataState.listCollectionPaymentFieldError,
@@ -816,8 +780,8 @@ class _OutlinedTextFieldWidgetWithLoaderState
           CollectPaymentEnum.ifsc),
       labelText: kIFSCCode,
       isMandatory: true,
-      maxLines: 1,
-      maxChars: 11,
+      maxLines: kMaxLines1,
+      maxChars: kIfscCodeLength11,
       trailingIcon: widget.isShowLoader
           ? Center(
               heightFactor: 1,
@@ -833,6 +797,71 @@ class _OutlinedTextFieldWidgetWithLoaderState
           : const IgnorePointer(),
       hintText: "",
       textEditingController: ifscTextController,
+    );
+  }
+}
+
+class ContactNumberWidget extends StatelessWidget {
+  ContactNumberWidget({super.key, required this.state});
+
+  final TextEditingController chooseContactTextController =
+  TextEditingController();
+  final CollectPaymentDataState state;
+
+  @override
+  Widget build(BuildContext context) {
+    chooseContactTextController.text =
+        state.paymentEntity?.contactNumber ?? kChooseContactNumber;
+
+    return GestureDetector(
+      onTap: () {
+        _showBottomSheetContact(context, state.paymentEntity?.recordPtpEntity?.contactEntities ?? []);
+      },
+      child: FcTextField(
+        isMandatory: true,
+        labelText: kChooseContactNumber,
+        hintText: "",
+        readOnly: true,
+        disabledBackgroundWhite: true,
+        editEnabled: false,
+        textEditingController: chooseContactTextController,
+        trailingIcon: IconButton(
+          icon: Icon(
+            FOSIcons.drop_down_down_arrow,
+            size: Constants.kSize16,
+            color: context.getColor(AppColor.primary_dark_grey),
+            semanticLabel: AllocatedAccountsConstants.kMenuIconLabel,
+          ),
+          onPressed: () {},
+        ),
+      ),
+    );
+  }
+
+  void _showBottomSheetContact(
+      BuildContext buildContext, List<ContactNumberEntity> listContactsEntity) {
+    showModalBottomSheet(
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(Constants.kSize16),
+            topRight: Radius.circular(Constants.kSize16)),
+      ),
+      useSafeArea: true,
+      isScrollControlled: true,
+      context: buildContext,
+      builder: (context) {
+        return FcContactMobileWidget(
+          listContactEntity: listContactsEntity,
+          onTapContactItem: (contactNumberEntity) {
+            buildContext.read<CollectPaymentBloc>().add(
+              CollectPaymentFieldChangeEvent(
+                selectField: CollectPaymentEnum.contact,
+                contactNumberEntity: contactNumberEntity,
+              ),
+            );
+          },
+        );
+      },
     );
   }
 }

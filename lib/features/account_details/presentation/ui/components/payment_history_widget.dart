@@ -2,8 +2,11 @@ import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../common/soa/component/bloc/soa_bloc.dart";
 import "../../../domain/entities/payment_history_entity.dart";
+import "../view_soa_screen.dart";
 import "no_data_found_widget.dart";
 import "payment_history_list_widget.dart";
 import "table_widget.dart";
@@ -40,6 +43,7 @@ class PaymentHistoryWidget extends StatelessWidget {
                             TableWidget(
                               keyValueHash: paymentHistoryEntity!
                                   .paymentHistoryDetails()!,
+                              callBacksMap: getCallBacksMap(),
                             )
                           ],
                         ),
@@ -62,5 +66,18 @@ class PaymentHistoryWidget extends StatelessWidget {
     if (isOffline) {
       return;
     }
+    Navigator.push(context, MaterialPageRoute(builder: (context) {
+      return MultiBlocProvider(
+        providers: [
+          BlocProvider<SOABloc>(
+            create: (BuildContext context) => SOABloc(),
+          ),
+        ],
+        child: ViewSOAScreen(
+          contractNo: paymentHistoryEntity?.hpaNo,
+          empCode: paymentHistoryEntity?.contactNo,
+        ),
+      );
+    }));
   }
 }

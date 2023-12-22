@@ -21,6 +21,7 @@ import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_route.dart";
 import "../../../../core/constants/app_strings.dart";
 import '../../../../core/entity/contact_number_entity.dart';
+import "../../../../core/utils/common_utils.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../../widgets/custom_dialog_box_widget.dart";
 import "../../domain/entities/record_ptp_entity.dart";
@@ -77,7 +78,7 @@ class PaymentLinkScreen extends StatelessWidget {
         },
         builder: (context, state) {
           overdueAmountController.text =
-              computeTotalOverDueAmount(state.recordPtpEntity).toString();
+              CommonUtils.computeTotalOverDueAmount(state.recordPtpEntity).toString();
           return Container(
             color: AppColors.primaryBackgroundWhite,
             child: Stack(
@@ -124,7 +125,7 @@ class PaymentLinkScreen extends StatelessWidget {
                                   hintText: "",
                                   textEditingController:
                                       overdueAmountController,
-                                  inputText: computeTotalOverDueAmount(state.recordPtpEntity).toString(),
+                                  inputText: CommonUtils.computeTotalOverDueAmount(state.recordPtpEntity).toString(),
                                   readOnly: true,
                                   editEnabled: false,
                                   trailingIcon: Icon(
@@ -230,15 +231,6 @@ class PaymentLinkScreen extends StatelessWidget {
     );
   }
 
-  double computeTotalOverDueAmount(RecordPtpEntity? recordPtpEntity){
-    return (recordPtpEntity?.hpaNumberEntity?.currentDemand  ?? 0) +
-        (recordPtpEntity?.hpaNumberEntity?.overdueDemand ?? 0) +
-        (recordPtpEntity?.hpaNumberEntity?.aic ?? 0) +
-        (recordPtpEntity?.hpaNumberEntity?.legalCharges  ?? 0) +
-        (recordPtpEntity?.hpaNumberEntity?.chequeReturnCharges  ?? 0) +
-        (recordPtpEntity?.hpaNumberEntity?.vehicleReleaseCharges  ?? 0) +
-        (recordPtpEntity?.hpaNumberEntity?.cashHandlingCharges ?? 0);
-  }
   void _recordDialogPopup(RecordPtpAlert alert, BuildContext buildContext) {
     showDialog(
       context: buildContext,

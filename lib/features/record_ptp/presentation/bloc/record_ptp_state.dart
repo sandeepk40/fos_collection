@@ -46,7 +46,7 @@ class RecordPtpDataState extends Equatable {
     this.ptpDateList = const [],
     this.calenderDate,
     this.isSendPaymentLinkStatus,
-    this.allocatedAccountDataEntity,
+    this.allocatedAccountEntity,
     this.selectedAddressIndex = -1,
     this.selectedPhoneIndex = -1,
     this.isModeOfContactEnable,
@@ -69,8 +69,8 @@ class RecordPtpDataState extends Equatable {
   final DateTime? date;
   final String? calenderDate;
   final String? time;
-  final List<ContactAddressEntity> addressEntities;
-  final ContactAddressEntity? selectAddressEntity;
+  final List<AddressEntity> addressEntities;
+  final AddressEntity? selectAddressEntity;
   final List<ContactNumberEntity> contactEntities;
   final ContactNumberEntity? selectContactEntity;
   final String? comments;
@@ -96,7 +96,7 @@ class RecordPtpDataState extends Equatable {
   final bool? isRequestForSupervisorVisit;
   final List<DateTime>? ptpDateList;
   final bool? isSendPaymentLinkStatus;
-  final Account.AllocatedAccountDataEntity? allocatedAccountDataEntity;
+  final AllocatedAccountEntity? allocatedAccountEntity;
   final int selectedAddressIndex;
   final int selectedPhoneIndex;
   final bool? isModeOfContactEnable;
@@ -117,8 +117,8 @@ class RecordPtpDataState extends Equatable {
     DateTime? date,
     String? calenderDate,
     String? time,
-    List<ContactAddressEntity>? addressEntities,
-    ContactAddressEntity? selectAddressEntity,
+    List<AddressEntity>? addressEntities,
+    AddressEntity? selectAddressEntity,
     List<ContactNumberEntity>? contactEntities,
     ContactNumberEntity? selectContactEntity,
     String? comments,
@@ -147,7 +147,7 @@ class RecordPtpDataState extends Equatable {
     bool? noRecordFound,
     String? searchedHpaNumber,
     bool? isSendPaymentLinkStatus,
-    Account.AllocatedAccountDataEntity? allocatedAccountDataEntity,
+    AllocatedAccountDataEntity? allocatedAccountDataEntity,
     int? selectedAddressIndex,
     int? selectedPhoneIndex,
     bool? isModeOfContactEnable,
@@ -230,8 +230,8 @@ class RecordPtpDataState extends Equatable {
       calenderDate: calenderDate ?? this.calenderDate,
       isSendPaymentLinkStatus:
           isSendPaymentLinkStatus ?? this.isSendPaymentLinkStatus,
-      allocatedAccountDataEntity:
-          allocatedAccountDataEntity ?? this.allocatedAccountDataEntity,
+      allocatedAccountEntity:
+          allocatedAccountEntity ?? this.allocatedAccountEntity,
       selectedAddressIndex: selectedAddressIndex ?? this.selectedAddressIndex,
       selectedPhoneIndex: selectedPhoneIndex ?? this.selectedPhoneIndex,
       isModeOfContactEnable:
@@ -288,7 +288,7 @@ class RecordPtpDataState extends Equatable {
         searchedHpaNumber,
         calenderDate,
         isSendPaymentLinkStatus,
-        allocatedAccountDataEntity,
+        allocatedAccountEntity,
         isModeOfContactEnable,
         isCollectPaymentStatus
       ];

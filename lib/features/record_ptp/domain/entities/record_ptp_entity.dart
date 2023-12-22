@@ -2,6 +2,8 @@ import "dart:convert";
 import "dart:ffi";
 
 import "package:equatable/equatable.dart";
+import "../../../common/account/domain/entities/allocated_account_entity.dart";
+import "../../../common/account/domain/entities/contact_address_entity.dart";
 import "../../../hpa_search/domain/entities/hpa_search_entity.dart";
 import "record_ptp_enums.dart";
 import "package:flutter/cupertino.dart";
@@ -19,6 +21,7 @@ import "../../../allocated_accountsync/domain/entities/ptp_mom_master_data_offli
 
 class RecordPtpEntity with EquatableMixin {
   RecordPtpHpaSearchEntity? hpaNumberEntity;
+  AllocatedAccountEntity? allocatedAccountEntity;
 
   List<String> modeOfContact = [];
   String? selectModeOfContact;
@@ -43,8 +46,8 @@ class RecordPtpEntity with EquatableMixin {
   List<ConfigurationsDataCommonEntity> proofOfVisitEntities = [];
   ConfigurationsDataCommonEntity? selectProofOfVisitEntity;
 
-  List<ContactAddressEntity> addressEntities = [];
-  ContactAddressEntity? selectAddressEntity;
+  List<AddressEntity> addressEntities = [];
+  AddressEntity? selectAddressEntity;
 
   List<ContactNumberEntity> contactEntities = [];
   ContactNumberEntity? selectContactEntity;

@@ -18,6 +18,25 @@ class RecordPtpHpaSearchEvent extends RecordPtpEvent {
   List<Object?> get props => [accountDetailsRequestModel];
 }
 
+class GetAllocatedAccountEvent extends RecordPtpEvent {
+  final AllocatedAccountDataEntity? allocatedAccountDataEntity;
+  final bool? isSendPaymentLinkStatus;
+  final bool? isCollectPaymentStatus;
+  final String? hpaNumber;
+  const GetAllocatedAccountEvent(
+      {this.allocatedAccountDataEntity,
+      this.hpaNumber,
+      this.isSendPaymentLinkStatus,
+      this.isCollectPaymentStatus});
+  @override
+  List<Object?> get props => [
+        allocatedAccountDataEntity,
+        hpaNumber,
+        isSendPaymentLinkStatus,
+        isCollectPaymentStatus
+      ];
+}
+
 class RecordPtpFieldChangeEvent extends RecordPtpEvent {
   final RecordPtpFieldSelect? selectField;
   final String? selectModeOfContact;
@@ -28,7 +47,7 @@ class RecordPtpFieldChangeEvent extends RecordPtpEvent {
   final DateTime? date;
   final String? calenderDate;
   final String? time;
-  final ContactAddressEntity? selectAddressEntity;
+  final AddressEntity? selectAddressEntity;
   final ContactNumberEntity? selectContactEntity;
   final String? comments;
   final String? mentionText;

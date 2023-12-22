@@ -77,7 +77,8 @@ class PaymentLinkScreen extends StatelessWidget {
         },
         builder: (context, state) {
           overdueAmountController.text =
-              state.recordPtpEntity?.hpaNumberEntity?.overDueAmount ?? "0";
+              (state.recordPtpEntity?.allocatedAccountEntity?.totalOverdue)
+                  .toString();
           return Container(
             color: AppColors.primaryBackgroundWhite,
             child: Stack(
@@ -110,8 +111,10 @@ class PaymentLinkScreen extends StatelessWidget {
                             children: [
                               SearchWidgetComponent(
                                 key: ValueKey(kpaymentHpa),
-                                hpaNumber: state.recordPtpEntity
-                                        ?.hpaNumberEntity?.hpaNumber ??
+                                hpaNumber: state
+                                        .recordPtpEntity
+                                        ?.allocatedAccountEntity
+                                        ?.loanAccountNumber ??
                                     "",
                                 isDisbaleSearch: true,
                                 label: kHpa,
@@ -124,9 +127,11 @@ class PaymentLinkScreen extends StatelessWidget {
                                   hintText: "",
                                   textEditingController:
                                       overdueAmountController,
-                                  inputText: state.recordPtpEntity
-                                          ?.hpaNumberEntity?.overDueAmount ??
-                                      "",
+                                  inputText: (state
+                                          .recordPtpEntity
+                                          ?.allocatedAccountEntity
+                                          ?.totalOverdue)
+                                      .toString(),
                                   readOnly: true,
                                   editEnabled: false,
                                   trailingIcon: Icon(
@@ -141,11 +146,11 @@ class PaymentLinkScreen extends StatelessWidget {
                                 },
                               ),
                               if ((state.showInfoView ?? false) &&
-                                  (double.parse(state
+                                  (double.parse((state
                                               .recordPtpEntity
-                                              ?.hpaNumberEntity
-                                              ?.overDueAmount ??
-                                          "0") >
+                                              ?.allocatedAccountEntity
+                                              ?.totalOverdue)
+                                          .toString()) >
                                       0)) ...[
                                 OverDueDetailWidget(
                                     recordPtpEntity: state.recordPtpEntity),
@@ -307,11 +312,11 @@ class OverDueDetailWidget extends StatelessWidget {
             OverDueDetailKeyValueWidget(
                 keyString: kCurrentDemand,
                 valueString:
-                    "${recordPtpEntity?.hpaNumberEntity?.currentDemand.toString()}"),
+                    "${recordPtpEntity?.allocatedAccountEntity?.currentDemand.toString()}"),
             OverDueDetailKeyValueWidget(
                 keyString: kOverDueDemand,
                 valueString:
-                    "${recordPtpEntity?.hpaNumberEntity?.overdueDemand.toString()}"),
+                    "${recordPtpEntity?.allocatedAccountEntity?.totalOverdue.toString()}"),
             OverDueDetailKeyValueWidget(
                 keyString: kAIC,
                 valueString:
@@ -380,8 +385,8 @@ class MobileNumberWidget extends StatelessWidget {
 
     return GestureDetector(
       onTap: () {
-        _showBottomSheetContact(
-            context, state.recordPtpEntity?.contactEntities);
+        _showBottomSheetContact(context,
+            state.recordPtpEntity?.allocatedAccountEntity?.contactNumberList);
       },
       child: FcTextField(
         isMandatory: true,

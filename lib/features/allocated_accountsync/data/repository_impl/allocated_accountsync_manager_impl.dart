@@ -31,7 +31,7 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
     await storage.setItem(
         key: LocalStorageKey.inProgressAllocAccCurrentPageNumber, value: null);
     */
-    // Synchronization is in progress
+    //Synchronization is in progress
     if (isStartAccountSync) {
       return;
     }
@@ -45,7 +45,8 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
         await storage.getItem(key: LocalStorageKey.lastAllocAccSyncDate);
 
     DateTime currentDate = DateTimeHelper.dayOfToday();
-    if (lastSyncDate != null && DateTimeHelper.isSameDay(lastSyncDate, currentDate)) {
+    if (lastSyncDate != null &&
+        DateTimeHelper.isSameDay(lastSyncDate, currentDate)) {
       isStartAccountSync = false;
       return;
     }
@@ -63,9 +64,8 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
       }
     }
 
-    final Result<dynamic> result =
-        await accountSyncRepository.fetchAllocatedAccountsForOffline(
-            lastSyncDate, currentPageNumber, pageSize);
+    final Result<dynamic> result = await accountSyncRepository
+        .fetchAllocatedAccountsForOffline(null, currentPageNumber, pageSize);
     if (result is Success<AllocatedAccountOfflineDataEntity>) {
       var accounts = result.data.allocatedAccounts;
 

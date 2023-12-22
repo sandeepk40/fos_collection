@@ -24,7 +24,7 @@ void main() {
   setUp(() => {
         mockHpaSearchRepository = MockHpaSearchRepository(),
         hpaSearchBloc =
-            HpaSearchBloc(hpaSearchRepository: mockHpaSearchRepository)
+            HpaSearchBloc(allocatedAccountsRepository: mockHpaSearchRepository)
       });
 
   List<HpaSearchAccountEntity> getSearchedAccount() {

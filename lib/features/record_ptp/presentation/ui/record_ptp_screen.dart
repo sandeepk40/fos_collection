@@ -27,6 +27,7 @@ import '../../../../core/entity/contact_number_entity.dart';
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
+import "../../../common/account/domain/entities/contact_address_entity.dart";
 import "../../../common/ptp_disposition_constants.dart";
 import "../../../common/soa/component/bloc/soa_bloc.dart";
 import "../../../payment/presentation/bloc/collect_payment_bloc.dart";
@@ -177,12 +178,13 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                       isFromLandingPage: context
                                           .read<RecordPtpBloc>()
                                           .isHpaEnable,
-                                      hpaNumber:
-                                          state.hpaNumberEntity?.hpaNumber ??
-                                              "",
+                                      hpaNumber: state.allocatedAccountEntity
+                                              ?.loanAccountNumber ??
+                                          "",
                                       isSearchHpaNumber: false,
                                     ),
-                                    if (state.hpaNumberEntity != null) ...[
+                                    if (state.allocatedAccountEntity !=
+                                        null) ...[
                                       Padding(
                                         padding: const EdgeInsets.only(
                                             top: Constants.kPadding20),
@@ -844,7 +846,8 @@ class AddressWidget extends StatelessWidget {
         state.selectAddressEntity?.addessTypeName().toString() ?? "";
     return GestureDetector(
       onTap: () {
-        _showBottomSheetAddress(context, state.addressEntities);
+        _showBottomSheetAddress(
+            context, state.allocatedAccountEntity?.addressEntity);
       },
       child: FcTextField(
         disabledBackgroundWhite: true,
@@ -867,7 +870,7 @@ class AddressWidget extends StatelessWidget {
   }
 
   void _showBottomSheetAddress(
-      BuildContext buildContext, List<ContactAddressEntity> listAdressEntity) {
+      BuildContext buildContext, List<AddressEntity>? listAdressEntity) {
     showModalBottomSheet(
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
@@ -908,7 +911,8 @@ class ContactNumberWidget extends StatelessWidget {
 
     return GestureDetector(
       onTap: () {
-        _showBottomSheetContact(context, state.contactEntities);
+        _showBottomSheetContact(
+            context, state.allocatedAccountEntity?.contactNumberList);
       },
       child: FcTextField(
         isMandatory: true,
@@ -931,8 +935,8 @@ class ContactNumberWidget extends StatelessWidget {
     );
   }
 
-  void _showBottomSheetContact(
-      BuildContext buildContext, List<ContactNumberEntity> listContactsEntity) {
+  void _showBottomSheetContact(BuildContext buildContext,
+      List<ContactNumberEntity>? listContactsEntity) {
     showModalBottomSheet(
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(

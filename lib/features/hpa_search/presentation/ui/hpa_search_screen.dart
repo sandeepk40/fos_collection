@@ -13,6 +13,7 @@ import "../../../../core/components/search_widget_component.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/utils/common_utils.dart";
+import "../../../common/account/domain/entities/allocated_account_request_entity.dart";
 import "../../../payment/presentation/ui/payment_screen.dart";
 import "../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../../record_ptp/presentation/ui/record_ptp_screen.dart";
@@ -67,27 +68,31 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
             isOutLinedSearchBox: true,
             onClickSearchIcon: (value) {
               context.read<HpaSearchBloc>().add(HpaNumberSearchEvent(
-                  hpaSearchRequesttEntity:
-                      HpaSearchRequesttEntity(searchText: value)));
+                  allocatedAccountsReqEntity:
+                      AllocatedAccountsReqEntity(searchText: value)));
             },
           ),
           BlocConsumer<HpaSearchBloc, HpaSearchDataState>(
             listener: (context, state) {
-              if (state.hpaSearchAccountEntity != null) {
+              if (state.allocatedAccountEntity != null) {
                 if (widget.navigationFrom == NavigationFrom.paymentBottomTab) {
                   collectionGlobalNavigatorKey.currentState
                       ?.push(MaterialPageRoute(builder: (context) {
                     return PaymentScreen(
-                        hpaSearchEntity: state.hpaSearchAccountEntity!);
+                        allocatedAccountEntity: state.allocatedAccountEntity!);
                   }));
                 } else if (widget.navigationFrom ==
                     NavigationFrom.ptpMomBottomTab) {
                   collectionGlobalNavigatorKey.currentState
                       ?.push(MaterialPageRoute(builder: (context) {
                     return BlocProvider(
-                      create: (context) => RecordPtpBloc(
+                      create: (context) => RecordPtpBloc()
+                        ..add(GetAllocatedAccountEvent(
+                            hpaNumber: state
+                                .allocatedAccountEntity?.loanAccountNumber)),
+                      /*RecordPtpBloc(
                           prefilledHpaNumber:
-                              state.hpaSearchAccountEntity!.loanAccountNumber),
+                              state.hpaSearchAccountEntity!.loanAccountNumber),*/
                       child: RecordPtpScreen(),
                     );
                   }));

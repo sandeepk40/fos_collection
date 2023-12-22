@@ -7,12 +7,13 @@ import "package:flutter/material.dart";
 import "../../../../../core/constants/app_colors.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../allocated_accounts/allocated_accounts_constants.dart";
+import "../../../../common/account/domain/entities/contact_address_entity.dart";
 import "fc_address_details_widget.dart";
 import "../../../../account_details/domain/entities/contact_address_entity.dart";
 
 class FcContactAddressWidget extends StatelessWidget {
-  final List<ContactAddressEntity> listAdressEntity;
-  final Function(ContactAddressEntity contactAddressEntity)? onTapAddressItem;
+  final List<AddressEntity>? listAdressEntity;
+  final Function(AddressEntity contactAddressEntity)? onTapAddressItem;
 
   const FcContactAddressWidget(
       {super.key, required this.listAdressEntity, this.onTapAddressItem});
@@ -108,7 +109,7 @@ class FcContactAddressWidget extends StatelessWidget {
                       },
                       child: FcAddressDetailsWidget(
                         itemIndex: index,
-                        recordPtpMomAddressEntity: listAdressEntity[index],
+                        recordPtpMomAddressEntity: listAdressEntity![index],
                         onClickIcon: (index) {
                           _onTapAdAddress(index, context);
                         },
@@ -116,7 +117,7 @@ class FcContactAddressWidget extends StatelessWidget {
                 },
                 shrinkWrap: true,
                 // physics: NeverScrollableScrollPhysics(),
-                itemCount: listAdressEntity.length,
+                itemCount: listAdressEntity?.length ?? 0,
               )
             ],
           ),
@@ -126,7 +127,7 @@ class FcContactAddressWidget extends StatelessWidget {
   }
 
   void _onTapAdAddress(int index, BuildContext buildContext) {
-    onTapAddressItem?.call(listAdressEntity[index]);
+    onTapAddressItem?.call(listAdressEntity![index]);
     Navigator.of(buildContext).pop();
   }
 }

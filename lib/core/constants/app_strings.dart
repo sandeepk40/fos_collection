@@ -476,7 +476,6 @@ const String kPaymentReciptGeneratedTitle =
     "Payment receipt generated and MOM recorded successfully";
 const String kRaiseATicket = "Raise a ticket";
 
-
 const String kIssueType1 = "Technical issues";
 const String kIssueType2 = "Collections issues";
 
@@ -528,4 +527,3 @@ const String kEnsureAmountAndSlipIsCorrectInfo =
     "Ensure the pay-in slip amount and acknowledgement slip is Correct";
 const String kAcknowledgementSlipTooltip =
     "Acceptable file formats: .pdf, .jpeg, .png, .tiff. Maximum size per image: 2 MB";
-

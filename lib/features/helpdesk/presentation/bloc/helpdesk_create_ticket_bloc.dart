@@ -162,7 +162,8 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
   }
 
   void handleCreateTicketFailure(Emitter<HelpDeskLoadedState> emit, Fail failure) {
-
+    count = Random().nextInt(90) + 10;
+    emit(state.copyWith(data: data, state_key: ValueKey(count),status: HelpDeskCreateTicketStatus.none));
   }
 
   void handleCreateTicketSuccess(Emitter<HelpDeskLoadedState> emit,

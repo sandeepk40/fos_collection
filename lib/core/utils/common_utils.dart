@@ -1,5 +1,6 @@
 import "dart:convert";
 import "dart:io";
+import "dart:typed_data";
 import "package:flutter/material.dart";
 import "package:fos_collection/core/utils/date_time_helper.dart";
 import "package:storage/storage_manager.dart";
@@ -375,5 +376,9 @@ class CommonUtils {
       default:
         return kSubmit;
     }
+  }
+
+  static Uint8List convertBase64ToImage(String base64String) {
+    return Base64Decoder().convert(base64String.split(',').last);
   }
 }

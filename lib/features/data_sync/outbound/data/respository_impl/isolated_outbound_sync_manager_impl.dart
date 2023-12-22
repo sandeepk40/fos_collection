@@ -8,20 +8,26 @@ import "payment_outbound_sync_event.dart";
 import "ptp_outbound_sync_event.dart";
 
 class IsolateOutboundSyncManagerImpl implements IsolateOutboundSyncManager {
+  Future<void>? previousInvokedAwait;
+
+  @override
   bool isStartSync = false;
 
   @override
   Future<void> executeOutbound() async {
-    if (isStartSync == false) {
-      isStartSync = true;
+    if (previousInvokedAwait == null) {
       // final receivePort = ReceivePort();
       // await Isolate.spawn(executeOutboundStart, [receivePort.sendPort]);
       // receivePort.listen((message) {
       //   isStartSync = false;
       // });
-      await executeOutboundStart([]);
-      isStartSync = false;
+      previousInvokedAwait = executeOutboundStart([]);
+      isStartSync = true;
     }
+
+    await previousInvokedAwait;
+    previousInvokedAwait = null;
+    isStartSync = false;
   }
 
   Future<void> executeOutboundStart(List<dynamic> args) async {

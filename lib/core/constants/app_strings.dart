@@ -507,3 +507,4 @@ const String kPDFMime = "application/pdf";
 const String kDeleteDialog = "Do you want to delete this item?";
 const String kTicketRaised = "Your ticket has been raised successfully";
 const String kTicketId = "Ticket ID:";
+const String kOutboundSynchronizationInProgressMsg = "Outbound synchronization is in progress...";

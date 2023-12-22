@@ -10,6 +10,7 @@ import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/section_container.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../deposition/unbatched_deposition/presentation/bloc/deposition_bloc.dart";
 import "../../../../deposition/unbatched_deposition/presentation/ui/unbatched_deposition_screen.dart";
 import "../../../../hpa_search/presentation/bloc/hpa_search_bloc.dart";
@@ -43,6 +44,7 @@ class _CollectionBottomNavigationViewState
     context.read<CollectionDashboardBloc>().add(TabChangeEvent(tabIndex: 0));
     _tabController = TabController(
         length: 5, vsync: this, initialIndex: _currentPageNotifier.value);
+    context.read<CollectionDashboardBloc>().add(StartAccountSyncEvent());
   }
 
   List<BottomNavigationBarItem> bottomList = <BottomNavigationBarItem>[
@@ -95,7 +97,11 @@ class _CollectionBottomNavigationViewState
   Widget build(BuildContext context) {
     screenSizeWidth = MediaQuery.of(context).size.width;
     return BlocConsumer<CollectionDashboardBloc, CollectionDashboardDataState>(
-      listener: (context, state) {},
+      listener: (context, state) {
+        if (state.toastMessage?.isNotEmpty ?? false) {
+          context.showSnackBarView(state.toastMessage ?? "");
+        }
+      },
       builder: (context, state) {
         return Stack(
           children: [

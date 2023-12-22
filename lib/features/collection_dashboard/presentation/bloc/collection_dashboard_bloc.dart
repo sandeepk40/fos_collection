@@ -22,8 +22,6 @@ class CollectionDashboardBloc
   late NetworkConnectivityInfo connectivityInfo;
   late PTPMOMMasterDataRepository ptpmomMasterDataRepository;
 
-  // late OutboundSyncManager outboundSyncManager;
-
   CollectionDashboardBloc(
       {NetworkConnectivityInfo? connectivityInfo,
       AllocatedAccountSyncManager? accountSyncManager,
@@ -38,11 +36,9 @@ class CollectionDashboardBloc
     this.ptpmomMasterDataRepository = ptpmomMasterDataRepository ??
         PTPMOMMasterDataRepositoryImpl(
             dataSource: PTPMOMMasterDataDBSourceImpl());
-    on<CollectionDashboardEvent>((event, emit) async {
-      if (event is TabChangeEvent) {
-        emit(state.copyWith(
-            tabIndex: event.tabIndex, isOffline: await getNetworkStatus()));
-      }
+    on<TabChangeEvent>((event, emit) async {
+      emit(state.copyWith(
+          tabIndex: event.tabIndex, isOffline: await getNetworkStatus()));
     });
 
     on<StartAccountSyncEvent>((event, emit) async {
@@ -52,7 +48,11 @@ class CollectionDashboardBloc
             status: CollectionDashboardStatus.loaded));
         return;
       }
-      emit(state.copyWith(status: CollectionDashboardStatus.loading));
+      emit(state.copyWith(
+          status: CollectionDashboardStatus.loading,
+          toastMessage: IsolateOutboundSyncManager.shared.isStartSync
+              ? kOutboundSynchronizationInProgressMsg
+              : null));
       await IsolateOutboundSyncManager.shared.executeOutbound();
       await this.accountSyncManager.startAccountSync();
       await this.ptpmomMasterDataRepository.fetchPtpMomMasterData();

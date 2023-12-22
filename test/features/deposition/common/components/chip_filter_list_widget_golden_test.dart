@@ -5,7 +5,7 @@ import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/extensions/enum_extensions.dart";
-import "package:fos_collection/features/deposition/unbatched_deposition/presentation/ui/components/chip_filter_list_widget.dart";
+import "package:fos_collection/features/deposition/common/components/chip_filter_list_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {

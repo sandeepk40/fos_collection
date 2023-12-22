@@ -1,8 +1,8 @@
 import "package:json_annotation/json_annotation.dart";
-part 'helpdesk_create_ticket_request_model.g.dart';
+part "helpdesk_create_ticket_request_model.g.dart";
 
 @JsonSerializable()
-class HelpdeskCreateTicketRequestModel {
+class HelpdeskCreateTicketRequestModel{
   @JsonKey(name: "email")
   final String email;
 
@@ -23,7 +23,7 @@ class HelpdeskCreateTicketRequestModel {
 
   HelpdeskCreateTicketRequestModel({
     required this.email,
-    this.briefDescription,
+    required this.briefDescription,
     required this.applicationName,
     required this.subCategory1,
     required this.subCategory2,

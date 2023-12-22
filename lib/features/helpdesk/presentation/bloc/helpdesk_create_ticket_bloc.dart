@@ -110,11 +110,11 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
     if(loggedInUserEmail?.isNotEmpty == true){
       var request = HelpdeskCreateTicketRequestModel(
           email: loggedInUserEmail ?? "",
-          applicationName: "FOS_APP",
-          subCategory1: data.selectedIssue,
-          subCategory2: data.selectedSubIssue,
-          briefDescription: data.comments,
-          attachments: attachment);
+          application_name: "FOS_APP",
+          sub_category_1: data.selectedIssue,
+          sub_category_2: data.selectedSubIssue,
+          brief_description: data.comments ?? "None",
+          attachments: attachment );
       final Result<HelpdeskCreateTicketResponseModel> resultCreateTicket = await repository.createTicket(request);
       if (resultCreateTicket is Success<HelpdeskCreateTicketResponseModel>) {
         handleCreateTicketSuccess(

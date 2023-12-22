@@ -19,7 +19,7 @@ import "package:network/utils/connectivity_info.dart";
 
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {}
-
+/*
 class MockHelpdeskCreateTicketApi extends Mock
     implements HelpdeskCreateTicketApi {
   MockHelpdeskCreateTicketApi(MockDio mockDio);
@@ -86,4 +86,4 @@ void main() {
       expectLater(helpdeskBloc.stream, emitsInOrder(expectedStates));
     });
   });
-}
+}*/

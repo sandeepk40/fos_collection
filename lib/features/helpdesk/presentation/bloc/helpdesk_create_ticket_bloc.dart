@@ -122,7 +122,7 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
             subCategory2: data.selectedSubIssue,
             briefDescription: data.comments ?? "None",
             attachments: attachment );
-        print(jsonEncode(request.toJson()));
+
         final Result<HelpdeskCreateTicketResponseModel> resultCreateTicket = await repository.createTicket(request);
         if (resultCreateTicket is Success<HelpdeskCreateTicketResponseModel>) {
           handleCreateTicketSuccess(

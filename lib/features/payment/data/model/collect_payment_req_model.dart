@@ -1,3 +1,5 @@
+import "dart:ffi";
+
 import "package:realm/realm.dart";
 
 import "../../../../core/constants/app_strings.dart";
@@ -14,6 +16,7 @@ class CollectPaymentRequestMapper {
   // Not used in ptp -> addressVisitied, numberContacted
   // Value already getting in ptp -> paymentMode, mobileNumber
   static String mobileNumberKey = "mobileNumber"; //TODO: Need to set the value
+  static String paymentMode = "paymentMode";
 
   static String transactionDetailsKey =
       "transactionDetails"; // transactionType, insuranceType, amountTobeCollected
@@ -43,13 +46,14 @@ class CollectPaymentRequestMapper {
   static String totalReceivedAmountKey = "totalReceivedAmount";
   static String totalTransactionAmountKey = "totalTransactionAmount";
   static String amountToBeReturnedKey = "amountToBeReturned";
+
   // Need to confirm
   static String totalOverdueAmountKey = "totalOverdueAmount";
 
   static Map<String, dynamic> toJson(CollectionPaymentEntity paymentEntity) {
     var collectPaymentMap = paymentEntity.recordPtpEntity.toJson();
     String selectSubDispositionType =
-        paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name;
+        paymentEntity.recordPtpEntity.selectSubDispositionEntity?.name ?? "";
     if (selectSubDispositionType == kCash) {
       collectPaymentMap[totalNoOfCoinsAndNotesKey] =
           paymentEntity.totalNoteAndCoins;
@@ -86,30 +90,35 @@ class CollectPaymentRequestMapper {
       collectPaymentMap[ifscCodeKey] = paymentEntity.ifsc;
       collectPaymentMap[bankNameKey] = paymentEntity.bankName;
       collectPaymentMap[branchNameKey] = paymentEntity.branchName;
-
-      List<Map<String, dynamic>> listTransactionDetails = [];
-      paymentEntity.transactionList?.forEach(
-        (element) {
-          Map<String, dynamic> transactionDetail = {
-            transactionTypeKey: element.name,
-            insuranceTypeKey: element.insurance,
-            amountTobeCollectedKey: element.value,
-          };
-          listTransactionDetails.add(transactionDetail);
-        },
-      );
-      if (listTransactionDetails.isNotEmpty) {
-        collectPaymentMap[transactionDetailsKey] = listTransactionDetails;
-      }
     }
+
+    List<Map<String, dynamic>> listTransactionDetails = [];
+    paymentEntity.transactionList?.forEach(
+      (element) {
+        Map<String, dynamic> transactionDetail = {
+          transactionTypeKey: element.name,
+          insuranceTypeKey: element.insurance,
+          amountTobeCollectedKey: element.value,
+        };
+        listTransactionDetails.add(transactionDetail);
+      },
+    );
+    if (listTransactionDetails.isNotEmpty) {
+      collectPaymentMap[transactionDetailsKey] = listTransactionDetails;
+    }
+
     collectPaymentMap[totalTransactionAmountKey] =
         paymentEntity.totalTransactionAmount;
-    collectPaymentMap[receiptNoKey] = paymentEntity.paymentReceiptNumber;
+    collectPaymentMap[receiptNoKey] =
+        int.parse(paymentEntity.paymentReceiptNumber ?? "0");
     collectPaymentMap[loanAccountTypeKey] =
         paymentEntity.recordPtpEntity.hpaNumberEntity?.accountType;
-    collectPaymentMap[totalOverdueAmountKey] = double.tryParse(paymentEntity.recordPtpEntity
-        .hpaNumberEntity?.overDueAmount ?? "");
+    collectPaymentMap[totalOverdueAmountKey] = double.tryParse(
+        paymentEntity.recordPtpEntity.hpaNumberEntity?.overDueAmount ?? "");
     collectPaymentMap[mobileNumberKey] = paymentEntity.contactNumber;
+    collectPaymentMap[paymentMode] = paymentEntity
+        .recordPtpEntity.selectSubDispositionEntity?.name
+        .toUpperCase();
     return collectPaymentMap;
   }
 

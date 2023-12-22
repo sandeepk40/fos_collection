@@ -1,4 +1,6 @@
 import "package:equatable/equatable.dart";
+import "../../../payment/domain/entities/transaction_type_entity.dart";
+import "record_ptp_enums.dart";
 import "package:image_picker/image_picker.dart";
 
 import "../../../data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
@@ -9,13 +11,14 @@ import "record_ptp_hpa_search_entity.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../account_details/domain/entities/contact_address_entity.dart";
 import "../../../../core/entity/contact_number_entity.dart";
-import "record_ptp_enums.dart";
 
 class RecordPtpEntity with EquatableMixin {
   RecordPtpHpaSearchEntity? hpaNumberEntity;
 
   List<String> modeOfContact = [];
   String? selectModeOfContact;
+
+  List<TransactionType>? transactionType = [];
 
   List<ConfigurationsDataCommonEntity> personContactedEntities = [];
   ConfigurationsDataCommonEntity? selectPersonContactedEntity;
@@ -101,6 +104,7 @@ class RecordPtpEntity with EquatableMixin {
         isSendPaymentLinkStatus,
         isCollectPaymentStatus,
         isModeOfContactEnable,
+        transactionType
       ];
 
   RecordPtpWhichForm? whichFormCase() {
@@ -201,7 +205,7 @@ class RecordPtpEntity with EquatableMixin {
     RecordPtpWhichForm? whichCase = whichFormCase();
     Map<String, dynamic> data = {
       "hpaNo": hpaNumberEntity?.hpaNumber ?? "",
-      "contactMode": selectModeOfContact.toString(),
+      "contactMode": selectModeOfContact.toString().toUpperCase(),
       "disposition": selectDispositionEntity?.name ?? "",
       "actionCode": selectDispositionEntity?.actionCode ?? "",
       "customerEmail": hpaNumberEntity?.customerEmail?.trim() ?? "",
@@ -472,20 +476,18 @@ class RecordPtpEntity with EquatableMixin {
                 CommonUtils.convertImagesToBase64(selectedVehicleImages);
           }
         }
-        break;
-      case RecordPtpWhichForm.collectPaymentVisit:
-        data["personContacted"] = selectPersonContactedEntity?.name ?? "";
-        data["subDisposition"] = selectSubDispositionEntity?.name ?? "";
-        data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
-        data["comments"] = comments ?? "";
-        data["isVehicleSeen"] =
-            selectedVehicleSeenOption == kYes ? true : false;
-        if (selectedVehicleSeenOption == kYes) {
-          data["vehicleIsWith"] = selectVehicleWithEntity?.name ?? "";
-          if (selectedVehicleImages.isNotEmpty) {
-            data["vehicleImage"] =
-                CommonUtils.convertImagesToBase64(selectedVehicleImages);
-          }
+        List<Map<String, dynamic>> listTransactionDetails = [];
+        transactionType?.forEach(
+              (element) {
+            Map<String, dynamic> transactionDetail = {
+              "transactionTypeDesc": element.name,
+              "transactionAmount": element.value,
+            };
+            listTransactionDetails.add(transactionDetail);
+          },
+        );
+        if (listTransactionDetails.isNotEmpty) {
+          data["transactionDetails"] = listTransactionDetails;
         }
         break;
       default:

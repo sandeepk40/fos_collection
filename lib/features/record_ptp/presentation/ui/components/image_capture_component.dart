@@ -25,6 +25,7 @@ class ImageCaptureWidget extends StatelessWidget {
   final bool isCameraOnly;
   final String? toolTiptext;
   final bool? isImageMandatory;
+  final bool isMultipleImageRequired;
 
   ImageCaptureWidget(
       {Key? key,
@@ -35,7 +36,8 @@ class ImageCaptureWidget extends StatelessWidget {
       required this.onImageDeleted,
       this.toolTiptext = "",
       this.isImageMandatory = false,
-      this.isCameraOnly = false})
+      this.isCameraOnly = false,
+      this.isMultipleImageRequired = true})
       : super(key: key);
 
   void _setImageFileListFromFile(XFile? value) {
@@ -58,6 +60,7 @@ class ImageCaptureWidget extends StatelessWidget {
                 title,
                 subTitle,
                 isCameraOnly: isCameraOnly,
+                isMultipleImageRequired: isMultipleImageRequired,
                 onImageButtonPressed: (context, imageSource) =>
                     _onImageButtonPressed(context, imageSource!),
                 _showBottomSheet, (index) {
@@ -88,34 +91,32 @@ class ImageCaptureWidget extends StatelessWidget {
   Future<String?> _showBottomSheet(BuildContext context) async {
     List<String> options = [kCamera, kGallery, kPdf];
     String? result = await showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      isDismissible: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius:
-            BorderRadius.vertical(top: Radius.circular(Constants.kPadding14)),
-      ),
-      builder: (context) => DraggableScrollableSheet(
-        initialChildSize: 0.3,
-        minChildSize: 0.2,
-        maxChildSize: 0.9,
-        expand: false,
-        builder: (context, scrollController) => SafeArea(
-            child: FcCaptureOptionsWidget(
-                listOptions: options,
-                onOptionSelection: (option) {
-                  if (option.contains(kPdf)) {
-                    _onPdfCapturePressed();
-                  } else {
-                    imageSource = option.contains(kCamera)
-                        ? ImageSource.camera
-                        : ImageSource.gallery;
-                    _onImageButtonPressed(context, imageSource);
-                  }
-                })
-      ),
-    )
-    );
+        context: context,
+        isScrollControlled: true,
+        isDismissible: true,
+        shape: const RoundedRectangleBorder(
+          borderRadius:
+              BorderRadius.vertical(top: Radius.circular(Constants.kPadding14)),
+        ),
+        builder: (context) => DraggableScrollableSheet(
+              initialChildSize: 0.3,
+              minChildSize: 0.2,
+              maxChildSize: 0.9,
+              expand: false,
+              builder: (context, scrollController) => SafeArea(
+                  child: FcCaptureOptionsWidget(
+                      listOptions: options,
+                      onOptionSelection: (option) {
+                        if (option.contains(kPdf)) {
+                          _onPdfCapturePressed();
+                        } else {
+                          imageSource = option.contains(kCamera)
+                              ? ImageSource.camera
+                              : ImageSource.gallery;
+                          _onImageButtonPressed(context, imageSource);
+                        }
+                      })),
+            ));
 
     return result;
   }
@@ -146,8 +147,7 @@ class ImageCaptureWidget extends StatelessWidget {
 
     if (result != null) {
       File file = File(result.files.single.path!);
-      _setImageFileListFromFile(XFile(file.path,name: basename(file.path)));
-
+      _setImageFileListFromFile(XFile(file.path, name: basename(file.path)));
     } else {
       // User canceled the picker
     }
@@ -159,13 +159,17 @@ class ImageGalleryWidget extends StatelessWidget {
   final String title;
   final String subTitle;
   final bool? isCameraOnly;
+  final bool isMultipleImageRequired;
   final Function(BuildContext, ImageSource? imageSource)? onImageButtonPressed;
   final Function(BuildContext) onCaptureImageCLicked;
   final Function(int index) onImageDeleted;
 
   ImageGalleryWidget(this.imageList, this.title, this.subTitle,
       this.onCaptureImageCLicked, this.onImageDeleted,
-      {super.key, this.isCameraOnly, this.onImageButtonPressed});
+      {super.key,
+      this.isCameraOnly,
+      this.onImageButtonPressed,
+      this.isMultipleImageRequired = true});
 
   @override
   Widget build(BuildContext context) {
@@ -175,6 +179,9 @@ class ImageGalleryWidget extends StatelessWidget {
             ? Card(
                 color: AppColors.primaryWhite,
                 elevation: Constants.kElevation4,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(15.0),
+                ),
                 child: Column(
                   children: [
                     ListTile(
@@ -200,7 +207,11 @@ class ImageGalleryWidget extends StatelessWidget {
                           width: double.infinity,
                           height: double.infinity,
                           fit: BoxFit.cover,
-                          errorBuilder: (context, error, stackTrace) => Icon(FOSIcons.assignment,size: 60, color: AppColors.primaryBlack,),
+                          errorBuilder: (context, error, stackTrace) => Icon(
+                            FOSIcons.assignment,
+                            size: 60,
+                            color: AppColors.primaryBlack,
+                          ),
                         ),
                       ),
                     ),
@@ -272,64 +283,66 @@ class ImageGalleryWidget extends StatelessWidget {
                         ),
                       ));
                 }),
-        SizedBox(
-          height: Constants.kPadding16,
-        ),
-        GestureDetector(
-          onTap: () {
-            if (imageList.length < 4) {
-              if (isCameraOnly!) {
-                onImageButtonPressed!(context, ImageSource.camera);
-              } else {
-                onCaptureImageCLicked(context);
+        if (isMultipleImageRequired)
+          SizedBox(
+            height: Constants.kPadding16,
+          ),
+        if (isMultipleImageRequired)
+          GestureDetector(
+            onTap: () {
+              if (imageList.length < 4) {
+                if (isCameraOnly!) {
+                  onImageButtonPressed!(context, ImageSource.camera);
+                } else {
+                  onCaptureImageCLicked(context);
+                }
               }
-            }
-          },
-          child: imageList.length < 4
-              ? Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.all(Constants.kPadding8),
-                      child: Icon(
-                        FOSIcons.camera_icon,
-                        size: Constants.kPadding18,
-                        color: AppColors.secondaryBlue,
+            },
+            child: imageList.length < 4
+                ? Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.all(Constants.kPadding8),
+                        child: Icon(
+                          FOSIcons.camera_icon,
+                          size: Constants.kPadding18,
+                          color: AppColors.secondaryBlue,
+                        ),
                       ),
-                    ),
-                    Text(
-                      subTitle,
-                      style: TextStyle(
-                          color: Colors.lightBlue,
-                          fontFamily: AppFonts.georamaMedium12.fontFamily,
-                          fontSize: AppFonts.georamaRegular16.fontSize),
-                    )
-                  ],
-                )
-              : Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.all(Constants.kPadding4),
-                      child: Icon(
-                        FOSIcons.error_icon,
-                        size: Constants.kPadding18,
-                        color: AppColors.darkErrorRed,
-                      ),
-                    ),
-                    SizedBox(width: Constants.kPadding8),
-                    Expanded(
-                      child: Text(
-                        kUploadMax4Images,
+                      Text(
+                        subTitle,
                         style: TextStyle(
-                            color: AppColors.darkErrorRed,
+                            color: Colors.lightBlue,
                             fontFamily: AppFonts.georamaMedium12.fontFamily,
                             fontSize: AppFonts.georamaRegular16.fontSize),
+                      )
+                    ],
+                  )
+                : Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.all(Constants.kPadding4),
+                        child: Icon(
+                          FOSIcons.error_icon,
+                          size: Constants.kPadding18,
+                          color: AppColors.darkErrorRed,
+                        ),
                       ),
-                    )
-                  ],
-                ),
-        )
+                      SizedBox(width: Constants.kPadding8),
+                      Expanded(
+                        child: Text(
+                          kUploadMax4Images,
+                          style: TextStyle(
+                              color: AppColors.darkErrorRed,
+                              fontFamily: AppFonts.georamaMedium12.fontFamily,
+                              fontSize: AppFonts.georamaRegular16.fontSize),
+                        ),
+                      )
+                    ],
+                  ),
+          )
       ],
     );
   }

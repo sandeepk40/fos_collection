@@ -1,4 +1,5 @@
 import "package:dls/assets/constants.dart";
+import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
@@ -10,6 +11,8 @@ class TextFieldSearch extends StatefulWidget {
 
   /// A string used for display of the selectable elements
   final String label;
+
+  final String hintText;
 
   /// A controller for an editable text field
   final TextEditingController controller;
@@ -40,6 +43,7 @@ class TextFieldSearch extends StatefulWidget {
     Key? key,
     this.initialList,
     required this.label,
+    required this.hintText,
     required this.controller,
     this.textStyle,
     this.getSelectedValue,
@@ -371,7 +375,11 @@ class _TextFieldSearchState extends State<TextFieldSearch> {
               ,
             ),
           ),
+          hintText: widget.hintText,
           labelStyle: Theme.of(context).textTheme.titleMedium?.copyWith(
+                color: context.getColor(AppColor.primary_dark_grey),
+              ),
+          hintStyle: Theme.of(context).textTheme.titleMedium?.copyWith(
                 color: context.getColor(AppColor.primary_dark_grey),
               ),
           focusedBorder: OutlineInputBorder(
@@ -394,11 +402,13 @@ class _TextFieldSearchState extends State<TextFieldSearch> {
                   context.getColor(AppColor.secondary_blue),
             ),
           ),
-
-          /* suffixIcon: SearchIc(
-            isDropDownOpenedNotifier:
-            isDropDownOpenedNotifier,
-          ),*/
+          suffixIcon: Icon(
+            widget.controller.text.isEmpty
+                ? FOSIcons.search_black
+                : FOSIcons.close,
+            size: Constants.kSize24,
+            color: context.getColor(AppColor.primary_dark_grey),
+          ),
         ),
         onChanged: (String value) {
           // every time we make a change to the input, update the list

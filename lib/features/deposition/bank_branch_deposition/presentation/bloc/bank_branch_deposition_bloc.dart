@@ -1,10 +1,8 @@
 import "dart:async";
-import "dart:math";
-
 import "package:bloc/bloc.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/material.dart";
-import "package:meta/meta.dart";
+import "package:image_picker/image_picker.dart";
 import "package:network/utils/connectivity_info.dart";
 
 import "../../data/repository_imp/bank_branch_deposition_repository_impl.dart";
@@ -23,10 +21,10 @@ class BankBranchDepositionBloc
       {BankBranchDepositionRepository? bankBranchDepositionRepository})
       : super(BankBranchDepositionState(
           key: UniqueKey(),
-          depositionState: BankBranchDepositionStateStatus.initial,
         )) {
     on<SelectPlaceOfDepositEvent>(_selectPlaceOfDeposit);
     on<SearchBankBranchAndCode>(_searchBankBranchAndCode);
+    on<SelectAcknowledgmentSlipEvent>(_selectAcknowledgmentSlipEvent);
 
     this.bankBranchDepositionRepository = bankBranchDepositionRepository ??
         BankBranchDepositionRepositoryImpl(
@@ -56,7 +54,7 @@ class BankBranchDepositionBloc
         await bankBranchDepositionRepository
             .getBankBranchAndCodeListInMasterDb(event.searchString);
     bankBranchDepositionEntity.listBankBranchAndCode = listBankBranchAndCode;
-    debugPrint('Data: $listBankBranchAndCode');
+    debugPrint("Data: $listBankBranchAndCode");
     emit(state.copyWith(
       depositionState: BankBranchDepositionStateStatus.searchBankBranchAndCode,
       bankBranchDepositionEntity: bankBranchDepositionEntity,
@@ -69,5 +67,20 @@ class BankBranchDepositionBloc
     //   isValidIfsc = false;
     // }
     // _checkValidationsAndEmit();
+  }
+
+  FutureOr<void> _selectAcknowledgmentSlipEvent(
+      SelectAcknowledgmentSlipEvent event,
+      Emitter<BankBranchDepositionState> emit) {
+    emit(state.copyWith(
+      depositionState: BankBranchDepositionStateStatus.initial,
+    ));
+    bankBranchDepositionEntity.selectedAcknowledgmentSlipImage =
+        event.selectedAcknowledgmentSlipImage;
+    emit(state.copyWith(
+      depositionState:
+          BankBranchDepositionStateStatus.selectAcknowledgmentSlipImage,
+      bankBranchDepositionEntity: bankBranchDepositionEntity,
+    ));
   }
 }

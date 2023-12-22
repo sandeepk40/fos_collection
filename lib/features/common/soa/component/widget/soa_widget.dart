@@ -2,12 +2,10 @@ import "dart:convert";
 import "dart:typed_data";
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
-import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_inappwebview/flutter_inappwebview.dart";
-import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/utils/date_time_helper.dart";
 import "../bloc/soa_bloc.dart";
 import "../bloc/soa_event.dart";
@@ -37,7 +35,7 @@ class SOAWidget extends StatelessWidget {
                           method: SOAConstants.kPostMethod,
                           body: Uint8List.fromList(
                             utf8.encode(
-                                "${SOAConstants.kContractNoKey}=${contractNo}&${SOAConstants.kEmpcodeKey}=${empCode}&${SOAConstants.kFromDateKey}=${DateTimeHelper.getDateFormatForViewSOA(DateTime.now())}&${SOAConstants.kAppnNoKey}=${SOAConstants.kAppNoValue}&${SOAConstants.kSignatureKey}=${SOAConstants.kAppSignatureValue}"),
+                                "${SOAConstants.kContractNoKey}=${contractNo}&${SOAConstants.kEmpcodeKey}=${empCode}&${SOAConstants.kFromDateKey}=${DateTimeHelper.getDateddMMMyyyyFormat(DateTime.now())}&${SOAConstants.kAppnNoKey}=${SOAConstants.kAppNoValue}&${SOAConstants.kSignatureKey}=${SOAConstants.kAppSignatureValue}"),
                           ),
                           headers: {
                             SOAConstants.kSoaWebRequestHeaderKey:

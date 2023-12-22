@@ -265,10 +265,13 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                             isShowSubmit = state.isSubmitEnable;
                             hpaNo = state.hpaNumberEntity?.hpaNumber;
                             ContactNumberEntity contactNumberEntity;
-                            contactNumberEntity = state.contactEntities
-                                .firstWhere((element) =>
-                                    element.type == kPrimaryNumber);
-                            contactNo = contactNumberEntity.phoneNumber;
+                            if (state.contactEntities.length>0){
+                              contactNumberEntity = state.contactEntities
+                                  .firstWhere((element) =>
+                              element.type == kPrimaryNumber);
+                              contactNo = contactNumberEntity.phoneNumber;
+                            }
+
                             disposition =
                                 state.selectDispositionEntity?.name ?? "";
                             buttonTitle = CommonUtils.getRecordPTPButtonTitle(

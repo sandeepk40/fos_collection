@@ -23,7 +23,7 @@ class DateTimeHelper {
     return formattedDate;
   }
 
-  static String getDateFormatForViewSOA(DateTime? dateTime) {
+  static String getDateddMMMyyyyFormat(DateTime? dateTime) {
     if (dateTime == null) {
       return "";
     }

@@ -16,7 +16,7 @@ abstract class PTPMOMMasterDataApi {
   @GET("api/v1/config/collections")
   Future<PTPMOMConfigCollectionsDataResp> fetchPtpMomCollectionsData();
 
-  @GET("api/v1/payment/get-receipt-numbers")
+  @GET("payment/get-receipt-numbers")
   Future<ReceiptNumberResponseModel> getReceiptNumbers({
     @Query("accountType") String? accountType,
   });

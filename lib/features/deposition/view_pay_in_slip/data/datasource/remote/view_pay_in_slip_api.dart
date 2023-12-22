@@ -7,6 +7,6 @@ part "view_pay_in_slip_api.g.dart";
 abstract class ViewPayInSlipApi {
   factory ViewPayInSlipApi(Dio dio) = _ViewPayInSlipApi;
 
-  @GET("viewpayslips")
+  @GET("payment/payinslips")
   Future<ViewPayInSlipRespModel> fetchViewPayInSlips();
 }

@@ -47,7 +47,7 @@ void main() {
 
   List<ViewPayInSlipEntity> listViewPayInSlipEntity = [
     ViewPayInSlipEntity(
-      payInSlipNo: 75628889423937490,
+      payInSlipNo: "75628889423937490",
       status: ViewPayInSlipType.pending.text,
       statusType: ViewPayInSlipType.pending,
       statusColor: ViewPayInSlipType.pending.color,
@@ -56,7 +56,7 @@ void main() {
       placeOfDeposit: "HDFC - CA - 002323223",
     ),
     ViewPayInSlipEntity(
-      payInSlipNo: 76738889423937877,
+      payInSlipNo: "76738889423937877",
       status: ViewPayInSlipType.completed.text,
       statusType: ViewPayInSlipType.completed,
       statusColor: ViewPayInSlipType.completed.color,
@@ -69,7 +69,7 @@ void main() {
 
   List<ViewPayInSlipEntity> pendingViewPayInSlipEntity = [
     ViewPayInSlipEntity(
-      payInSlipNo: 75628889423937490,
+      payInSlipNo: "75628889423937490",
       status: ViewPayInSlipType.pending.text,
       statusType: ViewPayInSlipType.pending,
       statusColor: ViewPayInSlipType.pending.color,

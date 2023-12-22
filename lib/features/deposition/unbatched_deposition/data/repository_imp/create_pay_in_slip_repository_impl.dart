@@ -32,7 +32,9 @@ class CreatePayInSlipRepositoryImpl extends CreatePayInSlipRepository {
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
           return Result.success(CreatePayInSlipEntity(
-              status: response.status, message: response.data.message ?? ""));
+              status: response.status,
+              message: response.data.message ?? "",
+              payInSlipNo: response.data.payInSlipNo ?? ""));
         case APIStatus.failure:
           return Result.failure(response.errorResponse);
       }

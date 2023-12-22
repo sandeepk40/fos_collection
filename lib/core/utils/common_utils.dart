@@ -1,8 +1,10 @@
 import "dart:convert";
 import "dart:io";
+import "dart:typed_data";
 import "package:flutter/material.dart";
 import "package:fos_collection/core/utils/date_time_helper.dart";
 import "package:storage/storage_manager.dart";
+import "../../features/record_ptp/domain/entities/record_ptp_entity.dart";
 import "../constants/app_constants.dart";
 import "../constants/app_strings.dart";
 import "../../features/record_ptp/presentation/bloc/record_ptp_bloc.dart";
@@ -375,5 +377,20 @@ class CommonUtils {
       default:
         return kSubmit;
     }
+  }
+
+  static double computeTotalOverDueAmount(RecordPtpEntity? recordPtpEntity) {
+    return (double.parse(
+            recordPtpEntity?.allocatedAccountEntity?.currentDemand ?? "")) +
+        (recordPtpEntity?.allocatedAccountEntity?.totalOverdue ?? 0) +
+        (recordPtpEntity?.hpaNumberEntity?.aic ?? 0) +
+        (recordPtpEntity?.hpaNumberEntity?.legalCharges ?? 0) +
+        (recordPtpEntity?.hpaNumberEntity?.chequeReturnCharges ?? 0) +
+        (recordPtpEntity?.hpaNumberEntity?.vehicleReleaseCharges ?? 0) +
+        (recordPtpEntity?.hpaNumberEntity?.cashHandlingCharges ?? 0);
+  }
+
+  static Uint8List convertBase64ToImage(String base64String) {
+    return Base64Decoder().convert(base64String.split(',').last);
   }
 }

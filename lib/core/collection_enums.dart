@@ -50,5 +50,5 @@ enum ViewPayInSlipType {
   created,
   pending,
   completed,
-//  rejected,
+  rejected,
 }

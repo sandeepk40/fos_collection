@@ -2,6 +2,7 @@ import "dart:async";
 import "dart:math";
 
 import "package:bloc/bloc.dart";
+import "package:database/master/tables/bank_master.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/material.dart";
 import "package:meta/meta.dart";
@@ -52,10 +53,13 @@ class BankBranchDepositionBloc
     emit(state.copyWith(
       depositionState: BankBranchDepositionStateStatus.initial,
     ));
-    final List<String> listBankBranchAndCode =
+    final List<BankMasterDB> listBankBranchAndCode =
         await bankBranchDepositionRepository
             .getBankBranchAndCodeListInMasterDb(event.searchString);
-    bankBranchDepositionEntity.listBankBranchAndCode = listBankBranchAndCode;
+
+    bankBranchDepositionEntity.listBankBranchAndCode = listBankBranchAndCode
+        .map((e) => "${e.bankBranch ?? ""} - ${e.bankBranchCode ?? ""}")
+        .toList();
     emit(state.copyWith(
       depositionState: BankBranchDepositionStateStatus.searchBankBranchAndCode,
       bankBranchDepositionEntity: bankBranchDepositionEntity,

@@ -60,7 +60,7 @@ class BankBranchDepositionRepositoryImpl
   }
 
   @override
-  Future<List<String>> getBankBranchAndCodeListInMasterDb(
+  Future<List<BankMasterDB>> getBankBranchAndCodeListInMasterDb(
       String searchString) async {
     try {
       return _masterDatabaseConnector.queryBankBranchAndCodeListInMaster(

@@ -20,7 +20,7 @@ void main() {
   }) {
     return ViewPayInSlipCardWidget(
       viewPayInSlipEntity: ViewPayInSlipEntity(
-        payInSlipNo: 75628889423937490,
+        payInSlipNo: "75628889423937490",
         status: type.text,
         statusType: type,
         statusColor: type.color,

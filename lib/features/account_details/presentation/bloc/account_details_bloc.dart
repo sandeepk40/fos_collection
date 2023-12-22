@@ -147,17 +147,16 @@ class AccountDetailsBloc
       return;
     }
     if (loggedInUserMobileNumber!.isNotEmpty) {
-      final result =
-          await onlineCallRepository.requestOnlineCall(
-              customerNumber: event.customerNumber,
-              agentNumber: loggedInUserMobileNumber);
+      final result = await onlineCallRepository.requestOnlineCall(
+          customerNumber: event.customerNumber,
+          agentNumber: loggedInUserMobileNumber);
       if (result is Success<OnlineCallResponseModel>) {
         emit(AccountDetailsOnlineCallSuccessState(
             onlineCallResponseModel: result.data));
         emit(AccountDetailsCompletedState(
             accountDetailsEntity:
                 accountDetailsEntity ?? AccountDetailsEntity()));
-      } else if(result is Fail) {
+      } else if (result is Fail) {
         emit(AccountDetailsOnlineCallFailureState(kFailedText));
         emit(AccountDetailsCompletedState(
             accountDetailsEntity:
@@ -257,9 +256,22 @@ class AccountDetailsBloc
         accountDetailsEntity: accountDetailsEntity!));
     final Result<PaymentHistoryEntity> result = await paymentHistoryRepository
         .fetchPaymentHistory(hpaNumber: hpaNumber);
+
+    ContactNumberEntity? contactNumberEntity;
+    String contactNo = "";
+    if ((accountDetailsEntity?.borrowerDetailsEntity?.contactNumbers?.length ??
+            0) >
+        0) {
+      contactNumberEntity = accountDetailsEntity
+          ?.borrowerDetailsEntity?.contactNumbers
+          ?.firstWhere((element) => element.type == kPrimaryNumber);
+      contactNo = contactNumberEntity?.phoneNumber ?? "";
+    }
+
     if (result is Success<PaymentHistoryEntity>) {
-      accountDetailsEntity =
-          accountDetailsEntity?.copyWith(paymentHistoryEntity: result.data);
+      accountDetailsEntity = accountDetailsEntity?.copyWith(
+          paymentHistoryEntity:
+              result.data.copyWith(hpaNo: hpaNumber, contactNo: contactNo));
       emit(AccountDetailsCompletedState(
           accountDetailsEntity: accountDetailsEntity!));
     } else if (result is Fail) {

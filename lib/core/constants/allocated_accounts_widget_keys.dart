@@ -15,3 +15,10 @@ class AllocatedAccountsWidgetKeys {
   static final clearAllFilterKey = Key("clear_all_filter_key");
   static final closeFilterKey = Key("close_filter_key");
 }
+
+class ViewPayInSlipWidgetKeys {
+  static final chipFilter = Key("chip_filter");
+  static final loadingIndicator = Key("loading_indicator");
+  static final scaffold = Key("scaffold");
+  static final listview = Key("listview");
+}

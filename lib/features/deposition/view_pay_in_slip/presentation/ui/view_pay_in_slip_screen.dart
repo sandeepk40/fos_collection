@@ -9,11 +9,13 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
+import "../../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
+import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../common/components/chip_filter_list_widget.dart";
 import "../../../pis_details/data/model/pis_details_request_model.dart";
 import "../../../pis_details/presentation/bloc/pis_details_bloc.dart";
@@ -29,7 +31,7 @@ class ViewPayInSlipScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      key: const ValueKey("view_pay_in_slip_screen_scaffold"),
+      key: ViewPayInSlipWidgetKeys.scaffold,
       backgroundColor: context.getColor(AppColor.primary_background_white),
       appBar: AppBarFullScreenWidget(
         titleWidget: Text(
@@ -44,7 +46,12 @@ class ViewPayInSlipScreen extends StatelessWidget {
               popList: [
                 kHelpdesk,
               ],
-              onItemSelected: (value) {})
+              onItemSelected: (value) {
+                collectionGlobalNavigatorKey.currentState
+                    ?.push(MaterialPageRoute(builder: (context) {
+                  return RaiseATicketScreen();
+                }));
+              })
         ],
         leadingIcon: IconButton(
           icon: Icon(
@@ -67,7 +74,7 @@ class ViewPayInSlipScreen extends StatelessWidget {
                 left: Constants.kPadding10,
                 bottom: Constants.kPadding10),
             child: CustomChipFilterListWidget(
-              key: const ValueKey("view_pay_in_slip_screen_chip_filter"),
+              key: ViewPayInSlipWidgetKeys.chipFilter,
               onChipSelectionCallback: (val) {
                 //TODO: show list depending on pay in slip type (val)
                 BlocProvider.of<ViewPayInSlipBloc>(context).add(
@@ -77,7 +84,9 @@ class ViewPayInSlipScreen extends StatelessWidget {
                 );
               },
               defaultSelection: ViewPayInSlipType.all.text,
+              // Remove where condition if you want rejected pay in slips in the list
               chipFilterOption: ViewPayInSlipType.values
+                  .where((element) => element != ViewPayInSlipType.rejected)
                   .map((e) => e.name.capitalize())
                   .toList(),
             ),
@@ -95,13 +104,12 @@ class ViewPayInSlipScreen extends StatelessWidget {
               builder: (context, state) {
                 if (state is ViewPayInSlipInitialState) {
                   return CustomLoadingIndicator(
-                    key: const ValueKey(
-                        "view_pay_in_slip_screen_loading_indicator"),
+                    key: ViewPayInSlipWidgetKeys.loadingIndicator,
                   );
                 } else if (state is ViewPayInSlipLoadedState) {
                   if (state.viewPayInSlips.isNotEmpty) {
                     return ListView.builder(
-                      key: const ValueKey("view_pay_in_slip_screen_listview"),
+                      key: ViewPayInSlipWidgetKeys.listview,
                       itemCount: state.viewPayInSlips.length,
                       itemBuilder: (BuildContext context, int index) {
                         return ViewPayInSlipCardWidget(
@@ -116,11 +124,9 @@ class ViewPayInSlipScreen extends StatelessWidget {
                                         GetPISDetailsEvent(
                                           pisDetailsRequestModel:
                                               PISDetailsRequestModel(
-                                            payInSlipNo: state
-                                                .viewPayInSlips[index]
-                                                .payInSlipNo
-                                                .toString(),
-                                          ),
+                                                  payInSlipNo: state
+                                                      .viewPayInSlips[index]
+                                                      .payInSlipNo),
                                         ),
                                       ),
                                     child: PISDetailsScreen(
@@ -135,16 +141,10 @@ class ViewPayInSlipScreen extends StatelessWidget {
                       },
                     );
                   } else {
-                    return const NoDataFoundWidget(
-                      noDataWidgetKey:
-                          const ValueKey("view_pay_in_slip_screen_nodatafound"),
-                    );
+                    return NoDataFoundWidget();
                   }
                 } else {
-                  return NoDataFoundWidget(
-                    noDataWidgetKey:
-                        const ValueKey("view_pay_in_slip_screen_nodatafound"),
-                  );
+                  return NoDataFoundWidget();
                 }
               },
             ),

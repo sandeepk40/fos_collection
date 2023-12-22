@@ -23,7 +23,7 @@ class ViewPayInSlipEntity with EquatableMixin {
     this.reason,
   });
 
-  final int payInSlipNo;
+  final String payInSlipNo;
   final String status;
   final ViewPayInSlipType statusType;
   final Color statusColor;

@@ -1,5 +1,6 @@
 import "dart:convert";
 import "dart:io";
+import "dart:typed_data";
 import "package:flutter/material.dart";
 import "package:fos_collection/core/utils/date_time_helper.dart";
 import "package:storage/storage_manager.dart";
@@ -378,13 +379,17 @@ class CommonUtils {
     }
   }
 
-  static double computeTotalOverDueAmount(RecordPtpEntity? recordPtpEntity){
-    return (recordPtpEntity?.hpaNumberEntity?.currentDemand  ?? 0) +
+  static double computeTotalOverDueAmount(RecordPtpEntity? recordPtpEntity) {
+    return (recordPtpEntity?.hpaNumberEntity?.currentDemand ?? 0) +
         (recordPtpEntity?.hpaNumberEntity?.overdueDemand ?? 0) +
         (recordPtpEntity?.hpaNumberEntity?.aic ?? 0) +
-        (recordPtpEntity?.hpaNumberEntity?.legalCharges  ?? 0) +
-        (recordPtpEntity?.hpaNumberEntity?.chequeReturnCharges  ?? 0) +
-        (recordPtpEntity?.hpaNumberEntity?.vehicleReleaseCharges  ?? 0) +
+        (recordPtpEntity?.hpaNumberEntity?.legalCharges ?? 0) +
+        (recordPtpEntity?.hpaNumberEntity?.chequeReturnCharges ?? 0) +
+        (recordPtpEntity?.hpaNumberEntity?.vehicleReleaseCharges ?? 0) +
         (recordPtpEntity?.hpaNumberEntity?.cashHandlingCharges ?? 0);
+  }
+
+  static Uint8List convertBase64ToImage(String base64String) {
+    return Base64Decoder().convert(base64String.split(',').last);
   }
 }

@@ -460,7 +460,10 @@ const String kStatus = "Status";
 const String kTotalAmount = "Total amount";
 const String kBank = "Bank";
 const String kReason = "Reason";
-
+const String kOk = "Ok";
+const String kAcknowledgmentSlip = "Acknowledgment slip";
+const String kReceipts = "Receipts";
+const String kPayInSlipDetail = "Pay-In Slip Detail";
 const String kConfirm = "Confirm";
 const String kTotalReceipts = "Total receipts";
 const String kReceiptAmount = "Receipt amount";
@@ -471,6 +474,7 @@ const String kViewAllPayInSlips = "View all Pay-in Slips";
 const String kHelpdesk = "Helpdesk";
 const String kSuccess = "success";
 const String kDepositPayInSlip = "Deposit pay-in slip";
+
 const String kPaymentReciptGeneratedTitle =
     "Payment receipt generated and MOM recorded successfully";
 const String kRaiseATicket = "Raise a ticket";
@@ -512,4 +516,18 @@ const String kTIFFMime = "image/tiff";
 const String kPDFMime = "application/pdf";
 const String kDeleteDialog = "Do you want to delete this item?";
 const String kTicketRaised = "Your ticket has been raised successfully";
+
+const String kBankBranchDepositionTitle = "Bank/Branch Deposition";
+const String kPayInSlipNumber = "Pay-In slip no.";
+const String kPayInSlipAmount = "Pay-In slip amount.";
+const String kTotalNumberOfReceipts = "Total no. of receipts";
+const String kPlaceOfDeposit = "Place of Deposit";
+const String kMFFSLBranch = "MMFSL Branch";
+const String kBankAccount = "Bank account";
+const String kAcknowledgementSlip = "Acknowledgment slip";
+const String kEnsureAmountAndSlipIsCorrectInfo =
+    "Ensure the pay-in slip amount and acknowledgement slip is Correct";
+const String kAcknowledgementSlipTooltip =
+    "Acceptable file formats: .pdf, .jpeg, .png, .tiff. Maximum size per image: 2 MB";
+
 const String kTicketId = "Ticket ID: ";

@@ -33,7 +33,7 @@ Map<String, dynamic> _$ViewPayInSlipRespModelToJson(
 ViewPayInSlipDataResp _$ViewPayInSlipDataRespFromJson(
         Map<String, dynamic> json) =>
     ViewPayInSlipDataResp(
-      viewPayInSlips: (json['payinslips'] as List<dynamic>?)
+      viewPayInSlips: (json['payInSlips'] as List<dynamic>?)
               ?.map(
                   (e) => ViewPayInSlipModel.fromJson(e as Map<String, dynamic>))
               .toList() ??
@@ -43,12 +43,12 @@ ViewPayInSlipDataResp _$ViewPayInSlipDataRespFromJson(
 Map<String, dynamic> _$ViewPayInSlipDataRespToJson(
         ViewPayInSlipDataResp instance) =>
     <String, dynamic>{
-      'payinslips': instance.viewPayInSlips,
+      'payInSlips': instance.viewPayInSlips,
     };
 
 ViewPayInSlipModel _$ViewPayInSlipModelFromJson(Map<String, dynamic> json) =>
     ViewPayInSlipModel(
-      payInSlipNo: json['payInSlipNo'] as int? ?? 0,
+      payInSlipNo: json['payInSlipNo'] as String? ?? '',
       status: json['status'] as String? ?? '',
       totalAmount: (json['totalAmount'] as num?)?.toDouble() ?? 0.0,
       pisCreationDate: json['pisCreationDate'] as String? ?? '',

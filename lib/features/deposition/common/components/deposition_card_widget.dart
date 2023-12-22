@@ -3,8 +3,8 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
-import "../../../../../../core/constants/app_strings.dart";
-import "../../../domain/entities/unbatched_payment_entity.dart";
+import '../../../../core/constants/app_strings.dart';
+import '../../unbatched_deposition/domain/entities/unbatched_payment_entity.dart';
 
 class DepositionCardWidget extends StatelessWidget {
   final ReceiptDataEntity? receiptDataEntity;

@@ -36,7 +36,7 @@ void main() {
   group("View Pay In Slips", () {
     ViewPayInSlipRespModel getViewPayInSlipRespModel() {
       ViewPayInSlipModel viewPayInSlipModel = ViewPayInSlipModel(
-        payInSlipNo: 75628889423937490,
+        payInSlipNo: "75628889423937490",
         status: "Created",
         totalAmount: 75000,
         pisCreationDate: "24 May 2023",

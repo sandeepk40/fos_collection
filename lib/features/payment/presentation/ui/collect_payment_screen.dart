@@ -115,6 +115,16 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
     );
   }
 
+  double computeTotalOverDueAmount(RecordPtpEntity? recordPtpEntity){
+    return (recordPtpEntity?.hpaNumberEntity?.currentDemand  ?? 0) +
+        (recordPtpEntity?.hpaNumberEntity?.overdueDemand ?? 0) +
+        (recordPtpEntity?.hpaNumberEntity?.aic ?? 0) +
+        (recordPtpEntity?.hpaNumberEntity?.legalCharges  ?? 0) +
+        (recordPtpEntity?.hpaNumberEntity?.chequeReturnCharges  ?? 0) +
+        (recordPtpEntity?.hpaNumberEntity?.vehicleReleaseCharges  ?? 0) +
+        (recordPtpEntity?.hpaNumberEntity?.cashHandlingCharges ?? 0);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -167,8 +177,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
             }
           },
           builder: (context, state) {
-            overdueAmountController.text = state.paymentEntity?.recordPtpEntity
-                    .hpaNumberEntity?.overdueDemand?.toString() ??
+            overdueAmountController.text = computeTotalOverDueAmount(state.paymentEntity?.recordPtpEntity).toString() ??
                 "0";
             notesAndCoinsCollectController.text =
                 "${state.paymentEntity?.totalNoteAndCoins ?? 0}";
@@ -226,9 +235,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                     hintText: "",
                                     textEditingController:
                                     overdueAmountController,
-                                    inputText: state.paymentEntity?.recordPtpEntity
-                                        .hpaNumberEntity?.overdueDemand.toString() ??
-                                        "",
+                                    inputText: computeTotalOverDueAmount(state.paymentEntity?.recordPtpEntity).toString(),
                                     readOnly: true,
                                     editEnabled: false,
                                     trailingIcon: Icon(

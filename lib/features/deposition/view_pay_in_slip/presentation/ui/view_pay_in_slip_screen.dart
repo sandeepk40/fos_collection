@@ -124,11 +124,9 @@ class ViewPayInSlipScreen extends StatelessWidget {
                                         GetPISDetailsEvent(
                                           pisDetailsRequestModel:
                                               PISDetailsRequestModel(
-                                            payInSlipNo: state
-                                                .viewPayInSlips[index]
-                                                .payInSlipNo
-                                                .toString(),
-                                          ),
+                                                  payInSlipNo: state
+                                                      .viewPayInSlips[index]
+                                                      .payInSlipNo),
                                         ),
                                       ),
                                     child: PISDetailsScreen(

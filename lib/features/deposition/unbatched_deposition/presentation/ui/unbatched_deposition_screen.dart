@@ -15,13 +15,14 @@ import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
+import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../bank_branch_deposition/presentation/bloc/bank_branch_deposition_bloc.dart";
 import "../../../bank_branch_deposition/presentation/ui/bank_branch_deposition_screen.dart";
 import "../../../common/components/chip_filter_list_widget.dart";
 import "../../../view_pay_in_slip/presentation/bloc/view_pay_in_slip_bloc.dart";
 import "../../../view_pay_in_slip/presentation/ui/view_pay_in_slip_screen.dart";
-import '../../../common/components/deposition_card_widget.dart';
+import "../../../common/components/deposition_card_widget.dart";
 import "../../data/model/create_pay_in_slip_request_model.dart";
 import "../../domain/entities/create_pay_in_slip_entity.dart";
 import "../../domain/entities/unbatched_payment_entity.dart";
@@ -50,25 +51,30 @@ class UnBatchedDepositionScreen extends StatelessWidget {
               key: GlobalKey(),
               popList: [kViewAllPayInSlips, kHelpdesk],
               onItemSelected: (value) {
-                //TODO: redirect to page according to item
-                //TODO: uncomment this code for drop3 (COL-140)
-                if (value == 0) {
-                  collectionGlobalNavigatorKey.currentState
-                      ?.push(MaterialPageRoute(builder: (context) {
-                    return BlocProvider(
-                      create: (context) =>
-                          ViewPayInSlipBloc()..add(GetViewPaySlipEvent()),
-                      child: ViewPayInSlipScreen(),
+                switch (value) {
+                  case 0:
+                    collectionGlobalNavigatorKey.currentState?.push(
+                      MaterialPageRoute(
+                        builder: (context) {
+                          return BlocProvider(
+                            create: (context) =>
+                                ViewPayInSlipBloc()..add(GetViewPaySlipEvent()),
+                            child: ViewPayInSlipScreen(),
+                          );
+                        },
+                      ),
                     );
-                  }));
-                } else {
-                  collectionGlobalNavigatorKey.currentState
-                      ?.push(MaterialPageRoute(builder: (context) {
-                    return BlocProvider(
-                      create: (context) => BankBranchDepositionBloc(),
-                      child: BankBranchDepositionScreen(),
+                    break;
+
+                  case 1:
+                    collectionGlobalNavigatorKey.currentState?.push(
+                      MaterialPageRoute(
+                        builder: (context) {
+                          return RaiseATicketScreen();
+                        },
+                      ),
                     );
-                  }));
+                    break;
                 }
               })
         ],
@@ -91,8 +97,15 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                     primaryButtonTitle: kViewAllPayInSlips,
                     isColumnButton: true,
                     onPrimaryButtonClick: () {
-                      //TODO: on click of deposite pay in slip
+                      //TODO: on click of deposite pay in slip COL-468 add required parameters
                       Navigator.pop(context);
+                      collectionGlobalNavigatorKey.currentState
+                          ?.push(MaterialPageRoute(builder: (context) {
+                        return BlocProvider(
+                          create: (context) => BankBranchDepositionBloc(),
+                          child: BankBranchDepositionScreen(),
+                        );
+                      }));
                     },
                     onSecondaryButtonClick: () {
                       Navigator.pop(context);

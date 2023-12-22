@@ -52,6 +52,9 @@ class PISData {
   @JsonKey(name: "imgSlip", defaultValue: "")
   late String? imgSlip;
 
+  @JsonKey(name: "imgSlipName", defaultValue: "")
+  late String? imgSlipName;
+
   @JsonKey(name: "receiptDetails", defaultValue: [])
   List<ReceiptDetails>? receiptDetails;
 
@@ -60,6 +63,7 @@ class PISData {
       this.status,
       this.totalAmount,
       this.imgSlip,
+      this.imgSlipName,
       this.paymentMode,
       this.pisCreationDate,
       this.placeOfDeposit,

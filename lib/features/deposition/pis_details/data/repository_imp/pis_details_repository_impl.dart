@@ -47,6 +47,7 @@ class PISDetailsRepositoryImpl extends PISDetailsRepository {
         pisCreationDate: pisDetailsData?.pisCreationDate,
         payInSlipNo: pisDetailsData?.payInSlipNo,
         imgSlip: pisDetailsData?.imgSlip,
+        imgSlipName: pisDetailsData?.imgSlipName,
         totalAmount: pisDetailsData?.totalAmount,
         paymentMode: pisDetailsData?.paymentMode,
         status: pisDetailsData?.status,

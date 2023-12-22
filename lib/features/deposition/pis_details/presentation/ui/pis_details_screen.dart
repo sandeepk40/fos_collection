@@ -179,7 +179,7 @@ class PISDetailsScreen extends StatelessWidget {
                                                   fontWeight: FontWeight.w600),
                                           children: <TextSpan>[
                                             TextSpan(
-                                              text: "$kStar",
+                                              text: kStar,
                                               style: Theme.of(context)
                                                   .textTheme
                                                   .labelMedium
@@ -212,8 +212,10 @@ class PISDetailsScreen extends StatelessWidget {
                                     height: Constants.kSize128,
                                     child: ClipRRect(
                                       borderRadius: BorderRadius.circular(4),
-                                      child: Image.network(
-                                        "https://th.bing.com/th/id/R.b46ab657e8d8ac19a6febd2a800f75d1?rik=OHMRkhqyJqBFlg&riu=http%3a%2f%2fwww.ricoh-imaging.co.jp%2fenglish%2fproducts%2fxg-1%2fex%2fimg%2fex-pic07.jpg&ehk=j38QJyEs1kWfA%2bnQbxutVjeIh5dxS%2bxPVCJ%2brc2M3Zw%3d&risl=1&pid=ImgRaw&r=0",
+                                      child: Image.memory(
+                                        CommonUtils.convertBase64ToImage(
+                                            state.pisDetailsEntity?.imgSlip ??
+                                                ""),
                                         width: double.infinity,
                                         height: double.infinity,
                                         fit: BoxFit.cover,
@@ -224,7 +226,9 @@ class PISDetailsScreen extends StatelessWidget {
                                   Padding(
                                     padding: const EdgeInsets.only(
                                         left: Constants.kSize12),
-                                    child: Text("Img.123...png",
+                                    //TODO: update img name one api will ready
+                                    child: Text(
+                                        "${state.pisDetailsEntity?.imgSlipName}",
                                         style: Theme.of(context)
                                             .textTheme
                                             .bodySmall),

@@ -1,3 +1,5 @@
+import "package:dls/assets/app_asset.dart";
+import "package:dls/assets/app_asset_context_extension.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
@@ -215,14 +217,24 @@ class PISDetailsScreen extends StatelessWidget {
                                     height: Constants.kSize128,
                                     child: ClipRRect(
                                       borderRadius: BorderRadius.circular(4),
-                                      child: Image.memory(
-                                        CommonUtils.convertBase64ToImage(
-                                            state.pisDetailsEntity?.imgSlip ??
-                                                ""),
-                                        width: double.infinity,
-                                        height: double.infinity,
-                                        fit: BoxFit.cover,
-                                      ),
+                                      child: state.pisDetailsEntity?.imgSlip !=
+                                                  null ||
+                                              state.pisDetailsEntity!.imgSlip!
+                                                  .isNotEmpty
+                                          ? Image.memory(
+                                              CommonUtils.convertBase64ToImage(
+                                                  state.pisDetailsEntity
+                                                          ?.imgSlip ??
+                                                      ""),
+                                              width: double.infinity,
+                                              height: double.infinity,
+                                              fit: BoxFit.cover,
+                                            )
+                                          : Image.asset(
+                                              context.getAsset(
+                                                  AppAsset.no_data_found_img),
+                                              package: "dls",
+                                            ),
                                     ),
                                   ),
                                   const SizedBox(height: Constants.kSize15),

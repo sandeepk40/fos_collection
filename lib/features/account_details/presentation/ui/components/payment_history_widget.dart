@@ -67,12 +67,8 @@ class PaymentHistoryWidget extends StatelessWidget {
       return;
     }
     Navigator.push(context, MaterialPageRoute(builder: (context) {
-      return MultiBlocProvider(
-        providers: [
-          BlocProvider<SOABloc>(
-            create: (BuildContext context) => SOABloc(),
-          ),
-        ],
+      return BlocProvider<SOABloc>(
+        create: (BuildContext context) => SOABloc(),
         child: ViewSOAScreen(
           contractNo: paymentHistoryEntity?.hpaNo,
           empCode: paymentHistoryEntity?.contactNo,

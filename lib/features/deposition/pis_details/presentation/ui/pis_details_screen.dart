@@ -11,10 +11,13 @@ import "package:flutter_bloc/flutter_bloc.dart";
 
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
+import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
+import "../../../bank_branch_deposition/presentation/bloc/bank_branch_deposition_bloc.dart";
+import "../../../bank_branch_deposition/presentation/ui/bank_branch_deposition_screen.dart";
 import "../../../common/components/deposition_card_widget.dart";
 import "../../../view_pay_in_slip/domain/entities/view_pay_in_slip_entity.dart";
 import "../bloc/pis_details_bloc.dart";
@@ -275,7 +278,13 @@ class PISDetailsScreen extends StatelessWidget {
                       title: kDepositPayInSlip,
                       width: Constants.kSize150,
                       onButtonPress: () {
-                        //TODO: COL-468
+                        collectionGlobalNavigatorKey.currentState
+                            ?.push(MaterialPageRoute(builder: (context) {
+                          return BlocProvider(
+                            create: (context) => BankBranchDepositionBloc(),
+                            child: BankBranchDepositionScreen(),
+                          );
+                        }));
                       },
                     ),
                 ],

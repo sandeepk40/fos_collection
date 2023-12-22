@@ -4,6 +4,7 @@ part of "helpdesk_create_ticket_bloc.dart";
 enum HelpDeskCreateTicketStatus {
   success,
   popScreen,
+  loading,
   none,
 }
 

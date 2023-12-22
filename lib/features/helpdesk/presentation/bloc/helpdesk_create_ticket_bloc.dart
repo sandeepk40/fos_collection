@@ -98,35 +98,42 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
   Future<void> _onSuccessPopDismiss(
       OnSuccessPopDismiss event, Emitter<HelpDeskLoadedState> emit) async {
     count = kPopScreenFlag;
+    data.ticketId ="";
     emit(state.copyWith(data: data, state_key: ValueKey(count),status: HelpDeskCreateTicketStatus.popScreen));
   }
 
   Future<void> _submitEvent(
       OnSubmitEvent event, Emitter<HelpDeskLoadedState> emit) async {
-    var attachment = [];
-    for (var file in data.files) {
-      attachment.add(await imageToBase64(file));
-    }
-    if(loggedInUserEmail?.isNotEmpty == true){
-      var request = HelpdeskCreateTicketRequestModel(
-          email: loggedInUserEmail ?? "",
-          application_name: "FOS_APP",
-          sub_category_1: data.selectedIssue,
-          sub_category_2: data.selectedSubIssue,
-          brief_description: data.comments ?? "None",
-          attachments: attachment );
-      final Result<HelpdeskCreateTicketResponseModel> resultCreateTicket = await repository.createTicket(request);
-      if (resultCreateTicket is Success<HelpdeskCreateTicketResponseModel>) {
-        handleCreateTicketSuccess(
-            emit, resultCreateTicket as HelpdeskCreateTicketResponseModel);
-      } else if (resultCreateTicket is Fail) {
-        handleCreateTicketFailure(emit, resultCreateTicket as Fail);
+    count = Random().nextInt(90) + 10;
+    emit(state.copyWith(data: data, state_key: ValueKey(count),status: HelpDeskCreateTicketStatus.loading));
+    var attachment;
+      if(data.files.isNotEmpty) {
+        attachment = [];
+        for (var file in data.files) {
+          attachment.add(await imageToBase64(file));
+        }
       }
-    } else {
-      handleCreateTicketFailure(emit, Fail(ErrorResponse("user_email_error",<String>['FOS APP lacks information- email'])));
-    }
 
-  }
+      if(loggedInUserEmail?.isNotEmpty == true){
+        var request = HelpdeskCreateTicketRequestModel(
+            email: loggedInUserEmail ?? "",
+            applicationName: "FOS APP",
+            subCategory1: data.selectedIssue,
+            subCategory2: data.selectedSubIssue,
+            briefDescription: data.comments ?? "None",
+            attachments: attachment );
+        print(jsonEncode(request.toJson()));
+        final Result<HelpdeskCreateTicketResponseModel> resultCreateTicket = await repository.createTicket(request);
+        if (resultCreateTicket is Success<HelpdeskCreateTicketResponseModel>) {
+          handleCreateTicketSuccess(
+              emit, resultCreateTicket.data as HelpdeskCreateTicketResponseModel);
+        } else if (resultCreateTicket is Fail) {
+          handleCreateTicketFailure(emit, resultCreateTicket as Fail);
+        }
+      } else {
+        handleCreateTicketFailure(emit, Fail(ErrorResponse("user_email_error",<String>['FOS APP lacks information- email'])));
+      }
+    }
 
   Future<void> _addDataForIssueList() async {
     var value = IssueSubIssueData(issueName: kIssueType1, subIssues: [

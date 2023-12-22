@@ -103,7 +103,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
               }
             },
             builder: (context, state) {
-              if (state is HelpDeskLoadedState) {
+              if (state is HelpDeskLoadedState && state.status != HelpDeskCreateTicketStatus.loading) {
                 return Padding(
                   padding: const EdgeInsets.all(16.0),
                   child: Column(
@@ -246,6 +246,16 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                     ],
                   ),
                 );
+              } else if(state is HelpDeskLoadedState && state.status == HelpDeskCreateTicketStatus.loading){
+                return Positioned.fill(
+                  child: Container(
+                    height: double.infinity,
+                    padding: const EdgeInsets.all(Constants.kSize24),
+                    child: const Center(
+                      child: CircularProgressIndicator(),
+                    ),
+                  ),
+                );
               } else {
                 return Positioned.fill(
                   child: Center(
@@ -291,13 +301,20 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
               )),
           primaryButtonTitle: getTranslated(context, "ok_text"),
           onPrimaryButtonClick: () {
-            context.read<HelpDeskBloc>().add(OnSuccessPopDismiss());
+            //context.read<HelpDeskBloc>().add(OnSuccessPopDismiss());
+            _navigateToPreviousScreen();
             Navigator.pop(context);
           },
         );
       },
       barrierDismissible: false,
     );
+  }
+
+  void _navigateToPreviousScreen(){
+    Future.delayed(const Duration(milliseconds: 100), () {
+      Navigator.pop(context);
+    });
   }
 
 }

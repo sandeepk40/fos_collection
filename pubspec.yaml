@@ -42,9 +42,6 @@ dependencies:
   flutter_inappwebview: ^5.8.0
   flutter_pdfview: ^1.2.7
 
-dependency_overrides:
-  pdf_thumbnail:
-
 dev_dependencies:
   golden_toolkit: 0.15.0
   flutter_test:

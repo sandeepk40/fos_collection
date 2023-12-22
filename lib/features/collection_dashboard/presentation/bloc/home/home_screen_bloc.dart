@@ -113,6 +113,7 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
       UserInfoEntity? userInfoEntity}) async {
     //TODO - moved to Singleton class
     loggedInUserMobileNumber = userInfoEntity?.userDataEntity?.mobileNo;
+    loggedInUserEmail = userInfoEntity?.userDataEntity?.mailId;
     emit(state.copyWith(
         listAccounts: listAccounts,
         isSearched: isSearchEnabled,

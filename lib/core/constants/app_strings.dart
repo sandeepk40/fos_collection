@@ -471,7 +471,6 @@ const String kViewAllPayInSlips = "View all Pay-in Slips";
 const String kHelpdesk = "Helpdesk";
 const String kSuccess = "success";
 const String kDepositPayInSlip = "Deposit pay-in slip";
-
 const String kPaymentReciptGeneratedTitle =
     "Payment receipt generated and MOM recorded successfully";
 const String kRaiseATicket = "Raise a ticket";

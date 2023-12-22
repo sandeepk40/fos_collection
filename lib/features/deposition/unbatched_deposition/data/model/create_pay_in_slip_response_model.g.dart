@@ -29,8 +29,10 @@ Map<String, dynamic> _$CreatePayInSlipResponseModelToJson(
 
 Data _$DataFromJson(Map<String, dynamic> json) => Data(
       message: json['message'] as String? ?? '',
+      payInSlipNo: json['payInSlipNo'] as String? ?? '',
     );
 
 Map<String, dynamic> _$DataToJson(Data instance) => <String, dynamic>{
       'message': instance.message,
+      'payInSlipNo': instance.payInSlipNo,
     };

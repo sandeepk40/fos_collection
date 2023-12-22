@@ -1,6 +1,7 @@
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
+import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
@@ -50,16 +51,20 @@ class ViewPayInSlipRepositoryImpl extends ViewPayInSlipRepository {
         .map(
           (viewPayInSlip) => ViewPayInSlipEntity(
             payInSlipNo: viewPayInSlip.payInSlipNo,
-            status: viewPayInSlip.status,
-            statusType: CommonUtils.getViewPayInSlipType(viewPayInSlip.status),
-            statusColor:
-                CommonUtils.getViewPayInSlipType(viewPayInSlip.status).color,
+            status: viewPayInSlip.status.capitalizeWithLowercase(),
+            statusType: CommonUtils.getViewPayInSlipType(
+                viewPayInSlip.status.capitalizeWithLowercase()),
+            statusColor: CommonUtils.getViewPayInSlipType(
+                    viewPayInSlip.status.capitalizeWithLowercase())
+                .color,
             totalAmount: viewPayInSlip.totalAmount ?? 0.0,
             pisCreationDate: viewPayInSlip.pisCreationDate ?? "",
             placeOfDeposit: viewPayInSlip.placeOfDeposit ?? "",
             reason: viewPayInSlip.reason ?? "",
           ),
         )
+        // Remove where condition if you want rejected pay in slips in the list
+        .where((element) => element.statusType != ViewPayInSlipType.rejected)
         .toList();
   }
 }

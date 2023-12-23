@@ -377,7 +377,6 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
               create: (context) => RecordPtpBloc()
                 ..add(GetAllocatedAccountEvent(
                     hpaNumber: hpaNumberEntity.hpaNumber)),
-              //RecordPtpBloc(hpaNumberSearchEntity: hpaNumberEntity),
               child: RecordPtpScreen(),
             );
           }));
@@ -393,9 +392,6 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
               ..add(GetAllocatedAccountEvent(
                   isCollectPaymentStatus: true,
                   hpaNumber: hpaNumberEntity.hpaNumber)),
-            /*RecordPtpBloc(
-                hpaNumberSearchEntity: hpaNumberEntity,
-                isCollectPaymentStatus: true),*/
             child: RecordPtpScreen(),
           );
         }));
@@ -409,9 +405,6 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
               ..add(GetAllocatedAccountEvent(
                   isSendPaymentLinkStatus: true,
                   hpaNumber: hpaNumberEntity.hpaNumber)),
-            /*RecordPtpBloc(
-                hpaNumberSearchEntity: hpaNumberEntity,
-                isSendPaymentLinkStatus: true),*/
             child: RecordPtpScreen(),
           );
         }));

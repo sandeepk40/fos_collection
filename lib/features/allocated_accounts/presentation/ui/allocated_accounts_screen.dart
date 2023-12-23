@@ -23,6 +23,7 @@ import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../allocated_accounts_constants.dart";
 import "../../domain/entities/allocated_account_entity.dart";
 import "../bloc/allocated_accounts_bloc.dart";
+import "allocated_accounts_actions.dart";
 import "components/allocated_account_card.dart";
 import "components/chip_filter_widget.dart";
 import "../../../widgets/offline_widget.dart";
@@ -30,24 +31,25 @@ import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 
-
 class AllocatedAccountsPage extends StatelessWidget {
-  const AllocatedAccountsPage({super.key});
+  const AllocatedAccountsPage({this.allocatedAccountsActions});
+  final AllocatedAccountsActions? allocatedAccountsActions;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: BlocProvider(
         create: (context) => AllocatedAccountsBloc(),
-        child: const AllocatedAccountsView(),
+        child: AllocatedAccountsView(
+            allocatedAccountsActions: allocatedAccountsActions),
       ),
     );
   }
 }
 
 class AllocatedAccountsView extends StatefulWidget {
-  const AllocatedAccountsView({super.key});
-
+  AllocatedAccountsView({this.allocatedAccountsActions});
+  final AllocatedAccountsActions? allocatedAccountsActions;
   @override
   State<AllocatedAccountsView> createState() => _AllocatedAccountsViewState();
 }
@@ -126,8 +128,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
         AllocatedAccountsWithFilterDataState>(listener: (context, state) {
       if (state.status == AllocatedAccountsStatus.failure ||
           state.status == AllocatedAccountsStatus.callFailure) {
-        context.showSnackBarView(
-            state.message ?? kFailedText);
+        context.showSnackBarView(state.message ?? kFailedText);
       }
       if (state.status == AllocatedAccountsStatus.noDataFound ||
           state.status == AllocatedAccountsStatus.callApiSuccess) {
@@ -170,17 +171,15 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                                 isSearchWidgetEnabled: true));
                       },
                     ),
-              kebabMenuButton(key: GlobalKey(),
+              kebabMenuButton(
+                  key: AllocatedAccountsWidgetKeys.accountKebabMenuKey,
                   popList: [kRaise_a_Ticket, kAddContactNumber, kAdd_Address],
                   onItemSelected: (onItemSelected) {
                     switch (onItemSelected) {
                       case 0:
                         {
-                          collectionGlobalNavigatorKey.currentState?.push(
-                              MaterialPageRoute(
-                                  builder: (context) {
-                                    return RaiseATicketScreen();
-                                  }));
+                          widget.allocatedAccountsActions
+                              ?.onHelpDeskKebabMenuTap();
                         }
                     }
                   }),
@@ -200,7 +199,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                       .add(GetAllocatedAccountsEvent());
                 } else {
                   //Handle Back and reload list
-                  Navigator.pop(context);
+                  widget.allocatedAccountsActions?.onBackTap(context);
                 }
               },
             ),
@@ -270,9 +269,12 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                       : (state.listAccounts.isNotEmpty)
                           ? Expanded(
                               child: AllocatedAccountsListWidget(
-                                  listAccounts: state.listAccounts,
-                                  scrollController: _scrollController,
-                                  loadMore: state.loadMore),
+                                listAccounts: state.listAccounts,
+                                scrollController: _scrollController,
+                                loadMore: state.loadMore,
+                                allocatedAccountsActions:
+                                    widget.allocatedAccountsActions,
+                              ),
                             )
                           : (state.status ==
                                   AllocatedAccountsStatus.searchStarted)
@@ -333,12 +335,14 @@ class AllocatedAccountsListWidget extends StatelessWidget {
   final List<AllocatedAccountEntity> listAccounts;
   final ScrollController scrollController;
   final bool loadMore;
+  final AllocatedAccountsActions? allocatedAccountsActions;
 
   const AllocatedAccountsListWidget(
       {super.key,
       required this.listAccounts,
       required this.scrollController,
-      required this.loadMore});
+      required this.loadMore,
+      this.allocatedAccountsActions});
 
   @override
   Widget build(BuildContext context) {
@@ -364,15 +368,9 @@ class AllocatedAccountsListWidget extends StatelessWidget {
             riskRatingText: listAccounts[index].riskRatingText,
             riskRatingColor: listAccounts[index].riskRatingColor!,
             onTapCard: () {
-              collectionGlobalNavigatorKey.currentState?.push(MaterialPageRoute(
-                  settings: RouteSettings(name: AppRouteNames.accountDetails),
-                  builder: (context) {
-                    return AccountDetailsScreen(
-                      hpaNumber: listAccounts[index].loanAccountNumber,
-                      contactNumbers:
-                          listAccounts[index].contactNumberList ?? [],
-                    );
-                  }));
+              allocatedAccountsActions?.onCardTap(
+                  listAccounts[index].loanAccountNumber,
+                  listAccounts[index].contactNumberList);
             },
             onCallIconTap: () {
               if (listAccounts[index].contactNumberList != null) {

@@ -10,8 +10,13 @@ import "package:fos_collection/features/allocated_accounts/data/repository_imp/o
 import "package:fos_collection/features/allocated_accounts/presentation/bloc/allocated_accounts_bloc.dart";
 import "package:fos_collection/features/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
 import "package:fos_collection/features/allocated_accounts/presentation/ui/components/chip_filter_widget.dart";
+import "package:mocktail/mocktail.dart";
 import "../../../../common/testable_widget_wrapper.dart";
 import "../../../mock_data/mock_allocated_accounts_remote_data_source.dart";
+
+class MockNavigatorObserver extends Mock implements NavigatorObserver {}
+
+class MockBuildContext extends Mock implements BuildContext {}
 
 void main() {
   late AllocatedAccountsFiltersRemoteDataSource filterApi;
@@ -19,9 +24,15 @@ void main() {
   late MockAllocatedAccountsFiltersDbDataSource mockFiltersDbDataSource;
   late MockOnlineCallApi mockOnlineCallApi;
   late OnlineCallRepositoryImpl onlineCallRepositoryImpl;
+  late MockAllocatedAccountsActions mockActions;
+  late MockNavigatorObserver mockNavigatorObserver;
+  late MockBuildContext mockBuildContext;
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
+    mockActions = MockAllocatedAccountsActions();
+    mockNavigatorObserver = MockNavigatorObserver();
+    mockBuildContext = MockBuildContext();
     WidgetsFlutterBinding.ensureInitialized();
     filterApi = MockAllocatedAccountsFiltersRemoteDataSource();
     mockFiltersDbDataSource = MockAllocatedAccountsFiltersDbDataSource();
@@ -51,7 +62,7 @@ void main() {
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
         create: (_) => accountsBloc,
-        child: const AllocatedAccountsView(),
+        child:  AllocatedAccountsView(allocatedAccountsActions: mockActions),
       ),
     );
     await tester.pumpWidget(widget);
@@ -59,6 +70,20 @@ void main() {
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
 
     //ChipFilterWidget
+    expect(find.byType(ChipFilterWidget), findsWidgets);
+
+    final cardKey = find.byKey(AllocatedAccountsWidgetKeys.accountCardKey).first;
+    expect(cardKey,findsOneWidget);
+    //tap on card
+    await tester.tap(cardKey);
+    await tester.pumpAndSettle();
+    expect(find.byType(ChipFilterWidget), findsWidgets);
+   //TODO verify(mockNavigatorObserver.didPush(any, any).called(1);
+        //Check kebab menu
+    final kebabMenuKey = find.byKey(AllocatedAccountsWidgetKeys.accountKebabMenuKey).first;
+    expect(kebabMenuKey,findsOneWidget);
+    await tester.tap(kebabMenuKey);
+    await tester.pumpAndSettle();
     expect(find.byType(ChipFilterWidget), findsWidgets);
   });
   testWidgets("Allocated Accounts - Listing Page with No Data",
@@ -79,7 +104,7 @@ void main() {
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
         create: (_) => accountsBloc,
-        child: const AllocatedAccountsView(),
+        child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
       ),
     );
     await tester.pumpWidget(widget);
@@ -105,7 +130,7 @@ void main() {
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
         create: (_) => accountsBloc,
-        child: const AllocatedAccountsView(),
+        child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
       ),
     );
     await tester.pumpWidget(widget);
@@ -148,7 +173,7 @@ void main() {
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
         create: (_) => accountsBloc,
-        child: const AllocatedAccountsView(),
+        child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
       ),
     );
     await tester.pumpWidget(widget);
@@ -212,7 +237,7 @@ void main() {
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
         create: (_) => accountsBloc,
-        child: const AllocatedAccountsView(),
+        child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
       ),
     );
     await tester.pumpWidget(widget);
@@ -254,7 +279,7 @@ void main() {
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
         create: (_) => accountsBloc,
-        child: const AllocatedAccountsView(),
+        child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
       ),
     );
     await tester.pumpWidget(widget);
@@ -284,7 +309,7 @@ void main() {
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
         create: (_) => accountsBloc,
-        child: const AllocatedAccountsView(),
+        child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
       ),
     );
     await tester.pumpWidget(widget);
@@ -315,7 +340,7 @@ void main() {
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
         create: (_) => accountsBloc,
-        child: const AllocatedAccountsView(),
+        child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
       ),
     );
     await tester.pumpWidget(widget);
@@ -382,7 +407,7 @@ void main() {
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
         create: (_) => accountsBloc,
-        child: const AllocatedAccountsView(),
+        child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
       ),
     );
     await tester.pumpWidget(widget);
@@ -454,7 +479,7 @@ void main() {
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
         create: (_) => accountsBloc,
-        child: const AllocatedAccountsView(),
+        child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
       ),
     );
     await tester.pumpWidget(widget);
@@ -494,7 +519,7 @@ void main() {
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
         create: (_) => accountsBloc,
-        child: const AllocatedAccountsView(),
+        child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
       ),
     );
     await tester.pumpWidget(widget);
@@ -566,7 +591,7 @@ void main() {
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
         create: (_) => accountsBloc,
-        child: const AllocatedAccountsView(),
+        child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
       ),
     );
     await tester.pumpWidget(widget);

@@ -50,7 +50,7 @@ class CollectionDashboardBloc
       }
       emit(state.copyWith(
           status: CollectionDashboardStatus.loading,
-          toastMessage: IsolateOutboundSyncManager.shared.isStartSync
+          message: IsolateOutboundSyncManager.shared.isStartSync
               ? kOutboundSynchronizationInProgressMsg
               : null));
       await IsolateOutboundSyncManager.shared.executeOutbound();

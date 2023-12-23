@@ -12,14 +12,14 @@ class CollectionDashboardDataState extends CollectionDashboardState {
     CollectionDashboardStatus? status,
     String? errorMessage,
     bool? isOffline,
-    String? toastMessage,
+    String? message,
   }) {
     return CollectionDashboardDataState(
       tabIndex: tabIndex ?? this.tabIndex,
       status: status ?? this.status,
       errorMessage: errorMessage ?? this.errorMessage,
       isOffline: isOffline ?? this.isOffline,
-      toastMessage: toastMessage,
+      toastMessage: message,
     );
   }
 

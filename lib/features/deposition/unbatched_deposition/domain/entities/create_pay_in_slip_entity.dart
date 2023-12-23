@@ -4,15 +4,19 @@ class CreatePayInSlipEntity extends Equatable {
   CreatePayInSlipEntity copyWith({
     String? status,
     String? message,
+    String? payInSlipNo,
   }) {
     return CreatePayInSlipEntity(
-        status: status ?? this.status, message: message ?? this.message);
+        status: status ?? this.status,
+        message: message ?? this.message,
+        payInSlipNo: payInSlipNo ?? this.payInSlipNo);
   }
 
   final String status;
   final String? message;
-  CreatePayInSlipEntity({required this.status, this.message});
+  final String? payInSlipNo;
+  CreatePayInSlipEntity({required this.status, this.message, this.payInSlipNo});
 
   @override
-  List<Object?> get props => [status, message];
+  List<Object?> get props => [status, message, payInSlipNo];
 }

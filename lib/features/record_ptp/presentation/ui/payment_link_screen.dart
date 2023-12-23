@@ -33,6 +33,7 @@ import "components/fc_text_field_widget.dart";
 
 class PaymentLinkScreen extends StatelessWidget {
   PaymentLinkScreen({super.key});
+
   TextEditingController overdueAmountController = TextEditingController();
 
   @override
@@ -273,6 +274,7 @@ class PaymentLinkScreen extends StatelessWidget {
 
 class OverDueDetailWidget extends StatelessWidget {
   RecordPtpEntity? recordPtpEntity;
+
   OverDueDetailWidget({super.key, required this.recordPtpEntity});
 
   @override
@@ -362,6 +364,7 @@ class OverDueDetailWidget extends StatelessWidget {
 class OverDueDetailKeyValueWidget extends StatelessWidget {
   const OverDueDetailKeyValueWidget(
       {super.key, this.keyString, this.valueString});
+
   final String? keyString;
   final String? valueString;
 

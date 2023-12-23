@@ -329,8 +329,9 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                           );
                                         } else if (disposition ==
                                             kCollectPayment) {
-                                          Navigator.push(
-                                            context,
+                                          collectionGlobalNavigatorKey
+                                              .currentState
+                                              ?.push(
                                             MaterialPageRoute(
                                               builder: (context) =>
                                                   BlocProvider(
@@ -807,6 +808,7 @@ class PTPDateWidget extends StatelessWidget {
 
 class PTPFollowUpDateCalenderWidget extends StatelessWidget {
   const PTPFollowUpDateCalenderWidget({super.key, required this.state});
+
   final RecordPtpDataState state;
 
   @override

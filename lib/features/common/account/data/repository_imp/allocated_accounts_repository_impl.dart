@@ -1,17 +1,19 @@
-import "../../../../core/collection_enums.dart";
-import "../../../../core/extensions/enum_extensions.dart";
-import "../../../../core/utils/common_utils.dart";
-import "../../../../core/utils/date_time_helper.dart";
-import '../../../../core/entity/contact_number_entity.dart';
-import "../../allocated_accounts_constants.dart";
+import "../../../../../core/collection_enums.dart";
+import "../../../../../core/entity/contact_number_entity.dart";
+import "../../../../../core/extensions/enum_extensions.dart";
+import "../../../../../core/utils/common_utils.dart";
+import "../../../../../core/utils/date_time_helper.dart";
+import "../../../../../network/network_service.dart";
+import "../../../../allocated_accounts/allocated_accounts_constants.dart";
+
+import "../../../../data_sync/inbound/data/models/allocated_account_db.dart";
+import "../../domain/entities/contact_address_entity.dart";
 import "../datasource/local/allocated_accounts_db_datasource.dart";
 import "../datasource/remote/allocated_account_api.dart";
 import "../model/allocated_account_resp_model.dart";
 import "../../domain/entities/allocated_account_entity.dart";
 import "../../domain/entities/allocated_account_request_entity.dart";
 import "../../domain/repositories/allocated_accounts_repository.dart";
-import '../../../data_sync/inbound/data/models/allocated_account_db.dart';
-import "../../../../network/network_service.dart";
 import "package:intl/intl.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
@@ -100,6 +102,15 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
     }
   }
 
+  AllocatedAccountEntity? fetchAccountForSelectedHPA(String? hpaNumber) {
+    List<AllocatedAccountDB> account = accountListingDbDataSource
+        .fetchAccountListing(1, AllocatedAccountsConstants.kPageSize, {},
+            searchText: hpaNumber);
+    List<AllocatedAccountEntity> accountListEntity =
+        mapAccountListingOfflineEntity(account);
+    return accountListEntity.isNotEmpty ? accountListEntity.first : null;
+  }
+
   List<AllocatedAccountEntity> mapAccountListingOfflineEntity(
       List<AllocatedAccountDB> accountListing) {
     return accountListing
@@ -109,8 +120,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             accountName:
                 '${account.firstName.toString()} ${(account.middleName ?? "")} ${account.lastName}',
             amount: CommonUtils.formatAmountWithCommas(account.amount),
-            currentDemand:
-                CommonUtils.formatAmountWithCommas(account.currentDemand ?? 0),
+            currentDemand: account.currentDemand,
             riskType: CommonUtils.getRiskType(account.riskRating),
             dDate: account.dDate != null
                 ? DateFormat(DateTimeHelper.dateFormat_ddMMMyyyy)
@@ -147,9 +157,9 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                   ),
                 )
                 .toList(),
-            contactAddressList: account.contactAddressDBList
+            addressEntity: account.contactAddressDBList
                 .map(
-                  (e) => ContactAddressEntity(
+                  (e) => AddressEntity(
                       primaryBorrowerAddressId: e.primaryBorrowerAddressId,
                       primaryBorrowerAddressType: e.primaryBorrowerAddressType,
                       addressLine1: e.addressLine1,
@@ -181,8 +191,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                     : account.overdueDemand != null
                         ? account.overdueDemand ?? 0
                         : 0),
-            currentDemand:
-                CommonUtils.formatAmountWithCommas(account.currentDemand ?? 0),
+            currentDemand: account.currentDemand,
             riskType: CommonUtils.getRiskType(account.riskRating ?? ""),
             dDate: (account.accountStatus == CaseType.DL.name)
                 ? account.disposalLossDate != null

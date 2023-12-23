@@ -18,6 +18,25 @@ class RecordPtpHpaSearchEvent extends RecordPtpEvent {
   List<Object?> get props => [accountDetailsRequestModel];
 }
 
+class GetAllocatedAccountEvent extends RecordPtpEvent {
+  final AllocatedAccountDataEntity? allocatedAccountDataEntity;
+  final bool? isSendPaymentLinkStatus;
+  final bool? isCollectPaymentStatus;
+  final String? hpaNumber;
+  const GetAllocatedAccountEvent(
+      {this.allocatedAccountDataEntity,
+      this.hpaNumber,
+      this.isSendPaymentLinkStatus,
+      this.isCollectPaymentStatus});
+  @override
+  List<Object?> get props => [
+        allocatedAccountDataEntity,
+        hpaNumber,
+        isSendPaymentLinkStatus,
+        isCollectPaymentStatus
+      ];
+}
+
 class RecordPtpFieldChangeEvent extends RecordPtpEvent {
   final RecordPtpFieldSelect? selectField;
   final String? selectModeOfContact;
@@ -28,8 +47,8 @@ class RecordPtpFieldChangeEvent extends RecordPtpEvent {
   final DateTime? date;
   final String? calenderDate;
   final String? time;
-  final ContactAddressEntity? selectAddressEntity;
-  final ContactNumberEntity? selectContactEntity;
+  final int? selectedAddressIndex;
+  final int? selectedContactNumberIndex;
   final String? comments;
   final String? mentionText;
   final String? selectHaveSeenOption;
@@ -52,8 +71,6 @@ class RecordPtpFieldChangeEvent extends RecordPtpEvent {
     this.amount,
     this.date,
     this.time,
-    this.selectAddressEntity,
-    this.selectContactEntity,
     this.comments,
     this.mentionText,
     this.selectHaveSeenOption,
@@ -69,6 +86,8 @@ class RecordPtpFieldChangeEvent extends RecordPtpEvent {
     this.selectedDeathCertificateImages,
     this.isSupervisorVisit,
     this.calenderDate,
+    this.selectedAddressIndex,
+    this.selectedContactNumberIndex,
   });
 
   @override
@@ -80,8 +99,6 @@ class RecordPtpFieldChangeEvent extends RecordPtpEvent {
         amount,
         date,
         time,
-        selectAddressEntity,
-        selectContactEntity,
         comments,
         mentionText,
         selectHaveSeenOption,
@@ -98,6 +115,8 @@ class RecordPtpFieldChangeEvent extends RecordPtpEvent {
         selectedDeathCertificateImages,
         isSupervisorVisit,
         calenderDate,
+        selectedAddressIndex,
+        selectedContactNumberIndex,
       ];
 }
 

@@ -301,13 +301,13 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                   },
                                 ),
                                 if ((state.showInfoView ?? false) &&
-                                    (double.parse(state
+                                    (state
                                                 .paymentEntity
                                                 ?.recordPtpEntity
-                                                ?.hpaNumberEntity
-                                                ?.overDueAmount ??
-                                            "0") >
-                                        0)) ...[
+                                                .allocatedAccountEntity
+                                                ?.totalOverdue ??
+                                            0) >
+                                        0) ...[
                                   OverDueDetailWidget(
                                       recordPtpEntity:
                                           state.paymentEntity?.recordPtpEntity),
@@ -924,7 +924,7 @@ class ContactNumberWidget extends StatelessWidget {
       builder: (context) {
         return FcContactMobileWidget(
           listContactEntity: listContactsEntity,
-          onTapContactItem: (contactNumberEntity) {
+          onTapContactItem: (contactNumberEntity, selectedIndex) {
             buildContext.read<CollectPaymentBloc>().add(
                   CollectPaymentFieldChangeEvent(
                     selectField: CollectPaymentEnum.contact,

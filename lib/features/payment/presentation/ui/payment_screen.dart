@@ -9,19 +9,21 @@ import "package:dls/widgets/buttons/outlined_buttons/outlined_button_widget.dart
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
+import "../../../../core/collection_enums.dart";
 import "../../../../core/components/search_widget_component.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_route.dart";
+import "../../../../core/utils/common_utils.dart";
 import "../../../account_details/presentation/ui/accounts_details_screen.dart";
 import "../../../allocated_accounts/presentation/ui/components/allocated_account_card.dart";
+import "../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../hpa_search/domain/entities/hpa_search_entity.dart";
 import "../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../../record_ptp/presentation/ui/record_ptp_screen.dart";
 
 class PaymentScreen extends StatelessWidget {
-  HpaSearchAccountEntity hpaSearchEntity;
-
-  PaymentScreen({required this.hpaSearchEntity});
+  AllocatedAccountEntity allocatedAccountEntity;
+  PaymentScreen({required this.allocatedAccountEntity});
 
   @override
   Widget build(BuildContext context) {
@@ -62,7 +64,7 @@ class PaymentScreen extends StatelessWidget {
         children: [
           SearchWidgetComponent(
             isDisbaleSearch: true,
-            hpaNumber: hpaSearchEntity.loanAccountNumber,
+            hpaNumber: allocatedAccountEntity.loanAccountNumber,
             hint: kSelectHpa,
             label: kHpa,
             isOutLinedSearchBox: true,
@@ -75,25 +77,29 @@ class PaymentScreen extends StatelessWidget {
                     child: Column(
                   children: [
                     AllocatedAccountCard(
-                      accountName: hpaSearchEntity.accountName,
-                      loanAccountNumber: hpaSearchEntity.loanAccountNumber,
-                      amount: hpaSearchEntity.amount,
-                      currentDemand: hpaSearchEntity.currentDemand,
-                      riskType: hpaSearchEntity.riskType,
-                      dDate: hpaSearchEntity.dDate,
-                      ccReferred: hpaSearchEntity.ccReferred,
-                      openingDPD: hpaSearchEntity.openingDPD,
-                      currentDPD: hpaSearchEntity.currentDPD,
-                      lastEmiDate: hpaSearchEntity.lastEmiDate,
-                      caseType: hpaSearchEntity.caseType,
-                      riskRatingText: hpaSearchEntity.riskRatingText,
-                      riskRatingColor: hpaSearchEntity.riskRatingColor,
+                      accountName: allocatedAccountEntity.accountName,
+                      loanAccountNumber:
+                          allocatedAccountEntity.loanAccountNumber,
+                      amount: allocatedAccountEntity.amount,
+                      currentDemand: CommonUtils.formatAmountWithCommas(
+                          allocatedAccountEntity.currentDemand ?? 0),
+                      riskType: allocatedAccountEntity.riskType,
+                      dDate: allocatedAccountEntity.dDate,
+                      ccReferred: allocatedAccountEntity.ccReferred,
+                      openingDPD: allocatedAccountEntity.openingDPD,
+                      currentDPD: allocatedAccountEntity.currentDPD,
+                      lastEmiDate: allocatedAccountEntity.lastEmiDate,
+                      caseType: allocatedAccountEntity.caseType ?? CaseType.PD,
+                      riskRatingText: allocatedAccountEntity.riskRatingText,
+                      riskRatingColor: allocatedAccountEntity.riskRatingColor ??
+                          context.getColor(AppColor.primary_red),
                       onTapCard: () {
-                        if (hpaSearchEntity.allocatedUser == true) {
+                        if (allocatedAccountEntity.allocatedUser == true) {
                           collectionGlobalNavigatorKey.currentState
                               ?.push(MaterialPageRoute(builder: (context) {
                             return AccountDetailsScreen(
-                              hpaNumber: hpaSearchEntity.loanAccountNumber,
+                              hpaNumber:
+                                  allocatedAccountEntity.loanAccountNumber,
                               contactNumbers: [],
                             );
                           }));
@@ -139,10 +145,11 @@ class PaymentScreen extends StatelessWidget {
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {
       return BlocProvider(
-        create: (context) => RecordPtpBloc(
-            prefilledHpaNumber: hpaSearchEntity.loanAccountNumber,
-            isSendPaymentLinkStatus: isSendPayment,
-            isCollectPaymentStatus: isCollectPayment),
+        create: (context) => RecordPtpBloc()
+          ..add(GetAllocatedAccountEvent(
+              hpaNumber: allocatedAccountEntity.loanAccountNumber,
+              isSendPaymentLinkStatus: isSendPayment,
+              isCollectPaymentStatus: isCollectPayment)),
         child: RecordPtpScreen(),
       );
     }));

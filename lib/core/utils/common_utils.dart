@@ -380,13 +380,17 @@ class CommonUtils {
   }
 
   static double computeTotalOverDueAmount(RecordPtpEntity? recordPtpEntity) {
-    return (recordPtpEntity?.hpaNumberEntity?.currentDemand ?? 0) +
-        (recordPtpEntity?.hpaNumberEntity?.overdueDemand ?? 0) +
-        (recordPtpEntity?.hpaNumberEntity?.aic ?? 0) +
-        (recordPtpEntity?.hpaNumberEntity?.legalCharges ?? 0) +
-        (recordPtpEntity?.hpaNumberEntity?.chequeReturnCharges ?? 0) +
-        (recordPtpEntity?.hpaNumberEntity?.vehicleReleaseCharges ?? 0) +
-        (recordPtpEntity?.hpaNumberEntity?.cashHandlingCharges ?? 0);
+    try {
+      return (recordPtpEntity?.allocatedAccountEntity?.currentDemand ?? 0) +
+          (recordPtpEntity?.allocatedAccountEntity?.totalOverdue ?? 0) +
+          (recordPtpEntity?.hpaNumberEntity?.aic ?? 0) +
+          (recordPtpEntity?.hpaNumberEntity?.legalCharges ?? 0) +
+          (recordPtpEntity?.hpaNumberEntity?.chequeReturnCharges ?? 0) +
+          (recordPtpEntity?.hpaNumberEntity?.vehicleReleaseCharges ?? 0) +
+          (recordPtpEntity?.hpaNumberEntity?.cashHandlingCharges ?? 0);
+    } catch (error) {
+      return 0;
+    }
   }
 
   static Uint8List convertBase64ToImage(String base64String) {

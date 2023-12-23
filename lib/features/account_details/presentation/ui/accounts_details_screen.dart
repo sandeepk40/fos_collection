@@ -115,17 +115,17 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         centerTitle: false,
         automaticallyImplyLeading: false,
         trailingIcons: <Widget>[
-          kebabMenuButton(key: GlobalKey(),
+          kebabMenuButton(
+              key: GlobalKey(),
               popList: [kRaise_a_Ticket, kAddContactNumber, kAdd_Address],
               onItemSelected: (onItemSelected) {
                 switch (onItemSelected) {
                   case 0:
                     {
-                      collectionGlobalNavigatorKey.currentState?.push(
-                          MaterialPageRoute(
-                              builder: (context) {
-                                return RaiseATicketScreen();
-                              }));
+                      collectionGlobalNavigatorKey.currentState
+                          ?.push(MaterialPageRoute(builder: (context) {
+                        return RaiseATicketScreen();
+                      }));
                     }
                 }
               }),
@@ -374,8 +374,10 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
           return collectionGlobalNavigatorKey.currentState
               ?.push(MaterialPageRoute(builder: (context) {
             return BlocProvider(
-              create: (context) =>
-                  RecordPtpBloc(hpaNumberSearchEntity: hpaNumberEntity),
+              create: (context) => RecordPtpBloc()
+                ..add(GetAllocatedAccountEvent(
+                    hpaNumber: hpaNumberEntity.hpaNumber)),
+              //RecordPtpBloc(hpaNumberSearchEntity: hpaNumberEntity),
               child: RecordPtpScreen(),
             );
           }));
@@ -387,9 +389,13 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         return collectionGlobalNavigatorKey.currentState
             ?.push(MaterialPageRoute(builder: (context) {
           return BlocProvider(
-            create: (context) => RecordPtpBloc(
+            create: (context) => RecordPtpBloc()
+              ..add(GetAllocatedAccountEvent(
+                  isCollectPaymentStatus: true,
+                  hpaNumber: hpaNumberEntity.hpaNumber)),
+            /*RecordPtpBloc(
                 hpaNumberSearchEntity: hpaNumberEntity,
-                isCollectPaymentStatus: true),
+                isCollectPaymentStatus: true),*/
             child: RecordPtpScreen(),
           );
         }));
@@ -399,9 +405,13 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         return collectionGlobalNavigatorKey.currentState
             ?.push(MaterialPageRoute(builder: (context) {
           return BlocProvider(
-            create: (context) => RecordPtpBloc(
+            create: (context) => RecordPtpBloc()
+              ..add(GetAllocatedAccountEvent(
+                  isSendPaymentLinkStatus: true,
+                  hpaNumber: hpaNumberEntity.hpaNumber)),
+            /*RecordPtpBloc(
                 hpaNumberSearchEntity: hpaNumberEntity,
-                isSendPaymentLinkStatus: true),
+                isSendPaymentLinkStatus: true),*/
             child: RecordPtpScreen(),
           );
         }));

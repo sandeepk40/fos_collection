@@ -1,4 +1,6 @@
 import "package:equatable/equatable.dart";
+import "../../../common/account/domain/entities/allocated_account_entity.dart";
+import "../../../common/account/domain/entities/contact_address_entity.dart";
 import "../../../payment/domain/entities/transaction_type_entity.dart";
 import "record_ptp_enums.dart";
 import "package:image_picker/image_picker.dart";
@@ -9,11 +11,11 @@ import "../../../../core/utils/date_time_helper.dart";
 import "../../../data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "record_ptp_hpa_search_entity.dart";
 import "../../../../core/constants/app_strings.dart";
-import "../../../account_details/domain/entities/contact_address_entity.dart";
 import "../../../../core/entity/contact_number_entity.dart";
 
 class RecordPtpEntity with EquatableMixin {
   RecordPtpHpaSearchEntity? hpaNumberEntity;
+  AllocatedAccountEntity? allocatedAccountEntity;
 
   List<String> modeOfContact = [];
   String? selectModeOfContact;
@@ -40,8 +42,8 @@ class RecordPtpEntity with EquatableMixin {
   List<ConfigurationsDataCommonEntity> proofOfVisitEntities = [];
   ConfigurationsDataCommonEntity? selectProofOfVisitEntity;
 
-  List<ContactAddressEntity> addressEntities = [];
-  ContactAddressEntity? selectAddressEntity;
+  List<AddressEntity> addressEntities = [];
+  AddressEntity? selectAddressEntity;
 
   List<ContactNumberEntity> contactEntities = [];
   ContactNumberEntity? selectContactEntity;
@@ -64,6 +66,11 @@ class RecordPtpEntity with EquatableMixin {
   bool? isSendPaymentLinkStatus;
   bool? isCollectPaymentStatus;
   bool? isModeOfContactEnable;
+  int? selectedAddressIndex = -1;
+  int? selectedPhoneIndex = -1;
+  String? contactNumberText = "";
+  String? contactAddressText = "";
+  String? contactFullAddress = "";
 
   @override
   List<Object?> get props => [
@@ -104,7 +111,11 @@ class RecordPtpEntity with EquatableMixin {
         isSendPaymentLinkStatus,
         isCollectPaymentStatus,
         isModeOfContactEnable,
-        transactionType
+        transactionType,
+        selectedAddressIndex,
+        selectedPhoneIndex,
+        contactNumberText,
+        contactAddressText,
       ];
 
   RecordPtpWhichForm? whichFormCase() {
@@ -204,14 +215,23 @@ class RecordPtpEntity with EquatableMixin {
   Map<String, dynamic> toJson() {
     RecordPtpWhichForm? whichCase = whichFormCase();
     Map<String, dynamic> data = {
-      "hpaNo": hpaNumberEntity?.hpaNumber ?? "",
+      "hpaNo": allocatedAccountEntity?.loanAccountNumber ?? "",
       "contactMode": selectModeOfContact.toString().toUpperCase(),
       "disposition": selectDispositionEntity?.name ?? "",
       "actionCode": selectDispositionEntity?.actionCode ?? "",
-      "customerEmail": hpaNumberEntity?.customerEmail?.trim() ?? "",
-      "clusterId": hpaNumberEntity?.clusterId?.trim() ?? "",
-      "customerName": hpaNumberEntity?.customerName?.trim() ?? "",
     };
+    if (comments != null) {
+      data["comments"] = comments;
+    }
+    if (allocatedAccountEntity?.customerEmail != null) {
+      data["customerEmail"] = allocatedAccountEntity?.customerEmail?.trim();
+    }
+    if (allocatedAccountEntity?.clusterId != null) {
+      data["clusterId"] = allocatedAccountEntity?.clusterId;
+    }
+    if (allocatedAccountEntity?.customerName != null) {
+      data["customerName"] = allocatedAccountEntity?.customerName?.trim();
+    }
     if (selectModeOfContact == kVisit) {
       data["longitude"] = longitude.toString();
       data["latitude"] = latitude.toString();
@@ -221,13 +241,11 @@ class RecordPtpEntity with EquatableMixin {
         data["ptpAmount"] = amount?.toDouble();
         data["ptpDate"] = DateTimeHelper.changeDateFormatRecordPtp(date);
         data["time"] = time;
-        data["address"] = selectAddressEntity?.address().toString();
-        data["comments"] = comments ?? "";
+        data["address"] = contactFullAddress;
         break;
       case RecordPtpWhichForm.promiseToPayWalkInBranchCall:
         data["ptpAmount"] = amount?.toDouble();
         data["ptpDate"] = DateTimeHelper.changeDateFormatRecordPtp(date);
-        data["comments"] = comments ?? "";
         break;
       case RecordPtpWhichForm.followupCall:
         if (hpaNumberEntity?.lineOfBusiness == kBFE) {
@@ -235,16 +253,14 @@ class RecordPtpEntity with EquatableMixin {
         } else {
           data["followUpDate"] = DateTimeHelper.changeDateFormatRecordPtp(date);
         }
-        data["comments"] = comments ?? "";
-        data["contactNo"] = selectContactEntity?.phoneNumber;
+        data["contactNo"] = contactNumberText;
         break;
       case RecordPtpWhichForm.promiseToPayVisit:
         data["personContacted"] = selectPersonContactedEntity?.name ?? "";
         data["ptpAmount"] = amount?.toDouble();
         data["ptpDate"] = DateTimeHelper.changeDateFormatRecordPtp(date);
         data["time"] = time;
-        data["address"] = selectAddressEntity?.address().toString();
-        data["comments"] = comments ?? "";
+        data["address"] = contactFullAddress;
         data["isVehicleSeen"] =
             selectedVehicleSeenOption == kYes ? true : false;
         if (selectedVehicleSeenOption == kYes) {
@@ -260,7 +276,6 @@ class RecordPtpEntity with EquatableMixin {
         data["personContacted"] = selectPersonContactedEntity?.name ?? "";
         data["ptpAmount"] = amount?.toDouble();
         data["ptpDate"] = DateTimeHelper.changeDateFormatRecordPtp(date);
-        data["comments"] = comments ?? "";
         data["isVehicleSeen"] =
             selectedVehicleSeenOption == kYes ? true : false;
         if (selectedVehicleSeenOption == kYes) {
@@ -274,13 +289,12 @@ class RecordPtpEntity with EquatableMixin {
         break;
       case RecordPtpWhichForm.followupVisit:
         data["personContacted"] = selectPersonContactedEntity?.name ?? "";
-        data["address"] = selectAddressEntity?.address().toString();
+        data["address"] = contactFullAddress;
         if (hpaNumberEntity?.lineOfBusiness == kBFE) {
           data["followUpDate"] = calenderDate?.replaceAll('/', '-');
         } else {
           data["followUpDate"] = DateTimeHelper.changeDateFormatRecordPtp(date);
         }
-        data["comments"] = comments ?? "";
         data["isVehicleSeen"] =
             selectedVehicleSeenOption == kYes ? true : false;
         if (selectedVehicleSeenOption == kYes) {
@@ -295,13 +309,11 @@ class RecordPtpEntity with EquatableMixin {
       case RecordPtpWhichForm.willNotPayCall:
         data["subDisposition"] = selectSubDispositionEntity?.name ?? "";
         data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
-        data["comments"] = comments ?? "";
         break;
       case RecordPtpWhichForm.willNotPayVisit:
         data["subDisposition"] = selectSubDispositionEntity?.name ?? "";
         data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
         data["personContacted"] = selectPersonContactedEntity?.name ?? "";
-        data["comments"] = comments ?? "";
         data["isVehicleSeen"] =
             selectedVehicleSeenOption == kYes ? true : false;
         data["isInsuranceClaimSeen"] =
@@ -332,7 +344,6 @@ class RecordPtpEntity with EquatableMixin {
       case RecordPtpWhichForm.canNotPayCall:
         data["subDisposition"] = selectSubDispositionEntity?.name ?? "";
         data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
-        data["comments"] = comments ?? "";
         if (selectSubDispositionEntity?.name == kCustomerExpired) {
           if (selectedDeathCertificateImages.isNotEmpty) {
             data["deathCertificateImage"] = CommonUtils.convertImagesToBase64(
@@ -344,7 +355,6 @@ class RecordPtpEntity with EquatableMixin {
         data["subDisposition"] = selectSubDispositionEntity?.name ?? "";
         data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
         data["personContacted"] = selectPersonContactedEntity?.name ?? "";
-        data["comments"] = comments ?? "";
         data["isVehicleSeen"] =
             selectedVehicleSeenOption == kYes ? true : false;
         data["isInsuranceClaimSeen"] =
@@ -381,15 +391,13 @@ class RecordPtpEntity with EquatableMixin {
       case RecordPtpWhichForm.customerNonContactableCall:
         data["subDisposition"] = selectSubDispositionEntity?.name ?? "";
         data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
-        data["contactNo"] = selectContactEntity?.phoneNumber;
-        data["comments"] = comments ?? "";
+        data["contactNo"] = contactNumberText;
         break;
       case RecordPtpWhichForm.customerNonContactableVisit:
         data["personContacted"] = selectPersonContactedEntity?.name ?? "";
         data["subDisposition"] = selectSubDispositionEntity?.name ?? "";
         data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
-        data["address"] = selectAddressEntity?.address().toString();
-        data["comments"] = comments ?? "";
+        data["address"] = contactFullAddress;
         if (selectSubDispositionEntity?.name == kDoorLocked) {
           data["visitTypeProof"] = selectProofOfVisitEntity?.name ?? "";
           if (selectProofOfVisitEntity?.name == kOther) {
@@ -425,13 +433,11 @@ class RecordPtpEntity with EquatableMixin {
       case RecordPtpWhichForm.paymentDoneByCustomerCall:
         data["subDisposition"] = selectSubDispositionEntity?.name ?? "";
         data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
-        data["comments"] = comments ?? "";
         break;
       case RecordPtpWhichForm.paymentDoneByCustomerVisit:
         data["personContacted"] = selectPersonContactedEntity?.name ?? "";
         data["subDisposition"] = selectSubDispositionEntity?.name ?? "";
         data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
-        data["comments"] = comments ?? "";
         data["isVehicleSeen"] =
             selectedVehicleSeenOption == kYes ? true : false;
         if (selectedVehicleSeenOption == kYes) {
@@ -445,13 +451,11 @@ class RecordPtpEntity with EquatableMixin {
       case RecordPtpWhichForm.sendPaymentLinkCall:
         data["subDisposition"] = selectSubDispositionEntity?.name ?? "";
         data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
-        data["comments"] = comments ?? "";
         break;
       case RecordPtpWhichForm.sendPaymentLinkVisit:
         data["personContacted"] = selectPersonContactedEntity?.name ?? "";
         data["subDisposition"] = selectSubDispositionEntity?.name ?? "";
         data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
-        data["comments"] = comments ?? "";
         data["isVehicleSeen"] =
             selectedVehicleSeenOption == kYes ? true : false;
         if (selectedVehicleSeenOption == kYes) {
@@ -466,7 +470,6 @@ class RecordPtpEntity with EquatableMixin {
         data["personContacted"] = selectPersonContactedEntity?.name ?? "";
         data["subDisposition"] = selectSubDispositionEntity?.name ?? "";
         data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
-        data["comments"] = comments ?? "";
         data["isVehicleSeen"] =
             selectedVehicleSeenOption == kYes ? true : false;
         if (selectedVehicleSeenOption == kYes) {
@@ -478,7 +481,7 @@ class RecordPtpEntity with EquatableMixin {
         }
         List<Map<String, dynamic>> listTransactionDetails = [];
         transactionType?.forEach(
-              (element) {
+          (element) {
             Map<String, dynamic> transactionDetail = {
               "transactionTypeDesc": element.name,
               "transactionAmount": element.value,

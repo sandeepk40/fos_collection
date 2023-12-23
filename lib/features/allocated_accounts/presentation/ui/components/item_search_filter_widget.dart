@@ -4,7 +4,8 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
-import "../../../domain/entities/filter_category_entity.dart";
+
+import "../../../../common/account/domain/entities/filter_category_entity.dart";
 
 class SearchFilterItem extends StatelessWidget {
   final FilterCategoryEntity filterCategory;
@@ -14,13 +15,13 @@ class SearchFilterItem extends StatelessWidget {
   const SearchFilterItem({
     super.key,
     required this.filterCategory,
-    this.selectedFilterCount=0,
+    this.selectedFilterCount = 0,
     this.borderWidth = Constants.kSize1_2,
   });
 
   @override
   Widget build(BuildContext context) {
-    bool isFilterSelected = selectedFilterCount>0;
+    bool isFilterSelected = selectedFilterCount > 0;
     return Container(
       decoration: ShapeDecoration(
           color: !isFilterSelected

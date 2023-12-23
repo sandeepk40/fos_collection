@@ -19,9 +19,7 @@ class RecordPtpDataState extends Equatable {
     this.date,
     this.time,
     this.addressEntities = const [],
-    this.selectAddressEntity,
     this.contactEntities = const [],
-    this.selectContactEntity,
     this.comments,
     this.mentionText,
     this.haveYouSeenVehicleOptions = const [],
@@ -46,11 +44,13 @@ class RecordPtpDataState extends Equatable {
     this.ptpDateList = const [],
     this.calenderDate,
     this.isSendPaymentLinkStatus,
-    this.allocatedAccountDataEntity,
+    this.allocatedAccountEntity,
     this.selectedAddressIndex = -1,
     this.selectedPhoneIndex = -1,
     this.isModeOfContactEnable,
     this.isCollectPaymentStatus,
+    this.contactAddressText = "",
+    this.contactNumberText = "",
   });
   final Key key;
   final RecordPtpStateStatus ptpMomState;
@@ -69,10 +69,8 @@ class RecordPtpDataState extends Equatable {
   final DateTime? date;
   final String? calenderDate;
   final String? time;
-  final List<ContactAddressEntity> addressEntities;
-  final ContactAddressEntity? selectAddressEntity;
+  final List<AddressEntity> addressEntities;
   final List<ContactNumberEntity> contactEntities;
-  final ContactNumberEntity? selectContactEntity;
   final String? comments;
   final String? mentionText;
   final List<String>? haveYouSeenVehicleOptions;
@@ -96,11 +94,13 @@ class RecordPtpDataState extends Equatable {
   final bool? isRequestForSupervisorVisit;
   final List<DateTime>? ptpDateList;
   final bool? isSendPaymentLinkStatus;
-  final Account.AllocatedAccountDataEntity? allocatedAccountDataEntity;
+  final AllocatedAccountEntity? allocatedAccountEntity;
   final int selectedAddressIndex;
   final int selectedPhoneIndex;
   final bool? isModeOfContactEnable;
   bool? isCollectPaymentStatus;
+  final String? contactNumberText;
+  final String? contactAddressText;
 
   RecordPtpDataState copyWith({
     Key? key,
@@ -117,8 +117,8 @@ class RecordPtpDataState extends Equatable {
     DateTime? date,
     String? calenderDate,
     String? time,
-    List<ContactAddressEntity>? addressEntities,
-    ContactAddressEntity? selectAddressEntity,
+    List<AddressEntity>? addressEntities,
+    AddressEntity? selectAddressEntity,
     List<ContactNumberEntity>? contactEntities,
     ContactNumberEntity? selectContactEntity,
     String? comments,
@@ -147,11 +147,13 @@ class RecordPtpDataState extends Equatable {
     bool? noRecordFound,
     String? searchedHpaNumber,
     bool? isSendPaymentLinkStatus,
-    Account.AllocatedAccountDataEntity? allocatedAccountDataEntity,
+    AllocatedAccountDataEntity? allocatedAccountDataEntity,
     int? selectedAddressIndex,
     int? selectedPhoneIndex,
     bool? isModeOfContactEnable,
     bool? isCollectPaymentStatus,
+    String? contactNumberText,
+    String? contactAddressText,
   }) {
     return RecordPtpDataState(
       key: key ?? this.key,
@@ -179,12 +181,8 @@ class RecordPtpDataState extends Equatable {
       time: time ?? this.time,
       addressEntities: addressEntities?.map((e) => e.copyWith()).toList() ??
           this.addressEntities,
-      selectAddressEntity:
-          selectAddressEntity?.copyWith() ?? this.selectAddressEntity,
       contactEntities: contactEntities?.map((e) => e.copyWith()).toList() ??
           this.contactEntities,
-      selectContactEntity:
-          selectContactEntity?.copyWith() ?? this.selectContactEntity,
       comments: comments ?? this.comments,
       mentionText: mentionText ?? this.mentionText,
       haveYouSeenVehicleOptions:
@@ -230,14 +228,16 @@ class RecordPtpDataState extends Equatable {
       calenderDate: calenderDate ?? this.calenderDate,
       isSendPaymentLinkStatus:
           isSendPaymentLinkStatus ?? this.isSendPaymentLinkStatus,
-      allocatedAccountDataEntity:
-          allocatedAccountDataEntity ?? this.allocatedAccountDataEntity,
+      allocatedAccountEntity:
+          allocatedAccountEntity ?? this.allocatedAccountEntity,
       selectedAddressIndex: selectedAddressIndex ?? this.selectedAddressIndex,
       selectedPhoneIndex: selectedPhoneIndex ?? this.selectedPhoneIndex,
       isModeOfContactEnable:
           isModeOfContactEnable ?? this.isModeOfContactEnable,
       isCollectPaymentStatus:
           isCollectPaymentStatus ?? this.isCollectPaymentStatus,
+      contactAddressText: contactAddressText ?? this.contactAddressText,
+      contactNumberText: contactNumberText ?? this.contactNumberText,
     );
   }
 
@@ -258,9 +258,7 @@ class RecordPtpDataState extends Equatable {
         vehicleWithEntities,
         selectVehicleWithEntity,
         addressEntities,
-        selectAddressEntity,
         contactEntities,
-        selectContactEntity,
         comments,
         mentionText,
         haveYouSeenVehicleOptions,
@@ -288,8 +286,10 @@ class RecordPtpDataState extends Equatable {
         searchedHpaNumber,
         calenderDate,
         isSendPaymentLinkStatus,
-        allocatedAccountDataEntity,
+        allocatedAccountEntity,
         isModeOfContactEnable,
-        isCollectPaymentStatus
+        isCollectPaymentStatus,
+        contactNumberText,
+        contactAddressText,
       ];
 }

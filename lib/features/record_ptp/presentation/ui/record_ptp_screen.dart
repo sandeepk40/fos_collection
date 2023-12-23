@@ -27,6 +27,10 @@ import "../../../../core/entity/contact_number_entity.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../../data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "../../../data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
+import "../../../common/account/domain/entities/contact_address_entity.dart";
+import "../../../common/ptp_disposition_constants.dart";
+import "../../../data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
+import "../../../data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "../../../common/soa/component/bloc/soa_bloc.dart";
 import "../../../payment/presentation/bloc/collect_payment_bloc.dart";
 import "../../../payment/presentation/ui/collect_payment_screen.dart";
@@ -47,8 +51,7 @@ import "package:localization/localization.dart";
 import "../../../widgets/custom_dialog_box_widget.dart";
 import "payment_link_screen.dart";
 import "view_soa_screen.dart";
-import "../../record_ptp_constants.dart";
-
+//TODO import "../../record_ptp_constants.dart";
 // import "package:MF_FOS/utilities/global_variables.dart";
 
 class RecordPtpScreen extends StatefulWidget {
@@ -177,12 +180,13 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                       isFromLandingPage: context
                                           .read<RecordPtpBloc>()
                                           .isHpaEnable,
-                                      hpaNumber:
-                                          state.hpaNumberEntity?.hpaNumber ??
-                                              "",
+                                      hpaNumber: state.allocatedAccountEntity
+                                              ?.loanAccountNumber ??
+                                          "",
                                       isSearchHpaNumber: false,
                                     ),
-                                    if (state.hpaNumberEntity != null) ...[
+                                    if (state.allocatedAccountEntity !=
+                                        null) ...[
                                       Padding(
                                         padding: const EdgeInsets.only(
                                             top: Constants.kPadding20),
@@ -318,11 +322,10 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                               builder: (context) =>
                                                   BlocProvider(
                                                 create: (context) =>
-                                                    PaymentLinkBloc(
-                                                        recordPtpMomEntity:
-                                                            recordPtpEntity)
-                                                      ..add(
-                                                          InitialPaymentLinkEvent()),
+                                                    PaymentLinkBloc()
+                                                      ..add(InitialPaymentLinkEvent(
+                                                          recordPtpEntity:
+                                                              recordPtpEntity)),
                                                 child: PaymentLinkScreen(),
                                               ),
                                             ),
@@ -336,8 +339,10 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                               builder: (context) =>
                                                   BlocProvider(
                                                 create: (context) =>
-                                                    CollectPaymentBloc(
-                                                        recordPtpEntity!),
+                                                    CollectPaymentBloc()
+                                                      ..add(InitialCollectPaymentEvent(
+                                                          recordPtpEntity:
+                                                              recordPtpEntity)),
                                                 child: CollectPaymentScreen(),
                                               ),
                                             ),
@@ -842,11 +847,11 @@ class AddressWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    chooseAddressTextController.text =
-        state.selectAddressEntity?.addessTypeName().toString() ?? "";
+    chooseAddressTextController.text = state.contactAddressText!;
     return GestureDetector(
       onTap: () {
-        _showBottomSheetAddress(context, state.addressEntities);
+        _showBottomSheetAddress(
+            context, state.allocatedAccountEntity?.addressEntity);
       },
       child: FcTextField(
         disabledBackgroundWhite: true,
@@ -869,7 +874,7 @@ class AddressWidget extends StatelessWidget {
   }
 
   void _showBottomSheetAddress(
-      BuildContext buildContext, List<ContactAddressEntity> listAdressEntity) {
+      BuildContext buildContext, List<AddressEntity>? listAdressEntity) {
     showModalBottomSheet(
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
@@ -882,11 +887,11 @@ class AddressWidget extends StatelessWidget {
       builder: (context) {
         return FcContactAddressWidget(
           listAdressEntity: listAdressEntity,
-          onTapAddressItem: (selectedContactAddressEntity) {
+          onTapAddressItem: (selectedIndex) {
             buildContext.read<RecordPtpBloc>().add(
                   RecordPtpFieldChangeEvent(
                     selectField: RecordPtpFieldSelect.address,
-                    selectAddressEntity: selectedContactAddressEntity,
+                    selectedAddressIndex: selectedIndex,
                   ),
                 );
           },
@@ -905,12 +910,12 @@ class ContactNumberWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    chooseContactTextController.text =
-        state.selectContactEntity?.phoneNumber.toString() ?? "";
+    chooseContactTextController.text = state.contactNumberText!;
 
     return GestureDetector(
       onTap: () {
-        _showBottomSheetContact(context, state.contactEntities);
+        _showBottomSheetContact(
+            context, state.allocatedAccountEntity?.contactNumberList);
       },
       child: FcTextField(
         isMandatory: true,
@@ -933,8 +938,8 @@ class ContactNumberWidget extends StatelessWidget {
     );
   }
 
-  void _showBottomSheetContact(
-      BuildContext buildContext, List<ContactNumberEntity> listContactsEntity) {
+  void _showBottomSheetContact(BuildContext buildContext,
+      List<ContactNumberEntity>? listContactsEntity) {
     showModalBottomSheet(
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
@@ -947,11 +952,11 @@ class ContactNumberWidget extends StatelessWidget {
       builder: (context) {
         return FcContactMobileWidget(
           listContactEntity: listContactsEntity,
-          onTapContactItem: (contactNumberEntity) {
+          onTapContactItem: (contactNumberEntity, index) {
             buildContext.read<RecordPtpBloc>().add(
                   RecordPtpFieldChangeEvent(
                     selectField: RecordPtpFieldSelect.contact,
-                    selectContactEntity: contactNumberEntity,
+                    selectedContactNumberIndex: index,
                   ),
                 );
           },
@@ -1307,12 +1312,12 @@ class SubDispositionWidget extends StatelessWidget {
       isRemoveFloatingOverlay: true,
       helperText: (state.selectSubDispositionEntity?.name == kCash &&
               (state.hpaNumberEntity?.currentDemand ?? 0) >=
-                  RecordPtpConstants.kDailyCashCollectionLimit)
-          ? RecordPtpConstants.kDailyCashLimitErrorMessage
+                  DispositionConfig.kDailyCashCollectionLimit)
+          ? DispositionConfig.kDailyCashLimitErrorMessage
           : "",
       isError: (state.selectSubDispositionEntity?.name == kCash &&
               (state.hpaNumberEntity?.currentDemand ?? 0) >=
-                  RecordPtpConstants.kDailyCashCollectionLimit)
+                  DispositionConfig.kDailyCashCollectionLimit)
           ? true
           : false,
       onDropDownSelection: (String? selection) {

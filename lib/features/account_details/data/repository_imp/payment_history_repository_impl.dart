@@ -1,5 +1,5 @@
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
-import "../../../allocated_accounts/data/datasource/local/allocated_accounts_db_datasource.dart";
+import "../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import '../../../data_sync/inbound/data/models/allocated_account_db.dart';
 import "../../../../core/constants/app_strings.dart";
 import "../datasource/remote/payment_history_api.dart";

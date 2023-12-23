@@ -36,12 +36,10 @@ class CollectPaymentBloc
   late PaymentRepository paymentRepository;
   bool isValidIfsc = false;
 
-  CollectPaymentBloc(RecordPtpEntity recordPtpMomEntity,
+  CollectPaymentBloc(
       {RecordPtpRepository? recordPtpMomRepository,
       PaymentRepository? paymentRepository})
       : super(CollectPaymentDataState()) {
-    paymentEntity =
-        CollectionPaymentEntity(recordPtpEntity: recordPtpMomEntity);
     on<InitialCollectPaymentEvent>(_initialSetup);
     on<CollectPaymentFieldChangeEvent>(_getFieldChange);
     on<SearchIfscCodeEvent>(_searchIfscCode);
@@ -190,6 +188,8 @@ class CollectPaymentBloc
 
   FutureOr<void> _initialSetup(InitialCollectPaymentEvent event,
       Emitter<CollectPaymentDataState> emit) async {
+    paymentEntity =
+        CollectionPaymentEntity(recordPtpEntity: event.recordPtpEntity!);
     if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
             .contains(kDynamicQR) &&
         paymentEntity.recordPtpEntity.hpaNumberEntity?.accountType ==

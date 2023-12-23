@@ -21,11 +21,8 @@ class PaymentLinkBloc extends Bloc<PaymentLinkEvent, PaymentLinkDataState> {
   RecordPtpEntity? ptpEntity;
   late RecordPtpRepository recordPtpMomRepository;
 
-  PaymentLinkBloc(
-      {RecordPtpEntity? recordPtpMomEntity,
-      RecordPtpRepository? recordPtpMomRepository})
+  PaymentLinkBloc({RecordPtpRepository? recordPtpMomRepository})
       : super(PaymentLinkDataState()) {
-    ptpEntity = recordPtpMomEntity;
     this.recordPtpMomRepository = recordPtpMomRepository ??
         RecordPtpMomRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
@@ -40,6 +37,7 @@ class PaymentLinkBloc extends Bloc<PaymentLinkEvent, PaymentLinkDataState> {
 
   FutureOr<void> _initialSetup(
       InitialPaymentLinkEvent event, Emitter<PaymentLinkDataState> emit) async {
+    ptpEntity = event.recordPtpEntity;
     emit(state.copyWith(
         key: UniqueKey(),
         isSubmitEnable: validateContact(),
@@ -55,8 +53,8 @@ class PaymentLinkBloc extends Bloc<PaymentLinkEvent, PaymentLinkDataState> {
         ptpEntity: ptpEntity));
   }
 
-  FutureOr<void> _infoButtonClicked(
-      PaymentLinkOverDueInfoTappedEvent event, Emitter<PaymentLinkDataState> emit) async {
+  FutureOr<void> _infoButtonClicked(PaymentLinkOverDueInfoTappedEvent event,
+      Emitter<PaymentLinkDataState> emit) async {
     emit(state.copyWith(
         key: UniqueKey(),
         showInfoView: !(state.showInfoView ?? false),

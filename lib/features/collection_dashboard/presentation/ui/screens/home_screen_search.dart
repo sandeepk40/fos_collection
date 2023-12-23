@@ -15,8 +15,8 @@ import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../account_details/presentation/ui/accounts_details_screen.dart";
 import "../../../../allocated_accounts/allocated_accounts_constants.dart";
-import "../../../../allocated_accounts/domain/entities/allocated_account_entity.dart";
 import "../../../../allocated_accounts/presentation/ui/components/allocated_account_card.dart";
+import "../../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../../hpa_search/presentation/bloc/hpa_search_bloc.dart";
 import "../../../../hpa_search/presentation/ui/hpa_search_screen.dart";
 import "../../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
@@ -150,7 +150,8 @@ class AccountsListSearchWidget extends StatelessWidget {
             accountName: listAccounts[index].accountName,
             loanAccountNumber: listAccounts[index].loanAccountNumber,
             amount: listAccounts[index].amount,
-            currentDemand: listAccounts[index].currentDemand,
+            currentDemand: CommonUtils.formatAmountWithCommas(
+                listAccounts[index].currentDemand ?? 0),
             riskType: listAccounts[index].riskType,
             dDate: listAccounts[index].dDate,
             ccReferred: listAccounts[index].ccReferred,

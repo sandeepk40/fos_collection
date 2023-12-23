@@ -1,7 +1,9 @@
 import "package:equatable/equatable.dart";
 import "package:flutter/material.dart";
-import "../../../../core/collection_enums.dart";
-import '../../../../core/entity/contact_number_entity.dart';
+import "package:fos_collection/features/common/account/domain/entities/contact_address_entity.dart";
+
+import "../../../../../core/collection_enums.dart";
+import "../../../../../core/entity/contact_number_entity.dart";
 
 class AllocatedAccountDataEntity {
   final List<AllocatedAccountEntity> allocatedAccounts;
@@ -36,12 +38,12 @@ class AllocatedAccountEntity with EquatableMixin {
       this.repoStatus,
       this.totalOverdue,
       this.contactNumberList = const [],
-      this.contactAddressList = const []});
+      this.addressEntity = const []});
 
   final String accountName;
   final String loanAccountNumber;
   final String amount;
-  final String? currentDemand;
+  final double? currentDemand;
   final String? lastEmiDate;
   final String dDate;
   final String? openingDPD;
@@ -62,13 +64,13 @@ class AllocatedAccountEntity with EquatableMixin {
   final String? repoStatus;
   final double? totalOverdue;
   final List<ContactNumberEntity>? contactNumberList;
-  final List<ContactAddressEntity>? contactAddressList;
+  final List<AddressEntity>? addressEntity;
 
   AllocatedAccountEntity copyWith(
       {String? accountName,
       String? loanAccountNumber,
       String? amount,
-      String? currentDemand,
+      double? currentDemand,
       String? lastEmiDate,
       String? dDate,
       String? openingDPD,
@@ -89,7 +91,7 @@ class AllocatedAccountEntity with EquatableMixin {
       String? repoStatus,
       double? totalOverdue,
       List<ContactNumberEntity>? contactNumberList,
-      List<ContactAddressEntity>? contactAddressList}) {
+      List<AddressEntity>? addressEntity}) {
     return AllocatedAccountEntity(
         accountName: accountName ?? this.accountName,
         loanAccountNumber: loanAccountNumber ?? this.loanAccountNumber,
@@ -115,7 +117,7 @@ class AllocatedAccountEntity with EquatableMixin {
         repoStatus: repoStatus ?? this.repoStatus,
         totalOverdue: totalOverdue ?? this.totalOverdue,
         contactNumberList: contactNumberList ?? this.contactNumberList,
-        contactAddressList: contactAddressList ?? this.contactAddressList);
+        addressEntity: addressEntity ?? this.addressEntity);
   }
 
   @override
@@ -145,36 +147,6 @@ class AllocatedAccountEntity with EquatableMixin {
         customerName,
         repoStatus,
         totalOverdue,
-        contactAddressList
-      ];
-}
-
-class ContactAddressEntity with EquatableMixin {
-  final int? primaryBorrowerAddressId;
-  final String? primaryBorrowerAddressType;
-  final String? addressLine1;
-  final String? addressLine2;
-  final String? addressLine3;
-  final String? city;
-  final String? state;
-
-  ContactAddressEntity(
-      {this.primaryBorrowerAddressId,
-      this.primaryBorrowerAddressType,
-      this.addressLine1,
-      this.addressLine2,
-      this.addressLine3,
-      this.city,
-      this.state});
-
-  @override
-  List<Object?> get props => [
-        primaryBorrowerAddressId,
-        primaryBorrowerAddressType,
-        addressLine1,
-        addressLine2,
-        addressLine3,
-        city,
-        state
+        addressEntity
       ];
 }

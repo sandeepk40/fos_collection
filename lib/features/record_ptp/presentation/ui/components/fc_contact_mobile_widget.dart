@@ -10,8 +10,9 @@ import "fc_contact_details_widget.dart";
 import '../../../../../core/entity/contact_number_entity.dart';
 
 class FcContactMobileWidget extends StatelessWidget {
-  final List<ContactNumberEntity> listContactEntity;
-  final Function(ContactNumberEntity contactNumberEntity)? onTapContactItem;
+  final List<ContactNumberEntity>? listContactEntity;
+  final Function(ContactNumberEntity contactNumberEntity, int? selectedIndex)?
+      onTapContactItem;
 
   const FcContactMobileWidget(
       {super.key,
@@ -75,7 +76,7 @@ class FcContactMobileWidget extends StatelessWidget {
                       },
                       child: FcContactDetailsWidget(
                         itemIndex: index,
-                        contactEntity: listContactEntity[index],
+                        contactEntity: listContactEntity![index],
                         onClickIcon: (index) {
                           _onTapConatct(index, context);
                         },
@@ -83,7 +84,7 @@ class FcContactMobileWidget extends StatelessWidget {
                 },
                 shrinkWrap: true,
                 // physics: NeverScrollableScrollPhysics(),
-                itemCount: listContactEntity.length,
+                itemCount: listContactEntity?.length ?? 0,
               )
             ],
           ),
@@ -93,7 +94,7 @@ class FcContactMobileWidget extends StatelessWidget {
   }
 
   void _onTapConatct(int index, BuildContext buildContext) {
-    onTapContactItem?.call(listContactEntity[index]);
+    onTapContactItem?.call(listContactEntity![index], index);
     Navigator.of(buildContext).pop();
   }
 }

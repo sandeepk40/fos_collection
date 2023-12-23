@@ -79,7 +79,8 @@ class PaymentLinkScreen extends StatelessWidget {
         },
         builder: (context, state) {
           overdueAmountController.text =
-              CommonUtils.computeTotalOverDueAmount(state.recordPtpEntity).toString();
+              CommonUtils.computeTotalOverDueAmount(state.recordPtpEntity)
+                  .toString();
           return Container(
             color: AppColors.primaryBackgroundWhite,
             child: Stack(
@@ -112,8 +113,10 @@ class PaymentLinkScreen extends StatelessWidget {
                             children: [
                               SearchWidgetComponent(
                                 key: ValueKey(kpaymentHpa),
-                                hpaNumber: state.recordPtpEntity
-                                        ?.hpaNumberEntity?.hpaNumber ??
+                                hpaNumber: state
+                                        .recordPtpEntity
+                                        ?.allocatedAccountEntity
+                                        ?.loanAccountNumber ??
                                     "",
                                 isDisbaleSearch: true,
                                 label: kHpa,
@@ -126,7 +129,10 @@ class PaymentLinkScreen extends StatelessWidget {
                                   hintText: "",
                                   textEditingController:
                                       overdueAmountController,
-                                  inputText: CommonUtils.computeTotalOverDueAmount(state.recordPtpEntity).toString(),
+                                  inputText:
+                                      CommonUtils.computeTotalOverDueAmount(
+                                              state.recordPtpEntity)
+                                          .toString(),
                                   readOnly: true,
                                   editEnabled: false,
                                   trailingIcon: Icon(
@@ -141,12 +147,10 @@ class PaymentLinkScreen extends StatelessWidget {
                                 },
                               ),
                               if ((state.showInfoView ?? false) &&
-                                  (double.parse(state
-                                              .recordPtpEntity
-                                              ?.hpaNumberEntity
-                                              ?.overDueAmount ??
-                                          "0") >
-                                      0)) ...[
+                                  (state.recordPtpEntity?.allocatedAccountEntity
+                                              ?.totalOverdue ??
+                                          0) >
+                                      0) ...[
                                 OverDueDetailWidget(
                                     recordPtpEntity: state.recordPtpEntity),
                               ],
@@ -306,53 +310,66 @@ class OverDueDetailWidget extends StatelessWidget {
           runSpacing: Constants.kSize8,
           children: [
             Visibility(
-              visible: (recordPtpEntity?.hpaNumberEntity?.currentDemand  ?? 0) > 0 ,
+              visible:
+                  (recordPtpEntity?.allocatedAccountEntity?.currentDemand ??
+                          0) >
+                      0,
               child: OverDueDetailKeyValueWidget(
                   keyString: kCurrentDemand,
                   valueString:
-                  "${recordPtpEntity?.hpaNumberEntity?.currentDemand.toString()}"),
+                      "${recordPtpEntity?.allocatedAccountEntity?.currentDemand.toString()}"),
             ),
             Visibility(
-              visible: (recordPtpEntity?.hpaNumberEntity?.overdueDemand ?? 0) > 0,
+              visible:
+                  (recordPtpEntity?.allocatedAccountEntity?.totalOverdue ?? 0) >
+                      0,
               child: OverDueDetailKeyValueWidget(
                   keyString: kOverDueDemand,
                   valueString:
-                  "${recordPtpEntity?.hpaNumberEntity?.overdueDemand.toString()}"),
+                      "${recordPtpEntity?.allocatedAccountEntity?.totalOverdue.toString()}"),
             ),
             Visibility(
-              visible: (recordPtpEntity?.hpaNumberEntity?.aic ?? 0) > 0 ,
+              visible: (recordPtpEntity?.hpaNumberEntity?.aic ?? 0) > 0,
               child: OverDueDetailKeyValueWidget(
                   keyString: kAIC,
                   valueString:
-                  "${recordPtpEntity?.hpaNumberEntity?.aic.toString()}"),
+                      "${recordPtpEntity?.hpaNumberEntity?.aic.toString()}"),
             ),
             Visibility(
-              visible: (recordPtpEntity?.hpaNumberEntity?.legalCharges  ?? 0) > 0 ,
+              visible:
+                  (recordPtpEntity?.hpaNumberEntity?.legalCharges ?? 0) > 0,
               child: OverDueDetailKeyValueWidget(
                   keyString: kLegalCharges,
                   valueString:
-                  "${recordPtpEntity?.hpaNumberEntity?.legalCharges.toString()}"),
+                      "${recordPtpEntity?.hpaNumberEntity?.legalCharges.toString()}"),
             ),
             Visibility(
-              visible: (recordPtpEntity?.hpaNumberEntity?.chequeReturnCharges  ?? 0) > 0,
+              visible:
+                  (recordPtpEntity?.hpaNumberEntity?.chequeReturnCharges ?? 0) >
+                      0,
               child: OverDueDetailKeyValueWidget(
                   keyString: kChequeReturnCharges,
                   valueString:
-                  "${recordPtpEntity?.hpaNumberEntity?.chequeReturnCharges ?? 0}"),
+                      "${recordPtpEntity?.hpaNumberEntity?.chequeReturnCharges ?? 0}"),
             ),
             Visibility(
-              visible: (recordPtpEntity?.hpaNumberEntity?.vehicleReleaseCharges  ?? 0) > 0,
+              visible:
+                  (recordPtpEntity?.hpaNumberEntity?.vehicleReleaseCharges ??
+                          0) >
+                      0,
               child: OverDueDetailKeyValueWidget(
                   keyString: kVehicleReleaseCharges,
                   valueString:
-                  "${recordPtpEntity?.hpaNumberEntity?.vehicleReleaseCharges.toString()}"),
+                      "${recordPtpEntity?.hpaNumberEntity?.vehicleReleaseCharges.toString()}"),
             ),
             Visibility(
-              visible: (recordPtpEntity?.hpaNumberEntity?.cashHandlingCharges ?? 0) > 0,
+              visible:
+                  (recordPtpEntity?.hpaNumberEntity?.cashHandlingCharges ?? 0) >
+                      0,
               child: OverDueDetailKeyValueWidget(
                   keyString: kCashHandlingCharges,
                   valueString:
-                  "${recordPtpEntity?.hpaNumberEntity?.cashHandlingCharges.toString()}"),
+                      "${recordPtpEntity?.hpaNumberEntity?.cashHandlingCharges.toString()}"),
             ),
           ],
         ),
@@ -403,8 +420,8 @@ class MobileNumberWidget extends StatelessWidget {
 
     return GestureDetector(
       onTap: () {
-        _showBottomSheetContact(
-            context, state.recordPtpEntity?.contactEntities);
+        _showBottomSheetContact(context,
+            state.recordPtpEntity?.allocatedAccountEntity?.contactNumberList);
       },
       child: FcTextField(
         isMandatory: true,
@@ -441,7 +458,7 @@ class MobileNumberWidget extends StatelessWidget {
       builder: (context) {
         return FcContactMobileWidget(
           listContactEntity: listContactsEntity ?? [],
-          onTapContactItem: (contactNumberEntity) {
+          onTapContactItem: (contactNumberEntity, selectedIndex) {
             buildContext.read<PaymentLinkBloc>().add(
                   PaymentLinkFieldChangeEvent(
                     selectContactEntity: contactNumberEntity,

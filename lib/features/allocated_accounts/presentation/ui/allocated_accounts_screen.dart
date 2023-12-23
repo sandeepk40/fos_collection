@@ -16,12 +16,13 @@ import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import '../../../../core/entity/contact_number_entity.dart';
 import "../../../../core/constants/app_route.dart";
+import "../../../../core/utils/common_utils.dart";
 import "../../../account_filter/domain/entities/category_entity.dart";
 import "../../../../core/extensions/context_extensions.dart";
 import "../../../account_details/presentation/ui/accounts_details_screen.dart";
+import "../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../allocated_accounts_constants.dart";
-import "../../domain/entities/allocated_account_entity.dart";
 import "../bloc/allocated_accounts_bloc.dart";
 import "allocated_accounts_actions.dart";
 import "components/allocated_account_card.dart";
@@ -357,7 +358,8 @@ class AllocatedAccountsListWidget extends StatelessWidget {
             accountName: listAccounts[index].accountName,
             loanAccountNumber: listAccounts[index].loanAccountNumber,
             amount: listAccounts[index].amount,
-            currentDemand: listAccounts[index].currentDemand,
+            currentDemand: CommonUtils.formatAmountWithCommas(
+                listAccounts[index].currentDemand ?? 0),
             riskType: listAccounts[index].riskType,
             dDate: listAccounts[index].dDate,
             ccReferred: listAccounts[index].ccReferred,

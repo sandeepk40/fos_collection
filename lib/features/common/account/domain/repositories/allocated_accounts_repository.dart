@@ -5,4 +5,5 @@ import "package:network/repository/models/result.dart";
 abstract class AllocatedAccountsRepository {
   Future<Result<AllocatedAccountDataEntity>> fetchAllocatedAccounts(
       AllocatedAccountsReqEntity? accountListingReqModel);
+  AllocatedAccountEntity? fetchAccountForSelectedHPA(String? hpaNumber);
 }

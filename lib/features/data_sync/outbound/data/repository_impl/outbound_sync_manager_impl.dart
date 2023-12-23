@@ -1,48 +1,8 @@
-import "dart:isolate";
-
-import "record_ptp_master_data_repository_impl.dart";
-import "../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/app_constants.dart";
 import "../../domain/repository/outbound_sync_manager.dart";
 import "../datasource/outbound_sync_event_db_source_impl.dart";
-import "../datasource/ptp_mom_master_data_db_source_impl.dart";
 import "../models/outbound_sync_event_db.dart";
 import "../../domain/repository/outbound_sync_event.dart";
-import "payment_outbound_sync_event.dart";
-import "ptp_outbound_sync_event.dart";
-
-class IsolateOutboundSyncManager {
-  bool isStartSync = false;
-
-  Future<void> executeOutbound() async {
-    if (isStartSync == false) {
-      isStartSync = true;
-      // final receivePort = ReceivePort();
-      // await Isolate.spawn(executeOutboundStart, [receivePort.sendPort]);
-      // receivePort.listen((message) {
-      //   isStartSync = false;
-      // });
-      await executeOutboundStart([]);
-      isStartSync = false;
-    }
-  }
-
-  Future<void> executeOutboundStart(List<dynamic> args) async {
-    // SendPort sendPort = args[0];
-
-    OutboundSyncEventDBSource dataSource =
-        OutboundSyncEventDBSourceImpl();
-    OutboundSyncManager manager = OutboundSyncManagerImpl(
-        dbSource: dataSource,
-        ptpOutboundSyncEvent: PtpOutboundSyncEventImpl(dbSource: dataSource),
-        paymentOutboundSyncEvent: PaymentOutboundSyncEventImpl(
-            masterRepository: PTPMOMMasterDataRepositoryImpl(
-                dataSource:
-                    PTPMOMMasterDataDBSourceImpl()),
-            dbSource: dataSource));
-    await manager.execute();
-    // sendPort.send(true);
-  }
-}
 
 class OutboundSyncManagerImpl implements OutboundSyncManager {
   late PtpOutboundSyncEvent ptpOutboundSyncEvent;
@@ -72,10 +32,10 @@ class OutboundSyncManagerImpl implements OutboundSyncManager {
     //TODO: Remove it
     // debugPrint("startedSync: start");
     // dbSource.deleteAllOutboundSyncEvent();
-    // var unique = ObjectId().toString();
+    // var unique1 = ObjectId().toString();
     // dbSource.addPtpRecord(
     //   dbModel: RecordPtpDB(
-    //     unique,
+    //     unique1,
     //     "hpaNumber1",
     //     "contactMode1",
     //     "disposition1",
@@ -85,12 +45,29 @@ class OutboundSyncManagerImpl implements OutboundSyncManager {
     //     "customerName1",
     //   ),
     // );
+    // var unique2 = ObjectId().toString();
+    // var unique22 = ObjectId().toString();
+    // dbSource.addCollectPayment(
+    //   dbModel: CollectPaymentDB(
+    //     unique2,
+    //     recordPtpDB: RecordPtpDB(
+    //       unique22,
+    //       "hpaNumber1",
+    //       "contactMode1",
+    //       "disposition1",
+    //       "actionCode1",
+    //       "customerEmail1",
+    //       "clusterId1",
+    //       "customerName1",
+    //     ),
+    //   ),
+    // );
     //<-
     // check is there any pending hpa number available
     List<OutboundSyncEventDB> pendingSyncEvents =
         dbSource.getPendingSyncEvents();
     // start iteration to get hpa number
-    var awaitCount = 10;
+    var awaitCount = 5;
     List<Future<void>> awaitList = [];
     for (var syncEvent in pendingSyncEvents) {
       // start all ptp sync for specific hpa number

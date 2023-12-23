@@ -2,7 +2,7 @@ import "package:realm/realm.dart";
 
 import "../models/allocated_account_db.dart";
 
-import "../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/app_constants.dart";
 
 abstract class AllocatedAccountSyncDBSource {
   bool storeAllocatedAccounts(List<AllocatedAccountDB> accounts);

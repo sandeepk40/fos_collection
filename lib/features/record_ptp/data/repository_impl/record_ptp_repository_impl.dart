@@ -6,8 +6,8 @@ import "../../../../core/utils/file_handler.dart";
 import "../../../account_details/data/datasource/remote/account_details_api.dart";
 import "../../../account_details/data/model/account_details_response_model.dart";
 import "../../../account_details/domain/entities/contact_address_entity.dart";
-import "../../../allocated_accountsync/data/datasource/outbound_sync_event_db_source_impl.dart";
-import "../../../allocated_accountsync/data/models/record_ptp_request_mapper.dart";
+import '../../../data_sync/outbound/data/datasource/outbound_sync_event_db_source_impl.dart';
+import '../../../data_sync/outbound/data/models/record_ptp_request_mapper.dart';
 import "../../domain/entities/record_ptp_entity.dart";
 import "../../domain/entities/record_ptp_hpa_search_entity.dart";
 import "../../../../network/network_service.dart";
@@ -108,8 +108,8 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
     }
     var requestBody = recordPtpEntity.toJson();
     if (await networkInfo.isConnected() == false) {
-      // return await recordPtpInOffline(recordPtpEntity: recordPtpEntity);
-      return Result.failure(ErrorResponse("", [noInternetConnection]));
+      return await recordPtpInOffline(recordPtpEntity: recordPtpEntity);
+      // return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
       int? idempotentId;
@@ -131,9 +131,9 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
         case APIStatus.success:
           return Result.success(response);
         case APIStatus.failure:
-          // if (response.status != "error") {
-          //   return await recordPtpInOffline(recordPtpEntity: recordPtpEntity);
-          // }
+          if (response.status != "error") {
+            return await recordPtpInOffline(recordPtpEntity: recordPtpEntity);
+          }
           List<String> messages = [];
           messages.add(response.recordPtpMomResponseData?.message ?? "");
           ErrorResponse errorResponse = ErrorResponse("", messages);
@@ -144,14 +144,14 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
     }
   }
 
-  // Future<Result<RecordPtpResponseModel>> recordPtpInOffline(
-  //     {required RecordPtpEntity recordPtpEntity}) async {
-  //   var dbModel = await RecordPtpRequestMapper(fileHandler: _fileHandler).createRecordPtp(
-  //       recordPtpEntity: recordPtpEntity);
-  //   await _dataSource.addPtpRecord(dbModel: dbModel);
-  //   return Result.success(RecordPtpResponseModel(
-  //       status: "success",
-  //       recordPtpMomResponseData:
-  //           RecordPtpMomResponseData(message: kPtpRecordedSuccessfully)));
-  // }
+  Future<Result<RecordPtpResponseModel>> recordPtpInOffline(
+      {required RecordPtpEntity recordPtpEntity}) async {
+    var dbModel = await RecordPtpRequestMapper(fileHandler: _fileHandler).createRecordPtp(
+        recordPtpEntity: recordPtpEntity);
+    await _dataSource.addPtpRecord(dbModel: dbModel);
+    return Result.success(RecordPtpResponseModel(
+        status: "success",
+        recordPtpMomResponseData:
+            RecordPtpMomResponseData(message: kPtpRecordedSuccessfully)));
+  }
 }

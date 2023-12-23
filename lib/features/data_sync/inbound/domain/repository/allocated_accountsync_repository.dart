@@ -1,5 +1,5 @@
 import "package:network/repository/models/result.dart";
-import "../entities/allocated_account_offline_entity.dart";
+import '../entities/allocated_account_offline_entity.dart';
 
 abstract class AllocatedAccountSyncRepository {
   Future<Result<AllocatedAccountOfflineDataEntity>> fetchAllocatedAccountsForOffline(

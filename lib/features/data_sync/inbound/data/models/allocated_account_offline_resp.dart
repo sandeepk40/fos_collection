@@ -1,5 +1,4 @@
 import "package:json_annotation/json_annotation.dart";
-
 import "package:network/endpoints/common/error_response.dart";
 
 part "allocated_account_offline_resp.g.dart";

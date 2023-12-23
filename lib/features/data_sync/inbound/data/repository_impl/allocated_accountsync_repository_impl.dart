@@ -1,13 +1,13 @@
-import "../../../../network/network_service.dart";
 import "package:intl/intl.dart";
 import "package:network/repository/models/result.dart";
 
-import "../datasource/allocated_accountsync_api.dart";
-import "../models/allocated_account_offline_resp.dart";
+import "../../../../../network/network_service.dart";
 import "../../domain/entities/allocated_account_offline_entity.dart";
-import "../datasource/allocated_accountsync_db_source_impl.dart";
-import "allocated_account_offline_entity_mapper.dart";
 import "../../domain/repository/allocated_accountsync_repository.dart";
+import "../datasource/allocated_accountsync_api.dart";
+import "../datasource/allocated_accountsync_db_source_impl.dart";
+import "../models/allocated_account_offline_resp.dart";
+import "allocated_account_offline_entity_mapper.dart";
 
 class AllocatedAccountSyncRepositoryImpl
     implements AllocatedAccountSyncRepository {

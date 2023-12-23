@@ -1,4 +1,3 @@
-
 import "package:realm/realm.dart";
 part "ptp_mom_config_collections_data_db.g.dart";
 

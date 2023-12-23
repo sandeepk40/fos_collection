@@ -1,22 +1,16 @@
-import "dart:convert";
-import "dart:ffi";
-
 import "package:equatable/equatable.dart";
-import "../../../hpa_search/domain/entities/hpa_search_entity.dart";
 import "../../../payment/domain/entities/transaction_type_entity.dart";
 import "record_ptp_enums.dart";
-import "package:flutter/cupertino.dart";
 import "package:image_picker/image_picker.dart";
 
+import "../../../data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../../core/utils/date_time_helper.dart";
-import "../../data/model/record_ptp_req_model.dart";
+import "../../../data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "record_ptp_hpa_search_entity.dart";
-import "../../../allocated_accountsync/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../account_details/domain/entities/contact_address_entity.dart";
-import '../../../../core/entity/contact_number_entity.dart';
-import "../../../allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
+import "../../../../core/entity/contact_number_entity.dart";
 
 class RecordPtpEntity with EquatableMixin {
   RecordPtpHpaSearchEntity? hpaNumberEntity;

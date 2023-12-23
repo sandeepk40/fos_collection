@@ -23,10 +23,10 @@ import "../../../../core/constants/app_strings.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../account_details/data/model/account_details_request_model.dart";
 import "../../../account_details/domain/entities/contact_address_entity.dart";
-import '../../../../core/entity/contact_number_entity.dart';
+import "../../../../core/entity/contact_number_entity.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
-import "../../../allocated_accountsync/domain/entities/ptp_mom_config_collections_data_entity.dart";
-import "../../../allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
+import "../../../data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
+import "../../../data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "../../../common/soa/component/bloc/soa_bloc.dart";
 import "../../../payment/presentation/bloc/collect_payment_bloc.dart";
 import "../../../payment/presentation/ui/collect_payment_screen.dart";
@@ -47,7 +47,7 @@ import "package:localization/localization.dart";
 import "../../../widgets/custom_dialog_box_widget.dart";
 import "payment_link_screen.dart";
 import "view_soa_screen.dart";
-import "package:fos_collection/features/record_ptp/record_ptp_constants.dart";
+import "../../record_ptp_constants.dart";
 
 // import "package:MF_FOS/utilities/global_variables.dart";
 
@@ -265,10 +265,10 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                             isShowSubmit = state.isSubmitEnable;
                             hpaNo = state.hpaNumberEntity?.hpaNumber;
                             ContactNumberEntity contactNumberEntity;
-                            if (state.contactEntities.length>0){
+                            if (state.contactEntities.length > 0) {
                               contactNumberEntity = state.contactEntities
                                   .firstWhere((element) =>
-                              element.type == kPrimaryNumber);
+                                      element.type == kPrimaryNumber);
                               contactNo = contactNumberEntity.phoneNumber;
                             }
 

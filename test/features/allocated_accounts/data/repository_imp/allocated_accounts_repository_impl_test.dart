@@ -6,7 +6,7 @@ import "package:fos_collection/features/allocated_accounts/allocated_accounts_co
 import "package:fos_collection/features/allocated_accounts/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart";
 import "package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_request_entity.dart";
-import "package:fos_collection/features/allocated_accountsync/data/models/allocated_account_db.dart";
+import 'package:fos_collection/features/data_sync/inbound/data/models/allocated_account_db.dart';
 import "package:network/repository/models/result.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/allocated_accounts/data/datasource/local/allocated_accounts_db_datasource.dart";

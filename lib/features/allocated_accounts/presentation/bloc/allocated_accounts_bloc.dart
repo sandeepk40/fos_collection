@@ -425,10 +425,15 @@ class AllocatedAccountsBloc
 
   List<SubCategoryEntity> _getCollectionStatusFromMasterFilterList(
       List<CategoryEntity> filterMasterData) {
-    List<SubCategoryEntity> collectionStatusMasterData = filterMasterList
-        .firstWhere((element) =>
-            element.type == AllocatedAccountsConstants.CollectionStatusText)
-        .subCategories!;
+    List<SubCategoryEntity> collectionStatusMasterData = [];
+    try {
+      collectionStatusMasterData = filterMasterList
+          .firstWhere((element) =>
+      element.type == AllocatedAccountsConstants.CollectionStatusText)
+          .subCategories ?? [];
+    } catch (_) {
+      // No data found
+    }
 
     List<SubCategoryEntity> collectionStatusData = [];
     if (collectionStatusMasterData.isNotEmpty) {

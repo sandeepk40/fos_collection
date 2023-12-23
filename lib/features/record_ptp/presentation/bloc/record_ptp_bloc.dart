@@ -2,7 +2,6 @@ import "dart:async";
 import "package:bloc/bloc.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
-import "../../../allocated_accountsync/data/datasource/ptp_mom_master_data_db_source_impl.dart";
 import "../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "../../../common/account/data/datasource/remote/allocated_account_api.dart";
 import "../../../common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
@@ -13,9 +12,15 @@ import "../../../common/ptp_disposition_constants.dart";
 import "../../../hpa_search/domain/entities/hpa_search_entity.dart";
 import "../../domain/entities/record_ptp_enums.dart";
 import "../../../../core/constants/app_constants.dart";
+
 import "package:image_picker/image_picker.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
+
+import "../../../data_sync/inbound/data/datasource/ptp_mom_master_data_db_source_impl.dart";
+import "../../../data_sync/inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
+import "../../../data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
+import "../../../data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "../../../account_details/data/datasource/remote/account_details_api.dart";
 import "../../../account_details/data/model/account_details_request_model.dart";
 import "../../domain/entities/record_ptp_hpa_search_entity.dart";
@@ -23,16 +28,18 @@ import "../../../../network/network_service.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/utils/date_time_helper.dart";
 import '../../../../core/entity/contact_number_entity.dart';
-import "../../../allocated_accountsync/data/repository_impl/record_ptp_master_data_repository_impl.dart";
-import "../../../allocated_accountsync/domain/entities/ptp_mom_config_collections_data_entity.dart";
-import "../../../allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
-import "../../../allocated_accountsync/domain/repository/ptp_mom_master_data_repository.dart";
+import "../../../data_sync/inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
+import "../../../data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
+import "../../../data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
+//TODO import "../../../allocated_accountsync/domain/repository/ptp_mom_master_data_repository.dart";
+import "../../../account_details/domain/entities/contact_address_entity.dart";
+import "../../../data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
 import "../../data/datasource/remote/record_ptp_api.dart";
 import "../../data/model/record_ptp_response_model.dart";
 import "../../data/repository_impl/record_ptp_repository_impl.dart";
 import "../../domain/entities/record_ptp_entity.dart";
 import "../../domain/repositories/record_ptp_repository.dart";
-import 'package:geolocator/geolocator.dart';
+import "package:geolocator/geolocator.dart";
 
 part "record_ptp_event.dart";
 

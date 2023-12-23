@@ -1,7 +1,7 @@
 import "package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart";
 
 import "../../../../../core/constants/app_constants.dart";
-import "../../../../allocated_accountsync/data/models/allocated_account_db.dart";
+import '../../../../data_sync/inbound/data/models/allocated_account_db.dart';
 import "package:realm/realm.dart";
 
 import "../../../../../core/constants/app_strings.dart";

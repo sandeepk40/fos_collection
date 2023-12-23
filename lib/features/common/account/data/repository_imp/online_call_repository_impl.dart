@@ -1,12 +1,11 @@
+import "package:fos_collection/features/common/account/data/datasource/remote/online_call_api.dart";
+import "package:fos_collection/features/common/account/data/model/online_call_model/online_call_request_model.dart";
+import "package:fos_collection/features/common/account/data/model/online_call_model/online_call_response_model.dart";
+import "package:fos_collection/features/common/account/domain/repositories/online_call_repository.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
-
 import "../../../../../network/network_service.dart";
-import "../../domain/repositories/online_call_repository.dart";
-import "../datasource/remote/online_call_api.dart";
-import "../model/online_call_model/online_call_request_model.dart";
-import "../model/online_call_model/online_call_response_model.dart";
 
 class OnlineCallRepositoryImpl extends OnlineCallRepository {
   final NetworkConnectivityInfo networkInfo;

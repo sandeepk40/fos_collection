@@ -120,8 +120,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             accountName:
                 '${account.firstName.toString()} ${(account.middleName ?? "")} ${account.lastName}',
             amount: CommonUtils.formatAmountWithCommas(account.amount),
-            currentDemand:
-                CommonUtils.formatAmountWithCommas(account.currentDemand ?? 0),
+            currentDemand: account.currentDemand,
             riskType: CommonUtils.getRiskType(account.riskRating),
             dDate: account.dDate != null
                 ? DateFormat(DateTimeHelper.dateFormat_ddMMMyyyy)
@@ -192,8 +191,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                     : account.overdueDemand != null
                         ? account.overdueDemand ?? 0
                         : 0),
-            currentDemand:
-                CommonUtils.formatAmountWithCommas(account.currentDemand ?? 0),
+            currentDemand: account.currentDemand,
             riskType: CommonUtils.getRiskType(account.riskRating ?? ""),
             dDate: (account.accountStatus == CaseType.DL.name)
                 ? account.disposalLossDate != null

@@ -322,11 +322,10 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                               builder: (context) =>
                                                   BlocProvider(
                                                 create: (context) =>
-                                                    PaymentLinkBloc(
-                                                        recordPtpMomEntity:
-                                                            recordPtpEntity)
-                                                      ..add(
-                                                          InitialPaymentLinkEvent()),
+                                                    PaymentLinkBloc()
+                                                      ..add(InitialPaymentLinkEvent(
+                                                          recordPtpEntity:
+                                                              recordPtpEntity)),
                                                 child: PaymentLinkScreen(),
                                               ),
                                             ),
@@ -340,8 +339,10 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                               builder: (context) =>
                                                   BlocProvider(
                                                 create: (context) =>
-                                                    CollectPaymentBloc(
-                                                        recordPtpEntity!),
+                                                    CollectPaymentBloc()
+                                                      ..add(InitialCollectPaymentEvent(
+                                                          recordPtpEntity:
+                                                              recordPtpEntity)),
                                                 child: CollectPaymentScreen(),
                                               ),
                                             ),
@@ -846,8 +847,7 @@ class AddressWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    chooseAddressTextController.text =
-        state.selectAddressEntity?.addessTypeName().toString() ?? "";
+    chooseAddressTextController.text = state.contactAddressText!;
     return GestureDetector(
       onTap: () {
         _showBottomSheetAddress(
@@ -887,11 +887,11 @@ class AddressWidget extends StatelessWidget {
       builder: (context) {
         return FcContactAddressWidget(
           listAdressEntity: listAdressEntity,
-          onTapAddressItem: (selectedContactAddressEntity) {
+          onTapAddressItem: (selectedIndex) {
             buildContext.read<RecordPtpBloc>().add(
                   RecordPtpFieldChangeEvent(
                     selectField: RecordPtpFieldSelect.address,
-                    selectAddressEntity: selectedContactAddressEntity,
+                    selectedAddressIndex: selectedIndex,
                   ),
                 );
           },
@@ -910,8 +910,7 @@ class ContactNumberWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    chooseContactTextController.text =
-        state.selectContactEntity?.phoneNumber.toString() ?? "";
+    chooseContactTextController.text = state.contactNumberText!;
 
     return GestureDetector(
       onTap: () {
@@ -953,11 +952,11 @@ class ContactNumberWidget extends StatelessWidget {
       builder: (context) {
         return FcContactMobileWidget(
           listContactEntity: listContactsEntity,
-          onTapContactItem: (contactNumberEntity) {
+          onTapContactItem: (contactNumberEntity, index) {
             buildContext.read<RecordPtpBloc>().add(
                   RecordPtpFieldChangeEvent(
                     selectField: RecordPtpFieldSelect.contact,
-                    selectContactEntity: contactNumberEntity,
+                    selectedContactNumberIndex: index,
                   ),
                 );
           },

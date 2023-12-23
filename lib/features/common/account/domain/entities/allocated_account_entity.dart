@@ -43,7 +43,7 @@ class AllocatedAccountEntity with EquatableMixin {
   final String accountName;
   final String loanAccountNumber;
   final String amount;
-  final String? currentDemand;
+  final double? currentDemand;
   final String? lastEmiDate;
   final String dDate;
   final String? openingDPD;
@@ -70,7 +70,7 @@ class AllocatedAccountEntity with EquatableMixin {
       {String? accountName,
       String? loanAccountNumber,
       String? amount,
-      String? currentDemand,
+      double? currentDemand,
       String? lastEmiDate,
       String? dDate,
       String? openingDPD,

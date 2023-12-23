@@ -75,7 +75,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   RecordPtpBloc({
     RecordPtpRepository? recordPtpMomRepository,
-    //TODO: Remove it
     PTPMOMMasterDataRepository? masterDataRepositoryObj,
     AllocatedAccountsRepository? allocatedAccountsRepository,
     this.isHpaEnable = false,
@@ -348,10 +347,11 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         recordPtpMomEntity.time = event.time;
         break;
       case RecordPtpFieldSelect.address:
-        recordPtpMomEntity.selectAddressEntity = event.selectAddressEntity;
+        recordPtpMomEntity.selectedAddressIndex = event.selectedAddressIndex;
         break;
       case RecordPtpFieldSelect.contact:
-        recordPtpMomEntity.selectContactEntity = event.selectContactEntity;
+        recordPtpMomEntity.selectedPhoneIndex =
+            event.selectedContactNumberIndex;
         break;
       case RecordPtpFieldSelect.haveYouSeen:
         recordPtpMomEntity.selectedVehicleSeenOption =
@@ -498,11 +498,11 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   }
 
   bool validateAddress() {
-    return recordPtpMomEntity.selectAddressEntity == null ? false : true;
+    return recordPtpMomEntity.selectedAddressIndex == -1 ? false : true;
   }
 
   bool validateContact() {
-    return recordPtpMomEntity.selectContactEntity == null ? false : true;
+    return recordPtpMomEntity.selectedPhoneIndex == -1 ? false : true;
   }
 
   bool validateSubDisposition() {
@@ -805,6 +805,19 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     return false;
   }
 
+  String _getConatctNumberText(ContactNumberEntity? contactNumberEntity) {
+    recordPtpMomEntity.contactNumberText =
+        contactNumberEntity?.phoneNumber ?? "";
+    return recordPtpMomEntity.contactNumberText!;
+  }
+
+  String _getAdddressText(AddressEntity? addressEntity) {
+    recordPtpMomEntity.contactAddressText =
+        addressEntity?.addessTypeName() ?? "";
+    recordPtpMomEntity.contactFullAddress = addressEntity?.address() ?? "";
+    return recordPtpMomEntity.contactAddressText!;
+  }
+
   List<DateTime> _getPTPDateList() {
     List<DateTime> datetimeValuesList = DateTimeHelper.getNextCalenderDays(
         recordPtpMomEntity.hpaNumberEntity?.lineOfBusiness == kBFE
@@ -847,9 +860,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       date: recordPtpMomEntity.date,
       time: recordPtpMomEntity.time,
       addressEntities: recordPtpMomEntity.addressEntities,
-      selectAddressEntity: recordPtpMomEntity.selectAddressEntity,
       contactEntities: recordPtpMomEntity.contactEntities,
-      selectContactEntity: recordPtpMomEntity.selectContactEntity,
       comments: recordPtpMomEntity.comments,
       mentionText: recordPtpMomEntity.mentionText,
       haveYouSeenVehicleOptions: recordPtpMomEntity.haveYouSeenVehicleOptions,
@@ -879,6 +890,16 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       isModeOfContactEnable: recordPtpMomEntity.isModeOfContactEnable,
       isCollectPaymentStatus: recordPtpMomEntity.isCollectPaymentStatus,
       allocatedAccountEntity: recordPtpMomEntity.allocatedAccountEntity,
+      selectedAddressIndex: recordPtpMomEntity.selectedAddressIndex ?? -1,
+      selectedPhoneIndex: recordPtpMomEntity.selectedPhoneIndex ?? -1,
+      contactNumberText: recordPtpMomEntity.selectedPhoneIndex != -1
+          ? _getConatctNumberText(recordPtpMomEntity.allocatedAccountEntity
+              ?.contactNumberList?[recordPtpMomEntity.selectedPhoneIndex!])
+          : "",
+      contactAddressText: recordPtpMomEntity.selectedAddressIndex != -1
+          ? _getAdddressText(recordPtpMomEntity.allocatedAccountEntity
+              ?.addressEntity?[recordPtpMomEntity.selectedAddressIndex ?? -1])
+          : "",
     );
   }
 }

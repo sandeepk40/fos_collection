@@ -16,12 +16,13 @@ import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import '../../../../core/entity/contact_number_entity.dart';
 import "../../../../core/constants/app_route.dart";
+import "../../../../core/utils/common_utils.dart";
 import "../../../account_filter/domain/entities/category_entity.dart";
 import "../../../../core/extensions/context_extensions.dart";
 import "../../../account_details/presentation/ui/accounts_details_screen.dart";
+import "../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../allocated_accounts_constants.dart";
-import "../../domain/entities/allocated_account_entity.dart";
 import "../bloc/allocated_accounts_bloc.dart";
 import "components/allocated_account_card.dart";
 import "components/chip_filter_widget.dart";
@@ -29,7 +30,6 @@ import "../../../widgets/offline_widget.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
-
 
 class AllocatedAccountsPage extends StatelessWidget {
   const AllocatedAccountsPage({super.key});
@@ -126,8 +126,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
         AllocatedAccountsWithFilterDataState>(listener: (context, state) {
       if (state.status == AllocatedAccountsStatus.failure ||
           state.status == AllocatedAccountsStatus.callFailure) {
-        context.showSnackBarView(
-            state.message ?? kFailedText);
+        context.showSnackBarView(state.message ?? kFailedText);
       }
       if (state.status == AllocatedAccountsStatus.noDataFound ||
           state.status == AllocatedAccountsStatus.callApiSuccess) {
@@ -170,17 +169,17 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                                 isSearchWidgetEnabled: true));
                       },
                     ),
-              kebabMenuButton(key: GlobalKey(),
+              kebabMenuButton(
+                  key: GlobalKey(),
                   popList: [kRaise_a_Ticket, kAddContactNumber, kAdd_Address],
                   onItemSelected: (onItemSelected) {
                     switch (onItemSelected) {
                       case 0:
                         {
-                          collectionGlobalNavigatorKey.currentState?.push(
-                              MaterialPageRoute(
-                                  builder: (context) {
-                                    return RaiseATicketScreen();
-                                  }));
+                          collectionGlobalNavigatorKey.currentState
+                              ?.push(MaterialPageRoute(builder: (context) {
+                            return RaiseATicketScreen();
+                          }));
                         }
                     }
                   }),
@@ -353,7 +352,8 @@ class AllocatedAccountsListWidget extends StatelessWidget {
             accountName: listAccounts[index].accountName,
             loanAccountNumber: listAccounts[index].loanAccountNumber,
             amount: listAccounts[index].amount,
-            currentDemand: listAccounts[index].currentDemand,
+            currentDemand: CommonUtils.formatAmountWithCommas(
+                listAccounts[index].currentDemand ?? 0),
             riskType: listAccounts[index].riskType,
             dDate: listAccounts[index].dDate,
             ccReferred: listAccounts[index].ccReferred,

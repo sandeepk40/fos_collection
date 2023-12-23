@@ -77,7 +77,6 @@ class FailurePaymentEvent extends CollectPaymentEvent {
 }
 
 class SubmitCollectPaymentEvent extends CollectPaymentEvent {
-
   final bool callRecordMomApi;
 
   SubmitCollectPaymentEvent({this.callRecordMomApi = false});
@@ -87,6 +86,9 @@ class SubmitCollectPaymentEvent extends CollectPaymentEvent {
 }
 
 class InitialCollectPaymentEvent extends CollectPaymentEvent {
+  InitialCollectPaymentEvent({this.recordPtpEntity});
+  RecordPtpEntity? recordPtpEntity;
+
   @override
-  List<Object?> get props => [];
+  List<Object?> get props => [recordPtpEntity];
 }

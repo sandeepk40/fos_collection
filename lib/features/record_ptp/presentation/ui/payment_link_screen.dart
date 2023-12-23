@@ -147,12 +147,10 @@ class PaymentLinkScreen extends StatelessWidget {
                                 },
                               ),
                               if ((state.showInfoView ?? false) &&
-                                  (double.parse((state
-                                              .recordPtpEntity
-                                              ?.allocatedAccountEntity
-                                              ?.totalOverdue)
-                                          .toString()) >
-                                      0)) ...[
+                                  (state.recordPtpEntity?.allocatedAccountEntity
+                                              ?.totalOverdue ??
+                                          0) >
+                                      0) ...[
                                 OverDueDetailWidget(
                                     recordPtpEntity: state.recordPtpEntity),
                               ],
@@ -312,10 +310,10 @@ class OverDueDetailWidget extends StatelessWidget {
           runSpacing: Constants.kSize8,
           children: [
             Visibility(
-              visible: double.parse(
-                      (recordPtpEntity?.allocatedAccountEntity?.currentDemand ??
-                          "")) >
-                  0,
+              visible:
+                  (recordPtpEntity?.allocatedAccountEntity?.currentDemand ??
+                          0) >
+                      0,
               child: OverDueDetailKeyValueWidget(
                   keyString: kCurrentDemand,
                   valueString:
@@ -460,7 +458,7 @@ class MobileNumberWidget extends StatelessWidget {
       builder: (context) {
         return FcContactMobileWidget(
           listContactEntity: listContactsEntity ?? [],
-          onTapContactItem: (contactNumberEntity) {
+          onTapContactItem: (contactNumberEntity, selectedIndex) {
             buildContext.read<PaymentLinkBloc>().add(
                   PaymentLinkFieldChangeEvent(
                     selectContactEntity: contactNumberEntity,

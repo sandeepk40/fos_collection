@@ -13,6 +13,7 @@ import "../../../../core/collection_enums.dart";
 import "../../../../core/components/search_widget_component.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_route.dart";
+import "../../../../core/utils/common_utils.dart";
 import "../../../account_details/presentation/ui/accounts_details_screen.dart";
 import "../../../allocated_accounts/presentation/ui/components/allocated_account_card.dart";
 import "../../../common/account/domain/entities/allocated_account_entity.dart";
@@ -80,7 +81,8 @@ class PaymentScreen extends StatelessWidget {
                       loanAccountNumber:
                           allocatedAccountEntity.loanAccountNumber,
                       amount: allocatedAccountEntity.amount,
-                      currentDemand: allocatedAccountEntity.currentDemand,
+                      currentDemand: CommonUtils.formatAmountWithCommas(
+                          allocatedAccountEntity.currentDemand ?? 0),
                       riskType: allocatedAccountEntity.riskType,
                       dDate: allocatedAccountEntity.dDate,
                       ccReferred: allocatedAccountEntity.ccReferred,

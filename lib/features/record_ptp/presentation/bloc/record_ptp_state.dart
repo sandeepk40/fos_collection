@@ -19,9 +19,7 @@ class RecordPtpDataState extends Equatable {
     this.date,
     this.time,
     this.addressEntities = const [],
-    this.selectAddressEntity,
     this.contactEntities = const [],
-    this.selectContactEntity,
     this.comments,
     this.mentionText,
     this.haveYouSeenVehicleOptions = const [],
@@ -51,6 +49,8 @@ class RecordPtpDataState extends Equatable {
     this.selectedPhoneIndex = -1,
     this.isModeOfContactEnable,
     this.isCollectPaymentStatus,
+    this.contactAddressText = "",
+    this.contactNumberText = "",
   });
   final Key key;
   final RecordPtpStateStatus ptpMomState;
@@ -70,9 +70,7 @@ class RecordPtpDataState extends Equatable {
   final String? calenderDate;
   final String? time;
   final List<AddressEntity> addressEntities;
-  final AddressEntity? selectAddressEntity;
   final List<ContactNumberEntity> contactEntities;
-  final ContactNumberEntity? selectContactEntity;
   final String? comments;
   final String? mentionText;
   final List<String>? haveYouSeenVehicleOptions;
@@ -101,6 +99,8 @@ class RecordPtpDataState extends Equatable {
   final int selectedPhoneIndex;
   final bool? isModeOfContactEnable;
   bool? isCollectPaymentStatus;
+  final String? contactNumberText;
+  final String? contactAddressText;
 
   RecordPtpDataState copyWith({
     Key? key,
@@ -152,6 +152,8 @@ class RecordPtpDataState extends Equatable {
     int? selectedPhoneIndex,
     bool? isModeOfContactEnable,
     bool? isCollectPaymentStatus,
+    String? contactNumberText,
+    String? contactAddressText,
   }) {
     return RecordPtpDataState(
       key: key ?? this.key,
@@ -179,12 +181,8 @@ class RecordPtpDataState extends Equatable {
       time: time ?? this.time,
       addressEntities: addressEntities?.map((e) => e.copyWith()).toList() ??
           this.addressEntities,
-      selectAddressEntity:
-          selectAddressEntity?.copyWith() ?? this.selectAddressEntity,
       contactEntities: contactEntities?.map((e) => e.copyWith()).toList() ??
           this.contactEntities,
-      selectContactEntity:
-          selectContactEntity?.copyWith() ?? this.selectContactEntity,
       comments: comments ?? this.comments,
       mentionText: mentionText ?? this.mentionText,
       haveYouSeenVehicleOptions:
@@ -238,6 +236,8 @@ class RecordPtpDataState extends Equatable {
           isModeOfContactEnable ?? this.isModeOfContactEnable,
       isCollectPaymentStatus:
           isCollectPaymentStatus ?? this.isCollectPaymentStatus,
+      contactAddressText: contactAddressText ?? this.contactAddressText,
+      contactNumberText: contactNumberText ?? this.contactNumberText,
     );
   }
 
@@ -258,9 +258,7 @@ class RecordPtpDataState extends Equatable {
         vehicleWithEntities,
         selectVehicleWithEntity,
         addressEntities,
-        selectAddressEntity,
         contactEntities,
-        selectContactEntity,
         comments,
         mentionText,
         haveYouSeenVehicleOptions,
@@ -290,6 +288,8 @@ class RecordPtpDataState extends Equatable {
         isSendPaymentLinkStatus,
         allocatedAccountEntity,
         isModeOfContactEnable,
-        isCollectPaymentStatus
+        isCollectPaymentStatus,
+        contactNumberText,
+        contactAddressText,
       ];
 }

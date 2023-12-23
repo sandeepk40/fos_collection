@@ -13,7 +13,7 @@ import "../../../../account_details/domain/entities/contact_address_entity.dart"
 
 class FcContactAddressWidget extends StatelessWidget {
   final List<AddressEntity>? listAdressEntity;
-  final Function(AddressEntity contactAddressEntity)? onTapAddressItem;
+  final Function(int? selectedIndex)? onTapAddressItem;
 
   const FcContactAddressWidget(
       {super.key, required this.listAdressEntity, this.onTapAddressItem});
@@ -127,7 +127,7 @@ class FcContactAddressWidget extends StatelessWidget {
   }
 
   void _onTapAdAddress(int index, BuildContext buildContext) {
-    onTapAddressItem?.call(listAdressEntity![index]);
+    onTapAddressItem?.call(index);
     Navigator.of(buildContext).pop();
   }
 }

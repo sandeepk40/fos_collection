@@ -99,7 +99,7 @@ class PISDetailsScreen extends StatelessWidget {
                             Text("$kStatus: ",
                                 style: Theme.of(context).textTheme.titleSmall),
                             Text(
-                              "${state.pisDetailsEntity?.status?.capitalize()}",
+                              "${state.pisDetailsEntity?.status?.capitalizeWithLowercase()}",
                               style: Theme.of(context)
                                   .textTheme
                                   .displayMedium
@@ -218,7 +218,7 @@ class PISDetailsScreen extends StatelessWidget {
                                     child: ClipRRect(
                                       borderRadius: BorderRadius.circular(4),
                                       child: state.pisDetailsEntity?.imgSlip !=
-                                                  null ||
+                                                  null &&
                                               state.pisDetailsEntity!.imgSlip!
                                                   .isNotEmpty
                                           ? Image.memory(
@@ -241,7 +241,6 @@ class PISDetailsScreen extends StatelessWidget {
                                   Padding(
                                     padding: const EdgeInsets.only(
                                         left: Constants.kSize12),
-                                    //TODO: update img name one api will ready
                                     child: Text(
                                         "${state.pisDetailsEntity?.imgSlipName}.png",
                                         style: Theme.of(context)
@@ -251,7 +250,8 @@ class PISDetailsScreen extends StatelessWidget {
                                 ],
                               )),
                           Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 8.0),
+                            padding: const EdgeInsets.symmetric(
+                                vertical: Constants.kSize8),
                             child: Divider(
                                 thickness: 1,
                                 color: AppColors.primaryLightGrey1),

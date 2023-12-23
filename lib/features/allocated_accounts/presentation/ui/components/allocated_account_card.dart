@@ -5,6 +5,7 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 import "../../../../../core/collection_enums.dart";
+import "../../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../../core/constants/app_colors.dart";
 import "../../../allocated_accounts_constants.dart";
 import "risk_type_widget.dart";
@@ -48,6 +49,7 @@ class AllocatedAccountCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
+      key: AllocatedAccountsWidgetKeys.accountCardKey,
       onTap: onTapCard,
       child: Stack(
         children: [

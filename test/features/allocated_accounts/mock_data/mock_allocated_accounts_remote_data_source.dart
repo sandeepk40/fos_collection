@@ -1,4 +1,5 @@
 import "dart:convert";
+import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:fos_collection/features/account_filter/data/datasource/local/allocated_accounts_filters_db_datasource.dart";
 import "package:fos_collection/features/account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
 import "package:fos_collection/features/account_filter/data/model/allocated_accounts_filters_db.dart";
@@ -10,6 +11,7 @@ import "package:fos_collection/features/allocated_accounts/data/datasource/remot
 import "package:fos_collection/features/allocated_accounts/data/model/allocated_account_resp_model.dart";
 import "package:fos_collection/features/allocated_accounts/data/model/online_call_model/online_call_request_model.dart";
 import "package:fos_collection/features/allocated_accounts/data/model/online_call_model/online_call_response_model.dart";
+import "package:fos_collection/features/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:realm/realm.dart";
@@ -256,5 +258,17 @@ class MockAllocatedAccountNoResponseApi extends Mock
     final value =
         AllocatedAccountRespModel.fromJson(allocatedAccountsNoResponse.data!);
     return Future.value(value);
+  }
+}
+class MockAllocatedAccountsActions extends Mock
+    implements AllocatedAccountsActions {
+  @override
+  Future<void> onCardTap(String loanAccountNumber,
+      List<ContactNumberEntity>? contactNumberList) async {
+      //return nothing
+  }
+  @override
+  Future<void> onHelpDeskKebabMenuTap() async {
+    //return nothing
   }
 }

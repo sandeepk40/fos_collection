@@ -5,6 +5,7 @@ import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/extensions/enum_extensions.dart";
 import "package:fos_collection/core/utils/common_utils.dart";
 import "package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart";
+import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
 import "package:fos_collection/features/hpa_search/domain/entities/hpa_search_entity.dart";
 import "package:fos_collection/features/hpa_search/presentation/bloc/hpa_search_bloc.dart";
 import "package:fos_collection/features/hpa_search/presentation/ui/hpa_search_screen.dart";
@@ -33,10 +34,10 @@ void main() {
     mockBuildContext = MockBuildContext();
   });
 
-  HpaSearchAccountEntity getHpaSearchentity() {
-    return HpaSearchAccountEntity(
+  AllocatedAccountEntity getHpaSearchentity() {
+    return AllocatedAccountEntity(
       accountName: "Balram",
-      accountType: "FINONE",
+     // accountType: "FINONE",
       loanAccountNumber: "LOREM123456354",
       amount: "10000",
       dDate: "23 Sep 2023",
@@ -129,7 +130,7 @@ void main() {
       mocktail.when(() => bloc.state).thenReturn(HpaSearchDataState(
           hpaSearchStatus: HpaSearchStatus.loaded,
           noRecordFound: false,
-          hpaSearchAccountEntity: getHpaSearchentity()));
+          allocatedAccountEntity: getHpaSearchentity()));
       //act
       await tester.pumpWidget(makeTestableWidget(
         child: page,

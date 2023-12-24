@@ -12,10 +12,7 @@ import "../../../common/account/data/repository_imp/allocated_accounts_repositor
 import "../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../common/account/domain/entities/allocated_account_request_entity.dart";
 import "../../../common/account/domain/repositories/allocated_accounts_repository.dart";
-import "../../data/repository_impl/hpa_search_repository_impl.dart";
-import "../../domain/entities/hpa_search_entity.dart";
-import "../../domain/entities/hpa_search_request_entity.dart";
-import "../../domain/repositories/hpa_search_repository.dart";
+
 
 part 'hpa_search_event.dart';
 

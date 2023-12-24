@@ -13,7 +13,7 @@ import "package:fos_collection/features/account_details/domain/entities/payment_
 import "package:fos_collection/features/account_details/domain/repositories/account_details_repository.dart";
 import "package:fos_collection/features/account_details/domain/repositories/payment_history_repository.dart";
 import "package:fos_collection/features/account_details/presentation/bloc/account_details_bloc.dart";
-import "package:fos_collection/features/allocated_accounts/domain/repositories/online_call_repository.dart";
+import "package:fos_collection/features/common/account/domain/repositories/online_call_repository.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";

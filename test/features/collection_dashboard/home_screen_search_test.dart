@@ -7,11 +7,11 @@ import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/extensions/enum_extensions.dart";
 import "package:fos_collection/core/utils/common_utils.dart";
 import "package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart";
-import "package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart";
 import "package:fos_collection/features/allocated_accounts/presentation/ui/components/allocated_account_card.dart";
 import "package:fos_collection/features/collection_dashboard/presentation/bloc/home/home_screen_bloc.dart";
 import "package:bloc_test/bloc_test.dart" as bloc_test;
 import "package:fos_collection/features/collection_dashboard/presentation/ui/screens/home_screen_search.dart";
+import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
 import "package:mocktail/mocktail.dart";
 import "package:mocktail/mocktail.dart" as mocktail;
 

@@ -5,8 +5,8 @@ import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "../../../../core/constants/app_strings.dart";
-import "../../../common/soa/component/widget/soa_widget.dart";
+import "../../../../../core/constants/app_strings.dart";
+import "../../../../common/soa/component/widget/soa_widget.dart";
 import "../bloc/record_ptp_bloc.dart";
 
 class ViewSOAScreen extends StatelessWidget {

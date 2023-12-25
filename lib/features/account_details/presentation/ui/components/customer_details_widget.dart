@@ -2,20 +2,12 @@ import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
-import "package:flutter_bloc/flutter_bloc.dart";
-import "../../../domain/entities/borrower_details_entity.dart";
-import "../../bloc/account_details_bloc.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_colors.dart";
-import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../domain/entities/account_details_entity.dart";
-import "borrower_contact_widget.dart";
 import "contact_action_item_widget.dart";
-import "../../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
-import "../../../../record_ptp/presentation/ui/record_ptp_screen.dart";
-import "../../../../record_ptp/domain/entities/record_ptp_hpa_search_entity.dart";
-import "wrong_single_contact_widget.dart";
+
 
 class CustomerDetailsWidget extends StatelessWidget {
   final AccountDetailsEntity accountDetailsEntity;

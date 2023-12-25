@@ -4,19 +4,18 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
-import "../../../../../core/constants/app_colors.dart";
-import "../../../../../core/constants/app_strings.dart";
-import "../../../../allocated_accounts/allocated_accounts_constants.dart";
-import "../../../../common/account/domain/entities/contact_address_entity.dart";
+import "../../../../../../core/constants/app_colors.dart";
+import "../../../../../../core/constants/app_strings.dart";
+import "../../../../../allocated_accounts/allocated_accounts_constants.dart";
+import "../../../../../common/account/domain/entities/contact_address_entity.dart";
 import "fc_address_details_widget.dart";
-import "../../../../account_details/domain/entities/contact_address_entity.dart";
 
 class FcContactAddressWidget extends StatelessWidget {
-  final List<AddressEntity>? listAdressEntity;
+  final List<AddressEntity>? listAddressEntity;
   final Function(int? selectedIndex)? onTapAddressItem;
 
   const FcContactAddressWidget(
-      {super.key, required this.listAdressEntity, this.onTapAddressItem});
+      {super.key, required this.listAddressEntity, this.onTapAddressItem});
 
   @override
   Widget build(BuildContext context) {
@@ -109,7 +108,7 @@ class FcContactAddressWidget extends StatelessWidget {
                       },
                       child: FcAddressDetailsWidget(
                         itemIndex: index,
-                        recordPtpMomAddressEntity: listAdressEntity![index],
+                        recordPtpMomAddressEntity: listAddressEntity![index],
                         onClickIcon: (index) {
                           _onTapAdAddress(index, context);
                         },
@@ -117,7 +116,7 @@ class FcContactAddressWidget extends StatelessWidget {
                 },
                 shrinkWrap: true,
                 // physics: NeverScrollableScrollPhysics(),
-                itemCount: listAdressEntity?.length ?? 0,
+                itemCount: listAddressEntity?.length ?? 0,
               )
             ],
           ),

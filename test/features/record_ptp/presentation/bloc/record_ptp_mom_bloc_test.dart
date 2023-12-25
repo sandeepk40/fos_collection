@@ -11,6 +11,11 @@ import "package:fos_collection/features/common/account/domain/entities/contact_a
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import 'package:fos_collection/features/data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart';
+import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_req_model.dart";
+import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_enums.dart";
+import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_hpa_search_entity.dart";
+import "package:fos_collection/features/disposition/record_ptp/domain/repositories/record_ptp_repository.dart";
+import "package:fos_collection/features/disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "package:fos_collection/features/record_ptp/data/model/record_ptp_req_model.dart";
 import "package:fos_collection/features/record_ptp/domain/entities/record_ptp_entity.dart";
 import "package:fos_collection/features/record_ptp/domain/entities/record_ptp_enums.dart";

@@ -1,5 +1,3 @@
-import "package:dls/assets/app_asset.dart";
-import "package:dls/assets/app_asset_context_extension.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
@@ -14,10 +12,10 @@ import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../common/account/domain/entities/allocated_account_request_entity.dart";
+import "../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
+import "../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../payment/presentation/ui/payment_screen.dart";
-import "../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
-import "../../../record_ptp/presentation/ui/record_ptp_screen.dart";
-import "../../domain/entities/hpa_search_request_entity.dart";
+
 import "../bloc/hpa_search_bloc.dart";
 
 class HpaSearchScreen extends StatefulWidget {
@@ -90,9 +88,6 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
                         ..add(GetAllocatedAccountEvent(
                             hpaNumber: state
                                 .allocatedAccountEntity?.loanAccountNumber)),
-                      /*RecordPtpBloc(
-                          prefilledHpaNumber:
-                              state.hpaSearchAccountEntity!.loanAccountNumber),*/
                       child: RecordPtpScreen(),
                     );
                   }));

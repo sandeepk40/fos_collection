@@ -4,8 +4,9 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
-import "../../../../../core/constants/app_colors.dart";
-import '../../../../../core/entity/contact_number_entity.dart';
+
+import "../../../../../../core/constants/app_colors.dart";
+import "../../../../../../core/entity/contact_number_entity.dart";
 
 class FcContactDetailsWidget extends StatelessWidget {
   final ContactNumberEntity contactEntity;
@@ -52,7 +53,7 @@ class FcContactDetailsWidget extends StatelessWidget {
                         style: AppFonts.georamaSemiBold16,
                       ),
                       SizedBox(height: Constants.kSize5),
-                      /* NOTE: Uncomment it
+                      /*TODO - BALA  NOTE: Uncomment it
                       !contactEntity.isNumberValid
                           ? Row(
                               children: [

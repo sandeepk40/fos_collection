@@ -1,11 +1,8 @@
 import "package:dls/assets/constants.dart";
-import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
-import "package:fnc/notification_center.dart";
-import "package:localization/localization.dart";
 
 int age = 0;
 bool isPermanentAddressOwnershipRented = false;

@@ -17,23 +17,21 @@ import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "../../../../core/collection_enums.dart";
-import "../../../../core/constants/app_constants.dart";
-import "../../../../core/constants/app_strings.dart";
-import "../../../../core/utils/common_utils.dart";
-import "../../../account_details/data/model/account_details_request_model.dart";
-import "../../../account_details/domain/entities/contact_address_entity.dart";
-import "../../../../core/entity/contact_number_entity.dart";
-import "../../../allocated_accounts/allocated_accounts_constants.dart";
-import "../../../data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
-import "../../../data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
-import "../../../common/account/domain/entities/contact_address_entity.dart";
-import "../../../common/ptp_disposition_constants.dart";
-import "../../../data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
-import "../../../data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
-import "../../../common/soa/component/bloc/soa_bloc.dart";
-import "../../../payment/presentation/bloc/collect_payment_bloc.dart";
-import "../../../payment/presentation/ui/collect_payment_screen.dart";
+import "../../../../../core/collection_enums.dart";
+import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/entity/contact_number_entity.dart";
+import "../../../../../core/utils/common_utils.dart";
+import "../../../../account_details/data/model/account_details_request_model.dart";
+import "../../../../allocated_accounts/allocated_accounts_constants.dart";
+import "../../../../common/account/domain/entities/contact_address_entity.dart";
+import "../../../../common/ptp_disposition_constants.dart";
+import "../../../../common/soa/component/bloc/soa_bloc.dart";
+import "../../../../data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
+import "../../../../data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
+import "../../../../payment/presentation/bloc/collect_payment_bloc.dart";
+import "../../../../payment/presentation/ui/collect_payment_screen.dart";
+import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../domain/entities/record_ptp_entity.dart";
 import "../../domain/entities/record_ptp_enums.dart";
 import "../bloc/payment_link_bloc.dart";
@@ -48,7 +46,6 @@ import "components/fc_time_component_widget.dart";
 import "components/fc_text_field_widget.dart";
 import "components/textarea_with_character_count.dart";
 import "package:localization/localization.dart";
-import "../../../widgets/custom_dialog_box_widget.dart";
 import "payment_link_screen.dart";
 import "view_soa_screen.dart";
 //TODO import "../../record_ptp_constants.dart";
@@ -886,7 +883,7 @@ class AddressWidget extends StatelessWidget {
       context: buildContext,
       builder: (context) {
         return FcContactAddressWidget(
-          listAdressEntity: listAdressEntity,
+          listAddressEntity: listAdressEntity,
           onTapAddressItem: (selectedIndex) {
             buildContext.read<RecordPtpBloc>().add(
                   RecordPtpFieldChangeEvent(

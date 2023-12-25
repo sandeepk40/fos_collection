@@ -4,10 +4,10 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
-import "../../../../../core/constants/app_colors.dart";
-import "../../../../../core/constants/app_strings.dart";
+import "../../../../../../core/constants/app_colors.dart";
+import "../../../../../../core/constants/app_strings.dart";
+import "../../../../../../core/entity/contact_number_entity.dart";
 import "fc_contact_details_widget.dart";
-import '../../../../../core/entity/contact_number_entity.dart';
 
 class FcContactMobileWidget extends StatelessWidget {
   final List<ContactNumberEntity>? listContactEntity;

@@ -1,6 +1,6 @@
 import "package:equatable/equatable.dart";
 import "package:flutter/foundation.dart";
-import "package:fos_collection/features/record_ptp/presentation/bloc/record_ptp_bloc.dart";
+import "package:fos_collection/features/disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 
 import "../../domain/entities/record_ptp_entity.dart";
 

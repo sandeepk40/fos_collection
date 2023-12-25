@@ -5,8 +5,9 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 
-import "../../../../../core/constants/app_colors.dart";
-import "../../../../../core/constants/app_strings.dart";
+import "../../../../../../core/constants/app_colors.dart";
+import "../../../../../../core/constants/app_strings.dart";
+
 
 class FcCaptureOptionsWidget extends StatelessWidget {
   final List<String> listOptions;

@@ -1,6 +1,6 @@
 import "dart:io";
-import 'package:path/path.dart';
-import 'package:mime/mime.dart';
+import "package:path/path.dart";
+import "package:mime/mime.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
@@ -13,7 +13,8 @@ import "package:file_picker/file_picker.dart";
 import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:image_picker/image_picker.dart";
-import "../../../../../core/constants/app_strings.dart";
+
+import "../../../../../../core/constants/app_strings.dart";
 import "fc_capture_options.dart";
 
 class ImageCaptureWidget extends StatelessWidget {
@@ -405,9 +406,9 @@ class EmptyCaptureWidget extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.only(top: Constants.kElevation20),
           child: isFileUpload?? false?
-          new RotationTransition(
-            turns: new AlwaysStoppedAnimation(Constants.kSize32 / Constants.kSiz350),
-            child: new Icon(Icons.attach_file_outlined,size: Constants.kPadding26,color: AppColors.primaryDarkGrey,),
+          RotationTransition(
+            turns: AlwaysStoppedAnimation(Constants.kSize32 / Constants.kSiz350),
+            child: Icon(Icons.attach_file_outlined,size: Constants.kPadding26,color: AppColors.primaryDarkGrey,),
           )
               : Icon(
             FOSIcons.camera_icon,

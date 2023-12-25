@@ -407,16 +407,10 @@ class OverDueDetailKeyValueWidget extends StatelessWidget {
 class MobileNumberWidget extends StatelessWidget {
   MobileNumberWidget({super.key, required this.state});
 
-  final TextEditingController chooseContactTextController =
-      TextEditingController();
   final PaymentLinkDataState state;
 
   @override
   Widget build(BuildContext context) {
-    chooseContactTextController.text =
-        state.recordPtpEntity?.selectContactEntity?.phoneNumber.toString() ??
-            "";
-
     return GestureDetector(
       onTap: () {
         _showBottomSheetContact(context,
@@ -429,7 +423,9 @@ class MobileNumberWidget extends StatelessWidget {
         readOnly: true,
         disabledBackgroundWhite: true,
         editEnabled: false,
-        textEditingController: chooseContactTextController,
+        textValue: state.recordPtpEntity?.selectContactEntity?.phoneNumber
+                .toString() ??
+            "",
         trailingIcon: IconButton(
           icon: Icon(
             FOSIcons.drop_down_down_arrow,

@@ -15,14 +15,11 @@ import "fc_text_field_widget.dart";
 
 class ContactAddressWidget extends StatelessWidget {
   ContactAddressWidget({super.key, required this.state});
-//TODO - BALA WHY you are initializing TextEditingController its not getting dispose
-  final TextEditingController chooseAddressTextController =
-      TextEditingController();
+  //TODO - INSTEAD of having state pass field values
   final RecordPtpDataState state;
 
   @override
   Widget build(BuildContext context) {
-    chooseAddressTextController.text = state.contactAddressText!;
     return GestureDetector(
       onTap: () {
         _showBottomSheetAddress(
@@ -34,7 +31,7 @@ class ContactAddressWidget extends StatelessWidget {
         labelText: kChooseAddress,
         hintText: "",
         editEnabled: false,
-        textEditingController: chooseAddressTextController,
+        textValue: state.contactAddressText ?? "",
         trailingIcon: IconButton(
           icon: Icon(
             FOSIcons.drop_down_down_arrow,

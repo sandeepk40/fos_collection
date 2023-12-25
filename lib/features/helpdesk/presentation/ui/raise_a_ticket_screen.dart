@@ -42,6 +42,7 @@ class RaiseATicketScreenView extends StatefulWidget {
 
 class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
   bool showBackToTopButton = false;
+  //TODO - Mathi/Dinesh remove TextEditingController
   late TextEditingController addCommentTextController;
 
   @override
@@ -155,7 +156,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                                 },
                               ),
                               TextAreaWithCharacterCountWidget(
-                                textEditingController: addCommentTextController,
+                                textValue: addCommentTextController.text,
                                 maxLines: kAddCommentsMinLength,
                                 maxLength: kAddCommentsMaxLength,
                                 labelText: kAddComments,

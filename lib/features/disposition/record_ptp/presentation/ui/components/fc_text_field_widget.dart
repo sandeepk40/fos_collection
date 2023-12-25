@@ -7,7 +7,9 @@ import "package:flutter/services.dart";
 int age = 0;
 bool isPermanentAddressOwnershipRented = false;
 
+//TODO - BALA - Look late variables in constructor, we should not have late in constructor
 class FcTextField extends StatefulWidget {
+  final String textValue;
   final String hintText;
   late String labelText;
   late String helperText;
@@ -29,7 +31,6 @@ class FcTextField extends StatefulWidget {
   final List<TextInputFormatter>? inputFormatters;
   final Key? textFieldKey;
   final VoidCallback? onEditingComplete;
-  late TextEditingController textEditingController;
   final TextInputAction? textInputAction;
   final TextCapitalization textCapitalization;
   final VoidCallback? onSuffixHelperTextPress;
@@ -51,6 +52,7 @@ class FcTextField extends StatefulWidget {
 
   FcTextField(
       {Key? key,
+      this.textValue ="",
       required this.hintText,
       required this.labelText,
       this.trailingIcon,
@@ -70,7 +72,6 @@ class FcTextField extends StatefulWidget {
       this.prefixText = "",
       this.textFieldKey,
       this.onEditingComplete,
-      required this.textEditingController,
       this.textInputAction = TextInputAction.next,
       this.onChanged,
       this.onChangedWithError,
@@ -99,9 +100,15 @@ class FcTextField extends StatefulWidget {
 }
 
 class _OutlinedTextFieldWidgetState extends State<FcTextField> {
-  var _textEditingController = TextEditingController();
+  late TextEditingController _textEditingController;
   var _visibility = true;
 
+  @override
+  void initState() {
+    super.initState();
+    _textEditingController = TextEditingController();
+    _textEditingController.text = widget.textValue;
+  }
   @override
   void dispose() {
     _textEditingController.dispose();
@@ -114,9 +121,6 @@ class _OutlinedTextFieldWidgetState extends State<FcTextField> {
 
   @override
   Widget build(BuildContext context) {
-
-    _textEditingController = widget.textEditingController;
-
     return Visibility(
       visible: isVisible,
       child: Column(
@@ -128,7 +132,7 @@ class _OutlinedTextFieldWidgetState extends State<FcTextField> {
               right: Constants.kPadding20,
             ),
             child: Semantics(
-              label: widget.textEditingController.text,
+              label: _textEditingController.text,
               container: true,
               explicitChildNodes: true,
               child: TextField(

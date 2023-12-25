@@ -12,19 +12,16 @@ class AddCommentWidget extends StatelessWidget {
 
   final RecordPtpDataState state;
   //TODO - BALA WHY you are initializing TextEditingController its not getting dispose
-  final TextEditingController addCommentTextController =
-      TextEditingController();
+  // final TextEditingController addCommentTextController =
+  //     TextEditingController();
 
   @override
   Widget build(BuildContext context) {
-    addCommentTextController.text = state.comments ?? "";
-
     return TextAreaWithCharacterCountWidget(
-      textEditingController: addCommentTextController,
       maxLength: kAddCommentsMaxLength,
       maxLines: kAddCommentsMinLength,
-      isMandatory: false,
-      labelText: kAddComments,
+       labelText: kAddComments,
+      textValue: state.comments ?? "",
       onSelected: (selectedValue) {
         context.read<RecordPtpBloc>().add(
               RecordPtpFieldChangeEvent(

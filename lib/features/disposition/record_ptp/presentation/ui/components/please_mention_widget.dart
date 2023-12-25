@@ -13,22 +13,18 @@ class PleaseMentionWidget extends StatelessWidget {
   PleaseMentionWidget({super.key, required this.state});
   final RecordPtpDataState state;
 
-  final TextEditingController pleaseMentionTextController =
-      TextEditingController();
-
   @override
   Widget build(BuildContext context) {
-    pleaseMentionTextController.text = state.mentionText ?? "";
     return TextAreaWithCharacterCountWidget(
       inputFormat: [
         FilteringTextInputFormatter.allow(
             RegExp(AllocatedAccountsConstants.kAlphaNumericRegXText))
       ],
-      textEditingController: pleaseMentionTextController,
       maxLength: kPleaseMentionedMaxLength,
       maxLines: kAddMentionTextMinLength,
       isMandatory: true,
       labelText: kPleaseMention,
+      textValue: state.mentionText ?? "",
       // set more than 1 if textarea is required
       onSelected: (selectedValue) {
         context.read<RecordPtpBloc>().add(

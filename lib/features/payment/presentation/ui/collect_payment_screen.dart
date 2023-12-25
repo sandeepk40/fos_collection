@@ -871,18 +871,14 @@ class _OutlinedTextFieldWidgetWithLoaderState
   }
 }
 
+//TODO - MAHESH/Gurvinder ContactNumberWidget already in Recrod PTP component, use that but first move it component folder
 class ContactNumberWidget extends StatelessWidget {
   ContactNumberWidget({super.key, required this.state});
 
-  final TextEditingController chooseContactTextController =
-      TextEditingController();
   final CollectPaymentDataState state;
 
   @override
   Widget build(BuildContext context) {
-    chooseContactTextController.text =
-        state.paymentEntity?.contactNumber ?? kChooseContactNumber;
-
     return GestureDetector(
       onTap: () {
         _showBottomSheetContact(context,
@@ -895,7 +891,7 @@ class ContactNumberWidget extends StatelessWidget {
         readOnly: true,
         disabledBackgroundWhite: true,
         editEnabled: false,
-        textEditingController: chooseContactTextController,
+        textValue: state.paymentEntity?.contactNumber ?? kChooseContactNumber,
         trailingIcon: IconButton(
           icon: Icon(
             FOSIcons.drop_down_down_arrow,

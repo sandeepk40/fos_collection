@@ -1,4 +1,3 @@
-
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
@@ -16,14 +15,11 @@ import "fc_text_field_widget.dart";
 
 class ContactNumbersWidget extends StatelessWidget {
   ContactNumbersWidget({super.key, required this.state});
-  final TextEditingController chooseContactTextController =
-  TextEditingController();
+  //TODO - INSTEAD of having state pass field values
   final RecordPtpDataState state;
 
   @override
   Widget build(BuildContext context) {
-    chooseContactTextController.text = state.contactNumberText!;
-
     return GestureDetector(
       onTap: () {
         _showBottomSheetContact(
@@ -36,7 +32,7 @@ class ContactNumbersWidget extends StatelessWidget {
         readOnly: true,
         disabledBackgroundWhite: true,
         editEnabled: false,
-        textEditingController: chooseContactTextController,
+        textValue: state.contactNumberText ?? "",
         trailingIcon: IconButton(
           icon: Icon(
             FOSIcons.drop_down_down_arrow,
@@ -66,11 +62,11 @@ class ContactNumbersWidget extends StatelessWidget {
           listContactEntity: listContactsEntity,
           onTapContactItem: (contactNumberEntity, index) {
             buildContext.read<RecordPtpBloc>().add(
-              RecordPtpFieldChangeEvent(
-                selectField: RecordPtpFieldSelect.contact,
-                selectedContactNumberIndex: index,
-              ),
-            );
+                  RecordPtpFieldChangeEvent(
+                    selectField: RecordPtpFieldSelect.contact,
+                    selectedContactNumberIndex: index,
+                  ),
+                );
           },
         );
       },

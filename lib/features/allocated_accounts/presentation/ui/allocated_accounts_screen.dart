@@ -285,6 +285,14 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                                     searchText: state.searchText,
                                   ),
                                 ),
+                  Visibility(
+                    visible: state.loadMore,
+                    child: Container(
+                      height: 48,
+                      padding: EdgeInsets.only(bottom: 8),
+                      child: CircularProgressIndicator(),
+                    ),
+                  ),
                 ],
               ),
               Visibility(
@@ -353,42 +361,33 @@ class AllocatedAccountsListWidget extends StatelessWidget {
       itemCount: listAccounts.length,
       padding: EdgeInsets.only(bottom: 24),
       itemBuilder: (BuildContext context, int index) {
-        if (index < listAccounts.length) {
-          return AllocatedAccountCard(
-            accountName: listAccounts[index].accountName,
-            loanAccountNumber: listAccounts[index].loanAccountNumber,
-            amount: listAccounts[index].amount,
-            currentDemand: CommonUtils.formatAmountWithCommas(
-                listAccounts[index].currentDemand ?? 0),
-            riskType: listAccounts[index].riskType,
-            dDate: listAccounts[index].dDate,
-            ccReferred: listAccounts[index].ccReferred,
-            openingDPD: listAccounts[index].openingDPD,
-            currentDPD: listAccounts[index].currentDPD,
-            lastEmiDate: listAccounts[index].lastEmiDate,
-            caseType: listAccounts[index].caseType!,
-            riskRatingText: listAccounts[index].riskRatingText,
-            riskRatingColor: listAccounts[index].riskRatingColor!,
-            onTapCard: () {
-              allocatedAccountsActions?.onCardTap(
-                  listAccounts[index].loanAccountNumber,
-                  listAccounts[index].contactNumberList);
-            },
-            onCallIconTap: () {
-              if (listAccounts[index].contactNumberList != null) {
-                context.read<AllocatedAccountsBloc>().add(DecideOnlineCallEvent(
-                    contactNumberEntity:
-                        listAccounts[index].contactNumberList!));
-              }
-            },
-          );
-        } else if (loadMore) {
-          return const Center(
-            child: CircularProgressIndicator(),
-          );
-        } else {
-          return IgnorePointer(); // Placeholder at the end
-        }
+        return AllocatedAccountCard(
+          accountName: listAccounts[index].accountName,
+          loanAccountNumber: listAccounts[index].loanAccountNumber,
+          amount: listAccounts[index].amount,
+          currentDemand: CommonUtils.formatAmountWithCommas(
+              listAccounts[index].currentDemand ?? 0),
+          riskType: listAccounts[index].riskType,
+          dDate: listAccounts[index].dDate,
+          ccReferred: listAccounts[index].ccReferred,
+          openingDPD: listAccounts[index].openingDPD,
+          currentDPD: listAccounts[index].currentDPD,
+          lastEmiDate: listAccounts[index].lastEmiDate,
+          caseType: listAccounts[index].caseType!,
+          riskRatingText: listAccounts[index].riskRatingText,
+          riskRatingColor: listAccounts[index].riskRatingColor!,
+          onTapCard: () {
+            allocatedAccountsActions?.onCardTap(
+                listAccounts[index].loanAccountNumber,
+                listAccounts[index].contactNumberList);
+          },
+          onCallIconTap: () {
+            if (listAccounts[index].contactNumberList != null) {
+              context.read<AllocatedAccountsBloc>().add(DecideOnlineCallEvent(
+                  contactNumberEntity: listAccounts[index].contactNumberList!));
+            }
+          },
+        );
       },
     );
   }

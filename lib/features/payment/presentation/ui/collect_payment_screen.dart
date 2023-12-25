@@ -65,7 +65,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
   @override
   void initState() {
     super.initState();
-    context.read<CollectPaymentBloc>().add(InitialCollectPaymentEvent());
+    //context.read<CollectPaymentBloc>().add(InitialCollectPaymentEvent());
   }
 
   @override
@@ -240,6 +240,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                   child: Column(
                     children: [
                       Expanded(
+                        flex:8,
                         child: SingleChildScrollView(
                           child: Container(
                             margin: EdgeInsets.only(

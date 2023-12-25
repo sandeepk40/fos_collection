@@ -34,11 +34,7 @@ class AccountDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => AccountDetailsBloc()
-        ..add(GetInitialAccountDetailsEvent(listContactNumbers: contactNumbers))
-        ..add(GetAccountDetailsEvent(
-            accountDetailsRequestModel:
-                AccountDetailsRequestModel(hpaNumber: hpaNumber))),
+      create: (context) => AccountDetailsBloc(),
       child: AccountDetailsView(
         hpaNumber: hpaNumber,
         listContactNumber: contactNumbers,
@@ -67,6 +63,14 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   @override
   void initState() {
     super.initState();
+
+    BlocProvider.of<AccountDetailsBloc>(context).add(
+        GetInitialAccountDetailsEvent(
+            listContactNumbers: widget.listContactNumber));
+
+    BlocProvider.of<AccountDetailsBloc>(context).add(GetAccountDetailsEvent(
+        accountDetailsRequestModel:
+            AccountDetailsRequestModel(hpaNumber: widget.hpaNumber)));
     _scrollController = ScrollController()
       ..addListener(() {
         double maxHeight = _scrollController.position.maxScrollExtent >= 100

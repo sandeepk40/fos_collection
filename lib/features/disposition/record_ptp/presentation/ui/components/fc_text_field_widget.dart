@@ -7,6 +7,33 @@ import "package:flutter/services.dart";
 int age = 0;
 bool isPermanentAddressOwnershipRented = false;
 
+class FcTextField1 extends StatefulWidget {
+   FcTextField1({this.textValue ="", Key? key}) : super(key: key);
+  final String textValue;
+
+  @override
+  State<FcTextField1> createState() => _FcTextField1State();
+}
+
+class _FcTextField1State extends State<FcTextField1> {
+late String test;
+  @override
+  void initState() {
+   test=widget.textValue;
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return  Container(
+      child: Text(test),
+    );
+  }
+}
+
+
+
+
 //TODO - BALA - Look late variables in constructor, we should not have late in constructor
 class FcTextField extends StatefulWidget {
   final String textValue;
@@ -121,6 +148,7 @@ class _OutlinedTextFieldWidgetState extends State<FcTextField> {
 
   @override
   Widget build(BuildContext context) {
+    _textEditingController.text = widget.textValue;
     return Visibility(
       visible: isVisible,
       child: Column(

@@ -80,14 +80,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     this.isHpaEnable = false,
     this.prefilledHpaNumber = "",
   }) : super(RecordPtpDataState(key: UniqueKey())) {
-    //TODO: Remove it
-    /*if (hpaNumberSearchEntity != null) {
-      recordPtpMomEntity.hpaNumberEntity = hpaNumberSearchEntity;
-      recordPtpMomEntity.contactEntities =
-          hpaNumberSearchEntity.contactNumberEntity ?? [];
-      recordPtpMomEntity.addressEntities =
-          hpaNumberSearchEntity.contactAddressEntity ?? [];
-    }*/
     this.allocatedAccountsRepository = allocatedAccountsRepository ??
         AllocatedAccountsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
@@ -150,12 +142,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     } else if (result is Fail) {
       emit(state.copyWith(showLoader: false));
     }
-
-    // if (!isHpaEnable && recordPtpMomEntity.hpaNumberEntity == null) {
-    //   emit(state.copyWith(showLoader: true));
-    //   await getAccountDetailsApi(prefilledHpaNumber, emit);
-    //   emit(state.copyWith(showLoader: false));
-    // }
   }
 
   FutureOr<void> _getLocationDetails(RecordPtpGetLocationDetailsEvent event,

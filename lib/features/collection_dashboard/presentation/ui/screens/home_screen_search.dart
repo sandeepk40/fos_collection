@@ -199,8 +199,8 @@ class AccountsListSearchWidget extends StatelessWidget {
             collectionGlobalNavigatorKey.currentState
                 ?.push(MaterialPageRoute(builder: (context) {
               return BlocProvider(
-                create: (context) =>
-                    RecordPtpBloc(prefilledHpaNumber: hpaNumber),
+                create: (context) => RecordPtpBloc()
+                  ..add(GetAllocatedAccountEvent(hpaNumber: hpaNumber)),
                 child: RecordPtpScreen(),
               );
             }));
@@ -210,9 +210,12 @@ class AccountsListSearchWidget extends StatelessWidget {
             collectionGlobalNavigatorKey.currentState
                 ?.push(MaterialPageRoute(builder: (context) {
               return BlocProvider(
-                create: (context) => HpaSearchBloc(),
-                child: HpaSearchScreen(
-                    navigationFrom: NavigationFrom.paymentBottomTab),
+                create: (context) => RecordPtpBloc()
+                  ..add(GetAllocatedAccountEvent(
+                      hpaNumber: hpaNumber,
+                      isSendPaymentLinkStatus: false,
+                      isCollectPaymentStatus: true)),
+                child: RecordPtpScreen(),
               );
             }));
           },

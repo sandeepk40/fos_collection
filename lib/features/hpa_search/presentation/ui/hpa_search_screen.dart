@@ -90,9 +90,6 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
                         ..add(GetAllocatedAccountEvent(
                             hpaNumber: state
                                 .allocatedAccountEntity?.loanAccountNumber)),
-                      /*RecordPtpBloc(
-                          prefilledHpaNumber:
-                              state.hpaSearchAccountEntity!.loanAccountNumber),*/
                       child: RecordPtpScreen(),
                     );
                   }));

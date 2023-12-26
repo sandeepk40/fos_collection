@@ -4,8 +4,8 @@ import "package:network/repository/models/result.dart";
 import "package:test/test.dart";
 import "package:mocktail/mocktail.dart";
 
-import "package:fos_collection/features/allocated_accountsync/domain/repository/allocated_accountsync_repository.dart";
-import "package:fos_collection/features/allocated_accountsync/data/repository_impl/allocated_accountsync_manager_impl.dart";
+import 'package:fos_collection/features/data_sync/inbound/domain/repository/allocated_accountsync_repository.dart';
+import 'package:fos_collection/features/data_sync/inbound/data/repository_impl/allocated_accountsync_manager_impl.dart';
 import "package:storage/storage.dart";
 
 class MockAllocatedAccountSyncRepository extends Mock

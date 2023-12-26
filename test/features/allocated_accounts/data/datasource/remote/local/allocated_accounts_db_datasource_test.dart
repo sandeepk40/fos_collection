@@ -1,8 +1,8 @@
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
-import "package:fos_collection/features/allocated_accounts/data/datasource/local/allocated_accounts_db_datasource.dart";
-import "package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_request_entity.dart";
-import "package:fos_collection/features/allocated_accountsync/data/models/allocated_account_db.dart";
+import "package:fos_collection/features/common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
+import "package:fos_collection/features/common/account/domain/entities/allocated_account_request_entity.dart";
+import 'package:fos_collection/features/data_sync/inbound/data/models/allocated_account_db.dart';
 import "package:mocktail/mocktail.dart";
 import "package:realm/realm.dart";
 

@@ -7,11 +7,11 @@ import "package:url_launcher/url_launcher.dart";
 import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
-import "../../../allocated_accounts/data/datasource/local/allocated_accounts_db_datasource.dart";
-import "../../../allocated_accounts/data/datasource/remote/online_call_api.dart";
-import "../../../allocated_accounts/data/model/online_call_model/online_call_response_model.dart";
-import "../../../allocated_accounts/data/repository_imp/online_call_repository_impl.dart";
-import "../../../allocated_accounts/domain/repositories/online_call_repository.dart";
+import "../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
+import "../../../common/account/data/datasource/remote/online_call_api.dart";
+import "../../../common/account/data/model/online_call_model/online_call_response_model.dart";
+import "../../../common/account/data/repository_imp/online_call_repository_impl.dart";
+import "../../../common/account/domain/repositories/online_call_repository.dart";
 import "../../data/datasource/remote/payment_history_api.dart";
 import "../../data/datasource/remote/account_details_api.dart";
 import "../../data/model/account_details_request_model.dart";
@@ -147,17 +147,16 @@ class AccountDetailsBloc
       return;
     }
     if (loggedInUserMobileNumber!.isNotEmpty) {
-      final result =
-          await onlineCallRepository.requestOnlineCall(
-              customerNumber: event.customerNumber,
-              agentNumber: loggedInUserMobileNumber);
+      final result = await onlineCallRepository.requestOnlineCall(
+          customerNumber: event.customerNumber,
+          agentNumber: loggedInUserMobileNumber);
       if (result is Success<OnlineCallResponseModel>) {
         emit(AccountDetailsOnlineCallSuccessState(
             onlineCallResponseModel: result.data));
         emit(AccountDetailsCompletedState(
             accountDetailsEntity:
                 accountDetailsEntity ?? AccountDetailsEntity()));
-      } else if(result is Fail) {
+      } else if (result is Fail) {
         emit(AccountDetailsOnlineCallFailureState(kFailedText));
         emit(AccountDetailsCompletedState(
             accountDetailsEntity:
@@ -257,9 +256,22 @@ class AccountDetailsBloc
         accountDetailsEntity: accountDetailsEntity!));
     final Result<PaymentHistoryEntity> result = await paymentHistoryRepository
         .fetchPaymentHistory(hpaNumber: hpaNumber);
+
+    ContactNumberEntity? contactNumberEntity;
+    String contactNo = "";
+    if ((accountDetailsEntity?.borrowerDetailsEntity?.contactNumbers?.length ??
+            0) >
+        0) {
+      contactNumberEntity = accountDetailsEntity
+          ?.borrowerDetailsEntity?.contactNumbers
+          ?.firstWhere((element) => element.type == kPrimaryNumber);
+      contactNo = contactNumberEntity?.phoneNumber ?? "";
+    }
+
     if (result is Success<PaymentHistoryEntity>) {
-      accountDetailsEntity =
-          accountDetailsEntity?.copyWith(paymentHistoryEntity: result.data);
+      accountDetailsEntity = accountDetailsEntity?.copyWith(
+          paymentHistoryEntity:
+              result.data.copyWith(hpaNo: hpaNumber, contactNo: contactNo));
       emit(AccountDetailsCompletedState(
           accountDetailsEntity: accountDetailsEntity!));
     } else if (result is Fail) {

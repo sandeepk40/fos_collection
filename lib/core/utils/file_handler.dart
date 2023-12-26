@@ -19,6 +19,15 @@ class FileSystem {
   Future<File> copyFile(File sourceFile, String newPath) {
     return sourceFile.copy(newPath);
   }
+
+  Future<bool> deleteFile(File sourceFile) async {
+    try {
+      await sourceFile.delete();
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
 }
 
 class FileHandler {
@@ -51,6 +60,18 @@ class FileHandler {
       return base64Image;
     } catch (err) {
       return null;
+    }
+  }
+
+  Future<bool> deleteFileFromDocumentDir({required String lastFilePath}) async {
+    try {
+      Directory documentsDir = await fileSystem.getDocumentsDirectory();
+      var filePath = "${documentsDir.path}/$lastFilePath";
+      File file = File(filePath);
+      await fileSystem.deleteFile(file);
+      return true;
+    } catch (err) {
+      return false;
     }
   }
 }

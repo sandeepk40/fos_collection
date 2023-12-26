@@ -32,7 +32,7 @@ class _ViewPayInSlipApi implements ViewPayInSlipApi {
     )
             .compose(
               _dio.options,
-              'viewpayslips',
+              'payment/payinslips',
               queryParameters: queryParameters,
               data: _data,
             )

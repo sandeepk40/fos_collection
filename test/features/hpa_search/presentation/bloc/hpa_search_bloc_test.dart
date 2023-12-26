@@ -3,6 +3,7 @@ import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/extensions/enum_extensions.dart";
 import "package:fos_collection/core/utils/common_utils.dart";
 import "package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart";
+import "package:fos_collection/features/common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "package:fos_collection/features/hpa_search/domain/entities/hpa_search_entity.dart";
 import "package:fos_collection/features/hpa_search/domain/entities/hpa_search_request_entity.dart";
 import "package:fos_collection/features/hpa_search/domain/repositories/hpa_search_repository.dart";
@@ -12,6 +13,8 @@ import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
+import "../../../allocated_accounts/mock_data/mock_allocated_accounts_remote_data_source.dart";
+
 class MockHpaSearchRepository extends Mock implements HpaSearchRepository {}
 
 class MockNetworkConnectivityInfo extends Mock
@@ -20,11 +23,22 @@ class MockNetworkConnectivityInfo extends Mock
 void main() {
   late MockHpaSearchRepository mockHpaSearchRepository;
   late HpaSearchBloc hpaSearchBloc;
-
+late AllocatedAccountsRepositoryImpl accountsRepositoryImpl;
+  late MockAllocatedAccountSuccessApi mockAllocatedAccountSuccessApi;
+  late MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource ;
   setUp(() => {
+  mockAllocatedAccountSuccessApi =
+  MockAllocatedAccountSuccessApi(),
+  mockAllocatedAccountsDbSource =
+  MockAllocatedAccountsDbSource(),
         mockHpaSearchRepository = MockHpaSearchRepository(),
+      accountsRepositoryImpl =
+      AllocatedAccountsRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+  allocatedAccountApi: mockAllocatedAccountSuccessApi,
+  accountListingDbDataSource: mockAllocatedAccountsDbSource),
         hpaSearchBloc =
-            HpaSearchBloc(hpaSearchRepository: mockHpaSearchRepository)
+            HpaSearchBloc(allocatedAccountsRepository: accountsRepositoryImpl)
       });
 
   List<HpaSearchAccountEntity> getSearchedAccount() {

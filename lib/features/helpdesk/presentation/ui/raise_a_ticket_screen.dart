@@ -16,10 +16,10 @@ import "package:localization/localization.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/extensions/context_extensions.dart";
-import "../../../record_ptp/presentation/ui/components/image_capture_component.dart";
-import "../../../record_ptp/presentation/ui/components/textarea_with_character_count.dart";
+import "../../../disposition/record_ptp/presentation/ui/components/image_capture_component.dart";
+import "../../../disposition/record_ptp/presentation/ui/components/textarea_with_character_count.dart";
 import "../ui/component/media_widget.dart";
-import "../bloc/helpdesk_bloc.dart";
+import "../bloc/helpdesk_create_ticket_bloc.dart";
 
 class RaiseATicketScreen extends StatelessWidget {
   const RaiseATicketScreen({super.key});
@@ -27,7 +27,7 @@ class RaiseATicketScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => HelpDeskBloc(),
+      create: (context) => HelpDeskBloc()..add(GetInitialValues()),
       child: RaiseATicketScreenView(),
     );
   }
@@ -42,19 +42,24 @@ class RaiseATicketScreenView extends StatefulWidget {
 
 class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
   bool showBackToTopButton = false;
+  //TODO - Mathi/Dinesh remove TextEditingController
+  late TextEditingController addCommentTextController;
 
   @override
   void initState() {
     super.initState();
+    addCommentTextController = TextEditingController();
+  }
+  @override
+  void dispose() {
+    super.dispose();
+    addCommentTextController.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final TextEditingController addCommentTextController =
-        TextEditingController();
-    return BlocProvider(
-      create: (context) => HelpDeskBloc()..add(GetInitialValues()),
-      child: Scaffold(
+
+    return Scaffold(
         backgroundColor: context.getColor(AppColor.primary_background_white),
         appBar: AppBarFullScreenWidget(
           titleWidget: Text(
@@ -87,10 +92,19 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
           ),
         ),
         body: SingleChildScrollView(
-          child: BlocConsumer<HelpDeskBloc, HelpDeskState>(
-            listener: (context, state) {},
+          child: BlocConsumer<HelpDeskBloc, HelpDeskLoadedState>(
+            listener: (context, state) {
+              if(state is HelpDeskLoadedState){
+                if(state.status==HelpDeskCreateTicketStatus.popScreen){
+                  Navigator.pop(context);
+                }
+                if(state.data?.ticketId.isNotEmpty ?? false){
+                  _showSuccessPopUp(state.data?.ticketId??"");
+                }
+              }
+            },
             builder: (context, state) {
-              if (state is HelpDeskLoadedState) {
+              if (state is HelpDeskLoadedState && state.status != HelpDeskCreateTicketStatus.loading) {
                 return Padding(
                   padding: const EdgeInsets.all(16.0),
                   child: Column(
@@ -105,63 +119,62 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                           child: Column(
                             children: [
                               DropdownWidget(
-                                dropdownItems: state.data.issueList
+                                dropdownItems: state.data?.issueList
                                     .map((element) => element.issueName)
-                                    .toList(),
-                                selectedItem: state.data.selectedIssue,
+                                    .toList()??[],
+                                selectedItem: state.data?.selectedIssue??"",
                                 labelText: kIssueType,
                                 jsonKey: kEmptyString,
                                 isEditable: true,
                                 isMandatory: true,
                                 onDropDownSelection: (String? selected) {
-                                  int index = state.data.issueList
+                                  int index = state.data?.issueList
                                       .map((element) => element.issueName)
                                       .toList()
-                                      .indexOf(selected ?? kEmptyString);
+                                      .indexOf(selected ?? kEmptyString)??-1;
                                   context.read<HelpDeskBloc>().add(
-                                      SetSelectedIssue(
+                                      OnSelectedIssue(
                                           selected ?? kEmptyString, index));
                                 },
                               ),
                               DropdownWidget(
                                 dropdownItems:
-                                    state.data.selectedIssuePosition >= 0
+                                (state.data?.selectedIssuePosition??-1) >= 0
                                         ? state
-                                            .data
-                                            .issueList[state
-                                                .data.selectedIssuePosition].subIssues
+                                            .data?.issueList[state
+                                                .data?.selectedIssuePosition ?? 0].subIssues??[]
                                         : [],
-                                selectedItem: state.data.selectedSubIssue,
+                                selectedItem: state.data?.selectedSubIssue??"",
                                 labelText: kSubIssueType,
                                 jsonKey: kEmptyString,
                                 isEditable: true,
                                 isMandatory: true,
                                 onDropDownSelection: (String? selected) {
                                   context.read<HelpDeskBloc>().add(
-                                      SetSelectedSubIssue(
+                                      OnSelectedSubIssue(
                                           selected ?? kEmptyString));
                                 },
                               ),
                               TextAreaWithCharacterCountWidget(
-                                textEditingController: addCommentTextController,
+                                textValue: addCommentTextController.text,
                                 maxLines: kAddCommentsMinLength,
                                 maxLength: kAddCommentsMaxLength,
                                 labelText: kAddComments,
                                 isMandatory:
-                                    state.data.selectedSubIssue == kOtherIssue
+                                    state.data?.selectedSubIssue == kOtherIssue
                                         ? true
                                         : false,
                                 onSelected: (selectedValue) {
                                   context
                                       .read<HelpDeskBloc>()
-                                      .add(UpdateComment(selectedValue));
+                                      .add(OnCommentUpdated(selectedValue));
                                 },
                               ),
                               Divider(
                                 height: Constants.kSize10,
                               ),
-                              state.data.files.isNotEmpty
-                                  ? MediaWidget(state.data.files,
+                              (state.data?.files.isNotEmpty??false)
+                                  ? MediaWidget(state.data?.files??[],
                                       onDeleted: (value, files) {
                                       onDeleted(value, files);
                                     })
@@ -169,7 +182,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                               Divider(
                                 height: Constants.kSize10,
                               ),
-                              (state.data.files.length < kMaxFileLength)
+                              (state.data?.files.length??0) < kMaxFileLength
                                   ? ImageCaptureWidget(
                                       isFileUpload: true,
                                       title: kAddAttachment,
@@ -186,7 +199,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                                         }
                                         context
                                             .read<HelpDeskBloc>()
-                                            .add(SetMediaList(imageList));
+                                            .add(UpdateMediaList(imageList));
                                       },
                                       onImageDeleted: (imageList) {},
                                       imageList: [],
@@ -195,7 +208,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                               Divider(
                                 height: Constants.kSize10,
                               ),
-                              (state.data.files.length < kMaxFileLength)
+                              (state.data?.files.length??0) < kMaxFileLength
                                   ? Text(
                                       "$kAcceptedFormats $kPdfFormats, $kJPGFormats, $kPNGFormats, $kTiffFormats . Maximum size per image: ${Constants.kSize2} MB",
                                       style: TextStyle(
@@ -213,18 +226,16 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                             left: Constants.kPadding20,
                             right: Constants.kPadding20,
                             bottom: Constants.kPadding20),
-                        child: BlocBuilder<HelpDeskBloc, HelpDeskState>(
+                        child: BlocBuilder<HelpDeskBloc, HelpDeskLoadedState>(
                           builder: (context, state) {
                             bool? isShowSubmit;
-                            if (state is HelpDeskLoadedState) {
-                              isShowSubmit = state.data.isSubmitEnabled;
-                            }
+                              isShowSubmit = state.data?.isSubmitEnabled;
                             return FilledButtonWidget(
                               onButtonPress: isShowSubmit == true
                                   ? () {
                                       context
                                           .read<HelpDeskBloc>()
-                                          .add(SubmitEvent());
+                                          .add(OnSubmitEvent());
                                       // _showSuccessPopUp();
                                     }
                                   : null,
@@ -234,6 +245,16 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                         ),
                       ),
                     ],
+                  ),
+                );
+              } else if(state is HelpDeskLoadedState && state.status == HelpDeskCreateTicketStatus.loading){
+                return Positioned.fill(
+                  child: Container(
+                    height: double.infinity,
+                    padding: const EdgeInsets.all(Constants.kSize24),
+                    child: const Center(
+                      child: CircularProgressIndicator(),
+                    ),
                   ),
                 );
               } else {
@@ -253,15 +274,14 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
             },
           ),
         ),
-      ),
-    );
+      );
   }
 
   void onDeleted(int index, List<XFile> files) {
-    context.read<HelpDeskBloc>().add(RemovedMediaItem(index, files));
+    context.read<HelpDeskBloc>().add(OnMediaItemRemoved(index, files));
   }
 
-  void _showSuccessPopUp() {
+  void _showSuccessPopUp(String ticketId) {
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -273,7 +293,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
               text: TextSpan(
                 children: [
                   TextSpan(
-                    text: kTicketId,
+                    text: kTicketId+ticketId,
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         fontSize: Constants.kSize16,
                         color: context.getColor(AppColor.primary_black)),
@@ -282,6 +302,8 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
               )),
           primaryButtonTitle: getTranslated(context, "ok_text"),
           onPrimaryButtonClick: () {
+            //context.read<HelpDeskBloc>().add(OnSuccessPopDismiss());
+            _navigateToPreviousScreen();
             Navigator.pop(context);
           },
         );
@@ -290,8 +312,10 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
     );
   }
 
-  @override
-  void dispose() {
-    super.dispose();
+  void _navigateToPreviousScreen(){
+    Future.delayed(const Duration(milliseconds: 100), () {
+      Navigator.pop(context);
+    });
   }
+
 }

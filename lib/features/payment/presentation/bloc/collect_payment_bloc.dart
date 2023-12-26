@@ -1,20 +1,22 @@
-import 'dart:async';
-import 'package:bloc/bloc.dart';
+import "dart:async";
+import "package:bloc/bloc.dart";
 import "package:database/master/tables/bank_master.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
-import 'package:meta/meta.dart';
+import "package:meta/meta.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/entity/contact_number_entity.dart";
+import "../../../../core/utils/common_utils.dart";
 import "../../../../network/network_service.dart";
-import "../../../allocated_accountsync/data/datasource/ptp_mom_master_data_db_source_impl.dart";
-import "../../../allocated_accountsync/data/repository_impl/record_ptp_master_data_repository_impl.dart";
-import "../../../allocated_accountsync/domain/repository/ptp_mom_master_data_repository.dart";
-import "../../../record_ptp/domain/entities/record_ptp_entity.dart";
-import "../../../record_ptp/domain/repositories/record_ptp_repository.dart";
+
+import "../../../disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
+import "../../../disposition/record_ptp/data/model/record_ptp_response_model.dart";
+import "../../../disposition/record_ptp/data/repository_impl/record_ptp_repository_impl.dart";
+import "../../../disposition/record_ptp/domain/entities/record_ptp_entity.dart";
+import "../../../disposition/record_ptp/domain/repositories/record_ptp_repository.dart";
 import "../../data/datasource/remote/collect_payment_api.dart";
 import "../../data/model/collect_payment_res_model.dart";
 import "../../data/repository_impl/payment_repository_impl.dart";
@@ -24,29 +26,28 @@ import "../../domain/entities/denomination_entity.dart";
 import "../../domain/entities/transaction_type_entity.dart";
 import "../../domain/repositories/payment_repository.dart";
 
-part 'collect_payment_event.dart';
+part "collect_payment_event.dart";
 
-part 'collect_payment_state.dart';
+part "collect_payment_state.dart";
 
 class CollectPaymentBloc
     extends Bloc<CollectPaymentEvent, CollectPaymentDataState> {
   late CollectionPaymentEntity paymentEntity;
-
+  late RecordPtpRepository recordPtpMomRepository;
   late PaymentRepository paymentRepository;
   bool isValidIfsc = false;
 
-  CollectPaymentBloc(RecordPtpEntity recordPtpMomEntity,
+  CollectPaymentBloc(
       {RecordPtpRepository? recordPtpMomRepository,
       PaymentRepository? paymentRepository})
       : super(CollectPaymentDataState()) {
-    paymentEntity =
-        CollectionPaymentEntity(recordPtpEntity: recordPtpMomEntity);
     on<InitialCollectPaymentEvent>(_initialSetup);
     on<CollectPaymentFieldChangeEvent>(_getFieldChange);
     on<SearchIfscCodeEvent>(_searchIfscCode);
     on<SubmitCollectPaymentEvent>(_submitCollectPayment);
     on<TransactionListEvent>(_transactionList);
     on<DenominationListEvent>(_denominationList);
+    on<FailurePaymentEvent>(_failurePayment);
     on<PaymentOverDueInfoTappedEvent>(_infoButtonClicked);
 
     this.paymentRepository = paymentRepository ??
@@ -54,11 +55,27 @@ class CollectPaymentBloc
           networkInfo: NetworkConnectivityInfo(),
           paymentApi: CollectPaymentApi(CollectionNetworkClient().dio),
         );
+
+    this.recordPtpMomRepository = recordPtpMomRepository ??
+        RecordPtpMomRepositoryImpl(
+          networkInfo: NetworkConnectivityInfo(),
+          recordPtpMomApi: RecordPtpApi(CollectionNetworkClient().dio),
+        );
+  }
+
+  FutureOr<void> _failurePayment(
+      FailurePaymentEvent event, Emitter<CollectPaymentDataState> emit) async {
+    emit(state.copyWith(
+        key: UniqueKey(),
+        showLoader: false,
+        showMessage: event.errorMessage,
+        succesAlert: false));
   }
 
   FutureOr<void> _infoButtonClicked(PaymentOverDueInfoTappedEvent event,
       Emitter<CollectPaymentDataState> emit) async {
-    emit(state.copyWith(key: UniqueKey(), showInfoView: !(state.showInfoView ?? false)));
+    emit(state.copyWith(
+        key: UniqueKey(), showInfoView: !(state.showInfoView ?? false)));
   }
 
   FutureOr<void> _transactionList(
@@ -69,8 +86,7 @@ class CollectPaymentBloc
     }
     if (event.isDelete) {
       paymentEntity.transactionList
-          ?.removeWhere(
-              (item) => item.name == event.value);
+          ?.removeWhere((item) => item.name == event.value);
     }
   }
 
@@ -82,34 +98,79 @@ class CollectPaymentBloc
     }
     if (event.isDelete) {
       paymentEntity.denominationList
-          ?.removeWhere(
-              (item) => item.value == event.value);
+          ?.removeWhere((item) => item.value == event.value);
     }
   }
 
   FutureOr<void> _submitCollectPayment(SubmitCollectPaymentEvent event,
       Emitter<CollectPaymentDataState> emit) async {
-    emit(state.copyWith(showLoader: true, succesAlert: false, showMessage: ""));
-    final Result<CollectPaymentResponseModel> result =
-        await paymentRepository.submitCollectPayment(paymentEntity);
-    if (result is Success<CollectPaymentResponseModel>) {
-      handleCollectPaymentSuccess(emit, result.data);
-    } else if (result is Fail) {
-      handleCollectPaymentFailure(emit, result as Fail);
+    if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
+        .contains(kDynamicQR)) {
+      if (event.callRecordMomApi) {
+        await callRecordMom(emit);
+      } else {
+        emit(state.copyWith(key: UniqueKey(), showDynamicQrCode: true));
+      }
+    } else {
+      await callSubmitApi(emit);
     }
   }
 
-  void handleCollectPaymentFailure(
-      Emitter<CollectPaymentDataState> emit, Fail failure) {
+  FutureOr<void> callRecordMom(Emitter<CollectPaymentDataState> emit) async {
     emit(state.copyWith(
-        showLoader: false,
-        showMessage: failure.errorMessage,
-        succesAlert: false));
+        key: UniqueKey(),
+        showLoader: true,
+        succesAlert: false,
+        showMessage: ""));
+    paymentEntity.recordPtpEntity.transactionType =
+        paymentEntity.transactionList;
+    final Result result = await recordPtpMomRepository.recordPtpMom(
+        recordPtpEntity: paymentEntity.recordPtpEntity);
+    if (result is Success<RecordPtpResponseModel>) {
+      await handleRecordPtpMomSuccess(emit, result.data);
+    } else if (result is Fail) {
+      await handleCollectPaymentFailure(emit, result.errorMessage ?? "");
+    }
   }
 
-  void handleCollectPaymentSuccess(Emitter<CollectPaymentDataState> emit,
-      CollectPaymentResponseModel collectPaymentResponseModel) {
-    emit(state.copyWith(showLoader: false, succesAlert: true, showMessage: ""));
+  FutureOr<void> handleRecordPtpMomSuccess(
+      Emitter<CollectPaymentDataState> emit,
+      RecordPtpResponseModel recordPtpResponseModel) async {
+    emit(state.copyWith(
+        key: UniqueKey(),
+        showLoader: false,
+        succesAlert: true,
+        showMessage: ""));
+  }
+
+  FutureOr<void> callSubmitApi(Emitter<CollectPaymentDataState> emit) async {
+    emit(state.copyWith(
+        key: UniqueKey(),
+        showLoader: true,
+        succesAlert: false,
+        showMessage: ""));
+    final Result result =
+        await paymentRepository.submitCollectPayment(paymentEntity);
+    if (result is Success<CollectPaymentResponseModel>) {
+      await handleCollectPaymentSuccess(emit, result.data);
+    } else if (result is Fail) {
+      await handleCollectPaymentFailure(emit, result.errorMessage ?? "");
+    }
+  }
+
+  FutureOr<void> handleCollectPaymentFailure(
+      Emitter<CollectPaymentDataState> emit, String errorMessage) async {
+    emit(state.copyWith(key: UniqueKey(), showMessage: errorMessage));
+  }
+
+  FutureOr<void> handleCollectPaymentSuccess(
+      Emitter<CollectPaymentDataState> emit,
+      CollectPaymentResponseModel collectPaymentResponseModel) async {
+    emit(state.copyWith(
+        key: UniqueKey(),
+        showLoader: false,
+        succesAlert: true,
+        showMessage: ""));
   }
 
   FutureOr<void> _searchIfscCode(
@@ -128,9 +189,28 @@ class CollectPaymentBloc
 
   FutureOr<void> _initialSetup(InitialCollectPaymentEvent event,
       Emitter<CollectPaymentDataState> emit) async {
-    paymentEntity.transactionList = [
-      TransactionType(kInstallmentAmount, 0, "")
-    ];
+    paymentEntity =
+        CollectionPaymentEntity(recordPtpEntity: event.recordPtpEntity!);
+    if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
+            .contains(kDynamicQR) &&
+        paymentEntity.recordPtpEntity.hpaNumberEntity?.accountType ==
+            kAutofin) {
+      paymentEntity.transactionList = [
+        TransactionType(
+            kInstallmentAmount,
+            paymentEntity.recordPtpEntity.hpaNumberEntity?.currentDemand ?? 0,
+            "")
+      ];
+    } else {
+      paymentEntity.transactionList = [
+        TransactionType(
+            kTotalOverdueAmount,
+            CommonUtils.computeTotalOverDueAmount(
+                paymentEntity.recordPtpEntity),
+            "")
+      ];
+    }
+
     paymentEntity.denominationList = [DenominationEntity("500", 0, 0)];
     emit(state.copyWith(key: UniqueKey(), paymentEntity: paymentEntity));
   }
@@ -148,19 +228,20 @@ class CollectPaymentBloc
               paymentEntity.totalReceivedAmount! >
                       paymentEntity.totalTransactionAmount!
                   ? (paymentEntity.totalReceivedAmount! -
-                          paymentEntity.totalTransactionAmount!)
+                      paymentEntity.totalTransactionAmount!)
                   : 0;
           break;
         }
       case CollectPaymentEnum.transactionList:
-        {paymentEntity.totalTransactionAmount = paymentEntity.transactionList
+        {
+          paymentEntity.totalTransactionAmount = paymentEntity.transactionList
                   ?.fold<double>(0, (sum, item) => sum + item.value) ??
               0;
           paymentEntity.amountToBeReturned =
               paymentEntity.totalReceivedAmount! >
                       paymentEntity.totalTransactionAmount!
                   ? (paymentEntity.totalReceivedAmount! -
-                          paymentEntity.totalTransactionAmount!)
+                      paymentEntity.totalTransactionAmount!)
                   : 0;
           break;
         }
@@ -205,8 +286,11 @@ class CollectPaymentBloc
         {
           paymentEntity.ifsc = event.selectedFieldValue ?? "";
           break;
-        }case CollectPaymentEnum.contact:
+        }
+      case CollectPaymentEnum.contact:
         {
+          state.paymentEntity?.recordPtpEntity.selectContactEntity =
+              event.contactNumberEntity;
           state.contactNumberEntity = event.contactNumberEntity;
           paymentEntity.contactNumber = event?.contactNumberEntity?.phoneNumber;
           break;
@@ -218,6 +302,10 @@ class CollectPaymentBloc
   void _checkValidationsAndEmit() {
     List<CollectionPaymentFieldError>? listCollectionPaymentFieldError = [];
     bool isDataValid = true;
+
+    if (paymentEntity.contactNumber?.isEmpty ?? true) {
+      isDataValid = false;
+    }
 
     if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
         .contains(kCash)) {

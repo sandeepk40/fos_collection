@@ -18,10 +18,11 @@ class ViewPayInSlipBlocMock
 
 class MockBuildContext extends Mock implements BuildContext {}
 
+// TODO: Needs to update the test cases according to allocated accounts test cases
 void main() {
   List<ViewPayInSlipEntity> listViewPayInSlipEntity = [
     ViewPayInSlipEntity(
-      payInSlipNo: 75628889423937490,
+      payInSlipNo: "75628889423937490",
       status: ViewPayInSlipType.pending.text,
       statusType: ViewPayInSlipType.pending,
       statusColor: ViewPayInSlipType.pending.color,
@@ -30,7 +31,7 @@ void main() {
       placeOfDeposit: "HDFC - CA - 002323223",
     ),
     ViewPayInSlipEntity(
-      payInSlipNo: 76738889423937877,
+      payInSlipNo: "76738889423937877",
       status: ViewPayInSlipType.pending.text,
       statusType: ViewPayInSlipType.pending,
       statusColor: ViewPayInSlipType.pending.color,
@@ -70,12 +71,10 @@ void main() {
       debugPrint(e.toString());
     }
     // assert
-    expect(find.byKey(const Key("view_pay_in_slip_screen_scaffold")),
-        findsOneWidget);
-    expect(find.byKey(const Key("view_pay_in_slip_screen_chip_filter")),
-        findsOneWidget);
-    expect(find.byKey(const Key("view_pay_in_slip_screen_loading_indicator")),
-        findsOneWidget);
+    expect(find.byKey(ViewPayInSlipWidgetKeys.scaffold), findsOneWidget);
+    expect(find.byKey(ViewPayInSlipWidgetKeys.chipFilter), findsOneWidget);
+    expect(
+        find.byKey(ViewPayInSlipWidgetKeys.loadingIndicator), findsOneWidget);
   });
 
   testWidgets("renders ViewPayInSlipLoaded State", (WidgetTester tester) async {
@@ -95,10 +94,8 @@ void main() {
       debugPrint(e.toString());
     }
     // assert
-    expect(find.byKey(const Key("view_pay_in_slip_screen_listview")),
-        findsOneWidget);
+    expect(find.byKey(ViewPayInSlipWidgetKeys.listview), findsOneWidget);
   });
-  //TODO: Need to fix
 
   testWidgets("renders ViewPayInSlipLoaded State With Empty Data",
       (WidgetTester tester) async {

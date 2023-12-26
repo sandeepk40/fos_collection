@@ -14,7 +14,6 @@ import "package:image_picker/image_picker.dart";
 import "record_ptp_hpa_search_entity.dart";
 
 class RecordPtpEntity with EquatableMixin {
-  RecordPtpHpaSearchEntity? hpaNumberEntity;
   AllocatedAccountEntity? allocatedAccountEntity;
 
   List<String> modeOfContact = [];
@@ -74,7 +73,6 @@ class RecordPtpEntity with EquatableMixin {
 
   @override
   List<Object?> get props => [
-        hpaNumberEntity,
         modeOfContact,
         selectModeOfContact,
         personContactedEntities,
@@ -248,7 +246,7 @@ class RecordPtpEntity with EquatableMixin {
         data["ptpDate"] = DateTimeHelper.changeDateFormatRecordPtp(date);
         break;
       case RecordPtpWhichForm.followupCall:
-        if (hpaNumberEntity?.lineOfBusiness == kBFE) {
+        if (allocatedAccountEntity?.lineOfBusiness == kBFE) {
           data["followUpDate"] = calenderDate?.replaceAll('/', '-');
         } else {
           data["followUpDate"] = DateTimeHelper.changeDateFormatRecordPtp(date);
@@ -290,7 +288,7 @@ class RecordPtpEntity with EquatableMixin {
       case RecordPtpWhichForm.followupVisit:
         data["personContacted"] = selectPersonContactedEntity?.name ?? "";
         data["address"] = contactFullAddress;
-        if (hpaNumberEntity?.lineOfBusiness == kBFE) {
+        if (allocatedAccountEntity?.lineOfBusiness == kBFE) {
           data["followUpDate"] = calenderDate?.replaceAll('/', '-');
         } else {
           data["followUpDate"] = DateTimeHelper.changeDateFormatRecordPtp(date);

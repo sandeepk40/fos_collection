@@ -25,12 +25,12 @@ class SubDispositionWidget extends StatelessWidget {
           : true,
       isRemoveFloatingOverlay: true,
       helperText: (state.selectSubDispositionEntity?.name == kCash &&
-              (state.hpaNumberEntity?.currentDemand ?? 0) >=
+              (state.allocatedAccountEntity?.currentDemand ?? 0) >=
                   DispositionConfig.kDailyCashCollectionLimit)
           ? DispositionConfig.kDailyCashLimitErrorMessage
           : "",
       isError: (state.selectSubDispositionEntity?.name == kCash &&
-              (state.hpaNumberEntity?.currentDemand ?? 0) >=
+              (state.allocatedAccountEntity?.currentDemand ?? 0) >=
                   DispositionConfig.kDailyCashCollectionLimit)
           ? true
           : false,
@@ -64,7 +64,7 @@ class SubDispositionWidget extends StatelessWidget {
         .toList();
     if ((state.selectDispositionEntity?.name == kWillNotPay ||
             state.selectDispositionEntity?.name == kCanNotPay) &&
-        (state.hpaNumberEntity?.contractStatus == kDL)) {
+        (state.allocatedAccountEntity?.contractStatus == kDL)) {
       nameList.remove(kVehicleSeized);
       nameList.remove(kVehicleTheftStolen);
       nameList.remove(kVehicleAccident);
@@ -77,7 +77,7 @@ class SubDispositionWidget extends StatelessWidget {
     }
     if (((state.selectDispositionEntity?.name == kWillNotPay ||
             state.selectDispositionEntity?.name == kCanNotPay) &&
-        (state.hpaNumberEntity?.repoStatus == "R"))) {
+        (state.allocatedAccountEntity?.repoStatus == "R"))) {
       nameList.remove(kTakeLegalAction);
       nameList.remove(kVehicleSeized);
       nameList.remove(kVehicleTheftStolen);
@@ -90,15 +90,15 @@ class SubDispositionWidget extends StatelessWidget {
     }
 
     if (state.selectDispositionEntity?.name == kWillNotPay &&
-        state.hpaNumberEntity?.legalInitiated == true) {
+        state.allocatedAccountEntity?.legalInitiated == true) {
       nameList.remove(kTakeLegalAction);
     }
 
-    if (state.hpaNumberEntity?.isCustomerVehicleTracebleStatus == false &&
+    /*if (state.allocatedAccountEntity?.isCustomerVehicleTracebleStatus == false &&
         state.selectDispositionEntity?.name == kCustomerNonContactble) {
       nameList.remove(kCustomerNotTrackableAndVehicleTraceable);
       nameList.remove(kCustomerAndVehicleNotTraceable);
-    }
+    }*/
     nameList.sort();
     return nameList;
   }

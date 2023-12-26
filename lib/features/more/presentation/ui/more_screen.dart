@@ -92,6 +92,7 @@ void showActionBottomSheet(BuildContext context) {
                   child: Container(
                       margin: const EdgeInsets.all(Constants.kSize38),
                       padding: const EdgeInsets.all(Constants.kSize10),
+                      color: Colors.lightBlue.shade50,
                       decoration: BoxDecoration(border: Border.all()),
                       //       <--- BoxDecoration here
                       child: Center(

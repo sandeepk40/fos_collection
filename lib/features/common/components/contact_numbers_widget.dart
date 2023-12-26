@@ -5,26 +5,31 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 
-import "../../../../../../core/constants/app_strings.dart";
-import "../../../../../../core/entity/contact_number_entity.dart";
-import "../../../../../allocated_accounts/allocated_accounts_constants.dart";
-import "../../../domain/entities/record_ptp_enums.dart";
-import "../../bloc/record_ptp_bloc.dart";
-import "fc_contact_mobile_widget.dart";
-import "fc_text_field_widget.dart";
+import '../../../core/constants/app_strings.dart';
+import '../../../core/entity/contact_number_entity.dart';
+import '../../allocated_accounts/allocated_accounts_constants.dart';
+import '../../disposition/record_ptp/domain/entities/record_ptp_enums.dart';
+import '../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart';
+import '../../disposition/record_ptp/presentation/ui/components/fc_contact_mobile_widget.dart';
+import '../../disposition/record_ptp/presentation/ui/components/fc_text_field_widget.dart';
 
 class ContactNumbersWidget extends StatelessWidget {
-  ContactNumbersWidget({super.key, required this.state});
-  //TODO - INSTEAD of having state pass field values
-  final RecordPtpDataState state;
+  ContactNumbersWidget(
+      {super.key,
+      this.contactNumberList,
+      this.contactNumberText,
+      required this.onSelectedContactNumber});
 
+  final List<ContactNumberEntity>? contactNumberList;
+  final String? contactNumberText;
+  final Function(int selectedIndex) onSelectedContactNumber;
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        _showBottomSheetContact(
-            context, state.allocatedAccountEntity?.contactNumberList);
+        _showBottomSheetContact(context, contactNumberList ?? []);
       },
+      //TODO - BALA - We don't FcTextField, use a label for this
       child: FcTextField(
         isMandatory: true,
         labelText: kChooseContactNumber,
@@ -32,7 +37,7 @@ class ContactNumbersWidget extends StatelessWidget {
         readOnly: true,
         disabledBackgroundWhite: true,
         editEnabled: false,
-        textValue: state.contactNumberText ?? "",
+        textValue: contactNumberText ?? "",
         trailingIcon: IconButton(
           icon: Icon(
             FOSIcons.drop_down_down_arrow,
@@ -61,12 +66,7 @@ class ContactNumbersWidget extends StatelessWidget {
         return FcContactMobileWidget(
           listContactEntity: listContactsEntity,
           onTapContactItem: (contactNumberEntity, index) {
-            buildContext.read<RecordPtpBloc>().add(
-                  RecordPtpFieldChangeEvent(
-                    selectField: RecordPtpFieldSelect.contact,
-                    selectedContactNumberIndex: index,
-                  ),
-                );
+            onSelectedContactNumber(index);
           },
         );
       },

@@ -11,7 +11,7 @@ import "fc_contact_details_widget.dart";
 
 class FcContactMobileWidget extends StatelessWidget {
   final List<ContactNumberEntity>? listContactEntity;
-  final Function(ContactNumberEntity contactNumberEntity, int? selectedIndex)?
+  final Function(ContactNumberEntity contactNumberEntity, int selectedIndex)?
       onTapContactItem;
 
   const FcContactMobileWidget(

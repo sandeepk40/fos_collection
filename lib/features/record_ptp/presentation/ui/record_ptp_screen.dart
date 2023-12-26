@@ -1,6 +1,7 @@
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/app_asset_context_extension.dart";
 import "package:dls/assets/json_key.dart";
+import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_currency_widget.dart";
@@ -23,11 +24,12 @@ import "../../../../core/constants/app_strings.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../account_details/data/model/account_details_request_model.dart";
 import "../../../account_details/domain/entities/contact_address_entity.dart";
-import '../../../../core/entity/contact_number_entity.dart';
+import "../../../../core/entity/contact_number_entity.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "../../../allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "../../../common/soa/component/bloc/soa_bloc.dart";
+import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../payment/presentation/bloc/collect_payment_bloc.dart";
 import "../../../payment/presentation/ui/collect_payment_screen.dart";
 import "../../domain/entities/record_ptp_entity.dart";
@@ -47,7 +49,7 @@ import "package:localization/localization.dart";
 import "../../../widgets/custom_dialog_box_widget.dart";
 import "payment_link_screen.dart";
 import "view_soa_screen.dart";
-import "package:fos_collection/features/record_ptp/record_ptp_constants.dart";
+import "../../record_ptp_constants.dart";
 
 // import "package:MF_FOS/utilities/global_variables.dart";
 
@@ -118,16 +120,21 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                   }
                 },
               ),
-        trailingIcons: [
-          IconButton(
-            icon: Icon(
-              FOSIcons.kebab_menu,
-              size: Constants.kSize16,
-              color: context.getColor(AppColor.primary_dark_grey),
-              semanticLabel: "menuIcon",
-            ),
-            onPressed: () {},
-          )
+        trailingIcons: <Widget>[
+          kebabMenuButton(key: GlobalKey(),
+              popList: [kRaise_a_Ticket],
+              onItemSelected: (onItemSelected) {
+                switch (onItemSelected) {
+                  case 0:
+                    {
+                      collectionGlobalNavigatorKey.currentState?.push(
+                          MaterialPageRoute(
+                              builder: (context) {
+                                return RaiseATicketScreen();
+                              }));
+                    }
+                }
+              }),
         ],
       ),
       body: BlocConsumer<RecordPtpBloc, RecordPtpDataState>(
@@ -265,7 +272,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                             isShowSubmit = state.isSubmitEnable;
                             hpaNo = state.hpaNumberEntity?.hpaNumber;
                             ContactNumberEntity contactNumberEntity;
-                            if (state.contactEntities.length>0){
+                            if (state.contactEntities.isNotEmpty){
                               contactNumberEntity = state.contactEntities
                                   .firstWhere((element) =>
                               element.type == kPrimaryNumber);
@@ -996,7 +1003,6 @@ class AddCommentWidget extends StatelessWidget {
       textEditingController: addCommentTextController,
       maxLength: kAddCommentsMaxLength,
       maxLines: kAddCommentsMinLength,
-      isMandatory: false,
       labelText: kAddComments,
       onSelected: (selectedValue) {
         context.read<RecordPtpBloc>().add(

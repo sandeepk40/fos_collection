@@ -61,7 +61,7 @@ class TransactionWidget extends StatelessWidget {
                   0, transactionList![transactionList!.length - 1].name);
             }
 
-            return _TransactionRow(
+            return TransactionRow(
               // key: ValueKey(index),
               index: index,
               transactionTypeEntity: transactionList![index],
@@ -138,7 +138,7 @@ class TransactionWidget extends StatelessWidget {
   }
 }
 
-class _TransactionRow extends StatefulWidget {
+class TransactionRow extends StatefulWidget {
   TransactionType transactionTypeEntity;
   Function onValueChanged;
   Function(String) onDeletePressed;
@@ -147,7 +147,7 @@ class _TransactionRow extends StatefulWidget {
 
   int index;
 
-  _TransactionRow(
+  TransactionRow(
       {super.key,
       required this.index,
       required this.transactionTypeEntity,
@@ -157,10 +157,10 @@ class _TransactionRow extends StatefulWidget {
       required this.list});
 
   @override
-  State<_TransactionRow> createState() => _TransactionRowState();
+  State<TransactionRow> createState() => _TransactionRowState();
 }
 
-class _TransactionRowState extends State<_TransactionRow> {
+class _TransactionRowState extends State<TransactionRow> {
   late TextEditingController amountController;
 
   @override
@@ -235,22 +235,19 @@ class _TransactionRowState extends State<_TransactionRow> {
         SizedBox(
           width: 1,
         ),
-      Expanded(
-        flex: 4,
-        child: DropdownWidget(
-            dropdownItems: widget.list,
-            selectedItem: widget.transactionTypeEntity.name,
-            labelText: kTransactionType,
-            jsonKey: "fc_denomination",
-            isEditable: true,
-            onDropDownSelection: (value) {
-              if (value != null) {
-                setState(() {
-                  widget.transactionTypeEntity.name = value!;
-                });
-              }
-            }),
-      ),
+      DropdownWidget(
+          dropdownItems: widget.list,
+          selectedItem: widget.transactionTypeEntity.name,
+          labelText: kTransactionType,
+          jsonKey: "fc_denomination",
+          isEditable: true,
+          onDropDownSelection: (value) {
+            if (value != null) {
+              setState(() {
+                widget.transactionTypeEntity.name = value!;
+              });
+            }
+          }),
       widget.transactionTypeEntity.name.contains("Insuran") == true
           ? DropdownWidget(
               dropdownItems: widget.insurancelist,

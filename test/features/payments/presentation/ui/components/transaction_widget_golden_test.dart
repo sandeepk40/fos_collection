@@ -8,9 +8,15 @@ import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {
   var builder;
-  List<TransactionType>? transactionList = [TransactionType(kInstallmentAmount, 0, "")];
+  List<TransactionType>? transactionList = [
+    TransactionType(kInstallmentAmount, 0, "")
+  ];
+  List<TransactionType>? multiTransactionList = [
+    TransactionType(kInstallmentAmount, 0, ""),
+    TransactionType(kInstallmentAmount, 0, ""),
+  ];
   setUp(
-    () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},
+    () => {builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 0.5)},
   );
 
   testGoldens(
@@ -18,16 +24,28 @@ void main() {
     (tester) async {
       builder
         ..addScenario(
-            "transaction component ",
+            "transaction component single transaction",
             SizedBox(
               height: 420,
               width: 300,
               child: TransactionWidget(
                   accountType: kAutofin,
                   transactionList: transactionList,
-                  onValueChanged: (){},
-                  onDeletePressed: (val){},
-                  onAddPressed: (val){}),
+                  onValueChanged: () {},
+                  onDeletePressed: (val) {},
+                  onAddPressed: (val) {}),
+            ))
+        ..addScenario(
+            "transaction component multi-transaction",
+            SizedBox(
+              height: 420,
+              width: 300,
+              child: TransactionWidget(
+                  accountType: kAutofin,
+                  transactionList: multiTransactionList,
+                  onValueChanged: () {},
+                  onDeletePressed: (val) {},
+                  onAddPressed: (val) {}),
             ));
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: materialAppWrapper(

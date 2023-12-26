@@ -50,8 +50,6 @@ import "components/textarea_with_character_count.dart";
 import "package:localization/localization.dart";
 import "payment_link_screen.dart";
 import "view_soa_screen.dart";
-//TODO import "../../record_ptp_constants.dart";
-// import "package:MF_FOS/utilities/global_variables.dart";
 
 class RecordPtpScreen extends StatefulWidget {
   RecordPtpScreen({super.key});
@@ -218,7 +216,6 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                             .isNotEmpty) ...[
                                       RecordPtpMomFieldWidget(
                                         key: ValueKey("k_RecordPtpMomFields"),
-                                        bloc: context.read<RecordPtpBloc>(),
                                         state: state,
                                       ),
                                     ],

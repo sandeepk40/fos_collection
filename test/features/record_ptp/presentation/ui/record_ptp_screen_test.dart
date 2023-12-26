@@ -1,14 +1,5 @@
 import "package:flutter/material.dart";
-import "package:flutter_bloc/flutter_bloc.dart";
-import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/core/constants/app_strings.dart";
-import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
-import "package:fos_collection/features/record_ptp/domain/entities/record_ptp_hpa_search_entity.dart";
-import "package:fos_collection/features/record_ptp/presentation/bloc/record_ptp_bloc.dart";
-import "package:fos_collection/features/record_ptp/presentation/ui/components/fc_contact_address_widget.dart";
-import "package:fos_collection/features/record_ptp/presentation/ui/components/fc_contact_mobile_widget.dart";
-import "package:fos_collection/features/record_ptp/presentation/ui/record_ptp_screen.dart";
-import "package:image_picker/image_picker.dart";
+import "package:fos_collection/features/disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "package:mocktail/mocktail.dart" as mocktail;
 import "package:bloc_test/bloc_test.dart" as bloc_test;
 import "package:mocktail/mocktail.dart";

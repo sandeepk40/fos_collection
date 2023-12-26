@@ -7,8 +7,8 @@ import "../../../domain/entities/record_ptp_enums.dart";
 import "../../bloc/record_ptp_bloc.dart";
 
 class AmountFieldWidget extends StatelessWidget {
-  const AmountFieldWidget({super.key, required this.state});
-  final RecordPtpDataState state;
+  const AmountFieldWidget({super.key, required this.amount});
+  final double? amount;
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +20,7 @@ class AmountFieldWidget extends StatelessWidget {
       isEditable: true,
       fieldLength: 12,
       keyBoardType: TextInputType.number,
-      value: state.amount != null ? "${state.amount}" : "",
+      value: amount != null ? "${amount}" : "",
       jsonKey: "FC_Amount",
       labelText: "Currency",
       // isError: true,

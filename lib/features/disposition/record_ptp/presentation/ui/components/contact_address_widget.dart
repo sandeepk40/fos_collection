@@ -14,16 +14,16 @@ import "fc_contact_address_widget.dart";
 import "fc_text_field_widget.dart";
 
 class ContactAddressWidget extends StatelessWidget {
-  ContactAddressWidget({super.key, required this.state});
-  //TODO - INSTEAD of having state pass field values
-  final RecordPtpDataState state;
+  ContactAddressWidget(
+      {super.key, this.addressEntity, this.contactAddressText});
+  final List<AddressEntity>? addressEntity;
+  final String? contactAddressText;
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        _showBottomSheetAddress(
-            context, state.allocatedAccountEntity?.addressEntity);
+        _showBottomSheetAddress(context, addressEntity);
       },
       child: FcTextField(
         disabledBackgroundWhite: true,
@@ -31,7 +31,7 @@ class ContactAddressWidget extends StatelessWidget {
         labelText: kChooseAddress,
         hintText: "",
         editEnabled: false,
-        textValue: state.contactAddressText ?? "",
+        textValue: contactAddressText ?? "",
         trailingIcon: IconButton(
           icon: Icon(
             FOSIcons.drop_down_down_arrow,

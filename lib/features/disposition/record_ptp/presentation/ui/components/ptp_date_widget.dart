@@ -8,9 +8,11 @@ import "../../bloc/record_ptp_bloc.dart";
 import "fc_date_component_widget.dart";
 
 class PTPDateWidget extends StatelessWidget {
-  const PTPDateWidget({super.key, required this.state});
-
-  final RecordPtpDataState state;
+  const PTPDateWidget(
+      {super.key, this.dispositionName, this.date, this.ptpDateList});
+  final String? dispositionName;
+  final DateTime? date;
+  final List<DateTime>? ptpDateList;
 
   @override
   Widget build(BuildContext context) {
@@ -21,11 +23,11 @@ class PTPDateWidget extends StatelessWidget {
           top: Constants.kPadding20,
           bottom: Constants.kPadding10),
       child: FcDateComponentWidget(
-        title: ((state.selectDispositionEntity?.name ?? "") == kFollowUp)
+        title: (dispositionName == kFollowUp)
             ? kSelectFollowUpDate
             : kSelectPTPDate,
-        selectedDate: state.date,
-        dateOption: state.ptpDateList ?? [],
+        selectedDate: date,
+        dateOption: ptpDateList ?? [],
         onSelected: (selectedValue) {
           context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(
                 selectField: RecordPtpFieldSelect.date,

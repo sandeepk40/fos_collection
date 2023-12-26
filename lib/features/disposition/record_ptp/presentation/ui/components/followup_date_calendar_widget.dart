@@ -8,9 +8,8 @@ import "../../../domain/entities/record_ptp_enums.dart";
 import "../../bloc/record_ptp_bloc.dart";
 
 class FollowUpDateCalenderWidget extends StatelessWidget {
-  const FollowUpDateCalenderWidget({super.key, required this.state});
-
-  final RecordPtpDataState state;
+  const FollowUpDateCalenderWidget({super.key, required this.calenderDate});
+  final String? calenderDate;
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +19,7 @@ class FollowUpDateCalenderWidget extends StatelessWidget {
       isMandatory: true,
       isEditable: true,
       fieldLength: 12,
-      value: state.calenderDate ?? "",
+      value: calenderDate ?? "",
       fieldRules: [],
       jsonKey: JsonKey.followUpDate.name,
       valRegex: "",

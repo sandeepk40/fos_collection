@@ -147,6 +147,13 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             customerName: account.customerName,
             repoStatus: account.repoStatus,
             totalOverdue: account.totalOverdue,
+            aic: account.aic,
+            legalCharges: account.legalCharges,
+            cashHandlingCharges: account.cashHandlingCharges,
+            vehicleReleaseCharges: account.vehicleReleaseCharges,
+            chequeReturnCharges: account.chequeReturnCharges,
+            totalOutstanding: account.totalOutstanding,
+            accountType: account.accountType,
             contactNumberList: account.contactNumberDBList
                 .map(
                   (e) => ContactNumberEntity(

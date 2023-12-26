@@ -293,23 +293,13 @@ class PISDetailsScreen extends StatelessWidget {
                       onButtonPress: () {
                         collectionGlobalNavigatorKey.currentState
                             ?.push(MaterialPageRoute(builder: (context) {
-                          return BlocProvider(
-                            create: (context) => BankBranchDepositionBloc(
-                              BankBranchDepositionEntity(
-                                payInSlipNo: 09090909090323232,
-                                paymentMode: "Cash",
-                                totalNoOfReceipts: 3,
-                                payInSlipAmount: 15000,
-                              ),
-                            ),
-                            child: BankBranchDepositionScreen(
-                              bankBranchDepositionEntity:
-                                  BankBranchDepositionEntity(
-                                payInSlipNo: 09090909090323232,
-                                paymentMode: "Cash",
-                                totalNoOfReceipts: 3,
-                                payInSlipAmount: 15000,
-                              ),
+                          return BankBranchDepositionScreen(
+                            bankBranchDepositionEntity:
+                                BankBranchDepositionEntity(
+                              payInSlipNo: 09090909090323232,
+                              paymentMode: "Cash",
+                              totalNoOfReceipts: 3,
+                              payInSlipAmount: 15000,
                             ),
                           );
                         }));

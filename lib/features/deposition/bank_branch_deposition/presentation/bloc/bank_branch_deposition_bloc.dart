@@ -15,14 +15,13 @@ part "bank_branch_deposition_state.dart";
 
 class BankBranchDepositionBloc
     extends Bloc<BankBranchDepositionEvent, BankBranchDepositionState> {
-  final BankBranchDepositionEntity bankBranchDepositionEntity;
+  late BankBranchDepositionEntity bankBranchDepositionEntity;
   late BankBranchDepositionRepository bankBranchDepositionRepository;
 
-  BankBranchDepositionBloc(this.bankBranchDepositionEntity,
+  BankBranchDepositionBloc(
       {BankBranchDepositionRepository? bankBranchDepositionRepository})
-      : super(BankBranchDepositionState(
-          key: UniqueKey(),
-        )) {
+      : super(BankBranchDepositionState(key: UniqueKey())) {
+    on<GetInitialDetailsEvent>(_getInitialDetails);
     on<SelectPlaceOfDepositEvent>(_selectPlaceOfDeposit);
     on<SearchBankBranchAndCode>(_searchBankBranchAndCode);
     on<SelectAcknowledgmentSlipEvent>(_selectAcknowledgmentSlipEvent);
@@ -63,5 +62,13 @@ class BankBranchDepositionBloc
         selectedAcknowledgmentSlipImage: event.selectedAcknowledgmentSlipImage,
       ),
     ));
+  }
+
+  FutureOr<void> _getInitialDetails(
+      GetInitialDetailsEvent event, Emitter<BankBranchDepositionState> emit) {
+    bankBranchDepositionEntity = event.bankBranchDepositionEntity;
+    emit(state.copyWith(
+        key: UniqueKey(),
+        bankBranchDepositionEntity: bankBranchDepositionEntity));
   }
 }

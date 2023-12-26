@@ -142,15 +142,14 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
           child: BlocProvider(
             create: (context) => DynamicQrCodeBloc()
               ..add(DynamicQrCodeDataEvent(
-                  hpaNumber: collectPaymentDataState
-                      .paymentEntity!.recordPtpEntity.hpaNumberEntity!.hpaNumber
+                  hpaNumber: (collectPaymentDataState
+                      .paymentEntity?.recordPtpEntity?.allocatedAccountEntity?.loanAccountNumber ?? "")
                       .toString(),
                   mobileNumber:
-                      collectPaymentDataState.paymentEntity!.contactNumber ??
+                      collectPaymentDataState.paymentEntity?.contactNumber ??
                           "",
-                  amount: collectPaymentDataState
-                      .paymentEntity!.totalTransactionAmount
-                      .toString())),
+                  amount: (collectPaymentDataState
+                      .paymentEntity!.totalTransactionAmount ?? 0.0).toInt().toString())),
             child: DynamicQrCodeWidget(
               onSuccessPayment: (sucess) {
                 buildContext
@@ -356,7 +355,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                   accountType: state
                                           .paymentEntity
                                           ?.recordPtpEntity
-                                          .hpaNumberEntity
+                                          .allocatedAccountEntity
                                           ?.accountType ??
                                       "",
                                   transactionList:

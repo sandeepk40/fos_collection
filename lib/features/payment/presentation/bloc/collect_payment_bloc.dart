@@ -193,7 +193,7 @@ class CollectPaymentBloc
         CollectionPaymentEntity(recordPtpEntity: event.recordPtpEntity!);
     if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
             .contains(kDynamicQR) &&
-        paymentEntity.recordPtpEntity.hpaNumberEntity?.accountType ==
+        paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType ==
             kAutofin) {
       paymentEntity.transactionList = [
         TransactionType(

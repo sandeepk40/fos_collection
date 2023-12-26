@@ -67,7 +67,7 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
             onClickSearchIcon: (value) {
               context.read<HpaSearchBloc>().add(HpaNumberSearchEvent(
                   allocatedAccountsReqEntity:
-                      AllocatedAccountsReqEntity(searchText: value)));
+                      AllocatedAccountsReqEntity(searchText: value), navigationFrom: widget.navigationFrom));
             },
           ),
           BlocConsumer<HpaSearchBloc, HpaSearchDataState>(

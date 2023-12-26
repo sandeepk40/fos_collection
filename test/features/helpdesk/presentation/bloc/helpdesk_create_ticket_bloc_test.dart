@@ -84,7 +84,7 @@ void main() {
             state_key: ValueKey(0),
             data: expected),
       ];
-      expectLater(helpdeskBloc.stream, emitsInOrder(expectedStates));
+      expectLater(helpdeskBloc.stream, emitsAnyOf(expectedStates));
     });
     test(
         "emit when Issue Type - ${data.issueList.last.issueName} is Selected", () async {

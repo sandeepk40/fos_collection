@@ -423,8 +423,7 @@ const String kNoResultsFound = "No Results Found";
 const String kSelectOneTask = "Select one Task";
 const String kMenuIconLabel = "menuIcon";
 const String kBackButtonLabel = "backButton";
-const String kRaise_a_Ticket = "Raise a Ticket";
-const String kAdd_Address = "Add address";
+const String kAddAddress = "Add address";
 const String kQuickUtilities = "Quick Utilities";
 const String kRupees = "₹";
 const String kAccountNumberDoesNotMatched = "Account number does not matched";
@@ -530,3 +529,6 @@ const String kEnsureAmountAndSlipIsCorrectInfo =
     "Ensure the pay-in slip amount and acknowledgement slip is Correct";
 const String kAcknowledgementSlipTooltip =
     "Acceptable file formats: .pdf, .jpeg, .png, .tiff. Maximum size per image: 2 MB";
+const String kUtilities = "Utilities";
+const String kUploadDebug = "Upload Debug";
+const String kLogout = "Logout";

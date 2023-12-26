@@ -1,9 +1,4 @@
-import "package:dls/assets/app_asset.dart";
-import "package:dls/assets/app_asset_context_extension.dart";
 import "package:dls/assets/constants.dart";
-import "package:dls/assets/f_o_s_icons_icons.dart";
-import "package:dls/colors/app_color.dart";
-import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
@@ -50,7 +45,7 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
         automaticallyImplyLeading: false,
         trailingIcons: <Widget>[
           kebabMenuButton(key: GlobalKey(),
-              popList: [kRaise_a_Ticket],
+              popList: [kRaiseATicket],
               onItemSelected: (onItemSelected) {
                 switch (onItemSelected) {
                   case 0:

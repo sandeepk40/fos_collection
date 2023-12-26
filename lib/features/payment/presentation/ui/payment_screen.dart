@@ -7,7 +7,7 @@ import "package:dls/widgets/buttons/outlined_buttons/outlined_button_widget.dart
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:fos_collection/core/constants/app_strings.dart";
+import "../../../../core/constants/app_strings.dart";
 import "../../../../core/components/search_widget_component.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../account_details/presentation/ui/accounts_details_screen.dart";
@@ -47,7 +47,7 @@ class PaymentScreen extends StatelessWidget {
         ),
         trailingIcons: <Widget>[
           kebabMenuButton(key: GlobalKey(),
-              popList: [kRaise_a_Ticket],
+              popList: [kRaiseATicket],
               onItemSelected: (onItemSelected) {
                 switch (onItemSelected) {
                   case 0:

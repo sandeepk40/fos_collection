@@ -63,7 +63,7 @@ class PaymentLinkScreen extends StatelessWidget {
         ),
         trailingIcons: <Widget>[
           kebabMenuButton(key: GlobalKey(),
-              popList: [kRaise_a_Ticket],
+              popList: [kRaiseATicket],
               onItemSelected: (onItemSelected) {
                 switch (onItemSelected) {
                   case 0:

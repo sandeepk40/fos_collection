@@ -9,16 +9,38 @@ class BankBranchDepositionEntity with EquatableMixin {
       required this.payInSlipAmount,
       required this.totalNoOfReceipts,
       required this.paymentMode,
-      this.selectedAcknowledgmentSlipImage,
-      this.placeOfDepositType});
+      this.placeOfDepositType,
+      this.listBankBranchAndCode,
+      this.selectedAcknowledgmentSlipImage});
 
   final int payInSlipNo;
   final double payInSlipAmount;
   final int totalNoOfReceipts;
   final String paymentMode;
   PlaceOfDepositType? placeOfDepositType;
-  List<String> listBankBranchAndCode = [];
+  List<String>? listBankBranchAndCode;
   XFile? selectedAcknowledgmentSlipImage;
+
+  BankBranchDepositionEntity copyWith(
+      {int? payInSlipNo,
+      double? payInSlipAmount,
+      int? totalNoOfReceipts,
+      String? paymentMode,
+      PlaceOfDepositType? placeOfDepositType,
+      List<String>? listBankBranchAndCode,
+      XFile? selectedAcknowledgmentSlipImage}) {
+    return BankBranchDepositionEntity(
+      payInSlipNo: payInSlipNo ?? this.payInSlipNo,
+      payInSlipAmount: payInSlipAmount ?? this.payInSlipAmount,
+      totalNoOfReceipts: totalNoOfReceipts ?? this.totalNoOfReceipts,
+      paymentMode: paymentMode ?? this.paymentMode,
+      listBankBranchAndCode:
+          listBankBranchAndCode ?? this.listBankBranchAndCode,
+      placeOfDepositType: placeOfDepositType ?? this.placeOfDepositType,
+      selectedAcknowledgmentSlipImage: selectedAcknowledgmentSlipImage ??
+          this.selectedAcknowledgmentSlipImage,
+    );
+  }
 
   @override
   List<Object?> get props => [

@@ -23,15 +23,14 @@ import "../../../../core/constants/app_strings.dart";
 import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
-import "../../../record_ptp/domain/entities/record_ptp_entity.dart";
-import "../../../record_ptp/presentation/ui/components/fc_contact_mobile_widget.dart";
-import "../../../record_ptp/presentation/ui/components/fc_text_field_widget.dart";
-import "../../../record_ptp/presentation/ui/payment_link_screen.dart";
+
+import "../../../disposition/record_ptp/presentation/ui/components/fc_contact_mobile_widget.dart";
+import "../../../disposition/record_ptp/presentation/ui/components/fc_text_field_widget.dart";
+import "../../../disposition/record_ptp/presentation/ui/payment_link_screen.dart";
 import "../../../widgets/custom_dialog_box_widget.dart";
 import "../../domain/entities/collect_payment_entity.dart";
 import "../../domain/entities/collect_payment_enum.dart";
 import "../../domain/entities/denomination_entity.dart";
-import "../../domain/entities/transaction_type_entity.dart";
 import "../bloc/collect_payment_bloc.dart";
 import "../bloc/dynamic_qr_code_bloc.dart";
 import "components/denomination_widget.dart";
@@ -66,7 +65,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
   @override
   void initState() {
     super.initState();
-    context.read<CollectPaymentBloc>().add(InitialCollectPaymentEvent());
+    //context.read<CollectPaymentBloc>().add(InitialCollectPaymentEvent());
   }
 
   @override
@@ -241,6 +240,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                   child: Column(
                     children: [
                       Expanded(
+                        flex:8,
                         child: SingleChildScrollView(
                           child: Container(
                             margin: EdgeInsets.only(
@@ -872,18 +872,14 @@ class _OutlinedTextFieldWidgetWithLoaderState
   }
 }
 
+//TODO - MAHESH/Gurvinder ContactNumberWidget already in Recrod PTP component, use that but first move it component folder
 class ContactNumberWidget extends StatelessWidget {
   ContactNumberWidget({super.key, required this.state});
 
-  final TextEditingController chooseContactTextController =
-      TextEditingController();
   final CollectPaymentDataState state;
 
   @override
   Widget build(BuildContext context) {
-    chooseContactTextController.text =
-        state.paymentEntity?.contactNumber ?? kChooseContactNumber;
-
     return GestureDetector(
       onTap: () {
         _showBottomSheetContact(context,
@@ -896,7 +892,7 @@ class ContactNumberWidget extends StatelessWidget {
         readOnly: true,
         disabledBackgroundWhite: true,
         editEnabled: false,
-        textEditingController: chooseContactTextController,
+        textValue: state.paymentEntity?.contactNumber ?? kChooseContactNumber,
         trailingIcon: IconButton(
           icon: Icon(
             FOSIcons.drop_down_down_arrow,

@@ -27,12 +27,23 @@ class CollectionDashboard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     updateAppInfo();
-    return SectionContainer(
-        navigatorKey: collectionGlobalNavigatorKey,
+    return CollectionDashboardWidget(
         childWidget: BlocProvider(
-          create: (context) => CollectionDashboardBloc(),
-          child: CollectionBottomNavigationView(
-              onCollectionToggleCallback: onCollectionToggleCallback),
-        ));
+      create: (context) => CollectionDashboardBloc(),
+      child: CollectionBottomNavigationView(
+          onCollectionToggleCallback: onCollectionToggleCallback),
+    ));
+  }
+}
+
+class CollectionDashboardWidget extends StatelessWidget {
+  const CollectionDashboardWidget({required this.childWidget, Key? key})
+      : super(key: key);
+  final Widget childWidget;
+
+  @override
+  Widget build(BuildContext context) {
+    return SectionContainer(
+        navigatorKey: collectionGlobalNavigatorKey, childWidget: childWidget);
   }
 }

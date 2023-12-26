@@ -29,28 +29,21 @@ import "../../../data_sync/inbound/domain/entities/ptp_mom_config_collections_da
 import "../../../data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "../../../common/account/domain/entities/contact_address_entity.dart";
 import "../../../common/ptp_disposition_constants.dart";
-import "../../../data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
-import "../../../data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "../../../common/soa/component/bloc/soa_bloc.dart";
+import "../../../disposition/record_ptp/domain/entities/record_ptp_entity.dart";
+import "../../../disposition/record_ptp/domain/entities/record_ptp_enums.dart";
+import "../../../disposition/record_ptp/presentation/bloc/payment_link_bloc.dart";
+import "../../../disposition/record_ptp/presentation/bloc/payment_link_event.dart";
+import "../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
+import "../../../disposition/record_ptp/presentation/ui/components/image_capture_component.dart";
+import "../../../disposition/record_ptp/presentation/ui/components/mode_of_contact_widget.dart";
+import "../../../disposition/record_ptp/presentation/ui/components/textarea_with_character_count.dart";
+import "../../../disposition/record_ptp/presentation/ui/payment_link_screen.dart";
+import "../../../disposition/record_ptp/presentation/ui/view_soa_screen.dart";
 import "../../../payment/presentation/bloc/collect_payment_bloc.dart";
 import "../../../payment/presentation/ui/collect_payment_screen.dart";
-import "../../domain/entities/record_ptp_entity.dart";
-import "../../domain/entities/record_ptp_enums.dart";
-import "../bloc/payment_link_bloc.dart";
-import "../bloc/payment_link_event.dart";
-import "../bloc/record_ptp_bloc.dart";
-import "components/fc_contact_address_widget.dart";
-import "components/fc_contact_mobile_widget.dart";
-import "components/image_capture_component.dart";
-import "components/mode_of_contact_widget.dart";
-import "components/fc_date_component_widget.dart";
-import "components/fc_time_component_widget.dart";
-import "components/fc_text_field_widget.dart";
-import "components/textarea_with_character_count.dart";
 import "package:localization/localization.dart";
 import "../../../widgets/custom_dialog_box_widget.dart";
-import "payment_link_screen.dart";
-import "view_soa_screen.dart";
 //TODO import "../../record_ptp_constants.dart";
 // import "package:MF_FOS/utilities/global_variables.dart";
 
@@ -1476,21 +1469,16 @@ class ImageProofVisitTypeWidget extends StatelessWidget {
 
 class PleaseMentionWidget extends StatelessWidget {
   final RecordPtpDataState state;
-
   PleaseMentionWidget({super.key, required this.state});
-
-  final TextEditingController pleaseMentionTextController =
-      TextEditingController();
 
   @override
   Widget build(BuildContext context) {
-    pleaseMentionTextController.text = state.mentionText ?? "";
     return TextAreaWithCharacterCountWidget(
       inputFormat: [
         FilteringTextInputFormatter.allow(
             RegExp(AllocatedAccountsConstants.kAlphaNumericRegXText))
       ],
-      textEditingController: pleaseMentionTextController,
+      textValue: state.mentionText ?? "",
       maxLength: kPleaseMentionedMaxLength,
       maxLines: kAddMentionTextMinLength,
       isMandatory: true,

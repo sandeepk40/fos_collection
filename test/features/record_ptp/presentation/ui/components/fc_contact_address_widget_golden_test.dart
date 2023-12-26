@@ -2,8 +2,8 @@ import "package:dls/theme/app_theme.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
-import "package:fos_collection/features/record_ptp/presentation/ui/components/fc_address_details_widget.dart";
-import "package:fos_collection/features/record_ptp/presentation/ui/components/fc_contact_address_widget.dart";
+import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/fc_address_details_widget.dart";
+import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/fc_contact_address_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {
@@ -57,7 +57,7 @@ void main() {
           width: 300.0,
           height: 500.0,
           child: FcContactAddressWidget(
-            listAdressEntity: listAddress,
+            listAddressEntity: listAddress,
             onTapAddressItem: (entity) {},
           ),
         ))));
@@ -77,7 +77,7 @@ void main() {
       width: 300.0,
       height: 500.0,
       child: FcContactAddressWidget(
-        listAdressEntity: getAddressList(),
+        listAddressEntity: getAddressList(),
       ),
     );
   }

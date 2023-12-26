@@ -3,7 +3,7 @@ import "package:flutter/material.dart";
 import "package:image_picker/image_picker.dart";
 
 import "../../../../../../core/constants/app_strings.dart";
-import "../../../../../record_ptp/presentation/ui/components/image_capture_component.dart";
+import "../../../../../disposition/record_ptp/presentation/ui/components/image_capture_component.dart";
 
 class AcknowledgementSlipImageWidget extends StatelessWidget {
   const AcknowledgementSlipImageWidget(

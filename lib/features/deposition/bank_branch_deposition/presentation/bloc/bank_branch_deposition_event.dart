@@ -14,3 +14,8 @@ class SearchBankBranchAndCode extends BankBranchDepositionEvent {
 
   SearchBankBranchAndCode(this.searchString);
 }
+class SelectAcknowledgmentSlipEvent extends BankBranchDepositionEvent {
+  final XFile ? selectedAcknowledgmentSlipImage;
+
+  SelectAcknowledgmentSlipEvent({this.selectedAcknowledgmentSlipImage});
+}

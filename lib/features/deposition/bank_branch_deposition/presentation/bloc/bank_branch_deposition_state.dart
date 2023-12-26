@@ -6,6 +6,7 @@ enum BankBranchDepositionStateStatus {
   selectePlaceOfDepositType,
   searchBankBranchAndCode,
   submitDepositionSuccess,
+  selectAcknowledgmentSlipImage,
   failure,
 }
 

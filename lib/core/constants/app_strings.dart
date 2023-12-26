@@ -532,3 +532,4 @@ const String kAcknowledgementSlipTooltip =
     "Acceptable file formats: .pdf, .jpeg, .png, .tiff. Maximum size per image: 2 MB";
 const String kOutboundSynchronizationInProgressMsg =
     "Outbound synchronization is in progress...";
+const String kSelectBranch = "Select Branch";

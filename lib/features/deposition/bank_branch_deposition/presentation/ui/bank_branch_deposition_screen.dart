@@ -1,28 +1,22 @@
-import "dart:developer";
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
-import "package:dls/assets/json_key.dart";
-import "package:dls/assets/network_call_constants.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
-import "package:dls/widgets/drop_down/core/custom_searchable_drop_down_widget.dart";
-import "package:dls/widgets/drop_down/drop_down_searchable_widget.dart";
 import "package:dls/widgets/drop_down/drop_down_widget.dart";
-import "package:dls/widgets/steppers/models/step_field_model.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:image_picker/image_picker.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../disposition/record_ptp/presentation/ui/components/image_capture_component.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../domain/entities/bank_branch_deposition_entity.dart";
 import "../bloc/bank_branch_deposition_bloc.dart";
-import "components/acknowledgment_slip_image_widget.dart";
 import "components/bank_branch_deposition_key_value_widget.dart";
 import "components/place_of_deposit_widget.dart";
 import "components/searchable_drop_down_widget.dart";
@@ -184,9 +178,30 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                               isMandatory: true,
                             ),
                             const SizedBox(height: Constants.kSize12),
-                            AcknowledgementSlipImageWidget(
-                                selectedAcknowledgementSlipImages:
-                                    selectedAcknowledgementSlipImages),
+                            Padding(
+                              padding: const EdgeInsets.all(Constants.kSize20),
+                              child: ImageCaptureWidget(
+                                title: kAcknowledgementSlip,
+                                subTitle: "",
+                                isMultipleImageRequired: false,
+                                toolTiptext: kAcknowledgementSlipTooltip,
+                                imageList: selectedAcknowledgementSlipImages,
+                                isImageMandatory: true,
+                                onCaptureSuccess: (imageList) {
+                                  context
+                                      .read<BankBranchDepositionBloc>()
+                                      .add(SelectAcknowledgmentSlipEvent(
+                                        selectedAcknowledgmentSlipImage:
+                                            imageList.first,
+                                      ));
+                                },
+                                onImageDeleted: (imageList) {
+                                  context
+                                      .read<BankBranchDepositionBloc>()
+                                      .add(SelectAcknowledgmentSlipEvent());
+                                },
+                              ),
+                            ),
                             Padding(
                               padding: const EdgeInsets.symmetric(
                                 horizontal: Constants.kSize20,
@@ -218,6 +233,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                               padding: EdgeInsets.all(Constants.kSize20),
                               child: TextFieldSearch(
                                   label: kBranch,
+                                  hintText: kSelectBranch,
                                   onChange: (val) {
                                     BlocProvider.of<BankBranchDepositionBloc>(
                                             context)
@@ -259,7 +275,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                           Navigator.pop(context);
                         },
                         title:
-                            "Details updated successfully for cashier acknowledgement",
+                            "Details updated successfully for cashier acknowledgement",
                       );
                     },
                     barrierDismissible: true,

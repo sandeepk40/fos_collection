@@ -28,6 +28,7 @@ class ImageCaptureWidget extends StatelessWidget {
   final String? toolTiptext;
   final bool? isImageMandatory;
   final bool isFileUpload;
+  final bool isMultipleImageRequired;
 
   ImageCaptureWidget(
       {Key? key,
@@ -39,7 +40,8 @@ class ImageCaptureWidget extends StatelessWidget {
       this.toolTiptext = "",
       this.isImageMandatory = false,
       this.isFileUpload = false,
-      this.isCameraOnly = false})
+      this.isCameraOnly = false,
+      this.isMultipleImageRequired = true})
       : super(key: key);
 
   void _setImageFileListFromFile(XFile? value) {
@@ -62,6 +64,7 @@ class ImageCaptureWidget extends StatelessWidget {
                 title,
                 subTitle,
                 isCameraOnly: isCameraOnly,
+                isMultipleImageRequired: isMultipleImageRequired,
                 onImageButtonPressed: (context, imageSource) =>
                     _onImageButtonPressed(context, imageSource!),
                 _showBottomSheet, (index) {
@@ -77,8 +80,8 @@ class ImageCaptureWidget extends StatelessWidget {
                 child: ClipRRect(
                     child: EmptyCaptureWidget(
                   title,
-                      isFileUpload : isFileUpload,
-                      _showBottomSheet,
+                  isFileUpload: isFileUpload,
+                  _showBottomSheet,
                   toolTiptext,
                   isCameraOnly: isCameraOnly,
                   onImageButtonPressed: (context, imageSource) =>
@@ -143,31 +146,35 @@ class ImageCaptureWidget extends StatelessWidget {
       }
     }
   }
-Future<void> _onPdfCapturePressed() async {
-  FilePickerResult? result = await FilePicker.platform.pickFiles();
-  if (result != null) {
-    File file = File(result.files.single.path!);
-    _setImageFileListFromFile(XFile(file.path,name: basename(file.path),mimeType: lookupMimeType(file.path)));
 
-  } else {
-    // User canceled the picker
+  Future<void> _onPdfCapturePressed() async {
+    FilePickerResult? result = await FilePicker.platform.pickFiles();
+    if (result != null) {
+      File file = File(result.files.single.path!);
+      _setImageFileListFromFile(XFile(file.path,
+          name: basename(file.path), mimeType: lookupMimeType(file.path)));
+    } else {
+      // User canceled the picker
+    }
   }
 }
-}
-
 
 class ImageGalleryWidget extends StatelessWidget {
   final List<XFile> imageList;
   final String title;
   final String subTitle;
   final bool? isCameraOnly;
+  final bool isMultipleImageRequired;
   final Function(BuildContext, ImageSource? imageSource)? onImageButtonPressed;
   final Function(BuildContext) onCaptureImageCLicked;
   final Function(int index) onImageDeleted;
 
   ImageGalleryWidget(this.imageList, this.title, this.subTitle,
       this.onCaptureImageCLicked, this.onImageDeleted,
-      {super.key, this.isCameraOnly, this.onImageButtonPressed});
+      {super.key,
+      this.isCameraOnly,
+      this.onImageButtonPressed,
+      this.isMultipleImageRequired = true});
 
   @override
   Widget build(BuildContext context) {
@@ -177,6 +184,9 @@ class ImageGalleryWidget extends StatelessWidget {
             ? Card(
                 color: AppColors.primaryWhite,
                 elevation: Constants.kElevation4,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(15.0),
+                ),
                 child: Column(
                   children: [
                     ListTile(
@@ -202,7 +212,11 @@ class ImageGalleryWidget extends StatelessWidget {
                           width: double.infinity,
                           height: double.infinity,
                           fit: BoxFit.cover,
-                          errorBuilder: (context, error, stackTrace) => Icon(FOSIcons.assignment,size: 60, color: AppColors.primaryBlack,),
+                          errorBuilder: (context, error, stackTrace) => Icon(
+                            FOSIcons.assignment,
+                            size: 60,
+                            color: AppColors.primaryBlack,
+                          ),
                         ),
                       ),
                     ),
@@ -274,64 +288,66 @@ class ImageGalleryWidget extends StatelessWidget {
                         ),
                       ));
                 }),
-        SizedBox(
-          height: Constants.kPadding16,
-        ),
-        GestureDetector(
-          onTap: () {
-            if (imageList.length < 4) {
-              if (isCameraOnly!) {
-                onImageButtonPressed!(context, ImageSource.camera);
-              } else {
-                onCaptureImageCLicked(context);
+        if (isMultipleImageRequired)
+          SizedBox(
+            height: Constants.kPadding16,
+          ),
+        if (isMultipleImageRequired)
+          GestureDetector(
+            onTap: () {
+              if (imageList.length < 4) {
+                if (isCameraOnly!) {
+                  onImageButtonPressed!(context, ImageSource.camera);
+                } else {
+                  onCaptureImageCLicked(context);
+                }
               }
-            }
-          },
-          child: imageList.length < 4
-              ? Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.all(Constants.kPadding8),
-                      child: Icon(
-                        FOSIcons.camera_icon,
-                        size: Constants.kPadding18,
-                        color: AppColors.secondaryBlue,
+            },
+            child: imageList.length < 4
+                ? Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.all(Constants.kPadding8),
+                        child: Icon(
+                          FOSIcons.camera_icon,
+                          size: Constants.kPadding18,
+                          color: AppColors.secondaryBlue,
+                        ),
                       ),
-                    ),
-                    Text(
-                      subTitle,
-                      style: TextStyle(
-                          color: Colors.lightBlue,
-                          fontFamily: AppFonts.georamaMedium12.fontFamily,
-                          fontSize: AppFonts.georamaRegular16.fontSize),
-                    )
-                  ],
-                )
-              : Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.all(Constants.kPadding4),
-                      child: Icon(
-                        FOSIcons.error_icon,
-                        size: Constants.kPadding18,
-                        color: AppColors.darkErrorRed,
-                      ),
-                    ),
-                    SizedBox(width: Constants.kPadding8),
-                    Expanded(
-                      child: Text(
-                        kUploadMax4Images,
+                      Text(
+                        subTitle,
                         style: TextStyle(
-                            color: AppColors.darkErrorRed,
+                            color: Colors.lightBlue,
                             fontFamily: AppFonts.georamaMedium12.fontFamily,
                             fontSize: AppFonts.georamaRegular16.fontSize),
+                      )
+                    ],
+                  )
+                : Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.all(Constants.kPadding4),
+                        child: Icon(
+                          FOSIcons.error_icon,
+                          size: Constants.kPadding18,
+                          color: AppColors.darkErrorRed,
+                        ),
                       ),
-                    )
-                  ],
-                ),
-        )
+                      SizedBox(width: Constants.kPadding8),
+                      Expanded(
+                        child: Text(
+                          kUploadMax4Images,
+                          style: TextStyle(
+                              color: AppColors.darkErrorRed,
+                              fontFamily: AppFonts.georamaMedium12.fontFamily,
+                              fontSize: AppFonts.georamaRegular16.fontSize),
+                        ),
+                      )
+                    ],
+                  ),
+          )
       ],
     );
   }
@@ -390,11 +406,13 @@ class EmptyCaptureWidget extends StatelessWidget {
               verticalOffset: Constants.kSize5,
               waitDuration: Duration(seconds: 5),
               preferBelow: false,
-              child:isFileUpload ?? false ? SizedBox() : Icon(
-                color: context.getColor(AppColor.secondary_blue),
-                FOSIcons.info_blue,
-                size: Constants.kPadding26,
-              ),
+              child: isFileUpload ?? false
+                  ? SizedBox()
+                  : Icon(
+                      color: context.getColor(AppColor.secondary_blue),
+                      FOSIcons.info_blue,
+                      size: Constants.kPadding26,
+                    ),
             )
           ],
         ),
@@ -405,16 +423,21 @@ class EmptyCaptureWidget extends StatelessWidget {
         ),
         Padding(
           padding: const EdgeInsets.only(top: Constants.kElevation20),
-          child: isFileUpload?? false?
-          RotationTransition(
-            turns: AlwaysStoppedAnimation(Constants.kSize32 / Constants.kSiz350),
-            child: Icon(Icons.attach_file_outlined,size: Constants.kPadding26,color: AppColors.primaryDarkGrey,),
-          )
+          child: isFileUpload ?? false
+              ? RotationTransition(
+                  turns: AlwaysStoppedAnimation(
+                      Constants.kSize32 / Constants.kSiz350),
+                  child: Icon(
+                    Icons.attach_file_outlined,
+                    size: Constants.kPadding26,
+                    color: AppColors.primaryDarkGrey,
+                  ),
+                )
               : Icon(
-            FOSIcons.camera_icon,
-            size: Constants.kPadding26,
-            color: context.getColor(AppColor.primary_black),
-          ),
+                  FOSIcons.camera_icon,
+                  size: Constants.kPadding26,
+                  color: context.getColor(AppColor.primary_black),
+                ),
         ),
         TextButton(
           key: ValueKey("onEmptyImageCapture"),

@@ -268,8 +268,8 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                   hpaNumber: state
                                           .paymentEntity
                                           ?.recordPtpEntity
-                                          .hpaNumberEntity
-                                          ?.hpaNumber ??
+                                          .allocatedAccountEntity
+                                          ?.loanAccountNumber ??
                                       "",
                                   isDisbaleSearch: true,
                                   label: kHpa,
@@ -883,7 +883,7 @@ class ContactNumberWidget extends StatelessWidget {
     return GestureDetector(
       onTap: () {
         _showBottomSheetContact(context,
-            state.paymentEntity?.recordPtpEntity?.contactEntities ?? []);
+            state.paymentEntity?.recordPtpEntity?.allocatedAccountEntity?.contactNumberList ?? []);
       },
       child: FcTextField(
         isMandatory: true,

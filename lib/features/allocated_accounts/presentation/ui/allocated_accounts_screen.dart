@@ -290,7 +290,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                     child: Container(
                       height: 48,
                       padding: EdgeInsets.only(bottom: 8),
-                      child: CircularProgressIndicator(),
+                      child: CustomLoadingIndicator(),
                     ),
                   ),
                 ],

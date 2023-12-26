@@ -50,7 +50,7 @@ class BankBranchDepositionRepositoryImpl
           return Result.failure(response.errorResponse);
       }*/
       return Result.success(BankBranchDepositionEntity(
-          payInSlipNo: 0,
+          payInSlipNo: "0",
           payInSlipAmount: 0,
           totalNoOfReceipts: 0,
           paymentMode: ""));

@@ -105,8 +105,8 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                         return BankBranchDepositionScreen(
                           bankBranchDepositionEntity:
                               BankBranchDepositionEntity(
-                            payInSlipNo: 09090909090323232,
-                            paymentMode: "Cash",
+                            payInSlipNo: state.createPayInSlipEntity?.payInSlipNo??"",
+                            paymentMode:"Cash",
                             totalNoOfReceipts: 3,
                             payInSlipAmount: 15000,
                           ),

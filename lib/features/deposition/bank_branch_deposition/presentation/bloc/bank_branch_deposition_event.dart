@@ -9,13 +9,22 @@ class SelectPlaceOfDepositEvent extends BankBranchDepositionEvent {
   SelectPlaceOfDepositEvent(this.placeOfDepositType);
 }
 
+class GetInitialDetailsEvent extends BankBranchDepositionEvent {
+  final BankBranchDepositionEntity bankBranchDepositionEntity;
+  GetInitialDetailsEvent({required this.bankBranchDepositionEntity});
+
+  @override
+  List<Object?> get props => [bankBranchDepositionEntity];
+}
+
 class SearchBankBranchAndCode extends BankBranchDepositionEvent {
   final String searchString;
 
   SearchBankBranchAndCode(this.searchString);
 }
+
 class SelectAcknowledgmentSlipEvent extends BankBranchDepositionEvent {
-  final XFile ? selectedAcknowledgmentSlipImage;
+  final XFile? selectedAcknowledgmentSlipImage;
 
   SelectAcknowledgmentSlipEvent({this.selectedAcknowledgmentSlipImage});
 }

@@ -32,7 +32,9 @@ class BankBranchDepositionScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => BankBranchDepositionBloc(bankBranchDepositionEntity),
+      create: (context) => BankBranchDepositionBloc()
+        ..add(GetInitialDetailsEvent(
+            bankBranchDepositionEntity: bankBranchDepositionEntity)),
       child: BankBranchDepositionView(),
     );
   }
@@ -98,29 +100,28 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
           },
         ),
       ),
-      body: Column(
-        children: [
-          Expanded(
-            child: SingleChildScrollView(
-              child: Container(
-                  margin: const EdgeInsets.all(Constants.kPadding20),
-                  decoration: BoxDecoration(
-                    color: AppColors.primaryWhite,
-                    borderRadius: BorderRadius.circular(10),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.grey.withOpacity(0.3),
-                        blurRadius: 10.0,
+      body: BlocConsumer<BankBranchDepositionBloc, BankBranchDepositionState>(
+        listener: (context, state) {
+          // TODO: implement listener
+        },
+        builder: (context, state) {
+          return Column(
+            children: [
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Container(
+                      margin: const EdgeInsets.all(Constants.kPadding20),
+                      decoration: BoxDecoration(
+                        color: AppColors.primaryWhite,
+                        borderRadius: BorderRadius.circular(10),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.grey.withOpacity(0.3),
+                            blurRadius: 10.0,
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
-                  child: BlocConsumer<BankBranchDepositionBloc,
-                      BankBranchDepositionState>(
-                    listener: (context, state) {
-                      // TODO: implement listener
-                    },
-                    builder: (context, state) {
-                      return Column(
+                      child: Column(
                         children: [
                           const SizedBox(height: Constants.kSize20),
                           BankBranchDepositionKeyValueWidget(
@@ -247,43 +248,48 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                           else
                             IgnorePointer(),
                         ],
-                      );
-                    },
+                      )),
+                ),
+              ),
+              Padding(
+                  padding: const EdgeInsets.only(
+                      left: Constants.kPadding20,
+                      right: Constants.kPadding20,
+                      bottom: Constants.kPadding20),
+                  child: FilledButtonWidget(
+                    onButtonPress: state.bankBranchDepositionEntity
+                                ?.placeOfDepositType !=
+                            null
+                        ? () {
+                            //TODO: update code after integrating actual api
+                            showDialog(
+                              context:
+                                  collectionGlobalNavigatorKey.currentContext!,
+                              builder: (context) {
+                                return CustomDialogBoxWidget(
+                                  image: AppAsset.document_success,
+                                  primaryButtonTitle: kOk,
+                                  isCloseButtonVisible: true,
+                                  onCloseButtonClick: () {
+                                    Navigator.pop(context);
+                                  },
+                                  onPrimaryButtonClick: () {
+                                    //TODO: on click of deposite pay in slip
+                                    Navigator.pop(context);
+                                  },
+                                  title:
+                                      "Details updated successfully for cashier acknowledgement",
+                                );
+                              },
+                              barrierDismissible: true,
+                            );
+                          }
+                        : null,
+                    title: kSubmit,
                   )),
-            ),
-          ),
-          Padding(
-              padding: const EdgeInsets.only(
-                  left: Constants.kPadding20,
-                  right: Constants.kPadding20,
-                  bottom: Constants.kPadding20),
-              child: FilledButtonWidget(
-                onButtonPress: () {
-                  //TODO: update code after integrating actual api
-                  showDialog(
-                    context: collectionGlobalNavigatorKey.currentContext!,
-                    builder: (context) {
-                      return CustomDialogBoxWidget(
-                        image: AppAsset.document_success,
-                        primaryButtonTitle: kOk,
-                        isCloseButtonVisible: true,
-                        onCloseButtonClick: () {
-                          Navigator.pop(context);
-                        },
-                        onPrimaryButtonClick: () {
-                          //TODO: on click of deposite pay in slip
-                          Navigator.pop(context);
-                        },
-                        title:
-                            "Details updated successfully for cashier acknowledgement",
-                      );
-                    },
-                    barrierDismissible: true,
-                  );
-                },
-                title: kSubmit,
-              )),
-        ],
+            ],
+          );
+        },
       ),
     );
   }

@@ -9,13 +9,14 @@ class BankBranchDepositionEntity with EquatableMixin {
       required this.payInSlipAmount,
       required this.totalNoOfReceipts,
       required this.paymentMode,
-      this.selectedAcknowledgmentSlipImage});
+      this.selectedAcknowledgmentSlipImage,
+      this.placeOfDepositType});
 
   final int payInSlipNo;
   final double payInSlipAmount;
   final int totalNoOfReceipts;
   final String paymentMode;
-  late PlaceOfDepositType placeOfDepositType;
+  PlaceOfDepositType? placeOfDepositType;
   List<String> listBankBranchAndCode = [];
   XFile? selectedAcknowledgmentSlipImage;
 
@@ -27,6 +28,6 @@ class BankBranchDepositionEntity with EquatableMixin {
         paymentMode,
         placeOfDepositType,
         listBankBranchAndCode,
-    selectedAcknowledgmentSlipImage
+        selectedAcknowledgmentSlipImage
       ];
 }

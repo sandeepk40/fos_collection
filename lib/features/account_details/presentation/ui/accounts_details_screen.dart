@@ -116,7 +116,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         automaticallyImplyLeading: false,
         trailingIcons: <Widget>[
           kebabMenuButton(key: GlobalKey(),
-              popList: [kRaise_a_Ticket, kAddContactNumber, kAdd_Address],
+              popList: [kRaiseATicket, kAddContactNumber, kAddAddress],
               onItemSelected: (onItemSelected) {
                 switch (onItemSelected) {
                   case 0:

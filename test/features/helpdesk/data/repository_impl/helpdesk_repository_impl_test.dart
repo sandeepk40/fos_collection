@@ -13,7 +13,8 @@ import "package:fos_collection/features/helpdesk/data/model/helpdesk_create_tick
 import "package:fos_collection/features/helpdesk/data/datasource/helpdesk_create_ticket_api.dart";
 import "package:network/endpoints/common/error_response.dart";
 
-class MockHelpdeskCreateTicketApi extends Mock implements HelpdeskCreateTicketApi {
+class MockHelpdeskCreateTicketApi extends Mock
+    implements HelpdeskCreateTicketApi {
   MockHelpdeskCreateTicketApi(MockDio mockDio);
 }
 
@@ -38,18 +39,17 @@ void main() {
       });
 
   group("helpdesk", () {
-
     HelpdeskCreateTicketResponseModel getSuccessResponseOnCreateTicket() {
-      var serviceRequestModel = ServiceRequest(id: 300 );
       return HelpdeskCreateTicketResponseModel(
           status: "success",
-          data:  HelpdeskCreateTicketData(
-            serviceRequest: serviceRequestModel
-          ));
+          data: HelpdeskCreateTicketData(
+              serviceRequest: ServiceRequest(id: 400)));
     }
 
-    HelpdeskCreateTicketResponseModel getFailureResponseOnInternetNotConnected() {
-      return HelpdeskCreateTicketResponseModel(errorResponse: ErrorResponse("", ["No Internet Connection"]));
+    HelpdeskCreateTicketResponseModel
+        getFailureResponseOnInternetNotConnected() {
+      return HelpdeskCreateTicketResponseModel(
+          errorResponse: ErrorResponse("", ["No Internet Connection"]));
     }
 
     test("Network Status when connected", () async {
@@ -70,63 +70,48 @@ void main() {
       expect(result, equals(false));
     });
 
-    test("Helpdesk  Create Ticket Success Response", ()async {
+    test("Helpdesk  Create Ticket Success Response", () async {
+      var requestModel = HelpdeskCreateTicketRequestModel(
+          email: "mathivanan.t1@techmahindra.com",
+          briefDescription: "unable to scan QR code",
+          applicationName: "FOS APP",
+          subCategory1: "Collections issues",
+          subCategory2: "QR code not generated",
+          attachments: null);
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
-      when(
-              () => mockHelpdeskCreateTicketApi.createTicket(
-                  HelpdeskCreateTicketRequestModel(
-                      email: "dineshbabu.nandhagopal@techmahindra.com",
-                      briefDescription: "unable to scan QR code",
-                      applicationName: "FOS APP",
-                      subCategory1: "Collections issues",
-                      subCategory2: "QR code not generated",
-                      attachments: null
-                  )
-              )
-      ).thenAnswer((_) => Future.value(getSuccessResponseOnCreateTicket()));
+      when(() => mockHelpdeskCreateTicketApi.createTicket(requestModel))
+          .thenAnswer((_) => Future.value(getSuccessResponseOnCreateTicket()));
 
-      Result<HelpdeskCreateTicketResponseModel> result = await helpdeskRepositoryImpl.createTicket(HelpdeskCreateTicketRequestModel(
-          email: "dineshbabu.nandhagopal@techmahindra.com",
-          briefDescription: "Unable to scan QR code",
-          applicationName: "FOS APP",
-          subCategory1: "Collections issues",
-          subCategory2: "QR code not generated",
-          attachments: null
-      ));
+      final result = await helpdeskRepositoryImpl.createTicket(requestModel);
       //Assert
-      expect(result.status, Status.Failure);
+      expect(result.status, Status.Success);
     });
 
-    test("Helpdesk  Create Ticket On No Internet", ()async {
+    test("Helpdesk  Create Ticket On No Internet", () async {
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(false));
-      when(
-              () => mockHelpdeskCreateTicketApi.createTicket(
+      when(() => mockHelpdeskCreateTicketApi.createTicket(
+          HelpdeskCreateTicketRequestModel(
+              email: "dineshbabu.nandhagopal@techmahindra.com",
+              briefDescription: "unable to scan QR code",
+              applicationName: "FOS APP",
+              subCategory1: "Collections issues",
+              subCategory2: "QR code not generated",
+              attachments: null))).thenAnswer(
+          (_) => Future.value(getFailureResponseOnInternetNotConnected()));
+
+      Result<HelpdeskCreateTicketResponseModel> result =
+          await helpdeskRepositoryImpl.createTicket(
               HelpdeskCreateTicketRequestModel(
-                email: "dineshbabu.nandhagopal@techmahindra.com",
-                briefDescription: "unable to scan QR code",
-                applicationName: "FOS APP",
-                subCategory1: "Collections issues",
-                subCategory2: "QR code not generated",
-                attachments: null
-              )
-          )
-      ).thenAnswer((_) => Future.value(getFailureResponseOnInternetNotConnected()));
-
-
-
-      Result<HelpdeskCreateTicketResponseModel> result = await helpdeskRepositoryImpl.createTicket(HelpdeskCreateTicketRequestModel(
-          email: "dineshbabu.nandhagopal@techmahindra.com",
-          briefDescription: "Unable to scan QR code",
-          applicationName: "FOS APP",
-          subCategory1: "Collections issues",
-          subCategory2: "QR code not generated",
-          attachments: null
-      ));
+                  email: "dineshbabu.nandhagopal@techmahindra.com",
+                  briefDescription: "Unable to scan QR code",
+                  applicationName: "FOS APP",
+                  subCategory1: "Collections issues",
+                  subCategory2: "QR code not generated",
+                  attachments: null));
       //Assert
       expect(result.status, Status.Failure);
     });
-
   });
 }

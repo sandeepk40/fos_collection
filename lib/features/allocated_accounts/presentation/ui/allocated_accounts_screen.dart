@@ -7,14 +7,14 @@ import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../core/components/contact_list_bottom_sheet.dart";
-import '../../../../core/components/transperent_loader_widget.dart';
+import "../../../../core/components/transperent_loader_widget.dart";
 import "../../../../core/components/custom_loading_indicator.dart";
 import "../../../../core/components/no_data_found_widget.dart";
 import "../../../../core/components/search_widget.dart";
 import "../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
-import '../../../../core/entity/contact_number_entity.dart';
+import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/constants/app_route.dart";
 import "../../../account_filter/domain/entities/category_entity.dart";
 import "../../../../core/extensions/context_extensions.dart";
@@ -171,7 +171,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                       },
                     ),
               kebabMenuButton(key: GlobalKey(),
-                  popList: [kRaise_a_Ticket, kAddContactNumber, kAdd_Address],
+                  popList: [kRaiseATicket, kAddContactNumber, kAddAddress],
                   onItemSelected: (onItemSelected) {
                     switch (onItemSelected) {
                       case 0:

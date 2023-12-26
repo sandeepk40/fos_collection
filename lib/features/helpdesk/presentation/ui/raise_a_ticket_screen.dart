@@ -68,15 +68,6 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
           centerTitle: false,
           automaticallyImplyLeading: false,
           trailingIcons: <Widget>[
-            IconButton(
-              icon: Icon(
-                FOSIcons.kebab_menu,
-                size: Constants.kSize16,
-                color: context.getColor(AppColor.primary_dark_grey),
-                semanticLabel: "menuIcon",
-              ),
-              onPressed: () {},
-            ),
           ],
           leadingIcon: IconButton(
             icon: Icon(

@@ -215,6 +215,13 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             riskRatingColor:
                 CommonUtils.getRiskType(account.riskRating ?? "").riskTypeColor,
             allocatedUser: account.allocatedUser,
+            aic: account.aic,
+            legalCharges: account.legalCharges,
+            cashHandlingCharges: account.cashHandlingCharges,
+            vehicleReleaseCharges: account.vehicleReleaseCharges,
+            chequeReturnCharges: account.chequeReturnCharges,
+            totalOutstanding: account.totalOutstanding,
+            accountType: account.accountType,
             contactNumberList: account.contactNumberList
                 ?.map(
                   (e) => ContactNumberEntity(

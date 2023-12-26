@@ -73,6 +73,24 @@ class AllocatedAccountModel {
   @JsonKey(name: "overdueDemand", defaultValue: 0.0)
   final double? overdueDemand;
 
+  @JsonKey(name: "chequeReturnCharges", defaultValue: 0.0)
+  final double? chequeReturnCharges;
+
+  @JsonKey(name: "legalCharges", defaultValue: 0.0)
+  final double? legalCharges;
+
+  @JsonKey(name: "vehicleReleaseCharges", defaultValue: 0.0)
+  final double? vehicleReleaseCharges;
+
+  @JsonKey(name: "cashHandlingCharges", defaultValue: 0.0)
+  final double? cashHandlingCharges;
+
+  @JsonKey(name: "aic", defaultValue: 0.0)
+  final double? aic;
+
+  @JsonKey(name: "totalOutstanding", defaultValue: 0.0)
+  final double? totalOutstanding;
+
   @JsonKey(name: "currentDemand", defaultValue: 0.0)
   final double? currentDemand;
 
@@ -136,6 +154,12 @@ class AllocatedAccountModel {
       this.disposalLossAmount,
       this.disposalLossDate,
       this.allocatedUser,
+      this.totalOutstanding,
+      this.chequeReturnCharges,
+      this.vehicleReleaseCharges,
+      this.cashHandlingCharges,
+      this.legalCharges,
+      this.aic,
       this.contactNumberList});
 
   factory AllocatedAccountModel.fromJson(Map<String, dynamic> json) =>

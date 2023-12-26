@@ -74,7 +74,6 @@ class AllocatedAccountOfflineEntity with EquatableMixin {
   final double? vehicleReleaseCharges;
   final double? cashHandlingCharges;
   final double? totalOutstanding;
-  final bool? assetClassificationNPA;
   final String? accountType;
 
   /* Filter & Sort: 7. Payment Frequency */
@@ -138,7 +137,6 @@ class AllocatedAccountOfflineEntity with EquatableMixin {
       this.chequeReturnCharges,
       this.vehicleReleaseCharges,
       this.totalOutstanding,
-      this.assetClassificationNPA,
       this.accountType,
       this.isFollowup,
       this.forwardFlow,

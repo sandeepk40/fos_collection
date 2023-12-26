@@ -176,10 +176,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                   children: [
                                     HpaNumberWidget(
                                       key: ValueKey("k_HpaNumberWidget"),
-                                      //TODO - BALA set isHpaEnable in state and use it
-                                      isFromLandingPage: context
-                                          .read<RecordPtpBloc>()
-                                          .isHpaEnable,
+                                      isFromLandingPage: false,
                                       hpaNumber: state.allocatedAccountEntity
                                               ?.loanAccountNumber ??
                                           "",
@@ -259,31 +256,25 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                           bottom: Constants.kPadding20),
                       child: BlocBuilder<RecordPtpBloc, RecordPtpDataState>(
                         builder: (context, state) {
-                          bool? isShowSubmit;
-                          String? hpaNo;
+                          bool? isShowSubmit = state.isSubmitEnable;
+                          String? hpaNo =
+                              state.allocatedAccountEntity?.loanAccountNumber;
+                          String? buttonTitle =
+                              CommonUtils.getRecordPTPButtonTitle(
+                                  state.selectDispositionEntity?.name ?? "");
+                          String? disposition =
+                              state.selectDispositionEntity?.name ?? "";
+                          RecordPtpEntity? recordPtpEntity =
+                              context.read<RecordPtpBloc>().recordPtpMomEntity;
                           String? contactNo;
-                          String? buttonTitle;
-                          String? disposition;
-                          RecordPtpEntity? recordPtpEntity;
-                          //TODO - BALA - FIX warning issue
-                          if (state is RecordPtpDataState) {
-                            isShowSubmit = state.isSubmitEnable;
-                            hpaNo = state.hpaNumberEntity?.hpaNumber;
-                            ContactNumberEntity contactNumberEntity;
-                            if (state.contactEntities.length > 0) {
-                              contactNumberEntity = state.contactEntities
-                                  .firstWhere((element) =>
-                                      element.type == kPrimaryNumber);
-                              contactNo = contactNumberEntity.phoneNumber;
-                            }
-
-                            disposition =
-                                state.selectDispositionEntity?.name ?? "";
-                            buttonTitle = CommonUtils.getRecordPTPButtonTitle(
-                                state.selectDispositionEntity?.name ?? "");
-                            recordPtpEntity = context
-                                .read<RecordPtpBloc>()
-                                .recordPtpMomEntity;
+                          if (state.allocatedAccountEntity?.contactNumberList
+                                  ?.isNotEmpty ??
+                              false) {
+                            ContactNumberEntity? contactNumberEntity = state
+                                .allocatedAccountEntity?.contactNumberList
+                                ?.firstWhere((element) =>
+                                    element.type == kPrimaryNumber);
+                            contactNo = contactNumberEntity?.phoneNumber;
                           }
                           return FilledButtonWidget(
                             onButtonPress: isShowSubmit == true
@@ -450,5 +441,3 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
     );
   }
 }
-
-

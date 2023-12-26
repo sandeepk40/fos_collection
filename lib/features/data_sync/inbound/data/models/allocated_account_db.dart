@@ -40,10 +40,17 @@ class _AllocatedAccountDB {
   late bool? nonStarter;
   late bool? monthOnBook36;
   late double? aic;
+  late double? chequeReturnCharges;
+  late double? legalCharges;
+  late double? vehicleReleaseCharges;
+  late double? cashHandlingCharges;
+  late double? totalOutstanding;
   late bool? forwardFlow;
   late bool? rollBack;
   late bool? normalised;
   late bool? stabilised;
+  late bool? assetClassificationNPA;
+  late bool? thirtyPlusSixtyOnBooks;
   late DateTime syncDate;
   late String? vehicleRegNumber;
   late String? lineOfBusiness;
@@ -52,6 +59,7 @@ class _AllocatedAccountDB {
   late String? customerEmail;
   late String? customerName;
   late String? repoStatus;
+  late String? accountType;
   late double? totalOverdue;
   late List<_ContactNumberListDB> contactNumberDBList;
   late List<_ContactAddressListDB> contactAddressDBList;

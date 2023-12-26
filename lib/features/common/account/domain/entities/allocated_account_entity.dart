@@ -37,6 +37,15 @@ class AllocatedAccountEntity with EquatableMixin {
       this.customerName,
       this.repoStatus,
       this.totalOverdue,
+      this.aic,
+      this.legalCharges,
+      this.cashHandlingCharges,
+      this.vehicleReleaseCharges,
+      this.chequeReturnCharges,
+      this.thirtyPlusSixtyOnBooks,
+      this.totalOutstanding,
+      this.accountType,
+      this.assetClassificationNPA,
       this.contactNumberList = const [],
       this.addressEntity = const []});
 
@@ -65,6 +74,15 @@ class AllocatedAccountEntity with EquatableMixin {
   final double? totalOverdue;
   final List<ContactNumberEntity>? contactNumberList;
   final List<AddressEntity>? addressEntity;
+  final double? aic;
+  final double? chequeReturnCharges;
+  final double? legalCharges;
+  final double? vehicleReleaseCharges;
+  final double? cashHandlingCharges;
+  final double? totalOutstanding;
+  final bool? assetClassificationNPA;
+  final bool? thirtyPlusSixtyOnBooks;
+  final String? accountType;
 
   AllocatedAccountEntity copyWith(
       {String? accountName,
@@ -90,6 +108,15 @@ class AllocatedAccountEntity with EquatableMixin {
       String? customerName,
       String? repoStatus,
       double? totalOverdue,
+      double? aic,
+      double? chequeReturnCharges,
+      double? legalCharges,
+      double? vehicleReleaseCharges,
+      double? cashHandlingCharges,
+      double? totalOutstanding,
+      bool? assetClassificationNPA,
+      bool? thirtyPlusSixtyOnBooks,
+      String? accountType,
       List<ContactNumberEntity>? contactNumberList,
       List<AddressEntity>? addressEntity}) {
     return AllocatedAccountEntity(
@@ -116,6 +143,18 @@ class AllocatedAccountEntity with EquatableMixin {
         customerName: customerName ?? this.customerName,
         repoStatus: repoStatus ?? this.repoStatus,
         totalOverdue: totalOverdue ?? this.totalOverdue,
+        aic: aic ?? this.aic,
+        legalCharges: legalCharges ?? this.legalCharges,
+        cashHandlingCharges: cashHandlingCharges ?? this.cashHandlingCharges,
+        vehicleReleaseCharges:
+            vehicleReleaseCharges ?? this.vehicleReleaseCharges,
+        chequeReturnCharges: chequeReturnCharges ?? this.chequeReturnCharges,
+        totalOutstanding: totalOutstanding ?? this.totalOutstanding,
+        assetClassificationNPA:
+            assetClassificationNPA ?? this.assetClassificationNPA,
+        accountType: accountType ?? this.accountType,
+        thirtyPlusSixtyOnBooks:
+            thirtyPlusSixtyOnBooks ?? this.thirtyPlusSixtyOnBooks,
         contactNumberList: contactNumberList ?? this.contactNumberList,
         addressEntity: addressEntity ?? this.addressEntity);
   }

@@ -14,6 +14,7 @@ import "package:image_picker/image_picker.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../disposition/record_ptp/presentation/ui/components/image_capture_component.dart";
+import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../domain/entities/bank_branch_deposition_entity.dart";
 import "../bloc/bank_branch_deposition_bloc.dart";
@@ -86,7 +87,12 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
               popList: [
                 kHelpdesk,
               ],
-              onItemSelected: (value) {})
+              onItemSelected: (value) {
+                collectionGlobalNavigatorKey.currentState
+                    ?.push(MaterialPageRoute(builder: (context) {
+                  return RaiseATicketScreen();
+                }));
+              })
         ],
         leadingIcon: IconButton(
           icon: Icon(

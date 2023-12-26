@@ -1,7 +1,7 @@
 import "package:dls/theme/app_theme.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/record_ptp/presentation/ui/components/fc_text_field_widget.dart";
+import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/fc_text_field_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {
@@ -20,7 +20,7 @@ void main() {
             FcTextField(
               hintText: "I am a hint text",
               labelText: "Name",
-              textEditingController: TextEditingController(),
+              textValue: "",
             ))
         ..addScenario(
             "With Verify button",
@@ -31,7 +31,7 @@ void main() {
               suffixHelperText: "Verify",
               trailingIcon: Icon(Icons.close),
               leadingIcon: Icon(Icons.search),
-              textEditingController: TextEditingController(),
+              textValue: "",
             ))
         ..addScenario(
           "With Supporting Disabled",
@@ -43,7 +43,7 @@ void main() {
             trailingIcon: Icon(Icons.close),
             leadingIcon: Icon(Icons.search),
             editEnabled: false,
-            textEditingController: TextEditingController(),
+            textValue: "",
           ),
         )
         ..addScenario(
@@ -57,7 +57,7 @@ void main() {
               trailingIcon: Icon(Icons.close),
               leadingIcon: Icon(Icons.search),
               isError: true,
-              textEditingController: TextEditingController(),
+              textValue: "",
             ))
         ..addScenario(
             "With error",
@@ -72,15 +72,14 @@ void main() {
               trailingIcon: Icon(Icons.close),
               leadingIcon: Icon(Icons.search),
               isError: true,
-              textEditingController: TextEditingController(),
+              textValue: "",
             ));
 
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: materialAppWrapper(
             theme: AppTheme.lightTheme,
           ));
-      await screenMatchesGolden(
-          tester, "fc_text_field_widget_golden_test");
+      await screenMatchesGolden(tester, "fc_text_field_widget_golden_test");
     },
   );
 }

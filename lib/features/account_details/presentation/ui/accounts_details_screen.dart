@@ -12,10 +12,10 @@ import "../../../../core/components/contact_list_bottom_sheet.dart";
 import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
+import "../../../disposition/record_ptp/domain/entities/record_ptp_hpa_search_entity.dart";
+import "../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
+import "../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
-import "../../../record_ptp/domain/entities/record_ptp_hpa_search_entity.dart";
-import "../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
-import "../../../record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../data/model/account_details_request_model.dart";
 import "../../domain/entities/account_details_entity.dart";
 import "../../../../core/entity/contact_number_entity.dart";
@@ -34,11 +34,7 @@ class AccountDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => AccountDetailsBloc()
-        ..add(GetInitialAccountDetailsEvent(listContactNumbers: contactNumbers))
-        ..add(GetAccountDetailsEvent(
-            accountDetailsRequestModel:
-                AccountDetailsRequestModel(hpaNumber: hpaNumber))),
+      create: (context) => AccountDetailsBloc(),
       child: AccountDetailsView(
         hpaNumber: hpaNumber,
         listContactNumber: contactNumbers,
@@ -67,6 +63,14 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   @override
   void initState() {
     super.initState();
+
+    BlocProvider.of<AccountDetailsBloc>(context).add(
+        GetInitialAccountDetailsEvent(
+            listContactNumbers: widget.listContactNumber));
+
+    BlocProvider.of<AccountDetailsBloc>(context).add(GetAccountDetailsEvent(
+        accountDetailsRequestModel:
+            AccountDetailsRequestModel(hpaNumber: widget.hpaNumber)));
     _scrollController = ScrollController()
       ..addListener(() {
         double maxHeight = _scrollController.position.maxScrollExtent >= 100
@@ -121,11 +125,10 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                 switch (onItemSelected) {
                   case 0:
                     {
-                      collectionGlobalNavigatorKey.currentState?.push(
-                          MaterialPageRoute(
-                              builder: (context) {
-                                return RaiseATicketScreen();
-                              }));
+                      collectionGlobalNavigatorKey.currentState
+                          ?.push(MaterialPageRoute(builder: (context) {
+                        return RaiseATicketScreen();
+                      }));
                     }
                 }
               }),
@@ -374,8 +377,9 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
           return collectionGlobalNavigatorKey.currentState
               ?.push(MaterialPageRoute(builder: (context) {
             return BlocProvider(
-              create: (context) =>
-                  RecordPtpBloc(hpaNumberSearchEntity: hpaNumberEntity),
+              create: (context) => RecordPtpBloc()
+                ..add(GetAllocatedAccountEvent(
+                    hpaNumber: hpaNumberEntity.hpaNumber)),
               child: RecordPtpScreen(),
             );
           }));
@@ -387,9 +391,10 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         return collectionGlobalNavigatorKey.currentState
             ?.push(MaterialPageRoute(builder: (context) {
           return BlocProvider(
-            create: (context) => RecordPtpBloc(
-                hpaNumberSearchEntity: hpaNumberEntity,
-                isCollectPaymentStatus: true),
+            create: (context) => RecordPtpBloc()
+              ..add(GetAllocatedAccountEvent(
+                  isCollectPaymentStatus: true,
+                  hpaNumber: hpaNumberEntity.hpaNumber)),
             child: RecordPtpScreen(),
           );
         }));
@@ -399,9 +404,10 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         return collectionGlobalNavigatorKey.currentState
             ?.push(MaterialPageRoute(builder: (context) {
           return BlocProvider(
-            create: (context) => RecordPtpBloc(
-                hpaNumberSearchEntity: hpaNumberEntity,
-                isSendPaymentLinkStatus: true),
+            create: (context) => RecordPtpBloc()
+              ..add(GetAllocatedAccountEvent(
+                  isSendPaymentLinkStatus: true,
+                  hpaNumber: hpaNumberEntity.hpaNumber)),
             child: RecordPtpScreen(),
           );
         }));

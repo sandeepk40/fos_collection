@@ -18,8 +18,8 @@ class AllocatedAccountOfflineEntityMapper {
                 e?.lastName ?? "",
                 e?.amount ?? 0.0,
                 e?.riskRating?.dbValue ?? "",
-                currentDate,
                 e?.loanAccountNumber ?? "",
+                currentDate,
                 e?.accountStatus?.dbValue ?? "",
                 middleName: e?.middleName,
                 currentDemand: e?.currentDemand,
@@ -49,6 +49,14 @@ class AllocatedAccountOfflineEntityMapper {
                 nonStarter: e?.nonStarter,
                 monthOnBook36: e?.thirtyPlusSixMonthOnBook,
                 aic: e?.aic,
+                legalCharges: e?.legalCharges,
+                cashHandlingCharges: e?.cashHandlingCharges,
+                vehicleReleaseCharges: e?.vehicleReleaseCharges,
+                chequeReturnCharges: e?.chequeReturnCharges,
+                accountType: e?.accountType,
+                totalOutstanding: e?.totalOutstanding,
+                thirtyPlusSixtyOnBooks: e?.thirtyPlusSixMonthOnBook,
+                assetClassificationNPA: e?.assetClassificationNPA,
                 forwardFlow: e?.forwardFlow,
                 rollBack: e?.rollBack,
                 normalised: e?.normalised,
@@ -62,8 +70,7 @@ class AllocatedAccountOfflineEntityMapper {
                 repoStatus: e?.repoStatus,
                 totalOverdue: e?.totalOverdue,
                 contactAddressDBList: e?.contactAddressEntityList
-                        ?.map((e) => ContactAddressListDB(
-                            e.primaryBorrowerAddressId,
+                        ?.map((e) => ContactAddressListDB(e.primaryBorrowerAddressId,
                             primaryBorrowerAddressType:
                                 e.primaryBorrowerAddressType,
                             addressLine1: e.addressLine1,
@@ -74,22 +81,10 @@ class AllocatedAccountOfflineEntityMapper {
                         .toList() ??
                     [],
                 contactNumberDBList: e?.contactNumberEntityList
-                        ?.map((e) => ContactNumberListDB(e.id,
-                            primaryBorrowerContactNumberType: e.type,
-                            contactNumber: e.phoneNumber,
-                            invalidContactNumber: e.isContactNumberValid))
+                        ?.map((e) => ContactNumberListDB(e.id, primaryBorrowerContactNumberType: e.type, contactNumber: e.phoneNumber, invalidContactNumber: e.isContactNumberValid))
                         .toList() ??
                     [],
-                paymentHistoryDBList: e?.paymentHistoryItemEntityList
-                        ?.map((e) => PaymentHistoryListDB(
-                              e.paymentId,
-                              paymentDate: e.paymentDate,
-                              amount: e.amount,
-                              receiptNo: e.receiptNo,
-                              paymentMode: e.paymentMode,
-                              mobileNo: e.mobileNo))
-                        .toList() ??
-                    []))
+                paymentHistoryDBList: e?.paymentHistoryItemEntityList?.map((e) => PaymentHistoryListDB(e.paymentId, paymentDate: e.paymentDate, amount: e.amount, receiptNo: e.receiptNo, paymentMode: e.paymentMode, mobileNo: e.mobileNo)).toList() ?? []))
             .toList() ??
         [];
   }
@@ -149,6 +144,12 @@ class AllocatedAccountOfflineEntityMapper {
           newAllocation: e?.newAllocation,
           legalInitiated: e?.legalInitiated,
           aic: e?.aic,
+          legalCharges: e?.legalCharges,
+          cashHandlingCharges: e?.cashHandlingCharges,
+          vehicleReleaseCharges: e?.vehicleReleaseCharges,
+          chequeReturnCharges: e?.chequeReturnCharges,
+          accountType: e?.accountType,
+          totalOutstanding: e?.totalOutstanding,
           // fatherName: e.fatherName,
           // allocationDate: allocationDate,
           // lastRecieptDate: lastRecieptDate,

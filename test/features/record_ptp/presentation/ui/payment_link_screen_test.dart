@@ -1,7 +1,5 @@
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/record_ptp/data/repository_impl/record_ptp_repository_impl.dart";
-import "package:fos_collection/features/record_ptp/domain/repositories/record_ptp_repository.dart";
 
 void main() {
   setUpAll(() async {

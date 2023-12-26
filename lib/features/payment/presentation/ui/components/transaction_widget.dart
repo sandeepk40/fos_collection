@@ -242,9 +242,7 @@ class _TransactionRowState extends State<_TransactionRow> {
         SizedBox(
           width: 1,
         ),
-      Expanded(
-        flex: 4,
-        child: DropdownWidget(
+      DropdownWidget(
             dropdownItems: widget.list,
             selectedItem: widget.transactionTypeEntity.name,
             labelText: kTransactionType,
@@ -263,7 +261,6 @@ class _TransactionRowState extends State<_TransactionRow> {
                 });
               }
             }),
-      ),
       widget.transactionTypeEntity.name.contains(kInsurance) == true
           ? DropdownWidget(
               dropdownItems: widget.insurancelist,

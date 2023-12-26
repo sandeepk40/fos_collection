@@ -14,8 +14,9 @@ import "../../../data_sync/inbound/data/datasource/ptp_mom_master_data_db_source
 import "../../../data_sync/inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
 import "../../../data_sync/outbound/data/datasource/outbound_sync_event_db_source_impl.dart";
 import "../../../data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
-import "../../../record_ptp/data/datasource/remote/record_ptp_api.dart";
-import "../../../record_ptp/data/model/record_ptp_idempotent_res_model.dart";
+
+import "../../../disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
+import "../../../disposition/record_ptp/data/model/record_ptp_idempotent_res_model.dart";
 import "../../domain/entities/collect_payment_entity.dart";
 import "../../domain/entities/payment_hpa_search_entity.dart";
 import "../../domain/repositories/payment_repository.dart";
@@ -80,7 +81,7 @@ class PaymentRepositoryImpl extends PaymentRepository {
       Result receiptNumberResult = await masterDataRepository
           .getReceiptNumbers(
               accountType: collectionPaymentEntity
-                  .recordPtpEntity.hpaNumberEntity?.accountType);
+                  .recordPtpEntity.allocatedAccountEntity?.accountType);
       if (receiptNumberResult is Success<String>) {
         collectionPaymentEntity.paymentReceiptNumber = receiptNumberResult.data;
       } else if (receiptNumberResult is Fail) {

@@ -102,6 +102,14 @@ AllocatedAccountOfflineModel _$AllocatedAccountOfflineModelFromJson(
       newAllocation: json['newAllocation'] as bool? ?? false,
       legalInitiated: json['legalInitiated'] as bool? ?? false,
       aic: (json['aic'] as num?)?.toDouble() ?? 0.0,
+      accountType: json['accountType'] as String? ?? '',
+      chequeReturnCharges:
+          (json['chequeReturnCharges'] as num?)?.toDouble() ?? 0.0,
+      vehicleReleaseCharges:
+          (json['vehicleReleaseCharges'] as num?)?.toDouble() ?? 0.0,
+      cashHandlingCharges:
+          (json['cashHandlingCharges'] as num?)?.toDouble() ?? 0.0,
+      legalCharges: (json['legalCharges'] as num?)?.toDouble() ?? 0.0,
       vehicleRegNumber: json['vehicleRegNumber'] as String? ?? '',
       lineOfBusiness: json['lineOfBusiness'] as String? ?? '',
       contractStatus: json['contractStatus'] as String? ?? '',
@@ -176,6 +184,11 @@ Map<String, dynamic> _$AllocatedAccountOfflineModelToJson(
       'newAllocation': instance.newAllocation,
       'legalInitiated': instance.legalInitiated,
       'aic': instance.aic,
+      'chequeReturnCharges': instance.chequeReturnCharges,
+      'legalCharges': instance.legalCharges,
+      'vehicleReleaseCharges': instance.vehicleReleaseCharges,
+      'cashHandlingCharges': instance.cashHandlingCharges,
+      'accountType': instance.accountType,
       'vehicleRegNumber': instance.vehicleRegNumber,
       'lineOfBusiness': instance.lineOfBusiness,
       'contractStatus': instance.contractStatus,

@@ -27,9 +27,9 @@ class CollectPaymentRequestMapper {
   static String denominationDetailsKey =
       "denominationDetails"; // value, count, Amount
 
-  static String valueKey = "value";
-  static String countKey = "count";
-  static String amountKey = "Amount";
+  static String valueKey = "denominationValue";
+  static String countKey = "quantity";
+  static String amountKey = "amount";
 
   static String accountHolderNameKey = "accountHolderName";
   static String accountNumberKey = "accountNumber";
@@ -54,6 +54,8 @@ class CollectPaymentRequestMapper {
     var collectPaymentMap = paymentEntity.recordPtpEntity.toJson();
     String selectSubDispositionType =
         paymentEntity.recordPtpEntity.selectSubDispositionEntity?.name ?? "";
+    collectPaymentMap[paymentMode] =paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name.toUpperCase();
+
     if (selectSubDispositionType == kCash) {
       collectPaymentMap[totalNoOfCoinsAndNotesKey] =
           paymentEntity.totalNoteAndCoins;
@@ -66,7 +68,7 @@ class CollectPaymentRequestMapper {
       paymentEntity.denominationList?.forEach(
         (element) {
           Map<String, dynamic> denominationDetails = {
-            valueKey: double.tryParse(element.value) ?? 0,
+            valueKey: element.value,
             countKey: element.quantity,
             amountKey: element.total,
           };
@@ -112,9 +114,9 @@ class CollectPaymentRequestMapper {
     collectPaymentMap[receiptNoKey] =
         int.parse(paymentEntity.paymentReceiptNumber ?? "0");
     collectPaymentMap[loanAccountTypeKey] =
-        paymentEntity.recordPtpEntity.hpaNumberEntity?.accountType;
-    collectPaymentMap[totalOverdueAmountKey] = double.tryParse(
-        paymentEntity.recordPtpEntity.hpaNumberEntity?.overDueAmount ?? "");
+        paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType;
+    collectPaymentMap[totalOverdueAmountKey] =
+        paymentEntity.recordPtpEntity.allocatedAccountEntity?.totalOverdue ?? 0.0;
     collectPaymentMap[mobileNumberKey] = paymentEntity.contactNumber;
     collectPaymentMap[paymentMode] = paymentEntity
         .recordPtpEntity.selectSubDispositionEntity?.name

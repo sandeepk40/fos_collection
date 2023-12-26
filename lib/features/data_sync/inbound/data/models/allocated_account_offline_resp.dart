@@ -189,6 +189,21 @@ class AllocatedAccountOfflineModel {
   @JsonKey(name: "aic", defaultValue: 0.0)
   final double? aic;
 
+  @JsonKey(name: "chequeReturnCharges", defaultValue: 0.0)
+  final double? chequeReturnCharges;
+
+  @JsonKey(name: "legalCharges", defaultValue: 0.0)
+  final double? legalCharges;
+
+  @JsonKey(name: "vehicleReleaseCharges", defaultValue: 0.0)
+  final double? vehicleReleaseCharges;
+
+  @JsonKey(name: "cashHandlingCharges", defaultValue: 0.0)
+  final double? cashHandlingCharges;
+
+  @JsonKey(name: "accountType", defaultValue: "")
+  final String? accountType;
+
   @JsonKey(name: "vehicleRegNumber", defaultValue: "")
   final String? vehicleRegNumber;
 
@@ -219,7 +234,7 @@ class AllocatedAccountOfflineModel {
   @JsonKey(name: "contactAddress", defaultValue: [])
   final List<ContactAddressListModel>? contactAddressList;
 
-  @JsonKey(name: "paymentHistory",defaultValue: [])
+  @JsonKey(name: "paymentHistory", defaultValue: [])
   late List<PaymentHistoryOfflineModel>? paymentHistory;
 
   AllocatedAccountOfflineModel(
@@ -269,6 +284,11 @@ class AllocatedAccountOfflineModel {
       this.newAllocation,
       this.legalInitiated,
       this.aic,
+      this.accountType,
+      this.chequeReturnCharges,
+      this.vehicleReleaseCharges,
+      this.cashHandlingCharges,
+      this.legalCharges,
       this.vehicleRegNumber,
       this.lineOfBusiness,
       this.contractStatus,
@@ -352,7 +372,6 @@ class ContactAddressListModel {
   Map<String, dynamic> toJson() => _$ContactAddressListModelToJson(this);
 }
 
-
 @JsonSerializable()
 class PaymentHistoryOfflineModel {
   @JsonKey(name: "paymentId", defaultValue: 0)
@@ -375,10 +394,10 @@ class PaymentHistoryOfflineModel {
 
   PaymentHistoryOfflineModel(
       {this.receiptNo,
-        this.paymentMode,
-        this.mobileNo,
-        this.amount,
-        this.paymentDate});
+      this.paymentMode,
+      this.mobileNo,
+      this.amount,
+      this.paymentDate});
 
   factory PaymentHistoryOfflineModel.fromJson(Map<String, dynamic> json) =>
       _$PaymentHistoryOfflineModelFromJson(json);

@@ -36,31 +36,22 @@ class BankBranchDepositionBloc
   FutureOr<void> _selectPlaceOfDeposit(SelectPlaceOfDepositEvent event,
       Emitter<BankBranchDepositionState> emit) {
     emit(state.copyWith(
-      depositionState: BankBranchDepositionStateStatus.initial,
-    ));
-    bankBranchDepositionEntity.placeOfDepositType = event.placeOfDepositType;
-    emit(state.copyWith(
-      depositionState:
-          BankBranchDepositionStateStatus.selectePlaceOfDepositType,
-      bankBranchDepositionEntity: bankBranchDepositionEntity,
+      bankBranchDepositionEntity: bankBranchDepositionEntity.copyWith(
+          placeOfDepositType: event.placeOfDepositType),
     ));
   }
 
   FutureOr<void> _searchBankBranchAndCode(SearchBankBranchAndCode event,
       Emitter<BankBranchDepositionState> emit) async {
-    emit(state.copyWith(
-      depositionState: BankBranchDepositionStateStatus.initial,
-    ));
     final List<BankMasterDB> listBankBranchAndCode =
         await bankBranchDepositionRepository
             .getBankBranchAndCodeListInMasterDb(event.searchString);
-
-    bankBranchDepositionEntity.listBankBranchAndCode = listBankBranchAndCode
+    final List<String> listBankBranchAndCodeStr = listBankBranchAndCode
         .map((e) => "${e.bankBranch ?? ""} - ${e.bankBranchCode ?? ""}")
         .toList();
     emit(state.copyWith(
-      depositionState: BankBranchDepositionStateStatus.searchBankBranchAndCode,
-      bankBranchDepositionEntity: bankBranchDepositionEntity,
+      bankBranchDepositionEntity: bankBranchDepositionEntity.copyWith(
+          listBankBranchAndCode: listBankBranchAndCodeStr),
     ));
   }
 
@@ -68,14 +59,9 @@ class BankBranchDepositionBloc
       SelectAcknowledgmentSlipEvent event,
       Emitter<BankBranchDepositionState> emit) {
     emit(state.copyWith(
-      depositionState: BankBranchDepositionStateStatus.initial,
-    ));
-    bankBranchDepositionEntity.selectedAcknowledgmentSlipImage =
-        event.selectedAcknowledgmentSlipImage;
-    emit(state.copyWith(
-      depositionState:
-          BankBranchDepositionStateStatus.selectAcknowledgmentSlipImage,
-      bankBranchDepositionEntity: bankBranchDepositionEntity,
+      bankBranchDepositionEntity: bankBranchDepositionEntity.copyWith(
+        selectedAcknowledgmentSlipImage: event.selectedAcknowledgmentSlipImage,
+      ),
     ));
   }
 }

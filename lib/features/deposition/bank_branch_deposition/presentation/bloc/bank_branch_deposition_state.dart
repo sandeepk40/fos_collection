@@ -3,10 +3,7 @@ part of "bank_branch_deposition_bloc.dart";
 enum BankBranchDepositionStateStatus {
   initial,
   loading,
-  selectePlaceOfDepositType,
-  searchBankBranchAndCode,
   submitDepositionSuccess,
-  selectAcknowledgmentSlipImage,
   failure,
 }
 

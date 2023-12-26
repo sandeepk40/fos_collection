@@ -161,9 +161,6 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                                       placeOfDepositType));
                             },
                           ),
-                          // if (state.depositionState ==
-                          //     BankBranchDepositionStateStatus
-                          //         .selectePlaceOfDepositType)
                           if (state.bankBranchDepositionEntity
                                   ?.placeOfDepositType ==
                               PlaceOfDepositType.bank) ...[

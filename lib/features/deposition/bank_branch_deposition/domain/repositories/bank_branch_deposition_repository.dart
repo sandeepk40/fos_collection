@@ -4,7 +4,6 @@ import "package:network/repository/models/result.dart";
 import "../entities/bank_branch_deposition_entity.dart";
 
 abstract class BankBranchDepositionRepository {
-  Future<List<BankMasterDB>> getBankBranchAndCodeListInMasterDb(
-      String searchString);
+  List<BankMasterDB> getBankBranchAndCodeListInMasterDb(String searchString);
   Future<Result<BankBranchDepositionEntity>> fetchBankBranchDepositionDetail();
 }

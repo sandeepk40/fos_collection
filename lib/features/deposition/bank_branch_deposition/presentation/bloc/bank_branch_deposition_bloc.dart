@@ -44,7 +44,7 @@ class BankBranchDepositionBloc
   FutureOr<void> _searchBankBranchAndCode(SearchBankBranchAndCode event,
       Emitter<BankBranchDepositionState> emit) async {
     final List<BankMasterDB> listBankBranchAndCode =
-        await bankBranchDepositionRepository
+        bankBranchDepositionRepository
             .getBankBranchAndCodeListInMasterDb(event.searchString);
     final List<String> listBankBranchAndCodeStr = listBankBranchAndCode
         .map((e) => "${e.bankBranch ?? ""} - ${e.bankBranchCode ?? ""}")

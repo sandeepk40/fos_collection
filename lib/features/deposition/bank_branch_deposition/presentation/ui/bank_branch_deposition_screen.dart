@@ -230,24 +230,29 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                               ),
                             ),
                             const SizedBox(height: Constants.kSize20),
-                          ]
-                          else if (state.bankBranchDepositionEntity
+                          ] else if (state.bankBranchDepositionEntity
                                   ?.placeOfDepositType ==
                               PlaceOfDepositType.mmfslBranch)
                             Padding(
                               padding: EdgeInsets.all(Constants.kSize20),
                               child: TextFieldSearch(
-                                  label: kBranch,
-                                  hintText: kSelectBranch,
-                                  onChange: (val) {
-                                    BlocProvider.of<BankBranchDepositionBloc>(
-                                            context)
-                                        .add(SearchBankBranchAndCode(val));
-                                  },
-                                  initialList: state.bankBranchDepositionEntity
-                                          ?.listBankBranchAndCode ??
-                                      [],
-                                  controller: mmfslBranchTextEditingController),
+                                label: kBranch,
+                                hintText: kSelectBranch,
+                                onChange: (val) {
+                                  BlocProvider.of<BankBranchDepositionBloc>(
+                                          context)
+                                      .add(SearchBankBranchAndCode(val));
+                                },
+                                initialList: state.bankBranchDepositionEntity
+                                        ?.listBankBranchAndCode ??
+                                    [],
+                                controller: mmfslBranchTextEditingController,
+                                onSelect: (index) {
+                                  BlocProvider.of<BankBranchDepositionBloc>(
+                                          context)
+                                      .add(SelectBankBranchAndCodeEvent(index));
+                                },
+                              ),
                             )
                           else
                             IgnorePointer(),
@@ -261,9 +266,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                       right: Constants.kPadding20,
                       bottom: Constants.kPadding20),
                   child: FilledButtonWidget(
-                    onButtonPress: state.bankBranchDepositionEntity
-                                ?.placeOfDepositType !=
-                            null
+                    onButtonPress: state.isSubmitEnable ?? false
                         ? () {
                             //TODO: update code after integrating actual api
                             showDialog(

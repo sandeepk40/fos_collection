@@ -1,6 +1,9 @@
+import "package:json_annotation/json_annotation.dart";
 
 import "../../../unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
+part "bank_branch_deposition_request_model.g.dart";
 
+@JsonSerializable()
 class BankBranchDepositionRequestModel {
   String? pisNumber;
   int? pisAmount;
@@ -12,18 +15,50 @@ class BankBranchDepositionRequestModel {
   String? bankAccount;
   String? longitude;
   String? latitude;
-  List<ReceiptDataEntity>? receiptDetails;
+  List<ReceiptDetailsRequestModel>? receiptDetails;
 
   BankBranchDepositionRequestModel(
       {this.pisNumber,
-        this.pisAmount,
-        this.totalNoOfReceipts,
-        this.paymentMode,
-        this.placeOfDeposit,
-        this.branchName,
-        this.branchCode,
-        this.bankAccount,
-        this.longitude,
-        this.latitude,
-        this.receiptDetails});
+      this.pisAmount,
+      this.totalNoOfReceipts,
+      this.paymentMode,
+      this.placeOfDeposit,
+      this.branchName,
+      this.branchCode,
+      this.bankAccount,
+      this.longitude,
+      this.latitude,
+      this.receiptDetails});
+
+  factory BankBranchDepositionRequestModel.fromJson(
+          Map<String, dynamic> json) =>
+      _$BankBranchDepositionRequestModelFromJson(json);
+
+  Map<String, dynamic> toJson() =>
+      _$BankBranchDepositionRequestModelToJson(this);
+}
+
+@JsonSerializable()
+class ReceiptDetailsRequestModel {
+  String? receiptNo;
+  String? hpaNo;
+  double? receiptAmount;
+  String? receiptDate;
+  String? customerName;
+  String? branch;
+  String? accountType;
+
+  ReceiptDetailsRequestModel(
+      {this.receiptNo,
+      this.hpaNo,
+      this.receiptAmount,
+      this.receiptDate,
+      this.customerName,
+      this.branch,
+      this.accountType});
+
+  factory ReceiptDetailsRequestModel.fromJson(Map<String, dynamic> json) =>
+      _$ReceiptDetailsRequestModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$ReceiptDetailsRequestModelToJson(this);
 }

@@ -28,3 +28,11 @@ class SelectAcknowledgmentSlipEvent extends BankBranchDepositionEvent {
 
   SelectAcknowledgmentSlipEvent({this.selectedAcknowledgmentSlipImage});
 }
+
+class SelectBankBranchAndCodeEvent extends BankBranchDepositionEvent {
+  final int? index;
+
+  SelectBankBranchAndCodeEvent(this.index);
+}
+
+class ClearBankBranchAndCodeEvent extends BankBranchDepositionEvent {}

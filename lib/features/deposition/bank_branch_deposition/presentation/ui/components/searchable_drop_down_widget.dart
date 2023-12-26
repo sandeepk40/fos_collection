@@ -38,6 +38,12 @@ class TextFieldSearch extends StatefulWidget {
   /// On change event
   final Function(String)? onChange;
 
+  /// On Select event
+  final Function(int)? onSelect;
+
+  /// On Clear event
+  final Function? onClear;
+
   /// Creates a TextFieldSearch for displaying selected elements and retrieving a selected element
   const TextFieldSearch({
     Key? key,
@@ -52,6 +58,8 @@ class TextFieldSearch extends StatefulWidget {
     this.itemsInView = 3,
     this.minStringLength = 2,
     this.onChange,
+    this.onSelect,
+    this.onClear,
   }) : super(key: key);
 
   @override
@@ -64,7 +72,7 @@ class _TextFieldSearchState extends State<TextFieldSearch> {
   final LayerLink _layerLink = LayerLink();
   List? filteredList = <dynamic>[];
   bool loading = false;
-  final _debouncer = Debouncer(milliseconds: 1000);
+  final _debouncer = Debouncer(milliseconds: 1);
   static const itemHeight = 55;
   bool? itemsFound;
   ScrollController _scrollController = ScrollController();
@@ -223,6 +231,7 @@ class _TextFieldSearchState extends State<TextFieldSearch> {
                 } else {
                   widget.controller.text = filteredList![i];
                 }
+                widget.onSelect!(i);
               });
               // reset the list so it's empty and not visible
               resetList();

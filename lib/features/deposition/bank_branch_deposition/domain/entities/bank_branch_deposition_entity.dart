@@ -1,3 +1,4 @@
+import "package:database/master/tables/bank_master.dart";
 import "package:equatable/equatable.dart";
 import "package:image_picker/image_picker.dart";
 import "../../../unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
@@ -9,7 +10,11 @@ class BankBranchDepositionEntity with EquatableMixin {
       required this.payInSlipAmount,
       required this.totalNoOfReceipts,
       required this.paymentMode,
+      this.bankName,
+      this.bankBranch,
+      this.bankBranchCode,
       this.placeOfDepositType,
+      this.listBankMasterDB,
       this.listBankBranchAndCode,
       this.selectedAcknowledgmentSlipImage,
       this.receiptDetails});
@@ -18,7 +23,11 @@ class BankBranchDepositionEntity with EquatableMixin {
   final double payInSlipAmount;
   final int totalNoOfReceipts;
   final String paymentMode;
+  String? bankName;
+  String? bankBranch;
+  String? bankBranchCode;
   PlaceOfDepositType? placeOfDepositType;
+  List<BankMasterDB>? listBankMasterDB;
   List<String>? listBankBranchAndCode;
   XFile? selectedAcknowledgmentSlipImage;
   List<ReceiptDataEntity>? receiptDetails;
@@ -28,7 +37,11 @@ class BankBranchDepositionEntity with EquatableMixin {
       double? payInSlipAmount,
       int? totalNoOfReceipts,
       String? paymentMode,
+      String? bankName,
+      String? bankBranch,
+      String? bankBranchCode,
       PlaceOfDepositType? placeOfDepositType,
+      List<BankMasterDB>? listBankMasterDB,
       List<String>? listBankBranchAndCode,
       XFile? selectedAcknowledgmentSlipImage,
       List<ReceiptDataEntity>? receiptDetails}) {
@@ -37,6 +50,10 @@ class BankBranchDepositionEntity with EquatableMixin {
         payInSlipAmount: payInSlipAmount ?? this.payInSlipAmount,
         totalNoOfReceipts: totalNoOfReceipts ?? this.totalNoOfReceipts,
         paymentMode: paymentMode ?? this.paymentMode,
+        bankName: bankName ?? this.bankName,
+        bankBranch: bankBranch ?? this.bankBranch,
+        bankBranchCode: bankBranchCode ?? this.bankBranchCode,
+        listBankMasterDB: listBankMasterDB ?? this.listBankMasterDB,
         listBankBranchAndCode:
             listBankBranchAndCode ?? this.listBankBranchAndCode,
         placeOfDepositType: placeOfDepositType ?? this.placeOfDepositType,

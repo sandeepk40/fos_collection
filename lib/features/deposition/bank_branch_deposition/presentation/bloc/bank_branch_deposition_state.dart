@@ -8,27 +8,31 @@ enum BankBranchDepositionStateStatus {
 }
 
 class BankBranchDepositionState extends Equatable {
+  final Key? key;
+  final BankBranchDepositionStateStatus? depositionState;
+  final BankBranchDepositionEntity? bankBranchDepositionEntity;
+  bool? isSubmitEnable;
+
   BankBranchDepositionState copyWith({
     Key? key,
     final BankBranchDepositionStateStatus? depositionState,
     final BankBranchDepositionEntity? bankBranchDepositionEntity,
+    bool? isSubmitEnable,
   }) {
     return BankBranchDepositionState(
       key: key ?? this.key,
       depositionState: depositionState ?? this.depositionState,
       bankBranchDepositionEntity: bankBranchDepositionEntity?.copyWith() ??
           this.bankBranchDepositionEntity?.copyWith(),
+      isSubmitEnable: isSubmitEnable ?? this.isSubmitEnable,
     );
   }
-
-  final Key? key;
-  final BankBranchDepositionStateStatus? depositionState;
-  final BankBranchDepositionEntity? bankBranchDepositionEntity;
 
   BankBranchDepositionState({
     this.key,
     this.depositionState = BankBranchDepositionStateStatus.initial,
     this.bankBranchDepositionEntity,
+    this.isSubmitEnable,
   });
 
   @override
@@ -36,6 +40,7 @@ class BankBranchDepositionState extends Equatable {
   List<Object?> get props => [
         depositionState,
         bankBranchDepositionEntity,
+        isSubmitEnable,
       ];
 }
 

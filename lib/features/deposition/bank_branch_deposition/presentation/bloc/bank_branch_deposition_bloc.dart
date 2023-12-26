@@ -25,6 +25,7 @@ class BankBranchDepositionBloc
     on<SelectPlaceOfDepositEvent>(_selectPlaceOfDeposit);
     on<SearchBankBranchAndCode>(_searchBankBranchAndCode);
     on<SelectAcknowledgmentSlipEvent>(_selectAcknowledgmentSlipEvent);
+    on<SelectBankBranchAndCodeEvent>(_selectBankBranchAndCode);
 
     this.bankBranchDepositionRepository = bankBranchDepositionRepository ??
         BankBranchDepositionRepositoryImpl(
@@ -34,9 +35,17 @@ class BankBranchDepositionBloc
 
   FutureOr<void> _selectPlaceOfDeposit(SelectPlaceOfDepositEvent event,
       Emitter<BankBranchDepositionState> emit) {
-    bankBranchDepositionEntity.placeOfDepositType=event.placeOfDepositType;
+    bankBranchDepositionEntity.placeOfDepositType = event.placeOfDepositType;
+    if (event.placeOfDepositType == PlaceOfDepositType.bank) {
+      bankBranchDepositionEntity.bankBranch = null;
+      bankBranchDepositionEntity.bankBranchCode = null;
+    } else if (event.placeOfDepositType == PlaceOfDepositType.mmfslBranch) {
+      bankBranchDepositionEntity.bankName = null;
+      bankBranchDepositionEntity.selectedAcknowledgmentSlipImage = null;
+    }
     emit(state.copyWith(
       key: UniqueKey(),
+      isSubmitEnable: _validateData(),
       bankBranchDepositionEntity: bankBranchDepositionEntity,
     ));
   }
@@ -46,13 +55,13 @@ class BankBranchDepositionBloc
     final List<BankMasterDB> listBankBranchAndCode =
         bankBranchDepositionRepository
             .getBankBranchAndCodeListInMasterDb(event.searchString);
-    final List<String> listBankBranchAndCodeStr = listBankBranchAndCode
+    bankBranchDepositionEntity.listBankMasterDB = listBankBranchAndCode;
+    bankBranchDepositionEntity.listBankBranchAndCode = listBankBranchAndCode
         .map((e) => "${e.bankBranch ?? ""} - ${e.bankBranchCode ?? ""}")
         .toList();
     emit(state.copyWith(
       key: UniqueKey(),
-      bankBranchDepositionEntity: bankBranchDepositionEntity.copyWith(
-          listBankBranchAndCode: listBankBranchAndCodeStr),
+      bankBranchDepositionEntity: bankBranchDepositionEntity,
     ));
   }
 
@@ -61,6 +70,7 @@ class BankBranchDepositionBloc
       Emitter<BankBranchDepositionState> emit) {
     emit(state.copyWith(
       key: UniqueKey(),
+      isSubmitEnable: _validateData(),
       bankBranchDepositionEntity: bankBranchDepositionEntity.copyWith(
         selectedAcknowledgmentSlipImage: event.selectedAcknowledgmentSlipImage,
       ),
@@ -72,6 +82,47 @@ class BankBranchDepositionBloc
     bankBranchDepositionEntity = event.bankBranchDepositionEntity;
     emit(state.copyWith(
         key: UniqueKey(),
+        isSubmitEnable: _validateData(),
         bankBranchDepositionEntity: bankBranchDepositionEntity));
+  }
+
+  FutureOr<void> _selectBankBranchAndCode(SelectBankBranchAndCodeEvent event,
+      Emitter<BankBranchDepositionState> emit) {
+    if (bankBranchDepositionEntity.listBankMasterDB?.isEmpty ?? true) {
+      return false;
+    }
+    final bankMasterDB =
+        bankBranchDepositionEntity.listBankMasterDB![event.index ?? 0];
+    bankBranchDepositionEntity.bankBranch = bankMasterDB.bankBranch;
+    bankBranchDepositionEntity.bankBranchCode = bankMasterDB.bankBranchCode;
+    emit(state.copyWith(
+        key: UniqueKey(),
+        isSubmitEnable: _validateData(),
+        bankBranchDepositionEntity: bankBranchDepositionEntity));
+  }
+
+  bool _validateData() {
+    if (bankBranchDepositionEntity.placeOfDepositType == null) {
+      return false;
+    }
+
+    if (bankBranchDepositionEntity.placeOfDepositType ==
+        PlaceOfDepositType.bank) {
+      if (bankBranchDepositionEntity.bankName?.isEmpty ?? true) {
+        return false;
+      }
+      if (bankBranchDepositionEntity.selectedAcknowledgmentSlipImage == null) {
+        return false;
+      }
+    }
+
+    if (bankBranchDepositionEntity.placeOfDepositType ==
+        PlaceOfDepositType.mmfslBranch) {
+      if ((bankBranchDepositionEntity.bankBranch?.isEmpty ?? true) ||
+          (bankBranchDepositionEntity.bankBranchCode?.isEmpty ?? true)) {
+        return false;
+      }
+    }
+    return true;
   }
 }

@@ -196,6 +196,9 @@ class AllocatedAccountsBloc
       LoadMoreAllocatedAccountsEvent event,
       Emitter<AllocatedAccountsWithFilterDataState> emit) async {
     if (totalAllocatedAccounts != listAccounts.length) {
+      emit(state.copyWith(
+          loadMore: !state.loadMore,
+         ));
       currentPage = currentPage + 1;
       AllocatedAccountsReqEntity reqEntity = AllocatedAccountsReqEntity();
       reqEntity.filterSortAttributes = _getSelectedFilterData(filterMasterList);
@@ -315,8 +318,7 @@ class AllocatedAccountsBloc
 
     SearchFilterEntity filterModel =
         SearchFilterEntity(filterItem: listItemFilter, sortItem: listItemSort);
-    //load more check
-    bool loadMoreStatus = (listAccounts.length < totalAllocatedAccounts);
+
     List<CategoryEntity>? deepCopyData =
         _getFilterDataDeepCopy(filterMasterList);
     List<SubCategoryEntity> collectionStatusDataList =
@@ -332,7 +334,7 @@ class AllocatedAccountsBloc
         totalAllocatedAccounts: totalAllocatedAccounts,
         isSearched: isSearchEnabled,
         status: status,
-        loadMore: loadMoreStatus,
+        loadMore: false,
         searchText: searchText,
         contactNumber: contactNumber,
         contactNumberListEntity: contactNumberListEntity,

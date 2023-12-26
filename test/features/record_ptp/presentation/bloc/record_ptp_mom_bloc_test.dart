@@ -7,9 +7,15 @@ import "package:fos_collection/core/utils/date_time_helper.dart";
 import "package:fos_collection/features/account_details/data/model/account_details_request_model.dart";
 import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
 import 'package:fos_collection/core/entity/contact_number_entity.dart';
+import "package:fos_collection/features/common/account/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import 'package:fos_collection/features/data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart';
+import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_req_model.dart";
+import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_enums.dart";
+import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_hpa_search_entity.dart";
+import "package:fos_collection/features/disposition/record_ptp/domain/repositories/record_ptp_repository.dart";
+import "package:fos_collection/features/disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "package:fos_collection/features/record_ptp/data/model/record_ptp_req_model.dart";
 import "package:fos_collection/features/record_ptp/domain/entities/record_ptp_entity.dart";
 import "package:fos_collection/features/record_ptp/domain/entities/record_ptp_enums.dart";
@@ -39,7 +45,7 @@ void main() {
   List<ConfigurationsDataCommonEntity> personContactedDataEntity = [];
   List<ConfigurationsDataCommonEntity> vehicleWithDataEntity = [];
   List<ConfigurationsDataCommonEntity> proofOfVisitDataEntity = [];
-  List<ContactAddressEntity> addressEntities = [];
+  List<AddressEntity> addressEntities = [];
   List<ContactNumberEntity> contactEntities = [];
 
   ContactAddressEntity contactAddressEntity = ContactAddressEntity();

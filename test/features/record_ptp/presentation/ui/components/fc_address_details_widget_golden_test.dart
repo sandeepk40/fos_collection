@@ -2,7 +2,8 @@ import "package:dls/theme/app_theme.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
-import "package:fos_collection/features/record_ptp/presentation/ui/components/fc_address_details_widget.dart";
+import "package:fos_collection/features/common/account/domain/entities/contact_address_entity.dart";
+import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/fc_address_details_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {
@@ -14,8 +15,8 @@ void main() {
 
   Widget buildAddressDetailsWidget(
       bool isValidAddress, bool isSelected, bool showOptionMenu) {
-    ContactAddressEntity recordPtpMomAddressEntity = ContactAddressEntity();
-    recordPtpMomAddressEntity.type = "Permanent address";
+    AddressEntity recordPtpMomAddressEntity = AddressEntity();
+    recordPtpMomAddressEntity.primaryBorrowerAddressType = "Permanent address";
     recordPtpMomAddressEntity.addressLine1 = "345-B, 2/7, Shanti Mahal Bldg.";
     recordPtpMomAddressEntity.addressLine2 =
         "S.K Marg,Palghar, Maharashtra 401404";

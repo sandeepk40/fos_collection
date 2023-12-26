@@ -8,18 +8,17 @@ import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/buttons/outlined_buttons/outlined_button_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:fos_collection/core/constants/app_strings.dart";
+import "../../../../core/constants/app_strings.dart";
 import "../../../../core/collection_enums.dart";
 import "../../../../core/components/search_widget_component.dart";
 import "../../../../core/constants/app_constants.dart";
-import "../../../../core/constants/app_route.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../account_details/presentation/ui/accounts_details_screen.dart";
 import "../../../allocated_accounts/presentation/ui/components/allocated_account_card.dart";
 import "../../../common/account/domain/entities/allocated_account_entity.dart";
-import "../../../hpa_search/domain/entities/hpa_search_entity.dart";
-import "../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
-import "../../../record_ptp/presentation/ui/record_ptp_screen.dart";
+import "../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
+import "../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
+
 
 class PaymentScreen extends StatelessWidget {
   AllocatedAccountEntity allocatedAccountEntity;

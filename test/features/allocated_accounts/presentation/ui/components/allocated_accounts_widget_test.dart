@@ -5,11 +5,11 @@ import "package:fos_collection/core/constants/allocated_accounts_widget_keys.dar
 import "package:fos_collection/features/account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
 import "package:fos_collection/features/account_filter/data/repository_imp/allocated_accounts_filters_repository_impl.dart";
 import "package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart";
-import "package:fos_collection/features/allocated_accounts/data/repository_imp/allocated_accounts_repository_impl.dart";
-import "package:fos_collection/features/allocated_accounts/data/repository_imp/online_call_repository_impl.dart";
 import "package:fos_collection/features/allocated_accounts/presentation/bloc/allocated_accounts_bloc.dart";
 import "package:fos_collection/features/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
 import "package:fos_collection/features/allocated_accounts/presentation/ui/components/chip_filter_widget.dart";
+import "package:fos_collection/features/common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
+import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
 import "package:mocktail/mocktail.dart";
 import "../../../../common/testable_widget_wrapper.dart";
 import "../../../mock_data/mock_allocated_accounts_remote_data_source.dart";

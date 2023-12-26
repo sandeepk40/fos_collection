@@ -17,6 +17,7 @@ class DenominationWidget extends StatelessWidget {
   Function onValueChanged;
   Function(String) onDeletePressed;
   Function(String) onAddPressed;
+  //TODO - MAHESH/GURVINDER - MOVE below in CONST
   List<String> list = ["500", "200", "100", "50", "20", "10", "5", "2", "1"];
 
   DenominationWidget(

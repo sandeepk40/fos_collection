@@ -1,9 +1,10 @@
 import "dart:core";
 
 import "package:equatable/equatable.dart";
-import "package:fos_collection/features/payment/domain/entities/collect_payment_enum.dart";
-import "package:fos_collection/features/payment/domain/entities/transaction_type_entity.dart";
-import "../../../record_ptp/domain/entities/record_ptp_entity.dart";
+import "../../../disposition/record_ptp/domain/entities/record_ptp_entity.dart";
+import "collect_payment_enum.dart";
+import "transaction_type_entity.dart";
+
 import "denomination_entity.dart";
 
 class CollectionPaymentEntity extends Equatable {

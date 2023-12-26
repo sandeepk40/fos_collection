@@ -3,7 +3,8 @@ import "package:realm/realm.dart";
 
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/utils/file_handler.dart";
-import "../../../../record_ptp/domain/entities/record_ptp_entity.dart";
+
+import "../../../../disposition/record_ptp/domain/entities/record_ptp_entity.dart";
 import "record_ptp_db.dart";
 
 class RecordPtpRequestMapper {

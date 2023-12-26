@@ -15,8 +15,9 @@ class BankBranchDepositionState extends Equatable {
   }) {
     return BankBranchDepositionState(
       key: key ?? this.key,
-      depositionState: depositionState,
-      bankBranchDepositionEntity: bankBranchDepositionEntity,
+      depositionState: depositionState ?? this.depositionState,
+      bankBranchDepositionEntity: bankBranchDepositionEntity?.copyWith() ??
+          this.bankBranchDepositionEntity?.copyWith(),
     );
   }
 

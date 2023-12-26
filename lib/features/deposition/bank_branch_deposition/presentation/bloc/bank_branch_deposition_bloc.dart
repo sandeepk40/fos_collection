@@ -34,9 +34,10 @@ class BankBranchDepositionBloc
 
   FutureOr<void> _selectPlaceOfDeposit(SelectPlaceOfDepositEvent event,
       Emitter<BankBranchDepositionState> emit) {
+    bankBranchDepositionEntity.placeOfDepositType=event.placeOfDepositType;
     emit(state.copyWith(
-      bankBranchDepositionEntity: bankBranchDepositionEntity.copyWith(
-          placeOfDepositType: event.placeOfDepositType),
+      key: UniqueKey(),
+      bankBranchDepositionEntity: bankBranchDepositionEntity,
     ));
   }
 
@@ -49,6 +50,7 @@ class BankBranchDepositionBloc
         .map((e) => "${e.bankBranch ?? ""} - ${e.bankBranchCode ?? ""}")
         .toList();
     emit(state.copyWith(
+      key: UniqueKey(),
       bankBranchDepositionEntity: bankBranchDepositionEntity.copyWith(
           listBankBranchAndCode: listBankBranchAndCodeStr),
     ));
@@ -58,6 +60,7 @@ class BankBranchDepositionBloc
       SelectAcknowledgmentSlipEvent event,
       Emitter<BankBranchDepositionState> emit) {
     emit(state.copyWith(
+      key: UniqueKey(),
       bankBranchDepositionEntity: bankBranchDepositionEntity.copyWith(
         selectedAcknowledgmentSlipImage: event.selectedAcknowledgmentSlipImage,
       ),

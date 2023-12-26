@@ -1,6 +1,6 @@
 import "package:equatable/equatable.dart";
 import "package:image_picker/image_picker.dart";
-
+import "../../../unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
 import "../../presentation/bloc/bank_branch_deposition_bloc.dart";
 
 class BankBranchDepositionEntity with EquatableMixin {
@@ -11,35 +11,38 @@ class BankBranchDepositionEntity with EquatableMixin {
       required this.paymentMode,
       this.placeOfDepositType,
       this.listBankBranchAndCode,
-      this.selectedAcknowledgmentSlipImage});
+      this.selectedAcknowledgmentSlipImage,
+      this.receiptDetails});
 
-  final int payInSlipNo;
+  final String payInSlipNo;
   final double payInSlipAmount;
   final int totalNoOfReceipts;
   final String paymentMode;
   PlaceOfDepositType? placeOfDepositType;
   List<String>? listBankBranchAndCode;
   XFile? selectedAcknowledgmentSlipImage;
+  List<ReceiptDataEntity>? receiptDetails;
 
   BankBranchDepositionEntity copyWith(
-      {int? payInSlipNo,
+      {String? payInSlipNo,
       double? payInSlipAmount,
       int? totalNoOfReceipts,
       String? paymentMode,
       PlaceOfDepositType? placeOfDepositType,
       List<String>? listBankBranchAndCode,
-      XFile? selectedAcknowledgmentSlipImage}) {
+      XFile? selectedAcknowledgmentSlipImage,
+      List<ReceiptDataEntity>? receiptDetails}) {
     return BankBranchDepositionEntity(
-      payInSlipNo: payInSlipNo ?? this.payInSlipNo,
-      payInSlipAmount: payInSlipAmount ?? this.payInSlipAmount,
-      totalNoOfReceipts: totalNoOfReceipts ?? this.totalNoOfReceipts,
-      paymentMode: paymentMode ?? this.paymentMode,
-      listBankBranchAndCode:
-          listBankBranchAndCode ?? this.listBankBranchAndCode,
-      placeOfDepositType: placeOfDepositType ?? this.placeOfDepositType,
-      selectedAcknowledgmentSlipImage: selectedAcknowledgmentSlipImage ??
-          this.selectedAcknowledgmentSlipImage,
-    );
+        payInSlipNo: payInSlipNo ?? this.payInSlipNo,
+        payInSlipAmount: payInSlipAmount ?? this.payInSlipAmount,
+        totalNoOfReceipts: totalNoOfReceipts ?? this.totalNoOfReceipts,
+        paymentMode: paymentMode ?? this.paymentMode,
+        listBankBranchAndCode:
+            listBankBranchAndCode ?? this.listBankBranchAndCode,
+        placeOfDepositType: placeOfDepositType ?? this.placeOfDepositType,
+        selectedAcknowledgmentSlipImage: selectedAcknowledgmentSlipImage ??
+            this.selectedAcknowledgmentSlipImage,
+        receiptDetails: receiptDetails ?? this.receiptDetails);
   }
 
   @override
@@ -50,6 +53,7 @@ class BankBranchDepositionEntity with EquatableMixin {
         paymentMode,
         placeOfDepositType,
         listBankBranchAndCode,
-        selectedAcknowledgmentSlipImage
+        selectedAcknowledgmentSlipImage,
+        receiptDetails
       ];
 }

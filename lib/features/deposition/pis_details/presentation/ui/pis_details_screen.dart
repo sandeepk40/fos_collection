@@ -291,18 +291,30 @@ class PISDetailsScreen extends StatelessWidget {
                       title: kDepositPayInSlip,
                       width: Constants.kSize150,
                       onButtonPress: () {
-                        collectionGlobalNavigatorKey.currentState
-                            ?.push(MaterialPageRoute(builder: (context) {
-                          return BankBranchDepositionScreen(
-                            bankBranchDepositionEntity:
-                                BankBranchDepositionEntity(
-                              payInSlipNo: 09090909090323232,
-                              paymentMode: "Cash",
-                              totalNoOfReceipts: 3,
-                              payInSlipAmount: 15000,
-                            ),
-                          );
-                        }));
+                        if (state.pisDetailsEntity != null) {
+                          collectionGlobalNavigatorKey.currentState
+                              ?.push(MaterialPageRoute(builder: (context) {
+                            return BankBranchDepositionScreen(
+                              bankBranchDepositionEntity:
+                                  BankBranchDepositionEntity(
+                                      payInSlipNo: state
+                                              .pisDetailsEntity?.payInSlipNo ??
+                                          "",
+                                      paymentMode:
+                                          state.pisDetailsEntity?.paymentMode ??
+                                              "",
+                                      totalNoOfReceipts: state.pisDetailsEntity
+                                              ?.receiptDataEntity?.length ??
+                                          0,
+                                      payInSlipAmount:
+                                          state.pisDetailsEntity?.totalAmount ??
+                                              0.0,
+                                      receiptDetails: state.pisDetailsEntity
+                                              ?.receiptDataEntity ??
+                                          []),
+                            );
+                          }));
+                        }
                       },
                     ),
                 ],

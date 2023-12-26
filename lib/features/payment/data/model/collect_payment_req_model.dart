@@ -27,9 +27,9 @@ class CollectPaymentRequestMapper {
   static String denominationDetailsKey =
       "denominationDetails"; // value, count, Amount
 
-  static String valueKey = "value";
-  static String countKey = "count";
-  static String amountKey = "Amount";
+  static String valueKey = "denominationValue";
+  static String countKey = "quantity";
+  static String amountKey = "amount";
 
   static String accountHolderNameKey = "accountHolderName";
   static String accountNumberKey = "accountNumber";
@@ -54,6 +54,8 @@ class CollectPaymentRequestMapper {
     var collectPaymentMap = paymentEntity.recordPtpEntity.toJson();
     String selectSubDispositionType =
         paymentEntity.recordPtpEntity.selectSubDispositionEntity?.name ?? "";
+    collectPaymentMap[paymentMode] =paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name.toUpperCase();
+
     if (selectSubDispositionType == kCash) {
       collectPaymentMap[totalNoOfCoinsAndNotesKey] =
           paymentEntity.totalNoteAndCoins;
@@ -66,7 +68,7 @@ class CollectPaymentRequestMapper {
       paymentEntity.denominationList?.forEach(
         (element) {
           Map<String, dynamic> denominationDetails = {
-            valueKey: double.tryParse(element.value) ?? 0,
+            valueKey: element.value,
             countKey: element.quantity,
             amountKey: element.total,
           };

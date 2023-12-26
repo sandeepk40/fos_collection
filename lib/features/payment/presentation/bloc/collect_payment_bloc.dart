@@ -198,7 +198,7 @@ class CollectPaymentBloc
       paymentEntity.transactionList = [
         TransactionType(
             kInstallmentAmount,
-            paymentEntity.recordPtpEntity.hpaNumberEntity?.currentDemand ?? 0,
+            paymentEntity.recordPtpEntity.allocatedAccountEntity?.currentDemand ?? 0,
             "")
       ];
     } else {

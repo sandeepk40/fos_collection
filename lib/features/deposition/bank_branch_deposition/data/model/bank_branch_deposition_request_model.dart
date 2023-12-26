@@ -6,7 +6,7 @@ part "bank_branch_deposition_request_model.g.dart";
 @JsonSerializable()
 class BankBranchDepositionRequestModel {
   String? pisNumber;
-  int? pisAmount;
+  double? pisAmount;
   int? totalNoOfReceipts;
   String? paymentMode;
   String? placeOfDeposit;
@@ -56,7 +56,6 @@ class ReceiptDetailsRequestModel {
       this.customerName,
       this.branch,
       this.accountType});
-
   factory ReceiptDetailsRequestModel.fromJson(Map<String, dynamic> json) =>
       _$ReceiptDetailsRequestModelFromJson(json);
 

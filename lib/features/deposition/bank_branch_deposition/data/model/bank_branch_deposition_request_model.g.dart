@@ -10,7 +10,7 @@ BankBranchDepositionRequestModel _$BankBranchDepositionRequestModelFromJson(
         Map<String, dynamic> json) =>
     BankBranchDepositionRequestModel(
       pisNumber: json['pisNumber'] as String?,
-      pisAmount: json['pisAmount'] as int?,
+      pisAmount: (json['pisAmount'] as num?)?.toDouble(),
       totalNoOfReceipts: json['totalNoOfReceipts'] as int?,
       paymentMode: json['paymentMode'] as String?,
       placeOfDeposit: json['placeOfDeposit'] as String?,

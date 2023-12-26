@@ -12,6 +12,8 @@ import "package:network/repository/models/result.dart";
 
 import "../../domain/repositories/bank_branch_deposition_repository.dart";
 import "../datasource/remote/bank_branch_deposition_api.dart";
+import "../model/bank_branch_deposition_request_model.dart";
+import "../model/bank_branch_deposition_response_model.dart";
 
 class BankBranchDepositionRepositoryImpl
     extends BankBranchDepositionRepository {
@@ -24,39 +26,10 @@ class BankBranchDepositionRepositoryImpl
     BankBranchDepositionApi? bankBranchDepositionApi,
     MasterDatabaseConnector? masterDatabaseConnector,
   }) {
-    // _bankBranchDepositionApi = bankBranchDepositionApi ??
-    //     BankBranchDepositionApi(CollectionNetworkClient().dio);
+    _bankBranchDepositionApi = bankBranchDepositionApi ??
+        BankBranchDepositionApi(CollectionNetworkClient().dio);
     _masterDatabaseConnector = masterDatabaseConnector ??
         MasterDatabaseConnectorImpl(buildNumber: databaseSchemaVersion);
-  }
-  @override
-  Future<Result<BankBranchDepositionEntity>>
-      fetchBankBranchDepositionDetail() async {
-    // TODO: implement fetchBankBranchDepositionDetail
-
-    if (await networkInfo.isConnected() == false) {
-      return Result.failure(ErrorResponse("", [noInternetConnection]));
-    }
-    try {
-      /* ViewPayInSlipRespModel response =
-      await _viewPayInSlipApi.fetchViewPayInSlips();
-
-      switch (checkResponseStatus(response.status)) {
-        case APIStatus.success:
-          List<ViewPayInSlipEntity> viewPayInSlips =
-          mapViewPayInSlipEntity(response.data?.viewPayInSlips ?? []);
-          return Result.success(ViewPayInSlipDataEntity(viewPayInSlips));
-        case APIStatus.failure:
-          return Result.failure(response.errorResponse);
-      }*/
-      return Result.success(BankBranchDepositionEntity(
-          payInSlipNo: "0",
-          payInSlipAmount: 0,
-          totalNoOfReceipts: 0,
-          paymentMode: ""));
-    } catch (e) {
-      return Result.apiFailure(e);
-    }
   }
 
   @override
@@ -66,6 +39,33 @@ class BankBranchDepositionRepositoryImpl
           searchString: searchString);
     } catch (e) {
       return [];
+    }
+  }
+
+  @override
+  Future<Result<BankBranchDepositionResponseModel>> submitBankBranchDeposition(
+      BankBranchDepositionEntity bankBranchDepositionEntity) async {
+    if (await networkInfo.isConnected() == false) {
+      return Result.failure(ErrorResponse("", [noInternetConnection]));
+    }
+    try {
+      Map<String, dynamic> jsonRequest =
+          bankBranchDepositionEntity.getRequestModel().toJson();
+      BankBranchDepositionResponseModel responseModel =
+          await _bankBranchDepositionApi.submitBankBranchDeposition(
+              requestValues: jsonRequest
+                ..removeWhere(
+                  (key, value) => key == null || value == null,
+                ));
+
+      switch (checkResponseStatus(responseModel.status.toLowerCase())) {
+        case APIStatus.success:
+          return Result.success(responseModel);
+        case APIStatus.failure:
+          return Result.failure(responseModel.errorResponse);
+      }
+    } catch (e) {
+      return Result.apiFailure(e);
     }
   }
 }

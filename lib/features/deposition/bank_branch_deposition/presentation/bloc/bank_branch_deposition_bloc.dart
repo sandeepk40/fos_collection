@@ -4,8 +4,11 @@ import "package:database/master/tables/bank_master.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/material.dart";
 import "package:image_picker/image_picker.dart";
+import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
+import "../../../../../core/constants/app_strings.dart";
+import "../../data/model/bank_branch_deposition_response_model.dart";
 import "../../data/repository_imp/bank_branch_deposition_repository_impl.dart";
 import "../../domain/entities/bank_branch_deposition_entity.dart";
 import "../../domain/repositories/bank_branch_deposition_repository.dart";
@@ -26,6 +29,7 @@ class BankBranchDepositionBloc
     on<SearchBankBranchAndCode>(_searchBankBranchAndCode);
     on<SelectAcknowledgmentSlipEvent>(_selectAcknowledgmentSlipEvent);
     on<SelectBankBranchAndCodeEvent>(_selectBankBranchAndCode);
+    on<SubmitBankBranchDeposition>(_submitBankBranchDeposition);
 
     this.bankBranchDepositionRepository = bankBranchDepositionRepository ??
         BankBranchDepositionRepositoryImpl(
@@ -80,6 +84,11 @@ class BankBranchDepositionBloc
   FutureOr<void> _getInitialDetails(
       GetInitialDetailsEvent event, Emitter<BankBranchDepositionState> emit) {
     bankBranchDepositionEntity = event.bankBranchDepositionEntity;
+    if (bankBranchDepositionEntity.paymentMode == kDD ||
+        bankBranchDepositionEntity.paymentMode == kCheque) {
+      bankBranchDepositionEntity.placeOfDepositType =
+          PlaceOfDepositType.mmfslBranch;
+    }
     emit(state.copyWith(
         key: UniqueKey(),
         isSubmitEnable: _validateData(),
@@ -124,5 +133,31 @@ class BankBranchDepositionBloc
       }
     }
     return true;
+  }
+
+  FutureOr<void> _submitBankBranchDeposition(SubmitBankBranchDeposition event,
+      Emitter<BankBranchDepositionState> emit) async {
+    if (_validateData()) {
+      emit(state.copyWith(
+          depositionState: BankBranchDepositionStateStatus.loading));
+      Result<BankBranchDepositionResponseModel> result =
+          await bankBranchDepositionRepository
+              .submitBankBranchDeposition(bankBranchDepositionEntity);
+      if (result is Success<BankBranchDepositionResponseModel>) {
+        emit(state.copyWith(
+            key: UniqueKey(),
+            depositionState:
+                BankBranchDepositionStateStatus.submitDepositionSuccess));
+      } else if (result is Fail) {
+        emit(
+          state.copyWith(
+              key: UniqueKey(),
+              depositionState: BankBranchDepositionStateStatus.failure,
+              errorMessage: (result as Fail).errorMessage),
+        );
+      }
+    } else {
+      return;
+    }
   }
 }

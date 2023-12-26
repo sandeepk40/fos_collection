@@ -12,12 +12,14 @@ class BankBranchDepositionState extends Equatable {
   final BankBranchDepositionStateStatus? depositionState;
   final BankBranchDepositionEntity? bankBranchDepositionEntity;
   bool? isSubmitEnable;
+  String? errorMessage;
 
   BankBranchDepositionState copyWith({
     Key? key,
     final BankBranchDepositionStateStatus? depositionState,
     final BankBranchDepositionEntity? bankBranchDepositionEntity,
     bool? isSubmitEnable,
+    String? errorMessage,
   }) {
     return BankBranchDepositionState(
       key: key ?? this.key,
@@ -25,6 +27,7 @@ class BankBranchDepositionState extends Equatable {
       bankBranchDepositionEntity: bankBranchDepositionEntity?.copyWith() ??
           this.bankBranchDepositionEntity?.copyWith(),
       isSubmitEnable: isSubmitEnable ?? this.isSubmitEnable,
+      errorMessage: errorMessage ?? this.errorMessage,
     );
   }
 
@@ -33,6 +36,7 @@ class BankBranchDepositionState extends Equatable {
     this.depositionState = BankBranchDepositionStateStatus.initial,
     this.bankBranchDepositionEntity,
     this.isSubmitEnable,
+    this.errorMessage,
   });
 
   @override
@@ -41,6 +45,7 @@ class BankBranchDepositionState extends Equatable {
         depositionState,
         bankBranchDepositionEntity,
         isSubmitEnable,
+        errorMessage,
       ];
 }
 

@@ -1,7 +1,10 @@
 import "package:database/master/tables/bank_master.dart";
 import "package:equatable/equatable.dart";
 import "package:image_picker/image_picker.dart";
+import "../../../../../core/collection_enums.dart";
+import "../../../../../core/constants/app_strings.dart";
 import "../../../unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
+import "../../data/model/bank_branch_deposition_request_model.dart";
 import "../../presentation/bloc/bank_branch_deposition_bloc.dart";
 
 class BankBranchDepositionEntity with EquatableMixin {
@@ -60,6 +63,71 @@ class BankBranchDepositionEntity with EquatableMixin {
         selectedAcknowledgmentSlipImage: selectedAcknowledgmentSlipImage ??
             this.selectedAcknowledgmentSlipImage,
         receiptDetails: receiptDetails ?? this.receiptDetails);
+  }
+
+  BankBranchDepositionRequestModel getRequestModel() {
+    final BankBranchDepositionRequestModel requestModel =
+        BankBranchDepositionRequestModel();
+    requestModel.pisNumber = payInSlipNo;
+    requestModel.pisAmount = payInSlipAmount;
+    requestModel.totalNoOfReceipts = totalNoOfReceipts;
+    requestModel.paymentMode = paymentMode;
+    if (placeOfDepositType == PlaceOfDepositType.bank) {
+      requestModel.bankAccount = bankName;
+    } else if (placeOfDepositType == PlaceOfDepositType.mmfslBranch) {
+      requestModel.branchName = bankBranch;
+      requestModel.branchCode = bankBranchCode;
+    }
+    requestModel.placeOfDeposit =
+        placeOfDepositType == PlaceOfDepositType.bank ? "Bank" : "MMFSL";
+    requestModel.latitude = "121.23";
+    requestModel.longitude = "123.11";
+
+    List<ReceiptDetailsRequestModel> listReceiptDetailsRequestModel = [];
+    receiptDetails?.forEach((element) {
+      ReceiptDetailsRequestModel receiptDetailsRequestModel =
+          ReceiptDetailsRequestModel();
+      receiptDetailsRequestModel.receiptNo = element.receiptNo;
+      receiptDetailsRequestModel.hpaNo = element.hpaNo;
+      receiptDetailsRequestModel.receiptAmount = element.receiptAmount;
+      receiptDetailsRequestModel.receiptDate = element.receiptDate;
+      receiptDetailsRequestModel.customerName = element.customerName;
+      receiptDetailsRequestModel.branch = element.branch;
+      receiptDetailsRequestModel.accountType = element.accountType;
+      listReceiptDetailsRequestModel.add(receiptDetailsRequestModel);
+    });
+    requestModel.receiptDetails = listReceiptDetailsRequestModel;
+    return requestModel;
+  }
+
+  List<String> getPlaceOfDepositList() {
+    if (paymentMode == kCash) {
+      return [kBank, kMFFSLBranch];
+    } else if (paymentMode == kCheque || paymentMode == kDD) {
+      return [kMFFSLBranch];
+    } else {
+      return [kBank, kMFFSLBranch];
+    }
+  }
+
+  String getSelectedPlaceOfDeposit() {
+    if (placeOfDepositType == PlaceOfDepositType.bank) {
+      return kBank;
+    } else if (placeOfDepositType == PlaceOfDepositType.mmfslBranch) {
+      return kMFFSLBranch;
+    } else {
+      return "";
+    }
+  }
+
+  bool isEnablePlaceOfDeposit() {
+    if (paymentMode == kCash) {
+      return true;
+    } else if (paymentMode == kCheque || paymentMode == kDD) {
+      return false;
+    } else {
+      return true;
+    }
   }
 
   @override

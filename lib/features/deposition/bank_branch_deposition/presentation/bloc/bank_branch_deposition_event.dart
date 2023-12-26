@@ -36,3 +36,5 @@ class SelectBankBranchAndCodeEvent extends BankBranchDepositionEvent {
 }
 
 class ClearBankBranchAndCodeEvent extends BankBranchDepositionEvent {}
+
+class SubmitBankBranchDeposition extends BankBranchDepositionEvent {}

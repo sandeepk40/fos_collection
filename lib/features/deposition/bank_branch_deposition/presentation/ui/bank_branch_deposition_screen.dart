@@ -11,8 +11,10 @@ import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:image_picker/image_picker.dart";
+import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../disposition/record_ptp/presentation/ui/components/image_capture_component.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
@@ -53,7 +55,6 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
   TextEditingController mmfslBranchTextEditingController =
       TextEditingController();
 
-  List<String> placeOfDepositList = [kBank, kMFFSLBranch];
   final List<String> bankAccountList = [
     "HDFC - CA - 57500000466620",
     "HDFC - CA - 57500000466621",
@@ -109,6 +110,32 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
       body: BlocConsumer<BankBranchDepositionBloc, BankBranchDepositionState>(
         listener: (context, state) {
           // TODO: implement listener
+          if (state.depositionState ==
+              BankBranchDepositionStateStatus.failure) {
+            context.showSnackBarView(state.errorMessage ?? kFailedText);
+          } else if (state.depositionState ==
+              BankBranchDepositionStateStatus.submitDepositionSuccess) {
+            showDialog(
+              context: collectionGlobalNavigatorKey.currentContext!,
+              builder: (context) {
+                return CustomDialogBoxWidget(
+                  image: AppAsset.document_success,
+                  primaryButtonTitle: kOk,
+                  isCloseButtonVisible: true,
+                  onCloseButtonClick: () {
+                    Navigator.pop(context);
+                  },
+                  onPrimaryButtonClick: () {
+                    //TODO: on click of deposite pay in slip
+                    Navigator.pop(context);
+                  },
+                  title:
+                      "Details updated successfully for cashier acknowledgement",
+                );
+              },
+              barrierDismissible: true,
+            );
+          }
         },
         builder: (context, state) {
           return Column(
@@ -157,8 +184,12 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                           ),
                           PlaceOfDepositWidget(
                             title: kPlaceOfDeposit,
-                            radioOptions: placeOfDepositList,
-                            selectedOption: selectedPlaceOfDeposit,
+                            radioOptions: state.bankBranchDepositionEntity
+                                ?.getPlaceOfDepositList(),
+                            selectedOption: state.bankBranchDepositionEntity
+                                ?.getSelectedPlaceOfDeposit(),
+                            // isEnabled: state.bankBranchDepositionEntity
+                            //     ?.isEnablePlaceOfDeposit(),
                             onSelected: (selectedValue) {
                               final placeOfDepositType = selectedValue == kBank
                                   ? PlaceOfDepositType.bank
@@ -168,6 +199,9 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                                       placeOfDepositType));
                             },
                           ),
+                          if (state.depositionState ==
+                              BankBranchDepositionStateStatus.loading)
+                            CustomLoadingIndicator(),
                           if (state.bankBranchDepositionEntity
                                   ?.placeOfDepositType ==
                               PlaceOfDepositType.bank) ...[
@@ -268,28 +302,8 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                   child: FilledButtonWidget(
                     onButtonPress: state.isSubmitEnable ?? false
                         ? () {
-                            //TODO: update code after integrating actual api
-                            showDialog(
-                              context:
-                                  collectionGlobalNavigatorKey.currentContext!,
-                              builder: (context) {
-                                return CustomDialogBoxWidget(
-                                  image: AppAsset.document_success,
-                                  primaryButtonTitle: kOk,
-                                  isCloseButtonVisible: true,
-                                  onCloseButtonClick: () {
-                                    Navigator.pop(context);
-                                  },
-                                  onPrimaryButtonClick: () {
-                                    //TODO: on click of deposite pay in slip
-                                    Navigator.pop(context);
-                                  },
-                                  title:
-                                      "Details updated successfully for cashier acknowledgement",
-                                );
-                              },
-                              barrierDismissible: true,
-                            );
+                            BlocProvider.of<BankBranchDepositionBloc>(context)
+                                .add(SubmitBankBranchDeposition());
                           }
                         : null,
                     title: kSubmit,

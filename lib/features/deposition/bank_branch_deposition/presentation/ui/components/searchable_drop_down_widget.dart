@@ -411,12 +411,20 @@ class _TextFieldSearchState extends State<TextFieldSearch> {
                   context.getColor(AppColor.secondary_blue),
             ),
           ),
-          suffixIcon: Icon(
-            widget.controller.text.isEmpty
-                ? FOSIcons.search_black
-                : FOSIcons.close,
-            size: Constants.kSize24,
-            color: context.getColor(AppColor.primary_dark_grey),
+          suffixIcon: IconButton(
+            onPressed: () {
+              setState(() {
+                widget.controller.clear();
+              });
+              widget.onClear!();
+            },
+            icon: Icon(
+              widget.controller.text.isEmpty
+                  ? FOSIcons.search_black
+                  : FOSIcons.close,
+              size: Constants.kSize24,
+              color: context.getColor(AppColor.primary_dark_grey),
+            ),
           ),
         ),
         onChanged: (String value) {

@@ -7,11 +7,14 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
+import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
+import "components/mode_of_contact_widget.dart";
 import "package:localization/localization.dart";
 import "../../../../../core/components/search_widget_component.dart";
 import "../../../../../core/constants/app_constants.dart";
@@ -58,16 +61,21 @@ class PaymentLinkScreen extends StatelessWidget {
             Navigator.pop(context, false);
           },
         ),
-        trailingIcons: [
-          IconButton(
-            icon: Icon(
-              FOSIcons.kebab_menu,
-              size: Constants.kSize16,
-              color: context.getColor(AppColor.primary_dark_grey),
-              semanticLabel: "menuIcon",
-            ),
-            onPressed: () {},
-          )
+        trailingIcons: <Widget>[
+          kebabMenuButton(key: GlobalKey(),
+              popList: [kRaiseATicket],
+              onItemSelected: (onItemSelected) {
+                switch (onItemSelected) {
+                  case 0:
+                    {
+                      collectionGlobalNavigatorKey.currentState?.push(
+                          MaterialPageRoute(
+                              builder: (context) {
+                                return RaiseATicketScreen();
+                              }));
+                    }
+                }
+              }),
         ],
       ),
       body: BlocConsumer<PaymentLinkBloc, PaymentLinkDataState>(
@@ -124,7 +132,6 @@ class PaymentLinkScreen extends StatelessWidget {
                               GestureDetector(
                                 child: OutlinedTextFieldWidgetV2(
                                   labelText: kTotalOverdueAmount,
-                                  isMandatory: false,
                                   hintText: "",
                                   textEditingController:
                                       overdueAmountController,

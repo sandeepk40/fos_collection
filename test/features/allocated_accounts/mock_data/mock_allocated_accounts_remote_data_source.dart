@@ -32,14 +32,80 @@ final filterMasterResponse = json.decode(
 final allocatedAccountsNoResponse = json.decode(
     '''{"status":"success","data":{"totalCount":null,"allocatedAccounts":null}}''');
 
+final allocatedAccountsResponseMultipleContact = json.decode(
+    '''{"status":"success","data":{"totalCount":24,"allocatedAccounts":[{"loanAccountNumber":"96457","overdueDemand":40004000,"currentDemand":8590,"riskRating":"medium","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"15 Jul 2023","isCCReferred":false,"accountStatus":"PD","allocatedUser":true,"firstName":"ANWAR   ALAM","middleName":"SHEKH MULTAN","contactNumber":[{"primaryBorrowerContactNumberId":3,"primaryBorrowerContactNumberType":"PRIMARYMOBILENO","contactNumber":"1234567890","invalidContactNumber":false},{"primaryBorrowerContactNumberId":4,"primaryBorrowerContactNumberType":"ALTERNATEMOBILENO","contactNumber":"1234567890","invalidContactNumber":false}]},{"loanAccountNumber":"96457001","overdueDemand":40004000,"currentDemand":8590,"riskRating":"medium","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"15 Jul 2023","isCCReferred":false,"accountStatus":"BD","allocatedUser":true,"firstName":"ANWAR ALAM","middleName":"","lastName":"","contactNumber":[{"primaryBorrowerContactNumberId":3,"primaryBorrowerContactNumberType":"PRIMARYMOBILENO","contactNumber":"1234567890","invalidContactNumber":false},{"primaryBorrowerContactNumberId":4,"primaryBorrowerContactNumberType":"ALTERNATEMOBILENO","contactNumber":"1234567890","invalidContactNumber":false}]}]}}''');
+
+final allocatedAccountResponseSingleContact = json.decode(
+    '''{"status":"success","data":{"totalCount":24,"allocatedAccounts":[{"loanAccountNumber":"96457","overdueDemand":40004000,"currentDemand":8590,"riskRating":"medium","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"15 Jul 2023","isCCReferred":false,"accountStatus":"PD","allocatedUser":true,"firstName":"ANWAR   ALAM","middleName":"SHEKH MULTAN","contactNumber":[{"primaryBorrowerContactNumberId":3,"primaryBorrowerContactNumberType":"PRIMARYMOBILENO","contactNumber":"1234567890","invalidContactNumber":false},{"primaryBorrowerContactNumberId":4,"primaryBorrowerContactNumberType":"ALTERNATEMOBILENO","contactNumber":"","invalidContactNumber":false}]},{"loanAccountNumber":"96457001","overdueDemand":40004000,"currentDemand":8590,"riskRating":"medium","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"15 Jul 2023","isCCReferred":false,"accountStatus":"BD","allocatedUser":true,"firstName":"ANWAR ALAM","middleName":"","lastName":"","contactNumber":[{"primaryBorrowerContactNumberId":3,"primaryBorrowerContactNumberType":"PRIMARYMOBILENO","contactNumber":"1234567890","invalidContactNumber":false},{"primaryBorrowerContactNumberId":4,"primaryBorrowerContactNumberType":"ALTERNATEMOBILENO","contactNumber":"","invalidContactNumber":false}]}]}}''');
+
 final onlineCallResponse = json.decode(
     '''{"status":"success","data":{"message":"Call successfully placed","status":"success","call_id":"501b9e18-33fc-4bbc-a92b-443bd2ca4cad"}}''');
+
+final failureResponse = json.decode(
+    '''{"status":"failure","data":null,"errorCode":"400","errorResponse":{"code":"400","messages":[""]}}''');
+
+class MockOnlineCallFailureApi extends Mock implements OnlineCallApi {
+  @override
+  Future<OnlineCallResponseModel> requestOnlineCall(
+      {OnlineCallRequestModel? onlineCallRequestModel}) async {
+    final value = OnlineCallResponseModel.fromJson(failureResponse);
+    return Future.value(value);
+  }
+}
 
 class MockOnlineCallApi extends Mock implements OnlineCallApi {
   @override
   Future<OnlineCallResponseModel> requestOnlineCall(
       {OnlineCallRequestModel? onlineCallRequestModel}) async {
     final value = OnlineCallResponseModel.fromJson(onlineCallResponse);
+    return Future.value(value);
+  }
+}
+
+class MockAllocatedAccountSuccessApiWithSingleContact extends Mock
+    implements AllocatedAccountApi {
+  @override
+  Future<AllocatedAccountRespModel> fetchAllocatedAccounts({
+    DateTime? lastSyncDate,
+    int? pageNumber,
+    int? pageSize,
+    String? collectionStatus,
+    String? ageing,
+    String? rollRate,
+    String? actions,
+    String? frequencyOfPayments,
+    String? riskRating,
+    String? sortBy,
+    String? sortOrder,
+    String? searchText,
+    bool? globalSearch,
+  }) async {
+    final value = AllocatedAccountRespModel.fromJson(
+        allocatedAccountResponseSingleContact);
+    return Future.value(value);
+  }
+}
+
+class MockAllocatedAccountSuccessApiWithMultipleContacts extends Mock
+    implements AllocatedAccountApi {
+  @override
+  Future<AllocatedAccountRespModel> fetchAllocatedAccounts({
+    DateTime? lastSyncDate,
+    int? pageNumber,
+    int? pageSize,
+    String? collectionStatus,
+    String? ageing,
+    String? rollRate,
+    String? actions,
+    String? frequencyOfPayments,
+    String? riskRating,
+    String? sortBy,
+    String? sortOrder,
+    String? searchText,
+    bool? globalSearch,
+  }) async {
+    final value = AllocatedAccountRespModel.fromJson(
+        allocatedAccountsResponseMultipleContact);
     return Future.value(value);
   }
 }

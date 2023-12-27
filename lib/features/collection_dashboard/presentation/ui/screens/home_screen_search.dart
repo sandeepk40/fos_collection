@@ -4,6 +4,7 @@ import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
+import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 
@@ -19,6 +20,7 @@ import "../../../../allocated_accounts/presentation/ui/components/allocated_acco
 import "../../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
+import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../hpa_search/presentation/bloc/hpa_search_bloc.dart";
 import "../../../../hpa_search/presentation/ui/hpa_search_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
@@ -36,15 +38,20 @@ class HomeScreenSearch extends StatelessWidget {
           centerTitle: false,
           automaticallyImplyLeading: false,
           trailingIcons: <Widget>[
-            IconButton(
-              icon: Icon(
-                FOSIcons.kebab_menu,
-                size: Constants.kSize16,
-                color: context.getColor(AppColor.primary_dark_grey),
-                semanticLabel: kMenuIconLabel,
-              ),
-              onPressed: () {},
-            ),
+            kebabMenuButton(key: GlobalKey(),
+                popList: [kRaiseATicket],
+                onItemSelected: (onItemSelected) {
+                  switch (onItemSelected) {
+                    case 0:
+                      {
+                        collectionGlobalNavigatorKey.currentState?.push(
+                            MaterialPageRoute(
+                                builder: (context) {
+                                  return RaiseATicketScreen();
+                                }));
+                      }
+                  }
+                }),
           ],
           leadingIcon: IconButton(
             icon: Icon(
@@ -200,7 +207,8 @@ class AccountsListSearchWidget extends StatelessWidget {
                 ?.push(MaterialPageRoute(builder: (context) {
               return BlocProvider(
                 create: (context) => RecordPtpBloc()
-                  ..add(GetAllocatedAccountEvent(hpaNumber: hpaNumber)),
+                  ..add(GetAllocatedAccountEvent(
+                      hpaNumber: hpaNumber, isAllocatedUser: false)),
                 child: RecordPtpScreen(),
               );
             }));
@@ -213,6 +221,7 @@ class AccountsListSearchWidget extends StatelessWidget {
                 create: (context) => RecordPtpBloc()
                   ..add(GetAllocatedAccountEvent(
                       hpaNumber: hpaNumber,
+                      isAllocatedUser: false,
                       isSendPaymentLinkStatus: false,
                       isCollectPaymentStatus: true)),
                 child: RecordPtpScreen(),

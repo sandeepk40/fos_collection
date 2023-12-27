@@ -23,17 +23,21 @@ class GetAllocatedAccountEvent extends RecordPtpEvent {
   final bool? isSendPaymentLinkStatus;
   final bool? isCollectPaymentStatus;
   final String? hpaNumber;
-  const GetAllocatedAccountEvent(
-      {this.allocatedAccountDataEntity,
-      this.hpaNumber,
-      this.isSendPaymentLinkStatus,
-      this.isCollectPaymentStatus});
+  final bool isAllocatedUser;
+  const GetAllocatedAccountEvent({
+    this.allocatedAccountDataEntity,
+    this.hpaNumber,
+    this.isSendPaymentLinkStatus,
+    this.isCollectPaymentStatus,
+    this.isAllocatedUser = true,
+  });
   @override
   List<Object?> get props => [
         allocatedAccountDataEntity,
         hpaNumber,
         isSendPaymentLinkStatus,
-        isCollectPaymentStatus
+        isCollectPaymentStatus,
+        isAllocatedUser
       ];
 }
 

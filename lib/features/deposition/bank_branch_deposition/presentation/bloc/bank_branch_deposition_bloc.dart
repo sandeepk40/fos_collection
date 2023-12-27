@@ -33,6 +33,7 @@ class BankBranchDepositionBloc
     on<SubmitBankBranchDepositionEvent>(_submitBankBranchDeposition);
     on<GetBankListMappedToUserEvent>(_getBankListMappedToUser);
     on<ClearBankBranchAndCodeEvent>(_clearBankBranchAndCode);
+    on<SelectBankAccountEvent>(_selectBankAccount);
 
     this.bankBranchDepositionRepository = bankBranchDepositionRepository ??
         BankBranchDepositionRepositoryImpl(
@@ -57,6 +58,17 @@ class BankBranchDepositionBloc
     ));
   }
 
+  FutureOr<void> _selectBankAccount(
+      SelectBankAccountEvent event, Emitter<BankBranchDepositionState> emit) {
+    bankBranchDepositionEntity.bankName = event.bankAccount;
+
+    emit(state.copyWith(
+      key: UniqueKey(),
+      isSubmitEnable: _validateData(),
+      bankBranchDepositionEntity: bankBranchDepositionEntity,
+    ));
+  }
+
   FutureOr<void> _searchBankBranchAndCode(SearchBankBranchAndCode event,
       Emitter<BankBranchDepositionState> emit) async {
     final List<BankMasterDB> listBankBranchAndCode =
@@ -74,20 +86,20 @@ class BankBranchDepositionBloc
 
   FutureOr<void> _selectAcknowledgmentSlip(SelectAcknowledgmentSlipEvent event,
       Emitter<BankBranchDepositionState> emit) {
+    bankBranchDepositionEntity.selectedAcknowledgmentSlipImage =
+        event.selectedAcknowledgmentSlipImage;
+
     emit(state.copyWith(
-      key: UniqueKey(),
-      isSubmitEnable: _validateData(),
-      bankBranchDepositionEntity: bankBranchDepositionEntity.copyWith(
-        selectedAcknowledgmentSlipImage: event.selectedAcknowledgmentSlipImage,
-      ),
-    ));
+        key: UniqueKey(),
+        isSubmitEnable: _validateData(),
+        bankBranchDepositionEntity: bankBranchDepositionEntity));
   }
 
   FutureOr<void> _getInitialDetails(
       GetInitialDetailsEvent event, Emitter<BankBranchDepositionState> emit) {
     bankBranchDepositionEntity = event.bankBranchDepositionEntity;
     if (bankBranchDepositionEntity.paymentMode == kDD ||
-        bankBranchDepositionEntity.paymentMode == kCheque) {
+        bankBranchDepositionEntity.paymentMode == kCheque.toUpperCase()) {
       bankBranchDepositionEntity.placeOfDepositType =
           PlaceOfDepositType.mmfslBranch;
     }

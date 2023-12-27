@@ -97,7 +97,7 @@ class BankBranchDepositionBloc
       GetInitialDetailsEvent event, Emitter<BankBranchDepositionState> emit) {
     bankBranchDepositionEntity = event.bankBranchDepositionEntity;
     if (bankBranchDepositionEntity.paymentMode == kDD ||
-        bankBranchDepositionEntity.paymentMode == kCheque) {
+        bankBranchDepositionEntity.paymentMode == kCheque.toUpperCase()) {
       bankBranchDepositionEntity.placeOfDepositType =
           PlaceOfDepositType.mmfslBranch;
     }

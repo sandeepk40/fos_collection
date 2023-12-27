@@ -14,6 +14,7 @@ import "../../domain/repositories/bank_branch_deposition_repository.dart";
 import "../datasource/remote/bank_branch_deposition_api.dart";
 import "../model/bank_branch_deposition_request_model.dart";
 import "../model/bank_branch_deposition_response_model.dart";
+import "../model/user_mapped_bank_response_model.dart";
 
 class BankBranchDepositionRepositoryImpl
     extends BankBranchDepositionRepository {
@@ -58,6 +59,25 @@ class BankBranchDepositionRepositoryImpl
                   (key, value) => key == null || value == null,
                 ));
 
+      switch (checkResponseStatus(responseModel.status.toLowerCase())) {
+        case APIStatus.success:
+          return Result.success(responseModel);
+        case APIStatus.failure:
+          return Result.failure(responseModel.errorResponse);
+      }
+    } catch (e) {
+      return Result.apiFailure(e);
+    }
+  }
+
+  @override
+  Future<Result<UserMappedBankResponseModel>> getBankListMappedToUser() async {
+    if (await networkInfo.isConnected() == false) {
+      return Result.failure(ErrorResponse("", [noInternetConnection]));
+    }
+    try {
+      UserMappedBankResponseModel responseModel =
+          await _bankBranchDepositionApi.getBankListMappedToUser();
       switch (checkResponseStatus(responseModel.status.toLowerCase())) {
         case APIStatus.success:
           return Result.success(responseModel);

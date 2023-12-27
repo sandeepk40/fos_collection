@@ -286,6 +286,12 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                                           context)
                                       .add(SelectBankBranchAndCodeEvent(index));
                                 },
+                                onClear: () {
+                                  mmfslBranchTextEditingController.clear();
+                                  BlocProvider.of<BankBranchDepositionBloc>(
+                                          context)
+                                      .add(ClearBankBranchAndCodeEvent());
+                                },
                               ),
                             )
                           else
@@ -303,7 +309,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                     onButtonPress: state.isSubmitEnable ?? false
                         ? () {
                             BlocProvider.of<BankBranchDepositionBloc>(context)
-                                .add(SubmitBankBranchDeposition());
+                                .add(SubmitBankBranchDepositionEvent());
                           }
                         : null,
                     title: kSubmit,

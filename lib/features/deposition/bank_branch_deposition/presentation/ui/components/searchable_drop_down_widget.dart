@@ -231,7 +231,7 @@ class _TextFieldSearchState extends State<TextFieldSearch> {
                 } else {
                   widget.controller.text = filteredList![i];
                 }
-                widget.onSelect!(i);
+                widget.onSelect?.call(i);
               });
               // reset the list so it's empty and not visible
               resetList();
@@ -413,10 +413,8 @@ class _TextFieldSearchState extends State<TextFieldSearch> {
           ),
           suffixIcon: IconButton(
             onPressed: () {
-              setState(() {
-                widget.controller.clear();
-              });
-              widget.onClear!();
+              resetList();
+              widget.onClear?.call();
             },
             icon: Icon(
               widget.controller.text.isEmpty

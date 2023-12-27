@@ -3,6 +3,7 @@ import "package:retrofit/http.dart";
 
 import "../../model/bank_branch_deposition_request_model.dart";
 import "../../model/bank_branch_deposition_response_model.dart";
+import "../../model/user_mapped_bank_response_model.dart";
 
 part "bank_branch_deposition_api.g.dart";
 
@@ -14,4 +15,7 @@ abstract class BankBranchDepositionApi {
   Future<BankBranchDepositionResponseModel> submitBankBranchDeposition({
     @Body() required Map<String, dynamic> requestValues,
   });
+
+  @GET("user/accountmapping")
+  Future<UserMappedBankResponseModel> getBankListMappedToUser();
 }

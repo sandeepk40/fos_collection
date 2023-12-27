@@ -9,6 +9,7 @@ import "package:network/utils/connectivity_info.dart";
 
 import "../../../../../core/constants/app_strings.dart";
 import "../../data/model/bank_branch_deposition_response_model.dart";
+import "../../data/model/user_mapped_bank_response_model.dart";
 import "../../data/repository_imp/bank_branch_deposition_repository_impl.dart";
 import "../../domain/entities/bank_branch_deposition_entity.dart";
 import "../../domain/repositories/bank_branch_deposition_repository.dart";
@@ -27,9 +28,11 @@ class BankBranchDepositionBloc
     on<GetInitialDetailsEvent>(_getInitialDetails);
     on<SelectPlaceOfDepositEvent>(_selectPlaceOfDeposit);
     on<SearchBankBranchAndCode>(_searchBankBranchAndCode);
-    on<SelectAcknowledgmentSlipEvent>(_selectAcknowledgmentSlipEvent);
+    on<SelectAcknowledgmentSlipEvent>(_selectAcknowledgmentSlip);
     on<SelectBankBranchAndCodeEvent>(_selectBankBranchAndCode);
-    on<SubmitBankBranchDeposition>(_submitBankBranchDeposition);
+    on<SubmitBankBranchDepositionEvent>(_submitBankBranchDeposition);
+    on<GetBankListMappedToUserEvent>(_getBankListMappedToUser);
+    on<ClearBankBranchAndCodeEvent>(_clearBankBranchAndCode);
 
     this.bankBranchDepositionRepository = bankBranchDepositionRepository ??
         BankBranchDepositionRepositoryImpl(
@@ -69,8 +72,7 @@ class BankBranchDepositionBloc
     ));
   }
 
-  FutureOr<void> _selectAcknowledgmentSlipEvent(
-      SelectAcknowledgmentSlipEvent event,
+  FutureOr<void> _selectAcknowledgmentSlip(SelectAcknowledgmentSlipEvent event,
       Emitter<BankBranchDepositionState> emit) {
     emit(state.copyWith(
       key: UniqueKey(),
@@ -135,7 +137,8 @@ class BankBranchDepositionBloc
     return true;
   }
 
-  FutureOr<void> _submitBankBranchDeposition(SubmitBankBranchDeposition event,
+  FutureOr<void> _submitBankBranchDeposition(
+      SubmitBankBranchDepositionEvent event,
       Emitter<BankBranchDepositionState> emit) async {
     if (_validateData()) {
       emit(state.copyWith(
@@ -159,5 +162,38 @@ class BankBranchDepositionBloc
     } else {
       return;
     }
+  }
+
+  FutureOr<void> _getBankListMappedToUser(GetBankListMappedToUserEvent event,
+      Emitter<BankBranchDepositionState> emit) async {
+    emit(state.copyWith(
+        depositionState: BankBranchDepositionStateStatus.loading));
+
+    Result<UserMappedBankResponseModel> result =
+        await bankBranchDepositionRepository.getBankListMappedToUser();
+    // bankBranchDepositionEntity.paymentMode
+    if (result is Success<UserMappedBankResponseModel>) {
+      emit(state.copyWith(
+        key: UniqueKey(),
+      ));
+    } else if (result is Fail) {
+      emit(
+        state.copyWith(
+            key: UniqueKey(),
+            depositionState: BankBranchDepositionStateStatus.failure,
+            errorMessage: (result as Fail).errorMessage),
+      );
+    }
+  }
+
+  FutureOr<void> _clearBankBranchAndCode(ClearBankBranchAndCodeEvent event,
+      Emitter<BankBranchDepositionState> emit) {
+    bankBranchDepositionEntity.bankBranch = "";
+    bankBranchDepositionEntity.bankBranchCode = "";
+    emit(state.copyWith(
+      key: UniqueKey(),
+      isSubmitEnable: _validateData(),
+      bankBranchDepositionEntity: bankBranchDepositionEntity,
+    ));
   }
 }

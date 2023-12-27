@@ -125,7 +125,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         } catch (_) {}
         recordPtpMomEntity.selectDispositionEntity = selectedValue;
       }
-      _updateUIBasedOnFields(emit);
+      _updateUIBasedOnFields(emit,
+          isShowLoader: !(recordPtpMomEntity?.isAllocatedUser ?? false));
     } else if (result is Fail) {
       emit(state.copyWith(showLoader: false));
     }
@@ -139,7 +140,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           configurationDataResult.data.vehicleWithDataEntity ?? [];
       recordPtpMomEntity.proofOfVisitEntities =
           configurationDataResult.data.proofOfVisitDataEntity ?? [];
-      _updateUIBasedOnFields(emit);
+      _updateUIBasedOnFields(emit,
+          isShowLoader: !(recordPtpMomEntity?.isAllocatedUser ?? false));
     } else if (result is Fail) {
       emit(state.copyWith(showLoader: false));
     }
@@ -195,19 +197,20 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   FutureOr<void> _getAllocatedAccounts(
       GetAllocatedAccountEvent event, Emitter<RecordPtpDataState> emit) async {
+    recordPtpMomEntity.selectAddressEntity = null;
+    recordPtpMomEntity.selectContactEntity = null;
+    recordPtpMomEntity.isSendPaymentLinkStatus = event.isSendPaymentLinkStatus;
+    recordPtpMomEntity.isCollectPaymentStatus = event.isCollectPaymentStatus;
+    recordPtpMomEntity.isAllocatedUser = event.isAllocatedUser;
     if (event.isAllocatedUser) {
       AllocatedAccountEntity? allocatedAccountEntity =
           allocatedAccountsRepository
               .fetchAccountForSelectedHPA(event.hpaNumber);
       recordPtpMomEntity.allocatedAccountEntity = allocatedAccountEntity;
+      _updateUIBasedOnFields(emit);
     } else {
       await getAccountDetailsApi(event.hpaNumber ?? "", emit);
     }
-    recordPtpMomEntity.selectAddressEntity = null;
-    recordPtpMomEntity.selectContactEntity = null;
-    recordPtpMomEntity.isSendPaymentLinkStatus = event.isSendPaymentLinkStatus;
-    recordPtpMomEntity.isCollectPaymentStatus = event.isCollectPaymentStatus;
-    _updateUIBasedOnFields(emit);
   }
 
   FutureOr<void> getAccountDetails(
@@ -225,6 +228,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     if (result is Success<AccountDetailsEntity>) {
       handleAccountDetailsSuccess(emit, result.data);
     } else if (result is Fail) {
+      emit(state.copyWith(showLoader: false));
       handleAccountDetailsFailure(emit, result as Fail, hpaNumber);
     }
   }
@@ -507,10 +511,12 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     }
   }
 
-  void _updateUIBasedOnFields(Emitter<RecordPtpDataState> emit) {
+  void _updateUIBasedOnFields(Emitter<RecordPtpDataState> emit,
+      {bool isShowLoader = false}) {
     bool isValid = validateFields();
     isSubmitEnable = isValid;
-    RecordPtpDataState newState = getCurrentFieldState();
+    RecordPtpDataState newState =
+        getCurrentFieldState(isShowLoader: isShowLoader);
     emit(newState);
   }
 
@@ -863,7 +869,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     return datetimeValuesList;
   }
 
-  RecordPtpDataState getCurrentFieldState() {
+  RecordPtpDataState getCurrentFieldState({bool isShowLoader = false}) {
     return RecordPtpDataState(
       key: stateKey ?? UniqueKey(),
       ptpMomState: RecordPtpStateStatus.updateField,
@@ -915,7 +921,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       isRequestForSupervisorVisit:
           recordPtpMomEntity.isRequestForSupervisorVisit,
       isSubmitEnable: isSubmitEnable,
-      showLoader: false,
+      showLoader: isShowLoader,
       ptpDateList: ptpDateList ?? _getPTPDateList(),
       calenderDate: recordPtpMomEntity.calenderDate,
       isSendPaymentLinkStatus: recordPtpMomEntity.isSendPaymentLinkStatus,

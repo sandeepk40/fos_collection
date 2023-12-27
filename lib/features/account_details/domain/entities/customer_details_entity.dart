@@ -54,17 +54,17 @@ class CustomerDetailsEntity {
       ContactActionItemEntity(
           iconData: FOSIcons.do_insurance_icon,
           label: kRecordPtp,
-          isEnabled: !isOffline,
+          isEnabled: true,
           contactActionItemType: ContactActionItemType.recordPTPMOM),
       ContactActionItemEntity(
           iconData: FOSIcons.collect_payment,
           label: kCollectPayment,
-          isEnabled: !isOffline,
+          isEnabled: true,
           contactActionItemType: ContactActionItemType.collectPayment),
       ContactActionItemEntity(
           iconData: FOSIcons.link,
           label: kPaymentLink,
-          isEnabled: !isOffline,
+          isEnabled: true,
           contactActionItemType: ContactActionItemType.paymentLink),
     ];
     return contactActionItemModelList;

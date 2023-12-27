@@ -30,8 +30,8 @@ import "../bloc/payment_link_bloc.dart";
 import "../bloc/payment_link_event.dart";
 import "../bloc/payment_link_state.dart";
 import "../bloc/record_ptp_bloc.dart";
-import "components/fc_contact_mobile_widget.dart";
-import "components/fc_text_field_widget.dart";
+import "../../../../common/components/contact_number_list_widget.dart";
+import '../../../../common/components/fc_text_field_widget.dart';
 import "components/mode_of_contact_widget.dart";
 
 class PaymentLinkScreen extends StatelessWidget {
@@ -462,7 +462,7 @@ class MobileNumberWidget extends StatelessWidget {
       isScrollControlled: true,
       context: buildContext,
       builder: (context) {
-        return FcContactMobileWidget(
+        return ContactNumberListWidget(
           listContactEntity: listContactsEntity ?? [],
           onTapContactItem: (contactNumberEntity, selectedIndex) {
             buildContext.read<PaymentLinkBloc>().add(

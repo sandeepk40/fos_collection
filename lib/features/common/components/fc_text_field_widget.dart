@@ -7,33 +7,6 @@ import "package:flutter/services.dart";
 int age = 0;
 bool isPermanentAddressOwnershipRented = false;
 
-class FcTextField1 extends StatefulWidget {
-   FcTextField1({this.textValue ="", Key? key}) : super(key: key);
-  final String textValue;
-
-  @override
-  State<FcTextField1> createState() => _FcTextField1State();
-}
-
-class _FcTextField1State extends State<FcTextField1> {
-late String test;
-  @override
-  void initState() {
-   test=widget.textValue;
-    super.initState();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return  Container(
-      child: Text(test),
-    );
-  }
-}
-
-
-
-
 //TODO - BALA - Look late variables in constructor, we should not have late in constructor
 class FcTextField extends StatefulWidget {
   final String textValue;
@@ -79,7 +52,7 @@ class FcTextField extends StatefulWidget {
 
   FcTextField(
       {Key? key,
-      this.textValue ="",
+      this.textValue = "",
       required this.hintText,
       required this.labelText,
       this.trailingIcon,
@@ -136,6 +109,7 @@ class _OutlinedTextFieldWidgetState extends State<FcTextField> {
     _textEditingController = TextEditingController();
     _textEditingController.text = widget.textValue;
   }
+
   @override
   void dispose() {
     _textEditingController.dispose();
@@ -245,12 +219,11 @@ class _OutlinedTextFieldWidgetState extends State<FcTextField> {
                                 ],
                               ),
                             )
-                          : Text.rich(
-                              WidgetSpan(child: Text(widget.labelText,
+                          : Text.rich(WidgetSpan(
+                              child: Text(widget.labelText,
                                   style: TextStyle(
                                       color: context.getColor(
-                                          AppColor.primary_dark_grey))
-                              ))),
+                                          AppColor.primary_dark_grey))))),
                     ),
                   ),
                   hintStyle: Theme.of(context).textTheme.titleMedium?.copyWith(
@@ -320,5 +293,4 @@ class _OutlinedTextFieldWidgetState extends State<FcTextField> {
       ),
     );
   }
-
 }

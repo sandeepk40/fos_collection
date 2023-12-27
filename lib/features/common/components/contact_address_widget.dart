@@ -3,21 +3,22 @@ import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
-import "package:flutter_bloc/flutter_bloc.dart";
 
-import "../../../../../../core/constants/app_strings.dart";
-import "../../../../../allocated_accounts/allocated_accounts_constants.dart";
-import "../../../../../common/account/domain/entities/contact_address_entity.dart";
-import "../../../domain/entities/record_ptp_enums.dart";
-import "../../bloc/record_ptp_bloc.dart";
-import "fc_contact_address_widget.dart";
-import "fc_text_field_widget.dart";
+import "../../../core/constants/app_strings.dart";
+import "../../allocated_accounts/allocated_accounts_constants.dart";
+import "../account/domain/entities/contact_address_entity.dart";
+import 'fc_text_field_widget.dart';
+import "contact_address_list_widget.dart";
 
 class ContactAddressWidget extends StatelessWidget {
   ContactAddressWidget(
-      {super.key, this.addressEntity, this.contactAddressText});
+      {super.key,
+      this.addressEntity,
+      this.contactAddressText,
+      required this.onSelectedContactAddress});
   final List<AddressEntity>? addressEntity;
   final String? contactAddressText;
+  final Function(int selectedIndex) onSelectedContactAddress;
 
   @override
   Widget build(BuildContext context) {
@@ -57,15 +58,10 @@ class ContactAddressWidget extends StatelessWidget {
       isScrollControlled: true,
       context: buildContext,
       builder: (context) {
-        return FcContactAddressWidget(
+        return ContactAddressListWidget(
           listAddressEntity: listAdressEntity,
           onTapAddressItem: (selectedIndex) {
-            buildContext.read<RecordPtpBloc>().add(
-                  RecordPtpFieldChangeEvent(
-                    selectField: RecordPtpFieldSelect.address,
-                    selectedAddressIndex: selectedIndex,
-                  ),
-                );
+            onSelectedContactAddress(selectedIndex);
           },
         );
       },

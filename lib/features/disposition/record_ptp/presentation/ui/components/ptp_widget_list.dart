@@ -2,8 +2,8 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../domain/entities/record_ptp_enums.dart";
 import "add_comment_widget.dart";
-import "contact_address_widget.dart";
-import '../../../../../common/components/contact_numbers_widget.dart';
+import "../../../../../common/components/contact_address_widget.dart";
+import "../../../../../common/components/contact_numbers_widget.dart";
 import "death_certificate_image_widget.dart";
 import "followup_date_calendar_widget.dart";
 import "have_you_seen_fir_copy_widget.dart";
@@ -66,6 +66,14 @@ class PTPWidgetList extends StatelessWidget {
           widgetList.add(ContactAddressWidget(
             addressEntity: state.allocatedAccountEntity?.addressEntity,
             contactAddressText: state.contactAddressText,
+            onSelectedContactAddress: (selectedIndex){
+              BlocProvider.of<RecordPtpBloc>(context).add(
+                RecordPtpFieldChangeEvent(
+                  selectField: RecordPtpFieldSelect.address,
+                  selectedAddressIndex: selectedIndex,
+                ),
+              );
+            },
           ));
           break;
         case PTPMoMFields.addComment:

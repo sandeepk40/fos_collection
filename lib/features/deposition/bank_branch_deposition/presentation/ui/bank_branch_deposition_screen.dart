@@ -60,8 +60,6 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
     "HDFC - CA - 57500000466621",
     "SBI - CA - 57500000466120"
   ];
-  final List<XFile> selectedAcknowledgementSlipImages = [];
-  late String selectedPlaceOfDeposit = "";
 
   @override
   void dispose() {
@@ -138,6 +136,13 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
           }
         },
         builder: (context, state) {
+          List<XFile> selectedAcknowledgementSlipImages = [];
+          if (state.bankBranchDepositionEntity
+                  ?.selectedAcknowledgmentSlipImage !=
+              null) {
+            selectedAcknowledgementSlipImages.add(state
+                .bankBranchDepositionEntity!.selectedAcknowledgmentSlipImage!);
+          }
           return Column(
             children: [
               Expanded(
@@ -207,12 +212,19 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                               PlaceOfDepositType.bank) ...[
                             DropdownWidget(
                               dropdownItems: bankAccountList,
-                              selectedItem: bankAccountList.first,
+                              selectedItem:
+                                  state.bankBranchDepositionEntity?.bankName ??
+                                      "",
                               labelText: kBankAccount,
                               jsonKey: "FC_BankAccount",
                               isEditable: true,
                               isRemoveFloatingOverlay: true,
-                              onDropDownSelection: (String? selection) {},
+                              onDropDownSelection: (String? selectionValue) {
+                                BlocProvider.of<BankBranchDepositionBloc>(
+                                        context)
+                                    .add(
+                                        SelectBankAccountEvent(selectionValue));
+                              },
                               isMandatory: true,
                             ),
                             const SizedBox(height: Constants.kSize12),

@@ -30,6 +30,7 @@ class BankBranchDepositionBloc
     on<SelectAcknowledgmentSlipEvent>(_selectAcknowledgmentSlipEvent);
     on<SelectBankBranchAndCodeEvent>(_selectBankBranchAndCode);
     on<SubmitBankBranchDeposition>(_submitBankBranchDeposition);
+    on<SelectBankAccountEvent>(_selectBankAccount);
 
     this.bankBranchDepositionRepository = bankBranchDepositionRepository ??
         BankBranchDepositionRepositoryImpl(
@@ -47,6 +48,17 @@ class BankBranchDepositionBloc
       bankBranchDepositionEntity.bankName = null;
       bankBranchDepositionEntity.selectedAcknowledgmentSlipImage = null;
     }
+    emit(state.copyWith(
+      key: UniqueKey(),
+      isSubmitEnable: _validateData(),
+      bankBranchDepositionEntity: bankBranchDepositionEntity,
+    ));
+  }
+
+  FutureOr<void> _selectBankAccount(
+      SelectBankAccountEvent event, Emitter<BankBranchDepositionState> emit) {
+    bankBranchDepositionEntity.bankName = event.bankAccount;
+
     emit(state.copyWith(
       key: UniqueKey(),
       isSubmitEnable: _validateData(),
@@ -72,13 +84,13 @@ class BankBranchDepositionBloc
   FutureOr<void> _selectAcknowledgmentSlipEvent(
       SelectAcknowledgmentSlipEvent event,
       Emitter<BankBranchDepositionState> emit) {
+    bankBranchDepositionEntity.selectedAcknowledgmentSlipImage =
+        event.selectedAcknowledgmentSlipImage;
+
     emit(state.copyWith(
-      key: UniqueKey(),
-      isSubmitEnable: _validateData(),
-      bankBranchDepositionEntity: bankBranchDepositionEntity.copyWith(
-        selectedAcknowledgmentSlipImage: event.selectedAcknowledgmentSlipImage,
-      ),
-    ));
+        key: UniqueKey(),
+        isSubmitEnable: _validateData(),
+        bankBranchDepositionEntity: bankBranchDepositionEntity));
   }
 
   FutureOr<void> _getInitialDetails(

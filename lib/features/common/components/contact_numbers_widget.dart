@@ -3,15 +3,11 @@ import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
-import "package:flutter_bloc/flutter_bloc.dart";
-
-import '../../../core/constants/app_strings.dart';
-import '../../../core/entity/contact_number_entity.dart';
-import '../../allocated_accounts/allocated_accounts_constants.dart';
-import '../../disposition/record_ptp/domain/entities/record_ptp_enums.dart';
-import '../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart';
-import '../../disposition/record_ptp/presentation/ui/components/fc_contact_mobile_widget.dart';
-import '../../disposition/record_ptp/presentation/ui/components/fc_text_field_widget.dart';
+import "../../../core/constants/app_strings.dart";
+import "../../../core/entity/contact_number_entity.dart";
+import "../../allocated_accounts/allocated_accounts_constants.dart";
+import "contact_number_list_widget.dart";
+import "fc_text_field_widget.dart";
 
 class ContactNumbersWidget extends StatelessWidget {
   ContactNumbersWidget(
@@ -63,7 +59,7 @@ class ContactNumbersWidget extends StatelessWidget {
       isScrollControlled: true,
       context: buildContext,
       builder: (context) {
-        return FcContactMobileWidget(
+        return ContactNumberListWidget(
           listContactEntity: listContactsEntity,
           onTapContactItem: (contactNumberEntity, index) {
             onSelectedContactNumber(index);

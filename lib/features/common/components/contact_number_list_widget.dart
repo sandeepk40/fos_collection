@@ -4,17 +4,17 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
-import "../../../../../../core/constants/app_colors.dart";
-import "../../../../../../core/constants/app_strings.dart";
-import "../../../../../../core/entity/contact_number_entity.dart";
-import "fc_contact_details_widget.dart";
+import '../../../core/constants/app_colors.dart';
+import '../../../core/constants/app_strings.dart';
+import '../../../core/entity/contact_number_entity.dart';
+import '../../disposition/record_ptp/presentation/ui/components/fc_contact_details_widget.dart';
 
-class FcContactMobileWidget extends StatelessWidget {
+class ContactNumberListWidget extends StatelessWidget {
   final List<ContactNumberEntity>? listContactEntity;
   final Function(ContactNumberEntity contactNumberEntity, int selectedIndex)?
       onTapContactItem;
 
-  const FcContactMobileWidget(
+  const ContactNumberListWidget(
       {super.key,
       required this.listContactEntity,
       required this.onTapContactItem});
@@ -72,13 +72,13 @@ class FcContactMobileWidget extends StatelessWidget {
                 itemBuilder: (context, index) {
                   return GestureDetector(
                       onTap: () {
-                        _onTapConatct(index, context);
+                        _onContactNumberTap(index, context);
                       },
                       child: FcContactDetailsWidget(
                         itemIndex: index,
                         contactEntity: listContactEntity![index],
                         onClickIcon: (index) {
-                          _onTapConatct(index, context);
+                          _onContactNumberTap(index, context);
                         },
                       ));
                 },
@@ -93,7 +93,7 @@ class FcContactMobileWidget extends StatelessWidget {
     );
   }
 
-  void _onTapConatct(int index, BuildContext buildContext) {
+  void _onContactNumberTap(int index, BuildContext buildContext) {
     onTapContactItem?.call(listContactEntity![index], index);
     Navigator.of(buildContext).pop();
   }

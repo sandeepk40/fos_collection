@@ -45,18 +45,19 @@ class PaymentOutboundSyncEventImpl implements PaymentOutboundSyncEvent {
         return;
       }
 
-      String? receiptNo;
-      final Result receiptNoResult = await masterRepository.getReceiptNumbers(
-          accountType: dbModel.loanAccountType);
-      if (receiptNoResult is Success<String>) {
-        receiptNo = receiptNoResult.data;
-      }
-      if (receiptNo == null || receiptNo.isEmpty) {
-        return;
-      }
+      // String? receiptNo;
+      // final Result receiptNoResult = await masterRepository.getReceiptNumbers(
+      //     accountType: dbModel.loanAccountType);
+      // if (receiptNoResult is Success<String>) {
+      //   receiptNo = receiptNoResult.data;
+      // }
+      // if (receiptNo == null || receiptNo.isEmpty) {
+      //   return;
+      // }
 
       final Result result = await _collectPayment(
-          idempotentId: idempotentId, receiptNo: receiptNo, dbModel: dbModel);
+          idempotentId: idempotentId,
+          dbModel: dbModel); //, receiptNo: receiptNo
       if (result is Success<CollectPaymentResponseModel>) {
         // Success handling: delete record that had been successful synced.
         // _dbSource.deletePtpRecord(dbModel: dbModel);
@@ -64,7 +65,8 @@ class PaymentOutboundSyncEventImpl implements PaymentOutboundSyncEvent {
           id: id,
           syncStatus: DatabaseConstants.completed,
         );
-        await dbSource.updateReceiptNoToAssigned(receiptNo: receiptNo);
+        // await dbSource.updateReceiptNoToAssigned(
+        //     receiptNo: dbModel.receiptNo ?? "");
       } else if (result is Fail) {
         if (result.errorCode == "error") {
           // should be "error", not "interceptor error" or "ERROR"
@@ -97,13 +99,13 @@ class PaymentOutboundSyncEventImpl implements PaymentOutboundSyncEvent {
 
   Future<Result<CollectPaymentResponseModel>> _collectPayment({
     required int idempotentId,
-    required String receiptNo,
+    // required String receiptNo,
     required CollectPaymentDB dbModel,
   }) async {
     // Database to entity model mapper
     var requestBody =
         await CollectPaymentRequestMapper(fileHandler: fileHandler)
-            .toJsonFromOffline(dbModel: dbModel, receiptNo: receiptNo);
+            .toJsonFromOffline(dbModel: dbModel); //, receiptNo: receiptNo
     try {
       CollectPaymentResponseModel response = await paymentApi.submitPayment(
           idempotencyId: idempotentId, requestValues: requestBody);

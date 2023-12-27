@@ -11,6 +11,7 @@ import "../../../../../core/collection_enums.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/app_route.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
@@ -55,6 +56,8 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                   case 0:
                     collectionGlobalNavigatorKey.currentState?.push(
                       MaterialPageRoute(
+                        settings:
+                            RouteSettings(name: AppRouteNames.viewPayInSlip),
                         builder: (context) {
                           return BlocProvider(
                             create: (context) =>
@@ -126,13 +129,18 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                     },
                     onSecondaryButtonClick: () {
                       Navigator.pop(context);
-                      collectionGlobalNavigatorKey.currentState
-                          ?.push(MaterialPageRoute(builder: (context) {
-                        return BlocProvider(
-                          create: (context) => ViewPayInSlipBloc(),
-                          child: ViewPayInSlipScreen(),
-                        );
-                      }));
+                      collectionGlobalNavigatorKey.currentState?.push(
+                        MaterialPageRoute(
+                          settings:
+                              RouteSettings(name: AppRouteNames.viewPayInSlip),
+                          builder: (context) {
+                            return BlocProvider(
+                              create: (context) => ViewPayInSlipBloc(),
+                              child: ViewPayInSlipScreen(),
+                            );
+                          },
+                        ),
+                      );
                     },
                     secondaryButtonTitle: kDepositPayInSlip,
                     title: state.createPayInSlipEntity?.message ?? "",

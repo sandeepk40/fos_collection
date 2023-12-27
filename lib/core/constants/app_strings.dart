@@ -524,6 +524,7 @@ const String kPayInSlipAmount = "Pay-In slip amount.";
 const String kTotalNumberOfReceipts = "Total no. of receipts";
 const String kPlaceOfDeposit = "Place of Deposit";
 const String kMFFSLBranch = "MMFSL Branch";
+const String kMFFSL = "MMFSL";
 const String kBankAccount = "Bank account";
 const String kAcknowledgementSlip = "Acknowledgment slip";
 const String kEnsureAmountAndSlipIsCorrectInfo =
@@ -533,3 +534,5 @@ const String kAcknowledgementSlipTooltip =
 const String kOutboundSynchronizationInProgressMsg =
     "Outbound synchronization is in progress...";
 const String kSelectBranch = "Select Branch";
+const String kSubmitBankDeposition =
+    "Details updated successfully for cashier acknowledgement";

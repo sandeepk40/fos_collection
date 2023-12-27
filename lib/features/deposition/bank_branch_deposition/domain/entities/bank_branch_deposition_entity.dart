@@ -4,10 +4,12 @@ import "package:image_picker/image_picker.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/utils/common_utils.dart";
 import "../../../unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
 import "../../data/model/bank_branch_deposition_request_model.dart";
 import "../../data/model/user_mapped_bank_response_model.dart";
 import "../../presentation/bloc/bank_branch_deposition_bloc.dart";
+import "mapped_bank_detail_entity.dart";
 
 class BankBranchDepositionEntity with EquatableMixin {
   BankBranchDepositionEntity({
@@ -15,7 +17,6 @@ class BankBranchDepositionEntity with EquatableMixin {
     required this.payInSlipAmount,
     required this.totalNoOfReceipts,
     required this.paymentMode,
-    this.bankName,
     this.bankBranch,
     this.bankBranchCode,
     this.placeOfDepositType,
@@ -23,13 +24,14 @@ class BankBranchDepositionEntity with EquatableMixin {
     this.listBankBranchAndCode,
     this.selectedAcknowledgmentSlipImage,
     this.receiptDetails,
+    this.listBankDetails,
+    this.selectedBankDetail,
   });
 
   final String payInSlipNo;
   final double payInSlipAmount;
   final int totalNoOfReceipts;
   final String paymentMode;
-  String? bankName;
   String? bankBranch;
   String? bankBranchCode;
   PlaceOfDepositType? placeOfDepositType;
@@ -37,13 +39,14 @@ class BankBranchDepositionEntity with EquatableMixin {
   List<String>? listBankBranchAndCode;
   XFile? selectedAcknowledgmentSlipImage;
   List<ReceiptDataEntity>? receiptDetails;
+  List<MappedBankDetailEntity>? listBankDetails;
+  MappedBankDetailEntity? selectedBankDetail;
 
   BankBranchDepositionEntity copyWith({
     String? payInSlipNo,
     double? payInSlipAmount,
     int? totalNoOfReceipts,
     String? paymentMode,
-    String? bankName,
     String? bankBranch,
     String? bankBranchCode,
     PlaceOfDepositType? placeOfDepositType,
@@ -51,13 +54,14 @@ class BankBranchDepositionEntity with EquatableMixin {
     List<String>? listBankBranchAndCode,
     XFile? selectedAcknowledgmentSlipImage,
     List<ReceiptDataEntity>? receiptDetails,
+    List<MappedBankDetailEntity>? listBankDetails,
+    MappedBankDetailEntity? selectedBankDetail,
   }) {
     return BankBranchDepositionEntity(
       payInSlipNo: payInSlipNo ?? this.payInSlipNo,
       payInSlipAmount: payInSlipAmount ?? this.payInSlipAmount,
       totalNoOfReceipts: totalNoOfReceipts ?? this.totalNoOfReceipts,
       paymentMode: paymentMode ?? this.paymentMode,
-      bankName: bankName ?? this.bankName,
       bankBranch: bankBranch ?? this.bankBranch,
       bankBranchCode: bankBranchCode ?? this.bankBranchCode,
       listBankMasterDB: listBankMasterDB ?? this.listBankMasterDB,
@@ -67,6 +71,8 @@ class BankBranchDepositionEntity with EquatableMixin {
       selectedAcknowledgmentSlipImage: selectedAcknowledgmentSlipImage ??
           this.selectedAcknowledgmentSlipImage,
       receiptDetails: receiptDetails ?? this.receiptDetails,
+      listBankDetails: listBankDetails ?? this.listBankDetails,
+      selectedBankDetail: selectedBankDetail ?? this.selectedBankDetail,
     );
   }
 
@@ -78,13 +84,16 @@ class BankBranchDepositionEntity with EquatableMixin {
     requestModel.totalNoOfReceipts = totalNoOfReceipts;
     requestModel.paymentMode = paymentMode.toUpperCase();
     if (placeOfDepositType == PlaceOfDepositType.bank) {
-      requestModel.bankAccount = bankName;
+      requestModel.tcCode = selectedBankDetail?.tcCode;
+      requestModel.bankCode = selectedBankDetail?.branchKey;
+      requestModel.acknowledgementSlip =
+          CommonUtils.getImageToBase64(selectedAcknowledgmentSlipImage);
     } else if (placeOfDepositType == PlaceOfDepositType.mmfslBranch) {
       requestModel.branchName = bankBranch;
       requestModel.branchCode = bankBranchCode;
     }
     requestModel.placeOfDeposit =
-        placeOfDepositType == PlaceOfDepositType.bank ? "Bank" : "MMFSL";
+        placeOfDepositType == PlaceOfDepositType.bank ? kBank : kMMFSL;
     requestModel.custName = loggedInUserName;
     requestModel.latitude = "121.23";
     requestModel.longitude = "123.11";
@@ -145,6 +154,8 @@ class BankBranchDepositionEntity with EquatableMixin {
         placeOfDepositType,
         listBankBranchAndCode,
         selectedAcknowledgmentSlipImage,
-        receiptDetails
+        receiptDetails,
+        listBankDetails,
+        selectedBankDetail,
       ];
 }

@@ -4,6 +4,7 @@ enum BankBranchDepositionStateStatus {
   initial,
   loading,
   submitDepositionSuccess,
+  loaded,
   failure,
 }
 

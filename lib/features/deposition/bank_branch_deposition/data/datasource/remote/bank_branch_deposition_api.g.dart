@@ -61,7 +61,7 @@ class _BankBranchDepositionApi implements BankBranchDepositionApi {
     )
             .compose(
               _dio.options,
-              'user/accountmapping',
+              'users/userBankDetails',
               queryParameters: queryParameters,
               data: _data,
             )

@@ -16,6 +16,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:image_picker/image_picker.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/app_route.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../disposition/record_ptp/presentation/ui/components/image_capture_component.dart";
@@ -57,12 +58,6 @@ class BankBranchDepositionView extends StatefulWidget {
 class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
   TextEditingController mmfslBranchTextEditingController =
       TextEditingController();
-
-  final List<String> bankAccountList = [
-    "HDFC - CA - 57500000466620",
-    "HDFC - CA - 57500000466621",
-    "SBI - CA - 57500000466120"
-  ];
 
   @override
   void dispose() {
@@ -126,13 +121,23 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                     isCloseButtonVisible: true,
                     onCloseButtonClick: () {
                       Navigator.pop(context);
+                      collectionGlobalNavigatorKey.currentState
+                          ?.popUntil((route) {
+                        return route.settings.name ==
+                                AppRouteNames.viewPayInSlip ||
+                            route.isFirst;
+                      });
                     },
                     onPrimaryButtonClick: () {
-                      //TODO: on click of deposite pay in slip
                       Navigator.pop(context);
+                      collectionGlobalNavigatorKey.currentState
+                          ?.popUntil((route) {
+                        return route.settings.name ==
+                                AppRouteNames.viewPayInSlip ||
+                            route.isFirst;
+                      });
                     },
-                    title:
-                        "Details updated successfully for cashier acknowledgement",
+                    title: kSubmitBankDeposition,
                   );
                 },
                 barrierDismissible: true,
@@ -220,10 +225,16 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                                         ?.placeOfDepositType ==
                                     PlaceOfDepositType.bank) ...[
                                   DropdownWidget(
-                                    dropdownItems: bankAccountList,
+                                    dropdownItems: state
+                                            .bankBranchDepositionEntity
+                                            ?.listBankDetails
+                                            ?.map((e) => e.branchName ?? "")
+                                            .toList() ??
+                                        [],
                                     selectedItem: state
                                             .bankBranchDepositionEntity
-                                            ?.bankName ??
+                                            ?.selectedBankDetail
+                                            ?.branchName ??
                                         "",
                                     labelText: kBankAccount,
                                     jsonKey: "FC_BankAccount",

@@ -16,6 +16,6 @@ abstract class BankBranchDepositionApi {
     @Body() required Map<String, dynamic> requestValues,
   });
 
-  @GET("user/accountmapping")
+  @GET("users/userBankDetails")
   Future<UserMappedBankResponseModel> getBankListMappedToUser();
 }

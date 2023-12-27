@@ -12,25 +12,30 @@ class BankBranchDepositionRequestModel {
   String? placeOfDeposit;
   String? branchName;
   String? branchCode;
-  String? bankAccount;
+  String? tcCode;
+  int? bankCode;
   String? longitude;
   String? latitude;
   String? custName;
   List<ReceiptDetailsRequestModel>? receiptDetails;
+  String? acknowledgementSlip;
 
-  BankBranchDepositionRequestModel(
-      {this.pisNumber,
-      this.pisAmount,
-      this.totalNoOfReceipts,
-      this.paymentMode,
-      this.placeOfDeposit,
-      this.branchName,
-      this.branchCode,
-      this.bankAccount,
-      this.longitude,
-      this.latitude,
-      this.custName,
-      this.receiptDetails});
+  BankBranchDepositionRequestModel({
+    this.pisNumber,
+    this.pisAmount,
+    this.totalNoOfReceipts,
+    this.paymentMode,
+    this.placeOfDeposit,
+    this.branchName,
+    this.branchCode,
+    this.tcCode,
+    this.bankCode,
+    this.longitude,
+    this.latitude,
+    this.custName,
+    this.receiptDetails,
+    this.acknowledgementSlip,
+  });
 
   factory BankBranchDepositionRequestModel.fromJson(
           Map<String, dynamic> json) =>

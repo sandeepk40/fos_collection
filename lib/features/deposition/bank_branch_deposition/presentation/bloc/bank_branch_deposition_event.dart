@@ -34,10 +34,11 @@ class SelectBankBranchAndCodeEvent extends BankBranchDepositionEvent {
 
   SelectBankBranchAndCodeEvent(this.index);
 }
-class SelectBankAccountEvent extends BankBranchDepositionEvent {
-  final String? bankAccount;
 
-  SelectBankAccountEvent(this.bankAccount);
+class SelectBankAccountEvent extends BankBranchDepositionEvent {
+  final String? selectedBranchName;
+
+  SelectBankAccountEvent(this.selectedBranchName);
 }
 
 class ClearBankBranchAndCodeEvent extends BankBranchDepositionEvent {}

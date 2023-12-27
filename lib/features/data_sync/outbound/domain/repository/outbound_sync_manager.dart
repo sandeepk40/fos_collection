@@ -1,3 +1,3 @@
 abstract class OutboundSyncManager {
-  Future<void> execute();
+  Future<bool> execute();
 }

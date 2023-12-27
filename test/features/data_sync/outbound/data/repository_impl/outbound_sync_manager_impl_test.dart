@@ -1,0 +1,74 @@
+import "package:fos_collection/core/constants/app_constants.dart";
+import "package:fos_collection/features/data_sync/outbound/data/datasource/outbound_sync_event_db_source_impl.dart";
+import "package:fos_collection/features/data_sync/outbound/data/models/outbound_sync_event_db.dart";
+import "package:fos_collection/features/data_sync/outbound/data/repository_impl/outbound_sync_manager_impl.dart";
+import "package:fos_collection/features/data_sync/outbound/domain/repository/outbound_sync_event.dart";
+import "package:fos_collection/features/data_sync/outbound/domain/repository/outbound_sync_manager.dart";
+import "package:test/test.dart";
+import "package:mocktail/mocktail.dart";
+
+class MockPtpOutboundSyncEvent extends Mock implements PtpOutboundSyncEvent {}
+
+class MockPaymentOutboundSyncEvent extends Mock
+    implements PaymentOutboundSyncEvent {}
+
+class MockOutboundSyncEventDBSource extends Mock
+    implements OutboundSyncEventDBSource {}
+
+void main() {
+  late OutboundSyncManager manager;
+  late MockPtpOutboundSyncEvent mockPtpSyncEvent;
+  late MockPaymentOutboundSyncEvent mockPaymentSyncEvent;
+  late MockOutboundSyncEventDBSource mockDBSource;
+
+  setUp(() {
+    mockPtpSyncEvent = MockPtpOutboundSyncEvent();
+    mockPaymentSyncEvent = MockPaymentOutboundSyncEvent();
+    mockDBSource = MockOutboundSyncEventDBSource();
+    manager = OutboundSyncManagerImpl(
+        ptpOutboundSyncEvent: mockPtpSyncEvent,
+        paymentOutboundSyncEvent: mockPaymentSyncEvent,
+        dbSource: mockDBSource);
+  });
+
+  test("n numbers operation execute parallel", () async {
+    //given
+    List<OutboundSyncEventDB> events = [
+      OutboundSyncEventDB(
+          "1", DatabaseConstants.ptp, DatabaseConstants.created),
+      OutboundSyncEventDB(
+          "2", DatabaseConstants.ptp, DatabaseConstants.created),
+      OutboundSyncEventDB(
+          "3", DatabaseConstants.ptp, DatabaseConstants.created),
+      OutboundSyncEventDB(
+          "4", DatabaseConstants.payment, DatabaseConstants.created),
+      OutboundSyncEventDB(
+          "5", DatabaseConstants.payment, DatabaseConstants.created),
+      OutboundSyncEventDB(
+          "6", DatabaseConstants.payment, DatabaseConstants.created),
+    ];
+    when(() => mockDBSource.getPendingSyncEvents()).thenAnswer((_) => events);
+    when(() => mockPtpSyncEvent.execute(id: "1"))
+        .thenAnswer((_) => Future.value());
+    when(() => mockPtpSyncEvent.execute(id: "2"))
+        .thenAnswer((_) => Future.value());
+    when(() => mockPtpSyncEvent.execute(id: "3"))
+        .thenAnswer((_) => Future.value());
+    when(() => mockPaymentSyncEvent.execute(id: "4"))
+        .thenAnswer((_) => Future.value());
+    when(() => mockPaymentSyncEvent.execute(id: "5"))
+        .thenAnswer((_) => Future.value());
+    when(() => mockPaymentSyncEvent.execute(id: "6"))
+        .thenAnswer((_) => Future.value());
+    //act
+    bool isCompleted = await manager.execute();
+    //expect
+    verify(() => mockPtpSyncEvent.execute(id: "1"));
+    verify(() => mockPtpSyncEvent.execute(id: "2"));
+    verify(() => mockPtpSyncEvent.execute(id: "3"));
+    verify(() => mockPaymentSyncEvent.execute(id: "4"));
+    verify(() => mockPaymentSyncEvent.execute(id: "5"));
+    verify(() => mockPaymentSyncEvent.execute(id: "6"));
+    expect(isCompleted, true);
+  });
+}

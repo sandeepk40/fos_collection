@@ -241,6 +241,7 @@ class _DenominationRowState extends State<_DenominationRow> {
         labelText: kAmount,
         textEditingController: totalAmountController,
         editEnabled: false,
+        prefixText: kRupees,
       ),
       SizedBox(
         height: Constants.kSize80,

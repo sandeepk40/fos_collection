@@ -1,8 +1,11 @@
+import "dart:io";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_colors.dart";
+import "package:dls/widgets/more_utilities/utilities_grid.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
+import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/components/bottom_navigation_bar.dart";
@@ -10,9 +13,9 @@ import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/section_container.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
-import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../deposition/unbatched_deposition/presentation/bloc/deposition_bloc.dart";
 import "../../../../deposition/unbatched_deposition/presentation/ui/unbatched_deposition_screen.dart";
+import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../hpa_search/presentation/bloc/hpa_search_bloc.dart";
 import "../../../../hpa_search/presentation/ui/hpa_search_screen.dart";
 import "../../../../more/presentation/ui/more_screen.dart";
@@ -37,6 +40,7 @@ class _CollectionBottomNavigationViewState
   late TabController _tabController;
   final _currentPageNotifier = ValueNotifier<int>(0);
   late double screenSizeWidth;
+  int previousTabIndex = 0;
 
   @override
   void initState() {
@@ -44,7 +48,6 @@ class _CollectionBottomNavigationViewState
     context.read<CollectionDashboardBloc>().add(TabChangeEvent(tabIndex: 0));
     _tabController = TabController(
         length: 5, vsync: this, initialIndex: _currentPageNotifier.value);
-    context.read<CollectionDashboardBloc>().add(StartAccountSyncEvent());
   }
 
   List<BottomNavigationBarItem> bottomList = <BottomNavigationBarItem>[
@@ -98,9 +101,10 @@ class _CollectionBottomNavigationViewState
     screenSizeWidth = MediaQuery.of(context).size.width;
     return BlocConsumer<CollectionDashboardBloc, CollectionDashboardDataState>(
       listener: (context, state) {
-        if (state.toastMessage?.isNotEmpty ?? false) {
-          context.showSnackBarView(state.toastMessage ?? "");
-        }
+        /*if (state.tabIndex == 4) {
+          _currentPageNotifier.value = 4;
+          showMoreUtilities();
+        }*/
       },
       builder: (context, state) {
         return Stack(
@@ -140,10 +144,7 @@ class _CollectionBottomNavigationViewState
                       child: UnBatchedDepositionScreen(),
                     ),
                   ),
-                  SectionContainer(
-                    navigatorKey: moreNavigatorKey,
-                    childWidget: MoreScreen(),
-                  ),
+                  Scaffold(),
                 ],
               ),
               bottomNavigationBar: ValueListenableBuilder(
@@ -164,6 +165,12 @@ class _CollectionBottomNavigationViewState
                                 index == 3) {
                               return;
                             }
+
+                            if(index == 4) {
+                              showMoreUtilities();
+                            }
+
+                            previousTabIndex = _currentPageNotifier.value;
                             _currentPageNotifier.value = index;
                             _tabController.animateTo(index);
                           },
@@ -198,6 +205,116 @@ class _CollectionBottomNavigationViewState
           ],
         );
       },
+    );
+  }
+
+  void showMoreUtilities() {
+    showModalBottomSheet(
+      useRootNavigator: true,
+      enableDrag: false,
+      constraints: BoxConstraints(
+        maxHeight: Platform.isAndroid
+            ? MediaQuery.of(context).size.height > Constants.kMinHeightMobile
+                ? Constants.kSiz350
+                : Constants.kSize280
+            : MediaQuery.of(context).size.height > Constants.kMinHeightMobile
+                ? Constants.kSiz380
+                : Constants.kSiz340,
+        minHeight: Platform.isAndroid
+            ? MediaQuery.of(context).size.height > Constants.kMinHeightMobile
+                ? Constants.kSiz350
+                : Constants.kSize280
+            : MediaQuery.of(context).size.height > Constants.kMinHeightMobile
+                ? Constants.kSiz380
+                : Constants.kSiz340,
+      ),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(Constants.kBorderRadius16),
+          topRight: Radius.circular(Constants.kBorderRadius16),
+        ),
+      ),
+      builder: (context) => ClipRRect(
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(Constants.kSize16),
+          topRight: Radius.circular(Constants.kSize16),
+        ),
+        child: Container(
+          margin: EdgeInsets.only(bottom: 80),
+          decoration: BoxDecoration(
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(Constants.kBorderOpacity01),
+                blurRadius: Constants.kBorderRadius4,
+                offset: Offset(Constants.kElevation0, -Constants.kSize2),
+              ),
+            ],
+            color: context.getColor(AppColor.primary_white),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              vertical: Constants.kPadding10,
+              horizontal: Constants.kPadding28,
+            ),
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      kUtilities,
+                      style: AppFonts.georamaRegular20
+                          .copyWith(fontWeight: FontWeight.w600),
+                    ),
+                    IconButton(
+                      onPressed: () {
+                       /* context
+                            .read<CollectionDashboardBloc>()
+                            .add(TabChangeEvent(tabIndex: previousTabIndex));*/
+                        _currentPageNotifier.value = previousTabIndex;
+                        Navigator.pop(context);
+                        _tabController.animateTo(previousTabIndex);
+                      },
+                      icon: Icon(
+                        Icons.clear,
+                        size: Constants.kSize28,
+                        color: context.getColor(AppColor.primary_black),
+                      ),
+                    )
+                  ],
+                ),
+                const SizedBox(
+                  height: Constants.kSize4,
+                ),
+                Expanded(
+                  child: UtilitiesGrid(
+                    gridFirstTitle: [kRaiseATicket, kUploadDebug, kLogout],
+                    gridOneIconList: [
+                      Icons.support_agent,
+                      Icons.file_upload_outlined,
+                      Icons.power_settings_new
+                    ],
+                    onTap: (index) {
+                      switch (index) {
+                        case 0:
+                          {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) =>
+                                      const RaiseATicketScreen()),
+                            );
+                          }
+                      }
+                    },
+                  ),
+                )
+              ],
+            ),
+          ),
+        ),
+      ),
+      context: context,
     );
   }
 

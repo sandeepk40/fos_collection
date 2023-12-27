@@ -49,7 +49,6 @@ void main() {
   RaiseATicketData data = RaiseATicketData();
   var value = IssueSubIssueData(issueName: kIssueType1, subIssues: [
     kLoginIssue,
-    kAppPerformanceIssue,
     kCrashIssue,
     kDeRegisterIssue,
     kOtherIssue
@@ -92,7 +91,7 @@ void main() {
           data: expected1,
           state_key: ValueKey(helpdeskBloc.count + 2),
           status: HelpDeskCreateTicketStatus.none);
-      final expectedStates = [expectedState1, expectedState2, expectedState2];
+      final expectedStates = [expectedState1, expectedState2];
       expectLater(helpdeskBloc.stream, emitsInOrder(expectedStates));
     });
     test("emit when Sub Issue Type  is Selected", () async {

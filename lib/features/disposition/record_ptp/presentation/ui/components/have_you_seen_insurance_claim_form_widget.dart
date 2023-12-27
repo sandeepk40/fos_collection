@@ -4,6 +4,7 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:image_picker/image_picker.dart";
 
 import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../../core/constants/app_strings.dart";
@@ -13,9 +14,12 @@ import "insurance_claim_form_image_widget.dart";
 import "mode_of_contact_widget.dart";
 
 class HaveYouSeenInsuranceClaimFormWidget extends StatelessWidget {
-  const HaveYouSeenInsuranceClaimFormWidget({super.key, required this.state});
-
-  final RecordPtpDataState state;
+  const HaveYouSeenInsuranceClaimFormWidget(
+      {super.key,
+      required this.selectedInsuranceClaimFormImages,
+      this.selectedSeenInsuranceClaimOption});
+  final String? selectedSeenInsuranceClaimOption;
+  final List<XFile> selectedInsuranceClaimFormImages;
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +40,7 @@ class HaveYouSeenInsuranceClaimFormWidget extends StatelessWidget {
           titleTextStyle: AppFonts.georamaRegular14,
           isMandatory: true,
           radioOptions: [kYes, kNo],
-          selectedOption: state.selectedSeenInsuranceClaimOption,
+          selectedOption: selectedSeenInsuranceClaimOption,
           onSelected: (selectedValue) {
             context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(
                   selectField: RecordPtpFieldSelect.haveSeenInsuranceClaimForm,
@@ -44,9 +48,9 @@ class HaveYouSeenInsuranceClaimFormWidget extends StatelessWidget {
                 ));
           },
         ),
-        if (state.selectedSeenInsuranceClaimOption == kYes) ...[
+        if (selectedSeenInsuranceClaimOption == kYes) ...[
           InsuranceClaimFormImageWidget(
-            state: state,
+            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
           )
         ],
       ],

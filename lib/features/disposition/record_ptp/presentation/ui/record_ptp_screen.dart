@@ -17,18 +17,12 @@ import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "../../../../../core/collection_enums.dart";
+import "../../../../../core/components/search_widget_component.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/utils/common_utils.dart";
-import "../../../../account_details/data/model/account_details_request_model.dart";
-import "../../../../allocated_accounts/allocated_accounts_constants.dart";
-import "../../../../common/account/domain/entities/contact_address_entity.dart";
-import "../../../../common/ptp_disposition_constants.dart";
 import "../../../../common/soa/component/bloc/soa_bloc.dart";
-import "../../../../data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
-import "../../../../data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "../../../../payment/presentation/bloc/collect_payment_bloc.dart";
 import "../../../../payment/presentation/ui/collect_payment_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
@@ -37,21 +31,12 @@ import "../../domain/entities/record_ptp_enums.dart";
 import "../bloc/payment_link_bloc.dart";
 import "../bloc/payment_link_event.dart";
 import "../bloc/record_ptp_bloc.dart";
-import "components/fc_contact_address_widget.dart";
-import "components/fc_contact_mobile_widget.dart";
 import "components/hpa_number_widget.dart";
-import "components/image_capture_component.dart";
 import "components/mode_of_contact_widget.dart";
-import "components/fc_date_component_widget.dart";
-import "components/fc_time_component_widget.dart";
-import "components/fc_text_field_widget.dart";
 import "components/record_ptp_mom_field_widget.dart";
-import "components/textarea_with_character_count.dart";
 import "package:localization/localization.dart";
 import "payment_link_screen.dart";
 import "view_soa_screen.dart";
-//TODO import "../../record_ptp_constants.dart";
-// import "package:MF_FOS/utilities/global_variables.dart";
 
 class RecordPtpScreen extends StatefulWidget {
   RecordPtpScreen({super.key});
@@ -171,61 +156,49 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                           ),
                           child: Stack(
                             children: [
-                              Wrap(
-                                  // to apply margin in the cross axis of the wrap
-                                  children: [
-                                    HpaNumberWidget(
-                                      key: ValueKey("k_HpaNumberWidget"),
-                                      //TODO - BALA set isHpaEnable in state and use it
-                                      isFromLandingPage: context
-                                          .read<RecordPtpBloc>()
-                                          .isHpaEnable,
-                                      hpaNumber: state.allocatedAccountEntity
-                                              ?.loanAccountNumber ??
-                                          "",
-                                      isSearchHpaNumber: false,
+                              Wrap(children: [
+                                SearchWidgetComponent(
+                                  key: ValueKey(kpaymentHpa),
+                                  hpaNumber: state.allocatedAccountEntity
+                                          ?.loanAccountNumber ??
+                                      "",
+                                  isDisbaleSearch: true,
+                                  label: kHpa,
+                                  isOutLinedSearchBox: true,
+                                ),
+                                if (state.allocatedAccountEntity != null) ...[
+                                  Padding(
+                                    padding: const EdgeInsets.only(
+                                        top: Constants.kPadding20),
+                                    child: ModeOfContactWidget(
+                                      key: ValueKey("k_ModeOfContactWidget"),
+                                      isEnabled: state.isModeOfContactEnable,
+                                      title: kModeOfContact,
+                                      isMandatory: true,
+                                      titleTextStyle: AppFonts.georamaRegular14,
+                                      radioOptions: state.modeOfContact,
+                                      selectedOption: state.selectModeOfContact,
+                                      onSelected: (selectedValue) {
+                                        context
+                                            .read<RecordPtpBloc>()
+                                            .add(RecordPtpFieldChangeEvent(
+                                              selectField: RecordPtpFieldSelect
+                                                  .modeOfContact,
+                                              selectModeOfContact:
+                                                  selectedValue,
+                                            ));
+                                      },
                                     ),
-                                    if (state.allocatedAccountEntity !=
-                                        null) ...[
-                                      Padding(
-                                        padding: const EdgeInsets.only(
-                                            top: Constants.kPadding20),
-                                        child: ModeOfContactWidget(
-                                          key:
-                                              ValueKey("k_ModeOfContactWidget"),
-                                          isEnabled:
-                                              state.isModeOfContactEnable,
-                                          title: kModeOfContact,
-                                          isMandatory: true,
-                                          titleTextStyle:
-                                              AppFonts.georamaRegular14,
-                                          radioOptions: state.modeOfContact,
-                                          selectedOption:
-                                              state.selectModeOfContact,
-                                          onSelected: (selectedValue) {
-                                            context
-                                                .read<RecordPtpBloc>()
-                                                .add(RecordPtpFieldChangeEvent(
-                                                  selectField:
-                                                      RecordPtpFieldSelect
-                                                          .modeOfContact,
-                                                  selectModeOfContact:
-                                                      selectedValue,
-                                                ));
-                                          },
-                                        ),
-                                      ),
-                                    ],
-                                    if (state.selectModeOfContact != null &&
-                                        state.selectModeOfContact!
-                                            .isNotEmpty) ...[
-                                      RecordPtpMomFieldWidget(
-                                        key: ValueKey("k_RecordPtpMomFields"),
-                                        bloc: context.read<RecordPtpBloc>(),
-                                        state: state,
-                                      ),
-                                    ],
-                                  ]),
+                                  ),
+                                ],
+                                if (state.selectModeOfContact != null &&
+                                    state.selectModeOfContact!.isNotEmpty) ...[
+                                  RecordPtpMomFieldWidget(
+                                    key: ValueKey("k_RecordPtpMomFields"),
+                                    state: state,
+                                  ),
+                                ],
+                              ]),
                             ],
                           ),
                         ),
@@ -259,31 +232,25 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                           bottom: Constants.kPadding20),
                       child: BlocBuilder<RecordPtpBloc, RecordPtpDataState>(
                         builder: (context, state) {
-                          bool? isShowSubmit;
-                          String? hpaNo;
+                          bool? isShowSubmit = state.isSubmitEnable;
+                          String? hpaNo =
+                              state.allocatedAccountEntity?.loanAccountNumber;
+                          String? buttonTitle =
+                              CommonUtils.getRecordPTPButtonTitle(
+                                  state.selectDispositionEntity?.name ?? "");
+                          String? disposition =
+                              state.selectDispositionEntity?.name ?? "";
+                          RecordPtpEntity? recordPtpEntity =
+                              context.read<RecordPtpBloc>().recordPtpMomEntity;
                           String? contactNo;
-                          String? buttonTitle;
-                          String? disposition;
-                          RecordPtpEntity? recordPtpEntity;
-                          //TODO - BALA - FIX warning issue
-                          if (state is RecordPtpDataState) {
-                            isShowSubmit = state.isSubmitEnable;
-                            hpaNo = state.hpaNumberEntity?.hpaNumber;
-                            ContactNumberEntity contactNumberEntity;
-                            if (state.contactEntities.length > 0) {
-                              contactNumberEntity = state.contactEntities
-                                  .firstWhere((element) =>
-                                      element.type == kPrimaryNumber);
-                              contactNo = contactNumberEntity.phoneNumber;
-                            }
-
-                            disposition =
-                                state.selectDispositionEntity?.name ?? "";
-                            buttonTitle = CommonUtils.getRecordPTPButtonTitle(
-                                state.selectDispositionEntity?.name ?? "");
-                            recordPtpEntity = context
-                                .read<RecordPtpBloc>()
-                                .recordPtpMomEntity;
+                          if (state.allocatedAccountEntity?.contactNumberList
+                                  ?.isNotEmpty ??
+                              false) {
+                            ContactNumberEntity? contactNumberEntity = state
+                                .allocatedAccountEntity?.contactNumberList
+                                ?.firstWhere((element) =>
+                                    element.type == kPrimaryNumber);
+                            contactNo = contactNumberEntity?.phoneNumber;
                           }
                           return FilledButtonWidget(
                             onButtonPress: isShowSubmit == true
@@ -450,5 +417,3 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
     );
   }
 }
-
-

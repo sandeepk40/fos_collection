@@ -142,20 +142,20 @@ class CommonUtils {
     ];
     if ((state.selectModeOfContact == kVisit &&
             state.selectDispositionEntity?.name == kPromiseToPay &&
-            state.hpaNumberEntity?.contractStatus == kDL) ||
+            state.allocatedAccountEntity?.contractStatus == kDL) ||
         (state.selectModeOfContact == kVisit &&
             state.selectDispositionEntity?.name == kPromiseToPay &&
-            (state.hpaNumberEntity?.repoStatus ==
+            (state.allocatedAccountEntity?.repoStatus ==
                     kRepossessionAndPoliceIntimation ||
-                state.hpaNumberEntity?.repoStatus ==
+                state.allocatedAccountEntity?.repoStatus ==
                     kRepossessionPostIntimationToCustomer ||
-                state.hpaNumberEntity?.repoStatus ==
+                state.allocatedAccountEntity?.repoStatus ==
                     kRepossessionVehicleDisposed ||
-                state.hpaNumberEntity?.repoStatus ==
+                state.allocatedAccountEntity?.repoStatus ==
                     kSurrenderRepossessionAndPoliceIntimation ||
-                state.hpaNumberEntity?.repoStatus ==
+                state.allocatedAccountEntity?.repoStatus ==
                     kSurrenderPostIntimationToCustomer ||
-                state.hpaNumberEntity?.repoStatus ==
+                state.allocatedAccountEntity?.repoStatus ==
                     kSurrenderVehicleDisposed))) {
       uiControls[kPromiseToPay + kVisitText] = [
         kAmount,
@@ -385,11 +385,12 @@ class CommonUtils {
     try {
       return (recordPtpEntity?.allocatedAccountEntity?.currentDemand ?? 0) +
           (recordPtpEntity?.allocatedAccountEntity?.totalOverdue ?? 0) +
-          (recordPtpEntity?.hpaNumberEntity?.aic ?? 0) +
-          (recordPtpEntity?.hpaNumberEntity?.legalCharges ?? 0) +
-          (recordPtpEntity?.hpaNumberEntity?.chequeReturnCharges ?? 0) +
-          (recordPtpEntity?.hpaNumberEntity?.vehicleReleaseCharges ?? 0) +
-          (recordPtpEntity?.hpaNumberEntity?.cashHandlingCharges ?? 0);
+          (recordPtpEntity?.allocatedAccountEntity?.aic ?? 0) +
+          (recordPtpEntity?.allocatedAccountEntity?.legalCharges ?? 0) +
+          (recordPtpEntity?.allocatedAccountEntity?.chequeReturnCharges ?? 0) +
+          (recordPtpEntity?.allocatedAccountEntity?.vehicleReleaseCharges ??
+              0) +
+          (recordPtpEntity?.allocatedAccountEntity?.cashHandlingCharges ?? 0);
     } catch (error) {
       return 0;
     }

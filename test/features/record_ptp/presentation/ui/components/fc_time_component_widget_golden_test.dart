@@ -1,6 +1,6 @@
 import "package:dls/theme/app_theme.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/record_ptp/presentation/ui/components/fc_time_component_widget.dart";
+import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/fc_time_component_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {

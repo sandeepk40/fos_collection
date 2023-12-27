@@ -8,20 +8,16 @@ import "../../bloc/record_ptp_bloc.dart";
 import "textarea_with_character_count.dart";
 
 class AddCommentWidget extends StatelessWidget {
-  AddCommentWidget({super.key, required this.state});
-
-  final RecordPtpDataState state;
-  //TODO - BALA WHY you are initializing TextEditingController its not getting dispose
-  // final TextEditingController addCommentTextController =
-  //     TextEditingController();
+  AddCommentWidget({super.key, this.comments});
+  final String? comments;
 
   @override
   Widget build(BuildContext context) {
     return TextAreaWithCharacterCountWidget(
       maxLength: kAddCommentsMaxLength,
       maxLines: kAddCommentsMinLength,
-       labelText: kAddComments,
-      textValue: state.comments ?? "",
+      labelText: kAddComments,
+      textValue: comments ?? "",
       onSelected: (selectedValue) {
         context.read<RecordPtpBloc>().add(
               RecordPtpFieldChangeEvent(

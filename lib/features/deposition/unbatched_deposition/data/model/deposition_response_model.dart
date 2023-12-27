@@ -49,7 +49,7 @@ class DepositionListData {
   @JsonKey(name: "totalChequeReceipts", defaultValue: 0)
   late int? totalChequeReceipts;
 
-  @JsonKey(name: "DD", defaultValue: [])
+  @JsonKey(name: "dd", defaultValue: [])
   late List<ReceiptData>? DDList;
 
   @JsonKey(name: "totalDDAmount", defaultValue: 0.0)

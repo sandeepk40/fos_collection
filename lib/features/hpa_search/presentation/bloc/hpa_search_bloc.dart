@@ -13,7 +13,6 @@ import "../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../common/account/domain/entities/allocated_account_request_entity.dart";
 import "../../../common/account/domain/repositories/allocated_accounts_repository.dart";
 
-
 part 'hpa_search_event.dart';
 
 part 'hpa_search_state.dart';
@@ -38,6 +37,9 @@ class HpaSearchBloc extends Bloc<HpaSearchEvent, HpaSearchDataState> {
       HpaNumberSearchEvent event, Emitter<HpaSearchDataState> emit) async {
     event.allocatedAccountsReqEntity?.pageNumber = 1;
     event.allocatedAccountsReqEntity?.pageSize = kPageSize;
+    if(event.navigationFrom == NavigationFrom.paymentBottomTab){
+      event.allocatedAccountsReqEntity?.globalSearch = true;
+    }
     emit(HpaSearchDataState(hpaSearchStatus: HpaSearchStatus.loading));
     final Result<AllocatedAccountDataEntity> result =
         await allocatedAccountsRepository

@@ -19,13 +19,14 @@ import "package:localization/localization.dart";
 
 import "../../../../core/components/search_widget_component.dart";
 import "../../../../core/constants/app_constants.dart";
+import "../../../../core/constants/app_route.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 
-import "../../../disposition/record_ptp/presentation/ui/components/fc_contact_mobile_widget.dart";
-import "../../../disposition/record_ptp/presentation/ui/components/fc_text_field_widget.dart";
+import "../../../common/components/contact_number_list_widget.dart";
+import '../../../common/components/fc_text_field_widget.dart';
 import "../../../disposition/record_ptp/presentation/ui/payment_link_screen.dart";
 import "../../../widgets/custom_dialog_box_widget.dart";
 import "../../domain/entities/collect_payment_entity.dart";
@@ -112,12 +113,18 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
           primaryButtonTitle: getTranslated(context, "ok_text"),
           onPrimaryButtonClick: () {
             Navigator.of(context).pop();
-            collectionGlobalNavigatorKey.currentState?.pop();
+            collectionGlobalNavigatorKey.currentState?.popUntil((route) {
+              return route.settings.name == AppRouteNames.accountDetails ||
+                  route.isFirst;
+            });
           },
           isCloseButtonVisible: true,
           onCloseButtonClick: () {
             Navigator.of(context).pop();
-            collectionGlobalNavigatorKey.currentState?.pop();
+            collectionGlobalNavigatorKey.currentState?.popUntil((route) {
+              return route.settings.name == AppRouteNames.accountDetails ||
+                  route.isFirst;
+            });
           },
         );
       },
@@ -142,14 +149,20 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
           child: BlocProvider(
             create: (context) => DynamicQrCodeBloc()
               ..add(DynamicQrCodeDataEvent(
-                  hpaNumber: collectPaymentDataState
-                      .paymentEntity!.recordPtpEntity.hpaNumberEntity!.hpaNumber
+                  hpaNumber: (collectPaymentDataState
+                              .paymentEntity
+                              ?.recordPtpEntity
+                              ?.allocatedAccountEntity
+                              ?.loanAccountNumber ??
+                          "")
                       .toString(),
                   mobileNumber:
-                      collectPaymentDataState.paymentEntity!.contactNumber ??
+                      collectPaymentDataState.paymentEntity?.contactNumber ??
                           "",
-                  amount: collectPaymentDataState
-                      .paymentEntity!.totalTransactionAmount
+                  amount: (collectPaymentDataState
+                              .paymentEntity!.totalTransactionAmount ??
+                          0.0)
+                      .toInt()
                       .toString())),
             child: DynamicQrCodeWidget(
               onSuccessPayment: (sucess) {
@@ -240,7 +253,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                   child: Column(
                     children: [
                       Expanded(
-                        flex:8,
+                        flex: 8,
                         child: SingleChildScrollView(
                           child: Container(
                             margin: EdgeInsets.only(
@@ -268,8 +281,8 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                   hpaNumber: state
                                           .paymentEntity
                                           ?.recordPtpEntity
-                                          .hpaNumberEntity
-                                          ?.hpaNumber ??
+                                          .allocatedAccountEntity
+                                          ?.loanAccountNumber ??
                                       "",
                                   isDisbaleSearch: true,
                                   label: kHpa,
@@ -356,7 +369,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                   accountType: state
                                           .paymentEntity
                                           ?.recordPtpEntity
-                                          .hpaNumberEntity
+                                          .allocatedAccountEntity
                                           ?.accountType ??
                                       "",
                                   transactionList:
@@ -882,8 +895,11 @@ class ContactNumberWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        _showBottomSheetContact(context,
-            state.paymentEntity?.recordPtpEntity?.contactEntities ?? []);
+        _showBottomSheetContact(
+            context,
+            state.paymentEntity?.recordPtpEntity?.allocatedAccountEntity
+                    ?.contactNumberList ??
+                []);
       },
       child: FcTextField(
         isMandatory: true,
@@ -918,7 +934,7 @@ class ContactNumberWidget extends StatelessWidget {
       isScrollControlled: true,
       context: buildContext,
       builder: (context) {
-        return FcContactMobileWidget(
+        return ContactNumberListWidget(
           listContactEntity: listContactsEntity,
           onTapContactItem: (contactNumberEntity, selectedIndex) {
             buildContext.read<CollectPaymentBloc>().add(

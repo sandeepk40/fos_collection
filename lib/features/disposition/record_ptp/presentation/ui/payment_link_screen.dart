@@ -14,7 +14,6 @@ import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
-import "components/fc_contact_mobile_widget.dart";
 import "components/mode_of_contact_widget.dart";
 import "package:localization/localization.dart";
 import "../../../../../core/components/search_widget_component.dart";

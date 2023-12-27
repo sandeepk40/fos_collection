@@ -293,6 +293,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                     labelText: kTotalOverdueAmount,
                                     isMandatory: false,
                                     hintText: "",
+                                    prefixText: kRupees,
                                     textEditingController:
                                         overdueAmountController,
                                     inputText:
@@ -586,6 +587,7 @@ class PaymentCashWidgets extends StatelessWidget {
         OutlinedTextFieldWidgetV2(
           labelText: kTotalReceivedAmount,
           hintText: "",
+          prefixText: kRupees,
           textEditingController: receivedAmountController,
           readOnly: true,
           editEnabled: false,
@@ -593,6 +595,7 @@ class PaymentCashWidgets extends StatelessWidget {
         OutlinedTextFieldWidgetV2(
           labelText: kTotalTransactionAmount,
           hintText: "",
+          prefixText: kRupees,
           textEditingController: transactAmountController,
           readOnly: true,
           editEnabled: false,
@@ -600,6 +603,7 @@ class PaymentCashWidgets extends StatelessWidget {
         OutlinedTextFieldWidgetV2(
           labelText: kAmountToBeReturned,
           hintText: "",
+          prefixText: kRupees,
           textEditingController: amountToBeReturnedController,
           readOnly: true,
           editEnabled: false,

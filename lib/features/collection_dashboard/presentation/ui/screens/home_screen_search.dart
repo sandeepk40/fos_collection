@@ -200,7 +200,8 @@ class AccountsListSearchWidget extends StatelessWidget {
                 ?.push(MaterialPageRoute(builder: (context) {
               return BlocProvider(
                 create: (context) => RecordPtpBloc()
-                  ..add(GetAllocatedAccountEvent(hpaNumber: hpaNumber)),
+                  ..add(GetAllocatedAccountEvent(
+                      hpaNumber: hpaNumber, isAllocatedUser: false)),
                 child: RecordPtpScreen(),
               );
             }));
@@ -213,6 +214,7 @@ class AccountsListSearchWidget extends StatelessWidget {
                 create: (context) => RecordPtpBloc()
                   ..add(GetAllocatedAccountEvent(
                       hpaNumber: hpaNumber,
+                      isAllocatedUser: false,
                       isSendPaymentLinkStatus: false,
                       isCollectPaymentStatus: true)),
                 child: RecordPtpScreen(),

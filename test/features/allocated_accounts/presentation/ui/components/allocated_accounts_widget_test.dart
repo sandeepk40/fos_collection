@@ -4,6 +4,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/allocated_accounts_widget_keys.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
+import "package:fos_collection/features/account_details/presentation/ui/components/custom_button.dart";
 import "package:fos_collection/features/account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
 import "package:fos_collection/features/account_filter/data/repository_imp/allocated_accounts_filters_repository_impl.dart";
 import "package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart";
@@ -41,10 +42,9 @@ void main() {
     filterRepositoryImpl = AllocatedAccountsFiltersRepositoryImpl(
         filterApi, mockFiltersDbDataSource);
     mockOnlineCallApi = MockOnlineCallApi();
-    onlineCallRepositoryImpl =
-        OnlineCallRepositoryImpl(
-            networkInfo: MockNetworkConnectivityInfo(),
-            onlineCallApi: mockOnlineCallApi);
+    onlineCallRepositoryImpl = OnlineCallRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        onlineCallApi: mockOnlineCallApi);
   });
 
   testWidgets("Allocated Accounts - Listing Page with Data",
@@ -635,16 +635,17 @@ void main() {
     expect(find.byType(AllocatedAccountsListWidget), findsWidgets);
   });
 
-  testWidgets("AllocatedAccountCardTap - accounts card tap Case", (WidgetTester tester) async {
+  testWidgets("AllocatedAccountCardTap - accounts card tap Case",
+      (WidgetTester tester) async {
     final MockAllocatedAccountSuccessApi mockAllocatedAccountSuccessApi =
-    MockAllocatedAccountSuccessApi();
+        MockAllocatedAccountSuccessApi();
     final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
-    MockAllocatedAccountsDbSource();
+        MockAllocatedAccountsDbSource();
     final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
-    AllocatedAccountsRepositoryImpl(
-        networkInfo: MockNetworkConnectivityInfo(),
-        allocatedAccountApi: mockAllocatedAccountSuccessApi,
-        accountListingDbDataSource: mockAllocatedAccountsDbSource);
+        AllocatedAccountsRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
         accountListingRepo: accountsRepositoryImpl,
@@ -659,8 +660,9 @@ void main() {
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
-    final callIcon =
-        find.byKey( AllocatedAccountsWidgetKeys.accountCardKey, skipOffstage: false).first;
+    final callIcon = find
+        .byKey(AllocatedAccountsWidgetKeys.accountCardKey, skipOffstage: false)
+        .first;
     expect(callIcon, findsOneWidget);
     await tester.tap(callIcon);
     await tester.pumpAndSettle();
@@ -733,8 +735,8 @@ void main() {
 
   testWidgets("OnlineCallFailureCase - Call Failure Case",
       (WidgetTester tester) async {
-        loggedInUserMobileNumber = "9112121212";
-        final MockOnlineCallFailureApi mockOnlineCallFailureApi =
+    loggedInUserMobileNumber = "9112121212";
+    final MockOnlineCallFailureApi mockOnlineCallFailureApi =
         MockOnlineCallFailureApi();
     var onlineCallFailureRepositoryImpl = OnlineCallRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),
@@ -773,4 +775,42 @@ void main() {
     await tester.tap(callIcon);
     await tester.pumpAndSettle();
   });
+
+  testWidgets("OnlineCallSuccessCase - Call Success Case",
+          (WidgetTester tester) async {
+        loggedInUserMobileNumber = "9112121212";
+        final MockAllocatedAccountSuccessApiWithSingleContact
+        mockAllocatedAccountSuccessApiWithSingleContact =
+        MockAllocatedAccountSuccessApiWithSingleContact();
+        final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
+        MockAllocatedAccountsDbSource();
+        final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
+        AllocatedAccountsRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            allocatedAccountApi:
+            mockAllocatedAccountSuccessApiWithSingleContact,
+            accountListingDbDataSource: mockAllocatedAccountsDbSource);
+
+        final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
+          accountListingRepo: accountsRepositoryImpl,
+          filterRepositoryRepo: filterRepositoryImpl,
+          onlineCallRepo: onlineCallRepositoryImpl,
+          connectivityInfo: MockNetworkConnectivityInfo(),
+        );
+
+        final TestableWidgetWrapper widget = TestableWidgetWrapper(
+          childWidget: BlocProvider<AllocatedAccountsBloc>(
+            create: (_) => accountsBloc,
+            child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
+          ),
+        );
+        await tester.pumpWidget(widget);
+        await tester.binding.setSurfaceSize(Size(1064, 768));
+        await tester.pumpAndSettle(const Duration(milliseconds: 400));
+        final callIcon =
+            find.byIcon(FOSIcons.phone_icon, skipOffstage: false).first;
+        expect(callIcon, findsOneWidget);
+        await tester.tap(callIcon);
+        await tester.pumpAndSettle();
+      });
 }

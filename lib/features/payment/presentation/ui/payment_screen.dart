@@ -1,5 +1,7 @@
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
@@ -16,9 +18,6 @@ import "../../../../core/utils/common_utils.dart";
 import "../../../account_details/presentation/ui/accounts_details_screen.dart";
 import "../../../allocated_accounts/presentation/ui/components/allocated_account_card.dart";
 import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
-import "../../../hpa_search/domain/entities/hpa_search_entity.dart";
-import "../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
-import "../../../record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";

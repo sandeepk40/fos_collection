@@ -153,7 +153,6 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
   Future<void> _addDataForIssueList() async {
     var value = IssueSubIssueData(issueName: kIssueType1, subIssues: [
       kLoginIssue,
-      kAppPerformanceIssue,
       kCrashIssue,
       kDeRegisterIssue,
       kOtherIssue

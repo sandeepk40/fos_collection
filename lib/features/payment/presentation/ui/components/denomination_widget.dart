@@ -210,6 +210,7 @@ class _DenominationRowState extends State<_DenominationRow> {
           Expanded(
             flex: 4,
             child: OutlinedTextFieldWidgetV2(
+              key:ValueKey("k_denomination_count${widget.index}") ,
               hintText: "",
               labelText: kCount,
               textEditingController: amountController,

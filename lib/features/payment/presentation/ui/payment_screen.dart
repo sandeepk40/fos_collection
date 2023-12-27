@@ -22,7 +22,6 @@ import "../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 
-
 class PaymentScreen extends StatelessWidget {
   AllocatedAccountEntity allocatedAccountEntity;
   PaymentScreen({required this.allocatedAccountEntity});
@@ -155,6 +154,7 @@ class PaymentScreen extends StatelessWidget {
         create: (context) => RecordPtpBloc()
           ..add(GetAllocatedAccountEvent(
               hpaNumber: allocatedAccountEntity.loanAccountNumber,
+              isAllocatedUser: allocatedAccountEntity.allocatedUser ?? true,
               isSendPaymentLinkStatus: isSendPayment,
               isCollectPaymentStatus: isCollectPayment)),
         child: RecordPtpScreen(),

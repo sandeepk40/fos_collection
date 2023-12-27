@@ -287,6 +287,7 @@ class _TransactionRowState extends State<_TransactionRow> {
       OutlinedTextFieldWidgetV2(
         keyBoardType: TextInputType.number,
         hintText: "",
+        prefixText: kRupees,
         labelText: kAmountToBeCollected,
         textEditingController: amountController,
         editEnabled: true,

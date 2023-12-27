@@ -96,7 +96,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                     image: AppAsset.document_success,
                     primaryButtonTitle: kViewAllPayInSlips,
                     isColumnButton: true,
-                    onPrimaryButtonClick: () {
+                    onSecondaryButtonClick: () {
                       //TODO: on click of deposite pay in slip COL-468 add required parameters
                       Navigator.pop(context);
                       collectionGlobalNavigatorKey.currentState
@@ -107,12 +107,13 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                         );
                       }));
                     },
-                    onSecondaryButtonClick: () {
+                    onPrimaryButtonClick: () {
                       Navigator.pop(context);
                       collectionGlobalNavigatorKey.currentState
                           ?.push(MaterialPageRoute(builder: (context) {
                         return BlocProvider(
-                          create: (context) => ViewPayInSlipBloc(),
+                          create: (context) =>
+                              ViewPayInSlipBloc()..add(GetViewPaySlipEvent()),
                           child: ViewPayInSlipScreen(),
                         );
                       }));

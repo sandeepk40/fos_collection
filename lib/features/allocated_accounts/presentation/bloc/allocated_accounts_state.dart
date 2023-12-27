@@ -22,47 +22,6 @@ abstract class AllocatedAccountsState extends Equatable {
   List<Object?> get props => <Object?>[];
 }
 
-class AllocatedAccountsInitialState extends AllocatedAccountsState {
-  const AllocatedAccountsInitialState({this.isSearched = false});
-  final bool isSearched;
-  @override
-  List<Object> get props => [isSearched];
-}
-
-class AllocatedAccountsErrorState extends AllocatedAccountsState {
-  const AllocatedAccountsErrorState(this.errorMessage,
-      {this.isSearched = false});
-
-  final String errorMessage;
-  final bool isSearched;
-
-  @override
-  List<Object> get props => [errorMessage, isSearched];
-}
-
-class AllocatedAccountsLoadedState extends AllocatedAccountsState {
-  const AllocatedAccountsLoadedState(
-      {required this.listAccounts,
-      required this.loadMore,
-      required this.totalAllocatedAccounts,
-      this.searchText = "",
-      this.isSearched = false});
-
-  final List<AllocatedAccountEntity> listAccounts;
-  final bool loadMore;
-  final int totalAllocatedAccounts;
-  final bool isSearched;
-  final String searchText;
-
-  @override
-  List<Object> get props =>
-      [listAccounts, loadMore, totalAllocatedAccounts, isSearched, searchText];
-}
-
-class SearchInitialState extends AllocatedAccountsState {}
-
-class SearchTapState extends AllocatedAccountsState {}
-
 class AllocatedAccountsWithFilterDataState extends AllocatedAccountsState {
   const AllocatedAccountsWithFilterDataState(
       {this.listAccounts = const [],
@@ -77,7 +36,8 @@ class AllocatedAccountsWithFilterDataState extends AllocatedAccountsState {
       this.message = "",
       this.isSearched = false,
       this.contactNumberListEntity = const [],
-      this.status = AllocatedAccountsStatus.none});
+      this.status = AllocatedAccountsStatus.none,
+      this.key});
   final List<AllocatedAccountEntity> listAccounts;
   final List<CategoryEntity> filterListWithSelectedItems;
   final List<SubCategoryEntity> collectionStatusList;
@@ -91,6 +51,7 @@ class AllocatedAccountsWithFilterDataState extends AllocatedAccountsState {
   final String? message;
   final List<ContactNumberEntity> contactNumberListEntity;
   final AllocatedAccountsStatus status;
+  final Key? key;
 
   AllocatedAccountsWithFilterDataState copyWith(
       {List<AllocatedAccountEntity>? listAccounts,
@@ -105,7 +66,8 @@ class AllocatedAccountsWithFilterDataState extends AllocatedAccountsState {
       String? contactNumber,
       String? message,
       List<ContactNumberEntity>? contactNumberListEntity,
-      AllocatedAccountsStatus? status}) {
+      AllocatedAccountsStatus? status,
+      Key? key}) {
     return AllocatedAccountsWithFilterDataState(
         listAccounts: listAccounts ?? this.listAccounts,
         filterListWithSelectedItems:
@@ -122,7 +84,8 @@ class AllocatedAccountsWithFilterDataState extends AllocatedAccountsState {
         message: message ?? this.message,
         contactNumberListEntity:
             contactNumberListEntity ?? this.contactNumberListEntity,
-        status: status ?? this.status);
+        status: status ?? this.status,
+        key: key ?? this.key);
   }
 
   @override
@@ -139,6 +102,7 @@ class AllocatedAccountsWithFilterDataState extends AllocatedAccountsState {
         contactNumber,
         message,
         contactNumberListEntity,
-        status
+        status,
+        key
       ];
 }

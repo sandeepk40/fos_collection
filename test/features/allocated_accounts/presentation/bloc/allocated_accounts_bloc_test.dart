@@ -1,5 +1,6 @@
 import "dart:async";
 
+import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
@@ -11,14 +12,12 @@ import "package:fos_collection/features/account_filter/data/datasource/remote/al
 import "package:fos_collection/features/account_filter/domain/entities/category_entity.dart";
 import "package:fos_collection/features/account_filter/domain/repositories/allocated_accounts_filters_repository.dart";
 import "package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart";
-import "package:fos_collection/features/allocated_accounts/data/datasource/local/allocated_accounts_db_datasource.dart";
-import "package:fos_collection/features/allocated_accounts/data/model/online_call_model/online_call_response_model.dart";
-import "package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart";
-import "package:fos_collection/features/allocated_accounts/domain/entities/filter_category_entity.dart";
-import "package:fos_collection/features/allocated_accounts/domain/entities/search_filter_entity.dart";
-import "package:fos_collection/features/allocated_accounts/domain/repositories/allocated_accounts_repository.dart";
-import "package:fos_collection/features/allocated_accounts/domain/repositories/online_call_repository.dart";
 import "package:fos_collection/features/allocated_accounts/presentation/bloc/allocated_accounts_bloc.dart";
+import "package:fos_collection/features/common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
+import "package:fos_collection/features/common/account/data/model/online_call_model/online_call_response_model.dart";
+import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
+import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
+import "package:fos_collection/features/common/account/domain/repositories/online_call_repository.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
@@ -636,19 +635,10 @@ void main() {
       loggedInUserMobileNumber = "9112123434";
       allocatedAccountsBloc.add(DecideOnlineCallEvent(
           contactNumberEntity: singleContactInvalidNumberEntity));
-      final expectedStates = [
-        AllocatedAccountsWithFilterDataState(
-            listAccounts: [],
-            filterListWithSelectedItems: [],
-            collectionStatusList: [],
-            selectedFilterCount: 0,
-            searchFilterModel: null,
-            loadMore: false,
-            totalAllocatedAccounts: 0,
-            isSearched: false,
-            searchText: "",
-            status: AllocatedAccountsStatus.contactListBottomSheet),
-      ];
+      var contactListBottomSheetState = allocatedAccountsBloc.state.copyWith(
+          key: ValueKey(allocatedAccountsBloc.counter),
+          status: AllocatedAccountsStatus.contactListBottomSheet);
+      final expectedStates = [contactListBottomSheetState];
       expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
     });
 
@@ -782,18 +772,11 @@ void main() {
       loggedInUserMobileNumber = "9112123434";
       allocatedAccountsBloc.add(DecideOnlineCallEvent(
           contactNumberEntity: multipleContactNumberEntity));
+      var contactListBottomSheetState = allocatedAccountsBloc.state.copyWith(
+          key: ValueKey(allocatedAccountsBloc.counter),
+          status: AllocatedAccountsStatus.contactListBottomSheet);
       final expectedStates = [
-        AllocatedAccountsWithFilterDataState(
-            listAccounts: [],
-            filterListWithSelectedItems: [],
-            collectionStatusList: [],
-            selectedFilterCount: 0,
-            searchFilterModel: null,
-            loadMore: false,
-            totalAllocatedAccounts: 0,
-            isSearched: false,
-            searchText: "",
-            status: AllocatedAccountsStatus.contactListBottomSheet),
+        contactListBottomSheetState,
       ];
       expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
     });

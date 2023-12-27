@@ -10,6 +10,7 @@ class CollectPaymentDataState {
   Key? key;
   bool? isSubmitEnable;
   bool? showLoader;
+  bool? showDynamicQrCode;
   bool? succesAlert;
   bool? showInfoView;
   String? showMessage;
@@ -24,6 +25,7 @@ class CollectPaymentDataState {
     String? showMessage,
     bool? succesAlert,
     bool? showInfoView,
+    bool? showDynamicQrCode,
     List<CollectionPaymentFieldError>? listCollectionPaymentFieldError,
     bool? isSubmitEnable,
     ContactNumberEntity? contactNumberEntity,
@@ -35,6 +37,7 @@ class CollectPaymentDataState {
         showLoader: showLoader ?? false,
         succesAlert: succesAlert ?? false,
         showInfoView: showInfoView ?? false,
+        showDynamicQrCode: showDynamicQrCode ?? false,
         showMessage: showMessage ?? "",
         contactNumberEntity: contactNumberEntity ?? null,
         listCollectionPaymentFieldError: listCollectionPaymentFieldError);
@@ -46,6 +49,7 @@ class CollectPaymentDataState {
       this.listCollectionPaymentFieldError,
       this.showLoader = false,
       this.succesAlert = false,
+      this.showDynamicQrCode = false,
       this.showMessage = "",
       this.showInfoView = false,
       this.contactNumberEntity,
@@ -58,6 +62,7 @@ class CollectPaymentDataState {
         listCollectionPaymentFieldError,
         showLoader,
         showInfoView,
+        showDynamicQrCode,
         succesAlert,
         showLoader,
         showMessage,

@@ -4,10 +4,10 @@ part of 'hpa_search_bloc.dart';
 abstract class HpaSearchEvent {}
 
 class HpaNumberSearchEvent extends HpaSearchEvent {
-  final HpaSearchRequesttEntity? hpaSearchRequesttEntity;
-
-  HpaNumberSearchEvent({this.hpaSearchRequesttEntity});
+  final AllocatedAccountsReqEntity? allocatedAccountsReqEntity;
+  final NavigationFrom? navigationFrom;
+  HpaNumberSearchEvent({this.allocatedAccountsReqEntity, this.navigationFrom});
 
   @override
-  List<Object?> get props => [hpaSearchRequesttEntity];
+  List<Object?> get props => [allocatedAccountsReqEntity,navigationFrom];
 }

@@ -1,31 +1,29 @@
 import "package:database/master/master_database_connector_impl.dart";
-import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
+import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/components/search_widget_component.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/utils/file_handler.dart";
 import "package:fos_collection/features/account_details/data/datasource/remote/account_details_api.dart";
-import "package:fos_collection/features/allocated_accountsync/data/datasource/outbound_sync_event_db_source_impl.dart";
-import "package:fos_collection/features/allocated_accountsync/data/datasource/ptp_mom_master_data_api.dart";
-import "package:fos_collection/features/allocated_accountsync/data/datasource/ptp_mom_master_data_db_source_impl.dart";
-import "package:fos_collection/features/allocated_accountsync/data/repository_impl/record_ptp_master_data_repository_impl.dart";
-import "package:fos_collection/features/allocated_accountsync/domain/entities/ptp_mom_master_data_offline_entity.dart";
+import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
+import "package:fos_collection/features/data_sync/inbound/data/datasource/ptp_mom_master_data_api.dart";
+import "package:fos_collection/features/data_sync/inbound/data/datasource/ptp_mom_master_data_db_source_impl.dart";
+import "package:fos_collection/features/data_sync/inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
+import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
+import "package:fos_collection/features/data_sync/outbound/data/datasource/outbound_sync_event_db_source_impl.dart";
+import "package:fos_collection/features/disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
+import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/record_ptp_repository_impl.dart";
+import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_entity.dart";
+import "package:fos_collection/features/disposition/record_ptp/presentation/ui/payment_link_screen.dart";
 import "package:fos_collection/features/payment/data/repository_impl/payment_repository_impl.dart";
 import "package:fos_collection/features/payment/presentation/bloc/collect_payment_bloc.dart";
 import "package:fos_collection/features/payment/presentation/ui/collect_payment_screen.dart";
-import "package:fos_collection/features/payment/presentation/ui/components/transaction_widget.dart";
-import "package:fos_collection/features/record_ptp/data/datasource/remote/record_ptp_api.dart";
-import "package:fos_collection/features/record_ptp/data/repository_impl/record_ptp_repository_impl.dart";
-import "package:fos_collection/features/record_ptp/domain/entities/record_ptp_entity.dart";
-import "package:fos_collection/features/record_ptp/domain/entities/record_ptp_hpa_search_entity.dart";
-import "package:fos_collection/features/record_ptp/presentation/ui/payment_link_screen.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:realm/realm.dart";
 import "../../../../common/testable_widget_wrapper.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-
 import "../../../mock_data/mock_collect_payment_remote_data_source.dart";
 
 class MockNetworkConnectivityInfo extends Mock
@@ -84,6 +82,7 @@ void main() {
     paymentRepositoryImpl = PaymentRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),
         paymentApi: mockCollectPaymentApi,
+        dataSource: dataSource,
         recordPtpApi: mockRecordPtpApi,
         masterDataRepository: ptpmomMasterDataRepositoryImpl,
         masterDatabaseConnector: mockMasterDatabaseConnectorImpl);
@@ -95,16 +94,22 @@ void main() {
       dataSource: dataSource,
     );
     recordPtpEntity = RecordPtpEntity();
+    recordPtpEntity.allocatedAccountEntity =
+        AllocatedAccountEntity(totalOverdue: 1000.00, accountType: kAutofin);
+    recordPtpEntity.selectSubDispositionEntity =
+        SubDispositionDataOfflineModelEntity(
+            "Customer not answering call", "CNC_NT_ANS_CALL", "Call");
   });
 
-  testWidgets("Collect Payment Screen - Initial Setup", (WidgetTester tester) async {
+  testWidgets("Collect Payment Screen - Initial Setup",
+      (WidgetTester tester) async {
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
-        recordPtpEntity,
         paymentRepository: paymentRepositoryImpl,
         recordPtpMomRepository: recordPtpRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<CollectPaymentBloc>(
-        create: (_) => collectPaymentBloc,
+        create: (_) => collectPaymentBloc
+          ..add(InitialCollectPaymentEvent(recordPtpEntity: recordPtpEntity)),
         child: CollectPaymentScreen(),
       ),
     );
@@ -116,18 +121,14 @@ void main() {
 
   testWidgets("Collect Payment Screen - PaymentOverDueInfoTappedEvent",
       (WidgetTester tester) async {
-    recordPtpEntity.hpaNumberEntity =
-        RecordPtpHpaSearchEntity(overDueAmount: "1000.00");
-    recordPtpEntity.selectSubDispositionEntity =
-        SubDispositionDataOfflineModelEntity(
-            "Customer not answering call", "CNC_NT_ANS_CALL", "Call");
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
-        recordPtpEntity,
         paymentRepository: paymentRepositoryImpl,
         recordPtpMomRepository: recordPtpRepositoryImpl);
+
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<CollectPaymentBloc>(
-        create: (_) => collectPaymentBloc,
+        create: (_) => collectPaymentBloc
+          ..add(InitialCollectPaymentEvent(recordPtpEntity: recordPtpEntity)),
         child: CollectPaymentScreen(),
       ),
     );
@@ -135,25 +136,20 @@ void main() {
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
 
-    await tester.tap(find.byType(OutlinedTextFieldWidgetV2).first);
+    await tester.tap(find.byIcon(FOSIcons.info_blue), warnIfMissed: false);
     await tester.pumpAndSettle();
     expect(find.byType(OverDueDetailWidget), findsOneWidget);
   });
 
   testWidgets("Collect Payment Screen - TransactionListEvent Add",
       (WidgetTester tester) async {
-    recordPtpEntity.hpaNumberEntity = RecordPtpHpaSearchEntity(
-        overDueAmount: "1000.00", accountType: kAutofin);
-    recordPtpEntity.selectSubDispositionEntity =
-        SubDispositionDataOfflineModelEntity(
-            "Customer not answering call", "CNC_NT_ANS_CALL", "Call");
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
-        recordPtpEntity,
         paymentRepository: paymentRepositoryImpl,
         recordPtpMomRepository: recordPtpRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<CollectPaymentBloc>(
-        create: (_) => collectPaymentBloc,
+        create: (_) => collectPaymentBloc
+          ..add(InitialCollectPaymentEvent(recordPtpEntity: recordPtpEntity)),
         child: CollectPaymentScreen(),
       ),
     );
@@ -164,23 +160,18 @@ void main() {
     await tester.tap(
         find.byKey(ValueKey("addNewDenominationItem"), skipOffstage: false));
     await tester.pumpAndSettle();
-    expect(find.byType(TransactionRow), findsWidgets);
+    expect(find.text(kTransactionType), findsWidgets);
   });
 
-  testWidgets("Collect Payment Screen - TransactionListEvent delete",
+  testWidgets("Collect Payment Screen - TransactionListEvent delete confirmation alert",
       (WidgetTester tester) async {
-    recordPtpEntity.hpaNumberEntity = RecordPtpHpaSearchEntity(
-        overDueAmount: "1000.00", accountType: kAutofin);
-    recordPtpEntity.selectSubDispositionEntity =
-        SubDispositionDataOfflineModelEntity(
-            "Customer not answering call", "CNC_NT_ANS_CALL", "Call");
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
-        recordPtpEntity,
         paymentRepository: paymentRepositoryImpl,
         recordPtpMomRepository: recordPtpRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<CollectPaymentBloc>(
-        create: (_) => collectPaymentBloc,
+        create: (_) => collectPaymentBloc
+          ..add(InitialCollectPaymentEvent(recordPtpEntity: recordPtpEntity)),
         child: CollectPaymentScreen(),
       ),
     );

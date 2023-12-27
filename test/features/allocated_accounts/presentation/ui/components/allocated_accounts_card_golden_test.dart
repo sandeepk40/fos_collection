@@ -3,7 +3,6 @@ import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/constants/app_colors.dart";
 import "package:fos_collection/core/extensions/enum_extensions.dart";
-import "package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_entity.dart";
 import "package:fos_collection/features/allocated_accounts/presentation/ui/components/allocated_account_card.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 import "package:dls/theme/app_theme.dart";

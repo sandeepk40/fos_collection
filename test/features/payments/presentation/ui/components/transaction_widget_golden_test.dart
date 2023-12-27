@@ -29,11 +29,13 @@ void main() {
               height: 420,
               width: 300,
               child: TransactionWidget(
-                  accountType: kAutofin,
-                  transactionList: transactionList,
-                  onValueChanged: () {},
-                  onDeletePressed: (val) {},
-                  onAddPressed: (val) {}),
+                accountType: kAutofin,
+                transactionList: transactionList,
+                onValueChanged: () {},
+                onDeletePressed: (val) {},
+                onAddPressed: (val) {},
+                subDispostion: "",
+              ),
             ))
         ..addScenario(
             "transaction component multi-transaction",
@@ -41,11 +43,13 @@ void main() {
               height: 420,
               width: 300,
               child: TransactionWidget(
-                  accountType: kAutofin,
-                  transactionList: multiTransactionList,
-                  onValueChanged: () {},
-                  onDeletePressed: (val) {},
-                  onAddPressed: (val) {}),
+                accountType: kAutofin,
+                transactionList: multiTransactionList,
+                onValueChanged: () {},
+                onDeletePressed: (val) {},
+                onAddPressed: (val) {},
+                subDispostion: "",
+              ),
             ));
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: materialAppWrapper(

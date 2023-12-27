@@ -7,6 +7,8 @@ int kEndTime = 19;
 int kNextOneMonth = 30;
 double kValueOne = 1;
 int kAddCommentsMaxLength = 500;
+int kMaxFileLength = 4;
+int kPopScreenFlag = 404;
 int kPleaseMentionedMaxLength = 50;
 int kAddCommentsMinLength = 5;
 int kAddMentionTextMinLength = 1;
@@ -22,6 +24,7 @@ String kObscuringCharacterX = "X";
 //Create Singleton class to hold app level data
 String? loggedInUserName = "";
 String? loggedInUserMobileNumber = "";
+String? loggedInUserEmail = "";
 final GlobalKey<NavigatorState> homeNavigatorKey =
     GlobalKey<NavigatorState>(debugLabel: "homeNavigatorKey");
 final GlobalKey<NavigatorState> dispositionNavigatorKey =

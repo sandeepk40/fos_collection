@@ -6,25 +6,27 @@ import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../network/network_service.dart";
-import "../../../allocated_accounts/data/datasource/remote/allocated_account_api.dart";
-import "../../data/repository_impl/hpa_search_repository_impl.dart";
-import "../../domain/entities/hpa_search_entity.dart";
-import "../../domain/entities/hpa_search_request_entity.dart";
-import "../../domain/repositories/hpa_search_repository.dart";
+import "../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
+import "../../../common/account/data/datasource/remote/allocated_account_api.dart";
+import "../../../common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
+import "../../../common/account/domain/entities/allocated_account_entity.dart";
+import "../../../common/account/domain/entities/allocated_account_request_entity.dart";
+import "../../../common/account/domain/repositories/allocated_accounts_repository.dart";
 
 part 'hpa_search_event.dart';
 
 part 'hpa_search_state.dart';
 
 class HpaSearchBloc extends Bloc<HpaSearchEvent, HpaSearchDataState> {
-  late HpaSearchRepository hpaSearchRepository;
+  late AllocatedAccountsRepository allocatedAccountsRepository;
 
   HpaSearchBloc({
-    HpaSearchRepository? hpaSearchRepository,
+    AllocatedAccountsRepository? allocatedAccountsRepository,
   }) : super(HpaSearchDataState(hpaSearchStatus: HpaSearchStatus.intial)) {
-    this.hpaSearchRepository = hpaSearchRepository ??
-        HpaSearchRepositoryImpl(
+    this.allocatedAccountsRepository = allocatedAccountsRepository ??
+        AllocatedAccountsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
+            accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
             allocatedAccountApi:
                 AllocatedAccountApi(CollectionNetworkClient().dio));
 
@@ -33,14 +35,18 @@ class HpaSearchBloc extends Bloc<HpaSearchEvent, HpaSearchDataState> {
 
   FutureOr<void> _onSearchHpaNumber(
       HpaNumberSearchEvent event, Emitter<HpaSearchDataState> emit) async {
-    event.hpaSearchRequesttEntity?.pageNumber = 1;
-    event.hpaSearchRequesttEntity?.pageSize = kPageSize;
+    event.allocatedAccountsReqEntity?.pageNumber = 1;
+    event.allocatedAccountsReqEntity?.pageSize = kPageSize;
+    if(event.navigationFrom == NavigationFrom.paymentBottomTab){
+      event.allocatedAccountsReqEntity?.globalSearch = true;
+    }
     emit(HpaSearchDataState(hpaSearchStatus: HpaSearchStatus.loading));
-    final Result<HpaSearchEntity> result = await hpaSearchRepository
-        .searchHpaNumberAccount(event.hpaSearchRequesttEntity);
-    if (result is Success<HpaSearchEntity>) {
-      handleSearchSuccess(
-          emit, result.data, event.hpaSearchRequesttEntity?.searchText ?? "");
+    final Result<AllocatedAccountDataEntity> result =
+        await allocatedAccountsRepository
+            .fetchAllocatedAccounts(event.allocatedAccountsReqEntity);
+    if (result is Success<AllocatedAccountDataEntity>) {
+      handleSearchSuccess(emit, result.data,
+          event.allocatedAccountsReqEntity?.searchText ?? "");
     } else if (result is Fail) {
       handleSearchFailure(emit, result as Fail);
     }
@@ -55,12 +61,12 @@ class HpaSearchBloc extends Bloc<HpaSearchEvent, HpaSearchDataState> {
   }
 
   void handleSearchSuccess(Emitter<HpaSearchDataState> emit,
-      HpaSearchEntity accEntity, String searchedHpaNumber) {
+      AllocatedAccountDataEntity accEntity, String searchedHpaNumber) {
     if (accEntity.allocatedAccounts.isNotEmpty) {
       emit(HpaSearchDataState(
           hpaSearchStatus: HpaSearchStatus.loaded,
           noRecordFound: false,
-          hpaSearchAccountEntity: accEntity.allocatedAccounts.first));
+          allocatedAccountEntity: accEntity.allocatedAccounts.first));
     } else {
       emit(HpaSearchDataState(
           hpaSearchStatus: HpaSearchStatus.loaded,

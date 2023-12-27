@@ -4,25 +4,23 @@ import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";
 
 import "../../../../core/constants/app_strings.dart";
-import "../../../allocated_accountsync/data/datasource/ptp_mom_master_data_db_source_impl.dart";
-import "../../../allocated_accountsync/data/repository_impl/allocated_accountsync_manager_impl.dart";
-import "../../../allocated_accountsync/data/repository_impl/allocated_accountsync_repository_impl.dart";
-import "../../../allocated_accountsync/data/repository_impl/outbound_sync_manager_impl.dart";
-import "../../../allocated_accountsync/data/repository_impl/record_ptp_master_data_repository_impl.dart";
-import "../../../allocated_accountsync/domain/repository/allocated_accountsync_manager.dart";
-import "../../../allocated_accountsync/domain/repository/ptp_mom_master_data_repository.dart";
+import "../../../data_sync/inbound/data/datasource/ptp_mom_master_data_db_source_impl.dart";
+import "../../../data_sync/inbound/data/repository_impl/allocated_accountsync_manager_impl.dart";
+import "../../../data_sync/inbound/data/repository_impl/allocated_accountsync_repository_impl.dart";
+import "../../../data_sync/inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
+import "../../../data_sync/inbound/domain/repository/allocated_accountsync_manager.dart";
+import "../../../data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
+import "../../../data_sync/outbound/domain/repository/Isolate_outbound_sync_manager.dart";
 
-part 'collection_dashboard_event.dart';
+part "collection_dashboard_event.dart";
 
-part 'collection_dashboard_state.dart';
+part "collection_dashboard_state.dart";
 
 class CollectionDashboardBloc
     extends Bloc<CollectionDashboardEvent, CollectionDashboardDataState> {
   late AllocatedAccountSyncManager accountSyncManager;
   late NetworkConnectivityInfo connectivityInfo;
   late PTPMOMMasterDataRepository ptpmomMasterDataRepository;
-
-  // late OutboundSyncManager outboundSyncManager;
 
   CollectionDashboardBloc(
       {NetworkConnectivityInfo? connectivityInfo,
@@ -38,23 +36,24 @@ class CollectionDashboardBloc
     this.ptpmomMasterDataRepository = ptpmomMasterDataRepository ??
         PTPMOMMasterDataRepositoryImpl(
             dataSource: PTPMOMMasterDataDBSourceImpl());
-    on<CollectionDashboardEvent>((event, emit) async {
-      if (event is TabChangeEvent) {
-        emit(state.copyWith(
-            tabIndex: event.tabIndex, isOffline: await getNetworkStatus()));
-      }
+    on<TabChangeEvent>((event, emit) async {
+      emit(state.copyWith(
+          tabIndex: event.tabIndex, isOffline: await getNetworkStatus()));
     });
 
     on<StartAccountSyncEvent>((event, emit) async {
-      // sl<IsolateOutboundSyncManager>().executeOutbound();
-
       if (!await this.connectivityInfo.isConnected()) {
         emit(state.copyWith(
             errorMessage: noInternetConnection,
             status: CollectionDashboardStatus.loaded));
         return;
       }
-      emit(state.copyWith(status: CollectionDashboardStatus.loading));
+      emit(state.copyWith(
+          status: CollectionDashboardStatus.loading,
+          message: IsolateOutboundSyncManager.shared.isStartSync
+              ? kOutboundSynchronizationInProgressMsg
+              : null));
+      await IsolateOutboundSyncManager.shared.executeOutbound();
       await this.accountSyncManager.startAccountSync();
       await this.ptpmomMasterDataRepository.fetchPtpMomMasterData();
       await this.ptpmomMasterDataRepository.fetchPtpMomConfigurationsData();

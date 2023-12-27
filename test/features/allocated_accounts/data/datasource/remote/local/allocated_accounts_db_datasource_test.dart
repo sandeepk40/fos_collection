@@ -1,8 +1,8 @@
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
-import "package:fos_collection/features/allocated_accounts/data/datasource/local/allocated_accounts_db_datasource.dart";
-import "package:fos_collection/features/allocated_accounts/domain/entities/allocated_account_request_entity.dart";
-import "package:fos_collection/features/allocated_accountsync/data/models/allocated_account_db.dart";
+import "package:fos_collection/features/common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
+import "package:fos_collection/features/common/account/domain/entities/allocated_account_request_entity.dart";
+import 'package:fos_collection/features/data_sync/inbound/data/models/allocated_account_db.dart';
 import "package:mocktail/mocktail.dart";
 import "package:realm/realm.dart";
 
@@ -14,7 +14,6 @@ class MockAllocatedAccountsDbDataSource extends Mock
 class MockRealmResults<T> extends Mock implements RealmResults<T> {}
 
 void main() {
-
   group("Allocated Accounts Local Db DataSource", () {
     late AllocatedAccountsDbDataSourceImpl dataSource;
     late MockRealm mockRealm;
@@ -36,32 +35,33 @@ void main() {
           .thenAnswer((_) => mockResults);
 
       when(() => mockRealm.query<AllocatedAccountDB>(
-          '$kColumnPartiallyPaid = true AND $kColumnFrequency = "$kMonthly"'))
+              '$kColumnPartiallyPaid = true AND $kColumnFrequency = "$kMonthly"'))
           .thenAnswer((_) => mockResults);
 
       when(() => mockRealm.query<AllocatedAccountDB>(
-          '$kColumnPartiallyPaid = true AND $kColumnFrequency = "$kQuarterly"'))
+              '$kColumnPartiallyPaid = true AND $kColumnFrequency = "$kQuarterly"'))
           .thenAnswer((_) => mockResults);
 
       when(() => mockRealm.query<AllocatedAccountDB>(
-          '$kColumnPartiallyPaid = true AND $kColumnFrequency = "$kHalfYearly"'))
+              '$kColumnPartiallyPaid = true AND $kColumnFrequency = "$kHalfYearly"'))
           .thenAnswer((_) => mockResults);
 
       when(() => mockRealm.query<AllocatedAccountDB>(
-          '$kColumnFullyPaid = true AND $kColumnFrequency = "$kMonthly"'))
+              '$kColumnFullyPaid = true AND $kColumnFrequency = "$kMonthly"'))
           .thenAnswer((_) => mockResults);
 
       when(() => mockRealm.query<AllocatedAccountDB>(
-          '$kColumnFullyPaid = true AND $kColumnFrequency = "$kQuarterly"'))
+              '$kColumnFullyPaid = true AND $kColumnFrequency = "$kQuarterly"'))
           .thenAnswer((_) => mockResults);
 
       when(() => mockRealm.query<AllocatedAccountDB>(
-          '$kColumnFullyPaid = true AND $kColumnFrequency = "$kHalfYearly"'))
+              '$kColumnFullyPaid = true AND $kColumnFrequency = "$kHalfYearly"'))
           .thenAnswer((_) => mockResults);
 
       when(() => mockResults.toList()).thenReturn([]);
       // Act
-      final result = dataSource.fetchAccountListing(currentPage, itemsPerPage,null);
+      final result =
+          dataSource.fetchAccountListing(currentPage, itemsPerPage, null);
       // Assert
       expect(result, isA<List<AllocatedAccountDB>>());
       expect(result, equals(mockAccountList));
@@ -69,17 +69,17 @@ void main() {
 
     test(
         "fetchAccountListing should return an empty list if no data is available",
-            () {
-          // Arrange
-          final mockAccountList = [
-            AllocatedAccountDB("", "", 10, "", DateTime.now(), "", "PD"),
-            AllocatedAccountDB("", "", 20, "", DateTime.now(), "", "BD")
-          ];
-          // Act
-          final result = dataSource.sortByDateAmount(mockAccountList);
-          // Assert
-          expect(result.isNotEmpty, equals(true));
-        });
+        () {
+      // Arrange
+      final mockAccountList = [
+        AllocatedAccountDB("", "", 10, "", "", DateTime.now(), "PD"),
+        AllocatedAccountDB("", "", 20, "", "", DateTime.now(), "BD")
+      ];
+      // Act
+      final result = dataSource.sortByDateAmount(mockAccountList);
+      // Assert
+      expect(result.isNotEmpty, equals(true));
+    });
 
     test("fetchAccountListing when query is not null", () {
       // Arrange

@@ -9,12 +9,12 @@ import "package:network/utils/connectivity_info.dart";
 
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../network/network_service.dart";
-import "../../../../allocated_accounts/data/datasource/local/allocated_accounts_db_datasource.dart";
-import "../../../../allocated_accounts/data/datasource/remote/allocated_account_api.dart";
-import "../../../../allocated_accounts/data/repository_imp/allocated_accounts_repository_impl.dart";
-import "../../../../allocated_accounts/domain/entities/allocated_account_entity.dart";
-import "../../../../allocated_accounts/domain/entities/allocated_account_request_entity.dart";
-import "../../../../allocated_accounts/domain/repositories/allocated_accounts_repository.dart";
+import "../../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
+import "../../../../common/account/data/datasource/remote/allocated_account_api.dart";
+import "../../../../common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
+import "../../../../common/account/domain/entities/allocated_account_entity.dart";
+import "../../../../common/account/domain/entities/allocated_account_request_entity.dart";
+import "../../../../common/account/domain/repositories/allocated_accounts_repository.dart";
 import "../../../data/datasource/remote/user_info_api.dart";
 import "../../../data/repository_impl/user_info_repository_impl.dart";
 import "../../../domain/entities/home_screen_entity.dart";
@@ -113,6 +113,7 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
       UserInfoEntity? userInfoEntity}) async {
     //TODO - moved to Singleton class
     loggedInUserMobileNumber = userInfoEntity?.userDataEntity?.mobileNo;
+    loggedInUserEmail = userInfoEntity?.userDataEntity?.mailId;
     emit(state.copyWith(
         listAccounts: listAccounts,
         isSearched: isSearchEnabled,

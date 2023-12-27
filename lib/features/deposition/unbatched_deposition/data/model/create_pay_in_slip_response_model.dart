@@ -34,10 +34,12 @@ class Data {
   @JsonKey(name: "message", defaultValue: "")
   late String? message;
 
-  Data({this.message});
+  @JsonKey(name: "payInSlipNo", defaultValue: "")
+  late String? payInSlipNo;
 
-  factory Data.fromJson(Map<String, dynamic> json) =>
-      _$DataFromJson(json);
+  Data({this.message, this.payInSlipNo});
+
+  factory Data.fromJson(Map<String, dynamic> json) => _$DataFromJson(json);
 
   Map<String, dynamic> toJson() => _$DataToJson(this);
 }

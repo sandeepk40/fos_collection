@@ -33,7 +33,7 @@ class ViewPayInSlipRespModel {
 
 @JsonSerializable()
 class ViewPayInSlipDataResp {
-  @JsonKey(name: "payinslips", defaultValue: [])
+  @JsonKey(name: "payInSlips", defaultValue: [])
   late List<ViewPayInSlipModel>? viewPayInSlips;
 
   ViewPayInSlipDataResp({
@@ -48,8 +48,8 @@ class ViewPayInSlipDataResp {
 
 @JsonSerializable()
 class ViewPayInSlipModel {
-  @JsonKey(name: "payInSlipNo", defaultValue: 0)
-  final int payInSlipNo;
+  @JsonKey(name: "payInSlipNo", defaultValue: "")
+  final String payInSlipNo;
 
   @JsonKey(name: "status", defaultValue: "")
   final String status;

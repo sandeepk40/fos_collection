@@ -2,7 +2,9 @@ import "dart:async";
 import "dart:io";
 import "package:equatable/equatable.dart";
 import "package:bloc/bloc.dart";
-import "package:network/endpoints/common/error_response.dart";
+import "package:flutter/cupertino.dart";
+import "package:fos_collection/features/common/account/data/model/online_call_model/online_call_response_model.dart";
+import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
 import "package:url_launcher/url_launcher.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
@@ -12,23 +14,20 @@ import "../../../account_filter/data/datasource/remote/allocated_accounts_filter
 import "../../../account_filter/data/repository_imp/allocated_accounts_filters_repository_impl.dart";
 import "../../../account_filter/domain/entities/category_entity.dart";
 import "../../../account_filter/domain/repositories/allocated_accounts_filters_repository.dart";
+import "../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
+import "../../../common/account/data/datasource/remote/allocated_account_api.dart";
+import "../../../common/account/data/datasource/remote/online_call_api.dart";
+import "../../../common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
+import "../../../common/account/domain/entities/allocated_account_entity.dart";
+import "../../../common/account/domain/entities/allocated_account_request_entity.dart";
+import "../../../common/account/domain/entities/filter_category_entity.dart";
+import "../../../common/account/domain/entities/search_filter_entity.dart";
+import "../../../common/account/domain/repositories/allocated_accounts_repository.dart";
+import "../../../common/account/domain/repositories/online_call_repository.dart";
 import "../../allocated_accounts_constants.dart";
-import "../../data/datasource/local/allocated_accounts_db_datasource.dart";
-import "../../data/datasource/remote/allocated_account_api.dart";
-import "../../data/datasource/remote/online_call_api.dart";
-import "../../data/model/online_call_model/online_call_response_model.dart";
-import "../../data/repository_imp/allocated_accounts_repository_impl.dart";
-import "../../data/repository_imp/online_call_repository_impl.dart";
-import "../../domain/entities/allocated_account_entity.dart";
-import "../../domain/entities/allocated_account_request_entity.dart";
-import "../../domain/entities/filter_category_entity.dart";
-import "../../domain/entities/search_filter_entity.dart";
-import "../../domain/repositories/allocated_accounts_repository.dart";
 import "../../../../network/network_service.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
-
-import "../../domain/repositories/online_call_repository.dart";
 
 part "allocated_accounts_event.dart";
 part "allocated_accounts_state.dart";
@@ -41,6 +40,7 @@ class AllocatedAccountsBloc
   late NetworkConnectivityInfo connectivityInfo;
 
   int currentPage = 1;
+  int counter = 0;
   int totalAllocatedAccounts = 0;
   List<AllocatedAccountEntity> listAccounts = [];
   AllocatedAccountsReqEntity? accountsReqEntity;
@@ -105,6 +105,7 @@ class AllocatedAccountsBloc
             .retainWhere((element) => element.phoneNumber?.isNotEmpty ?? false);
         contactNumberListEntity.addAll(tempContactList);
         emit(state.copyWith(
+            key: ValueKey(counter++),
             status: AllocatedAccountsStatus.contactListBottomSheet));
         return;
       }
@@ -117,6 +118,7 @@ class AllocatedAccountsBloc
           .retainWhere((element) => element.phoneNumber?.isNotEmpty ?? false);
       contactNumberListEntity.addAll(tempContactList);
       emit(state.copyWith(
+          key: ValueKey(counter++),
           status: AllocatedAccountsStatus.contactListBottomSheet));
     } else {
       emit(state.copyWith(
@@ -194,6 +196,9 @@ class AllocatedAccountsBloc
       LoadMoreAllocatedAccountsEvent event,
       Emitter<AllocatedAccountsWithFilterDataState> emit) async {
     if (totalAllocatedAccounts != listAccounts.length) {
+      emit(state.copyWith(
+          loadMore: !state.loadMore,
+         ));
       currentPage = currentPage + 1;
       AllocatedAccountsReqEntity reqEntity = AllocatedAccountsReqEntity();
       reqEntity.filterSortAttributes = _getSelectedFilterData(filterMasterList);
@@ -313,8 +318,7 @@ class AllocatedAccountsBloc
 
     SearchFilterEntity filterModel =
         SearchFilterEntity(filterItem: listItemFilter, sortItem: listItemSort);
-    //load more check
-    bool loadMoreStatus = (listAccounts.length < totalAllocatedAccounts);
+
     List<CategoryEntity>? deepCopyData =
         _getFilterDataDeepCopy(filterMasterList);
     List<SubCategoryEntity> collectionStatusDataList =
@@ -330,7 +334,7 @@ class AllocatedAccountsBloc
         totalAllocatedAccounts: totalAllocatedAccounts,
         isSearched: isSearchEnabled,
         status: status,
-        loadMore: loadMoreStatus,
+        loadMore: false,
         searchText: searchText,
         contactNumber: contactNumber,
         contactNumberListEntity: contactNumberListEntity,
@@ -421,10 +425,17 @@ class AllocatedAccountsBloc
 
   List<SubCategoryEntity> _getCollectionStatusFromMasterFilterList(
       List<CategoryEntity> filterMasterData) {
-    List<SubCategoryEntity> collectionStatusMasterData = filterMasterList
-        .firstWhere((element) =>
-            element.type == AllocatedAccountsConstants.CollectionStatusText)
-        .subCategories!;
+    List<SubCategoryEntity> collectionStatusMasterData = [];
+    try {
+      collectionStatusMasterData = filterMasterList
+              .firstWhere((element) =>
+                  element.type ==
+                  AllocatedAccountsConstants.CollectionStatusText)
+              .subCategories ??
+          [];
+    } catch (_) {
+      // No data found
+    }
 
     List<SubCategoryEntity> collectionStatusData = [];
     if (collectionStatusMasterData.isNotEmpty) {

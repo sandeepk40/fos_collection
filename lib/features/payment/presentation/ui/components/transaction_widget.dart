@@ -19,7 +19,9 @@ class TransactionWidget extends StatelessWidget {
   Function(String) onDeletePressed;
   Function(String) onAddPressed;
   String accountType;
+  String subDispostion;
   List<String> list = [
+    "Total overdue amount",
     "Installment amount",
     "AIC",
     "Legal charges",
@@ -34,6 +36,7 @@ class TransactionWidget extends StatelessWidget {
   TransactionWidget(
       {super.key,
       required this.accountType,
+      required this.subDispostion,
       required this.transactionList,
       required this.onValueChanged,
       required this.onDeletePressed,
@@ -61,12 +64,13 @@ class TransactionWidget extends StatelessWidget {
                   0, transactionList![transactionList!.length - 1].name);
             }
 
-            return TransactionRow(
+            return _TransactionRow(
               // key: ValueKey(index),
               index: index,
               transactionTypeEntity: transactionList![index],
               insurancelist: insuranceList,
               list: filterList,
+              subDispostion: subDispostion,
               onValueChanged: () {
                 onValueChanged.call();
               },
@@ -98,7 +102,8 @@ class TransactionWidget extends StatelessWidget {
           },
         ),
         (accountType.contains(kAutofin) &&
-                (transactionList?.length ?? 0) < list.length)
+                    (transactionList?.length ?? 0) < list.length) &&
+                !subDispostion.contains(kDynamicQR)
             ? Padding(
                 padding: const EdgeInsets.only(bottom: Constants.kSize16),
                 child: TextButton(
@@ -138,29 +143,31 @@ class TransactionWidget extends StatelessWidget {
   }
 }
 
-class TransactionRow extends StatefulWidget {
+class _TransactionRow extends StatefulWidget {
   TransactionType transactionTypeEntity;
   Function onValueChanged;
   Function(String) onDeletePressed;
   List<String> list;
   List<String> insurancelist;
+  String subDispostion;
 
   int index;
 
-  TransactionRow(
+  _TransactionRow(
       {super.key,
       required this.index,
       required this.transactionTypeEntity,
       required this.onValueChanged,
       required this.onDeletePressed,
       required this.insurancelist,
+      required this.subDispostion,
       required this.list});
 
   @override
-  State<TransactionRow> createState() => _TransactionRowState();
+  State<_TransactionRow> createState() => _TransactionRowState();
 }
 
-class _TransactionRowState extends State<TransactionRow> {
+class _TransactionRowState extends State<_TransactionRow> {
   late TextEditingController amountController;
 
   @override
@@ -236,30 +243,38 @@ class _TransactionRowState extends State<TransactionRow> {
           width: 1,
         ),
       DropdownWidget(
-          dropdownItems: widget.list,
-          selectedItem: widget.transactionTypeEntity.name,
-          labelText: kTransactionType,
-          jsonKey: "fc_denomination",
-          isEditable: true,
-          onDropDownSelection: (value) {
-            if (value != null) {
-              setState(() {
-                widget.transactionTypeEntity.name = value!;
-              });
-            }
-          }),
-      widget.transactionTypeEntity.name.contains("Insuran") == true
+            dropdownItems: widget.list,
+            selectedItem: widget.transactionTypeEntity.name,
+            labelText: kTransactionType,
+            jsonKey: "fc_denomination",
+            isEditable:
+                widget.subDispostion.contains(kDynamicQR) ? false : true,
+            onDropDownSelection: (value) {
+              if (value != null) {
+                setState(() {
+                  if (value == kInsurance) {
+                    widget.transactionTypeEntity.insurance = kMls;
+                  } else {
+                    widget.transactionTypeEntity.insurance = "";
+                  }
+                  widget.transactionTypeEntity.name = value;
+                });
+              }
+            }),
+      widget.transactionTypeEntity.name.contains(kInsurance) == true
           ? DropdownWidget(
               dropdownItems: widget.insurancelist,
-              selectedItem: widget.transactionTypeEntity.insurance ??
-                  widget.insurancelist[widget.index],
+              selectedItem: widget.transactionTypeEntity.insurance != null &&
+                      widget.transactionTypeEntity.insurance!.isNotEmpty
+                  ? widget.transactionTypeEntity.insurance.toString()
+                  : widget.insurancelist[widget.index],
               labelText: kTransactionType,
               jsonKey: "fc_denomination",
               isEditable: true,
               onDropDownSelection: (value) {
                 if (value != null) {
                   setState(() {
-                    widget.transactionTypeEntity.insurance = value!;
+                    widget.transactionTypeEntity.insurance = value;
                   });
                 }
               })
@@ -272,7 +287,7 @@ class _TransactionRowState extends State<TransactionRow> {
       OutlinedTextFieldWidgetV2(
         keyBoardType: TextInputType.number,
         hintText: "",
-        labelText: kAmount,
+        labelText: kAmountToBeCollected,
         textEditingController: amountController,
         editEnabled: true,
         isMandatory: true,

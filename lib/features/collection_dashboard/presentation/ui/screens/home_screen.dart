@@ -4,6 +4,7 @@ import "package:dls/widgets/appbar/new_dashboard_appbar_widget.dart";
 import "package:dls/widgets/toggle_button/toggle_widget.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
+import "../../../../allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
 import "../../../domain/entities/user_info_entity.dart";
 import "home_screen_search.dart";
 import "package:network/utils/connectivity_info.dart";
@@ -29,7 +30,7 @@ class HomeScreen extends StatelessWidget {
     return Scaffold(
       body: BlocProvider(
         create: (context) => HomeScreenBloc(),
-        child:  HomeScreenView(onToggleButtonTapped:onToggleButtonTapped),
+        child: HomeScreenView(onToggleButtonTapped: onToggleButtonTapped),
       ),
     );
   }
@@ -38,7 +39,8 @@ class HomeScreen extends StatelessWidget {
 class HomeScreenView extends StatefulWidget {
   final Function(int) onToggleButtonTapped;
 
-  HomeScreenView({Key? key, required this.onToggleButtonTapped}) : super(key: key);
+  HomeScreenView({Key? key, required this.onToggleButtonTapped})
+      : super(key: key);
 
   final iconButton = IconButton(
       icon: const Icon(Icons.menu), tooltip: "BackIcon", onPressed: () {});
@@ -155,7 +157,9 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                     if (index == 0) {
                       collectionGlobalNavigatorKey.currentState
                           ?.push(MaterialPageRoute(builder: (context) {
-                        return AllocatedAccountsPage();
+                        return AllocatedAccountsPage(
+                            allocatedAccountsActions:
+                                AllocatedAccountsActions());
                       }));
                     }
                   },

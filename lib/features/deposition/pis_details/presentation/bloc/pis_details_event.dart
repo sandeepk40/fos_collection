@@ -1,0 +1,14 @@
+part of "pis_details_bloc.dart";
+
+@immutable
+abstract class PISDetailsEvent extends Equatable {
+  const PISDetailsEvent();
+
+  @override
+  List<Object> get props => [];
+}
+
+class GetPISDetailsEvent extends PISDetailsEvent {
+  final PISDetailsRequestModel pisDetailsRequestModel;
+  const GetPISDetailsEvent({required this.pisDetailsRequestModel});
+}

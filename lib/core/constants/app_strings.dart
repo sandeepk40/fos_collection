@@ -270,6 +270,9 @@ const String kCheque = "Cheque";
 const String kAutofin = "AUTOFIN";
 const String kDD = "DD";
 const String kCash = "Cash";
+const String kInsurance = "Insurance";
+const String kMls = "MLS";
+const String kDynamicQR = "Dynamic QR";
 const String kChequeNumber = "Cheque number";
 const String kDDNumber = "DD number";
 const String kChequeDate = "Cheque date";
@@ -425,7 +428,8 @@ const String kAdd_Address = "Add address";
 const String kQuickUtilities = "Quick Utilities";
 const String kRupees = "₹";
 const String kAccountNumberDoesNotMatched = "Account number does not matched";
-const String kAccountNumberCannotMoreThan16Digit = "Account number cannot be more than 16 digits";
+const String kAccountNumberCannotMoreThan16Digit =
+    "Account number cannot be more than 16 digits";
 const String kIfscCodeNotValid = "IFSC code Not Valid";
 
 const String error = "error";
@@ -456,7 +460,10 @@ const String kStatus = "Status";
 const String kTotalAmount = "Total amount";
 const String kBank = "Bank";
 const String kReason = "Reason";
-
+const String kOk = "Ok";
+const String kAcknowledgmentSlip = "Acknowledgment slip";
+const String kReceipts = "Receipts";
+const String kPayInSlipDetail = "Pay-In Slip Detail";
 const String kConfirm = "Confirm";
 const String kTotalReceipts = "Total receipts";
 const String kReceiptAmount = "Receipt amount";
@@ -467,4 +474,61 @@ const String kViewAllPayInSlips = "View all Pay-in Slips";
 const String kHelpdesk = "Helpdesk";
 const String kSuccess = "success";
 const String kDepositPayInSlip = "Deposit pay-in slip";
-const String kPaymentReciptGeneratedTitle = "Payment receipt generated and MOM recorded successfully";
+
+const String kPaymentReciptGeneratedTitle =
+    "Payment receipt generated and MOM recorded successfully";
+const String kRaiseATicket = "Raise a ticket";
+
+const String kIssueType1 = "Technical issues";
+const String kIssueType2 = "Collections issues";
+
+const String kLoginIssue = "Login and authentication problems";
+const String kAppPerformanceIssue = "Application performance issue";
+const String kCrashIssue = "Application crashes and freezes";
+const String kDeRegisterIssue = "De-register device";
+const String kOtherIssue = "Other issue, specify below";
+
+const String kReceiptIssue =
+    "Payment receipt message not getting triggered to the customer";
+const String kQRIssue = "QR code not generated";
+const String kSOAIssue = "Payment received but not reflecting in SOA";
+
+const String kIssueType = "Issue Type";
+const String kEmptyString = "";
+const String kSubIssueType = "Sub Issue Type";
+const String kAddAttachment = "Add Attachment";
+const String kAcceptedFormats = "Acceptable file formats:";
+const String kPdfFormats = ".pdf";
+const String kJPGFormats = ".jpg, .jpeg";
+const String kPNGFormats = ".png";
+const String kTiffFormats = ".tiff";
+
+const String kPDF = "PDF";
+const String kTIFF = "TIFF";
+
+const String kUnsupportedFormat =
+    "Unsupported Format,$kAcceptedFormats$kPdfFormats, $kJPGFormats, $kPdfFormats, $kTiffFormats";
+const String kVideoMime = "video/mp4";
+const String kTextMime = "text/plain";
+const String kImageMime = "image/jpeg";
+const String kPNGMime = "image/png";
+const String kTIFFMime = "image/tiff";
+const String kPDFMime = "application/pdf";
+const String kDeleteDialog = "Do you want to delete this item?";
+const String kTicketRaised = "Your ticket has been raised successfully";
+const String kTicketId = "Ticket ID:";
+
+const String kBankBranchDepositionTitle = "Bank/Branch Deposition";
+const String kPayInSlipNumber = "Pay-In slip no.";
+const String kPayInSlipAmount = "Pay-In slip amount.";
+const String kTotalNumberOfReceipts = "Total no. of receipts";
+const String kPlaceOfDeposit = "Place of Deposit";
+const String kMFFSLBranch = "MMFSL Branch";
+const String kBankAccount = "Bank account";
+const String kAcknowledgementSlip = "Acknowledgment slip";
+const String kEnsureAmountAndSlipIsCorrectInfo =
+    "Ensure the pay-in slip amount and acknowledgement slip is Correct";
+const String kAcknowledgementSlipTooltip =
+    "Acceptable file formats: .pdf, .jpeg, .png, .tiff. Maximum size per image: 2 MB";
+const String kOutboundSynchronizationInProgressMsg =
+    "Outbound synchronization is in progress...";

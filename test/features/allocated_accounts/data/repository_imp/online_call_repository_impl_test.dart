@@ -1,9 +1,9 @@
 import "package:dio/dio.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/allocated_accounts/data/datasource/remote/online_call_api.dart";
-import "package:fos_collection/features/allocated_accounts/data/model/online_call_model/online_call_request_model.dart";
-import "package:fos_collection/features/allocated_accounts/data/model/online_call_model/online_call_response_model.dart";
-import "package:fos_collection/features/allocated_accounts/data/repository_imp/online_call_repository_impl.dart";
+import "package:fos_collection/features/common/account/data/datasource/remote/online_call_api.dart";
+import "package:fos_collection/features/common/account/data/model/online_call_model/online_call_request_model.dart";
+import "package:fos_collection/features/common/account/data/model/online_call_model/online_call_response_model.dart";
+import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";

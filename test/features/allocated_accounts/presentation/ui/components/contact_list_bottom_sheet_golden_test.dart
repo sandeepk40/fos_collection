@@ -10,7 +10,7 @@ void main() {
   var builder;
 
   setUp(
-    () => {builder = GoldenBuilder.grid(columns: 3, widthToHeightRatio: 0.5)},
+    () => {builder = GoldenBuilder.grid(columns: 3, widthToHeightRatio: 0.3)},
   );
 
   String primaryContact = "1233456790";
@@ -35,7 +35,7 @@ void main() {
       builder
         ..addScenario(
           "Contact list bottom sheet with valid contact true",
-          Flexible(
+          Expanded(
             child: ContactListBottomSheet(
               contactNumberListEntity:
                   getContactList(isContactNumberValid: false),
@@ -44,7 +44,7 @@ void main() {
         )
         ..addScenario(
           "Contact list bottom sheet with valid contact false",
-          Flexible(
+          Expanded(
             child: ContactListBottomSheet(
               contactNumberListEntity:
                   getContactList(isContactNumberValid: true),
@@ -54,7 +54,7 @@ void main() {
         ..addScenario(
         "Contact list bottom sheet with valid contact true"
             " and primary contact selected",
-        Flexible(
+          Expanded(
           child: ContactListBottomSheet(
             contactNumberListEntity:
             getContactList(isContactNumberValid: false),

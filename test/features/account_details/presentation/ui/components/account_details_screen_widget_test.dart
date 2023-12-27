@@ -15,9 +15,9 @@ import "package:fos_collection/features/account_details/presentation/ui/componen
 import "package:fos_collection/features/account_details/presentation/ui/components/loan_details_widget.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/payment_history_widget.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/vehicle_collateral_details_widget.dart";
-import "package:fos_collection/features/allocated_accounts/data/datasource/local/allocated_accounts_db_datasource.dart";
-import "package:fos_collection/features/allocated_accounts/data/datasource/remote/online_call_api.dart";
-import "package:fos_collection/features/allocated_accounts/data/repository_imp/online_call_repository_impl.dart";
+import "package:fos_collection/features/common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
+import "package:fos_collection/features/common/account/data/datasource/remote/online_call_api.dart";
+import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:realm/realm.dart";

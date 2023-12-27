@@ -1,0 +1,70 @@
+import "package:dls/assets/constants.dart";
+import "package:dls/assets/f_o_s_icons_icons.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
+import "package:flutter/material.dart";
+
+import "../../../core/constants/app_strings.dart";
+import "../../allocated_accounts/allocated_accounts_constants.dart";
+import "../account/domain/entities/contact_address_entity.dart";
+import 'fc_text_field_widget.dart';
+import "contact_address_list_widget.dart";
+
+class ContactAddressWidget extends StatelessWidget {
+  ContactAddressWidget(
+      {super.key,
+      this.addressEntity,
+      this.contactAddressText,
+      required this.onSelectedContactAddress});
+  final List<AddressEntity>? addressEntity;
+  final String? contactAddressText;
+  final Function(int selectedIndex) onSelectedContactAddress;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () {
+        _showBottomSheetAddress(context, addressEntity);
+      },
+      child: FcTextField(
+        disabledBackgroundWhite: true,
+        isMandatory: true,
+        labelText: kChooseAddress,
+        hintText: "",
+        editEnabled: false,
+        textValue: contactAddressText ?? "",
+        trailingIcon: IconButton(
+          icon: Icon(
+            FOSIcons.drop_down_down_arrow,
+            size: Constants.kSize16,
+            color: context.getColor(AppColor.primary_dark_grey),
+            semanticLabel: AllocatedAccountsConstants.kMenuIconLabel,
+          ),
+          onPressed: () {},
+        ),
+      ),
+    );
+  }
+
+  void _showBottomSheetAddress(
+      BuildContext buildContext, List<AddressEntity>? listAdressEntity) {
+    showModalBottomSheet(
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(Constants.kSize16),
+            topRight: Radius.circular(Constants.kSize16)),
+      ),
+      useSafeArea: true,
+      isScrollControlled: true,
+      context: buildContext,
+      builder: (context) {
+        return ContactAddressListWidget(
+          listAddressEntity: listAdressEntity,
+          onTapAddressItem: (selectedIndex) {
+            onSelectedContactAddress(selectedIndex);
+          },
+        );
+      },
+    );
+  }
+}

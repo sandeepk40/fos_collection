@@ -1,0 +1,126 @@
+import "dart:ui";
+
+import "package:flutter_bloc/flutter_bloc.dart";
+import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/core/entity/contact_number_entity.dart";
+import "package:fos_collection/features/account_details/presentation/ui/accounts_details_screen.dart";
+import "package:fos_collection/features/account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
+import "package:fos_collection/features/account_filter/data/repository_imp/allocated_accounts_filters_repository_impl.dart";
+import "package:fos_collection/features/allocated_accounts/presentation/bloc/allocated_accounts_bloc.dart";
+import "package:fos_collection/features/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
+import "package:fos_collection/features/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
+import "package:fos_collection/features/allocated_accounts/presentation/ui/components/chip_filter_widget.dart";
+import "package:fos_collection/features/common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
+import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
+import "package:fos_collection/features/helpdesk/presentation/ui/raise_a_ticket_screen.dart";
+import "package:mocktail/mocktail.dart";
+import "../../../../account_filter/presentation.ui/filter_screen_test.dart";
+import "../../../../common/testable_widget_wrapper.dart";
+import "../../../mock_data/mock_allocated_accounts_remote_data_source.dart";
+
+void main() {
+  late AllocatedAccountsActions allocatedAccountsActions;
+  late MockOnlineCallApi mockOnlineCallApi;
+  late OnlineCallRepositoryImpl onlineCallRepositoryImpl;
+  late MockAllocatedAccountSuccessApi mockAllocatedAccountSuccessApi;
+  late MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource;
+  late AllocatedAccountsRepositoryImpl accountsRepositoryImpl;
+  late AllocatedAccountsFiltersRemoteDataSource filterApi;
+  late AllocatedAccountsFiltersRepositoryImpl filterRepositoryImpl;
+  late MockAllocatedAccountsFiltersDbDataSource mockFiltersDbDataSource;
+
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    registerFallbackValue(FakeRoute());
+    allocatedAccountsActions = AllocatedAccountsActions();
+    mockOnlineCallApi = MockOnlineCallApi();
+    mockAllocatedAccountSuccessApi = MockAllocatedAccountSuccessApi();
+    mockAllocatedAccountsDbSource = MockAllocatedAccountsDbSource();
+    accountsRepositoryImpl = AllocatedAccountsRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        allocatedAccountApi: mockAllocatedAccountSuccessApi,
+        accountListingDbDataSource: mockAllocatedAccountsDbSource);
+    onlineCallRepositoryImpl = OnlineCallRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        onlineCallApi: mockOnlineCallApi);
+    filterApi = MockAllocatedAccountsFiltersRemoteDataSource();
+    mockFiltersDbDataSource = MockAllocatedAccountsFiltersDbDataSource();
+    filterRepositoryImpl = AllocatedAccountsFiltersRepositoryImpl(
+        filterApi, mockFiltersDbDataSource);
+  });
+  testWidgets("Allocated Accounts - Actions  Navigate to Account Details",
+      (WidgetTester tester) async {
+        final mockObserver = MockNavigatorObserver();
+    final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
+        accountListingRepo: accountsRepositoryImpl,
+        filterRepositoryRepo: filterRepositoryImpl,
+        onlineCallRepo: onlineCallRepositoryImpl);
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<AllocatedAccountsBloc>(
+        create: (_) => accountsBloc,
+        child: AllocatedAccountsView(
+            allocatedAccountsActions: allocatedAccountsActions),
+      ),
+     // mockObserver: mockObserver,
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    //ChipFilterWidget
+    expect(find.byType(ChipFilterWidget), findsWidgets);
+    List<ContactNumberEntity>? contactNumberList = [];
+    //Tap on Account Card
+    allocatedAccountsActions.onCardTap("123456", contactNumberList);
+    await tester.pumpAndSettle();
+    expect(find.byType(AccountDetailsScreen), findsNothing);
+  });
+  testWidgets("Allocated Accounts - Actions  Navigate to Help Desk",
+      (WidgetTester tester) async {
+    final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
+        accountListingRepo: accountsRepositoryImpl,
+        filterRepositoryRepo: filterRepositoryImpl,
+        onlineCallRepo: onlineCallRepositoryImpl);
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<AllocatedAccountsBloc>(
+        create: (_) => accountsBloc,
+        child: AllocatedAccountsView(
+            allocatedAccountsActions: allocatedAccountsActions),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    //ChipFilterWidget
+    expect(find.byType(ChipFilterWidget), findsWidgets);
+    List<ContactNumberEntity>? contactNumberList = [];
+    //Tap on Help Desk
+    allocatedAccountsActions.onHelpDeskKebabMenuTap();
+    await tester.pumpAndSettle();
+    expect(find.byType(RaiseATicketScreen), findsNothing);
+  });
+  testWidgets("Allocated Accounts - Actions  Navigate to Back",
+      (WidgetTester tester) async {
+    MockBuildContext context = MockBuildContext();
+    final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
+        accountListingRepo: accountsRepositoryImpl,
+        filterRepositoryRepo: filterRepositoryImpl,
+        onlineCallRepo: onlineCallRepositoryImpl);
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<AllocatedAccountsBloc>(
+        create: (_) => accountsBloc,
+        child: AllocatedAccountsView(
+            allocatedAccountsActions: allocatedAccountsActions),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    //ChipFilterWidget
+    expect(find.byType(ChipFilterWidget), findsWidgets);
+    List<ContactNumberEntity>? contactNumberList = [];
+    //Tap on Back
+    //TODO allocatedAccountsActions.onBackTap(widget);
+    // await tester.pumpAndSettle();
+   // expect(find.byType(AllocatedAccountsView), findsOneWidget);
+  });
+}

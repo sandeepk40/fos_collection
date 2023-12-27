@@ -9,6 +9,9 @@ import "../../../../../core/utils/date_time_helper.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../account_details/data/datasource/remote/account_details_api.dart";
 import "../../../../account_details/data/model/account_details_request_model.dart";
+import "../../../../account_details/data/repository_imp/account_details_repository_impl.dart";
+import "../../../../account_details/domain/entities/account_details_entity.dart";
+import "../../../../account_details/domain/repositories/account_details_repository.dart";
 import "../../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "../../../../common/account/data/datasource/remote/allocated_account_api.dart";
 import "../../../../common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
@@ -57,6 +60,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   late RecordPtpRepository recordPtpMomRepository;
   late PTPMOMMasterDataRepository masterDataRepository;
   late AllocatedAccountsRepository allocatedAccountsRepository;
+  late AccountDetailsRepository accountDetailsRepository;
   bool isHpaEnable;
   String prefilledHpaNumber;
   RecordPtpEntity recordPtpMomEntity = RecordPtpEntity();
@@ -69,6 +73,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     RecordPtpRepository? recordPtpMomRepository,
     PTPMOMMasterDataRepository? masterDataRepositoryObj,
     AllocatedAccountsRepository? allocatedAccountsRepository,
+    AccountDetailsRepository? accountDetailsRepository,
     this.isHpaEnable = false,
     this.prefilledHpaNumber = "",
   }) : super(RecordPtpDataState(key: UniqueKey())) {
@@ -87,8 +92,12 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             recordPtpMomApi: RecordPtpApi(CollectionNetworkClient().dio),
             accountDetailsApi:
                 AccountDetailsApi(CollectionNetworkClient().dio));
+    this.accountDetailsRepository = accountDetailsRepository ??
+        AccountDetailsRepositoryImpl(
+            networkInfo: NetworkConnectivityInfo(),
+            accountDetailsApi:
+                AccountDetailsApi(CollectionNetworkClient().dio));
     on<RecordPtpMasterDataEvent>(_getMasterData);
-    //on<RecordPtpHpaSearchEvent>(_getAccountDetails);
     on<RecordPtpFieldChangeEvent>(_getFieldChange);
     on<RecordPtpFieldSubmitEvent>(_submitButtonClicked);
     on<RecordPtpGetLocationDetailsEvent>(_getLocationDetails);
@@ -116,7 +125,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         } catch (_) {}
         recordPtpMomEntity.selectDispositionEntity = selectedValue;
       }
-      _updateUIBasedOnFields(emit);
+      _updateUIBasedOnFields(emit,
+          isShowLoader: !(recordPtpMomEntity?.isAllocatedUser ?? false));
     } else if (result is Fail) {
       emit(state.copyWith(showLoader: false));
     }
@@ -130,7 +140,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           configurationDataResult.data.vehicleWithDataEntity ?? [];
       recordPtpMomEntity.proofOfVisitEntities =
           configurationDataResult.data.proofOfVisitDataEntity ?? [];
-      _updateUIBasedOnFields(emit);
+      _updateUIBasedOnFields(emit,
+          isShowLoader: !(recordPtpMomEntity?.isAllocatedUser ?? false));
     } else if (result is Fail) {
       emit(state.copyWith(showLoader: false));
     }
@@ -186,17 +197,23 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   FutureOr<void> _getAllocatedAccounts(
       GetAllocatedAccountEvent event, Emitter<RecordPtpDataState> emit) async {
-    AllocatedAccountEntity? allocatedAccountEntity =
-        allocatedAccountsRepository.fetchAccountForSelectedHPA(event.hpaNumber);
-    recordPtpMomEntity.allocatedAccountEntity = allocatedAccountEntity;
     recordPtpMomEntity.selectAddressEntity = null;
     recordPtpMomEntity.selectContactEntity = null;
     recordPtpMomEntity.isSendPaymentLinkStatus = event.isSendPaymentLinkStatus;
     recordPtpMomEntity.isCollectPaymentStatus = event.isCollectPaymentStatus;
-    _updateUIBasedOnFields(emit);
+    recordPtpMomEntity.isAllocatedUser = event.isAllocatedUser;
+    if (event.isAllocatedUser) {
+      AllocatedAccountEntity? allocatedAccountEntity =
+          allocatedAccountsRepository
+              .fetchAccountForSelectedHPA(event.hpaNumber);
+      recordPtpMomEntity.allocatedAccountEntity = allocatedAccountEntity;
+      _updateUIBasedOnFields(emit);
+    } else {
+      await getAccountDetailsApi(event.hpaNumber ?? "", emit);
+    }
   }
 
-  FutureOr<void> _getAccountDetails(
+  FutureOr<void> getAccountDetails(
       RecordPtpHpaSearchEvent event, Emitter<RecordPtpDataState> emit) async {
     await getAccountDetailsApi(
         event.accountDetailsRequestModel?.hpaNumber ?? "", emit);
@@ -204,11 +221,14 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   Future<void> getAccountDetailsApi(
       String hpaNumber, Emitter<RecordPtpDataState> emit) async {
-    final Result<RecordPtpHpaSearchEntity> result = await recordPtpMomRepository
-        .searchAccountDetailsHpaNumber(hpaNumber: hpaNumber);
-    if (result is Success<RecordPtpHpaSearchEntity>) {
+    final Result<AccountDetailsEntity> result =
+        await accountDetailsRepository.fetchAccountDetails(
+            accountDetailsRequestModel:
+                AccountDetailsRequestModel(hpaNumber: hpaNumber));
+    if (result is Success<AccountDetailsEntity>) {
       handleAccountDetailsSuccess(emit, result.data);
     } else if (result is Fail) {
+      emit(state.copyWith(showLoader: false));
       handleAccountDetailsFailure(emit, result as Fail, hpaNumber);
     }
   }
@@ -231,18 +251,57 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     }
   }
 
-  void handleAccountDetailsSuccess(
-      Emitter<RecordPtpDataState> emit, RecordPtpHpaSearchEntity accEntity) {
-    _hpaEntityUpdate(accEntity);
+  void handleAccountDetailsSuccess(Emitter<RecordPtpDataState> emit,
+      AccountDetailsEntity accountDetailsEntity) {
+    recordPtpMomEntity.allocatedAccountEntity =
+        _mapToAllocatedAccountEntity(accountDetailsEntity);
     _updateUIBasedOnFields(emit);
   }
 
-  void _hpaEntityUpdate(RecordPtpHpaSearchEntity entity) {
-    /*recordPtpMomEntity.hpaNumberEntity = entity;
-    recordPtpMomEntity.addressEntities = entity.contactAddressEntity ?? [];
-    recordPtpMomEntity.selectAddressEntity = null;
-    recordPtpMomEntity.contactEntities = entity.contactNumberEntity ?? [];
-    recordPtpMomEntity.selectContactEntity = null;*/
+  AllocatedAccountEntity _mapToAllocatedAccountEntity(
+      AccountDetailsEntity accountDetailsEntity) {
+    return AllocatedAccountEntity(
+      loanAccountNumber: accountDetailsEntity.hpaNumber ?? "",
+      accountName:
+          "${accountDetailsEntity.customerDetailsEntity?.firstName.toString()} ${(accountDetailsEntity.customerDetailsEntity?.middleName.toString())} ${accountDetailsEntity.customerDetailsEntity?.lastName.toString()}",
+      currentDemand: accountDetailsEntity.loanDetailsEntity?.currentDemand,
+      lineOfBusiness: accountDetailsEntity.loanDetailsEntity?.lineOfBusiness,
+      contractStatus: accountDetailsEntity.loanDetailsEntity?.contractStatus,
+      repoStatus: accountDetailsEntity.loanDetailsEntity?.repoStatus,
+      totalOverdue: accountDetailsEntity.loanDetailsEntity?.totalOverdue,
+      aic: accountDetailsEntity.loanDetailsEntity?.aic,
+      legalCharges: accountDetailsEntity.loanDetailsEntity?.legalCharges,
+      cashHandlingCharges:
+          accountDetailsEntity.loanDetailsEntity?.cashHandlingCharges,
+      vehicleReleaseCharges:
+          accountDetailsEntity.loanDetailsEntity?.vehicleReleaseCharges,
+      chequeReturnCharges:
+          accountDetailsEntity.loanDetailsEntity?.chequeReturnCharges,
+      accountType: accountDetailsEntity.accountType,
+      contactNumberList:
+          accountDetailsEntity.borrowerDetailsEntity?.contactNumbers
+              ?.map(
+                (e) => ContactNumberEntity(
+                  id: e.id,
+                  type: e.type,
+                  isContactNumberValid: e.isContactNumberValid ?? true,
+                  phoneNumber: e.phoneNumber,
+                ),
+              )
+              .toList(),
+      addressEntity: accountDetailsEntity.borrowerDetailsEntity?.contactAddress
+          ?.map(
+            (e) => AddressEntity(
+                primaryBorrowerAddressId: 0,
+                primaryBorrowerAddressType: e.type,
+                addressLine1: e.addressLine1,
+                addressLine2: e.addressLine2,
+                addressLine3: "",
+                state: e.state,
+                city: e.city),
+          )
+          .toList(),
+    );
   }
 
   FutureOr<void> _getFieldChange(
@@ -452,10 +511,12 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     }
   }
 
-  void _updateUIBasedOnFields(Emitter<RecordPtpDataState> emit) {
+  void _updateUIBasedOnFields(Emitter<RecordPtpDataState> emit,
+      {bool isShowLoader = false}) {
     bool isValid = validateFields();
     isSubmitEnable = isValid;
-    RecordPtpDataState newState = getCurrentFieldState();
+    RecordPtpDataState newState =
+        getCurrentFieldState(isShowLoader: isShowLoader);
     emit(newState);
   }
 
@@ -808,7 +869,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     return datetimeValuesList;
   }
 
-  RecordPtpDataState getCurrentFieldState() {
+  RecordPtpDataState getCurrentFieldState({bool isShowLoader = false}) {
     return RecordPtpDataState(
       key: stateKey ?? UniqueKey(),
       ptpMomState: RecordPtpStateStatus.updateField,
@@ -860,7 +921,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       isRequestForSupervisorVisit:
           recordPtpMomEntity.isRequestForSupervisorVisit,
       isSubmitEnable: isSubmitEnable,
-      showLoader: false,
+      showLoader: isShowLoader,
       ptpDateList: ptpDateList ?? _getPTPDateList(),
       calenderDate: recordPtpMomEntity.calenderDate,
       isSendPaymentLinkStatus: recordPtpMomEntity.isSendPaymentLinkStatus,

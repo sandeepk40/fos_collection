@@ -12,7 +12,8 @@ HelpdeskCreateTicketResponseModel _$HelpdeskCreateTicketResponseModelFromJson(
       status: json['status'] as String? ?? '',
       data: json['data'] == null
           ? null
-          : Data.fromJson(json['data'] as Map<String, dynamic>),
+          : HelpdeskCreateTicketData.fromJson(
+              json['data'] as Map<String, dynamic>),
       errorCode: json['errorCode'] as String? ?? '',
       errorResponse: json['errorResponse'] == null
           ? null
@@ -29,14 +30,18 @@ Map<String, dynamic> _$HelpdeskCreateTicketResponseModelToJson(
       'errorResponse': instance.errorResponse,
     };
 
-Data _$DataFromJson(Map<String, dynamic> json) => Data(
+HelpdeskCreateTicketData _$HelpdeskCreateTicketDataFromJson(
+        Map<String, dynamic> json) =>
+    HelpdeskCreateTicketData(
       serviceRequest: json['service_request'] == null
           ? null
           : ServiceRequest.fromJson(
               json['service_request'] as Map<String, dynamic>),
     );
 
-Map<String, dynamic> _$DataToJson(Data instance) => <String, dynamic>{
+Map<String, dynamic> _$HelpdeskCreateTicketDataToJson(
+        HelpdeskCreateTicketData instance) =>
+    <String, dynamic>{
       'service_request': instance.serviceRequest,
     };
 

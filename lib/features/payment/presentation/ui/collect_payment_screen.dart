@@ -19,6 +19,7 @@ import "package:localization/localization.dart";
 
 import "../../../../core/components/search_widget_component.dart";
 import "../../../../core/constants/app_constants.dart";
+import "../../../../core/constants/app_route.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/utils/common_utils.dart";
@@ -112,12 +113,18 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
           primaryButtonTitle: getTranslated(context, "ok_text"),
           onPrimaryButtonClick: () {
             Navigator.of(context).pop();
-            collectionGlobalNavigatorKey.currentState?.pop();
+            collectionGlobalNavigatorKey.currentState?.popUntil((route) {
+              return route.settings.name == AppRouteNames.accountDetails ||
+                  route.isFirst;
+            });
           },
           isCloseButtonVisible: true,
           onCloseButtonClick: () {
             Navigator.of(context).pop();
-            collectionGlobalNavigatorKey.currentState?.pop();
+            collectionGlobalNavigatorKey.currentState?.popUntil((route) {
+              return route.settings.name == AppRouteNames.accountDetails ||
+                  route.isFirst;
+            });
           },
         );
       },
@@ -143,13 +150,20 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
             create: (context) => DynamicQrCodeBloc()
               ..add(DynamicQrCodeDataEvent(
                   hpaNumber: (collectPaymentDataState
-                      .paymentEntity?.recordPtpEntity?.allocatedAccountEntity?.loanAccountNumber ?? "")
+                              .paymentEntity
+                              ?.recordPtpEntity
+                              ?.allocatedAccountEntity
+                              ?.loanAccountNumber ??
+                          "")
                       .toString(),
                   mobileNumber:
                       collectPaymentDataState.paymentEntity?.contactNumber ??
                           "",
                   amount: (collectPaymentDataState
-                      .paymentEntity!.totalTransactionAmount ?? 0.0).toInt().toString())),
+                              .paymentEntity!.totalTransactionAmount ??
+                          0.0)
+                      .toInt()
+                      .toString())),
             child: DynamicQrCodeWidget(
               onSuccessPayment: (sucess) {
                 buildContext
@@ -239,7 +253,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                   child: Column(
                     children: [
                       Expanded(
-                        flex:8,
+                        flex: 8,
                         child: SingleChildScrollView(
                           child: Container(
                             margin: EdgeInsets.only(
@@ -279,6 +293,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                     labelText: kTotalOverdueAmount,
                                     isMandatory: false,
                                     hintText: "",
+                                    prefixText: kRupees,
                                     textEditingController:
                                         overdueAmountController,
                                     inputText:
@@ -572,6 +587,7 @@ class PaymentCashWidgets extends StatelessWidget {
         OutlinedTextFieldWidgetV2(
           labelText: kTotalReceivedAmount,
           hintText: "",
+          prefixText: kRupees,
           textEditingController: receivedAmountController,
           readOnly: true,
           editEnabled: false,
@@ -579,6 +595,7 @@ class PaymentCashWidgets extends StatelessWidget {
         OutlinedTextFieldWidgetV2(
           labelText: kTotalTransactionAmount,
           hintText: "",
+          prefixText: kRupees,
           textEditingController: transactAmountController,
           readOnly: true,
           editEnabled: false,
@@ -586,6 +603,7 @@ class PaymentCashWidgets extends StatelessWidget {
         OutlinedTextFieldWidgetV2(
           labelText: kAmountToBeReturned,
           hintText: "",
+          prefixText: kRupees,
           textEditingController: amountToBeReturnedController,
           readOnly: true,
           editEnabled: false,
@@ -881,8 +899,11 @@ class ContactNumberWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        _showBottomSheetContact(context,
-            state.paymentEntity?.recordPtpEntity?.allocatedAccountEntity?.contactNumberList ?? []);
+        _showBottomSheetContact(
+            context,
+            state.paymentEntity?.recordPtpEntity?.allocatedAccountEntity
+                    ?.contactNumberList ??
+                []);
       },
       child: FcTextField(
         isMandatory: true,

@@ -1,19 +1,14 @@
-import "dart:developer";
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
-import "package:dls/assets/json_key.dart";
-import "package:dls/assets/network_call_constants.dart";
+import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
-import "package:dls/widgets/drop_down/core/custom_searchable_drop_down_widget.dart";
-import "package:dls/widgets/drop_down/drop_down_searchable_widget.dart";
 import "package:dls/widgets/drop_down/drop_down_widget.dart";
-import "package:dls/widgets/steppers/models/step_field_model.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:image_picker/image_picker.dart";
@@ -58,7 +53,18 @@ class BankBranchDepositionScreen extends StatelessWidget {
               popList: [
                 kHelpdesk,
               ],
-              onItemSelected: (value) {})
+              onItemSelected: (value) {
+                switch (value) {
+                  case 0:
+                    {
+                      collectionGlobalNavigatorKey.currentState?.push(
+                          MaterialPageRoute(
+                              builder: (context) {
+                                return RaiseATicketScreen();
+                              }));
+                    }
+                }
+              })
         ],
         leadingIcon: IconButton(
           icon: Icon(

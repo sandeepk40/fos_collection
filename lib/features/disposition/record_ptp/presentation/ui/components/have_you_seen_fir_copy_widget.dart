@@ -4,6 +4,7 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:image_picker/image_picker.dart";
 
 import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../../core/constants/app_strings.dart";
@@ -13,9 +14,10 @@ import "fir_image_copy_widget.dart";
 import "mode_of_contact_widget.dart";
 
 class HaveYouSeenFIRCopyWidget extends StatelessWidget {
-  const HaveYouSeenFIRCopyWidget({super.key, required this.state});
-
-  final RecordPtpDataState state;
+  const HaveYouSeenFIRCopyWidget(
+      {super.key, required this.selectedFIRImages, this.selectedSeenFIROption});
+  final String? selectedSeenFIROption;
+  final List<XFile> selectedFIRImages;
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +38,7 @@ class HaveYouSeenFIRCopyWidget extends StatelessWidget {
           titleTextStyle: AppFonts.georamaRegular14,
           isMandatory: true,
           radioOptions: [kYes, kNo],
-          selectedOption: state.selectedSeenFIROption,
+          selectedOption: selectedSeenFIROption,
           onSelected: (selectedValue) {
             context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(
                   selectField: RecordPtpFieldSelect.haveYouSeenFIR,
@@ -44,8 +46,10 @@ class HaveYouSeenFIRCopyWidget extends StatelessWidget {
                 ));
           },
         ),
-        if (state.selectedSeenFIROption == kYes) ...[
-          FIRImageCopyWidget(state: state),
+        if (selectedSeenFIROption == kYes) ...[
+          FIRImageCopyWidget(
+            selectedFIRImages: selectedFIRImages,
+          ),
         ],
       ],
     );

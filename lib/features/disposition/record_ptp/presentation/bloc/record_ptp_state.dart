@@ -4,7 +4,6 @@ class RecordPtpDataState extends Equatable {
   RecordPtpDataState({
     required this.key,
     this.ptpMomState = RecordPtpStateStatus.initial,
-    this.hpaNumberEntity,
     this.searchedHpaNumber = "",
     this.noRecordFound = false,
     this.modeOfContact = const [],
@@ -54,7 +53,6 @@ class RecordPtpDataState extends Equatable {
   });
   final Key key;
   final RecordPtpStateStatus ptpMomState;
-  final RecordPtpHpaSearchEntity? hpaNumberEntity;
   final List<String> modeOfContact;
   final String? selectModeOfContact;
   final bool noRecordFound;
@@ -158,7 +156,6 @@ class RecordPtpDataState extends Equatable {
     return RecordPtpDataState(
       key: key ?? this.key,
       ptpMomState: ptpMomState ?? this.ptpMomState,
-      hpaNumberEntity: hpaNumberEntity?.copyWith() ?? this.hpaNumberEntity,
       modeOfContact: modeOfContact?.toList() ?? this.modeOfContact,
       selectModeOfContact: selectModeOfContact ?? this.selectModeOfContact,
       personContactedEntities:
@@ -245,7 +242,6 @@ class RecordPtpDataState extends Equatable {
   List<Object?> get props => [
         key,
         ptpMomState,
-        hpaNumberEntity,
         modeOfContact,
         selectModeOfContact,
         personContactedEntities,

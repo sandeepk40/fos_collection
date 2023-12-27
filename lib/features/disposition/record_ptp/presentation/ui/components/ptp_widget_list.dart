@@ -2,8 +2,8 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../domain/entities/record_ptp_enums.dart";
 import "add_comment_widget.dart";
-import "contact_address_widget.dart";
-import '../../../../../common/components/contact_numbers_widget.dart';
+import "../../../../../common/components/contact_address_widget.dart";
+import "../../../../../common/components/contact_numbers_widget.dart";
 import "death_certificate_image_widget.dart";
 import "followup_date_calendar_widget.dart";
 import "have_you_seen_fir_copy_widget.dart";
@@ -41,17 +41,19 @@ class PTPWidgetList extends StatelessWidget {
       switch (CommonUtils.getPtpMomFieldNames(control)) {
         case PTPMoMFields.amount:
           widgetList.add(AmountFieldWidget(
-            state: state,
+            amount: state.amount,
           ));
           break;
         case PTPMoMFields.ptpDate:
-          if (state.hpaNumberEntity?.lineOfBusiness == kBFE) {
+          if (state.allocatedAccountEntity?.lineOfBusiness == kBFE) {
             widgetList.add(FollowUpDateCalenderWidget(
-              state: state,
+              calenderDate: state.calenderDate,
             ));
           } else {
             widgetList.add(PTPDateWidget(
-              state: state,
+              dispositionName: state.selectDispositionEntity?.name,
+              date: state.date,
+              ptpDateList: state.ptpDateList,
             ));
           }
           break;
@@ -62,13 +64,20 @@ class PTPWidgetList extends StatelessWidget {
           break;
         case PTPMoMFields.chooseAddress:
           widgetList.add(ContactAddressWidget(
-            state: state,
+            addressEntity: state.allocatedAccountEntity?.addressEntity,
+            contactAddressText: state.contactAddressText,
+            onSelectedContactAddress: (selectedIndex){
+              BlocProvider.of<RecordPtpBloc>(context).add(
+                RecordPtpFieldChangeEvent(
+                  selectField: RecordPtpFieldSelect.address,
+                  selectedAddressIndex: selectedIndex,
+                ),
+              );
+            },
           ));
           break;
         case PTPMoMFields.addComment:
-          widgetList.add(AddCommentWidget(
-            state: state,
-          ));
+          widgetList.add(AddCommentWidget(comments: state.comments));
           break;
         case PTPMoMFields.pleaseMention:
           widgetList.add(PleaseMentionWidget(state: state));
@@ -90,13 +99,24 @@ class PTPWidgetList extends StatelessWidget {
           //widgetList.add(SuperVisorVisitWidget(state: state));
           break;
         case PTPMoMFields.haveYouSeenInsuranceClaimForm:
-          widgetList.add(HaveYouSeenInsuranceClaimFormWidget(state: state));
+          widgetList.add(HaveYouSeenInsuranceClaimFormWidget(
+            selectedInsuranceClaimFormImages:
+                state.selectedInsuranceClaimFormImages,
+            selectedSeenInsuranceClaimOption:
+                state.selectedSeenInsuranceClaimOption,
+          ));
           break;
         case PTPMoMFields.haveYouSeenFIR:
-          widgetList.add(HaveYouSeenFIRCopyWidget(state: state));
+          widgetList.add(HaveYouSeenFIRCopyWidget(
+            selectedFIRImages: state.selectedFIRImages,
+            selectedSeenFIROption: state.selectedSeenFIROption,
+          ));
           break;
         case PTPMoMFields.deathCertificate:
-          widgetList.add(DeathCertificateImageWidget(state: state));
+          widgetList.add(DeathCertificateImageWidget(
+            selectedDeathCertificateImages:
+                state.selectedDeathCertificateImages,
+          ));
           break;
         case PTPMoMFields.contactNumber:
           widgetList.add(ContactNumbersWidget(

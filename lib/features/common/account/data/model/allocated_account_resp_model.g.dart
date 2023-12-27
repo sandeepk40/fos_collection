@@ -72,6 +72,15 @@ AllocatedAccountModel _$AllocatedAccountModelFromJson(
           (json['disposalLossAmount'] as num?)?.toDouble() ?? 0.0,
       disposalLossDate: json['disposalLossDate'] as String? ?? '',
       allocatedUser: json['isAllocatedUser'] as bool? ?? false,
+      totalOutstanding: (json['totalOutstanding'] as num?)?.toDouble() ?? 0.0,
+      chequeReturnCharges:
+          (json['chequeReturnCharges'] as num?)?.toDouble() ?? 0.0,
+      vehicleReleaseCharges:
+          (json['vehicleReleaseCharges'] as num?)?.toDouble() ?? 0.0,
+      cashHandlingCharges:
+          (json['cashHandlingCharges'] as num?)?.toDouble() ?? 0.0,
+      legalCharges: (json['legalCharges'] as num?)?.toDouble() ?? 0.0,
+      aic: (json['aic'] as num?)?.toDouble() ?? 0.0,
       contactNumberList: (json['contactNumber'] as List<dynamic>?)
               ?.map((e) =>
                   ContactNumberListModel.fromJson(e as Map<String, dynamic>))
@@ -89,6 +98,12 @@ Map<String, dynamic> _$AllocatedAccountModelToJson(
       'fatherName': instance.fatherName,
       'lastName': instance.lastName,
       'overdueDemand': instance.overdueDemand,
+      'chequeReturnCharges': instance.chequeReturnCharges,
+      'legalCharges': instance.legalCharges,
+      'vehicleReleaseCharges': instance.vehicleReleaseCharges,
+      'cashHandlingCharges': instance.cashHandlingCharges,
+      'aic': instance.aic,
+      'totalOutstanding': instance.totalOutstanding,
       'currentDemand': instance.currentDemand,
       'riskRating': instance.riskRating,
       'openingDPD': instance.openingDPD,

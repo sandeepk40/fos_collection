@@ -26,8 +26,8 @@ import "../bloc/payment_link_bloc.dart";
 import "../bloc/payment_link_event.dart";
 import "../bloc/payment_link_state.dart";
 import "../bloc/record_ptp_bloc.dart";
-import "components/fc_contact_mobile_widget.dart";
-import "components/fc_text_field_widget.dart";
+import "../../../../common/components/contact_number_list_widget.dart";
+import '../../../../common/components/fc_text_field_widget.dart';
 import "components/mode_of_contact_widget.dart";
 
 class PaymentLinkScreen extends StatelessWidget {
@@ -328,47 +328,50 @@ class OverDueDetailWidget extends StatelessWidget {
                       "${recordPtpEntity?.allocatedAccountEntity?.totalOverdue.toString()}"),
             ),
             Visibility(
-              visible: (recordPtpEntity?.hpaNumberEntity?.aic ?? 0) > 0,
+              visible: (recordPtpEntity?.allocatedAccountEntity?.aic ?? 0) > 0,
               child: OverDueDetailKeyValueWidget(
                   keyString: kAIC,
                   valueString:
-                      "${recordPtpEntity?.hpaNumberEntity?.aic.toString()}"),
+                      "${recordPtpEntity?.allocatedAccountEntity?.aic.toString()}"),
             ),
             Visibility(
               visible:
-                  (recordPtpEntity?.hpaNumberEntity?.legalCharges ?? 0) > 0,
+                  (recordPtpEntity?.allocatedAccountEntity?.legalCharges ?? 0) >
+                      0,
               child: OverDueDetailKeyValueWidget(
                   keyString: kLegalCharges,
                   valueString:
-                      "${recordPtpEntity?.hpaNumberEntity?.legalCharges.toString()}"),
+                      "${recordPtpEntity?.allocatedAccountEntity?.legalCharges.toString()}"),
             ),
             Visibility(
-              visible:
-                  (recordPtpEntity?.hpaNumberEntity?.chequeReturnCharges ?? 0) >
-                      0,
+              visible: (recordPtpEntity
+                          ?.allocatedAccountEntity?.chequeReturnCharges ??
+                      0) >
+                  0,
               child: OverDueDetailKeyValueWidget(
                   keyString: kChequeReturnCharges,
                   valueString:
-                      "${recordPtpEntity?.hpaNumberEntity?.chequeReturnCharges ?? 0}"),
+                      "${recordPtpEntity?.allocatedAccountEntity?.chequeReturnCharges ?? 0}"),
             ),
             Visibility(
-              visible:
-                  (recordPtpEntity?.hpaNumberEntity?.vehicleReleaseCharges ??
-                          0) >
-                      0,
+              visible: (recordPtpEntity
+                          ?.allocatedAccountEntity?.vehicleReleaseCharges ??
+                      0) >
+                  0,
               child: OverDueDetailKeyValueWidget(
                   keyString: kVehicleReleaseCharges,
                   valueString:
-                      "${recordPtpEntity?.hpaNumberEntity?.vehicleReleaseCharges.toString()}"),
+                      "${recordPtpEntity?.allocatedAccountEntity?.vehicleReleaseCharges.toString()}"),
             ),
             Visibility(
-              visible:
-                  (recordPtpEntity?.hpaNumberEntity?.cashHandlingCharges ?? 0) >
-                      0,
+              visible: (recordPtpEntity
+                          ?.allocatedAccountEntity?.cashHandlingCharges ??
+                      0) >
+                  0,
               child: OverDueDetailKeyValueWidget(
                   keyString: kCashHandlingCharges,
                   valueString:
-                      "${recordPtpEntity?.hpaNumberEntity?.cashHandlingCharges.toString()}"),
+                      "${recordPtpEntity?.allocatedAccountEntity?.cashHandlingCharges.toString()}"),
             ),
           ],
         ),
@@ -451,7 +454,7 @@ class MobileNumberWidget extends StatelessWidget {
       isScrollControlled: true,
       context: buildContext,
       builder: (context) {
-        return FcContactMobileWidget(
+        return ContactNumberListWidget(
           listContactEntity: listContactsEntity ?? [],
           onTapContactItem: (contactNumberEntity, selectedIndex) {
             buildContext.read<PaymentLinkBloc>().add(

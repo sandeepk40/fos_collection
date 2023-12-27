@@ -1,7 +1,7 @@
 import "package:dls/assets/constants.dart";
 import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:flutter/material.dart";
-
+import "package:flutter_bloc/flutter_bloc.dart";
 
 import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../../core/utils/common_utils.dart";
@@ -14,12 +14,8 @@ import "ptp_widget_list.dart";
 import "sub_disposition_widget.dart";
 
 class RecordPtpMomFieldWidget extends StatelessWidget {
-  //TODO - BALA - WHY do we need to pass bloc and state i guess bloc should be available
-  final RecordPtpBloc bloc;
   final RecordPtpDataState state;
-
-  RecordPtpMomFieldWidget({Key? key, required this.bloc, required this.state})
-      : super(key: key);
+  RecordPtpMomFieldWidget({Key? key, required this.state}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -40,10 +36,10 @@ class RecordPtpMomFieldWidget extends StatelessWidget {
                 selectedValue = state.personContactedEntities
                     .firstWhere((element) => element.name == selection);
               } catch (_) {}
-              bloc.add(RecordPtpFieldChangeEvent(
-                selectField: RecordPtpFieldSelect.personContacted,
-                selectPersonContactedEntity: selectedValue,
-              ));
+              context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(
+                    selectField: RecordPtpFieldSelect.personContacted,
+                    selectPersonContactedEntity: selectedValue,
+                  ));
             },
             isMandatory: true,
           ),
@@ -69,10 +65,10 @@ class RecordPtpMomFieldWidget extends StatelessWidget {
               selectedValue = state.dispositionEntities
                   .firstWhere((element) => element.name == selection);
             } catch (_) {}
-            bloc.add(RecordPtpFieldChangeEvent(
-              selectField: RecordPtpFieldSelect.disposition,
-              selectDispositionEntity: selectedValue,
-            ));
+            context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(
+                  selectField: RecordPtpFieldSelect.disposition,
+                  selectDispositionEntity: selectedValue,
+                ));
           },
           isMandatory: true,
         ),

@@ -72,14 +72,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     this.isHpaEnable = false,
     this.prefilledHpaNumber = "",
   }) : super(RecordPtpDataState(key: UniqueKey())) {
-    //TODO: Remove it
-    /*if (hpaNumberSearchEntity != null) {
-      recordPtpMomEntity.hpaNumberEntity = hpaNumberSearchEntity;
-      recordPtpMomEntity.contactEntities =
-          hpaNumberSearchEntity.contactNumberEntity ?? [];
-      recordPtpMomEntity.addressEntities =
-          hpaNumberSearchEntity.contactAddressEntity ?? [];
-    }*/
     this.allocatedAccountsRepository = allocatedAccountsRepository ??
         AllocatedAccountsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
@@ -142,12 +134,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     } else if (result is Fail) {
       emit(state.copyWith(showLoader: false));
     }
-
-    // if (!isHpaEnable && recordPtpMomEntity.hpaNumberEntity == null) {
-    //   emit(state.copyWith(showLoader: true));
-    //   await getAccountDetailsApi(prefilledHpaNumber, emit);
-    //   emit(state.copyWith(showLoader: false));
-    // }
   }
 
   FutureOr<void> _getLocationDetails(RecordPtpGetLocationDetailsEvent event,
@@ -415,7 +401,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       Success<RecordPtpResponseModel> result) {
     Map<String, dynamic> map = _getDialogData(
         recordPtpMomEntity.selectDispositionEntity?.name,
-        recordPtpMomEntity.hpaNumberEntity?.lineOfBusiness == kBFE
+        recordPtpMomEntity.allocatedAccountEntity?.lineOfBusiness == kBFE
             ? DateTimeHelper.changeDateFormatRecordPtpPopup(
                 DateTimeHelper.getDateFromString(
                     recordPtpMomEntity.calenderDate))
@@ -542,7 +528,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   bool validateCollectPaymentWithCash() {
     return (recordPtpMomEntity.selectSubDispositionEntity?.name == kCash &&
-            ((recordPtpMomEntity.hpaNumberEntity?.currentDemand ?? 0) >=
+            ((recordPtpMomEntity.allocatedAccountEntity?.currentDemand ?? 0) >=
                 DispositionConfig.kDailyCashCollectionLimit))
         ? false
         : true;
@@ -606,20 +592,20 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     bool isAddressValid = validateAddress();
     if ((state.selectModeOfContact == kVisit &&
             state.selectDispositionEntity?.name == kPromiseToPay &&
-            state.hpaNumberEntity?.contractStatus == kDL) ||
+            state.allocatedAccountEntity?.contractStatus == kDL) ||
         (state.selectModeOfContact == kVisit &&
             state.selectDispositionEntity?.name == kPromiseToPay &&
-            (state.hpaNumberEntity?.repoStatus ==
+            (state.allocatedAccountEntity?.repoStatus ==
                     kRepossessionAndPoliceIntimation ||
-                state.hpaNumberEntity?.repoStatus ==
+                state.allocatedAccountEntity?.repoStatus ==
                     kRepossessionPostIntimationToCustomer ||
-                state.hpaNumberEntity?.repoStatus ==
+                state.allocatedAccountEntity?.repoStatus ==
                     kRepossessionVehicleDisposed ||
-                state.hpaNumberEntity?.repoStatus ==
+                state.allocatedAccountEntity?.repoStatus ==
                     kSurrenderRepossessionAndPoliceIntimation ||
-                state.hpaNumberEntity?.repoStatus ==
+                state.allocatedAccountEntity?.repoStatus ==
                     kSurrenderPostIntimationToCustomer ||
-                state.hpaNumberEntity?.repoStatus ==
+                state.allocatedAccountEntity?.repoStatus ==
                     kSurrenderVehicleDisposed))) {
       return isAmountValid && isDateValid && isAddressValid;
     } else {
@@ -652,7 +638,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         return isAmountValid && isDateValid;
       case RecordPtpWhichForm.followupCall:
         bool isContactValid = validateContact();
-        if (recordPtpMomEntity.hpaNumberEntity?.lineOfBusiness == kBFE) {
+        if (recordPtpMomEntity.allocatedAccountEntity?.lineOfBusiness == kBFE) {
           bool isCalenderDateValid = validateCalenderDate();
           return isCalenderDateValid && isContactValid;
         } else {
@@ -674,7 +660,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         bool isAddressValid = validateAddress();
         bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
         bool isValidateDate;
-        if (recordPtpMomEntity.hpaNumberEntity?.lineOfBusiness == kBFE) {
+        if (recordPtpMomEntity.allocatedAccountEntity?.lineOfBusiness == kBFE) {
           isValidateDate = validateCalenderDate();
         } else {
           isValidateDate = validatePTPDate();
@@ -812,11 +798,11 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   List<DateTime> _getPTPDateList() {
     List<DateTime> datetimeValuesList = DateTimeHelper.getNextCalenderDays(
-        recordPtpMomEntity.hpaNumberEntity?.lineOfBusiness == kBFE
+        recordPtpMomEntity.allocatedAccountEntity?.lineOfBusiness == kBFE
             ? kNextOneMonth
             : kNextEightDays,
         DateTime.now(),
-        recordPtpMomEntity.hpaNumberEntity?.lineOfBusiness == kBFE
+        recordPtpMomEntity.allocatedAccountEntity?.lineOfBusiness == kBFE
             ? false
             : true);
     return datetimeValuesList;
@@ -826,7 +812,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     return RecordPtpDataState(
       key: stateKey ?? UniqueKey(),
       ptpMomState: RecordPtpStateStatus.updateField,
-      hpaNumberEntity: recordPtpMomEntity.hpaNumberEntity,
       modeOfContact: recordPtpMomEntity.modeOfContact,
       selectModeOfContact: recordPtpMomEntity.selectModeOfContact,
       personContactedEntities: recordPtpMomEntity.personContactedEntities,

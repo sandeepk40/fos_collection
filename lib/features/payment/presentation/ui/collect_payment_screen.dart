@@ -24,8 +24,8 @@ import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 
-import "../../../disposition/record_ptp/presentation/ui/components/fc_contact_mobile_widget.dart";
-import "../../../disposition/record_ptp/presentation/ui/components/fc_text_field_widget.dart";
+import "../../../common/components/contact_number_list_widget.dart";
+import '../../../common/components/fc_text_field_widget.dart';
 import "../../../disposition/record_ptp/presentation/ui/payment_link_screen.dart";
 import "../../../widgets/custom_dialog_box_widget.dart";
 import "../../domain/entities/collect_payment_entity.dart";
@@ -142,15 +142,14 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
           child: BlocProvider(
             create: (context) => DynamicQrCodeBloc()
               ..add(DynamicQrCodeDataEvent(
-                  hpaNumber: collectPaymentDataState
-                      .paymentEntity!.recordPtpEntity.hpaNumberEntity!.hpaNumber
+                  hpaNumber: (collectPaymentDataState
+                      .paymentEntity?.recordPtpEntity?.allocatedAccountEntity?.loanAccountNumber ?? "")
                       .toString(),
                   mobileNumber:
-                      collectPaymentDataState.paymentEntity!.contactNumber ??
+                      collectPaymentDataState.paymentEntity?.contactNumber ??
                           "",
-                  amount: collectPaymentDataState
-                      .paymentEntity!.totalTransactionAmount
-                      .toString())),
+                  amount: (collectPaymentDataState
+                      .paymentEntity!.totalTransactionAmount ?? 0.0).toInt().toString())),
             child: DynamicQrCodeWidget(
               onSuccessPayment: (sucess) {
                 buildContext
@@ -356,7 +355,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                   accountType: state
                                           .paymentEntity
                                           ?.recordPtpEntity
-                                          .hpaNumberEntity
+                                          .allocatedAccountEntity
                                           ?.accountType ??
                                       "",
                                   transactionList:
@@ -918,7 +917,7 @@ class ContactNumberWidget extends StatelessWidget {
       isScrollControlled: true,
       context: buildContext,
       builder: (context) {
-        return FcContactMobileWidget(
+        return ContactNumberListWidget(
           listContactEntity: listContactsEntity,
           onTapContactItem: (contactNumberEntity, selectedIndex) {
             buildContext.read<CollectPaymentBloc>().add(

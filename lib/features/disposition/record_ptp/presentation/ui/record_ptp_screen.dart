@@ -15,6 +15,7 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
+import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/components/search_widget_component.dart";
@@ -25,6 +26,7 @@ import "../../../../../core/utils/common_utils.dart";
 import "../../../../common/soa/component/bloc/soa_bloc.dart";
 import "../../../../payment/presentation/bloc/collect_payment_bloc.dart";
 import "../../../../payment/presentation/ui/collect_payment_screen.dart";
+import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../domain/entities/record_ptp_entity.dart";
 import "../../domain/entities/record_ptp_enums.dart";
@@ -105,16 +107,21 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                   }
                 },
               ),
-        trailingIcons: [
-          IconButton(
-            icon: Icon(
-              FOSIcons.kebab_menu,
-              size: Constants.kSize16,
-              color: context.getColor(AppColor.primary_dark_grey),
-              semanticLabel: "menuIcon",
-            ),
-            onPressed: () {},
-          )
+        trailingIcons: <Widget>[
+          kebabMenuButton(key: GlobalKey(),
+              popList: [kRaiseATicket],
+              onItemSelected: (onItemSelected) {
+                switch (onItemSelected) {
+                  case 0:
+                    {
+                      collectionGlobalNavigatorKey.currentState?.push(
+                          MaterialPageRoute(
+                              builder: (context) {
+                                return RaiseATicketScreen();
+                              }));
+                    }
+                }
+              }),
         ],
       ),
       body: BlocConsumer<RecordPtpBloc, RecordPtpDataState>(

@@ -423,8 +423,7 @@ const String kNoResultsFound = "No Results Found";
 const String kSelectOneTask = "Select one Task";
 const String kMenuIconLabel = "menuIcon";
 const String kBackButtonLabel = "backButton";
-const String kRaise_a_Ticket = "Raise a Ticket";
-const String kAdd_Address = "Add address";
+const String kAddAddress = "Add address";
 const String kQuickUtilities = "Quick Utilities";
 const String kRupees = "₹";
 const String kAccountNumberDoesNotMatched = "Account number does not matched";
@@ -482,16 +481,16 @@ const String kRaiseATicket = "Raise a ticket";
 const String kIssueType1 = "Technical issues";
 const String kIssueType2 = "Collections issues";
 
-const String kLoginIssue = "Login and authentication problems";
-const String kAppPerformanceIssue = "Application performance issue";
-const String kCrashIssue = "Application crashes and freezes";
-const String kDeRegisterIssue = "De-register device";
-const String kOtherIssue = "Other issue, specify below";
 
-const String kReceiptIssue =
-    "Payment receipt message not getting triggered to the customer";
+const String kLoginIssue = "Login and Authentication Problems";
+const String kCrashIssue = "App Crashes and Freezes";
+const String kDeRegisterIssue = "Device deregisteration required";
+const String kOtherIssue = "Other issue, specify";
+
+const String kReceiptIssue = "Payment done but receipt message or link not received to customer";
 const String kQRIssue = "QR code not generated";
 const String kSOAIssue = "Payment received but not reflecting in SOA";
+const String kPaymentNotTriggered = "Payment link not triggered to customer";
 
 const String kIssueType = "Issue Type";
 const String kEmptyString = "";
@@ -530,5 +529,8 @@ const String kEnsureAmountAndSlipIsCorrectInfo =
     "Ensure the pay-in slip amount and acknowledgement slip is Correct";
 const String kAcknowledgementSlipTooltip =
     "Acceptable file formats: .pdf, .jpeg, .png, .tiff. Maximum size per image: 2 MB";
+const String kUtilities = "Utilities";
+const String kUploadDebug = "Upload Debug";
+const String kLogout = "Logout";
 const String kOutboundSynchronizationInProgressMsg =
     "Outbound synchronization is in progress...";

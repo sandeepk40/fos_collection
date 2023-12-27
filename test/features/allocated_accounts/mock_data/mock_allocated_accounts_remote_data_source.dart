@@ -219,7 +219,7 @@ class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {
   @override
   Future<bool> isConnected() async {
-    return Future.value(true);
+    return true;
   }
 }
 
@@ -326,13 +326,12 @@ class MockAllocatedAccountNoResponseApi extends Mock
     return Future.value(value);
   }
 }
-
 class MockAllocatedAccountsActions extends Mock
     implements AllocatedAccountsActions {
   @override
   Future<void> onCardTap(String loanAccountNumber,
       List<ContactNumberEntity>? contactNumberList) async {
-    //return nothing
+      //return nothing
   }
   @override
   Future<void> onHelpDeskKebabMenuTap() async {

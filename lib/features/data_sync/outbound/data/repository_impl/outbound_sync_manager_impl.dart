@@ -18,58 +18,20 @@ class OutboundSyncManagerImpl implements OutboundSyncManager {
   });
 
   @override
-  Future<void> execute() async {
-    // Synchronization is in progress
-    // if (isStartSync) {
-    //   return;
-    // }
-    // isStartSync = true;
-    await _startedSync();
-    // isStartSync = false;
+  Future<bool> execute() async {
+    return _startedSync();
   }
 
-  Future<void> _startedSync() async {
-    //TODO: Remove it
-    // debugPrint("startedSync: start");
-    // dbSource.deleteAllOutboundSyncEvent();
-    // var unique1 = ObjectId().toString();
-    // dbSource.addPtpRecord(
-    //   dbModel: RecordPtpDB(
-    //     unique1,
-    //     "hpaNumber1",
-    //     "contactMode1",
-    //     "disposition1",
-    //     "actionCode1",
-    //     "customerEmail1",
-    //     "clusterId1",
-    //     "customerName1",
-    //   ),
-    // );
-    // var unique2 = ObjectId().toString();
-    // var unique22 = ObjectId().toString();
-    // dbSource.addCollectPayment(
-    //   dbModel: CollectPaymentDB(
-    //     unique2,
-    //     recordPtpDB: RecordPtpDB(
-    //       unique22,
-    //       "hpaNumber1",
-    //       "contactMode1",
-    //       "disposition1",
-    //       "actionCode1",
-    //       "customerEmail1",
-    //       "clusterId1",
-    //       "customerName1",
-    //     ),
-    //   ),
-    // );
-    //<-
-    // check is there any pending hpa number available
+  Future<bool> _startedSync() async {
+    // check is there any pending event id available
     List<OutboundSyncEventDB> pendingSyncEvents =
         dbSource.getPendingSyncEvents();
-    // start iteration to get hpa number
+    // start iteration to get event id
     var awaitCount = 5;
     List<Future<void>> awaitList = [];
-    for (var syncEvent in pendingSyncEvents) {
+    for (var index = 0; index < pendingSyncEvents.length; index++) {
+      var syncEvent = pendingSyncEvents[index];
+
       // start all ptp sync for specific hpa number
       if (syncEvent.recordType == DatabaseConstants.ptp) {
         // start all payment sync for specific hpa number
@@ -80,12 +42,16 @@ class OutboundSyncManagerImpl implements OutboundSyncManager {
         awaitList.add(value);
       }
       if (awaitList.length == awaitCount ||
-          awaitList.length == pendingSyncEvents.length) {
+          (index + 1) == pendingSyncEvents.length) {
         await Future.wait(awaitList);
         awaitList = [];
+        if ((index + 1) == pendingSyncEvents.length) {
+          return true;
+        }
       }
     }
-    // end iteration to get hpa number
+    return false;
+    // end iteration to get event id
     // debugPrint("startedSync: end");
   }
 }

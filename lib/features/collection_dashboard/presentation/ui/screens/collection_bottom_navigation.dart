@@ -48,6 +48,7 @@ class _CollectionBottomNavigationViewState
     context.read<CollectionDashboardBloc>().add(TabChangeEvent(tabIndex: 0));
     _tabController = TabController(
         length: 5, vsync: this, initialIndex: _currentPageNotifier.value);
+    context.read<CollectionDashboardBloc>().add(StartAccountSyncEvent());
   }
 
   List<BottomNavigationBarItem> bottomList = <BottomNavigationBarItem>[

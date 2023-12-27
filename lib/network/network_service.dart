@@ -13,8 +13,6 @@ String USER_ID = "";
 class CollectionNetworkClient {
   static CollectionNetworkClient? _dioClient;
   static late Dio _dio;
-  late String _rsaKey;
-  late bool isEncryptionEnabled;
 
   factory CollectionNetworkClient() {
     if (_dioClient == null) _dioClient = CollectionNetworkClient._internal();
@@ -23,33 +21,35 @@ class CollectionNetworkClient {
 
   CollectionNetworkClient._internal() {
     var config = Config.manager;
-    late String baseUrl;
-
-    baseUrl = config.get(ConfigKeys.collectionBaseUrl);
-    _rsaKey = config.get(ConfigKeys.rsaKey);
-    isEncryptionEnabled =
-    config.get(ConfigKeys.isEncryptionEnabled) == "false" ? false : true;
+    final String baseUrl = config.getStringConfig(key: ConfigKeys.collectionBaseUrl);
+    final String rsaKey = config.getStringConfig(key: ConfigKeys.rsaKey);
+    final bool isEncryptionEnabled =
+        config.getBoolConfig(key: ConfigKeys.isEncryptionEnabled);
 
     _dio = Dio(
       BaseOptions(
         baseUrl: baseUrl,
         connectTimeout: Duration(
-            milliseconds: int.parse(config.get(ConfigKeys.connectTimeOut))),
+            milliseconds: config.getIntConfig(key: ConfigKeys.connectTimeOut)),
         receiveTimeout: Duration(
-            milliseconds: int.parse(config.get(ConfigKeys.receiveTimeOut))),
+            milliseconds: config.getIntConfig(key: ConfigKeys.receiveTimeOut)),
       ),
     );
 
     _dio.interceptors.add(AuthorizationInterceptor());
     _dio.interceptors.add(EncryptionInterceptor(
-        isEncryptionEnabled: isEncryptionEnabled, analytics: FirebaseAnalytics.instance, rsaKey: _rsaKey));
-    _dio.interceptors.add(ErrorInterceptor(analytics: FirebaseAnalytics.instance));
+        isEncryptionEnabled: isEncryptionEnabled,
+        analytics: FirebaseAnalytics.instance,
+        rsaKey: rsaKey));
+    _dio.interceptors
+        .add(ErrorInterceptor(analytics: FirebaseAnalytics.instance));
     _dio.interceptors.add(FirebasePerformanceInterceptor());
     //TODO Network Logger Remove it for Production Build
     _dio.interceptors.add(DioNetworkLogger());
   }
 
   Dio get dio => _dio;
+
   void dispose() {
     _dio.close();
   }

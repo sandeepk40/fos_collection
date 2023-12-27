@@ -13,15 +13,15 @@ import "../models/record_ptp_request_mapper.dart";
 import "../../domain/repository/outbound_sync_event.dart";
 
 class PtpOutboundSyncEventImpl implements PtpOutboundSyncEvent {
-  late RecordPtpApi _recordPtpApi;
+  late RecordPtpApi recordPtpApi;
   late OutboundSyncEventDBSource dbSource;
-  late FileHandler _fileHandler;
+  late FileHandler fileHandler;
 
-  PtpOutboundSyncEventImpl(
-      {RecordPtpApi? recordPtpApi, required this.dbSource, FileHandler? fileHandler}) {
-    _recordPtpApi = recordPtpApi ?? RecordPtpApi(CollectionNetworkClient().dio);
-    _fileHandler = fileHandler ?? FileHandler(fileSystem: FileSystem());
-  }
+  PtpOutboundSyncEventImpl({
+    required this.recordPtpApi,
+    required this.dbSource,
+    required this.fileHandler,
+  });
 
   @override
   Future<void> execute({required String id}) async {
@@ -62,7 +62,7 @@ class PtpOutboundSyncEventImpl implements PtpOutboundSyncEvent {
   Future<Result<int?>> _idempotentIdRequest() async {
     try {
       RecordPtpIdempotentIdResponseModel idempotentIdResponseModel =
-          await _recordPtpApi.createRecordPtpUniqueIdempotentId(
+          await recordPtpApi.createRecordPtpUniqueIdempotentId(
               requestType: "disposition");
       switch (checkResponseStatus(
           idempotentIdResponseModel.status?.toLowerCase() ?? "")) {
@@ -79,9 +79,10 @@ class PtpOutboundSyncEventImpl implements PtpOutboundSyncEvent {
   Future<Result<RecordPtpResponseModel>> _recordPtpRequest(
       {required int idempotentId, required RecordPtpDB dbModel}) async {
     // Database to entity model mapper
-    var requestBody = await RecordPtpRequestMapper(fileHandler: _fileHandler).toJson(dbModel: dbModel);
+    var requestBody = await RecordPtpRequestMapper(fileHandler: fileHandler)
+        .toJson(dbModel: dbModel);
     try {
-      RecordPtpResponseModel response = await _recordPtpApi.recordPtp(
+      RecordPtpResponseModel response = await recordPtpApi.recordPtp(
           idempotencyId: idempotentId, requestValues: requestBody);
       switch (checkResponseStatus(response.status?.toLowerCase() ?? "")) {
         case APIStatus.success:

@@ -1,3 +1,8 @@
+import "../../../../../core/utils/file_handler.dart";
+import "../../../../../network/network_service.dart";
+import "../../../../disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
+import "../../../../payment/data/datasource/remote/collect_payment_api.dart";
+import "../../../inbound/data/datasource/ptp_mom_master_data_api.dart";
 import "../../../inbound/data/datasource/ptp_mom_master_data_db_source_impl.dart";
 import "../../../inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
 import "../../domain/repository/Isolate_outbound_sync_manager.dart";
@@ -34,14 +39,26 @@ class IsolateOutboundSyncManagerImpl implements IsolateOutboundSyncManager {
     // SendPort sendPort = args[0];
 
     OutboundSyncEventDBSource dataSource = OutboundSyncEventDBSourceImpl();
+    var dio = CollectionNetworkClient().dio;
+    RecordPtpApi recordPtpApi = RecordPtpApi(dio);
+    CollectPaymentApi collectPaymentApi = CollectPaymentApi(dio);
+    FileHandler fileHandler = FileHandler(fileSystem: FileSystem());
     OutboundSyncManager manager = OutboundSyncManagerImpl(
       dbSource: dataSource,
-      ptpOutboundSyncEvent: PtpOutboundSyncEventImpl(dbSource: dataSource),
+      ptpOutboundSyncEvent: PtpOutboundSyncEventImpl(
+        dbSource: dataSource,
+        recordPtpApi: recordPtpApi,
+        fileHandler: fileHandler,
+      ),
       paymentOutboundSyncEvent: PaymentOutboundSyncEventImpl(
         masterRepository: PTPMOMMasterDataRepositoryImpl(
+          ptpMomMasterDataApi: PTPMOMMasterDataApi(dio),
           dataSource: PTPMOMMasterDataDBSourceImpl(),
         ),
         dbSource: dataSource,
+        recordPtpApi: recordPtpApi,
+        paymentApi: collectPaymentApi,
+        fileHandler: fileHandler,
       ),
     );
     await manager.execute();

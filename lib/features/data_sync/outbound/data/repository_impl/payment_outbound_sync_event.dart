@@ -17,24 +17,18 @@ import "../models/collect_payment_db.dart";
 
 class PaymentOutboundSyncEventImpl implements PaymentOutboundSyncEvent {
   late PTPMOMMasterDataRepository masterRepository;
-  late RecordPtpApi _recordPtpApi;
-  late CollectPaymentApi _paymentApi;
+  late RecordPtpApi recordPtpApi;
+  late CollectPaymentApi paymentApi;
   late OutboundSyncEventDBSource dbSource;
-  late FileHandler _fileHandler;
+  late FileHandler fileHandler;
 
   PaymentOutboundSyncEventImpl({
     required this.masterRepository,
-    RecordPtpApi? recordPtpApi,
-    CollectPaymentApi? paymentApi,
+    required this.recordPtpApi,
+    required this.paymentApi,
     required this.dbSource,
-    FileHandler? fileHandler,
-  }) {
-    _recordPtpApi = recordPtpApi ?? RecordPtpApi(CollectionNetworkClient().dio);
-    _paymentApi = paymentApi ??
-        CollectPaymentApi(
-            DioHelper.getDioClientMockoon()); //CollectionNetworkClient().dio
-    _fileHandler = fileHandler ?? FileHandler(fileSystem: FileSystem());
-  }
+    required this.fileHandler,
+  });
 
   @override
   Future<void> execute({required String id}) async {
@@ -87,7 +81,7 @@ class PaymentOutboundSyncEventImpl implements PaymentOutboundSyncEvent {
   Future<Result<int?>> _idempotentIdRequest() async {
     try {
       RecordPtpIdempotentIdResponseModel idempotentIdResponseModel =
-          await _recordPtpApi.createRecordPtpUniqueIdempotentId(
+          await recordPtpApi.createRecordPtpUniqueIdempotentId(
               requestType: "disposition");
       switch (checkResponseStatus(
           idempotentIdResponseModel.status?.toLowerCase() ?? "")) {
@@ -108,10 +102,10 @@ class PaymentOutboundSyncEventImpl implements PaymentOutboundSyncEvent {
   }) async {
     // Database to entity model mapper
     var requestBody =
-        await CollectPaymentRequestMapper(fileHandler: _fileHandler)
+        await CollectPaymentRequestMapper(fileHandler: fileHandler)
             .toJsonFromOffline(dbModel: dbModel, receiptNo: receiptNo);
     try {
-      CollectPaymentResponseModel response = await _paymentApi.submitPayment(
+      CollectPaymentResponseModel response = await paymentApi.submitPayment(
           idempotencyId: idempotentId, requestValues: requestBody);
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:

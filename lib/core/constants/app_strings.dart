@@ -13,7 +13,7 @@ const String kBorrowerTitle = "Basic Profile";
 const String kCoBorrowerTitle = "CoBorrower";
 const String kGuarantorTitle = "Guarantor";
 const String kBorrowerLabel = "Borrower/Co-Borrower/Guarantor";
-const String kPaymentDetailsLabel = "Loan Details";
+const String kLoanDetailsLabel = "Loan Details";
 const String kVehicleDetailsLabel = "Vehicle/Collateral Details";
 const String kLinkedLoanDetailsLabel = "Linked Loan Details";
 const String kLegalHistoryLabel = "Legal History";
@@ -419,7 +419,7 @@ const String kDeposition = "Deposition";
 const String kAllPayInSlips = "All Pay-In Slips";
 const String kMore = "More";
 const String kNoResultsFoundFor = "No matching record found";
-const String kNoResultsFound = "No Results Found";
+const String kNoRecordFound = "No record found";
 const String kSelectOneTask = "Select one Task";
 const String kMenuIconLabel = "menuIcon";
 const String kBackButtonLabel = "backButton";
@@ -481,13 +481,13 @@ const String kRaiseATicket = "Raise a ticket";
 const String kIssueType1 = "Technical issues";
 const String kIssueType2 = "Collections issues";
 
-
 const String kLoginIssue = "Login and Authentication Problems";
 const String kCrashIssue = "App Crashes and Freezes";
 const String kDeRegisterIssue = "Device deregisteration required";
 const String kOtherIssue = "Other issue, specify";
 
-const String kReceiptIssue = "Payment done but receipt message or link not received to customer";
+const String kReceiptIssue =
+    "Payment done but receipt message or link not received to customer";
 const String kQRIssue = "QR code not generated";
 const String kSOAIssue = "Payment received but not reflecting in SOA";
 const String kPaymentNotTriggered = "Payment link not triggered to customer";
@@ -522,7 +522,8 @@ const String kPayInSlipNumber = "Pay-In slip no.";
 const String kPayInSlipAmount = "Pay-In slip amount.";
 const String kTotalNumberOfReceipts = "Total no. of receipts";
 const String kPlaceOfDeposit = "Place of Deposit";
-const String kMFFSLBranch = "MMFSL Branch";
+const String kMFFSLBranch = "${kMMFSL} Branch";
+const String kMMFSL = "MMFSL";
 const String kBankAccount = "Bank account";
 const String kAcknowledgementSlip = "Acknowledgment slip";
 const String kEnsureAmountAndSlipIsCorrectInfo =
@@ -534,3 +535,8 @@ const String kUploadDebug = "Upload Debug";
 const String kLogout = "Logout";
 const String kOutboundSynchronizationInProgressMsg =
     "Outbound synchronization is in progress...";
+const String kSelectBranch = "Select Branch";
+const String kSubmitBankDeposition =
+    "Details updated successfully for cashier acknowledgement";
+const String kAlphaRegXText = "[a-zA-Z ]";
+const String kAlphaNumericRegXText = "[0-9a-zA-Z]";

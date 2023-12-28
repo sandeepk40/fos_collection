@@ -26,9 +26,7 @@ class PaymentLinkBloc extends Bloc<PaymentLinkEvent, PaymentLinkDataState> {
     this.recordPtpMomRepository = recordPtpMomRepository ??
         RecordPtpMomRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
-            recordPtpMomApi: RecordPtpApi(CollectionNetworkClient().dio),
-            accountDetailsApi:
-                AccountDetailsApi(CollectionNetworkClient().dio));
+            recordPtpMomApi: RecordPtpApi(CollectionNetworkClient().dio));
     on<InitialPaymentLinkEvent>(_initialSetup);
     on<PaymentLinkFieldChangeEvent>(_getFieldChange);
     on<PaymentLinkSubmitEvent>(_submitButtonClicked);

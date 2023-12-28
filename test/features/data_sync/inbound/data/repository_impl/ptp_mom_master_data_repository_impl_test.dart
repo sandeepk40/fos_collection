@@ -25,15 +25,20 @@ void main() {
   setUp(() {
     mockApi = MockPTPMOMMasterDataApi();
     mockDBSource = MockPTPMOMMasterDataDBSource();
-    repositoryImpl = PTPMOMMasterDataRepositoryImpl(ptpMomMasterDataApi: mockApi, dataSource: mockDBSource);
+    repositoryImpl = PTPMOMMasterDataRepositoryImpl(
+        ptpMomMasterDataApi: mockApi, dataSource: mockDBSource);
   });
 
   test("fetchPTPMOMMasterDataFromAPI, success case", () async {
     List<SubDispositionDataOfflineModelResp>? subDispositionData = [
       SubDispositionDataOfflineModelResp(
-          name: 'Customer not answering call',
-          actionCode: "CNC_NT_ANS_CALL",
-          contactMode: 'Call')
+        name: 'Customer not answering call',
+        actionCode: "CNC_NT_ANS_CALL",
+        contactMode: 'Call',
+        autoFollowupDays: 0,
+        autoFollowupMonthEnd: false,
+        autoFollowupUnpaid: false,
+      )
     ];
 
     List<DispositionDataOfflineModelResp>? dispositionData = [
@@ -44,8 +49,8 @@ void main() {
     ];
 
     List<SubDispositionDataOfflineModelEntity> subDispositionDataEntity = [
-      SubDispositionDataOfflineModelEntity(
-          'Customer not answering call', 'CNC_NT_ANS_CALL', 'Call')
+      SubDispositionDataOfflineModelEntity('Customer not answering call',
+          'CNC_NT_ANS_CALL', 'Call', 0, false, false)
     ];
 
     List<DispositionDataOfflineModelEntity> dispositionDataEntity = [
@@ -75,8 +80,8 @@ void main() {
 
   test("fetchPTPMOMMasterDataFromLocalDB, success case", () async {
     List<SubDispositionDataOfflineModelEntity> subDispositionDataEntity = [
-      SubDispositionDataOfflineModelEntity(
-          'Customer not answering call', 'CNC_NT_ANS_CALL', 'Call')
+      SubDispositionDataOfflineModelEntity('Customer not answering call',
+          'CNC_NT_ANS_CALL', 'Call', 0, false, false)
     ];
 
     List<DispositionDataOfflineModelEntity> dispositionDataEntity = [
@@ -87,8 +92,8 @@ void main() {
     var responseEntity = PTPMOMMasterDataOfflineEntity(dispositionDataEntity);
 
     List<PTPMOMSubDispositionDataDB> subDispositionDB = [
-      PTPMOMSubDispositionDataDB(
-          '1', 'Customer not answering call', 'CNC_NT_ANS_CALL', 'Call')
+      PTPMOMSubDispositionDataDB('1', 'Customer not answering call',
+          'CNC_NT_ANS_CALL', 'Call', 0, false, false)
     ];
 
     List<PTPMOMDispositionDataDB> dispositionDB = [
@@ -111,9 +116,13 @@ void main() {
   void getPTPMOMResponseData() {
     List<SubDispositionDataOfflineModelResp>? subDispositionData = [
       SubDispositionDataOfflineModelResp(
-          name: 'Customer not answering call',
-          contactMode: 'Call',
-          actionCode: "CNC_NT_ANS_CALL")
+        name: 'Customer not answering call',
+        contactMode: 'Call',
+        actionCode: "CNC_NT_ANS_CALL",
+        autoFollowupDays: 0,
+        autoFollowupMonthEnd: false,
+        autoFollowupUnpaid: false,
+      )
     ];
 
     List<DispositionDataOfflineModelResp>? dispositionData = [

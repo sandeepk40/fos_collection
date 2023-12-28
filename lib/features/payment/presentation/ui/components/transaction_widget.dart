@@ -21,7 +21,6 @@ class TransactionWidget extends StatelessWidget {
   String accountType;
   String subDispostion;
   List<String> list = [
-    "Total overdue amount",
     "Installment amount",
     "AIC",
     "Legal charges",
@@ -32,6 +31,7 @@ class TransactionWidget extends StatelessWidget {
     "Travel debt",
   ];
   List<String> insuranceList = ["MLS", "MAS", "Motor"];
+  List<String> finOneList = ["Total overdue amount", "Insurance", "Travel debt"];
 
   TransactionWidget(
       {super.key,
@@ -44,6 +44,10 @@ class TransactionWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if(!accountType.contains(kAutofin)){
+      list.clear();
+      list.addAll(finOneList);
+    }
     return SingleChildScrollView(
       child: Wrap(children: [
         ListView.separated(

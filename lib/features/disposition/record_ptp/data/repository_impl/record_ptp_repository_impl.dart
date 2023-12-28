@@ -1,4 +1,3 @@
-
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
@@ -22,50 +21,18 @@ import "../model/record_ptp_response_model.dart";
 class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
   final NetworkConnectivityInfo networkInfo;
   late RecordPtpApi _recordPtpMomApi;
-  late AccountDetailsApi _accountDetailsApi;
   late OutboundSyncEventDBSource _dataSource;
   late FileHandler _fileHandler;
 
   RecordPtpMomRepositoryImpl(
       {required this.networkInfo,
       RecordPtpApi? recordPtpMomApi,
-      AccountDetailsApi? accountDetailsApi,
       OutboundSyncEventDBSource? dataSource,
       FileHandler? fileHandler}) {
     _recordPtpMomApi = recordPtpMomApi ??
         RecordPtpApi(CollectionNetworkClient().dio); //DioHelper.getDioClient()
-    _accountDetailsApi =
-        accountDetailsApi ?? AccountDetailsApi(CollectionNetworkClient().dio);
     _dataSource = dataSource ?? OutboundSyncEventDBSourceImpl();
     _fileHandler = fileHandler ?? FileHandler(fileSystem: FileSystem());
-  }
-
-  @override
-  Future<Result<RecordPtpHpaSearchEntity>> searchAccountDetailsHpaNumber(
-      {String? hpaNumber}) async {
-    if (await networkInfo.isConnected() == false) {
-      return Result.failure(ErrorResponse("", [noInternetConnection]));
-    }
-    try {
-      AccountDetailsResponseModel response = await _accountDetailsApi
-          .fetchAccountDetails(hpaNumber: hpaNumber ?? "");
-      switch (checkResponseStatus(response.status.toLowerCase())) {
-        case APIStatus.success:
-          if (response.accountData != null &&
-              response.accountData!.accountDetails != null &&
-              response.accountData!.accountDetails!.isNotEmpty) {
-            return Result.success(mapAccountDetailsEntity(
-                response.accountData?.accountDetails?.first ??
-                    AccountDetailsData()));
-          } else {
-            return Result.failure(ErrorResponse(kNoHpaFound, [kNoDataFound]));
-          }
-        case APIStatus.failure:
-          return Result.failure(response.errorResponse);
-      }
-    } catch (e) {
-      return Result.apiFailure(e);
-    }
   }
 
   RecordPtpHpaSearchEntity mapAccountDetailsEntity(
@@ -146,8 +113,8 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
 
   Future<Result<RecordPtpResponseModel>> recordPtpInOffline(
       {required RecordPtpEntity recordPtpEntity}) async {
-    var dbModel = await RecordPtpRequestMapper(fileHandler: _fileHandler).createRecordPtp(
-        recordPtpEntity: recordPtpEntity);
+    var dbModel = await RecordPtpRequestMapper(fileHandler: _fileHandler)
+        .createRecordPtp(recordPtpEntity: recordPtpEntity);
     await _dataSource.addPtpRecord(dbModel: dbModel);
     return Result.success(RecordPtpResponseModel(
         status: "success",

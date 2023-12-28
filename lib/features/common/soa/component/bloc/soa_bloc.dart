@@ -26,6 +26,7 @@ class SOABloc extends Bloc<SOAEvent, SOADataState> {
           soaDataApi: SOADataApi(CollectionNetworkClient().dio),
         );
     on<GetSOADetailsEvent>(_getSOADetails);
+    on<NoContractExitEvent>(_NoContractExit);
   }
 
   FutureOr<void> _getSOADetails(
@@ -40,6 +41,11 @@ class SOABloc extends Bloc<SOAEvent, SOADataState> {
     } else if (result is Fail) {
       _handleFailure(emit, result as Fail);
     }
+  }
+
+  FutureOr<void> _NoContractExit(
+      NoContractExitEvent event, Emitter<SOADataState> emit) async {
+    emit(state.copyWith(status: SOAStatus.failure));
   }
 
   Future<void> _handleSuccess(

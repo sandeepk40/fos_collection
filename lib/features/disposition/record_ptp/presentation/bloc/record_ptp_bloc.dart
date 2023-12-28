@@ -90,9 +90,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     this.recordPtpMomRepository = recordPtpMomRepository ??
         RecordPtpMomRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
-            recordPtpMomApi: RecordPtpApi(CollectionNetworkClient().dio),
-            accountDetailsApi:
-                AccountDetailsApi(CollectionNetworkClient().dio));
+            recordPtpMomApi: RecordPtpApi(CollectionNetworkClient().dio));
     this.accountDetailsRepository = accountDetailsRepository ??
         AccountDetailsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),

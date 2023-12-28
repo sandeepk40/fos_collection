@@ -64,10 +64,22 @@ class SubDispositionDataOfflineModelResp {
   @JsonKey(name: "contactMode")
   late String? contactMode;
 
+  @JsonKey(name: "autoFollowupDays")
+  late int? autoFollowupDays;
+
+  @JsonKey(name: "autoFollowupUnpaid")
+  late bool? autoFollowupUnpaid;
+
+  @JsonKey(name: "autoFollowupMonthEnd")
+  late bool? autoFollowupMonthEnd;
+
   SubDispositionDataOfflineModelResp({
     required this.name,
     required this.actionCode,
     required this.contactMode,
+    required this.autoFollowupDays,
+    required this.autoFollowupMonthEnd,
+    required this.autoFollowupUnpaid,
   });
 
   factory SubDispositionDataOfflineModelResp.fromJson(

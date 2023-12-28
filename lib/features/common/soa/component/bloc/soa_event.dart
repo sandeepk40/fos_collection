@@ -14,3 +14,10 @@ class GetSOADetailsEvent extends SOAEvent {
   @override
   List<Object?> get props => [contractNo, empCode];
 }
+
+class NoContractExitEvent extends SOAEvent {
+  const NoContractExitEvent();
+
+  @override
+  List<Object?> get props => [];
+}

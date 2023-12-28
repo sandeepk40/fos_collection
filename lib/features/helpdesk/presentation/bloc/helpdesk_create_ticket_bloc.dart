@@ -124,6 +124,9 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
         attachment.add(await imageToBase64(file));
       }
     }
+    if(data.comments.isEmpty){
+      data.comments = "None";
+    }
 
     if (loggedInUserEmail?.isNotEmpty == true) {
       var request = HelpdeskCreateTicketRequestModel(
@@ -153,7 +156,6 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
   Future<void> _addDataForIssueList() async {
     var value = IssueSubIssueData(issueName: kIssueType1, subIssues: [
       kLoginIssue,
-      kAppPerformanceIssue,
       kCrashIssue,
       kDeRegisterIssue,
       kOtherIssue

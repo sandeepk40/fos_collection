@@ -6,13 +6,35 @@ import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/utils/secure_screen_helper.dart";
 import "../../../../common/soa/component/widget/soa_widget.dart";
 import "../bloc/record_ptp_bloc.dart";
 
-class ViewSOAScreen extends StatelessWidget {
-  const ViewSOAScreen({super.key, this.contractNo, this.empCode});
+class ViewSOAScreen extends StatefulWidget {
   final String? contractNo;
   final String? empCode;
+
+  const ViewSOAScreen({super.key, this.contractNo, this.empCode});
+
+  @override
+  State<StatefulWidget> createState() =>
+      ViewSOAScreenState(contractNo: contractNo, empCode: empCode);
+
+}
+
+
+class ViewSOAScreenState extends State<ViewSOAScreen> {
+  ViewSOAScreenState({this.contractNo, this.empCode});
+
+  final String? contractNo;
+  final String? empCode;
+
+  @override
+  void initState() {
+    SecureScreenHelper.instance.enable();
+    super.initState();
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -63,4 +85,11 @@ class ViewSOAScreen extends StatelessWidget {
       ),
     );
   }
+
+  @override
+  void dispose() {
+    SecureScreenHelper.instance.disable();
+    super.dispose();
+  }
 }
+

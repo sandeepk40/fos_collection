@@ -236,6 +236,18 @@ class RecordPtpEntity with EquatableMixin {
       data["longitude"] = longitude.toString();
       data["latitude"] = latitude.toString();
     }
+    if (selectSubDispositionEntity?.name != null) {
+      data["subDisposition"] = selectSubDispositionEntity?.name ?? "";
+    }
+    if (selectSubDispositionEntity?.actionCode != null) {
+      data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
+    }
+
+    data["days"] = selectSubDispositionEntity?.autoFollowupDays ?? 0;
+    data["unpaid"] = selectSubDispositionEntity?.autoFollowupUnpaid ?? false;
+    data["monthend"] =
+        selectSubDispositionEntity?.autoFollowupMonthEnd ?? false;
+
     switch (whichCase) {
       case RecordPtpWhichForm.promiseToPayCall:
         data["ptpAmount"] = amount?.toDouble();
@@ -307,12 +319,8 @@ class RecordPtpEntity with EquatableMixin {
         }
         break;
       case RecordPtpWhichForm.willNotPayCall:
-        data["subDisposition"] = selectSubDispositionEntity?.name ?? "";
-        data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
         break;
       case RecordPtpWhichForm.willNotPayVisit:
-        data["subDisposition"] = selectSubDispositionEntity?.name ?? "";
-        data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
         data["personContacted"] = selectPersonContactedEntity?.name ?? "";
         data["isVehicleSeen"] =
             selectedVehicleSeenOption == kYes ? true : false;
@@ -342,8 +350,6 @@ class RecordPtpEntity with EquatableMixin {
         }
         break;
       case RecordPtpWhichForm.canNotPayCall:
-        data["subDisposition"] = selectSubDispositionEntity?.name ?? "";
-        data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
         if (selectSubDispositionEntity?.name == kCustomerExpired) {
           if (selectedDeathCertificateImages.isNotEmpty) {
             data["deathCertificateImage"] = CommonUtils.convertImagesToBase64(
@@ -352,8 +358,6 @@ class RecordPtpEntity with EquatableMixin {
         }
         break;
       case RecordPtpWhichForm.canNotPayVisit:
-        data["subDisposition"] = selectSubDispositionEntity?.name ?? "";
-        data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
         data["personContacted"] = selectPersonContactedEntity?.name ?? "";
         data["isVehicleSeen"] =
             selectedVehicleSeenOption == kYes ? true : false;
@@ -389,14 +393,10 @@ class RecordPtpEntity with EquatableMixin {
         }
         break;
       case RecordPtpWhichForm.customerNonContactableCall:
-        data["subDisposition"] = selectSubDispositionEntity?.name ?? "";
-        data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
         data["contactNo"] = contactNumberText;
         break;
       case RecordPtpWhichForm.customerNonContactableVisit:
         data["personContacted"] = selectPersonContactedEntity?.name ?? "";
-        data["subDisposition"] = selectSubDispositionEntity?.name ?? "";
-        data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
         data["address"] = contactFullAddress;
         if (selectSubDispositionEntity?.name == kDoorLocked) {
           data["visitTypeProof"] = selectProofOfVisitEntity?.name ?? "";
@@ -431,13 +431,9 @@ class RecordPtpEntity with EquatableMixin {
         }
         break;
       case RecordPtpWhichForm.paymentDoneByCustomerCall:
-        data["subDisposition"] = selectSubDispositionEntity?.name ?? "";
-        data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
         break;
       case RecordPtpWhichForm.paymentDoneByCustomerVisit:
         data["personContacted"] = selectPersonContactedEntity?.name ?? "";
-        data["subDisposition"] = selectSubDispositionEntity?.name ?? "";
-        data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
         data["isVehicleSeen"] =
             selectedVehicleSeenOption == kYes ? true : false;
         if (selectedVehicleSeenOption == kYes) {
@@ -449,13 +445,9 @@ class RecordPtpEntity with EquatableMixin {
         }
         break;
       case RecordPtpWhichForm.sendPaymentLinkCall:
-        data["subDisposition"] = selectSubDispositionEntity?.name ?? "";
-        data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
         break;
       case RecordPtpWhichForm.sendPaymentLinkVisit:
         data["personContacted"] = selectPersonContactedEntity?.name ?? "";
-        data["subDisposition"] = selectSubDispositionEntity?.name ?? "";
-        data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
         data["isVehicleSeen"] =
             selectedVehicleSeenOption == kYes ? true : false;
         if (selectedVehicleSeenOption == kYes) {
@@ -468,8 +460,6 @@ class RecordPtpEntity with EquatableMixin {
         break;
       case RecordPtpWhichForm.collectPaymentVisit:
         data["personContacted"] = selectPersonContactedEntity?.name ?? "";
-        data["subDisposition"] = selectSubDispositionEntity?.name ?? "";
-        data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
         data["isVehicleSeen"] =
             selectedVehicleSeenOption == kYes ? true : false;
         if (selectedVehicleSeenOption == kYes) {

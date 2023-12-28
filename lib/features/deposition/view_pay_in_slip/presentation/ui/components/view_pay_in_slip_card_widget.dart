@@ -58,8 +58,11 @@ class ViewPayInSlipCardWidget extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(
-                      child: KeyValueWidget("$kTotalAmount: ",
-                          "${viewPayInSlipEntity.totalAmount ?? 0.0}"),
+                      child: KeyValueWidget(
+                        "$kTotalAmount: ",
+                        "${kRupees}${viewPayInSlipEntity.totalAmount ?? 0.0}",
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                     SizedBox(width: Constants.kSize8),
                     Padding(

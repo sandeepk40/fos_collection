@@ -534,3 +534,5 @@ const String kUploadDebug = "Upload Debug";
 const String kLogout = "Logout";
 const String kOutboundSynchronizationInProgressMsg =
     "Outbound synchronization is in progress...";
+const String kAlphaRegXText = "[a-zA-Z ]";
+const String kAlphaNumericRegXText = "[0-9a-zA-Z]";

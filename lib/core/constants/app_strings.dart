@@ -419,7 +419,7 @@ const String kDeposition = "Deposition";
 const String kAllPayInSlips = "All Pay-In Slips";
 const String kMore = "More";
 const String kNoResultsFoundFor = "No matching record found";
-const String kNoResultsFound = "No Results Found";
+const String kNoRecordFound = "No record found";
 const String kSelectOneTask = "Select one Task";
 const String kMenuIconLabel = "menuIcon";
 const String kBackButtonLabel = "backButton";
@@ -538,3 +538,5 @@ const String kOutboundSynchronizationInProgressMsg =
 const String kSelectBranch = "Select Branch";
 const String kSubmitBankDeposition =
     "Details updated successfully for cashier acknowledgement";
+const String kAlphaRegXText = "[a-zA-Z ]";
+const String kAlphaNumericRegXText = "[0-9a-zA-Z]";

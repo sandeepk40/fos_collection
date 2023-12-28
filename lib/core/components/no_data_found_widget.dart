@@ -8,7 +8,6 @@ import "package:fos_collection/core/constants/app_strings.dart";
 import "../../features/allocated_accounts/allocated_accounts_constants.dart";
 import "../constants/allocated_accounts_widget_keys.dart";
 
-
 class NoDataFoundWidget extends StatelessWidget {
   final String? searchText;
   final Key? noDataWidgetKey;
@@ -37,7 +36,7 @@ class NoDataFoundWidget extends StatelessWidget {
               TextSpan(
                 text: (searchText?.isNotEmpty ?? false)
                     ? kNoResultsFoundFor
-                    : kNoResultsFound,
+                    : kNoRecordFound,
                 style: AppFonts.georamaRegular16,
                 children: <InlineSpan>[
                   if (searchText?.isNotEmpty ?? false) ...[

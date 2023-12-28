@@ -78,18 +78,22 @@ class CommonUtils {
     List<String> listImages = [];
     if (listXFiles != null && listXFiles.isNotEmpty) {
       for (var xfile in listXFiles) {
-        if (xfile != null) {
-          try {
-            List<int> imageBytes = File(xfile.path).readAsBytesSync();
-            String base64String = base64Encode(imageBytes);
-            listImages.add(base64String);
-          } catch (e) {
-            listImages.add("");
-          }
-        }
+        listImages.add(getImageToBase64(xfile));
       }
     }
     return listImages;
+  }
+
+  static String getImageToBase64(XFile? xfile) {
+    if (xfile != null) {
+      try {
+        List<int> imageBytes = File(xfile.path).readAsBytesSync();
+        return base64Encode(imageBytes);
+      } catch (e) {
+        return "";
+      }
+    }
+    return "";
   }
 
   static String formatAmountWithCommas(double amount) {

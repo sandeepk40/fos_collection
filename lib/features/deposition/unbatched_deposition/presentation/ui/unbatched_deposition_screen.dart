@@ -11,13 +11,14 @@ import "../../../../../core/collection_enums.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/app_route.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
-import "../../../bank_branch_deposition/presentation/bloc/bank_branch_deposition_bloc.dart";
+import "../../../bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
 import "../../../bank_branch_deposition/presentation/ui/bank_branch_deposition_screen.dart";
 import "../../../common/components/chip_filter_list_widget.dart";
 import "../../../view_pay_in_slip/presentation/bloc/view_pay_in_slip_bloc.dart";
@@ -55,6 +56,8 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                   case 0:
                     collectionGlobalNavigatorKey.currentState?.push(
                       MaterialPageRoute(
+                        settings:
+                            RouteSettings(name: AppRouteNames.viewPayInSlip),
                         builder: (context) {
                           return BlocProvider(
                             create: (context) =>
@@ -101,22 +104,44 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                       Navigator.pop(context);
                       collectionGlobalNavigatorKey.currentState
                           ?.push(MaterialPageRoute(builder: (context) {
-                        return BlocProvider(
-                          create: (context) => BankBranchDepositionBloc(),
-                          child: BankBranchDepositionScreen(),
+                        final selectedFilterType =
+                            state.unBatchedPaymentEntity?.selectedFilterType ??
+                                DepositionChipFilterType.cash;
+                        final unBatchedPaymentEntity = state
+                            .unBatchedPaymentEntity
+                            ?.getUnBatchedPaymentTypeEntityByType(
+                                selectedFilterType);
+                        return BankBranchDepositionScreen(
+                          bankBranchDepositionEntity:
+                              BankBranchDepositionEntity(
+                            payInSlipNo:
+                                state.createPayInSlipEntity?.payInSlipNo ?? "",
+                            paymentMode: selectedFilterType.name.toUpperCase(),
+                            totalNoOfReceipts:
+                                unBatchedPaymentEntity?.totalReceipts ?? 0,
+                            payInSlipAmount:
+                                unBatchedPaymentEntity?.totalAmount ?? 0.0,
+                            receiptDetails:
+                                unBatchedPaymentEntity?.paymentTypeList ?? [],
+                          ),
                         );
                       }));
                     },
                     onPrimaryButtonClick: () {
                       Navigator.pop(context);
-                      collectionGlobalNavigatorKey.currentState
-                          ?.push(MaterialPageRoute(builder: (context) {
-                        return BlocProvider(
-                          create: (context) =>
-                              ViewPayInSlipBloc()..add(GetViewPaySlipEvent()),
-                          child: ViewPayInSlipScreen(),
-                        );
-                      }));
+                      collectionGlobalNavigatorKey.currentState?.push(
+                        MaterialPageRoute(
+                          settings:
+                              RouteSettings(name: AppRouteNames.viewPayInSlip),
+                          builder: (context) {
+                            return BlocProvider(
+                              create: (context) => ViewPayInSlipBloc()
+                                ..add(GetViewPaySlipEvent()),
+                              child: ViewPayInSlipScreen(),
+                            );
+                          },
+                        ),
+                      );
                     },
                     secondaryButtonTitle: kDepositPayInSlip,
                     title: state.createPayInSlipEntity?.message ?? "",

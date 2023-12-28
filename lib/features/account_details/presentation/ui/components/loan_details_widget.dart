@@ -42,7 +42,7 @@ class LoanDetailsWidget extends StatelessWidget {
   void onViewTap(BuildContext context) {
     Navigator.push(context, MaterialPageRoute(builder: (context) {
       return RepaymentScheduleView(
-        loanDetailsEntity: loanDetailsEntity,
+      loanDetailsEntity: loanDetailsEntity,
       );
     }));
   }

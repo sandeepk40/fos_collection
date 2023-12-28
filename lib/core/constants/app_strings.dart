@@ -279,6 +279,9 @@ const String kChequeDate = "Cheque date";
 const String kDdDate = "DD date";
 const String kIFSCCode = "IFSC Code";
 const String kDoyouWantToDeleteRecord = "Do you want to delete this record?";
+const String kReceiptLimitExceededMsg = "Receipt limit of {1} has been exceeded.\nPlease go online to proceed";
+const String kCashLimitExceededMsg = "Cash limit of ₹{1} has been exceeded.\nPlease go online to proceed";
+const String kLimitExceeded = "Limit Exceeded";
 
 //Address Types:
 const String kOfficeAddressType = "OFFICE";

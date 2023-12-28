@@ -1,5 +1,6 @@
 import "dart:async";
 
+import "package:dls/assets/app_asset.dart";
 import "package:flutter/cupertino.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
@@ -76,7 +77,7 @@ class PaymentLinkBloc extends Bloc<PaymentLinkEvent, PaymentLinkDataState> {
     emit(state.copyWith(
       showLoader: false,
       recordPtpMomAlert: RecordPtpAlert(
-          isSuccess: false,
+          image: AppAsset.document_failed,
           title: kPtpFailure,
           description: result.errorMessage ?? ""),
     ));
@@ -87,7 +88,9 @@ class PaymentLinkBloc extends Bloc<PaymentLinkEvent, PaymentLinkDataState> {
     emit(state.copyWith(
       showLoader: false,
       recordPtpMomAlert: RecordPtpAlert(
-          isSuccess: true, title: kPaymentLinkSuccessMsgTitle, description: ""),
+          image: AppAsset.document_success,
+          title: kPaymentLinkSuccessMsgTitle,
+          description: ""),
     ));
   }
 

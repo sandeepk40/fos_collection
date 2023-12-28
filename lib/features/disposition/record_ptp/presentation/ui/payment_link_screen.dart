@@ -248,9 +248,7 @@ class PaymentLinkScreen extends StatelessWidget {
       builder: (BuildContext context) {
         return CustomDialogBoxWidget(
           key: ValueKey("k_DialogBoxWidget_OnSubmit"),
-          image: alert.isSuccess
-              ? AppAsset.document_success
-              : AppAsset.document_failed,
+          image: alert.image,
           title: alert.title,
           subTitle: RichText(
             textAlign: TextAlign.center,

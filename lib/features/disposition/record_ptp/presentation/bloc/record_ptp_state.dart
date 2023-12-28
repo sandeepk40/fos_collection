@@ -50,7 +50,9 @@ class RecordPtpDataState extends Equatable {
     this.isCollectPaymentStatus,
     this.contactAddressText = "",
     this.contactNumberText = "",
+    this.collectPaymentScreenNavigation = false,
   });
+
   final Key key;
   final RecordPtpStateStatus ptpMomState;
   final List<String> modeOfContact;
@@ -99,6 +101,7 @@ class RecordPtpDataState extends Equatable {
   bool? isCollectPaymentStatus;
   final String? contactNumberText;
   final String? contactAddressText;
+  final bool collectPaymentScreenNavigation;
 
   RecordPtpDataState copyWith({
     Key? key,
@@ -152,6 +155,7 @@ class RecordPtpDataState extends Equatable {
     bool? isCollectPaymentStatus,
     String? contactNumberText,
     String? contactAddressText,
+    bool? collectPaymentScreenNavigation,
   }) {
     return RecordPtpDataState(
       key: key ?? this.key,
@@ -212,8 +216,8 @@ class RecordPtpDataState extends Equatable {
       selectedProofOfImages:
           selectedProofOfImages?.toList() ?? this.selectedProofOfImages,
       selectedFIRImages: selectedFIRImages?.toList() ?? this.selectedFIRImages,
-      recordPtpMomAlert:
-          recordPtpMomAlert?.copyWith() ?? this.recordPtpMomAlert,
+      recordPtpMomAlert: recordPtpMomAlert?.copyWith() ?? null,
+      // recordPtpMomAlert should not retain previous state
       selectedDeathCertificateImages:
           selectedDeathCertificateImages?.toList() ??
               this.selectedDeathCertificateImages,
@@ -235,6 +239,7 @@ class RecordPtpDataState extends Equatable {
           isCollectPaymentStatus ?? this.isCollectPaymentStatus,
       contactAddressText: contactAddressText ?? this.contactAddressText,
       contactNumberText: contactNumberText ?? this.contactNumberText,
+      collectPaymentScreenNavigation: collectPaymentScreenNavigation ?? false,
     );
   }
 

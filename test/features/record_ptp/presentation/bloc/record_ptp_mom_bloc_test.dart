@@ -1,3 +1,4 @@
+import "package:dls/assets/app_asset.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
@@ -92,12 +93,12 @@ void main() {
   AccountDetailsRequestModel accountDetailsRequestModel =
       AccountDetailsRequestModel(hpaNumber: hpaNumber);
   RecordPtpAlert successRecordPtpMomAlert = RecordPtpAlert(
-      isSuccess: true,
+      image: AppAsset.document_success,
       title: "PTP recorded successfully.",
       description: "PTP scheduled for SEP 24 Jun 2023, Wednesday");
 
   RecordPtpAlert failureRecordPtpMomAlert = RecordPtpAlert(
-      isSuccess: false,
+      image: AppAsset.document_failed,
       title: "PTP Failure.",
       description: "PTP scheduled for SEP 24 Jun 2023, Wednesday is Failure");
 

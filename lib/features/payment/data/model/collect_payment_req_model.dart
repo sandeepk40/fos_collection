@@ -3,6 +3,7 @@ import "dart:ffi";
 import "package:realm/realm.dart";
 
 import "../../../../core/constants/app_strings.dart";
+import "../../../../core/utils/common_utils.dart";
 import "../../../../core/utils/file_handler.dart";
 import "../../../data_sync/outbound/data/models/collect_payment_db.dart";
 import "../../../data_sync/outbound/data/models/record_ptp_request_mapper.dart";
@@ -115,8 +116,7 @@ class CollectPaymentRequestMapper {
         int.parse(paymentEntity.paymentReceiptNumber ?? "0");
     collectPaymentMap[loanAccountTypeKey] =
         paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType;
-    collectPaymentMap[totalOverdueAmountKey] =
-        paymentEntity.recordPtpEntity.allocatedAccountEntity?.totalOverdue ?? 0.0;
+    collectPaymentMap[totalOverdueAmountKey] = CommonUtils.computeTotalOverDueAmount(paymentEntity.recordPtpEntity);
     collectPaymentMap[mobileNumberKey] = paymentEntity.contactNumber;
     collectPaymentMap[paymentMode] = paymentEntity
         .recordPtpEntity.selectSubDispositionEntity?.name

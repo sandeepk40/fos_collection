@@ -28,7 +28,8 @@ class SOAWidget extends StatelessWidget {
           children: [
             Column(
               children: [
-                if (state.status == SOAStatus.initial) ...[
+                if (state.status == SOAStatus.initial ||
+                    state.status == SOAStatus.failure) ...[
                   Expanded(
                     child: InAppWebView(
                       initialUrlRequest: URLRequest(
@@ -57,6 +58,9 @@ class SOAWidget extends StatelessWidget {
                                   empCode: empCode,
                                 ),
                               );
+                        } else if (urlString
+                            .contains(PtpConfig.viewSOAContractNotExist)) {
+                          context.read<SOABloc>().add(NoContractExitEvent());
                         }
                       },
                       onLoadError: (controller, url, code, message) async {

@@ -15,8 +15,10 @@ class _PTPMOMDispositionDataDB {
 class _PTPMOMSubDispositionDataDB {
   @PrimaryKey()
   late String id;
-
   late String name;
   late String actionCode;
   late String contactMode;
+  late int autoFollowupDays;
+  late bool autoFollowupUnpaid;
+  late bool autoFollowupMonthEnd;
 }

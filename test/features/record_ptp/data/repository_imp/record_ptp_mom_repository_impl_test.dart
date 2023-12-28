@@ -16,10 +16,6 @@ class MockRecordPtpMomApi extends Mock implements RecordPtpApi {
   MockRecordPtpMomApi(MockDio mockDio);
 }
 
-class MockAccountDetailsApi extends Mock implements AccountDetailsApi {
-  MockAccountDetailsApi(MockDio mockDio);
-}
-
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {}
 
@@ -27,7 +23,6 @@ class MockDio extends Mock implements Dio {}
 
 void main() {
   late MockRecordPtpMomApi mockRecordPtpMomApi;
-  late MockAccountDetailsApi mockAccountDetailsApi;
   late RecordPtpMomRepositoryImpl recordPtpMomRepositoryImpl;
   late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
   late MockDio mockDio;
@@ -39,12 +34,10 @@ void main() {
   setUp(() => {
         mockDio = MockDio(),
         mockRecordPtpMomApi = MockRecordPtpMomApi(mockDio),
-        mockAccountDetailsApi = MockAccountDetailsApi(mockDio),
         mockNetworkConnectivityInfo = MockNetworkConnectivityInfo(),
         recordPtpMomRepositoryImpl = RecordPtpMomRepositoryImpl(
             networkInfo: mockNetworkConnectivityInfo,
-            recordPtpMomApi: mockRecordPtpMomApi,
-            accountDetailsApi: mockAccountDetailsApi)
+            recordPtpMomApi: mockRecordPtpMomApi)
       });
 
   //TODO: Need to Fix

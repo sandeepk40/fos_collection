@@ -20,6 +20,7 @@ class DenominationWidget extends StatelessWidget {
   Function(String) onAddPressed;
   //TODO - MAHESH/GURVINDER - MOVE below in CONST
   List<String> list = ["500", "200", "100", "50", "20", "10", "5", "2", "1"];
+  List<String> selectedValues = [];
 
   DenominationWidget(
       {super.key,
@@ -66,6 +67,8 @@ class DenominationWidget extends StatelessWidget {
                   0, denominationList![denominationList!.length - 1].value);
             }
             return _DenominationRow(
+              selectedValues:
+                  denominationList?.map((e) => e.value).toList() ?? [],
               key: ValueKey(index),
               index: index,
               denominationEntity: denominationList![index],
@@ -142,6 +145,7 @@ class _DenominationRow extends StatefulWidget {
   Function(String) onDeletePressed;
   List<String> list;
   int index;
+  List<String> selectedValues;
 
   _DenominationRow(
       {super.key,
@@ -149,7 +153,8 @@ class _DenominationRow extends StatefulWidget {
       required this.denominationEntity,
       required this.onValueChanged,
       required this.onDeletePressed,
-      required this.list});
+      required this.list,
+      required this.selectedValues});
 
   @override
   State<_DenominationRow> createState() => _DenominationRowState();
@@ -173,11 +178,17 @@ class _DenominationRowState extends State<_DenominationRow> {
         ? ""
         : widget.denominationEntity.quantity.toString();
     totalAmountController.text = widget.denominationEntity.total.toString();
+    list.retainWhere((element) =>
+        !(widget.selectedValues
+            .any((selectedValue) => selectedValue == element)) ||
+        element == widget.denominationEntity.value);
   }
 
   void updateFieldValues() {
-    double total = (double.tryParse(
-            amountController.text.isNotEmpty ? amountController.text : "0") ?? 0.0) *
+    double total = (double.tryParse(amountController.text.isNotEmpty
+                ? amountController.text
+                : "0") ??
+            0.0) *
         listValues[list.indexOf(widget.denominationEntity.value)];
     totalAmountController.text = "$total";
     widget.denominationEntity.total = total;
@@ -212,7 +223,7 @@ class _DenominationRowState extends State<_DenominationRow> {
             flex: 4,
             child: OutlinedTextFieldWidgetV2(
               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-              key:ValueKey("k_denomination_count${widget.index}") ,
+              key: ValueKey("k_denomination_count${widget.index}"),
               hintText: "",
               maxLines: 1,
               labelText: kCount,
@@ -220,19 +231,22 @@ class _DenominationRowState extends State<_DenominationRow> {
               keyBoardType: TextInputType.number,
             ),
           ),
-          Padding(
-            padding: EdgeInsets.only(top: 8, right: 8),
-            child: IconButton(
-              key: ValueKey("k_delete_button"),
-              icon: Icon(
-                FOSIcons.delete,
-                size: Constants.kSize20,
-                color: Colors.black,
-                semanticLabel: "deleteButton",
+          Visibility(
+            visible: widget.index > 0,
+            child: Padding(
+              padding: EdgeInsets.only(top: 8, right: 8),
+              child: IconButton(
+                key: ValueKey("k_delete_button"),
+                icon: Icon(
+                  FOSIcons.delete,
+                  size: Constants.kSize20,
+                  color: Colors.black,
+                  semanticLabel: "deleteButton",
+                ),
+                onPressed: () {
+                  _onDeleteButtonPopup();
+                },
               ),
-              onPressed: () {
-                _onDeleteButtonPopup();
-              },
             ),
           ),
         ],
@@ -272,7 +286,8 @@ class _DenominationRowState extends State<_DenominationRow> {
           primaryButtonTitle: getTranslated(context, "ok_text"),
           onPrimaryButtonClick: () {
             Navigator.of(context).pop();
-            widget.onDeletePressed.call(widget.denominationEntity.value);          },
+            widget.onDeletePressed.call(widget.denominationEntity.value);
+          },
           isCloseButtonVisible: true,
           onCloseButtonClick: () {
             Navigator.of(context).pop();

@@ -419,7 +419,7 @@ const String kDeposition = "Deposition";
 const String kAllPayInSlips = "All Pay-In Slips";
 const String kMore = "More";
 const String kNoResultsFoundFor = "No matching record found";
-const String kNoResultsFound = "No Results Found";
+const String kNoRecordFound = "No record found";
 const String kSelectOneTask = "Select one Task";
 const String kMenuIconLabel = "menuIcon";
 const String kBackButtonLabel = "backButton";
@@ -481,13 +481,13 @@ const String kRaiseATicket = "Raise a ticket";
 const String kIssueType1 = "Technical issues";
 const String kIssueType2 = "Collections issues";
 
-
 const String kLoginIssue = "Login and Authentication Problems";
 const String kCrashIssue = "App Crashes and Freezes";
 const String kDeRegisterIssue = "Device deregisteration required";
 const String kOtherIssue = "Other issue, specify";
 
-const String kReceiptIssue = "Payment done but receipt message or link not received to customer";
+const String kReceiptIssue =
+    "Payment done but receipt message or link not received to customer";
 const String kQRIssue = "QR code not generated";
 const String kSOAIssue = "Payment received but not reflecting in SOA";
 const String kPaymentNotTriggered = "Payment link not triggered to customer";

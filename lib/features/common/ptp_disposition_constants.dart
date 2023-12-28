@@ -6,4 +6,5 @@ class DispositionConfig {
 
 class PtpConfig {
   static const String viewSOASuccessFileName = "Success.html";
+  static const String viewSOAContractNotExist = "ContractNotExist.html";
 }

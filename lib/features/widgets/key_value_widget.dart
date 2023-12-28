@@ -9,12 +9,14 @@ class KeyValueWidget extends StatelessWidget {
     super.key,
     this.isBold = false,
     this.color = AppColors.primaryDarkGrey,
+    this.fontWeight = FontWeight.w400,
   });
 
   final String keyData;
   final String value;
   final bool isBold;
   final Color color;
+  final FontWeight fontWeight;
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +34,9 @@ class KeyValueWidget extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                     color: color,
                   )
-                : AppFonts.georamaRegular12,
+                : AppFonts.georamaRegular12.copyWith(
+                    fontWeight: fontWeight,
+                  ),
           ),
         ],
       ),

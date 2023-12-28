@@ -201,12 +201,6 @@ class BankBranchDepositionBloc
     emit(state.copyWith(
         depositionState: BankBranchDepositionStateStatus.loading));
 
-    // TODO: Currently calling api with Mockoon
-    final bankBranchDepositionRepository = BankBranchDepositionRepositoryImpl(
-      networkInfo: NetworkConnectivityInfo(),
-      bankBranchDepositionApi:
-          BankBranchDepositionApi(DioHelper.getDioClientMockoon()),
-    );
     Result<List<MappedBankDetailEntity>> result =
         await bankBranchDepositionRepository.getBankListMappedToUser();
 

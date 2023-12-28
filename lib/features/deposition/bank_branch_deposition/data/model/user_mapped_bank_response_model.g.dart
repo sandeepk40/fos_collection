@@ -10,9 +10,9 @@ UserMappedBankResponseModel _$UserMappedBankResponseModelFromJson(
         Map<String, dynamic> json) =>
     UserMappedBankResponseModel(
       status: json['status'] as String? ?? '',
-      data: json['data'] == null
-          ? null
-          : UserMappedBankData.fromJson(json['data'] as Map<String, dynamic>),
+      data: (json['data'] as List<dynamic>?)
+          ?.map((e) => MappedBankDetail.fromJson(e as Map<String, dynamic>))
+          .toList(),
       errorCode: json['errorCode'] as String? ?? '',
       errorResponse: json['errorMessages'] == null
           ? null
@@ -27,18 +27,6 @@ Map<String, dynamic> _$UserMappedBankResponseModelToJson(
       'data': instance.data,
       'errorCode': instance.errorCode,
       'errorMessages': instance.errorResponse,
-    };
-
-UserMappedBankData _$UserMappedBankDataFromJson(Map<String, dynamic> json) =>
-    UserMappedBankData(
-      mappedBankDetails: (json['bankDetails'] as List<dynamic>?)
-          ?.map((e) => MappedBankDetail.fromJson(e as Map<String, dynamic>))
-          .toList(),
-    );
-
-Map<String, dynamic> _$UserMappedBankDataToJson(UserMappedBankData instance) =>
-    <String, dynamic>{
-      'bankDetails': instance.mappedBankDetails,
     };
 
 MappedBankDetail _$MappedBankDetailFromJson(Map<String, dynamic> json) =>

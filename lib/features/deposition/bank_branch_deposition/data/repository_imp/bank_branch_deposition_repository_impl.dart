@@ -94,7 +94,7 @@ class BankBranchDepositionRepositoryImpl
   List<MappedBankDetailEntity> _mapUserMappedBankDetails(
       UserMappedBankResponseModel result) {
     List<MappedBankDetailEntity> listMappedBankDetailsEntity = [];
-    result.data?.mappedBankDetails?.forEach((element) {
+    result.data?.forEach((element) {
       listMappedBankDetailsEntity.add(MappedBankDetailEntity(
         branchKey: element.branchKey,
         branchName: element.branchName,

@@ -9,7 +9,7 @@ class UserMappedBankResponseModel {
   late String status;
 
   @JsonKey(name: "data")
-  late UserMappedBankData? data;
+  late List<MappedBankDetail>? data;
 
   @JsonKey(name: "errorCode", defaultValue: "")
   late String? errorCode;
@@ -28,21 +28,6 @@ class UserMappedBankResponseModel {
       _$UserMappedBankResponseModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$UserMappedBankResponseModelToJson(this);
-}
-
-@JsonSerializable()
-class UserMappedBankData {
-  @JsonKey(name: "bankDetails")
-  late List<MappedBankDetail>? mappedBankDetails;
-
-  UserMappedBankData({
-    required this.mappedBankDetails,
-  });
-
-  factory UserMappedBankData.fromJson(Map<String, dynamic> json) =>
-      _$UserMappedBankDataFromJson(json);
-
-  Map<String, dynamic> toJson() => _$UserMappedBankDataToJson(this);
 }
 
 @JsonSerializable()

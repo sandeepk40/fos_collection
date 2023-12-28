@@ -67,7 +67,12 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
                     e.actionCode,
                     e.subDispositionData
                         .map((e) => SubDispositionDataOfflineModelEntity(
-                            e.name, e.actionCode, e.contactMode))
+                            e.name,
+                            e.actionCode,
+                            e.contactMode,
+                            e.autoFollowupDays,
+                            e.autoFollowupUnpaid,
+                            e.autoFollowupMonthEnd))
                         .toList()))
                 .toList();
 

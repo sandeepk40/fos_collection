@@ -323,7 +323,7 @@ class OverDueDetailWidget extends StatelessWidget {
               child: OverDueDetailKeyValueWidget(
                   keyString: kCurrentDemand,
                   valueString:
-                      "${recordPtpEntity?.allocatedAccountEntity?.currentDemand.toString()}"),
+                      " $kRupees ${recordPtpEntity?.allocatedAccountEntity?.currentDemand.toString()}"),
             ),
             Visibility(
               visible:
@@ -332,14 +332,14 @@ class OverDueDetailWidget extends StatelessWidget {
               child: OverDueDetailKeyValueWidget(
                   keyString: kOverDueDemand,
                   valueString:
-                      "${recordPtpEntity?.allocatedAccountEntity?.totalOverdue.toString()}"),
+                      " $kRupees ${recordPtpEntity?.allocatedAccountEntity?.totalOverdue.toString()}"),
             ),
             Visibility(
               visible: (recordPtpEntity?.allocatedAccountEntity?.aic ?? 0) > 0,
               child: OverDueDetailKeyValueWidget(
                   keyString: kAIC,
                   valueString:
-                      "${recordPtpEntity?.allocatedAccountEntity?.aic.toString()}"),
+                      " $kRupees ${recordPtpEntity?.allocatedAccountEntity?.aic.toString()}"),
             ),
             Visibility(
               visible:
@@ -348,7 +348,7 @@ class OverDueDetailWidget extends StatelessWidget {
               child: OverDueDetailKeyValueWidget(
                   keyString: kLegalCharges,
                   valueString:
-                      "${recordPtpEntity?.allocatedAccountEntity?.legalCharges.toString()}"),
+                      " $kRupees ${recordPtpEntity?.allocatedAccountEntity?.legalCharges.toString()}"),
             ),
             Visibility(
               visible: (recordPtpEntity
@@ -358,7 +358,7 @@ class OverDueDetailWidget extends StatelessWidget {
               child: OverDueDetailKeyValueWidget(
                   keyString: kChequeReturnCharges,
                   valueString:
-                      "${recordPtpEntity?.allocatedAccountEntity?.chequeReturnCharges ?? 0}"),
+                      " $kRupees ${recordPtpEntity?.allocatedAccountEntity?.chequeReturnCharges ?? 0}"),
             ),
             Visibility(
               visible: (recordPtpEntity
@@ -368,7 +368,7 @@ class OverDueDetailWidget extends StatelessWidget {
               child: OverDueDetailKeyValueWidget(
                   keyString: kVehicleReleaseCharges,
                   valueString:
-                      "${recordPtpEntity?.allocatedAccountEntity?.vehicleReleaseCharges.toString()}"),
+                      " $kRupees ${recordPtpEntity?.allocatedAccountEntity?.vehicleReleaseCharges.toString()}"),
             ),
             Visibility(
               visible: (recordPtpEntity
@@ -378,7 +378,7 @@ class OverDueDetailWidget extends StatelessWidget {
               child: OverDueDetailKeyValueWidget(
                   keyString: kCashHandlingCharges,
                   valueString:
-                      "${recordPtpEntity?.allocatedAccountEntity?.cashHandlingCharges.toString()}"),
+                      " $kRupees ${recordPtpEntity?.allocatedAccountEntity?.cashHandlingCharges.toString()}"),
             ),
           ],
         ),

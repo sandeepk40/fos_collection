@@ -11,23 +11,23 @@ void main() {
         () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},
   );
 
-  // testGoldens(
-  //   "Record PTP Time Component",
-  //       (tester) async {
-  //     builder
-  //       ..addScenario(
-  //         "Denomination component ",
-  //         DenominationWidget(
-  //           denominationList: [DenominationEntity("500", 0, 0)],
-  //           onDeletePressed: (value) { },
-  //           onValueChanged: (int, value ) { },
-  //           onAddPressed: (value) { },)
-  //       );
-  //     await tester.pumpWidgetBuilder(builder.build(),
-  //         wrapper: materialAppWrapper(
-  //           theme: AppTheme.lightTheme,
-  //         ));
-  //     await screenMatchesGolden(tester, "fc_denomination_component _golden_test");
-  //   },
-  // );
+  testGoldens(
+    "Record PTP Time Component",
+        (tester) async {
+      builder
+        ..addScenario(
+          "Denomination component ",
+          DenominationWidget(
+            denominationList: [DenominationEntity("500", 0, 0)],
+            onDeletePressed: (value) { },
+            onValueChanged: (int, value ) { },
+            onAddPressed: (value) { },)
+        );
+      await tester.pumpWidgetBuilder(builder.build(),
+          wrapper: materialAppWrapper(
+            theme: AppTheme.lightTheme,
+          ));
+      await screenMatchesGolden(tester, "fc_denomination_component_golden_test");
+    },
+  );
 }

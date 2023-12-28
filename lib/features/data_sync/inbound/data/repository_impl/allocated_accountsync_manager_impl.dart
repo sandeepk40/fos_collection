@@ -44,12 +44,12 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
     DateTime? lastSyncDate =
         await storage.getItem(key: LocalStorageKey.lastAllocAccSyncDate);
 
-    DateTime currentDate = DateTimeHelper.dayOfToday();
-    // if (lastSyncDate != null &&
-    //     DateTimeHelper.isSameDay(lastSyncDate, currentDate)) {
-    //   isStartAccountSync = false;
-    //   return;
-    // }
+    DateTime currentDate = DateTime.now();
+    if (lastSyncDate != null &&
+        DateTimeHelper.isSameDay(lastSyncDate, currentDate)) {
+      isStartAccountSync = false;
+      return;
+    }
 
     DateTime? inProgressAllocAccSyncDate =
         await storage.getItem(key: LocalStorageKey.inProgressAllocAccSyncDate);
@@ -120,6 +120,7 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
 
   void _clearOutDatedAccountsFromDB(DateTime currentDate) {
     // Clear the database
-    accountSyncRepository.clearOutDatedAccountsFromDB(currentDate);
+    accountSyncRepository
+        .clearOutDatedAccountsFromDB(DateTimeHelper.dayOfDate(currentDate));
   }
 }

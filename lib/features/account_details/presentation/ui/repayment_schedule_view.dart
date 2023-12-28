@@ -5,14 +5,34 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:flutter/material.dart";
 import "../../../../core/constants/app_strings.dart";
-import "components/table_widget.dart"
-    as tableWidget;
+import "../../../../core/utils/secure_screen_helper.dart";
+import "components/table_widget.dart" as tableWidget;
 import "../../domain/entities/loan_details_entity.dart";
 import "components/repayment_schedule_details_widget.dart";
 
-class RepaymentScheduleView extends StatelessWidget {
-  const RepaymentScheduleView({super.key, this.loanDetailsEntity});
+class RepaymentScheduleView extends StatefulWidget {
   final LoanDetailsEntity? loanDetailsEntity;
+
+  const RepaymentScheduleView({super.key, this.loanDetailsEntity});
+
+  @override
+  State<StatefulWidget> createState() =>
+      RepaymentScheduleViewState(loanDetailsEntity: loanDetailsEntity);
+}
+
+class RepaymentScheduleViewState extends State<RepaymentScheduleView> {
+
+   RepaymentScheduleViewState({required this.loanDetailsEntity});
+
+  final LoanDetailsEntity? loanDetailsEntity;
+
+  @override
+  void initState() {
+    SecureScreenHelper.instance.enable();
+    super.initState();
+  }
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -59,5 +79,11 @@ class RepaymentScheduleView extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  @override
+  void dispose() {
+    SecureScreenHelper.instance.disable();
+    super.dispose();
   }
 }

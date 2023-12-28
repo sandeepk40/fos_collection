@@ -14,9 +14,11 @@ import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_date_picker_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
 import "package:flutter/material.dart";
+import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:localization/localization.dart";
 
+import "../../../../core/components/no_leading_space_formatter.dart";
 import "../../../../core/components/search_widget_component.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_route.dart";
@@ -717,6 +719,10 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
           isMandatory: true,
           hintText: "",
           textEditingController: accountHolderNameTextController,
+          inputFormatters: [
+            NoLeadingSpaceFormatter(),
+            FilteringTextInputFormatter.allow(RegExp(kAlphaRegXText))
+          ],
         ),
         OutlinedTextFieldWidgetV2(
           helperIconData: FOSIcons.error_icon,
@@ -733,6 +739,8 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
           isMandatory: true,
           hintText: "",
           textEditingController: accountNumberTextController,
+          keyBoardType: TextInputType.number,
+          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
         ),
         OutlinedTextFieldWidgetV2(
           helperIconData: FOSIcons.error_icon,
@@ -746,17 +754,21 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
           isMandatory: true,
           hintText: "",
           textEditingController: confirmAccountNumberTextController,
+          keyBoardType: TextInputType.number,
+          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
         ),
         OutlinedTextFieldWidgetV2(
           obscureText: true,
           obscuringCharacter: kObscuringCharacterX,
           maxLines: 1,
-          keyBoardType: TextInputType.number,
           labelText:
               subDispositionType.contains(kCheque) ? kChequeNumber : kDDNumber,
           isMandatory: true,
           hintText: "",
           textEditingController: ddChequeNumberTextController,
+          inputFormatters: [
+            FilteringTextInputFormatter.allow(RegExp(kAlphaNumericRegXText))
+          ],
         ),
         OutlinedTextFieldDatePickerWidget(
           title: subDispositionType.contains(kCheque) ? kChequeDate : kDdDate,
@@ -885,6 +897,9 @@ class _OutlinedTextFieldWidgetWithLoaderState
           : const IgnorePointer(),
       hintText: "",
       textEditingController: ifscTextController,
+      inputFormatters: [
+        FilteringTextInputFormatter.allow(RegExp(kAlphaNumericRegXText))
+      ],
     );
   }
 }

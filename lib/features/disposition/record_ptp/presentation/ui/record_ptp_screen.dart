@@ -53,6 +53,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
     super.initState();
     context.read<RecordPtpBloc>().add(RecordPtpMasterDataEvent());
     context.read<RecordPtpBloc>().add(RecordPtpGetLocationDetailsEvent());
+    context.read<RecordPtpBloc>().add(GetNetworkStatusEvent());
   }
 
   @override
@@ -108,17 +109,17 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                 },
               ),
         trailingIcons: <Widget>[
-          kebabMenuButton(key: GlobalKey(),
+          kebabMenuButton(
+              key: GlobalKey(),
               popList: [kRaiseATicket],
               onItemSelected: (onItemSelected) {
                 switch (onItemSelected) {
                   case 0:
                     {
-                      collectionGlobalNavigatorKey.currentState?.push(
-                          MaterialPageRoute(
-                              builder: (context) {
-                                return RaiseATicketScreen();
-                              }));
+                      collectionGlobalNavigatorKey.currentState
+                          ?.push(MaterialPageRoute(builder: (context) {
+                        return RaiseATicketScreen();
+                      }));
                     }
                 }
               }),

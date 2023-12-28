@@ -71,6 +71,7 @@ class RecordPtpEntity with EquatableMixin {
   String? contactAddressText = "";
   String? contactFullAddress = "";
   bool? isAllocatedUser;
+  bool? isOffline;
 
   @override
   List<Object?> get props => [
@@ -116,6 +117,7 @@ class RecordPtpEntity with EquatableMixin {
         contactNumberText,
         contactAddressText,
         isAllocatedUser,
+        isOffline,
       ];
 
   RecordPtpWhichForm? whichFormCase() {

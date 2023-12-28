@@ -19,6 +19,7 @@ import "package:network/utils/connectivity_info.dart";
 import "../../../../network/network_service.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "package:network/endpoints/common/error_response.dart";
+import 'package:url_launcher/url_launcher.dart';
 
 part "helpdesk_create_ticket_event.dart";
 
@@ -150,6 +151,14 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
           emit,
           Fail(ErrorResponse("user_email_error",
               <String>["FOS APP lacks information- email"])));
+      _launchSmartServeURL();
+    }
+  }
+
+  _launchSmartServeURL() async {
+    final Uri url = Uri.parse('https://sso.mfeka.com');
+    if (!await launchUrl(url)) {
+      throw Exception('Could not launch $url');
     }
   }
 

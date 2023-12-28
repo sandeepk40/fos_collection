@@ -50,7 +50,7 @@ void main() {
 
   List<SubDispositionDataOfflineModelEntity> subDispositionDataEntity = [];
   SubDispositionDataOfflineModelEntity subDispositionEntity =
-      SubDispositionDataOfflineModelEntity("", "", "");
+      SubDispositionDataOfflineModelEntity("", "", "", 0, false, false);
   subDispositionDataEntity.add(subDispositionEntity);
   DispositionDataOfflineModelEntity dispositionEntity =
       DispositionDataOfflineModelEntity("", "", subDispositionDataEntity);

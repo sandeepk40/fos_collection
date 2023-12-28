@@ -202,13 +202,25 @@ class CollectPaymentBloc
             "")
       ];
     } else {
-      paymentEntity.transactionList = [
-        TransactionType(
-            kTotalOverdueAmount,
-            CommonUtils.computeTotalOverDueAmount(
-                paymentEntity.recordPtpEntity),
-            "")
-      ];
+      if(paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType ==
+          kAutofin){
+        paymentEntity.transactionList = [
+          TransactionType(
+              kInstallmentAmount,
+              CommonUtils.computeTotalOverDueAmount(
+                  paymentEntity.recordPtpEntity),
+              "")
+        ];
+      }else{
+        paymentEntity.transactionList = [
+          TransactionType(
+              kTotalOverdueAmount,
+              CommonUtils.computeTotalOverDueAmount(
+                  paymentEntity.recordPtpEntity),
+              "")
+        ];
+      }
+
     }
 
     paymentEntity.denominationList = [DenominationEntity("500", 0, 0)];

@@ -55,6 +55,9 @@ SubDispositionDataOfflineModelResp _$SubDispositionDataOfflineModelRespFromJson(
       name: json['name'] as String?,
       actionCode: json['actionCode'] as String?,
       contactMode: json['contactMode'] as String?,
+      autoFollowupDays: json['autoFollowupDays'] as int?,
+      autoFollowupMonthEnd: json['autoFollowupMonthEnd'] as bool?,
+      autoFollowupUnpaid: json['autoFollowupUnpaid'] as bool?,
     );
 
 Map<String, dynamic> _$SubDispositionDataOfflineModelRespToJson(
@@ -63,4 +66,7 @@ Map<String, dynamic> _$SubDispositionDataOfflineModelRespToJson(
       'name': instance.name,
       'actionCode': instance.actionCode,
       'contactMode': instance.contactMode,
+      'autoFollowupDays': instance.autoFollowupDays,
+      'autoFollowupUnpaid': instance.autoFollowupUnpaid,
+      'autoFollowupMonthEnd': instance.autoFollowupMonthEnd,
     };

@@ -13,7 +13,13 @@ class PTPMOMMasterDataEntityMapper {
         .map((e) => PTPMOMDispositionDataDB('${id++}', e.name, e.actionCode,
             subDispositionData: e.subDispositionDataEntity
                 .map((e) => PTPMOMSubDispositionDataDB(
-                    '${id++}', e.name, e.actionCode, e.contactMode))
+                    '${id++}',
+                    e.name,
+                    e.actionCode,
+                    e.contactMode,
+                    e.autoFollowupDays,
+                    e.autoFollowupUnpaid,
+                    e.autoFollowupMonthEnd))
                 .toList()))
         .toList();
   }
@@ -41,10 +47,20 @@ class PTPMOMMasterDataEntityMapper {
             (e.subDispositionData ??
                     [
                       SubDispositionDataOfflineModelResp(
-                          name: "", actionCode: "", contactMode: "")
+                          name: "",
+                          actionCode: "",
+                          contactMode: "",
+                          autoFollowupDays: 0,
+                          autoFollowupUnpaid: false,
+                          autoFollowupMonthEnd: false)
                     ])
                 .map((e) => SubDispositionDataOfflineModelEntity(
-                    e.name ?? "", e.actionCode ?? "", e.contactMode ?? ""))
+                    e.name ?? "",
+                    e.actionCode ?? "",
+                    e.contactMode ?? "",
+                    e.autoFollowupDays ?? 0,
+                    e.autoFollowupUnpaid ?? false,
+                    e.autoFollowupMonthEnd ?? false))
                 .toList()))
         .toList();
   }

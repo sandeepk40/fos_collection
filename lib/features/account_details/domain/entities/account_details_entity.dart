@@ -90,7 +90,7 @@ class AccountDetailsEntity extends Equatable {
       AccordionEntity(
           isEnable: true,
           isExpanded: false,
-          title: kPaymentDetailsLabel,
+          title: kLoanDetailsLabel,
           accordionType: AccAccordionType.loanDetails),
       AccordionEntity(
           isEnable: true,

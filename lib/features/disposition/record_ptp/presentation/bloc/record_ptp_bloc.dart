@@ -5,6 +5,7 @@ import "package:flutter/cupertino.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
+import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/date_time_helper.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../account_details/data/datasource/remote/account_details_api.dart";
@@ -149,43 +150,14 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   FutureOr<void> _getLocationDetails(RecordPtpGetLocationDetailsEvent event,
       Emitter<RecordPtpDataState> emit) async {
-    _getCurrentPosition();
-  }
-
-  Future<void> _getCurrentPosition() async {
-    final hasPermission = await _handleLocationPermission();
-    if (!hasPermission) return;
-    await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high)
-        .then((Position position) {
-      recordPtpMomEntity.latitude = position.latitude ?? 0;
-      recordPtpMomEntity.longitude = position.longitude ?? 0;
-    }).catchError((e) {
-      debugPrint(e);
-    });
-  }
-
-  Future<bool> _handleLocationPermission() async {
-    bool serviceEnabled;
-    LocationPermission permission;
-
-    serviceEnabled = await Geolocator.isLocationServiceEnabled();
-    if (!serviceEnabled) {
-      handleLocationPermissionFailure(kLocationServiceDisabled);
-      return false;
-    }
-    permission = await Geolocator.checkPermission();
-    if (permission == LocationPermission.denied) {
-      permission = await Geolocator.requestPermission();
-      if (permission == LocationPermission.denied) {
-        handleLocationPermissionFailure(kLocationPermissionDenied);
-        return false;
+    CommonUtils.getCurrentPosition().then((position) {
+      if (position != null) {
+        recordPtpMomEntity.latitude = position.latitude ?? 0;
+        recordPtpMomEntity.longitude = position.longitude ?? 0;
+      } else {
+        handleLocationPermissionFailure(kLocationPermissionPermanentlyDenied);
       }
-    }
-    if (permission == LocationPermission.deniedForever) {
-      handleLocationPermissionFailure(kLocationPermissionPermanentlyDenied);
-      return false;
-    }
-    return true;
+    });
   }
 
   void handleLocationPermissionFailure(String message) {

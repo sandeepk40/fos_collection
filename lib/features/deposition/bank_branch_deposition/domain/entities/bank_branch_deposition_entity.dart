@@ -26,6 +26,8 @@ class BankBranchDepositionEntity with EquatableMixin {
     this.receiptDetails,
     this.listBankDetails,
     this.selectedBankDetail,
+    this.latitude,
+    this.longitude,
   });
 
   final String payInSlipNo;
@@ -41,6 +43,8 @@ class BankBranchDepositionEntity with EquatableMixin {
   List<ReceiptDataEntity>? receiptDetails;
   List<MappedBankDetailEntity>? listBankDetails;
   MappedBankDetailEntity? selectedBankDetail;
+  String? latitude;
+  String? longitude;
 
   BankBranchDepositionEntity copyWith({
     String? payInSlipNo,
@@ -56,24 +60,27 @@ class BankBranchDepositionEntity with EquatableMixin {
     List<ReceiptDataEntity>? receiptDetails,
     List<MappedBankDetailEntity>? listBankDetails,
     MappedBankDetailEntity? selectedBankDetail,
+    String? latitude,
+    String? longitude,
   }) {
     return BankBranchDepositionEntity(
-      payInSlipNo: payInSlipNo ?? this.payInSlipNo,
-      payInSlipAmount: payInSlipAmount ?? this.payInSlipAmount,
-      totalNoOfReceipts: totalNoOfReceipts ?? this.totalNoOfReceipts,
-      paymentMode: paymentMode ?? this.paymentMode,
-      bankBranch: bankBranch ?? this.bankBranch,
-      bankBranchCode: bankBranchCode ?? this.bankBranchCode,
-      listBankMasterDB: listBankMasterDB ?? this.listBankMasterDB,
-      listBankBranchAndCode:
-          listBankBranchAndCode ?? this.listBankBranchAndCode,
-      placeOfDepositType: placeOfDepositType ?? this.placeOfDepositType,
-      selectedAcknowledgmentSlipImage: selectedAcknowledgmentSlipImage ??
-          this.selectedAcknowledgmentSlipImage,
-      receiptDetails: receiptDetails ?? this.receiptDetails,
-      listBankDetails: listBankDetails ?? this.listBankDetails,
-      selectedBankDetail: selectedBankDetail ?? this.selectedBankDetail,
-    );
+        payInSlipNo: payInSlipNo ?? this.payInSlipNo,
+        payInSlipAmount: payInSlipAmount ?? this.payInSlipAmount,
+        totalNoOfReceipts: totalNoOfReceipts ?? this.totalNoOfReceipts,
+        paymentMode: paymentMode ?? this.paymentMode,
+        bankBranch: bankBranch ?? this.bankBranch,
+        bankBranchCode: bankBranchCode ?? this.bankBranchCode,
+        listBankMasterDB: listBankMasterDB ?? this.listBankMasterDB,
+        listBankBranchAndCode:
+            listBankBranchAndCode ?? this.listBankBranchAndCode,
+        placeOfDepositType: placeOfDepositType ?? this.placeOfDepositType,
+        selectedAcknowledgmentSlipImage: selectedAcknowledgmentSlipImage ??
+            this.selectedAcknowledgmentSlipImage,
+        receiptDetails: receiptDetails ?? this.receiptDetails,
+        listBankDetails: listBankDetails ?? this.listBankDetails,
+        selectedBankDetail: selectedBankDetail ?? this.selectedBankDetail,
+        latitude: latitude ?? this.latitude,
+        longitude: longitude ?? this.longitude);
   }
 
   BankBranchDepositionRequestModel getRequestModel() {
@@ -95,8 +102,8 @@ class BankBranchDepositionEntity with EquatableMixin {
     requestModel.placeOfDeposit =
         placeOfDepositType == PlaceOfDepositType.bank ? kBank : kMMFSL;
     requestModel.custName = loggedInUserName;
-    requestModel.latitude = "121.23";
-    requestModel.longitude = "123.11";
+    requestModel.latitude = latitude;
+    requestModel.longitude = longitude;
 
     List<ReceiptDetailsRequestModel> listReceiptDetailsRequestModel = [];
     receiptDetails?.forEach((element) {
@@ -116,9 +123,7 @@ class BankBranchDepositionEntity with EquatableMixin {
   }
 
   List<String> getPlaceOfDepositList() {
-    if (paymentMode == kCash) {
-      return [kBank, kMFFSLBranch];
-    } else if (paymentMode == kCheque.toUpperCase() || paymentMode == kDD) {
+    if (paymentMode == kCheque.toUpperCase() || paymentMode == kDD) {
       return [kMFFSLBranch];
     } else {
       return [kBank, kMFFSLBranch];
@@ -136,13 +141,9 @@ class BankBranchDepositionEntity with EquatableMixin {
   }
 
   bool isEnablePlaceOfDeposit() {
-    if (paymentMode == kCash) {
-      return true;
-    } else if (paymentMode == kCheque.toUpperCase() || paymentMode == kDD) {
-      return false;
-    } else {
-      return true;
-    }
+    return (paymentMode == kCheque.toUpperCase() || paymentMode == kDD)
+        ? false
+        : true;
   }
 
   @override

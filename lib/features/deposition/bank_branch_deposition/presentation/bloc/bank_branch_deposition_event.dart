@@ -46,3 +46,5 @@ class ClearBankBranchAndCodeEvent extends BankBranchDepositionEvent {}
 class SubmitBankBranchDepositionEvent extends BankBranchDepositionEvent {}
 
 class GetBankListMappedToUserEvent extends BankBranchDepositionEvent {}
+
+class GetLocationDetailsEvent extends BankBranchDepositionEvent {}

@@ -14,6 +14,7 @@ import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:image_picker/image_picker.dart";
 
+import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../../core/constants/app_strings.dart";
 import "fc_capture_options.dart";
 
@@ -295,7 +296,7 @@ class ImageGalleryWidget extends StatelessWidget {
         if (isMultipleImageRequired)
           GestureDetector(
             onTap: () {
-              if (imageList.length < 4) {
+              if (imageList.length < kMaxFileLength) {
                 if (isCameraOnly!) {
                   onImageButtonPressed!(context, ImageSource.camera);
                 } else {
@@ -303,7 +304,7 @@ class ImageGalleryWidget extends StatelessWidget {
                 }
               }
             },
-            child: imageList.length < 4
+            child: imageList.length < kMaxFileLength
                 ? Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [

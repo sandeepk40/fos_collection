@@ -8,6 +8,7 @@ import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/network_helper.dart";
 import "../../../../../network/network_service.dart";
 import "../../data/datasource/remote/bank_branch_deposition_api.dart";
@@ -29,6 +30,13 @@ class BankBranchDepositionBloc
   BankBranchDepositionBloc(
       {BankBranchDepositionRepository? bankBranchDepositionRepository})
       : super(BankBranchDepositionState(key: UniqueKey())) {
+    this.bankBranchDepositionRepository = bankBranchDepositionRepository ??
+        BankBranchDepositionRepositoryImpl(
+          networkInfo: NetworkConnectivityInfo(),
+          bankBranchDepositionApi:
+              BankBranchDepositionApi(CollectionNetworkClient().dio),
+        );
+
     on<GetInitialDetailsEvent>(_getInitialDetails);
     on<SelectPlaceOfDepositEvent>(_selectPlaceOfDeposit);
     on<SearchBankBranchAndCode>(_searchBankBranchAndCode);
@@ -38,13 +46,7 @@ class BankBranchDepositionBloc
     on<GetBankListMappedToUserEvent>(_getBankListMappedToUser);
     on<ClearBankBranchAndCodeEvent>(_clearBankBranchAndCode);
     on<SelectBankAccountEvent>(_selectBankAccount);
-
-    this.bankBranchDepositionRepository = bankBranchDepositionRepository ??
-        BankBranchDepositionRepositoryImpl(
-          networkInfo: NetworkConnectivityInfo(),
-          bankBranchDepositionApi:
-              BankBranchDepositionApi(CollectionNetworkClient().dio),
-        );
+    on<GetLocationDetailsEvent>(_getLocationDetails);
   }
 
   FutureOr<void> _selectPlaceOfDeposit(SelectPlaceOfDepositEvent event,
@@ -118,7 +120,6 @@ class BankBranchDepositionBloc
       bankBranchDepositionEntity.placeOfDepositType =
           PlaceOfDepositType.mmfslBranch;
     } else {
-      // if (bankBranchDepositionEntity.paymentMode == kCash.toUpperCase()) {
       add(GetBankListMappedToUserEvent());
     }
     emit(state.copyWith(
@@ -126,6 +127,26 @@ class BankBranchDepositionBloc
         isSubmitEnable: _validateData(),
         depositionState: BankBranchDepositionStateStatus.initial,
         bankBranchDepositionEntity: bankBranchDepositionEntity));
+  }
+
+  FutureOr<void> _getLocationDetails(GetLocationDetailsEvent event,
+      Emitter<BankBranchDepositionState> emit) async {
+    CommonUtils.getCurrentPosition().then((position) {
+      if (position != null) {
+        bankBranchDepositionEntity.latitude = "${position.latitude}";
+        bankBranchDepositionEntity.longitude = "${position.longitude}";
+      } else {
+        handleLocationPermissionFailure(kLocationPermissionPermanentlyDenied);
+      }
+    });
+  }
+
+  void handleLocationPermissionFailure(String message) {
+    emit(state.copyWith(
+      key: UniqueKey(),
+      errorMessage: message,
+      depositionState: BankBranchDepositionStateStatus.failure,
+    ));
   }
 
   FutureOr<void> _selectBankBranchAndCode(SelectBankBranchAndCodeEvent event,
@@ -151,10 +172,8 @@ class BankBranchDepositionBloc
 
     if (bankBranchDepositionEntity.placeOfDepositType ==
         PlaceOfDepositType.bank) {
-      if (bankBranchDepositionEntity.selectedBankDetail == null) {
-        return false;
-      }
-      if (bankBranchDepositionEntity.selectedAcknowledgmentSlipImage == null) {
+      if (bankBranchDepositionEntity.selectedBankDetail == null ||
+          bankBranchDepositionEntity.selectedAcknowledgmentSlipImage == null) {
         return false;
       }
     }

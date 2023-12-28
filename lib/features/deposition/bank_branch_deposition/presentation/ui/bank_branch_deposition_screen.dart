@@ -3,6 +3,7 @@ import "dart:developer";
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
+import "../../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_colors.dart";
@@ -40,16 +41,19 @@ class BankBranchDepositionScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => BankBranchDepositionBloc()
-        ..add(GetInitialDetailsEvent(
-            bankBranchDepositionEntity: bankBranchDepositionEntity)),
-      child: BankBranchDepositionView(),
+      create: (context) => BankBranchDepositionBloc(),
+      child: BankBranchDepositionView(
+        bankBranchDepositionEntity: bankBranchDepositionEntity,
+      ),
     );
   }
 }
 
 class BankBranchDepositionView extends StatefulWidget {
-  const BankBranchDepositionView({super.key});
+  final BankBranchDepositionEntity bankBranchDepositionEntity;
+
+  const BankBranchDepositionView(
+      {super.key, required this.bankBranchDepositionEntity});
 
   @override
   State<BankBranchDepositionView> createState() =>
@@ -59,6 +63,14 @@ class BankBranchDepositionView extends StatefulWidget {
 class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
   TextEditingController mmfslBranchTextEditingController =
       TextEditingController();
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    context.read<BankBranchDepositionBloc>().add(GetInitialDetailsEvent(
+        bankBranchDepositionEntity: widget.bankBranchDepositionEntity));
+    context.read<BankBranchDepositionBloc>().add(GetLocationDetailsEvent());
+  }
 
   @override
   void dispose() {

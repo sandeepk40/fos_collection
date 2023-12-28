@@ -194,10 +194,10 @@ class _DenominationRowState extends State<_DenominationRow> {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Expanded(
-            flex: 4,
+            flex: 5,
             child: DropdownWidget(
                 dropdownItems: list,
-                selectedItem: widget.denominationEntity.value,
+                selectedItem: kRupees + widget.denominationEntity.value,
                 labelText: kValue,
                 jsonKey: "fc_denomination",
                 isEditable: true,
@@ -212,7 +212,9 @@ class _DenominationRowState extends State<_DenominationRow> {
             flex: 4,
             child: OutlinedTextFieldWidgetV2(
               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+              key:ValueKey("k_denomination_count${widget.index}") ,
               hintText: "",
+              maxLines: 1,
               labelText: kCount,
               textEditingController: amountController,
               keyBoardType: TextInputType.number,

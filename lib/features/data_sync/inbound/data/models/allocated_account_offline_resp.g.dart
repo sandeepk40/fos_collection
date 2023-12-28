@@ -1,0 +1,270 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'allocated_account_offline_resp.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+AllocatedAccountOfflineResp _$AllocatedAccountOfflineRespFromJson(
+        Map<String, dynamic> json) =>
+    AllocatedAccountOfflineResp(
+      status: json['status'] as String? ?? '',
+      offlineData: json['data'] == null
+          ? null
+          : AllocatedAccountOfflineData.fromJson(
+              json['data'] as Map<String, dynamic>),
+      errorCode: json['errorCode'] as String? ?? '',
+      errorResponse: json['errorMessages'] == null
+          ? null
+          : ErrorResponse.fromJson(
+              json['errorMessages'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$AllocatedAccountOfflineRespToJson(
+        AllocatedAccountOfflineResp instance) =>
+    <String, dynamic>{
+      'status': instance.status,
+      'data': instance.offlineData,
+      'errorCode': instance.errorCode,
+      'errorMessages': instance.errorResponse,
+    };
+
+AllocatedAccountOfflineData _$AllocatedAccountOfflineDataFromJson(
+        Map<String, dynamic> json) =>
+    AllocatedAccountOfflineData(
+      allocatedAccounts: (json['allocatedAccounts'] as List<dynamic>?)
+              ?.map((e) => e == null
+                  ? null
+                  : AllocatedAccountOfflineModel.fromJson(
+                      e as Map<String, dynamic>))
+              .toList() ??
+          [],
+      totalCount: json['totalCount'] as int? ?? 0,
+    );
+
+Map<String, dynamic> _$AllocatedAccountOfflineDataToJson(
+        AllocatedAccountOfflineData instance) =>
+    <String, dynamic>{
+      'allocatedAccounts': instance.allocatedAccounts,
+      'totalCount': instance.totalCount,
+    };
+
+AllocatedAccountOfflineModel _$AllocatedAccountOfflineModelFromJson(
+        Map<String, dynamic> json) =>
+    AllocatedAccountOfflineModel(
+      firstName: json['firstName'] as String? ?? '',
+      middleName: json['middleName'] as String? ?? '',
+      fatherName: json['fatherName'] as String? ?? '',
+      lastName: json['lastName'] as String? ?? '',
+      loanAccountNumber: json['loanAccountNumber'] as String? ?? '',
+      overdueDemand: (json['overdueDemand'] as num?)?.toDouble() ?? 0.0,
+      currentDemand: (json['currentDemand'] as num?)?.toDouble() ?? 0.0,
+      riskRating: json['riskRating'] as String? ?? '',
+      dueDate: json['dueDate'] as String? ?? '',
+      openingDPD: json['openingDPD'] as String? ?? '',
+      currentDPD: json['currentDPD'] as String? ?? '',
+      badDebtDate: json['badDebtDate'] as String? ?? '',
+      lastEMIDate: json['lastEMIDate'] as String? ?? '',
+      accountStatus: json['accountStatus'] as String? ?? '',
+      openPTP: json['openPTP'] as bool? ?? false,
+      brokenPTP: json['brokenPTP'] as bool? ?? false,
+      allocationDate: json['allocationDate'] as String? ?? '',
+      assetClassificationNPA: json['assetClassification-NPA'] as bool? ?? false,
+      partiallyPaid: json['partiallyPaid'] as bool? ?? false,
+      unpaidForThisMonth: json['unpaidForThisMonth'] as bool? ?? false,
+      lastRecieptDate: json['lastRecieptDate'] as String? ?? '',
+      nextDueDay: json['nextDueDay'] as String? ?? '0',
+      ageing: json['ageing'] as int? ?? 0,
+      paymentFrequency: json['paymentFrequency'] as String? ?? '',
+      disposalLossDate: json['disposalLossDate'] as String? ?? '',
+      totalOutstanding: (json['TotalOutstanding'] as num?)?.toDouble() ?? 0.0,
+      nachStatus: json['nachStatus'] as bool? ?? false,
+      nonStarter: json['nonStarter'] as bool? ?? false,
+      supervisorVisit: json['supervisorVisit'] as bool? ?? false,
+      isPresettlementApproved:
+          json['isPresettlementApproved'] as bool? ?? false,
+      isSettlementApproved: json['isSettlementApproved'] as bool? ?? false,
+      isCCReferred: json['isCCReferred'] as bool? ?? false,
+      ccReferredDate: json['ccReferredDate'] as String? ?? '',
+      thirtyPlusSixOnBooks: json['30+6onBooks'] as bool? ?? false,
+      isFollowup: json['isFollowup'] as bool? ?? false,
+      forwardFlow: json['forwardFlow'] as bool? ?? false,
+      rollBack: json['rollBack'] as bool? ?? false,
+      normalised: json['normalised'] as bool? ?? false,
+      stabilised: json['stabilised'] as bool? ?? false,
+      fullyPaid: json['fullyPaid'] as bool? ?? false,
+      lastTwoMonthNoMovement: json['lastTwoMonthNoMovement'] as bool? ?? false,
+      lastThreeMonthNoMovement:
+          json['lastThreeMonthNoMovement'] as bool? ?? false,
+      disposalLossAmount:
+          (json['disposalLossAmount'] as num?)?.toDouble() ?? 0.0,
+      newAllocation: json['newAllocation'] as bool? ?? false,
+      legalInitiated: json['legalInitiated'] as bool? ?? false,
+      aic: (json['aic'] as num?)?.toDouble() ?? 0.0,
+      accountType: json['accountType'] as String? ?? '',
+      chequeReturnCharges:
+          (json['chequeReturnCharges'] as num?)?.toDouble() ?? 0.0,
+      vehicleReleaseCharges:
+          (json['vehicleReleaseCharges'] as num?)?.toDouble() ?? 0.0,
+      cashHandlingCharges:
+          (json['cashHandlingCharges'] as num?)?.toDouble() ?? 0.0,
+      legalCharges: (json['legalCharges'] as num?)?.toDouble() ?? 0.0,
+      vehicleRegNumber: json['vehicleRegNumber'] as String? ?? '',
+      lineOfBusiness: json['lineOfBusiness'] as String? ?? '',
+      contractStatus: json['contractStatus'] as String? ?? '',
+      clusterId: json['clusterId'] as String? ?? '',
+      customerEmail: json['customerEmail'] as String? ?? '',
+      customerName: json['customerName'] as String? ?? '',
+      repoStatus: json['repoStatus'] as String? ?? '',
+      totalOverdue: (json['totalOverdue'] as num?)?.toDouble() ?? 0.0,
+      contactNumberList: (json['contactNumbers'] as List<dynamic>?)
+              ?.map((e) =>
+                  ContactNumberListModel.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          [],
+      contactAddressList: (json['contactAddress'] as List<dynamic>?)
+              ?.map((e) =>
+                  ContactAddressListModel.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          [],
+      paymentHistory: (json['paymentHistory'] as List<dynamic>?)
+              ?.map((e) => PaymentHistoryOfflineModel.fromJson(
+                  e as Map<String, dynamic>))
+              .toList() ??
+          [],
+    );
+
+Map<String, dynamic> _$AllocatedAccountOfflineModelToJson(
+        AllocatedAccountOfflineModel instance) =>
+    <String, dynamic>{
+      'firstName': instance.firstName,
+      'middleName': instance.middleName,
+      'fatherName': instance.fatherName,
+      'lastName': instance.lastName,
+      'loanAccountNumber': instance.loanAccountNumber,
+      'overdueDemand': instance.overdueDemand,
+      'currentDemand': instance.currentDemand,
+      'riskRating': instance.riskRating,
+      'dueDate': instance.dueDate,
+      'openingDPD': instance.openingDPD,
+      'currentDPD': instance.currentDPD,
+      'badDebtDate': instance.badDebtDate,
+      'lastEMIDate': instance.lastEMIDate,
+      'accountStatus': instance.accountStatus,
+      'openPTP': instance.openPTP,
+      'brokenPTP': instance.brokenPTP,
+      'allocationDate': instance.allocationDate,
+      'assetClassification-NPA': instance.assetClassificationNPA,
+      'partiallyPaid': instance.partiallyPaid,
+      'unpaidForThisMonth': instance.unpaidForThisMonth,
+      'lastRecieptDate': instance.lastRecieptDate,
+      'nextDueDay': instance.nextDueDay,
+      'ageing': instance.ageing,
+      'paymentFrequency': instance.paymentFrequency,
+      'disposalLossDate': instance.disposalLossDate,
+      'TotalOutstanding': instance.totalOutstanding,
+      'nachStatus': instance.nachStatus,
+      'nonStarter': instance.nonStarter,
+      'supervisorVisit': instance.supervisorVisit,
+      'isPresettlementApproved': instance.isPresettlementApproved,
+      'isSettlementApproved': instance.isSettlementApproved,
+      'isCCReferred': instance.isCCReferred,
+      'ccReferredDate': instance.ccReferredDate,
+      '30+6onBooks': instance.thirtyPlusSixOnBooks,
+      'isFollowup': instance.isFollowup,
+      'forwardFlow': instance.forwardFlow,
+      'rollBack': instance.rollBack,
+      'normalised': instance.normalised,
+      'stabilised': instance.stabilised,
+      'fullyPaid': instance.fullyPaid,
+      'lastTwoMonthNoMovement': instance.lastTwoMonthNoMovement,
+      'lastThreeMonthNoMovement': instance.lastThreeMonthNoMovement,
+      'disposalLossAmount': instance.disposalLossAmount,
+      'newAllocation': instance.newAllocation,
+      'legalInitiated': instance.legalInitiated,
+      'aic': instance.aic,
+      'chequeReturnCharges': instance.chequeReturnCharges,
+      'legalCharges': instance.legalCharges,
+      'vehicleReleaseCharges': instance.vehicleReleaseCharges,
+      'cashHandlingCharges': instance.cashHandlingCharges,
+      'accountType': instance.accountType,
+      'vehicleRegNumber': instance.vehicleRegNumber,
+      'lineOfBusiness': instance.lineOfBusiness,
+      'contractStatus': instance.contractStatus,
+      'clusterId': instance.clusterId,
+      'customerEmail': instance.customerEmail,
+      'customerName': instance.customerName,
+      'repoStatus': instance.repoStatus,
+      'totalOverdue': instance.totalOverdue,
+      'contactNumbers': instance.contactNumberList,
+      'contactAddress': instance.contactAddressList,
+      'paymentHistory': instance.paymentHistory,
+    };
+
+ContactNumberListModel _$ContactNumberListModelFromJson(
+        Map<String, dynamic> json) =>
+    ContactNumberListModel(
+      primaryBorrowerContactNumberId:
+          json['primaryBorrowerContactNumberId'] as int? ?? 0,
+      primaryBorrowerContactNumberType:
+          json['primaryBorrowerContactNumberType'] as String? ?? '',
+      contactNumber: json['contactNumber'] as String? ?? '',
+      invalidContactNumber: json['invalidContactNumber'] as bool? ?? false,
+    );
+
+Map<String, dynamic> _$ContactNumberListModelToJson(
+        ContactNumberListModel instance) =>
+    <String, dynamic>{
+      'primaryBorrowerContactNumberId': instance.primaryBorrowerContactNumberId,
+      'primaryBorrowerContactNumberType':
+          instance.primaryBorrowerContactNumberType,
+      'contactNumber': instance.contactNumber,
+      'invalidContactNumber': instance.invalidContactNumber,
+    };
+
+ContactAddressListModel _$ContactAddressListModelFromJson(
+        Map<String, dynamic> json) =>
+    ContactAddressListModel(
+      primaryBorrowerAddressId: json['primaryBorrowerAddressId'] as int? ?? 0,
+      primaryBorrowerAddressType:
+          json['primaryBorrowerAddressType'] as String? ?? '',
+      addressLine1: json['addressLine1'] as String? ?? '',
+      addressLine2: json['addressLine2'] as String? ?? '',
+      addressLine3: json['addressLine3'] as String? ?? '',
+      state: json['state'] as String? ?? '',
+      city: json['city'] as String? ?? '',
+    );
+
+Map<String, dynamic> _$ContactAddressListModelToJson(
+        ContactAddressListModel instance) =>
+    <String, dynamic>{
+      'primaryBorrowerAddressId': instance.primaryBorrowerAddressId,
+      'primaryBorrowerAddressType': instance.primaryBorrowerAddressType,
+      'addressLine1': instance.addressLine1,
+      'addressLine2': instance.addressLine2,
+      'addressLine3': instance.addressLine3,
+      'city': instance.city,
+      'state': instance.state,
+    };
+
+PaymentHistoryOfflineModel _$PaymentHistoryOfflineModelFromJson(
+        Map<String, dynamic> json) =>
+    PaymentHistoryOfflineModel(
+      receiptNo: json['receiptNo'] as String? ?? '',
+      paymentMode: json['mode'] as String? ?? '',
+      mobileNo: json['mobileNumber'] as String? ?? '',
+      amount: (json['amount'] as num?)?.toDouble() ?? 0.0,
+      paymentDate: json['date'] as String? ?? '',
+    )..paymentId = json['paymentId'] as int? ?? 0;
+
+Map<String, dynamic> _$PaymentHistoryOfflineModelToJson(
+        PaymentHistoryOfflineModel instance) =>
+    <String, dynamic>{
+      'paymentId': instance.paymentId,
+      'receiptNo': instance.receiptNo,
+      'amount': instance.amount,
+      'date': instance.paymentDate,
+      'mode': instance.paymentMode,
+      'mobileNumber': instance.mobileNo,
+    };

@@ -1,8 +1,8 @@
 import "package:test/test.dart";
 import "package:mocktail/mocktail.dart";
 import "package:realm/realm.dart";
-import "package:fos_collection/features/allocated_accountsync/data/datasource/allocated_accountsync_db_source_impl.dart";
-import "package:fos_collection/features/allocated_accountsync/data/models/allocated_account_db.dart";
+import 'package:fos_collection/features/data_sync/inbound/data/datasource/allocated_accountsync_db_source_impl.dart';
+import 'package:fos_collection/features/data_sync/inbound/data/models/allocated_account_db.dart';
 
 class MockRealm extends Mock implements Realm {}
 

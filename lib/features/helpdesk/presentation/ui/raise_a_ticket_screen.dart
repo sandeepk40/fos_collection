@@ -16,8 +16,8 @@ import "package:localization/localization.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/extensions/context_extensions.dart";
-import "../../../record_ptp/presentation/ui/components/image_capture_component.dart";
-import "../../../record_ptp/presentation/ui/components/textarea_with_character_count.dart";
+import "../../../disposition/record_ptp/presentation/ui/components/image_capture_component.dart";
+import "../../../disposition/record_ptp/presentation/ui/components/textarea_with_character_count.dart";
 import "../ui/component/media_widget.dart";
 import "../bloc/helpdesk_create_ticket_bloc.dart";
 
@@ -42,6 +42,7 @@ class RaiseATicketScreenView extends StatefulWidget {
 
 class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
   bool showBackToTopButton = false;
+  //TODO - Mathi/Dinesh remove TextEditingController
   late TextEditingController addCommentTextController;
 
   @override
@@ -146,7 +147,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                                 },
                               ),
                               TextAreaWithCharacterCountWidget(
-                                textEditingController: addCommentTextController,
+                                textValue: addCommentTextController.text,
                                 maxLines: kAddCommentsMinLength,
                                 maxLength: kAddCommentsMaxLength,
                                 labelText: kAddComments,

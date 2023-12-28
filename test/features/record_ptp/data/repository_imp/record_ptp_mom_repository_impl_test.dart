@@ -3,13 +3,10 @@ import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/account_details/data/datasource/remote/account_details_api.dart";
 import "package:fos_collection/features/account_details/data/model/account_details_response_model.dart";
-import "package:fos_collection/features/record_ptp/data/datasource/remote/record_ptp_api.dart";
-import "package:fos_collection/features/record_ptp/data/model/record_ptp_idempotent_res_model.dart";
-import "package:fos_collection/features/record_ptp/data/model/record_ptp_req_model.dart";
-import "package:fos_collection/features/record_ptp/data/model/record_ptp_response_model.dart";
-import "package:fos_collection/features/record_ptp/data/repository_impl/record_ptp_repository_impl.dart";
-import "package:fos_collection/features/record_ptp/domain/entities/record_ptp_entity.dart";
-import "package:fos_collection/features/record_ptp/domain/entities/record_ptp_hpa_search_entity.dart";
+import "package:fos_collection/features/disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
+import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/record_ptp_repository_impl.dart";
+import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_entity.dart";
+
 import "package:mocktail/mocktail.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";

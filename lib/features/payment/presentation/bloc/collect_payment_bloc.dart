@@ -1,9 +1,9 @@
-import 'dart:async';
-import 'package:bloc/bloc.dart';
+import "dart:async";
+import "package:bloc/bloc.dart";
 import "package:database/master/tables/bank_master.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
-import 'package:meta/meta.dart';
+import "package:meta/meta.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../core/constants/app_constants.dart";
@@ -11,14 +11,12 @@ import "../../../../core/constants/app_strings.dart";
 import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../../network/network_service.dart";
-import "../../../allocated_accountsync/data/datasource/ptp_mom_master_data_db_source_impl.dart";
-import "../../../allocated_accountsync/data/repository_impl/record_ptp_master_data_repository_impl.dart";
-import "../../../allocated_accountsync/domain/repository/ptp_mom_master_data_repository.dart";
-import "../../../record_ptp/data/datasource/remote/record_ptp_api.dart";
-import "../../../record_ptp/data/model/record_ptp_response_model.dart";
-import "../../../record_ptp/data/repository_impl/record_ptp_repository_impl.dart";
-import "../../../record_ptp/domain/entities/record_ptp_entity.dart";
-import "../../../record_ptp/domain/repositories/record_ptp_repository.dart";
+
+import "../../../disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
+import "../../../disposition/record_ptp/data/model/record_ptp_response_model.dart";
+import "../../../disposition/record_ptp/data/repository_impl/record_ptp_repository_impl.dart";
+import "../../../disposition/record_ptp/domain/entities/record_ptp_entity.dart";
+import "../../../disposition/record_ptp/domain/repositories/record_ptp_repository.dart";
 import "../../data/datasource/remote/collect_payment_api.dart";
 import "../../data/model/collect_payment_res_model.dart";
 import "../../data/repository_impl/payment_repository_impl.dart";
@@ -28,9 +26,9 @@ import "../../domain/entities/denomination_entity.dart";
 import "../../domain/entities/transaction_type_entity.dart";
 import "../../domain/repositories/payment_repository.dart";
 
-part 'collect_payment_event.dart';
+part "collect_payment_event.dart";
 
-part 'collect_payment_state.dart';
+part "collect_payment_state.dart";
 
 class CollectPaymentBloc
     extends Bloc<CollectPaymentEvent, CollectPaymentDataState> {
@@ -39,12 +37,10 @@ class CollectPaymentBloc
   late PaymentRepository paymentRepository;
   bool isValidIfsc = false;
 
-  CollectPaymentBloc(RecordPtpEntity recordPtpMomEntity,
+  CollectPaymentBloc(
       {RecordPtpRepository? recordPtpMomRepository,
       PaymentRepository? paymentRepository})
       : super(CollectPaymentDataState()) {
-    paymentEntity =
-        CollectionPaymentEntity(recordPtpEntity: recordPtpMomEntity);
     on<InitialCollectPaymentEvent>(_initialSetup);
     on<CollectPaymentFieldChangeEvent>(_getFieldChange);
     on<SearchIfscCodeEvent>(_searchIfscCode);
@@ -193,14 +189,16 @@ class CollectPaymentBloc
 
   FutureOr<void> _initialSetup(InitialCollectPaymentEvent event,
       Emitter<CollectPaymentDataState> emit) async {
+    paymentEntity =
+        CollectionPaymentEntity(recordPtpEntity: event.recordPtpEntity!);
     if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
             .contains(kDynamicQR) &&
-        paymentEntity.recordPtpEntity.hpaNumberEntity?.accountType ==
+        paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType ==
             kAutofin) {
       paymentEntity.transactionList = [
         TransactionType(
             kInstallmentAmount,
-            paymentEntity.recordPtpEntity.hpaNumberEntity?.currentDemand ?? 0,
+            paymentEntity.recordPtpEntity.allocatedAccountEntity?.currentDemand ?? 0,
             "")
       ];
     } else {

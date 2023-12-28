@@ -6,6 +6,7 @@ import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
 import 'package:flutter/material.dart';
+import "package:flutter/services.dart";
 import "package:localization/localization.dart";
 
 import "../../../../../core/constants/app_strings.dart";
@@ -17,6 +18,7 @@ class DenominationWidget extends StatelessWidget {
   Function onValueChanged;
   Function(String) onDeletePressed;
   Function(String) onAddPressed;
+  //TODO - MAHESH/GURVINDER - MOVE below in CONST
   List<String> list = ["500", "200", "100", "50", "20", "10", "5", "2", "1"];
 
   DenominationWidget(
@@ -209,6 +211,7 @@ class _DenominationRowState extends State<_DenominationRow> {
           Expanded(
             flex: 4,
             child: OutlinedTextFieldWidgetV2(
+              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
               hintText: "",
               labelText: kCount,
               textEditingController: amountController,
@@ -240,6 +243,7 @@ class _DenominationRowState extends State<_DenominationRow> {
         labelText: kAmount,
         textEditingController: totalAmountController,
         editEnabled: false,
+        prefixText: kRupees,
       ),
       SizedBox(
         height: Constants.kSize80,

@@ -16,13 +16,15 @@ import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/constants/app_route.dart";
+import "../../../../core/utils/common_utils.dart";
 import "../../../account_filter/domain/entities/category_entity.dart";
 import "../../../../core/extensions/context_extensions.dart";
 import "../../../account_details/presentation/ui/accounts_details_screen.dart";
+import "../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../allocated_accounts_constants.dart";
-import "../../domain/entities/allocated_account_entity.dart";
 import "../bloc/allocated_accounts_bloc.dart";
+import "allocated_accounts_actions.dart";
 import "components/allocated_account_card.dart";
 import "components/chip_filter_widget.dart";
 import "../../../widgets/offline_widget.dart";
@@ -30,24 +32,25 @@ import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 
-
 class AllocatedAccountsPage extends StatelessWidget {
-  const AllocatedAccountsPage({super.key});
+  const AllocatedAccountsPage({this.allocatedAccountsActions});
+  final AllocatedAccountsActions? allocatedAccountsActions;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: BlocProvider(
         create: (context) => AllocatedAccountsBloc(),
-        child: const AllocatedAccountsView(),
+        child: AllocatedAccountsView(
+            allocatedAccountsActions: allocatedAccountsActions),
       ),
     );
   }
 }
 
 class AllocatedAccountsView extends StatefulWidget {
-  const AllocatedAccountsView({super.key});
-
+  AllocatedAccountsView({this.allocatedAccountsActions});
+  final AllocatedAccountsActions? allocatedAccountsActions;
   @override
   State<AllocatedAccountsView> createState() => _AllocatedAccountsViewState();
 }
@@ -126,8 +129,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
         AllocatedAccountsWithFilterDataState>(listener: (context, state) {
       if (state.status == AllocatedAccountsStatus.failure ||
           state.status == AllocatedAccountsStatus.callFailure) {
-        context.showSnackBarView(
-            state.message ?? kFailedText);
+        context.showSnackBarView(state.message ?? kFailedText);
       }
       if (state.status == AllocatedAccountsStatus.noDataFound ||
           state.status == AllocatedAccountsStatus.callApiSuccess) {
@@ -176,11 +178,8 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                     switch (onItemSelected) {
                       case 0:
                         {
-                          collectionGlobalNavigatorKey.currentState?.push(
-                              MaterialPageRoute(
-                                  builder: (context) {
-                                    return RaiseATicketScreen();
-                                  }));
+                          widget.allocatedAccountsActions
+                              ?.onHelpDeskKebabMenuTap();
                         }
                     }
                   }),
@@ -200,7 +199,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                       .add(GetAllocatedAccountsEvent());
                 } else {
                   //Handle Back and reload list
-                  Navigator.pop(context);
+                  widget.allocatedAccountsActions?.onBackTap(context);
                 }
               },
             ),
@@ -270,9 +269,12 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                       : (state.listAccounts.isNotEmpty)
                           ? Expanded(
                               child: AllocatedAccountsListWidget(
-                                  listAccounts: state.listAccounts,
-                                  scrollController: _scrollController,
-                                  loadMore: state.loadMore),
+                                listAccounts: state.listAccounts,
+                                scrollController: _scrollController,
+                                loadMore: state.loadMore,
+                                allocatedAccountsActions:
+                                    widget.allocatedAccountsActions,
+                              ),
                             )
                           : (state.status ==
                                   AllocatedAccountsStatus.searchStarted)
@@ -282,6 +284,14 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                                     searchText: state.searchText,
                                   ),
                                 ),
+                  Visibility(
+                    visible: state.loadMore,
+                    child: Container(
+                      height: 48,
+                      padding: EdgeInsets.only(bottom: 8),
+                      child: CustomLoadingIndicator(),
+                    ),
+                  ),
                 ],
               ),
               Visibility(
@@ -333,12 +343,14 @@ class AllocatedAccountsListWidget extends StatelessWidget {
   final List<AllocatedAccountEntity> listAccounts;
   final ScrollController scrollController;
   final bool loadMore;
+  final AllocatedAccountsActions? allocatedAccountsActions;
 
   const AllocatedAccountsListWidget(
       {super.key,
       required this.listAccounts,
       required this.scrollController,
-      required this.loadMore});
+      required this.loadMore,
+      this.allocatedAccountsActions});
 
   @override
   Widget build(BuildContext context) {
@@ -348,47 +360,33 @@ class AllocatedAccountsListWidget extends StatelessWidget {
       itemCount: listAccounts.length,
       padding: EdgeInsets.only(bottom: 24),
       itemBuilder: (BuildContext context, int index) {
-        if (index < listAccounts.length) {
-          return AllocatedAccountCard(
-            accountName: listAccounts[index].accountName,
-            loanAccountNumber: listAccounts[index].loanAccountNumber,
-            amount: listAccounts[index].amount,
-            currentDemand: listAccounts[index].currentDemand,
-            riskType: listAccounts[index].riskType,
-            dDate: listAccounts[index].dDate,
-            ccReferred: listAccounts[index].ccReferred,
-            openingDPD: listAccounts[index].openingDPD,
-            currentDPD: listAccounts[index].currentDPD,
-            lastEmiDate: listAccounts[index].lastEmiDate,
-            caseType: listAccounts[index].caseType!,
-            riskRatingText: listAccounts[index].riskRatingText,
-            riskRatingColor: listAccounts[index].riskRatingColor!,
-            onTapCard: () {
-              collectionGlobalNavigatorKey.currentState?.push(MaterialPageRoute(
-                  settings: RouteSettings(name: AppRouteNames.accountDetails),
-                  builder: (context) {
-                    return AccountDetailsScreen(
-                      hpaNumber: listAccounts[index].loanAccountNumber,
-                      contactNumbers:
-                          listAccounts[index].contactNumberList ?? [],
-                    );
-                  }));
-            },
-            onCallIconTap: () {
-              if (listAccounts[index].contactNumberList != null) {
-                context.read<AllocatedAccountsBloc>().add(DecideOnlineCallEvent(
-                    contactNumberEntity:
-                        listAccounts[index].contactNumberList!));
-              }
-            },
-          );
-        } else if (loadMore) {
-          return const Center(
-            child: CircularProgressIndicator(),
-          );
-        } else {
-          return IgnorePointer(); // Placeholder at the end
-        }
+        return AllocatedAccountCard(
+          accountName: listAccounts[index].accountName,
+          loanAccountNumber: listAccounts[index].loanAccountNumber,
+          amount: listAccounts[index].amount,
+          currentDemand: CommonUtils.formatAmountWithCommas(
+              listAccounts[index].currentDemand ?? 0),
+          riskType: listAccounts[index].riskType,
+          dDate: listAccounts[index].dDate,
+          ccReferred: listAccounts[index].ccReferred,
+          openingDPD: listAccounts[index].openingDPD,
+          currentDPD: listAccounts[index].currentDPD,
+          lastEmiDate: listAccounts[index].lastEmiDate,
+          caseType: listAccounts[index].caseType!,
+          riskRatingText: listAccounts[index].riskRatingText,
+          riskRatingColor: listAccounts[index].riskRatingColor!,
+          onTapCard: () {
+            allocatedAccountsActions?.onCardTap(
+                listAccounts[index].loanAccountNumber,
+                listAccounts[index].contactNumberList);
+          },
+          onCallIconTap: () {
+            if (listAccounts[index].contactNumberList != null) {
+              context.read<AllocatedAccountsBloc>().add(DecideOnlineCallEvent(
+                  contactNumberEntity: listAccounts[index].contactNumberList!));
+            }
+          },
+        );
       },
     );
   }

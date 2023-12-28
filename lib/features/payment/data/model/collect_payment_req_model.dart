@@ -4,8 +4,8 @@ import "package:realm/realm.dart";
 
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/utils/file_handler.dart";
-import "../../../allocated_accountsync/data/models/collect_payment_db.dart";
-import "../../../allocated_accountsync/data/models/record_ptp_request_mapper.dart";
+import "../../../data_sync/outbound/data/models/collect_payment_db.dart";
+import "../../../data_sync/outbound/data/models/record_ptp_request_mapper.dart";
 import "../../domain/entities/collect_payment_entity.dart";
 
 class CollectPaymentRequestMapper {
@@ -27,9 +27,9 @@ class CollectPaymentRequestMapper {
   static String denominationDetailsKey =
       "denominationDetails"; // value, count, Amount
 
-  static String valueKey = "value";
-  static String countKey = "count";
-  static String amountKey = "Amount";
+  static String valueKey = "denominationValue";
+  static String countKey = "quantity";
+  static String amountKey = "amount";
 
   static String accountHolderNameKey = "accountHolderName";
   static String accountNumberKey = "accountNumber";
@@ -54,6 +54,8 @@ class CollectPaymentRequestMapper {
     var collectPaymentMap = paymentEntity.recordPtpEntity.toJson();
     String selectSubDispositionType =
         paymentEntity.recordPtpEntity.selectSubDispositionEntity?.name ?? "";
+    collectPaymentMap[paymentMode] =paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name.toUpperCase();
+
     if (selectSubDispositionType == kCash) {
       collectPaymentMap[totalNoOfCoinsAndNotesKey] =
           paymentEntity.totalNoteAndCoins;
@@ -66,7 +68,7 @@ class CollectPaymentRequestMapper {
       paymentEntity.denominationList?.forEach(
         (element) {
           Map<String, dynamic> denominationDetails = {
-            valueKey: double.tryParse(element.value) ?? 0,
+            valueKey: element.value,
             countKey: element.quantity,
             amountKey: element.total,
           };
@@ -112,9 +114,9 @@ class CollectPaymentRequestMapper {
     collectPaymentMap[receiptNoKey] =
         int.parse(paymentEntity.paymentReceiptNumber ?? "0");
     collectPaymentMap[loanAccountTypeKey] =
-        paymentEntity.recordPtpEntity.hpaNumberEntity?.accountType;
-    collectPaymentMap[totalOverdueAmountKey] = double.tryParse(
-        paymentEntity.recordPtpEntity.hpaNumberEntity?.overDueAmount ?? "");
+        paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType;
+    collectPaymentMap[totalOverdueAmountKey] =
+        paymentEntity.recordPtpEntity.allocatedAccountEntity?.totalOverdue ?? 0.0;
     collectPaymentMap[mobileNumberKey] = paymentEntity.contactNumber;
     collectPaymentMap[paymentMode] = paymentEntity
         .recordPtpEntity.selectSubDispositionEntity?.name
@@ -122,17 +124,176 @@ class CollectPaymentRequestMapper {
     return collectPaymentMap;
   }
 
-  Future<Map<String, dynamic>> toJsonFromOffline(
-      {required CollectPaymentDB dbModel, required String receiptNo}) async {
-    //TODO: Need to implement
-    return {};
+  Future<Map<String, dynamic>> toJsonFromOffline({
+    required CollectPaymentDB dbModel,
+    required String receiptNo,
+  }) async {
+    //TODO: Need to check implementation
+    var recordPtpDB = dbModel.recordPtpDB;
+    if (recordPtpDB == null) {
+      return {};
+    }
+    var collectPaymentMap =
+        await RecordPtpRequestMapper(fileHandler: fileHandler)
+            .toJson(dbModel: recordPtpDB);
+
+    // Cash
+    if (dbModel.totalNoOfCoinsAndNotes != null) {
+      collectPaymentMap[totalNoOfCoinsAndNotesKey] =
+          dbModel.totalNoOfCoinsAndNotes;
+    }
+    if (dbModel.totalReceivedAmount != null) {
+      collectPaymentMap[totalReceivedAmountKey] = dbModel.totalReceivedAmount;
+    }
+    if (dbModel.amountToBeReturned != null) {
+      collectPaymentMap[amountToBeReturnedKey] = dbModel.amountToBeReturned;
+    }
+
+    List<Map<String, dynamic>> listDenominationDetails = [];
+    for (var element in dbModel.denominations) {
+      Map<String, dynamic> denominationDetails = {
+        valueKey: element.denominationValue,
+        countKey: element.quantity,
+        amountKey: element.amount,
+      };
+      listDenominationDetails.add(denominationDetails);
+    }
+
+    if (listDenominationDetails.isNotEmpty) {
+      collectPaymentMap[denominationDetailsKey] = listDenominationDetails;
+    }
+
+    // DD
+    if (dbModel.ddNumber != null) {
+      collectPaymentMap[ddNumberKey] = dbModel.ddNumber;
+    }
+    if (dbModel.ddDate != null) {
+      collectPaymentMap[ddDateKey] = dbModel.ddDate;
+    }
+    // Cheque
+    if (dbModel.chequeNumber != null) {
+      collectPaymentMap[chequeNumberKey] = dbModel.chequeNumber;
+    }
+    if (dbModel.chequeDate != null) {
+      collectPaymentMap[chequeDateKey] = dbModel.chequeDate;
+    }
+
+    // DD // Cheque
+    if (dbModel.accountHolderName != null) {
+      collectPaymentMap[accountHolderNameKey] = dbModel.accountHolderName;
+    }
+    if (dbModel.accountNumber != null) {
+      collectPaymentMap[accountNumberKey] = dbModel.accountNumber;
+    }
+    if (dbModel.ifscCode != null) {
+      collectPaymentMap[ifscCodeKey] = dbModel.ifscCode;
+    }
+    if (dbModel.bankName != null) {
+      collectPaymentMap[bankNameKey] = dbModel.bankName;
+    }
+    if (dbModel.branchName != null) {
+      collectPaymentMap[branchNameKey] = dbModel.branchName;
+    }
+
+    List<Map<String, dynamic>> listTransactionDetails = [];
+    for (var element in dbModel.transactions) {
+      Map<String, dynamic> transactionDetail = {
+        transactionTypeKey: element.transactionType,
+        insuranceTypeKey: element.insuranceType,
+        amountTobeCollectedKey: element.transactionAmount,
+      };
+      listTransactionDetails.add(transactionDetail);
+    }
+    if (listTransactionDetails.isNotEmpty) {
+      collectPaymentMap[transactionDetailsKey] = listTransactionDetails;
+    }
+    // Common
+    if (dbModel.totalTransactionAmount != null) {
+      collectPaymentMap[totalTransactionAmountKey] =
+          dbModel.totalTransactionAmount;
+    }
+    collectPaymentMap[receiptNoKey] = receiptNo;
+
+    if (dbModel.loanAccountType != null) {
+      collectPaymentMap[loanAccountTypeKey] = dbModel.loanAccountType;
+    }
+    if (dbModel.totalOverdueAmount != null) {
+      collectPaymentMap[totalOverdueAmountKey] = dbModel.totalOverdueAmount;
+    }
+    if (dbModel.mobileNumber != null) {
+      collectPaymentMap[mobileNumberKey] = dbModel.mobileNumber;
+    }
+    return collectPaymentMap;
   }
 
   Future<CollectPaymentDB> createCollectPayment(
       {required CollectionPaymentEntity paymentEntity}) async {
-    //TODO: Need to implement
+    //TODO: Need to check implementation
+    var collectPaymentMap = CollectPaymentRequestMapper.toJson(paymentEntity);
+
+    var recordPtpDB = await RecordPtpRequestMapper(fileHandler: fileHandler)
+        .createRecordPtp(recordPtpEntity: paymentEntity.recordPtpEntity);
+
     return CollectPaymentDB(
       ObjectId().toString(),
+      recordPtpDB: recordPtpDB,
+      totalOverdueAmount: collectPaymentMap[totalOverdueAmountKey] as double?,
+      mobileNumber: collectPaymentMap[mobileNumberKey] as String?,
+      totalNoOfCoinsAndNotes:
+          collectPaymentMap[totalNoOfCoinsAndNotesKey] as int?,
+      totalReceivedAmount: collectPaymentMap[totalReceivedAmountKey] as double?,
+      amountToBeReturned: collectPaymentMap[amountToBeReturnedKey] as double?,
+      accountHolderName: collectPaymentMap[accountHolderNameKey] as String?,
+      accountNumber: collectPaymentMap[accountNumberKey] as String?,
+      chequeNumber: collectPaymentMap[chequeNumberKey] as String?,
+      chequeDate: collectPaymentMap[chequeDateKey] as String?,
+      ifscCode: collectPaymentMap[ifscCodeKey] as String?,
+      bankName: collectPaymentMap[bankNameKey] as String?,
+      branchName: collectPaymentMap[branchNameKey] as String?,
+      ddNumber: collectPaymentMap[ddNumberKey] as String?,
+      ddDate: collectPaymentMap[ddDateKey] as String?,
+      totalTransactionAmount:
+          collectPaymentMap[totalTransactionAmountKey] as double?,
+      loanAccountType: collectPaymentMap[loanAccountTypeKey] as String?,
+      transactions: createTransactions(collectPaymentMap[transactionDetailsKey]
+              as List<Map<String, dynamic>>? ??
+          []),
+      denominations: createDenominations(
+          collectPaymentMap[denominationDetailsKey]
+                  as List<Map<String, dynamic>>? ??
+              []),
     );
+  }
+
+  List<CollectPaymentTransactionDB> createTransactions(
+      List<Map<String, dynamic>> list) {
+    List<CollectPaymentTransactionDB> transactionList = [];
+    for (var map in list) {
+      transactionList.add(
+        CollectPaymentTransactionDB(
+          ObjectId(),
+          (map[transactionTypeKey] as String?) ?? "",
+          (map[amountTobeCollectedKey] as double?) ?? 0,
+          insuranceType: map[insuranceTypeKey] as String?,
+        ),
+      );
+    }
+    return transactionList;
+  }
+
+  List<CollectPaymentDenominationDB> createDenominations(
+      List<Map<String, dynamic>> list) {
+    List<CollectPaymentDenominationDB> denominationList = [];
+    for (var map in list) {
+      denominationList.add(
+        CollectPaymentDenominationDB(
+          ObjectId(),
+          (map[valueKey] as double?) ?? 0,
+          (map[countKey] as int?) ?? 0,
+          (map[amountKey] as double?) ?? 0,
+        ),
+      );
+    }
+    return denominationList;
   }
 }

@@ -10,10 +10,11 @@ import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
+import "../../../common/account/domain/entities/allocated_account_request_entity.dart";
+import "../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
+import "../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../payment/presentation/ui/payment_screen.dart";
-import "../../../record_ptp/presentation/bloc/record_ptp_bloc.dart";
-import "../../../record_ptp/presentation/ui/record_ptp_screen.dart";
-import "../../domain/entities/hpa_search_request_entity.dart";
+
 import "../bloc/hpa_search_bloc.dart";
 
 class HpaSearchScreen extends StatefulWidget {
@@ -69,27 +70,28 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
             isOutLinedSearchBox: true,
             onClickSearchIcon: (value) {
               context.read<HpaSearchBloc>().add(HpaNumberSearchEvent(
-                  hpaSearchRequesttEntity:
-                      HpaSearchRequesttEntity(searchText: value)));
+                  allocatedAccountsReqEntity:
+                      AllocatedAccountsReqEntity(searchText: value), navigationFrom: widget.navigationFrom));
             },
           ),
           BlocConsumer<HpaSearchBloc, HpaSearchDataState>(
             listener: (context, state) {
-              if (state.hpaSearchAccountEntity != null) {
+              if (state.allocatedAccountEntity != null) {
                 if (widget.navigationFrom == NavigationFrom.paymentBottomTab) {
                   collectionGlobalNavigatorKey.currentState
                       ?.push(MaterialPageRoute(builder: (context) {
                     return PaymentScreen(
-                        hpaSearchEntity: state.hpaSearchAccountEntity!);
+                        allocatedAccountEntity: state.allocatedAccountEntity!);
                   }));
                 } else if (widget.navigationFrom ==
                     NavigationFrom.ptpMomBottomTab) {
                   collectionGlobalNavigatorKey.currentState
                       ?.push(MaterialPageRoute(builder: (context) {
                     return BlocProvider(
-                      create: (context) => RecordPtpBloc(
-                          prefilledHpaNumber:
-                              state.hpaSearchAccountEntity!.loanAccountNumber),
+                      create: (context) => RecordPtpBloc()
+                        ..add(GetAllocatedAccountEvent(
+                            hpaNumber: state
+                                .allocatedAccountEntity?.loanAccountNumber)),
                       child: RecordPtpScreen(),
                     );
                   }));

@@ -8,7 +8,7 @@ import "../../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../account_filter/domain/entities/category_entity.dart";
 import "../../../../account_filter/presentation/bloc/allocated_accounts_filter_bloc.dart";
 import "../../../../account_filter/presentation/ui/filter_screen.dart";
-import "../../../domain/entities/search_filter_entity.dart";
+import "../../../../common/account/domain/entities/search_filter_entity.dart";
 import "item_search_filter_widget.dart";
 
 class ChipFilterWidget extends StatelessWidget {
@@ -17,7 +17,8 @@ class ChipFilterWidget extends StatelessWidget {
       this.collectionStatusList,
       this.selectedFilterCount,
       this.searchFilterModel,
-      this.selectedFilterClosure,  this.updateSelectedFiltersClosure,
+      this.selectedFilterClosure,
+      this.updateSelectedFiltersClosure,
       this.onCloseFilter,
       {super.key});
 
@@ -26,7 +27,8 @@ class ChipFilterWidget extends StatelessWidget {
   final int selectedFilterCount;
   final SearchFilterEntity searchFilterModel;
   final Function(SubCategoryEntity selectedCategory)? selectedFilterClosure;
-  final Function(List<CategoryEntity> selectedCategory) updateSelectedFiltersClosure;
+  final Function(List<CategoryEntity> selectedCategory)
+      updateSelectedFiltersClosure;
   final Function() onCloseFilter;
 
   final borderWidth = Constants.kSize1_2;
@@ -43,7 +45,7 @@ class ChipFilterWidget extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             GestureDetector(
-              key: AllocatedAccountsWidgetKeys.filterChipKey,
+                key: AllocatedAccountsWidgetKeys.filterChipKey,
                 onTap: () async {
                   // Display bottom sheet for filters
                   _tapOnFilterOrSortChip(
@@ -92,17 +94,18 @@ class ChipFilterWidget extends StatelessWidget {
                             AllocatedAccountsFilterBloc();
                         // filterBloc.selectedFilterList = widget.selectedFilterList;
                         filterBloc
-                          ..add(UpdateFilterDateEvent(filterList: filterListWithSelectedItems, isSortOptionSelected: !isFilterChipTapped));
+                          ..add(UpdateFilterDateEvent(
+                              filterList: filterListWithSelectedItems,
+                              isSortOptionSelected: !isFilterChipTapped));
                         return filterBloc;
                       },
-                      child: FilterScreen(
-                          filterListWithSelectedItems, updateSelectedFiltersClosure,onCloseFilter)));
+                      child: FilterScreen(filterListWithSelectedItems,
+                          updateSelectedFiltersClosure, onCloseFilter)));
             });
   }
 
   void updateSelectedFilters(int count, List<CategoryEntity> selectedFilters) {
-      //TODO Get details from Filter screen
-
+    //TODO Get details from Filter screen
   }
 }
 

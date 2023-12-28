@@ -19,19 +19,19 @@ import "package:localization/localization.dart";
 
 import "../../../../core/components/search_widget_component.dart";
 import "../../../../core/constants/app_constants.dart";
+import "../../../../core/constants/app_route.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
-import "../../../record_ptp/domain/entities/record_ptp_entity.dart";
-import "../../../record_ptp/presentation/ui/components/fc_contact_mobile_widget.dart";
-import "../../../record_ptp/presentation/ui/components/fc_text_field_widget.dart";
-import "../../../record_ptp/presentation/ui/payment_link_screen.dart";
+
+import "../../../common/components/contact_number_list_widget.dart";
+import '../../../common/components/fc_text_field_widget.dart';
+import "../../../disposition/record_ptp/presentation/ui/payment_link_screen.dart";
 import "../../../widgets/custom_dialog_box_widget.dart";
 import "../../domain/entities/collect_payment_entity.dart";
 import "../../domain/entities/collect_payment_enum.dart";
 import "../../domain/entities/denomination_entity.dart";
-import "../../domain/entities/transaction_type_entity.dart";
 import "../bloc/collect_payment_bloc.dart";
 import "../bloc/dynamic_qr_code_bloc.dart";
 import "components/denomination_widget.dart";
@@ -66,7 +66,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
   @override
   void initState() {
     super.initState();
-    context.read<CollectPaymentBloc>().add(InitialCollectPaymentEvent());
+    //context.read<CollectPaymentBloc>().add(InitialCollectPaymentEvent());
   }
 
   @override
@@ -113,12 +113,18 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
           primaryButtonTitle: getTranslated(context, "ok_text"),
           onPrimaryButtonClick: () {
             Navigator.of(context).pop();
-            collectionGlobalNavigatorKey.currentState?.pop();
+            collectionGlobalNavigatorKey.currentState?.popUntil((route) {
+              return route.settings.name == AppRouteNames.accountDetails ||
+                  route.isFirst;
+            });
           },
           isCloseButtonVisible: true,
           onCloseButtonClick: () {
             Navigator.of(context).pop();
-            collectionGlobalNavigatorKey.currentState?.pop();
+            collectionGlobalNavigatorKey.currentState?.popUntil((route) {
+              return route.settings.name == AppRouteNames.accountDetails ||
+                  route.isFirst;
+            });
           },
         );
       },
@@ -143,14 +149,20 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
           child: BlocProvider(
             create: (context) => DynamicQrCodeBloc()
               ..add(DynamicQrCodeDataEvent(
-                  hpaNumber: collectPaymentDataState
-                      .paymentEntity!.recordPtpEntity.hpaNumberEntity!.hpaNumber
+                  hpaNumber: (collectPaymentDataState
+                              .paymentEntity
+                              ?.recordPtpEntity
+                              ?.allocatedAccountEntity
+                              ?.loanAccountNumber ??
+                          "")
                       .toString(),
                   mobileNumber:
-                      collectPaymentDataState.paymentEntity!.contactNumber ??
+                      collectPaymentDataState.paymentEntity?.contactNumber ??
                           "",
-                  amount: collectPaymentDataState
-                      .paymentEntity!.totalTransactionAmount
+                  amount: (collectPaymentDataState
+                              .paymentEntity!.totalTransactionAmount ??
+                          0.0)
+                      .toInt()
                       .toString())),
             child: DynamicQrCodeWidget(
               onSuccessPayment: (sucess) {
@@ -241,6 +253,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                   child: Column(
                     children: [
                       Expanded(
+                        flex: 8,
                         child: SingleChildScrollView(
                           child: Container(
                             margin: EdgeInsets.only(
@@ -268,8 +281,8 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                   hpaNumber: state
                                           .paymentEntity
                                           ?.recordPtpEntity
-                                          .hpaNumberEntity
-                                          ?.hpaNumber ??
+                                          .allocatedAccountEntity
+                                          ?.loanAccountNumber ??
                                       "",
                                   isDisbaleSearch: true,
                                   label: kHpa,
@@ -280,6 +293,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                     labelText: kTotalOverdueAmount,
                                     isMandatory: false,
                                     hintText: "",
+                                    prefixText: kRupees,
                                     textEditingController:
                                         overdueAmountController,
                                     inputText:
@@ -301,13 +315,13 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                   },
                                 ),
                                 if ((state.showInfoView ?? false) &&
-                                    (double.parse(state
+                                    (state
                                                 .paymentEntity
                                                 ?.recordPtpEntity
-                                                ?.hpaNumberEntity
-                                                ?.overDueAmount ??
-                                            "0") >
-                                        0)) ...[
+                                                .allocatedAccountEntity
+                                                ?.totalOverdue ??
+                                            0) >
+                                        0) ...[
                                   OverDueDetailWidget(
                                       recordPtpEntity:
                                           state.paymentEntity?.recordPtpEntity),
@@ -356,7 +370,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                   accountType: state
                                           .paymentEntity
                                           ?.recordPtpEntity
-                                          .hpaNumberEntity
+                                          .allocatedAccountEntity
                                           ?.accountType ??
                                       "",
                                   transactionList:
@@ -573,6 +587,7 @@ class PaymentCashWidgets extends StatelessWidget {
         OutlinedTextFieldWidgetV2(
           labelText: kTotalReceivedAmount,
           hintText: "",
+          prefixText: kRupees,
           textEditingController: receivedAmountController,
           readOnly: true,
           editEnabled: false,
@@ -580,6 +595,7 @@ class PaymentCashWidgets extends StatelessWidget {
         OutlinedTextFieldWidgetV2(
           labelText: kTotalTransactionAmount,
           hintText: "",
+          prefixText: kRupees,
           textEditingController: transactAmountController,
           readOnly: true,
           editEnabled: false,
@@ -587,6 +603,7 @@ class PaymentCashWidgets extends StatelessWidget {
         OutlinedTextFieldWidgetV2(
           labelText: kAmountToBeReturned,
           hintText: "",
+          prefixText: kRupees,
           textEditingController: amountToBeReturnedController,
           readOnly: true,
           editEnabled: false,
@@ -872,22 +889,21 @@ class _OutlinedTextFieldWidgetWithLoaderState
   }
 }
 
+//TODO - MAHESH/Gurvinder ContactNumberWidget already in Recrod PTP component, use that but first move it component folder
 class ContactNumberWidget extends StatelessWidget {
   ContactNumberWidget({super.key, required this.state});
 
-  final TextEditingController chooseContactTextController =
-      TextEditingController();
   final CollectPaymentDataState state;
 
   @override
   Widget build(BuildContext context) {
-    chooseContactTextController.text =
-        state.paymentEntity?.contactNumber ?? kChooseContactNumber;
-
     return GestureDetector(
       onTap: () {
-        _showBottomSheetContact(context,
-            state.paymentEntity?.recordPtpEntity?.contactEntities ?? []);
+        _showBottomSheetContact(
+            context,
+            state.paymentEntity?.recordPtpEntity?.allocatedAccountEntity
+                    ?.contactNumberList ??
+                []);
       },
       child: FcTextField(
         isMandatory: true,
@@ -896,7 +912,7 @@ class ContactNumberWidget extends StatelessWidget {
         readOnly: true,
         disabledBackgroundWhite: true,
         editEnabled: false,
-        textEditingController: chooseContactTextController,
+        textValue: state.paymentEntity?.contactNumber ?? kChooseContactNumber,
         trailingIcon: IconButton(
           icon: Icon(
             FOSIcons.drop_down_down_arrow,
@@ -922,9 +938,9 @@ class ContactNumberWidget extends StatelessWidget {
       isScrollControlled: true,
       context: buildContext,
       builder: (context) {
-        return FcContactMobileWidget(
+        return ContactNumberListWidget(
           listContactEntity: listContactsEntity,
-          onTapContactItem: (contactNumberEntity) {
+          onTapContactItem: (contactNumberEntity, selectedIndex) {
             buildContext.read<CollectPaymentBloc>().add(
                   CollectPaymentFieldChangeEvent(
                     selectField: CollectPaymentEnum.contact,

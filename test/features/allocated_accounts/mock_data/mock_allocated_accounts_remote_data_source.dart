@@ -1,15 +1,17 @@
 import "dart:convert";
+import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:fos_collection/features/account_filter/data/datasource/local/allocated_accounts_filters_db_datasource.dart";
 import "package:fos_collection/features/account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
 import "package:fos_collection/features/account_filter/data/model/allocated_accounts_filters_db.dart";
 import "package:fos_collection/features/account_filter/data/model/allocated_accounts_filters_response_model.dart";
 import "package:fos_collection/features/account_filter/domain/entities/category_entity.dart";
-import "package:fos_collection/features/allocated_accounts/data/datasource/local/allocated_accounts_db_datasource.dart";
-import "package:fos_collection/features/allocated_accounts/data/datasource/remote/allocated_account_api.dart";
-import "package:fos_collection/features/allocated_accounts/data/datasource/remote/online_call_api.dart";
-import "package:fos_collection/features/allocated_accounts/data/model/allocated_account_resp_model.dart";
-import "package:fos_collection/features/allocated_accounts/data/model/online_call_model/online_call_request_model.dart";
-import "package:fos_collection/features/allocated_accounts/data/model/online_call_model/online_call_response_model.dart";
+import "package:fos_collection/features/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
+import "package:fos_collection/features/common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
+import "package:fos_collection/features/common/account/data/datasource/remote/allocated_account_api.dart";
+import "package:fos_collection/features/common/account/data/datasource/remote/online_call_api.dart";
+import "package:fos_collection/features/common/account/data/model/allocated_account_resp_model.dart";
+import "package:fos_collection/features/common/account/data/model/online_call_model/online_call_request_model.dart";
+import "package:fos_collection/features/common/account/data/model/online_call_model/online_call_response_model.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:realm/realm.dart";
@@ -30,14 +32,80 @@ final filterMasterResponse = json.decode(
 final allocatedAccountsNoResponse = json.decode(
     '''{"status":"success","data":{"totalCount":null,"allocatedAccounts":null}}''');
 
+final allocatedAccountsResponseMultipleContact = json.decode(
+    '''{"status":"success","data":{"totalCount":24,"allocatedAccounts":[{"loanAccountNumber":"96457","overdueDemand":40004000,"currentDemand":8590,"riskRating":"medium","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"15 Jul 2023","isCCReferred":false,"accountStatus":"PD","allocatedUser":true,"firstName":"ANWAR   ALAM","middleName":"SHEKH MULTAN","contactNumber":[{"primaryBorrowerContactNumberId":3,"primaryBorrowerContactNumberType":"PRIMARYMOBILENO","contactNumber":"1234567890","invalidContactNumber":false},{"primaryBorrowerContactNumberId":4,"primaryBorrowerContactNumberType":"ALTERNATEMOBILENO","contactNumber":"1234567890","invalidContactNumber":false}]},{"loanAccountNumber":"96457001","overdueDemand":40004000,"currentDemand":8590,"riskRating":"medium","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"15 Jul 2023","isCCReferred":false,"accountStatus":"BD","allocatedUser":true,"firstName":"ANWAR ALAM","middleName":"","lastName":"","contactNumber":[{"primaryBorrowerContactNumberId":3,"primaryBorrowerContactNumberType":"PRIMARYMOBILENO","contactNumber":"1234567890","invalidContactNumber":false},{"primaryBorrowerContactNumberId":4,"primaryBorrowerContactNumberType":"ALTERNATEMOBILENO","contactNumber":"1234567890","invalidContactNumber":false}]}]}}''');
+
+final allocatedAccountResponseSingleContact = json.decode(
+    '''{"status":"success","data":{"totalCount":24,"allocatedAccounts":[{"loanAccountNumber":"96457","overdueDemand":40004000,"currentDemand":8590,"riskRating":"medium","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"15 Jul 2023","isCCReferred":false,"accountStatus":"PD","allocatedUser":true,"firstName":"ANWAR   ALAM","middleName":"SHEKH MULTAN","contactNumber":[{"primaryBorrowerContactNumberId":3,"primaryBorrowerContactNumberType":"PRIMARYMOBILENO","contactNumber":"1234567890","invalidContactNumber":false},{"primaryBorrowerContactNumberId":4,"primaryBorrowerContactNumberType":"ALTERNATEMOBILENO","contactNumber":"","invalidContactNumber":false}]},{"loanAccountNumber":"96457001","overdueDemand":40004000,"currentDemand":8590,"riskRating":"medium","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"15 Jul 2023","isCCReferred":false,"accountStatus":"BD","allocatedUser":true,"firstName":"ANWAR ALAM","middleName":"","lastName":"","contactNumber":[{"primaryBorrowerContactNumberId":3,"primaryBorrowerContactNumberType":"PRIMARYMOBILENO","contactNumber":"1234567890","invalidContactNumber":false},{"primaryBorrowerContactNumberId":4,"primaryBorrowerContactNumberType":"ALTERNATEMOBILENO","contactNumber":"","invalidContactNumber":false}]}]}}''');
+
 final onlineCallResponse = json.decode(
     '''{"status":"success","data":{"message":"Call successfully placed","status":"success","call_id":"501b9e18-33fc-4bbc-a92b-443bd2ca4cad"}}''');
+
+final failureResponse = json.decode(
+    '''{"status":"failure","data":null,"errorCode":"400","errorResponse":{"code":"400","messages":[""]}}''');
+
+class MockOnlineCallFailureApi extends Mock implements OnlineCallApi {
+  @override
+  Future<OnlineCallResponseModel> requestOnlineCall(
+      {OnlineCallRequestModel? onlineCallRequestModel}) async {
+    final value = OnlineCallResponseModel.fromJson(failureResponse);
+    return Future.value(value);
+  }
+}
 
 class MockOnlineCallApi extends Mock implements OnlineCallApi {
   @override
   Future<OnlineCallResponseModel> requestOnlineCall(
       {OnlineCallRequestModel? onlineCallRequestModel}) async {
     final value = OnlineCallResponseModel.fromJson(onlineCallResponse);
+    return Future.value(value);
+  }
+}
+
+class MockAllocatedAccountSuccessApiWithSingleContact extends Mock
+    implements AllocatedAccountApi {
+  @override
+  Future<AllocatedAccountRespModel> fetchAllocatedAccounts({
+    DateTime? lastSyncDate,
+    int? pageNumber,
+    int? pageSize,
+    String? collectionStatus,
+    String? ageing,
+    String? rollRate,
+    String? actions,
+    String? frequencyOfPayments,
+    String? riskRating,
+    String? sortBy,
+    String? sortOrder,
+    String? searchText,
+    bool? globalSearch,
+  }) async {
+    final value = AllocatedAccountRespModel.fromJson(
+        allocatedAccountResponseSingleContact);
+    return Future.value(value);
+  }
+}
+
+class MockAllocatedAccountSuccessApiWithMultipleContacts extends Mock
+    implements AllocatedAccountApi {
+  @override
+  Future<AllocatedAccountRespModel> fetchAllocatedAccounts({
+    DateTime? lastSyncDate,
+    int? pageNumber,
+    int? pageSize,
+    String? collectionStatus,
+    String? ageing,
+    String? rollRate,
+    String? actions,
+    String? frequencyOfPayments,
+    String? riskRating,
+    String? sortBy,
+    String? sortOrder,
+    String? searchText,
+    bool? globalSearch,
+  }) async {
+    final value = AllocatedAccountRespModel.fromJson(
+        allocatedAccountsResponseMultipleContact);
     return Future.value(value);
   }
 }
@@ -256,5 +324,17 @@ class MockAllocatedAccountNoResponseApi extends Mock
     final value =
         AllocatedAccountRespModel.fromJson(allocatedAccountsNoResponse.data!);
     return Future.value(value);
+  }
+}
+class MockAllocatedAccountsActions extends Mock
+    implements AllocatedAccountsActions {
+  @override
+  Future<void> onCardTap(String loanAccountNumber,
+      List<ContactNumberEntity>? contactNumberList) async {
+      //return nothing
+  }
+  @override
+  Future<void> onHelpDeskKebabMenuTap() async {
+    //return nothing
   }
 }

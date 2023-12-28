@@ -18,6 +18,7 @@ import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
+import "../../../bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
 import "../../../bank_branch_deposition/presentation/bloc/bank_branch_deposition_bloc.dart";
 import "../../../bank_branch_deposition/presentation/ui/bank_branch_deposition_screen.dart";
 import "../../../common/components/deposition_card_widget.dart";
@@ -290,13 +291,30 @@ class PISDetailsScreen extends StatelessWidget {
                       title: kDepositPayInSlip,
                       width: Constants.kSize150,
                       onButtonPress: () {
-                        collectionGlobalNavigatorKey.currentState
-                            ?.push(MaterialPageRoute(builder: (context) {
-                          return BlocProvider(
-                            create: (context) => BankBranchDepositionBloc(),
-                            child: BankBranchDepositionScreen(),
-                          );
-                        }));
+                        if (state.pisDetailsEntity != null) {
+                          collectionGlobalNavigatorKey.currentState
+                              ?.push(MaterialPageRoute(builder: (context) {
+                            return BankBranchDepositionScreen(
+                              bankBranchDepositionEntity:
+                                  BankBranchDepositionEntity(
+                                      payInSlipNo: state
+                                              .pisDetailsEntity?.payInSlipNo ??
+                                          "",
+                                      paymentMode:
+                                          state.pisDetailsEntity?.paymentMode ??
+                                              "",
+                                      totalNoOfReceipts: state.pisDetailsEntity
+                                              ?.receiptDataEntity?.length ??
+                                          0,
+                                      payInSlipAmount:
+                                          state.pisDetailsEntity?.totalAmount ??
+                                              0.0,
+                                      receiptDetails: state.pisDetailsEntity
+                                              ?.receiptDataEntity ??
+                                          []),
+                            );
+                          }));
+                        }
                       },
                     ),
                 ],

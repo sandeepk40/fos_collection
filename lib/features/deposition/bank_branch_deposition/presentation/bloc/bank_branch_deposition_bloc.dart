@@ -1,10 +1,23 @@
 import "dart:async";
-
 import "package:bloc/bloc.dart";
+import "package:database/master/tables/bank_master.dart";
 import "package:equatable/equatable.dart";
-import "package:meta/meta.dart";
+import "package:flutter/material.dart";
+import "package:image_picker/image_picker.dart";
+import "package:network/repository/models/result.dart";
+import "package:network/utils/connectivity_info.dart";
 
+import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/utils/common_utils.dart";
+import "../../../../../core/utils/network_helper.dart";
+import "../../../../../network/network_service.dart";
+import "../../data/datasource/remote/bank_branch_deposition_api.dart";
+import "../../data/model/bank_branch_deposition_response_model.dart";
+import "../../data/model/user_mapped_bank_response_model.dart";
+import "../../data/repository_imp/bank_branch_deposition_repository_impl.dart";
 import "../../domain/entities/bank_branch_deposition_entity.dart";
+import "../../domain/entities/mapped_bank_detail_entity.dart";
+import "../../domain/repositories/bank_branch_deposition_repository.dart";
 
 part "bank_branch_deposition_event.dart";
 part "bank_branch_deposition_state.dart";
@@ -12,10 +25,228 @@ part "bank_branch_deposition_state.dart";
 class BankBranchDepositionBloc
     extends Bloc<BankBranchDepositionEvent, BankBranchDepositionState> {
   late BankBranchDepositionEntity bankBranchDepositionEntity;
+  late BankBranchDepositionRepository bankBranchDepositionRepository;
 
-  BankBranchDepositionBloc() : super(BankBranchDepositionState()) {
-    on<BankBranchDepositionEvent>((event, emit) {
-      // TODO: implement event handler
+  BankBranchDepositionBloc(
+      {BankBranchDepositionRepository? bankBranchDepositionRepository})
+      : super(BankBranchDepositionState(key: UniqueKey())) {
+    this.bankBranchDepositionRepository = bankBranchDepositionRepository ??
+        BankBranchDepositionRepositoryImpl(
+          networkInfo: NetworkConnectivityInfo(),
+          bankBranchDepositionApi:
+              BankBranchDepositionApi(CollectionNetworkClient().dio),
+        );
+
+    on<GetInitialDetailsEvent>(_getInitialDetails);
+    on<SelectPlaceOfDepositEvent>(_selectPlaceOfDeposit);
+    on<SearchBankBranchAndCode>(_searchBankBranchAndCode);
+    on<SelectAcknowledgmentSlipEvent>(_selectAcknowledgmentSlip);
+    on<SelectBankBranchAndCodeEvent>(_selectBankBranchAndCode);
+    on<SubmitBankBranchDepositionEvent>(_submitBankBranchDeposition);
+    on<GetBankListMappedToUserEvent>(_getBankListMappedToUser);
+    on<ClearBankBranchAndCodeEvent>(_clearBankBranchAndCode);
+    on<SelectBankAccountEvent>(_selectBankAccount);
+    on<GetLocationDetailsEvent>(_getLocationDetails);
+  }
+
+  FutureOr<void> _selectPlaceOfDeposit(SelectPlaceOfDepositEvent event,
+      Emitter<BankBranchDepositionState> emit) {
+    bankBranchDepositionEntity.placeOfDepositType = event.placeOfDepositType;
+    if (event.placeOfDepositType == PlaceOfDepositType.bank) {
+      bankBranchDepositionEntity.bankBranch = null;
+      bankBranchDepositionEntity.bankBranchCode = null;
+    } else if (event.placeOfDepositType == PlaceOfDepositType.mmfslBranch) {
+      bankBranchDepositionEntity.selectedBankDetail = null;
+      bankBranchDepositionEntity.selectedAcknowledgmentSlipImage = null;
+    }
+    emit(state.copyWith(
+      key: UniqueKey(),
+      isSubmitEnable: _validateData(),
+      depositionState: BankBranchDepositionStateStatus.loaded,
+      bankBranchDepositionEntity: bankBranchDepositionEntity,
+    ));
+  }
+
+  FutureOr<void> _selectBankAccount(
+      SelectBankAccountEvent event, Emitter<BankBranchDepositionState> emit) {
+    if (bankBranchDepositionEntity.listBankDetails?.isNotEmpty == true) {
+      int index = bankBranchDepositionEntity.listBankDetails
+              ?.indexWhere((e) => e.branchName == event.selectedBranchName) ??
+          0;
+      bankBranchDepositionEntity.selectedBankDetail =
+          bankBranchDepositionEntity.listBankDetails![index];
+      emit(state.copyWith(
+        key: UniqueKey(),
+        isSubmitEnable: _validateData(),
+        depositionState: BankBranchDepositionStateStatus.loaded,
+        bankBranchDepositionEntity: bankBranchDepositionEntity,
+      ));
+    }
+  }
+
+  FutureOr<void> _searchBankBranchAndCode(SearchBankBranchAndCode event,
+      Emitter<BankBranchDepositionState> emit) async {
+    final List<BankMasterDB> listBankBranchAndCode =
+        bankBranchDepositionRepository
+            .getBankBranchAndCodeListInMasterDb(event.searchString);
+    bankBranchDepositionEntity.listBankMasterDB = listBankBranchAndCode;
+    bankBranchDepositionEntity.listBankBranchAndCode = listBankBranchAndCode
+        .map((e) => "${e.bankBranch ?? ""} - ${e.bankBranchCode ?? ""}")
+        .toList();
+    emit(state.copyWith(
+      key: UniqueKey(),
+      depositionState: BankBranchDepositionStateStatus.loaded,
+      bankBranchDepositionEntity: bankBranchDepositionEntity,
+    ));
+  }
+
+  FutureOr<void> _selectAcknowledgmentSlip(SelectAcknowledgmentSlipEvent event,
+      Emitter<BankBranchDepositionState> emit) {
+    bankBranchDepositionEntity.selectedAcknowledgmentSlipImage =
+        event.selectedAcknowledgmentSlipImage;
+
+    emit(state.copyWith(
+        key: UniqueKey(),
+        isSubmitEnable: _validateData(),
+        depositionState: BankBranchDepositionStateStatus.loaded,
+        bankBranchDepositionEntity: bankBranchDepositionEntity));
+  }
+
+  FutureOr<void> _getInitialDetails(
+      GetInitialDetailsEvent event, Emitter<BankBranchDepositionState> emit) {
+    bankBranchDepositionEntity = event.bankBranchDepositionEntity;
+    if (bankBranchDepositionEntity.paymentMode == kDD ||
+        bankBranchDepositionEntity.paymentMode == kCheque.toUpperCase()) {
+      bankBranchDepositionEntity.placeOfDepositType =
+          PlaceOfDepositType.mmfslBranch;
+    } else {
+      add(GetBankListMappedToUserEvent());
+    }
+    emit(state.copyWith(
+        key: UniqueKey(),
+        isSubmitEnable: _validateData(),
+        depositionState: BankBranchDepositionStateStatus.initial,
+        bankBranchDepositionEntity: bankBranchDepositionEntity));
+  }
+
+  FutureOr<void> _getLocationDetails(GetLocationDetailsEvent event,
+      Emitter<BankBranchDepositionState> emit) async {
+    CommonUtils.getCurrentPosition().then((position) {
+      if (position != null) {
+        bankBranchDepositionEntity.latitude = "${position.latitude}";
+        bankBranchDepositionEntity.longitude = "${position.longitude}";
+      } else {
+        handleLocationPermissionFailure(kLocationPermissionPermanentlyDenied);
+      }
     });
+  }
+
+  void handleLocationPermissionFailure(String message) {
+    emit(state.copyWith(
+      key: UniqueKey(),
+      errorMessage: message,
+      depositionState: BankBranchDepositionStateStatus.failure,
+    ));
+  }
+
+  FutureOr<void> _selectBankBranchAndCode(SelectBankBranchAndCodeEvent event,
+      Emitter<BankBranchDepositionState> emit) {
+    if (bankBranchDepositionEntity.listBankMasterDB?.isEmpty ?? true) {
+      return false;
+    }
+    final bankMasterDB =
+        bankBranchDepositionEntity.listBankMasterDB![event.index ?? 0];
+    bankBranchDepositionEntity.bankBranch = bankMasterDB.bankBranch;
+    bankBranchDepositionEntity.bankBranchCode = bankMasterDB.bankBranchCode;
+    emit(state.copyWith(
+        key: UniqueKey(),
+        isSubmitEnable: _validateData(),
+        depositionState: BankBranchDepositionStateStatus.loaded,
+        bankBranchDepositionEntity: bankBranchDepositionEntity));
+  }
+
+  bool _validateData() {
+    if (bankBranchDepositionEntity.placeOfDepositType == null) {
+      return false;
+    }
+
+    if (bankBranchDepositionEntity.placeOfDepositType ==
+        PlaceOfDepositType.bank) {
+      if (bankBranchDepositionEntity.selectedBankDetail == null ||
+          bankBranchDepositionEntity.selectedAcknowledgmentSlipImage == null) {
+        return false;
+      }
+    }
+
+    if (bankBranchDepositionEntity.placeOfDepositType ==
+        PlaceOfDepositType.mmfslBranch) {
+      if ((bankBranchDepositionEntity.bankBranch?.isEmpty ?? true) ||
+          (bankBranchDepositionEntity.bankBranchCode?.isEmpty ?? true)) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  FutureOr<void> _submitBankBranchDeposition(
+      SubmitBankBranchDepositionEvent event,
+      Emitter<BankBranchDepositionState> emit) async {
+    if (_validateData()) {
+      emit(state.copyWith(
+          depositionState: BankBranchDepositionStateStatus.loading));
+      Result<BankBranchDepositionResponseModel> result =
+          await bankBranchDepositionRepository
+              .submitBankBranchDeposition(bankBranchDepositionEntity);
+      if (result is Success<BankBranchDepositionResponseModel>) {
+        emit(state.copyWith(
+            key: UniqueKey(),
+            depositionState:
+                BankBranchDepositionStateStatus.submitDepositionSuccess));
+      } else if (result is Fail) {
+        emit(
+          state.copyWith(
+              key: UniqueKey(),
+              depositionState: BankBranchDepositionStateStatus.failure,
+              errorMessage: (result as Fail).errorMessage),
+        );
+      }
+    } else {
+      return;
+    }
+  }
+
+  FutureOr<void> _getBankListMappedToUser(GetBankListMappedToUserEvent event,
+      Emitter<BankBranchDepositionState> emit) async {
+    emit(state.copyWith(
+        depositionState: BankBranchDepositionStateStatus.loading));
+
+    Result<List<MappedBankDetailEntity>> result =
+        await bankBranchDepositionRepository.getBankListMappedToUser();
+
+    if (result is Success<List<MappedBankDetailEntity>>) {
+      bankBranchDepositionEntity.listBankDetails = result.data;
+      emit(state.copyWith(
+          key: UniqueKey(),
+          depositionState: BankBranchDepositionStateStatus.loaded));
+    } else if (result is Fail) {
+      emit(
+        state.copyWith(
+            key: UniqueKey(),
+            depositionState: BankBranchDepositionStateStatus.failure,
+            errorMessage: (result as Fail).errorMessage),
+      );
+    }
+  }
+
+  FutureOr<void> _clearBankBranchAndCode(ClearBankBranchAndCodeEvent event,
+      Emitter<BankBranchDepositionState> emit) {
+    bankBranchDepositionEntity.bankBranch = "";
+    bankBranchDepositionEntity.bankBranchCode = "";
+    emit(state.copyWith(
+      key: UniqueKey(),
+      isSubmitEnable: _validateData(),
+      depositionState: BankBranchDepositionStateStatus.loaded,
+      bankBranchDepositionEntity: bankBranchDepositionEntity,
+    ));
   }
 }

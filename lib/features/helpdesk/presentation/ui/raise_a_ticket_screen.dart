@@ -110,6 +110,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                           child: Column(
                             children: [
                               DropdownWidget(
+                                key: const ValueKey("k_issue_type"),
                                 dropdownItems: state.data?.issueList
                                     .map((element) => element.issueName)
                                     .toList()??[],
@@ -129,6 +130,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                                 },
                               ),
                               DropdownWidget(
+                                key: const ValueKey("k_sub_issue_type"),
                                 dropdownItems:
                                 (state.data?.selectedIssuePosition??-1) >= 0
                                         ? state
@@ -147,6 +149,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                                 },
                               ),
                               TextAreaWithCharacterCountWidget(
+                                key: const ValueKey("k_add_comments"),
                                 textValue: addCommentTextController.text,
                                 maxLines: kAddCommentsMinLength,
                                 maxLength: kAddCommentsMaxLength,
@@ -222,6 +225,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                             bool? isShowSubmit;
                               isShowSubmit = state.data?.isSubmitEnabled;
                             return FilledButtonWidget(
+                              key: const ValueKey("k_submit"),
                               onButtonPress: isShowSubmit == true
                                   ? () {
                                       context

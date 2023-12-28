@@ -112,4 +112,8 @@ class DateTimeHelper {
         date1.month == date2.month &&
         date1.day == date2.day;
   }
+
+  static DateTime dayOfDate(DateTime dateTime) {
+    return DateTime(dateTime.year, dateTime.month, dateTime.day);
+  }
 }

@@ -63,35 +63,31 @@ void main() {
     // Sub Issue Type Selected
     test("emit when Sub Issue Type  is Selected", () async {
       helpdeskBloc.add(OnSelectedIssue(data.issueList.last.issueName, 1));
-      helpdeskBloc.add(OnSelectedSubIssue(data.issueList.last.subIssues.first));
-      helpdeskBloc.add(OnCommentUpdated("None"));
+      helpdeskBloc.add(OnSelectedSubIssue(data.issueList.last.subIssues.last));
+      helpdeskBloc.add(OnCommentUpdated("message"));
 
       var expected = RaiseATicketData();
       expected.selectedIssue = data.issueList.last.issueName;
       expected.selectedIssuePosition = 1;
-      expected.selectedSubIssue = data.issueList.last.subIssues.first;
-      expected.comments = "None";
+      expected.selectedSubIssue = data.issueList.last.subIssues.last;
+      expected.comments = "message";
       expected.ticketId = "";
       expected.isSubmitEnabled = true;
       expected.files = [];
 
-      var expected1 = RaiseATicketData();
-      expected1.selectedIssue = data.issueList.last.issueName;
-      expected1.selectedIssuePosition = 1;
-      expected1.selectedSubIssue = data.issueList.last.subIssues.first;
-      expected1.comments = "None";
-      expected1.ticketId = "";
-      expected1.isSubmitEnabled = true;
-      expected1.files = [];
       var expectedState1 = helpdeskBloc.state.copyWith(
           data: expected,
           state_key: ValueKey(helpdeskBloc.count + 1),
           status: HelpDeskCreateTicketStatus.none);
       var expectedState2 = helpdeskBloc.state.copyWith(
-          data: expected1,
+          data: expected,
           state_key: ValueKey(helpdeskBloc.count + 2),
           status: HelpDeskCreateTicketStatus.none);
-      final expectedStates = [expectedState1, expectedState2];
+      var expectedState3 = helpdeskBloc.state.copyWith(
+          data: expected,
+          state_key: ValueKey(helpdeskBloc.count + 3),
+          status: HelpDeskCreateTicketStatus.none);
+      final expectedStates = [expectedState1, expectedState2,expectedState3];
       expectLater(helpdeskBloc.stream, emitsInOrder(expectedStates));
     });
     test("emit when Sub Issue Type  is Selected", () async {
@@ -102,7 +98,7 @@ void main() {
       expected.selectedIssue = data.issueList.last.issueName;
       expected.selectedIssuePosition = 1;
       expected.selectedSubIssue = data.issueList.last.subIssues.first;
-      expected.comments = "None";
+      expected.comments = "";
       expected.ticketId = "";
       expected.isSubmitEnabled = true;
       expected.files = [];
@@ -111,7 +107,7 @@ void main() {
       expected1.selectedIssue = data.issueList.last.issueName;
       expected1.selectedIssuePosition = 1;
       expected1.selectedSubIssue = data.issueList.last.subIssues.first;
-      expected1.comments = "None";
+      expected1.comments = "";
       expected1.ticketId = "";
       expected1.isSubmitEnabled = true;
       expected1.files = [];
@@ -133,7 +129,7 @@ void main() {
       expected.selectedIssue = data.issueList.first.issueName;
       expected.selectedSubIssue = "";
       expected.selectedIssuePosition = 0;
-      expected.comments = "None";
+      expected.comments = "";
       expected.ticketId = "";
       expected.isSubmitEnabled = false;
       expected.files = [];
@@ -153,7 +149,7 @@ void main() {
       expected.selectedIssue = data.issueList.last.issueName;
       expected.selectedIssuePosition = 1;
       expected.selectedSubIssue = "";
-      expected.comments = "None";
+      expected.comments = "";
       expected.ticketId = "";
       expected.isSubmitEnabled = false;
       expected.files = [];

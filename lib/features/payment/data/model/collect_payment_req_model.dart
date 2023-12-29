@@ -4,6 +4,7 @@ import "package:realm/realm.dart";
 
 import "../../../../core/constants/app_strings.dart";
 import '../../../../core/utils/file_handler/file_handler.dart';
+import "../../../../core/utils/common_utils.dart";
 import "../../../data_sync/outbound/data/models/collect_payment_db.dart";
 import "../../../data_sync/outbound/data/models/record_ptp_request_mapper.dart";
 import "../../domain/entities/collect_payment_entity.dart";
@@ -15,7 +16,7 @@ class CollectPaymentRequestMapper {
 
   // Not used in ptp -> addressVisitied, numberContacted
   // Value already getting in ptp -> paymentMode, mobileNumber
-  static String mobileNumberKey = "mobileNumber"; //TODO: Need to set the value
+  static String mobileNumberKey = "mobileNumber";
   static String paymentModeKey = "paymentMode";
 
   static String transactionDetailsKey =
@@ -114,8 +115,7 @@ class CollectPaymentRequestMapper {
         int.parse(paymentEntity.paymentReceiptNumber ?? "0");
     collectPaymentMap[loanAccountTypeKey] =
         paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType;
-    collectPaymentMap[totalOverdueAmountKey] =
-        paymentEntity.recordPtpEntity.allocatedAccountEntity?.totalOverdue ?? 0.0;
+    collectPaymentMap[totalOverdueAmountKey] = CommonUtils.computeTotalOverDueAmount(paymentEntity.recordPtpEntity);
     collectPaymentMap[mobileNumberKey] = paymentEntity.contactNumber;
     collectPaymentMap[paymentModeKey] = paymentEntity
         .recordPtpEntity.selectSubDispositionEntity?.name
@@ -127,7 +127,6 @@ class CollectPaymentRequestMapper {
     required CollectPaymentDB dbModel,
     // required String receiptNo,
   }) async {
-    //TODO: Need to check implementation
     var recordPtpDB = dbModel.recordPtpDB;
     if (recordPtpDB == null) {
       return {};

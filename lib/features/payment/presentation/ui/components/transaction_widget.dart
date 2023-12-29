@@ -296,6 +296,10 @@ class _TransactionRowState extends State<_TransactionRow> {
         textEditingController: amountController,
         editEnabled: true,
         isMandatory: true,
+        isError: widget.transactionTypeEntity.transactionErrorMessage != null &&
+            (widget.transactionTypeEntity.transactionErrorMessage?.isNotEmpty ??
+                false),
+        helperText: widget.transactionTypeEntity.transactionErrorMessage ?? "",
       ),
       SizedBox(
         height: Constants.kSize80,

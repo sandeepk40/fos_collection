@@ -21,6 +21,8 @@ import "package:image_picker/image_picker.dart";
 import "package:test/test.dart";
 import "package:mocktail/mocktail.dart";
 
+import "../../mock_data/mock_outbound_sync_event.dart";
+
 class MockRecordPtpApi extends Mock implements RecordPtpApi {}
 
 class MockFileSystem extends Mock implements FileSystem {}
@@ -46,87 +48,15 @@ void main() {
         fileHandler: fileHandler);
   });
 
-  final idempotentIdResponseSuccess = json.decode('''
-   {
-     "status": "success",
-      "data": {
-        "idempotenetId": 123,
-        "status": "unique id generated"
-      }
-   }
-   ''');
-
-  final recordPtpResponseSuccess = json.decode('''
-   {
-     "status": "success",
-      "data": {
-        "message": "ptp recorded successfully"
-      }
-   }
-   ''');
-
-  RecordPtpEntity createSampleRecordPtpEntity({
-    required String modeOfContact,
-    required String disposition,
-    required String dispositionCode,
-    required String subDisposition,
-    required String subDispositionCode,
-  }) {
-    RecordPtpEntity recordPtpEntity = RecordPtpEntity();
-    recordPtpEntity.allocatedAccountEntity = AllocatedAccountEntity(
-        loanAccountNumber: "HPA101",
-        customerEmail: "email@email.com",
-        clusterId: "cluster_id",
-        customerName: "customerName");
-    recordPtpEntity.selectModeOfContact = modeOfContact;
-    recordPtpEntity.selectPersonContactedEntity =
-        ConfigurationsDataCommonEntity("Customer");
-    recordPtpEntity.selectDispositionEntity =
-        DispositionDataOfflineModelEntity(disposition, dispositionCode, []);
-    recordPtpEntity.selectSubDispositionEntity =
-        SubDispositionDataOfflineModelEntity(
-            subDisposition, subDispositionCode, "", 0, false, false);
-    recordPtpEntity.amount = 10;
-    recordPtpEntity.date = DateTime(2024, 12, 21);
-    recordPtpEntity.time = "11:00 AM";
-    recordPtpEntity.contactFullAddress =
-        "F 56, Padmavati Shpg Centre, Vadodara, Gujarat";
-    recordPtpEntity.comments = "call customer non contactable (door locked)";
-    recordPtpEntity.selectedVehicleSeenOption = kYes;
-    recordPtpEntity.selectVehicleWithEntity =
-        ConfigurationsDataCommonEntity("Customer");
-    recordPtpEntity.selectedVehicleImages = [
-      XFile("test/resources/test_image.png")
-    ];
-    recordPtpEntity.selectProofOfVisitEntity =
-        ConfigurationsDataCommonEntity(kOther);
-    recordPtpEntity.selectedProofOfImages = [
-      XFile("test/resources/test_image.png")
-    ];
-    recordPtpEntity.selectedInsuranceClaimFormOption = kYes;
-    recordPtpEntity.selectedInsuranceClaimFormImages = [
-      XFile("test/resources/test_image.png")
-    ];
-    recordPtpEntity.selectedHaveSeenFIROption = kYes;
-    recordPtpEntity.selectedFIRImages = [
-      XFile("test/resources/test_image.png")
-    ];
-    recordPtpEntity.selectedDeathCertificateImages = [
-      XFile("test/resources/test_image.png")
-    ];
-    recordPtpEntity.mentionText = "written mentioned text";
-    recordPtpEntity.latitude = 123456;
-    recordPtpEntity.longitude = 654321;
-    return recordPtpEntity;
-  }
-
   Future<void> ptpSuccessCaseExecute(RecordPtpDB recordPtpDB) async {
     RecordPtpIdempotentIdResponseModel idempotentIdResponseModel =
         RecordPtpIdempotentIdResponseModel.fromJson(
             idempotentIdResponseSuccess);
+    expect(idempotentIdResponseModel.toJson().isNotEmpty, true);
 
     RecordPtpResponseModel recordPtpResponseModel =
         RecordPtpResponseModel.fromJson(recordPtpResponseSuccess);
+    expect(recordPtpResponseModel.toJson().isNotEmpty, true);
 
     when(() => mockDBSource.getPtpRecord(id: recordPtpDB.id))
         .thenAnswer((_) => recordPtpDB);
@@ -274,29 +204,6 @@ void main() {
     await ptpSuccessCaseExecute(recordPtpDB);
   });
 
-  final idempotentIdResponseFailure = json.decode('''
-   {
-     "status": "error",
-     "errorResponse": {
-       "code": "123",
-       "messages": ["idempotentId failure"]
-     }
-   }
-   ''');
-
-  final recordPtpResponseFailure = json.decode('''
-   {
-     "status": "error",
-     "data": {
-       "message": "record ptp failure"
-     },
-     "errorResponse": {
-       "code": "123",
-       "messages": ["record ptp failure"]
-     }
-   }
-   ''');
-
   test("execute method with IdempotentId request failure", () async {
     //given
     var recordPtpEntity = createSampleRecordPtpEntity(
@@ -382,18 +289,17 @@ void main() {
       subDispositionCode: "",
     );
     RecordPtpDB recordPtpDB =
-    await RecordPtpRequestMapper(fileHandler: fileHandler)
-        .createRecordPtp(recordPtpEntity: recordPtpEntity);
+        await RecordPtpRequestMapper(fileHandler: fileHandler)
+            .createRecordPtp(recordPtpEntity: recordPtpEntity);
 
     RecordPtpIdempotentIdResponseModel idempotentIdResponseModel =
-    RecordPtpIdempotentIdResponseModel.fromJson(
-        idempotentIdResponseFailure);
+        RecordPtpIdempotentIdResponseModel.fromJson(
+            idempotentIdResponseFailure);
 
     when(() => mockDBSource.getPtpRecord(id: recordPtpDB.id))
         .thenAnswer((_) => recordPtpDB);
     when(() => mockRecordPtpApi.createRecordPtpUniqueIdempotentId(
-        requestType: "disposition"))
-        .thenThrow((_) => Exception());
+        requestType: "disposition")).thenThrow((_) => Exception());
     //act
     bool result = await ptpOutboundSyncEvent.execute(id: recordPtpDB.id);
     //expect
@@ -410,27 +316,27 @@ void main() {
       subDispositionCode: "",
     );
     RecordPtpDB recordPtpDB =
-    await RecordPtpRequestMapper(fileHandler: fileHandler)
-        .createRecordPtp(recordPtpEntity: recordPtpEntity);
+        await RecordPtpRequestMapper(fileHandler: fileHandler)
+            .createRecordPtp(recordPtpEntity: recordPtpEntity);
 
     RecordPtpIdempotentIdResponseModel idempotentIdResponseModel =
-    RecordPtpIdempotentIdResponseModel.fromJson(
-        idempotentIdResponseSuccess);
+        RecordPtpIdempotentIdResponseModel.fromJson(
+            idempotentIdResponseSuccess);
 
     RecordPtpResponseModel recordPtpResponseModel =
-    RecordPtpResponseModel.fromJson(recordPtpResponseFailure);
+        RecordPtpResponseModel.fromJson(recordPtpResponseFailure);
 
     when(() => mockDBSource.getPtpRecord(id: recordPtpDB.id))
         .thenAnswer((_) => recordPtpDB);
     when(() => mockRecordPtpApi.createRecordPtpUniqueIdempotentId(
-        requestType: "disposition"))
+            requestType: "disposition"))
         .thenAnswer((_) => Future.value(idempotentIdResponseModel));
     when(() => mockRecordPtpApi.recordPtp(
-        idempotencyId: idempotentIdResponseModel.data?.idempotenetId ?? 0,
-        requestValues: any(
-            named: "requestValues",
-            that: containsPair(
-                RecordPtpRequestMapper.hpaNo, recordPtpDB.hpaNumber))))
+            idempotencyId: idempotentIdResponseModel.data?.idempotenetId ?? 0,
+            requestValues: any(
+                named: "requestValues",
+                that: containsPair(
+                    RecordPtpRequestMapper.hpaNo, recordPtpDB.hpaNumber))))
         .thenThrow((_) => Exception());
     //act
     bool result = await ptpOutboundSyncEvent.execute(id: recordPtpDB.id);

@@ -1,7 +1,7 @@
 import "package:json_annotation/json_annotation.dart";
 part "collect_payment_res_model.g.dart";
 
-@JsonSerializable()
+@JsonSerializable(explicitToJson: true)
 class CollectPaymentResponseModel {
   @JsonKey(name: "status", defaultValue: "")
   late String status;

@@ -52,10 +52,6 @@ class IsolateOutboundSyncManagerImpl implements IsolateOutboundSyncManager {
         fileHandler: fileHandler,
       ),
       paymentOutboundSyncEvent: PaymentOutboundSyncEventImpl(
-        masterRepository: PTPMOMMasterDataRepositoryImpl(
-          ptpMomMasterDataApi: PTPMOMMasterDataApi(dio),
-          dataSource: PTPMOMMasterDataDBSourceImpl(),
-        ),
         dbSource: dataSource,
         recordPtpApi: recordPtpApi,
         paymentApi: collectPaymentApi,

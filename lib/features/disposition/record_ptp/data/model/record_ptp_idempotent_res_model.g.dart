@@ -25,9 +25,9 @@ Map<String, dynamic> _$RecordPtpIdempotentIdResponseModelToJson(
         RecordPtpIdempotentIdResponseModel instance) =>
     <String, dynamic>{
       'status': instance.status,
-      'data': instance.data,
+      'data': instance.data?.toJson(),
       'errorCode': instance.errorCode,
-      'errorResponse': instance.errorResponse,
+      'errorResponse': instance.errorResponse?.toJson(),
     };
 
 RecordPtpIdempotentIdResponseData _$RecordPtpIdempotentIdResponseDataFromJson(

@@ -110,7 +110,6 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                           child: Column(
                             children: [
                               DropdownWidget(
-                                key: const ValueKey("k_issue_type"),
                                 dropdownItems: state.data?.issueList
                                     .map((element) => element.issueName)
                                     .toList()??[],
@@ -130,7 +129,6 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                                 },
                               ),
                               DropdownWidget(
-                                key: const ValueKey("k_sub_issue_type"),
                                 dropdownItems:
                                 (state.data?.selectedIssuePosition??-1) >= 0
                                         ? state

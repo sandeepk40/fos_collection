@@ -69,3 +69,7 @@ class DatabaseConstants {
 class FileConstants {
   static const String recordPtpImagePath = "fos_collection/record_ptp/images";
 }
+class AllocatedAccountsBlocConstants {
+  static const String started = "STARTED";
+  static const String completed = "COMPLETED";
+}

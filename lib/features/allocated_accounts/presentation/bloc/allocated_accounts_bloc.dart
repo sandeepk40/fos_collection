@@ -3,12 +3,13 @@ import "dart:io";
 import "package:equatable/equatable.dart";
 import "package:bloc/bloc.dart";
 import "package:flutter/cupertino.dart";
-import "package:fos_collection/features/common/account/data/model/online_call_model/online_call_response_model.dart";
-import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
+import "../../../common/account/data/model/online_call_model/online_call_response_model.dart";
+import "../../../common/account/data/repository_imp/call_status_repository_impl.dart";
+import "../../../common/account/data/repository_imp/online_call_repository_impl.dart";
 import "package:url_launcher/url_launcher.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
-import '../../../../core/entity/contact_number_entity.dart';
+import "../../../../core/entity/contact_number_entity.dart";
 import "../../../account_filter/data/datasource/local/allocated_accounts_filters_db_datasource.dart";
 import "../../../account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
 import "../../../account_filter/data/repository_imp/allocated_accounts_filters_repository_impl.dart";
@@ -23,6 +24,7 @@ import "../../../common/account/domain/entities/allocated_account_request_entity
 import "../../../common/account/domain/entities/filter_category_entity.dart";
 import "../../../common/account/domain/entities/search_filter_entity.dart";
 import "../../../common/account/domain/repositories/allocated_accounts_repository.dart";
+import "../../../common/account/domain/repositories/call_status_repository.dart";
 import "../../../common/account/domain/repositories/online_call_repository.dart";
 import "../../allocated_accounts_constants.dart";
 import "../../../../network/network_service.dart";
@@ -38,6 +40,7 @@ class AllocatedAccountsBloc
   late AllocatedAccountsFiltersRepository filterRepository;
   late OnlineCallRepository onlineCallRepository;
   late NetworkConnectivityInfo connectivityInfo;
+  late CallStatusRepository callStatusRepository;
 
   int currentPage = 1;
   int counter = 0;
@@ -55,6 +58,7 @@ class AllocatedAccountsBloc
       {AllocatedAccountsRepository? accountListingRepo,
       AllocatedAccountsFiltersRepository? filterRepositoryRepo,
       OnlineCallRepository? onlineCallRepo,
+      CallStatusRepository? callStatusRepository,
       NetworkConnectivityInfo? connectivityInfo})
       : super(AllocatedAccountsWithFilterDataState(
             status: AllocatedAccountsStatus.initial)) {
@@ -73,6 +77,9 @@ class AllocatedAccountsBloc
         AllocatedAccountsFiltersRepositoryImpl(
             AllocatedAccountsFiltersDataSourceImpl(),
             AllocatedAccountsFiltersDbDataSourceImpl());
+    callStatusRepository = callStatusRepository ??
+        CallStatusRepositoryImpl(networkInfo: NetworkConnectivityInfo());
+
     on<GetAllocatedAccountsEvent>(_onFetchAllocatedAccountsWithFilter);
     on<LoadMoreAllocatedAccountsEvent>(_onFetchLoadMoreAllocatedAccounts);
     on<OnSearchWidgetTapEvent>(_onTapSearchIcon);
@@ -197,8 +204,8 @@ class AllocatedAccountsBloc
       Emitter<AllocatedAccountsWithFilterDataState> emit) async {
     if (totalAllocatedAccounts != listAccounts.length) {
       emit(state.copyWith(
-          loadMore: !state.loadMore,
-         ));
+        loadMore: !state.loadMore,
+      ));
       currentPage = currentPage + 1;
       AllocatedAccountsReqEntity reqEntity = AllocatedAccountsReqEntity();
       reqEntity.filterSortAttributes = _getSelectedFilterData(filterMasterList);

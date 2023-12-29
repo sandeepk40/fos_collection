@@ -12,6 +12,9 @@ enum AllocatedAccountsStatus {
   callFailure,
   noDataFound,
   failure,
+  callInProgress,
+  callStarted,
+  callCompleted,
   none,
 }
 
@@ -37,6 +40,7 @@ class AllocatedAccountsWithFilterDataState extends AllocatedAccountsState {
       this.isSearched = false,
       this.contactNumberListEntity = const [],
       this.status = AllocatedAccountsStatus.none,
+      this.callId = "",
       this.key});
   final List<AllocatedAccountEntity> listAccounts;
   final List<CategoryEntity> filterListWithSelectedItems;
@@ -51,6 +55,7 @@ class AllocatedAccountsWithFilterDataState extends AllocatedAccountsState {
   final String? message;
   final List<ContactNumberEntity> contactNumberListEntity;
   final AllocatedAccountsStatus status;
+  final String? callId;
   final Key? key;
 
   AllocatedAccountsWithFilterDataState copyWith(
@@ -67,6 +72,7 @@ class AllocatedAccountsWithFilterDataState extends AllocatedAccountsState {
       String? message,
       List<ContactNumberEntity>? contactNumberListEntity,
       AllocatedAccountsStatus? status,
+      String? callId,
       Key? key}) {
     return AllocatedAccountsWithFilterDataState(
         listAccounts: listAccounts ?? this.listAccounts,
@@ -85,6 +91,7 @@ class AllocatedAccountsWithFilterDataState extends AllocatedAccountsState {
         contactNumberListEntity:
             contactNumberListEntity ?? this.contactNumberListEntity,
         status: status ?? this.status,
+        callId: callId ?? this.callId,
         key: key ?? this.key);
   }
 
@@ -103,6 +110,7 @@ class AllocatedAccountsWithFilterDataState extends AllocatedAccountsState {
         message,
         contactNumberListEntity,
         status,
+        callId,
         key
       ];
 }

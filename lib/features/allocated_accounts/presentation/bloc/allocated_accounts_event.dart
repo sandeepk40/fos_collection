@@ -56,3 +56,9 @@ class OnlineOfflineContactsCallEvent extends AllocatedAccountsEvent {
   @override
   List<Object> get props => [selectedContactNumber];
 }
+class OnlineCallStatusEvent extends AllocatedAccountsEvent {
+  final String callerId;
+  const OnlineCallStatusEvent({required this.callerId});
+  @override
+  List<Object> get props => [callerId];
+}

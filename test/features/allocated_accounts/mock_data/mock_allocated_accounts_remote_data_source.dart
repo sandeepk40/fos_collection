@@ -8,8 +8,10 @@ import "package:fos_collection/features/account_filter/domain/entities/category_
 import "package:fos_collection/features/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
 import "package:fos_collection/features/common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "package:fos_collection/features/common/account/data/datasource/remote/allocated_account_api.dart";
+import "package:fos_collection/features/common/account/data/datasource/remote/call_status_api.dart";
 import "package:fos_collection/features/common/account/data/datasource/remote/online_call_api.dart";
 import "package:fos_collection/features/common/account/data/model/allocated_account_resp_model.dart";
+import "package:fos_collection/features/common/account/data/model/call_status_resp_model.dart";
 import "package:fos_collection/features/common/account/data/model/online_call_model/online_call_request_model.dart";
 import "package:fos_collection/features/common/account/data/model/online_call_model/online_call_response_model.dart";
 import "package:mocktail/mocktail.dart";
@@ -43,6 +45,29 @@ final onlineCallResponse = json.decode(
 
 final failureResponse = json.decode(
     '''{"status":"failure","data":null,"errorCode":"400","errorResponse":{"code":"400","messages":[""]}}''');
+
+class MockCallStatusStartedApi extends Mock implements CallStatusApi {
+  @override
+  Future<CallStatusResponseModel> getCallStatus(String? callerId) async {
+    final CallStatusResponseModel response = CallStatusResponseModel(
+        status: "success",
+        data: CallStatusDetailsResponseModel(
+            callId: "123456", message: "test", status: "STARTED"));
+    return Future.value(response);
+  }
+}
+
+class MockCallStatusCompletedApi extends Mock implements CallStatusApi {
+  @override
+  Future<CallStatusResponseModel> getCallStatus(String? callerId) async {
+    final CallStatusResponseModel response = CallStatusResponseModel(
+        status: "success",
+        data: CallStatusDetailsResponseModel(
+            callId: "123456", message: "test", status: "COMPLETED"));
+
+    return Future.value(response);
+  }
+}
 
 class MockOnlineCallFailureApi extends Mock implements OnlineCallApi {
   @override
@@ -326,12 +351,13 @@ class MockAllocatedAccountNoResponseApi extends Mock
     return Future.value(value);
   }
 }
+
 class MockAllocatedAccountsActions extends Mock
     implements AllocatedAccountsActions {
   @override
   Future<void> onCardTap(String loanAccountNumber,
       List<ContactNumberEntity>? contactNumberList) async {
-      //return nothing
+    //return nothing
   }
   @override
   Future<void> onHelpDeskKebabMenuTap() async {

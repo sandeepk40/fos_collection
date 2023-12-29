@@ -43,11 +43,12 @@ class FilterRefreshEvent extends AllocatedAccountsEvent {}
 
 class DecideOnlineCallEvent extends AllocatedAccountsEvent {
   final List<ContactNumberEntity> contactNumberEntity;
-
-  const DecideOnlineCallEvent({required this.contactNumberEntity});
+  final String hpaNumber;
+  const DecideOnlineCallEvent(
+      {required this.contactNumberEntity, required this.hpaNumber});
 
   @override
-  List<Object> get props => [contactNumberEntity];
+  List<Object> get props => [contactNumberEntity, hpaNumber];
 }
 
 class OnlineOfflineContactsCallEvent extends AllocatedAccountsEvent {
@@ -55,4 +56,11 @@ class OnlineOfflineContactsCallEvent extends AllocatedAccountsEvent {
   const OnlineOfflineContactsCallEvent({required this.selectedContactNumber});
   @override
   List<Object> get props => [selectedContactNumber];
+}
+
+class OnlineCallStatusEvent extends AllocatedAccountsEvent {
+  final String callerId;
+  const OnlineCallStatusEvent({required this.callerId});
+  @override
+  List<Object> get props => [callerId];
 }

@@ -11,6 +11,7 @@ import "package:fos_collection/features/allocated_accounts/presentation/ui/alloc
 import "package:fos_collection/features/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
 import "package:fos_collection/features/allocated_accounts/presentation/ui/components/chip_filter_widget.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
+import "package:fos_collection/features/common/account/data/repository_imp/call_status_repository_impl.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
 import "package:fos_collection/features/helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "package:mocktail/mocktail.dart";
@@ -28,7 +29,8 @@ void main() {
   late AllocatedAccountsFiltersRemoteDataSource filterApi;
   late AllocatedAccountsFiltersRepositoryImpl filterRepositoryImpl;
   late MockAllocatedAccountsFiltersDbDataSource mockFiltersDbDataSource;
-
+  late MockCallStatusCompletedApi mockCallStatusCompletedApi;
+  late CallStatusRepositoryImpl callStatusRepositoryImpl;
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     registerFallbackValue(FakeRoute());
@@ -47,21 +49,26 @@ void main() {
     mockFiltersDbDataSource = MockAllocatedAccountsFiltersDbDataSource();
     filterRepositoryImpl = AllocatedAccountsFiltersRepositoryImpl(
         filterApi, mockFiltersDbDataSource);
+    mockCallStatusCompletedApi = MockCallStatusCompletedApi();
+    callStatusRepositoryImpl = CallStatusRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        callStatusInfoApi: mockCallStatusCompletedApi);
   });
   testWidgets("Allocated Accounts - Actions  Navigate to Account Details",
       (WidgetTester tester) async {
-        final mockObserver = MockNavigatorObserver();
+    final mockObserver = MockNavigatorObserver();
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
         accountListingRepo: accountsRepositoryImpl,
         filterRepositoryRepo: filterRepositoryImpl,
-        onlineCallRepo: onlineCallRepositoryImpl);
+        onlineCallRepo: onlineCallRepositoryImpl,
+        callStatusRepository: callStatusRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
         create: (_) => accountsBloc,
         child: AllocatedAccountsView(
             allocatedAccountsActions: allocatedAccountsActions),
       ),
-     // mockObserver: mockObserver,
+      // mockObserver: mockObserver,
     );
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
@@ -79,7 +86,8 @@ void main() {
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
         accountListingRepo: accountsRepositoryImpl,
         filterRepositoryRepo: filterRepositoryImpl,
-        onlineCallRepo: onlineCallRepositoryImpl);
+        onlineCallRepo: onlineCallRepositoryImpl,
+        callStatusRepository: callStatusRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
         create: (_) => accountsBloc,
@@ -104,7 +112,8 @@ void main() {
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
         accountListingRepo: accountsRepositoryImpl,
         filterRepositoryRepo: filterRepositoryImpl,
-        onlineCallRepo: onlineCallRepositoryImpl);
+        onlineCallRepo: onlineCallRepositoryImpl,
+        callStatusRepository: callStatusRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
         create: (_) => accountsBloc,
@@ -121,6 +130,6 @@ void main() {
     //Tap on Back
     //TODO allocatedAccountsActions.onBackTap(widget);
     // await tester.pumpAndSettle();
-   // expect(find.byType(AllocatedAccountsView), findsOneWidget);
+    // expect(find.byType(AllocatedAccountsView), findsOneWidget);
   });
 }

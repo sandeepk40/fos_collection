@@ -546,3 +546,4 @@ const String kAlphaNumericRegXText = "[0-9a-zA-Z]";
 const String kTotalOverDueAmountErrorMessage = "Total received amount cannot be lesser than total transaction amount";
 const String kTravelDebt = "Travel debt";
 const String kTravelDebtErrorMessage="Travel debit limit of ₹500 has exceeded";
+const String kStatusUnknown = "Status unknown";

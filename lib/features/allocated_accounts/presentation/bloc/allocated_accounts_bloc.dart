@@ -3,12 +3,14 @@ import "dart:io";
 import "package:equatable/equatable.dart";
 import "package:bloc/bloc.dart";
 import "package:flutter/cupertino.dart";
-import "package:fos_collection/features/common/account/data/model/online_call_model/online_call_response_model.dart";
-import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
+import "../../../common/account/data/datasource/remote/call_status_api.dart";
+import "../../../common/account/data/model/online_call_model/online_call_response_model.dart";
+import "../../../common/account/data/repository_imp/call_status_repository_impl.dart";
+import "../../../common/account/data/repository_imp/online_call_repository_impl.dart";
 import "package:url_launcher/url_launcher.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
-import '../../../../core/entity/contact_number_entity.dart';
+import "../../../../core/entity/contact_number_entity.dart";
 import "../../../account_filter/data/datasource/local/allocated_accounts_filters_db_datasource.dart";
 import "../../../account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
 import "../../../account_filter/data/repository_imp/allocated_accounts_filters_repository_impl.dart";
@@ -20,9 +22,11 @@ import "../../../common/account/data/datasource/remote/online_call_api.dart";
 import "../../../common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../common/account/domain/entities/allocated_account_request_entity.dart";
+import "../../../common/account/domain/entities/call_status_entity.dart";
 import "../../../common/account/domain/entities/filter_category_entity.dart";
 import "../../../common/account/domain/entities/search_filter_entity.dart";
 import "../../../common/account/domain/repositories/allocated_accounts_repository.dart";
+import "../../../common/account/domain/repositories/call_status_repository.dart";
 import "../../../common/account/domain/repositories/online_call_repository.dart";
 import "../../allocated_accounts_constants.dart";
 import "../../../../network/network_service.dart";
@@ -38,6 +42,7 @@ class AllocatedAccountsBloc
   late AllocatedAccountsFiltersRepository filterRepository;
   late OnlineCallRepository onlineCallRepository;
   late NetworkConnectivityInfo connectivityInfo;
+  late CallStatusRepository callStatusRepository;
 
   int currentPage = 1;
   int counter = 0;
@@ -55,6 +60,7 @@ class AllocatedAccountsBloc
       {AllocatedAccountsRepository? accountListingRepo,
       AllocatedAccountsFiltersRepository? filterRepositoryRepo,
       OnlineCallRepository? onlineCallRepo,
+      CallStatusRepository? callStatusRepository,
       NetworkConnectivityInfo? connectivityInfo})
       : super(AllocatedAccountsWithFilterDataState(
             status: AllocatedAccountsStatus.initial)) {
@@ -73,6 +79,11 @@ class AllocatedAccountsBloc
         AllocatedAccountsFiltersRepositoryImpl(
             AllocatedAccountsFiltersDataSourceImpl(),
             AllocatedAccountsFiltersDbDataSourceImpl());
+    this.callStatusRepository = callStatusRepository ??
+        CallStatusRepositoryImpl(
+            networkInfo: NetworkConnectivityInfo(),
+            callStatusInfoApi: CallStatusApi(CollectionNetworkClient().dio));
+
     on<GetAllocatedAccountsEvent>(_onFetchAllocatedAccountsWithFilter);
     on<LoadMoreAllocatedAccountsEvent>(_onFetchLoadMoreAllocatedAccounts);
     on<OnSearchWidgetTapEvent>(_onTapSearchIcon);
@@ -82,6 +93,7 @@ class AllocatedAccountsBloc
     on<FilterRefreshEvent>(_onFilterRefreshEvent);
     on<DecideOnlineCallEvent>(_selectContactsForCall);
     on<OnlineOfflineContactsCallEvent>(_selectOnlineOfflineCall);
+    on<OnlineCallStatusEvent>(_onCallStatusMethod);
   }
 
   FutureOr<void> _selectOnlineOfflineCall(OnlineOfflineContactsCallEvent event,
@@ -91,6 +103,8 @@ class AllocatedAccountsBloc
 
   FutureOr<void> _selectContactsForCall(DecideOnlineCallEvent event,
       Emitter<AllocatedAccountsWithFilterDataState> emit) async {
+    bool hasMultipleContactNumbers =
+        checkForNumberOfContacts(event.contactNumberEntity) > 1 ? true : false;
     if (checkForNumberOfContacts(event.contactNumberEntity) == 1) {
       var selectedValue;
       selectedValue = event.contactNumberEntity
@@ -106,6 +120,8 @@ class AllocatedAccountsBloc
         contactNumberListEntity.addAll(tempContactList);
         emit(state.copyWith(
             key: ValueKey(counter++),
+            hpaNumber: event.hpaNumber,
+            hasMultipleContactNumbers: hasMultipleContactNumbers,
             status: AllocatedAccountsStatus.contactListBottomSheet));
         return;
       }
@@ -119,10 +135,13 @@ class AllocatedAccountsBloc
       contactNumberListEntity.addAll(tempContactList);
       emit(state.copyWith(
           key: ValueKey(counter++),
+          hpaNumber: event.hpaNumber,
+          hasMultipleContactNumbers: hasMultipleContactNumbers,
           status: AllocatedAccountsStatus.contactListBottomSheet));
     } else {
       emit(state.copyWith(
           message: noContactDetailFound,
+          hpaNumber: event.hpaNumber,
           status: AllocatedAccountsStatus.noDataFound));
     }
   }
@@ -162,11 +181,40 @@ class AllocatedAccountsBloc
     if (result is Success<OnlineCallResponseModel>) {
       callResponseModel = result.data;
       emit(state.copyWith(
-          message: callResponseModel?.data?.success?.message ?? kCallPlaced,
-          status: AllocatedAccountsStatus.callApiSuccess));
+          callId: callResponseModel?.data?.callId,
+          message: callResponseModel?.data?.message ?? kCallPlaced,
+          status: AllocatedAccountsStatus.callStarted));
+      await getCallStatusApi(callResponseModel?.data?.callId, emit);
     } else if (result is Fail) {
       emit(state.copyWith(
           message: kFailedText, status: AllocatedAccountsStatus.callFailure));
+    }
+  }
+
+  FutureOr<void> _onCallStatusMethod(OnlineCallStatusEvent event,
+      Emitter<AllocatedAccountsWithFilterDataState> emit) async {
+    await getCallStatusApi(event.callerId, emit);
+  }
+
+  Future<void> getCallStatusApi(String? callerId,
+      Emitter<AllocatedAccountsWithFilterDataState> emit) async {
+    final Result<CallStatusEntity> result =
+        await callStatusRepository.getCallStatus(callerId: callerId);
+    if (result is Success<CallStatusEntity>) {
+      if (result.data.status == AllocatedAccountsConstants.kCallStarted) {
+        emit(state.copyWith(
+            message: result.data.message,
+            status: AllocatedAccountsStatus.callInProgress));
+      } else if (result.data.status ==
+          AllocatedAccountsConstants.kCallCompleted) {
+        emit(state.copyWith(
+            message: result.data.message,
+            status: AllocatedAccountsStatus.callCompleted));
+      }
+    } else if (result is Fail) {
+      emit(state.copyWith(
+          message: kFailedText,
+          status: AllocatedAccountsStatus.callStatusFailure));
     }
   }
 
@@ -197,8 +245,8 @@ class AllocatedAccountsBloc
       Emitter<AllocatedAccountsWithFilterDataState> emit) async {
     if (totalAllocatedAccounts != listAccounts.length) {
       emit(state.copyWith(
-          loadMore: !state.loadMore,
-         ));
+        loadMore: !state.loadMore,
+      ));
       currentPage = currentPage + 1;
       AllocatedAccountsReqEntity reqEntity = AllocatedAccountsReqEntity();
       reqEntity.filterSortAttributes = _getSelectedFilterData(filterMasterList);

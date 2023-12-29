@@ -12,6 +12,10 @@ enum AllocatedAccountsStatus {
   callFailure,
   noDataFound,
   failure,
+  callInProgress,
+  callStarted,
+  callCompleted,
+  callStatusFailure,
   none,
 }
 
@@ -23,21 +27,25 @@ abstract class AllocatedAccountsState extends Equatable {
 }
 
 class AllocatedAccountsWithFilterDataState extends AllocatedAccountsState {
-  const AllocatedAccountsWithFilterDataState(
-      {this.listAccounts = const [],
-      this.filterListWithSelectedItems = const [],
-      this.collectionStatusList = const [],
-      this.selectedFilterCount = 0,
-      this.searchFilterModel,
-      this.loadMore = false,
-      this.totalAllocatedAccounts = 0,
-      this.searchText = "",
-      this.contactNumber = "",
-      this.message = "",
-      this.isSearched = false,
-      this.contactNumberListEntity = const [],
-      this.status = AllocatedAccountsStatus.none,
-      this.key});
+  const AllocatedAccountsWithFilterDataState({
+    this.listAccounts = const [],
+    this.filterListWithSelectedItems = const [],
+    this.collectionStatusList = const [],
+    this.selectedFilterCount = 0,
+    this.searchFilterModel,
+    this.loadMore = false,
+    this.totalAllocatedAccounts = 0,
+    this.searchText = "",
+    this.contactNumber = "",
+    this.message = "",
+    this.isSearched = false,
+    this.contactNumberListEntity = const [],
+    this.status = AllocatedAccountsStatus.none,
+    this.callId = "",
+    this.key,
+    this.hasMultipleContactNumbers = false,
+    this.hpaNumber = "",
+  });
   final List<AllocatedAccountEntity> listAccounts;
   final List<CategoryEntity> filterListWithSelectedItems;
   final List<SubCategoryEntity> collectionStatusList;
@@ -51,7 +59,10 @@ class AllocatedAccountsWithFilterDataState extends AllocatedAccountsState {
   final String? message;
   final List<ContactNumberEntity> contactNumberListEntity;
   final AllocatedAccountsStatus status;
+  final String? callId;
   final Key? key;
+  final bool? hasMultipleContactNumbers;
+  final String? hpaNumber;
 
   AllocatedAccountsWithFilterDataState copyWith(
       {List<AllocatedAccountEntity>? listAccounts,
@@ -67,6 +78,9 @@ class AllocatedAccountsWithFilterDataState extends AllocatedAccountsState {
       String? message,
       List<ContactNumberEntity>? contactNumberListEntity,
       AllocatedAccountsStatus? status,
+      String? callId,
+      bool? hasMultipleContactNumbers,
+      String? hpaNumber,
       Key? key}) {
     return AllocatedAccountsWithFilterDataState(
         listAccounts: listAccounts ?? this.listAccounts,
@@ -85,6 +99,10 @@ class AllocatedAccountsWithFilterDataState extends AllocatedAccountsState {
         contactNumberListEntity:
             contactNumberListEntity ?? this.contactNumberListEntity,
         status: status ?? this.status,
+        callId: callId ?? this.callId,
+        hasMultipleContactNumbers:
+            hasMultipleContactNumbers ?? this.hasMultipleContactNumbers,
+        hpaNumber: hpaNumber ?? this.hpaNumber,
         key: key ?? this.key);
   }
 
@@ -103,6 +121,9 @@ class AllocatedAccountsWithFilterDataState extends AllocatedAccountsState {
         message,
         contactNumberListEntity,
         status,
+        callId,
+        hasMultipleContactNumbers,
+        hpaNumber,
         key
       ];
 }

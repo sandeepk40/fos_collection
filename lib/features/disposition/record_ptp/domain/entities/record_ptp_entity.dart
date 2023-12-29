@@ -245,9 +245,11 @@ class RecordPtpEntity with EquatableMixin {
       data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
     }
 
-    data["days"] = selectSubDispositionEntity?.autoFollowupDays ?? 0;
-    data["unpaid"] = selectSubDispositionEntity?.autoFollowupUnpaid ?? false;
-    data["monthend"] =
+    data["autoFollowupDays"] =
+        selectSubDispositionEntity?.autoFollowupDays ?? 0;
+    data["autoFollowupUnpaid"] =
+        selectSubDispositionEntity?.autoFollowupUnpaid ?? false;
+    data["autoFollowupMonthEnd"] =
         selectSubDispositionEntity?.autoFollowupMonthEnd ?? false;
 
     switch (whichCase) {

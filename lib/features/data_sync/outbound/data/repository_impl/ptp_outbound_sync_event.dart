@@ -2,7 +2,7 @@ import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 
 import "../../../../../core/constants/app_constants.dart";
-import "../../../../../core/utils/file_handler.dart";
+import '../../../../../core/utils/file_handler/file_handler.dart';
 import "../../../../../network/network_service.dart";
 import "../../../../disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "../../../../disposition/record_ptp/data/model/record_ptp_idempotent_res_model.dart";
@@ -13,18 +13,18 @@ import "../models/record_ptp_request_mapper.dart";
 import "../../domain/repository/outbound_sync_event.dart";
 
 class PtpOutboundSyncEventImpl implements PtpOutboundSyncEvent {
-  late RecordPtpApi _recordPtpApi;
+  late RecordPtpApi recordPtpApi;
   late OutboundSyncEventDBSource dbSource;
-  late FileHandler _fileHandler;
+  late FileHandler fileHandler;
 
-  PtpOutboundSyncEventImpl(
-      {RecordPtpApi? recordPtpApi, required this.dbSource, FileHandler? fileHandler}) {
-    _recordPtpApi = recordPtpApi ?? RecordPtpApi(CollectionNetworkClient().dio);
-    _fileHandler = fileHandler ?? FileHandler(fileSystem: FileSystem());
-  }
+  PtpOutboundSyncEventImpl({
+    required this.recordPtpApi,
+    required this.dbSource,
+    required this.fileHandler,
+  });
 
   @override
-  Future<void> execute({required String id}) async {
+  Future<bool> execute({required String id}) async {
     // await Future.delayed(const Duration(seconds: 5));
     var dbModel = dbSource.getPtpRecord(id: id);
     if (dbModel != null) {
@@ -35,7 +35,7 @@ class PtpOutboundSyncEventImpl implements PtpOutboundSyncEvent {
         idempotentId = idResult.data;
       }
       if (idempotentId == null) {
-        return;
+        return false;
       }
       final Result result =
           await _recordPtpRequest(idempotentId: idempotentId, dbModel: dbModel);
@@ -46,6 +46,7 @@ class PtpOutboundSyncEventImpl implements PtpOutboundSyncEvent {
           id: id,
           syncStatus: DatabaseConstants.completed,
         );
+        return true;
       } else if (result is Fail) {
         if (result.errorCode == "error") {
           // should be "error", not "interceptor error" or "ERROR"
@@ -57,12 +58,13 @@ class PtpOutboundSyncEventImpl implements PtpOutboundSyncEvent {
         }
       }
     }
+    return false;
   }
 
   Future<Result<int?>> _idempotentIdRequest() async {
     try {
       RecordPtpIdempotentIdResponseModel idempotentIdResponseModel =
-          await _recordPtpApi.createRecordPtpUniqueIdempotentId(
+          await recordPtpApi.createRecordPtpUniqueIdempotentId(
               requestType: "disposition");
       switch (checkResponseStatus(
           idempotentIdResponseModel.status?.toLowerCase() ?? "")) {
@@ -79,9 +81,10 @@ class PtpOutboundSyncEventImpl implements PtpOutboundSyncEvent {
   Future<Result<RecordPtpResponseModel>> _recordPtpRequest(
       {required int idempotentId, required RecordPtpDB dbModel}) async {
     // Database to entity model mapper
-    var requestBody = await RecordPtpRequestMapper(fileHandler: _fileHandler).toJson(dbModel: dbModel);
+    var requestBody = await RecordPtpRequestMapper(fileHandler: fileHandler)
+        .toJson(dbModel: dbModel);
     try {
-      RecordPtpResponseModel response = await _recordPtpApi.recordPtp(
+      RecordPtpResponseModel response = await recordPtpApi.recordPtp(
           idempotencyId: idempotentId, requestValues: requestBody);
       switch (checkResponseStatus(response.status?.toLowerCase() ?? "")) {
         case APIStatus.success:

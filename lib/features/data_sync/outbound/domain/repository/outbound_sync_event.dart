@@ -1,5 +1,5 @@
 abstract class OutboundSyncEvent {
-  Future<void> execute({required String id});
+  Future<bool> execute({required String id});
 }
 
 abstract class PtpOutboundSyncEvent implements OutboundSyncEvent {}

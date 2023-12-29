@@ -3,8 +3,8 @@ import "dart:ffi";
 import "package:realm/realm.dart";
 
 import "../../../../core/constants/app_strings.dart";
+import '../../../../core/utils/file_handler/file_handler.dart';
 import "../../../../core/utils/common_utils.dart";
-import "../../../../core/utils/file_handler.dart";
 import "../../../data_sync/outbound/data/models/collect_payment_db.dart";
 import "../../../data_sync/outbound/data/models/record_ptp_request_mapper.dart";
 import "../../domain/entities/collect_payment_entity.dart";
@@ -16,8 +16,8 @@ class CollectPaymentRequestMapper {
 
   // Not used in ptp -> addressVisitied, numberContacted
   // Value already getting in ptp -> paymentMode, mobileNumber
-  static String mobileNumberKey = "mobileNumber"; //TODO: Need to set the value
-  static String paymentMode = "paymentMode";
+  static String mobileNumberKey = "mobileNumber";
+  static String paymentModeKey = "paymentMode";
 
   static String transactionDetailsKey =
       "transactionDetails"; // transactionType, insuranceType, amountTobeCollected
@@ -55,7 +55,6 @@ class CollectPaymentRequestMapper {
     var collectPaymentMap = paymentEntity.recordPtpEntity.toJson();
     String selectSubDispositionType =
         paymentEntity.recordPtpEntity.selectSubDispositionEntity?.name ?? "";
-    collectPaymentMap[paymentMode] =paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name.toUpperCase();
 
     if (selectSubDispositionType == kCash) {
       collectPaymentMap[totalNoOfCoinsAndNotesKey] =
@@ -118,7 +117,7 @@ class CollectPaymentRequestMapper {
         paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType;
     collectPaymentMap[totalOverdueAmountKey] = CommonUtils.computeTotalOverDueAmount(paymentEntity.recordPtpEntity);
     collectPaymentMap[mobileNumberKey] = paymentEntity.contactNumber;
-    collectPaymentMap[paymentMode] = paymentEntity
+    collectPaymentMap[paymentModeKey] = paymentEntity
         .recordPtpEntity.selectSubDispositionEntity?.name
         .toUpperCase();
     return collectPaymentMap;
@@ -126,9 +125,8 @@ class CollectPaymentRequestMapper {
 
   Future<Map<String, dynamic>> toJsonFromOffline({
     required CollectPaymentDB dbModel,
-    required String receiptNo,
+    // required String receiptNo,
   }) async {
-    //TODO: Need to check implementation
     var recordPtpDB = dbModel.recordPtpDB;
     if (recordPtpDB == null) {
       return {};
@@ -212,8 +210,10 @@ class CollectPaymentRequestMapper {
       collectPaymentMap[totalTransactionAmountKey] =
           dbModel.totalTransactionAmount;
     }
-    collectPaymentMap[receiptNoKey] = receiptNo;
-
+    var receiptNo = int.tryParse(dbModel.receiptNo ?? "");
+    if (receiptNo != null) {
+      collectPaymentMap[receiptNoKey] = receiptNo;
+    }
     if (dbModel.loanAccountType != null) {
       collectPaymentMap[loanAccountTypeKey] = dbModel.loanAccountType;
     }
@@ -222,6 +222,9 @@ class CollectPaymentRequestMapper {
     }
     if (dbModel.mobileNumber != null) {
       collectPaymentMap[mobileNumberKey] = dbModel.mobileNumber;
+    }
+    if (dbModel.paymentMode != null) {
+      collectPaymentMap[paymentModeKey] = dbModel.paymentMode;
     }
     return collectPaymentMap;
   }
@@ -262,6 +265,8 @@ class CollectPaymentRequestMapper {
           collectPaymentMap[denominationDetailsKey]
                   as List<Map<String, dynamic>>? ??
               []),
+      paymentMode: collectPaymentMap[paymentModeKey] as String?,
+      receiptNo: (collectPaymentMap[receiptNoKey] as int?)?.toString() ?? null,
     );
   }
 
@@ -288,7 +293,7 @@ class CollectPaymentRequestMapper {
       denominationList.add(
         CollectPaymentDenominationDB(
           ObjectId(),
-          (map[valueKey] as double?) ?? 0,
+          (map[valueKey] as String?) ?? "0",
           (map[countKey] as int?) ?? 0,
           (map[amountKey] as double?) ?? 0,
         ),

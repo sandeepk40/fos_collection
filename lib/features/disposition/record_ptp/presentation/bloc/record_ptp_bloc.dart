@@ -1,5 +1,6 @@
 import "dart:async";
 import "package:bloc/bloc.dart";
+import "package:dls/assets/app_asset.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
 import "../../../../../core/constants/app_constants.dart";
@@ -42,18 +43,25 @@ part "record_ptp_event.dart";
 part "record_ptp_state.dart";
 
 class RecordPtpAlert {
-  final bool isSuccess;
+  final AppAsset? image;
   final String title;
   final String description;
+  final bool isPopToPrevious;
 
-  const RecordPtpAlert(
-      {required this.isSuccess,
-      required this.title,
-      required this.description});
+  const RecordPtpAlert({
+    required this.image,
+    required this.title,
+    required this.description,
+    this.isPopToPrevious = true,
+  });
 
   RecordPtpAlert copyWith() {
     return RecordPtpAlert(
-        isSuccess: isSuccess, title: title, description: description);
+      image: image,
+      title: title,
+      description: description,
+      isPopToPrevious: isPopToPrevious,
+    );
   }
 }
 
@@ -101,6 +109,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     on<RecordPtpFieldSubmitEvent>(_submitButtonClicked);
     on<RecordPtpGetLocationDetailsEvent>(_getLocationDetails);
     on<GetAllocatedAccountEvent>(_getAllocatedAccounts);
+    on<RecordPtpCollectPaymentProceedEvent>(_collectPaymentProceed);
     on<GetNetworkStatusEvent>(_getNetworkStatus);
   }
 
@@ -412,6 +421,37 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     _updateUIBasedOnFields(emit);
   }
 
+  FutureOr<void> _collectPaymentProceed(
+      RecordPtpCollectPaymentProceedEvent event,
+      Emitter<RecordPtpDataState> emit) async {
+    emit(state.copyWith(showLoader: true));
+    final Result offlineResult =
+        await recordPtpMomRepository.offlineRestriction();
+    if (offlineResult is Fail) {
+      var description = "";
+      if (offlineResult.errorCode == "ER001") {
+        description = kReceiptLimitExceededMsg.replaceAll(
+            "{1}", "${DispositionConfig.kFEsOfflineNoOfRecipeCollectionLimit}");
+      } else {
+        description = kCashLimitExceededMsg.replaceAll("{1}",
+            "${DispositionConfig.kFEsOfflineAmountCollectionLimitInChar}");
+      }
+      return emit(state.copyWith(
+        showLoader: false,
+        recordPtpMomAlert: RecordPtpAlert(
+          image: AppAsset.withdraw_prompt,
+          title: kLimitExceeded,
+          description: description,
+          isPopToPrevious: false,
+        ),
+      ));
+    }
+    return emit(state.copyWith(
+      showLoader: false,
+      collectPaymentScreenNavigation: true,
+    ));
+  }
+
   FutureOr<void> _submitButtonClicked(
       RecordPtpFieldSubmitEvent event, Emitter<RecordPtpDataState> emit) async {
     emit(state.copyWith(showLoader: true));
@@ -429,7 +469,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     emit(state.copyWith(
       showLoader: false,
       recordPtpMomAlert: RecordPtpAlert(
-          isSuccess: false,
+          image: AppAsset.document_failed,
           title: kPtpFailure,
           description: result.errorMessage ?? ""),
     ));
@@ -449,7 +489,9 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     emit(state.copyWith(
       showLoader: false,
       recordPtpMomAlert: RecordPtpAlert(
-          isSuccess: true, title: map[kTitle], description: map[kDesc]),
+          image: AppAsset.document_success,
+          title: map[kTitle],
+          description: map[kDesc]),
     ));
   }
 

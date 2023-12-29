@@ -134,6 +134,11 @@ class RecordPtpGetLocationDetailsEvent extends RecordPtpEvent {
   List<Object?> get props => [];
 }
 
+class RecordPtpCollectPaymentProceedEvent extends RecordPtpEvent {
+  @override
+  List<Object?> get props => [];
+}
+
 class GetNetworkStatusEvent extends RecordPtpEvent {
   @override
   List<Object?> get props => [];

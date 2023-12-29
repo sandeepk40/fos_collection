@@ -133,6 +133,20 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
           if (state.showMessage != null) {
             CommonUtils.showSnackBar(state.showMessage.toString(), context);
           }
+          if (state.collectPaymentScreenNavigation == true) {
+            RecordPtpEntity? recordPtpEntity =
+                context.read<RecordPtpBloc>().recordPtpMomEntity;
+            collectionGlobalNavigatorKey.currentState?.push(
+              MaterialPageRoute(
+                builder: (context) => BlocProvider(
+                  create: (context) => CollectPaymentBloc()
+                    ..add(InitialCollectPaymentEvent(
+                        recordPtpEntity: recordPtpEntity)),
+                  child: CollectPaymentScreen(),
+                ),
+              ),
+            );
+          }
         },
         builder: (context, state) {
           return Container(
@@ -308,21 +322,8 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                           );
                                         } else if (disposition ==
                                             kCollectPayment) {
-                                          collectionGlobalNavigatorKey
-                                              .currentState
-                                              ?.push(
-                                            MaterialPageRoute(
-                                              builder: (context) =>
-                                                  BlocProvider(
-                                                create: (context) =>
-                                                    CollectPaymentBloc()
-                                                      ..add(InitialCollectPaymentEvent(
-                                                          recordPtpEntity:
-                                                              recordPtpEntity)),
-                                                child: CollectPaymentScreen(),
-                                              ),
-                                            ),
-                                          );
+                                          context.read<RecordPtpBloc>().add(
+                                              RecordPtpCollectPaymentProceedEvent());
                                         }
                                         break;
                                       default:
@@ -367,9 +368,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
       builder: (BuildContext context) {
         return CustomDialogBoxWidget(
           key: ValueKey("k_DialogBoxWidget_OnSubmit"),
-          image: alert.isSuccess
-              ? AppAsset.document_success
-              : AppAsset.document_failed,
+          image: alert.image,
           title: alert.title,
           subTitle: RichText(
             textAlign: TextAlign.center,
@@ -382,12 +381,16 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
           primaryButtonTitle: getTranslated(context, "ok_text"),
           onPrimaryButtonClick: () {
             Navigator.of(context).pop();
-            collectionGlobalNavigatorKey.currentState?.pop();
+            if (alert.isPopToPrevious) {
+              collectionGlobalNavigatorKey.currentState?.pop();
+            }
           },
           isCloseButtonVisible: true,
           onCloseButtonClick: () {
             Navigator.of(context).pop();
-            collectionGlobalNavigatorKey.currentState?.pop();
+            if (alert.isPopToPrevious) {
+              collectionGlobalNavigatorKey.currentState?.pop();
+            }
           },
         );
       },

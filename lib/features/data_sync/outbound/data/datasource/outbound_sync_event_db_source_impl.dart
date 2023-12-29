@@ -1,7 +1,7 @@
 import "package:realm/realm.dart";
 
 import "../../../../../core/constants/app_constants.dart";
-import "../../../../../core/utils/file_handler.dart";
+import '../../../../../core/utils/file_handler/file_handler.dart';
 import "../models/collect_payment_db.dart";
 import "../models/collect_payment_receipt_no_db.dart";
 import "../models/outbound_sync_event_db.dart";
@@ -24,6 +24,8 @@ abstract class OutboundSyncEventDBSource {
   CollectPaymentDB? getCollectPayment({required String id});
 
   Future<bool> addCollectPayment({required CollectPaymentDB dbModel});
+
+  List<CollectPaymentDB> unSyncCollectPayments();
 
   // Future<bool> deleteCollectPayment({required CollectPaymentDB dbModel});
 
@@ -90,7 +92,6 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
   //   }
   // }
 
-
   // Future<bool> _deleteSyncEvent({required OutboundSyncEventDB dbModel}) async {
   //   try {
   //     await realm.writeAsync(() {
@@ -102,7 +103,7 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
   //   }
   // }
 
-    @override
+  @override
   List<OutboundSyncEventDB> getPendingSyncEvents() {
     return realm.query<OutboundSyncEventDB>(
         "syncStatus == \$0", [DatabaseConstants.created]).toList();
@@ -184,6 +185,20 @@ class OutboundSyncEventDBSourceImpl implements OutboundSyncEventDBSource {
     } catch (err) {
       return false;
     }
+  }
+
+  @override
+  List<CollectPaymentDB> unSyncCollectPayments() {
+    List<OutboundSyncEventDB> events = realm.query<OutboundSyncEventDB>(
+        r"syncStatus == $0", [DatabaseConstants.created]).toList();
+    List<CollectPaymentDB> collectPayments = [];
+    for (var event in events) {
+      var collectPayment = realm.find<CollectPaymentDB>(event.id);
+      if (collectPayment != null) {
+        collectPayments.add(collectPayment);
+      }
+    }
+    return collectPayments;
   }
 
   // @override

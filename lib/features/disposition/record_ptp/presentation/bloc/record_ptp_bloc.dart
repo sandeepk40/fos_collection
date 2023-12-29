@@ -101,6 +101,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     on<RecordPtpFieldSubmitEvent>(_submitButtonClicked);
     on<RecordPtpGetLocationDetailsEvent>(_getLocationDetails);
     on<GetAllocatedAccountEvent>(_getAllocatedAccounts);
+    on<GetNetworkStatusEvent>(_getNetworkStatus);
   }
 
   FutureOr<void> _getMasterData(
@@ -163,6 +164,14 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       key: stateKey ?? UniqueKey(),
       showMessage: message,
     ));
+  }
+
+  FutureOr<void> _getNetworkStatus(
+      GetNetworkStatusEvent event, Emitter<RecordPtpDataState> emit) async {
+    await NetworkConnectivityInfo().isConnected().then((value) {
+      recordPtpMomEntity.isOffline = !value;
+      emit(state.copyWith(isOffline: recordPtpMomEntity.isOffline));
+    });
   }
 
   FutureOr<void> _getAllocatedAccounts(
@@ -908,6 +917,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           ? _getAdddressText(recordPtpMomEntity.allocatedAccountEntity
               ?.addressEntity?[recordPtpMomEntity.selectedAddressIndex ?? -1])
           : "",
+      isOffline: recordPtpMomEntity.isOffline,
     );
   }
 }

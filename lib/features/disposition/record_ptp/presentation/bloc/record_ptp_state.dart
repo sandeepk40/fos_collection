@@ -50,6 +50,7 @@ class RecordPtpDataState extends Equatable {
     this.isCollectPaymentStatus,
     this.contactAddressText = "",
     this.contactNumberText = "",
+    this.isOffline,
   });
   final Key key;
   final RecordPtpStateStatus ptpMomState;
@@ -99,6 +100,7 @@ class RecordPtpDataState extends Equatable {
   bool? isCollectPaymentStatus;
   final String? contactNumberText;
   final String? contactAddressText;
+  final bool? isOffline;
 
   RecordPtpDataState copyWith({
     Key? key,
@@ -152,6 +154,7 @@ class RecordPtpDataState extends Equatable {
     bool? isCollectPaymentStatus,
     String? contactNumberText,
     String? contactAddressText,
+    bool? isOffline,
   }) {
     return RecordPtpDataState(
       key: key ?? this.key,
@@ -235,6 +238,7 @@ class RecordPtpDataState extends Equatable {
           isCollectPaymentStatus ?? this.isCollectPaymentStatus,
       contactAddressText: contactAddressText ?? this.contactAddressText,
       contactNumberText: contactNumberText ?? this.contactNumberText,
+      isOffline: isOffline ?? this.isOffline,
     );
   }
 
@@ -287,5 +291,6 @@ class RecordPtpDataState extends Equatable {
         isCollectPaymentStatus,
         contactNumberText,
         contactAddressText,
+        isOffline,
       ];
 }

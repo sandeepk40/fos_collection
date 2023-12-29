@@ -13,6 +13,7 @@ import "package:fos_collection/features/account_details/domain/entities/payment_
 import "package:fos_collection/features/account_details/domain/repositories/account_details_repository.dart";
 import "package:fos_collection/features/account_details/domain/repositories/payment_history_repository.dart";
 import "package:fos_collection/features/account_details/presentation/bloc/account_details_bloc.dart";
+import "package:fos_collection/features/common/account/domain/repositories/call_status_repository.dart";
 import "package:fos_collection/features/common/account/domain/repositories/online_call_repository.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/endpoints/common/error_response.dart";
@@ -30,12 +31,15 @@ class MockOnlineCallRepository extends Mock implements OnlineCallRepository {}
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {}
 
+class MockCallStatusRepository extends Mock implements CallStatusRepository {}
+
 void main() {
   late MockAccountDetailsRepository mockAccountDetailsRepository;
   late MockOnlineCallRepository mockOnlineCallRepository;
   late MockPaymentHistoryRepository mockPaymentHistoryRepository;
   late AccountDetailsBloc accountDetailsBloc;
   late AccountDetailsEntity accountDetailsEntity;
+  late MockCallStatusRepository mockCallStatusRepository;
 
   AccountDetailsRequestModel accountDetailsRequestModel =
       AccountDetailsRequestModel(hpaNumber: "12345");
@@ -210,10 +214,12 @@ void main() {
     mockAccountDetailsRepository = MockAccountDetailsRepository();
     mockPaymentHistoryRepository = MockPaymentHistoryRepository();
     mockOnlineCallRepository = MockOnlineCallRepository();
+    mockCallStatusRepository = MockCallStatusRepository();
     accountDetailsBloc = AccountDetailsBloc(
       accountDetailsRepo: mockAccountDetailsRepository,
       onlineCallRepo: mockOnlineCallRepository,
       paymentHistoryRepo: mockPaymentHistoryRepository,
+      callStatusRepository: mockCallStatusRepository,
     );
     accountDetailsEntity = getAccountDetails();
     accountDetailsEntity = accountDetailsEntity.copyWith(

@@ -8,7 +8,6 @@ import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:fos_collection/core/extensions/enum_extensions.dart";
 import "package:fos_collection/core/utils/common_utils.dart";
-import "package:fos_collection/features/account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
 import "package:fos_collection/features/account_filter/domain/entities/category_entity.dart";
 import "package:fos_collection/features/account_filter/domain/repositories/allocated_accounts_filters_repository.dart";
 import "package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart";
@@ -22,7 +21,6 @@ import "package:mocktail/mocktail.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
-import "package:storage/storage.dart";
 
 class MockAllocatedAccountsRepository extends Mock
     implements AllocatedAccountsRepository {}
@@ -574,7 +572,7 @@ void main() {
       // Act
       loggedInUserMobileNumber = "9112123434";
       allocatedAccountsBloc.add(DecideOnlineCallEvent(
-          contactNumberEntity: singleContactNumberEntity));
+          contactNumberEntity: singleContactNumberEntity,hpaNumber: "123456"));
       final expectedStates = [
         AllocatedAccountsWithFilterDataState(
             listAccounts: [],
@@ -634,7 +632,7 @@ void main() {
       // Act
       loggedInUserMobileNumber = "9112123434";
       allocatedAccountsBloc.add(DecideOnlineCallEvent(
-          contactNumberEntity: singleContactInvalidNumberEntity));
+          contactNumberEntity: singleContactInvalidNumberEntity,hpaNumber: "123456"));
       var contactListBottomSheetState = allocatedAccountsBloc.state.copyWith(
           key: ValueKey(allocatedAccountsBloc.counter),
           status: AllocatedAccountsStatus.contactListBottomSheet);
@@ -675,7 +673,7 @@ void main() {
       // Act
       loggedInUserMobileNumber = "";
       allocatedAccountsBloc.add(DecideOnlineCallEvent(
-          contactNumberEntity: singleContactNumberEntity));
+          contactNumberEntity: singleContactNumberEntity,hpaNumber: "12345"));
       final expectedStates = [
         AllocatedAccountsWithFilterDataState(
             listAccounts: [],
@@ -722,7 +720,7 @@ void main() {
       allocatedAccountsBloc.filterMasterList = filterList;
       // Act
       loggedInUserMobileNumber = "9112123434";
-      allocatedAccountsBloc.add(DecideOnlineCallEvent(contactNumberEntity: []));
+      allocatedAccountsBloc.add(DecideOnlineCallEvent(contactNumberEntity: [],hpaNumber: "12345"));
       final expectedStates = [
         AllocatedAccountsWithFilterDataState(
             listAccounts: [],
@@ -771,7 +769,7 @@ void main() {
       // Act
       loggedInUserMobileNumber = "9112123434";
       allocatedAccountsBloc.add(DecideOnlineCallEvent(
-          contactNumberEntity: multipleContactNumberEntity));
+          contactNumberEntity: multipleContactNumberEntity,hpaNumber: "123456"));
       var contactListBottomSheetState = allocatedAccountsBloc.state.copyWith(
           key: ValueKey(allocatedAccountsBloc.counter),
           status: AllocatedAccountsStatus.contactListBottomSheet);

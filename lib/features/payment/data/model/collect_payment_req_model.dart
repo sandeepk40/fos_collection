@@ -3,7 +3,7 @@ import "dart:ffi";
 import "package:realm/realm.dart";
 
 import "../../../../core/constants/app_strings.dart";
-import "../../../../core/utils/file_handler.dart";
+import '../../../../core/utils/file_handler/file_handler.dart';
 import "../../../data_sync/outbound/data/models/collect_payment_db.dart";
 import "../../../data_sync/outbound/data/models/record_ptp_request_mapper.dart";
 import "../../domain/entities/collect_payment_entity.dart";

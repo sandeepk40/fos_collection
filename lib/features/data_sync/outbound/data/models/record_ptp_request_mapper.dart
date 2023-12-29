@@ -2,7 +2,7 @@ import "package:image_picker/image_picker.dart";
 import "package:realm/realm.dart";
 
 import "../../../../../core/constants/app_constants.dart";
-import "../../../../../core/utils/file_handler.dart";
+import '../../../../../core/utils/file_handler/file_handler.dart';
 
 import "../../../../disposition/record_ptp/domain/entities/record_ptp_entity.dart";
 import "record_ptp_db.dart";
@@ -210,47 +210,4 @@ class RecordPtpRequestMapper {
     }
     return records;
   }
-
-/*
-  RecordPtpEntity recordPtpEntityFrom({required RecordPtpDB dbModel}) {
-    RecordPtpEntity entity = RecordPtpEntity();
-
-    entity.hpaNumberEntity = RecordPtpHpaSearchEntity(
-        hpaNumber: dbModel.hpaNo,
-        customerEmail: dbModel.customerEmail,
-        clusterId: dbModel.clusterId,
-        customerName: dbModel.customerName);
-
-    entity.selectModeOfContact = dbModel.contactMode ?? "";
-    entity.selectDispositionEntity = DispositionDataOfflineModelEntity(
-        dbModel.disposition, dbModel.actionCode);
-    entity.amount = dbModel.ptpAmount;
-    entity.date = DateTimeHelper.changeDateFormatRecordPtpDb(dbModel.date);
-    entity.time = dbModel.time;
-    entity.comments = dbModel.comments;
-
-    entity.selectAddressEntity = (dbModel.address?.isNotEmpty ?? false)
-        ? ContactAddressEntity(addressLine1: dbModel.address)
-        : null;
-
-    entity.selectContactEntity = (dbModel.contactNo?.isNotEmpty ?? false)
-        ? ContactNumberEntity(phoneNumber: dbModel.contactNo)
-        : null;
-
-    entity.selectPersonContactedEntity =
-        (dbModel.personContacted?.isNotEmpty ?? false)
-            ? ConfigurationsDataCommonEntity(dbModel.personContacted)
-            : null;
-
-    entity.selectedVehicleSeenOption = dbModel.isVehicleSeen == true
-        ? kYes
-        : (dbModel.isVehicleSeen == false ? kNo : null);
-
-    entity.selectVehicleWithEntity =
-        (dbModel.vehicleIsWith?.isNotEmpty ?? false)
-            ? ConfigurationsDataCommonEntity(dbModel.vehicleIsWith)
-            : null;
-    return entity;
-  }
-  */
 }

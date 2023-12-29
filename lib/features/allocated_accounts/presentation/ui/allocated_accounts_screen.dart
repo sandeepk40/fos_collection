@@ -63,7 +63,7 @@ class AllocatedAccountsView extends StatefulWidget {
 
 class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
   final ScrollController _scrollController = ScrollController();
-  late TimerService? timerService;
+  TimerService? timerService;
 
   @override
   void initState() {

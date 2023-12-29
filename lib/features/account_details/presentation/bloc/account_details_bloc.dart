@@ -10,6 +10,7 @@ import "../../../../core/constants/app_strings.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../../allocated_accounts/presentation/bloc/allocated_accounts_bloc.dart";
 import "../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
+import "../../../common/account/data/datasource/remote/call_status_api.dart";
 import "../../../common/account/data/datasource/remote/online_call_api.dart";
 import "../../../common/account/data/model/online_call_model/online_call_response_model.dart";
 import "../../../common/account/data/repository_imp/call_status_repository_impl.dart";
@@ -70,7 +71,9 @@ class AccountDetailsBloc
             paymentHistoryApi:
                 PaymentHistoryApi(CollectionNetworkClient().dio));
     this.callStatusRepository = callStatusRepository ??
-        CallStatusRepositoryImpl(networkInfo: NetworkConnectivityInfo());
+        CallStatusRepositoryImpl(
+            networkInfo: NetworkConnectivityInfo(),
+            callStatusInfoApi: CallStatusApi(CollectionNetworkClient().dio));
 
     on<GetInitialAccountDetailsEvent>(_getInitialAccountDetails);
     on<GetAccountDetailsEvent>(_getAccountDetails);

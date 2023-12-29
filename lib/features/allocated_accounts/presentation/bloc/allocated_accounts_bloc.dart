@@ -3,6 +3,7 @@ import "dart:io";
 import "package:equatable/equatable.dart";
 import "package:bloc/bloc.dart";
 import "package:flutter/cupertino.dart";
+import "../../../common/account/data/datasource/remote/call_status_api.dart";
 import "../../../common/account/data/model/online_call_model/online_call_response_model.dart";
 import "../../../common/account/data/repository_imp/call_status_repository_impl.dart";
 import "../../../common/account/data/repository_imp/online_call_repository_impl.dart";
@@ -79,7 +80,9 @@ class AllocatedAccountsBloc
             AllocatedAccountsFiltersDataSourceImpl(),
             AllocatedAccountsFiltersDbDataSourceImpl());
     this.callStatusRepository = callStatusRepository ??
-        CallStatusRepositoryImpl(networkInfo: NetworkConnectivityInfo());
+        CallStatusRepositoryImpl(
+            networkInfo: NetworkConnectivityInfo(),
+            callStatusInfoApi: CallStatusApi(CollectionNetworkClient().dio));
 
     on<GetAllocatedAccountsEvent>(_onFetchAllocatedAccountsWithFilter);
     on<LoadMoreAllocatedAccountsEvent>(_onFetchLoadMoreAllocatedAccounts);

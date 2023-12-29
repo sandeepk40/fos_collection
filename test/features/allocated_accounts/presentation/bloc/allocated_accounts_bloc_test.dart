@@ -14,6 +14,7 @@ import "package:fos_collection/features/allocated_accounts/allocated_accounts_co
 import "package:fos_collection/features/allocated_accounts/presentation/bloc/allocated_accounts_bloc.dart";
 import "package:fos_collection/features/common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "package:fos_collection/features/common/account/data/model/online_call_model/online_call_response_model.dart";
+import "package:fos_collection/features/common/account/data/repository_imp/call_status_repository_impl.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/account/domain/repositories/online_call_repository.dart";
@@ -21,6 +22,8 @@ import "package:mocktail/mocktail.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
+
+import "../../mock_data/mock_allocated_accounts_remote_data_source.dart";
 
 class MockAllocatedAccountsRepository extends Mock
     implements AllocatedAccountsRepository {}
@@ -42,6 +45,9 @@ late MockAllocatedAccountsFiltersRepository
     mockAllocatedAccountsFiltersRepository;
 late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
 late AllocatedAccountsBloc allocatedAccountsBloc;
+late MockCallStatusStartedApi mockCallStatusStartedApi;
+late MockCallStatusCompletedApi mockCallStatusCompletedApi;
+late CallStatusRepositoryImpl callStatusRepositoryImpl;
 List<SubCategoryEntity> subList = [SubCategoryEntity(name: "New Allocation")];
 
 void init() {
@@ -50,11 +56,16 @@ void init() {
   mockAllocatedAccountsFiltersRepository =
       MockAllocatedAccountsFiltersRepository();
   mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
+  mockCallStatusCompletedApi = MockCallStatusCompletedApi();
+  callStatusRepositoryImpl = CallStatusRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      callStatusInfoApi: mockCallStatusCompletedApi);
   allocatedAccountsBloc = AllocatedAccountsBloc(
       accountListingRepo: mockAllocatedAccountsRepository,
       filterRepositoryRepo: mockAllocatedAccountsFiltersRepository,
       onlineCallRepo: mockOnlineCallRepository,
-      connectivityInfo: mockNetworkConnectivityInfo);
+      connectivityInfo: mockNetworkConnectivityInfo,
+      callStatusRepository: callStatusRepositoryImpl);
   allocatedAccountsBloc.filterMasterList = [
     CategoryEntity(
         name: AllocatedAccountsConstants.CollectionStatusText,
@@ -572,7 +583,7 @@ void main() {
       // Act
       loggedInUserMobileNumber = "9112123434";
       allocatedAccountsBloc.add(DecideOnlineCallEvent(
-          contactNumberEntity: singleContactNumberEntity,hpaNumber: "123456"));
+          contactNumberEntity: singleContactNumberEntity, hpaNumber: "123456"));
       final expectedStates = [
         AllocatedAccountsWithFilterDataState(
             listAccounts: [],
@@ -632,7 +643,8 @@ void main() {
       // Act
       loggedInUserMobileNumber = "9112123434";
       allocatedAccountsBloc.add(DecideOnlineCallEvent(
-          contactNumberEntity: singleContactInvalidNumberEntity,hpaNumber: "123456"));
+          contactNumberEntity: singleContactInvalidNumberEntity,
+          hpaNumber: "123456"));
       var contactListBottomSheetState = allocatedAccountsBloc.state.copyWith(
           key: ValueKey(allocatedAccountsBloc.counter),
           status: AllocatedAccountsStatus.contactListBottomSheet);
@@ -673,7 +685,7 @@ void main() {
       // Act
       loggedInUserMobileNumber = "";
       allocatedAccountsBloc.add(DecideOnlineCallEvent(
-          contactNumberEntity: singleContactNumberEntity,hpaNumber: "12345"));
+          contactNumberEntity: singleContactNumberEntity, hpaNumber: "12345"));
       final expectedStates = [
         AllocatedAccountsWithFilterDataState(
             listAccounts: [],
@@ -720,7 +732,8 @@ void main() {
       allocatedAccountsBloc.filterMasterList = filterList;
       // Act
       loggedInUserMobileNumber = "9112123434";
-      allocatedAccountsBloc.add(DecideOnlineCallEvent(contactNumberEntity: [],hpaNumber: "12345"));
+      allocatedAccountsBloc.add(
+          DecideOnlineCallEvent(contactNumberEntity: [], hpaNumber: "12345"));
       final expectedStates = [
         AllocatedAccountsWithFilterDataState(
             listAccounts: [],
@@ -769,7 +782,8 @@ void main() {
       // Act
       loggedInUserMobileNumber = "9112123434";
       allocatedAccountsBloc.add(DecideOnlineCallEvent(
-          contactNumberEntity: multipleContactNumberEntity,hpaNumber: "123456"));
+          contactNumberEntity: multipleContactNumberEntity,
+          hpaNumber: "123456"));
       var contactListBottomSheetState = allocatedAccountsBloc.state.copyWith(
           key: ValueKey(allocatedAccountsBloc.counter),
           status: AllocatedAccountsStatus.contactListBottomSheet);

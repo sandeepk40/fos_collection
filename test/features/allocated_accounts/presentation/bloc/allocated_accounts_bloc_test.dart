@@ -58,7 +58,7 @@ void init() {
   mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
   mockCallStatusCompletedApi = MockCallStatusCompletedApi();
   callStatusRepositoryImpl = CallStatusRepositoryImpl(
-      networkInfo: MockNetworkConnectivityInfo(),
+      networkInfo: mockNetworkConnectivityInfo,
       callStatusInfoApi: mockCallStatusCompletedApi);
   allocatedAccountsBloc = AllocatedAccountsBloc(
       accountListingRepo: mockAllocatedAccountsRepository,
@@ -595,9 +595,9 @@ void main() {
             totalAllocatedAccounts: 0,
             isSearched: false,
             searchText: "",
-            callId:"12345",
-            message: "test",
-            status: AllocatedAccountsStatus.callStarted),
+            callId:"",
+            message: "",
+            status: AllocatedAccountsStatus.callFunctionLoading),
         AllocatedAccountsWithFilterDataState(
             listAccounts: [],
             filterListWithSelectedItems: [],
@@ -609,7 +609,19 @@ void main() {
             isSearched: false,
             searchText: "",
             message: kCallPlaced,
-            status: AllocatedAccountsStatus.callApiSuccess),
+            status: AllocatedAccountsStatus.callStarted),
+        AllocatedAccountsWithFilterDataState(
+            listAccounts: [],
+            filterListWithSelectedItems: [],
+            collectionStatusList: [],
+            selectedFilterCount: 0,
+            searchFilterModel: null,
+            loadMore: false,
+            totalAllocatedAccounts: 0,
+            isSearched: false,
+            searchText: "",
+            message: "test",
+            status: AllocatedAccountsStatus.callCompleted)
       ];
       expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
     });
@@ -646,7 +658,7 @@ void main() {
       loggedInUserMobileNumber = "9112123434";
       allocatedAccountsBloc.add(DecideOnlineCallEvent(
           contactNumberEntity: singleContactInvalidNumberEntity,
-          hpaNumber: "123456"));
+          hpaNumber: ""));
       var contactListBottomSheetState = allocatedAccountsBloc.state.copyWith(
           key: ValueKey(allocatedAccountsBloc.counter),
           status: AllocatedAccountsStatus.contactListBottomSheet);
@@ -735,7 +747,7 @@ void main() {
       // Act
       loggedInUserMobileNumber = "9112123434";
       allocatedAccountsBloc.add(
-          DecideOnlineCallEvent(contactNumberEntity: [], hpaNumber: "12345"));
+          DecideOnlineCallEvent(contactNumberEntity: [], hpaNumber: ""));
       final expectedStates = [
         AllocatedAccountsWithFilterDataState(
             listAccounts: [],
@@ -785,9 +797,10 @@ void main() {
       loggedInUserMobileNumber = "9112123434";
       allocatedAccountsBloc.add(DecideOnlineCallEvent(
           contactNumberEntity: multipleContactNumberEntity,
-          hpaNumber: "123456"));
+          hpaNumber: ""));
       var contactListBottomSheetState = allocatedAccountsBloc.state.copyWith(
           key: ValueKey(allocatedAccountsBloc.counter),
+          hasMultipleContactNumbers:true,
           status: AllocatedAccountsStatus.contactListBottomSheet);
       final expectedStates = [
         contactListBottomSheetState,
@@ -851,7 +864,7 @@ void main() {
             isSearched: false,
             searchText: "",
             message: kCallPlaced,
-            status: AllocatedAccountsStatus.callApiSuccess),
+            status: AllocatedAccountsStatus.callStarted),
       ];
       expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
     });

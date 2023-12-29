@@ -62,7 +62,7 @@ class AccountDetailsView extends StatefulWidget {
 class _AccountDetailsViewState extends State<AccountDetailsView> {
   bool showBackToTopButton = false;
   late ScrollController _scrollController;
-  late TimerService? timerService;
+  TimerService? timerService;
 
   @override
   void initState() {

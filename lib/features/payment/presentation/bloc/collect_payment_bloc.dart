@@ -339,6 +339,30 @@ class CollectPaymentBloc
           isDataValid = false;
           break;
         }
+        if (paymentEntity.transactionList![i].name == kTotalOverdueAmount &&
+            paymentEntity.transactionList![i].value <
+                CommonUtils.computeTotalOverDueAmount(
+                    paymentEntity.recordPtpEntity)) {
+          isDataValid = false;
+          paymentEntity.transactionList![i].transactionErrorMessage =
+              kTotalOverDueAmountErrorMessage;
+        } else if (paymentEntity.transactionList![i].name ==
+                kTotalOverdueAmount &&
+            paymentEntity.transactionList![i].value >=
+                CommonUtils.computeTotalOverDueAmount(
+                    paymentEntity.recordPtpEntity)) {
+          paymentEntity.transactionList![i].transactionErrorMessage = "";
+        }
+
+        if (paymentEntity.transactionList![i].name == kTravelDebt &&
+            paymentEntity.transactionList![i].value > 500) {
+          isDataValid = false;
+          paymentEntity.transactionList![i].transactionErrorMessage =
+              kTravelDebtErrorMessage;
+        } else if (paymentEntity.transactionList![i].name == kTravelDebt &&
+            paymentEntity.transactionList![i].value <= 500) {
+          paymentEntity.transactionList![i].transactionErrorMessage = "";
+        }
       }
     }
 

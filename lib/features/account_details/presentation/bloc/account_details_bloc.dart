@@ -162,7 +162,6 @@ class AccountDetailsBloc
       await launchUrl(parsedUrl);
       return;
     }
-    loggedInUserMobileNumber = "8074879695";
     if (loggedInUserMobileNumber!.isNotEmpty) {
       final result = await onlineCallRepository.requestOnlineCall(
           customerNumber: event.customerNumber,

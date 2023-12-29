@@ -595,7 +595,9 @@ void main() {
             totalAllocatedAccounts: 0,
             isSearched: false,
             searchText: "",
-            status: AllocatedAccountsStatus.callFunctionLoading),
+            callId:"12345",
+            message: "test",
+            status: AllocatedAccountsStatus.callStarted),
         AllocatedAccountsWithFilterDataState(
             listAccounts: [],
             filterListWithSelectedItems: [],

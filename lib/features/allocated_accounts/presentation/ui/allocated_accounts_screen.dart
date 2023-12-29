@@ -143,6 +143,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
 
   void _showCallInProgress(String message) {
     showDialog(
+      useRootNavigator: false,
       context: context,
       builder: (BuildContext context) {
         return DialogBoxWidget(
@@ -182,9 +183,11 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
         _showCallInProgress(AllocatedAccountsConstants.kCallInProgress);
       } else if (state.status == AllocatedAccountsStatus.callCompleted) {
         _stopTimer();
+        Navigator.pop(context);
         _naviagteToRecordPTP(state.hpaNumber ?? "");
       } else if (state.status == AllocatedAccountsStatus.callStatusFailure) {
         _stopTimer();
+        Navigator.pop(context);
         if (state.hasMultipleContactNumbers ?? false) {
           showContactListBottomSheet(context, state.contactNumberListEntity);
         } else {

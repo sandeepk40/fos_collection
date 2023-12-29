@@ -42,7 +42,7 @@ part "record_ptp_event.dart";
 
 part "record_ptp_state.dart";
 
-class RecordPtpAlert {
+class RecordPtpAlert extends Equatable{
   final AppAsset? image;
   final String title;
   final String description;
@@ -63,6 +63,9 @@ class RecordPtpAlert {
       isPopToPrevious: isPopToPrevious,
     );
   }
+
+  @override
+  List<Object?> get props => [image,title,description,isPopToPrevious];
 }
 
 class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
@@ -75,8 +78,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   RecordPtpEntity recordPtpMomEntity = RecordPtpEntity();
   PtpMomFieldError? fieldError;
   bool isSubmitEnable = false;
-  Key? stateKey;
   List<DateTime>? ptpDateList;
+  int counter=0;
 
   RecordPtpBloc({
     RecordPtpRepository? recordPtpMomRepository,
@@ -85,7 +88,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     AccountDetailsRepository? accountDetailsRepository,
     this.isHpaEnable = false,
     this.prefilledHpaNumber = "",
-  }) : super(RecordPtpDataState(key: UniqueKey())) {
+  }) : super(RecordPtpDataState(key: ValueKey(0))) {
     this.allocatedAccountsRepository = allocatedAccountsRepository ??
         AllocatedAccountsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
@@ -110,6 +113,11 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     on<RecordPtpGetLocationDetailsEvent>(_getLocationDetails);
     on<GetAllocatedAccountEvent>(_getAllocatedAccounts);
     on<RecordPtpCollectPaymentProceedEvent>(_collectPaymentProceed);
+  }
+
+  ValueKey uniqueValueKey(){
+    counter = counter+1;
+    return ValueKey(counter);
   }
 
   FutureOr<void> _getMasterData(
@@ -169,7 +177,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   void handleLocationPermissionFailure(String message) {
     emit(state.copyWith(
-      key: stateKey ?? UniqueKey(),
+      key: uniqueValueKey(),
       showMessage: message,
     ));
   }
@@ -216,14 +224,14 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       Fail failure, String searchedHpaNumber) {
     if (failure.errorCode == kNoHpaFound) {
       emit(RecordPtpDataState(
-        key: stateKey ?? UniqueKey(),
+        key: uniqueValueKey(),
         noRecordFound: true,
         searchedHpaNumber: searchedHpaNumber,
       ));
     } else {
       emit(state.copyWith(
         noRecordFound: false,
-        key: stateKey ?? UniqueKey(),
+        key: uniqueValueKey(),
         showMessage: failure.errorMessage,
         // showMessageCounter: (counter + 1),
       ));
@@ -428,6 +436,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             "${DispositionConfig.kFEsOfflineAmountCollectionLimitInChar}");
       }
       return emit(state.copyWith(
+        key: uniqueValueKey(),
         showLoader: false,
         recordPtpMomAlert: RecordPtpAlert(
           image: AppAsset.withdraw_prompt,
@@ -458,6 +467,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   void handleRecordPtpMomFailure(
       Emitter<RecordPtpDataState> emit, Fail result) {
     emit(state.copyWith(
+      key: uniqueValueKey(),
       showLoader: false,
       recordPtpMomAlert: RecordPtpAlert(
           image: AppAsset.document_failed,
@@ -478,6 +488,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
                 recordPtpMomEntity.date));
 
     emit(state.copyWith(
+      key: uniqueValueKey(),
       showLoader: false,
       recordPtpMomAlert: RecordPtpAlert(
           image: AppAsset.document_success,
@@ -883,7 +894,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   RecordPtpDataState getCurrentFieldState({bool isShowLoader = false}) {
     return RecordPtpDataState(
-      key: stateKey ?? UniqueKey(),
+      key: uniqueValueKey(),
       ptpMomState: RecordPtpStateStatus.updateField,
       modeOfContact: recordPtpMomEntity.modeOfContact,
       selectModeOfContact: recordPtpMomEntity.selectModeOfContact,

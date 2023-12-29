@@ -8,7 +8,10 @@ import "package:fos_collection/core/utils/date_time_helper.dart";
 import "package:fos_collection/features/account_details/data/model/account_details_request_model.dart";
 import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
 import 'package:fos_collection/core/entity/contact_number_entity.dart';
+import "package:fos_collection/features/account_details/domain/repositories/account_details_repository.dart";
 import "package:fos_collection/features/common/account/domain/entities/contact_address_entity.dart";
+import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
+import "package:fos_collection/features/common/ptp_disposition_constants.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import 'package:fos_collection/features/data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart';
@@ -32,10 +35,16 @@ class MockNetworkConnectivityInfo extends Mock
 class MockPTPMOMMasterDataRepository extends Mock
     implements PTPMOMMasterDataRepository {}
 
+class MockAllocatedAccountsRepository extends Mock implements AllocatedAccountsRepository{}
+
+class MockAccountDetailsRepository extends Mock implements AccountDetailsRepository{}
+
 void main() {
   late MockRecordPtpMomRepository mockRecordPtpMomRepository;
   late RecordPtpBloc recordPtpMomBloc;
   late MockPTPMOMMasterDataRepository mockPTPMOMMasterDataRepository;
+  late MockAllocatedAccountsRepository mockAllocatedAccountsRepository;
+  late MockAccountDetailsRepository mockAccountDetailsRepository;
 
   List<DispositionDataOfflineModelEntity> dispositionDataEntity = [];
   List<ConfigurationsDataCommonEntity> personContactedDataEntity = [];
@@ -106,13 +115,17 @@ void main() {
   List<ConfigurationsDataEntity>? configDataEntity = [];
   List<DateTime> ptpDateList = [];
 //TODO: We need to fix
-/*
+
   setUp(() {
     mockRecordPtpMomRepository = MockRecordPtpMomRepository();
     mockPTPMOMMasterDataRepository = MockPTPMOMMasterDataRepository();
+    mockAllocatedAccountsRepository = MockAllocatedAccountsRepository();
+    mockAccountDetailsRepository = MockAccountDetailsRepository();
     recordPtpMomBloc = RecordPtpBloc(
         recordPtpMomRepository: mockRecordPtpMomRepository,
-        masterDataRepositoryObj: mockPTPMOMMasterDataRepository);
+        masterDataRepositoryObj: mockPTPMOMMasterDataRepository,
+        accountDetailsRepository: mockAccountDetailsRepository,
+        allocatedAccountsRepository: mockAllocatedAccountsRepository);
     recordPtpMomBloc.recordPtpMomEntity = RecordPtpEntity();
     recordPtpMomBloc.recordPtpMomEntity.addressEntities = addressEntities;
     recordPtpMomBloc.recordPtpMomEntity.contactEntities = contactEntities;
@@ -140,7 +153,6 @@ void main() {
     recordPtpMomBloc.recordPtpMomEntity.selectedFIRImages = selectedFIRImages;
     recordPtpMomBloc.recordPtpMomEntity.personContactedEntities =
         personContactedDataEntity;
-    recordPtpMomBloc.stateKey = stateKey;
     recordPtpMomBloc.ptpDateList = ptpDateList;
   });
 
@@ -156,334 +168,335 @@ void main() {
     recordPtpMomBloc.recordPtpMomEntity.mentionText = mentionText;
   }
 
-  void prepareRequestModel() {
-    var recordPtpMomEntity = recordPtpMomBloc.recordPtpMomEntity;
-    recordPtpMomRequestModel = RecordPtpRequestModel(
-      hpaNo: recordPtpMomEntity.hpaNumberEntity?.hpaNumber ?? "",
-      contactMode: recordPtpMomEntity.selectModeOfContact.toString(),
-      disposition: recordPtpMomEntity.selectDispositionEntity?.name ?? "",
-      actionCode: recordPtpMomEntity.selectDispositionEntity?.actionCode ?? "",
-    );
-    RecordPtpWhichForm? whichCase = recordPtpMomEntity.whichFormCase();
-    switch (whichCase) {
-      case RecordPtpWhichForm.promiseToPayCall:
-        recordPtpMomRequestModel.ptpAmount = recordPtpMomEntity.amount?.toInt();
-        recordPtpMomRequestModel.ptpDate =
-            DateTimeHelper.changeDateFormatRecordPtp(recordPtpMomEntity.date);
-        recordPtpMomRequestModel.time = recordPtpMomEntity.time;
-        recordPtpMomRequestModel.address =
-            recordPtpMomEntity.selectAddressEntity?.address().toString();
-        recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
-        break;
-      case RecordPtpWhichForm.promiseToPayWalkInBranchCall:
-        recordPtpMomRequestModel.ptpAmount = recordPtpMomEntity.amount?.toInt();
-        recordPtpMomRequestModel.ptpDate =
-            DateTimeHelper.changeDateFormatRecordPtp(recordPtpMomEntity.date);
-        recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
-        break;
-      case RecordPtpWhichForm.followupCall:
-        recordPtpMomRequestModel.ptpDate =
-            DateTimeHelper.changeDateFormatRecordPtp(recordPtpMomEntity.date);
-        recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
-        recordPtpMomRequestModel.contactNo =
-            recordPtpMomEntity.selectContactEntity?.phoneNumber;
-        break;
-      case RecordPtpWhichForm.promiseToPayVisit:
-        recordPtpMomRequestModel.personContacted =
-            recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
-        recordPtpMomRequestModel.ptpAmount = recordPtpMomEntity.amount?.toInt();
-        recordPtpMomRequestModel.ptpDate =
-            DateTimeHelper.changeDateFormatRecordPtp(recordPtpMomEntity.date);
-        recordPtpMomRequestModel.time = recordPtpMomEntity.time;
-        recordPtpMomRequestModel.address =
-            recordPtpMomEntity.selectAddressEntity?.address().toString();
-        recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
-        recordPtpMomRequestModel.isVehicleSeen =
-            recordPtpMomEntity.selectedVehicleSeenOption == kYes ? true : false;
-        recordPtpMomRequestModel.vehicleIsWith =
-            recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
-        recordPtpMomRequestModel.vehicleImage =
-            CommonUtils.convertImagesToBase64(
-                recordPtpMomEntity.selectedVehicleImages);
-        break;
-      case RecordPtpWhichForm.promiseToPayWalkInBranchVisit:
-        recordPtpMomRequestModel.personContacted =
-            recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
-        recordPtpMomRequestModel.ptpAmount = recordPtpMomEntity.amount?.toInt();
-        recordPtpMomRequestModel.ptpDate =
-            DateTimeHelper.changeDateFormatRecordPtp(recordPtpMomEntity.date);
-        recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
-        recordPtpMomRequestModel.isVehicleSeen =
-            recordPtpMomEntity.selectedVehicleSeenOption == kYes ? true : false;
-        recordPtpMomRequestModel.vehicleIsWith =
-            recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
-        recordPtpMomRequestModel.vehicleImage =
-            CommonUtils.convertImagesToBase64(
-                recordPtpMomEntity.selectedVehicleImages);
-        break;
-      case RecordPtpWhichForm.followupVisit:
-        recordPtpMomRequestModel.personContacted =
-            recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
-        recordPtpMomRequestModel.address =
-            recordPtpMomEntity.selectAddressEntity?.address().toString();
-        recordPtpMomRequestModel.ptpDate =
-            DateTimeHelper.changeDateFormatRecordPtp(recordPtpMomEntity.date);
-        recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
-        recordPtpMomRequestModel.isVehicleSeen =
-            recordPtpMomEntity.selectedVehicleSeenOption == kYes ? true : false;
-        recordPtpMomRequestModel.vehicleIsWith =
-            recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
-        recordPtpMomRequestModel.vehicleImage =
-            CommonUtils.convertImagesToBase64(
-                recordPtpMomEntity.selectedVehicleImages);
-        break;
-      case RecordPtpWhichForm.willNotPayCall:
-        recordPtpMomRequestModel.subDisposition =
-            recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
-        recordPtpMomRequestModel.actionCode =
-            recordPtpMomEntity.selectSubDispositionEntity?.actionCode ?? "";
-        recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
-        break;
-      case RecordPtpWhichForm.willNotPayVisit:
-        recordPtpMomRequestModel.subDisposition =
-            recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
-        recordPtpMomRequestModel.actionCode =
-            recordPtpMomEntity.selectSubDispositionEntity?.actionCode ?? "";
-        recordPtpMomRequestModel.personContacted =
-            recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
-        recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
-        recordPtpMomRequestModel.isVehicleSeen =
-            recordPtpMomEntity.selectedVehicleSeenOption == kYes ? true : false;
-        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
-            kInsuranceClaimPending) {
-          recordPtpMomEntity.selectedInsuranceClaimFormOption == kYes
-              ? true
-              : false;
-          if (recordPtpMomEntity.selectedInsuranceClaimFormOption == kYes &&
-              recordPtpMomEntity.selectedInsuranceClaimFormImages.isNotEmpty) {
-            recordPtpMomRequestModel.insuranceClaimFormImage =
-                CommonUtils.convertImagesToBase64(
-                    recordPtpMomEntity.selectedInsuranceClaimFormImages);
-          }
-        }
-        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
-            kVehicleTheftStolen) {
-          recordPtpMomEntity.selectedHaveSeenFIROption == kYes ? true : false;
-          if (recordPtpMomEntity.selectedHaveSeenFIROption == kYes &&
-              recordPtpMomEntity.selectedFIRImages.isNotEmpty) {
-            recordPtpMomRequestModel.fir = CommonUtils.convertImagesToBase64(
-                recordPtpMomEntity.selectedFIRImages);
-          }
-        }
-        if (recordPtpMomEntity.selectedVehicleSeenOption == kYes &&
-            recordPtpMomEntity.selectedVehicleImages.isNotEmpty) {
-          recordPtpMomRequestModel.vehicleImage =
-              CommonUtils.convertImagesToBase64(
-                  recordPtpMomEntity.selectedVehicleImages);
-        }
-        recordPtpMomRequestModel.vehicleIsWith =
-            recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
-
-        break;
-      case RecordPtpWhichForm.canNotPayVisit:
-        recordPtpMomRequestModel.subDisposition =
-            recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
-        recordPtpMomRequestModel.actionCode =
-            recordPtpMomEntity.selectSubDispositionEntity?.actionCode ?? "";
-        recordPtpMomRequestModel.personContacted =
-            recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
-        recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
-        recordPtpMomRequestModel.isVehicleSeen =
-            recordPtpMomEntity.selectedVehicleSeenOption == kYes ? true : false;
-        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
-            kInsuranceClaimPending) {
-          recordPtpMomEntity.selectedInsuranceClaimFormOption == kYes
-              ? true
-              : false;
-          if (recordPtpMomEntity.selectedInsuranceClaimFormOption == kYes &&
-              recordPtpMomEntity.selectedInsuranceClaimFormImages.isNotEmpty) {
-            recordPtpMomRequestModel.insuranceClaimFormImage =
-                CommonUtils.convertImagesToBase64(
-                    recordPtpMomEntity.selectedInsuranceClaimFormImages);
-          }
-        }
-        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
-            kVehicleTheftStolen) {
-          recordPtpMomEntity.selectedHaveSeenFIROption == kYes ? true : false;
-          if (recordPtpMomEntity.selectedHaveSeenFIROption == kYes &&
-              recordPtpMomEntity.selectedFIRImages.isNotEmpty) {
-            recordPtpMomRequestModel.fir = CommonUtils.convertImagesToBase64(
-                recordPtpMomEntity.selectedFIRImages);
-          }
-        }
-        if (recordPtpMomEntity.selectedVehicleSeenOption == kYes) {
-          recordPtpMomRequestModel.vehicleImage =
-              CommonUtils.convertImagesToBase64(
-                  recordPtpMomEntity.selectedVehicleImages);
-          recordPtpMomRequestModel.vehicleIsWith =
-              recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
-        }
-        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
-            kCustomerExpired) {
-          if (recordPtpMomEntity.selectedDeathCertificateImages.isNotEmpty) {
-            recordPtpMomRequestModel.deathCertificateImage =
-                CommonUtils.convertImagesToBase64(
-                    recordPtpMomEntity.selectedDeathCertificateImages);
-          }
-        }
-        break;
-      case RecordPtpWhichForm.canNotPayCall:
-        recordPtpMomRequestModel.subDisposition =
-            recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
-        recordPtpMomRequestModel.actionCode =
-            recordPtpMomEntity.selectSubDispositionEntity?.actionCode ?? "";
-        recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
-        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
-            kCustomerExpired) {
-          if (recordPtpMomEntity.selectedDeathCertificateImages.isNotEmpty) {
-            recordPtpMomRequestModel.deathCertificateImage =
-                CommonUtils.convertImagesToBase64(
-                    recordPtpMomEntity.selectedDeathCertificateImages);
-          }
-        }
-        break;
-      case RecordPtpWhichForm.customerNonContactableCall:
-        recordPtpMomRequestModel.subDisposition =
-            recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
-        recordPtpMomRequestModel.actionCode =
-            recordPtpMomEntity.selectSubDispositionEntity?.actionCode ?? "";
-        recordPtpMomRequestModel.contactNo =
-            recordPtpMomEntity.selectContactEntity?.phoneNumber;
-        recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
-        break;
-      case RecordPtpWhichForm.customerNonContactableVisit:
-        recordPtpMomRequestModel.personContacted =
-            recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
-        recordPtpMomRequestModel.subDisposition =
-            recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
-        recordPtpMomRequestModel.actionCode =
-            recordPtpMomEntity.selectSubDispositionEntity?.actionCode ?? "";
-        recordPtpMomRequestModel.address =
-            recordPtpMomEntity.selectAddressEntity?.address().toString();
-        recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
-        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
-            kDoorLocked) {
-          recordPtpMomRequestModel.visitTypeProof =
-              recordPtpMomEntity.selectProofOfVisitEntity?.name ?? "";
-          if (recordPtpMomEntity.selectProofOfVisitEntity?.name == kOther) {
-            recordPtpMomRequestModel.mentionText =
-                recordPtpMomEntity.mentionText ?? "";
-          }
-          recordPtpMomRequestModel.imageProof =
-              CommonUtils.convertImagesToBase64(
-                  recordPtpMomEntity.selectedProofOfImages);
-          recordPtpMomRequestModel.isVehicleSeen =
-              recordPtpMomEntity.selectedVehicleSeenOption == kYes
-                  ? true
-                  : false;
-          if (recordPtpMomEntity.selectedVehicleSeenOption == kYes) {
-            recordPtpMomRequestModel.vehicleIsWith =
-                recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
-            recordPtpMomRequestModel.vehicleImage =
-                CommonUtils.convertImagesToBase64(
-                    recordPtpMomEntity.selectedVehicleImages);
-          }
-        }
-        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
-                kCustomerNotAvailableAddress ||
-            recordPtpMomEntity.selectSubDispositionEntity?.name ==
-                kCustomerOutOFStation ||
-            recordPtpMomEntity.selectSubDispositionEntity?.name ==
-                kCustomerNotTrackableAndVehicleTraceable) {
-          recordPtpMomRequestModel.isVehicleSeen =
-              recordPtpMomEntity.selectedVehicleSeenOption == kYes
-                  ? true
-                  : false;
-          if (recordPtpMomEntity.selectedVehicleSeenOption == kYes) {
-            recordPtpMomRequestModel.vehicleIsWith =
-                recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
-            recordPtpMomRequestModel.vehicleImage =
-                CommonUtils.convertImagesToBase64(
-                    recordPtpMomEntity.selectedVehicleImages);
-          }
-        }
-        break;
-      default:
-        break;
-    }
-  }
-
-  Map<String, dynamic> getDialogData(
-      String? dispositionName, DateTime? selectedDate) {
-    String? selectedDateString =
-        DateTimeHelper.changeDateFormatRecordPtpPopup(selectedDate);
-    Map<String, dynamic> dialogDetailsMap = {};
-    switch (dispositionName) {
-      case kPromiseToPay:
-        dialogDetailsMap = {
-          kTitle: kPtpSuccessMsgTitle,
-          kDesc: "PTP scheduled for\n$selectedDateString"
-        };
-        return dialogDetailsMap;
-      case kPromiseToPayBranch:
-        dialogDetailsMap = {
-          kTitle: kPtpBranchSuccessMsgTitle,
-          kDesc: "PTP scheduled for\n$selectedDateString"
-        };
-        return dialogDetailsMap;
-      case kFollowUp:
-        dialogDetailsMap = {
-          kTitle: kFollowUpSuccessMsgTitle,
-          kDesc: "Follow up scheduled for\n$selectedDateString"
-        };
-        return dialogDetailsMap;
-      case kCanNotPay:
-        dialogDetailsMap = {kTitle: kMomSuccessMsgTitle, kDesc: ""};
-        return dialogDetailsMap;
-      case kWillNotPay:
-        dialogDetailsMap = {kTitle: kMomSuccessMsgTitle, kDesc: ""};
-        return dialogDetailsMap;
-      case kCustomerNonContactble:
-        dialogDetailsMap = {kTitle: kMomSuccessMsgTitle, kDesc: ""};
-        return dialogDetailsMap;
-      default:
-        dialogDetailsMap = {kTitle: kMomSuccessMsgTitle, kDesc: ""};
-        return dialogDetailsMap;
-    }
-  }
-
-  void setDialogData({String? status = "", String? errorMessage = ""}) {
-    switch (status) {
-      case "success":
-        Map<String, dynamic> map = getDialogData(
-            recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity?.name,
-            recordPtpMomBloc.recordPtpMomEntity.date);
-        successRecordPtpMomAlert = RecordPtpAlert(
-            isSuccess: true, title: map[kTitle], description: map[kDesc]);
-        break;
-      case "failure":
-        failureRecordPtpMomAlert = RecordPtpAlert(
-            isSuccess: false,
-            title: kPtpFailure,
-            description: errorMessage ?? "");
-    }
-  }
-
-  List<DateTime> getPTPDateList() {
-    List<DateTime> datetimeValuesList = DateTimeHelper.getNextCalenderDays(
-        recordPtpMomBloc.recordPtpMomEntity.hpaNumberEntity?.lineOfBusiness ==
-                kBFE
-            ? kNextOneMonth
-            : kNextEightDays,
-        DateTime.now(),
-        recordPtpMomBloc.recordPtpMomEntity.hpaNumberEntity?.lineOfBusiness ==
-                kBFE
-            ? false
-            : true);
-    return datetimeValuesList;
-  }
+  // void prepareRequestModel() {
+  //   var recordPtpMomEntity = recordPtpMomBloc.recordPtpMomEntity;
+  //   recordPtpMomRequestModel = RecordPtpRequestModel(
+  //     hpaNo: recordPtpMomEntity.hpaNumberEntity?.hpaNumber ?? "",
+  //     contactMode: recordPtpMomEntity.selectModeOfContact.toString(),
+  //     disposition: recordPtpMomEntity.selectDispositionEntity?.name ?? "",
+  //     actionCode: recordPtpMomEntity.selectDispositionEntity?.actionCode ?? "",
+  //   );
+  //   RecordPtpWhichForm? whichCase = recordPtpMomEntity.whichFormCase();
+  //   switch (whichCase) {
+  //     case RecordPtpWhichForm.promiseToPayCall:
+  //       recordPtpMomRequestModel.ptpAmount = recordPtpMomEntity.amount?.toInt();
+  //       recordPtpMomRequestModel.ptpDate =
+  //           DateTimeHelper.changeDateFormatRecordPtp(recordPtpMomEntity.date);
+  //       recordPtpMomRequestModel.time = recordPtpMomEntity.time;
+  //       recordPtpMomRequestModel.address =
+  //           recordPtpMomEntity.selectAddressEntity?.address().toString();
+  //       recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
+  //       break;
+  //     case RecordPtpWhichForm.promiseToPayWalkInBranchCall:
+  //       recordPtpMomRequestModel.ptpAmount = recordPtpMomEntity.amount?.toInt();
+  //       recordPtpMomRequestModel.ptpDate =
+  //           DateTimeHelper.changeDateFormatRecordPtp(recordPtpMomEntity.date);
+  //       recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
+  //       break;
+  //     case RecordPtpWhichForm.followupCall:
+  //       recordPtpMomRequestModel.ptpDate =
+  //           DateTimeHelper.changeDateFormatRecordPtp(recordPtpMomEntity.date);
+  //       recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
+  //       recordPtpMomRequestModel.contactNo =
+  //           recordPtpMomEntity.selectContactEntity?.phoneNumber;
+  //       break;
+  //     case RecordPtpWhichForm.promiseToPayVisit:
+  //       recordPtpMomRequestModel.personContacted =
+  //           recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
+  //       recordPtpMomRequestModel.ptpAmount = recordPtpMomEntity.amount?.toInt();
+  //       recordPtpMomRequestModel.ptpDate =
+  //           DateTimeHelper.changeDateFormatRecordPtp(recordPtpMomEntity.date);
+  //       recordPtpMomRequestModel.time = recordPtpMomEntity.time;
+  //       recordPtpMomRequestModel.address =
+  //           recordPtpMomEntity.selectAddressEntity?.address().toString();
+  //       recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
+  //       recordPtpMomRequestModel.isVehicleSeen =
+  //           recordPtpMomEntity.selectedVehicleSeenOption == kYes ? true : false;
+  //       recordPtpMomRequestModel.vehicleIsWith =
+  //           recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
+  //       recordPtpMomRequestModel.vehicleImage =
+  //           CommonUtils.convertImagesToBase64(
+  //               recordPtpMomEntity.selectedVehicleImages);
+  //       break;
+  //     case RecordPtpWhichForm.promiseToPayWalkInBranchVisit:
+  //       recordPtpMomRequestModel.personContacted =
+  //           recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
+  //       recordPtpMomRequestModel.ptpAmount = recordPtpMomEntity.amount?.toInt();
+  //       recordPtpMomRequestModel.ptpDate =
+  //           DateTimeHelper.changeDateFormatRecordPtp(recordPtpMomEntity.date);
+  //       recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
+  //       recordPtpMomRequestModel.isVehicleSeen =
+  //           recordPtpMomEntity.selectedVehicleSeenOption == kYes ? true : false;
+  //       recordPtpMomRequestModel.vehicleIsWith =
+  //           recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
+  //       recordPtpMomRequestModel.vehicleImage =
+  //           CommonUtils.convertImagesToBase64(
+  //               recordPtpMomEntity.selectedVehicleImages);
+  //       break;
+  //     case RecordPtpWhichForm.followupVisit:
+  //       recordPtpMomRequestModel.personContacted =
+  //           recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
+  //       recordPtpMomRequestModel.address =
+  //           recordPtpMomEntity.selectAddressEntity?.address().toString();
+  //       recordPtpMomRequestModel.ptpDate =
+  //           DateTimeHelper.changeDateFormatRecordPtp(recordPtpMomEntity.date);
+  //       recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
+  //       recordPtpMomRequestModel.isVehicleSeen =
+  //           recordPtpMomEntity.selectedVehicleSeenOption == kYes ? true : false;
+  //       recordPtpMomRequestModel.vehicleIsWith =
+  //           recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
+  //       recordPtpMomRequestModel.vehicleImage =
+  //           CommonUtils.convertImagesToBase64(
+  //               recordPtpMomEntity.selectedVehicleImages);
+  //       break;
+  //     case RecordPtpWhichForm.willNotPayCall:
+  //       recordPtpMomRequestModel.subDisposition =
+  //           recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
+  //       recordPtpMomRequestModel.actionCode =
+  //           recordPtpMomEntity.selectSubDispositionEntity?.actionCode ?? "";
+  //       recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
+  //       break;
+  //     case RecordPtpWhichForm.willNotPayVisit:
+  //       recordPtpMomRequestModel.subDisposition =
+  //           recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
+  //       recordPtpMomRequestModel.actionCode =
+  //           recordPtpMomEntity.selectSubDispositionEntity?.actionCode ?? "";
+  //       recordPtpMomRequestModel.personContacted =
+  //           recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
+  //       recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
+  //       recordPtpMomRequestModel.isVehicleSeen =
+  //           recordPtpMomEntity.selectedVehicleSeenOption == kYes ? true : false;
+  //       if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+  //           kInsuranceClaimPending) {
+  //         recordPtpMomEntity.selectedInsuranceClaimFormOption == kYes
+  //             ? true
+  //             : false;
+  //         if (recordPtpMomEntity.selectedInsuranceClaimFormOption == kYes &&
+  //             recordPtpMomEntity.selectedInsuranceClaimFormImages.isNotEmpty) {
+  //           recordPtpMomRequestModel.insuranceClaimFormImage =
+  //               CommonUtils.convertImagesToBase64(
+  //                   recordPtpMomEntity.selectedInsuranceClaimFormImages);
+  //         }
+  //       }
+  //       if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+  //           kVehicleTheftStolen) {
+  //         recordPtpMomEntity.selectedHaveSeenFIROption == kYes ? true : false;
+  //         if (recordPtpMomEntity.selectedHaveSeenFIROption == kYes &&
+  //             recordPtpMomEntity.selectedFIRImages.isNotEmpty) {
+  //           recordPtpMomRequestModel.fir = CommonUtils.convertImagesToBase64(
+  //               recordPtpMomEntity.selectedFIRImages);
+  //         }
+  //       }
+  //       if (recordPtpMomEntity.selectedVehicleSeenOption == kYes &&
+  //           recordPtpMomEntity.selectedVehicleImages.isNotEmpty) {
+  //         recordPtpMomRequestModel.vehicleImage =
+  //             CommonUtils.convertImagesToBase64(
+  //                 recordPtpMomEntity.selectedVehicleImages);
+  //       }
+  //       recordPtpMomRequestModel.vehicleIsWith =
+  //           recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
+  //
+  //       break;
+  //     case RecordPtpWhichForm.canNotPayVisit:
+  //       recordPtpMomRequestModel.subDisposition =
+  //           recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
+  //       recordPtpMomRequestModel.actionCode =
+  //           recordPtpMomEntity.selectSubDispositionEntity?.actionCode ?? "";
+  //       recordPtpMomRequestModel.personContacted =
+  //           recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
+  //       recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
+  //       recordPtpMomRequestModel.isVehicleSeen =
+  //           recordPtpMomEntity.selectedVehicleSeenOption == kYes ? true : false;
+  //       if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+  //           kInsuranceClaimPending) {
+  //         recordPtpMomEntity.selectedInsuranceClaimFormOption == kYes
+  //             ? true
+  //             : false;
+  //         if (recordPtpMomEntity.selectedInsuranceClaimFormOption == kYes &&
+  //             recordPtpMomEntity.selectedInsuranceClaimFormImages.isNotEmpty) {
+  //           recordPtpMomRequestModel.insuranceClaimFormImage =
+  //               CommonUtils.convertImagesToBase64(
+  //                   recordPtpMomEntity.selectedInsuranceClaimFormImages);
+  //         }
+  //       }
+  //       if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+  //           kVehicleTheftStolen) {
+  //         recordPtpMomEntity.selectedHaveSeenFIROption == kYes ? true : false;
+  //         if (recordPtpMomEntity.selectedHaveSeenFIROption == kYes &&
+  //             recordPtpMomEntity.selectedFIRImages.isNotEmpty) {
+  //           recordPtpMomRequestModel.fir = CommonUtils.convertImagesToBase64(
+  //               recordPtpMomEntity.selectedFIRImages);
+  //         }
+  //       }
+  //       if (recordPtpMomEntity.selectedVehicleSeenOption == kYes) {
+  //         recordPtpMomRequestModel.vehicleImage =
+  //             CommonUtils.convertImagesToBase64(
+  //                 recordPtpMomEntity.selectedVehicleImages);
+  //         recordPtpMomRequestModel.vehicleIsWith =
+  //             recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
+  //       }
+  //       if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+  //           kCustomerExpired) {
+  //         if (recordPtpMomEntity.selectedDeathCertificateImages.isNotEmpty) {
+  //           recordPtpMomRequestModel.deathCertificateImage =
+  //               CommonUtils.convertImagesToBase64(
+  //                   recordPtpMomEntity.selectedDeathCertificateImages);
+  //         }
+  //       }
+  //       break;
+  //     case RecordPtpWhichForm.canNotPayCall:
+  //       recordPtpMomRequestModel.subDisposition =
+  //           recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
+  //       recordPtpMomRequestModel.actionCode =
+  //           recordPtpMomEntity.selectSubDispositionEntity?.actionCode ?? "";
+  //       recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
+  //       if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+  //           kCustomerExpired) {
+  //         if (recordPtpMomEntity.selectedDeathCertificateImages.isNotEmpty) {
+  //           recordPtpMomRequestModel.deathCertificateImage =
+  //               CommonUtils.convertImagesToBase64(
+  //                   recordPtpMomEntity.selectedDeathCertificateImages);
+  //         }
+  //       }
+  //       break;
+  //     case RecordPtpWhichForm.customerNonContactableCall:
+  //       recordPtpMomRequestModel.subDisposition =
+  //           recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
+  //       recordPtpMomRequestModel.actionCode =
+  //           recordPtpMomEntity.selectSubDispositionEntity?.actionCode ?? "";
+  //       recordPtpMomRequestModel.contactNo =
+  //           recordPtpMomEntity.selectContactEntity?.phoneNumber;
+  //       recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
+  //       break;
+  //     case RecordPtpWhichForm.customerNonContactableVisit:
+  //       recordPtpMomRequestModel.personContacted =
+  //           recordPtpMomEntity.selectPersonContactedEntity?.name ?? "";
+  //       recordPtpMomRequestModel.subDisposition =
+  //           recordPtpMomEntity.selectSubDispositionEntity?.name ?? "";
+  //       recordPtpMomRequestModel.actionCode =
+  //           recordPtpMomEntity.selectSubDispositionEntity?.actionCode ?? "";
+  //       recordPtpMomRequestModel.address =
+  //           recordPtpMomEntity.selectAddressEntity?.address().toString();
+  //       recordPtpMomRequestModel.comments = recordPtpMomEntity.comments ?? "";
+  //       if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+  //           kDoorLocked) {
+  //         recordPtpMomRequestModel.visitTypeProof =
+  //             recordPtpMomEntity.selectProofOfVisitEntity?.name ?? "";
+  //         if (recordPtpMomEntity.selectProofOfVisitEntity?.name == kOther) {
+  //           recordPtpMomRequestModel.mentionText =
+  //               recordPtpMomEntity.mentionText ?? "";
+  //         }
+  //         recordPtpMomRequestModel.imageProof =
+  //             CommonUtils.convertImagesToBase64(
+  //                 recordPtpMomEntity.selectedProofOfImages);
+  //         recordPtpMomRequestModel.isVehicleSeen =
+  //             recordPtpMomEntity.selectedVehicleSeenOption == kYes
+  //                 ? true
+  //                 : false;
+  //         if (recordPtpMomEntity.selectedVehicleSeenOption == kYes) {
+  //           recordPtpMomRequestModel.vehicleIsWith =
+  //               recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
+  //           recordPtpMomRequestModel.vehicleImage =
+  //               CommonUtils.convertImagesToBase64(
+  //                   recordPtpMomEntity.selectedVehicleImages);
+  //         }
+  //       }
+  //       if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+  //               kCustomerNotAvailableAddress ||
+  //           recordPtpMomEntity.selectSubDispositionEntity?.name ==
+  //               kCustomerOutOFStation ||
+  //           recordPtpMomEntity.selectSubDispositionEntity?.name ==
+  //               kCustomerNotTrackableAndVehicleTraceable) {
+  //         recordPtpMomRequestModel.isVehicleSeen =
+  //             recordPtpMomEntity.selectedVehicleSeenOption == kYes
+  //                 ? true
+  //                 : false;
+  //         if (recordPtpMomEntity.selectedVehicleSeenOption == kYes) {
+  //           recordPtpMomRequestModel.vehicleIsWith =
+  //               recordPtpMomEntity.selectVehicleWithEntity?.name ?? "";
+  //           recordPtpMomRequestModel.vehicleImage =
+  //               CommonUtils.convertImagesToBase64(
+  //                   recordPtpMomEntity.selectedVehicleImages);
+  //         }
+  //       }
+  //       break;
+  //     default:
+  //       break;
+  //   }
+  // }
+  //
+  // Map<String, dynamic> getDialogData(
+  //     String? dispositionName, DateTime? selectedDate) {
+  //   String? selectedDateString =
+  //       DateTimeHelper.changeDateFormatRecordPtpPopup(selectedDate);
+  //   Map<String, dynamic> dialogDetailsMap = {};
+  //   switch (dispositionName) {
+  //     case kPromiseToPay:
+  //       dialogDetailsMap = {
+  //         kTitle: kPtpSuccessMsgTitle,
+  //         kDesc: "PTP scheduled for\n$selectedDateString"
+  //       };
+  //       return dialogDetailsMap;
+  //     case kPromiseToPayBranch:
+  //       dialogDetailsMap = {
+  //         kTitle: kPtpBranchSuccessMsgTitle,
+  //         kDesc: "PTP scheduled for\n$selectedDateString"
+  //       };
+  //       return dialogDetailsMap;
+  //     case kFollowUp:
+  //       dialogDetailsMap = {
+  //         kTitle: kFollowUpSuccessMsgTitle,
+  //         kDesc: "Follow up scheduled for\n$selectedDateString"
+  //       };
+  //       return dialogDetailsMap;
+  //     case kCanNotPay:
+  //       dialogDetailsMap = {kTitle: kMomSuccessMsgTitle, kDesc: ""};
+  //       return dialogDetailsMap;
+  //     case kWillNotPay:
+  //       dialogDetailsMap = {kTitle: kMomSuccessMsgTitle, kDesc: ""};
+  //       return dialogDetailsMap;
+  //     case kCustomerNonContactble:
+  //       dialogDetailsMap = {kTitle: kMomSuccessMsgTitle, kDesc: ""};
+  //       return dialogDetailsMap;
+  //     default:
+  //       dialogDetailsMap = {kTitle: kMomSuccessMsgTitle, kDesc: ""};
+  //       return dialogDetailsMap;
+  //   }
+  // }
+  //
+  // void setDialogData({String? status = "", String? errorMessage = ""}) {
+  //   switch (status) {
+  //     case "success":
+  //       Map<String, dynamic> map = getDialogData(
+  //           recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity?.name,
+  //           recordPtpMomBloc.recordPtpMomEntity.date);
+  //       successRecordPtpMomAlert = RecordPtpAlert(
+  //           isSuccess: true, title: map[kTitle], description: map[kDesc]);
+  //       break;
+  //     case "failure":
+  //       failureRecordPtpMomAlert = RecordPtpAlert(
+  //           isSuccess: false,
+  //           title: kPtpFailure,
+  //           description: errorMessage ?? "");
+  //   }
+  // }
+  //
+  // List<DateTime> getPTPDateList() {
+  //   List<DateTime> datetimeValuesList = DateTimeHelper.getNextCalenderDays(
+  //       recordPtpMomBloc.recordPtpMomEntity.hpaNumberEntity?.lineOfBusiness ==
+  //               kBFE
+  //           ? kNextOneMonth
+  //           : kNextEightDays,
+  //       DateTime.now(),
+  //       recordPtpMomBloc.recordPtpMomEntity.hpaNumberEntity?.lineOfBusiness ==
+  //               kBFE
+  //           ? false
+  //           : true);
+  //   return datetimeValuesList;
+  // }
 
   group("RecordPtpMomBloc", () {
+    /*
     // test(
     //     "verify emit RecordPtpDataState when RecordPtpMasterDataEvent is added",
     //     () async {
@@ -925,7 +938,7 @@ void main() {
     });
 
     //TODO: We need to fix
-    /*
+    *//*
     test(
         "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as address", () async {
@@ -957,10 +970,10 @@ void main() {
             selectedFIRImages: selectedFIRImages),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
-    });*/
+    });
 
     //TODO: We need to fix
-    /*
+
     test(
         "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as contact", () async {
@@ -992,7 +1005,7 @@ void main() {
             selectedFIRImages: selectedFIRImages),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
-    });*/
+    });
 
     test(
         "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
@@ -3927,6 +3940,89 @@ void main() {
         ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    });*/
+
+    test(
+        "emit RecordPtpDataState when RecordPtpCollectPaymentProceedEvent is added "
+            "offlineRestriction with success", () async {
+
+      when(()=>mockRecordPtpMomRepository.offlineRestriction())
+          .thenAnswer((_) => Future.value(Success(null)));
+      recordPtpMomBloc.add(RecordPtpCollectPaymentProceedEvent());
+      var loadingState = recordPtpMomBloc.state.copyWith(
+        showLoader: true
+      );
+
+      var successState = recordPtpMomBloc.state.copyWith(
+        key: ValueKey(0),
+        showLoader: false,
+        collectPaymentScreenNavigation: true,
+      );
+      final expectedStates = [
+        loadingState,
+        successState
+      ];
+      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
-  });*/
+
+    test(
+        "emit RecordPtpDataState when RecordPtpCollectPaymentProceedEvent is added "
+            "offlineRestriction with failure"
+            "exceeds OfflineNoOfRecipeCollectionLimit", () async {
+
+      when(()=>mockRecordPtpMomRepository.offlineRestriction())
+          .thenAnswer((_) => Future.value(Fail(ErrorResponse("ER001", []))));
+      recordPtpMomBloc.add(RecordPtpCollectPaymentProceedEvent());
+      var loadingState = recordPtpMomBloc.state.copyWith(
+          showLoader: true
+      );
+      var description= kReceiptLimitExceededMsg.replaceAll(
+          "{1}", "${DispositionConfig.kFEsOfflineNoOfRecipeCollectionLimit}");
+
+      var failureState = recordPtpMomBloc.state.copyWith(
+          showLoader: false,
+          recordPtpMomAlert: RecordPtpAlert(
+            image: AppAsset.withdraw_prompt,
+            title: kLimitExceeded,
+            description: description,
+            isPopToPrevious: false,
+          ));
+      final expectedStates = [
+        loadingState,
+        failureState
+      ];
+      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit RecordPtpDataState when RecordPtpCollectPaymentProceedEvent is added "
+            "offlineRestriction with failure"
+            "exceeds OfflineAmountCollectionLimit", () async {
+
+      when(()=>mockRecordPtpMomRepository.offlineRestriction())
+          .thenAnswer((_) => Future.value(Fail(ErrorResponse("ER002", []))));
+      recordPtpMomBloc.add(RecordPtpCollectPaymentProceedEvent());
+      var loadingState = recordPtpMomBloc.state.copyWith(
+          showLoader: true
+      );
+      var description = kCashLimitExceededMsg.replaceAll("{1}",
+          "${DispositionConfig.kFEsOfflineAmountCollectionLimitInChar}");
+
+      var failureState = recordPtpMomBloc.state.copyWith(
+          showLoader: false,
+          recordPtpMomAlert: RecordPtpAlert(
+            image: AppAsset.withdraw_prompt,
+            title: kLimitExceeded,
+            description: description,
+            isPopToPrevious: false,
+          ));
+      final expectedStates = [
+        loadingState,
+        failureState
+      ];
+      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    });
+
+  });
+
 }

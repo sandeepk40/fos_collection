@@ -1,11 +1,14 @@
+import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
+import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:localization/localization.dart";
 import "../../../../core/components/contact_list_bottom_sheet.dart";
 import "../../../../core/components/transperent_loader_widget.dart";
 import "../../../../core/components/custom_loading_indicator.dart";
@@ -17,10 +20,13 @@ import "../../../../core/constants/app_strings.dart";
 import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/constants/app_route.dart";
 import "../../../../core/utils/common_utils.dart";
+import "../../../../core/utils/timer_service.dart";
 import "../../../account_filter/domain/entities/category_entity.dart";
 import "../../../../core/extensions/context_extensions.dart";
 import "../../../account_details/presentation/ui/accounts_details_screen.dart";
 import "../../../common/account/domain/entities/allocated_account_entity.dart";
+import "../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
+import "../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../allocated_accounts_constants.dart";
 import "../bloc/allocated_accounts_bloc.dart";
@@ -57,6 +63,7 @@ class AllocatedAccountsView extends StatefulWidget {
 
 class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
   final ScrollController _scrollController = ScrollController();
+  late TimerService? timerService;
 
   @override
   void initState() {
@@ -123,6 +130,35 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
         .add(UpdateDataOnApplyFilterEvent(selectedFilterList));
   }
 
+  void _naviagteToRecordPTP(String hpaNumber) {
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (context) {
+      return BlocProvider(
+        create: (context) => RecordPtpBloc()
+          ..add(GetAllocatedAccountEvent(hpaNumber: hpaNumber)),
+        child: RecordPtpScreen(),
+      );
+    }));
+  }
+
+  void _showCallInProgress(String message) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return DialogBoxWidget(
+          image: AppAsset.circular_loader,
+          title: message,
+          subTitle: RichText(
+              textAlign: TextAlign.center,
+              text: TextSpan(
+                children: [],
+              )),
+        );
+      },
+      barrierDismissible: false,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<AllocatedAccountsBloc,
@@ -130,13 +166,30 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
       if (state.status == AllocatedAccountsStatus.failure ||
           state.status == AllocatedAccountsStatus.callFailure) {
         context.showSnackBarView(state.message ?? kFailedText);
-      }
-      if (state.status == AllocatedAccountsStatus.noDataFound ||
-          state.status == AllocatedAccountsStatus.callApiSuccess) {
+      } else if (state.status == AllocatedAccountsStatus.noDataFound) {
         context.showSnackBarView(state.message.toString());
-      }
-      if (state.status == AllocatedAccountsStatus.contactListBottomSheet) {
+      } else if (state.status ==
+          AllocatedAccountsStatus.contactListBottomSheet) {
         showContactListBottomSheet(context, state.contactNumberListEntity);
+      } else if (state.status == AllocatedAccountsStatus.callStarted) {
+        timerService = TimerService();
+        timerService?.startTimer(() => _timerCallBack(state.callId),
+            AllocatedAccountsConstants.kFrequencyForPeriodicCall);
+        _showCallInProgress(AllocatedAccountsConstants.kCallInProgress);
+      } else if (state.status == AllocatedAccountsStatus.callInProgress) {
+        timerService?.startTimer(() => _timerCallBack(state.callId),
+            AllocatedAccountsConstants.kFrequencyForPeriodicCall);
+        _showCallInProgress(AllocatedAccountsConstants.kCallInProgress);
+      } else if (state.status == AllocatedAccountsStatus.callCompleted) {
+        _stopTimer();
+        _naviagteToRecordPTP(state.hpaNumber ?? "");
+      } else if (state.status == AllocatedAccountsStatus.callStatusFailure) {
+        _stopTimer();
+        if (state.hasMultipleContactNumbers ?? false) {
+          showContactListBottomSheet(context, state.contactNumberListEntity);
+        } else {
+          _naviagteToRecordPTP(state.hpaNumber ?? "");
+        }
       }
     }, builder: (context, state) {
       if (state.status == AllocatedAccountsStatus.initial ||
@@ -172,7 +225,8 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                                 isSearchWidgetEnabled: true));
                       },
                     ),
-              kebabMenuButton(key: GlobalKey(),
+              kebabMenuButton(
+                  key: GlobalKey(),
                   popList: [kRaiseATicket, kAddContactNumber, kAddAddress],
                   onItemSelected: (onItemSelected) {
                     switch (onItemSelected) {
@@ -306,6 +360,12 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
     });
   }
 
+  void _timerCallBack(String? callerId) {
+    context
+        .read<AllocatedAccountsBloc>()
+        .add(OnlineCallStatusEvent(callerId: callerId ?? ""));
+  }
+
   Future<bool> getNetworkStatus() async {
     return NetworkConnectivityInfo().isConnected();
   }
@@ -334,8 +394,16 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
 
   @override
   void dispose() {
+    _stopTimer();
     _scrollController.dispose();
     super.dispose();
+  }
+
+  void _stopTimer() {
+    //TODO: Check how to cancel timer
+    if (timerService != null) {
+      timerService?.cancelTimer();
+    }
   }
 }
 
@@ -383,7 +451,8 @@ class AllocatedAccountsListWidget extends StatelessWidget {
           onCallIconTap: () {
             if (listAccounts[index].contactNumberList != null) {
               context.read<AllocatedAccountsBloc>().add(DecideOnlineCallEvent(
-                  contactNumberEntity: listAccounts[index].contactNumberList!));
+                  contactNumberEntity: listAccounts[index].contactNumberList!,
+                  hpaNumber: listAccounts[index].loanAccountNumber));
             }
           },
         );

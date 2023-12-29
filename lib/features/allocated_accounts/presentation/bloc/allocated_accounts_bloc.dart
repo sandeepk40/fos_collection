@@ -21,6 +21,7 @@ import "../../../common/account/data/datasource/remote/online_call_api.dart";
 import "../../../common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../common/account/domain/entities/allocated_account_request_entity.dart";
+import "../../../common/account/domain/entities/call_status_entity.dart";
 import "../../../common/account/domain/entities/filter_category_entity.dart";
 import "../../../common/account/domain/entities/search_filter_entity.dart";
 import "../../../common/account/domain/repositories/allocated_accounts_repository.dart";
@@ -77,7 +78,7 @@ class AllocatedAccountsBloc
         AllocatedAccountsFiltersRepositoryImpl(
             AllocatedAccountsFiltersDataSourceImpl(),
             AllocatedAccountsFiltersDbDataSourceImpl());
-    callStatusRepository = callStatusRepository ??
+    this.callStatusRepository = callStatusRepository ??
         CallStatusRepositoryImpl(networkInfo: NetworkConnectivityInfo());
 
     on<GetAllocatedAccountsEvent>(_onFetchAllocatedAccountsWithFilter);
@@ -89,6 +90,7 @@ class AllocatedAccountsBloc
     on<FilterRefreshEvent>(_onFilterRefreshEvent);
     on<DecideOnlineCallEvent>(_selectContactsForCall);
     on<OnlineOfflineContactsCallEvent>(_selectOnlineOfflineCall);
+    on<OnlineCallStatusEvent>(_onCallStatusMethod);
   }
 
   FutureOr<void> _selectOnlineOfflineCall(OnlineOfflineContactsCallEvent event,
@@ -98,6 +100,8 @@ class AllocatedAccountsBloc
 
   FutureOr<void> _selectContactsForCall(DecideOnlineCallEvent event,
       Emitter<AllocatedAccountsWithFilterDataState> emit) async {
+    bool hasMultipleContactNumbers =
+        checkForNumberOfContacts(event.contactNumberEntity) > 1 ? true : false;
     if (checkForNumberOfContacts(event.contactNumberEntity) == 1) {
       var selectedValue;
       selectedValue = event.contactNumberEntity
@@ -113,6 +117,8 @@ class AllocatedAccountsBloc
         contactNumberListEntity.addAll(tempContactList);
         emit(state.copyWith(
             key: ValueKey(counter++),
+            hpaNumber: event.hpaNumber,
+            hasMultipleContactNumbers: hasMultipleContactNumbers,
             status: AllocatedAccountsStatus.contactListBottomSheet));
         return;
       }
@@ -126,10 +132,13 @@ class AllocatedAccountsBloc
       contactNumberListEntity.addAll(tempContactList);
       emit(state.copyWith(
           key: ValueKey(counter++),
+          hpaNumber: event.hpaNumber,
+          hasMultipleContactNumbers: hasMultipleContactNumbers,
           status: AllocatedAccountsStatus.contactListBottomSheet));
     } else {
       emit(state.copyWith(
           message: noContactDetailFound,
+          hpaNumber: event.hpaNumber,
           status: AllocatedAccountsStatus.noDataFound));
     }
   }
@@ -147,6 +156,7 @@ class AllocatedAccountsBloc
   FutureOr<void> _selectOnlineOfflineCallType(String contactNumber,
       Emitter<AllocatedAccountsWithFilterDataState> emit) async {
     var networkInfo = await getNetworkStatus();
+    loggedInUserMobileNumber = "8074879695";
     if (networkInfo == false) {
       var parsedUrl = Uri.parse(kPhoneCallAction + contactNumber);
       await launchUrl(parsedUrl);
@@ -169,11 +179,40 @@ class AllocatedAccountsBloc
     if (result is Success<OnlineCallResponseModel>) {
       callResponseModel = result.data;
       emit(state.copyWith(
-          message: callResponseModel?.data?.success?.message ?? kCallPlaced,
-          status: AllocatedAccountsStatus.callApiSuccess));
+          callId: callResponseModel?.data?.callId,
+          message: callResponseModel?.data?.message ?? kCallPlaced,
+          status: AllocatedAccountsStatus.callStarted));
+      await getCallStatusApi(callResponseModel?.data?.callId, emit);
     } else if (result is Fail) {
       emit(state.copyWith(
           message: kFailedText, status: AllocatedAccountsStatus.callFailure));
+    }
+  }
+
+  FutureOr<void> _onCallStatusMethod(OnlineCallStatusEvent event,
+      Emitter<AllocatedAccountsWithFilterDataState> emit) async {
+    await getCallStatusApi(event.callerId, emit);
+  }
+
+  Future<void> getCallStatusApi(String? callerId,
+      Emitter<AllocatedAccountsWithFilterDataState> emit) async {
+    final Result<CallStatusEntity> result =
+        await callStatusRepository.getCallStatus(callerId: callerId);
+    if (result is Success<CallStatusEntity>) {
+      if (result.data.status == AllocatedAccountsConstants.kCallStarted) {
+        emit(state.copyWith(
+            message: result.data.message,
+            status: AllocatedAccountsStatus.callInProgress));
+      } else if (result.data.status ==
+          AllocatedAccountsConstants.kCallCompleted) {
+        emit(state.copyWith(
+            message: result.data.message,
+            status: AllocatedAccountsStatus.callCompleted));
+      }
+    } else if (result is Fail) {
+      emit(state.copyWith(
+          message: kFailedText,
+          status: AllocatedAccountsStatus.callStatusFailure));
     }
   }
 

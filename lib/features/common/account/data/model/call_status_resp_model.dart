@@ -1,6 +1,8 @@
 import "package:json_annotation/json_annotation.dart";
 import "package:network/endpoints/common/error_response.dart";
 
+part "call_status_resp_model.g.dart";
+
 @JsonSerializable()
 class CallStatusResponseModel {
   @JsonKey(name: "status")
@@ -32,7 +34,8 @@ class CallStatusDetailsResponseModel {
 
   CallStatusDetailsResponseModel({this.message, this.status, this.callId});
 
-  factory CallStatusDetailsResponseModel.fromJson(Map<String, dynamic> json) => _$CallStatusDetailsResponseModelFromJson(json);
+  factory CallStatusDetailsResponseModel.fromJson(Map<String, dynamic> json) =>
+      _$CallStatusDetailsResponseModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$CallStatusDetailsResponseModelToJson(this);
 }

@@ -24,12 +24,6 @@ class OnlineCallRepositoryImpl extends OnlineCallRepository {
       return Result.success(OnlineCallResponseModel());
     }
     try {
-      /*LeadsDatabaseConnector databaseConnector =
-          LeadsDatabaseConnectorImpl(buildNumber: databaseSchemaVersion);
-      var list = databaseConnector.queryAllLeads();
-
-      /// TODO Fetch Agent number from API and change this value
-      var agentNumber = list.isNotEmpty ? list.first.mobileNumber : "";*/
       final OnlineCallRequestModel requestModel = OnlineCallRequestModel(
         agent_number:
             agentNumber!.length == 10 ? "+91$agentNumber" : agentNumber,
@@ -43,8 +37,9 @@ class OnlineCallRepositoryImpl extends OnlineCallRepository {
         case APIStatus.success:
           return Result.success(response);
         case APIStatus.failure:
-          return Result.failure(
-              ErrorResponse(response.errorCode ?? "", response.messages ?? []));
+          return Result.failure(ErrorResponse(
+              response.errorResponse?.code ?? "",
+              response.errorResponse?.messages ?? []));
       }
     } catch (e) {
       return Result.apiFailure(e);

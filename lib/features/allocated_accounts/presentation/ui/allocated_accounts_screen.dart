@@ -173,7 +173,9 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
           AllocatedAccountsStatus.contactListBottomSheet) {
         showContactListBottomSheet(context, state.contactNumberListEntity);
       } else if (state.status == AllocatedAccountsStatus.callStarted) {
-        timerService = TimerService();
+        if (timerService == null) {
+          timerService = TimerService();
+        }
         timerService?.startTimer(() => _timerCallBack(state.callId),
             AllocatedAccountsConstants.kFrequencyForPeriodicCall);
         _showCallInProgress(AllocatedAccountsConstants.kCallInProgress);

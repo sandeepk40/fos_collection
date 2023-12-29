@@ -204,6 +204,7 @@ class AccountDetailsBloc
     if (result is Success<CallStatusEntity>) {
       if (result.data.status == AllocatedAccountsConstants.kCallStarted) {
         emit(AccountDetailsViewState(
+            key: UniqueKey(),
             callerId: callerId,
             status: AccountDetailStatus.callInProgress,
             hasMultipleContactNumbers: hasMultipleContactNumbers,
@@ -214,6 +215,7 @@ class AccountDetailsBloc
       } else if (result.data.status ==
           AllocatedAccountsConstants.kCallCompleted) {
         emit(AccountDetailsViewState(
+            key: UniqueKey(),
             callerId: callerId,
             status: AccountDetailStatus.callCompleted,
             hasMultipleContactNumbers: hasMultipleContactNumbers,

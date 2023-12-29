@@ -234,7 +234,9 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                       }
                     } else if (state is AccountDetailsViewState) {
                       if (state.status == AccountDetailStatus.callStarted) {
-                        timerService = TimerService();
+                        if (timerService == null) {
+                          timerService = TimerService();
+                        }
                         timerService?.startTimer(
                             () => _timerCallBack(state.callerId),
                             AllocatedAccountsConstants

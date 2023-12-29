@@ -1,6 +1,7 @@
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
+import "package:fos_collection/core/utils/timer_service.dart";
 import "package:fos_collection/features/account_details/data/model/account_details_request_model.dart";
 import "package:fos_collection/features/account_details/data/repository_imp/account_details_repository_impl.dart";
 import "package:fos_collection/features/account_details/data/repository_imp/payment_history_repository_impl.dart";
@@ -16,7 +17,9 @@ import "package:fos_collection/features/account_details/presentation/ui/componen
 import "package:fos_collection/features/account_details/presentation/ui/components/payment_history_widget.dart";
 import "package:fos_collection/features/account_details/presentation/ui/components/vehicle_collateral_details_widget.dart";
 import "package:fos_collection/features/common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
+import "package:fos_collection/features/common/account/data/datasource/remote/call_status_api.dart";
 import "package:fos_collection/features/common/account/data/datasource/remote/online_call_api.dart";
+import "package:fos_collection/features/common/account/data/repository_imp/call_status_repository_impl.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
@@ -35,21 +38,26 @@ class MockNetworkConnectivityInfo extends Mock
 
 class MockOnlineCallApi extends Mock implements OnlineCallApi {}
 
+class MockCallStatusApi extends Mock implements CallStatusApi {}
+
 class MockRealm extends Mock implements Realm {}
+
 
 void main() {
   late AccountDetailsRepositoryImpl accountDetailsRepositoryImpl;
   late OnlineCallRepositoryImpl onlineCallRepositoryImpl;
   late PaymentHistoryRepositoryImpl paymentHistoryRepositoryImpl;
+  late CallStatusRepositoryImpl callStatusRepositoryImpl;
   late MockOnlineCallApi mockOnlineCallApi;
   late MockAccountDetailsApi mockAccountDetailsApi;
   late MockAccountDetailsFailureApi mockAccountDetailsFailureApi;
   late MockPaymentHistoryFailureApi mockPaymentHistoryFailureApi;
   late MockPaymentHistoryApi mockPaymentHistoryApi;
+  late MockCallStatusApi mockCallStatusApi;
   final String hpaNumber = "1234";
   late AllocatedAccountsDbDataSource allocatedAccountsDbDataSource;
   late MockRealm mockRealm;
-
+  late TimerService timerService;
   setUpAll(() {
     TestWidgetsFlutterBinding.ensureInitialized();
     WidgetsFlutterBinding.ensureInitialized();
@@ -58,6 +66,7 @@ void main() {
     mockPaymentHistoryFailureApi = MockPaymentHistoryFailureApi();
     mockOnlineCallApi = MockOnlineCallApi();
     mockPaymentHistoryApi = MockPaymentHistoryApi();
+    mockCallStatusApi= MockCallStatusApi();
     mockRealm = MockRealm();
     allocatedAccountsDbDataSource =
         AllocatedAccountsDbDataSourceImpl(mockRealm);
@@ -71,6 +80,8 @@ void main() {
         networkInfo: MockNetworkConnectivityInfo(),
         paymentHistoryApi: mockPaymentHistoryApi,
         accountListingDbDataSource: allocatedAccountsDbDataSource);
+    timerService = TimerService();
+    callStatusRepositoryImpl = CallStatusRepositoryImpl(networkInfo: MockNetworkConnectivityInfo(),callStatusInfoApi: mockCallStatusApi);
   });
 
   testWidgets("Account Details Screen - Something went wrong",
@@ -79,6 +90,7 @@ void main() {
         networkInfo: MockNetworkConnectivityInfo(),
         accountDetailsApi: mockAccountDetailsFailureApi);
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+        callStatusRepository: callStatusRepositoryImpl,
         accountDetailsRepo: accountDetailsRepositoryImpl,
         onlineCallRepo: onlineCallRepositoryImpl,
         paymentHistoryRepo: paymentHistoryRepositoryImpl);
@@ -111,6 +123,7 @@ void main() {
   testWidgets("Account Details Screen - Initial Setup",
       (WidgetTester tester) async {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+        callStatusRepository: callStatusRepositoryImpl,
         accountDetailsRepo: accountDetailsRepositoryImpl,
         onlineCallRepo: onlineCallRepositoryImpl,
         paymentHistoryRepo: paymentHistoryRepositoryImpl);
@@ -143,7 +156,8 @@ void main() {
 
   testWidgets("Account Details Screen - Tap on Customer Details Call",
       (WidgetTester tester) async {
-    AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+    AccountDetailsBloc accountDetailsBloc =AccountDetailsBloc(
+        callStatusRepository: callStatusRepositoryImpl,
         accountDetailsRepo: accountDetailsRepositoryImpl,
         onlineCallRepo: onlineCallRepositoryImpl,
         paymentHistoryRepo: paymentHistoryRepositoryImpl);
@@ -175,7 +189,8 @@ void main() {
 
   testWidgets("Account Details Screen - Tap on Borrower/CoBorrower/Guarantor",
       (WidgetTester tester) async {
-    AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+    AccountDetailsBloc accountDetailsBloc =AccountDetailsBloc(
+        callStatusRepository: callStatusRepositoryImpl,
         accountDetailsRepo: accountDetailsRepositoryImpl,
         onlineCallRepo: onlineCallRepositoryImpl,
         paymentHistoryRepo: paymentHistoryRepositoryImpl);
@@ -210,7 +225,8 @@ void main() {
 
   // testWidgets("Account Details Screen - Tap on Loan Details",
   //     (WidgetTester tester) async {
-  //   AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+  //   AccountDetailsBloc accountDetailsBloc =AccountDetailsBloc(
+  //         callStatusRepository: callStatusRepositoryImpl,
   //       accountDetailsRepo: accountDetailsRepositoryImpl,
   //       onlineCallRepo: onlineCallRepositoryImpl,
   //       paymentHistoryRepo: paymentHistoryRepositoryImpl);
@@ -245,7 +261,8 @@ void main() {
   //
   // testWidgets("Account Details Screen - Tap on Vehicle/Collateral Details",
   //     (WidgetTester tester) async {
-  //   AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+  //   AccountDetailsBloc accountDetailsBloc =AccountDetailsBloc(
+  //         callStatusRepository: callStatusRepositoryImpl,
   //       accountDetailsRepo: accountDetailsRepositoryImpl,
   //       onlineCallRepo: onlineCallRepositoryImpl,
   //       paymentHistoryRepo: paymentHistoryRepositoryImpl);
@@ -280,7 +297,8 @@ void main() {
   //
   // testWidgets("Account Details Screen - Tap on Linked Loan Details",
   //     (WidgetTester tester) async {
-  //   AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+  //   AccountDetailsBloc accountDetailsBloc =AccountDetailsBloc(
+  //         callStatusRepository: callStatusRepositoryImpl,
   //       accountDetailsRepo: accountDetailsRepositoryImpl,
   //       onlineCallRepo: onlineCallRepositoryImpl,
   //       paymentHistoryRepo: paymentHistoryRepositoryImpl);
@@ -315,7 +333,8 @@ void main() {
   //
   // testWidgets("Account Details Screen - Tap on Bureau History",
   //     (WidgetTester tester) async {
-  //   AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+  //   AccountDetailsBloc accountDetailsBloc =AccountDetailsBloc(
+  //         callStatusRepository: callStatusRepositoryImpl,
   //       accountDetailsRepo: accountDetailsRepositoryImpl,
   //       onlineCallRepo: onlineCallRepositoryImpl,
   //       paymentHistoryRepo: paymentHistoryRepositoryImpl);
@@ -350,7 +369,8 @@ void main() {
   //
   // testWidgets("Account Details Screen - Tap on Payment History",
   //     (WidgetTester tester) async {
-  //   AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+  //   AccountDetailsBloc accountDetailsBloc =AccountDetailsBloc(
+  //         callStatusRepository: callStatusRepositoryImpl,
   //       accountDetailsRepo: accountDetailsRepositoryImpl,
   //       onlineCallRepo: onlineCallRepositoryImpl,
   //       paymentHistoryRepo: paymentHistoryRepositoryImpl);

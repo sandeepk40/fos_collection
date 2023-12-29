@@ -1,5 +1,13 @@
 part of "account_details_bloc.dart";
 
+enum AccountDetailStatus {
+  callInProgress,
+  callStarted,
+  callCompleted,
+  callStatusFailure,
+  none,
+}
+
 @immutable
 abstract class AccountDetailsState extends Equatable {
   const AccountDetailsState();
@@ -87,4 +95,41 @@ class AccountDetailsCompletedState extends AccountDetailsState {
   List<Object> get props => [accountDetailsEntity];
 
   const AccountDetailsCompletedState({required this.accountDetailsEntity});
+}
+
+class AccountDetailsViewState extends AccountDetailsState {
+  const AccountDetailsViewState(
+      {required this.callerId,
+      this.status = AccountDetailStatus.none,
+      this.hpaNumber = "",
+      this.key,
+      this.contactNumberListEntity = const [],
+      this.hasMultipleContactNumbers = false});
+  final String? callerId;
+  final AccountDetailStatus? status;
+  final String? hpaNumber;
+  final Key? key;
+  final bool? hasMultipleContactNumbers;
+  final List<ContactNumberEntity> contactNumberListEntity;
+
+  // AccountDetailsViewState copyWith(
+  //     {AccountDetailStatus? status,
+  //     String? callerId,
+  //     String? hpaNumber,
+  //     bool? hasMultipleContactNumbers,
+  //     List<ContactNumberEntity>? contactNumberListEntity,
+  //     Key? key}) {
+  //   return AccountDetailsViewState(
+  //       status: status ?? this.status,
+  //       callerId: callerId ?? this.callerId,
+  //       hpaNumber: hpaNumber ?? this.hpaNumber,
+  //       hasMultipleContactNumbers:
+  //           hasMultipleContactNumbers ?? this.hasMultipleContactNumbers,
+  //       contactNumberListEntity:
+  //           contactNumberListEntity ?? this.contactNumberListEntity,
+  //       key: key ?? this.key);
+  // }
+  //TODO:- Fix it
+  @override
+  List<Object> get props => [];
 }

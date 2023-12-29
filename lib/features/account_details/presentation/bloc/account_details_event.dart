@@ -50,3 +50,10 @@ class AccountAccordionExpandEvent extends AccountDetailsEvent {
 class GetSOAPdfEvent extends AccountDetailsEvent {
   const GetSOAPdfEvent();
 }
+
+class OnlineCallStatusEvent extends AccountDetailsEvent {
+  final String callerId;
+  const OnlineCallStatusEvent({required this.callerId});
+  @override
+  List<Object> get props => [callerId];
+}

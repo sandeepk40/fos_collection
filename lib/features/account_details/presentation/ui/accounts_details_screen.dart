@@ -4,6 +4,7 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:dls/assets/app_asset_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
+import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:flutter/material.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/assets/app_asset.dart";
@@ -12,6 +13,8 @@ import "../../../../core/components/contact_list_bottom_sheet.dart";
 import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
+import "../../../../core/utils/timer_service.dart";
+import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../../disposition/record_ptp/domain/entities/record_ptp_hpa_search_entity.dart";
 import "../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
@@ -59,6 +62,7 @@ class AccountDetailsView extends StatefulWidget {
 class _AccountDetailsViewState extends State<AccountDetailsView> {
   bool showBackToTopButton = false;
   late ScrollController _scrollController;
+  late TimerService? timerService;
 
   @override
   void initState() {
@@ -92,6 +96,42 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         duration: Duration(milliseconds: 500), curve: Curves.linear);
   }
 
+  void _naviagteToRecordPTP(String hpaNumber) {
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (context) {
+      return BlocProvider(
+        create: (context) => RecordPtpBloc()
+          ..add(GetAllocatedAccountEvent(hpaNumber: hpaNumber)),
+        child: RecordPtpScreen(),
+      );
+    }));
+  }
+
+  void _showCallInProgress(String message) {
+    showDialog(
+      useRootNavigator: false,
+      context: context,
+      builder: (BuildContext context) {
+        return DialogBoxWidget(
+          image: AppAsset.circular_loader,
+          title: message,
+          subTitle: RichText(
+              textAlign: TextAlign.center,
+              text: TextSpan(
+                children: [],
+              )),
+        );
+      },
+      barrierDismissible: false,
+    );
+  }
+
+  void _timerCallBack(String? callerId) {
+    context
+        .read<AccountDetailsBloc>()
+        .add(OnlineCallStatusEvent(callerId: callerId ?? ""));
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -119,7 +159,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         centerTitle: false,
         automaticallyImplyLeading: false,
         trailingIcons: <Widget>[
-          kebabMenuButton(key: GlobalKey(),
+          kebabMenuButton(
+              key: GlobalKey(),
               popList: [kRaiseATicket, kAddContactNumber, kAddAddress],
               onItemSelected: (onItemSelected) {
                 switch (onItemSelected) {
@@ -190,6 +231,39 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                         context.read<AccountDetailsBloc>().add(
                             OnlineCallClickEvent(
                                 customerNumber: state.customerNumber));
+                      }
+                    } else if (state is AccountDetailsViewState) {
+                      if (state.status == AccountDetailStatus.callStarted) {
+                        timerService = TimerService();
+                        timerService?.startTimer(
+                            () => _timerCallBack(state.callerId),
+                            AllocatedAccountsConstants
+                                .kFrequencyForPeriodicCall);
+                        _showCallInProgress(
+                            AllocatedAccountsConstants.kCallInProgress);
+                      } else if (state.status ==
+                          AccountDetailStatus.callInProgress) {
+                        timerService?.startTimer(
+                            () => _timerCallBack(state.callerId),
+                            AllocatedAccountsConstants
+                                .kFrequencyForPeriodicCall);
+                        _showCallInProgress(
+                            AllocatedAccountsConstants.kCallInProgress);
+                      } else if (state.status ==
+                          AccountDetailStatus.callCompleted) {
+                        _stopTimer();
+                        Navigator.pop(context);
+                        _naviagteToRecordPTP(state.hpaNumber ?? "");
+                      } else if (state.status ==
+                          AccountDetailStatus.callStatusFailure) {
+                        _stopTimer();
+                        Navigator.pop(context);
+                        if (state.hasMultipleContactNumbers ?? false) {
+                          _showContactListBottomSheet(
+                              context, state.contactNumberListEntity);
+                        } else {
+                          _naviagteToRecordPTP(state.hpaNumber ?? "");
+                        }
                       }
                     }
                   },
@@ -345,6 +419,27 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     );
   }
 
+  void _showContactListBottomSheet(BuildContext buildContext,
+      List<ContactNumberEntity>? contactNumberListEntity) {
+    showModalBottomSheet(
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(15), topRight: Radius.circular(15)),
+      ),
+      context: buildContext,
+      builder: (context) {
+        return ContactListBottomSheet(
+          contactNumberListEntity: contactNumberListEntity,
+          onCallButtonTap: (selectContact) {
+            buildContext
+                .read<AccountDetailsBloc>()
+                .add(OnlineCallClickEvent(customerNumber: selectContact));
+          },
+        );
+      },
+    );
+  }
+
   Future<dynamic>? performActionOnClick(ContactActionItemType? actionItemType,
       BuildContext buildContext, AccountDetailsEntity? accountDetailsEntity,
       {List<ContactNumberEntity>? listContactNumberEntity}) {
@@ -352,23 +447,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
       case ContactActionItemType.sms:
       case ContactActionItemType.whatsApp:
       case ContactActionItemType.call:
-        showModalBottomSheet(
-          shape: const RoundedRectangleBorder(
-            borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(15), topRight: Radius.circular(15)),
-          ),
-          context: buildContext,
-          builder: (context) {
-            return ContactListBottomSheet(
-              contactNumberListEntity: listContactNumberEntity,
-              onCallButtonTap: (selectContact) {
-                buildContext
-                    .read<AccountDetailsBloc>()
-                    .add(OnlineCallClickEvent(customerNumber: selectContact));
-              },
-            );
-          },
-        );
+        _showContactListBottomSheet(buildContext, listContactNumberEntity);
         break;
       case ContactActionItemType.recordPTPMOM:
         if (accountDetailsEntity != null) {
@@ -419,7 +498,16 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
 
   @override
   void dispose() {
+    //_stopTimer();
+    debugPrint("timerService Account Detail ${timerService}");
     _scrollController.dispose();
     super.dispose();
+  }
+
+  void _stopTimer() {
+    //TODO: Check how to cancel timer
+    // if (timerService != null) {
+    timerService?.cancelTimer();
+    // }
   }
 }

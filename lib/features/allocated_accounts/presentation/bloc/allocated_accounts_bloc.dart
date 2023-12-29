@@ -156,7 +156,6 @@ class AllocatedAccountsBloc
   FutureOr<void> _selectOnlineOfflineCallType(String contactNumber,
       Emitter<AllocatedAccountsWithFilterDataState> emit) async {
     var networkInfo = await getNetworkStatus();
-    loggedInUserMobileNumber = "8074879695";
     if (networkInfo == false) {
       var parsedUrl = Uri.parse(kPhoneCallAction + contactNumber);
       await launchUrl(parsedUrl);

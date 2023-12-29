@@ -397,16 +397,17 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
 
   @override
   void dispose() {
-    _stopTimer();
+    //_stopTimer();
     _scrollController.dispose();
     super.dispose();
   }
 
   void _stopTimer() {
     //TODO: Check how to cancel timer
-    if (timerService != null) {
-      timerService?.cancelTimer();
-    }
+    debugPrint("timerService Allocated Account ${timerService}");
+    //if (timerService != null) {
+    timerService?.cancelTimer();
+    // }
   }
 }
 

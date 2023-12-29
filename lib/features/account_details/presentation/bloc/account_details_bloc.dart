@@ -7,10 +7,15 @@ import "package:url_launcher/url_launcher.dart";
 import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
+import "../../../allocated_accounts/allocated_accounts_constants.dart";
+import "../../../allocated_accounts/presentation/bloc/allocated_accounts_bloc.dart";
 import "../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "../../../common/account/data/datasource/remote/online_call_api.dart";
 import "../../../common/account/data/model/online_call_model/online_call_response_model.dart";
+import "../../../common/account/data/repository_imp/call_status_repository_impl.dart";
 import "../../../common/account/data/repository_imp/online_call_repository_impl.dart";
+import "../../../common/account/domain/entities/call_status_entity.dart";
+import "../../../common/account/domain/repositories/call_status_repository.dart";
 import "../../../common/account/domain/repositories/online_call_repository.dart";
 import "../../data/datasource/remote/payment_history_api.dart";
 import "../../data/datasource/remote/account_details_api.dart";
@@ -37,13 +42,16 @@ class AccountDetailsBloc
   late AccountDetailsRepository accountDetailsRepository;
   late PaymentHistoryRepository paymentHistoryRepository;
   late String hpaNumber;
+  late bool hasMultipleContactNumbers;
   late OnlineCallRepository onlineCallRepository;
   late List<ContactNumberEntity> contactNumberListEntity;
   List<ContactNumberEntity> filterContactNumberListEntity = [];
+  late CallStatusRepository callStatusRepository;
 
   AccountDetailsBloc(
       {AccountDetailsRepository? accountDetailsRepo,
       PaymentHistoryRepository? paymentHistoryRepo,
+      CallStatusRepository? callStatusRepository,
       OnlineCallRepository? onlineCallRepo})
       : super(AccountDetailsInitialState()) {
     accountDetailsRepository = accountDetailsRepo ??
@@ -61,6 +69,8 @@ class AccountDetailsBloc
             accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
             paymentHistoryApi:
                 PaymentHistoryApi(CollectionNetworkClient().dio));
+    this.callStatusRepository = callStatusRepository ??
+        CallStatusRepositoryImpl(networkInfo: NetworkConnectivityInfo());
 
     on<GetInitialAccountDetailsEvent>(_getInitialAccountDetails);
     on<GetAccountDetailsEvent>(_getAccountDetails);
@@ -68,6 +78,7 @@ class AccountDetailsBloc
     on<OnlineCallClickEvent>(_onlineCallClick);
     on<DecideOnlineCall>(_selectContactsForCall);
     on<noContactDetailsPresent>(_noContactDetailsPresent);
+    on<OnlineCallStatusEvent>(_onCallStatusMethod);
   }
 
   FutureOr<void> _getInitialAccountDetails(GetInitialAccountDetailsEvent event,
@@ -91,6 +102,8 @@ class AccountDetailsBloc
 
   FutureOr<void> _selectContactsForCall(
       DecideOnlineCall event, Emitter<AccountDetailsState> emit) async {
+    hasMultipleContactNumbers =
+        _checkForNumberOfContacts(contactNumberListEntity) > 1 ? true : false;
     if (_checkForNumberOfContacts(contactNumberListEntity) == 1) {
       var selectedValue;
       selectedValue = contactNumberListEntity
@@ -146,6 +159,7 @@ class AccountDetailsBloc
       await launchUrl(parsedUrl);
       return;
     }
+    loggedInUserMobileNumber = "8074879695";
     if (loggedInUserMobileNumber!.isNotEmpty) {
       final result = await onlineCallRepository.requestOnlineCall(
           customerNumber: event.customerNumber,
@@ -156,6 +170,12 @@ class AccountDetailsBloc
         emit(AccountDetailsCompletedState(
             accountDetailsEntity:
                 accountDetailsEntity ?? AccountDetailsEntity()));
+        emit(AccountDetailsViewState(
+            callerId: result.data.data?.callId,
+            status: AccountDetailStatus.callStarted,
+            hasMultipleContactNumbers: hasMultipleContactNumbers,
+            contactNumberListEntity: contactNumberListEntity));
+        await getCallStatusApi(result.data.data?.callId, emit);
       } else if (result is Fail) {
         emit(AccountDetailsOnlineCallFailureState(kFailedText));
         emit(AccountDetailsCompletedState(
@@ -164,6 +184,48 @@ class AccountDetailsBloc
       }
     } else {
       emit(AccountDetailsOnlineCallFailureState(noAgentDetailFound));
+      emit(AccountDetailsCompletedState(
+          accountDetailsEntity:
+              accountDetailsEntity ?? AccountDetailsEntity()));
+    }
+  }
+
+  FutureOr<void> _onCallStatusMethod(
+      OnlineCallStatusEvent event, Emitter<AccountDetailsState> emit) async {
+    await getCallStatusApi(event.callerId, emit);
+  }
+
+  Future<void> getCallStatusApi(
+      String? callerId, Emitter<AccountDetailsState> emit) async {
+    final Result<CallStatusEntity> result =
+        await callStatusRepository.getCallStatus(callerId: callerId);
+    if (result is Success<CallStatusEntity>) {
+      if (result.data.status == AllocatedAccountsConstants.kCallStarted) {
+        emit(AccountDetailsViewState(
+            callerId: callerId,
+            status: AccountDetailStatus.callInProgress,
+            hasMultipleContactNumbers: hasMultipleContactNumbers,
+            contactNumberListEntity: contactNumberListEntity));
+        emit(AccountDetailsCompletedState(
+            accountDetailsEntity:
+                accountDetailsEntity ?? AccountDetailsEntity()));
+      } else if (result.data.status ==
+          AllocatedAccountsConstants.kCallCompleted) {
+        emit(AccountDetailsViewState(
+            callerId: callerId,
+            status: AccountDetailStatus.callCompleted,
+            hasMultipleContactNumbers: hasMultipleContactNumbers,
+            contactNumberListEntity: contactNumberListEntity));
+        emit(AccountDetailsCompletedState(
+            accountDetailsEntity:
+                accountDetailsEntity ?? AccountDetailsEntity()));
+      }
+    } else if (result is Fail) {
+      emit(AccountDetailsViewState(
+          callerId: callerId,
+          status: AccountDetailStatus.callStatusFailure,
+          hasMultipleContactNumbers: hasMultipleContactNumbers,
+          contactNumberListEntity: contactNumberListEntity));
       emit(AccountDetailsCompletedState(
           accountDetailsEntity:
               accountDetailsEntity ?? AccountDetailsEntity()));

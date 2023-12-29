@@ -20,28 +20,6 @@ class CallStatusRepositoryImpl extends CallStatusRepository {
   }
 
   @override
-  Future<Result<OnlineCallStatusModel>> requestCheckStatusCall(
-      String? callerId) async {
-    if (await networkInfo.isConnected() == false) {
-      return Result.success(OnlineCallStatusModel());
-    }
-    try {
-      OnlineCallStatusModel response =
-      await _callStatusCallApi.requestCheckStatusCall(callerId);
-      switch (checkResponseStatus(response.status ?? "")) {
-        case APIStatus.success:
-          return Result.success(response);
-        case APIStatus.failure:
-          return Result.failure(ErrorResponse(
-              response.errorResponse?.code ?? "",
-              response.errorResponse?.messages ?? []));
-      }
-    } catch (e) {
-      return Result.apiFailure(e);
-    }
-  }
-
-  @override
   Future<Result<CallStatusEntity>> getCallStatus({String? callerId}) async{
     try {
       CallStatusResponseModel response =

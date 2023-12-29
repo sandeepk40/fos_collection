@@ -10,7 +10,7 @@ class CallStatusResponseModel {
   ErrorResponse? errorResponse;
 
   @JsonKey(name: "data")
-  late Data? data;
+  late CallStatusDetailsResponseModel? data;
 
   CallStatusResponseModel({
     this.status,

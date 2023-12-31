@@ -1,15 +1,13 @@
 import "package:fos_collection/core/constants/allocated_accounts_widget_keys.dart";
-import "package:fos_collection/core/constants/app_strings.dart";
-import "package:fos_collection/features/account_filter/domain/entities/category_entity.dart";
-import "package:fos_collection/features/account_filter/presentation/bloc/allocated_accounts_filter_bloc.dart";
-import "package:fos_collection/features/account_filter/presentation/ui/filter_screen.dart";
-import "package:fos_collection/features/account_filter/presentation/ui/widgets/radio_button_widget.dart";
-import 'package:mocktail/mocktail.dart' as mocktail;
-import 'package:bloc_test/bloc_test.dart' as bloc_test;
+import "package:fos_collection/features/accounts/account_filter/domain/entities/category_entity.dart";
+import "package:fos_collection/features/accounts/account_filter/presentation/bloc/allocated_accounts_filter_bloc.dart";
+import "package:fos_collection/features/accounts/account_filter/presentation/ui/filter_screen.dart";
+import "package:mocktail/mocktail.dart" as mocktail;
+import "package:bloc_test/bloc_test.dart" as bloc_test;
 import "package:mocktail/mocktail.dart";
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_test/flutter_test.dart';
+import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
+import "package:flutter_test/flutter_test.dart";
 
 
 class AllocatedAccountsFilterBlocMock

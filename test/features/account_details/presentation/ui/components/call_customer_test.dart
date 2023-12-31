@@ -1,8 +1,8 @@
 import "package:dio/dio.dart";
-import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
-import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
-import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
-import "package:fos_collection/features/account_details/domain/entities/customer_details_entity.dart";
+import "package:fos_collection/features/accounts/account_details/domain/entities/account_details_entity.dart";
+import "package:fos_collection/features/accounts/account_details/domain/entities/contact_address_entity.dart";
+import "package:fos_collection/features/accounts/account_details/domain/entities/borrower_details_entity.dart";
+import "package:fos_collection/features/accounts/account_details/domain/entities/customer_details_entity.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";

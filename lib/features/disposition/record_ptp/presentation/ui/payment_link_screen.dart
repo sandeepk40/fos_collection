@@ -13,6 +13,7 @@ import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "components/mode_of_contact_widget.dart";
 import "package:localization/localization.dart";
@@ -22,7 +23,6 @@ import "../../../../../core/constants/app_route.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/utils/common_utils.dart";
-import "../../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../domain/entities/record_ptp_entity.dart";
 import "../bloc/payment_link_bloc.dart";
@@ -30,7 +30,7 @@ import "../bloc/payment_link_event.dart";
 import "../bloc/payment_link_state.dart";
 import "../bloc/record_ptp_bloc.dart";
 import "../../../../common/components/contact_number_list_widget.dart";
-import '../../../../common/components/fc_text_field_widget.dart';
+import "../../../../common/components/fc_text_field_widget.dart";
 import "components/mode_of_contact_widget.dart";
 
 class PaymentLinkScreen extends StatelessWidget {

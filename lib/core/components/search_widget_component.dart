@@ -5,8 +5,8 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
-import "package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart";
 
+import "../../features/accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../constants/app_constants.dart";
 
 class SearchWidgetComponent extends StatefulWidget {

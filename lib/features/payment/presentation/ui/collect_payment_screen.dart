@@ -25,10 +25,10 @@ import "../../../../core/constants/app_route.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/utils/common_utils.dart";
-import "../../../allocated_accounts/allocated_accounts_constants.dart";
 
+import "../../../accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../../../common/components/contact_number_list_widget.dart";
-import '../../../common/components/fc_text_field_widget.dart';
+import "../../../common/components/fc_text_field_widget.dart";
 import "../../../disposition/record_ptp/presentation/ui/payment_link_screen.dart";
 import "../../../widgets/custom_dialog_box_widget.dart";
 import "../../domain/entities/collect_payment_entity.dart";
@@ -55,7 +55,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
       TextEditingController();
   TextEditingController receivedAmountController = TextEditingController();
   TextEditingController transactAmountController = TextEditingController();
-  TextEditingController bankNameTextcontroller = TextEditingController();
+  TextEditingController bankNameTextController = TextEditingController();
   TextEditingController amountToBeReturnedController = TextEditingController();
   TextEditingController accountHolderNameTextController =
       TextEditingController();
@@ -83,7 +83,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
     confirmAccountNumberTextController.dispose();
     ddChequeNumberTextController.dispose();
     ifscTextController.dispose();
-    bankNameTextcontroller.dispose();
+    bankNameTextController.dispose();
     super.dispose();
   }
 
@@ -154,7 +154,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                   hpaNumber: (collectPaymentDataState
                               .paymentEntity
                               ?.recordPtpEntity
-                              ?.allocatedAccountEntity
+                              .allocatedAccountEntity
                               ?.loanAccountNumber ??
                           "")
                       .toString(),
@@ -167,7 +167,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                       .toInt()
                       .toString())),
             child: DynamicQrCodeWidget(
-              onSuccessPayment: (sucess) {
+              onSuccessPayment: (success) {
                 buildContext
                     .read<CollectPaymentBloc>()
                     .add(SubmitCollectPaymentEvent(callRecordMomApi: true));
@@ -466,8 +466,8 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                         ddChequeNumberTextController,
                                     totalTransactAmountTextController:
                                         transactAmountController,
-                                    bankNameTextcontroller:
-                                        bankNameTextcontroller,
+                                    bankNameTextController:
+                                    bankNameTextController,
                                   ),
                                 }
                               ],
@@ -520,6 +520,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
   }
 }
 
+//tODO - add final and fix warning
 class PaymentCashWidgets extends StatelessWidget {
   List<DenominationEntity>? denominationList = [];
   TextEditingController overdueAmountController;
@@ -662,7 +663,7 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
   TextEditingController confirmAccountNumberTextController;
   TextEditingController ddChequeNumberTextController;
   TextEditingController totalTransactAmountTextController;
-  TextEditingController bankNameTextcontroller;
+  TextEditingController bankNameTextController;
 
   DDChequeInstrumentDetailsWidgets({
     super.key,
@@ -673,7 +674,7 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
     required this.confirmAccountNumberTextController,
     required this.ddChequeNumberTextController,
     required this.totalTransactAmountTextController,
-    required this.bankNameTextcontroller,
+    required this.bankNameTextController,
   });
 
   void addListenerFormFields(BuildContext context) {
@@ -904,7 +905,7 @@ class _OutlinedTextFieldWidgetWithLoaderState
   }
 }
 
-//TODO - MAHESH/Gurvinder ContactNumberWidget already in Recrod PTP component, use that but first move it component folder
+//TODO - MAHESH/Gurvinder ContactNumberWidget already in Recorod PTP component, use that but first move it component folder
 class ContactNumberWidget extends StatelessWidget {
   ContactNumberWidget({super.key, required this.state});
 
@@ -916,7 +917,7 @@ class ContactNumberWidget extends StatelessWidget {
       onTap: () {
         _showBottomSheetContact(
             context,
-            state.paymentEntity?.recordPtpEntity?.allocatedAccountEntity
+            state.paymentEntity?.recordPtpEntity.allocatedAccountEntity
                     ?.contactNumberList ??
                 []);
       },

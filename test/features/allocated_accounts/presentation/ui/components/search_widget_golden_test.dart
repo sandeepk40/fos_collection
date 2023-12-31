@@ -2,8 +2,8 @@ import "package:dls/assets/constants.dart";
 import "package:dls/theme/app_theme.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart";
 import "package:fos_collection/core/components/search_widget.dart";
+import "package:fos_collection/features/accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {

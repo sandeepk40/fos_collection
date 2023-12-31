@@ -125,7 +125,7 @@ class PaymentLinkScreen extends StatelessWidget {
                                         ?.allocatedAccountEntity
                                         ?.loanAccountNumber ??
                                     "",
-                                isDisbaleSearch: true,
+                                isDisableSearch: true,
                                 label: kHpa,
                                 isOutLinedSearchBox: true,
                               ),

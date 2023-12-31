@@ -286,7 +286,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                           .allocatedAccountEntity
                                           ?.loanAccountNumber ??
                                       "",
-                                  isDisbaleSearch: true,
+                                  isDisableSearch: true,
                                   label: kHpa,
                                   isOutLinedSearchBox: true,
                                 ),

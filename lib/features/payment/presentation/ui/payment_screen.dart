@@ -68,7 +68,7 @@ class PaymentScreen extends StatelessWidget {
       body: Column(
         children: [
           SearchWidgetComponent(
-            isDisbaleSearch: true,
+            isDisableSearch: true,
             hpaNumber: allocatedAccountEntity.loanAccountNumber,
             hint: kSelectHpa,
             label: kHpa,

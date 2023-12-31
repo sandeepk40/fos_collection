@@ -25,12 +25,13 @@ class _SearchWidgetState extends State<SearchWidget> {
   late TextEditingController? searchController;
   late ValueNotifier<bool> isShowSearchIcon;
   final double sizeHeight = 50;
-
+  late FocusNode _focusNode;
   @override
   void initState() {
     super.initState();
     searchController = TextEditingController();
     isShowSearchIcon = ValueNotifier<bool>(true);
+    _focusNode = FocusNode();
   }
 
   @override
@@ -58,6 +59,8 @@ class _SearchWidgetState extends State<SearchWidget> {
                         maxLength: widget.searchTextMaxLength,
                         cursorColor: context.getColor(AppColor.primary_black),
                         keyboardType: TextInputType.text,
+                        focusNode: _focusNode,
+                        autofocus: true,
                         inputFormatters: [
                           FilteringTextInputFormatter.allow(
                               RegExp(widget.searchRegXText!))
@@ -89,11 +92,13 @@ class _SearchWidgetState extends State<SearchWidget> {
                                   widget.onClickSearchIcon!(
                                       searchController?.text.trim());
                                   isShowSearchIcon.value = !isSearchVisible;
+                                  _focusNode.unfocus();
                                 } else {
                                   isShowSearchIcon.value = !isSearchVisible;
                                   searchController?.clear();
+                                  _focusNode.requestFocus();
                                 }
-                                FocusManager.instance.primaryFocus?.unfocus();
+                                // FocusManager.instance.primaryFocus?.unfocus();
                               });
                         }),
                   ],

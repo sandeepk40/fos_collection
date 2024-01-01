@@ -48,7 +48,6 @@
   "repaymentScheduleViewText": "Repayment schedule",
   "viewText": "View",
   "repaymentScheduleTitleText": "Repayment Schedule",
-  "backButtonText": "backButton",
   "offUsLastPaymentDateText": "Off-us last payment date",
   "offUsPaymentAmountText": "Off-us payment amount",
   "offUsDefaultDateText": "Off-us default date",
@@ -188,7 +187,6 @@
   "collectionStatusTextText": "CollectionStatus",
   "allocatedAccountSearchResultText1Text": "results",
   "allocatedAccountSearchResultText2Text": "found for",
-  "sortByTextText": "sortBy",
   "frequencyTextText": "Frequency of payments",
   "lastThreeMonthNoMovementTextText": "Last 3 months no movement",
   "noContactDetailFoundMessage": "No contact details found for this account",
@@ -204,8 +202,6 @@
   "amountText":"Amount",
   "modeText": "Mode",
   "clearAllText": "Clear all",
-  "searchIconText": "searchIcon",
-  "currentlyYouAreInOfflineModeText":"Currently you are in an Offline Mode.",
-  "lastSyncOnText": "Last Sync on"
+  "currentlyYouAreInOfflineModeText":"Currently you are in an Offline Mode."
 
 }

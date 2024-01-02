@@ -3,13 +3,12 @@ import "dart:async";
 import "package:dls/assets/app_asset.dart";
 import "package:flutter/cupertino.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:fos_collection/features/disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
+import "record_ptp_bloc.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../network/network_service.dart";
-import "../../../../account_details/data/datasource/remote/account_details_api.dart";
 import "../../data/datasource/remote/record_ptp_api.dart";
 import "../../data/model/record_ptp_response_model.dart";
 import "../../data/repository_impl/record_ptp_repository_impl.dart";

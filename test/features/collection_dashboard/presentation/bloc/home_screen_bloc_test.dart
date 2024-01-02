@@ -2,7 +2,7 @@ import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/extensions/enum_extensions.dart";
 import "package:fos_collection/core/utils/common_utils.dart";
-import "package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart";
+import "package:fos_collection/features/accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "package:fos_collection/features/collection_dashboard/domain/entities/user_info_entity.dart";
 import "package:fos_collection/features/collection_dashboard/domain/repository/user_info_repository.dart";
 import "package:fos_collection/features/collection_dashboard/presentation/bloc/home/home_screen_bloc.dart";

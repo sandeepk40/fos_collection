@@ -2,9 +2,9 @@ import "package:dls/theme/app_theme.dart";
 import "package:flutter/src/widgets/basic.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
-import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
-import "package:fos_collection/features/account_details/domain/entities/payment_history_entity.dart";
-import "package:fos_collection/features/account_details/presentation/ui/components/payment_history_widget.dart";
+import "package:fos_collection/features/accounts/account_details/domain/entities/account_details_entity.dart";
+import "package:fos_collection/features/accounts/account_details/domain/entities/payment_history_entity.dart";
+import "package:fos_collection/features/accounts/account_details/presentation/ui/components/payment_history_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {

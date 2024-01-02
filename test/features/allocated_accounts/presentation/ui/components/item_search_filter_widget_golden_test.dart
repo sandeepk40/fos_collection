@@ -1,7 +1,7 @@
 import "package:dls/theme/app_theme.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/allocated_accounts/presentation/ui/components/item_search_filter_widget.dart";
+import "package:fos_collection/features/accounts/allocated_accounts/presentation/ui/components/item_search_filter_widget.dart";
 import "package:fos_collection/features/common/account/domain/entities/filter_category_entity.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 

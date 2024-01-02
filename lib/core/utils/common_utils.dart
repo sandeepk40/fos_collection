@@ -4,6 +4,7 @@ import "dart:io";
 import "dart:typed_data";
 import "package:flutter/material.dart";
 import "package:geolocator/geolocator.dart";
+import "../../features/accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "date_time_helper.dart";
 import "package:storage/storage_manager.dart";
 
@@ -15,7 +16,7 @@ import "../constants/app_strings.dart";
 import "package:image_picker/image_picker.dart";
 
 import "../collection_enums.dart";
-import "../../features/allocated_accounts/allocated_accounts_constants.dart";
+
 import "package:intl/intl.dart";
 
 class CommonUtils {

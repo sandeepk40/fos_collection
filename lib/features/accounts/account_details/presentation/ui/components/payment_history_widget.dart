@@ -1,0 +1,79 @@
+import "package:dls/assets/constants.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
+import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../../../core/constants/app_strings.dart";
+import "../../../../../common/soa/component/bloc/soa_bloc.dart";
+import "../../../domain/entities/payment_history_entity.dart";
+import "../view_soa_screen.dart";
+import "no_data_found_widget.dart";
+import "payment_history_list_widget.dart";
+import "table_widget.dart";
+
+class PaymentHistoryWidget extends StatelessWidget {
+  const PaymentHistoryWidget(
+      {super.key, required this.paymentHistoryEntity, required this.isOffline});
+  final PaymentHistoryEntity? paymentHistoryEntity;
+  final bool isOffline;
+  @override
+  Widget build(BuildContext context) {
+    return paymentHistoryEntity != null
+        ? paymentHistoryEntity?.isLoading ?? false
+            ? Center(child: CircularProgressIndicator())
+            : Padding(
+                padding: const EdgeInsets.all(Constants.kPadding10),
+                child: paymentHistoryEntity?.status == kFail
+                    ? Center(
+                        child: Text(
+                          kFailedText,
+                          style: TextStyle(
+                              color: context.getColor(
+                                AppColor.primary_disabled_grey,
+                              ),
+                              fontSize: Constants.kSize16),
+                        ),
+                      )
+                    : SingleChildScrollView(
+                        child: Column(
+                          children: [
+                            PaymentHistoryListWidget(
+                                paymentHistoryEntity: paymentHistoryEntity),
+                            //SizedBox(height: Constants.kPadding4),
+                            TableWidget(
+                              keyValueHash: paymentHistoryEntity!
+                                  .paymentHistoryDetails()!,
+                              callBacksMap: getCallBacksMap(),
+                            )
+                          ],
+                        ),
+                      ),
+              )
+        : NoDataFoundWidget();
+  }
+
+  Map<String, Map<int, void Function(BuildContext)>?>? getCallBacksMap() {
+    Map<int, void Function(BuildContext)>? callBackMap =
+        <int, void Function(BuildContext)>{};
+    Map<String, Map<int, void Function(BuildContext)>?>? callBacksMap =
+        <String, Map<int, void Function(BuildContext)>?>{};
+    callBackMap.putIfAbsent(0, () => onViewTap);
+    callBacksMap.putIfAbsent(kSOA, () => callBackMap);
+    return callBacksMap;
+  }
+
+  void onViewTap(BuildContext context) {
+    if (isOffline) {
+      return;
+    }
+    Navigator.push(context, MaterialPageRoute(builder: (context) {
+      return BlocProvider<SOABloc>(
+        create: (BuildContext context) => SOABloc(),
+        child: ViewSOAScreen(
+          contractNo: paymentHistoryEntity?.hpaNo,
+          empCode: paymentHistoryEntity?.contactNo,
+        ),
+      );
+    }));
+  }
+}

@@ -184,7 +184,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                   hpaNumber: state.allocatedAccountEntity
                                           ?.loanAccountNumber ??
                                       "",
-                                  isDisbaleSearch: true,
+                                  isDisableSearch: true,
                                   label: kHpa,
                                   isOutLinedSearchBox: true,
                                 ),

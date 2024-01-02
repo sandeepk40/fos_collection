@@ -27,6 +27,7 @@ import "../../../../core/constants/app_strings.dart";
 import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/utils/common_utils.dart";
 
+import "../../../accounts/account_details/domain/entities/payment_history_entity.dart";
 import "../../../accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../../../common/components/contact_number_list_widget.dart";
 import "../../../common/components/fc_text_field_widget.dart";
@@ -429,6 +430,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                         .contains(kCash) ==
                                     true) ...{
                                   PaymentCashWidgets(
+                                      paymentEntity: state.paymentEntity,
                                       denominationList:
                                           state.paymentEntity?.denominationList,
                                       overdueAmountController:
@@ -523,6 +525,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
 
 //tODO - add final and fix warning
 class PaymentCashWidgets extends StatelessWidget {
+  CollectionPaymentEntity? paymentEntity;
   List<DenominationEntity>? denominationList = [];
   TextEditingController overdueAmountController;
   TextEditingController notesAndCoinsCollectController;
@@ -532,6 +535,7 @@ class PaymentCashWidgets extends StatelessWidget {
 
   PaymentCashWidgets({
     super.key,
+    required this.paymentEntity,
     required this.denominationList,
     required this.overdueAmountController,
     required this.notesAndCoinsCollectController,
@@ -595,6 +599,13 @@ class PaymentCashWidgets extends StatelessWidget {
           textEditingController: receivedAmountController,
           readOnly: true,
           editEnabled: false,
+          isError: (paymentEntity?.totalReceivedAmount ?? 0) <
+              (paymentEntity?.totalTransactionAmount ?? 0),
+          helperText: (paymentEntity?.totalReceivedAmount ?? 0) <
+                      (paymentEntity?.totalTransactionAmount ?? 0) &&
+                  (paymentEntity?.totalReceivedAmount ?? 0) > 0
+              ? kReceivedAmountLessError
+              : "",
         ),
         OutlinedTextFieldWidgetV2(
           labelText: kTotalTransactionAmount,

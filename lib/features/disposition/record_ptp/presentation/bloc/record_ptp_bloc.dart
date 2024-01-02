@@ -427,8 +427,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       RecordPtpCollectPaymentProceedEvent event,
       Emitter<RecordPtpDataState> emit) async {
     if (await recordPtpMomRepository.checkOnline() == false &&
-        state.selectDispositionEntity?.name == kCollectPayment &&
-        state.selectSubDispositionEntity?.name == kDynamicQR) {
+        recordPtpMomEntity.selectDispositionEntity?.name == kCollectPayment &&
+        recordPtpMomEntity.selectSubDispositionEntity?.name == kDynamicQR) {
       return emit(state.copyWith(
         showLoader: false,
         recordPtpMomAlert: RecordPtpAlert(

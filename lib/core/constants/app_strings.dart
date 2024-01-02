@@ -1,3 +1,6 @@
+// Common
+const String kLacs = "lacs";
+
 //Account Details constants
 const String kAccountDetailsTitle = "Account Details";
 const String kCall = "Call";

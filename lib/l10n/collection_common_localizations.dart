@@ -1,0 +1,184 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'collection_common_localizations_en.dart';
+
+/// Callers can lookup localized strings with an instance of CollectionCommonLocalizations
+/// returned by `CollectionCommonLocalizations.of(context)`.
+///
+/// Applications need to include `CollectionCommonLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/collection_common_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: CollectionCommonLocalizations.localizationsDelegates,
+///   supportedLocales: CollectionCommonLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the CollectionCommonLocalizations.supportedLocales
+/// property.
+abstract class CollectionCommonLocalizations {
+  CollectionCommonLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static CollectionCommonLocalizations of(BuildContext context) {
+    return Localizations.of<CollectionCommonLocalizations>(context, CollectionCommonLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<CollectionCommonLocalizations> delegate = _CollectionCommonLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en')
+  ];
+
+  /// No description provided for @noInternetConnectionMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'No Internet Connection'**
+  String get noInternetConnectionMessage;
+
+  /// No description provided for @homeBottomBarText.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get homeBottomBarText;
+
+  /// No description provided for @ptpMomBottomBarText.
+  ///
+  /// In en, this message translates to:
+  /// **'PTP/MOM'**
+  String get ptpMomBottomBarText;
+
+  /// No description provided for @paymentBottomBarText.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get paymentBottomBarText;
+
+  /// No description provided for @depositionBottomBarText.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposition'**
+  String get depositionBottomBarText;
+
+  /// No description provided for @moreBottomBarText.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get moreBottomBarText;
+
+  /// No description provided for @offlineMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Currently you are in an Offline Mode.'**
+  String get offlineMessage;
+
+  /// No description provided for @lastSyncOnText.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Sync on :'**
+  String get lastSyncOnText;
+
+  /// No description provided for @hpaText.
+  ///
+  /// In en, this message translates to:
+  /// **'HPA'**
+  String get hpaText;
+
+  /// No description provided for @quickUtilitiesText.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Utilities'**
+  String get quickUtilitiesText;
+}
+
+class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {
+  const _CollectionCommonLocalizationsDelegate();
+
+  @override
+  Future<CollectionCommonLocalizations> load(Locale locale) {
+    return SynchronousFuture<CollectionCommonLocalizations>(lookupCollectionCommonLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) => <String>['en'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_CollectionCommonLocalizationsDelegate old) => false;
+}
+
+CollectionCommonLocalizations lookupCollectionCommonLocalizations(Locale locale) {
+
+
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en': return CollectionCommonLocalizationsEn();
+  }
+
+  throw FlutterError(
+    'CollectionCommonLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.'
+  );
+}

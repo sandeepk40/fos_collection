@@ -149,4 +149,9 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
       return 0;
     }
   }
+
+  @override
+  Future<bool> checkOnline() async {
+    return networkInfo.isConnected();
+  }
 }

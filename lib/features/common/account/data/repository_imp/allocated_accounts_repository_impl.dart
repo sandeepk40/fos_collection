@@ -21,7 +21,7 @@ import "../../../../../core/constants/app_strings.dart";
 class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
   final NetworkConnectivityInfo networkInfo;
   final AllocatedAccountsDbDataSource accountListingDbDataSource;
-  late final AllocatedAccountApi _allocatedAccountApi;
+  late AllocatedAccountApi _allocatedAccountApi;
 
   AllocatedAccountsRepositoryImpl(
       {required this.networkInfo,
@@ -100,7 +100,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
       return Result.apiFailure(e);
     }
   }
-
+  @override
   AllocatedAccountEntity? fetchAccountForSelectedHPA(String? hpaNumber) {
     List<AllocatedAccountDB> account = accountListingDbDataSource
         .fetchAccountListing(1, AllocatedAccountsConstants.kPageSize, {},

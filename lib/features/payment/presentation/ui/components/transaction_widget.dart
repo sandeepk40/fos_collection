@@ -271,7 +271,11 @@ class _TransactionRowState extends State<_TransactionRow> {
               selectedItem: widget.transactionTypeEntity.insurance != null &&
                       widget.transactionTypeEntity.insurance!.isNotEmpty
                   ? widget.transactionTypeEntity.insurance.toString()
-                  : widget.insurancelist[widget.index],
+                  : widget.insurancelist[
+                      widget.transactionTypeEntity.insurance?.isNotEmpty == true
+                          ? widget.insurancelist.indexOf(
+                              widget.transactionTypeEntity.insurance ?? "")
+                          : 0],
               labelText: kTransactionType,
               jsonKey: "fc_denomination",
               isEditable: true,

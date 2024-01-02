@@ -88,7 +88,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     AccountDetailsRepository? accountDetailsRepository,
     this.isHpaEnable = false,
     this.prefilledHpaNumber = "",
-  }) : super(RecordPtpDataState(key: ValueKey(0))) {
+  }) : super(RecordPtpDataState()) {
     this.allocatedAccountsRepository = allocatedAccountsRepository ??
         AllocatedAccountsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
@@ -115,9 +115,9 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     on<RecordPtpCollectPaymentProceedEvent>(_collectPaymentProceed);
   }
 
-  ValueKey uniqueValueKey(){
+  int uniqueStateCounter(){
     counter = counter+1;
-    return ValueKey(counter);
+    return counter;
   }
 
   FutureOr<void> _getMasterData(
@@ -177,7 +177,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   void handleLocationPermissionFailure(String message) {
     emit(state.copyWith(
-      key: uniqueValueKey(),
+      stateCounter:uniqueStateCounter(),
       showMessage: message,
     ));
   }
@@ -224,14 +224,14 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       Fail failure, String searchedHpaNumber) {
     if (failure.errorCode == kNoHpaFound) {
       emit(RecordPtpDataState(
-        key: uniqueValueKey(),
+        stateCounter:uniqueStateCounter(),
         noRecordFound: true,
         searchedHpaNumber: searchedHpaNumber,
       ));
     } else {
       emit(state.copyWith(
         noRecordFound: false,
-        key: uniqueValueKey(),
+        stateCounter:uniqueStateCounter(),
         showMessage: failure.errorMessage,
         // showMessageCounter: (counter + 1),
       ));
@@ -436,7 +436,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             "${DispositionConfig.kFEsOfflineAmountCollectionLimitInChar}");
       }
       return emit(state.copyWith(
-        key: uniqueValueKey(),
+        stateCounter:uniqueStateCounter(),
         showLoader: false,
         recordPtpMomAlert: RecordPtpAlert(
           image: AppAsset.withdraw_prompt,
@@ -467,7 +467,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   void handleRecordPtpMomFailure(
       Emitter<RecordPtpDataState> emit, Fail result) {
     emit(state.copyWith(
-      key: uniqueValueKey(),
+      stateCounter:uniqueStateCounter(),
       showLoader: false,
       recordPtpMomAlert: RecordPtpAlert(
           image: AppAsset.document_failed,
@@ -488,7 +488,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
                 recordPtpMomEntity.date));
 
     emit(state.copyWith(
-      key: uniqueValueKey(),
+      stateCounter:uniqueStateCounter(),
       showLoader: false,
       recordPtpMomAlert: RecordPtpAlert(
           image: AppAsset.document_success,
@@ -894,7 +894,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   RecordPtpDataState getCurrentFieldState({bool isShowLoader = false}) {
     return RecordPtpDataState(
-      key: uniqueValueKey(),
+      stateCounter:uniqueStateCounter(),
       ptpMomState: RecordPtpStateStatus.updateField,
       modeOfContact: recordPtpMomEntity.modeOfContact,
       selectModeOfContact: recordPtpMomEntity.selectModeOfContact,

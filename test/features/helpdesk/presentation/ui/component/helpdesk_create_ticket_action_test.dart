@@ -10,6 +10,7 @@ import "package:mocktail/mocktail.dart";
 import "../../../../common/testable_widget_wrapper.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:fos_collection/features/helpdesk/data/datasource/helpdesk_create_ticket_api.dart";
+import "package:dls/widgets/drop_down/drop_down_widget.dart";
 
 class MockNavigatorObserver extends Mock implements NavigatorObserver {}
 
@@ -53,7 +54,7 @@ void main() {
     await tester.pumpAndSettle(const Duration(milliseconds: 200));
 
     // Finder for the first dropdown button
-    final dropdown1Finder = find.byKey(Key('k_issue_type'));
+    final dropdown1Finder = find.byType(DropdownWidget).at(0);
     expect(dropdown1Finder, findsOneWidget);
     // Open the first dropdown and select an item
     await tester.tap(dropdown1Finder);
@@ -61,7 +62,7 @@ void main() {
     await tester.tap(dropdown1Finder.first);
     await tester.pumpAndSettle();
     // Finder for the second dropdown button
-    final dropdown2Finder = find.byKey(Key('k_sub_issue_type'));
+    final dropdown2Finder = find.byType(DropdownWidget).at(1);
     expect(dropdown2Finder, findsOneWidget);
     // Open the second dropdown and select an item
     await tester.tap(dropdown2Finder);

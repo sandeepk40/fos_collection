@@ -10,6 +10,7 @@ import "package:mocktail/mocktail.dart";
 import "../../../../common/testable_widget_wrapper.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:fos_collection/features/helpdesk/data/datasource/helpdesk_create_ticket_api.dart";
+import "package:dls/widgets/drop_down/drop_down_widget.dart";
 
 class MockNavigatorObserver extends Mock implements NavigatorObserver {}
 
@@ -54,7 +55,7 @@ void main() {
     //Look for Raise A Ticket Widget
     expect(find.byType(RaiseATicketScreenView), findsWidgets);
 
-    final dropdownIssueFinder = find.byKey(Key('k_issue_type')).first;
+    final dropdownIssueFinder = find.byType(DropdownWidget).at(0);
     expect(dropdownIssueFinder, findsOneWidget);
     // Tap the first dropdown to open the menu
     await tester.tap(dropdownIssueFinder);
@@ -68,7 +69,7 @@ void main() {
     await tester.pumpAndSettle();*/
     // Repeat the same process for the second dropdown, editable text field, and submit button
     // Finder for the second dropdown button
-    final dropdownSubIssueFinder = find.byKey(Key('k_sub_issue_type'));
+    final dropdownSubIssueFinder = find.byType(DropdownWidget).at(1);
     expect(dropdownSubIssueFinder, findsOneWidget);
     // Tap the second dropdown to open the menu
     await tester.tap(dropdownSubIssueFinder);

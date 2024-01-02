@@ -16,6 +16,7 @@ import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:intl/intl.dart";
 import "package:localization/localization.dart";
 
 import "../../../../core/components/no_leading_space_formatter.dart";
@@ -26,6 +27,7 @@ import "../../../../core/constants/app_strings.dart";
 import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/utils/common_utils.dart";
 
+import "../../../accounts/account_details/domain/entities/payment_history_entity.dart";
 import "../../../accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../../../common/components/contact_number_list_widget.dart";
 import "../../../common/components/fc_text_field_widget.dart";
@@ -428,6 +430,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                         .contains(kCash) ==
                                     true) ...{
                                   PaymentCashWidgets(
+                                      paymentEntity: state.paymentEntity,
                                       denominationList:
                                           state.paymentEntity?.denominationList,
                                       overdueAmountController:
@@ -467,7 +470,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                     totalTransactAmountTextController:
                                         transactAmountController,
                                     bankNameTextController:
-                                    bankNameTextController,
+                                        bankNameTextController,
                                   ),
                                 }
                               ],
@@ -522,6 +525,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
 
 //tODO - add final and fix warning
 class PaymentCashWidgets extends StatelessWidget {
+  CollectionPaymentEntity? paymentEntity;
   List<DenominationEntity>? denominationList = [];
   TextEditingController overdueAmountController;
   TextEditingController notesAndCoinsCollectController;
@@ -531,6 +535,7 @@ class PaymentCashWidgets extends StatelessWidget {
 
   PaymentCashWidgets({
     super.key,
+    required this.paymentEntity,
     required this.denominationList,
     required this.overdueAmountController,
     required this.notesAndCoinsCollectController,
@@ -594,6 +599,13 @@ class PaymentCashWidgets extends StatelessWidget {
           textEditingController: receivedAmountController,
           readOnly: true,
           editEnabled: false,
+          isError: (paymentEntity?.totalReceivedAmount ?? 0) <
+              (paymentEntity?.totalTransactionAmount ?? 0),
+          helperText: (paymentEntity?.totalReceivedAmount ?? 0) <
+                      (paymentEntity?.totalTransactionAmount ?? 0) &&
+                  (paymentEntity?.totalReceivedAmount ?? 0) > 0
+              ? kReceivedAmountLessError
+              : "",
         ),
         OutlinedTextFieldWidgetV2(
           labelText: kTotalTransactionAmount,
@@ -783,8 +795,12 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
           // jsonKey: JsonKey.followUpDate.name,
           valRegex: "",
           onChanged: (String value) {
+            DateTime selectedDate =
+                DateFormat(DateFormater.dMMyyyy).parse(value);
+            String formattedDate =
+                DateFormat(DateFormater.ddMMyyyy).format(selectedDate);
             updateDataChangeEvent(
-                context, CollectPaymentEnum.calenderDate, value);
+                context, CollectPaymentEnum.calenderDate, formattedDate);
           },
         ),
         OutlinedTextFieldWidgetWithLoader(

@@ -89,10 +89,12 @@ extension ViewPayInSlipTypeExtension on ViewPayInSlipType {
 
 extension StringExtension on String {
   String capitalize() {
+    //TODO: please handle error
     return "${this[0].toUpperCase()}${this.substring(1)}";
   }
 
   String capitalizeWithLowercase() {
+    //TODO: please handle error
     return "${this[0].toUpperCase()}${this.substring(1).toLowerCase()}";
   }
 }

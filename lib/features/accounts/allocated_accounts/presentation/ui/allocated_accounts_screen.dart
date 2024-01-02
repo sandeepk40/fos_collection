@@ -92,7 +92,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
         .add(UpdateDataOnApplyFilterEvent(selectedFilterList));
   }
 
-  void _naviagteToRecordPTP(String hpaNumber) {
+  void _navigateToRecordPTP(String hpaNumber) {
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {
       return BlocProvider(
@@ -148,14 +148,14 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
       } else if (state.status == AllocatedAccountsStatus.callCompleted) {
         _stopTimer();
         Navigator.pop(context);
-        _naviagteToRecordPTP(state.hpaNumber ?? "");
+        _navigateToRecordPTP(state.hpaNumber ?? "");
       } else if (state.status == AllocatedAccountsStatus.callStatusFailure) {
         _stopTimer();
         Navigator.pop(context);
         if (state.hasMultipleContactNumbers ?? false) {
           showContactListBottomSheet(context, state.contactNumberListEntity);
         } else {
-          _naviagteToRecordPTP(state.hpaNumber ?? "");
+          _navigateToRecordPTP(state.hpaNumber ?? "");
         }
       }
     }, builder: (context, state) {

@@ -1,10 +1,18 @@
 part of "account_details_bloc.dart";
 
 enum AccountDetailStatus {
+  initial,
+  loading,
   callInProgress,
   callStarted,
   callCompleted,
   callStatusFailure,
+  wrongContactNumber,
+  noContactFound,
+  cloudTelephonyCallStarted,
+  cloudTelephonyCallFailed,
+  accountDetailsSuccess,
+  contactNumberBottomSheet,
   none,
 }
 
@@ -132,4 +140,82 @@ class AccountDetailsViewState extends AccountDetailsState {
   //TODO:- Fix it
   @override
   List<Object> get props => [];
+}
+
+class AccountDetailsDataState extends Equatable {
+  const AccountDetailsDataState({
+    required this.hpaNumber,
+    this.key,
+    this.status = AccountDetailStatus.none,
+    this.contactNumberListEntity = const [],
+    this.hasMultipleContactNumbers = false,
+    this.accountDetailsEntity,
+    this.actionType,
+    this.floatingActionButton = false,
+    this.errorMsg = "",
+    this.selectedContactNumber = "",
+    this.onlineCallResponseModel,
+    //
+    this.callerId = "",
+  });
+  final String hpaNumber;
+  final AccountDetailStatus? status;
+  final Key? key;
+  final bool? hasMultipleContactNumbers;
+  final List<ContactNumberEntity>? contactNumberListEntity;
+  final ContactActionItemType? actionType;
+  final AccountDetailsEntity? accountDetailsEntity;
+  final bool? floatingActionButton;
+  final String? errorMsg;
+  final String? selectedContactNumber;
+  final String? callerId;
+  final OnlineCallResponseModel? onlineCallResponseModel;
+
+  AccountDetailsDataState copyWith({
+    String? hpaNumber,
+    AccountDetailStatus? status,
+    Key? key,
+    bool? hasMultipleContactNumbers,
+    List<ContactNumberEntity>? contactNumberListEntity,
+    ContactActionItemType? actionType,
+    AccountDetailsEntity? accountDetailsEntity,
+    bool? floatingActionButton,
+    String? errorMsg,
+    String? selectedContactNumber,
+    OnlineCallResponseModel? onlineCallResponseModel,
+  }) {
+    return AccountDetailsDataState(
+      hpaNumber: hpaNumber ?? this.hpaNumber,
+      status: status ?? this.status,
+      key: key ?? this.key,
+      hasMultipleContactNumbers:
+          hasMultipleContactNumbers ?? this.hasMultipleContactNumbers,
+      contactNumberListEntity:
+          contactNumberListEntity ?? this.contactNumberListEntity,
+      accountDetailsEntity: accountDetailsEntity ?? this.accountDetailsEntity,
+      actionType: actionType ?? this.actionType,
+      floatingActionButton: floatingActionButton ?? this.floatingActionButton,
+      errorMsg: errorMsg ?? this.errorMsg,
+      selectedContactNumber:
+          selectedContactNumber ?? this.selectedContactNumber,
+      onlineCallResponseModel:
+          onlineCallResponseModel ?? this.onlineCallResponseModel,
+    );
+  }
+
+  @override
+  List<Object?> get props => <Object?>[
+        hpaNumber,
+        status,
+        key,
+        hasMultipleContactNumbers,
+        contactNumberListEntity,
+        callerId,
+        accountDetailsEntity,
+        actionType,
+        floatingActionButton,
+        errorMsg,
+        selectedContactNumber,
+        onlineCallResponseModel,
+      ];
 }

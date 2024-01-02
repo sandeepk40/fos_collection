@@ -37,7 +37,7 @@ class HaveYouSeenVehicleWidget extends StatelessWidget {
           titleTextStyle: AppFonts.georamaRegular14,
           isMandatory: true,
           radioOptions: [kYes, kNo],
-          selectedOption: state.selectedVehicleSeenOption,
+          selectedOption: state.recordPtpEntity?.selectedVehicleSeenOption,
           onSelected: (selectedValue) {
             context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(
                   selectField: RecordPtpFieldSelect.haveYouSeen,
@@ -45,7 +45,7 @@ class HaveYouSeenVehicleWidget extends StatelessWidget {
                 ));
           },
         ),
-        if (state.selectedVehicleSeenOption == kYes) ...[
+        if (state.recordPtpEntity?.selectedVehicleSeenOption == kYes) ...[
           VehicleWithWidget(state: state),
           VehicleImageWidget(state: state)
         ],

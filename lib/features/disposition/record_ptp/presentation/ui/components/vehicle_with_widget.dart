@@ -15,9 +15,11 @@ class VehicleWithWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DropdownWidget(
-      dropdownItems:
-          state.vehicleWithEntities.map((e) => e.name ?? "").toList(),
-      selectedItem: state.selectVehicleWithEntity?.name ?? "",
+      dropdownItems: state.recordPtpEntity?.vehicleWithEntities
+              .map((e) => e.name ?? "")
+              .toList() ??
+          [],
+      selectedItem: state.recordPtpEntity?.selectVehicleWithEntity?.name ?? "",
       labelText: kVehicleWith,
       jsonKey: "FC_VehicleWith",
       isEditable: true,
@@ -25,7 +27,7 @@ class VehicleWithWidget extends StatelessWidget {
       onDropDownSelection: (String? selection) {
         ConfigurationsDataCommonEntity? selectedValue;
         try {
-          selectedValue = state.vehicleWithEntities
+          selectedValue = state.recordPtpEntity?.vehicleWithEntities
               .firstWhere((element) => element.name == selection);
         } catch (_) {}
         context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(

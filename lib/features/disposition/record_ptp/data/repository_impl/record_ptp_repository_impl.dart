@@ -1,11 +1,10 @@
-import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
-import "../../../../../core/utils/file_handler.dart";
+import "../../../../../core/utils/file_handler/file_handler.dart";
+import "../../../../../core/utils/file_handler/file_system.dart";
 import "../../../../../network/network_service.dart";
-import "../../../../account_details/data/datasource/remote/account_details_api.dart";
-import "../../../../account_details/data/model/account_details_response_model.dart";
-import "../../../../account_details/domain/entities/contact_address_entity.dart";
+import "../../../../accounts/account_details/data/model/account_details_response_model.dart";
+import "../../../../accounts/account_details/domain/entities/contact_address_entity.dart";
 import "../../../../common/ptp_disposition_constants.dart";
 import "../../../../data_sync/outbound/data/datasource/outbound_sync_event_db_source_impl.dart";
 import "../../../../data_sync/outbound/data/models/collect_payment_db.dart";
@@ -149,5 +148,10 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
     } else {
       return 0;
     }
+  }
+
+  @override
+  Future<bool> checkOnline() async {
+    return networkInfo.isConnected();
   }
 }

@@ -1,9 +1,8 @@
 import "package:equatable/equatable.dart";
 
 import "../../../../../core/entity/contact_number_entity.dart";
-import "../../../../account_details/domain/entities/contact_address_entity.dart";
+import "../../../../accounts/account_details/domain/entities/contact_address_entity.dart";
 
-//TODO - DO We NEED IT BALA
 class RecordPtpHpaSearchEntity extends Equatable {
   final String? hpaNumber;
   final String? overDueAmount;

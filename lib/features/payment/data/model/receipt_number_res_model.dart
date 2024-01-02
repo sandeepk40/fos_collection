@@ -2,7 +2,7 @@ import "package:json_annotation/json_annotation.dart";
 import "package:network/endpoints/common/error_response.dart";
 part "receipt_number_res_model.g.dart";
 
-@JsonSerializable()
+@JsonSerializable(explicitToJson: true)
 class ReceiptNumberResponseModel {
   @JsonKey(name: "status", defaultValue: "")
   late String? status;

@@ -5,15 +5,15 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
-import "package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart";
 
+import "../../features/accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../constants/app_constants.dart";
 
 class SearchWidgetComponent extends StatefulWidget {
   final Function(String? searchText)? onClickSearchIcon;
   final String label;
   final String hint;
-  final bool isDisbaleSearch;
+  final bool isDisableSearch;
   final bool isOutLinedSearchBox;
   final String hpaNumber;
 
@@ -22,7 +22,7 @@ class SearchWidgetComponent extends StatefulWidget {
       this.onClickSearchIcon,
       this.label = "",
       this.hint = "",
-      this.isDisbaleSearch = false,
+      this.isDisableSearch = false,
       this.hpaNumber = "",
       this.isOutLinedSearchBox = false})
       : super(key: key);
@@ -34,12 +34,13 @@ class SearchWidgetComponent extends StatefulWidget {
 class _SearchWidgetState extends State<SearchWidgetComponent> {
   late TextEditingController? searchController;
   late ValueNotifier<bool> isShowSearchIcon;
-
+  late FocusNode _focusNode;
   @override
   void initState() {
     super.initState();
     searchController = TextEditingController();
     isShowSearchIcon = ValueNotifier<bool>(true);
+    _focusNode = FocusNode();
   }
 
   @override
@@ -74,6 +75,8 @@ class _SearchWidgetState extends State<SearchWidgetComponent> {
                               cursorColor:
                                   context.getColor(AppColor.primary_black),
                               keyboardType: TextInputType.text,
+                              focusNode: _focusNode,
+                              autofocus: true,
                               inputFormatters: [
                                 FilteringTextInputFormatter.allow(RegExp(
                                     AllocatedAccountsConstants.kSearchRegXText))
@@ -108,12 +111,14 @@ class _SearchWidgetState extends State<SearchWidgetComponent> {
                                               true) {
                                         widget.onClickSearchIcon!(
                                             searchController?.text.trim());
+                                        _focusNode.unfocus();
                                         isShowSearchIcon.value =
                                             !isSearchVisible;
                                       } else {
                                         isShowSearchIcon.value =
                                             !isSearchVisible;
                                         searchController?.clear();
+                                        _focusNode.requestFocus();
                                       }
                                     });
                               }),
@@ -133,15 +138,16 @@ class _SearchWidgetState extends State<SearchWidgetComponent> {
             ],
             labelText: widget.label ?? "",
             hintText: widget.hint ?? "",
+            focusNode: _focusNode,
             onChanged: (value) {
               if (value.isEmpty) {
                 isShowSearchIcon.value = true;
                 searchController?.clear();
               }
             },
-            editEnabled: widget.isDisbaleSearch == false ? true : false,
+            editEnabled: widget.isDisableSearch == false ? true : false,
             textEditingController: searchController!,
-            trailingIcon: widget.isDisbaleSearch == false
+            trailingIcon: widget.isDisableSearch == false
                 ? ValueListenableBuilder<bool>(
                     valueListenable: isShowSearchIcon,
                     builder: (context, isSearchVisible, child) {

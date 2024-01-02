@@ -30,4 +30,4 @@ migrate_working_dir/
 build/
 
 # fos_collection package related
-coverage/html
+coverage

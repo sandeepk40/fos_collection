@@ -6,14 +6,14 @@ import "package:flutter/src/widgets/container.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
-import "package:fos_collection/features/account_details/domain/entities/account_details_entity.dart";
-import "package:fos_collection/features/account_details/domain/entities/contact_action_item_entity.dart";
-import "package:fos_collection/features/account_details/domain/entities/borrower_details_entity.dart";
-import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
+import "package:fos_collection/features/accounts/account_details/domain/entities/account_details_entity.dart";
+import "package:fos_collection/features/accounts/account_details/domain/entities/contact_action_item_entity.dart";
+import "package:fos_collection/features/accounts/account_details/domain/entities/borrower_details_entity.dart";
+import "package:fos_collection/features/accounts/account_details/domain/entities/contact_address_entity.dart";
 import 'package:fos_collection/core/entity/contact_number_entity.dart';
-import "package:fos_collection/features/account_details/domain/entities/customer_details_entity.dart";
-import "package:fos_collection/features/account_details/presentation/ui/components/contact_action_item_widget.dart";
-import "package:fos_collection/features/account_details/presentation/ui/components/customer_details_widget.dart";
+import "package:fos_collection/features/accounts/account_details/domain/entities/customer_details_entity.dart";
+import "package:fos_collection/features/accounts/account_details/presentation/ui/components/contact_action_item_widget.dart";
+import "package:fos_collection/features/accounts/account_details/presentation/ui/components/customer_details_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {

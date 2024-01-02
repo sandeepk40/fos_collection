@@ -4,8 +4,9 @@ import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 import "../../core/constants/app_colors.dart";
 import "../../core/utils/common_utils.dart";
-import "../allocated_accounts/allocated_accounts_constants.dart";
 import "package:storage/storage_manager.dart";
+
+import "../accounts/allocated_accounts/allocated_accounts_constants.dart";
 
 class OfflineWidget extends StatelessWidget {
   const OfflineWidget({super.key, required this.localStorage});

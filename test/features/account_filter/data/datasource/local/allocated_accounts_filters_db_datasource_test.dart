@@ -1,8 +1,8 @@
-import "package:fos_collection/features/account_filter/data/model/allocated_accounts_filters_db.dart";
+import "package:fos_collection/features/accounts/account_filter/data/datasource/local/allocated_accounts_filters_db_datasource.dart";
+import "package:fos_collection/features/accounts/account_filter/data/model/allocated_accounts_filters_db.dart";
 import "package:test/test.dart";
 import "package:mocktail/mocktail.dart";
 import "package:realm/realm.dart";
-import "package:fos_collection/features/account_filter/data/datasource/local/allocated_accounts_filters_db_datasource.dart";
 
 class MockRealm extends Mock implements Realm {}
 

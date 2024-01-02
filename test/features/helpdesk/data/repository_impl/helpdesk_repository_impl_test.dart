@@ -1,8 +1,4 @@
 import "package:dio/dio.dart";
-import "package:fos_collection/core/collection_enums.dart";
-import "package:fos_collection/core/extensions/enum_extensions.dart";
-import "package:fos_collection/core/utils/common_utils.dart";
-import "package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart";
 import "package:fos_collection/features/helpdesk/data/repository_impl/helpdesk_repository_impl.dart";
 import "package:network/repository/models/result.dart";
 import "package:flutter_test/flutter_test.dart";

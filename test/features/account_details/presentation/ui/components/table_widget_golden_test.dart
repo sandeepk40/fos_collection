@@ -4,7 +4,7 @@ import "package:dls/theme/app_theme.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_colors.dart";
-import "package:fos_collection/features/account_details/presentation/ui/components/table_widget.dart"
+import "package:fos_collection/features/accounts/account_details/presentation/ui/components/table_widget.dart"
     as table_widget;
 import "package:golden_toolkit/golden_toolkit.dart";
 

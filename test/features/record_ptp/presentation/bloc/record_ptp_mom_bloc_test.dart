@@ -4,16 +4,15 @@ import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/utils/date_time_helper.dart";
-import "package:fos_collection/features/account_details/data/model/account_details_request_model.dart";
 import "package:fos_collection/core/entity/contact_number_entity.dart";
-import "package:fos_collection/features/account_details/domain/repositories/account_details_repository.dart";
+import "package:fos_collection/features/accounts/account_details/data/model/account_details_request_model.dart";
+import "package:fos_collection/features/accounts/account_details/domain/repositories/account_details_repository.dart";
 import "package:fos_collection/features/common/account/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/ptp_disposition_constants.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
-import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_req_model.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_response_model.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_entity.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_enums.dart";
@@ -90,7 +89,6 @@ void main() {
   List<String> modeOfContact = [kCall, kVisit];
   List<String> haveYouSeenVehicleOptions = [kYes, kNo];
   PtpMomFieldError fieldError = PtpMomFieldError();
-  late RecordPtpRequestModel recordPtpMomRequestModel;
   final String success = "success";
   final String failure = "failure";
   final String hpaNumber = "123";
@@ -2797,6 +2795,27 @@ void main() {
         "offlineRestriction with success", () async {
       when(() => mockRecordPtpMomRepository.offlineRestriction())
           .thenAnswer((_) => Future.value(Success(null)));
+      when(() => mockRecordPtpMomRepository.checkOnline())
+          .thenAnswer((_) => Future.value(true));
+      recordPtpMomBloc.add(RecordPtpCollectPaymentProceedEvent());
+      var loadingState = recordPtpMomBloc.state.copyWith(showLoader: true);
+
+      var successState = recordPtpMomBloc.state.copyWith(
+        stateCounter: 0,
+        showLoader: false,
+        collectPaymentScreenNavigation: true,
+      );
+      final expectedStates = [loadingState, successState];
+      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit RecordPtpDataState when RecordPtpCollectPaymentProceedEvent is added "
+            "offlineRestriction with success SubDisposition DynamicQR", () async {
+      when(() => mockRecordPtpMomRepository.checkOnline())
+          .thenAnswer((_) => Future.value(false));
+          when(() => mockRecordPtpMomRepository.offlineRestriction())
+          .thenAnswer((_) => Future.value(Success(null)));
       recordPtpMomBloc.add(RecordPtpCollectPaymentProceedEvent());
       var loadingState = recordPtpMomBloc.state.copyWith(showLoader: true);
 
@@ -2813,6 +2832,8 @@ void main() {
         "emit RecordPtpDataState when RecordPtpCollectPaymentProceedEvent is added "
         "offlineRestriction with failure"
         "exceeds OfflineNoOfRecipeCollectionLimit", () async {
+      when(() => mockRecordPtpMomRepository.checkOnline())
+          .thenAnswer((_) => Future.value(true));
       when(() => mockRecordPtpMomRepository.offlineRestriction())
           .thenAnswer((_) => Future.value(Fail(ErrorResponse("ER001", []))));
       recordPtpMomBloc.add(RecordPtpCollectPaymentProceedEvent());
@@ -2839,6 +2860,8 @@ void main() {
         "emit RecordPtpDataState when RecordPtpCollectPaymentProceedEvent is added "
         "offlineRestriction with failure"
         "exceeds OfflineAmountCollectionLimit", () async {
+      when(() => mockRecordPtpMomRepository.checkOnline())
+          .thenAnswer((_) => Future.value(true));
       when(() => mockRecordPtpMomRepository.offlineRestriction())
           .thenAnswer((_) => Future.value(Fail(ErrorResponse("ER002", []))));
       recordPtpMomBloc.add(RecordPtpCollectPaymentProceedEvent());
@@ -2846,7 +2869,7 @@ void main() {
           recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
       var description = "";
       description = kCashLimitExceededMsg.replaceAll(
-          "{1}", "${DispositionConfig.kFEsOfflineAmountCollectionLimitInChar}");
+          "{1}", "${DispositionConfig.kFEsOfflineAmountCollectionLimit}");
 
       var failureState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,

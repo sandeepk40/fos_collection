@@ -53,6 +53,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
     super.initState();
     context.read<RecordPtpBloc>().add(RecordPtpMasterDataEvent());
     context.read<RecordPtpBloc>().add(RecordPtpGetLocationDetailsEvent());
+    context.read<RecordPtpBloc>().add(GetNetworkStatusEvent());
   }
 
   @override
@@ -183,7 +184,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                   hpaNumber: state.allocatedAccountEntity
                                           ?.loanAccountNumber ??
                                       "",
-                                  isDisbaleSearch: true,
+                                  isDisableSearch: true,
                                   label: kHpa,
                                   isOutLinedSearchBox: true,
                                 ),

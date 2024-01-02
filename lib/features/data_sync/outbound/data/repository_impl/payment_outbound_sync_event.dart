@@ -2,28 +2,24 @@ import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 
 import "../../../../../core/constants/app_constants.dart";
-import "../../../../../core/utils/file_handler.dart";
-import "../../../../../core/utils/network_helper.dart";
-import "../../../../../network/network_service.dart";
+import "../../../../../core/utils/file_handler/file_handler.dart";
 import "../../../../disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "../../../../disposition/record_ptp/data/model/record_ptp_idempotent_res_model.dart";
 import "../../../../payment/data/datasource/remote/collect_payment_api.dart";
 import "../../../../payment/data/model/collect_payment_req_model.dart";
 import "../../../../payment/data/model/collect_payment_res_model.dart";
-import "../../../inbound/domain/repository/ptp_mom_master_data_repository.dart";
 import "../datasource/outbound_sync_event_db_source_impl.dart";
 import "../../domain/repository/outbound_sync_event.dart";
 import "../models/collect_payment_db.dart";
 
 class PaymentOutboundSyncEventImpl implements PaymentOutboundSyncEvent {
-  late PTPMOMMasterDataRepository masterRepository;
+  // late PTPMOMMasterDataRepository masterRepository;
   late RecordPtpApi recordPtpApi;
   late CollectPaymentApi paymentApi;
   late OutboundSyncEventDBSource dbSource;
   late FileHandler fileHandler;
 
   PaymentOutboundSyncEventImpl({
-    required this.masterRepository,
     required this.recordPtpApi,
     required this.paymentApi,
     required this.dbSource,
@@ -31,7 +27,7 @@ class PaymentOutboundSyncEventImpl implements PaymentOutboundSyncEvent {
   });
 
   @override
-  Future<void> execute({required String id}) async {
+  Future<bool> execute({required String id}) async {
     // await Future.delayed(const Duration(seconds: 5));
     var dbModel = dbSource.getCollectPayment(id: id);
     if (dbModel != null) {
@@ -42,7 +38,7 @@ class PaymentOutboundSyncEventImpl implements PaymentOutboundSyncEvent {
         idempotentId = idResult.data;
       }
       if (idempotentId == null) {
-        return;
+        return false;
       }
 
       // String? receiptNo;
@@ -67,6 +63,7 @@ class PaymentOutboundSyncEventImpl implements PaymentOutboundSyncEvent {
         );
         // await dbSource.updateReceiptNoToAssigned(
         //     receiptNo: dbModel.receiptNo ?? "");
+        return true;
       } else if (result is Fail) {
         if (result.errorCode == "error") {
           // should be "error", not "interceptor error" or "ERROR"
@@ -78,6 +75,7 @@ class PaymentOutboundSyncEventImpl implements PaymentOutboundSyncEvent {
         }
       }
     }
+    return false;
   }
 
   Future<Result<int?>> _idempotentIdRequest() async {

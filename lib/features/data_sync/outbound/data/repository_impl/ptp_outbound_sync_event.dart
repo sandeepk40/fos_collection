@@ -2,7 +2,7 @@ import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 
 import "../../../../../core/constants/app_constants.dart";
-import "../../../../../core/utils/file_handler.dart";
+import '../../../../../core/utils/file_handler/file_handler.dart';
 import "../../../../../network/network_service.dart";
 import "../../../../disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "../../../../disposition/record_ptp/data/model/record_ptp_idempotent_res_model.dart";
@@ -24,7 +24,7 @@ class PtpOutboundSyncEventImpl implements PtpOutboundSyncEvent {
   });
 
   @override
-  Future<void> execute({required String id}) async {
+  Future<bool> execute({required String id}) async {
     // await Future.delayed(const Duration(seconds: 5));
     var dbModel = dbSource.getPtpRecord(id: id);
     if (dbModel != null) {
@@ -35,7 +35,7 @@ class PtpOutboundSyncEventImpl implements PtpOutboundSyncEvent {
         idempotentId = idResult.data;
       }
       if (idempotentId == null) {
-        return;
+        return false;
       }
       final Result result =
           await _recordPtpRequest(idempotentId: idempotentId, dbModel: dbModel);
@@ -46,6 +46,7 @@ class PtpOutboundSyncEventImpl implements PtpOutboundSyncEvent {
           id: id,
           syncStatus: DatabaseConstants.completed,
         );
+        return true;
       } else if (result is Fail) {
         if (result.errorCode == "error") {
           // should be "error", not "interceptor error" or "ERROR"
@@ -57,6 +58,7 @@ class PtpOutboundSyncEventImpl implements PtpOutboundSyncEvent {
         }
       }
     }
+    return false;
   }
 
   Future<Result<int?>> _idempotentIdRequest() async {

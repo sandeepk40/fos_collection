@@ -118,6 +118,9 @@ class RecordPtpMomFieldWidget extends StatelessWidget {
     if (state.selectModeOfContact == kCall) {
       dispositionNameList.remove(kCollectPayment);
     }
+    if (state.isOffline ?? false) {
+      dispositionNameList.remove(kPaymentDoneByCustomer);
+    }
     return dispositionNameList;
   }
 }

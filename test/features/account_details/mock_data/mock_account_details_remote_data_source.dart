@@ -1,9 +1,9 @@
 import "dart:convert";
 
-import "package:fos_collection/features/account_details/data/datasource/remote/account_details_api.dart";
-import "package:fos_collection/features/account_details/data/datasource/remote/payment_history_api.dart";
-import "package:fos_collection/features/account_details/data/model/account_details_response_model.dart";
-import "package:fos_collection/features/account_details/data/model/payment_history_response_model.dart";
+import "package:fos_collection/features/accounts/account_details/data/datasource/remote/account_details_api.dart";
+import "package:fos_collection/features/accounts/account_details/data/datasource/remote/payment_history_api.dart";
+import "package:fos_collection/features/accounts/account_details/data/model/account_details_response_model.dart";
+import "package:fos_collection/features/accounts/account_details/data/model/payment_history_response_model.dart";
 import "package:mocktail/mocktail.dart";
 
 final accountDetailsSuccessResponse = json.decode('''{

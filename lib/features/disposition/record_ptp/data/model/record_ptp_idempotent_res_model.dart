@@ -2,7 +2,7 @@ import "package:json_annotation/json_annotation.dart";
 import "package:network/endpoints/common/error_response.dart";
 part "record_ptp_idempotent_res_model.g.dart";
 
-@JsonSerializable()
+@JsonSerializable(explicitToJson: true)
 class RecordPtpIdempotentIdResponseModel {
   @JsonKey(name: "status", defaultValue: "")
   late String? status;

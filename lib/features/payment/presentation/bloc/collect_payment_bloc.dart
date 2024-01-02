@@ -198,12 +198,14 @@ class CollectPaymentBloc
       paymentEntity.transactionList = [
         TransactionType(
             kInstallmentAmount,
-            paymentEntity.recordPtpEntity.allocatedAccountEntity?.currentDemand ?? 0,
+            paymentEntity
+                    .recordPtpEntity.allocatedAccountEntity?.currentDemand ??
+                0,
             "")
       ];
     } else {
-      if(paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType ==
-          kAutofin){
+      if (paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType ==
+          kAutofin) {
         paymentEntity.transactionList = [
           TransactionType(
               kInstallmentAmount,
@@ -211,7 +213,7 @@ class CollectPaymentBloc
                   paymentEntity.recordPtpEntity),
               "")
         ];
-      }else{
+      } else {
         paymentEntity.transactionList = [
           TransactionType(
               kTotalOverdueAmount,
@@ -220,7 +222,6 @@ class CollectPaymentBloc
               "")
         ];
       }
-
     }
 
     paymentEntity.denominationList = [DenominationEntity("500", 0, 0)];
@@ -329,6 +330,13 @@ class CollectPaymentBloc
             break;
           }
         }
+      } else {
+        isDataValid = false;
+      }
+
+      if ((paymentEntity.totalReceivedAmount ?? 0) <
+          (paymentEntity.totalTransactionAmount ?? 0)) {
+        isDataValid = false;
       }
     }
 
@@ -339,7 +347,33 @@ class CollectPaymentBloc
           isDataValid = false;
           break;
         }
+        if (paymentEntity.transactionList![i].name == kTotalOverdueAmount &&
+            paymentEntity.transactionList![i].value <
+                CommonUtils.computeTotalOverDueAmount(
+                    paymentEntity.recordPtpEntity)) {
+          isDataValid = false;
+          paymentEntity.transactionList![i].transactionErrorMessage =
+              kTotalOverDueAmountErrorMessage;
+        } else if (paymentEntity.transactionList![i].name ==
+                kTotalOverdueAmount &&
+            paymentEntity.transactionList![i].value >=
+                CommonUtils.computeTotalOverDueAmount(
+                    paymentEntity.recordPtpEntity)) {
+          paymentEntity.transactionList![i].transactionErrorMessage = "";
+        }
+
+        if (paymentEntity.transactionList![i].name == kTravelDebt &&
+            paymentEntity.transactionList![i].value > 500) {
+          isDataValid = false;
+          paymentEntity.transactionList![i].transactionErrorMessage =
+              kTravelDebtErrorMessage;
+        } else if (paymentEntity.transactionList![i].name == kTravelDebt &&
+            paymentEntity.transactionList![i].value <= 500) {
+          paymentEntity.transactionList![i].transactionErrorMessage = "";
+        }
       }
+    } else {
+      isDataValid = false;
     }
 
     if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name

@@ -25,9 +25,9 @@ Map<String, dynamic> _$ReceiptNumberResponseModelToJson(
         ReceiptNumberResponseModel instance) =>
     <String, dynamic>{
       'status': instance.status,
-      'data': instance.data,
+      'data': instance.data?.toJson(),
       'errorCode': instance.errorCode,
-      'errorResponse': instance.errorResponse,
+      'errorResponse': instance.errorResponse?.toJson(),
     };
 
 ReceiptNumberResponseData _$ReceiptNumberResponseDataFromJson(

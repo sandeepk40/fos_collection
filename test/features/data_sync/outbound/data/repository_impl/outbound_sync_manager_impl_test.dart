@@ -49,17 +49,17 @@ void main() {
     ];
     when(() => mockDBSource.getPendingSyncEvents()).thenAnswer((_) => events);
     when(() => mockPtpSyncEvent.execute(id: "1"))
-        .thenAnswer((_) => Future.value());
+        .thenAnswer((_) => Future.value(true));
     when(() => mockPtpSyncEvent.execute(id: "2"))
-        .thenAnswer((_) => Future.value());
+        .thenAnswer((_) => Future.value(true));
     when(() => mockPtpSyncEvent.execute(id: "3"))
-        .thenAnswer((_) => Future.value());
+        .thenAnswer((_) => Future.value(true));
     when(() => mockPaymentSyncEvent.execute(id: "4"))
-        .thenAnswer((_) => Future.value());
+        .thenAnswer((_) => Future.value(true));
     when(() => mockPaymentSyncEvent.execute(id: "5"))
-        .thenAnswer((_) => Future.value());
+        .thenAnswer((_) => Future.value(true));
     when(() => mockPaymentSyncEvent.execute(id: "6"))
-        .thenAnswer((_) => Future.value());
+        .thenAnswer((_) => Future.value(true));
     //act
     bool isCompleted = await manager.execute();
     //expect

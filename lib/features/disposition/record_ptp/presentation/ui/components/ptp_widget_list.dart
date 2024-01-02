@@ -61,7 +61,8 @@ class PTPWidgetList extends StatelessWidget {
           break;
         case PTPMoMFields.time:
           widgetList.add(TimeDropdownWidget(
-            state: state,
+            selectedDate: state.recordPtpEntity?.date,
+            selectedTime: state.recordPtpEntity?.time,
           ));
           break;
         case PTPMoMFields.chooseAddress:
@@ -84,15 +85,16 @@ class PTPWidgetList extends StatelessWidget {
               .add(AddCommentWidget(comments: state.recordPtpEntity?.comments));
           break;
         case PTPMoMFields.pleaseMention:
-          widgetList.add(PleaseMentionWidget(state: state));
+          widgetList.add(PleaseMentionWidget(
+              mentionText: state.recordPtpEntity?.mentionText));
           break;
         case PTPMoMFields.proofOfVisitType:
           widgetList.add(VisitProofWidget(state: state));
           break;
         case PTPMoMFields.imageProof:
           widgetList.add(ImageProofWidget(
-            state: state,
-          ));
+              selectedProofOfImages:
+                  state.recordPtpEntity?.selectedProofOfImages ?? []));
           break;
         case PTPMoMFields.haveYouSeenVehicle:
           widgetList.add(

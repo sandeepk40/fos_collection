@@ -9,8 +9,8 @@ import "../../bloc/record_ptp_bloc.dart";
 import "textarea_with_character_count.dart";
 
 class PleaseMentionWidget extends StatelessWidget {
-  PleaseMentionWidget({super.key, required this.state});
-  final RecordPtpDataState state;
+  PleaseMentionWidget({super.key, this.mentionText});
+  String? mentionText;
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +23,7 @@ class PleaseMentionWidget extends StatelessWidget {
       maxLines: kAddMentionTextMinLength,
       isMandatory: true,
       labelText: kPleaseMention,
-      textValue: state.recordPtpEntity?.mentionText ?? "",
+      textValue: mentionText ?? "",
       // set more than 1 if textarea is required
       onSelected: (selectedValue) {
         context.read<RecordPtpBloc>().add(

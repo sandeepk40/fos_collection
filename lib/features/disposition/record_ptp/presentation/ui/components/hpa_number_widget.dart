@@ -9,8 +9,8 @@ import "package:flutter_bloc/flutter_bloc.dart";
 
 import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../../core/constants/app_strings.dart";
-import "../../../../../account_details/data/model/account_details_request_model.dart";
-import "../../../../../allocated_accounts/allocated_accounts_constants.dart";
+import "../../../../../accounts/account_details/data/model/account_details_request_model.dart";
+import "../../../../../accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../../bloc/record_ptp_bloc.dart";
 
 class HpaNumberWidget extends StatefulWidget {

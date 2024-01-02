@@ -5,9 +5,10 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import "../../../../../core/constants/app_colors.dart";
 import "../../../../../core/constants/app_strings.dart";
-import "../../features/account_details/presentation/ui/components/custom_button.dart";
-import "../../features/account_details/presentation/ui/components/custom_radio_button.dart";
+
 import "../entity/contact_number_entity.dart";
+import "custom_button.dart";
+import "custom_radio_button.dart";
 
 class ContactListBottomSheet extends StatelessWidget {
   ContactListBottomSheet(

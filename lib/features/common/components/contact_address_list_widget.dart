@@ -6,7 +6,7 @@ import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 import "../../../core/constants/app_colors.dart";
 import "../../../core/constants/app_strings.dart";
-import "../../allocated_accounts/allocated_accounts_constants.dart";
+import "../../accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../account/domain/entities/contact_address_entity.dart";
 import "../../disposition/record_ptp/presentation/ui/components/fc_address_details_widget.dart";
 

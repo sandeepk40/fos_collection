@@ -2,7 +2,7 @@ import "package:dls/theme/app_theme.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/constants/app_colors.dart";
-import "package:fos_collection/features/allocated_accounts/presentation/ui/components/risk_type_widget.dart";
+import "package:fos_collection/features/accounts/allocated_accounts/presentation/ui/components/risk_type_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {

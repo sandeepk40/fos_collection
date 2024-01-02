@@ -2,20 +2,21 @@ import "package:dls/assets/constants.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/new_dashboard_appbar_widget.dart";
 import "package:dls/widgets/toggle_button/toggle_widget.dart";
-import "package:fos_collection/core/constants/app_constants.dart";
+import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
-import "../../../../allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
+
+import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
+import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
 import "../../../domain/entities/user_info_entity.dart";
 import "home_screen_search.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";
-import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/utils/common_utils.dart";
-import "../../../../allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
+
 import "../../../../widgets/offline_widget.dart";
 import "../widgets/home_quick_utilities.dart";
 import "../../bloc/home/home_screen_bloc.dart";

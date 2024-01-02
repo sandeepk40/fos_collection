@@ -1,5 +1,6 @@
 import "dart:async";
 import "package:bloc/bloc.dart";
+import "package:dls/assets/app_asset.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
 import "../../../../../core/constants/app_constants.dart";
@@ -8,11 +9,11 @@ import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/date_time_helper.dart";
 import "../../../../../network/network_service.dart";
-import "../../../../account_details/data/datasource/remote/account_details_api.dart";
-import "../../../../account_details/data/model/account_details_request_model.dart";
-import "../../../../account_details/data/repository_imp/account_details_repository_impl.dart";
-import "../../../../account_details/domain/entities/account_details_entity.dart";
-import "../../../../account_details/domain/repositories/account_details_repository.dart";
+import "../../../../accounts/account_details/data/datasource/remote/account_details_api.dart";
+import "../../../../accounts/account_details/data/model/account_details_request_model.dart";
+import "../../../../accounts/account_details/data/repository_imp/account_details_repository_impl.dart";
+import "../../../../accounts/account_details/domain/entities/account_details_entity.dart";
+import "../../../../accounts/account_details/domain/repositories/account_details_repository.dart";
 import "../../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "../../../../common/account/data/datasource/remote/allocated_account_api.dart";
 import "../../../../common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
@@ -35,25 +36,31 @@ import "../../data/model/record_ptp_response_model.dart";
 import "../../data/repository_impl/record_ptp_repository_impl.dart";
 import "../../domain/entities/record_ptp_entity.dart";
 import "../../domain/repositories/record_ptp_repository.dart";
-import "package:geolocator/geolocator.dart";
 
 part "record_ptp_event.dart";
 
 part "record_ptp_state.dart";
 
 class RecordPtpAlert {
-  final bool isSuccess;
+  final AppAsset? image;
   final String title;
   final String description;
+  final bool isPopToPrevious;
 
-  const RecordPtpAlert(
-      {required this.isSuccess,
-      required this.title,
-      required this.description});
+  const RecordPtpAlert({
+    required this.image,
+    required this.title,
+    required this.description,
+    this.isPopToPrevious = true,
+  });
 
   RecordPtpAlert copyWith() {
     return RecordPtpAlert(
-        isSuccess: isSuccess, title: title, description: description);
+      image: image,
+      title: title,
+      description: description,
+      isPopToPrevious: isPopToPrevious,
+    );
   }
 }
 
@@ -101,6 +108,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     on<RecordPtpFieldSubmitEvent>(_submitButtonClicked);
     on<RecordPtpGetLocationDetailsEvent>(_getLocationDetails);
     on<GetAllocatedAccountEvent>(_getAllocatedAccounts);
+    on<RecordPtpCollectPaymentProceedEvent>(_collectPaymentProceed);
     on<GetNetworkStatusEvent>(_getNetworkStatus);
   }
 
@@ -126,7 +134,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         recordPtpMomEntity.selectDispositionEntity = selectedValue;
       }
       _updateUIBasedOnFields(emit,
-          isShowLoader: !(recordPtpMomEntity?.isAllocatedUser ?? false));
+          isShowLoader: !(recordPtpMomEntity.isAllocatedUser ?? false));
     } else if (result is Fail) {
       emit(state.copyWith(showLoader: false));
     }
@@ -141,7 +149,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       recordPtpMomEntity.proofOfVisitEntities =
           configurationDataResult.data.proofOfVisitDataEntity ?? [];
       _updateUIBasedOnFields(emit,
-          isShowLoader: !(recordPtpMomEntity?.isAllocatedUser ?? false));
+          isShowLoader: !(recordPtpMomEntity.isAllocatedUser ?? false));
     } else if (result is Fail) {
       emit(state.copyWith(showLoader: false));
     }
@@ -154,12 +162,14 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         recordPtpMomEntity.latitude = position.latitude ?? 0;
         recordPtpMomEntity.longitude = position.longitude ?? 0;
       } else {
-        handleLocationPermissionFailure(kLocationPermissionPermanentlyDenied);
+        handleLocationPermissionFailure(
+            kLocationPermissionPermanentlyDenied, emit);
       }
     });
   }
 
-  void handleLocationPermissionFailure(String message) {
+  void handleLocationPermissionFailure(
+      String message, Emitter<RecordPtpDataState> emit) {
     emit(state.copyWith(
       key: stateKey ?? UniqueKey(),
       showMessage: message,
@@ -412,6 +422,37 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     _updateUIBasedOnFields(emit);
   }
 
+  FutureOr<void> _collectPaymentProceed(
+      RecordPtpCollectPaymentProceedEvent event,
+      Emitter<RecordPtpDataState> emit) async {
+    emit(state.copyWith(showLoader: true));
+    final Result offlineResult =
+        await recordPtpMomRepository.offlineRestriction();
+    if (offlineResult is Fail) {
+      var description = "";
+      if (offlineResult.errorCode == "ER001") {
+        description = kReceiptLimitExceededMsg.replaceAll(
+            "{1}", "${DispositionConfig.kFEsOfflineNoOfRecipeCollectionLimit}");
+      } else {
+        description = kCashLimitExceededMsg.replaceAll("{1}",
+            "${DispositionConfig.kFEsOfflineAmountCollectionLimitInChar}");
+      }
+      return emit(state.copyWith(
+        showLoader: false,
+        recordPtpMomAlert: RecordPtpAlert(
+          image: AppAsset.withdraw_prompt,
+          title: kLimitExceeded,
+          description: description,
+          isPopToPrevious: false,
+        ),
+      ));
+    }
+    return emit(state.copyWith(
+      showLoader: false,
+      collectPaymentScreenNavigation: true,
+    ));
+  }
+
   FutureOr<void> _submitButtonClicked(
       RecordPtpFieldSubmitEvent event, Emitter<RecordPtpDataState> emit) async {
     emit(state.copyWith(showLoader: true));
@@ -429,7 +470,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     emit(state.copyWith(
       showLoader: false,
       recordPtpMomAlert: RecordPtpAlert(
-          isSuccess: false,
+          image: AppAsset.document_failed,
           title: kPtpFailure,
           description: result.errorMessage ?? ""),
     ));
@@ -449,7 +490,9 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     emit(state.copyWith(
       showLoader: false,
       recordPtpMomAlert: RecordPtpAlert(
-          isSuccess: true, title: map[kTitle], description: map[kDesc]),
+          image: AppAsset.document_success,
+          title: map[kTitle],
+          description: map[kDesc]),
     ));
   }
 
@@ -823,13 +866,13 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     return false;
   }
 
-  String _getConatctNumberText(ContactNumberEntity? contactNumberEntity) {
+  String _getContactNumberText(ContactNumberEntity? contactNumberEntity) {
     recordPtpMomEntity.contactNumberText =
         contactNumberEntity?.phoneNumber ?? "";
     return recordPtpMomEntity.contactNumberText!;
   }
 
-  String _getAdddressText(AddressEntity? addressEntity) {
+  String _getAddressText(AddressEntity? addressEntity) {
     recordPtpMomEntity.contactAddressText =
         addressEntity?.addessTypeName() ?? "";
     recordPtpMomEntity.contactFullAddress = addressEntity?.address() ?? "";
@@ -910,11 +953,11 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       selectedAddressIndex: recordPtpMomEntity.selectedAddressIndex ?? -1,
       selectedPhoneIndex: recordPtpMomEntity.selectedPhoneIndex ?? -1,
       contactNumberText: recordPtpMomEntity.selectedPhoneIndex != -1
-          ? _getConatctNumberText(recordPtpMomEntity.allocatedAccountEntity
+          ? _getContactNumberText(recordPtpMomEntity.allocatedAccountEntity
               ?.contactNumberList?[recordPtpMomEntity.selectedPhoneIndex!])
           : "",
       contactAddressText: recordPtpMomEntity.selectedAddressIndex != -1
-          ? _getAdddressText(recordPtpMomEntity.allocatedAccountEntity
+          ? _getAddressText(recordPtpMomEntity.allocatedAccountEntity
               ?.addressEntity?[recordPtpMomEntity.selectedAddressIndex ?? -1])
           : "",
       isOffline: recordPtpMomEntity.isOffline,

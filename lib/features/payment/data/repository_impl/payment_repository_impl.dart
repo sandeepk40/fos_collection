@@ -7,7 +7,8 @@ import "package:network/repository/models/result.dart";
 
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
-import "../../../../core/utils/file_handler.dart";
+import '../../../../core/utils/file_handler/file_handler.dart';
+import "../../../../core/utils/file_handler/file_system.dart";
 import "../../../../core/utils/network_helper.dart";
 import "../../../../network/network_service.dart";
 import "../../../data_sync/inbound/data/datasource/ptp_mom_master_data_db_source_impl.dart";
@@ -73,20 +74,20 @@ class PaymentRepositoryImpl extends PaymentRepository {
   @override
   Future<Result<CollectPaymentResponseModel>> submitCollectPayment(
       CollectionPaymentEntity collectionPaymentEntity) async {
-    if (await networkInfo.isConnected() == false) {
-      // return collectPaymentInOffline(paymentEntity: collectionPaymentEntity);
-      return Result.failure(ErrorResponse("", [noInternetConnection]));
-    }
     try {
-      Result receiptNumberResult = await masterDataRepository
-          .getReceiptNumbers(
-              accountType: collectionPaymentEntity
-                  .recordPtpEntity.allocatedAccountEntity?.accountType);
+      Result receiptNumberResult = await masterDataRepository.getReceiptNumbers(
+          accountType: collectionPaymentEntity
+              .recordPtpEntity.allocatedAccountEntity?.accountType);
       if (receiptNumberResult is Success<String>) {
         collectionPaymentEntity.paymentReceiptNumber = receiptNumberResult.data;
       } else if (receiptNumberResult is Fail) {
         return Result.failure(ErrorResponse(receiptNumberResult.errorCode ?? "",
             [receiptNumberResult.errorMessage ?? ""]));
+      }
+
+      if (await networkInfo.isConnected() == false) {
+        return collectPaymentInOffline(paymentEntity: collectionPaymentEntity);
+        // return Result.failure(ErrorResponse("", [noInternetConnection]));
       }
 
       int? idempotentId;
@@ -113,10 +114,10 @@ class PaymentRepositoryImpl extends PaymentRepository {
                   collectionPaymentEntity.paymentReceiptNumber ?? "");
           return Result.success(response);
         case APIStatus.failure:
-          // if (response.status != "error") {
-          //   return collectPaymentInOffline(
-          //       paymentEntity: collectionPaymentEntity);
-          // }
+          if (response.status != "error") {
+            return collectPaymentInOffline(
+                paymentEntity: collectionPaymentEntity);
+          }
           List<String> messages = [];
           messages.add(response.data?.message ?? "");
           ErrorResponse errorResponse = ErrorResponse("", messages);
@@ -127,14 +128,16 @@ class PaymentRepositoryImpl extends PaymentRepository {
     }
   }
 
-  // Future<Result<CollectPaymentResponseModel>> collectPaymentInOffline(
-  //     {required CollectionPaymentEntity paymentEntity}) async {
-  //   var dbModel = await CollectPaymentRequestMapper(fileHandler: _fileHandler)
-  //       .createCollectPayment(paymentEntity: paymentEntity);
-  //   await _dataSource.addCollectPayment(dbModel: dbModel);
-  //   return Result.success(CollectPaymentResponseModel(
-  //       status: "success",
-  //       data:
-  //           CollectPaymentResponseData(message: kPaymentReciptGeneratedTitle)));
-  // }
+  Future<Result<CollectPaymentResponseModel>> collectPaymentInOffline(
+      {required CollectionPaymentEntity paymentEntity}) async {
+    var dbModel = await CollectPaymentRequestMapper(fileHandler: _fileHandler)
+        .createCollectPayment(paymentEntity: paymentEntity);
+    await _dataSource.addCollectPayment(dbModel: dbModel);
+    await _dataSource.updateReceiptNoToAssigned(
+        receiptNo: dbModel.receiptNo ?? "");
+    return Result.success(CollectPaymentResponseModel(
+        status: "success",
+        data:
+            CollectPaymentResponseData(message: kPaymentReciptGeneratedTitle)));
+  }
 }

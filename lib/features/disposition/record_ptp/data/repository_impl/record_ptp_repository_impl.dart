@@ -1,12 +1,13 @@
-import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
-import "../../../../../core/utils/file_handler.dart";
+import "../../../../../core/utils/file_handler/file_handler.dart";
+import "../../../../../core/utils/file_handler/file_system.dart";
 import "../../../../../network/network_service.dart";
-import "../../../../account_details/data/datasource/remote/account_details_api.dart";
-import "../../../../account_details/data/model/account_details_response_model.dart";
-import "../../../../account_details/domain/entities/contact_address_entity.dart";
+import "../../../../accounts/account_details/data/model/account_details_response_model.dart";
+import "../../../../accounts/account_details/domain/entities/contact_address_entity.dart";
+import "../../../../common/ptp_disposition_constants.dart";
 import "../../../../data_sync/outbound/data/datasource/outbound_sync_event_db_source_impl.dart";
+import "../../../../data_sync/outbound/data/models/collect_payment_db.dart";
 import "../../../../data_sync/outbound/data/models/record_ptp_request_mapper.dart";
 import "../../domain/entities/record_ptp_entity.dart";
 import "../../domain/entities/record_ptp_hpa_search_entity.dart";
@@ -120,5 +121,32 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
         status: "success",
         recordPtpMomResponseData:
             RecordPtpMomResponseData(message: kPtpRecordedSuccessfully)));
+  }
+
+  @override
+  Future<Result<void>> offlineRestriction() async {
+    if (await networkInfo.isConnected() == false) {
+      var collectPayments = _dataSource.unSyncCollectPayments();
+      if (collectPayments.length >=
+          DispositionConfig.kFEsOfflineNoOfRecipeCollectionLimit) {
+        return Result.failure(ErrorResponse("ER001", []));
+      }
+      double totalCollectedAmount = _getTotalCollectedAmount(collectPayments);
+      if (totalCollectedAmount >=
+          DispositionConfig.kFEsOfflineAmountCollectionLimit) {
+        return Result.failure(ErrorResponse("ER002", []));
+      }
+    }
+    return Result.success(null);
+  }
+
+  double _getTotalCollectedAmount(List<CollectPaymentDB> collectPayments) {
+    if (collectPayments.isNotEmpty) {
+      return collectPayments
+          .map((e) => e.totalTransactionAmount ?? 0)
+          .reduce((value, element) => value + element);
+    } else {
+      return 0;
+    }
   }
 }

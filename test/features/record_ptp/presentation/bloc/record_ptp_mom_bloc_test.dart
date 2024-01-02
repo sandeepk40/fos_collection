@@ -1,26 +1,17 @@
+import "package:dls/assets/app_asset.dart";
 import "package:flutter/material.dart";
-import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
-import "package:fos_collection/core/utils/common_utils.dart";
-import "package:fos_collection/core/utils/date_time_helper.dart";
-import "package:fos_collection/features/account_details/data/model/account_details_request_model.dart";
-import "package:fos_collection/features/account_details/domain/entities/contact_address_entity.dart";
-import 'package:fos_collection/core/entity/contact_number_entity.dart';
+import "package:fos_collection/features/accounts/account_details/data/model/account_details_request_model.dart";
+import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:fos_collection/features/common/account/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
-import 'package:fos_collection/features/data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart';
-import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_req_model.dart";
-import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_entity.dart";
-import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_enums.dart";
+import "package:fos_collection/features/data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_hpa_search_entity.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/repositories/record_ptp_repository.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "package:image_picker/image_picker.dart";
 import "package:mocktail/mocktail.dart";
-import "package:network/endpoints/common/error_response.dart";
-import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
 class MockRecordPtpMomRepository extends Mock implements RecordPtpRepository {}
@@ -79,7 +70,6 @@ void main() {
   List<String> modeOfContact = [kCall, kVisit];
   List<String> haveYouSeenVehicleOptions = [kYes, kNo];
   PtpMomFieldError fieldError = PtpMomFieldError();
-  late RecordPtpRequestModel recordPtpMomRequestModel;
   final String success = "success";
   final String failure = "failure";
   final String hpaNumber = "123";
@@ -92,12 +82,12 @@ void main() {
   AccountDetailsRequestModel accountDetailsRequestModel =
       AccountDetailsRequestModel(hpaNumber: hpaNumber);
   RecordPtpAlert successRecordPtpMomAlert = RecordPtpAlert(
-      isSuccess: true,
+      image: AppAsset.document_success,
       title: "PTP recorded successfully.",
       description: "PTP scheduled for SEP 24 Jun 2023, Wednesday");
 
   RecordPtpAlert failureRecordPtpMomAlert = RecordPtpAlert(
-      isSuccess: false,
+      image: AppAsset.document_failed,
       title: "PTP Failure.",
       description: "PTP scheduled for SEP 24 Jun 2023, Wednesday is Failure");
 

@@ -20,7 +20,7 @@ Map<String, dynamic> _$RecordPtpResponseModelToJson(
         RecordPtpResponseModel instance) =>
     <String, dynamic>{
       'status': instance.status,
-      'data': instance.recordPtpMomResponseData,
+      'data': instance.recordPtpMomResponseData?.toJson(),
     };
 
 RecordPtpMomResponseData _$RecordPtpMomResponseDataFromJson(

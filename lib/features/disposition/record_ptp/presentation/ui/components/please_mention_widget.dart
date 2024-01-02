@@ -23,7 +23,7 @@ class PleaseMentionWidget extends StatelessWidget {
       maxLines: kAddMentionTextMinLength,
       isMandatory: true,
       labelText: kPleaseMention,
-      textValue: state.mentionText ?? "",
+      textValue: state.recordPtpEntity?.mentionText ?? "",
       // set more than 1 if textarea is required
       onSelected: (selectedValue) {
         context.read<RecordPtpBloc>().add(

@@ -21,7 +21,7 @@ class ImageProofWidget extends StatelessWidget {
         subTitle: kCaptureAdditionalImages,
         isCameraOnly: true,
         isImageMandatory: true,
-        imageList: state.selectedProofOfImages,
+        imageList: state.recordPtpEntity?.selectedProofOfImages ?? [],
         onCaptureSuccess: (imageList) {
           context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(
                 selectField: RecordPtpFieldSelect.proofIfImages,

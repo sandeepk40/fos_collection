@@ -13,8 +13,8 @@ class TimeDropdownWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FcTimeComponentWidget(
-      selectedDateTime: state.date ?? DateTime.now(),
-      selectedTime: state.time,
+      selectedDateTime: state.recordPtpEntity?.date ?? DateTime.now(),
+      selectedTime: state.recordPtpEntity?.time,
       onDropDownSelection: (selectedValue) {
         context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(
               selectField: RecordPtpFieldSelect.time,

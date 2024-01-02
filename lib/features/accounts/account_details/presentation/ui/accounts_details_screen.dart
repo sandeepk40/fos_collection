@@ -36,13 +36,20 @@ class AccountDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: BlocProvider(
-        create: (context) => AccountDetailsBloc(),
-        child: AccountDetailsView(
-          hpaNumber: hpaNumber,
-          listContactNumber: contactNumbers,
-        ),
+    // return Scaffold(
+    //   body: BlocProvider(
+    //     create: (context) => AccountDetailsBloc(),
+    //     child: AccountDetailsView(
+    //       hpaNumber: hpaNumber,
+    //       listContactNumber: contactNumbers,
+    //     ),
+    //   ),
+    // );
+    return BlocProvider(
+      create: (context) => AccountDetailsBloc(),
+      child: AccountDetailsView(
+        hpaNumber: hpaNumber,
+        listContactNumber: contactNumbers,
       ),
     );
   }
@@ -70,6 +77,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   void initState() {
     super.initState();
 
+    //TODO CLUB both(GetInitialAccountDetailsEvent,GetAccountDetailsEvent) add event to single
     BlocProvider.of<AccountDetailsBloc>(context).add(
         GetInitialAccountDetailsEvent(
             listContactNumbers: widget.listContactNumber));

@@ -425,6 +425,20 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   FutureOr<void> _collectPaymentProceed(
       RecordPtpCollectPaymentProceedEvent event,
       Emitter<RecordPtpDataState> emit) async {
+    if (await recordPtpMomRepository.checkOnline() == false &&
+        state.selectDispositionEntity?.name == kCollectPayment &&
+        state.selectSubDispositionEntity?.name == kDynamicQR) {
+      return emit(state.copyWith(
+        showLoader: false,
+        recordPtpMomAlert: RecordPtpAlert(
+          image: AppAsset.withdraw_prompt,
+          title: noInternetConnection,
+          description: kDynamicQRCodeNotAvailableInOffline,
+          isPopToPrevious: false,
+        ),
+      ));
+    }
+
     emit(state.copyWith(showLoader: true));
     final Result offlineResult =
         await recordPtpMomRepository.offlineRestriction();

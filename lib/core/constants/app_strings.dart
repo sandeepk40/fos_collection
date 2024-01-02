@@ -284,6 +284,7 @@ const String kReceiptLimitExceededMsg =
 const String kCashLimitExceededMsg =
     "Cash limit of ₹{1} has been exceeded.\nPlease go online to proceed";
 const String kLimitExceeded = "Limit Exceeded";
+const String kDynamicQRCodeNotAvailableInOffline = "Dynamic QR payment option is not available in offline mode. Please come online to use dynamic QR payment option";
 
 //Address Types:
 const String kOfficeAddressType = "OFFICE";

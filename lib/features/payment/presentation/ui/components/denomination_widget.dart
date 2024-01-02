@@ -165,7 +165,6 @@ class _DenominationRowState extends State<_DenominationRow> {
   late TextEditingController amountController;
   List<String> list = ["500", "200", "100", "50", "20", "10", "5", "2", "1"];
   List<int> listValues = [500, 200, 100, 50, 20, 10, 5, 2, 1];
-  bool isDenominationEditable = true;
 
   @override
   void initState() {
@@ -200,30 +199,19 @@ class _DenominationRowState extends State<_DenominationRow> {
   }
 
   @override
-  void didUpdateWidget(covariant _DenominationRow oldWidget) {
-    super.didUpdateWidget(oldWidget);
-
-    isDenominationEditable = !(widget.selectedValues.any((selectedValue) =>
-            selectedValue == widget.denominationEntity.value)) ||
-        (widget.selectedValues.last == widget.denominationEntity.value &&
-            widget.selectedValues.length > 1) ||
-        widget.selectedValues.length == 1;
-  }
-
-  @override
   Widget build(BuildContext context) {
     return Wrap(children: [
       Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Expanded(
-            flex: 5,
+          SizedBox(
+            width: 160,
             child: DropdownWidget(
                 dropdownItems: list,
                 selectedItem: kRupees + widget.denominationEntity.value,
                 labelText: kValue,
                 jsonKey: "fc_denomination",
-                isEditable: isDenominationEditable,
+                isEditable: true,
                 onDropDownSelection: (value) {
                   if (value != null) {
                     widget.denominationEntity.value = value;
@@ -232,7 +220,6 @@ class _DenominationRowState extends State<_DenominationRow> {
                 }),
           ),
           Expanded(
-            flex: 4,
             child: OutlinedTextFieldWidgetV2(
               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
               key: ValueKey("k_denomination_count${widget.index}"),

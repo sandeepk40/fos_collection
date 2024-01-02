@@ -16,6 +16,7 @@ import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:intl/intl.dart";
 import "package:localization/localization.dart";
 
 import "../../../../core/components/no_leading_space_formatter.dart";
@@ -467,7 +468,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                     totalTransactAmountTextController:
                                         transactAmountController,
                                     bankNameTextController:
-                                    bankNameTextController,
+                                        bankNameTextController,
                                   ),
                                 }
                               ],
@@ -783,8 +784,12 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
           // jsonKey: JsonKey.followUpDate.name,
           valRegex: "",
           onChanged: (String value) {
+            DateTime selectedDate =
+                DateFormat(DateFormater.dMMyyyy).parse(value);
+            String formattedDate =
+                DateFormat(DateFormater.ddMMyyyy).format(selectedDate);
             updateDataChangeEvent(
-                context, CollectPaymentEnum.calenderDate, value);
+                context, CollectPaymentEnum.calenderDate, formattedDate);
           },
         ),
         OutlinedTextFieldWidgetWithLoader(

@@ -4,8 +4,6 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 
-import "../../accounts/allocated_accounts/allocated_accounts_constants.dart";
-
 class CustomDropDownWidget extends StatelessWidget {
   const CustomDropDownWidget(
       {Key? key,
@@ -75,7 +73,6 @@ class CustomDropDownWidget extends StatelessWidget {
                   labelStyle: Theme.of(context).textTheme.titleMedium?.copyWith(
                         color: context.getColor(AppColor.primary_dark_grey),
                       ),
-
                   hintText: hintText,
                   hintStyle: Theme.of(context).textTheme.titleMedium?.copyWith(
                       color: context.getColor(AppColor.primary_grey)),
@@ -97,8 +94,6 @@ class CustomDropDownWidget extends StatelessWidget {
                         FOSIcons.drop_down_down_arrow,
                         size: Constants.kSize24,
                         color: context.getColor(AppColor.primary_dark_grey),
-                        semanticLabel:
-                            AllocatedAccountsConstants.kMenuIconLabel,
                       ),
                       onPressed: () {
                         openBottomSheet();

@@ -239,17 +239,17 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
-                                        Expanded(
-                                          child: Text(
-                                            "${CommonUtils.formatAmountWithCommas(unBatchedPaymentListEntity?.totalAmount ?? 0.0)}",
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .displayLarge!
-                                                .copyWith(
-                                                    fontWeight:
-                                                        FontWeight.w700),
-                                          ),
+                                        //Expanded(
+                                        //child:
+                                        Text(
+                                          "${CommonUtils.formatAmountWithCommas(unBatchedPaymentListEntity?.totalAmount ?? 0.0)}",
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displayLarge!
+                                              .copyWith(
+                                                  fontWeight: FontWeight.w700),
                                         ),
+                                        // ),
                                         Expanded(
                                           child: Text(
                                             "$kTotalReceipts (${unBatchedPaymentListEntity?.totalReceipts})",
@@ -257,7 +257,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                                                 .textTheme
                                                 .bodySmall,
                                           ),
-                                        )
+                                        ),
                                       ],
                                     ),
                                     FilledButtonWidget(

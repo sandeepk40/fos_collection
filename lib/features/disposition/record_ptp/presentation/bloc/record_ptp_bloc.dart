@@ -439,6 +439,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         state.selectSubDispositionEntity?.name == kDynamicQR) {
       return emit(state.copyWith(
         showLoader: false,
+        stateCounter: uniqueStateCounter(),
         recordPtpMomAlert: RecordPtpAlert(
           image: AppAsset.withdraw_prompt,
           title: noInternetConnection,

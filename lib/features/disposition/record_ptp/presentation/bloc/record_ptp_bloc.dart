@@ -6,6 +6,7 @@ import "package:flutter/cupertino.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
+import "../../../../../core/extensions/number_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/date_time_helper.dart";
 import "../../../../../network/network_service.dart";
@@ -425,6 +426,20 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   FutureOr<void> _collectPaymentProceed(
       RecordPtpCollectPaymentProceedEvent event,
       Emitter<RecordPtpDataState> emit) async {
+    if (await recordPtpMomRepository.checkOnline() == false &&
+        state.selectDispositionEntity?.name == kCollectPayment &&
+        state.selectSubDispositionEntity?.name == kDynamicQR) {
+      return emit(state.copyWith(
+        showLoader: false,
+        recordPtpMomAlert: RecordPtpAlert(
+          image: AppAsset.withdraw_prompt,
+          title: noInternetConnection,
+          description: kDynamicQRCodeNotAvailableInOffline,
+          isPopToPrevious: false,
+        ),
+      ));
+    }
+
     emit(state.copyWith(showLoader: true));
     final Result offlineResult =
         await recordPtpMomRepository.offlineRestriction();
@@ -435,7 +450,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             "{1}", "${DispositionConfig.kFEsOfflineNoOfRecipeCollectionLimit}");
       } else {
         description = kCashLimitExceededMsg.replaceAll("{1}",
-            "${DispositionConfig.kFEsOfflineAmountCollectionLimitInChar}");
+            "${DispositionConfig.kFEsOfflineAmountCollectionLimit.amountInLacsString()}");
       }
       return emit(state.copyWith(
         showLoader: false,

@@ -36,11 +36,13 @@ class AccountDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => AccountDetailsBloc(),
-      child: AccountDetailsView(
-        hpaNumber: hpaNumber,
-        listContactNumber: contactNumbers,
+    return Scaffold(
+      body: BlocProvider(
+        create: (context) => AccountDetailsBloc(),
+        child: AccountDetailsView(
+          hpaNumber: hpaNumber,
+          listContactNumber: contactNumbers,
+        ),
       ),
     );
   }
@@ -80,6 +82,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         double maxHeight = _scrollController.position.maxScrollExtent >= 100
             ? 100
             : _scrollController.position.maxScrollExtent;
+        //TODO remove set state
         setState(() {
           if (_scrollController.offset >= maxHeight) {
             showBackToTopButton = true; // show the back-to-top button
@@ -96,7 +99,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         duration: Duration(milliseconds: 500), curve: Curves.linear);
   }
 
-  void _naviagteToRecordPTP(String hpaNumber) {
+  void _navigateToRecordPTP(String hpaNumber) {
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {
       return BlocProvider(
@@ -255,7 +258,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                           AccountDetailStatus.callCompleted) {
                         _stopTimer();
                         Navigator.pop(context);
-                        _naviagteToRecordPTP(state.hpaNumber ?? "");
+                        _navigateToRecordPTP(state.hpaNumber ?? "");
                       } else if (state.status ==
                           AccountDetailStatus.callStatusFailure) {
                         _stopTimer();
@@ -264,7 +267,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                           _showContactListBottomSheet(
                               context, state.contactNumberListEntity);
                         } else {
-                          _naviagteToRecordPTP(state.hpaNumber ?? "");
+                          _navigateToRecordPTP(state.hpaNumber ?? "");
                         }
                       }
                     }

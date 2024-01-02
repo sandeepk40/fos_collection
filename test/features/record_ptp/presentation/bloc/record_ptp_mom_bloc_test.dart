@@ -151,7 +151,6 @@ void main() {
     recordPtpMomBloc.recordPtpMomEntity.selectedFIRImages = selectedFIRImages;
     recordPtpMomBloc.recordPtpMomEntity.personContactedEntities =
         personContactedDataEntity;
-    recordPtpMomBloc.ptpDateList = ptpDateList;
   });
 
   tearDown(() {
@@ -342,26 +341,11 @@ void main() {
           selectModeOfContact: selectModeOfContact));
       final expectedStates = [
         RecordPtpDataState(
-            stateCounter: 1,
-            ptpDateList: ptpDateList,
-            ptpMomState: RecordPtpStateStatus.updateField,
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            selectModeOfContact: selectModeOfContact,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: false,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+          stateCounter: 1,
+          ptpMomState: RecordPtpStateStatus.updateField,
+          fieldError: fieldError,
+          showLoader: false,
+        ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -374,27 +358,11 @@ void main() {
           selectPersonContactedEntity: personContactedEntity));
       final expectedStates = [
         RecordPtpDataState(
-            stateCounter: 1,
-            ptpDateList: ptpDateList,
-            ptpMomState: RecordPtpStateStatus.updateField,
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            selectPersonContactedEntity: personContactedEntity,
-            selectModeOfContact: selectModeOfContact,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: false,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+          stateCounter: 1,
+          ptpMomState: RecordPtpStateStatus.updateField,
+          fieldError: fieldError,
+          showLoader: false,
+        ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -407,27 +375,11 @@ void main() {
           selectDispositionEntity: dispositionEntity));
       final expectedStates = [
         RecordPtpDataState(
-            stateCounter: 1,
-            ptpDateList: ptpDateList,
-            ptpMomState: RecordPtpStateStatus.updateField,
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            selectDispositionEntity: dispositionEntity,
-            selectModeOfContact: selectModeOfContact,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: false,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+          stateCounter: 1,
+          ptpMomState: RecordPtpStateStatus.updateField,
+          fieldError: fieldError,
+          showLoader: false,
+        ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -440,27 +392,11 @@ void main() {
           selectSubDispositionEntity: subDispositionEntity));
       final expectedStates = [
         RecordPtpDataState(
-            stateCounter: 1,
-            ptpDateList: ptpDateList,
-            ptpMomState: RecordPtpStateStatus.updateField,
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            selectModeOfContact: selectModeOfContact,
-            selectSubDispositionEntity: subDispositionEntity,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: false,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+          stateCounter: 1,
+          ptpMomState: RecordPtpStateStatus.updateField,
+          fieldError: fieldError,
+          showLoader: false,
+        ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -472,27 +408,11 @@ void main() {
           selectField: RecordPtpFieldSelect.amount, amount: amount));
       final expectedStates = [
         RecordPtpDataState(
-            stateCounter: 1,
-            ptpDateList: ptpDateList,
-            ptpMomState: RecordPtpStateStatus.updateField,
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            amount: amount,
-            selectModeOfContact: selectModeOfContact,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: false,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+          stateCounter: 1,
+          ptpMomState: RecordPtpStateStatus.updateField,
+          fieldError: fieldError,
+          showLoader: false,
+        ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -504,27 +424,11 @@ void main() {
           selectField: RecordPtpFieldSelect.date, date: date));
       final expectedStates = [
         RecordPtpDataState(
-            stateCounter: 1,
-            ptpDateList: ptpDateList,
-            ptpMomState: RecordPtpStateStatus.updateField,
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            date: date,
-            selectModeOfContact: selectModeOfContact,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: false,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+          stateCounter: 1,
+          ptpMomState: RecordPtpStateStatus.updateField,
+          fieldError: fieldError,
+          showLoader: false,
+        ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -536,27 +440,11 @@ void main() {
           selectField: RecordPtpFieldSelect.calenderDate, calenderDate: ""));
       final expectedStates = [
         RecordPtpDataState(
-            stateCounter: 1,
-            ptpDateList: ptpDateList,
-            ptpMomState: RecordPtpStateStatus.updateField,
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            calenderDate: "",
-            selectModeOfContact: selectModeOfContact,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: false,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+          stateCounter: 1,
+          ptpMomState: RecordPtpStateStatus.updateField,
+          fieldError: fieldError,
+          showLoader: false,
+        ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -568,27 +456,11 @@ void main() {
           selectField: RecordPtpFieldSelect.time, time: time));
       final expectedStates = [
         RecordPtpDataState(
-            stateCounter: 1,
-            ptpDateList: ptpDateList,
-            ptpMomState: RecordPtpStateStatus.updateField,
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            time: time,
-            selectModeOfContact: selectModeOfContact,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: false,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+          stateCounter: 1,
+          ptpMomState: RecordPtpStateStatus.updateField,
+          fieldError: fieldError,
+          showLoader: false,
+        ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -601,26 +473,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-            stateCounter: 1,
-            ptpDateList: ptpDateList,
-            ptpMomState: RecordPtpStateStatus.updateField,
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            selectModeOfContact: selectModeOfContact,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: false,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+          stateCounter: 1,
+          ptpMomState: RecordPtpStateStatus.updateField,
+          fieldError: fieldError,
+          showLoader: false,
+        ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -635,26 +492,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-            stateCounter: 1,
-            ptpDateList: ptpDateList,
-            ptpMomState: RecordPtpStateStatus.updateField,
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            selectModeOfContact: selectModeOfContact,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: false,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+          stateCounter: 1,
+          ptpMomState: RecordPtpStateStatus.updateField,
+          fieldError: fieldError,
+          showLoader: false,
+        ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -667,26 +509,11 @@ void main() {
           selectHaveSeenOption: selectHaveSeen));
       final expectedStates = [
         RecordPtpDataState(
-            stateCounter: 1,
-            ptpDateList: ptpDateList,
-            ptpMomState: RecordPtpStateStatus.updateField,
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            selectModeOfContact: selectModeOfContact,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: false,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+          stateCounter: 1,
+          ptpMomState: RecordPtpStateStatus.updateField,
+          fieldError: fieldError,
+          showLoader: false,
+        ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -699,27 +526,11 @@ void main() {
           selectVehicleEntity: personContactedEntity));
       final expectedStates = [
         RecordPtpDataState(
-            stateCounter: 1,
-            ptpDateList: ptpDateList,
-            ptpMomState: RecordPtpStateStatus.updateField,
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            selectVehicleWithEntity: personContactedEntity,
-            selectModeOfContact: selectModeOfContact,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: false,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+          stateCounter: 1,
+          ptpMomState: RecordPtpStateStatus.updateField,
+          fieldError: fieldError,
+          showLoader: false,
+        ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -732,26 +543,11 @@ void main() {
           selectedVehicleImages: vehicleImages));
       final expectedStates = [
         RecordPtpDataState(
-            stateCounter: 1,
-            ptpDateList: ptpDateList,
-            ptpMomState: RecordPtpStateStatus.updateField,
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            selectModeOfContact: selectModeOfContact,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: false,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+          stateCounter: 1,
+          ptpMomState: RecordPtpStateStatus.updateField,
+          fieldError: fieldError,
+          showLoader: false,
+        ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -765,27 +561,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-            stateCounter: 1,
-            ptpDateList: ptpDateList,
-            ptpMomState: RecordPtpStateStatus.updateField,
-            comments: comments,
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            selectModeOfContact: selectModeOfContact,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: false,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+          stateCounter: 1,
+          ptpMomState: RecordPtpStateStatus.updateField,
+          fieldError: fieldError,
+          showLoader: false,
+        ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -799,27 +579,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-            stateCounter: 1,
-            ptpDateList: ptpDateList,
-            ptpMomState: RecordPtpStateStatus.updateField,
-            selectedSeenInsuranceClaimOption: selectHaveSeenInsuranceFormOption,
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            selectModeOfContact: selectModeOfContact,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: false,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+          stateCounter: 1,
+          ptpMomState: RecordPtpStateStatus.updateField,
+          fieldError: fieldError,
+          showLoader: false,
+        ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -833,26 +597,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-            stateCounter: 1,
-            ptpDateList: ptpDateList,
-            ptpMomState: RecordPtpStateStatus.updateField,
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            selectModeOfContact: selectModeOfContact,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: false,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+          stateCounter: 1,
+          ptpMomState: RecordPtpStateStatus.updateField,
+          fieldError: fieldError,
+          showLoader: false,
+        ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -866,27 +615,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-            stateCounter: 1,
-            ptpDateList: ptpDateList,
-            ptpMomState: RecordPtpStateStatus.updateField,
-            selectedSeenFIROption: selectedHaveSeenFIROption,
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            selectModeOfContact: selectModeOfContact,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: false,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+          stateCounter: 1,
+          ptpMomState: RecordPtpStateStatus.updateField,
+          fieldError: fieldError,
+          showLoader: false,
+        ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -900,26 +633,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-            stateCounter: 1,
-            ptpDateList: ptpDateList,
-            ptpMomState: RecordPtpStateStatus.updateField,
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            selectModeOfContact: selectModeOfContact,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: false,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+          stateCounter: 1,
+          ptpMomState: RecordPtpStateStatus.updateField,
+          fieldError: fieldError,
+          showLoader: false,
+        ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -933,27 +651,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-            stateCounter: 1,
-            ptpDateList: ptpDateList,
-            ptpMomState: RecordPtpStateStatus.updateField,
-            selectProofOfVisitEntity: selectProofOfVisitEntity,
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            selectModeOfContact: selectModeOfContact,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: false,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+          stateCounter: 1,
+          ptpMomState: RecordPtpStateStatus.updateField,
+          fieldError: fieldError,
+          showLoader: false,
+        ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -967,27 +669,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-            stateCounter: 1,
-            ptpDateList: ptpDateList,
-            ptpMomState: RecordPtpStateStatus.updateField,
-            mentionText: mentionText,
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            selectModeOfContact: selectModeOfContact,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: false,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+          stateCounter: 1,
+          ptpMomState: RecordPtpStateStatus.updateField,
+          fieldError: fieldError,
+          showLoader: false,
+        ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1001,26 +687,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-            stateCounter: 1,
-            ptpDateList: ptpDateList,
-            ptpMomState: RecordPtpStateStatus.updateField,
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            selectModeOfContact: selectModeOfContact,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: false,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+          stateCounter: 1,
+          ptpMomState: RecordPtpStateStatus.updateField,
+          fieldError: fieldError,
+          showLoader: false,
+        ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1034,27 +705,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-            stateCounter: 1,
-            ptpDateList: ptpDateList,
-            ptpMomState: RecordPtpStateStatus.updateField,
-            isRequestForSupervisorVisit: isRequestForSupervisorVisit,
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            selectModeOfContact: selectModeOfContact,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: false,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+          stateCounter: 1,
+          ptpMomState: RecordPtpStateStatus.updateField,
+          fieldError: fieldError,
+          showLoader: false,
+        ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1561,29 +1216,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-            stateCounter: 1,
-            ptpDateList: ptpDateList,
-            ptpMomState: RecordPtpStateStatus.updateField,
-            isRequestForSupervisorVisit: isRequestForSupervisorVisit,
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            selectModeOfContact: kCall,
-            selectDispositionEntity: selectDispositionEntity,
-            selectSubDispositionEntity: subDispositionEntity,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: false,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+          stateCounter: 1,
+          ptpMomState: RecordPtpStateStatus.updateField,
+          fieldError: fieldError,
+          showLoader: false,
+        ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1605,29 +1242,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-            stateCounter: 1,
-            ptpDateList: ptpDateList,
-            ptpMomState: RecordPtpStateStatus.updateField,
-            isRequestForSupervisorVisit: isRequestForSupervisorVisit,
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            selectModeOfContact: kCall,
-            selectDispositionEntity: selectDispositionEntity,
-            selectSubDispositionEntity: subDispositionEntity,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: false,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+          stateCounter: 1,
+          ptpMomState: RecordPtpStateStatus.updateField,
+          fieldError: fieldError,
+          showLoader: false,
+        ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1649,29 +1268,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-            stateCounter: 1,
-            ptpDateList: ptpDateList,
-            ptpMomState: RecordPtpStateStatus.updateField,
-            isRequestForSupervisorVisit: isRequestForSupervisorVisit,
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            selectModeOfContact: kCall,
-            selectDispositionEntity: selectDispositionEntity,
-            selectSubDispositionEntity: subDispositionEntity,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: false,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+          stateCounter: 1,
+          ptpMomState: RecordPtpStateStatus.updateField,
+          fieldError: fieldError,
+          showLoader: false,
+        ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1696,28 +1297,9 @@ void main() {
       final expectedStates = [
         RecordPtpDataState(
           stateCounter: 1,
-          ptpDateList: ptpDateList,
           ptpMomState: RecordPtpStateStatus.updateField,
-          isRequestForSupervisorVisit: isRequestForSupervisorVisit,
           fieldError: fieldError,
-          modeOfContact: modeOfContact,
-          selectModeOfContact: kCall,
-          selectDispositionEntity: selectDispositionEntity,
-          selectSubDispositionEntity: subDispositionEntity,
-          haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-          selectedVehicleSeenOption: selectedVehicleSeenOption,
-          addressEntities: addressEntities,
-          personContactedEntities: personContactedDataEntity,
-          dispositionEntities: dispositionDataEntity,
-          subDispositionEntities: subDispositionDataEntity,
-          contactEntities: contactEntities,
-          vehicleWithEntities: vehicleWithDataEntity,
-          selectedVehicleImages: vehicleImages,
-          proofOfVisitEntities: proofOfVisitDataEntity,
           showLoader: false,
-          selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-          selectedProofOfImages: selectedProofOfImages,
-          selectedFIRImages: selectedFIRImages,
         ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -1743,29 +1325,9 @@ void main() {
       final expectedStates = [
         RecordPtpDataState(
           stateCounter: 1,
-          ptpDateList: ptpDateList,
           ptpMomState: RecordPtpStateStatus.updateField,
-          isRequestForSupervisorVisit: isRequestForSupervisorVisit,
           fieldError: fieldError,
-          modeOfContact: modeOfContact,
-          selectModeOfContact: kVisit,
-          selectDispositionEntity: selectDispositionEntity,
-          selectSubDispositionEntity: subDispositionEntity,
-          haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-          selectedVehicleSeenOption: selectedVehicleSeenOption,
-          addressEntities: addressEntities,
-          personContactedEntities: personContactedDataEntity,
-          dispositionEntities: dispositionDataEntity,
-          subDispositionEntities: subDispositionDataEntity,
-          contactEntities: contactEntities,
-          vehicleWithEntities: vehicleWithDataEntity,
-          selectedVehicleImages: vehicleImages,
-          proofOfVisitEntities: proofOfVisitDataEntity,
           showLoader: false,
-          selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-          selectedProofOfImages: selectedProofOfImages,
-          selectedFIRImages: selectedFIRImages,
-          selectPersonContactedEntity: personContactedEntity,
         ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -1791,29 +1353,9 @@ void main() {
       final expectedStates = [
         RecordPtpDataState(
           stateCounter: 1,
-          ptpDateList: ptpDateList,
           ptpMomState: RecordPtpStateStatus.updateField,
-          isRequestForSupervisorVisit: isRequestForSupervisorVisit,
           fieldError: fieldError,
-          modeOfContact: modeOfContact,
-          selectModeOfContact: kVisit,
-          selectDispositionEntity: selectDispositionEntity,
-          selectSubDispositionEntity: subDispositionEntity,
-          haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-          selectedVehicleSeenOption: selectedVehicleSeenOption,
-          addressEntities: addressEntities,
-          personContactedEntities: personContactedDataEntity,
-          dispositionEntities: dispositionDataEntity,
-          subDispositionEntities: subDispositionDataEntity,
-          contactEntities: contactEntities,
-          vehicleWithEntities: vehicleWithDataEntity,
-          selectedVehicleImages: vehicleImages,
-          proofOfVisitEntities: proofOfVisitDataEntity,
           showLoader: false,
-          selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-          selectedProofOfImages: selectedProofOfImages,
-          selectedFIRImages: selectedFIRImages,
-          selectPersonContactedEntity: personContactedEntity,
         ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -1839,29 +1381,9 @@ void main() {
       final expectedStates = [
         RecordPtpDataState(
           stateCounter: 1,
-          ptpDateList: ptpDateList,
           ptpMomState: RecordPtpStateStatus.updateField,
-          isRequestForSupervisorVisit: isRequestForSupervisorVisit,
           fieldError: fieldError,
-          modeOfContact: modeOfContact,
-          selectModeOfContact: kVisit,
-          selectDispositionEntity: selectDispositionEntity,
-          selectSubDispositionEntity: subDispositionEntity,
-          haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-          selectedVehicleSeenOption: selectedVehicleSeenOption,
-          addressEntities: addressEntities,
-          personContactedEntities: personContactedDataEntity,
-          dispositionEntities: dispositionDataEntity,
-          subDispositionEntities: subDispositionDataEntity,
-          contactEntities: contactEntities,
-          vehicleWithEntities: vehicleWithDataEntity,
-          selectedVehicleImages: vehicleImages,
-          proofOfVisitEntities: proofOfVisitDataEntity,
           showLoader: false,
-          selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-          selectedProofOfImages: selectedProofOfImages,
-          selectedFIRImages: selectedFIRImages,
-          selectPersonContactedEntity: personContactedEntity,
         ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -1889,29 +1411,9 @@ void main() {
       final expectedStates = [
         RecordPtpDataState(
           stateCounter: 1,
-          ptpDateList: ptpDateList,
           ptpMomState: RecordPtpStateStatus.updateField,
-          isRequestForSupervisorVisit: isRequestForSupervisorVisit,
           fieldError: fieldError,
-          modeOfContact: modeOfContact,
-          selectModeOfContact: kVisit,
-          selectDispositionEntity: selectDispositionEntity,
-          selectSubDispositionEntity: subDispositionEntity,
-          haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-          selectedVehicleSeenOption: selectedVehicleSeenOption,
-          addressEntities: addressEntities,
-          personContactedEntities: personContactedDataEntity,
-          dispositionEntities: dispositionDataEntity,
-          subDispositionEntities: subDispositionDataEntity,
-          contactEntities: contactEntities,
-          vehicleWithEntities: vehicleWithDataEntity,
-          selectedVehicleImages: vehicleImages,
-          proofOfVisitEntities: proofOfVisitDataEntity,
           showLoader: false,
-          selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-          selectedProofOfImages: selectedProofOfImages,
-          selectedFIRImages: selectedFIRImages,
-          selectPersonContactedEntity: personContactedEntity,
         ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -1934,29 +1436,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-            stateCounter: 1,
-            ptpDateList: ptpDateList,
-            ptpMomState: RecordPtpStateStatus.updateField,
-            isRequestForSupervisorVisit: isRequestForSupervisorVisit,
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            selectModeOfContact: kCall,
-            selectDispositionEntity: selectDispositionEntity,
-            selectSubDispositionEntity: subDispositionEntity,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: false,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+          stateCounter: 1,
+          ptpMomState: RecordPtpStateStatus.updateField,
+          fieldError: fieldError,
+          showLoader: false,
+        ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1985,29 +1469,9 @@ void main() {
       final expectedStates = [
         RecordPtpDataState(
           stateCounter: 1,
-          ptpDateList: ptpDateList,
           ptpMomState: RecordPtpStateStatus.updateField,
-          isRequestForSupervisorVisit: isRequestForSupervisorVisit,
           fieldError: fieldError,
-          modeOfContact: modeOfContact,
-          selectModeOfContact: kVisit,
-          selectDispositionEntity: selectDispositionEntity,
-          selectSubDispositionEntity: subDispositionEntity,
-          haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-          selectedVehicleSeenOption: selectedVehicleSeenOption,
-          addressEntities: addressEntities,
-          personContactedEntities: personContactedDataEntity,
-          dispositionEntities: dispositionDataEntity,
-          subDispositionEntities: subDispositionDataEntity,
-          contactEntities: contactEntities,
-          vehicleWithEntities: vehicleWithDataEntity,
-          selectedVehicleImages: vehicleImages,
-          proofOfVisitEntities: proofOfVisitDataEntity,
           showLoader: false,
-          selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-          selectedProofOfImages: selectedProofOfImages,
-          selectedFIRImages: selectedFIRImages,
-          selectPersonContactedEntity: personContactedEntity,
         ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2033,29 +1497,9 @@ void main() {
       final expectedStates = [
         RecordPtpDataState(
           stateCounter: 1,
-          ptpDateList: ptpDateList,
           ptpMomState: RecordPtpStateStatus.updateField,
-          isRequestForSupervisorVisit: isRequestForSupervisorVisit,
           fieldError: fieldError,
-          modeOfContact: modeOfContact,
-          selectModeOfContact: kVisit,
-          selectDispositionEntity: selectDispositionEntity,
-          selectSubDispositionEntity: subDispositionEntity,
-          haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-          selectedVehicleSeenOption: selectedVehicleSeenOption,
-          addressEntities: addressEntities,
-          personContactedEntities: personContactedDataEntity,
-          dispositionEntities: dispositionDataEntity,
-          subDispositionEntities: subDispositionDataEntity,
-          contactEntities: contactEntities,
-          vehicleWithEntities: vehicleWithDataEntity,
-          selectedVehicleImages: vehicleImages,
-          proofOfVisitEntities: proofOfVisitDataEntity,
           showLoader: false,
-          selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-          selectedProofOfImages: selectedProofOfImages,
-          selectedFIRImages: selectedFIRImages,
-          selectPersonContactedEntity: personContactedEntity,
         ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2078,30 +1522,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-            stateCounter: 1,
-            ptpDateList: ptpDateList,
-            ptpMomState: RecordPtpStateStatus.updateField,
-            isRequestForSupervisorVisit: isRequestForSupervisorVisit,
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            selectModeOfContact: kCall,
-            selectDispositionEntity: selectDispositionEntity,
-            selectSubDispositionEntity: subDispositionEntity,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: false,
-            isSubmitEnable: true,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+          stateCounter: 1,
+          ptpMomState: RecordPtpStateStatus.updateField,
+          fieldError: fieldError,
+          showLoader: false,
+        ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -2130,29 +1555,9 @@ void main() {
       final expectedStates = [
         RecordPtpDataState(
           stateCounter: 1,
-          ptpDateList: ptpDateList,
           ptpMomState: RecordPtpStateStatus.updateField,
-          isRequestForSupervisorVisit: isRequestForSupervisorVisit,
           fieldError: fieldError,
-          modeOfContact: modeOfContact,
-          selectModeOfContact: kVisit,
-          selectDispositionEntity: selectDispositionEntity,
-          selectSubDispositionEntity: subDispositionEntity,
-          haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-          selectedVehicleSeenOption: selectedVehicleSeenOption,
-          addressEntities: addressEntities,
-          personContactedEntities: personContactedDataEntity,
-          dispositionEntities: dispositionDataEntity,
-          subDispositionEntities: subDispositionDataEntity,
-          contactEntities: contactEntities,
-          vehicleWithEntities: vehicleWithDataEntity,
-          selectedVehicleImages: vehicleImages,
-          proofOfVisitEntities: proofOfVisitDataEntity,
           showLoader: false,
-          selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-          selectedProofOfImages: selectedProofOfImages,
-          selectedFIRImages: selectedFIRImages,
-          selectPersonContactedEntity: personContactedEntity,
         ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2182,29 +1587,9 @@ void main() {
       final expectedStates = [
         RecordPtpDataState(
           stateCounter: 1,
-          ptpDateList: ptpDateList,
           ptpMomState: RecordPtpStateStatus.updateField,
-          isRequestForSupervisorVisit: isRequestForSupervisorVisit,
           fieldError: fieldError,
-          modeOfContact: modeOfContact,
-          selectModeOfContact: kVisit,
-          selectDispositionEntity: selectDispositionEntity,
-          selectSubDispositionEntity: subDispositionEntity,
-          haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-          selectedVehicleSeenOption: selectedVehicleSeenOption,
-          addressEntities: addressEntities,
-          personContactedEntities: personContactedDataEntity,
-          dispositionEntities: dispositionDataEntity,
-          subDispositionEntities: subDispositionDataEntity,
-          contactEntities: contactEntities,
-          vehicleWithEntities: vehicleWithDataEntity,
-          selectedVehicleImages: vehicleImages,
-          proofOfVisitEntities: proofOfVisitDataEntity,
           showLoader: false,
-          selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-          selectedProofOfImages: selectedProofOfImages,
-          selectedFIRImages: selectedFIRImages,
-          selectPersonContactedEntity: personContactedEntity,
         ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2234,30 +1619,9 @@ void main() {
       final expectedStates = [
         RecordPtpDataState(
           stateCounter: 1,
-          ptpDateList: ptpDateList,
           ptpMomState: RecordPtpStateStatus.updateField,
-          isRequestForSupervisorVisit: isRequestForSupervisorVisit,
           fieldError: fieldError,
-          modeOfContact: modeOfContact,
-          selectModeOfContact: kVisit,
-          selectDispositionEntity: selectDispositionEntity,
-          selectSubDispositionEntity: subDispositionEntity,
-          haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-          selectedVehicleSeenOption: selectedVehicleSeenOption,
-          addressEntities: addressEntities,
-          personContactedEntities: personContactedDataEntity,
-          dispositionEntities: dispositionDataEntity,
-          subDispositionEntities: subDispositionDataEntity,
-          contactEntities: contactEntities,
-          vehicleWithEntities: vehicleWithDataEntity,
-          selectedVehicleImages: vehicleImages,
-          proofOfVisitEntities: proofOfVisitDataEntity,
           showLoader: false,
-          isSubmitEnable: true,
-          selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-          selectedProofOfImages: selectedProofOfImages,
-          selectedFIRImages: selectedFIRImages,
-          selectPersonContactedEntity: personContactedEntity,
         ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2287,29 +1651,9 @@ void main() {
       final expectedStates = [
         RecordPtpDataState(
           stateCounter: 1,
-          ptpDateList: ptpDateList,
           ptpMomState: RecordPtpStateStatus.updateField,
-          isRequestForSupervisorVisit: isRequestForSupervisorVisit,
           fieldError: fieldError,
-          modeOfContact: modeOfContact,
-          selectModeOfContact: kVisit,
-          selectDispositionEntity: selectDispositionEntity,
-          selectSubDispositionEntity: subDispositionEntity,
-          haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-          selectedVehicleSeenOption: selectedVehicleSeenOption,
-          addressEntities: addressEntities,
-          personContactedEntities: personContactedDataEntity,
-          dispositionEntities: dispositionDataEntity,
-          subDispositionEntities: subDispositionDataEntity,
-          contactEntities: contactEntities,
-          vehicleWithEntities: vehicleWithDataEntity,
-          selectedVehicleImages: vehicleImages,
-          proofOfVisitEntities: proofOfVisitDataEntity,
           showLoader: false,
-          selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-          selectedProofOfImages: selectedProofOfImages,
-          selectedFIRImages: selectedFIRImages,
-          selectPersonContactedEntity: personContactedEntity,
         ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2339,29 +1683,9 @@ void main() {
       final expectedStates = [
         RecordPtpDataState(
           stateCounter: 1,
-          ptpDateList: ptpDateList,
           ptpMomState: RecordPtpStateStatus.updateField,
-          isRequestForSupervisorVisit: isRequestForSupervisorVisit,
           fieldError: fieldError,
-          modeOfContact: modeOfContact,
-          selectModeOfContact: kVisit,
-          selectDispositionEntity: selectDispositionEntity,
-          selectSubDispositionEntity: subDispositionEntity,
-          haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-          selectedVehicleSeenOption: selectedVehicleSeenOption,
-          addressEntities: addressEntities,
-          personContactedEntities: personContactedDataEntity,
-          dispositionEntities: dispositionDataEntity,
-          subDispositionEntities: subDispositionDataEntity,
-          contactEntities: contactEntities,
-          vehicleWithEntities: vehicleWithDataEntity,
-          selectedVehicleImages: vehicleImages,
-          proofOfVisitEntities: proofOfVisitDataEntity,
           showLoader: false,
-          selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-          selectedProofOfImages: selectedProofOfImages,
-          selectedFIRImages: selectedFIRImages,
-          selectPersonContactedEntity: personContactedEntity,
         ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2391,30 +1715,9 @@ void main() {
       final expectedStates = [
         RecordPtpDataState(
           stateCounter: 1,
-          ptpDateList: ptpDateList,
           ptpMomState: RecordPtpStateStatus.updateField,
-          isRequestForSupervisorVisit: isRequestForSupervisorVisit,
           fieldError: fieldError,
-          modeOfContact: modeOfContact,
-          selectModeOfContact: kVisit,
-          selectDispositionEntity: selectDispositionEntity,
-          selectSubDispositionEntity: subDispositionEntity,
-          haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-          selectedVehicleSeenOption: selectedVehicleSeenOption,
-          addressEntities: addressEntities,
-          personContactedEntities: personContactedDataEntity,
-          dispositionEntities: dispositionDataEntity,
-          subDispositionEntities: subDispositionDataEntity,
-          contactEntities: contactEntities,
-          vehicleWithEntities: vehicleWithDataEntity,
-          selectedVehicleImages: vehicleImages,
-          proofOfVisitEntities: proofOfVisitDataEntity,
           showLoader: false,
-          isSubmitEnable: true,
-          selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-          selectedProofOfImages: selectedProofOfImages,
-          selectedFIRImages: selectedFIRImages,
-          selectPersonContactedEntity: personContactedEntity,
         ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2440,29 +1743,9 @@ void main() {
       final expectedStates = [
         RecordPtpDataState(
           stateCounter: 1,
-          ptpDateList: ptpDateList,
           ptpMomState: RecordPtpStateStatus.updateField,
-          isRequestForSupervisorVisit: isRequestForSupervisorVisit,
           fieldError: fieldError,
-          modeOfContact: modeOfContact,
-          selectModeOfContact: kVisit,
-          selectDispositionEntity: selectDispositionEntity,
-          selectSubDispositionEntity: subDispositionEntity,
-          haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-          selectedVehicleSeenOption: selectedVehicleSeenOption,
-          addressEntities: addressEntities,
-          personContactedEntities: personContactedDataEntity,
-          dispositionEntities: dispositionDataEntity,
-          subDispositionEntities: subDispositionDataEntity,
-          contactEntities: contactEntities,
-          vehicleWithEntities: vehicleWithDataEntity,
-          selectedVehicleImages: vehicleImages,
-          proofOfVisitEntities: proofOfVisitDataEntity,
           showLoader: false,
-          selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-          selectedProofOfImages: selectedProofOfImages,
-          selectedFIRImages: selectedFIRImages,
-          selectPersonContactedEntity: personContactedEntity,
         ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2488,29 +1771,9 @@ void main() {
       final expectedStates = [
         RecordPtpDataState(
           stateCounter: 1,
-          ptpDateList: ptpDateList,
           ptpMomState: RecordPtpStateStatus.updateField,
-          isRequestForSupervisorVisit: isRequestForSupervisorVisit,
           fieldError: fieldError,
-          modeOfContact: modeOfContact,
-          selectModeOfContact: kVisit,
-          selectDispositionEntity: selectDispositionEntity,
-          selectSubDispositionEntity: subDispositionEntity,
-          haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-          selectedVehicleSeenOption: selectedVehicleSeenOption,
-          addressEntities: addressEntities,
-          personContactedEntities: personContactedDataEntity,
-          dispositionEntities: dispositionDataEntity,
-          subDispositionEntities: subDispositionDataEntity,
-          contactEntities: contactEntities,
-          vehicleWithEntities: vehicleWithDataEntity,
-          selectedVehicleImages: vehicleImages,
-          proofOfVisitEntities: proofOfVisitDataEntity,
           showLoader: false,
-          selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-          selectedProofOfImages: selectedProofOfImages,
-          selectedFIRImages: selectedFIRImages,
-          selectPersonContactedEntity: personContactedEntity,
         ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2533,30 +1796,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-            stateCounter: 1,
-            ptpDateList: ptpDateList,
-            ptpMomState: RecordPtpStateStatus.updateField,
-            isRequestForSupervisorVisit: isRequestForSupervisorVisit,
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            selectModeOfContact: kCall,
-            selectDispositionEntity: selectDispositionEntity,
-            selectSubDispositionEntity: subDispositionEntity,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: false,
-            isSubmitEnable: true,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+          stateCounter: 1,
+          ptpMomState: RecordPtpStateStatus.updateField,
+          fieldError: fieldError,
+          showLoader: false,
+        )
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -2581,29 +1825,9 @@ void main() {
       final expectedStates = [
         RecordPtpDataState(
           stateCounter: 1,
-          ptpDateList: ptpDateList,
           ptpMomState: RecordPtpStateStatus.updateField,
-          isRequestForSupervisorVisit: isRequestForSupervisorVisit,
           fieldError: fieldError,
-          modeOfContact: modeOfContact,
-          selectModeOfContact: kVisit,
-          selectDispositionEntity: selectDispositionEntity,
-          selectSubDispositionEntity: subDispositionEntity,
-          haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-          selectedVehicleSeenOption: selectedVehicleSeenOption,
-          addressEntities: addressEntities,
-          personContactedEntities: personContactedDataEntity,
-          dispositionEntities: dispositionDataEntity,
-          subDispositionEntities: subDispositionDataEntity,
-          contactEntities: contactEntities,
-          vehicleWithEntities: vehicleWithDataEntity,
-          selectedVehicleImages: vehicleImages,
-          proofOfVisitEntities: proofOfVisitDataEntity,
           showLoader: false,
-          selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-          selectedProofOfImages: selectedProofOfImages,
-          selectedFIRImages: selectedFIRImages,
-          selectPersonContactedEntity: personContactedEntity,
         ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2625,30 +1849,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-            stateCounter: 1,
-            ptpDateList: ptpDateList,
-            ptpMomState: RecordPtpStateStatus.updateField,
-            isRequestForSupervisorVisit: isRequestForSupervisorVisit,
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            selectModeOfContact: kCall,
-            selectDispositionEntity: selectDispositionEntity,
-            selectSubDispositionEntity: subDispositionEntity,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: false,
-            isSubmitEnable: true,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+          stateCounter: 1,
+          ptpMomState: RecordPtpStateStatus.updateField,
+          fieldError: fieldError,
+          showLoader: false,
+        )
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -2672,29 +1877,9 @@ void main() {
       final expectedStates = [
         RecordPtpDataState(
           stateCounter: 1,
-          ptpDateList: ptpDateList,
           ptpMomState: RecordPtpStateStatus.updateField,
-          isRequestForSupervisorVisit: isRequestForSupervisorVisit,
           fieldError: fieldError,
-          modeOfContact: modeOfContact,
-          selectModeOfContact: kVisit,
-          selectDispositionEntity: selectDispositionEntity,
-          selectSubDispositionEntity: subDispositionEntity,
-          haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-          selectedVehicleSeenOption: selectedVehicleSeenOption,
-          addressEntities: addressEntities,
-          personContactedEntities: personContactedDataEntity,
-          dispositionEntities: dispositionDataEntity,
-          subDispositionEntities: subDispositionDataEntity,
-          contactEntities: contactEntities,
-          vehicleWithEntities: vehicleWithDataEntity,
-          selectedVehicleImages: vehicleImages,
-          proofOfVisitEntities: proofOfVisitDataEntity,
           showLoader: false,
-          selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-          selectedProofOfImages: selectedProofOfImages,
-          selectedFIRImages: selectedFIRImages,
-          selectPersonContactedEntity: personContactedEntity,
         ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2716,30 +1901,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-            stateCounter: 1,
-            ptpDateList: ptpDateList,
-            ptpMomState: RecordPtpStateStatus.updateField,
-            isRequestForSupervisorVisit: isRequestForSupervisorVisit,
-            fieldError: fieldError,
-            modeOfContact: modeOfContact,
-            selectModeOfContact: kCall,
-            selectDispositionEntity: selectDispositionEntity,
-            selectSubDispositionEntity: subDispositionEntity,
-            haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-            selectedVehicleSeenOption: selectedVehicleSeenOption,
-            addressEntities: addressEntities,
-            personContactedEntities: personContactedDataEntity,
-            dispositionEntities: dispositionDataEntity,
-            subDispositionEntities: subDispositionDataEntity,
-            contactEntities: contactEntities,
-            vehicleWithEntities: vehicleWithDataEntity,
-            selectedVehicleImages: vehicleImages,
-            proofOfVisitEntities: proofOfVisitDataEntity,
-            showLoader: false,
-            isSubmitEnable: true,
-            selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-            selectedProofOfImages: selectedProofOfImages,
-            selectedFIRImages: selectedFIRImages),
+          stateCounter: 1,
+          ptpMomState: RecordPtpStateStatus.updateField,
+          fieldError: fieldError,
+          showLoader: false,
+        )
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -2763,29 +1929,9 @@ void main() {
       final expectedStates = [
         RecordPtpDataState(
           stateCounter: 1,
-          ptpDateList: ptpDateList,
           ptpMomState: RecordPtpStateStatus.updateField,
-          isRequestForSupervisorVisit: isRequestForSupervisorVisit,
           fieldError: fieldError,
-          modeOfContact: modeOfContact,
-          selectModeOfContact: kVisit,
-          selectDispositionEntity: selectDispositionEntity,
-          selectSubDispositionEntity: subDispositionEntity,
-          haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-          selectedVehicleSeenOption: selectedVehicleSeenOption,
-          addressEntities: addressEntities,
-          personContactedEntities: personContactedDataEntity,
-          dispositionEntities: dispositionDataEntity,
-          subDispositionEntities: subDispositionDataEntity,
-          contactEntities: contactEntities,
-          vehicleWithEntities: vehicleWithDataEntity,
-          selectedVehicleImages: vehicleImages,
-          proofOfVisitEntities: proofOfVisitDataEntity,
           showLoader: false,
-          selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-          selectedProofOfImages: selectedProofOfImages,
-          selectedFIRImages: selectedFIRImages,
-          selectPersonContactedEntity: personContactedEntity,
         ),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2872,11 +2018,15 @@ void main() {
       when(() => mockRecordPtpMomRepository.checkOnline())
           .thenAnswer((_) => Future.value(false));
 
-      recordPtpMomBloc.emit(recordPtpMomBloc.state.copyWith(
-          selectDispositionEntity: DispositionDataOfflineModelEntity(
-              kCollectPayment, "", subDispositionDataEntity),
-          selectSubDispositionEntity: SubDispositionDataOfflineModelEntity(
-              kDynamicQR, "", "", 0, false, false)));
+      recordPtpMomBloc.emit(
+        recordPtpMomBloc.state.copyWith(
+            recordPtpEntity: RecordPtpEntity(
+                selectDispositionEntity: DispositionDataOfflineModelEntity(
+                    kCollectPayment, "", subDispositionDataEntity),
+                selectSubDispositionEntity:
+                    SubDispositionDataOfflineModelEntity(
+                        kDynamicQR, "", "", 0, false, false))),
+      );
 
       recordPtpMomBloc.add(RecordPtpCollectPaymentProceedEvent());
 

@@ -46,7 +46,8 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
             designationCode: responseData?.userData?.designationCode,
             branchCode: responseData?.userData?.branchCode,
             mailId: responseData?.userData?.mailId,
-            mobileNo: responseData?.userData?.mobileNo),
+            mobileNo: responseData?.userData?.mobileNo,
+            verticalCode: responseData?.userData?.verticalCode),
         directReportsDataEntity: responseData?.directReportsData,
         rolesDataDataEntity: responseData?.rolesData);
   }

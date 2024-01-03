@@ -90,7 +90,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
           isOnline: state.userInfoEntity?.isOffline ?? true,
           userLoggedInName: loggedInUserName,
           hasBellIcon: true,
-          toggleVisibility: UserType.businessandcollection.userStatus,
+          toggleVisibility: loggedInUserType != kCollectionOnly,
           selectedToggle: [false, true],
           onPressed: widget.onToggleButtonTapped,
           onBellIconClick: () {},

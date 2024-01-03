@@ -1,7 +1,5 @@
 import "package:equatable/equatable.dart";
 
-enum UserType { business, collection, businessandcollection }
-
 class UserInfoEntity with EquatableMixin {
   final UserDataEntity? userDataEntity;
   final List<String>? directReportsDataEntity;
@@ -48,6 +46,7 @@ class UserDataEntity with EquatableMixin {
   final String? branchCode;
   final String? mailId;
   final String? mobileNo;
+  final String? verticalCode;
 
   UserDataEntity(
       {this.empCode,
@@ -55,16 +54,18 @@ class UserDataEntity with EquatableMixin {
       this.designationCode,
       this.branchCode,
       this.mailId,
-      this.mobileNo});
+      this.mobileNo,
+      this.verticalCode});
 
-  UserDataEntity copyWith({String? name}) {
+  UserDataEntity copyWith({String? name, String? verticalCode}) {
     return UserDataEntity(
         empCode: empCode,
         name: name ?? this.name,
         designationCode: designationCode,
         branchCode: branchCode,
         mailId: mailId,
-        mobileNo: mobileNo);
+        mobileNo: mobileNo,
+        verticalCode: verticalCode ?? this.verticalCode);
   }
 
   @override
@@ -75,5 +76,6 @@ class UserDataEntity with EquatableMixin {
         branchCode,
         mailId,
         mobileNo,
+        verticalCode
       ];
 }

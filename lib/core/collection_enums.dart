@@ -52,3 +52,18 @@ enum ViewPayInSlipType {
   completed,
   rejected,
 }
+enum UserType {
+  bau,
+  bcv,
+  bfe,
+  blm,
+  bre,
+  bso,
+  csb,
+  chb,
+  cnp,
+  cbd,
+  bdm,
+  bpl,
+  b2w
+}

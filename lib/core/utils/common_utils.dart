@@ -37,6 +37,12 @@ class CommonUtils {
     }
   }
 
+  static UserType getUserType(String typeOfUser) {
+    var userType = UserType.values
+        .firstWhere((element) => element.name == typeOfUser.toLowerCase());
+    return userType;
+  }
+
   static ViewPayInSlipType getViewPayInSlipType(String type) {
     switch (type) {
       case kAll:

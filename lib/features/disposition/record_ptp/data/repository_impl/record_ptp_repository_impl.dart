@@ -101,7 +101,7 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
         case APIStatus.success:
           break;
         case APIStatus.failure:
-          return Result.failure(superVisorVisitResponseModel.errorResponse);
+          break;
       }
 
       RecordPtpResponseModel response = await _recordPtpMomApi.recordPtp(

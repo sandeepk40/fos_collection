@@ -219,8 +219,8 @@ class _DenominationRowState extends State<_DenominationRow> {
       Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Expanded(
-            flex: 5,
+          SizedBox(
+            width: Constants.kSize160,
             child: DropdownWidget(
                 dropdownItems: list,
                 selectedItem: kRupees + widget.denominationEntity.value,
@@ -235,7 +235,6 @@ class _DenominationRowState extends State<_DenominationRow> {
                 }),
           ),
           Expanded(
-            flex: 4,
             child: OutlinedTextFieldWidgetV2(
               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
               key: ValueKey("k_denomination_count${widget.index}"),

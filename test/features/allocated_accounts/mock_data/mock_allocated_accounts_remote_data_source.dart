@@ -48,7 +48,7 @@ final failureResponse = json.decode(
 
 class MockCallStatusStartedApi extends Mock implements CallStatusApi {
   @override
-  Future<CallStatusResponseModel> getCallStatus(String? callerId) async {
+  Future<CallStatusResponseModel> getCallStatus({String? callerId}) async {
     final CallStatusResponseModel response = CallStatusResponseModel(
         status: "success",
         data: CallStatusDetailsResponseModel(
@@ -59,7 +59,7 @@ class MockCallStatusStartedApi extends Mock implements CallStatusApi {
 
 class MockCallStatusCompletedApi extends Mock implements CallStatusApi {
   @override
-  Future<CallStatusResponseModel> getCallStatus(String? callerId) async {
+  Future<CallStatusResponseModel> getCallStatus({String? callerId}) async {
     final CallStatusResponseModel response = CallStatusResponseModel(
         status: "success",
         data: CallStatusDetailsResponseModel(

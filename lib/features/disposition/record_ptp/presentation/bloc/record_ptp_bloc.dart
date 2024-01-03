@@ -3,6 +3,8 @@ import "package:bloc/bloc.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
+import "package:network/assets/constants.dart";
+import "package:storage/storage_manager.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
@@ -186,6 +188,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   FutureOr<void> _getAllocatedAccounts(
       GetAllocatedAccountEvent event, Emitter<RecordPtpDataState> emit) async {
+    recordPtpMomEntity.userId = await Storage.localManager.getItem(key: userID);
     recordPtpMomEntity.selectAddressEntity = null;
     recordPtpMomEntity.selectContactEntity = null;
     recordPtpMomEntity.isSendPaymentLinkStatus = event.isSendPaymentLinkStatus;

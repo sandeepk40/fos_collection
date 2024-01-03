@@ -100,6 +100,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
       return Result.apiFailure(e);
     }
   }
+
   @override
   AllocatedAccountEntity? fetchAccountForSelectedHPA(String? hpaNumber) {
     List<AllocatedAccountDB> account = accountListingDbDataSource
@@ -185,10 +186,9 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
     return accountListing
         .map((account) => AllocatedAccountEntity(
             loanAccountNumber: account.loanAccountNumber,
-            accountName: account.firstName.toString() +
-                    (account.middleName ?? "") +
-                    account.lastName! ??
-                "",
+            accountName: account.firstName.toString().trim() +
+                    CommonUtils.appendLeadingSpace((account.middleName ?? "")) +
+                    CommonUtils.appendLeadingSpace(account.lastName ?? "") ,
             amount: CommonUtils.formatAmountWithCommas(
                 (account.accountStatus.toString() == CaseType.DL.name)
                     ? account.disposalLossAmount != null

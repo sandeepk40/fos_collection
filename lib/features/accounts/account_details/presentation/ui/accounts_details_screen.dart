@@ -256,12 +256,12 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                             AllocatedAccountsConstants.kCallInProgress);
                       } else if (state.status ==
                           AccountDetailStatus.callInProgress) {
-                        timerService?.startTimer(
-                            () => _timerCallBack(state.callerId),
-                            AllocatedAccountsConstants
-                                .kFrequencyForPeriodicCall);
-                        _showCallInProgress(
-                            AllocatedAccountsConstants.kCallInProgress);
+                        // if (timerService != null &&
+                        //     !(timerService?.isActiveTimerStatus() ?? false)) {
+                        //   timerService?.startTimer(() => _timerCallBack(state.callId),
+                        //       AllocatedAccountsConstants.kFrequencyForPeriodicCall);
+                        //   _showCallInProgress(AllocatedAccountsConstants.kCallInProgress);
+                        // }
                       } else if (state.status ==
                           AccountDetailStatus.callCompleted) {
                         _stopTimer();

@@ -18,6 +18,7 @@ import "../../domain/repositories/record_ptp_repository.dart";
 import "../datasource/remote/record_ptp_api.dart";
 import "../model/record_ptp_idempotent_res_model.dart";
 import "../model/record_ptp_response_model.dart";
+import "../model/supervisor_visit_response_model.dart";
 
 class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
   final NetworkConnectivityInfo networkInfo;
@@ -91,6 +92,16 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
           break;
         case APIStatus.failure:
           return Result.failure(idempotentIdResponseModel.errorResponse);
+      }
+
+      SuperVisorVisitResponseModel superVisorVisitResponseModel =
+          await _recordPtpMomApi.getSuperVisorVisitDetails();
+      switch (checkResponseStatus(
+          superVisorVisitResponseModel.status?.toLowerCase() ?? "")) {
+        case APIStatus.success:
+          break;
+        case APIStatus.failure:
+          return Result.failure(superVisorVisitResponseModel.errorResponse);
       }
 
       RecordPtpResponseModel response = await _recordPtpMomApi.recordPtp(

@@ -9,4 +9,6 @@ abstract class RecordPtpRepository {
       {RecordPtpEntity? recordPtpEntity});
 
   Future<Result<void>> offlineRestriction();
+
+  Future<bool> checkOnline();
 }

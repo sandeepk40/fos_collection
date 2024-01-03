@@ -187,8 +187,8 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
         .map((account) => AllocatedAccountEntity(
             loanAccountNumber: account.loanAccountNumber,
             accountName: account.firstName.toString().trim() +
-                    CommonUtils.appendLeadingSpace((account.middleName ?? "")) +
-                    CommonUtils.appendLeadingSpace(account.lastName ?? "") ,
+                    CommonUtils.appendLeadingSpace((account.middleName?.trim() ?? "")) +
+                    CommonUtils.appendLeadingSpace(account.lastName?.trim()?? "") ,
             amount: CommonUtils.formatAmountWithCommas(
                 (account.accountStatus.toString() == CaseType.DL.name)
                     ? account.disposalLossAmount != null

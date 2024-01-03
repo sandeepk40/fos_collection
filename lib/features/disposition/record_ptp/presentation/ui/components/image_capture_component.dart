@@ -30,6 +30,7 @@ class ImageCaptureWidget extends StatelessWidget {
   final bool? isImageMandatory;
   final bool isFileUpload;
   final bool isMultipleImageRequired;
+  final ImagePicker _picker = ImagePicker();
 
   ImageCaptureWidget(
       {Key? key,
@@ -47,12 +48,26 @@ class ImageCaptureWidget extends StatelessWidget {
 
   void _setImageFileListFromFile(XFile? value) {
     if (value != null) {
-      imageList.add(value);
-      onCaptureSuccess(imageList);
+      //imageList.add(value);
+      onCaptureSuccess(_addImage(value));
     }
   }
 
-  final ImagePicker _picker = ImagePicker();
+  List<XFile> _addImage(XFile? value) {
+    List<XFile> tempList = [];
+    tempList.addAll(imageList);
+    if (value != null) {
+      tempList.add(value);
+    }
+    return tempList;
+  }
+
+  List<XFile> _removeImage(int index) {
+    List<XFile> tempList = [];
+    tempList.addAll(imageList);
+    tempList.removeAt(index);
+    return tempList;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -69,8 +84,8 @@ class ImageCaptureWidget extends StatelessWidget {
                 onImageButtonPressed: (context, imageSource) =>
                     _onImageButtonPressed(context, imageSource!),
                 _showBottomSheet, (index) {
-                imageList.removeAt(index);
-                onImageDeleted(imageList);
+                //imageList.removeAt(index);
+                onImageDeleted(_removeImage(index));
               })
             : DottedBorder(
                 dashPattern: [6, 6],

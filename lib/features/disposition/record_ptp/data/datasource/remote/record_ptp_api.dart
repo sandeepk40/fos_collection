@@ -21,5 +21,7 @@ abstract class RecordPtpApi {
   });
 
   @GET("disposition/supervisorvisit")
-  Future<SuperVisorVisitResponseModel> getSuperVisorVisitDetails();
+  Future<SuperVisorVisitResponseModel> getSuperVisorVisitDetails({
+    @Query("hpaNo") required String? hpaNumber,
+  });
 }

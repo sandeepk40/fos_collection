@@ -10,10 +10,7 @@ SuperVisorVisitResponseModel _$SuperVisorVisitResponseModelFromJson(
         Map<String, dynamic> json) =>
     SuperVisorVisitResponseModel(
       status: json['status'] as String? ?? '',
-      data: json['data'] == null
-          ? null
-          : SuperVisorVisitResponseData.fromJson(
-              json['data'] as Map<String, dynamic>),
+      data: json['data'] as bool?,
       errorCode: json['errorCode'] as String? ?? '',
       errorResponse: json['errorResponse'] == null
           ? null
@@ -25,19 +22,7 @@ Map<String, dynamic> _$SuperVisorVisitResponseModelToJson(
         SuperVisorVisitResponseModel instance) =>
     <String, dynamic>{
       'status': instance.status,
-      'data': instance.data?.toJson(),
+      'data': instance.data,
       'errorCode': instance.errorCode,
       'errorResponse': instance.errorResponse?.toJson(),
-    };
-
-SuperVisorVisitResponseData _$SuperVisorVisitResponseDataFromJson(
-        Map<String, dynamic> json) =>
-    SuperVisorVisitResponseData(
-      status: json['status'] as String? ?? '',
-    );
-
-Map<String, dynamic> _$SuperVisorVisitResponseDataToJson(
-        SuperVisorVisitResponseData instance) =>
-    <String, dynamic>{
-      'status': instance.status,
     };

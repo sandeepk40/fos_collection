@@ -79,6 +79,7 @@ class SubDispositionWidget extends StatelessWidget {
           (state.recordPtpEntity?.allocatedAccountEntity?.contractStatus ==
               kDL)) {
         nameList.remove(kVehicleSeized);
+        nameList.remove(kVehicleSeizedAgency);
         nameList.remove(kVehicleTheftStolen);
         nameList.remove(kVehicleAccident);
         nameList.remove(kInsuranceClaimPending);
@@ -96,6 +97,7 @@ class SubDispositionWidget extends StatelessWidget {
           (state.recordPtpEntity?.allocatedAccountEntity?.repoStatus == "R"))) {
         nameList.remove(kTakeLegalAction);
         nameList.remove(kVehicleSeized);
+        nameList.remove(kVehicleSeizedAgency);
         nameList.remove(kVehicleTheftStolen);
         nameList.remove(kVehicleAccident);
         nameList.remove(kInsuranceClaimPending);

@@ -38,6 +38,7 @@ import "../../data/datasource/remote/record_ptp_api.dart";
 import "../../data/model/record_ptp_response_model.dart";
 import "../../data/repository_impl/record_ptp_repository_impl.dart";
 import "../../domain/entities/record_ptp_entity.dart";
+import "../../domain/entities/supervisor_visit_entity.dart";
 import "../../domain/repositories/record_ptp_repository.dart";
 
 part "record_ptp_event.dart";
@@ -211,12 +212,19 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     } else {
       await getAccountDetailsApi(event.hpaNumber ?? "", emit);
     }
+    await getSuperVisorVisitDetails(event.hpaNumber ?? "", emit);
   }
 
-  FutureOr<void> getAccountDetails(
-      RecordPtpHpaSearchEvent event, Emitter<RecordPtpDataState> emit) async {
-    await getAccountDetailsApi(
-        event.accountDetailsRequestModel?.hpaNumber ?? "", emit);
+  Future<void> getSuperVisorVisitDetails(
+      String hpaNumber, Emitter<RecordPtpDataState> emit) async {
+    final Result<SuperVisorVisitEntity> result = await recordPtpMomRepository
+        .getSuperVisorVisitDetails(hpaNumber: hpaNumber);
+    if (result is Success<SuperVisorVisitEntity>) {
+      recordPtpMomEntity.isRequestForSupervisorVisit = result.data.status;
+      _updateUIBasedOnFields(emit);
+    } else if (result is Fail) {
+      emit(state.copyWith(showLoader: false));
+    }
   }
 
   Future<void> getAccountDetailsApi(
@@ -825,7 +833,9 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             kVehicleTheftStolen) {
           return validateVehicleTheftStolen();
         } else if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
-            kVehicleSeized) {
+                kVehicleSeized ||
+            recordPtpMomEntity.selectSubDispositionEntity?.name ==
+                kVehicleSeizedAgency) {
           bool isSubDispositionValid = validateSubDisposition();
           return isSubDispositionValid;
         } else {
@@ -847,7 +857,9 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           return validateVehicleTheftStolen();
         }
         if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
-            kVehicleSeized) {
+                kVehicleSeized ||
+            recordPtpMomEntity.selectSubDispositionEntity?.name ==
+                kVehicleSeizedAgency) {
           bool isSubDispositionValid = validateSubDisposition();
           return isSubDispositionValid;
         } else {

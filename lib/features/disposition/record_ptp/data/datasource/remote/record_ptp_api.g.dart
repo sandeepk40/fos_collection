@@ -80,9 +80,11 @@ class _RecordPtpApi implements RecordPtpApi {
   }
 
   @override
-  Future<SuperVisorVisitResponseModel> getSuperVisorVisitDetails() async {
+  Future<SuperVisorVisitResponseModel> getSuperVisorVisitDetails(
+      {String? hpaNumber}) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'hpaNo': hpaNumber};
+    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(

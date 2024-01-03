@@ -275,7 +275,8 @@ class CommonUtils {
       ];
     }
 
-    if (subDisposition == kVehicleSeized) {
+    if (subDisposition == kVehicleSeized ||
+        subDisposition == kVehicleSeizedAgency) {
       uiControls[kWillNotPay + kVisitText] = [
         kAddComments,
       ];

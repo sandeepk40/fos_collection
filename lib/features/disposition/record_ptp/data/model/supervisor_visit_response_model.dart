@@ -8,7 +8,7 @@ class SuperVisorVisitResponseModel {
   late String? status;
 
   @JsonKey(name: "data")
-  late SuperVisorVisitResponseData? data;
+  late bool? data;
 
   @JsonKey(name: "errorCode", defaultValue: "")
   late String? errorCode;
@@ -27,17 +27,4 @@ class SuperVisorVisitResponseModel {
       _$SuperVisorVisitResponseModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$SuperVisorVisitResponseModelToJson(this);
-}
-
-@JsonSerializable()
-class SuperVisorVisitResponseData {
-  @JsonKey(name: "status", defaultValue: "")
-  String? status;
-
-  SuperVisorVisitResponseData({this.status});
-
-  factory SuperVisorVisitResponseData.fromJson(Map<String, dynamic> json) =>
-      _$SuperVisorVisitResponseDataFromJson(json);
-
-  Map<String, dynamic> toJson() => _$SuperVisorVisitResponseDataToJson(this);
 }

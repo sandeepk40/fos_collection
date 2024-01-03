@@ -12,7 +12,7 @@ class AllocatedAccountsConstants {
   static const String kDueDate = "Due Date";
   static const String kOpeningDPD = "Opening DPD";
   static const String kCurrentDPD = "Current DPD";
-  static const String kBadDebtDate = "Bad Debt Date";
+  static const String kBadDebtDate = "BD Date";
   static const String kDlDate = "DL Date";
   static const String kLastEmiDate = "Last EMI Date";
   static const String kHpa = "HPA:";

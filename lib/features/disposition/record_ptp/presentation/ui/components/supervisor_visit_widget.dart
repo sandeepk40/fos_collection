@@ -16,7 +16,7 @@ class SuperVisorVisitWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
       leading: Checkbox(
-        value: state.isRequestForSupervisorVisit ?? false,
+        value: state.recordPtpEntity?.isRequestForSupervisorVisit ?? false,
         activeColor: AppColors.secondaryBlue,
         onChanged: (selectedValue) {
           context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(

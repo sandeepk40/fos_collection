@@ -105,32 +105,35 @@ class DenominationWidget extends StatelessWidget {
         ),
         Padding(
           padding: const EdgeInsets.only(bottom: Constants.kSize16),
-          child: TextButton(
-            key: ValueKey("addNewDenominationItem"),
-            onPressed: () {
-              List<String> filterList = list;
-              denominationList!.forEach((element) {
-                filterList.remove(element.value);
-              });
-              onAddPressed(filterList.first);
-            },
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                Icon(
-                  FOSIcons.plus_icon,
-                  size: Constants.kSize14,
-                  color: context.getColor(AppColor.secondary_blue),
-                ),
-                Text(
-                  "  ${kAdd}",
-                  style: AppFonts.georamaMedium14.copyWith(
-                      color: context.getColor(AppColor.secondary_blue)),
-                ),
-                SizedBox(
-                  width: Constants.kSize16,
-                )
-              ],
+          child: Visibility(
+            visible: (denominationList?.length ?? 0) < list.length,
+            child: TextButton(
+              key: ValueKey("addNewDenominationItem"),
+              onPressed: () {
+                List<String> filterList = list;
+                denominationList!.forEach((element) {
+                  filterList.remove(element.value);
+                });
+                onAddPressed(filterList.first);
+              },
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Icon(
+                    FOSIcons.plus_icon,
+                    size: Constants.kSize14,
+                    color: context.getColor(AppColor.secondary_blue),
+                  ),
+                  Text(
+                    "  ${kAdd}",
+                    style: AppFonts.georamaMedium14.copyWith(
+                        color: context.getColor(AppColor.secondary_blue)),
+                  ),
+                  SizedBox(
+                    width: Constants.kSize16,
+                  )
+                ],
+              ),
             ),
           ),
         ),

@@ -41,32 +41,36 @@ class PTPWidgetList extends StatelessWidget {
       switch (CommonUtils.getPtpMomFieldNames(control)) {
         case PTPMoMFields.amount:
           widgetList.add(AmountFieldWidget(
-            amount: state.amount,
+            amount: state.recordPtpEntity?.amount,
           ));
           break;
         case PTPMoMFields.ptpDate:
-          if (state.allocatedAccountEntity?.lineOfBusiness == kBFE) {
+          if (state.recordPtpEntity?.allocatedAccountEntity?.lineOfBusiness ==
+              kBFE) {
             widgetList.add(FollowUpDateCalenderWidget(
-              calenderDate: state.calenderDate,
+              calenderDate: state.recordPtpEntity?.calenderDate,
             ));
           } else {
             widgetList.add(PTPDateWidget(
-              dispositionName: state.selectDispositionEntity?.name,
-              date: state.date,
-              ptpDateList: state.ptpDateList,
+              dispositionName:
+                  state.recordPtpEntity?.selectDispositionEntity?.name,
+              date: state.recordPtpEntity?.date,
+              ptpDateList: state.recordPtpEntity?.ptpDateList,
             ));
           }
           break;
         case PTPMoMFields.time:
           widgetList.add(TimeDropdownWidget(
-            state: state,
+            selectedDate: state.recordPtpEntity?.date,
+            selectedTime: state.recordPtpEntity?.time,
           ));
           break;
         case PTPMoMFields.chooseAddress:
           widgetList.add(ContactAddressWidget(
-            addressEntity: state.allocatedAccountEntity?.addressEntity,
-            contactAddressText: state.contactAddressText,
-            onSelectedContactAddress: (selectedIndex){
+            addressEntity:
+                state.recordPtpEntity?.allocatedAccountEntity?.addressEntity,
+            contactAddressText: state.recordPtpEntity?.contactAddressText,
+            onSelectedContactAddress: (selectedIndex) {
               BlocProvider.of<RecordPtpBloc>(context).add(
                 RecordPtpFieldChangeEvent(
                   selectField: RecordPtpFieldSelect.address,
@@ -77,18 +81,20 @@ class PTPWidgetList extends StatelessWidget {
           ));
           break;
         case PTPMoMFields.addComment:
-          widgetList.add(AddCommentWidget(comments: state.comments));
+          widgetList
+              .add(AddCommentWidget(comments: state.recordPtpEntity?.comments));
           break;
         case PTPMoMFields.pleaseMention:
-          widgetList.add(PleaseMentionWidget(state: state));
+          widgetList.add(PleaseMentionWidget(
+              mentionText: state.recordPtpEntity?.mentionText));
           break;
         case PTPMoMFields.proofOfVisitType:
           widgetList.add(VisitProofWidget(state: state));
           break;
         case PTPMoMFields.imageProof:
           widgetList.add(ImageProofWidget(
-            state: state,
-          ));
+              selectedProofOfImages:
+                  state.recordPtpEntity?.selectedProofOfImages ?? []));
           break;
         case PTPMoMFields.haveYouSeenVehicle:
           widgetList.add(
@@ -101,28 +107,30 @@ class PTPWidgetList extends StatelessWidget {
         case PTPMoMFields.haveYouSeenInsuranceClaimForm:
           widgetList.add(HaveYouSeenInsuranceClaimFormWidget(
             selectedInsuranceClaimFormImages:
-                state.selectedInsuranceClaimFormImages,
+                state.recordPtpEntity?.selectedInsuranceClaimFormImages ?? [],
             selectedSeenInsuranceClaimOption:
-                state.selectedSeenInsuranceClaimOption,
+                state.recordPtpEntity?.selectedInsuranceClaimFormOption,
           ));
           break;
         case PTPMoMFields.haveYouSeenFIR:
           widgetList.add(HaveYouSeenFIRCopyWidget(
-            selectedFIRImages: state.selectedFIRImages,
-            selectedSeenFIROption: state.selectedSeenFIROption,
+            selectedFIRImages: state.recordPtpEntity?.selectedFIRImages ?? [],
+            selectedSeenFIROption:
+                state.recordPtpEntity?.selectedHaveSeenFIROption,
           ));
           break;
         case PTPMoMFields.deathCertificate:
           widgetList.add(DeathCertificateImageWidget(
             selectedDeathCertificateImages:
-                state.selectedDeathCertificateImages,
+                state.recordPtpEntity?.selectedDeathCertificateImages ?? [],
           ));
           break;
         case PTPMoMFields.contactNumber:
           widgetList.add(ContactNumbersWidget(
-            contactNumberList:
-                state.allocatedAccountEntity?.contactNumberList ?? [],
-            contactNumberText: state.contactNumberText,
+            contactNumberList: state.recordPtpEntity?.allocatedAccountEntity
+                    ?.contactNumberList ??
+                [],
+            contactNumberText: state.recordPtpEntity?.contactNumberText,
             onSelectedContactNumber: (selectedIndex) {
               BlocProvider.of<RecordPtpBloc>(context).add(
                 RecordPtpFieldChangeEvent(

@@ -214,7 +214,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                                 },
                               ),
                             ),
-                            Expanded(
+                            Flexible(
                               child: Container(
                                 padding: EdgeInsets.symmetric(
                                     horizontal: Constants.kPadding16),
@@ -242,13 +242,16 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                                       mainAxisAlignment:
                                           MainAxisAlignment.center,
                                       children: [
-                                        Text(
-                                          "${CommonUtils.formatAmountWithCommas(unBatchedPaymentListEntity?.totalAmount ?? 0.0)}",
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .displayLarge!
-                                              .copyWith(
-                                                  fontWeight: FontWeight.w700),
+                                        Flexible(
+                                          child: Text(
+                                            "${CommonUtils.formatAmountWithCommas(unBatchedPaymentListEntity?.totalAmount ?? 0.0)}",
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displayLarge!
+                                                .copyWith(
+                                                    fontWeight:
+                                                        FontWeight.w700),
+                                          ),
                                         ),
                                         Text(
                                           "$kTotalReceipts (${unBatchedPaymentListEntity?.totalReceipts})",

@@ -1,7 +1,5 @@
 import "package:dls/assets/app_asset.dart";
-import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/extensions/number_extensions.dart";
 import "package:fos_collection/core/utils/date_time_helper.dart";
@@ -112,7 +110,6 @@ void main() {
       description: "PTP scheduled for SEP 24 Jun 2023, Wednesday is Failure");
 
   List<ConfigurationsDataEntity>? configDataEntity = [];
-  List<DateTime> ptpDateList = [];
 
   setUp(() {
     mockRecordPtpMomRepository = MockRecordPtpMomRepository();
@@ -249,73 +246,39 @@ void main() {
           () => mockPTPMOMMasterDataRepository.fetchPtpMomConfigurationsData());
     });
 
-    // test(
-    //     "emit RecordPtpDataState when RecordPtpMasterDataEvent is added "
-    //     "with success result", () async {
-    //   when(() => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData())
-    //       .thenAnswer((_) => Future.value(
-    //             Success(PTPMOMMasterDataOfflineEntity(
-    //               dispositionDataEntity,
-    //             )),
-    //           ));
-    //
-    //   when(() => mockPTPMOMMasterDataRepository.fetchPtpMomConfigurationsData())
-    //       .thenAnswer((_) => Future.value(Success(
-    //           PTPMOMConfigCollectionsDataEntity(
-    //               configDataEntity: configDataEntity,
-    //               personContactedDataEntity: personContactedDataEntity,
-    //               proofOfVisitDataEntity: proofOfVisitDataEntity,
-    //               vehicleWithDataEntity: vehicleWithDataEntity))));
-    //
-    //   recordPtpMomBloc.add(RecordPtpMasterDataEvent());
-    //
-    //   final expectedStates = [
-    //     RecordPtpDataState(
-    //          stateCounter:0, ptpDateList: ptpDateList, showLoader: true),
-    //     RecordPtpDataState(
-    //
-    //         ptpDateList: ptpDateList,
-    //         ptpMomState: RecordPtpStateStatus.updateField,
-    //         fieldError: fieldError,
-    //         modeOfContact: modeOfContact,
-    //         selectModeOfContact: selectModeOfContact,
-    //         haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-    //         selectedVehicleSeenOption: selectedVehicleSeenOption,
-    //         addressEntities: addressEntities,
-    //         personContactedEntities: personContactedDataEntity,
-    //         dispositionEntities: dispositionDataEntity,
-    //         subDispositionEntities: subDispositionDataEntity,
-    //         contactEntities: contactEntities,
-    //         vehicleWithEntities: vehicleWithDataEntity,
-    //         selectedVehicleImages: vehicleImages,
-    //         proofOfVisitEntities: proofOfVisitDataEntity,
-    //         selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-    //         selectedProofOfImages: selectedProofOfImages,
-    //         showLoader: true,
-    //         selectedFIRImages: selectedFIRImages),
-    //     RecordPtpDataState(
-    //         key: ValueKey(2),
-    //         ptpDateList: ptpDateList,
-    //         ptpMomState: RecordPtpStateStatus.updateField,
-    //         fieldError: fieldError,
-    //         modeOfContact: modeOfContact,
-    //         selectModeOfContact: selectModeOfContact,
-    //         haveYouSeenVehicleOptions: haveYouSeenVehicleOptions,
-    //         selectedVehicleSeenOption: selectedVehicleSeenOption,
-    //         addressEntities: addressEntities,
-    //         personContactedEntities: personContactedDataEntity,
-    //         dispositionEntities: dispositionDataEntity,
-    //         subDispositionEntities: subDispositionDataEntity,
-    //         contactEntities: contactEntities,
-    //         vehicleWithEntities: vehicleWithDataEntity,
-    //         selectedVehicleImages: vehicleImages,
-    //         proofOfVisitEntities: proofOfVisitDataEntity,
-    //         selectedInsuranceClaimFormImages: selectedInsuranceClaimFormImages,
-    //         selectedProofOfImages: selectedProofOfImages,
-    //         selectedFIRImages: selectedFIRImages),
-    //   ];
-    //   expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
-    // });
+    test(
+        "emit RecordPtpDataState when RecordPtpMasterDataEvent is added "
+        "with success result", () async {
+      when(() => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData())
+          .thenAnswer((_) => Future.value(
+                Success(PTPMOMMasterDataOfflineEntity(
+                  dispositionDataEntity,
+                )),
+              ));
+
+      when(() => mockPTPMOMMasterDataRepository.fetchPtpMomConfigurationsData())
+          .thenAnswer((_) => Future.value(Success(
+              PTPMOMConfigCollectionsDataEntity(
+                  configDataEntity: configDataEntity,
+                  personContactedDataEntity: personContactedDataEntity,
+                  proofOfVisitDataEntity: proofOfVisitDataEntity,
+                  vehicleWithDataEntity: vehicleWithDataEntity))));
+
+      recordPtpMomBloc.add(RecordPtpMasterDataEvent());
+      await untilCalled(
+          () => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData());
+      await untilCalled(
+          () => mockPTPMOMMasterDataRepository.fetchPtpMomConfigurationsData());
+      final expectedStates = [
+        RecordPtpDataState(
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity,
+            showLoader: true,
+            stateCounter: 2),
+      ];
+      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    });
 
     test(
         "emit RecordPtpDataState when RecordPtpMasterDataEvent is added "
@@ -341,11 +304,11 @@ void main() {
           selectModeOfContact: selectModeOfContact));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -358,11 +321,11 @@ void main() {
           selectPersonContactedEntity: personContactedEntity));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -375,11 +338,11 @@ void main() {
           selectDispositionEntity: dispositionEntity));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -392,11 +355,11 @@ void main() {
           selectSubDispositionEntity: subDispositionEntity));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -408,11 +371,11 @@ void main() {
           selectField: RecordPtpFieldSelect.amount, amount: amount));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -424,11 +387,11 @@ void main() {
           selectField: RecordPtpFieldSelect.date, date: date));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -440,11 +403,11 @@ void main() {
           selectField: RecordPtpFieldSelect.calenderDate, calenderDate: ""));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -456,11 +419,11 @@ void main() {
           selectField: RecordPtpFieldSelect.time, time: time));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -473,11 +436,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -492,11 +455,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -509,11 +472,11 @@ void main() {
           selectHaveSeenOption: selectHaveSeen));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -526,11 +489,11 @@ void main() {
           selectVehicleEntity: personContactedEntity));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -543,11 +506,11 @@ void main() {
           selectedVehicleImages: vehicleImages));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -561,11 +524,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -579,11 +542,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -597,11 +560,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -615,11 +578,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -633,11 +596,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -651,11 +614,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -669,11 +632,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -687,11 +650,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -705,11 +668,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1216,11 +1179,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1242,11 +1205,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1268,11 +1231,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1296,11 +1259,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1324,11 +1287,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1352,11 +1315,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1380,11 +1343,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1410,11 +1373,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1436,11 +1399,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1468,11 +1431,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1496,11 +1459,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1522,11 +1485,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1554,11 +1517,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1586,11 +1549,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1618,11 +1581,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1650,11 +1613,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1682,11 +1645,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1714,11 +1677,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1742,11 +1705,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1770,11 +1733,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1796,11 +1759,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        )
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity)
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1824,11 +1787,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1849,11 +1812,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        )
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity)
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1876,11 +1839,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1901,11 +1864,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        )
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity)
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1928,11 +1891,11 @@ void main() {
       ));
       final expectedStates = [
         RecordPtpDataState(
-          stateCounter: 1,
-          ptpMomState: RecordPtpStateStatus.updateField,
-          fieldError: fieldError,
-          showLoader: false,
-        ),
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -2017,15 +1980,15 @@ void main() {
         "offlineRestriction with success SubDisposition DynamicQR", () async {
       when(() => mockRecordPtpMomRepository.checkOnline())
           .thenAnswer((_) => Future.value(false));
-
+      recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
+          DispositionDataOfflineModelEntity(
+              kCollectPayment, "", subDispositionDataEntity);
+      recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
+          SubDispositionDataOfflineModelEntity(
+              kDynamicQR, "", "", 0, false, false);
       recordPtpMomBloc.emit(
-        recordPtpMomBloc.state.copyWith(
-            recordPtpEntity: RecordPtpEntity(
-                selectDispositionEntity: DispositionDataOfflineModelEntity(
-                    kCollectPayment, "", subDispositionDataEntity),
-                selectSubDispositionEntity:
-                    SubDispositionDataOfflineModelEntity(
-                        kDynamicQR, "", "", 0, false, false))),
+        recordPtpMomBloc.state
+            .copyWith(recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       );
 
       recordPtpMomBloc.add(RecordPtpCollectPaymentProceedEvent());

@@ -68,12 +68,7 @@ void main() {
           child:
               PISDetailsScreen(viewPayInSlipEntity: viewPayInSlipDataEntity)),
     );
-    await tester.pumpWidget(
-      MaterialApp(
-        home: widget,
-        navigatorObservers: [navigatorObserver],
-      ),
-    );
+    await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle();
     expect(find.byType(AppBarFullScreenWidget), findsOneWidget);

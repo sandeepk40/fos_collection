@@ -1,11 +1,10 @@
+import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
-import "package:fos_collection/core/constants/app_strings.dart";
-import "package:fos_collection/features/deposition/bank_branch_deposition/presentation/ui/bank_branch_deposition_screen.dart";
 import "package:fos_collection/features/deposition/common/components/deposition_card_widget.dart";
 import "package:fos_collection/features/deposition/pis_details/data/datasource/remote/pis_details_api.dart";
 import "package:fos_collection/features/deposition/pis_details/data/model/pis_details_request_model.dart";
@@ -37,6 +36,7 @@ void main() {
   late MockPISDetailsFailureApi mockPisDetailsFailureApi;
   late MockPISDetailsSuccessWithPendingStatusApi
       mockPISDetailsSuccessWithPendingStatusApi;
+  late MockNavigatorObserver navigatorObserver;
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -47,6 +47,7 @@ void main() {
     mockPisDetailsFailureApi = MockPISDetailsFailureApi();
     mockPISDetailsSuccessWithPendingStatusApi =
         MockPISDetailsSuccessWithPendingStatusApi();
+    navigatorObserver = MockNavigatorObserver();
   });
 
   testWidgets("Deposition-PIS - Initial Setup", (WidgetTester tester) async {
@@ -67,10 +68,19 @@ void main() {
           child:
               PISDetailsScreen(viewPayInSlipEntity: viewPayInSlipDataEntity)),
     );
-    await tester.pumpWidget(widget);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: widget,
+        navigatorObservers: [navigatorObserver],
+      ),
+    );
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle();
     expect(find.byType(AppBarFullScreenWidget), findsOneWidget);
+    final backButton = find.byIcon(FOSIcons.back_icon);
+    expect(backButton, findsOneWidget);
+    await tester.tap(backButton);
+    await tester.pumpAndSettle();
   });
   testWidgets("Deposition-PIS - Success with created status",
       (WidgetTester tester) async {
@@ -91,12 +101,10 @@ void main() {
           child:
               PISDetailsScreen(viewPayInSlipEntity: viewPayInSlipDataEntity)),
     );
-
-    final mockObserver = MockNavigatorObserver();
     await tester.pumpWidget(
       MaterialApp(
         home: widget,
-        navigatorObservers: [mockObserver],
+        navigatorObservers: [navigatorObserver],
       ),
     );
 
@@ -113,7 +121,7 @@ void main() {
     expect(filledButtonWidgetKey, findsOneWidget);
     await tester.tap(filledButtonWidgetKey);
     await tester.pumpAndSettle();
-    verify(() => mockObserver.didPush(any(), any()));
+    verify(() => navigatorObserver.didPush(any(), any()));
   });
 
   testWidgets("Deposition-PIS - Success with pending status",

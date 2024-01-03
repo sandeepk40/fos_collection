@@ -53,7 +53,6 @@ void main() {
       expect(result["data"].callId, "29918d9b-dc13-4db1-902c-e752d3b663c2");
     });
 
-    // Add more positive test cases for different scenarios
 
     test("fromJson handles null values gracefully", () {
       // Arrange
@@ -70,7 +69,6 @@ void main() {
       expect(result.data, isNull);
     });
 
-    // Add more edge cases and error cases
   });
 
   group("CallStatusDetailsResponseModel", () {
@@ -108,7 +106,6 @@ void main() {
       expect(result["callId"], "29918d9b-dc13-4db1-902c-e752d3b663c2");
     });
 
-    // Add more positive test cases for different scenarios
 
     test("fromJson handles null values gracefully", () {
       // Arrange
@@ -127,6 +124,5 @@ void main() {
       expect(result.callId, isNull);
     });
 
-    // Add more edge cases and error cases
   });
 }

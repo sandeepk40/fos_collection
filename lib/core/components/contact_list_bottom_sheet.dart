@@ -15,43 +15,58 @@ class ContactListBottomSheet extends StatelessWidget {
       {super.key,
       this.contactNumberListEntity,
       this.onCallButtonTap,
-      this.selectedContactNumberNotifier,
-      this.selectedContactNumber = "",
-      this.id = ""});
+      this.selectedContactNumber = ""});
 
   final List<ContactNumberEntity>? contactNumberListEntity;
   final Function(String? selectContact)? onCallButtonTap;
-  late ValueNotifier<String>? selectedContactNumberNotifier;
   String? selectedContactNumber;
-  String? id;
   @override
   Widget build(BuildContext context) {
-    selectedContactNumberNotifier = ValueNotifier<String>("");
-    return ValueListenableBuilder<String>(
-        valueListenable: selectedContactNumberNotifier!,
-        builder: (context, value, child) {
-          if(contactNumberListEntity?.length == 1){
-            return Wrap(
-              children: [
-                _getTitleWidget(context),
-                _getContactsList(),
-                _getCallNowButton(context)
-              ],
-            );
-          }else{
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _getTitleWidget(context),
-                Expanded(child: _getContactsList()),
-                _getCallNowButton(context)
-              ],
-            );
-          }
-        });
+    if (contactNumberListEntity?.length == 1) {
+      return Wrap(
+        children: [
+          GetTitleWidget(),
+          GetContactListWidget(
+              contactNumberListEntity: contactNumberListEntity,
+              selectContactFromList: (selectedContact) {
+                selectedContactNumber = selectedContact;
+              }),
+          GetCallNowButtonWidget(onCallButtonTap: () {
+            if (selectedContactNumber?.isNotEmpty ?? false) {
+              onCallButtonTap!(selectedContactNumber);
+              Navigator.pop(context);
+            }
+          })
+        ],
+      );
+    } else {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          GetTitleWidget(),
+          Expanded(
+              child: GetContactListWidget(
+                  contactNumberListEntity: contactNumberListEntity,
+                  selectContactFromList: (selectedContact) {
+                    selectedContactNumber = selectedContact;
+                  })),
+          GetCallNowButtonWidget(onCallButtonTap: () {
+            if (selectedContactNumber?.isNotEmpty ?? false) {
+              onCallButtonTap!(selectedContactNumber);
+              Navigator.pop(context);
+            }
+          })
+        ],
+      );
+    }
   }
+}
 
-  Widget _getTitleWidget(BuildContext context) {
+class GetTitleWidget extends StatelessWidget {
+  const GetTitleWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
     return Padding(
         padding: EdgeInsets.fromLTRB(Constants.kSize10, Constants.kSize24,
             Constants.kSize10, Constants.kSize24),
@@ -63,62 +78,90 @@ class ContactListBottomSheet extends StatelessWidget {
               fontSize: Constants.kSize18),
         ));
   }
+}
 
-  Widget _getContactsList() {
-    return ListView.builder(
-        shrinkWrap: true,
-        itemCount: contactNumberListEntity?.length,
-        itemBuilder: (BuildContext context, int index) {
-          ContactNumberEntity entity = contactNumberListEntity![index];
-          return Wrap(
-            children: [
-              CustomRadioButton(
-                isSubtitleVisible: entity.isContactNumberValid == true,
-                subTitleWidget: Padding(
-                  padding: const EdgeInsets.only(top: Constants.kPadding12),
-                  child: Row(
-                    children: [
-                      Icon(
-                        Icons.warning,
-                        color: AppColors.darkErrorRed,
+class GetContactListWidget extends StatelessWidget {
+  GetContactListWidget(
+      {super.key,
+      this.contactNumberListEntity,
+      this.selectContactFromList,
+      this.selectedContactNumberNotifier,
+      this.id = ""});
+
+  final List<ContactNumberEntity>? contactNumberListEntity;
+  final Function(String? selectOneContact)? selectContactFromList;
+  late ValueNotifier<String>? selectedContactNumberNotifier;
+  String? id;
+
+  @override
+  Widget build(BuildContext context) {
+    selectedContactNumberNotifier = ValueNotifier<String>("");
+    return ValueListenableBuilder<String>(
+        valueListenable: selectedContactNumberNotifier!,
+        builder: (context, value, child) {
+          return ListView.builder(
+              shrinkWrap: true,
+              itemCount: contactNumberListEntity?.length,
+              itemBuilder: (BuildContext context, int index) {
+                ContactNumberEntity entity = contactNumberListEntity![index];
+                return Wrap(
+                  children: [
+                    CustomRadioButton(
+                      isSubtitleVisible: entity.isContactNumberValid == true,
+                      subTitleWidget: Padding(
+                        padding:
+                            const EdgeInsets.only(top: Constants.kPadding12),
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.warning,
+                              color: AppColors.darkErrorRed,
+                            ),
+                            Text(
+                              kWrongContactNumber,
+                              style: TextStyle(
+                                  color: AppColors.darkErrorRed,
+                                  fontWeight: FontWeight.bold),
+                            )
+                          ],
+                        ),
                       ),
-                      Text(
-                        kWrongContactNumber,
-                        style: TextStyle(
-                            color: AppColors.darkErrorRed,
-                            fontWeight: FontWeight.bold),
-                      )
-                    ],
-                  ),
-                ),
-                actualValue: entity.id?.toString() ?? "",
-                label: entity.type == kPrimaryNumber
-                    ? "$kPrimaryContact\n\n${entity.phoneNumber}"
-                    : "$kAlternateContact\n\n${entity.phoneNumber}",
-                fontSize: Constants.kSize18,
-                group: id ?? "",
-                radioColor: context.getColor(AppColor.primary_black),
-                textColor: context.getColor(AppColor.primary_black),
-                onPressed: () => {
-                  selectedContactNumberNotifier?.value =
-                      entity.id?.toString() ?? "",
-                  selectedContactNumber = entity.phoneNumber!,
-                  id = entity.id?.toString() ?? ""
-                },
-              ),
-              const Padding(
-                padding: const EdgeInsets.all(Constants.kSize10),
-                child: Divider(
-                  thickness: Constants.kSize1,
-                  color: kLightGreyColor,
-                ),
-              ),
-            ],
-          );
+                      actualValue: entity.id?.toString() ?? "",
+                      label: entity.type == kPrimaryNumber
+                          ? "$kPrimaryContact\n\n${entity.phoneNumber}"
+                          : "$kAlternateContact\n\n${entity.phoneNumber}",
+                      fontSize: Constants.kSize18,
+                      group: id ?? "",
+                      radioColor: context.getColor(AppColor.primary_black),
+                      textColor: context.getColor(AppColor.primary_black),
+                      onPressed: () => {
+                        selectedContactNumberNotifier?.value =
+                            entity.id?.toString() ?? "",
+                        selectContactFromList!(entity.phoneNumber!),
+                        id = entity.id?.toString() ?? ""
+                      },
+                    ),
+                    const Padding(
+                      padding: const EdgeInsets.all(Constants.kSize10),
+                      child: Divider(
+                        thickness: Constants.kSize1,
+                        color: kLightGreyColor,
+                      ),
+                    ),
+                  ],
+                );
+              });
         });
   }
+}
 
-  Widget _getCallNowButton(BuildContext context) {
+class GetCallNowButtonWidget extends StatelessWidget {
+  GetCallNowButtonWidget({super.key, this.onCallButtonTap});
+
+  final Function? onCallButtonTap;
+
+  @override
+  Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(Constants.kSize10),
       child: SizedBox(
@@ -128,12 +171,9 @@ class ContactListBottomSheet extends StatelessWidget {
           label: kCallNow,
           style: TextStyle(color: context.getColor(AppColor.primary_white)),
           backgroundColor: MaterialStateColor.resolveWith(
-                  (states) => context.getColor(AppColor.primary_black)),
+              (states) => context.getColor(AppColor.primary_black)),
           onPressed: () {
-            if (selectedContactNumber?.isNotEmpty == true) {
-              onCallButtonTap!(selectedContactNumber);
-              Navigator.pop(context);
-            }
+            onCallButtonTap!();
           },
         ),
       ),

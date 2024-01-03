@@ -6,6 +6,7 @@ import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
 import 'package:flutter/material.dart';
+import "package:flutter/services.dart";
 import "package:localization/localization.dart";
 
 import "../../../../../core/constants/app_strings.dart";
@@ -294,6 +295,7 @@ class _TransactionRowState extends State<_TransactionRow> {
       ),
       OutlinedTextFieldWidgetV2(
         keyBoardType: TextInputType.number,
+        inputFormatters: [FilteringTextInputFormatter.digitsOnly],
         hintText: "",
         prefixText: kRupees,
         labelText: kAmountToBeCollected,

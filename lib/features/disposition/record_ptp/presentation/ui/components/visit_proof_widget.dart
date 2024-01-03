@@ -15,9 +15,11 @@ class VisitProofWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DropdownWidget(
-      dropdownItems:
-          state.proofOfVisitEntities.map((e) => e.name ?? "").toList(),
-      selectedItem: state.selectProofOfVisitEntity?.name ?? "",
+      dropdownItems: state.recordPtpEntity?.proofOfVisitEntities
+              .map((e) => e.name ?? "")
+              .toList() ??
+          [],
+      selectedItem: state.recordPtpEntity?.selectProofOfVisitEntity?.name ?? "",
       labelText: kProofOfVisitType,
       jsonKey: "FC_VisitTypeProof",
       isEditable: true,
@@ -25,7 +27,7 @@ class VisitProofWidget extends StatelessWidget {
       onDropDownSelection: (String? selection) {
         ConfigurationsDataCommonEntity? selectedValue;
         try {
-          selectedValue = state.proofOfVisitEntities
+          selectedValue = state.recordPtpEntity?.proofOfVisitEntities
               .firstWhere((element) => element.name == selection);
         } catch (_) {}
         context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(

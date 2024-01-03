@@ -54,7 +54,6 @@ class AllocatedAccountsBloc
   List<CategoryEntity> filterMasterList = [];
   List<SubCategoryEntity> selectedCollectionStatusList = [];
   List<ContactNumberEntity> contactNumberListEntity = [];
-  OnlineCallResponseModel? callResponseModel;
 
   AllocatedAccountsBloc(
       {AllocatedAccountsRepository? accountListingRepo,
@@ -178,13 +177,12 @@ class AllocatedAccountsBloc
     emit(state.copyWith(status: AllocatedAccountsStatus.callFunctionLoading));
     final result = await onlineCallRepository.requestOnlineCall(
         customerNumber: customerNumber, agentNumber: agentNumber);
-    if (result is Success<OnlineCallResponseModel>) {
-      callResponseModel = result.data;
+    if (result is Success<CallStatusEntity>) {
       emit(state.copyWith(
-          callId: callResponseModel?.data?.callId,
-          message: callResponseModel?.data?.message ?? kCallPlaced,
+          callId: result.data.callId,
+          message: result.data.message ?? kCallPlaced,
           status: AllocatedAccountsStatus.callStarted));
-      await getCallStatusApi(callResponseModel?.data?.callId, emit);
+      await getCallStatusApi(result.data.callId, emit);
     } else if (result is Fail) {
       emit(state.copyWith(
           message: kFailedText, status: AllocatedAccountsStatus.callFailure));

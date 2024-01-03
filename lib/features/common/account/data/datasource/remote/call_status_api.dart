@@ -7,6 +7,6 @@ part "call_status_api.g.dart";
 abstract class CallStatusApi {
   factory CallStatusApi(Dio dio) = _CallStatusApi;
   @GET("knowlarity/knowlarity-info")
-  Future<CallStatusResponseModel> getCallStatus(
-      @Query("callerId") String? callerId);
+  Future<CallStatusResponseModel> getCallStatus({
+      @Query("callerId") String? callerId});
 }

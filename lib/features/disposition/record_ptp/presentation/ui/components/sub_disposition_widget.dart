@@ -114,11 +114,14 @@ class SubDispositionWidget extends StatelessWidget {
         nameList.remove(kTakeLegalAction);
       }
 
-      /*if (state.allocatedAccountEntity?.isCustomerVehicleTracebleStatus == false &&
-        state.selectDispositionEntity?.name == kCustomerNonContactble) {
-      nameList.remove(kCustomerNotTrackableAndVehicleTraceable);
-      nameList.remove(kCustomerAndVehicleNotTraceable);
-    }*/
+      if (state.recordPtpEntity?.allocatedAccountEntity
+                  ?.isCustomerVehicleTracebleStatus ==
+              false &&
+          state.recordPtpEntity?.selectDispositionEntity?.name ==
+              kCustomerNonContactble) {
+        nameList.remove(kCustomerNotTrackableAndVehicleTraceable);
+        nameList.remove(kCustomerAndVehicleNotTraceable);
+      }
       nameList.sort();
       return nameList;
     }

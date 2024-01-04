@@ -13,6 +13,9 @@ enum AccountDetailStatus {
   cloudTelephonyCallFailed,
   accountDetailsSuccess,
   contactNumberBottomSheet,
+  resendReceiptLoading,
+  resendReceiptSuccess,
+  resendReceiptFailure,
   none,
 }
 
@@ -98,11 +101,12 @@ class SelectedCustomerNumber extends AccountDetailsState {
 
 class AccountDetailsCompletedState extends AccountDetailsState {
   final AccountDetailsEntity accountDetailsEntity;
+  final AccountDetailStatus status;
 
   @override
-  List<Object> get props => [accountDetailsEntity];
+  List<Object> get props => [accountDetailsEntity,status];
 
-  const AccountDetailsCompletedState({required this.accountDetailsEntity});
+  const AccountDetailsCompletedState({required this.accountDetailsEntity,this.status = AccountDetailStatus.none,});
 }
 
 class AccountDetailsViewState extends AccountDetailsState {

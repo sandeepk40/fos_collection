@@ -2,9 +2,12 @@ import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../../core/utils/common_utils.dart";
+import "../../../../../../core/utils/date_time_helper.dart";
 import "../../../domain/entities/payment_history_entity.dart";
+import "../../bloc/account_details_bloc.dart";
 import "column_data_widget.dart";
 
 class PaymentHistoryListItemWidget extends StatelessWidget {
@@ -48,7 +51,8 @@ class PaymentHistoryListItemWidget extends StatelessWidget {
                                   color: context
                                       .getColor(AppColor.primary_shadow_black),
                                   fontWeight: FontWeight.bold))),
-                  Text("${itemEntity.paymentDate}",
+                  Text(
+                      "${DateTimeHelper.changeDateFormatPaymentHistory(itemEntity.paymentDate ?? "")}",
                       style: Theme.of(context).textTheme.labelMedium?.copyWith(
                             color:
                                 context.getColor(AppColor.primary_shadow_black),
@@ -85,7 +89,8 @@ class PaymentHistoryListItemWidget extends StatelessWidget {
               height: Constants.kPadding10,
             ),
             Visibility(
-                visible: showPrintReceipt,
+                visible: DateTimeHelper.checkDateWithinDays(
+                    itemEntity.paymentDate ?? "", 190),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -136,5 +141,7 @@ class PaymentHistoryListItemWidget extends StatelessWidget {
 
   void onPrintReceipt(BuildContext context) {}
 
-  void onResendReceipt(BuildContext context) {}
+  void onResendReceipt(BuildContext context) {
+    context.read<AccountDetailsBloc>().add(ResendReceiptEvent(paymentHistoryItemEntity: itemEntity));
+  }
 }

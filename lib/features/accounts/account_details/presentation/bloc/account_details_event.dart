@@ -57,3 +57,8 @@ class OnlineCallStatusEvent extends AccountDetailsEvent {
   @override
   List<Object> get props => [callerId];
 }
+
+class ResendReceiptEvent extends AccountDetailsEvent {
+  final PaymentHistoryItemEntity paymentHistoryItemEntity;
+  const ResendReceiptEvent({required this.paymentHistoryItemEntity});
+}

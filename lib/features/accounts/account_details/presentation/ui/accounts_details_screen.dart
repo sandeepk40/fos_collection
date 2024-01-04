@@ -278,6 +278,18 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                           _navigateToRecordPTP(state.hpaNumber ?? "");
                         }
                       }
+                    } else if (state is AccountDetailsCompletedState) {
+                      if (state.status ==
+                          AccountDetailStatus.resendReceiptLoading) {
+                        _showCallInProgress(
+                            "Loading");
+                      } else if (state.status ==
+                          AccountDetailStatus.resendReceiptSuccess) {
+                        Navigator.pop(context);
+                      } else if (state.status ==
+                          AccountDetailStatus.resendReceiptFailure) {
+                        Navigator.pop(context);
+                      }
                     }
                   },
                   builder: (context, state) {

@@ -20,9 +20,11 @@ import "../../../../common/account/domain/repositories/online_call_repository.da
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../data/datasource/remote/payment_history_api.dart";
 import "../../data/datasource/remote/account_details_api.dart";
+import "../../data/datasource/remote/resend_receipt_api.dart";
 import "../../data/model/account_details_request_model.dart";
 import "../../data/repository_imp/account_details_repository_impl.dart";
 import "../../data/repository_imp/payment_history_repository_impl.dart";
+import "../../data/repository_imp/resend_receipt_repository_impl.dart";
 import "../../domain/entities/accordion_entity.dart";
 import "../../domain/entities/account_details_entity.dart";
 import "../../domain/entities/borrower_details_entity.dart";
@@ -32,6 +34,7 @@ import "package:meta/meta.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../domain/repositories/payment_history_repository.dart";
+import "../../domain/repositories/resend_receipt_repository.dart";
 
 part "account_details_event.dart";
 part "account_details_state.dart";
@@ -47,13 +50,15 @@ class AccountDetailsBloc
   late List<ContactNumberEntity> contactNumberListEntity;
   List<ContactNumberEntity> filterContactNumberListEntity = [];
   late CallStatusRepository callStatusRepository;
+  late ResendReceiptRepository resendReceiptRepository;
 
-  AccountDetailsBloc(
-      {AccountDetailsRepository? accountDetailsRepo,
-      PaymentHistoryRepository? paymentHistoryRepo,
-      CallStatusRepository? callStatusRepository,
-      OnlineCallRepository? onlineCallRepo})
-      : super(AccountDetailsInitialState()) {
+  AccountDetailsBloc({
+    AccountDetailsRepository? accountDetailsRepo,
+    PaymentHistoryRepository? paymentHistoryRepo,
+    CallStatusRepository? callStatusRepository,
+    OnlineCallRepository? onlineCallRepo,
+    ResendReceiptRepository? resendReceiptRepo,
+  }) : super(AccountDetailsInitialState()) {
     accountDetailsRepository = accountDetailsRepo ??
         AccountDetailsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
@@ -73,6 +78,10 @@ class AccountDetailsBloc
         CallStatusRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
             callStatusInfoApi: CallStatusApi(CollectionNetworkClient().dio));
+    resendReceiptRepository = resendReceiptRepo ??
+        ResendReceiptRepositoryImpl(
+            networkInfo: NetworkConnectivityInfo(),
+            resendReceiptApi: ResendReceiptApi(CollectionNetworkClient().dio));
 
     on<GetInitialAccountDetailsEvent>(_getInitialAccountDetails);
     on<GetAccountDetailsEvent>(_getAccountDetails);
@@ -81,6 +90,7 @@ class AccountDetailsBloc
     on<DecideOnlineCall>(_selectContactsForCall);
     on<noContactDetailsPresent>(_noContactDetailsPresent);
     on<OnlineCallStatusEvent>(_onCallStatusMethod);
+    on<ResendReceiptEvent>(_resendReceipt);
   }
 
   FutureOr<void> _getInitialAccountDetails(GetInitialAccountDetailsEvent event,
@@ -344,6 +354,26 @@ class AccountDetailsBloc
           paymentHistoryEntity: PaymentHistoryEntity(status: kFail));
       emit(AccountDetailsCompletedState(
           accountDetailsEntity: accountDetailsEntity!));
+    }
+  }
+
+  FutureOr<void> _resendReceipt(
+      ResendReceiptEvent event, Emitter<AccountDetailsState> emit) async {
+    emit(AccountDetailsCompletedState(
+        accountDetailsEntity: accountDetailsEntity!,
+        status: AccountDetailStatus.resendReceiptLoading));
+    final Result<dynamic> result = await resendReceiptRepository.resendReceipt(
+        hpaNumber: hpaNumber,
+        receiptEmail: "sameerkumar.n@borngroup.com",
+        paymentItemEntity: event.paymentHistoryItemEntity);
+    if (result is Success<bool> && result == true) {
+      emit(AccountDetailsCompletedState(
+          accountDetailsEntity: accountDetailsEntity!,
+          status: AccountDetailStatus.resendReceiptSuccess));
+    } else if (result is Fail) {
+      emit(AccountDetailsCompletedState(
+          accountDetailsEntity: accountDetailsEntity!,
+          status: AccountDetailStatus.resendReceiptFailure));
     }
   }
 }

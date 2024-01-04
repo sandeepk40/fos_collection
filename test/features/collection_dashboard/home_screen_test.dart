@@ -1,7 +1,6 @@
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/collection_dashboard/domain/entities/user_info_entity.dart";
 import "package:fos_collection/features/collection_dashboard/presentation/bloc/home/home_screen_bloc.dart";
 import "package:fos_collection/features/collection_dashboard/presentation/ui/screens/home_screen.dart";
 import "package:mocktail/mocktail.dart";

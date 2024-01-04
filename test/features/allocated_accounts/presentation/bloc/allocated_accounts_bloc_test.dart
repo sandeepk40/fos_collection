@@ -16,6 +16,7 @@ import "package:fos_collection/features/common/account/data/datasource/local/all
 import "package:fos_collection/features/common/account/data/model/online_call_model/online_call_response_model.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/call_status_repository_impl.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
+import "package:fos_collection/features/common/account/domain/entities/call_status_entity.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/account/domain/repositories/online_call_repository.dart";
 import "package:mocktail/mocktail.dart";
@@ -575,7 +576,7 @@ void main() {
       when(() => mockOnlineCallRepository.requestOnlineCall(
           customerNumber: customerNumber, agentNumber: agentNumber)).thenAnswer(
         (_) => Future.value(
-          Success(OnlineCallResponseModel(status: "success")),
+          Success(CallStatusEntity(status: "success")),
         ),
       );
 
@@ -649,7 +650,7 @@ void main() {
       when(() => mockOnlineCallRepository.requestOnlineCall(
           customerNumber: customerNumber, agentNumber: agentNumber)).thenAnswer(
         (_) => Future.value(
-          Success(OnlineCallResponseModel(status: "success")),
+          Success(CallStatusEntity(status: "success")),
         ),
       );
 
@@ -691,7 +692,7 @@ void main() {
       when(() => mockOnlineCallRepository.requestOnlineCall(
           customerNumber: customerNumber, agentNumber: agentNumber)).thenAnswer(
         (_) => Future.value(
-          Success(OnlineCallResponseModel(status: "success")),
+          Success(CallStatusEntity(status: "success")),
         ),
       );
 
@@ -739,7 +740,7 @@ void main() {
       when(() => mockOnlineCallRepository.requestOnlineCall(
           customerNumber: customerNumber, agentNumber: agentNumber)).thenAnswer(
         (_) => Future.value(
-          Success(OnlineCallResponseModel(status: "success")),
+          Success(CallStatusEntity(status: "success")),
         ),
       );
 
@@ -750,6 +751,7 @@ void main() {
           DecideOnlineCallEvent(contactNumberEntity: [], hpaNumber: ""));
       final expectedStates = [
         AllocatedAccountsWithFilterDataState(
+            key: ValueKey(allocatedAccountsBloc.counter),
             listAccounts: [],
             filterListWithSelectedItems: [],
             collectionStatusList: [],
@@ -788,7 +790,7 @@ void main() {
       when(() => mockOnlineCallRepository.requestOnlineCall(
           customerNumber: customerNumber, agentNumber: agentNumber)).thenAnswer(
         (_) => Future.value(
-          Success(OnlineCallResponseModel(status: "success")),
+          Success(CallStatusEntity(status: "success")),
         ),
       );
 
@@ -832,7 +834,7 @@ void main() {
       when(() => mockOnlineCallRepository.requestOnlineCall(
           customerNumber: customerNumber, agentNumber: agentNumber)).thenAnswer(
         (_) => Future.value(
-          Success(OnlineCallResponseModel(status: "success")),
+          Success(CallStatusEntity(status: "success")),
         ),
       );
 

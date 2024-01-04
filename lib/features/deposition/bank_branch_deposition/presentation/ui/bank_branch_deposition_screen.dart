@@ -141,7 +141,6 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                         MaterialPageRoute(
                           settings: RouteSettings(
                             name: AppRouteNames.viewPayInSlip,
-                            arguments: Map(),
                           ),
                           builder: (context) {
                             return BlocProvider(
@@ -161,7 +160,6 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                         MaterialPageRoute(
                           settings: RouteSettings(
                             name: AppRouteNames.viewPayInSlip,
-                            arguments: Map(),
                           ),
                           builder: (context) {
                             return BlocProvider(

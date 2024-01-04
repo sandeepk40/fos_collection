@@ -1,10 +1,11 @@
 import "package:realm/realm.dart";
 
 import "../../../../../../core/constants/app_constants.dart";
-import "../../../../data_sync/inbound/data/models/allocated_account_db.dart";
+import "../../model/notifications_db.dart";
 
 abstract class NotificationsDbDataSource {
-  List<NotificationListDB> fetchNotifications();
+  List<NotificationsDB> fetchNotifications();
+  bool saveNotifications(List<NotificationsDB> filterData);
 }
 
 class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
@@ -14,21 +15,44 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
     realm = realmObject ??
         Realm(Configuration.local(
           [
-            AllocatedAccountDB.schema,
-            ContactNumberListDB.schema,
-            ContactAddressListDB.schema,
-            PaymentHistoryListDB.schema,
-            NotificationListDB.schema
+            NotificationsDB.schema,
           ],
           schemaVersion: databaseSchemaVersion,
         ));
   }
 
   @override
-  List<NotificationListDB> fetchNotifications() {
-    final query = "";
-    final filteredResult = realm.query<NotificationListDB>(query).toList();
-    return filteredResult;
+  List<NotificationsDB> fetchNotifications() {
+      var formedQuery = buildQuery();
+      if (formedQuery?.isNotEmpty ?? false) {
+        final notificationGroup = realm.query<NotificationsDB>(formedQuery!).toList();
+        return notificationGroup;
+      }
+    return [];
   }
+
+  @override
+  bool saveNotifications(List<NotificationsDB> notifications) {
+    if (notifications.isEmpty) {
+      return false;
+    }
+
+    try {
+      realm.write(() {
+        realm.addAll(notifications, update: true);
+      });
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+ String? buildQuery() {
+   DateTime now = DateTime.now();
+   DateTime lastSevenDays = now.subtract(Duration(days: 7));
+
+   return "(notificationTime = $lastSevenDays  GROUP BY notificationType) GROUP BY notificationGroup ";
+ }
+
 }
 

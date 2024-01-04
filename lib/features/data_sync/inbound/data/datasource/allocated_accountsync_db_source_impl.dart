@@ -19,8 +19,7 @@ class AllocatedAccountSyncDBSourceImpl implements AllocatedAccountSyncDBSource {
             AllocatedAccountDB.schema,
             ContactNumberListDB.schema,
             ContactAddressListDB.schema,
-            PaymentHistoryListDB.schema,
-            NotificationListDB.schema
+            PaymentHistoryListDB.schema
           ],
           schemaVersion: databaseSchemaVersion,
         ));

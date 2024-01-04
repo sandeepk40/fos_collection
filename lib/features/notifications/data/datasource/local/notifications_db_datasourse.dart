@@ -69,15 +69,15 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
 
     for (var element in hourClubMap.values) {
       Set<String?>? notificationCategoryAsKey = element.map((e) => e.notificationType).toSet();
-      for (var elementOne in notificationCategoryAsKey) {
-        List<NotificationsDB> filteredNotificationsOne = notificationsData.where((data) => data.notificationType == elementOne!).toList();
+      for (var distinctCategory in notificationCategoryAsKey) {
+        List<NotificationsDB> categorisedNotifications = notificationsData.where((data) => data.notificationType == distinctCategory!).toList();
         userNotifications.add(
           NotificationEntity(
-            notificationType: elementOne,
-            notificationIds: getNotificationIDs(filteredNotificationsOne),
-            notificationTime: getReadableDateTime(filteredNotificationsOne),
-            notificationTitle: getReadableTitle(elementOne),
-            notificationContent: getReadbleContent(elementOne,filteredNotificationsOne.length),
+            notificationType: distinctCategory,
+            notificationIds: getNotificationIDs(categorisedNotifications),
+            notificationTime: getReadableDateTime(categorisedNotifications),
+            notificationTitle: getReadableTitle(distinctCategory),
+            notificationContent: getReadbleContent(distinctCategory,categorisedNotifications.length),
           )
         );
       }
@@ -86,14 +86,14 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
     return userNotifications;
   }
 
-  String? getReadableDateTime(List<NotificationsDB> filteredNotificationsOne) {
+  String? getReadableDateTime(List<NotificationsDB> filteredNotifications) {
     List<DateTime> dateTimeOfNotifications= <DateTime>[];
-    for (var elementOne in filteredNotificationsOne) {
+    for (var elementOne in filteredNotifications) {
       if(elementOne.notificationTime != null){
         dateTimeOfNotifications.add(elementOne.notificationTime!);
       }
     }
-    DateTime? dateTime = filteredNotificationsOne.first.notificationTime;
+    DateTime? dateTime = filteredNotifications.first.notificationTime;
     bool isItSameDay =DateTimeHelper.isSameDay(DateTimeHelper.dayOfToday(),dateTime ?? DateTime.now());
 
     if(isItSameDay){
@@ -102,8 +102,8 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
     return DateFormat('dd mmm, HH:mm').format(dateTime ?? DateTime.now());
   }
 
-  String? getReadableTitle(String? elementOne) {
-    switch(elementOne){
+  String? getReadableTitle(String? category) {
+    switch(category){
       case "allocationuser":
         return "New cases have been allocated to you";
 
@@ -112,8 +112,8 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
     }
   }
 
-  String? getReadbleContent(String? elementOne, int count) {
-    switch(elementOne){
+  String? getReadbleContent(String? category, int count) {
+    switch(category){
       case "allocationuser":
         return "$count new cases have been allocated to you";
 
@@ -122,9 +122,9 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
     }
   }
 
-  List<int> getNotificationIDs(List<NotificationsDB> filteredNotificationsOne) {
+  List<int> getNotificationIDs(List<NotificationsDB> filteredNotifications) {
     List<int> groupOfNotificationId = <int>[];
-    for (var elementOne in filteredNotificationsOne) {
+    for (var elementOne in filteredNotifications) {
       groupOfNotificationId.add(elementOne.notificationId);
     }
     return groupOfNotificationId;

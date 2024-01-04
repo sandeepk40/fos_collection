@@ -271,6 +271,7 @@ const String kAccountNumber = "Account number";
 const String kConfirmAccountNumber = "Confirm account number";
 const String kCheque = "Cheque";
 const String kAutofin = "AUTOFIN";
+const String kFinnone = "FINNONE";
 const String kDD = "DD";
 const String kCash = "Cash";
 const String kInsurance = "Insurance";
@@ -287,7 +288,8 @@ const String kReceiptLimitExceededMsg =
 const String kCashLimitExceededMsg =
     "Cash limit of ₹{1} has been exceeded.\nPlease go online to proceed";
 const String kLimitExceeded = "Limit Exceeded";
-const String kDynamicQRCodeNotAvailableInOffline = "Dynamic QR payment option is not available in offline mode. Please come online to use dynamic QR payment option";
+const String kDynamicQRCodeNotAvailableInOffline =
+    "Dynamic QR payment option is not available in offline mode. Please come online to use dynamic QR payment option";
 
 //Address Types:
 const String kOfficeAddressType = "OFFICE";
@@ -557,3 +559,5 @@ const String kTravelDebtErrorMessage =
 const String kStatusUnknown = "Status unknown";
 const String kReceivedAmountLessError =
     "Total received amount cannot be lesser than total transaction amount";
+const String kSubmitBankDepositionWithAllAutofinContracts =
+    "Please visit branch for submission of bank acknowledgement copy";

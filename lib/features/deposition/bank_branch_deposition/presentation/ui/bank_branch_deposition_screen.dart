@@ -24,6 +24,8 @@ import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../disposition/record_ptp/presentation/ui/components/image_capture_component.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
+import "../../../view_pay_in_slip/presentation/bloc/view_pay_in_slip_bloc.dart";
+import "../../../view_pay_in_slip/presentation/ui/view_pay_in_slip_screen.dart";
 import "../../domain/entities/bank_branch_deposition_entity.dart";
 import "../bloc/bank_branch_deposition_bloc.dart";
 import "components/bank_branch_deposition_key_value_widget.dart";
@@ -135,22 +137,44 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                     onCloseButtonClick: () {
                       Navigator.pop(context);
                       collectionGlobalNavigatorKey.currentState
-                          ?.popUntil((route) {
-                        return route.settings.name ==
-                                AppRouteNames.viewPayInSlip ||
-                            route.isFirst;
-                      });
+                          ?.pushAndRemoveUntil(
+                        MaterialPageRoute(
+                          settings: RouteSettings(
+                            name: AppRouteNames.viewPayInSlip,
+                            arguments: Map(),
+                          ),
+                          builder: (context) {
+                            return BlocProvider(
+                              create: (context) => ViewPayInSlipBloc()
+                                ..add(GetViewPaySlipEvent()),
+                              child: ViewPayInSlipScreen(),
+                            );
+                          },
+                        ),
+                        (route) => route.isFirst,
+                      );
                     },
                     onPrimaryButtonClick: () {
                       Navigator.pop(context);
                       collectionGlobalNavigatorKey.currentState
-                          ?.popUntil((route) {
-                        return route.settings.name ==
-                                AppRouteNames.viewPayInSlip ||
-                            route.isFirst;
-                      });
+                          ?.pushAndRemoveUntil(
+                        MaterialPageRoute(
+                          settings: RouteSettings(
+                            name: AppRouteNames.viewPayInSlip,
+                            arguments: Map(),
+                          ),
+                          builder: (context) {
+                            return BlocProvider(
+                              create: (context) => ViewPayInSlipBloc()
+                                ..add(GetViewPaySlipEvent()),
+                              child: ViewPayInSlipScreen(),
+                            );
+                          },
+                        ),
+                        (route) => route.isFirst,
+                      );
                     },
-                    title: kSubmitBankDeposition,
+                    title: _getSuccessMessage(state),
                   );
                 },
                 barrierDismissible: true,
@@ -399,5 +423,19 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
         ),
       ),
     );
+  }
+
+  String _getSuccessMessage(BankBranchDepositionState state) {
+    if ((state.bankBranchDepositionEntity?.receiptDetails
+                ?.where((e) =>
+                    e.accountType?.toLowerCase() == kFinnone.toLowerCase())
+                .toList()
+                .length ??
+            0) >
+        0) {
+      return kSubmitBankDeposition;
+    } else {
+      return kSubmitBankDepositionWithAllAutofinContracts;
+    }
   }
 }

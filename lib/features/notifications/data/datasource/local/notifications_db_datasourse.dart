@@ -10,6 +10,7 @@ import "../../model/notifications_db.dart";
 abstract class NotificationsDbDataSource {
   List<NotificationEntity> fetchNotifications();
   bool saveNotifications(List<NotificationsDB> filterData);
+  bool markNotificationsAsRead(List<int> notificationIds);
 }
 
 class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
@@ -140,6 +141,48 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
       groupOfNotificationId.add(elementOne.notificationId);
     }
     return groupOfNotificationId;
+  }
+
+  @override
+  bool markNotificationsAsRead(List<int> notificationIds) {
+    try {
+      List<NotificationsDB> notificationDB= fetchNotificationsByNotificationIds(notificationIds);
+      List<NotificationsDB> modifiedNotificationDB = [];
+      notificationDB.forEach((element) {
+        modifiedNotificationDB.add(
+          NotificationsDB(
+            element.notificationId,
+            notificationType: element.notificationType,
+            accountNumber: element.accountNumber,
+            notificationTime: element.notificationTime,
+            isNotificationRead: true,
+            notificationGroup: element.notificationGroup
+          )
+        );
+      });
+      realm.write(() {
+        realm.addAll(modifiedNotificationDB, update: true);
+      });
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  List<NotificationsDB> fetchNotificationsByNotificationIds(List<int> notificationIds) {
+    var query = " ";
+    for (var element in notificationIds){
+      query += "'$element',";
+    }
+    if(query.endsWith(",")){
+      query = query.substring(0, query.lastIndexOf(","));
+    }
+    var formedQuery = " notificationId in ($query)";
+
+    if (query.trim().isNotEmpty) {
+      return  realm.query<NotificationsDB>(formedQuery).toList();
+    }
+    return [];
   }
 
 }

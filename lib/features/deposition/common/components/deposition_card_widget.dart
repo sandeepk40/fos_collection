@@ -4,6 +4,7 @@ import "package:dls/colors/app_colors.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import '../../../../core/constants/app_strings.dart';
+import "../../../../core/utils/common_utils.dart";
 import '../../unbatched_deposition/domain/entities/unbatched_payment_entity.dart';
 
 class DepositionCardWidget extends StatelessWidget {
@@ -56,7 +57,7 @@ class DepositionCardWidget extends StatelessWidget {
                       Padding(
                         padding: const EdgeInsets.only(top: Constants.kSize2),
                         child: Text(
-                          "${receiptDataEntity?.receiptAmount}",
+                          "${CommonUtils.formatAmountWithCommas(receiptDataEntity?.receiptAmount ?? 0)}",
                           style: Theme.of(context)
                               .textTheme
                               .bodySmall!

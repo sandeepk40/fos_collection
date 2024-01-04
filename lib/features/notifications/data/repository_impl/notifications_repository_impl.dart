@@ -12,12 +12,11 @@ import "../model/notifications_db.dart";
 import "../model/notifications_response_model.dart";
 
 class NotificationsRepositoryImpl extends NotificationsRepository {
-  final NetworkConnectivityInfo networkInfo;
   final NotificationsDbDataSource notificationsDbDataSource;
   late NotificationsApi _notificationsApi;
 
   NotificationsRepositoryImpl(
-      {required this.networkInfo,
+      {
       required this.notificationsDbDataSource,
       NotificationsApi? notificationsApi}) {
     _notificationsApi =
@@ -25,13 +24,15 @@ class NotificationsRepositoryImpl extends NotificationsRepository {
   }
 
   @override
-  Future<Result<List<NotificationsDB>>> fetchNotifications() async {
+  Future<Result<List<NotificationEntity>>> fetchNotifications() async {
     try {
-      NotificationsResponseModel response = await _notificationsApi.fetchNotifications();
+      NotificationsResponseModel response =
+          await _notificationsApi.fetchNotifications();
 
       switch (checkResponseStatus(response.status)) {
         case APIStatus.success:
-          List<NotificationsDB> notifications = mapNotificationListEntity(response.notificationsCategory ?? []);
+          List<NotificationsDB> notifications =
+              mapNotificationListEntity(response.notificationsCategory ?? []);
           notificationsDbDataSource.saveNotifications(notifications);
           return Result.success(notificationsDbDataSource.fetchNotifications());
         case APIStatus.failure:
@@ -41,32 +42,29 @@ class NotificationsRepositoryImpl extends NotificationsRepository {
       return Result.apiFailure(e);
     }
   }
-
 }
 
-List<NotificationsDB> mapNotificationListEntity(List<NotificationsCategory> notificationsCategories) {
+List<NotificationsDB> mapNotificationListEntity(
+    List<NotificationsCategory> notificationsCategories) {
   List<NotificationsDB> notificationEntities = [];
   for (var element in notificationsCategories) {
-    Iterable<NotificationsDB>? notifications = element.notificationsListData?.map((e) =>
-
-      NotificationsDB(
-          e.notificationId ?? -1,
-          notificationType: element.notificationsType,
-          accountNumber:e.loanAccountNumber,
-          notificationTime: e.notificationDateEpoch,
-          isNotificationRead: false,
-          notificationGroup: createNotificationGroup(e.notificationDateEpoch)
-      )
-    );
-    if(notifications != null && notifications.isNotEmpty){
+    Iterable<NotificationsDB>? notifications = element.notificationsListData
+        ?.map((e) => NotificationsDB(e.notificationId ?? -1,
+            notificationType: element.notificationsType,
+            accountNumber: e.loanAccountNumber,
+            notificationTime: e.notificationDateEpoch,
+            isNotificationRead: false,
+            notificationGroup:
+                createNotificationGroup(e.notificationDateEpoch)));
+    if (notifications != null && notifications.isNotEmpty) {
       notificationEntities.addAll(notifications);
     }
   }
   return notificationEntities;
 }
 
-String createNotificationGroup(DateTime? dateTime){
-  if(dateTime != null ){
+String createNotificationGroup(DateTime? dateTime) {
+  if (dateTime != null) {
     return DateFormat('yyyyMMddhh').format(dateTime);
   }
   return "";

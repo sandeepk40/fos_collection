@@ -32,7 +32,7 @@ class _NotificationsApi implements NotificationsApi {
     )
             .compose(
               _dio.options,
-              'notitication/readNotifications',
+              'notification/readNotifications',
               queryParameters: queryParameters,
               data: _data,
             )

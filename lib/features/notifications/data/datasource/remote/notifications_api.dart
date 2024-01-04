@@ -9,6 +9,6 @@ part "notifications_api.g.dart";
 abstract class NotificationsApi {
   factory NotificationsApi(Dio dio) = _NotificationsApi;
 
-  @POST("notitication/readNotifications")
+  @POST("notification/readNotifications")
   Future<NotificationsResponseModel> fetchNotifications();
 }

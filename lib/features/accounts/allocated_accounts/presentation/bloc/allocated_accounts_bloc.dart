@@ -139,6 +139,7 @@ class AllocatedAccountsBloc
           status: AllocatedAccountsStatus.contactListBottomSheet));
     } else {
       emit(state.copyWith(
+          key: ValueKey(counter++),
           message: noContactDetailFound,
           hpaNumber: event.hpaNumber,
           status: AllocatedAccountsStatus.noDataFound));

@@ -14,6 +14,7 @@ import "../../../../../core/components/contact_list_bottom_sheet.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
+import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/timer_service.dart";
 import "../../../../disposition/record_ptp/domain/entities/record_ptp_hpa_search_entity.dart";
 import "../../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
@@ -164,7 +165,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
           : SizedBox(),
       appBar: AppBarFullScreenWidget(
         titleWidget: Text(
-          kAccountDetailsTitle,
+          context.allocatedAccountLocalization.accountDetailsText,
           style: Theme.of(context).textTheme.titleMedium,
         ),
         centerTitle: false,
@@ -172,7 +173,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         trailingIcons: <Widget>[
           kebabMenuButton(
               key: GlobalKey(),
-              popList: [kRaiseATicket, kAddContactNumber, kAddAddress],
+              popList: [context.collectionCommonLocalization.raiseATicketText, context.allocatedAccountLocalization.addContactNumberText, context.allocatedAccountLocalization.addAddressText],
               onItemSelected: (onItemSelected) {
                 switch (onItemSelected) {
                   case 0:
@@ -222,7 +223,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                   listener: (context, state) {
                     var msg = "";
                     if (state is AccountDetailsOnlineCallSuccessState) {
-                      msg = kCallPlaced;
+                      msg = context.allocatedAccountLocalization.callSuccessfullyPlacedText;
                     } else if (state is AccountDetailsOnlineCallFailureState) {
                       msg = state.errorMessage; //"Failed to place call";
                     } else if (state is NoContactDetailFoundState) {
@@ -253,7 +254,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                             AllocatedAccountsConstants
                                 .kFrequencyForPeriodicCall);
                         _showCallInProgress(
-                            AllocatedAccountsConstants.kCallInProgress);
+                            context.allocatedAccountLocalization.callInProgressText);
                       } else if (state.status ==
                           AccountDetailStatus.callInProgress) {
                         timerService?.startTimer(
@@ -261,7 +262,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                             AllocatedAccountsConstants
                                 .kFrequencyForPeriodicCall);
                         _showCallInProgress(
-                            AllocatedAccountsConstants.kCallInProgress);
+                            context.allocatedAccountLocalization.callInProgressText);
                       } else if (state.status ==
                           AccountDetailStatus.callCompleted) {
                         _stopTimer();
@@ -359,7 +360,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                       return Positioned.fill(
                         child: Center(
                           child: Text(
-                            kFailedText,
+                            context.collectionCommonLocalization.failureText,
                             style: TextStyle(
                                 color: context.getColor(
                                   AppColor.primary_disabled_grey,
@@ -512,7 +513,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   @override
   void dispose() {
     //_stopTimer();
-    debugPrint("timerService Account Detail ${timerService}");
+    debugPrint("timerService Account Detail $timerService");
     _scrollController.dispose();
     super.dispose();
   }

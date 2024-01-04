@@ -16,6 +16,7 @@ import "../../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
+import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/utils/timer_service.dart";
 import "../../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
@@ -140,11 +141,11 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
         }
         timerService?.startTimer(() => _timerCallBack(state.callId),
             AllocatedAccountsConstants.kFrequencyForPeriodicCall);
-        _showCallInProgress(AllocatedAccountsConstants.kCallInProgress);
+        _showCallInProgress(context.allocatedAccountLocalization.callInProgressText);
       } else if (state.status == AllocatedAccountsStatus.callInProgress) {
         timerService?.startTimer(() => _timerCallBack(state.callId),
             AllocatedAccountsConstants.kFrequencyForPeriodicCall);
-        _showCallInProgress(AllocatedAccountsConstants.kCallInProgress);
+        _showCallInProgress(context.allocatedAccountLocalization.callInProgressText);
       } else if (state.status == AllocatedAccountsStatus.callCompleted) {
         _stopTimer();
         Navigator.pop(context);
@@ -205,7 +206,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                     ),
               kebabMenuButton(
                   key: GlobalKey(),
-                  popList: [kRaiseATicket, kAddContactNumber, kAddAddress],
+                  popList: [context.collectionCommonLocalization.raiseATicketText, context.allocatedAccountLocalization.addContactNumberText, context.allocatedAccountLocalization.addAddressText],
                   onItemSelected: (onItemSelected) {
                     switch (onItemSelected) {
                       case 0:
@@ -282,12 +283,12 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                         child: Text.rich(
                           TextSpan(
                             text:
-                                "${state.totalAllocatedAccounts} ${AllocatedAccountsConstants.AllocatedAccountSearchResultText1} ",
+                                "${state.totalAllocatedAccounts} ${context.allocatedAccountLocalization.allocatedAccountSearchResultText1Text} ",
                             style: Theme.of(context).textTheme.bodyLarge,
                             children: <InlineSpan>[
                               TextSpan(
                                 text:
-                                    "${AllocatedAccountsConstants.AllocatedAccountSearchResultText2} ${state.searchText}",
+                                    "${context.allocatedAccountLocalization.allocatedAccountSearchResultText2Text} ${state.searchText}",
                                 style: Theme.of(context).textTheme.bodyLarge,
                               ),
                             ],

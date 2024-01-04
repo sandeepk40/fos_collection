@@ -19,7 +19,6 @@
   "paymentHistoryLabelText": "Payment History",
   "locationHistoryLabelText": "Location History",
   "bureauHistoryLabelText": "Bureau History",
-  "failureText": "Something went wrong !...",
   "lineOfBusinessText": "Line of business",
   "contractTypeText": "Contract type",
   "loanDateText": "Loan date",
@@ -193,15 +192,15 @@
   "addContactNumberText": "Add contact number",
   "wrongContactNumberText": "Wrong contact no.",
   "addAddressText": "Add address",
-  "raiseATicketText":"Raise a Ticket",
   "callSuccessfullyPlacedText":"Call successfully placed",
   "hpaText": "HPA",
   "soaText": "SOA",
-  "clusterIDText": "Cluster ID (Total # of Accounts)",
-  "receiptNumberText": "Receipt no.",
+  "clusterIdTotalAccountsText": "Cluster ID (Total # of Accounts)",
   "amountText":"Amount",
-  "modeText": "Mode",
   "clearAllText": "Clear all",
-  "currentlyYouAreInOfflineModeText":"Currently you are in an Offline Mode."
+  "currentlyYouAreInOfflineModeText":"Currently you are in an Offline Mode.",
+  "callInProgressText":"Call In Progress",
+  "printReceiptText":"Print receipt",
+  "resendReceiptText":"Resend receipt"
 
 }

@@ -1,7 +1,6 @@
 import "package:network/utils/connectivity_info.dart";
-
-import "../../../../network/network_service.dart";
 import "package:network/repository/models/result.dart";
+import "../../../../../network/network_service.dart";
 import "../../domain/entities/user_info_entity.dart";
 import "../../domain/repository/user_info_repository.dart";
 import "../datasource/remote/user_info_api.dart";

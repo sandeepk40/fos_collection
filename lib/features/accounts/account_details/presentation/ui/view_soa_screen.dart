@@ -3,8 +3,6 @@ import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:flutter/material.dart";
-
-import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/secure_screen_helper.dart";
 import "../../../../common/soa/component/widget/soa_widget.dart";

@@ -12,7 +12,6 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/components/contact_list_bottom_sheet.dart";
 import "../../../../../core/constants/app_constants.dart";
-import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/timer_service.dart";

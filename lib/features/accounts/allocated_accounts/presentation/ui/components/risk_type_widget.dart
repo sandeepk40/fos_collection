@@ -4,7 +4,6 @@ import "package:flutter/material.dart";
 import "package:dls/colors/app_color.dart";
 import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
-import "../../../allocated_accounts_constants.dart";
 
 class RiskTypeWidget extends StatelessWidget {
   const RiskTypeWidget({

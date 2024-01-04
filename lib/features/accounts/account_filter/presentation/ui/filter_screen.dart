@@ -7,7 +7,6 @@ import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "widgets/check_box_widget.dart";
-import "../../../../../core/constants/app_strings.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "../../domain/entities/category_entity.dart";

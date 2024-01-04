@@ -5,7 +5,6 @@ import "package:flutter/material.dart";
 import "../../../../../../core/components/custom_button.dart";
 import "../../../../../../core/components/custom_radio_button.dart";
 import "../../../../../../core/constants/app_colors.dart";
-import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 
 class WrongSingleContactWidget extends StatefulWidget {

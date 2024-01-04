@@ -380,7 +380,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
 
   void _stopTimer() {
     //TODO: Check how to cancel timer
-    debugPrint("timerService Allocated Account ${timerService}");
+    debugPrint("timerService Allocated Account $timerService");
     //if (timerService != null) {
     timerService?.cancelTimer();
     // }

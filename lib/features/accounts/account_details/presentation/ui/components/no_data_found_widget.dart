@@ -1,5 +1,4 @@
 import "package:flutter/material.dart";
-import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 
 class NoDataFoundWidget extends StatelessWidget {

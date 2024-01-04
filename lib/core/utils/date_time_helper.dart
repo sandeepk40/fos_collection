@@ -116,4 +116,24 @@ class DateTimeHelper {
   static DateTime dayOfDate(DateTime dateTime) {
     return DateTime(dateTime.year, dateTime.month, dateTime.day);
   }
+
+  static bool checkDateWithinDays(String date, int days,
+      {String dateFormat = "yyyy-MM-dd"}) {
+    if(date.isNotEmpty){
+      DateTime currentDate = DateTime.now();
+      DateTime requestedDate = DateFormat(dateFormat).parse(date);
+      if ((currentDate.difference(requestedDate).inHours / 24).round() <= days) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  static String changeDateFormatPaymentHistory(String inputDate) {
+    final inputFormat = DateFormat("yyyy-MM-dd");
+    final outputFormat = DateFormat("dd MMM yyyy");
+    final parsedDate = inputFormat.parse(inputDate);
+    final formattedDate = outputFormat.format(parsedDate);
+    return formattedDate;
+  }
 }

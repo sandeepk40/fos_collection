@@ -90,7 +90,7 @@ class PaymentHistoryListItemWidget extends StatelessWidget {
             ),
             Visibility(
                 visible: DateTimeHelper.checkDateWithinDays(
-                    itemEntity.paymentDate ?? "", 190),
+                    itemEntity.paymentDate ?? "", 90),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [

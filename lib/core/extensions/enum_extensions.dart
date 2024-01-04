@@ -1,7 +1,7 @@
 import "package:dls/colors/app_colors.dart";
 import "package:flutter/material.dart";
 import "../../features/accounts/allocated_accounts/allocated_accounts_constants.dart";
-import "../../features/collection_dashboard/domain/entities/user_info_entity.dart";
+import "../../features/common/user/domain/entities/user_info_entity.dart";
 import "../collection_enums.dart";
 import "../constants/app_colors.dart";
 import "../constants/app_strings.dart";

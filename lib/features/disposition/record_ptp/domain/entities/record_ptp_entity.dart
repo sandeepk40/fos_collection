@@ -295,7 +295,7 @@ class RecordPtpEntity with EquatableMixin {
     data["autoFollowupUnpaid"] = selectSubDispositionEntity?.autoFollowupUnpaid;
     data["autoFollowupMonthEnd"] =
         selectSubDispositionEntity?.autoFollowupMonthEnd;
-    data["enableSupervisorFlag"] = selectedSupervisorVisitStatus;
+    data["enableSRVisit"] = selectedSupervisorVisitStatus;
 
     switch (whichCase) {
       case RecordPtpWhichForm.promiseToPayCall:

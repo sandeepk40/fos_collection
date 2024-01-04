@@ -22,6 +22,7 @@ class NotificationEntity extends Equatable{
     notificationIds,
     notificationTime,
     notificationTitle,
+    notificationContent,
     isNotificationReadByUser,];
 
 }

@@ -7,8 +7,8 @@ class AllocatedAccountsFiltersResponseModel {
   @JsonKey(name: "status", defaultValue: "")
   late String status;
 
-  @JsonKey(name: "data")
-  late AllocatedAccountFilterData? accountFilterData;
+  @JsonKey(name: "data", defaultValue: [])
+  late List<FilterData>? filterData;
 
   @JsonKey(name: "errorCode", defaultValue: "")
   late String? errorCode;
@@ -18,7 +18,7 @@ class AllocatedAccountsFiltersResponseModel {
 
   AllocatedAccountsFiltersResponseModel({
     required this.status,
-    required this.accountFilterData,
+    required this.filterData,
     this.errorCode = "",
     this.errorResponse,
   });
@@ -46,15 +46,15 @@ class AllocatedAccountFilterData {
 
 @JsonSerializable()
 class FilterData {
-  @JsonKey(name: "Type", defaultValue: "")
+  @JsonKey(name: "type", defaultValue: "")
   late String? type;
   @JsonKey(name: "values", defaultValue: [])
   late List<String>? values;
-  @JsonKey(name: "TypeDisplayName", defaultValue: "")
+  @JsonKey(name: "displayName", defaultValue: "")
   late String? typeDisplayName;
   @JsonKey(name: "multiSelect", defaultValue: false)
   late bool? multiSelect;
-  @JsonKey(name: "DisplayOrder", defaultValue: 0)
+  @JsonKey(name: "displayOrder", defaultValue: 0)
   late int? displayOrder;
 
   FilterData(

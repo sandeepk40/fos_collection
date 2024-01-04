@@ -220,7 +220,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     final Result<SuperVisorVisitEntity> result = await recordPtpMomRepository
         .getSuperVisorVisitDetails(hpaNumber: hpaNumber);
     if (result is Success<SuperVisorVisitEntity>) {
-      recordPtpMomEntity.isRequestForSupervisorVisit = result.data.status;
+      recordPtpMomEntity.superVisorVisitStatus = result.data.status;
       _updateUIBasedOnFields(emit);
     } else if (result is Fail) {
       emit(state.copyWith(showLoader: false));
@@ -429,7 +429,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             event.selectedProofOfImages ?? [];
         break;
       case RecordPtpFieldSelect.supervisorVisit:
-        recordPtpMomEntity.isRequestForSupervisorVisit =
+        recordPtpMomEntity.selectedSupervisorVisitStatus =
             event.isSupervisorVisit;
         break;
       case RecordPtpFieldSelect.calenderDate:

@@ -46,7 +46,7 @@ class RecordPtpEntity with EquatableMixin {
     this.selectedProofOfImages = const [],
     this.selectedFIRImages = const [],
     this.selectedDeathCertificateImages = const [],
-    this.isRequestForSupervisorVisit,
+    this.selectedSupervisorVisitStatus,
     this.longitude,
     this.latitude,
     this.isSendPaymentLinkStatus,
@@ -62,6 +62,7 @@ class RecordPtpEntity with EquatableMixin {
     this.isSubmitEnable,
     this.ptpDateList,
     this.userId,
+    this.superVisorVisitStatus,
   });
   AllocatedAccountEntity? allocatedAccountEntity;
   List<String> modeOfContact;
@@ -96,7 +97,7 @@ class RecordPtpEntity with EquatableMixin {
   List<XFile> selectedProofOfImages;
   List<XFile> selectedFIRImages;
   List<XFile> selectedDeathCertificateImages;
-  bool? isRequestForSupervisorVisit;
+  bool? selectedSupervisorVisitStatus;
   double? longitude;
   double? latitude;
   bool? isSendPaymentLinkStatus;
@@ -112,6 +113,7 @@ class RecordPtpEntity with EquatableMixin {
   bool? isSubmitEnable;
   List<DateTime>? ptpDateList;
   String? userId;
+  bool? superVisorVisitStatus;
 
   @override
   List<Object?> get props => [
@@ -144,7 +146,7 @@ class RecordPtpEntity with EquatableMixin {
         selectedInsuranceClaimFormImages,
         selectedHaveSeenFIROption,
         selectedFIRImages,
-        isRequestForSupervisorVisit,
+        selectedSupervisorVisitStatus,
         calenderDate,
         latitude,
         longitude,
@@ -160,6 +162,7 @@ class RecordPtpEntity with EquatableMixin {
         isOffline,
         isSubmitEnable,
         userId,
+        superVisorVisitStatus,
       ];
 
   RecordPtpWhichForm? whichFormCase() {
@@ -292,6 +295,7 @@ class RecordPtpEntity with EquatableMixin {
     data["autoFollowupUnpaid"] = selectSubDispositionEntity?.autoFollowupUnpaid;
     data["autoFollowupMonthEnd"] =
         selectSubDispositionEntity?.autoFollowupMonthEnd;
+    data["enableSupervisorFlag"] = selectedSupervisorVisitStatus;
 
     switch (whichCase) {
       case RecordPtpWhichForm.promiseToPayCall:

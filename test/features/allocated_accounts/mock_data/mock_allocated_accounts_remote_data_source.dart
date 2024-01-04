@@ -212,7 +212,6 @@ class MockAllocatedAccountsFiltersRemoteDataSource extends Mock
   Future<List<CategoryEntity>> fetchFilterMap() async {
     List<CategoryEntity> mainFilterList = <CategoryEntity>[];
     AllocatedAccountsFiltersResponseModel.fromJson(filterMasterResponse)
-        .accountFilterData
         ?.filterData
         ?.forEach((element) {
       List<SubCategoryEntity> subCategories = <SubCategoryEntity>[];

@@ -1,9 +1,4 @@
-const baseUrl = "http://localhost:3000/";
-const getAllotedAccountsUrl = baseUrl + "account/allocatedAccounts";
 const getMasterFiltersUrl = "master/api/v1/filter-data";
-//const kGetAccountDetailsUrl = "${baseUrl}customer/customerDetails";
-const kGetAccountDetailsUrl =
-    "https://api-dev.mmfsl.com/collections/v1/account/allocatedetails";
 
 class CollectionAppConfig {
   static const String kPaymentDynamicQrCodePageUrl =

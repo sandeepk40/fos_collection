@@ -20,8 +20,7 @@ void main() {
   String jsonString = """
   {
   "status": "success",
-  "data": {
-    "filterData": [
+  "data": [
       {
         "Type": "CollectionStatus",
         "values": [
@@ -120,7 +119,6 @@ void main() {
         "DisplayOrder": 6
       }
     ]
-  }
 }
   """;
 
@@ -164,23 +162,23 @@ void main() {
   test("model to map", () {
     // Arrange
     var object = AllocatedAccountsFiltersResponseModel(
-        status: "success",
-        accountFilterData: AllocatedAccountFilterData(filterData: [
-          FilterData(
-            type: "CollectionStatus",
-            values: [],
-            typeDisplayName: "",
-            multiSelect: false,
-            displayOrder: 1,
-          )
-        ]),
+      status: "success",
+      filterData: [
+        FilterData(
+          type: "CollectionStatus",
+          values: [],
+          typeDisplayName: "",
+          multiSelect: false,
+          displayOrder: 1,
+        )
+      ],
     );
     // Act
     Map response = object.toJson();
     // Expect
     expect(response["status"], "success");
-    expect((response["data"]as AllocatedAccountFilterData).filterData?.length, 1);
-    expect((response["data"]as AllocatedAccountFilterData).filterData?.first.type,
-        "CollectionStatus");
+    expect((response["data"] as List<FilterData>).length, 1);
+    expect(
+        (response["data"] as List<FilterData>).first.type, "CollectionStatus");
   });
 }

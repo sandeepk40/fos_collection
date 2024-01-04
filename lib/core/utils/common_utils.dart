@@ -4,6 +4,7 @@ import "dart:io";
 import "dart:typed_data";
 import "package:flutter/material.dart";
 import "package:geolocator/geolocator.dart";
+import "../../features/accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "date_time_helper.dart";
 import "package:storage/storage_manager.dart";
 
@@ -15,7 +16,7 @@ import "../constants/app_strings.dart";
 import "package:image_picker/image_picker.dart";
 
 import "../collection_enums.dart";
-import "../../features/allocated_accounts/allocated_accounts_constants.dart";
+
 import "package:intl/intl.dart";
 
 class CommonUtils {
@@ -138,7 +139,7 @@ class CommonUtils {
 
   static Map<String, dynamic> recordPTPUIControlsList(
       RecordPtpDataState state) {
-    final Map<String, dynamic> uiControls = Map<String, dynamic>();
+    final Map<String, dynamic> uiControls = <String, dynamic>{};
     uiControls[kPromiseToPay + kCallText] = [
       kAmount,
       kPtpDate,
@@ -146,22 +147,25 @@ class CommonUtils {
       kChooseAddress,
       kAddComments
     ];
-    if ((state.selectModeOfContact == kVisit &&
-            state.selectDispositionEntity?.name == kPromiseToPay &&
-            state.allocatedAccountEntity?.contractStatus == kDL) ||
-        (state.selectModeOfContact == kVisit &&
-            state.selectDispositionEntity?.name == kPromiseToPay &&
-            (state.allocatedAccountEntity?.repoStatus ==
+    if ((state.recordPtpEntity?.selectModeOfContact == kVisit &&
+            state.recordPtpEntity?.selectDispositionEntity?.name ==
+                kPromiseToPay &&
+            state.recordPtpEntity?.allocatedAccountEntity?.contractStatus ==
+                kDL) ||
+        (state.recordPtpEntity?.selectModeOfContact == kVisit &&
+            state.recordPtpEntity?.selectDispositionEntity?.name ==
+                kPromiseToPay &&
+            (state.recordPtpEntity?.allocatedAccountEntity?.repoStatus ==
                     kRepossessionAndPoliceIntimation ||
-                state.allocatedAccountEntity?.repoStatus ==
+                state.recordPtpEntity?.allocatedAccountEntity?.repoStatus ==
                     kRepossessionPostIntimationToCustomer ||
-                state.allocatedAccountEntity?.repoStatus ==
+                state.recordPtpEntity?.allocatedAccountEntity?.repoStatus ==
                     kRepossessionVehicleDisposed ||
-                state.allocatedAccountEntity?.repoStatus ==
+                state.recordPtpEntity?.allocatedAccountEntity?.repoStatus ==
                     kSurrenderRepossessionAndPoliceIntimation ||
-                state.allocatedAccountEntity?.repoStatus ==
+                state.recordPtpEntity?.allocatedAccountEntity?.repoStatus ==
                     kSurrenderPostIntimationToCustomer ||
-                state.allocatedAccountEntity?.repoStatus ==
+                state.recordPtpEntity?.allocatedAccountEntity?.repoStatus ==
                     kSurrenderVehicleDisposed))) {
       uiControls[kPromiseToPay + kVisitText] = [
         kAmount,
@@ -209,7 +213,7 @@ class CommonUtils {
 
   static Map<String, dynamic> getMappingValues(
       String subDisposition, String proofOfVisit) {
-    final Map<String, dynamic> uiControls = Map<String, dynamic>();
+    final Map<String, dynamic> uiControls = <String, dynamic>{};
 
     uiControls[kCanNotPay + kCallText] = [kAddComments];
     uiControls[kWillNotPay + kCallText] = [kAddComments];
@@ -403,7 +407,7 @@ class CommonUtils {
   }
 
   static Uint8List convertBase64ToImage(String base64String) {
-    return Base64Decoder().convert(base64String.split(',').last);
+    return Base64Decoder().convert(base64String.split(",").last);
   }
 
   static Future<Position?> getCurrentPosition() async {
@@ -433,5 +437,12 @@ class CommonUtils {
       return false;
     }
     return true;
+  }
+
+  static String appendLeadingSpace(String? text) {
+    if (text != null && text.isNotEmpty) {
+      return " $text";
+    }
+    return "";
   }
 }

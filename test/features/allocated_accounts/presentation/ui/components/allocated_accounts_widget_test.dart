@@ -4,14 +4,15 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/allocated_accounts_widget_keys.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
-import "package:fos_collection/features/account_details/presentation/ui/components/custom_button.dart";
-import "package:fos_collection/features/account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
-import "package:fos_collection/features/account_filter/data/repository_imp/allocated_accounts_filters_repository_impl.dart";
-import "package:fos_collection/features/allocated_accounts/allocated_accounts_constants.dart";
-import "package:fos_collection/features/allocated_accounts/presentation/bloc/allocated_accounts_bloc.dart";
-import "package:fos_collection/features/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
-import "package:fos_collection/features/allocated_accounts/presentation/ui/components/chip_filter_widget.dart";
+import "package:fos_collection/features/accounts/account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
+import "package:fos_collection/features/accounts/account_filter/data/repository_imp/allocated_accounts_filters_repository_impl.dart";
+import "package:fos_collection/features/accounts/allocated_accounts/allocated_accounts_constants.dart";
+import "package:fos_collection/features/accounts/allocated_accounts/presentation/bloc/allocated_accounts_bloc.dart";
+import "package:fos_collection/features/accounts/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
+import "package:fos_collection/features/accounts/allocated_accounts/presentation/ui/components/allocated_account_list_widget.dart";
+import "package:fos_collection/features/accounts/allocated_accounts/presentation/ui/components/chip_filter_widget.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
+import "package:fos_collection/features/common/account/data/repository_imp/call_status_repository_impl.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
 import "package:mocktail/mocktail.dart";
 import "../../../../common/testable_widget_wrapper.dart";
@@ -30,6 +31,9 @@ void main() {
   late MockAllocatedAccountsActions mockActions;
   late MockNavigatorObserver mockNavigatorObserver;
   late MockBuildContext mockBuildContext;
+  late MockCallStatusStartedApi mockCallStatusStartedApi;
+  late MockCallStatusCompletedApi mockCallStatusCompletedApi;
+  late CallStatusRepositoryImpl callStatusRepositoryImpl;
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -45,6 +49,10 @@ void main() {
     onlineCallRepositoryImpl = OnlineCallRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),
         onlineCallApi: mockOnlineCallApi);
+    mockCallStatusCompletedApi = MockCallStatusCompletedApi();
+    callStatusRepositoryImpl = CallStatusRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        callStatusInfoApi: mockCallStatusCompletedApi);
   });
 
   testWidgets("Allocated Accounts - Listing Page with Data",
@@ -62,7 +70,8 @@ void main() {
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
         accountListingRepo: accountsRepositoryImpl,
         filterRepositoryRepo: filterRepositoryImpl,
-        onlineCallRepo: onlineCallRepositoryImpl);
+        onlineCallRepo: onlineCallRepositoryImpl,
+        callStatusRepository: callStatusRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
         create: (_) => accountsBloc,
@@ -108,7 +117,8 @@ void main() {
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
         accountListingRepo: accountsRepositoryImpl,
         filterRepositoryRepo: filterRepositoryImpl,
-        onlineCallRepo: onlineCallRepositoryImpl);
+        onlineCallRepo: onlineCallRepositoryImpl,
+        callStatusRepository: callStatusRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
         create: (_) => accountsBloc,
@@ -135,7 +145,8 @@ void main() {
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
         accountListingRepo: accountsRepositoryImpl,
         filterRepositoryRepo: filterRepositoryImpl,
-        onlineCallRepo: onlineCallRepositoryImpl);
+        onlineCallRepo: onlineCallRepositoryImpl,
+        callStatusRepository: callStatusRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
         create: (_) => accountsBloc,
@@ -179,7 +190,8 @@ void main() {
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
         accountListingRepo: accountsRepositoryImpl,
         filterRepositoryRepo: filterRepositoryImpl,
-        onlineCallRepo: onlineCallRepositoryImpl);
+        onlineCallRepo: onlineCallRepositoryImpl,
+        callStatusRepository: callStatusRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
         create: (_) => accountsBloc,
@@ -244,7 +256,8 @@ void main() {
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
         accountListingRepo: accountsRepositoryImpl,
         filterRepositoryRepo: filterRepositoryImpl,
-        onlineCallRepo: onlineCallRepositoryImpl);
+        onlineCallRepo: onlineCallRepositoryImpl,
+        callStatusRepository: callStatusRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
         create: (_) => accountsBloc,
@@ -287,7 +300,8 @@ void main() {
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
         accountListingRepo: accountsRepositoryImpl,
         filterRepositoryRepo: filterRepositoryImpl,
-        onlineCallRepo: onlineCallRepositoryImpl);
+        onlineCallRepo: onlineCallRepositoryImpl,
+        callStatusRepository: callStatusRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
         create: (_) => accountsBloc,
@@ -318,7 +332,8 @@ void main() {
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
         accountListingRepo: accountsRepositoryImpl,
         filterRepositoryRepo: filterRepositoryImpl,
-        onlineCallRepo: onlineCallRepositoryImpl);
+        onlineCallRepo: onlineCallRepositoryImpl,
+        callStatusRepository: callStatusRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
         create: (_) => accountsBloc,
@@ -350,7 +365,8 @@ void main() {
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
         accountListingRepo: accountsRepositoryImpl,
         filterRepositoryRepo: filterRepositoryImpl,
-        onlineCallRepo: onlineCallRepositoryImpl);
+        onlineCallRepo: onlineCallRepositoryImpl,
+        callStatusRepository: callStatusRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
         create: (_) => accountsBloc,
@@ -418,7 +434,8 @@ void main() {
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
         accountListingRepo: accountsRepositoryImpl,
         filterRepositoryRepo: filterRepositoryImpl,
-        onlineCallRepo: onlineCallRepositoryImpl);
+        onlineCallRepo: onlineCallRepositoryImpl,
+        callStatusRepository: callStatusRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
         create: (_) => accountsBloc,
@@ -491,7 +508,8 @@ void main() {
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
         accountListingRepo: accountsRepositoryImpl,
         filterRepositoryRepo: filterRepositoryImpl,
-        onlineCallRepo: onlineCallRepositoryImpl);
+        onlineCallRepo: onlineCallRepositoryImpl,
+        callStatusRepository: callStatusRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
         create: (_) => accountsBloc,
@@ -532,7 +550,8 @@ void main() {
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
         accountListingRepo: accountsRepositoryImpl,
         filterRepositoryRepo: filterRepositoryImpl,
-        onlineCallRepo: onlineCallRepositoryImpl);
+        onlineCallRepo: onlineCallRepositoryImpl,
+        callStatusRepository: callStatusRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
         create: (_) => accountsBloc,
@@ -605,7 +624,8 @@ void main() {
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
         accountListingRepo: accountsRepositoryImpl,
         filterRepositoryRepo: filterRepositoryImpl,
-        onlineCallRepo: onlineCallRepositoryImpl);
+        onlineCallRepo: onlineCallRepositoryImpl,
+        callStatusRepository: callStatusRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
         create: (_) => accountsBloc,
@@ -651,7 +671,8 @@ void main() {
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
         accountListingRepo: accountsRepositoryImpl,
         filterRepositoryRepo: filterRepositoryImpl,
-        onlineCallRepo: onlineCallRepositoryImpl);
+        onlineCallRepo: onlineCallRepositoryImpl,
+        callStatusRepository: callStatusRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
         create: (_) => accountsBloc,
@@ -683,7 +704,8 @@ void main() {
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
         accountListingRepo: accountsRepositoryImpl,
         filterRepositoryRepo: filterRepositoryImpl,
-        onlineCallRepo: onlineCallRepositoryImpl);
+        onlineCallRepo: onlineCallRepositoryImpl,
+        callStatusRepository: callStatusRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
         create: (_) => accountsBloc,
@@ -717,7 +739,8 @@ void main() {
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
         accountListingRepo: accountsRepositoryImpl,
         filterRepositoryRepo: filterRepositoryImpl,
-        onlineCallRepo: onlineCallRepositoryImpl);
+        onlineCallRepo: onlineCallRepositoryImpl,
+        callStatusRepository: callStatusRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
         create: (_) => accountsBloc,
@@ -755,11 +778,11 @@ void main() {
             accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
-      accountListingRepo: accountsRepositoryImpl,
-      filterRepositoryRepo: filterRepositoryImpl,
-      onlineCallRepo: onlineCallFailureRepositoryImpl,
-      connectivityInfo: MockNetworkConnectivityInfo(),
-    );
+        accountListingRepo: accountsRepositoryImpl,
+        filterRepositoryRepo: filterRepositoryImpl,
+        onlineCallRepo: onlineCallFailureRepositoryImpl,
+        connectivityInfo: MockNetworkConnectivityInfo(),
+        callStatusRepository: callStatusRepositoryImpl);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
@@ -793,11 +816,11 @@ void main() {
             accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
-      accountListingRepo: accountsRepositoryImpl,
-      filterRepositoryRepo: filterRepositoryImpl,
-      onlineCallRepo: onlineCallRepositoryImpl,
-      connectivityInfo: MockNetworkConnectivityInfo(),
-    );
+        accountListingRepo: accountsRepositoryImpl,
+        filterRepositoryRepo: filterRepositoryImpl,
+        onlineCallRepo: onlineCallRepositoryImpl,
+        connectivityInfo: MockNetworkConnectivityInfo(),
+        callStatusRepository: callStatusRepositoryImpl);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AllocatedAccountsBloc>(

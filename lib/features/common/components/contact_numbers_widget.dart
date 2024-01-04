@@ -5,7 +5,7 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import "../../../core/constants/app_strings.dart";
 import "../../../core/entity/contact_number_entity.dart";
-import "../../allocated_accounts/allocated_accounts_constants.dart";
+import "../../accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "contact_number_list_widget.dart";
 import "fc_text_field_widget.dart";
 

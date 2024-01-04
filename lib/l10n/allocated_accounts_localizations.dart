@@ -1,0 +1,1372 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'allocated_accounts_localizations_en.dart';
+
+/// Callers can lookup localized strings with an instance of AllocatedAccountLocalizations
+/// returned by `AllocatedAccountLocalizations.of(context)`.
+///
+/// Applications need to include `AllocatedAccountLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/allocated_accounts_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AllocatedAccountLocalizations.localizationsDelegates,
+///   supportedLocales: AllocatedAccountLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AllocatedAccountLocalizations.supportedLocales
+/// property.
+abstract class AllocatedAccountLocalizations {
+  AllocatedAccountLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AllocatedAccountLocalizations of(BuildContext context) {
+    return Localizations.of<AllocatedAccountLocalizations>(context, AllocatedAccountLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AllocatedAccountLocalizations> delegate = _AllocatedAccountLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en')
+  ];
+
+  /// No description provided for @accountDetailsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Details'**
+  String get accountDetailsText;
+
+  /// No description provided for @callText.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get callText;
+
+  /// No description provided for @whatsAppText.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get whatsAppText;
+
+  /// No description provided for @smsText.
+  ///
+  /// In en, this message translates to:
+  /// **'SMS'**
+  String get smsText;
+
+  /// No description provided for @locationText.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get locationText;
+
+  /// No description provided for @viewStatCardText.
+  ///
+  /// In en, this message translates to:
+  /// **'View Stat\nCard'**
+  String get viewStatCardText;
+
+  /// No description provided for @recordPtpText.
+  ///
+  /// In en, this message translates to:
+  /// **'Record\nPTP/MOM'**
+  String get recordPtpText;
+
+  /// No description provided for @collectPaymentText.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect payment'**
+  String get collectPaymentText;
+
+  /// No description provided for @paymentLinkText.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment\nlink'**
+  String get paymentLinkText;
+
+  /// No description provided for @borrowerTitleText.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic Profile'**
+  String get borrowerTitleText;
+
+  /// No description provided for @coBorrowerTitleText.
+  ///
+  /// In en, this message translates to:
+  /// **'CoBorrower'**
+  String get coBorrowerTitleText;
+
+  /// No description provided for @guarantorTitleText.
+  ///
+  /// In en, this message translates to:
+  /// **'Guarantor'**
+  String get guarantorTitleText;
+
+  /// No description provided for @borrowerLabelText.
+  ///
+  /// In en, this message translates to:
+  /// **'Borrower/Co-Borrower/Guarantor'**
+  String get borrowerLabelText;
+
+  /// No description provided for @paymentDetailsLabelText.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan Details'**
+  String get paymentDetailsLabelText;
+
+  /// No description provided for @vehicleDetailsLabelText.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle/Collateral Details'**
+  String get vehicleDetailsLabelText;
+
+  /// No description provided for @linkedLoanDetailsLabelText.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked Loan Details'**
+  String get linkedLoanDetailsLabelText;
+
+  /// No description provided for @legalHistoryLabelText.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal History'**
+  String get legalHistoryLabelText;
+
+  /// No description provided for @paymentHistoryLabelText.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment History'**
+  String get paymentHistoryLabelText;
+
+  /// No description provided for @locationHistoryLabelText.
+  ///
+  /// In en, this message translates to:
+  /// **'Location History'**
+  String get locationHistoryLabelText;
+
+  /// No description provided for @bureauHistoryLabelText.
+  ///
+  /// In en, this message translates to:
+  /// **'Bureau History'**
+  String get bureauHistoryLabelText;
+
+  /// No description provided for @failureText.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong !...'**
+  String get failureText;
+
+  /// No description provided for @lineOfBusinessText.
+  ///
+  /// In en, this message translates to:
+  /// **'Line of business'**
+  String get lineOfBusinessText;
+
+  /// No description provided for @contractTypeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract type'**
+  String get contractTypeText;
+
+  /// No description provided for @loanDateText.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan date'**
+  String get loanDateText;
+
+  /// No description provided for @loanAmountText.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan amount'**
+  String get loanAmountText;
+
+  /// No description provided for @noOfInstallmentsText.
+  ///
+  /// In en, this message translates to:
+  /// **'No of installments'**
+  String get noOfInstallmentsText;
+
+  /// No description provided for @frequencyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequency'**
+  String get frequencyText;
+
+  /// No description provided for @nextInstallmentAmountText.
+  ///
+  /// In en, this message translates to:
+  /// **'Next installment amount'**
+  String get nextInstallmentAmountText;
+
+  /// No description provided for @nextInstallmentDateText.
+  ///
+  /// In en, this message translates to:
+  /// **'Next installment date'**
+  String get nextInstallmentDateText;
+
+  /// No description provided for @futureSOHText.
+  ///
+  /// In en, this message translates to:
+  /// **'Future SOH'**
+  String get futureSOHText;
+
+  /// No description provided for @contractStatusText.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract status'**
+  String get contractStatusText;
+
+  /// No description provided for @openingDPDAgeingText.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening DPD (Ageing)'**
+  String get openingDPDAgeingText;
+
+  /// No description provided for @currentDPDAgeingText.
+  ///
+  /// In en, this message translates to:
+  /// **'Current DPD (Ageing)'**
+  String get currentDPDAgeingText;
+
+  /// No description provided for @peakAgeingText.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak ageing'**
+  String get peakAgeingText;
+
+  /// No description provided for @amountCollectedTillDateText.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount collected till date'**
+  String get amountCollectedTillDateText;
+
+  /// No description provided for @noOfInstallmentsPaidText.
+  ///
+  /// In en, this message translates to:
+  /// **'No of installments paid'**
+  String get noOfInstallmentsPaidText;
+
+  /// No description provided for @totalOverdueText.
+  ///
+  /// In en, this message translates to:
+  /// **'Total overdue'**
+  String get totalOverdueText;
+
+  /// No description provided for @chequeReturnChargesText.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheque return charges'**
+  String get chequeReturnChargesText;
+
+  /// No description provided for @aicText.
+  ///
+  /// In en, this message translates to:
+  /// **'AIC'**
+  String get aicText;
+
+  /// No description provided for @legalChargesText.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal charges'**
+  String get legalChargesText;
+
+  /// No description provided for @vehicleReleaseChargesText.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle release charges'**
+  String get vehicleReleaseChargesText;
+
+  /// No description provided for @cashHandlingChargesText.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash handling charges'**
+  String get cashHandlingChargesText;
+
+  /// No description provided for @npaCategoryText.
+  ///
+  /// In en, this message translates to:
+  /// **'NPA category'**
+  String get npaCategoryText;
+
+  /// No description provided for @disposalLossDateText.
+  ///
+  /// In en, this message translates to:
+  /// **'Disposal loss date'**
+  String get disposalLossDateText;
+
+  /// No description provided for @deliquencyStringText.
+  ///
+  /// In en, this message translates to:
+  /// **'Deliquency string\n(last 6 months)'**
+  String get deliquencyStringText;
+
+  /// No description provided for @collectionPropensityText.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection propensity'**
+  String get collectionPropensityText;
+
+  /// No description provided for @repaymentScheduleViewText.
+  ///
+  /// In en, this message translates to:
+  /// **'Repayment schedule'**
+  String get repaymentScheduleViewText;
+
+  /// No description provided for @viewText.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get viewText;
+
+  /// No description provided for @repaymentScheduleTitleText.
+  ///
+  /// In en, this message translates to:
+  /// **'Repayment Schedule'**
+  String get repaymentScheduleTitleText;
+
+  /// No description provided for @backButtonText.
+  ///
+  /// In en, this message translates to:
+  /// **'backButton'**
+  String get backButtonText;
+
+  /// No description provided for @offUsLastPaymentDateText.
+  ///
+  /// In en, this message translates to:
+  /// **'Off-us last payment date'**
+  String get offUsLastPaymentDateText;
+
+  /// No description provided for @offUsPaymentAmountText.
+  ///
+  /// In en, this message translates to:
+  /// **'Off-us payment amount'**
+  String get offUsPaymentAmountText;
+
+  /// No description provided for @offUsDefaultDateText.
+  ///
+  /// In en, this message translates to:
+  /// **'Off-us default date'**
+  String get offUsDefaultDateText;
+
+  /// No description provided for @offUsDefaultDPDText.
+  ///
+  /// In en, this message translates to:
+  /// **'Off-us default DPD'**
+  String get offUsDefaultDPDText;
+
+  /// No description provided for @productTypeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Product type'**
+  String get productTypeText;
+
+  /// No description provided for @writtenOffText.
+  ///
+  /// In en, this message translates to:
+  /// **'Written off'**
+  String get writtenOffText;
+
+  /// No description provided for @suitFiledAndWilfulDefaulterText.
+  ///
+  /// In en, this message translates to:
+  /// **'Suit field & wilful defaulter'**
+  String get suitFiledAndWilfulDefaulterText;
+
+  /// No description provided for @bureauAddressText.
+  ///
+  /// In en, this message translates to:
+  /// **'Bureau address'**
+  String get bureauAddressText;
+
+  /// No description provided for @viewAllText.
+  ///
+  /// In en, this message translates to:
+  /// **'View All'**
+  String get viewAllText;
+
+  /// No description provided for @bureauContactDetailsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Bureau contact details'**
+  String get bureauContactDetailsText;
+
+  /// No description provided for @businessLineText.
+  ///
+  /// In en, this message translates to:
+  /// **'Business\nline'**
+  String get businessLineText;
+
+  /// No description provided for @noOfAccountsText.
+  ///
+  /// In en, this message translates to:
+  /// **'No. of\naccounts'**
+  String get noOfAccountsText;
+
+  /// No description provided for @npcBdDlCaseCountText.
+  ///
+  /// In en, this message translates to:
+  /// **'NPC/BD/DL case count'**
+  String get npcBdDlCaseCountText;
+
+  /// No description provided for @amountOverdueText.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount overdue'**
+  String get amountOverdueText;
+
+  /// No description provided for @bureauContactTitleText.
+  ///
+  /// In en, this message translates to:
+  /// **'Bureau Contact'**
+  String get bureauContactTitleText;
+
+  /// No description provided for @dueDateText.
+  ///
+  /// In en, this message translates to:
+  /// **'Due Date'**
+  String get dueDateText;
+
+  /// No description provided for @dueDayText.
+  ///
+  /// In en, this message translates to:
+  /// **'Due day'**
+  String get dueDayText;
+
+  /// No description provided for @installmentAmountText.
+  ///
+  /// In en, this message translates to:
+  /// **'Installment amount'**
+  String get installmentAmountText;
+
+  /// No description provided for @installmentNoText.
+  ///
+  /// In en, this message translates to:
+  /// **'Installment No'**
+  String get installmentNoText;
+
+  /// No description provided for @installmentDateText.
+  ///
+  /// In en, this message translates to:
+  /// **'Installment Date'**
+  String get installmentDateText;
+
+  /// No description provided for @installmentTypeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Instalment Type'**
+  String get installmentTypeText;
+
+  /// No description provided for @amountFinancedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount Financed'**
+  String get amountFinancedText;
+
+  /// No description provided for @tenureText.
+  ///
+  /// In en, this message translates to:
+  /// **'Tenure (months)'**
+  String get tenureText;
+
+  /// No description provided for @rateText.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate (%)'**
+  String get rateText;
+
+  /// No description provided for @totalText.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get totalText;
+
+  /// No description provided for @rcNoSerialNoText.
+  ///
+  /// In en, this message translates to:
+  /// **'RC no./Serial no.'**
+  String get rcNoSerialNoText;
+
+  /// No description provided for @rcUpdatedText.
+  ///
+  /// In en, this message translates to:
+  /// **'RC updated'**
+  String get rcUpdatedText;
+
+  /// No description provided for @colorOfVehicleText.
+  ///
+  /// In en, this message translates to:
+  /// **'Color of vehicle'**
+  String get colorOfVehicleText;
+
+  /// No description provided for @manufacturingYearText.
+  ///
+  /// In en, this message translates to:
+  /// **'Manufacturing year'**
+  String get manufacturingYearText;
+
+  /// No description provided for @yesText.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get yesText;
+
+  /// No description provided for @noText.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get noText;
+
+  /// No description provided for @clusterIdText.
+  ///
+  /// In en, this message translates to:
+  /// **'CIF/Cluster ID'**
+  String get clusterIdText;
+
+  /// No description provided for @nameText.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get nameText;
+
+  /// No description provided for @fatherNameText.
+  ///
+  /// In en, this message translates to:
+  /// **'Father\'s name'**
+  String get fatherNameText;
+
+  /// No description provided for @permanentAddressText.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanent address'**
+  String get permanentAddressText;
+
+  /// No description provided for @currentAddressText.
+  ///
+  /// In en, this message translates to:
+  /// **'Current address'**
+  String get currentAddressText;
+
+  /// No description provided for @officeAddressText.
+  ///
+  /// In en, this message translates to:
+  /// **'Office address'**
+  String get officeAddressText;
+
+  /// No description provided for @mobileNumberText.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number'**
+  String get mobileNumberText;
+
+  /// No description provided for @altMobileNumberText.
+  ///
+  /// In en, this message translates to:
+  /// **'Alternate mobile number'**
+  String get altMobileNumberText;
+
+  /// No description provided for @customerSegmentationText.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer segmentation'**
+  String get customerSegmentationText;
+
+  /// No description provided for @customerSegmentationSubtypeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer segmentation sub-type'**
+  String get customerSegmentationSubtypeText;
+
+  /// No description provided for @entityNameText.
+  ///
+  /// In en, this message translates to:
+  /// **'Entity Name'**
+  String get entityNameText;
+
+  /// No description provided for @constitutionText.
+  ///
+  /// In en, this message translates to:
+  /// **'Constitution'**
+  String get constitutionText;
+
+  /// No description provided for @registeredAddressText.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered address'**
+  String get registeredAddressText;
+
+  /// No description provided for @placeOfBusinessAddressText.
+  ///
+  /// In en, this message translates to:
+  /// **'Place of business address'**
+  String get placeOfBusinessAddressText;
+
+  /// No description provided for @officePhoneNumberText.
+  ///
+  /// In en, this message translates to:
+  /// **'Office phone number'**
+  String get officePhoneNumberText;
+
+  /// No description provided for @representativeNameText.
+  ///
+  /// In en, this message translates to:
+  /// **'Representative Name'**
+  String get representativeNameText;
+
+  /// No description provided for @representativeDesignationText.
+  ///
+  /// In en, this message translates to:
+  /// **'Representative designation'**
+  String get representativeDesignationText;
+
+  /// No description provided for @representativeMobileNoText.
+  ///
+  /// In en, this message translates to:
+  /// **'Representative mobile no.'**
+  String get representativeMobileNoText;
+
+  /// No description provided for @representativeEmailIdText.
+  ///
+  /// In en, this message translates to:
+  /// **'Representative email-ID'**
+  String get representativeEmailIdText;
+
+  /// No description provided for @selectAContactText.
+  ///
+  /// In en, this message translates to:
+  /// **'Select one contact number'**
+  String get selectAContactText;
+
+  /// No description provided for @primaryContactText.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary contact no.'**
+  String get primaryContactText;
+
+  /// No description provided for @alternateContactText.
+  ///
+  /// In en, this message translates to:
+  /// **'Alternate contact no.'**
+  String get alternateContactText;
+
+  /// No description provided for @callNowText.
+  ///
+  /// In en, this message translates to:
+  /// **'Call Now'**
+  String get callNowText;
+
+  /// No description provided for @smsNowText.
+  ///
+  /// In en, this message translates to:
+  /// **'SMS Now'**
+  String get smsNowText;
+
+  /// No description provided for @whatsappNowText.
+  ///
+  /// In en, this message translates to:
+  /// **'Whatsapp Now'**
+  String get whatsappNowText;
+
+  /// No description provided for @phoneCallActionText.
+  ///
+  /// In en, this message translates to:
+  /// **'tel://'**
+  String get phoneCallActionText;
+
+  /// No description provided for @officeAddressTypeText.
+  ///
+  /// In en, this message translates to:
+  /// **'OFFICE'**
+  String get officeAddressTypeText;
+
+  /// No description provided for @filterAndSortText.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter & Sort'**
+  String get filterAndSortText;
+
+  /// No description provided for @applyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get applyText;
+
+  /// No description provided for @rollbackText.
+  ///
+  /// In en, this message translates to:
+  /// **'Rollback'**
+  String get rollbackText;
+
+  /// No description provided for @openPTPText.
+  ///
+  /// In en, this message translates to:
+  /// **'Open PTP'**
+  String get openPTPText;
+
+  /// No description provided for @brokenPTPText.
+  ///
+  /// In en, this message translates to:
+  /// **'Broken PTP'**
+  String get brokenPTPText;
+
+  /// No description provided for @newAllocationsText.
+  ///
+  /// In en, this message translates to:
+  /// **'New Allocations'**
+  String get newAllocationsText;
+
+  /// No description provided for @followUpText.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow Up'**
+  String get followUpText;
+
+  /// No description provided for @nbdText.
+  ///
+  /// In en, this message translates to:
+  /// **'NPA by Definition (NBD)'**
+  String get nbdText;
+
+  /// No description provided for @fullyPaidText.
+  ///
+  /// In en, this message translates to:
+  /// **'Fully Paid'**
+  String get fullyPaidText;
+
+  /// No description provided for @forwardFlowText.
+  ///
+  /// In en, this message translates to:
+  /// **'Forward flow'**
+  String get forwardFlowText;
+
+  /// No description provided for @unpaidThisMonthText.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpaid for this month'**
+  String get unpaidThisMonthText;
+
+  /// No description provided for @normalisedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal flow'**
+  String get normalisedText;
+
+  /// No description provided for @supervisorVisitNeededText.
+  ///
+  /// In en, this message translates to:
+  /// **'Supervisor Visit Needed'**
+  String get supervisorVisitNeededText;
+
+  /// No description provided for @preApprovedSettlementOfferText.
+  ///
+  /// In en, this message translates to:
+  /// **'Pre-Approved settlement offer'**
+  String get preApprovedSettlementOfferText;
+
+  /// No description provided for @settlementApprovedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Settlement approved'**
+  String get settlementApprovedText;
+
+  /// No description provided for @legalInitiatedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal initiated'**
+  String get legalInitiatedText;
+
+  /// No description provided for @nachActiveText.
+  ///
+  /// In en, this message translates to:
+  /// **'NACH Active'**
+  String get nachActiveText;
+
+  /// No description provided for @nonStarterText.
+  ///
+  /// In en, this message translates to:
+  /// **'Non Starter'**
+  String get nonStarterText;
+
+  /// No description provided for @monthOnBook36Text.
+  ///
+  /// In en, this message translates to:
+  /// **'30+6 Month on Book'**
+  String get monthOnBook36Text;
+
+  /// No description provided for @stabilizedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Stabilized'**
+  String get stabilizedText;
+
+  /// No description provided for @partiallyPaidText.
+  ///
+  /// In en, this message translates to:
+  /// **'Partially Paid'**
+  String get partiallyPaidText;
+
+  /// No description provided for @last2MonthsNoMovementText.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 2 months no movement'**
+  String get last2MonthsNoMovementText;
+
+  /// No description provided for @frequencyOfPaymentsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequency of payments'**
+  String get frequencyOfPaymentsText;
+
+  /// No description provided for @last3MonthsNoMovementText.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 3 months no movement'**
+  String get last3MonthsNoMovementText;
+
+  /// No description provided for @ccReferredText.
+  ///
+  /// In en, this message translates to:
+  /// **'CC Referred'**
+  String get ccReferredText;
+
+  /// No description provided for @monthlyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get monthlyText;
+
+  /// No description provided for @quarterlyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Quarterly'**
+  String get quarterlyText;
+
+  /// No description provided for @halfYearlyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Half-yearly'**
+  String get halfYearlyText;
+
+  /// No description provided for @dueDateAscendingText.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date (Ascending)'**
+  String get dueDateAscendingText;
+
+  /// No description provided for @dueDayAscendingText.
+  ///
+  /// In en, this message translates to:
+  /// **'Due day (Ascending)'**
+  String get dueDayAscendingText;
+
+  /// No description provided for @ageingHighToLowText.
+  ///
+  /// In en, this message translates to:
+  /// **'Ageing (High to low)'**
+  String get ageingHighToLowText;
+
+  /// No description provided for @totalOverdueAmountHighToLowText.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Overdue Amount (High to low)'**
+  String get totalOverdueAmountHighToLowText;
+
+  /// No description provided for @rollBackTextText.
+  ///
+  /// In en, this message translates to:
+  /// **'Rollback'**
+  String get rollBackTextText;
+
+  /// No description provided for @openPTPTextText.
+  ///
+  /// In en, this message translates to:
+  /// **'Open PTP'**
+  String get openPTPTextText;
+
+  /// No description provided for @brokenPTPTextText.
+  ///
+  /// In en, this message translates to:
+  /// **'Broken PTP'**
+  String get brokenPTPTextText;
+
+  /// No description provided for @newAllocationTextText.
+  ///
+  /// In en, this message translates to:
+  /// **'New Allocations'**
+  String get newAllocationTextText;
+
+  /// No description provided for @followUpTextText.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow Up'**
+  String get followUpTextText;
+
+  /// No description provided for @nbdTextText.
+  ///
+  /// In en, this message translates to:
+  /// **'NPA by Definition (NBD)'**
+  String get nbdTextText;
+
+  /// No description provided for @fullyPaidTextText.
+  ///
+  /// In en, this message translates to:
+  /// **'Fully Paid'**
+  String get fullyPaidTextText;
+
+  /// No description provided for @forwardFlowTextText.
+  ///
+  /// In en, this message translates to:
+  /// **'Forward flow'**
+  String get forwardFlowTextText;
+
+  /// No description provided for @unpaidThisMonthTextText.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpaid for this month'**
+  String get unpaidThisMonthTextText;
+
+  /// No description provided for @normalisedTextText.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal flow'**
+  String get normalisedTextText;
+
+  /// No description provided for @supervisorVisitNeededTextText.
+  ///
+  /// In en, this message translates to:
+  /// **'Supervisor Visit Needed'**
+  String get supervisorVisitNeededTextText;
+
+  /// No description provided for @preApprovedSettlementOfferTextText.
+  ///
+  /// In en, this message translates to:
+  /// **'Pre-Approved settlement offer'**
+  String get preApprovedSettlementOfferTextText;
+
+  /// No description provided for @approvedSettlementTextText.
+  ///
+  /// In en, this message translates to:
+  /// **'Settlement approved'**
+  String get approvedSettlementTextText;
+
+  /// No description provided for @legalInitiatedTextText.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal initiated'**
+  String get legalInitiatedTextText;
+
+  /// No description provided for @nachActiveTextText.
+  ///
+  /// In en, this message translates to:
+  /// **'NACH Active'**
+  String get nachActiveTextText;
+
+  /// No description provided for @nonStarterTextText.
+  ///
+  /// In en, this message translates to:
+  /// **'Non Starter'**
+  String get nonStarterTextText;
+
+  /// No description provided for @monthOnBook36TextText.
+  ///
+  /// In en, this message translates to:
+  /// **'30+6 Month on Book'**
+  String get monthOnBook36TextText;
+
+  /// No description provided for @stabilisedTextText.
+  ///
+  /// In en, this message translates to:
+  /// **'Stabilized'**
+  String get stabilisedTextText;
+
+  /// No description provided for @partiallyPaidTextText.
+  ///
+  /// In en, this message translates to:
+  /// **'Partially Paid'**
+  String get partiallyPaidTextText;
+
+  /// No description provided for @lastTwoMonthNoMovementTextText.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 2 months no movement'**
+  String get lastTwoMonthNoMovementTextText;
+
+  /// No description provided for @riskRatingVeryHighText.
+  ///
+  /// In en, this message translates to:
+  /// **'Very High Risk'**
+  String get riskRatingVeryHighText;
+
+  /// No description provided for @riskRatingHighText.
+  ///
+  /// In en, this message translates to:
+  /// **'High Risk'**
+  String get riskRatingHighText;
+
+  /// No description provided for @riskRatingMediumText.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium Risk'**
+  String get riskRatingMediumText;
+
+  /// No description provided for @riskRatingVeryLowText.
+  ///
+  /// In en, this message translates to:
+  /// **'Very Low Risk'**
+  String get riskRatingVeryLowText;
+
+  /// No description provided for @riskRatingLowText.
+  ///
+  /// In en, this message translates to:
+  /// **'Low Risk'**
+  String get riskRatingLowText;
+
+  /// No description provided for @allocatedAccountsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Allocated Accounts'**
+  String get allocatedAccountsText;
+
+  /// No description provided for @disposalLossAmountText.
+  ///
+  /// In en, this message translates to:
+  /// **'DL Amount:'**
+  String get disposalLossAmountText;
+
+  /// No description provided for @overdueDemandText.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue Demand:'**
+  String get overdueDemandText;
+
+  /// No description provided for @currentDemandText.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Demand:'**
+  String get currentDemandText;
+
+  /// No description provided for @openingDPDText.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening DPD'**
+  String get openingDPDText;
+
+  /// No description provided for @currentDPDText.
+  ///
+  /// In en, this message translates to:
+  /// **'Current DPD'**
+  String get currentDPDText;
+
+  /// No description provided for @badDebtDateText.
+  ///
+  /// In en, this message translates to:
+  /// **'Bad Debt Date'**
+  String get badDebtDateText;
+
+  /// No description provided for @dlDateText.
+  ///
+  /// In en, this message translates to:
+  /// **'DL Date'**
+  String get dlDateText;
+
+  /// No description provided for @lastEmiDateText.
+  ///
+  /// In en, this message translates to:
+  /// **'Last EMI Date'**
+  String get lastEmiDateText;
+
+  /// No description provided for @casesText.
+  ///
+  /// In en, this message translates to:
+  /// **'Cases'**
+  String get casesText;
+
+  /// No description provided for @sortByText.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get sortByText;
+
+  /// No description provided for @filterText.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter'**
+  String get filterText;
+
+  /// No description provided for @veryLowRiskText.
+  ///
+  /// In en, this message translates to:
+  /// **'very low'**
+  String get veryLowRiskText;
+
+  /// No description provided for @lowRiskText.
+  ///
+  /// In en, this message translates to:
+  /// **'low'**
+  String get lowRiskText;
+
+  /// No description provided for @mediumRiskText.
+  ///
+  /// In en, this message translates to:
+  /// **'medium'**
+  String get mediumRiskText;
+
+  /// No description provided for @highRiskText.
+  ///
+  /// In en, this message translates to:
+  /// **'high'**
+  String get highRiskText;
+
+  /// No description provided for @veryHighRiskText.
+  ///
+  /// In en, this message translates to:
+  /// **'very high'**
+  String get veryHighRiskText;
+
+  /// No description provided for @noDataFoundText.
+  ///
+  /// In en, this message translates to:
+  /// **'No Data Found!'**
+  String get noDataFoundText;
+
+  /// No description provided for @noRecordFoundText.
+  ///
+  /// In en, this message translates to:
+  /// **'No records found'**
+  String get noRecordFoundText;
+
+  /// No description provided for @noResultFoundText.
+  ///
+  /// In en, this message translates to:
+  /// **'No result found for'**
+  String get noResultFoundText;
+
+  /// No description provided for @searchFieldHintTextText.
+  ///
+  /// In en, this message translates to:
+  /// **'Search using HPA & Vehicle no.'**
+  String get searchFieldHintTextText;
+
+  /// No description provided for @collectionStatusTextText.
+  ///
+  /// In en, this message translates to:
+  /// **'CollectionStatus'**
+  String get collectionStatusTextText;
+
+  /// No description provided for @allocatedAccountSearchResultText1Text.
+  ///
+  /// In en, this message translates to:
+  /// **'results'**
+  String get allocatedAccountSearchResultText1Text;
+
+  /// No description provided for @allocatedAccountSearchResultText2Text.
+  ///
+  /// In en, this message translates to:
+  /// **'found for'**
+  String get allocatedAccountSearchResultText2Text;
+
+  /// No description provided for @sortByTextText.
+  ///
+  /// In en, this message translates to:
+  /// **'sortBy'**
+  String get sortByTextText;
+
+  /// No description provided for @frequencyTextText.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequency of payments'**
+  String get frequencyTextText;
+
+  /// No description provided for @lastThreeMonthNoMovementTextText.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 3 months no movement'**
+  String get lastThreeMonthNoMovementTextText;
+
+  /// No description provided for @noContactDetailFoundMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'No contact details found for this account'**
+  String get noContactDetailFoundMessage;
+
+  /// No description provided for @addContactNumberText.
+  ///
+  /// In en, this message translates to:
+  /// **'Add contact number'**
+  String get addContactNumberText;
+
+  /// No description provided for @wrongContactNumberText.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong contact no.'**
+  String get wrongContactNumberText;
+
+  /// No description provided for @addAddressText.
+  ///
+  /// In en, this message translates to:
+  /// **'Add address'**
+  String get addAddressText;
+
+  /// No description provided for @raiseATicketText.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise a Ticket'**
+  String get raiseATicketText;
+
+  /// No description provided for @callSuccessfullyPlacedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Call successfully placed'**
+  String get callSuccessfullyPlacedText;
+
+  /// No description provided for @hpaText.
+  ///
+  /// In en, this message translates to:
+  /// **'HPA'**
+  String get hpaText;
+
+  /// No description provided for @soaText.
+  ///
+  /// In en, this message translates to:
+  /// **'SOA'**
+  String get soaText;
+
+  /// No description provided for @clusterIDText.
+  ///
+  /// In en, this message translates to:
+  /// **'Cluster ID (Total # of Accounts)'**
+  String get clusterIDText;
+
+  /// No description provided for @receiptNumberText.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt no.'**
+  String get receiptNumberText;
+
+  /// No description provided for @amountText.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get amountText;
+
+  /// No description provided for @modeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Mode'**
+  String get modeText;
+
+  /// No description provided for @clearAllText.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
+  String get clearAllText;
+
+  /// No description provided for @searchIconText.
+  ///
+  /// In en, this message translates to:
+  /// **'searchIcon'**
+  String get searchIconText;
+
+  /// No description provided for @currentlyYouAreInOfflineModeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Currently you are in an Offline Mode.'**
+  String get currentlyYouAreInOfflineModeText;
+
+  /// No description provided for @lastSyncOnText.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Sync on'**
+  String get lastSyncOnText;
+}
+
+class _AllocatedAccountLocalizationsDelegate extends LocalizationsDelegate<AllocatedAccountLocalizations> {
+  const _AllocatedAccountLocalizationsDelegate();
+
+  @override
+  Future<AllocatedAccountLocalizations> load(Locale locale) {
+    return SynchronousFuture<AllocatedAccountLocalizations>(lookupAllocatedAccountLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) => <String>['en'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AllocatedAccountLocalizationsDelegate old) => false;
+}
+
+AllocatedAccountLocalizations lookupAllocatedAccountLocalizations(Locale locale) {
+
+
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en': return AllocatedAccountLocalizationsEn();
+  }
+
+  throw FlutterError(
+    'AllocatedAccountLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.'
+  );
+}

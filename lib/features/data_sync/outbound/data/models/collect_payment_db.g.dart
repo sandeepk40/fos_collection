@@ -11,8 +11,10 @@ class CollectPaymentDB extends _CollectPaymentDB
   CollectPaymentDB(
     String id, {
     RecordPtpDB? recordPtpDB,
+    String? receiptNo,
     double? totalOverdueAmount,
     String? mobileNumber,
+    String? paymentMode,
     int? totalNoOfCoinsAndNotes,
     double? totalReceivedAmount,
     double? amountToBeReturned,
@@ -32,8 +34,10 @@ class CollectPaymentDB extends _CollectPaymentDB
   }) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'recordPtpDB', recordPtpDB);
+    RealmObjectBase.set(this, 'receiptNo', receiptNo);
     RealmObjectBase.set(this, 'totalOverdueAmount', totalOverdueAmount);
     RealmObjectBase.set(this, 'mobileNumber', mobileNumber);
+    RealmObjectBase.set(this, 'paymentMode', paymentMode);
     RealmObjectBase.set(this, 'totalNoOfCoinsAndNotes', totalNoOfCoinsAndNotes);
     RealmObjectBase.set(this, 'totalReceivedAmount', totalReceivedAmount);
     RealmObjectBase.set(this, 'amountToBeReturned', amountToBeReturned);
@@ -71,6 +75,12 @@ class CollectPaymentDB extends _CollectPaymentDB
       RealmObjectBase.set(this, 'recordPtpDB', value);
 
   @override
+  String? get receiptNo =>
+      RealmObjectBase.get<String>(this, 'receiptNo') as String?;
+  @override
+  set receiptNo(String? value) => RealmObjectBase.set(this, 'receiptNo', value);
+
+  @override
   double? get totalOverdueAmount =>
       RealmObjectBase.get<double>(this, 'totalOverdueAmount') as double?;
   @override
@@ -83,6 +93,13 @@ class CollectPaymentDB extends _CollectPaymentDB
   @override
   set mobileNumber(String? value) =>
       RealmObjectBase.set(this, 'mobileNumber', value);
+
+  @override
+  String? get paymentMode =>
+      RealmObjectBase.get<String>(this, 'paymentMode') as String?;
+  @override
+  set paymentMode(String? value) =>
+      RealmObjectBase.set(this, 'paymentMode', value);
 
   @override
   RealmList<CollectPaymentTransactionDB> get transactions =>
@@ -210,9 +227,11 @@ class CollectPaymentDB extends _CollectPaymentDB
       SchemaProperty('id', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('recordPtpDB', RealmPropertyType.object,
           optional: true, linkTarget: 'RecordPtpDB'),
+      SchemaProperty('receiptNo', RealmPropertyType.string, optional: true),
       SchemaProperty('totalOverdueAmount', RealmPropertyType.double,
           optional: true),
       SchemaProperty('mobileNumber', RealmPropertyType.string, optional: true),
+      SchemaProperty('paymentMode', RealmPropertyType.string, optional: true),
       SchemaProperty('transactions', RealmPropertyType.object,
           linkTarget: 'CollectPaymentTransactionDB',
           collectionType: RealmCollectionType.list),
@@ -311,7 +330,7 @@ class CollectPaymentDenominationDB extends _CollectPaymentDenominationDB
     with RealmEntity, RealmObjectBase, RealmObject {
   CollectPaymentDenominationDB(
     ObjectId id,
-    double denominationValue,
+    String denominationValue,
     int quantity,
     double amount,
   ) {
@@ -329,10 +348,10 @@ class CollectPaymentDenominationDB extends _CollectPaymentDenominationDB
   set id(ObjectId value) => RealmObjectBase.set(this, 'id', value);
 
   @override
-  double get denominationValue =>
-      RealmObjectBase.get<double>(this, 'denominationValue') as double;
+  String get denominationValue =>
+      RealmObjectBase.get<String>(this, 'denominationValue') as String;
   @override
-  set denominationValue(double value) =>
+  set denominationValue(String value) =>
       RealmObjectBase.set(this, 'denominationValue', value);
 
   @override
@@ -360,7 +379,7 @@ class CollectPaymentDenominationDB extends _CollectPaymentDenominationDB
     return const SchemaObject(ObjectType.realmObject,
         CollectPaymentDenominationDB, 'CollectPaymentDenominationDB', [
       SchemaProperty('id', RealmPropertyType.objectid, primaryKey: true),
-      SchemaProperty('denominationValue', RealmPropertyType.double),
+      SchemaProperty('denominationValue', RealmPropertyType.string),
       SchemaProperty('quantity', RealmPropertyType.int),
       SchemaProperty('amount', RealmPropertyType.double),
     ]);

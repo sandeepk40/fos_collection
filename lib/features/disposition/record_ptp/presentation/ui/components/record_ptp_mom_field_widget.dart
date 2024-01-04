@@ -22,10 +22,11 @@ class RecordPtpMomFieldWidget extends StatelessWidget {
     return Wrap(
       runSpacing: Constants.kPadding8,
       children: [
-        if (state.selectModeOfContact == kVisit) ...[
+        if (state.recordPtpEntity?.selectModeOfContact == kVisit) ...[
           DropdownWidget(
             dropdownItems: _getPersonContactDropDownValues(),
-            selectedItem: state.selectPersonContactedEntity?.name ?? "",
+            selectedItem:
+                state.recordPtpEntity?.selectPersonContactedEntity?.name ?? "",
             labelText: "Person contacted",
             jsonKey: "FC_Person_contacted",
             isEditable: true,
@@ -33,7 +34,7 @@ class RecordPtpMomFieldWidget extends StatelessWidget {
             onDropDownSelection: (String? selection) {
               ConfigurationsDataCommonEntity? selectedValue;
               try {
-                selectedValue = state.personContactedEntities
+                selectedValue = state.recordPtpEntity?.personContactedEntities
                     .firstWhere((element) => element.name == selection);
               } catch (_) {}
               context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(
@@ -47,22 +48,23 @@ class RecordPtpMomFieldWidget extends StatelessWidget {
         // DropDownSummaryWidget
         DropdownWidget(
           dropdownItems: _getDispositionDropDownValues(),
-          selectedItem: state.selectDispositionEntity?.name ?? "",
+          selectedItem:
+              state.recordPtpEntity?.selectDispositionEntity?.name ?? "",
           labelText: "Disposition",
           jsonKey: "FC_Disposition",
-          isEditable: ((state.selectModeOfContact == kVisit &&
-                      state.selectPersonContactedEntity?.name == kNoContact) ||
-                  (state.isSendPaymentLinkStatus != null &&
-                      state.isSendPaymentLinkStatus!) ||
-                  (state.isCollectPaymentStatus != null &&
-                      state.isCollectPaymentStatus!))
+          isEditable: ((state.recordPtpEntity?.selectModeOfContact == kVisit &&
+                      state.recordPtpEntity?.selectPersonContactedEntity
+                              ?.name ==
+                          kNoContact) ||
+                  (state.recordPtpEntity?.isSendPaymentLinkStatus == true) ||
+                  (state.recordPtpEntity?.isCollectPaymentStatus == true))
               ? false
               : true,
           isRemoveFloatingOverlay: true,
           onDropDownSelection: (String? selection) {
             DispositionDataOfflineModelEntity? selectedValue;
             try {
-              selectedValue = state.dispositionEntities
+              selectedValue = state.recordPtpEntity?.dispositionEntities
                   .firstWhere((element) => element.name == selection);
             } catch (_) {}
             context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(
@@ -72,26 +74,33 @@ class RecordPtpMomFieldWidget extends StatelessWidget {
           },
           isMandatory: true,
         ),
-        if (state.selectDispositionEntity?.name != null &&
-            state.selectDispositionEntity?.name != kPromiseToPay &&
-            state.selectDispositionEntity?.name != kPromiseToPayBranch &&
-            state.selectDispositionEntity?.name != kFollowUp) ...[
+        if (state.recordPtpEntity?.selectDispositionEntity?.name != null &&
+            state.recordPtpEntity?.selectDispositionEntity?.name !=
+                kPromiseToPay &&
+            state.recordPtpEntity?.selectDispositionEntity?.name !=
+                kPromiseToPayBranch &&
+            state.recordPtpEntity?.selectDispositionEntity?.name !=
+                kFollowUp) ...[
           SubDispositionWidget(state: state),
         ],
         PTPWidgetList(
-          listOfControls:
-              (state.selectSubDispositionEntity?.name ?? "").isNotEmpty
-                  ? CommonUtils.getControllerListWithSubDisposition(
-                      handleDispositionChange(
-                          state.selectDispositionEntity?.name ?? "",
-                          state.selectModeOfContact ?? kCall),
-                      state.selectSubDispositionEntity?.name ?? "",
-                      state.selectProofOfVisitEntity?.name ?? "")
-                  : CommonUtils.getControlsList(
-                      handleDispositionChange(
-                          state.selectDispositionEntity?.name ?? "",
-                          state.selectModeOfContact ?? kCall),
-                      state),
+          listOfControls: (state
+                          .recordPtpEntity?.selectSubDispositionEntity?.name ??
+                      "")
+                  .isNotEmpty
+              ? CommonUtils.getControllerListWithSubDisposition(
+                  handleDispositionChange(
+                      state.recordPtpEntity?.selectDispositionEntity?.name ??
+                          "",
+                      state.recordPtpEntity?.selectModeOfContact ?? kCall),
+                  state.recordPtpEntity?.selectSubDispositionEntity?.name ?? "",
+                  state.recordPtpEntity?.selectProofOfVisitEntity?.name ?? "")
+              : CommonUtils.getControlsList(
+                  handleDispositionChange(
+                      state.recordPtpEntity?.selectDispositionEntity?.name ??
+                          "",
+                      state.recordPtpEntity?.selectModeOfContact ?? kCall),
+                  state),
           state: state,
         ),
       ],
@@ -104,19 +113,29 @@ class RecordPtpMomFieldWidget extends StatelessWidget {
   }
 
   List<String> _getPersonContactDropDownValues() {
-    List<String> personContactNameList =
-        state.personContactedEntities.map((e) => e.name ?? "").toList();
-    if (state.selectDispositionEntity?.name == kCollectPayment) {
+    List<String> personContactNameList = state
+            .recordPtpEntity?.personContactedEntities
+            .map((e) => e.name ?? "")
+            .toList() ??
+        [];
+    if (state.recordPtpEntity?.selectDispositionEntity?.name ==
+        kCollectPayment) {
       personContactNameList.remove(kNoContact);
     }
     return personContactNameList;
   }
 
   List<String> _getDispositionDropDownValues() {
-    List<String> dispositionNameList =
-        state.dispositionEntities.map((e) => e.name).toList();
-    if (state.selectModeOfContact == kCall) {
+    List<String> dispositionNameList = state
+            .recordPtpEntity?.dispositionEntities
+            .map((e) => e.name)
+            .toList() ??
+        [];
+    if (state.recordPtpEntity?.selectModeOfContact == kCall) {
       dispositionNameList.remove(kCollectPayment);
+    }
+    if (state.recordPtpEntity?.isOffline ?? false) {
+      dispositionNameList.remove(kPaymentDoneByCustomer);
     }
     return dispositionNameList;
   }

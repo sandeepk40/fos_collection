@@ -13,8 +13,10 @@ class _CollectPaymentDB {
   late $RecordPtpDB? recordPtpDB;
 
   //-- Collection Payment
+  late String? receiptNo;
   late double? totalOverdueAmount;
-  late String? mobileNumber; //TODO: need to check to remove
+  late String? mobileNumber;
+  late String? paymentMode;
 
   late List<_CollectPaymentTransactionDB> transactions;
   late List<_CollectPaymentDenominationDB> denominations;
@@ -51,7 +53,7 @@ class _CollectPaymentDenominationDB {
   @PrimaryKey()
   late ObjectId id;
 
-  late double denominationValue;
+  late String denominationValue;
   late int quantity;
   late double amount;
 }

@@ -1,3 +1,6 @@
+// Common
+const String kLacs = "lacs";
+
 //Account Details constants
 const String kAccountDetailsTitle = "Account Details";
 const String kCall = "Call";
@@ -268,6 +271,7 @@ const String kAccountNumber = "Account number";
 const String kConfirmAccountNumber = "Confirm account number";
 const String kCheque = "Cheque";
 const String kAutofin = "AUTOFIN";
+const String kFinnone = "FINNONE";
 const String kDD = "DD";
 const String kCash = "Cash";
 const String kInsurance = "Insurance";
@@ -279,6 +283,13 @@ const String kChequeDate = "Cheque date";
 const String kDdDate = "DD date";
 const String kIFSCCode = "IFSC Code";
 const String kDoyouWantToDeleteRecord = "Do you want to delete this record?";
+const String kReceiptLimitExceededMsg =
+    "Receipt limit of {1} has been exceeded.\nPlease go online to proceed";
+const String kCashLimitExceededMsg =
+    "Cash limit of ₹{1} has been exceeded.\nPlease go online to proceed";
+const String kLimitExceeded = "Limit Exceeded";
+const String kDynamicQRCodeNotAvailableInOffline =
+    "Dynamic QR payment option is not available in offline mode. Please come online to use dynamic QR payment option";
 
 //Address Types:
 const String kOfficeAddressType = "OFFICE";
@@ -540,3 +551,13 @@ const String kSubmitBankDeposition =
     "Details updated successfully for cashier acknowledgement";
 const String kAlphaRegXText = "[a-zA-Z ]";
 const String kAlphaNumericRegXText = "[0-9a-zA-Z]";
+const String kTotalOverDueAmountErrorMessage =
+    "Total received amount cannot be lesser than total transaction amount";
+const String kTravelDebt = "Travel debt";
+const String kTravelDebtErrorMessage =
+    "Travel debit limit of ₹500 has exceeded";
+const String kStatusUnknown = "Status unknown";
+const String kReceivedAmountLessError =
+    "Total received amount cannot be lesser than total transaction amount";
+const String kSubmitBankDepositionWithAllAutofinContracts =
+    "Please visit branch for submission of bank acknowledgement copy";

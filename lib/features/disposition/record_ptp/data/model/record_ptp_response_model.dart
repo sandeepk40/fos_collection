@@ -1,7 +1,7 @@
 import "package:json_annotation/json_annotation.dart";
 part "record_ptp_response_model.g.dart";
 
-@JsonSerializable()
+@JsonSerializable(explicitToJson: true)
 class RecordPtpResponseModel {
   @JsonKey(name: "status", defaultValue: "")
   late String? status;

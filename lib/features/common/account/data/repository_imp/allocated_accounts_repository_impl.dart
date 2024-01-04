@@ -4,8 +4,7 @@ import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/date_time_helper.dart";
 import "../../../../../network/network_service.dart";
-import "../../../../allocated_accounts/allocated_accounts_constants.dart";
-
+import "../../../../accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../../../../data_sync/inbound/data/models/allocated_account_db.dart";
 import "../../domain/entities/contact_address_entity.dart";
 import "../datasource/local/allocated_accounts_db_datasource.dart";
@@ -22,7 +21,7 @@ import "../../../../../core/constants/app_strings.dart";
 class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
   final NetworkConnectivityInfo networkInfo;
   final AllocatedAccountsDbDataSource accountListingDbDataSource;
-  late final AllocatedAccountApi _allocatedAccountApi;
+  late AllocatedAccountApi _allocatedAccountApi;
 
   AllocatedAccountsRepositoryImpl(
       {required this.networkInfo,
@@ -102,6 +101,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
     }
   }
 
+  @override
   AllocatedAccountEntity? fetchAccountForSelectedHPA(String? hpaNumber) {
     List<AllocatedAccountDB> account = accountListingDbDataSource
         .fetchAccountListing(1, AllocatedAccountsConstants.kPageSize, {},
@@ -186,10 +186,9 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
     return accountListing
         .map((account) => AllocatedAccountEntity(
             loanAccountNumber: account.loanAccountNumber,
-            accountName: account.firstName.toString() +
-                    (account.middleName ?? "") +
-                    account.lastName! ??
-                "",
+            accountName: account.firstName.toString().trim() +
+                    CommonUtils.appendLeadingSpace((account.middleName?.trim() ?? "")) +
+                    CommonUtils.appendLeadingSpace(account.lastName?.trim()?? "") ,
             amount: CommonUtils.formatAmountWithCommas(
                 (account.accountStatus.toString() == CaseType.DL.name)
                     ? account.disposalLossAmount != null

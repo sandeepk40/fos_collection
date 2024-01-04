@@ -7,4 +7,8 @@ import "../../data/model/record_ptp_response_model.dart";
 abstract class RecordPtpRepository {
   Future<Result<RecordPtpResponseModel>> recordPtpMom(
       {RecordPtpEntity? recordPtpEntity});
+
+  Future<Result<void>> offlineRestriction();
+
+  Future<bool> checkOnline();
 }

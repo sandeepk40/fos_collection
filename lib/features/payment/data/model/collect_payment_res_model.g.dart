@@ -20,7 +20,7 @@ Map<String, dynamic> _$CollectPaymentResponseModelToJson(
         CollectPaymentResponseModel instance) =>
     <String, dynamic>{
       'status': instance.status,
-      'data': instance.data,
+      'data': instance.data?.toJson(),
     };
 
 CollectPaymentResponseData _$CollectPaymentResponseDataFromJson(

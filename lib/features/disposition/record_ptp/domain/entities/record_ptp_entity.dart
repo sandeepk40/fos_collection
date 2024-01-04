@@ -1,4 +1,5 @@
 import "package:equatable/equatable.dart";
+import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/utils/common_utils.dart";
@@ -14,63 +15,104 @@ import "package:image_picker/image_picker.dart";
 import "record_ptp_hpa_search_entity.dart";
 
 class RecordPtpEntity with EquatableMixin {
+  RecordPtpEntity({
+    this.allocatedAccountEntity,
+    this.modeOfContact = const [],
+    this.selectModeOfContact,
+    this.transactionType,
+    this.personContactedEntities = const [],
+    this.selectPersonContactedEntity,
+    this.dispositionEntities = const [],
+    this.selectDispositionEntity,
+    this.subDispositionEntities = const [],
+    this.selectSubDispositionEntity,
+    this.amount,
+    this.date,
+    this.calenderDate,
+    this.time,
+    this.vehicleWithEntities = const [],
+    this.selectVehicleWithEntity,
+    this.proofOfVisitEntities = const [],
+    this.selectProofOfVisitEntity,
+    this.addressEntities = const [],
+    this.selectAddressEntity,
+    this.contactEntities = const [],
+    this.selectContactEntity,
+    this.comments,
+    this.mentionText,
+    this.haveYouSeenVehicleOptions = const [],
+    this.selectedVehicleSeenOption,
+    this.selectedHaveSeenFIROption,
+    this.selectedInsuranceClaimFormOption,
+    this.selectedVehicleImages = const [],
+    this.selectedInsuranceClaimFormImages = const [],
+    this.selectedProofOfImages = const [],
+    this.selectedFIRImages = const [],
+    this.selectedDeathCertificateImages = const [],
+    this.isRequestForSupervisorVisit,
+    this.longitude,
+    this.latitude,
+    this.isSendPaymentLinkStatus,
+    this.isCollectPaymentStatus,
+    this.isModeOfContactEnable,
+    this.selectedAddressIndex = -1,
+    this.selectedPhoneIndex = -1,
+    this.contactNumberText = "",
+    this.contactAddressText = "",
+    this.contactFullAddress = "",
+    this.isAllocatedUser,
+    this.isOffline,
+    this.isSubmitEnable,
+    this.ptpDateList,
+  });
   AllocatedAccountEntity? allocatedAccountEntity;
-
-  List<String> modeOfContact = [];
+  List<String> modeOfContact;
   String? selectModeOfContact;
-
-  List<TransactionType>? transactionType = [];
-
-  List<ConfigurationsDataCommonEntity> personContactedEntities = [];
+  List<TransactionType>? transactionType;
+  List<ConfigurationsDataCommonEntity> personContactedEntities;
   ConfigurationsDataCommonEntity? selectPersonContactedEntity;
-
-  List<DispositionDataOfflineModelEntity> dispositionEntities = [];
+  List<DispositionDataOfflineModelEntity> dispositionEntities;
   DispositionDataOfflineModelEntity? selectDispositionEntity;
-
-  List<SubDispositionDataOfflineModelEntity> subDispositionEntities = [];
+  List<SubDispositionDataOfflineModelEntity> subDispositionEntities;
   SubDispositionDataOfflineModelEntity? selectSubDispositionEntity;
-
   double? amount;
   DateTime? date;
   String? calenderDate;
   String? time;
-
-  List<ConfigurationsDataCommonEntity> vehicleWithEntities = [];
+  List<ConfigurationsDataCommonEntity> vehicleWithEntities;
   ConfigurationsDataCommonEntity? selectVehicleWithEntity;
-
-  List<ConfigurationsDataCommonEntity> proofOfVisitEntities = [];
+  List<ConfigurationsDataCommonEntity> proofOfVisitEntities;
   ConfigurationsDataCommonEntity? selectProofOfVisitEntity;
-
-  List<AddressEntity> addressEntities = [];
+  List<AddressEntity> addressEntities;
   AddressEntity? selectAddressEntity;
-
-  List<ContactNumberEntity> contactEntities = [];
+  List<ContactNumberEntity> contactEntities;
   ContactNumberEntity? selectContactEntity;
-
   String? comments;
   String? mentionText;
-
-  List<String> haveYouSeenVehicleOptions = [];
+  List<String> haveYouSeenVehicleOptions;
   String? selectedVehicleSeenOption;
   String? selectedHaveSeenFIROption;
   String? selectedInsuranceClaimFormOption;
-  List<XFile> selectedVehicleImages = [];
-  List<XFile> selectedInsuranceClaimFormImages = [];
-  List<XFile> selectedProofOfImages = [];
-  List<XFile> selectedFIRImages = [];
-  List<XFile> selectedDeathCertificateImages = [];
+  List<XFile> selectedVehicleImages;
+  List<XFile> selectedInsuranceClaimFormImages;
+  List<XFile> selectedProofOfImages;
+  List<XFile> selectedFIRImages;
+  List<XFile> selectedDeathCertificateImages;
   bool? isRequestForSupervisorVisit;
   double? longitude;
   double? latitude;
   bool? isSendPaymentLinkStatus;
   bool? isCollectPaymentStatus;
   bool? isModeOfContactEnable;
-  int? selectedAddressIndex = -1;
-  int? selectedPhoneIndex = -1;
-  String? contactNumberText = "";
-  String? contactAddressText = "";
-  String? contactFullAddress = "";
+  int? selectedAddressIndex;
+  int? selectedPhoneIndex;
+  String? contactNumberText;
+  String? contactAddressText;
+  String? contactFullAddress;
   bool? isAllocatedUser;
+  bool? isOffline;
+  bool? isSubmitEnable;
+  List<DateTime>? ptpDateList;
 
   @override
   List<Object?> get props => [
@@ -116,6 +158,8 @@ class RecordPtpEntity with EquatableMixin {
         contactNumberText,
         contactAddressText,
         isAllocatedUser,
+        isOffline,
+        isSubmitEnable,
       ];
 
   RecordPtpWhichForm? whichFormCase() {
@@ -243,9 +287,11 @@ class RecordPtpEntity with EquatableMixin {
       data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
     }
 
-    data["days"] = selectSubDispositionEntity?.autoFollowupDays ?? 0;
-    data["unpaid"] = selectSubDispositionEntity?.autoFollowupUnpaid ?? false;
-    data["monthend"] =
+    data["autoFollowupDays"] =
+        selectSubDispositionEntity?.autoFollowupDays ?? 0;
+    data["autoFollowupUnpaid"] =
+        selectSubDispositionEntity?.autoFollowupUnpaid ?? false;
+    data["autoFollowupMonthEnd"] =
         selectSubDispositionEntity?.autoFollowupMonthEnd ?? false;
 
     switch (whichCase) {

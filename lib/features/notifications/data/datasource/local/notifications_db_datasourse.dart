@@ -55,7 +55,7 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
    DateTime now = DateTime.now();
    DateTime lastSevenDays = now.subtract(Duration(days: 7));
 
-   return "notificationTime = $lastSevenDays TRUEPREDICATE SORT (notificationTime ASC)";
+   return "notificationTime = $lastSevenDays TRUEPREDICATE SORT (notificationTime DESC)";
  }
 
   List<NotificationEntity> userNotificationList(List<NotificationsDB> notificationsData) {
@@ -70,19 +70,29 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
     for (var element in hourClubMap.values) {
       Set<String?>? notificationCategoryAsKey = element.map((e) => e.notificationType).toSet();
       for (var distinctCategory in notificationCategoryAsKey) {
-        List<NotificationsDB> categorisedNotifications = notificationsData.where((data) => data.notificationType == distinctCategory!).toList();
+        List<NotificationsDB> categorisedNotificationsUnRead = notificationsData.where((data) => data.notificationType == distinctCategory! && data.isNotificationRead == false).toList();
+        List<NotificationsDB> categorisedNotificationsRead = notificationsData.where((data) => data.notificationType == distinctCategory! && data.isNotificationRead == true).toList();
         userNotifications.add(
           NotificationEntity(
             notificationType: distinctCategory,
-            notificationIds: getNotificationIDs(categorisedNotifications),
-            notificationTime: getReadableDateTime(categorisedNotifications),
+            notificationIds: getNotificationIDs(categorisedNotificationsUnRead),
+            notificationTime: getReadableDateTime(categorisedNotificationsUnRead),
             notificationTitle: getReadableTitle(distinctCategory),
-            notificationContent: getReadbleContent(distinctCategory,categorisedNotifications.length),
+            notificationContent: getReadbleContent(distinctCategory,categorisedNotificationsUnRead.length),
           )
+        );
+
+        userNotifications.add(
+            NotificationEntity(
+              notificationType: distinctCategory,
+              notificationIds: [],
+              notificationTime: getReadableDateTime(categorisedNotificationsRead),
+              notificationTitle: getReadableTitle(distinctCategory),
+              notificationContent: getReadbleContent(distinctCategory,categorisedNotificationsRead.length),
+            )
         );
       }
     }
-
     return userNotifications;
   }
 
@@ -110,6 +120,7 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
       case "ccreferred":
         return "Call Center has referred cases to you.";
     }
+    return null;
   }
 
   String? getReadbleContent(String? category, int count) {
@@ -120,6 +131,7 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
       case "ccreferred":
         return "Call Center has referred  $count new cases to you that require your action." ;
     }
+    return null;
   }
 
   List<int> getNotificationIDs(List<NotificationsDB> filteredNotifications) {

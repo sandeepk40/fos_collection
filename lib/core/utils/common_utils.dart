@@ -440,7 +440,7 @@ class CommonUtils {
   }
 
   static String appendLeadingSpace(String? text) {
-    if(text!=null&&text.isNotEmpty){
+    if (text != null && text.isNotEmpty) {
       return " $text";
     }
     return "";

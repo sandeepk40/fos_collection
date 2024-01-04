@@ -212,7 +212,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     } else {
       await getAccountDetailsApi(event.hpaNumber ?? "", emit);
     }
-    await getSuperVisorVisitDetails(event.hpaNumber ?? "", emit);
+    //await getSuperVisorVisitDetails(event.hpaNumber ?? "", emit);
   }
 
   Future<void> getSuperVisorVisitDetails(

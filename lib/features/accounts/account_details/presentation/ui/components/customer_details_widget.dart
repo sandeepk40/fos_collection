@@ -4,7 +4,7 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/constants/app_colors.dart";
-import "../../../../../../core/constants/app_strings.dart";
+import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../domain/entities/account_details_entity.dart";
 import "contact_action_item_widget.dart";
 
@@ -44,7 +44,7 @@ class CustomerDetailsWidget extends StatelessWidget {
                   fontSize: Constants.kSize16,
                   color: context.getColor(AppColor.primary_shadow_black)),
             ),
-            subtitle: Text("$kHpa: $hpaNumber",
+            subtitle: Text("${context.collectionCommonLocalization.hpaText}: $hpaNumber",
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: context.getColor(AppColor.primary_shadow_black))),
           ),

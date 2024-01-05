@@ -4,6 +4,7 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../../core/constants/app_strings.dart";
+import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../common/soa/component/bloc/soa_bloc.dart";
 import "../../../domain/entities/payment_history_entity.dart";
 import "../view_soa_screen.dart";
@@ -26,7 +27,7 @@ class PaymentHistoryWidget extends StatelessWidget {
                 child: paymentHistoryEntity?.status == kFail
                     ? Center(
                         child: Text(
-                          kFailedText,
+                          context.collectionCommonLocalization.failureText,
                           style: TextStyle(
                               color: context.getColor(
                                 AppColor.primary_disabled_grey,

@@ -61,10 +61,10 @@ class CollectionDashboardBloc
               ? kOutboundSynchronizationInProgressMsg
               : null));
       await IsolateOutboundSyncManager.shared.executeOutbound();
-      /*await this.accountSyncManager.startAccountSync();
+      await this.accountSyncManager.startAccountSync();
       await this.ptpmomMasterDataRepository.fetchPtpMomMasterData();
       await this.ptpmomMasterDataRepository.fetchPtpMomConfigurationsData();
-      await this.ptpmomMasterDataRepository.getReceiptNumbers();*/
+      await this.ptpmomMasterDataRepository.getReceiptNumbers();
       await this.notificationsRepository.fetchNotifications();
       emit(state.copyWith(status: CollectionDashboardStatus.loaded));
     });

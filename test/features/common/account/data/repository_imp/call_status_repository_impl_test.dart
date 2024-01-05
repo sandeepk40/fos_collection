@@ -59,7 +59,7 @@ void main() {
         data: CallStatusDetailsResponseModel(
           message: "Knowlarity info",
           status: "STARTED",
-          callId: "29918d9b-dc13-4db1-902c-e752d3b663c2",
+          call_id: "29918d9b-dc13-4db1-902c-e752d3b663c2",
         ),
       );
       when(() => mockNetworkConnectivityInfo.isConnected())

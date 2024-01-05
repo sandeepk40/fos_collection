@@ -195,6 +195,7 @@ const String kSeenInsuranceClaimForm = "Have you seen insurance claim form?";
 const String kInsuranceClaimForm = "Insurance claim form";
 const String kVehicleTheftStolen = "Vehicle theft/Stolen";
 const String kVehicleSeized = "Vehicle seized by government authority";
+const String kVehicleSeizedAgency = "Vehicle seized by government agency";
 const String kHaveYouSeenFIR = "Have you seen the FIR?";
 const String kFIR = "FIR";
 const String kInsuranceImageToolTip =

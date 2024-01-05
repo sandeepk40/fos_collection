@@ -42,7 +42,7 @@ part "record_ptp_event.dart";
 
 part "record_ptp_state.dart";
 
-class RecordPtpAlert {
+class RecordPtpAlert extends Equatable {
   final AppAsset? image;
   final String title;
   final String description;
@@ -63,6 +63,9 @@ class RecordPtpAlert {
       isPopToPrevious: isPopToPrevious,
     );
   }
+
+  @override
+  List<Object?> get props => [image, title, description, isPopToPrevious];
 }
 
 class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
@@ -72,14 +75,14 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   late AccountDetailsRepository accountDetailsRepository;
   RecordPtpEntity recordPtpMomEntity = RecordPtpEntity();
   PtpMomFieldError? fieldError;
-  Key? stateKey;
+  int counter = 0;
 
   RecordPtpBloc({
     RecordPtpRepository? recordPtpMomRepository,
     PTPMOMMasterDataRepository? masterDataRepositoryObj,
     AllocatedAccountsRepository? allocatedAccountsRepository,
     AccountDetailsRepository? accountDetailsRepository,
-  }) : super(RecordPtpDataState(key: UniqueKey())) {
+  }) : super(RecordPtpDataState()) {
     this.allocatedAccountsRepository = allocatedAccountsRepository ??
         AllocatedAccountsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
@@ -105,6 +108,11 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     on<GetAllocatedAccountEvent>(_getAllocatedAccounts);
     on<RecordPtpCollectPaymentProceedEvent>(_collectPaymentProceed);
     on<GetNetworkStatusEvent>(_getNetworkStatus);
+  }
+
+  int uniqueStateCounter() {
+    counter = counter + 1;
+    return counter;
   }
 
   FutureOr<void> _getMasterData(
@@ -171,7 +179,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   void handleLocationPermissionFailure(
       String message, Emitter<RecordPtpDataState> emit) {
     emit(state.copyWith(
-      key: stateKey ?? UniqueKey(),
+      stateCounter: uniqueStateCounter(),
       showMessage: message,
     ));
   }
@@ -225,7 +233,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   void handleAccountDetailsFailure(
       Emitter<RecordPtpDataState> emit, Fail failure) {
     emit(state.copyWith(
-      key: stateKey ?? UniqueKey(),
+      stateCounter: uniqueStateCounter(),
       showMessage: failure.errorMessage,
     ));
   }
@@ -305,25 +313,30 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           recordPtpMomEntity.selectSubDispositionEntity =
               selectedSubDispositionValue;
         } else {
-          recordPtpMomEntity.selectDispositionEntity = null;
+          if (recordPtpMomEntity.selectPersonContactedEntity?.name !=
+              kNoContact) {
+            recordPtpMomEntity.selectDispositionEntity = null;
+          }
         }
         recordPtpMomEntity.ptpDateList = _getPTPDateList();
         break;
       case RecordPtpFieldSelect.personContacted:
         recordPtpMomEntity.selectPersonContactedEntity =
             event.selectPersonContactedEntity;
+        if (recordPtpMomEntity.selectPersonContactedEntity?.name ==
+            kNoContact) {
+          DispositionDataOfflineModelEntity? selectedValue;
+          try {
+            selectedValue = state.recordPtpEntity?.dispositionEntities
+                .firstWhere(
+                    (element) => element.name == kCustomerNonContactble);
+          } catch (_) {}
+          recordPtpMomEntity.selectDispositionEntity = selectedValue;
+        }
         break;
       case RecordPtpFieldSelect.disposition:
         recordPtpMomEntity.selectDispositionEntity =
-            (recordPtpMomEntity.selectPersonContactedEntity?.name == kNoContact)
-                ? DispositionDataOfflineModelEntity(
-                    kCustomerNonContactble,
-                    "",
-                    recordPtpMomEntity.dispositionEntities
-                        .map((e) => e.subDispositionDataEntity)
-                        .expand((list) => list)
-                        .toList())
-                : event.selectDispositionEntity;
+            event.selectDispositionEntity;
         if (recordPtpMomEntity.selectDispositionEntity?.name ==
             kSendPaymentLink) {
           SubDispositionDataOfflineModelEntity? selectedSubDispositionValue;
@@ -431,6 +444,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         recordPtpMomEntity.selectSubDispositionEntity?.name == kDynamicQR) {
       return emit(state.copyWith(
         showLoader: false,
+        stateCounter: uniqueStateCounter(),
         recordPtpMomAlert: RecordPtpAlert(
           image: AppAsset.withdraw_prompt,
           title: noInternetConnection,
@@ -453,6 +467,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             "${DispositionConfig.kFEsOfflineAmountCollectionLimit.amountInLacsString()}");
       }
       return emit(state.copyWith(
+        stateCounter: uniqueStateCounter(),
         showLoader: false,
         recordPtpMomAlert: RecordPtpAlert(
           image: AppAsset.withdraw_prompt,
@@ -483,6 +498,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   void handleRecordPtpMomFailure(
       Emitter<RecordPtpDataState> emit, Fail result) {
     emit(state.copyWith(
+      stateCounter: uniqueStateCounter(),
       showLoader: false,
       recordPtpMomAlert: RecordPtpAlert(
           image: AppAsset.document_failed,
@@ -503,6 +519,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
                 recordPtpMomEntity.date));
 
     emit(state.copyWith(
+      stateCounter: uniqueStateCounter(),
       showLoader: false,
       recordPtpMomAlert: RecordPtpAlert(
           image: AppAsset.document_success,
@@ -920,7 +937,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     _getAddressText();
     _getContactNumberText();
     return RecordPtpDataState(
-      key: stateKey ?? UniqueKey(),
+      stateCounter: uniqueStateCounter(),
       recordPtpEntity: recordPtpMomEntity,
       ptpMomState: RecordPtpStateStatus.updateField,
       fieldError: fieldError,

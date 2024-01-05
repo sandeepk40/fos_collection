@@ -1,9 +1,9 @@
 import "package:dio/dio.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/collection_dashboard/data/datasource/remote/user_info_api.dart";
-import "package:fos_collection/features/collection_dashboard/data/models/user_info_response_model.dart";
-import "package:fos_collection/features/collection_dashboard/data/repository_impl/user_info_repository_impl.dart";
-import "package:fos_collection/features/collection_dashboard/domain/entities/user_info_entity.dart";
+import "package:fos_collection/features/common/user/data/datasource/remote/user_info_api.dart";
+import "package:fos_collection/features/common/user/data/models/user_info_response_model.dart";
+import "package:fos_collection/features/common/user/data/repository_impl/user_info_repository_impl.dart";
+import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";

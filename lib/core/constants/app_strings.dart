@@ -271,6 +271,7 @@ const String kAccountNumber = "Account number";
 const String kConfirmAccountNumber = "Confirm account number";
 const String kCheque = "Cheque";
 const String kAutofin = "AUTOFIN";
+const String kFinnone = "FINNONE";
 const String kDD = "DD";
 const String kCash = "Cash";
 const String kInsurance = "Insurance";
@@ -558,6 +559,8 @@ const String kTravelDebtErrorMessage =
 const String kStatusUnknown = "Status unknown";
 const String kReceivedAmountLessError =
     "Total received amount cannot be lesser than total transaction amount";
+const String kSubmitBankDepositionWithAllAutofinContracts =
+    "Please visit branch for submission of bank acknowledgement copy";
 const String kResendReceiptSuccessMsg = "Receipt sent successfully.";
 const String kResendReceiptSuccess = "Resend Receipt";
 const String kResendReceiptFailed = "Resend Receipt Failure";

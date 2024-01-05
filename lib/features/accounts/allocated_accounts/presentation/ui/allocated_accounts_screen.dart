@@ -143,9 +143,12 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
             AllocatedAccountsConstants.kFrequencyForPeriodicCall);
         _showCallInProgress(context.allocatedAccountLocalization.callInProgressText);
       } else if (state.status == AllocatedAccountsStatus.callInProgress) {
-        timerService?.startTimer(() => _timerCallBack(state.callId),
-            AllocatedAccountsConstants.kFrequencyForPeriodicCall);
-        _showCallInProgress(context.allocatedAccountLocalization.callInProgressText);
+        // if (timerService != null &&
+        //     !(timerService?.isActiveTimerStatus() ?? false)) {
+        //   timerService?.startTimer(() => _timerCallBack(state.callId),
+        //       AllocatedAccountsConstants.kFrequencyForPeriodicCall);
+        //   _showCallInProgress(context.allocatedAccountLocalization.callInProgressText);
+        // }
       } else if (state.status == AllocatedAccountsStatus.callCompleted) {
         _stopTimer();
         Navigator.pop(context);

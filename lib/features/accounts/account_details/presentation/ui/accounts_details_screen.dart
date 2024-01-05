@@ -234,7 +234,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                     }
                     if (state is ShowBottomSheet) {
                       performActionOnClick(
-                          state.actionType, context, state.accountDetailsEntity,
+                          state.actionType, context, widget.hpaNumber,
                           listContactNumberEntity:
                               state.listContactNumberEntity);
                     } else if (state is SelectedCustomerNumber) {
@@ -256,12 +256,12 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                             context.allocatedAccountLocalization.callInProgressText);
                       } else if (state.status ==
                           AccountDetailStatus.callInProgress) {
-                        timerService?.startTimer(
-                            () => _timerCallBack(state.callerId),
-                            AllocatedAccountsConstants
-                                .kFrequencyForPeriodicCall);
-                        _showCallInProgress(
-                            context.allocatedAccountLocalization.callInProgressText);
+                        // if (timerService != null &&
+                        //     !(timerService?.isActiveTimerStatus() ?? false)) {
+                        //   timerService?.startTimer(() => _timerCallBack(state.callId),
+                        //       AllocatedAccountsConstants.kFrequencyForPeriodicCall);
+                        //   _showCallInProgress(context.allocatedAccountLocalization.callInProgressText);
+                        // }
                       } else if (state.status ==
                           AccountDetailStatus.callCompleted) {
                         _stopTimer();
@@ -316,16 +316,16 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                     // TODO: Handle this case.
                                     break;
                                   case ContactActionItemType.recordPTPMOM:
-                                    performActionOnClick(actionType, context,
-                                        state.accountDetailsEntity);
+                                    performActionOnClick(
+                                        actionType, context, widget.hpaNumber);
                                     break;
                                   case ContactActionItemType.collectPayment:
-                                    performActionOnClick(actionType, context,
-                                        state.accountDetailsEntity);
+                                    performActionOnClick(
+                                        actionType, context, widget.hpaNumber);
                                     break;
                                   case ContactActionItemType.paymentLink:
-                                    performActionOnClick(actionType, context,
-                                        state.accountDetailsEntity);
+                                    performActionOnClick(
+                                        actionType, context, widget.hpaNumber);
                                     break;
                                   default:
                                     break;
@@ -454,7 +454,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   }
 
   Future<dynamic>? performActionOnClick(ContactActionItemType? actionItemType,
-      BuildContext buildContext, AccountDetailsEntity? accountDetailsEntity,
+      BuildContext buildContext, String? hpaNumber,
       {List<ContactNumberEntity>? listContactNumberEntity}) {
     switch (actionItemType) {
       case ContactActionItemType.sms:
@@ -463,43 +463,32 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         _showContactListBottomSheet(buildContext, listContactNumberEntity);
         break;
       case ContactActionItemType.recordPTPMOM:
-        if (accountDetailsEntity != null) {
-          RecordPtpHpaSearchEntity hpaNumberEntity =
-              mapToHpaNumberEntity(accountDetailsEntity);
-          return collectionGlobalNavigatorKey.currentState
-              ?.push(MaterialPageRoute(builder: (context) {
-            return BlocProvider(
-              create: (context) => RecordPtpBloc()
-                ..add(GetAllocatedAccountEvent(
-                    hpaNumber: hpaNumberEntity.hpaNumber)),
-              child: RecordPtpScreen(),
-            );
-          }));
-        }
+        return collectionGlobalNavigatorKey.currentState
+            ?.push(MaterialPageRoute(builder: (context) {
+          return BlocProvider(
+            create: (context) => RecordPtpBloc()
+              ..add(GetAllocatedAccountEvent(hpaNumber: hpaNumber)),
+            child: RecordPtpScreen(),
+          );
+        }));
         break;
       case ContactActionItemType.collectPayment:
-        RecordPtpHpaSearchEntity hpaNumberEntity =
-            mapToHpaNumberEntity(accountDetailsEntity!);
         return collectionGlobalNavigatorKey.currentState
             ?.push(MaterialPageRoute(builder: (context) {
           return BlocProvider(
             create: (context) => RecordPtpBloc()
               ..add(GetAllocatedAccountEvent(
-                  isCollectPaymentStatus: true,
-                  hpaNumber: hpaNumberEntity.hpaNumber)),
+                  isCollectPaymentStatus: true, hpaNumber: hpaNumber)),
             child: RecordPtpScreen(),
           );
         }));
       case ContactActionItemType.paymentLink:
-        RecordPtpHpaSearchEntity hpaNumberEntity =
-            mapToHpaNumberEntity(accountDetailsEntity!);
         return collectionGlobalNavigatorKey.currentState
             ?.push(MaterialPageRoute(builder: (context) {
           return BlocProvider(
             create: (context) => RecordPtpBloc()
               ..add(GetAllocatedAccountEvent(
-                  isSendPaymentLinkStatus: true,
-                  hpaNumber: hpaNumberEntity.hpaNumber)),
+                  isSendPaymentLinkStatus: true, hpaNumber: hpaNumber)),
             child: RecordPtpScreen(),
           );
         }));

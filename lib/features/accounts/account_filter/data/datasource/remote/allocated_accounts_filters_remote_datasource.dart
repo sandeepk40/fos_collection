@@ -24,7 +24,6 @@ class AllocatedAccountsFiltersDataSourceImpl
       if (response.statusCode == 200) {
         List<CategoryEntity> mainFilterList = <CategoryEntity>[];
         AllocatedAccountsFiltersResponseModel.fromJson(response.data)
-            .accountFilterData
             ?.filterData
             ?.forEach((element) {
           List<SubCategoryEntity> subCategories = <SubCategoryEntity>[];

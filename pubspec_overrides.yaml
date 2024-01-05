@@ -18,5 +18,7 @@ dependency_overrides:
     path: ../packages/fnc
   logger:
     path: ../packages/logger
+  flutter_bluetooth_vt97_printer_plugin:
+    path: fos-mobile-plugin/visiontek/flutter_bluetooth_vt97_printer_plugin
 
 

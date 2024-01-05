@@ -313,25 +313,30 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           recordPtpMomEntity.selectSubDispositionEntity =
               selectedSubDispositionValue;
         } else {
-          recordPtpMomEntity.selectDispositionEntity = null;
+          if (recordPtpMomEntity.selectPersonContactedEntity?.name !=
+              kNoContact) {
+            recordPtpMomEntity.selectDispositionEntity = null;
+          }
         }
         recordPtpMomEntity.ptpDateList = _getPTPDateList();
         break;
       case RecordPtpFieldSelect.personContacted:
         recordPtpMomEntity.selectPersonContactedEntity =
             event.selectPersonContactedEntity;
+        if (recordPtpMomEntity.selectPersonContactedEntity?.name ==
+            kNoContact) {
+          DispositionDataOfflineModelEntity? selectedValue;
+          try {
+            selectedValue = state.recordPtpEntity?.dispositionEntities
+                .firstWhere(
+                    (element) => element.name == kCustomerNonContactble);
+          } catch (_) {}
+          recordPtpMomEntity.selectDispositionEntity = selectedValue;
+        }
         break;
       case RecordPtpFieldSelect.disposition:
         recordPtpMomEntity.selectDispositionEntity =
-            (recordPtpMomEntity.selectPersonContactedEntity?.name == kNoContact)
-                ? DispositionDataOfflineModelEntity(
-                    kCustomerNonContactble,
-                    "",
-                    recordPtpMomEntity.dispositionEntities
-                        .map((e) => e.subDispositionDataEntity)
-                        .expand((list) => list)
-                        .toList())
-                : event.selectDispositionEntity;
+            event.selectDispositionEntity;
         if (recordPtpMomEntity.selectDispositionEntity?.name ==
             kSendPaymentLink) {
           SubDispositionDataOfflineModelEntity? selectedSubDispositionValue;

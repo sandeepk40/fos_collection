@@ -9,9 +9,8 @@ import "../../model/notifications_db.dart";
 
 abstract class NotificationsDbDataSource {
   List<NotificationEntity> fetchNotifications();
-  //bool saveNotifications(List<NotificationsDB> notifications);
   bool saveGroupNotifications(List<NotificationsDB> notifications);
- // bool markNotificationsAsRead(String notificationId);
+  Future<bool> markNotificationsAsRead(String notificationId);
 }
 
 class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
@@ -62,46 +61,6 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
     return "notificationTime = $lastSevenDays TRUEPREDICATE SORT (notificationTime DESC)";
   }
 
-  /*List<NotificationEntity> userNotificationList(List<NotificationsDB> notificationsData) {
-    List<NotificationEntity> userNotifications = [];
-    Set<String?>? keys = notificationsData.map((e) => e.notificationGroup).toSet();
-    HashMap<String,List<NotificationsDB>> hourClubMap =  HashMap();
-    for (var element in keys) {
-      List<NotificationsDB> filteredNotifications = notificationsData.where((data) => data.notificationGroup == element!).toList();
-      hourClubMap.putIfAbsent(element!,filteredNotifications as List<NotificationsDB> Function());
-    }
-
-    for (var element in hourClubMap.values) {
-      Set<String?>? notificationCategoryAsKey = element.map((e) => e.notificationType).toSet();
-      for (var distinctCategory in notificationCategoryAsKey) {
-        List<NotificationsDB> categorisedNotificationsUnRead = notificationsData.where((data) => data.notificationType == distinctCategory! && data.isNotificationRead == false).toList();
-        List<NotificationsDB> categorisedNotificationsRead = notificationsData.where((data) => data.notificationType == distinctCategory! && data.isNotificationRead == true).toList();
-        userNotifications.add(
-          NotificationEntity(
-            notificationType: distinctCategory,
-            notificationIds: getNotificationIDs(categorisedNotificationsUnRead),
-            notificationTime: getReadableDateTime(categorisedNotificationsUnRead),
-            notificationTitle: getReadableTitle(distinctCategory),
-            notificationContent: getReadbleContent(distinctCategory,categorisedNotificationsUnRead.length),
-            loanAccounts: getListOfLoanAccounts(categorisedNotificationsUnRead)
-          )
-        );
-
-        userNotifications.add(
-            NotificationEntity(
-              notificationType: distinctCategory,
-              notificationIds: [],
-              notificationTime: getReadableDateTime(categorisedNotificationsRead),
-              notificationTitle: getReadableTitle(distinctCategory),
-              notificationContent: getReadbleContent(distinctCategory,categorisedNotificationsRead.length),
-              loanAccounts: getListOfLoanAccounts(categorisedNotificationsUnRead)
-            )
-        );
-      }
-    }
-    return userNotifications;
-  }*/
-
   String? getReadableDateTime(DateTime? dateTime) {
     bool isItSameDay = DateTimeHelper.isSameDay(
         DateTimeHelper.dayOfToday(), dateTime ?? DateTime.now());
@@ -134,60 +93,6 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
     return null;
   }
 
-  /*List<int> getNotificationIDs(List<NotificationsDB> filteredNotifications) {
-    List<int> groupOfNotificationId = <int>[];
-    for (var elementOne in filteredNotifications) {
-      groupOfNotificationId.add(elementOne.notificationId);
-    }
-    return groupOfNotificationId;
-  }*/
-
-  /*@override
-  bool markNotificationsAsRead(List<int> notificationIds) {
-    try {
-      List<NotificationsDB> notificationDB= fetchNotificationsByNotificationIds(notificationIds);
-      List<NotificationsDB> modifiedNotificationDB = [];
-      notificationDB.forEach((element) {
-        modifiedNotificationDB.add(
-          NotificationsDB(
-            element.notificationId,
-            notificationType: element.notificationType,
-            accountNumber: element.accountNumber,
-            notificationTime: element.notificationTime,
-            isNotificationRead: true,
-            notificationGroup: element.notificationGroup
-          )
-        );
-      });
-      realm.write(() {
-        realm.addAll(modifiedNotificationDB, update: true);
-      });
-      return true;
-    } catch (err) {
-      return false;
-    }
-  }*/
-
-  /*List<NotificationsDB> fetchNotificationsByNotificationIds(List<int> notificationIds) {
-    var query = " ";
-    for (var element in notificationIds){
-      query += "'$element',";
-    }
-    if(query.endsWith(",")){
-      query = query.substring(0, query.lastIndexOf(","));
-    }
-    var formedQuery = " notificationId in ($query)";
-
-    if (query.trim().isNotEmpty) {
-      return  realm.query<NotificationsDB>(formedQuery).toList();
-    }
-    return [];
-  }
-
-  List<String>? getListOfLoanAccounts(List<NotificationsDB> categorisedNotifications) {
-   return categorisedNotifications.map((e) => e.accountNumber ?? "").toList();
-  }*/
-
   @override
   bool saveGroupNotifications(List<NotificationsDB> notifications) {
     if (notifications.isEmpty) {
@@ -204,7 +109,7 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
     }
   }
 
-  /*@override
+  @override
   Future<bool> markNotificationsAsRead(String notificationId) async {
     NotificationsDB? event = realm.find<NotificationsDB>(notificationId);
     try {
@@ -215,7 +120,7 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
     } catch (err) {
       return false;
     }
-  }*/
+  }
 
   Iterable<NotificationEntity> userNotificationList(
       List<NotificationsDB> notificationDbData) {

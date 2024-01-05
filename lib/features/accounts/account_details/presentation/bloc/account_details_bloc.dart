@@ -1,5 +1,6 @@
 import "dart:async";
 import "package:bloc/bloc.dart";
+import "package:dls/assets/app_asset.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/foundation.dart";
 import "package:url_launcher/url_launcher.dart";
@@ -366,14 +367,23 @@ class AccountDetailsBloc
         hpaNumber: hpaNumber,
         receiptEmail: "sameerkumar.n@borngroup.com",
         paymentItemEntity: event.paymentHistoryItemEntity);
-    if (result is Success<bool> && result == true) {
+    if (result is Success<bool> && result.data == true) {
       emit(AccountDetailsCompletedState(
           accountDetailsEntity: accountDetailsEntity!,
-          status: AccountDetailStatus.resendReceiptSuccess));
+          status: AccountDetailStatus.resendReceiptSuccess,
+          accountDetailsAlert: AccountDetailsAlert(
+              image: AppAsset.document_success,
+              title: kResendReceiptSuccess,
+              description: kResendReceiptSuccessMsg ?? "")));
     } else if (result is Fail) {
       emit(AccountDetailsCompletedState(
-          accountDetailsEntity: accountDetailsEntity!,
-          status: AccountDetailStatus.resendReceiptFailure));
+        accountDetailsEntity: accountDetailsEntity!,
+        status: AccountDetailStatus.resendReceiptFailure,
+        accountDetailsAlert: AccountDetailsAlert(
+            image: AppAsset.document_failed,
+            title: kResendReceiptFailed,
+            description: result.errorMessage ?? ""),
+      ));
     }
   }
 }

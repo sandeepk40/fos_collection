@@ -12,6 +12,7 @@ import "package:fos_collection/features/accounts/account_details/domain/entities
 import "package:fos_collection/features/accounts/account_details/domain/entities/payment_history_entity.dart";
 import "package:fos_collection/features/accounts/account_details/domain/repositories/account_details_repository.dart";
 import "package:fos_collection/features/accounts/account_details/domain/repositories/payment_history_repository.dart";
+import "package:fos_collection/features/accounts/account_details/domain/repositories/resend_receipt_repository.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/bloc/account_details_bloc.dart";
 import "package:fos_collection/features/common/account/domain/repositories/call_status_repository.dart";
 import "package:fos_collection/features/common/account/domain/repositories/online_call_repository.dart";
@@ -33,6 +34,9 @@ class MockNetworkConnectivityInfo extends Mock
 
 class MockCallStatusRepository extends Mock implements CallStatusRepository {}
 
+class MockResendReceiptRepository extends Mock
+    implements ResendReceiptRepository {}
+
 void main() {
   late MockAccountDetailsRepository mockAccountDetailsRepository;
   late MockOnlineCallRepository mockOnlineCallRepository;
@@ -40,6 +44,7 @@ void main() {
   late AccountDetailsBloc accountDetailsBloc;
   late AccountDetailsEntity accountDetailsEntity;
   late MockCallStatusRepository mockCallStatusRepository;
+  late MockResendReceiptRepository mockResendReceiptRepository;
 
   AccountDetailsRequestModel accountDetailsRequestModel =
       AccountDetailsRequestModel(hpaNumber: "12345");
@@ -215,12 +220,13 @@ void main() {
     mockPaymentHistoryRepository = MockPaymentHistoryRepository();
     mockOnlineCallRepository = MockOnlineCallRepository();
     mockCallStatusRepository = MockCallStatusRepository();
+    mockResendReceiptRepository = MockResendReceiptRepository();
     accountDetailsBloc = AccountDetailsBloc(
-      accountDetailsRepo: mockAccountDetailsRepository,
-      onlineCallRepo: mockOnlineCallRepository,
-      paymentHistoryRepo: mockPaymentHistoryRepository,
-      callStatusRepository: mockCallStatusRepository,
-    );
+        accountDetailsRepo: mockAccountDetailsRepository,
+        onlineCallRepo: mockOnlineCallRepository,
+        paymentHistoryRepo: mockPaymentHistoryRepository,
+        callStatusRepository: mockCallStatusRepository,
+        resendReceiptRepo: mockResendReceiptRepository);
     accountDetailsEntity = getAccountDetails();
     accountDetailsEntity = accountDetailsEntity.copyWith(
         accordionsEntity: accountDetailsEntity.getAccordions());

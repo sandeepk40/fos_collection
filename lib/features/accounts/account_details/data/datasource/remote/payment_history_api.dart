@@ -14,9 +14,4 @@ abstract class PaymentHistoryApi {
     @Query("hpaNo") String? hpaNumber,
   });
 
-  @POST("payment/resendreciept")
-  Future<ResendReceiptResponseModel> recordPtp({
-    @Body() required Map<String, dynamic> requestValues,
-  });
-
 }

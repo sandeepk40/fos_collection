@@ -24,7 +24,7 @@ abstract class AccountDetailsState extends Equatable {
   const AccountDetailsState();
 
   @override
-  List<Object> get props => [];
+  List<Object?> get props => [];
 }
 
 class AccountDetailsInitialState extends AccountDetailsState {}
@@ -102,11 +102,38 @@ class SelectedCustomerNumber extends AccountDetailsState {
 class AccountDetailsCompletedState extends AccountDetailsState {
   final AccountDetailsEntity accountDetailsEntity;
   final AccountDetailStatus status;
+  final AccountDetailsAlert? accountDetailsAlert;
 
   @override
-  List<Object> get props => [accountDetailsEntity,status];
+  List<Object?> get props => [accountDetailsEntity,status,accountDetailsAlert];
 
-  const AccountDetailsCompletedState({required this.accountDetailsEntity,this.status = AccountDetailStatus.none,});
+  const AccountDetailsCompletedState({required this.accountDetailsEntity,this.status = AccountDetailStatus.none,this.accountDetailsAlert});
+}
+
+class AccountDetailsAlert  extends Equatable{
+  final AppAsset? image;
+  final String title;
+  final String description;
+  final bool isPopToPrevious;
+
+  const AccountDetailsAlert({
+    required this.image,
+    required this.title,
+    required this.description,
+    this.isPopToPrevious = true,
+  });
+
+  AccountDetailsAlert copyWith() {
+    return AccountDetailsAlert(
+      image: image,
+      title: title,
+      description: description,
+      isPopToPrevious: isPopToPrevious,
+    );
+  }
+
+  @override
+  List<Object?> get props => [image,title,description,isPopToPrevious];
 }
 
 class AccountDetailsViewState extends AccountDetailsState {

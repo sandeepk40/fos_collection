@@ -38,7 +38,7 @@ class CustomerDetailsWidget extends StatelessWidget {
             title: Text(
               accountDetailsEntity.borrowerDetailsEntity?.isIndividual ?? false
                   ? "${accountDetailsEntity.customerDetailsEntity?.name()}"
-                  : "${accountDetailsEntity.borrowerDetailsEntity?.representativeName}",
+                  : "${accountDetailsEntity.borrowerDetailsEntity?.entityName}",
               style: Theme.of(context).textTheme.displayLarge?.copyWith(
                   fontWeight: FontWeight.w600,
                   fontSize: Constants.kSize16,

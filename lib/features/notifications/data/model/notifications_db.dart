@@ -2,13 +2,21 @@ import "package:realm/realm.dart";
 
 part "notifications_db.g.dart";
 
+
 @RealmModel()
 class _NotificationsDB {
   @PrimaryKey()
-  late int notificationId;
+  late String id;
   late String? notificationType;
-  late String? accountNumber;
+  late List<_NotificationDetailDB> notifications;
   late DateTime? notificationTime;
   late bool? isNotificationRead;
-  late String? notificationGroup;
+}
+
+@RealmModel()
+class _NotificationDetailDB {
+  @PrimaryKey()
+  late int notificationId;
+  late String loanAccountNumber;
+  late DateTime? notificationTime;
 }

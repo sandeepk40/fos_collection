@@ -9,8 +9,9 @@ import "../../model/notifications_db.dart";
 
 abstract class NotificationsDbDataSource {
   List<NotificationEntity> fetchNotifications();
-  bool saveNotifications(List<NotificationsDB> filterData);
-  bool markNotificationsAsRead(List<int> notificationIds);
+  //bool saveNotifications(List<NotificationsDB> notifications);
+  bool saveGroupNotifications(List<NotificationsDB> notifications);
+ // bool markNotificationsAsRead(String notificationId);
 }
 
 class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
@@ -21,6 +22,7 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
         Realm(Configuration.local(
           [
             NotificationsDB.schema,
+            NotificationDetailDB.schema
           ],
           schemaVersion: databaseSchemaVersion,
         ));
@@ -28,11 +30,12 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
 
   @override
   List<NotificationEntity> fetchNotifications() {
-      var formedQuery = buildQuery();
-      if (formedQuery?.isNotEmpty ?? false) {
-        final notificationData = realm.query<NotificationsDB>(formedQuery!).toList();
-        return userNotificationList(notificationData);
-      }
+    var formedQuery = buildQuery();
+    if (formedQuery?.isNotEmpty ?? false) {
+      final notificationData =
+          realm.query<NotificationsDB>(formedQuery!).toList();
+      return userNotificationList(notificationData).toList();
+    }
     return [];
   }
 
@@ -52,14 +55,14 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
     }
   }
 
- String? buildQuery() {
-   DateTime now = DateTime.now();
-   DateTime lastSevenDays = now.subtract(Duration(days: 7));
+  String? buildQuery() {
+    DateTime now = DateTime.now();
+    DateTime lastSevenDays = now.subtract(Duration(days: 7));
 
-   return "notificationTime = $lastSevenDays TRUEPREDICATE SORT (notificationTime DESC)";
- }
+    return "notificationTime = $lastSevenDays TRUEPREDICATE SORT (notificationTime DESC)";
+  }
 
-  List<NotificationEntity> userNotificationList(List<NotificationsDB> notificationsData) {
+  /*List<NotificationEntity> userNotificationList(List<NotificationsDB> notificationsData) {
     List<NotificationEntity> userNotifications = [];
     Set<String?>? keys = notificationsData.map((e) => e.notificationGroup).toSet();
     HashMap<String,List<NotificationsDB>> hourClubMap =  HashMap();
@@ -97,26 +100,20 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
       }
     }
     return userNotifications;
-  }
+  }*/
 
-  String? getReadableDateTime(List<NotificationsDB> filteredNotifications) {
-    List<DateTime> dateTimeOfNotifications= <DateTime>[];
-    for (var elementOne in filteredNotifications) {
-      if(elementOne.notificationTime != null){
-        dateTimeOfNotifications.add(elementOne.notificationTime!);
-      }
-    }
-    DateTime? dateTime = filteredNotifications.first.notificationTime;
-    bool isItSameDay =DateTimeHelper.isSameDay(DateTimeHelper.dayOfToday(),dateTime ?? DateTime.now());
+  String? getReadableDateTime(DateTime? dateTime) {
+    bool isItSameDay = DateTimeHelper.isSameDay(
+        DateTimeHelper.dayOfToday(), dateTime ?? DateTime.now());
 
-    if(isItSameDay){
+    if (isItSameDay) {
       return DateFormat('HH:mm').format(dateTime ?? DateTime.now());
     }
     return DateFormat('dd mmm, HH:mm').format(dateTime ?? DateTime.now());
   }
 
   String? getReadableTitle(String? category) {
-    switch(category){
+    switch (category) {
       case "allocationuser":
         return "New cases have been allocated to you";
 
@@ -127,25 +124,25 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
   }
 
   String? getReadbleContent(String? category, int count) {
-    switch(category){
+    switch (category) {
       case "allocationuser":
         return "$count new cases have been allocated to you";
 
       case "ccreferred":
-        return "Call Center has referred  $count new cases to you that require your action." ;
+        return "Call Center has referred  $count new cases to you that require your action.";
     }
     return null;
   }
 
-  List<int> getNotificationIDs(List<NotificationsDB> filteredNotifications) {
+  /*List<int> getNotificationIDs(List<NotificationsDB> filteredNotifications) {
     List<int> groupOfNotificationId = <int>[];
     for (var elementOne in filteredNotifications) {
       groupOfNotificationId.add(elementOne.notificationId);
     }
     return groupOfNotificationId;
-  }
+  }*/
 
-  @override
+  /*@override
   bool markNotificationsAsRead(List<int> notificationIds) {
     try {
       List<NotificationsDB> notificationDB= fetchNotificationsByNotificationIds(notificationIds);
@@ -169,9 +166,9 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
     } catch (err) {
       return false;
     }
-  }
+  }*/
 
-  List<NotificationsDB> fetchNotificationsByNotificationIds(List<int> notificationIds) {
+  /*List<NotificationsDB> fetchNotificationsByNotificationIds(List<int> notificationIds) {
     var query = " ";
     for (var element in notificationIds){
       query += "'$element',";
@@ -189,7 +186,46 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
 
   List<String>? getListOfLoanAccounts(List<NotificationsDB> categorisedNotifications) {
    return categorisedNotifications.map((e) => e.accountNumber ?? "").toList();
+  }*/
+
+  @override
+  bool saveGroupNotifications(List<NotificationsDB> notifications) {
+    if (notifications.isEmpty) {
+      return false;
+    }
+
+    try {
+      realm.write(() {
+        realm.addAll(notifications, update: true);
+      });
+      return true;
+    } catch (err) {
+      return false;
+    }
   }
 
-}
+  /*@override
+  Future<bool> markNotificationsAsRead(String notificationId) async {
+    NotificationsDB? event = realm.find<NotificationsDB>(notificationId);
+    try {
+      await realm.writeAsync(() {
+        event?.isNotificationRead = true;
+      });
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }*/
 
+  Iterable<NotificationEntity> userNotificationList(
+      List<NotificationsDB> notificationDbData) {
+    return notificationDbData.map((dbNotification) => NotificationEntity(
+      notificationId: dbNotification.id,
+      notificationType: dbNotification.notificationType,
+      notificationTime:getReadableDateTime(dbNotification.notificationTime),
+      loanAccounts: dbNotification.notifications.map((e) => e.loanAccountNumber).toList(),
+      notificationTitle: getReadableTitle(dbNotification.notificationType),
+      notificationContent: getReadbleContent(dbNotification.notificationType,dbNotification.notifications.length)
+    ));
+  }
+}

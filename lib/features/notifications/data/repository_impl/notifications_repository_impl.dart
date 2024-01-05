@@ -1,5 +1,8 @@
+import "dart:collection";
+
 import "package:intl/intl.dart";
 import "package:network/repository/models/result.dart";
+import "package:realm/realm.dart";
 
 import "../../../../../network/network_service.dart";
 import "package:network/utils/connectivity_info.dart";
@@ -26,14 +29,12 @@ class NotificationsRepositoryImpl extends NotificationsRepository {
   @override
   Future<Result<List<NotificationEntity>>> fetchNotifications() async {
     try {
-      NotificationsResponseModel response =
-          await _notificationsApi.fetchNotifications();
+      NotificationsResponseModel response = await _notificationsApi.fetchNotifications();
 
       switch (checkResponseStatus(response.status)) {
         case APIStatus.success:
-          List<NotificationsDB> notifications =
-              mapNotificationListEntity(response.notificationsCategory ?? []);
-          notificationsDbDataSource.saveNotifications(notifications);
+          List<NotificationsDB> notifications = transformNotifications(response.notificationData ?? []);
+          notificationsDbDataSource.saveGroupNotifications(notifications);
           return Result.success(notificationsDbDataSource.fetchNotifications());
         case APIStatus.failure:
           return Result.failure(response.errorResponse);
@@ -42,30 +43,48 @@ class NotificationsRepositoryImpl extends NotificationsRepository {
       return Result.apiFailure(e);
     }
   }
-}
 
-List<NotificationsDB> mapNotificationListEntity(
-    List<NotificationsCategory> notificationsCategories) {
-  List<NotificationsDB> notificationEntities = [];
-  for (var element in notificationsCategories) {
-    Iterable<NotificationsDB>? notifications = element.notificationsListData
-        ?.map((e) => NotificationsDB(e.notificationId ?? -1,
-            notificationType: element.notificationsType,
-            accountNumber: e.loanAccountNumber,
-            notificationTime: e.notificationDateEpoch,
-            isNotificationRead: false,
-            notificationGroup:
-                createNotificationGroup(e.notificationDateEpoch)));
-    if (notifications != null && notifications.isNotEmpty) {
-      notificationEntities.addAll(notifications);
+  List<NotificationsDB> transformNotifications(List<NotificationsData> receivedNotifications){
+    List<NotificationsDB> notificationDBDataList = [];
+    List<String?>? notificationCategories = receivedNotifications.map((notification) => notification.notificationsType).toSet().toList();
+    if (notificationCategories.isNotEmpty){
+      HashMap<String, List<NotificationsListData>> map = HashMap();
+      for (var element in notificationCategories) {
+         if(element?.isNotEmpty == true){
+           List<NotificationsData> categorisedNotifications = receivedNotifications.where((notification) => notification.notificationsType == element).toList();
+           List<NotificationsListData> categorisedClubbedNotification = [];
+           for (var element in categorisedNotifications) {
+             element.notificationsListData?.forEach((element) {
+               categorisedClubbedNotification.add(element);
+             });
+           }
+           map[element!] = categorisedClubbedNotification;
+         }
+      }
+
+      for (var element in map.values) {
+        notificationDBDataList.add(
+          NotificationsDB(
+              ObjectId().toString(),
+              notificationTime: getMostUpdatedNotificationTime(element),
+              isNotificationRead: false,
+              notifications: getLoanAccounts(element)
+          )
+        );
+      }
     }
+    return notificationDBDataList;
   }
-  return notificationEntities;
-}
 
-String createNotificationGroup(DateTime? dateTime) {
-  if (dateTime != null) {
-    return DateFormat('yyyyMMddhh').format(dateTime);
+  DateTime? getMostUpdatedNotificationTime(List<NotificationsListData> notificationsData) {
+      return notificationsData.first.notificationDateEpoch;
   }
-  return "";
+
+  Iterable<NotificationDetailDB> getLoanAccounts(List<NotificationsListData> notificationsData) {
+   return notificationsData.map((data) => NotificationDetailDB(
+       data.notificationId ?? -1,
+       data.loanAccountNumber ?? "",
+       notificationTime: data.notificationDateEpoch
+   ));
+  }
 }

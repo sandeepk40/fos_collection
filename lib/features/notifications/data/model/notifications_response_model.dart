@@ -8,7 +8,7 @@ class NotificationsResponseModel {
   late String status;
 
   @JsonKey(name: "data")
-  late List<NotificationsCategory>? notificationsCategory;
+  late List<NotificationsData>? notificationData;
 
   @JsonKey(name: "errorCode", defaultValue: "")
   late String? errorCode;
@@ -18,7 +18,7 @@ class NotificationsResponseModel {
 
   NotificationsResponseModel({
     required this.status,
-    required this.notificationsCategory,
+    required this.notificationData,
     this.errorCode = "",
     this.errorResponse,
   });
@@ -30,7 +30,7 @@ class NotificationsResponseModel {
 }
 
 @JsonSerializable()
-class NotificationsCategory {
+class NotificationsData {
   @JsonKey(name: "notification-data", defaultValue: [])
   late List<NotificationsListData>? notificationsListData;
 
@@ -38,12 +38,12 @@ class NotificationsCategory {
   late String? notificationsType;
 
 
-  NotificationsCategory({this.notificationsType,this.notificationsListData});
+  NotificationsData({this.notificationsType,this.notificationsListData});
 
-  factory NotificationsCategory.fromJson(Map<String, dynamic> json) =>
-      _$NotificationsCategoryFromJson(json);
+  factory NotificationsData.fromJson(Map<String, dynamic> json) =>
+      _$NotificationsDataFromJson(json);
 
-  Map<String, dynamic> toJson() => _$NotificationsCategoryToJson(this);
+  Map<String, dynamic> toJson() => _$NotificationsDataToJson(this);
 }
 
 @JsonSerializable()

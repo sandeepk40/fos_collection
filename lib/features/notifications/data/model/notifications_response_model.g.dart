@@ -10,9 +10,8 @@ NotificationsResponseModel _$NotificationsResponseModelFromJson(
         Map<String, dynamic> json) =>
     NotificationsResponseModel(
       status: json['status'] as String? ?? '',
-      notificationsCategory: (json['data'] as List<dynamic>?)
-          ?.map(
-              (e) => NotificationsCategory.fromJson(e as Map<String, dynamic>))
+      notificationData: (json['data'] as List<dynamic>?)
+          ?.map((e) => NotificationsData.fromJson(e as Map<String, dynamic>))
           .toList(),
       errorCode: json['errorCode'] as String? ?? '',
       errorResponse: json['errorMessages'] == null
@@ -25,14 +24,13 @@ Map<String, dynamic> _$NotificationsResponseModelToJson(
         NotificationsResponseModel instance) =>
     <String, dynamic>{
       'status': instance.status,
-      'data': instance.notificationsCategory,
+      'data': instance.notificationData,
       'errorCode': instance.errorCode,
       'errorMessages': instance.errorResponse,
     };
 
-NotificationsCategory _$NotificationsCategoryFromJson(
-        Map<String, dynamic> json) =>
-    NotificationsCategory(
+NotificationsData _$NotificationsDataFromJson(Map<String, dynamic> json) =>
+    NotificationsData(
       notificationsType: json['notification-type'] as String?,
       notificationsListData: (json['notification-data'] as List<dynamic>?)
               ?.map((e) =>
@@ -41,8 +39,7 @@ NotificationsCategory _$NotificationsCategoryFromJson(
           [],
     );
 
-Map<String, dynamic> _$NotificationsCategoryToJson(
-        NotificationsCategory instance) =>
+Map<String, dynamic> _$NotificationsDataToJson(NotificationsData instance) =>
     <String, dynamic>{
       'notification-data': instance.notificationsListData,
       'notification-type': instance.notificationsType,

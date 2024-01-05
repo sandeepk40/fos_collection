@@ -9,29 +9,26 @@ part of 'notifications_db.dart';
 class NotificationsDB extends _NotificationsDB
     with RealmEntity, RealmObjectBase, RealmObject {
   NotificationsDB(
-    int notificationId, {
+    String id, {
     String? notificationType,
-    String? accountNumber,
     DateTime? notificationTime,
     bool? isNotificationRead,
-    String? notificationGroup,
+    Iterable<NotificationDetailDB> notifications = const [],
   }) {
-    RealmObjectBase.set(this, 'notificationId', notificationId);
+    RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'notificationType', notificationType);
-    RealmObjectBase.set(this, 'accountNumber', accountNumber);
     RealmObjectBase.set(this, 'notificationTime', notificationTime);
     RealmObjectBase.set(this, 'isNotificationRead', isNotificationRead);
-    RealmObjectBase.set(this, 'notificationGroup', notificationGroup);
+    RealmObjectBase.set<RealmList<NotificationDetailDB>>(
+        this, 'notifications', RealmList<NotificationDetailDB>(notifications));
   }
 
   NotificationsDB._();
 
   @override
-  int get notificationId =>
-      RealmObjectBase.get<int>(this, 'notificationId') as int;
+  String get id => RealmObjectBase.get<String>(this, 'id') as String;
   @override
-  set notificationId(int value) =>
-      RealmObjectBase.set(this, 'notificationId', value);
+  set id(String value) => RealmObjectBase.set(this, 'id', value);
 
   @override
   String? get notificationType =>
@@ -41,11 +38,12 @@ class NotificationsDB extends _NotificationsDB
       RealmObjectBase.set(this, 'notificationType', value);
 
   @override
-  String? get accountNumber =>
-      RealmObjectBase.get<String>(this, 'accountNumber') as String?;
+  RealmList<NotificationDetailDB> get notifications =>
+      RealmObjectBase.get<NotificationDetailDB>(this, 'notifications')
+          as RealmList<NotificationDetailDB>;
   @override
-  set accountNumber(String? value) =>
-      RealmObjectBase.set(this, 'accountNumber', value);
+  set notifications(covariant RealmList<NotificationDetailDB> value) =>
+      throw RealmUnsupportedSetError();
 
   @override
   DateTime? get notificationTime =>
@@ -62,13 +60,6 @@ class NotificationsDB extends _NotificationsDB
       RealmObjectBase.set(this, 'isNotificationRead', value);
 
   @override
-  String? get notificationGroup =>
-      RealmObjectBase.get<String>(this, 'notificationGroup') as String?;
-  @override
-  set notificationGroup(String? value) =>
-      RealmObjectBase.set(this, 'notificationGroup', value);
-
-  @override
   Stream<RealmObjectChanges<NotificationsDB>> get changes =>
       RealmObjectBase.getChanges<NotificationsDB>(this);
 
@@ -82,15 +73,72 @@ class NotificationsDB extends _NotificationsDB
     RealmObjectBase.registerFactory(NotificationsDB._);
     return const SchemaObject(
         ObjectType.realmObject, NotificationsDB, 'NotificationsDB', [
-      SchemaProperty('notificationId', RealmPropertyType.int, primaryKey: true),
+      SchemaProperty('id', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('notificationType', RealmPropertyType.string,
           optional: true),
-      SchemaProperty('accountNumber', RealmPropertyType.string, optional: true),
+      SchemaProperty('notifications', RealmPropertyType.object,
+          linkTarget: 'NotificationDetailDB',
+          collectionType: RealmCollectionType.list),
       SchemaProperty('notificationTime', RealmPropertyType.timestamp,
           optional: true),
       SchemaProperty('isNotificationRead', RealmPropertyType.bool,
           optional: true),
-      SchemaProperty('notificationGroup', RealmPropertyType.string,
+    ]);
+  }
+}
+
+class NotificationDetailDB extends _NotificationDetailDB
+    with RealmEntity, RealmObjectBase, RealmObject {
+  NotificationDetailDB(
+    int notificationId,
+    String loanAccountNumber, {
+    DateTime? notificationTime,
+  }) {
+    RealmObjectBase.set(this, 'notificationId', notificationId);
+    RealmObjectBase.set(this, 'loanAccountNumber', loanAccountNumber);
+    RealmObjectBase.set(this, 'notificationTime', notificationTime);
+  }
+
+  NotificationDetailDB._();
+
+  @override
+  int get notificationId =>
+      RealmObjectBase.get<int>(this, 'notificationId') as int;
+  @override
+  set notificationId(int value) =>
+      RealmObjectBase.set(this, 'notificationId', value);
+
+  @override
+  String get loanAccountNumber =>
+      RealmObjectBase.get<String>(this, 'loanAccountNumber') as String;
+  @override
+  set loanAccountNumber(String value) =>
+      RealmObjectBase.set(this, 'loanAccountNumber', value);
+
+  @override
+  DateTime? get notificationTime =>
+      RealmObjectBase.get<DateTime>(this, 'notificationTime') as DateTime?;
+  @override
+  set notificationTime(DateTime? value) =>
+      RealmObjectBase.set(this, 'notificationTime', value);
+
+  @override
+  Stream<RealmObjectChanges<NotificationDetailDB>> get changes =>
+      RealmObjectBase.getChanges<NotificationDetailDB>(this);
+
+  @override
+  NotificationDetailDB freeze() =>
+      RealmObjectBase.freezeObject<NotificationDetailDB>(this);
+
+  static SchemaObject get schema => _schema ??= _initSchema();
+  static SchemaObject? _schema;
+  static SchemaObject _initSchema() {
+    RealmObjectBase.registerFactory(NotificationDetailDB._);
+    return const SchemaObject(
+        ObjectType.realmObject, NotificationDetailDB, 'NotificationDetailDB', [
+      SchemaProperty('notificationId', RealmPropertyType.int, primaryKey: true),
+      SchemaProperty('loanAccountNumber', RealmPropertyType.string),
+      SchemaProperty('notificationTime', RealmPropertyType.timestamp,
           optional: true),
     ]);
   }

@@ -1,9 +1,10 @@
-import "package:dls/theme/app_theme.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/constants/app_colors.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/presentation/ui/components/risk_type_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
+
+import "../../../../common/testable_widget_wrapper.dart";
 
 void main() {
   var builder;
@@ -62,10 +63,7 @@ void main() {
               riskTypeEnum: RiskType.veryHighRisk),
         );
       await tester.pumpWidgetBuilder(builder.build(),
-          wrapper: materialAppWrapper(
-            theme: AppTheme.lightTheme,
-          ));
-      // await Future.delayed(const Duration(seconds: 1));
+          wrapper: collectionMaterialWidgetWrapper());
       await screenMatchesGolden(tester, "risk_type_widget_golden_test");
     },
   );

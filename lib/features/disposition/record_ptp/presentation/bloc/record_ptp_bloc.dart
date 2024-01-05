@@ -313,10 +313,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           recordPtpMomEntity.selectSubDispositionEntity =
               selectedSubDispositionValue;
         } else {
-          if (recordPtpMomEntity.selectPersonContactedEntity?.name !=
-              kNoContact) {
-            recordPtpMomEntity.selectDispositionEntity = null;
-          }
+          recordPtpMomEntity.selectDispositionEntity = null;
+          recordPtpMomEntity.selectPersonContactedEntity = null;
         }
         recordPtpMomEntity.ptpDateList = _getPTPDateList();
         break;

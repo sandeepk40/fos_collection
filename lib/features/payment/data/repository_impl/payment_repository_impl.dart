@@ -91,9 +91,11 @@ class PaymentRepositoryImpl extends PaymentRepository {
       }
 
       int? idempotentId;
+      var idempotentIdResponse = await _recordPtpApi
+          .createRecordPtpUniqueIdempotentId(requestType: "disposition");
       RecordPtpIdempotentIdResponseModel idempotentIdResponseModel =
-          await _recordPtpApi.createRecordPtpUniqueIdempotentId(
-              requestType: "disposition");
+          idempotentIdResponse.data;
+
       switch (checkResponseStatus(
           idempotentIdResponseModel.status?.toLowerCase() ?? "")) {
         case APIStatus.success:
@@ -103,10 +105,11 @@ class PaymentRepositoryImpl extends PaymentRepository {
           return Result.failure(idempotentIdResponseModel.errorResponse);
       }
 
-      CollectPaymentResponseModel response = await _paymentApi.submitPayment(
+      var httpResponse = await _paymentApi.submitPayment(
           idempotencyId: idempotentId,
           requestValues:
               CollectPaymentRequestMapper.toJson(collectionPaymentEntity));
+      CollectPaymentResponseModel response = httpResponse.data;
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
           await masterDataRepository.updateReceiptNumbersAssigned(
@@ -114,14 +117,12 @@ class PaymentRepositoryImpl extends PaymentRepository {
                   collectionPaymentEntity.paymentReceiptNumber ?? "");
           return Result.success(response);
         case APIStatus.failure:
-          if (response.status != "error") {
+          if (response.status != NetworkConstants.error) {
+            // error from backend and ERROR from apigee
             return collectPaymentInOffline(
                 paymentEntity: collectionPaymentEntity);
           }
-          List<String> messages = [];
-          messages.add(response.data?.message ?? "");
-          ErrorResponse errorResponse = ErrorResponse("", messages);
-          return Result.failure(errorResponse);
+          return Result.failure(response.errorResponse);
       }
     } catch (e) {
       return Result.apiFailure(e);

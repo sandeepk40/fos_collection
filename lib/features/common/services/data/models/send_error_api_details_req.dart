@@ -8,10 +8,10 @@ class SendErrorApiDetailsReq {
   late Map<String, dynamic> requestHeader;
 
   @JsonKey(name: "request")
-  late Map<String, dynamic> requestBody;
+  late Map requestBody;
 
   @JsonKey(name: "response")
-  late Map<String, dynamic> response;
+  late Map response;
 
   @JsonKey(name: "statusCode")
   late String statusCode;

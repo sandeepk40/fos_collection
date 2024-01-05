@@ -51,7 +51,12 @@ class LocalStorageKey {
 }
 
 class NetworkConstants {
-  static const String error = "error";
+  static const String error = "error"; // from backend
+}
+
+class ApiPageConstants {
+  static const String recordPtpPage = "record Ptp";
+  static const String collectPaymentPage = "collect payment";
 }
 
 class DatabaseConstants {

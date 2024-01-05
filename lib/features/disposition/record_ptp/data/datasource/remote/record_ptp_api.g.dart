@@ -19,7 +19,7 @@ class _RecordPtpApi implements RecordPtpApi {
   String? baseUrl;
 
   @override
-  Future<RecordPtpResponseModel> recordPtp({
+  Future<HttpResponse<RecordPtpResponseModel>> recordPtp({
     required int idempotencyId,
     required Map<String, dynamic> requestValues,
   }) async {
@@ -30,7 +30,7 @@ class _RecordPtpApi implements RecordPtpApi {
     final _data = <String, dynamic>{};
     _data.addAll(requestValues);
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<RecordPtpResponseModel>(Options(
+        _setStreamType<HttpResponse<RecordPtpResponseModel>>(Options(
       method: 'POST',
       headers: _headers,
       extra: _extra,
@@ -47,36 +47,39 @@ class _RecordPtpApi implements RecordPtpApi {
               baseUrl,
             ))));
     final value = RecordPtpResponseModel.fromJson(_result.data!);
-    return value;
+    final httpResponse = HttpResponse(value, _result);
+    return httpResponse;
   }
 
   @override
-  Future<RecordPtpIdempotentIdResponseModel> createRecordPtpUniqueIdempotentId(
-      {String? requestType}) async {
+  Future<HttpResponse<RecordPtpIdempotentIdResponseModel>>
+      createRecordPtpUniqueIdempotentId({String? requestType}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{r'requestType': requestType};
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<RecordPtpIdempotentIdResponseModel>(Options(
+        _setStreamType<HttpResponse<RecordPtpIdempotentIdResponseModel>>(
+            Options(
       method: 'POST',
       headers: _headers,
       extra: _extra,
     )
-            .compose(
-              _dio.options,
-              'Idempotent/create',
-              queryParameters: queryParameters,
-              data: _data,
-            )
-            .copyWith(
-                baseUrl: _combineBaseUrls(
-              _dio.options.baseUrl,
-              baseUrl,
-            ))));
+                .compose(
+                  _dio.options,
+                  'Idempotent/create',
+                  queryParameters: queryParameters,
+                  data: _data,
+                )
+                .copyWith(
+                    baseUrl: _combineBaseUrls(
+                  _dio.options.baseUrl,
+                  baseUrl,
+                ))));
     final value = RecordPtpIdempotentIdResponseModel.fromJson(_result.data!);
-    return value;
+    final httpResponse = HttpResponse(value, _result);
+    return httpResponse;
   }
 
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {

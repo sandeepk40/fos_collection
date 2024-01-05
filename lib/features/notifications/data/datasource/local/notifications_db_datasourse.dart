@@ -80,6 +80,7 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
             notificationTime: getReadableDateTime(categorisedNotificationsUnRead),
             notificationTitle: getReadableTitle(distinctCategory),
             notificationContent: getReadbleContent(distinctCategory,categorisedNotificationsUnRead.length),
+            loanAccounts: getListOfLoanAccounts(categorisedNotificationsUnRead)
           )
         );
 
@@ -90,6 +91,7 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
               notificationTime: getReadableDateTime(categorisedNotificationsRead),
               notificationTitle: getReadableTitle(distinctCategory),
               notificationContent: getReadbleContent(distinctCategory,categorisedNotificationsRead.length),
+              loanAccounts: getListOfLoanAccounts(categorisedNotificationsUnRead)
             )
         );
       }
@@ -183,6 +185,10 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
       return  realm.query<NotificationsDB>(formedQuery).toList();
     }
     return [];
+  }
+
+  List<String>? getListOfLoanAccounts(List<NotificationsDB> categorisedNotifications) {
+   return categorisedNotifications.map((e) => e.accountNumber ?? "").toList();
   }
 
 }

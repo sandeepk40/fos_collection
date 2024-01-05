@@ -54,6 +54,17 @@ class CommonUtils {
     }
   }
 
+  static SuperVisorVisitStatusTypes getSuperVisorStatusType(String type) {
+    switch (type) {
+      case kSuperVisorStatusDisable:
+        return SuperVisorVisitStatusTypes.disable;
+      case kSuperVisorStatusEnable:
+        return SuperVisorVisitStatusTypes.enable;
+      default:
+        return SuperVisorVisitStatusTypes.hide;
+    }
+  }
+
   static Future<String> getLastSyncDate(Storage localStorage) async {
     DateTime? lastSyncDate =
         await localStorage.getItem(key: LocalStorageKey.lastAllocAccSyncDate);

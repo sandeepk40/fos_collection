@@ -112,13 +112,22 @@ class PTPWidgetList extends StatelessWidget {
                       state.recordPtpEntity?.selectedSupervisorVisitStatus));
             }
           } else {
-            if (state.recordPtpEntity?.superVisorVisitStatus == true &&
-                state.recordPtpEntity?.selectSubDispositionEntity
-                        ?.enableSupervisorFlag ==
-                    true) {
-              widgetList.add(SuperVisorVisitWidget(
+            if (state.recordPtpEntity?.selectSubDispositionEntity
+                    ?.enableSupervisorFlag ==
+                true) {
+              if (state.recordPtpEntity?.superVisorVisitStatus ==
+                      SuperVisorVisitStatusTypes.disable ||
+                  state.recordPtpEntity?.superVisorVisitStatus ==
+                      SuperVisorVisitStatusTypes.enable) {
+                widgetList.add(SuperVisorVisitWidget(
                   selectedSupervisorVisitStatus:
-                      state.recordPtpEntity?.selectedSupervisorVisitStatus));
+                      state.recordPtpEntity?.selectedSupervisorVisitStatus,
+                  disable: state.recordPtpEntity?.superVisorVisitStatus ==
+                          SuperVisorVisitStatusTypes.disable
+                      ? true
+                      : false,
+                ));
+              }
             }
           }
           break;

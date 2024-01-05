@@ -1,4 +1,5 @@
 import "package:equatable/equatable.dart";
+import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/utils/common_utils.dart";
@@ -113,7 +114,7 @@ class RecordPtpEntity with EquatableMixin {
   bool? isSubmitEnable;
   List<DateTime>? ptpDateList;
   String? userId;
-  bool? superVisorVisitStatus;
+  SuperVisorVisitStatusTypes? superVisorVisitStatus;
 
   @override
   List<Object?> get props => [

@@ -7,6 +7,7 @@ import "package:flutter/material.dart";
 import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../../../core/constants/app_colors.dart";
+import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../widgets/key_value_widget.dart";
 import "../../../allocated_accounts_constants.dart";
 import "risk_type_widget.dart";
@@ -89,15 +90,15 @@ class AllocatedAccountCard extends StatelessWidget {
                       children: [
                         KeyValueWidget(
                             caseType == CaseType.DL
-                                ? "${AllocatedAccountsConstants.kDisposalLossAmount} "
-                                : "${AllocatedAccountsConstants.kOverdueDemand} ",
+                                ? "${context.allocatedAccountLocalization.disposalLossAmountText} "
+                                : "${context.allocatedAccountLocalization.overdueDemandText} ",
                             amount.toString(),
                             isBold: true),
                         const SizedBox(height: Constants.kPadding4),
                         caseType == CaseType.DL || caseType == CaseType.BD
                             ? const SizedBox()
                             : KeyValueWidget(
-                                "${AllocatedAccountsConstants.kCurrentDemand} ",
+                                "${context.allocatedAccountLocalization.currentDemandText} ",
                                 currentDemand.toString(),
                                 isBold: true),
                       ],
@@ -239,12 +240,12 @@ class _BottomDueDateSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _KeyValueColumn(
-            fieldKey: AllocatedAccountsConstants.kDueDate, fieldValue: dDate),
+            fieldKey: context.allocatedAccountLocalization.dueDateText, fieldValue: dDate),
         _KeyValueColumn(
-            fieldKey: AllocatedAccountsConstants.kOpeningDPD,
+            fieldKey: context.allocatedAccountLocalization.openingDPDText,
             fieldValue: openingDPD.toString()),
         _KeyValueColumn(
-            fieldKey: AllocatedAccountsConstants.kCurrentDPD,
+            fieldKey: context.allocatedAccountLocalization.currentDPDText,
             fieldValue: currentDPD.toString()),
       ],
     );

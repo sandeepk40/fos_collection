@@ -12,8 +12,8 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/components/contact_list_bottom_sheet.dart";
 import "../../../../../core/constants/app_constants.dart";
-import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
+import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/timer_service.dart";
 import "../../../../disposition/record_ptp/domain/entities/record_ptp_hpa_search_entity.dart";
 import "../../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
@@ -164,7 +164,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
           : SizedBox(),
       appBar: AppBarFullScreenWidget(
         titleWidget: Text(
-          kAccountDetailsTitle,
+          context.allocatedAccountLocalization.accountDetailsText,
           style: Theme.of(context).textTheme.titleMedium,
         ),
         centerTitle: false,
@@ -172,7 +172,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         trailingIcons: <Widget>[
           kebabMenuButton(
               key: GlobalKey(),
-              popList: [kRaiseATicket, kAddContactNumber, kAddAddress],
+              popList: [context.collectionCommonLocalization.raiseATicketText, context.allocatedAccountLocalization.addContactNumberText, context.allocatedAccountLocalization.addAddressText],
               onItemSelected: (onItemSelected) {
                 switch (onItemSelected) {
                   case 0:
@@ -222,7 +222,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                   listener: (context, state) {
                     var msg = "";
                     if (state is AccountDetailsOnlineCallSuccessState) {
-                      msg = kCallPlaced;
+                      msg = context.allocatedAccountLocalization.callSuccessfullyPlacedText;
                     } else if (state is AccountDetailsOnlineCallFailureState) {
                       msg = state.errorMessage; //"Failed to place call";
                     } else if (state is NoContactDetailFoundState) {
@@ -234,7 +234,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                     }
                     if (state is ShowBottomSheet) {
                       performActionOnClick(
-                          state.actionType, context, state.accountDetailsEntity,
+                          state.actionType, context, widget.hpaNumber,
                           listContactNumberEntity:
                               state.listContactNumberEntity);
                     } else if (state is SelectedCustomerNumber) {
@@ -253,15 +253,15 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                             AllocatedAccountsConstants
                                 .kFrequencyForPeriodicCall);
                         _showCallInProgress(
-                            AllocatedAccountsConstants.kCallInProgress);
+                            context.allocatedAccountLocalization.callInProgressText);
                       } else if (state.status ==
                           AccountDetailStatus.callInProgress) {
-                        timerService?.startTimer(
-                            () => _timerCallBack(state.callerId),
-                            AllocatedAccountsConstants
-                                .kFrequencyForPeriodicCall);
-                        _showCallInProgress(
-                            AllocatedAccountsConstants.kCallInProgress);
+                        // if (timerService != null &&
+                        //     !(timerService?.isActiveTimerStatus() ?? false)) {
+                        //   timerService?.startTimer(() => _timerCallBack(state.callId),
+                        //       AllocatedAccountsConstants.kFrequencyForPeriodicCall);
+                        //   _showCallInProgress(context.allocatedAccountLocalization.callInProgressText);
+                        // }
                       } else if (state.status ==
                           AccountDetailStatus.callCompleted) {
                         _stopTimer();
@@ -316,16 +316,16 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                     // TODO: Handle this case.
                                     break;
                                   case ContactActionItemType.recordPTPMOM:
-                                    performActionOnClick(actionType, context,
-                                        state.accountDetailsEntity);
+                                    performActionOnClick(
+                                        actionType, context, widget.hpaNumber);
                                     break;
                                   case ContactActionItemType.collectPayment:
-                                    performActionOnClick(actionType, context,
-                                        state.accountDetailsEntity);
+                                    performActionOnClick(
+                                        actionType, context, widget.hpaNumber);
                                     break;
                                   case ContactActionItemType.paymentLink:
-                                    performActionOnClick(actionType, context,
-                                        state.accountDetailsEntity);
+                                    performActionOnClick(
+                                        actionType, context, widget.hpaNumber);
                                     break;
                                   default:
                                     break;
@@ -359,7 +359,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                       return Positioned.fill(
                         child: Center(
                           child: Text(
-                            kFailedText,
+                            context.collectionCommonLocalization.failureText,
                             style: TextStyle(
                                 color: context.getColor(
                                   AppColor.primary_disabled_grey,
@@ -454,7 +454,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   }
 
   Future<dynamic>? performActionOnClick(ContactActionItemType? actionItemType,
-      BuildContext buildContext, AccountDetailsEntity? accountDetailsEntity,
+      BuildContext buildContext, String? hpaNumber,
       {List<ContactNumberEntity>? listContactNumberEntity}) {
     switch (actionItemType) {
       case ContactActionItemType.sms:
@@ -463,43 +463,32 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         _showContactListBottomSheet(buildContext, listContactNumberEntity);
         break;
       case ContactActionItemType.recordPTPMOM:
-        if (accountDetailsEntity != null) {
-          RecordPtpHpaSearchEntity hpaNumberEntity =
-              mapToHpaNumberEntity(accountDetailsEntity);
-          return collectionGlobalNavigatorKey.currentState
-              ?.push(MaterialPageRoute(builder: (context) {
-            return BlocProvider(
-              create: (context) => RecordPtpBloc()
-                ..add(GetAllocatedAccountEvent(
-                    hpaNumber: hpaNumberEntity.hpaNumber)),
-              child: RecordPtpScreen(),
-            );
-          }));
-        }
+        return collectionGlobalNavigatorKey.currentState
+            ?.push(MaterialPageRoute(builder: (context) {
+          return BlocProvider(
+            create: (context) => RecordPtpBloc()
+              ..add(GetAllocatedAccountEvent(hpaNumber: hpaNumber)),
+            child: RecordPtpScreen(),
+          );
+        }));
         break;
       case ContactActionItemType.collectPayment:
-        RecordPtpHpaSearchEntity hpaNumberEntity =
-            mapToHpaNumberEntity(accountDetailsEntity!);
         return collectionGlobalNavigatorKey.currentState
             ?.push(MaterialPageRoute(builder: (context) {
           return BlocProvider(
             create: (context) => RecordPtpBloc()
               ..add(GetAllocatedAccountEvent(
-                  isCollectPaymentStatus: true,
-                  hpaNumber: hpaNumberEntity.hpaNumber)),
+                  isCollectPaymentStatus: true, hpaNumber: hpaNumber)),
             child: RecordPtpScreen(),
           );
         }));
       case ContactActionItemType.paymentLink:
-        RecordPtpHpaSearchEntity hpaNumberEntity =
-            mapToHpaNumberEntity(accountDetailsEntity!);
         return collectionGlobalNavigatorKey.currentState
             ?.push(MaterialPageRoute(builder: (context) {
           return BlocProvider(
             create: (context) => RecordPtpBloc()
               ..add(GetAllocatedAccountEvent(
-                  isSendPaymentLinkStatus: true,
-                  hpaNumber: hpaNumberEntity.hpaNumber)),
+                  isSendPaymentLinkStatus: true, hpaNumber: hpaNumber)),
             child: RecordPtpScreen(),
           );
         }));
@@ -512,7 +501,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   @override
   void dispose() {
     //_stopTimer();
-    debugPrint("timerService Account Detail ${timerService}");
+    debugPrint("timerService Account Detail $timerService");
     _scrollController.dispose();
     super.dispose();
   }

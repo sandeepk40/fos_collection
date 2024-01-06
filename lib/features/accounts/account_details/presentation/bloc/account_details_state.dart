@@ -29,13 +29,13 @@ class AccountDetailsInitialState extends AccountDetailsState {}
 class AccountDetailsLoadingState extends AccountDetailsState {}
 
 class AccountDetailsOnlineCallSuccessState extends AccountDetailsState {
-  final OnlineCallResponseModel onlineCallResponseModel;
+  final CallStatusEntity callStatusEntity;
 
   @override
-  List<Object> get props => [onlineCallResponseModel];
+  List<Object> get props => [callStatusEntity];
 
   const AccountDetailsOnlineCallSuccessState(
-      {required this.onlineCallResponseModel});
+      {required this.callStatusEntity});
 }
 
 class AccountDetailsOnlineCallFailureState extends AccountDetailsState {

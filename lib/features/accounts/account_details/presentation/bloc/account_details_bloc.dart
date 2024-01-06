@@ -15,6 +15,7 @@ import "../../../../common/account/data/model/online_call_model/online_call_resp
 import "../../../../common/account/data/repository_imp/call_status_repository_impl.dart";
 import "../../../../common/account/data/repository_imp/online_call_repository_impl.dart";
 import "../../../../common/account/domain/entities/call_status_entity.dart";
+import "../../../../common/account/domain/entities/call_status_entity.dart";
 import "../../../../common/account/domain/repositories/call_status_repository.dart";
 import "../../../../common/account/domain/repositories/online_call_repository.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
@@ -165,18 +166,18 @@ class AccountDetailsBloc
       final result = await onlineCallRepository.requestOnlineCall(
           customerNumber: event.customerNumber,
           agentNumber: loggedInUserMobileNumber);
-      if (result is Success<OnlineCallResponseModel>) {
+      if (result is Success<CallStatusEntity>) {
         emit(AccountDetailsOnlineCallSuccessState(
-            onlineCallResponseModel: result.data));
+            callStatusEntity: result.data));
         emit(AccountDetailsCompletedState(
             accountDetailsEntity:
                 accountDetailsEntity ?? AccountDetailsEntity()));
         emit(AccountDetailsViewState(
-            callerId: result.data.data?.callId,
+            callerId: result.data.callId,
             status: AccountDetailStatus.callStarted,
             hasMultipleContactNumbers: hasMultipleContactNumbers,
             contactNumberListEntity: contactNumberListEntity));
-        await getCallStatusApi(result.data.data?.callId, emit);
+        await getCallStatusApi(result.data.callId, emit);
       } else if (result is Fail) {
         emit(AccountDetailsOnlineCallFailureState(kFailedText));
         emit(AccountDetailsCompletedState(

@@ -7,6 +7,7 @@ import "package:flutter/material.dart";
 
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
+import "../../../../../core/extensions/collection_localization_extension.dart";
 import "components/bureau_contact_number_widget.dart";
 import "components/no_data_found_widget.dart";
 
@@ -22,7 +23,7 @@ class BureauContactNumberView extends StatelessWidget {
       backgroundColor: context.getColor(AppColor.primary_background_white),
       appBar: AppBarFullScreenWidget(
         titleWidget: Text(
-          kBureauContactTitle,
+          context.allocatedAccountLocalization.bureauContactDetailsText,
           style: Theme.of(context).textTheme.titleMedium,
         ),
         centerTitle: false,

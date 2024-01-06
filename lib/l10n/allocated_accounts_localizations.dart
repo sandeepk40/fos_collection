@@ -211,12 +211,6 @@ abstract class AllocatedAccountLocalizations {
   /// **'Bureau History'**
   String get bureauHistoryLabelText;
 
-  /// No description provided for @failureText.
-  ///
-  /// In en, this message translates to:
-  /// **'Something went wrong !...'**
-  String get failureText;
-
   /// No description provided for @lineOfBusinessText.
   ///
   /// In en, this message translates to:
@@ -384,12 +378,6 @@ abstract class AllocatedAccountLocalizations {
   /// In en, this message translates to:
   /// **'Repayment Schedule'**
   String get repaymentScheduleTitleText;
-
-  /// No description provided for @backButtonText.
-  ///
-  /// In en, this message translates to:
-  /// **'backButton'**
-  String get backButtonText;
 
   /// No description provided for @offUsLastPaymentDateText.
   ///
@@ -1225,12 +1213,6 @@ abstract class AllocatedAccountLocalizations {
   /// **'found for'**
   String get allocatedAccountSearchResultText2Text;
 
-  /// No description provided for @sortByTextText.
-  ///
-  /// In en, this message translates to:
-  /// **'sortBy'**
-  String get sortByTextText;
-
   /// No description provided for @frequencyTextText.
   ///
   /// In en, this message translates to:
@@ -1267,12 +1249,6 @@ abstract class AllocatedAccountLocalizations {
   /// **'Add address'**
   String get addAddressText;
 
-  /// No description provided for @raiseATicketText.
-  ///
-  /// In en, this message translates to:
-  /// **'Raise a Ticket'**
-  String get raiseATicketText;
-
   /// No description provided for @callSuccessfullyPlacedText.
   ///
   /// In en, this message translates to:
@@ -1291,17 +1267,11 @@ abstract class AllocatedAccountLocalizations {
   /// **'SOA'**
   String get soaText;
 
-  /// No description provided for @clusterIDText.
+  /// No description provided for @clusterIdTotalAccountsText.
   ///
   /// In en, this message translates to:
   /// **'Cluster ID (Total # of Accounts)'**
-  String get clusterIDText;
-
-  /// No description provided for @receiptNumberText.
-  ///
-  /// In en, this message translates to:
-  /// **'Receipt no.'**
-  String get receiptNumberText;
+  String get clusterIdTotalAccountsText;
 
   /// No description provided for @amountText.
   ///
@@ -1309,23 +1279,11 @@ abstract class AllocatedAccountLocalizations {
   /// **'Amount'**
   String get amountText;
 
-  /// No description provided for @modeText.
-  ///
-  /// In en, this message translates to:
-  /// **'Mode'**
-  String get modeText;
-
   /// No description provided for @clearAllText.
   ///
   /// In en, this message translates to:
   /// **'Clear all'**
   String get clearAllText;
-
-  /// No description provided for @searchIconText.
-  ///
-  /// In en, this message translates to:
-  /// **'searchIcon'**
-  String get searchIconText;
 
   /// No description provided for @currentlyYouAreInOfflineModeText.
   ///
@@ -1333,11 +1291,23 @@ abstract class AllocatedAccountLocalizations {
   /// **'Currently you are in an Offline Mode.'**
   String get currentlyYouAreInOfflineModeText;
 
-  /// No description provided for @lastSyncOnText.
+  /// No description provided for @callInProgressText.
   ///
   /// In en, this message translates to:
-  /// **'Last Sync on'**
-  String get lastSyncOnText;
+  /// **'Call In Progress'**
+  String get callInProgressText;
+
+  /// No description provided for @printReceiptText.
+  ///
+  /// In en, this message translates to:
+  /// **'Print receipt'**
+  String get printReceiptText;
+
+  /// No description provided for @resendReceiptText.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend receipt'**
+  String get resendReceiptText;
 }
 
 class _AllocatedAccountLocalizationsDelegate extends LocalizationsDelegate<AllocatedAccountLocalizations> {

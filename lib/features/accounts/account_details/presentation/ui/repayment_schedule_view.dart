@@ -5,6 +5,7 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:flutter/material.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/secure_screen_helper.dart";
 import "components/table_widget.dart" as tableWidget;
 import "../../domain/entities/loan_details_entity.dart";
@@ -39,7 +40,7 @@ class RepaymentScheduleViewState extends State<RepaymentScheduleView> {
       backgroundColor: context.getColor(AppColor.primary_background_white),
       appBar: AppBarFullScreenWidget(
         titleWidget: Text(
-          kRepaymentScheduleTitle,
+          context.allocatedAccountLocalization.repaymentScheduleTitleText,
           style: Theme.of(context).textTheme.titleMedium,
         ),
         centerTitle: false,

@@ -33,7 +33,7 @@ CallStatusDetailsResponseModel _$CallStatusDetailsResponseModelFromJson(
     CallStatusDetailsResponseModel(
       message: json['message'] as String?,
       status: json['status'] as String?,
-      callId: json['callId'] as String?,
+      call_id: json['call_id'] as String?,
     );
 
 Map<String, dynamic> _$CallStatusDetailsResponseModelToJson(
@@ -41,5 +41,5 @@ Map<String, dynamic> _$CallStatusDetailsResponseModelToJson(
     <String, dynamic>{
       'message': instance.message,
       'status': instance.status,
-      'callId': instance.callId,
+      'call_id': instance.call_id,
     };

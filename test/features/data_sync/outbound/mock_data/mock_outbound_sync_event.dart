@@ -74,7 +74,7 @@ RecordPtpEntity createSampleRecordPtpEntity({
       DispositionDataOfflineModelEntity(disposition, dispositionCode, []);
   recordPtpEntity.selectSubDispositionEntity =
       SubDispositionDataOfflineModelEntity(
-          subDisposition, subDispositionCode, "", 0, false, false);
+          subDisposition, subDispositionCode, "", 0, false, false, false);
   recordPtpEntity.amount = 10;
   recordPtpEntity.date = DateTime(2024, 12, 21);
   recordPtpEntity.time = "11:00 AM";

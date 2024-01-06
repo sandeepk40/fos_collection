@@ -1,5 +1,6 @@
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/supervisor_visit_widget.dart";
 import "../../../domain/entities/record_ptp_enums.dart";
 import "add_comment_widget.dart";
 import "../../../../../common/components/contact_address_widget.dart";
@@ -102,7 +103,24 @@ class PTPWidgetList extends StatelessWidget {
           );
           break;
         case PTPMoMFields.superVisorVisit:
-          //widgetList.add(SuperVisorVisitWidget(state: state));
+          if (state.recordPtpEntity?.isOffline ?? false) {
+            if (state.recordPtpEntity?.selectSubDispositionEntity
+                    ?.enableSupervisorFlag ==
+                true) {
+              widgetList.add(SuperVisorVisitWidget(
+                  selectedSupervisorVisitStatus:
+                      state.recordPtpEntity?.selectedSupervisorVisitStatus));
+            }
+          } else {
+            if (state.recordPtpEntity?.superVisorVisitStatus == true &&
+                state.recordPtpEntity?.selectSubDispositionEntity
+                        ?.enableSupervisorFlag ==
+                    true) {
+              widgetList.add(SuperVisorVisitWidget(
+                  selectedSupervisorVisitStatus:
+                      state.recordPtpEntity?.selectedSupervisorVisitStatus));
+            }
+          }
           break;
         case PTPMoMFields.haveYouSeenInsuranceClaimForm:
           widgetList.add(HaveYouSeenInsuranceClaimFormWidget(

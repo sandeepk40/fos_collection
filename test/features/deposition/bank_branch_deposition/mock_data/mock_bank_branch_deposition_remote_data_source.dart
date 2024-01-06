@@ -1,12 +1,20 @@
 import "dart:convert";
 
+import "package:database/master/master_database_connector.dart";
 import "package:database/master/tables/bank_master.dart";
+import "package:flutter/material.dart";
+import "package:fos_collection/core/constants/app_constants.dart";
+import "package:fos_collection/core/utils/common_utils.dart";
+import "package:fos_collection/features/deposition/bank_branch_deposition/data/datasource/remote/bank_branch_deposition_api.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/data/model/bank_branch_deposition_response_model.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/data/model/user_mapped_bank_response_model.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/domain/entities/mapped_bank_detail_entity.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/presentation/bloc/bank_branch_deposition_bloc.dart";
+import "package:fos_collection/features/deposition/bank_branch_deposition/presentation/ui/bank_branch_deposition_actions.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
+import "package:geolocator/geolocator.dart";
+import "package:mocktail/mocktail.dart";
 
 final mappedBankSuccessResponse = json.decode(
     '{"status": "success", "data":[{"branchName": "SBI-AMRAVATI-CURR. 01000005997", "branchKey": 1124,"tcCode": "SBA"},{"branchName": "SBI-AKOLA-C/A-01000005046","branchKey": 1214,"tcCode": "SAK"},{"branchName": "SBI-CHANDRAPUR-C A-01000050386","branchKey": 1703,"tcCode": "SDP"},{"branchName": "SCB-NAGPUR-CMS-OBC","branchKey": 1602,"tcCode": "SNP"},{"branchName": "UBI-NAGPUR-CA-2401010035088","branchKey": 1802,"tcCode": "UNP"}]}');
@@ -50,11 +58,6 @@ BankBranchDepositionEntity bankBranchDepositionEntity =
   payInSlipAmount: 50000,
   latitude: "37.00043",
   longitude: "-172.4372",
-  placeOfDepositType: PlaceOfDepositType.bank,
-  selectedBankDetail: MappedBankDetailEntity(
-      branchName: "SBI-AMRAVATI-CURR. 01000005997",
-      branchKey: 1124,
-      tcCode: "SBA"),
   receiptDetails: [
     ReceiptDataEntity(
       accountType: "FINNONE",
@@ -76,3 +79,79 @@ BankBranchDepositionResponseModel bankBranchDepositionResponseModel =
     BankBranchDepositionResponseModel.fromJson(submitPISSuccessResponse);
 BankBranchDepositionResponseModel bankBranchDepositionFailureResponseModel =
     BankBranchDepositionResponseModel.fromJson(submitPISFailureResponse);
+
+class MockBankBranchDepositionSuccessApi extends Mock
+    implements BankBranchDepositionApi {
+  @override
+  Future<BankBranchDepositionResponseModel> submitBankBranchDeposition(
+      {required Map<String, dynamic> requestValues}) {
+    return Future.value(bankBranchDepositionResponseModel);
+  }
+
+  @override
+  Future<UserMappedBankResponseModel> getBankListMappedToUser() {
+    return Future.value(userMappedBankResponseModel);
+  }
+}
+
+class MockBankBranchDepositionFailureApi extends Mock
+    implements BankBranchDepositionApi {
+  @override
+  Future<BankBranchDepositionResponseModel> submitBankBranchDeposition(
+      {required Map<String, dynamic> requestValues}) {
+    return Future.value(bankBranchDepositionFailureResponseModel);
+  }
+
+  @override
+  Future<UserMappedBankResponseModel> getBankListMappedToUser() {
+    return Future.value(userMappedBankFailureResponseModel);
+  }
+}
+
+class MockMasterDatabaseConnector extends Mock
+    implements MasterDatabaseConnector {
+  MockMasterDatabaseConnector(int databaseSchemaVersion);
+
+  @override
+  List<BankMasterDB> queryBankBranchAndCodeListInMaster(
+      {required String searchString}) {
+    return listBankMasterDB;
+  }
+}
+
+final position = Position(
+    longitude: -122.406417,
+    latitude: 37.785834,
+    timestamp: null,
+    accuracy: 0.0,
+    altitude: 0.0,
+    altitudeAccuracy: 0.0,
+    heading: 0.0,
+    headingAccuracy: 0.0,
+    speed: 0.0,
+    speedAccuracy: 0.0);
+
+class MockBankBranchDepositionActions extends Mock
+    implements BankBranchDepositionActions {
+  @override
+  Future<void> onHelpDeskKebabMenuTap() async {
+    collectionGlobalNavigatorKey.currentState?.push(raiseATicketScreen);
+  }
+
+  @override
+  Future<void> onCloseOrOkButtonTapFromCustomDialog(
+      BuildContext context) async {
+    collectionGlobalNavigatorKey.currentState?.pop();
+    collectionGlobalNavigatorKey.currentState
+        ?.pushAndRemoveUntil(viewPayInSlipScreen, (route) => true);
+  }
+
+  @override
+  void onBackButtonTap() {
+    collectionGlobalNavigatorKey.currentState?.pop();
+  }
+}
+
+// "Fake" routes used to verify the right route was pushed
+final raiseATicketScreen = MaterialPageRoute(builder: (_) => Container());
+final viewPayInSlipScreen = MaterialPageRoute(builder: (_) => Container());

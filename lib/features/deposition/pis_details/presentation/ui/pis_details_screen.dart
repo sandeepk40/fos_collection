@@ -19,7 +19,6 @@ import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
-import "../../../bank_branch_deposition/presentation/bloc/bank_branch_deposition_bloc.dart";
 import "../../../bank_branch_deposition/presentation/ui/bank_branch_deposition_screen.dart";
 import "../../../common/components/deposition_card_widget.dart";
 import "../../../view_pay_in_slip/domain/entities/view_pay_in_slip_entity.dart";

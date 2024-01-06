@@ -9,6 +9,7 @@ import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/number_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/date_time_helper.dart";
+import "../../../../../core/utils/network_helper.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../accounts/account_details/data/datasource/remote/account_details_api.dart";
 import "../../../../accounts/account_details/data/model/account_details_request_model.dart";
@@ -27,6 +28,8 @@ import "../../../../data_sync/inbound/data/repository_impl/record_ptp_master_dat
 import "../../../../data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "../../../../data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "../../../../data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
+import "../../data/datasource/remote/undeposited_payments_api.dart";
+import "../../data/repository_impl/undeposited_payments_repository_impl.dart";
 import "../../domain/entities/record_ptp_enums.dart";
 import "package:image_picker/image_picker.dart";
 import "package:network/repository/models/result.dart";
@@ -36,7 +39,9 @@ import "../../data/datasource/remote/record_ptp_api.dart";
 import "../../data/model/record_ptp_response_model.dart";
 import "../../data/repository_impl/record_ptp_repository_impl.dart";
 import "../../domain/entities/record_ptp_entity.dart";
+import "../../domain/entities/undeposited_payments_entity.dart";
 import "../../domain/repositories/record_ptp_repository.dart";
+import "../../domain/repositories/undeposited_payments_repository.dart";
 
 part "record_ptp_event.dart";
 
@@ -73,7 +78,9 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   late PTPMOMMasterDataRepository masterDataRepository;
   late AllocatedAccountsRepository allocatedAccountsRepository;
   late AccountDetailsRepository accountDetailsRepository;
+  late UnDepositedPaymentsRepository unDepositedPaymentsRepository;
   RecordPtpEntity recordPtpMomEntity = RecordPtpEntity();
+  List<UnDepositedPaymentsEntity> unDepositedPaymentsListEntity = [];
   PtpMomFieldError? fieldError;
   int counter = 0;
 
@@ -82,6 +89,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     PTPMOMMasterDataRepository? masterDataRepositoryObj,
     AllocatedAccountsRepository? allocatedAccountsRepository,
     AccountDetailsRepository? accountDetailsRepository,
+    UnDepositedPaymentsRepository? unDepositedPaymentsRepository,
   }) : super(RecordPtpDataState()) {
     this.allocatedAccountsRepository = allocatedAccountsRepository ??
         AllocatedAccountsRepositoryImpl(
@@ -101,6 +109,13 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             networkInfo: NetworkConnectivityInfo(),
             accountDetailsApi:
                 AccountDetailsApi(CollectionNetworkClient().dio));
+    this.unDepositedPaymentsRepository = unDepositedPaymentsRepository ??
+        UnDepositedPaymentsRepositoryImpl(
+            networkInfo: NetworkConnectivityInfo(),
+            // unDepositedPaymentsApi:
+            //     UnDepositedPaymentsApi(CollectionNetworkClient().dio));
+            unDepositedPaymentsApi:
+                UnDepositedPaymentsApi(DioHelper.getDioClientMockoon()));
     on<RecordPtpMasterDataEvent>(_getMasterData);
     on<RecordPtpFieldChangeEvent>(_getFieldChange);
     on<RecordPtpFieldSubmitEvent>(_submitButtonClicked);
@@ -433,6 +448,35 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   FutureOr<void> _collectPaymentProceed(
       RecordPtpCollectPaymentProceedEvent event,
+      Emitter<RecordPtpDataState> emit) async {
+    emit(state.copyWith(showLoader: true));
+    //Calling UnDepositedPayments Api
+    final Result<List<UnDepositedPaymentsEntity>> result =
+        await unDepositedPaymentsRepository.fetchUnDepositedPayments();
+    if (result is Success<List<UnDepositedPaymentsEntity>>) {
+      unDepositedPaymentsListEntity = result.data;
+      emit(state.copyWith(
+        showLoader: false,
+      ));
+      if (unDepositedPaymentsListEntity.isNotEmpty) {
+        String errMsg = _getRestrictionMsg(unDepositedPaymentsListEntity);
+        if (errMsg.isNotEmpty) {
+          emit(state.copyWith(
+              unDepositedPaymentsErrMsg: errMsg,
+              isUnDepositedPayments: true,
+              unDepositedPaymentsListEntity: unDepositedPaymentsListEntity));
+        } else {
+          await _navigateToCollectPayment(emit);
+        }
+      } else {
+        await _navigateToCollectPayment(emit);
+      }
+    } else if (result is Fail) {
+      handleRecordPtpMomFailure(emit, result as Fail);
+    }
+  }
+
+  Future<void> _navigateToCollectPayment(
       Emitter<RecordPtpDataState> emit) async {
     if (await recordPtpMomRepository.checkOnline() == false &&
         recordPtpMomEntity.selectDispositionEntity?.name == kCollectPayment &&
@@ -938,6 +982,56 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       fieldError: fieldError,
       showLoader: isShowLoader,
     );
+  }
+
+  String _getRestrictionMsg(
+      List<UnDepositedPaymentsEntity> unDepositedPaymentsListEntity) {
+    List<UnDepositedPaymentsEntity> cashUnDepositedPayments = [];
+    List<UnDepositedPaymentsEntity> chequeDdUnDepositedPayments = [];
+    DateTime? cashOldestReceiptDate;
+    DateTime? chequeDdOldestReceiptDate;
+    bool showCashErrMsg = false;
+    bool showChequeDdErrMsg = false;
+
+    cashUnDepositedPayments = unDepositedPaymentsListEntity
+        .where((element) =>
+            element.paymentMode?.toLowerCase() == kCash.toLowerCase())
+        .toList();
+    chequeDdUnDepositedPayments = unDepositedPaymentsListEntity
+        .where((element) =>
+            element.paymentMode?.toLowerCase() == kDd.toLowerCase() ||
+            element.paymentMode?.toLowerCase() == kCheque.toLowerCase())
+        .toList();
+    if (cashUnDepositedPayments.isNotEmpty) {
+      cashOldestReceiptDate = DateTime.parse(cashUnDepositedPayments
+          .map((e) => e.receiptDate ?? "")
+          .reduce(
+              (current, next) => current.compareTo(next) < 0 ? current : next));
+    }
+    if (chequeDdUnDepositedPayments.isNotEmpty) {
+      chequeDdOldestReceiptDate = DateTime.parse(chequeDdUnDepositedPayments
+          .map((e) => e.receiptDate ?? "")
+          .reduce(
+              (current, next) => current.compareTo(next) < 0 ? current : next));
+    }
+    if (cashOldestReceiptDate != null &&
+        cashOldestReceiptDate.difference(DateTime.now()).inDays.abs() >
+            PtpConfig.kCashDueDayMaxLimit) {
+      showCashErrMsg = true;
+    }
+    if (chequeDdOldestReceiptDate != null &&
+        chequeDdOldestReceiptDate.difference(DateTime.now()).inDays.abs() >
+            PtpConfig.kChequeDdDueDayMaxLimit) {
+      showChequeDdErrMsg = true;
+    }
+    if (showCashErrMsg && showChequeDdErrMsg) {
+      return PtpConfig.kDueDayErrorMessage;
+    } else if (showCashErrMsg) {
+      return PtpConfig.kCashDueDayErrorMessage;
+    } else if (showChequeDdErrMsg) {
+      return PtpConfig.kChequeDdDueDayErrorMessage;
+    }
+    return "";
   }
 }
 

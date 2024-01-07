@@ -1,5 +1,6 @@
 import "package:realm/realm.dart";
 
+part "user_info_data_db.g.dart";
 @RealmModel()
 class _UserInfoDataDB {
   @PrimaryKey()

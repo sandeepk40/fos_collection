@@ -46,29 +46,19 @@ extension UserTypeExtension on UserType {
   String get userStatus {
     switch (this) {
       case UserType.bau:
-        return kBusinessCollection;
       case UserType.bcv:
-        return kBusinessCollection;
       case UserType.bfe:
-        return kBusinessCollection;
       case UserType.blm:
-        return kBusinessCollection;
       case UserType.bre:
-        return kBusinessCollection;
       case UserType.bso:
-        return kBusinessCollection;
-      case UserType.csb:
-        return kCollectionOnly;
-      case UserType.chb:
-        return kCollectionOnly;
-      case UserType.cnp:
-        return kCollectionOnly;
-      case UserType.cbd:
-        return kCollectionOnly;
       case UserType.bdm:
         return kBusinessCollection;
+      case UserType.csb:
+      case UserType.chb:
+      case UserType.cnp:
+      case UserType.cbd:
+        return kCollectionOnly;
       case UserType.bpl:
-        return kNoAccess;
       case UserType.b2w:
         return kNoAccess;
       default:

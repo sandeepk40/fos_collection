@@ -79,3 +79,21 @@ class UserDataEntity with EquatableMixin {
         verticalCode
       ];
 }
+enum UserType {
+  bau,
+  bcv,
+  bfe,
+  blm,
+  bre,
+  bso,
+  csb,
+  chb,
+  cnp,
+  cbd,
+  bdm,
+  bpl,
+  b2w
+}
+enum UserRoles{
+  businessCollections,collections,noAccess,none
+}

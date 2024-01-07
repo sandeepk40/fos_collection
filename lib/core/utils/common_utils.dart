@@ -5,6 +5,7 @@ import "dart:typed_data";
 import "package:flutter/material.dart";
 import "package:geolocator/geolocator.dart";
 import "../../features/accounts/allocated_accounts/allocated_accounts_constants.dart";
+import "../../features/common/user/domain/entities/user_info_entity.dart";
 import "date_time_helper.dart";
 import "package:storage/storage_manager.dart";
 

@@ -432,9 +432,9 @@ class AllocatedAccountsBloc
             .toList();
         if (subCategory?.isNotEmpty ?? false) {
           var options = Uri.encodeComponent(subCategory!.join(", "));
-          selectedFilterData[category.type] = options;
+          selectedFilterData[category.type.toLowerCase()] = options;
         } else {
-          selectedFilterData[category.type] = null;
+          selectedFilterData[category.type.toLowerCase()] = null;
         }
       }
     }

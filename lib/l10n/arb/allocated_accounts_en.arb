@@ -201,6 +201,7 @@
   "currentlyYouAreInOfflineModeText":"Currently you are in an Offline Mode.",
   "callInProgressText":"Call In Progress",
   "printReceiptText":"Print receipt",
-  "resendReceiptText":"Resend receipt"
+  "resendReceiptText":"Resend receipt",
+  "bdDateText": "BD Date"
 
 }

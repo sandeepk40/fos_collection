@@ -612,4 +612,7 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
 
   @override
   String get resendReceiptText => 'Resend receipt';
+
+  @override
+  String get bdDateText => 'BD Date';
 }

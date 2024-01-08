@@ -15,11 +15,11 @@ import "../../../../../core/collection_enums.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
-import "../../../bank_branch_deposition/presentation/bloc/bank_branch_deposition_bloc.dart";
 import "../../../bank_branch_deposition/presentation/ui/bank_branch_deposition_screen.dart";
 import "../../../common/components/deposition_card_widget.dart";
 import "../../../view_pay_in_slip/domain/entities/view_pay_in_slip_entity.dart";
@@ -57,7 +57,7 @@ class PISDetailsScreen extends StatelessWidget {
       body: BlocConsumer<PISDetailsBloc, PISDetailsState>(
         listener: (context, state) {
           if (state.pisDetailsState == PISDetailsStatus.failure) {
-            context.showSnackBarView(state.errorMessage ?? kFailedText);
+            context.showSnackBarView(state.errorMessage ??  context.collectionCommonLocalization.failureText);
           }
         },
         buildWhen: (preState, currentState) {
@@ -325,7 +325,7 @@ class PISDetailsScreen extends StatelessWidget {
           } else {
             return Center(
               child: Text(
-                kFailedText,
+                context.collectionCommonLocalization.failureText,
                 style: TextStyle(
                     color: context.getColor(
                       AppColor.primary_disabled_grey,

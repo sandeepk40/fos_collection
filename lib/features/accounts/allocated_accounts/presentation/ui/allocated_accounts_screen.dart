@@ -129,7 +129,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
         AllocatedAccountsWithFilterDataState>(listener: (context, state) {
       if (state.status == AllocatedAccountsStatus.failure ||
           state.status == AllocatedAccountsStatus.callFailure) {
-        context.showSnackBarView(state.message ?? kFailedText);
+        context.showSnackBarView(state.message ??  context.collectionCommonLocalization.failureText);
       } else if (state.status == AllocatedAccountsStatus.noDataFound) {
         context.showSnackBarView(state.message.toString());
       } else if (state.status ==
@@ -178,7 +178,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                     searchTextMaxLength:
                         AllocatedAccountsConstants.kMaxLength15,
                     searchFieldHintText:
-                        AllocatedAccountsConstants.kSearchFieldHintText,
+                        context.allocatedAccountLocalization.searchFieldHintTextText,
                     searchRegXText: AllocatedAccountsConstants.kSearchRegXText,
                     onClickSearchIcon: (searchText) {
                       context

@@ -13,6 +13,7 @@ import "../../../../../core/components/no_data_found_widget.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_route.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
@@ -85,7 +86,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
       body: BlocConsumer<DepositionBloc, DepositionDataState>(
         listener: (context, state) {
           if (state.depositionState == DepositionStatus.failure) {
-            context.showSnackBarView(state.errorMessage ?? kFailedText);
+            context.showSnackBarView(state.errorMessage ??  context.collectionCommonLocalization.failureText);
           }
           if (state.depositionState ==
               DepositionStatus.createPayInSlipSuccess) {
@@ -316,7 +317,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
           } else {
             return Center(
               child: Text(
-                kFailedText,
+                context.collectionCommonLocalization.failureText,
                 style: TextStyle(
                     color: context.getColor(
                       AppColor.primary_disabled_grey,

@@ -2,8 +2,8 @@
 const String kLacs = "lacs";
 
 //Account Details constants
+//customer_details entity
 const String kCall = "Call";
-const String kBoth = "Both";
 const String kWhatsapp = "WhatsApp";
 const String kSms = "SMS";
 const String kLocation = "Location";
@@ -14,6 +14,7 @@ const String kPaymentLink = "Payment\nlink";
 const String kBorrowerTitle = "Basic Profile";
 const String kCoBorrowerTitle = "CoBorrower";
 const String kGuarantorTitle = "Guarantor";
+//account_details_entity
 const String kBorrowerLabel = "Borrower/Co-Borrower/Guarantor";
 const String kLoanDetailsLabel = "Loan Details";
 const String kVehicleDetailsLabel = "Vehicle/Collateral Details";
@@ -22,8 +23,8 @@ const String kLegalHistoryLabel = "Legal History";
 const String kPaymentHistoryLabel = "Payment History";
 const String kLocationHistoryLabel = "Location History";
 const String kBureauHistoryLabel = "Bureau History";
-const String kFailedText = "Something went wrong !...";
-const String kNoDataFound = "No Data Found!";
+//TODO: Remove this string from bloc and repository_impl
+ const String kFailedText = "Something went wrong !...";
 const String kRecordPtpMomTitle = "Record PTP/MOM";
 const String kSelectPTPDate = "Select PTP date";
 const String kSelectFollowUpDate = "Select follow up date";

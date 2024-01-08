@@ -1,9 +1,8 @@
-import "dart:developer";
 
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
-import "../../../../../core/constants/allocated_accounts_widget_keys.dart";
+import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_colors.dart";
@@ -16,7 +15,6 @@ import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:image_picker/image_picker.dart";
-import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_route.dart";
 import "../../../../../core/constants/app_strings.dart";
@@ -124,7 +122,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
             // TODO: implement listener
             if (state.depositionState ==
                 BankBranchDepositionStateStatus.failure) {
-              context.showSnackBarView(state.errorMessage ?? kFailedText);
+              context.showSnackBarView(state.errorMessage ??  context.collectionCommonLocalization.failureText);
             } else if (state.depositionState ==
                 BankBranchDepositionStateStatus.submitDepositionSuccess) {
               showDialog(

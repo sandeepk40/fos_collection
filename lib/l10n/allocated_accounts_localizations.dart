@@ -1308,6 +1308,12 @@ abstract class AllocatedAccountLocalizations {
   /// In en, this message translates to:
   /// **'Resend receipt'**
   String get resendReceiptText;
+
+  /// No description provided for @bdDateText.
+  ///
+  /// In en, this message translates to:
+  /// **'BD Date'**
+  String get bdDateText;
 }
 
 class _AllocatedAccountLocalizationsDelegate extends LocalizationsDelegate<AllocatedAccountLocalizations> {

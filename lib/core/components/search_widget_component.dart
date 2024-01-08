@@ -8,6 +8,7 @@ import "package:flutter/services.dart";
 
 import "../../features/accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../constants/app_constants.dart";
+import "../extensions/collection_localization_extension.dart";
 
 class SearchWidgetComponent extends StatefulWidget {
   final Function(String? searchText)? onClickSearchIcon;
@@ -83,8 +84,7 @@ class _SearchWidgetState extends State<SearchWidgetComponent> {
                               ],
                               decoration: InputDecoration(
                                   counterText: "",
-                                  hintText: AllocatedAccountsConstants
-                                      .kSearchFieldHintText,
+                                  hintText: context.allocatedAccountLocalization.searchFieldHintTextText,
                                   border: InputBorder.none),
                             ),
                           ),

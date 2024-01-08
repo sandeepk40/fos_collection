@@ -13,6 +13,7 @@ import "../../../../../core/components/no_data_found_widget.dart";
 import "../../../../../core/components/search_widget.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../accounts/account_details/presentation/ui/accounts_details_screen.dart";
 import "../../../../accounts/allocated_accounts/allocated_accounts_constants.dart";
@@ -93,12 +94,12 @@ class HomeScreenSearch extends StatelessWidget {
                       child: Text.rich(
                         TextSpan(
                           text:
-                              "${state.listAccounts.length} ${AllocatedAccountsConstants.AllocatedAccountSearchResultText1}",
+                              "${state.listAccounts.length} ${context.allocatedAccountLocalization.allocatedAccountSearchResultText1Text}",
                           style: Theme.of(context).textTheme.bodyLarge,
                           children: <InlineSpan>[
                             TextSpan(
                               text:
-                                  "${AllocatedAccountsConstants.AllocatedAccountSearchResultText2} ${state.searchText}",
+                                  "${context.allocatedAccountLocalization.allocatedAccountSearchResultText2Text} ${state.searchText}",
                               style: Theme.of(context).textTheme.bodyLarge,
                             ),
                           ],
@@ -125,7 +126,7 @@ class HomeScreenSearch extends StatelessWidget {
   Widget showSearchWidget(BuildContext context) {
     return SearchWidget(
       searchTextMaxLength: AllocatedAccountsConstants.kMaxLength15,
-      searchFieldHintText: AllocatedAccountsConstants.kSearchFieldHintText,
+      searchFieldHintText: context.allocatedAccountLocalization.searchFieldHintTextText,
       searchRegXText: AllocatedAccountsConstants.kSearchRegXText,
       onClickSearchIcon: (searchText) {
         context

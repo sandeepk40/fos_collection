@@ -15,6 +15,7 @@ import "package:localization/localization.dart";
 
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
+import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/extensions/context_extensions.dart";
 import "../../../disposition/record_ptp/presentation/ui/components/image_capture_component.dart";
 import "../../../disposition/record_ptp/presentation/ui/components/textarea_with_character_count.dart";
@@ -252,7 +253,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                 return Positioned.fill(
                   child: Center(
                     child: Text(
-                      kFailedText,
+                      context.collectionCommonLocalization.failureText,
                       style: TextStyle(
                           color: context.getColor(
                             AppColor.primary_disabled_grey,

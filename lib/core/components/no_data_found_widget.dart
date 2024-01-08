@@ -15,9 +15,6 @@ class NoDataFoundWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final noRecFoundMsg = (searchText != null && searchText!.isNotEmpty)
-        ? "${AllocatedAccountsConstants.kNoResultFound} $searchText"
-        : "${AllocatedAccountsConstants.kNoRecordFound}";
     return Center(
       key: AllocatedAccountsWidgetKeys.noDataFoundKey,
       child: Column(
@@ -41,7 +38,7 @@ class NoDataFoundWidget extends StatelessWidget {
                 children: <InlineSpan>[
                   if (searchText?.isNotEmpty ?? false) ...[
                     TextSpan(
-                      text: " '${searchText}'",
+                      text: " '$searchText'",
                       style: AppFonts.georamaSemiBold16,
                     ),
                   ],

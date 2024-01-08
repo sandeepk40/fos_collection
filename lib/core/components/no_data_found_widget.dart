@@ -3,7 +3,6 @@ import "package:dls/assets/app_asset_context_extension.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
-import "../constants/app_strings.dart";
 
 import "../constants/allocated_accounts_widget_keys.dart";
 import "../extensions/collection_localization_extension.dart";

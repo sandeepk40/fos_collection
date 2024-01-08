@@ -18,6 +18,8 @@ import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../common/soa/component/bloc/soa_bloc.dart";
+import "../../../../deposition/unbatched_deposition/presentation/bloc/deposition_bloc.dart";
+import "../../../../deposition/unbatched_deposition/presentation/ui/unbatched_deposition_screen.dart";
 import "../../../../payment/presentation/bloc/collect_payment_bloc.dart";
 import "../../../../payment/presentation/ui/collect_payment_screen.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
@@ -117,6 +119,54 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                   child: CollectPaymentScreen(),
                 ),
               ),
+            );
+          }
+          if (state.isUnDepositedPayments == true &&
+              state.unDepositedPaymentsErrMsg != null &&
+              state.unDepositedPaymentsErrMsg!.isNotEmpty) {
+            showDialog(
+              context: collectionGlobalNavigatorKey.currentContext!,
+              barrierDismissible: true, //TODO: change it to false
+              builder: (context) {
+                return CustomDialogBoxWidget(
+                  title: kDepositRestrictMsg,
+                  primaryButtonTitle: kDepositNow,
+                  image: AppAsset.document_failed,
+                  isCloseButtonVisible: true,
+                  onCloseButtonClick: () {
+                    Navigator.pop(context);
+                    //TODO: ask about bottom navigation
+                    collectionGlobalNavigatorKey.currentState
+                        ?.push(MaterialPageRoute(builder: (context) {
+                      return BlocProvider(
+                        create: (context) => DepositionBloc()
+                          ..add(GetDepositionUnBatchedPaymentsEvent()),
+                        child: UnBatchedDepositionScreen(),
+                      );
+                    }));
+                  },
+                  onPrimaryButtonClick: () {
+                    Navigator.pop(context);
+                    //TODO: ask about bottom navigation
+                    collectionGlobalNavigatorKey.currentState
+                        ?.push(MaterialPageRoute(builder: (context) {
+                      return BlocProvider(
+                        create: (context) => DepositionBloc()
+                          ..add(GetDepositionUnBatchedPaymentsEvent()),
+                        child: UnBatchedDepositionScreen(),
+                      );
+                    }));
+                  },
+                  subTitle: RichText(
+                    textAlign: TextAlign.center,
+                    text: TextSpan(
+                        text: state.unDepositedPaymentsErrMsg,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            fontSize: Constants.kSize14,
+                            color: context.getColor(AppColor.primary_black))),
+                  ),
+                );
+              },
             );
           }
         },

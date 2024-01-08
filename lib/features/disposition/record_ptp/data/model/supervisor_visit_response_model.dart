@@ -8,7 +8,7 @@ class SuperVisorVisitResponseModel {
   late String? status;
 
   @JsonKey(name: "data")
-  late bool? data;
+  late String? data;
 
   @JsonKey(name: "errorCode", defaultValue: "")
   late String? errorCode;

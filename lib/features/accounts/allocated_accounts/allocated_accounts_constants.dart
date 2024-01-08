@@ -34,7 +34,7 @@ class AllocatedAccountsConstants {
   static const String kMenuIconLabel = "menuIcon";
   static const String kLastSyncOn = "Last Sync on :";
   static const String kCurrentlyYouAreOffline =
-      "Currently you are in an Offline Mode.";
+      "Currently you're in an offline mode.";
   static const String kSearchFieldHintText = "Search using HPA & Vehicle no.";
   static const String kSearchRegXText = "[0-9a-zA-Z]";
   static const String kAlphaNumericRegXText = "[0-9a-zA-Z ]";

@@ -9,15 +9,6 @@ class DispositionConfig {
 class PtpConfig {
   static const String viewSOASuccessFileName = "Success.html";
   static const String viewSOAContractNotExist = "ContractNotExist.html";
-  static const int kCashDueDayMaxLimit = 2;
-  static const int kChequeDdDueDayMaxLimit = 4;
-  static const String kDepositRestrictMsg =
-      "Please complete\ndeposition to proceed";
-
-  static const String kCashDueDayErrorMessage =
-      'Since cash was not deposited within $kCashDueDayMaxLimit days, the "Collect Payment" functionality is blocked.';
-  static const String kChequeDdDueDayErrorMessage =
-      'Since Cheques/DDs were not deposited within $kChequeDdDueDayMaxLimit days, the "Collect Payment" functionality is blocked.';
-  static const String kDueDayErrorMessage =
-      'Since Cash/Cheque/DD was not deposited within $kCashDueDayMaxLimit days, the "Collect Payment" functionality is blocked.';
+  static const int cashDueDayMaxLimit = 2;
+  static const int chequeDdDueDayMaxLimit = 4;
 }

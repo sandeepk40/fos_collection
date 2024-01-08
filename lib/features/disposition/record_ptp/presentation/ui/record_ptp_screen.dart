@@ -18,7 +18,6 @@ import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/utils/common_utils.dart";
-import "../../../../common/ptp_disposition_constants.dart";
 import "../../../../common/soa/component/bloc/soa_bloc.dart";
 import "../../../../deposition/unbatched_deposition/presentation/bloc/deposition_bloc.dart";
 import "../../../../deposition/unbatched_deposition/presentation/ui/unbatched_deposition_screen.dart";
@@ -131,7 +130,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
               barrierDismissible: true, //TODO: change it to false
               builder: (context) {
                 return CustomDialogBoxWidget(
-                  title: PtpConfig.kDepositRestrictMsg,
+                  title: kDepositRestrictMsg,
                   primaryButtonTitle: kDepositNow,
                   image: AppAsset.document_failed,
                   isCloseButtonVisible: true,

@@ -3,7 +3,6 @@ import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
 import "../../../../../core/constants/app_strings.dart";
-import "../../../../../core/utils/network_helper.dart";
 import "../../../../../network/network_service.dart";
 import "../../domain/entities/undeposited_payments_entity.dart";
 import "../../domain/repositories/undeposited_payments_repository.dart";
@@ -16,9 +15,8 @@ class UnDepositedPaymentsRepositoryImpl extends UnDepositedPaymentsRepository {
 
   UnDepositedPaymentsRepositoryImpl(
       {required this.networkInfo,
-      UnDepositedPaymentsApi? unDepositedPaymentsApi}) {
-    _unDepositedPaymentsApi = unDepositedPaymentsApi ??
-        UnDepositedPaymentsApi(CollectionNetworkClient().dio);
+      required UnDepositedPaymentsApi unDepositedPaymentsApi}) {
+    _unDepositedPaymentsApi = unDepositedPaymentsApi;
   }
   @override
   Future<Result<List<UnDepositedPaymentsEntity>>>

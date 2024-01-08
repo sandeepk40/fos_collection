@@ -11,7 +11,6 @@ import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/number_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/date_time_helper.dart";
-import "../../../../../core/utils/network_helper.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../accounts/account_details/data/datasource/remote/account_details_api.dart";
 import "../../../../accounts/account_details/data/model/account_details_request_model.dart";
@@ -1009,6 +1008,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     DateTime? chequeDdOldestReceiptDate;
     bool showCashErrMsg = false;
     bool showChequeDdErrMsg = false;
+    String errorMessage = "";
 
     cashUnDepositedPayments = unDepositedPaymentsListEntity
         .where((element) =>
@@ -1033,22 +1033,22 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     }
     if (cashOldestReceiptDate != null &&
         cashOldestReceiptDate.difference(DateTime.now()).inDays.abs() >
-            PtpConfig.kCashDueDayMaxLimit) {
+            PtpConfig.cashDueDayMaxLimit) {
       showCashErrMsg = true;
     }
     if (chequeDdOldestReceiptDate != null &&
         chequeDdOldestReceiptDate.difference(DateTime.now()).inDays.abs() >
-            PtpConfig.kChequeDdDueDayMaxLimit) {
+            PtpConfig.chequeDdDueDayMaxLimit) {
       showChequeDdErrMsg = true;
     }
     if (showCashErrMsg && showChequeDdErrMsg) {
-      return PtpConfig.kDueDayErrorMessage;
+      errorMessage = kDueDayErrorMessage;
     } else if (showCashErrMsg) {
-      return PtpConfig.kCashDueDayErrorMessage;
+      errorMessage = kCashDueDayErrorMessage;
     } else if (showChequeDdErrMsg) {
-      return PtpConfig.kChequeDdDueDayErrorMessage;
+      errorMessage = kChequeDdDueDayErrorMessage;
     }
-    return "";
+    return errorMessage;
   }
 }
 

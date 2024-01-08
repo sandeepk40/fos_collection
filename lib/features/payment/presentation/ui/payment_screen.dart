@@ -106,6 +106,7 @@ class PaymentScreen extends StatelessWidget {
                               hpaNumber:
                                   allocatedAccountEntity.loanAccountNumber,
                               contactNumbers: [],
+                              customerEmail: allocatedAccountEntity.customerEmail ?? "",
                             );
                           }));
                         }

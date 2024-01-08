@@ -356,7 +356,7 @@ class MockAllocatedAccountsActions extends Mock
     implements AllocatedAccountsActions {
   @override
   Future<void> onCardTap(String loanAccountNumber,
-      List<ContactNumberEntity>? contactNumberList) async {
+      List<ContactNumberEntity>? contactNumberList,String? customerEmail) async {
     //return nothing
   }
   @override

@@ -32,9 +32,10 @@ import "components/wrong_single_contact_widget.dart";
 class AccountDetailsScreen extends StatelessWidget {
   final String hpaNumber;
   final List<ContactNumberEntity> contactNumbers;
+  final String customerEmail;
 
   const AccountDetailsScreen(
-      {super.key, required this.hpaNumber, required this.contactNumbers});
+      {super.key, required this.hpaNumber, required this.contactNumbers,required this.customerEmail});
 
   @override
   Widget build(BuildContext context) {

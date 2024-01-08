@@ -1,4 +1,3 @@
-
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
@@ -41,7 +40,7 @@ class OnlineCallRepositoryImpl extends OnlineCallRepository {
           CallStatusEntity callStatusEntity = CallStatusEntity();
           callStatusEntity.status = response.data?.status;
           callStatusEntity.message = response.data?.message;
-          callStatusEntity.callId = response.data?.callId;
+          callStatusEntity.callId = response.data?.call_id;
           return Result.success(callStatusEntity);
         case APIStatus.failure:
           return Result.failure(ErrorResponse(

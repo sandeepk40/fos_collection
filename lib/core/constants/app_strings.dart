@@ -241,6 +241,9 @@ const String kViewSOA = "View SOA";
 const String kProceed = "Proceed";
 const String kQuickPay = "Quick pay";
 const String kPaymentLinkNavBarTitle = "Payment Link";
+const String kSuperVisorStatusHide = "NO_SR_FLAG";
+const String kSuperVisorStatusDisable = "DISABLE_SR_FLAG";
+const String kSuperVisorStatusEnable = "ENABLE_SR_FLAG";
 const String kAmountErrorMessage = "PTP amount should be greater than 0";
 
 //Payments

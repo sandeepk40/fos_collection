@@ -9,6 +9,7 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
 
+import "../../common/testable_widget_wrapper.dart";
 
 class AllocatedAccountsFilterBlocMock
     extends bloc_test.MockBloc<AllocatedAccountsFilterEvent, FilterDataState>
@@ -17,12 +18,16 @@ class AllocatedAccountsFilterBlocMock
 class MockBuildContext extends Mock implements BuildContext {}
 
 void main() {
-  Widget makeTestableWidget({required Widget child, required AllocatedAccountsFilterBloc bloc}) {
+  Widget makeTestableWidget(
+      {required Widget child, required AllocatedAccountsFilterBloc bloc}) {
     return BlocProvider<AllocatedAccountsFilterBloc>(
       create: (context) => bloc,
-      child: MediaQuery(data: new MediaQueryData(),
-      child: Directionality(textDirection: TextDirection.ltr,
-      child: child)),
+      child: TestableWidgetWrapper(
+        childWidget: MediaQuery(
+            data: MediaQueryData(),
+            child:
+                Directionality(textDirection: TextDirection.ltr, child: child)),
+      ),
     );
   }
     late MockBuildContext mockBuildContext;
@@ -60,21 +65,26 @@ void main() {
   });
 
   testWidgets("renders PtpMomFieldChangeState State",
-          (WidgetTester tester) async {
-            final page = FilterScreen(filterData, (selectedFilters) => null, () => null);
-            final bloc = AllocatedAccountsFilterBlocMock();
-            try {
-          // arrange
-          mocktail.when(() => bloc.state).thenReturn(FilterDataState(filterList: filterData,currentSelectedFilterIndex: 0,status: FilterDataStatus.loaded));
-          //act
-          await tester.pumpWidget(makeTestableWidget(
-            child: page,
-            bloc: bloc,
-          ));
-        } catch (e) {
-          debugPrint(e.toString());
-        }
-        // assert
-        expect(find.byKey(AllocatedAccountsWidgetKeys.filterAndSortKey), findsOneWidget);
-      });
-  }
+      (WidgetTester tester) async {
+    final page =
+        FilterScreen(filterData, (selectedFilters) => null, () => null);
+    final bloc = AllocatedAccountsFilterBlocMock();
+    try {
+      // arrange
+      mocktail.when(() => bloc.state).thenReturn(FilterDataState(
+          filterList: filterData,
+          currentSelectedFilterIndex: 0,
+          status: FilterDataStatus.loaded));
+      //act
+      await tester.pumpWidget(makeTestableWidget(
+        child: page,
+        bloc: bloc,
+      ));
+    } catch (e) {
+      debugPrint(e.toString());
+    }
+    // assert
+    expect(find.byKey(AllocatedAccountsWidgetKeys.filterAndSortKey),
+        findsOneWidget);
+  });
+}

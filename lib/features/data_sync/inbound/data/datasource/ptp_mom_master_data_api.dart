@@ -11,7 +11,7 @@ part "ptp_mom_master_data_api.g.dart";
 abstract class PTPMOMMasterDataApi {
   factory PTPMOMMasterDataApi(Dio dio) = _PTPMOMMasterDataApi;
 
-  @GET("api/v1/disposition-master")
+  @GET("master/api/v1/disposition")
   Future<PTPMOMMasterDataOfflineResp> fetchPtpMomMasterData();
 
   @GET("api/v1/config/collections")

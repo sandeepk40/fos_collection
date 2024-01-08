@@ -15,10 +15,12 @@ import "../../domain/entities/record_ptp_hpa_search_entity.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
+import "../../domain/entities/supervisor_visit_entity.dart";
 import "../../domain/repositories/record_ptp_repository.dart";
 import "../datasource/remote/record_ptp_api.dart";
 import "../model/record_ptp_idempotent_res_model.dart";
 import "../model/record_ptp_response_model.dart";
+import "../model/supervisor_visit_response_model.dart";
 
 class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
   final NetworkConnectivityInfo networkInfo;
@@ -108,6 +110,32 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
             return await recordPtpInOffline(recordPtpEntity: recordPtpEntity);
           }
           return Result.failure(responseModel.errorResponse);
+      }
+    } catch (e) {
+      return Result.apiFailure(e);
+    }
+  }
+
+  @override
+  Future<Result<SuperVisorVisitEntity>> getSuperVisorVisitDetails(
+      {String? hpaNumber}) async {
+    if (await networkInfo.isConnected() == false) {
+      return Result.failure(ErrorResponse("", [noInternetConnection]));
+    }
+    try {
+      SuperVisorVisitResponseModel superVisorVisitResponseModel =
+          await _recordPtpMomApi.getSuperVisorVisitDetails(
+              hpaNumber: hpaNumber);
+      switch (checkResponseStatus(
+          superVisorVisitResponseModel.status?.toLowerCase() ?? "")) {
+        case APIStatus.success:
+          SuperVisorVisitEntity superVisorVisitEntity = SuperVisorVisitEntity();
+          superVisorVisitEntity.status = superVisorVisitResponseModel.data;
+          return Result.success(superVisorVisitEntity);
+        case APIStatus.failure:
+          return Result.failure(ErrorResponse(
+              superVisorVisitResponseModel.errorResponse?.code ?? "",
+              superVisorVisitResponseModel.errorResponse?.messages ?? []));
       }
     } catch (e) {
       return Result.apiFailure(e);

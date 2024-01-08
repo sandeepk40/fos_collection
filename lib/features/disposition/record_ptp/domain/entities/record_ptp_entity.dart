@@ -1,5 +1,4 @@
 import "package:equatable/equatable.dart";
-import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/utils/common_utils.dart";
@@ -11,8 +10,6 @@ import "../../../../data_sync/inbound/domain/entities/ptp_mom_master_data_offlin
 import "../../../../payment/domain/entities/transaction_type_entity.dart";
 import "record_ptp_enums.dart";
 import "package:image_picker/image_picker.dart";
-
-import "record_ptp_hpa_search_entity.dart";
 
 class RecordPtpEntity with EquatableMixin {
   RecordPtpEntity({
@@ -49,7 +46,7 @@ class RecordPtpEntity with EquatableMixin {
     this.selectedProofOfImages = const [],
     this.selectedFIRImages = const [],
     this.selectedDeathCertificateImages = const [],
-    this.isRequestForSupervisorVisit,
+    this.selectedSupervisorVisitStatus,
     this.longitude,
     this.latitude,
     this.isSendPaymentLinkStatus,
@@ -64,6 +61,8 @@ class RecordPtpEntity with EquatableMixin {
     this.isOffline,
     this.isSubmitEnable,
     this.ptpDateList,
+    this.userId,
+    this.superVisorVisitStatus,
   });
   AllocatedAccountEntity? allocatedAccountEntity;
   List<String> modeOfContact;
@@ -98,7 +97,7 @@ class RecordPtpEntity with EquatableMixin {
   List<XFile> selectedProofOfImages;
   List<XFile> selectedFIRImages;
   List<XFile> selectedDeathCertificateImages;
-  bool? isRequestForSupervisorVisit;
+  bool? selectedSupervisorVisitStatus;
   double? longitude;
   double? latitude;
   bool? isSendPaymentLinkStatus;
@@ -113,6 +112,8 @@ class RecordPtpEntity with EquatableMixin {
   bool? isOffline;
   bool? isSubmitEnable;
   List<DateTime>? ptpDateList;
+  String? userId;
+  bool? superVisorVisitStatus;
 
   @override
   List<Object?> get props => [
@@ -145,7 +146,7 @@ class RecordPtpEntity with EquatableMixin {
         selectedInsuranceClaimFormImages,
         selectedHaveSeenFIROption,
         selectedFIRImages,
-        isRequestForSupervisorVisit,
+        selectedSupervisorVisitStatus,
         calenderDate,
         latitude,
         longitude,
@@ -160,6 +161,8 @@ class RecordPtpEntity with EquatableMixin {
         isAllocatedUser,
         isOffline,
         isSubmitEnable,
+        userId,
+        superVisorVisitStatus,
       ];
 
   RecordPtpWhichForm? whichFormCase() {
@@ -276,6 +279,7 @@ class RecordPtpEntity with EquatableMixin {
     if (allocatedAccountEntity?.customerName != null) {
       data["customerName"] = allocatedAccountEntity?.customerName?.trim();
     }
+    data["allocatedUser"] = userId;
     if (selectModeOfContact == kVisit) {
       data["longitude"] = longitude.toString();
       data["latitude"] = latitude.toString();
@@ -287,12 +291,11 @@ class RecordPtpEntity with EquatableMixin {
       data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
     }
 
-    data["autoFollowupDays"] =
-        selectSubDispositionEntity?.autoFollowupDays ?? 0;
-    data["autoFollowupUnpaid"] =
-        selectSubDispositionEntity?.autoFollowupUnpaid ?? false;
+    data["autoFollowupDays"] = selectSubDispositionEntity?.autoFollowupDays;
+    data["autoFollowupUnpaid"] = selectSubDispositionEntity?.autoFollowupUnpaid;
     data["autoFollowupMonthEnd"] =
-        selectSubDispositionEntity?.autoFollowupMonthEnd ?? false;
+        selectSubDispositionEntity?.autoFollowupMonthEnd;
+    data["enableSRVisit"] = selectedSupervisorVisitStatus;
 
     switch (whichCase) {
       case RecordPtpWhichForm.promiseToPayCall:

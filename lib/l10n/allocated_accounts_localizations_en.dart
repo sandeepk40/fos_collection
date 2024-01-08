@@ -65,9 +65,6 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get bureauHistoryLabelText => 'Bureau History';
 
   @override
-  String get failureText => 'Something went wrong !...';
-
-  @override
   String get lineOfBusinessText => 'Line of business';
 
   @override
@@ -150,9 +147,6 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
 
   @override
   String get repaymentScheduleTitleText => 'Repayment Schedule';
-
-  @override
-  String get backButtonText => 'backButton';
 
   @override
   String get offUsLastPaymentDateText => 'Off-us last payment date';
@@ -572,9 +566,6 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get allocatedAccountSearchResultText2Text => 'found for';
 
   @override
-  String get sortByTextText => 'sortBy';
-
-  @override
   String get frequencyTextText => 'Frequency of payments';
 
   @override
@@ -593,9 +584,6 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get addAddressText => 'Add address';
 
   @override
-  String get raiseATicketText => 'Raise a Ticket';
-
-  @override
   String get callSuccessfullyPlacedText => 'Call successfully placed';
 
   @override
@@ -605,26 +593,23 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get soaText => 'SOA';
 
   @override
-  String get clusterIDText => 'Cluster ID (Total # of Accounts)';
-
-  @override
-  String get receiptNumberText => 'Receipt no.';
+  String get clusterIdTotalAccountsText => 'Cluster ID (Total # of Accounts)';
 
   @override
   String get amountText => 'Amount';
 
   @override
-  String get modeText => 'Mode';
-
-  @override
   String get clearAllText => 'Clear all';
-
-  @override
-  String get searchIconText => 'searchIcon';
 
   @override
   String get currentlyYouAreInOfflineModeText => 'Currently you are in an Offline Mode.';
 
   @override
-  String get lastSyncOnText => 'Last Sync on';
+  String get callInProgressText => 'Call In Progress';
+
+  @override
+  String get printReceiptText => 'Print receipt';
+
+  @override
+  String get resendReceiptText => 'Resend receipt';
 }

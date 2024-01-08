@@ -21,4 +21,5 @@ class _PTPMOMSubDispositionDataDB {
   late int autoFollowupDays;
   late bool autoFollowupUnpaid;
   late bool autoFollowupMonthEnd;
+  late bool enableSupervisorFlag;
 }

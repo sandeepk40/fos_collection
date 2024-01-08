@@ -23,8 +23,7 @@ class AmountFieldWidget extends StatelessWidget {
       value: amount != null ? "${amount}" : "",
       jsonKey: "FC_Amount",
       labelText: "Currency",
-      // isError: true,
-      // helperText: state.fieldError?.amount ?? "",
+      message: kAmountErrorMessage,
       onChanged: (value, isError, helperText) {
         double? selectedValue = double.tryParse(value.replaceAll(",", ""));
         context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(

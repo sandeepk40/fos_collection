@@ -20,7 +20,6 @@ import "../../../../../core/constants/app_route.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../disposition/record_ptp/presentation/ui/components/image_capture_component.dart";
-import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../view_pay_in_slip/presentation/bloc/view_pay_in_slip_bloc.dart";
 import "../../../view_pay_in_slip/presentation/ui/view_pay_in_slip_screen.dart";

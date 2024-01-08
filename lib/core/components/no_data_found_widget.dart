@@ -4,7 +4,6 @@ import "package:dls/assets/constants.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 import "../constants/app_strings.dart";
-import "../../features/accounts/allocated_accounts/allocated_accounts_constants.dart";
 
 import "../constants/allocated_accounts_widget_keys.dart";
 

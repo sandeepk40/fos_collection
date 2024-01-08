@@ -7,8 +7,6 @@ import "../../core/extensions/collection_localization_extension.dart";
 import "../../core/utils/common_utils.dart";
 import "package:storage/storage_manager.dart";
 
-import "../accounts/allocated_accounts/allocated_accounts_constants.dart";
-
 class OfflineWidget extends StatelessWidget {
   const OfflineWidget({super.key, required this.localStorage});
 

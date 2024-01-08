@@ -240,6 +240,7 @@ const String kProceed = "Proceed";
 const String kQuickPay = "Quick pay";
 const String kPaymentLinkNavBarTitle = "Payment Link";
 const String kAmountErrorMessage = "PTP amount should be greater than 0";
+const String kOfflineSubTitle = "Data will be uploaded when you're online";
 
 //Payments
 const String kDenominationDetails = "Denomination details";

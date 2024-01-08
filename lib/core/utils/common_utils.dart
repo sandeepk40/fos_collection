@@ -4,6 +4,7 @@ import "dart:io";
 import "dart:typed_data";
 import "package:flutter/material.dart";
 import "package:geolocator/geolocator.dart";
+import "package:network/utils/connectivity_info.dart";
 import "../../features/accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "date_time_helper.dart";
 import "package:storage/storage_manager.dart";
@@ -365,6 +366,10 @@ class CommonUtils {
         ),
       ),
     );
+  }
+
+  static Future<bool> getNetworkStatus() async {
+    return NetworkConnectivityInfo().isConnected();
   }
 
   static List<String> getControlsList(String key, RecordPtpDataState state) {

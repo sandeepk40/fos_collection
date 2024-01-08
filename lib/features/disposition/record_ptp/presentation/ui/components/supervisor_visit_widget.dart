@@ -9,31 +9,25 @@ import "../../bloc/record_ptp_bloc.dart";
 
 class SuperVisorVisitWidget extends StatelessWidget {
   SuperVisorVisitWidget(
-      {super.key,
-      required this.selectedSupervisorVisitStatus,
-      this.disable = false});
+      {super.key, required this.selectedSupervisorVisitStatus});
   bool? selectedSupervisorVisitStatus;
-  bool disable;
 
   @override
   Widget build(BuildContext context) {
-    return IgnorePointer(
-      ignoring: disable,
-      child: ListTile(
-        leading: Checkbox(
-          value: selectedSupervisorVisitStatus ?? false,
-          activeColor: AppColors.secondaryBlue,
-          onChanged: (selectedValue) {
-            context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(
-                  selectField: RecordPtpFieldSelect.supervisorVisit,
-                  isSupervisorVisit: selectedValue,
-                ));
-          },
-        ),
-        title: Text(
-          kRequestSuperVisorVisit,
-          style: AppFonts.georamaRegular14,
-        ),
+    return ListTile(
+      leading: Checkbox(
+        value: selectedSupervisorVisitStatus ?? false,
+        activeColor: AppColors.secondaryBlue,
+        onChanged: (selectedValue) {
+          context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(
+                selectField: RecordPtpFieldSelect.supervisorVisit,
+                isSupervisorVisit: selectedValue,
+              ));
+        },
+      ),
+      title: Text(
+        kRequestSuperVisorVisit,
+        style: AppFonts.georamaRegular14,
       ),
     );
   }

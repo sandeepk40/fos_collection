@@ -119,16 +119,18 @@ class PTPWidgetList extends StatelessWidget {
                       SuperVisorVisitStatusTypes.disable ||
                   state.recordPtpEntity?.superVisorVisitStatus ==
                       SuperVisorVisitStatusTypes.enable) {
-                widgetList.add(SuperVisorVisitWidget(
-                  selectedSupervisorVisitStatus: state
-                              .recordPtpEntity?.superVisorVisitStatus ==
-                          SuperVisorVisitStatusTypes.disable
-                      ? true
-                      : state.recordPtpEntity?.selectedSupervisorVisitStatus,
-                  disable: state.recordPtpEntity?.superVisorVisitStatus ==
+                widgetList.add(IgnorePointer(
+                  ignoring: state.recordPtpEntity?.superVisorVisitStatus ==
                           SuperVisorVisitStatusTypes.disable
                       ? true
                       : false,
+                  child: SuperVisorVisitWidget(
+                    selectedSupervisorVisitStatus: state
+                                .recordPtpEntity?.superVisorVisitStatus ==
+                            SuperVisorVisitStatusTypes.disable
+                        ? true
+                        : state.recordPtpEntity?.selectedSupervisorVisitStatus,
+                  ),
                 ));
               }
             }

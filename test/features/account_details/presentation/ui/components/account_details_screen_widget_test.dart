@@ -99,13 +99,14 @@ void main() {
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AccountDetailsBloc>(
         create: (_) => accountDetailsBloc
-          ..add(GetInitialAccountDetailsEvent(listContactNumbers: []))
+          ..add(GetInitialAccountDetailsEvent(listContactNumbers: [],customerEmail: ""))
           ..add(GetAccountDetailsEvent(
               accountDetailsRequestModel:
                   AccountDetailsRequestModel(hpaNumber: ""))),
         child: AccountDetailsView(
           hpaNumber: hpaNumber,
           listContactNumber: [],
+          customerEmail: "",
         ),
       ),
     );
@@ -132,13 +133,13 @@ void main() {
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AccountDetailsBloc>(
         create: (_) => accountDetailsBloc
-          ..add(GetInitialAccountDetailsEvent(listContactNumbers: []))
+          ..add(GetInitialAccountDetailsEvent(listContactNumbers: [],customerEmail: ""))
           ..add(GetAccountDetailsEvent(
               accountDetailsRequestModel:
                   AccountDetailsRequestModel(hpaNumber: hpaNumber))),
         child: AccountDetailsView(
           hpaNumber: hpaNumber,
-          listContactNumber: [],
+          listContactNumber: [], customerEmail: ""
         ),
       ),
     );
@@ -166,13 +167,14 @@ void main() {
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AccountDetailsBloc>(
         create: (_) => accountDetailsBloc
-          ..add(GetInitialAccountDetailsEvent(listContactNumbers: []))
+          ..add(GetInitialAccountDetailsEvent(listContactNumbers: [],customerEmail: ""))
           ..add(GetAccountDetailsEvent(
               accountDetailsRequestModel:
                   AccountDetailsRequestModel(hpaNumber: hpaNumber))),
         child: AccountDetailsView(
           hpaNumber: hpaNumber,
           listContactNumber: [],
+            customerEmail: ""
         ),
       ),
     );
@@ -199,13 +201,14 @@ void main() {
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AccountDetailsBloc>(
         create: (_) => accountDetailsBloc
-          ..add(GetInitialAccountDetailsEvent(listContactNumbers: []))
+          ..add(GetInitialAccountDetailsEvent(listContactNumbers: [],customerEmail: ""))
           ..add(GetAccountDetailsEvent(
               accountDetailsRequestModel:
                   AccountDetailsRequestModel(hpaNumber: hpaNumber))),
         child: AccountDetailsView(
           hpaNumber: hpaNumber,
           listContactNumber: [],
+            customerEmail: ""
         ),
       ),
     );

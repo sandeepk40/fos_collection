@@ -53,6 +53,7 @@ class AccountDetailsBloc
   List<ContactNumberEntity> filterContactNumberListEntity = [];
   late CallStatusRepository callStatusRepository;
   late ResendReceiptRepository resendReceiptRepository;
+  late String customerEmail;
 
   AccountDetailsBloc({
     AccountDetailsRepository? accountDetailsRepo,
@@ -98,6 +99,7 @@ class AccountDetailsBloc
   FutureOr<void> _getInitialAccountDetails(GetInitialAccountDetailsEvent event,
       Emitter<AccountDetailsState> emit) async {
     contactNumberListEntity = event.listContactNumbers;
+    customerEmail = event.customerEmail;
   }
 
   FutureOr<void> _getAccountDetails(
@@ -366,7 +368,7 @@ class AccountDetailsBloc
         status: AccountDetailStatus.resendReceiptLoading));
     final Result<dynamic> result = await resendReceiptRepository.resendReceipt(
         hpaNumber: hpaNumber,
-        receiptEmail: "sameerkumar.n@borngroup.com",
+        receiptEmail: customerEmail,
         paymentItemEntity: event.paymentHistoryItemEntity);
     if (result is Success<bool> && result.data == true) {
       emit(AccountDetailsCompletedState(

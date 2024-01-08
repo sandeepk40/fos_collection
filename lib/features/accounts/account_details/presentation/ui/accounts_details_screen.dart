@@ -53,6 +53,7 @@ class AccountDetailsScreen extends StatelessWidget {
       child: AccountDetailsView(
         hpaNumber: hpaNumber,
         listContactNumber: contactNumbers,
+        customerEmail: customerEmail,
       ),
     );
   }
@@ -61,10 +62,12 @@ class AccountDetailsScreen extends StatelessWidget {
 class AccountDetailsView extends StatefulWidget {
   final String hpaNumber;
   final List<ContactNumberEntity> listContactNumber;
+  final String customerEmail;
   const AccountDetailsView({
     Key? key,
     required this.hpaNumber,
     required this.listContactNumber,
+    required this.customerEmail
   }) : super(key: key);
 
   @override
@@ -83,7 +86,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     //TODO CLUB both(GetInitialAccountDetailsEvent,GetAccountDetailsEvent) add event to single
     BlocProvider.of<AccountDetailsBloc>(context).add(
         GetInitialAccountDetailsEvent(
-            listContactNumbers: widget.listContactNumber));
+            listContactNumbers: widget.listContactNumber,customerEmail: widget.customerEmail));
 
     BlocProvider.of<AccountDetailsBloc>(context).add(GetAccountDetailsEvent(
         accountDetailsRequestModel:

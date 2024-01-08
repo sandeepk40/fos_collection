@@ -14,6 +14,7 @@ import "../../../../../core/components/contact_list_bottom_sheet.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/timer_service.dart";
 import "../../../../disposition/record_ptp/domain/entities/record_ptp_hpa_search_entity.dart";
 import "../../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
@@ -177,10 +178,14 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                 switch (onItemSelected) {
                   case 0:
                     {
-                      collectionGlobalNavigatorKey.currentState
-                          ?.push(MaterialPageRoute(builder: (context) {
-                        return RaiseATicketScreen();
-                      }));
+                      if(loggedInUserEmail?.isNotEmpty == true){
+                        collectionGlobalNavigatorKey.currentState
+                            ?.push(MaterialPageRoute(builder: (context) {
+                          return RaiseATicketScreen();
+                        }));
+                      } else {
+                        CommonUtils.openHelpdeskUrl();
+                      }
                     }
                 }
               }),

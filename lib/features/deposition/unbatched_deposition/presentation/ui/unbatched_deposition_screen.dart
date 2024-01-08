@@ -70,13 +70,17 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                     break;
 
                   case 1:
-                    collectionGlobalNavigatorKey.currentState?.push(
-                      MaterialPageRoute(
-                        builder: (context) {
-                          return RaiseATicketScreen();
-                        },
-                      ),
-                    );
+                    if (loggedInUserEmail?.isNotEmpty == true){
+                      collectionGlobalNavigatorKey.currentState?.push(
+                        MaterialPageRoute(
+                          builder: (context) {
+                            return RaiseATicketScreen();
+                          },
+                        ),
+                      );
+                    } else {
+                      CommonUtils.openHelpdeskUrl();
+                    }
                     break;
                 }
               })

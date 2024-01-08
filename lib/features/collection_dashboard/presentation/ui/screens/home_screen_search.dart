@@ -7,6 +7,7 @@ import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:logger/logger.dart";
 
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
@@ -42,11 +43,15 @@ class HomeScreenSearch extends StatelessWidget {
                   switch (onItemSelected) {
                     case 0:
                       {
-                        collectionGlobalNavigatorKey.currentState?.push(
-                            MaterialPageRoute(
-                                builder: (context) {
-                                  return RaiseATicketScreen();
-                                }));
+                        if(loggedInUserEmail?.isNotEmpty == true){
+                          collectionGlobalNavigatorKey.currentState?.push(
+                              MaterialPageRoute(
+                                  builder: (context) {
+                                    return RaiseATicketScreen();
+                                  }));
+                        } else {
+                          CommonUtils.openHelpdeskUrl();
+                        }
                       }
                   }
                 }),

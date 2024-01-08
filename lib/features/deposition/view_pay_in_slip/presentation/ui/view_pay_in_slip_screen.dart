@@ -47,10 +47,15 @@ class ViewPayInSlipScreen extends StatelessWidget {
                 kHelpdesk,
               ],
               onItemSelected: (value) {
-                collectionGlobalNavigatorKey.currentState
-                    ?.push(MaterialPageRoute(builder: (context) {
-                  return RaiseATicketScreen();
-                }));
+                if(loggedInUserEmail?.isNotEmpty == true) {
+                  collectionGlobalNavigatorKey.currentState
+                      ?.push(MaterialPageRoute(builder: (context) {
+                    return RaiseATicketScreen();
+                  }));
+                } else {
+                  CommonUtils.openHelpdeskUrl();
+                }
+
               })
         ],
         leadingIcon: IconButton(

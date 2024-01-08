@@ -68,11 +68,15 @@ class PaymentLinkScreen extends StatelessWidget {
                 switch (onItemSelected) {
                   case 0:
                     {
-                      collectionGlobalNavigatorKey.currentState?.push(
-                          MaterialPageRoute(
-                              builder: (context) {
-                                return RaiseATicketScreen();
-                              }));
+                      if(loggedInUserEmail?.isNotEmpty == true) {
+                        collectionGlobalNavigatorKey.currentState?.push(
+                            MaterialPageRoute(
+                                builder: (context) {
+                                  return RaiseATicketScreen();
+                                }));
+                      } else {
+                        CommonUtils.openHelpdeskUrl();
+                      }
                     }
                 }
               }),

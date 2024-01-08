@@ -13,6 +13,7 @@ import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/section_container.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/utils/common_utils.dart";
 import "../../../../deposition/unbatched_deposition/presentation/bloc/deposition_bloc.dart";
 import "../../../../deposition/unbatched_deposition/presentation/ui/unbatched_deposition_screen.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
@@ -299,12 +300,16 @@ class _CollectionBottomNavigationViewState
                       switch (index) {
                         case 0:
                           {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) =>
-                                      const RaiseATicketScreen()),
-                            );
+                            if(loggedInUserEmail?.isNotEmpty == true) {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) =>
+                                    const RaiseATicketScreen()),
+                              );
+                            } else {
+                              CommonUtils.openHelpdeskUrl();
+                            }
                           }
                       }
                     },

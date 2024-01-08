@@ -275,7 +275,8 @@ class CommonUtils {
       ];
     }
 
-    if (subDisposition == kVehicleSeized) {
+    if (subDisposition == kVehicleSeized ||
+        subDisposition == kVehicleSeizedAgency) {
       uiControls[kWillNotPay + kVisitText] = [
         kAddComments,
       ];
@@ -437,5 +438,12 @@ class CommonUtils {
       return false;
     }
     return true;
+  }
+
+  static String appendLeadingSpace(String? text) {
+    if (text != null && text.isNotEmpty) {
+      return " $text";
+    }
+    return "";
   }
 }

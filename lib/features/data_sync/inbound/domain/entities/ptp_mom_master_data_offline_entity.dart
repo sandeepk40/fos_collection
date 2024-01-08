@@ -38,14 +38,17 @@ class SubDispositionDataOfflineModelEntity with EquatableMixin {
   final int autoFollowupDays;
   final bool autoFollowupUnpaid;
   final bool autoFollowupMonthEnd;
+  final bool enableSupervisorFlag;
 
   SubDispositionDataOfflineModelEntity(
-      this.name,
-      this.actionCode,
-      this.contactMode,
-      this.autoFollowupDays,
-      this.autoFollowupMonthEnd,
-      this.autoFollowupUnpaid);
+    this.name,
+    this.actionCode,
+    this.contactMode,
+    this.autoFollowupDays,
+    this.autoFollowupMonthEnd,
+    this.autoFollowupUnpaid,
+    this.enableSupervisorFlag,
+  );
 
   @override
   List<Object?> get props => [
@@ -54,11 +57,18 @@ class SubDispositionDataOfflineModelEntity with EquatableMixin {
         contactMode,
         autoFollowupDays,
         autoFollowupMonthEnd,
-        autoFollowupUnpaid
+        autoFollowupUnpaid,
+        enableSupervisorFlag,
       ];
 
   SubDispositionDataOfflineModelEntity copyWith() {
-    return SubDispositionDataOfflineModelEntity(name, actionCode, contactMode,
-        autoFollowupDays, autoFollowupMonthEnd, autoFollowupUnpaid);
+    return SubDispositionDataOfflineModelEntity(
+        name,
+        actionCode,
+        contactMode,
+        autoFollowupDays,
+        autoFollowupMonthEnd,
+        autoFollowupUnpaid,
+        enableSupervisorFlag);
   }
 }

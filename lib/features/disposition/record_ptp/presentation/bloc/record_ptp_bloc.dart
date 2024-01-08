@@ -3,6 +3,8 @@ import "package:bloc/bloc.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
+import "package:network/assets/constants.dart";
+import "package:storage/storage_manager.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
@@ -36,13 +38,14 @@ import "../../data/datasource/remote/record_ptp_api.dart";
 import "../../data/model/record_ptp_response_model.dart";
 import "../../data/repository_impl/record_ptp_repository_impl.dart";
 import "../../domain/entities/record_ptp_entity.dart";
+import "../../domain/entities/supervisor_visit_entity.dart";
 import "../../domain/repositories/record_ptp_repository.dart";
 
 part "record_ptp_event.dart";
 
 part "record_ptp_state.dart";
 
-class RecordPtpAlert {
+class RecordPtpAlert extends Equatable {
   final AppAsset? image;
   final String title;
   final String description;
@@ -63,6 +66,9 @@ class RecordPtpAlert {
       isPopToPrevious: isPopToPrevious,
     );
   }
+
+  @override
+  List<Object?> get props => [image, title, description, isPopToPrevious];
 }
 
 class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
@@ -72,14 +78,14 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   late AccountDetailsRepository accountDetailsRepository;
   RecordPtpEntity recordPtpMomEntity = RecordPtpEntity();
   PtpMomFieldError? fieldError;
-  Key? stateKey;
+  int counter = 0;
 
   RecordPtpBloc({
     RecordPtpRepository? recordPtpMomRepository,
     PTPMOMMasterDataRepository? masterDataRepositoryObj,
     AllocatedAccountsRepository? allocatedAccountsRepository,
     AccountDetailsRepository? accountDetailsRepository,
-  }) : super(RecordPtpDataState(key: UniqueKey())) {
+  }) : super(RecordPtpDataState()) {
     this.allocatedAccountsRepository = allocatedAccountsRepository ??
         AllocatedAccountsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
@@ -105,6 +111,11 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     on<GetAllocatedAccountEvent>(_getAllocatedAccounts);
     on<RecordPtpCollectPaymentProceedEvent>(_collectPaymentProceed);
     on<GetNetworkStatusEvent>(_getNetworkStatus);
+  }
+
+  int uniqueStateCounter() {
+    counter = counter + 1;
+    return counter;
   }
 
   FutureOr<void> _getMasterData(
@@ -171,7 +182,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   void handleLocationPermissionFailure(
       String message, Emitter<RecordPtpDataState> emit) {
     emit(state.copyWith(
-      key: stateKey ?? UniqueKey(),
+      stateCounter: uniqueStateCounter(),
       showMessage: message,
     ));
   }
@@ -186,6 +197,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   FutureOr<void> _getAllocatedAccounts(
       GetAllocatedAccountEvent event, Emitter<RecordPtpDataState> emit) async {
+    recordPtpMomEntity.userId = await Storage.localManager.getItem(key: userID);
     recordPtpMomEntity.selectAddressEntity = null;
     recordPtpMomEntity.selectContactEntity = null;
     recordPtpMomEntity.isSendPaymentLinkStatus = event.isSendPaymentLinkStatus;
@@ -200,12 +212,19 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     } else {
       await getAccountDetailsApi(event.hpaNumber ?? "", emit);
     }
+    //await getSuperVisorVisitDetails(event.hpaNumber ?? "", emit);
   }
 
-  FutureOr<void> getAccountDetails(
-      RecordPtpHpaSearchEvent event, Emitter<RecordPtpDataState> emit) async {
-    await getAccountDetailsApi(
-        event.accountDetailsRequestModel?.hpaNumber ?? "", emit);
+  Future<void> getSuperVisorVisitDetails(
+      String hpaNumber, Emitter<RecordPtpDataState> emit) async {
+    final Result<SuperVisorVisitEntity> result = await recordPtpMomRepository
+        .getSuperVisorVisitDetails(hpaNumber: hpaNumber);
+    if (result is Success<SuperVisorVisitEntity>) {
+      recordPtpMomEntity.superVisorVisitStatus = result.data.status;
+      _updateUIBasedOnFields(emit);
+    } else if (result is Fail) {
+      emit(state.copyWith(showLoader: false));
+    }
   }
 
   Future<void> getAccountDetailsApi(
@@ -225,7 +244,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   void handleAccountDetailsFailure(
       Emitter<RecordPtpDataState> emit, Fail failure) {
     emit(state.copyWith(
-      key: stateKey ?? UniqueKey(),
+      stateCounter: uniqueStateCounter(),
       showMessage: failure.errorMessage,
     ));
   }
@@ -306,24 +325,27 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
               selectedSubDispositionValue;
         } else {
           recordPtpMomEntity.selectDispositionEntity = null;
+          recordPtpMomEntity.selectPersonContactedEntity = null;
         }
         recordPtpMomEntity.ptpDateList = _getPTPDateList();
         break;
       case RecordPtpFieldSelect.personContacted:
         recordPtpMomEntity.selectPersonContactedEntity =
             event.selectPersonContactedEntity;
+        if (recordPtpMomEntity.selectPersonContactedEntity?.name ==
+            kNoContact) {
+          DispositionDataOfflineModelEntity? selectedValue;
+          try {
+            selectedValue = state.recordPtpEntity?.dispositionEntities
+                .firstWhere(
+                    (element) => element.name == kCustomerNonContactble);
+          } catch (_) {}
+          recordPtpMomEntity.selectDispositionEntity = selectedValue;
+        }
         break;
       case RecordPtpFieldSelect.disposition:
         recordPtpMomEntity.selectDispositionEntity =
-            (recordPtpMomEntity.selectPersonContactedEntity?.name == kNoContact)
-                ? DispositionDataOfflineModelEntity(
-                    kCustomerNonContactble,
-                    "",
-                    recordPtpMomEntity.dispositionEntities
-                        .map((e) => e.subDispositionDataEntity)
-                        .expand((list) => list)
-                        .toList())
-                : event.selectDispositionEntity;
+            event.selectDispositionEntity;
         if (recordPtpMomEntity.selectDispositionEntity?.name ==
             kSendPaymentLink) {
           SubDispositionDataOfflineModelEntity? selectedSubDispositionValue;
@@ -410,7 +432,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             event.selectedProofOfImages ?? [];
         break;
       case RecordPtpFieldSelect.supervisorVisit:
-        recordPtpMomEntity.isRequestForSupervisorVisit =
+        recordPtpMomEntity.selectedSupervisorVisitStatus =
             event.isSupervisorVisit;
         break;
       case RecordPtpFieldSelect.calenderDate:
@@ -431,6 +453,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         recordPtpMomEntity.selectSubDispositionEntity?.name == kDynamicQR) {
       return emit(state.copyWith(
         showLoader: false,
+        stateCounter: uniqueStateCounter(),
         recordPtpMomAlert: RecordPtpAlert(
           image: AppAsset.withdraw_prompt,
           title: noInternetConnection,
@@ -453,6 +476,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             "${DispositionConfig.kFEsOfflineAmountCollectionLimit.amountInLacsString()}");
       }
       return emit(state.copyWith(
+        stateCounter: uniqueStateCounter(),
         showLoader: false,
         recordPtpMomAlert: RecordPtpAlert(
           image: AppAsset.withdraw_prompt,
@@ -483,6 +507,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   void handleRecordPtpMomFailure(
       Emitter<RecordPtpDataState> emit, Fail result) {
     emit(state.copyWith(
+      stateCounter: uniqueStateCounter(),
       showLoader: false,
       recordPtpMomAlert: RecordPtpAlert(
           image: AppAsset.document_failed,
@@ -503,6 +528,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
                 recordPtpMomEntity.date));
 
     emit(state.copyWith(
+      stateCounter: uniqueStateCounter(),
       showLoader: false,
       recordPtpMomAlert: RecordPtpAlert(
           image: AppAsset.document_success,
@@ -810,7 +836,9 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             kVehicleTheftStolen) {
           return validateVehicleTheftStolen();
         } else if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
-            kVehicleSeized) {
+                kVehicleSeized ||
+            recordPtpMomEntity.selectSubDispositionEntity?.name ==
+                kVehicleSeizedAgency) {
           bool isSubDispositionValid = validateSubDisposition();
           return isSubDispositionValid;
         } else {
@@ -832,7 +860,9 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           return validateVehicleTheftStolen();
         }
         if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
-            kVehicleSeized) {
+                kVehicleSeized ||
+            recordPtpMomEntity.selectSubDispositionEntity?.name ==
+                kVehicleSeizedAgency) {
           bool isSubDispositionValid = validateSubDisposition();
           return isSubDispositionValid;
         } else {
@@ -920,7 +950,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     _getAddressText();
     _getContactNumberText();
     return RecordPtpDataState(
-      key: stateKey ?? UniqueKey(),
+      stateCounter: uniqueStateCounter(),
       recordPtpEntity: recordPtpMomEntity,
       ptpMomState: RecordPtpStateStatus.updateField,
       fieldError: fieldError,

@@ -119,7 +119,7 @@ void main() {
         ]);
     recordPtpEntity.selectSubDispositionEntity =
         SubDispositionDataOfflineModelEntity(
-            kCheque, "CNC_NT_ANS_CALL", "Call", 0, false, false);
+            kCheque, "CNC_NT_ANS_CALL", "Call", 0, false, false, false);
   });
 
   testWidgets("Collect Payment Screen - Initial Setup",
@@ -214,7 +214,7 @@ void main() {
       (WidgetTester tester) async {
     recordPtpEntity.selectSubDispositionEntity =
         SubDispositionDataOfflineModelEntity(
-            kCash, "CNC_NT_ANS_CALL", "Call", 0, false, false);
+            kCash, "CNC_NT_ANS_CALL", "Call", 0, false, false, false);
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         paymentRepository: paymentRepositoryImpl,
         recordPtpMomRepository: recordPtpRepositoryImpl);
@@ -235,7 +235,7 @@ void main() {
       (WidgetTester tester) async {
     recordPtpEntity.selectSubDispositionEntity =
         SubDispositionDataOfflineModelEntity(
-            kDD, "CNC_NT_ANS_CALL", "Call", 0, false, false);
+            kDD, "CNC_NT_ANS_CALL", "Call", 0, false, false, false);
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         paymentRepository: paymentRepositoryImpl,
         recordPtpMomRepository: recordPtpRepositoryImpl);
@@ -257,7 +257,7 @@ void main() {
       (WidgetTester tester) async {
     recordPtpEntity.selectSubDispositionEntity =
         SubDispositionDataOfflineModelEntity(
-            kCash, "CNC_NT_ANS_CALL", "Call", 0, false, false);
+            kCash, "CNC_NT_ANS_CALL", "Call", 0, false, false, false);
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         paymentRepository: paymentRepositoryImpl,
         recordPtpMomRepository: recordPtpRepositoryImpl);
@@ -284,7 +284,7 @@ void main() {
       (WidgetTester tester) async {
     recordPtpEntity.selectSubDispositionEntity =
         SubDispositionDataOfflineModelEntity(
-            kCheque, "CNC_NT_ANS_CALL", "Call", 0, false, false);
+            kCheque, "CNC_NT_ANS_CALL", "Call", 0, false, false, false);
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         paymentRepository: paymentRepositoryImpl,
         recordPtpMomRepository: recordPtpRepositoryImpl);
@@ -310,7 +310,7 @@ void main() {
       (WidgetTester tester) async {
     recordPtpEntity.selectSubDispositionEntity =
         SubDispositionDataOfflineModelEntity(
-            kCash, "CNC_NT_ANS_CALL", "Call", 0, false, false);
+            kCash, "CNC_NT_ANS_CALL", "Call", 0, false, false, false);
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         paymentRepository: paymentRepositoryImpl,
         recordPtpMomRepository: recordPtpRepositoryImpl);

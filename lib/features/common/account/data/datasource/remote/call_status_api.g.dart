@@ -19,7 +19,7 @@ class _CallStatusApi implements CallStatusApi {
   String? baseUrl;
 
   @override
-  Future<CallStatusResponseModel> getCallStatus(String? callerId) async {
+  Future<CallStatusResponseModel> getCallStatus({String? callerId}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{r'callerId': callerId};
     queryParameters.removeWhere((k, v) => v == null);

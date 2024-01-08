@@ -72,7 +72,8 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
                             e.contactMode,
                             e.autoFollowupDays,
                             e.autoFollowupUnpaid,
-                            e.autoFollowupMonthEnd))
+                            e.autoFollowupMonthEnd,
+                            e.enableSupervisorFlag))
                         .toList()))
                 .toList();
 

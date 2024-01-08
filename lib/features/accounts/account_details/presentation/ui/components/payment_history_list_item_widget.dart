@@ -201,17 +201,50 @@ class _PaymentHistoryListItemWidgetState
       receiptAmt:"14851",
       state: "Utter pradesh",
       txtInstallment: "14851.90",
-      txtTotal: "14851");
+      txtTotal: "14851"
+      branchAddr: "2nd Floor,MahindraTower,GopalTirath Plaza, Op. Faizabad Road, Luckn Hal 2 26016, Faizabad' Road, .0 DO. HAL Faizabad Road (R)Lucknow M( Corp. ),LucknowTIk,Lucknow Dist,Uttar Pradesh-226016");
 
   void fetchDetails(PaymentReceiptEntity receiptEntity) {
 
+    const String state = "STATE ";
+    const String contractNo = "CONTRACT # ";
+    const String date = "DATE ";
+    const String receptNo = "RCPT #";
+    const String rcptAmt = "RCPT AMT";
+    const String denoTotal = "DENO TOT";
+    const String totalRcptAmt = "TOTAL RCPT AMT";
+    const String instNo = "INST NO";
+    const String instDate = "INST DT";
+    const String ifscCode = "IFSC CODE";
+    const String totalRcptAmt = "TOTAL RCPT AMT";
+
+    const String installment = "INSTALLMENT";
+    const String txtTotal = "TXN TOT";
+    const String pymtType = "PYMT TYP";
+    const String custName = "CUST NAME";
+    const String mobile = "MOBILE";
+    const String custAddr = "CUST ADDR";
+    const String empName = "EMP NAME";
+    const String custState = "CUST STATE";
+    const String outStand = "OUTSTAND";
+    const String asOnDate = "As on Date ";
+    const String contNo = "CONT #";
+
+    const String placeOfBusiness ="PRINCIPAL PLACE FOR BUSI:";
+    const String declaration = "Receipt is subject to actual realisation of payment and in case of litigated contact without prejudice.";
+    const String GSTINNo = "GSTIN NO: ";
+    const String MahindraFINANCE = "Mahindra FINANCE";
+    const String BRANCH = "BRANCH";
+    const String transactionDetails = "TRANSACTION DETAILS";
+    const String custExecutiveSign = "Customer Sign                Executive Sign";
+
 
     receiptBuffer = StringBuffer();
-    receiptBuffer.write(formatString("STATE", receiptEntity.state ?? ""));
-    receiptBuffer.write(formatString("CONTRACT #", receiptEntity.contractNo ?? ""));
-    receiptBuffer.write(formatString("DATE ", receiptEntity.dateTime ?? ""));
-    receiptBuffer.write(formatString("RCPT #", receiptEntity.receiptNo ?? ""));
-    receiptBuffer.write(formatString("RCPT AMT", receiptEntity.receiptAmt ?? "0"));
+    receiptBuffer.write(formatString(state, receiptEntity.state ?? ""));
+    receiptBuffer.write(formatString( contractNo, receiptEntity.contractNo ?? ""));
+    receiptBuffer.write(formatString(date, receiptEntity.dateTime ?? ""));
+    receiptBuffer.write(formatString(receptNo, receiptEntity.receiptNo ?? ""));
+    receiptBuffer.write(formatString(rcptAmt, receiptEntity.receiptAmt ?? "0"));
     receiptBuffer.write('\n');
     receiptBuffer.write("FOURTEEN THOUSAND EIGHT HUNDRED AND FIFTY ONE RUPEES ONLY");
     details = receiptBuffer.toString();
@@ -220,34 +253,35 @@ class _PaymentHistoryListItemWidgetState
       receiptEntity.denominationList?.forEach((element) {
         transactionBuffer.write("${element.value} X ${element.quantity}  = ${element.total} \n");
       });
-      transactionBuffer.write(formatString("DENO TOT",(receiptEntity.denominationList?.fold<double>(0, (sum, item) => sum + item.total)).toString()));
-      transactionBuffer.write(formatString("TOTAL RCPT AMT",(receiptEntity.denominationList?.fold<double>(0, (sum, item) => sum + item.total)).toString()));
+      transactionBuffer.write(formatString(denoTotal,(receiptEntity.denominationList?.fold<double>(0, (sum, item) => sum + item.total)).toString()));
+      transactionBuffer.write(formatString(totalRcptAmt,(receiptEntity.denominationList?.fold<double>(0, (sum, item) => sum + item.total)).toString()));
     }else {
-      transactionBuffer.write(formatString("INST NO", receiptEntity.instrumentDetailsENtity?.instumentNo ?? ""));
-      transactionBuffer.write(formatString("INST DT", receiptEntity.instrumentDetailsENtity?.instumentDate ?? ""));
-      transactionBuffer.write(formatString("IFSC CODE",  receiptEntity.instrumentDetailsENtity?.ifscCode ?? ""));
-      transactionBuffer.write(formatString("TOTAL RCPT AMT", receiptEntity.txtTotal?? "0"));
+      transactionBuffer.write(formatString(instNo, receiptEntity.instrumentDetailsENtity?.instumentNo ?? ""));
+      transactionBuffer.write(formatString(instDate, receiptEntity.instrumentDetailsENtity?.instumentDate ?? ""));
+      transactionBuffer.write(formatString(ifscCode,  receiptEntity.instrumentDetailsENtity?.ifscCode ?? ""));
+      transactionBuffer.write(formatString(totalRcptAmt, receiptEntity.txtTotal?? "0"));
 
     }
 
     transactionBuffer.write('---------------------------------------\n');
 
-    transactionBuffer.write(formatString("INSTALLMENT", receiptEntity.txtInstallment?? "0"));
-    transactionBuffer.write(formatString("TXN TOT", receiptEntity.txtTotal ?? "0"));
+
+    transactionBuffer.write(formatString(installment, receiptEntity.txtInstallment?? "0"));
+    transactionBuffer.write(formatString(txtTotal, receiptEntity.txtTotal ?? "0"));
     transactionBuffer.write(
-        formatString("PYMT TYP", receiptEntity.pymtType ?? ""));
+        formatString(pymtType, receiptEntity.pymtType ?? ""));
     transactionBuffer.write('---------------------------------------');
     bottomBuffer = StringBuffer();
-    bottomBuffer.write(formatString("CUST NAME",receiptEntity.custName ?? ""));
-    bottomBuffer.write(formatString("MOBILE",receiptEntity.custMobile ?? ""));
-    bottomBuffer.write(formatString("CUST ADDR", receiptEntity.custAddress ?? ""));
-    bottomBuffer.write(formatString("EMP NAME", receiptEntity.empName ?? ""));
-    bottomBuffer.write(formatString("CUST STATE", receiptEntity.state ?? ""));
-    bottomBuffer.write(formatString("OUTSTAND", receiptEntity.outstanding ?? "" ));
-    bottomBuffer.write(formatString("As on Date ", receiptEntity.asOnDate ?? ""));
-    bottomBuffer.write(formatString("RCPT #", "---------------------"));
-    bottomBuffer.write(formatString("RCPT AMT", "---------------------"));
-    bottomBuffer.write(formatString("CONT #", "---------------------"));
+    bottomBuffer.write(formatString(custName,receiptEntity.custName ?? ""));
+    bottomBuffer.write(formatString(mobile,receiptEntity.custMobile ?? ""));
+    bottomBuffer.write(formatString(custAddr, receiptEntity.custAddress ?? ""));
+    bottomBuffer.write(formatString(empName, receiptEntity.empName ?? ""));
+    bottomBuffer.write(formatString(custState, receiptEntity.state ?? ""));
+    bottomBuffer.write(formatString(outStand, receiptEntity.outstanding ?? "" ));
+    bottomBuffer.write(formatString(, receiptEntity.asOnDate ?? ""));
+    bottomBuffer.write(formatString(receptNo, "---------------------"));
+    bottomBuffer.write(formatString(rcptAmt, "---------------------"));
+    bottomBuffer.write(formatString(contNo, "---------------------"));
 
     trans_details = transactionBuffer.toString();
     bottom_details = bottomBuffer.toString();
@@ -258,18 +292,19 @@ class _PaymentHistoryListItemWidgetState
     String subHead =
         "First Floor,Sri Das Foundation Building S 20/51 -5 & Sb 20/52-4 , CANTT, MALL RTT MALL ROAD, Above Ubi Bank, VARANASI M ";
 try {
+
   _flutterBluetoothVt97PrinterPlugin.printData("    ", 2, 1, 1);
   _flutterBluetoothVt97PrinterPlugin.printData("    ", 2, 1, 1);
-  _flutterBluetoothVt97PrinterPlugin.printData("Mahindra FINANCE", 2, 1, 1);
+  _flutterBluetoothVt97PrinterPlugin.printData(MahindraFINANCE, 2, 1, 1);
   _flutterBluetoothVt97PrinterPlugin.printData(" ", 2, 1, 1);
   _flutterBluetoothVt97PrinterPlugin.printData(
       " DUPLICATE - ACCOUNT", 1, 1, 0);
   _flutterBluetoothVt97PrinterPlugin.printData(
-      "MAHINDRA FINANCE : (27366843287473847) ", 1, 1, 0);
+      "$MahindraFINANCE : (27366843287473847) ", 1, 1, 0);
   _flutterBluetoothVt97PrinterPlugin.printData(subHead, 1, 1, 0);
 
   _flutterBluetoothVt97PrinterPlugin.printData(
-      "BRANCH           : VARANASI - LCK ", 1, 1, 0);
+      "$BRANCH           : VARANASI - LCK ", 1, 1, 0);
 
   _flutterBluetoothVt97PrinterPlugin.printData("RECEIPT (Regular)", 1, 1, 0);
   _flutterBluetoothVt97PrinterPlugin.printData(
@@ -277,20 +312,19 @@ try {
   _flutterBluetoothVt97PrinterPlugin.printData(details, 1, 1, 0);
   _flutterBluetoothVt97PrinterPlugin.printData(
       '---------------------------------------', 2, 1, 0);
-  _flutterBluetoothVt97PrinterPlugin.printData("TRANSACTION DETAILS", 1, 1, 1);
+  _flutterBluetoothVt97PrinterPlugin.printData(transactionDetails, 1, 1, 1);
   _flutterBluetoothVt97PrinterPlugin.printData(
       '---------------------------------------', 2, 1, 0);
   _flutterBluetoothVt97PrinterPlugin.printData(trans_details, 1, 1, 0);
   _flutterBluetoothVt97PrinterPlugin.printData(bottom_details, 1, 1, 0);
-  _flutterBluetoothVt97PrinterPlugin.printData("Customer Sign            Executive Sign", 1, 1, 1);
-  _flutterBluetoothVt97PrinterPlugin.printData("PRINCIPAL PLACE FOR BUSI:", 1, 1, 0);
-  _flutterBluetoothVt97PrinterPlugin.printData("2nd Floor,MahindraTower,GopalTirath Plaza, Op. Faizabad Road, Luckn Hal 2 26016, Faizabad' Road, .0 DO. HAL Faizabad Road (R)Lucknow M( Corp. ),LucknowTIk,Lucknow Dist,Uttar Pradesh-226016", 1, 1, 0);
 
+  _flutterBluetoothVt97PrinterPlugin.printData(custExecutiveSign, 1, 1, 1);
+  _flutterBluetoothVt97PrinterPlugin.printData(placeOfBusiness, 1, 1, 0);
+  _flutterBluetoothVt97PrinterPlugin.printData(receiptEntity.branchAddr, 1, 1, 0);
 
-  _flutterBluetoothVt97PrinterPlugin.printData("GSTIN NO: ${receiptEntity.gstinNo}", 1, 1, 0);
-
-  _flutterBluetoothVt97PrinterPlugin.printData(
-      "Receipt is subject to actual realisation of payment and in case of litigated contact without prejudice.",
+  _flutterBluetoothVt97PrinterPlugin.printData(" ${receiptEntity.gstinNo}", 1, 1, 0);
+  _flutterBluetoothVt97PrinterPlugin.printData( declaration
+      ,
       1,
       1,
       0);

@@ -22,6 +22,7 @@ class PaymentReceiptEntity {
   String? outstanding;
   String? asOnDate;
   String? gstinNo;
+  String? branchAddr;
 
   PaymentReceiptEntity(
       {
@@ -45,6 +46,7 @@ class PaymentReceiptEntity {
         this.outstanding,
         this.asOnDate,
         this.gstinNo,
+        this.branchAddr,
        });
 }
 

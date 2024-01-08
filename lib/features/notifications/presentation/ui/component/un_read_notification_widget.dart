@@ -52,7 +52,7 @@ class UnReadNotificationCardWidget extends StatelessWidget {
                             color: context.getColor(AppColor.primary_black)),
                       ),
                       Text(
-                        "18:06",
+                        item.notificationTime,
                         style: TextStyle(
                             color:
                                 context.getColor(AppColor.primary_disabled_grey)),

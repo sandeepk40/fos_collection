@@ -11,6 +11,8 @@ abstract class NotificationsDbDataSource {
   List<NotificationEntity> fetchReceivedNotifications();
   bool saveGroupNotifications(List<NotificationsDB> notifications);
   Future<bool> markNotificationsAsRead(String notificationId);
+  bool deleteOldNotifications();
+  int? getUnReadNotificationCount();
 }
 
 class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
@@ -29,7 +31,7 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
 
   @override
   List<NotificationEntity> fetchReceivedNotifications() {
-    var formedQuery = buildQuery();
+    var formedQuery ="notificationTime > ${getNDaysBefore(7)}";
     if (formedQuery?.isNotEmpty ?? false) {
       final notificationData =
           realm.query<NotificationsDB>(formedQuery!).toList();
@@ -52,14 +54,6 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
     } catch (err) {
       return false;
     }
-  }
-
-  String? buildQuery() {
-    DateTime now = DateTime.now();
-    DateTime lastSevenDays = now.subtract(Duration(days: 7));
-    int lastSevenDaysQuery = DateTime.parse(lastSevenDays.toString()).millisecondsSinceEpoch;
-
-    return "notificationTime > $lastSevenDaysQuery";
   }
 
   String? getReadableDateTime(int? dateTimeInMilliSeconds) {
@@ -134,5 +128,35 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
       notificationTitle: getReadableTitle(dbNotification.notificationType),
       notificationContent: getReadbleContent(dbNotification.notificationType,dbNotification.notifications.length)
     ));
+  }
+
+  @override
+  bool deleteOldNotifications() {
+    try {
+      int lastNDays = getNDaysBefore(7);
+      List<NotificationsDB> oldNotifications = realm.query<NotificationsDB>(r"notificationTime < $0", [lastNDays]).toList();
+      realm.write(() {
+        realm.deleteMany(oldNotifications);
+      });
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  int getNDaysBefore(int daysBackwardCount) {
+    DateTime now = DateTime.now();
+    DateTime lastSevenDays = now.subtract(Duration(days: daysBackwardCount));
+    return DateTime.parse(lastSevenDays.toString()).millisecondsSinceEpoch;
+  }
+
+  @override
+  int? getUnReadNotificationCount() {
+    var formedQuery ="isNotificationRead == false";
+    if (formedQuery.isNotEmpty) {
+      final notificationCount = realm.query<NotificationsDB>(formedQuery).toList().length;
+      return notificationCount;
+    }
+    return null;
   }
 }

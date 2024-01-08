@@ -156,7 +156,8 @@ class CommonUtils {
       kPtpDate,
       kTime,
       kChooseAddress,
-      kAddComments
+      kAddComments,
+      kRequestSuperVisorVisit,
     ];
     if ((state.recordPtpEntity?.selectModeOfContact == kVisit &&
             state.recordPtpEntity?.selectDispositionEntity?.name ==
@@ -184,6 +185,7 @@ class CommonUtils {
         kTime,
         kChooseAddress,
         kAddComments,
+        kRequestSuperVisorVisit,
       ];
     } else {
       uiControls[kPromiseToPay + kVisitText] = [
@@ -192,30 +194,35 @@ class CommonUtils {
         kTime,
         kChooseAddress,
         kAddComments,
+        kRequestSuperVisorVisit,
         kHaveYouSeenVehicle,
       ];
     }
     uiControls[kPromiseToPayBranch + kCallText] = [
       kAmount,
       kPtpDate,
-      kAddComments
+      kAddComments,
+      kRequestSuperVisorVisit,
     ];
     uiControls[kPromiseToPayBranch + kVisitText] = [
       kAmount,
       kPtpDate,
       kAddComments,
+      kRequestSuperVisorVisit,
       kHaveYouSeenVehicle,
     ];
 
     uiControls[kFollowUp + kCallText] = [
       kPtpDate,
       kConatctNumber,
-      kAddComments
+      kAddComments,
+      kRequestSuperVisorVisit,
     ];
     uiControls[kFollowUp + kVisitText] = [
       kChooseAddress,
       kPtpDate,
       kAddComments,
+      kRequestSuperVisorVisit,
       kHaveYouSeenVehicle,
     ];
 
@@ -226,8 +233,14 @@ class CommonUtils {
       String subDisposition, String proofOfVisit) {
     final Map<String, dynamic> uiControls = <String, dynamic>{};
 
-    uiControls[kCanNotPay + kCallText] = [kAddComments];
-    uiControls[kWillNotPay + kCallText] = [kAddComments];
+    uiControls[kCanNotPay + kCallText] = [
+      kAddComments,
+      kRequestSuperVisorVisit,
+    ];
+    uiControls[kWillNotPay + kCallText] = [
+      kAddComments,
+      kRequestSuperVisorVisit,
+    ];
     uiControls[kWillNotPay + kVisitText] = [
       kAddComments,
       kRequestSuperVisorVisit,
@@ -241,7 +254,8 @@ class CommonUtils {
 
     uiControls[kCustomerNonContactble + kCallText] = [
       kConatctNumber,
-      kAddComments
+      kAddComments,
+      kRequestSuperVisorVisit,
     ];
 
     uiControls[kCustomerNonContactble + kVisitText] = [
@@ -276,12 +290,14 @@ class CommonUtils {
     if (subDisposition == kCustomerExpired) {
       uiControls[kCanNotPay + kVisitText] = [
         kAddComments,
+        kRequestSuperVisorVisit,
         kDeathCertificate,
         kHaveYouSeenVehicle,
       ];
 
       uiControls[kCanNotPay + kCallText] = [
         kAddComments,
+        kRequestSuperVisorVisit,
         kDeathCertificate,
       ];
     }
@@ -290,10 +306,12 @@ class CommonUtils {
         subDisposition == kVehicleSeizedAgency) {
       uiControls[kWillNotPay + kVisitText] = [
         kAddComments,
+        kRequestSuperVisorVisit,
       ];
 
       uiControls[kCanNotPay + kVisitText] = [
         kAddComments,
+        kRequestSuperVisorVisit,
       ];
     }
 

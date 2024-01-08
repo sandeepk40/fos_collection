@@ -21,17 +21,14 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
   NotificationsDbDataSourceImpl([Realm? realmObject]) {
     realm = realmObject ??
         Realm(Configuration.local(
-          [
-            NotificationsDB.schema,
-            NotificationDetailDB.schema
-          ],
+          [NotificationsDB.schema, NotificationDetailDB.schema],
           schemaVersion: databaseSchemaVersion,
         ));
   }
 
   @override
   List<NotificationEntity> fetchReceivedNotifications() {
-    var formedQuery ="notificationTime > ${getNDaysBefore(7)}";
+    var formedQuery = "notificationTime > ${getNDaysBefore(7)}";
     if (formedQuery?.isNotEmpty ?? false) {
       final notificationData =
           realm.query<NotificationsDB>(formedQuery!).toList();
@@ -57,7 +54,8 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
   }
 
   String? getReadableDateTime(int? dateTimeInMilliSeconds) {
-    DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(dateTimeInMilliSeconds ?? 0);
+    DateTime dateTime =
+        DateTime.fromMillisecondsSinceEpoch(dateTimeInMilliSeconds ?? 0);
     bool isItSameDay = DateTimeHelper.isSameDay(
         DateTimeHelper.dayOfToday(), dateTime ?? DateTime.now());
 
@@ -121,20 +119,23 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
   Iterable<NotificationEntity> userNotificationList(
       List<NotificationsDB> notificationDbData) {
     return notificationDbData.map((dbNotification) => NotificationEntity(
-      notificationId: dbNotification.id,
-      notificationType: dbNotification.notificationType,
-      notificationTime:getReadableDateTime(dbNotification.notificationTime),
-      loanAccounts: dbNotification.notifications.map((e) => e.loanAccountNumber).toList(),
-      notificationTitle: getReadableTitle(dbNotification.notificationType),
-      notificationContent: getReadbleContent(dbNotification.notificationType,dbNotification.notifications.length)
-    ));
+        notificationId: dbNotification.id,
+        notificationType: dbNotification.notificationType,
+        notificationTime: getReadableDateTime(dbNotification.notificationTime),
+        loanAccounts: dbNotification.notifications
+            .map((e) => e.loanAccountNumber)
+            .toList(),
+        notificationTitle: getReadableTitle(dbNotification.notificationType),
+        notificationContent: getReadbleContent(dbNotification.notificationType,
+            dbNotification.notifications.length)));
   }
 
   @override
   bool deleteOldNotifications() {
     try {
       int lastNDays = getNDaysBefore(7);
-      List<NotificationsDB> oldNotifications = realm.query<NotificationsDB>(r"notificationTime < $0", [lastNDays]).toList();
+      List<NotificationsDB> oldNotifications = realm.query<NotificationsDB>(
+          r"notificationTime < $0", [lastNDays]).toList();
       realm.write(() {
         realm.deleteMany(oldNotifications);
       });
@@ -152,9 +153,10 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
 
   @override
   int? getUnReadNotificationCount() {
-    var formedQuery ="isNotificationRead == false";
+    var formedQuery = "isNotificationRead == false";
     if (formedQuery.isNotEmpty) {
-      final notificationCount = realm.query<NotificationsDB>(formedQuery).toList().length;
+      final notificationCount =
+          realm.query<NotificationsDB>(formedQuery).toList().length;
       return notificationCount;
     }
     return null;

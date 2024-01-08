@@ -19,7 +19,6 @@ class UnDepositedPaymentsRepositoryImpl extends UnDepositedPaymentsRepository {
       UnDepositedPaymentsApi? unDepositedPaymentsApi}) {
     _unDepositedPaymentsApi = unDepositedPaymentsApi ??
         UnDepositedPaymentsApi(CollectionNetworkClient().dio);
-    //UnDepositedPaymentsApi(DioHelper.getDioClientMockoon());
   }
   @override
   Future<Result<List<UnDepositedPaymentsEntity>>>

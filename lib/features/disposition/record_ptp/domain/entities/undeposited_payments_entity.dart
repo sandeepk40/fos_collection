@@ -9,7 +9,6 @@ class UnDepositedPaymentsEntity extends Equatable {
   final String? batchStatus;
   final String? handOverStatus;
   final String? receiptDate;
-  final String? dueDate;
 
   UnDepositedPaymentsEntity(
       {this.hpaNo,
@@ -19,8 +18,7 @@ class UnDepositedPaymentsEntity extends Equatable {
       this.handOverStatus,
       this.batchStatus,
       this.paymentMode,
-      this.receiptAmount,
-      this.dueDate});
+      this.receiptAmount});
 
   @override
   List<Object?> get props => [
@@ -32,6 +30,5 @@ class UnDepositedPaymentsEntity extends Equatable {
         batchStatus,
         paymentMode,
         receiptAmount,
-        dueDate
       ];
 }

@@ -55,7 +55,7 @@ UnDepositedPayment _$UnDepositedPaymentFromJson(Map<String, dynamic> json) =>
       paymentMode: json['paymentMode'] as String? ?? '',
       batchStatus: json['batchStatus'] as String? ?? '',
       handOverStatus: json['handOverStatus'] as String? ?? '',
-      receiptDate: json['receiptDate'] as String? ?? '',
+      receiptDate: json['receiptDate'] as String?,
     );
 
 Map<String, dynamic> _$UnDepositedPaymentToJson(UnDepositedPayment instance) =>

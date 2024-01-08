@@ -1021,13 +1021,13 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         .toList();
     if (cashUnDepositedPayments.isNotEmpty) {
       cashOldestReceiptDate = DateTime.parse(cashUnDepositedPayments
-          .map((e) => e.receiptDate ?? "")
+          .map((e) => e.receiptDate ?? DateTime.now().toString())
           .reduce(
               (current, next) => current.compareTo(next) < 0 ? current : next));
     }
     if (chequeDdUnDepositedPayments.isNotEmpty) {
       chequeDdOldestReceiptDate = DateTime.parse(chequeDdUnDepositedPayments
-          .map((e) => e.receiptDate ?? "")
+          .map((e) => e.receiptDate ?? DateTime.now().toString())
           .reduce(
               (current, next) => current.compareTo(next) < 0 ? current : next));
     }

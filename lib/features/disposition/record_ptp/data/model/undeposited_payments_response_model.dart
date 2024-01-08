@@ -67,7 +67,7 @@ class UnDepositedPayment {
   @JsonKey(name: "handOverStatus", defaultValue: "")
   late String? handOverStatus;
 
-  @JsonKey(name: "receiptDate", defaultValue: "")
+  @JsonKey(name: "receiptDate")
   late String? receiptDate;
 
   UnDepositedPayment(

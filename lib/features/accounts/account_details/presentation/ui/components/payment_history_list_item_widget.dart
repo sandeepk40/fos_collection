@@ -201,7 +201,7 @@ class _PaymentHistoryListItemWidgetState
       receiptAmt:"14851",
       state: "Utter pradesh",
       txtInstallment: "14851.90",
-      txtTotal: "14851"
+      txtTotal: "14851",
       branchAddr: "2nd Floor,MahindraTower,GopalTirath Plaza, Op. Faizabad Road, Luckn Hal 2 26016, Faizabad' Road, .0 DO. HAL Faizabad Road (R)Lucknow M( Corp. ),LucknowTIk,Lucknow Dist,Uttar Pradesh-226016");
 
   void fetchDetails(PaymentReceiptEntity receiptEntity) {
@@ -216,7 +216,6 @@ class _PaymentHistoryListItemWidgetState
     const String instNo = "INST NO";
     const String instDate = "INST DT";
     const String ifscCode = "IFSC CODE";
-    const String totalRcptAmt = "TOTAL RCPT AMT";
 
     const String installment = "INSTALLMENT";
     const String txtTotal = "TXN TOT";
@@ -229,15 +228,6 @@ class _PaymentHistoryListItemWidgetState
     const String outStand = "OUTSTAND";
     const String asOnDate = "As on Date ";
     const String contNo = "CONT #";
-
-    const String placeOfBusiness ="PRINCIPAL PLACE FOR BUSI:";
-    const String declaration = "Receipt is subject to actual realisation of payment and in case of litigated contact without prejudice.";
-    const String GSTINNo = "GSTIN NO: ";
-    const String MahindraFINANCE = "Mahindra FINANCE";
-    const String BRANCH = "BRANCH";
-    const String transactionDetails = "TRANSACTION DETAILS";
-    const String custExecutiveSign = "Customer Sign                Executive Sign";
-
 
     receiptBuffer = StringBuffer();
     receiptBuffer.write(formatString(state, receiptEntity.state ?? ""));
@@ -278,7 +268,7 @@ class _PaymentHistoryListItemWidgetState
     bottomBuffer.write(formatString(empName, receiptEntity.empName ?? ""));
     bottomBuffer.write(formatString(custState, receiptEntity.state ?? ""));
     bottomBuffer.write(formatString(outStand, receiptEntity.outstanding ?? "" ));
-    bottomBuffer.write(formatString(, receiptEntity.asOnDate ?? ""));
+    bottomBuffer.write(formatString(asOnDate, receiptEntity.asOnDate ?? ""));
     bottomBuffer.write(formatString(receptNo, "---------------------"));
     bottomBuffer.write(formatString(rcptAmt, "---------------------"));
     bottomBuffer.write(formatString(contNo, "---------------------"));
@@ -289,7 +279,15 @@ class _PaymentHistoryListItemWidgetState
 
   Future<void> onPrintReceipt(BuildContext context) async {
     fetchDetails(receiptEntity);
-    String subHead =
+
+    const String placeOfBusiness ="PRINCIPAL PLACE FOR BUSI:";
+    const String declaration = "Receipt is subject to actual realisation of payment and in case of litigated contact without prejudice.";
+    const String GSTINNo = "GSTIN NO: ";
+    const String MahindraFINANCE = "Mahindra FINANCE";
+    const String BRANCH = "BRANCH";
+    const String transactionDetails = "TRANSACTION DETAILS";
+    const String custExecutiveSign = "Customer Sign                Executive Sign";
+    const String subHead =
         "First Floor,Sri Das Foundation Building S 20/51 -5 & Sb 20/52-4 , CANTT, MALL RTT MALL ROAD, Above Ubi Bank, VARANASI M ";
 try {
 
@@ -320,7 +318,7 @@ try {
 
   _flutterBluetoothVt97PrinterPlugin.printData(custExecutiveSign, 1, 1, 1);
   _flutterBluetoothVt97PrinterPlugin.printData(placeOfBusiness, 1, 1, 0);
-  _flutterBluetoothVt97PrinterPlugin.printData(receiptEntity.branchAddr, 1, 1, 0);
+  _flutterBluetoothVt97PrinterPlugin.printData(receiptEntity.branchAddr ?? "", 1, 1, 0);
 
   _flutterBluetoothVt97PrinterPlugin.printData(" ${receiptEntity.gstinNo}", 1, 1, 0);
   _flutterBluetoothVt97PrinterPlugin.printData( declaration

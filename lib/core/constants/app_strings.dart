@@ -195,7 +195,7 @@ const String kVehicleSeizedAgency = "Vehicle seized by government agency";
 const String kHaveYouSeenFIR = "Have you seen the FIR?";
 const String kFIR = "FIR";
 const String kInsuranceImageToolTip =
-    "Acceptable file formats: .jpeg, .png. Maximum size per image: 2 MB";
+    "Acceptable file formats: .pdf, .jpeg, .png. Maximum size per image: 2 MB";
 const String kCustomerExpired = "Customer expired";
 const String kDeathCertificate = "Capture death certificate";
 const String kCustomerShifted = "Customer shifted";
@@ -239,6 +239,7 @@ const String kViewSOA = "View SOA";
 const String kProceed = "Proceed";
 const String kQuickPay = "Quick pay";
 const String kPaymentLinkNavBarTitle = "Payment Link";
+const String kAmountErrorMessage = "PTP amount should be greater than 0";
 
 //Payments
 const String kDenominationDetails = "Denomination details";

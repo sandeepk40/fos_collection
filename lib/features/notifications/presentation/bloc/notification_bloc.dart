@@ -35,6 +35,6 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
 
   Future<void> _fetchUserNotification() async {
     var notificationSource = NotificationsDbDataSourceImpl();
-    notificationList= notificationSource.fetchNotifications();
+    notificationList= notificationSource.fetchReceivedNotifications();
   }
 }

@@ -35,7 +35,7 @@ class NotificationsRepositoryImpl extends NotificationsRepository {
         case APIStatus.success:
           List<NotificationsDB> notifications = transformNotifications(response.notificationData ?? []);
           notificationsDbDataSource.saveGroupNotifications(notifications);
-          return Result.success(notificationsDbDataSource.fetchNotifications());
+          return Result.success(notificationsDbDataSource.fetchReceivedNotifications());
         case APIStatus.failure:
           return Result.failure(response.errorResponse);
       }

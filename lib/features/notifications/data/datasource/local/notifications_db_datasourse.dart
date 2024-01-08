@@ -8,7 +8,7 @@ import "../../../domain/entities/notification_entity.dart";
 import "../../model/notifications_db.dart";
 
 abstract class NotificationsDbDataSource {
-  List<NotificationEntity> fetchNotifications();
+  List<NotificationEntity> fetchReceivedNotifications();
   bool saveGroupNotifications(List<NotificationsDB> notifications);
   Future<bool> markNotificationsAsRead(String notificationId);
 }
@@ -28,7 +28,7 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
   }
 
   @override
-  List<NotificationEntity> fetchNotifications() {
+  List<NotificationEntity> fetchReceivedNotifications() {
     var formedQuery = buildQuery();
     if (formedQuery?.isNotEmpty ?? false) {
       final notificationData =

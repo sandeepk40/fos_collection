@@ -1,5 +1,4 @@
 import "package:dls/assets/app_asset.dart";
-import "package:dls/assets/app_asset_context_extension.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:flutter/material.dart";
 import "package:dls/assets/constants.dart";
@@ -11,12 +10,12 @@ import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
-import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/components/search_widget_component.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
+import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../common/soa/component/bloc/soa_bloc.dart";
 import "../../../../payment/presentation/bloc/collect_payment_bloc.dart";
@@ -57,7 +56,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
       resizeToAvoidBottomInset: true,
       appBar: AppBarFullScreenWidget(
         titleWidget: Text(
-          kRecordPtpMom,
+          context.collectionCommonLocalization.recordPTPOrMOMText,
           style: AppFonts.georamaMedium16,
         ),
         centerTitle: false,
@@ -84,7 +83,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
         trailingIcons: <Widget>[
           kebabMenuButton(
               key: GlobalKey(),
-              popList: [kRaiseATicket],
+              popList: [ context.collectionCommonLocalization.raiseATicketText],
               onItemSelected: (onItemSelected) {
                 switch (onItemSelected) {
                   case 0:

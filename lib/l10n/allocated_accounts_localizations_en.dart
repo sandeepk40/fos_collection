@@ -299,9 +299,6 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get representativeEmailIdText => 'Representative email-ID';
 
   @override
-  String get selectAContactText => 'Select one contact number';
-
-  @override
   String get primaryContactText => 'Primary contact no.';
 
   @override

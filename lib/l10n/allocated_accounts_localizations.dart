@@ -679,12 +679,6 @@ abstract class AllocatedAccountLocalizations {
   /// **'Representative email-ID'**
   String get representativeEmailIdText;
 
-  /// No description provided for @selectAContactText.
-  ///
-  /// In en, this message translates to:
-  /// **'Select one contact number'**
-  String get selectAContactText;
-
   /// No description provided for @primaryContactText.
   ///
   /// In en, this message translates to:

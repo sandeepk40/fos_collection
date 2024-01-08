@@ -13,6 +13,7 @@ import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "components/mode_of_contact_widget.dart";
@@ -31,7 +32,6 @@ import "../bloc/payment_link_state.dart";
 import "../bloc/record_ptp_bloc.dart";
 import "../../../../common/components/contact_number_list_widget.dart";
 import "../../../../common/components/fc_text_field_widget.dart";
-import "components/mode_of_contact_widget.dart";
 
 class PaymentLinkScreen extends StatelessWidget {
   PaymentLinkScreen({super.key});
@@ -63,7 +63,7 @@ class PaymentLinkScreen extends StatelessWidget {
         ),
         trailingIcons: <Widget>[
           kebabMenuButton(key: GlobalKey(),
-              popList: [kRaiseATicket],
+              popList: [ context.collectionCommonLocalization.raiseATicketText],
               onItemSelected: (onItemSelected) {
                 switch (onItemSelected) {
                   case 0:
@@ -426,7 +426,7 @@ class MobileNumberWidget extends StatelessWidget {
       },
       child: FcTextField(
         isMandatory: true,
-        labelText: kChooseContactNumber,
+        labelText: context.collectionCommonLocalization.selectAContactText,
         hintText: "",
         readOnly: true,
         disabledBackgroundWhite: true,

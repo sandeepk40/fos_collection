@@ -25,9 +25,9 @@ import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_route.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/entity/contact_number_entity.dart";
+import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/utils/common_utils.dart";
 
-import "../../../accounts/account_details/domain/entities/payment_history_entity.dart";
 import "../../../accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../../../common/components/contact_number_list_widget.dart";
 import "../../../common/components/fc_text_field_widget.dart";
@@ -939,12 +939,12 @@ class ContactNumberWidget extends StatelessWidget {
       },
       child: FcTextField(
         isMandatory: true,
-        labelText: kChooseContactNumber,
+        labelText: context.collectionCommonLocalization.selectAContactText,
         hintText: "",
         readOnly: true,
         disabledBackgroundWhite: true,
         editEnabled: false,
-        textValue: state.paymentEntity?.contactNumber ?? kChooseContactNumber,
+        textValue: state.paymentEntity?.contactNumber ?? context.collectionCommonLocalization.selectAContactText,
         trailingIcon: IconButton(
           icon: Icon(
             FOSIcons.drop_down_down_arrow,

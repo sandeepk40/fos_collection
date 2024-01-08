@@ -1,7 +1,6 @@
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/deposition/common/components/chip_filter_list_widget.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/data/datasource/remote/create_pay_in_slip_api.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/data/datasource/remote/unbatched_deposition_api.dart";
@@ -80,7 +79,7 @@ void main() {
 
     await tester.tap(find.byType(kebabMenuButton));
     await tester.pumpAndSettle();
-    await tester.tap(find.text(kHelpdesk));
+    await tester.tap(find.text("Helpdesk"));
     await tester.pumpAndSettle();
 
     // CustomChipFilterListWidget

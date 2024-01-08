@@ -12,6 +12,8 @@ import "package:mocktail/mocktail.dart" as mocktail;
 import "package:bloc_test/bloc_test.dart" as bloc_test;
 import "package:mocktail/mocktail.dart";
 
+import "../../../../common/testable_widget_wrapper.dart";
+
 class ViewPayInSlipBlocMock
     extends bloc_test.MockBloc<ViewPayInSlipEvent, ViewPayInSlipState>
     implements ViewPayInSlipBloc {}
@@ -42,10 +44,10 @@ void main() {
     ),
   ];
 
-  Widget makeTestableWidget({Widget? child, required ViewPayInSlipBloc bloc}) {
+  Widget makeTestableWidget({required Widget child, required ViewPayInSlipBloc bloc}) {
     return BlocProvider<ViewPayInSlipBloc>(
       create: (context) => bloc,
-      child: MaterialApp(home: child),
+      child: TestableWidgetWrapper(childWidget: child),
     );
   }
 

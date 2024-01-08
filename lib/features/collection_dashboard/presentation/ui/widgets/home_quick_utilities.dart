@@ -1,9 +1,8 @@
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_colors.dart";
-import 'package:flutter/material.dart';
-import "package:fos_collection/core/constants/app_strings.dart";
-
+import "package:flutter/material.dart";
+import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../data/models/quick_utilities_model.dart";
 
 class QuickUtilitiesHeader extends StatelessWidget {
@@ -20,7 +19,7 @@ class QuickUtilitiesHeader extends StatelessWidget {
             FOSIcons.formkit_tools),
         const SizedBox(width: 8),
         Text(
-          kQuickUtilities,
+          context.collectionCommonLocalization.quickUtilitiesText,
           style: TextStyle(fontSize: Constants.kSize14, fontWeight: FontWeight.bold, color: AppColors.primaryDarkGrey),
           textAlign: TextAlign.left,
         ),
@@ -32,17 +31,18 @@ class QuickUtilitiesHeader extends StatelessWidget {
 class QuickUtilitiesDetails extends StatelessWidget {
   QuickUtilitiesDetails({super.key, required this.onPressedTile});
   final Function onPressedTile;
-  final List<QuickUtilitiesModel> list = [
-    QuickUtilitiesModel(
-        title: kMyListOfAccounts, imageName: "note"),
-    QuickUtilitiesModel(
-        title: kFeTracking, imageName: "location"),
-    QuickUtilitiesModel(
-        title: kMyCalendar, imageName: "calender", badgeCount: "5"),
-  ];
+    List<QuickUtilitiesModel>list=[];
 
   @override
   Widget build(BuildContext context) {
+    list = [
+      QuickUtilitiesModel(
+          title: context.collectionCommonLocalization.myListOfAccountsText, imageName: "note"),
+      QuickUtilitiesModel(
+          title: context.collectionCommonLocalization.feTrackingText, imageName: "location"),
+      QuickUtilitiesModel(
+          title: context.collectionCommonLocalization.myCalenderText, imageName: "calender", badgeCount: "5"),
+    ];
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
       decoration: BoxDecoration(
@@ -127,7 +127,6 @@ class ImageTextWithColumnWidget extends StatelessWidget {
       child: icon,
     );
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         const SizedBox(height: 10,),
           SizedBox(

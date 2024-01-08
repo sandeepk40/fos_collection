@@ -6,7 +6,6 @@ import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:dls/widgets/drop_down/drop_down_widget.dart";
-import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:dls/colors/app_color.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -64,7 +63,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
         backgroundColor: context.getColor(AppColor.primary_background_white),
         appBar: AppBarFullScreenWidget(
           titleWidget: Text(
-            kRaiseATicket,
+            context.collectionCommonLocalization.raiseATicketText,
             style: Theme.of(context).textTheme.titleMedium,
           ),
           centerTitle: false,

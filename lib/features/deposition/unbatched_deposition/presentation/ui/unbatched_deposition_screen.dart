@@ -51,7 +51,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
         trailingIcons: <Widget>[
           kebabMenuButton(
               key: GlobalKey(),
-              popList: [kViewAllPayInSlips, kHelpdesk],
+              popList: [kViewAllPayInSlips, context.collectionCommonLocalization.helpdeskText,],
               onItemSelected: (value) {
                 switch (value) {
                   case 0:

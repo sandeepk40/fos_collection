@@ -38,7 +38,7 @@ class HomeScreenSearch extends StatelessWidget {
           automaticallyImplyLeading: false,
           trailingIcons: <Widget>[
             kebabMenuButton(key: GlobalKey(),
-                popList: [kRaiseATicket],
+                popList: [context.collectionCommonLocalization.raiseATicketText],
                 onItemSelected: (onItemSelected) {
                   switch (onItemSelected) {
                     case 0:
@@ -198,8 +198,8 @@ class AccountsListSearchWidget extends StatelessWidget {
           key: ValueKey("k_DialogBoxWidget_UserType"),
           image: AppAsset.document_warning,
           title: kSelectOneTask,
-          primaryButtonTitle: kRecordPtpMom,
-          secondaryButtonTitle: kPayment,
+          primaryButtonTitle: context.collectionCommonLocalization.recordPTPOrMOMText,
+          secondaryButtonTitle: context.collectionCommonLocalization.paymentBottomBarText,
           onPrimaryButtonClick: () {
             Navigator.pop(context);
             collectionGlobalNavigatorKey.currentState

@@ -1,6 +1,5 @@
 import "package:dls/theme/app_theme.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/fc_date_component_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 
@@ -28,7 +27,7 @@ void main() {
               DateTime(2023, 11, 29),
               DateTime(2023, 11, 30)
             ],
-            title: kSelectPTPDate,
+            title:  "Select PTP date",
             onSelected: (value) {},
           ),
         )
@@ -45,7 +44,7 @@ void main() {
                 DateTime(2023, 11, 29),
                 DateTime(2023, 11, 30)
               ],
-              title: kSelectFollowUpDate,
+              title: "Select follow up date",
               selectedDate: DateTime.now(),
               onSelected: (value) {}),
         );

@@ -95,7 +95,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
             kebabMenuButton(
                 key: GlobalKey(),
                 popList: [
-                  kHelpdesk,
+                  context.collectionCommonLocalization.helpdeskText,
                 ],
                 onItemSelected: (value) {
                   collectionGlobalNavigatorKey.currentState

@@ -6,6 +6,7 @@ import "package:flutter/material.dart";
 import "../constants/app_strings.dart";
 
 import "../constants/allocated_accounts_widget_keys.dart";
+import "../extensions/collection_localization_extension.dart";
 
 class NoDataFoundWidget extends StatelessWidget {
   final String? searchText;
@@ -31,8 +32,8 @@ class NoDataFoundWidget extends StatelessWidget {
             child: Text.rich(
               TextSpan(
                 text: (searchText?.isNotEmpty ?? false)
-                    ? kNoResultsFoundFor
-                    : kNoRecordFound,
+                    ? context.collectionCommonLocalization.noMatchingRecordFoundText
+                    : context.collectionCommonLocalization.noRecordFoundText,
                 style: AppFonts.georamaRegular16,
                 children: <InlineSpan>[
                   if (searchText?.isNotEmpty ?? false) ...[

@@ -5,7 +5,7 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 import "../../../core/constants/app_colors.dart";
-import "../../../core/constants/app_strings.dart";
+import "../../../core/extensions/collection_localization_extension.dart";
 import "../../accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../account/domain/entities/contact_address_entity.dart";
 import "../../disposition/record_ptp/presentation/ui/components/fc_address_details_widget.dart";
@@ -37,12 +37,12 @@ class ContactAddressListWidget extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          kChooseAddress,
+                          context.collectionCommonLocalization.chooseAddressText,
                           style: AppFonts.georamaSemiBold16,
                         ),
                         SizedBox(height: Constants.kSize5),
                         Text(
-                          kShowingAllAddressDetails,
+                          context.collectionCommonLocalization.showingAllAddressDetailsText,
                           style: AppFonts.georamaRegular12,
                         ),
                       ],
@@ -82,7 +82,7 @@ class ContactAddressListWidget extends StatelessWidget {
                       onPressed: () {},
                     ),
                     Text(
-                      kAddNewAddress,
+                      context.collectionCommonLocalization.addNewAddressText,
                       style: AppFonts.georamaMedium14.copyWith(
                           color:
                               context.getColor(AppColor.primary_disabled_grey)),

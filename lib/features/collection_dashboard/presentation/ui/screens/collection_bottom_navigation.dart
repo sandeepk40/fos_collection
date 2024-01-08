@@ -13,6 +13,7 @@ import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/section_container.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../deposition/unbatched_deposition/presentation/bloc/deposition_bloc.dart";
 import "../../../../deposition/unbatched_deposition/presentation/ui/unbatched_deposition_screen.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
@@ -51,55 +52,57 @@ class _CollectionBottomNavigationViewState
     context.read<CollectionDashboardBloc>().add(StartAccountSyncEvent());
   }
 
-  List<BottomNavigationBarItem> bottomList = <BottomNavigationBarItem>[
-    BottomNavigationBarItem(
-        icon: Column(
-          children: [
-            Icon(FOSIcons.home_icon),
-            SizedBox(height: Constants.kSize8)
-          ],
-        ),
-        label: kHome),
-    BottomNavigationBarItem(
-        icon: Column(
-          children: [
-            Icon(FOSIcons.bx_edit),
-            SizedBox(height: Constants.kSize8)
-          ],
-        ),
-        label: kPtpMom),
-    BottomNavigationBarItem(
-      icon: Column(
-        children: [
-          Icon(FOSIcons.coin_rupee),
-          SizedBox(height: Constants.kSize8)
-        ],
-      ),
-      label: kPayment,
-    ),
-    BottomNavigationBarItem(
-      icon: Column(
-        children: [
-          Icon(FOSIcons.bank_line),
-          SizedBox(height: Constants.kSize8)
-        ],
-      ),
-      label: kDeposition,
-    ),
-    BottomNavigationBarItem(
-      icon: Column(
-        children: [
-          Icon(FOSIcons.more_icon),
-          SizedBox(height: Constants.kSize8)
-        ],
-      ),
-      label: kMore,
-    ),
-  ];
+  List<BottomNavigationBarItem> bottomList = <BottomNavigationBarItem>[];
 
   @override
   Widget build(BuildContext context) {
     screenSizeWidth = MediaQuery.of(context).size.width;
+    bottomList = <BottomNavigationBarItem>[
+      BottomNavigationBarItem(
+          icon: Column(
+            children: [
+              Icon(FOSIcons.home_icon),
+              SizedBox(height: Constants.kSize8)
+            ],
+          ),
+          label: context.collectionCommonLocalization.homeBottomBarText),
+      BottomNavigationBarItem(
+          icon: Column(
+            children: [
+              Icon(FOSIcons.bx_edit),
+              SizedBox(height: Constants.kSize8)
+            ],
+          ),
+          label: context.collectionCommonLocalization.ptpMomBottomBarText),
+      BottomNavigationBarItem(
+        icon: Column(
+          children: [
+            Icon(FOSIcons.coin_rupee),
+            SizedBox(height: Constants.kSize8)
+          ],
+        ),
+        label: context.collectionCommonLocalization.paymentBottomBarText,
+      ),
+      BottomNavigationBarItem(
+        icon: Column(
+          children: [
+            Icon(FOSIcons.bank_line),
+            SizedBox(height: Constants.kSize8)
+          ],
+        ),
+        label: context.collectionCommonLocalization.depositionBottomBarText,
+      ),
+      BottomNavigationBarItem(
+        icon: Column(
+          children: [
+            Icon(FOSIcons.more_icon),
+            SizedBox(height: Constants.kSize8)
+          ],
+        ),
+        label: context.collectionCommonLocalization.moreBottomBarText,
+      )
+    ];
+
     return BlocConsumer<CollectionDashboardBloc, CollectionDashboardDataState>(
       listener: (context, state) {
         /*if (state.tabIndex == 4) {
@@ -263,7 +266,7 @@ class _CollectionBottomNavigationViewState
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      kUtilities,
+                      context.collectionCommonLocalization.utilitiesText,
                       style: AppFonts.georamaRegular20
                           .copyWith(fontWeight: FontWeight.w600),
                     ),
@@ -289,7 +292,7 @@ class _CollectionBottomNavigationViewState
                 ),
                 Expanded(
                   child: UtilitiesGrid(
-                    gridFirstTitle: [kRaiseATicket, kUploadDebug, kLogout],
+                    gridFirstTitle: [context.collectionCommonLocalization.raiseATicketText, context.collectionCommonLocalization.uploadDebugText, context.collectionCommonLocalization.logoutText],
                     gridOneIconList: [
                       Icons.support_agent,
                       Icons.file_upload_outlined,

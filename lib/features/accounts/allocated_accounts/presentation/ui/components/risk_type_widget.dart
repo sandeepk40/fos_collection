@@ -3,7 +3,7 @@ import "package:dls/widgets/tags/offer_tag_widget.dart";
 import "package:flutter/material.dart";
 import "package:dls/colors/app_color.dart";
 import "../../../../../../core/collection_enums.dart";
-import "../../../allocated_accounts_constants.dart";
+import "../../../../../../core/extensions/collection_localization_extension.dart";
 
 class RiskTypeWidget extends StatelessWidget {
   const RiskTypeWidget({
@@ -45,8 +45,8 @@ class RiskTypeWidget extends StatelessWidget {
                 ),
               ),
         isCCReferred
-            ? const OfferTagWidget(
-                text: AllocatedAccountsConstants.kCcReferred,
+            ?  OfferTagWidget(
+                text: context.allocatedAccountLocalization.ccReferredText,
                 statusFillColor: AppColor.primary_black,
                 isLeftClip: true,
               )

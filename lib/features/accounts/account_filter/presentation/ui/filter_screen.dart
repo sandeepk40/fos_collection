@@ -3,10 +3,10 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:dls/assets/constants.dart";
 
 import "../../../../../core/constants/allocated_accounts_widget_keys.dart";
+import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "widgets/check_box_widget.dart";
-import "../../../../../core/constants/app_strings.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "../../domain/entities/category_entity.dart";
@@ -61,12 +61,12 @@ class FilterScreen extends StatelessWidget {
                   height: Constants.kPadding48,
                   child: Row(
                     children: [
-                      const Expanded(
+                       Expanded(
                           child: Center(
                               child: Text(
                         key: Key("filter_and_sort_key"),
                         //key: Key(kFilterAndSort),
-                        kFilterAndSort,
+                        context.allocatedAccountLocalization.filterAndSortText,
                         style: AppFonts.georamaSemiBold16,
                       ))),
                       IconButton(
@@ -96,7 +96,6 @@ class FilterScreen extends StatelessWidget {
                               color: AppColors.secondaryBlue,
                             )))
                     : Expanded(
-                        flex: 1,
                         child: Row(
                           children: [
                             Container(
@@ -175,8 +174,8 @@ class FilterScreen extends StatelessWidget {
                         .add(ResetFilterDataEvent());
                   },
                   disabled: checkClearAllEnabled(),
-                  strApply: kApply,
-                  strClearAll: kClearAll,
+                  strApply: context.allocatedAccountLocalization.applyText,
+                  strClearAll: context.allocatedAccountLocalization.clearAllText,
                 ),
               ],
             ),

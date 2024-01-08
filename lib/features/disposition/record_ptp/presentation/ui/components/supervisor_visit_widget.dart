@@ -8,15 +8,15 @@ import "../../../domain/entities/record_ptp_enums.dart";
 import "../../bloc/record_ptp_bloc.dart";
 
 class SuperVisorVisitWidget extends StatelessWidget {
-  const SuperVisorVisitWidget({super.key, required this.state});
-
-  final RecordPtpDataState state;
+  SuperVisorVisitWidget(
+      {super.key, required this.selectedSupervisorVisitStatus});
+  bool? selectedSupervisorVisitStatus;
 
   @override
   Widget build(BuildContext context) {
     return ListTile(
       leading: Checkbox(
-        value: state.isRequestForSupervisorVisit ?? false,
+        value: selectedSupervisorVisitStatus ?? false,
         activeColor: AppColors.secondaryBlue,
         onChanged: (selectedValue) {
           context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(

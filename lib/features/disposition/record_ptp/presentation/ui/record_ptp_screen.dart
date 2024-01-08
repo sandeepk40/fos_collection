@@ -1,11 +1,6 @@
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/app_asset_context_extension.dart";
-import "package:dls/assets/json_key.dart";
-import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
-import "package:dls/widgets/text_field/outlined_text_field_currency_widget.dart";
-import "package:dls/widgets/text_field/outlined_text_field_date_picker_widget.dart";
-import "package:dls/widgets/text_field/outlined_text_field_widget.dart";
 import "package:flutter/material.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
@@ -33,7 +28,6 @@ import "../../domain/entities/record_ptp_enums.dart";
 import "../bloc/payment_link_bloc.dart";
 import "../bloc/payment_link_event.dart";
 import "../bloc/record_ptp_bloc.dart";
-import "components/hpa_number_widget.dart";
 import "components/mode_of_contact_widget.dart";
 import "components/record_ptp_mom_field_widget.dart";
 import "package:localization/localization.dart";
@@ -68,46 +62,25 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
         ),
         centerTitle: false,
         automaticallyImplyLeading: false,
-        leadingIcon: !context.read<RecordPtpBloc>().isHpaEnable
-            ? IconButton(
-                key: ValueKey("k_back_button"),
-                icon: Icon(
-                  FOSIcons.back_icon,
-                  size: Constants.kSize16,
-                  color: Colors.black,
-                  semanticLabel: "backButton",
-                ),
-                onPressed: () {
-                  var state = context.read<RecordPtpBloc>().state;
-                  if (state.selectModeOfContact?.isNotEmpty ?? false) {
-                    _onBackButtonPopup();
-                  } else {
-                    if (collectionGlobalNavigatorKey.currentState!.canPop()) {
-                      collectionGlobalNavigatorKey.currentState?.pop();
-                    }
-                  }
-                },
-              )
-            // : IgnorePointer(),
-            : IconButton(
-                key: ValueKey("k_back_button"),
-                icon: Icon(
-                  FOSIcons.back_icon,
-                  size: Constants.kSize16,
-                  color: Colors.black,
-                  semanticLabel: "backButton",
-                ),
-                onPressed: () {
-                  var state = context.read<RecordPtpBloc>().state;
-                  if (state.selectModeOfContact?.isNotEmpty ?? false) {
-                    _onBackButtonPopup();
-                  } else {
-                    if (collectionGlobalNavigatorKey.currentState!.canPop()) {
-                      collectionGlobalNavigatorKey.currentState?.pop();
-                    }
-                  }
-                },
-              ),
+        leadingIcon: IconButton(
+          key: ValueKey("k_back_button"),
+          icon: Icon(
+            FOSIcons.back_icon,
+            size: Constants.kSize16,
+            color: Colors.black,
+            semanticLabel: "backButton",
+          ),
+          onPressed: () {
+            var state = context.read<RecordPtpBloc>().state;
+            if ((state.recordPtpEntity?.selectModeOfContact ?? "").isNotEmpty) {
+              _onBackButtonPopup();
+            } else {
+              if (collectionGlobalNavigatorKey.currentState!.canPop()) {
+                collectionGlobalNavigatorKey.currentState?.pop();
+              }
+            }
+          },
+        ),
         trailingIcons: <Widget>[
           kebabMenuButton(
               key: GlobalKey(),
@@ -181,25 +154,32 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                               Wrap(children: [
                                 SearchWidgetComponent(
                                   key: ValueKey(kpaymentHpa),
-                                  hpaNumber: state.allocatedAccountEntity
+                                  hpaNumber: state
+                                          .recordPtpEntity
+                                          ?.allocatedAccountEntity
                                           ?.loanAccountNumber ??
                                       "",
                                   isDisableSearch: true,
                                   label: kHpa,
                                   isOutLinedSearchBox: true,
                                 ),
-                                if (state.allocatedAccountEntity != null) ...[
+                                if (state.recordPtpEntity
+                                        ?.allocatedAccountEntity !=
+                                    null) ...[
                                   Padding(
                                     padding: const EdgeInsets.only(
                                         top: Constants.kPadding20),
                                     child: ModeOfContactWidget(
                                       key: ValueKey("k_ModeOfContactWidget"),
-                                      isEnabled: state.isModeOfContactEnable,
+                                      isEnabled: state.recordPtpEntity
+                                          ?.isModeOfContactEnable,
                                       title: kModeOfContact,
                                       isMandatory: true,
                                       titleTextStyle: AppFonts.georamaRegular14,
-                                      radioOptions: state.modeOfContact,
-                                      selectedOption: state.selectModeOfContact,
+                                      radioOptions:
+                                          state.recordPtpEntity?.modeOfContact,
+                                      selectedOption: state
+                                          .recordPtpEntity?.selectModeOfContact,
                                       onSelected: (selectedValue) {
                                         context
                                             .read<RecordPtpBloc>()
@@ -213,8 +193,13 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                     ),
                                   ),
                                 ],
-                                if (state.selectModeOfContact != null &&
-                                    state.selectModeOfContact!.isNotEmpty) ...[
+                                if (state.recordPtpEntity
+                                            ?.selectModeOfContact !=
+                                        null &&
+                                    (state.recordPtpEntity
+                                                ?.selectModeOfContact ??
+                                            "")
+                                        .isNotEmpty) ...[
                                   RecordPtpMomFieldWidget(
                                     key: ValueKey("k_RecordPtpMomFields"),
                                     state: state,
@@ -226,27 +211,6 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                         ),
                       ),
                     ),
-                    if (state.noRecordFound) ...[
-                      Image.asset(
-                        context.getAsset(AppAsset.no_data_found_img),
-                        package: "dls",
-                      ),
-                      Expanded(
-                        child: Text.rich(
-                          TextSpan(
-                            text: kNoResultsFoundFor,
-                            style: AppFonts.georamaRegular16,
-                            children: <InlineSpan>[
-                              TextSpan(
-                                text: " '${state.searchedHpaNumber}'",
-                                style: AppFonts.georamaSemiBold16,
-                              ),
-                            ],
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                      )
-                    ],
                     Padding(
                       padding: const EdgeInsets.only(
                           left: Constants.kPadding20,
@@ -254,22 +218,29 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                           bottom: Constants.kPadding20),
                       child: BlocBuilder<RecordPtpBloc, RecordPtpDataState>(
                         builder: (context, state) {
-                          bool? isShowSubmit = state.isSubmitEnable;
-                          String? hpaNo =
-                              state.allocatedAccountEntity?.loanAccountNumber;
+                          bool? isShowSubmit =
+                              state.recordPtpEntity?.isSubmitEnable;
+                          String? hpaNo = state.recordPtpEntity
+                              ?.allocatedAccountEntity?.loanAccountNumber;
                           String? buttonTitle =
-                              CommonUtils.getRecordPTPButtonTitle(
-                                  state.selectDispositionEntity?.name ?? "");
-                          String? disposition =
-                              state.selectDispositionEntity?.name ?? "";
+                              CommonUtils.getRecordPTPButtonTitle(state
+                                      .recordPtpEntity
+                                      ?.selectDispositionEntity
+                                      ?.name ??
+                                  "");
+                          String? disposition = state.recordPtpEntity
+                                  ?.selectDispositionEntity?.name ??
+                              "";
                           RecordPtpEntity? recordPtpEntity =
                               context.read<RecordPtpBloc>().recordPtpMomEntity;
                           String? contactNo;
-                          if (state.allocatedAccountEntity?.contactNumberList
-                                  ?.isNotEmpty ??
+                          if (state.recordPtpEntity?.allocatedAccountEntity
+                                  ?.contactNumberList?.isNotEmpty ??
                               false) {
                             ContactNumberEntity? contactNumberEntity = state
-                                .allocatedAccountEntity?.contactNumberList
+                                .recordPtpEntity
+                                ?.allocatedAccountEntity
+                                ?.contactNumberList
                                 ?.firstWhere((element) =>
                                     element.type == kPrimaryNumber);
                             contactNo = contactNumberEntity?.phoneNumber;

@@ -1,0 +1,16 @@
+{
+ "noInternetConnectionMessage": "No Internet Connection",
+ "homeBottomBarText": "Home",
+ "ptpMomBottomBarText": "PTP/MOM",
+ "paymentBottomBarText": "Payment",
+ "depositionBottomBarText": "Deposition",
+ "moreBottomBarText": "More",
+ "offlineMessage": "Currently you are in an Offline Mode.",
+ "lastSyncOnText": "Last Sync on",
+ "hpaText": "HPA",
+ "quickUtilitiesText": "Quick Utilities",
+ "raiseATicketText":"Raise a Ticket",
+ "failureText": "Something went wrong !...",
+ "receiptNumberText": "Receipt no.",
+ "modeText": "Mode"
+}

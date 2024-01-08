@@ -25,13 +25,13 @@ class CallStatusRepositoryImpl extends CallStatusRepository {
     }
     try {
       CallStatusResponseModel response =
-          await callStatusApi.getCallStatus(callerId);
+          await callStatusApi.getCallStatus(callerId: callerId);
       switch (checkResponseStatus(response.status ?? "")) {
         case APIStatus.success:
           CallStatusEntity callStatusEntity = CallStatusEntity();
           callStatusEntity.status = response.data?.status;
           callStatusEntity.message = response.data?.message;
-          callStatusEntity.callId = response.data?.callId;
+          callStatusEntity.callId = response.data?.call_id;
           return Result.success(callStatusEntity);
         case APIStatus.failure:
           return Result.failure(ErrorResponse(

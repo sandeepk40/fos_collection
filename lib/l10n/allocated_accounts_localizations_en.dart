@@ -1,0 +1,615 @@
+import 'allocated_accounts_localizations.dart';
+
+/// The translations for English (`en`).
+class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
+  AllocatedAccountLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get accountDetailsText => 'Account Details';
+
+  @override
+  String get callText => 'Call';
+
+  @override
+  String get whatsAppText => 'WhatsApp';
+
+  @override
+  String get smsText => 'SMS';
+
+  @override
+  String get locationText => 'Location';
+
+  @override
+  String get viewStatCardText => 'View Stat\nCard';
+
+  @override
+  String get recordPtpText => 'Record\nPTP/MOM';
+
+  @override
+  String get collectPaymentText => 'Collect payment';
+
+  @override
+  String get paymentLinkText => 'Payment\nlink';
+
+  @override
+  String get borrowerTitleText => 'Basic Profile';
+
+  @override
+  String get coBorrowerTitleText => 'CoBorrower';
+
+  @override
+  String get guarantorTitleText => 'Guarantor';
+
+  @override
+  String get borrowerLabelText => 'Borrower/Co-Borrower/Guarantor';
+
+  @override
+  String get paymentDetailsLabelText => 'Loan Details';
+
+  @override
+  String get vehicleDetailsLabelText => 'Vehicle/Collateral Details';
+
+  @override
+  String get linkedLoanDetailsLabelText => 'Linked Loan Details';
+
+  @override
+  String get legalHistoryLabelText => 'Legal History';
+
+  @override
+  String get paymentHistoryLabelText => 'Payment History';
+
+  @override
+  String get locationHistoryLabelText => 'Location History';
+
+  @override
+  String get bureauHistoryLabelText => 'Bureau History';
+
+  @override
+  String get lineOfBusinessText => 'Line of business';
+
+  @override
+  String get contractTypeText => 'Contract type';
+
+  @override
+  String get loanDateText => 'Loan date';
+
+  @override
+  String get loanAmountText => 'Loan amount';
+
+  @override
+  String get noOfInstallmentsText => 'No of installments';
+
+  @override
+  String get frequencyText => 'Frequency';
+
+  @override
+  String get nextInstallmentAmountText => 'Next installment amount';
+
+  @override
+  String get nextInstallmentDateText => 'Next installment date';
+
+  @override
+  String get futureSOHText => 'Future SOH';
+
+  @override
+  String get contractStatusText => 'Contract status';
+
+  @override
+  String get openingDPDAgeingText => 'Opening DPD (Ageing)';
+
+  @override
+  String get currentDPDAgeingText => 'Current DPD (Ageing)';
+
+  @override
+  String get peakAgeingText => 'Peak ageing';
+
+  @override
+  String get amountCollectedTillDateText => 'Amount collected till date';
+
+  @override
+  String get noOfInstallmentsPaidText => 'No of installments paid';
+
+  @override
+  String get totalOverdueText => 'Total overdue';
+
+  @override
+  String get chequeReturnChargesText => 'Cheque return charges';
+
+  @override
+  String get aicText => 'AIC';
+
+  @override
+  String get legalChargesText => 'Legal charges';
+
+  @override
+  String get vehicleReleaseChargesText => 'Vehicle release charges';
+
+  @override
+  String get cashHandlingChargesText => 'Cash handling charges';
+
+  @override
+  String get npaCategoryText => 'NPA category';
+
+  @override
+  String get disposalLossDateText => 'Disposal loss date';
+
+  @override
+  String get deliquencyStringText => 'Deliquency string\n(last 6 months)';
+
+  @override
+  String get collectionPropensityText => 'Collection propensity';
+
+  @override
+  String get repaymentScheduleViewText => 'Repayment schedule';
+
+  @override
+  String get viewText => 'View';
+
+  @override
+  String get repaymentScheduleTitleText => 'Repayment Schedule';
+
+  @override
+  String get offUsLastPaymentDateText => 'Off-us last payment date';
+
+  @override
+  String get offUsPaymentAmountText => 'Off-us payment amount';
+
+  @override
+  String get offUsDefaultDateText => 'Off-us default date';
+
+  @override
+  String get offUsDefaultDPDText => 'Off-us default DPD';
+
+  @override
+  String get productTypeText => 'Product type';
+
+  @override
+  String get writtenOffText => 'Written off';
+
+  @override
+  String get suitFiledAndWilfulDefaulterText => 'Suit field & wilful defaulter';
+
+  @override
+  String get bureauAddressText => 'Bureau address';
+
+  @override
+  String get viewAllText => 'View All';
+
+  @override
+  String get bureauContactDetailsText => 'Bureau contact details';
+
+  @override
+  String get businessLineText => 'Business\nline';
+
+  @override
+  String get noOfAccountsText => 'No. of\naccounts';
+
+  @override
+  String get npcBdDlCaseCountText => 'NPC/BD/DL case count';
+
+  @override
+  String get amountOverdueText => 'Amount overdue';
+
+  @override
+  String get bureauContactTitleText => 'Bureau Contact';
+
+  @override
+  String get dueDateText => 'Due Date';
+
+  @override
+  String get dueDayText => 'Due day';
+
+  @override
+  String get installmentAmountText => 'Installment amount';
+
+  @override
+  String get installmentNoText => 'Installment No';
+
+  @override
+  String get installmentDateText => 'Installment Date';
+
+  @override
+  String get installmentTypeText => 'Instalment Type';
+
+  @override
+  String get amountFinancedText => 'Amount Financed';
+
+  @override
+  String get tenureText => 'Tenure (months)';
+
+  @override
+  String get rateText => 'Rate (%)';
+
+  @override
+  String get totalText => 'Total';
+
+  @override
+  String get rcNoSerialNoText => 'RC no./Serial no.';
+
+  @override
+  String get rcUpdatedText => 'RC updated';
+
+  @override
+  String get colorOfVehicleText => 'Color of vehicle';
+
+  @override
+  String get manufacturingYearText => 'Manufacturing year';
+
+  @override
+  String get yesText => 'Yes';
+
+  @override
+  String get noText => 'No';
+
+  @override
+  String get clusterIdText => 'CIF/Cluster ID';
+
+  @override
+  String get nameText => 'Name';
+
+  @override
+  String get fatherNameText => 'Father\'s name';
+
+  @override
+  String get permanentAddressText => 'Permanent address';
+
+  @override
+  String get currentAddressText => 'Current address';
+
+  @override
+  String get officeAddressText => 'Office address';
+
+  @override
+  String get mobileNumberText => 'Mobile number';
+
+  @override
+  String get altMobileNumberText => 'Alternate mobile number';
+
+  @override
+  String get customerSegmentationText => 'Customer segmentation';
+
+  @override
+  String get customerSegmentationSubtypeText => 'Customer segmentation sub-type';
+
+  @override
+  String get entityNameText => 'Entity Name';
+
+  @override
+  String get constitutionText => 'Constitution';
+
+  @override
+  String get registeredAddressText => 'Registered address';
+
+  @override
+  String get placeOfBusinessAddressText => 'Place of business address';
+
+  @override
+  String get officePhoneNumberText => 'Office phone number';
+
+  @override
+  String get representativeNameText => 'Representative Name';
+
+  @override
+  String get representativeDesignationText => 'Representative designation';
+
+  @override
+  String get representativeMobileNoText => 'Representative mobile no.';
+
+  @override
+  String get representativeEmailIdText => 'Representative email-ID';
+
+  @override
+  String get selectAContactText => 'Select one contact number';
+
+  @override
+  String get primaryContactText => 'Primary contact no.';
+
+  @override
+  String get alternateContactText => 'Alternate contact no.';
+
+  @override
+  String get callNowText => 'Call Now';
+
+  @override
+  String get smsNowText => 'SMS Now';
+
+  @override
+  String get whatsappNowText => 'Whatsapp Now';
+
+  @override
+  String get phoneCallActionText => 'tel://';
+
+  @override
+  String get officeAddressTypeText => 'OFFICE';
+
+  @override
+  String get filterAndSortText => 'Filter & Sort';
+
+  @override
+  String get applyText => 'Apply';
+
+  @override
+  String get rollbackText => 'Rollback';
+
+  @override
+  String get openPTPText => 'Open PTP';
+
+  @override
+  String get brokenPTPText => 'Broken PTP';
+
+  @override
+  String get newAllocationsText => 'New Allocations';
+
+  @override
+  String get followUpText => 'Follow Up';
+
+  @override
+  String get nbdText => 'NPA by Definition (NBD)';
+
+  @override
+  String get fullyPaidText => 'Fully Paid';
+
+  @override
+  String get forwardFlowText => 'Forward flow';
+
+  @override
+  String get unpaidThisMonthText => 'Unpaid for this month';
+
+  @override
+  String get normalisedText => 'Normal flow';
+
+  @override
+  String get supervisorVisitNeededText => 'Supervisor Visit Needed';
+
+  @override
+  String get preApprovedSettlementOfferText => 'Pre-Approved settlement offer';
+
+  @override
+  String get settlementApprovedText => 'Settlement approved';
+
+  @override
+  String get legalInitiatedText => 'Legal initiated';
+
+  @override
+  String get nachActiveText => 'NACH Active';
+
+  @override
+  String get nonStarterText => 'Non Starter';
+
+  @override
+  String get monthOnBook36Text => '30+6 Month on Book';
+
+  @override
+  String get stabilizedText => 'Stabilized';
+
+  @override
+  String get partiallyPaidText => 'Partially Paid';
+
+  @override
+  String get last2MonthsNoMovementText => 'Last 2 months no movement';
+
+  @override
+  String get frequencyOfPaymentsText => 'Frequency of payments';
+
+  @override
+  String get last3MonthsNoMovementText => 'Last 3 months no movement';
+
+  @override
+  String get ccReferredText => 'CC Referred';
+
+  @override
+  String get monthlyText => 'Monthly';
+
+  @override
+  String get quarterlyText => 'Quarterly';
+
+  @override
+  String get halfYearlyText => 'Half-yearly';
+
+  @override
+  String get dueDateAscendingText => 'Due date (Ascending)';
+
+  @override
+  String get dueDayAscendingText => 'Due day (Ascending)';
+
+  @override
+  String get ageingHighToLowText => 'Ageing (High to low)';
+
+  @override
+  String get totalOverdueAmountHighToLowText => 'Total Overdue Amount (High to low)';
+
+  @override
+  String get rollBackTextText => 'Rollback';
+
+  @override
+  String get openPTPTextText => 'Open PTP';
+
+  @override
+  String get brokenPTPTextText => 'Broken PTP';
+
+  @override
+  String get newAllocationTextText => 'New Allocations';
+
+  @override
+  String get followUpTextText => 'Follow Up';
+
+  @override
+  String get nbdTextText => 'NPA by Definition (NBD)';
+
+  @override
+  String get fullyPaidTextText => 'Fully Paid';
+
+  @override
+  String get forwardFlowTextText => 'Forward flow';
+
+  @override
+  String get unpaidThisMonthTextText => 'Unpaid for this month';
+
+  @override
+  String get normalisedTextText => 'Normal flow';
+
+  @override
+  String get supervisorVisitNeededTextText => 'Supervisor Visit Needed';
+
+  @override
+  String get preApprovedSettlementOfferTextText => 'Pre-Approved settlement offer';
+
+  @override
+  String get approvedSettlementTextText => 'Settlement approved';
+
+  @override
+  String get legalInitiatedTextText => 'Legal initiated';
+
+  @override
+  String get nachActiveTextText => 'NACH Active';
+
+  @override
+  String get nonStarterTextText => 'Non Starter';
+
+  @override
+  String get monthOnBook36TextText => '30+6 Month on Book';
+
+  @override
+  String get stabilisedTextText => 'Stabilized';
+
+  @override
+  String get partiallyPaidTextText => 'Partially Paid';
+
+  @override
+  String get lastTwoMonthNoMovementTextText => 'Last 2 months no movement';
+
+  @override
+  String get riskRatingVeryHighText => 'Very High Risk';
+
+  @override
+  String get riskRatingHighText => 'High Risk';
+
+  @override
+  String get riskRatingMediumText => 'Medium Risk';
+
+  @override
+  String get riskRatingVeryLowText => 'Very Low Risk';
+
+  @override
+  String get riskRatingLowText => 'Low Risk';
+
+  @override
+  String get allocatedAccountsText => 'Allocated Accounts';
+
+  @override
+  String get disposalLossAmountText => 'DL Amount:';
+
+  @override
+  String get overdueDemandText => 'Overdue Demand:';
+
+  @override
+  String get currentDemandText => 'Current Demand:';
+
+  @override
+  String get openingDPDText => 'Opening DPD';
+
+  @override
+  String get currentDPDText => 'Current DPD';
+
+  @override
+  String get badDebtDateText => 'Bad Debt Date';
+
+  @override
+  String get dlDateText => 'DL Date';
+
+  @override
+  String get lastEmiDateText => 'Last EMI Date';
+
+  @override
+  String get casesText => 'Cases';
+
+  @override
+  String get sortByText => 'Sort by';
+
+  @override
+  String get filterText => 'Filter';
+
+  @override
+  String get veryLowRiskText => 'very low';
+
+  @override
+  String get lowRiskText => 'low';
+
+  @override
+  String get mediumRiskText => 'medium';
+
+  @override
+  String get highRiskText => 'high';
+
+  @override
+  String get veryHighRiskText => 'very high';
+
+  @override
+  String get noDataFoundText => 'No Data Found!';
+
+  @override
+  String get noRecordFoundText => 'No records found';
+
+  @override
+  String get noResultFoundText => 'No result found for';
+
+  @override
+  String get searchFieldHintTextText => 'Search using HPA & Vehicle no.';
+
+  @override
+  String get collectionStatusTextText => 'CollectionStatus';
+
+  @override
+  String get allocatedAccountSearchResultText1Text => 'results';
+
+  @override
+  String get allocatedAccountSearchResultText2Text => 'found for';
+
+  @override
+  String get frequencyTextText => 'Frequency of payments';
+
+  @override
+  String get lastThreeMonthNoMovementTextText => 'Last 3 months no movement';
+
+  @override
+  String get noContactDetailFoundMessage => 'No contact details found for this account';
+
+  @override
+  String get addContactNumberText => 'Add contact number';
+
+  @override
+  String get wrongContactNumberText => 'Wrong contact no.';
+
+  @override
+  String get addAddressText => 'Add address';
+
+  @override
+  String get callSuccessfullyPlacedText => 'Call successfully placed';
+
+  @override
+  String get hpaText => 'HPA';
+
+  @override
+  String get soaText => 'SOA';
+
+  @override
+  String get clusterIdTotalAccountsText => 'Cluster ID (Total # of Accounts)';
+
+  @override
+  String get amountText => 'Amount';
+
+  @override
+  String get clearAllText => 'Clear all';
+
+  @override
+  String get currentlyYouAreInOfflineModeText => 'Currently you are in an Offline Mode.';
+
+  @override
+  String get callInProgressText => 'Call In Progress';
+
+  @override
+  String get printReceiptText => 'Print receipt';
+
+  @override
+  String get resendReceiptText => 'Resend receipt';
+}

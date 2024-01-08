@@ -58,6 +58,7 @@ SubDispositionDataOfflineModelResp _$SubDispositionDataOfflineModelRespFromJson(
       autoFollowupDays: json['autoFollowupDays'] as int?,
       autoFollowupMonthEnd: json['autoFollowupMonthEnd'] as bool?,
       autoFollowupUnpaid: json['autoFollowupUnpaid'] as bool?,
+      enableSupervisorFlag: json['enableSupervisorFlag'] as bool?,
     );
 
 Map<String, dynamic> _$SubDispositionDataOfflineModelRespToJson(
@@ -69,4 +70,5 @@ Map<String, dynamic> _$SubDispositionDataOfflineModelRespToJson(
       'autoFollowupDays': instance.autoFollowupDays,
       'autoFollowupUnpaid': instance.autoFollowupUnpaid,
       'autoFollowupMonthEnd': instance.autoFollowupMonthEnd,
+      'enableSupervisorFlag': instance.enableSupervisorFlag,
     };

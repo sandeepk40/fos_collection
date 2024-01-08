@@ -1,5 +1,7 @@
+// Common
+const String kLacs = "lacs";
+
 //Account Details constants
-const String kAccountDetailsTitle = "Account Details";
 const String kCall = "Call";
 const String kBoth = "Both";
 const String kWhatsapp = "WhatsApp";
@@ -35,7 +37,6 @@ const String kChooseImageSourceNumber = "Select image source";
 const String kChooseNumberContacted = "Choose Number Contacted";
 const String kShowingAllAddressDetails = "Showing all address details";
 const String kAddNewAddress = "Add new address";
-const String kAddContactNumber = "Add contact number";
 const String kSelectHpa = "Select HPA";
 const String kRecordPtpMom = "Record PTP/MOM";
 const String kHpa = "HPA";
@@ -64,7 +65,6 @@ const String kDeliquencyString = "Deliquency string\n(last 6 months)";
 const String kCollectionPropensity = "Collection propensity";
 const String kRepaymentScheduleView = "Repayment schedule";
 const String kView = "View";
-const String kRepaymentScheduleTitle = "Repayment Schedule";
 const String kBackButton = "backButton";
 const String kOffUsLastPaymentDate = "Off-us last payment date";
 const String kOffUsPaymentAmount = "Off-us payment amount";
@@ -80,7 +80,6 @@ const String kBusinessLine = "Business\nline";
 const String kNoOfAccounts = "No. of\naccounts";
 const String kNpcBdDlCaseCount = "NPC/BD/DL case count";
 const String kAmountOverdue = "Amount overdue";
-const String kBureauContactTitle = "Bureau Contact Details";
 const String kDueDate = "Due Date";
 const String kDueDay = "Due day";
 const String kInstallmentAmount = "Installment amount";
@@ -192,10 +191,11 @@ const String kSeenInsuranceClaimForm = "Have you seen insurance claim form?";
 const String kInsuranceClaimForm = "Insurance claim form";
 const String kVehicleTheftStolen = "Vehicle theft/Stolen";
 const String kVehicleSeized = "Vehicle seized by government authority";
+const String kVehicleSeizedAgency = "Vehicle seized by government agency";
 const String kHaveYouSeenFIR = "Have you seen the FIR?";
 const String kFIR = "FIR";
 const String kInsuranceImageToolTip =
-    "Acceptable file formats: .jpeg, .png. Maximum size per image: 2 MB";
+    "Acceptable file formats: .pdf, .jpeg, .png. Maximum size per image: 2 MB";
 const String kCustomerExpired = "Customer expired";
 const String kDeathCertificate = "Capture death certificate";
 const String kCustomerShifted = "Customer shifted";
@@ -239,6 +239,7 @@ const String kViewSOA = "View SOA";
 const String kProceed = "Proceed";
 const String kQuickPay = "Quick pay";
 const String kPaymentLinkNavBarTitle = "Payment Link";
+const String kAmountErrorMessage = "PTP amount should be greater than 0";
 
 //Payments
 const String kDenominationDetails = "Denomination details";
@@ -268,6 +269,7 @@ const String kAccountNumber = "Account number";
 const String kConfirmAccountNumber = "Confirm account number";
 const String kCheque = "Cheque";
 const String kAutofin = "AUTOFIN";
+const String kFinnone = "FINNONE";
 const String kDD = "DD";
 const String kCash = "Cash";
 const String kInsurance = "Insurance";
@@ -284,6 +286,8 @@ const String kReceiptLimitExceededMsg =
 const String kCashLimitExceededMsg =
     "Cash limit of ₹{1} has been exceeded.\nPlease go online to proceed";
 const String kLimitExceeded = "Limit Exceeded";
+const String kDynamicQRCodeNotAvailableInOffline =
+    "Dynamic QR payment option is not available in offline mode. Please come online to use dynamic QR payment option";
 
 //Address Types:
 const String kOfficeAddressType = "OFFICE";
@@ -375,12 +379,6 @@ const String kMapKeyActions = "Actions";
 const String kMapKeyFrequencyOfPayments = "frequencyOfPayments";
 const String kMapKeySortBy = "sortBy";
 const String kMapKeyRiskRating = "RiskRating";
-
-//Contact Number Types:
-// const String kOfficeNumber = "Office Number";
-// const String kRepresentativeMobileNo = "Representative Number";
-// const String kPrimary = "PRIMARYMOBILENO";
-
 const String kPrimaryNumber = "PRIMARYMOBILENO";
 const String kAlternateNumber = "ALTERNATEMOBILENO";
 
@@ -428,7 +426,6 @@ const String kNoRecordFound = "No record found";
 const String kSelectOneTask = "Select one Task";
 const String kMenuIconLabel = "menuIcon";
 const String kBackButtonLabel = "backButton";
-const String kAddAddress = "Add address";
 const String kQuickUtilities = "Quick Utilities";
 const String kRupees = "₹";
 const String kAccountNumberDoesNotMatched = "Account number does not matched";
@@ -443,8 +440,6 @@ const String kCurrentNACHMandateStatus = "Current NACH Mandate Status";
 const String kLastReceiptIssuedMobileNo = "Last Receipt Issued Mobile No.";
 const String kReceiptNo = "Receipt no.";
 const String kMode = "Mode";
-const String kPrintReceipt = "Print receipt";
-const String kResendReceipt = "Resend receipt";
 const String kFail = "failure";
 const String kActive = "Active";
 const String kInActive = "Inactive";
@@ -527,7 +522,7 @@ const String kPayInSlipNumber = "Pay-In slip no.";
 const String kPayInSlipAmount = "Pay-In slip amount.";
 const String kTotalNumberOfReceipts = "Total no. of receipts";
 const String kPlaceOfDeposit = "Place of Deposit";
-const String kMFFSLBranch = "${kMMFSL} Branch";
+const String kMFFSLBranch = "$kMMFSL Branch";
 const String kMMFSL = "MMFSL";
 const String kBankAccount = "Bank account";
 const String kAcknowledgementSlip = "Acknowledgment slip";
@@ -553,3 +548,5 @@ const String kTravelDebtErrorMessage =
 const String kStatusUnknown = "Status unknown";
 const String kReceivedAmountLessError =
     "Total received amount cannot be lesser than total transaction amount";
+const String kSubmitBankDepositionWithAllAutofinContracts =
+    "Please visit branch for submission of bank acknowledgement copy";

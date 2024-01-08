@@ -3,6 +3,7 @@ import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
+import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_bluetooth_vt97_printer_plugin/flutter_bluetooth_vt97_printer_plugin.dart";
 import "../../../../../../core/constants/app_strings.dart";
@@ -83,7 +84,7 @@ class _PaymentHistoryListItemWidgetState
               child: Row(
                 children: [
                   Expanded(
-                      child: Text("$kReceiptNo ${widget.itemEntity.receiptNo}",
+                      child: Text("${context.collectionCommonLocalization.receiptNumberText} ${widget.itemEntity.receiptNo}",
                           style: Theme.of(context)
                               .textTheme
                               .labelMedium
@@ -112,18 +113,16 @@ class _PaymentHistoryListItemWidgetState
               children: [
                 Expanded(
                   child: ColumnDataWidget(
-                      label: kAmount,
+                      label: context.allocatedAccountLocalization.amountText,
                       data: CommonUtils.formatAmountWithCommas(
                           widget.itemEntity.amount ?? 0.00)),
                 ),
                 Expanded(
                     child: ColumnDataWidget(
-                        label: kMode,
-                        data: widget.itemEntity.paymentMode ?? "")),
+                        label: context.collectionCommonLocalization.modeText, data: widget.itemEntity.paymentMode ?? "")),
                 Expanded(
                     child: ColumnDataWidget(
-                        label: kMobileNo,
-                        data: widget.itemEntity.mobileNo ?? ""))
+                        label: context.allocatedAccountLocalization.mobileNumberText, data: widget.itemEntity.mobileNo ?? ""))
               ],
             ),
             SizedBox(
@@ -140,7 +139,7 @@ class _PaymentHistoryListItemWidgetState
                           onPrintReceipt(context);
                         },
                         child: Text(
-                          kPrintReceipt,
+                          context.allocatedAccountLocalization.printReceiptText,
                           style: Theme.of(context)
                               .textTheme
                               .labelMedium
@@ -160,7 +159,7 @@ class _PaymentHistoryListItemWidgetState
                           onResendReceipt(context);
                         },
                         child: Text(
-                          kResendReceipt,
+                          context.allocatedAccountLocalization.resendReceiptText,
                           style: Theme.of(context)
                               .textTheme
                               .labelMedium

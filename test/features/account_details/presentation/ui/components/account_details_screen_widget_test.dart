@@ -112,7 +112,7 @@ void main() {
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle();
-    expect(find.text(kFailedText), findsOneWidget);
+    expect(find.text("Something went wrong !..."), findsOneWidget);
   });
 
   testWidgets("Account Details Screen - Initial Setup",

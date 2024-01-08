@@ -7,7 +7,7 @@ import "../../../../../core/extensions/enum_extensions.dart";
 
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
-import "../../../domain/entities/user_info_entity.dart";
+import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "home_screen_search.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";

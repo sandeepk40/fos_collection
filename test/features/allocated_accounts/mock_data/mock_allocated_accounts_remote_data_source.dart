@@ -48,22 +48,22 @@ final failureResponse = json.decode(
 
 class MockCallStatusStartedApi extends Mock implements CallStatusApi {
   @override
-  Future<CallStatusResponseModel> getCallStatus(String? callerId) async {
+  Future<CallStatusResponseModel> getCallStatus({String? callerId}) async {
     final CallStatusResponseModel response = CallStatusResponseModel(
         status: "success",
         data: CallStatusDetailsResponseModel(
-            callId: "123456", message: "test", status: "STARTED"));
+            call_id: "123456", message: "test", status: "STARTED"));
     return Future.value(response);
   }
 }
 
 class MockCallStatusCompletedApi extends Mock implements CallStatusApi {
   @override
-  Future<CallStatusResponseModel> getCallStatus(String? callerId) async {
+  Future<CallStatusResponseModel> getCallStatus({String? callerId}) async {
     final CallStatusResponseModel response = CallStatusResponseModel(
         status: "success",
         data: CallStatusDetailsResponseModel(
-            callId: "123456", message: "test", status: "COMPLETED"));
+            call_id: "123456", message: "test", status: "COMPLETED"));
 
     return Future.value(response);
   }
@@ -212,7 +212,6 @@ class MockAllocatedAccountsFiltersRemoteDataSource extends Mock
   Future<List<CategoryEntity>> fetchFilterMap() async {
     List<CategoryEntity> mainFilterList = <CategoryEntity>[];
     AllocatedAccountsFiltersResponseModel.fromJson(filterMasterResponse)
-        .accountFilterData
         ?.filterData
         ?.forEach((element) {
       List<SubCategoryEntity> subCategories = <SubCategoryEntity>[];

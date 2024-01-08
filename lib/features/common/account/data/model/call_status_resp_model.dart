@@ -30,9 +30,9 @@ class CallStatusResponseModel {
 class CallStatusDetailsResponseModel {
   String? message;
   String? status;
-  String? callId;
+  String? call_id;
 
-  CallStatusDetailsResponseModel({this.message, this.status, this.callId});
+  CallStatusDetailsResponseModel({this.message, this.status, this.call_id});
 
   factory CallStatusDetailsResponseModel.fromJson(Map<String, dynamic> json) =>
       _$CallStatusDetailsResponseModelFromJson(json);

@@ -9,6 +9,8 @@ class RecordPtpDataState extends Equatable {
       this.showLoader,
       this.recordPtpMomAlert,
       this.collectPaymentScreenNavigation = false,
+      this.isUnDepositedPayments = false,
+      this.unDepositedPaymentsErrMsg,
       this.stateCounter = 0});
 
   final RecordPtpStateStatus ptpMomState;
@@ -18,6 +20,8 @@ class RecordPtpDataState extends Equatable {
   final String? showMessage;
   final RecordPtpAlert? recordPtpMomAlert;
   final bool collectPaymentScreenNavigation;
+  final bool isUnDepositedPayments;
+  final String? unDepositedPaymentsErrMsg;
   final int? stateCounter;
 
   RecordPtpDataState copyWith(
@@ -29,6 +33,8 @@ class RecordPtpDataState extends Equatable {
       RecordPtpAlert? recordPtpMomAlert,
       RecordPtpStateStatus? ptpMomState,
       bool? collectPaymentScreenNavigation,
+      bool? isUnDepositedPayments,
+      String? unDepositedPaymentsErrMsg,
       int? stateCounter}) {
     return RecordPtpDataState(
         ptpMomState: ptpMomState ?? this.ptpMomState,
@@ -38,6 +44,9 @@ class RecordPtpDataState extends Equatable {
         showLoader: showLoader ?? this.showLoader,
         recordPtpMomAlert: recordPtpMomAlert?.copyWith() ?? null,
         collectPaymentScreenNavigation: collectPaymentScreenNavigation ?? false,
+        isUnDepositedPayments: isUnDepositedPayments ?? false,
+        unDepositedPaymentsErrMsg:
+            unDepositedPaymentsErrMsg ?? this.unDepositedPaymentsErrMsg,
         stateCounter: stateCounter ?? this.stateCounter);
   }
 
@@ -49,6 +58,8 @@ class RecordPtpDataState extends Equatable {
         showLoader,
         recordPtpMomAlert,
         collectPaymentScreenNavigation,
+        isUnDepositedPayments,
+        unDepositedPaymentsErrMsg,
         stateCounter,
       ];
 }

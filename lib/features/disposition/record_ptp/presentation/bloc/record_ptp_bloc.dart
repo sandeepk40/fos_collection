@@ -115,10 +115,9 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     this.unDepositedPaymentsRepository = unDepositedPaymentsRepository ??
         UnDepositedPaymentsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
-            // unDepositedPaymentsApi:
-            //     UnDepositedPaymentsApi(CollectionNetworkClient().dio));
             unDepositedPaymentsApi:
-                UnDepositedPaymentsApi(DioHelper.getDioClientMockoon()));
+                UnDepositedPaymentsApi(CollectionNetworkClient().dio));
+
     on<RecordPtpMasterDataEvent>(_getMasterData);
     on<RecordPtpFieldChangeEvent>(_getFieldChange);
     on<RecordPtpFieldSubmitEvent>(_submitButtonClicked);

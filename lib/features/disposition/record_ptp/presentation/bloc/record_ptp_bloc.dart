@@ -212,7 +212,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     } else {
       await getAccountDetailsApi(event.hpaNumber ?? "", emit);
     }
-    //await getSuperVisorVisitDetails(event.hpaNumber ?? "", emit);
+    await getSuperVisorVisitDetails(event.hpaNumber ?? "", emit);
   }
 
   Future<void> getSuperVisorVisitDetails(
@@ -659,7 +659,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   }
 
   bool validateInsurancePending() {
-    //TODO: Super Visor Visit need to implement
     bool isSubDispositionValid = validateSubDisposition();
     bool isHaveYouSeenInsuranceClaimFormValid =
         validateHaveInsuranceClaimForm();
@@ -676,7 +675,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   }
 
   bool validateVehicleTheftStolen() {
-    //TODO: Super Visor Visit need to implement
     bool isSubDispositionValid = validateSubDisposition();
     bool isHaveYouSeenFIRValid = validateHaveYouSeenFIR();
     return isSubDispositionValid && isHaveYouSeenFIRValid;
@@ -842,7 +840,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           bool isSubDispositionValid = validateSubDisposition();
           return isSubDispositionValid;
         } else {
-          //TODO: Super Visor Visit need to implement
           bool isSubDispositionValid = validateSubDisposition();
           bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
           if (isHaveYouSeenTheVehicleValid) {
@@ -866,7 +863,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           bool isSubDispositionValid = validateSubDisposition();
           return isSubDispositionValid;
         } else {
-          //TODO: Super Visor Visit need to implement
           bool isSubDispositionValid = validateSubDisposition();
           bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
           if (isHaveYouSeenTheVehicleValid) {

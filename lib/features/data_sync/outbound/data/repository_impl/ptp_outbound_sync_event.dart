@@ -2,9 +2,8 @@ import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 
 import "../../../../../core/constants/app_constants.dart";
-import '../../../../../core/utils/file_handler/file_handler.dart';
-import "../../../../../network/network_service.dart";
-import "../../../../common/services/data/respository_impl/common_service_repository_impl.dart";
+import "../../../../../core/utils/file_handler/file_handler.dart";
+import "../../../../common/services/domain/repository/common_service_repository.dart";
 import "../../../../disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "../../../../disposition/record_ptp/data/model/record_ptp_idempotent_res_model.dart";
 import "../../../../disposition/record_ptp/data/model/record_ptp_response_model.dart";
@@ -28,7 +27,6 @@ class PtpOutboundSyncEventImpl implements PtpOutboundSyncEvent {
 
   @override
   Future<bool> execute({required String id}) async {
-    // await Future.delayed(const Duration(seconds: 5));
     var dbModel = dbSource.getPtpRecord(id: id);
     if (dbModel != null) {
       // Execute api

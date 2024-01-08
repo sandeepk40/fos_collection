@@ -3,7 +3,7 @@ import "package:network/repository/models/result.dart";
 
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/utils/file_handler/file_handler.dart";
-import "../../../../common/services/data/respository_impl/common_service_repository_impl.dart";
+import "../../../../common/services/domain/repository/common_service_repository.dart";
 import "../../../../disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "../../../../disposition/record_ptp/data/model/record_ptp_idempotent_res_model.dart";
 import "../../../../payment/data/datasource/remote/collect_payment_api.dart";
@@ -93,7 +93,7 @@ class PaymentOutboundSyncEventImpl implements PaymentOutboundSyncEvent {
           if (responseModel.status?.toLowerCase() == NetworkConstants.error) {
             await commonServiceRepository.sendErrorApiDetails(
                 response: httpResponse.response,
-                page: ApiPageConstants.recordPtpPage);
+                page: ApiPageConstants.collectPaymentPage);
           }
           return Result.failure(responseModel.errorResponse);
       }
@@ -123,7 +123,7 @@ class PaymentOutboundSyncEventImpl implements PaymentOutboundSyncEvent {
             await commonServiceRepository.sendErrorApiDetails(
                 requestBody: requestBody,
                 response: httpResponse.response,
-                page: ApiPageConstants.recordPtpPage);
+                page: ApiPageConstants.collectPaymentPage);
           }
           return Result.failure(ErrorResponse(responseModel.status,
               responseModel.errorResponse?.messages ?? []));

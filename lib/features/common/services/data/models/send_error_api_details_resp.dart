@@ -26,6 +26,4 @@ class SendErrorApiDetailsResp {
 
   factory SendErrorApiDetailsResp.fromJson(Map<String, dynamic> json) =>
       _$SendErrorApiDetailsRespFromJson(json);
-
-  Map<String, dynamic> toJson() => _$SendErrorApiDetailsRespToJson(this);
 }

@@ -35,8 +35,5 @@ class SendErrorApiDetailsReq {
     required this.comments,
   });
 
-  factory SendErrorApiDetailsReq.fromJson(Map<String, dynamic> json) =>
-      _$SendErrorApiDetailsReqFromJson(json);
-
   Map<String, dynamic> toJson() => _$SendErrorApiDetailsReqToJson(this);
 }

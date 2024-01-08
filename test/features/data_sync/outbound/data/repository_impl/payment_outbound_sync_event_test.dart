@@ -265,7 +265,7 @@ void main() {
         .thenAnswer((_) => collectPaymentDB);
     when(() => mockRecordPtpApi.createRecordPtpUniqueIdempotentId(
             requestType: "disposition"))
-        .thenAnswer((_) => Future.value(idempotentIdFailureResponse));
+        .thenAnswer((_) => Future.value(idempotentIdSuccessResponse));
     when(() => mockCollectPaymentApi.submitPayment(
             idempotencyId:
                 idempotentIdSuccessResponse.data.data?.idempotenetId ?? 0,

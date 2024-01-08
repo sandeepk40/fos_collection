@@ -62,15 +62,19 @@ class NotificationsRepositoryImpl extends NotificationsRepository {
          }
       }
 
-      for (var element in map.values) {
-        notificationDBDataList.add(
-          NotificationsDB(
-              ObjectId().toString(),
-              notificationTime: getMostUpdatedNotificationTime(element),
-              isNotificationRead: false,
-              notifications: getLoanAccounts(element)
-          )
-        );
+      for(var key in map.keys) {
+        var element = map[key];
+        if(element != null){
+          notificationDBDataList.add(
+              NotificationsDB(
+                  ObjectId().toString(),
+                  notificationType:key,
+                  notificationTime: getMostUpdatedNotificationTime(element),
+                  isNotificationRead: false,
+                  notifications: getLoanAccounts(element)
+              )
+          );
+        }
       }
     }
     return notificationDBDataList;

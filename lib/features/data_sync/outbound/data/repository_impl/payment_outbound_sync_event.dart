@@ -90,7 +90,7 @@ class PaymentOutboundSyncEventImpl implements PaymentOutboundSyncEvent {
         case APIStatus.success:
           return Result.success(responseModel.data?.idempotenetId);
         case APIStatus.failure:
-          if (responseModel.status == NetworkConstants.error) {
+          if (responseModel.status?.toLowerCase() == NetworkConstants.error) {
             await commonServiceRepository.sendErrorApiDetails(
                 response: httpResponse.response,
                 page: ApiPageConstants.recordPtpPage);
@@ -119,8 +119,9 @@ class PaymentOutboundSyncEventImpl implements PaymentOutboundSyncEvent {
         case APIStatus.success:
           return Result.success(responseModel);
         case APIStatus.failure:
-          if (responseModel.status == NetworkConstants.error) {
+          if (responseModel.status.toLowerCase() == NetworkConstants.error) {
             await commonServiceRepository.sendErrorApiDetails(
+                requestBody: requestBody,
                 response: httpResponse.response,
                 page: ApiPageConstants.recordPtpPage);
           }

@@ -55,8 +55,8 @@ class NetworkConstants {
 }
 
 class ApiPageConstants {
-  static const String recordPtpPage = "record Ptp";
-  static const String collectPaymentPage = "collect payment";
+  static const String recordPtpPage = "Record PTP";
+  static const String collectPaymentPage = "Collect Payment";
 }
 
 class DatabaseConstants {

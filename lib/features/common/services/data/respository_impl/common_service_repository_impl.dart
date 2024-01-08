@@ -1,13 +1,14 @@
 import "package:dio/dio.dart";
 import "package:network/assets/constants.dart";
 import "package:network/repository/models/result.dart";
-import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/utils/functions_utils.dart";
 import "../../../../../network/network_service.dart";
 import "../datasource/common_service_api.dart";
 import "../models/send_error_api_details_req.dart";
 
 abstract class CommonServiceRepository {
   Future<bool> sendErrorApiDetails({
+    Map? requestBody,
     required Response response,
     required String page,
     String? comments,
@@ -24,13 +25,17 @@ class CommonServiceRepositoryImpl implements CommonServiceRepository {
 
   @override
   Future<bool> sendErrorApiDetails({
+    Map? requestBody,
     required Response response,
     required String page,
     String? comments,
   }) async {
     try {
       SendErrorApiDetailsReq requestModel = createSendErrorApiDetailsRequest(
-          response: response, page: page, comments: comments);
+          requestBody: requestBody ?? {},
+          response: response,
+          page: page,
+          comments: comments);
 
       var responseModel = await commonServiceApi.sendErrorApiDetails(
           requestBody: requestModel.toJson());
@@ -46,6 +51,7 @@ class CommonServiceRepositoryImpl implements CommonServiceRepository {
   }
 
   SendErrorApiDetailsReq createSendErrorApiDetailsRequest({
+    required Map requestBody,
     required Response response,
     required String page,
     String? comments,
@@ -58,9 +64,7 @@ class CommonServiceRepositoryImpl implements CommonServiceRepository {
           key == "x-correlation-id" ||
           key == X_ENCRYPTION_KEY,
     );
-    Map requestBody = response.requestOptions.data ?? {};
-
-    Map responseData = response.data ?? {};
+    Map responseData = tryFunction(() => response.data as Map) ?? {};
 
     SendErrorApiDetailsReq requestModel = SendErrorApiDetailsReq(
       requestHeader: headers,

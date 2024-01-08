@@ -4,7 +4,6 @@ class RecordPtpDataState extends Equatable {
   RecordPtpDataState(
       {this.ptpMomState = RecordPtpStateStatus.initial,
       this.recordPtpEntity,
-      this.unDepositedPaymentsListEntity,
       this.fieldError,
       this.showMessage,
       this.showLoader,
@@ -16,7 +15,6 @@ class RecordPtpDataState extends Equatable {
 
   final RecordPtpStateStatus ptpMomState;
   final RecordPtpEntity? recordPtpEntity;
-  final List<UnDepositedPaymentsEntity>? unDepositedPaymentsListEntity;
   final PtpMomFieldError? fieldError;
   final bool? showLoader;
   final String? showMessage;
@@ -29,7 +27,6 @@ class RecordPtpDataState extends Equatable {
   RecordPtpDataState copyWith(
       {Key? key,
       RecordPtpEntity? recordPtpEntity,
-      List<UnDepositedPaymentsEntity>? unDepositedPaymentsListEntity,
       PtpMomFieldError? fieldError,
       bool? showLoader,
       String? showMessage,
@@ -42,8 +39,6 @@ class RecordPtpDataState extends Equatable {
     return RecordPtpDataState(
         ptpMomState: ptpMomState ?? this.ptpMomState,
         recordPtpEntity: recordPtpEntity ?? this.recordPtpEntity,
-        unDepositedPaymentsListEntity:
-            unDepositedPaymentsListEntity ?? this.unDepositedPaymentsListEntity,
         fieldError: fieldError?.copyWith() ?? this.fieldError,
         showMessage: showMessage ?? this.showMessage,
         showLoader: showLoader ?? this.showLoader,
@@ -59,7 +54,6 @@ class RecordPtpDataState extends Equatable {
   List<Object?> get props => [
         ptpMomState,
         recordPtpEntity,
-        unDepositedPaymentsListEntity,
         showMessage,
         showLoader,
         recordPtpMomAlert,

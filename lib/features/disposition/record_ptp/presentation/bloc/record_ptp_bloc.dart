@@ -474,9 +474,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         String errMsg = _getRestrictionMsg(unDepositedPaymentsListEntity);
         if (errMsg.isNotEmpty) {
           emit(state.copyWith(
-              unDepositedPaymentsErrMsg: errMsg,
-              isUnDepositedPayments: true,
-              unDepositedPaymentsListEntity: unDepositedPaymentsListEntity));
+              unDepositedPaymentsErrMsg: errMsg, isUnDepositedPayments: true));
         } else {
           await _navigateToCollectPayment(emit);
         }

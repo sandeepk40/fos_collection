@@ -5,7 +5,6 @@ class AllocatedAccountsConstants {
   static const String kRiskRatingVeryLow = "Very Low Risk";
   static const String kRiskRatingLow = "Low Risk";
   static const String kPackageName = "fos_collection";
-  static const String kAllocatedAccounts = "Allocated Accounts";
   static const String kDisposalLossAmount = "DL Amount:";
   static const String kOverdueDemand = "Overdue Demand:";
   static const String kCurrentDemand = "Current Demand:";
@@ -17,7 +16,6 @@ class AllocatedAccountsConstants {
   static const String kLastEmiDate = "Last EMI Date";
   static const String kHpa = "HPA:";
   static const String kCcReferred = "CC Referred";
-  static const String kCases = "Cases";
   static const String kSortBy = "Sort by";
   static const String kFilter = "Filter";
   static const int kPageSize = 10;
@@ -52,7 +50,6 @@ class AllocatedAccountsConstants {
   static const String kCallStarted = "STARTED";
   static const String kCallCompleted = "COMPLETED";
   static const int kFrequencyForPeriodicCall = 20;
-  static const String kCallInProgress = "Call In Progress";
   static const Map<String, String> sortQueryMap = {
     "Due date (Ascending)": "Duedate",
     "Due day (Ascending)": "Dueday",

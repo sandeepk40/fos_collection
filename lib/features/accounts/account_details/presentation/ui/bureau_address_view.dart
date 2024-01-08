@@ -5,6 +5,7 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:flutter/material.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/extensions/collection_localization_extension.dart";
 import "components/no_data_found_widget.dart";
 import "../../domain/entities/contact_address_entity.dart";
 import "components/bureau_address_widget.dart";
@@ -20,7 +21,7 @@ class BureauAddressView extends StatelessWidget {
       backgroundColor: context.getColor(AppColor.primary_background_white),
       appBar: AppBarFullScreenWidget(
         titleWidget: Text(
-          kBureauAddress,
+          context.allocatedAccountLocalization.bureauAddressText,
           style: Theme.of(context).textTheme.titleMedium,
         ),
         centerTitle: false,

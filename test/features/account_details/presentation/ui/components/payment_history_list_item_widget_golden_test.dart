@@ -1,8 +1,9 @@
-import "package:dls/theme/app_theme.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/accounts/account_details/domain/entities/payment_history_entity.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/components/payment_history_list_item_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
+
+import "../../../../common/testable_widget_wrapper.dart";
 
 void main() {
   var builder;
@@ -38,9 +39,7 @@ void main() {
               showPrintReceipt: false,
             ));
       await tester.pumpWidgetBuilder(builder.build(),
-          wrapper: materialAppWrapper(
-            theme: AppTheme.lightTheme,
-          ));
+          wrapper: collectionMaterialWidgetWrapper());
       await screenMatchesGolden(
           tester, "payment_history_list_item_widget_golden_test");
     },

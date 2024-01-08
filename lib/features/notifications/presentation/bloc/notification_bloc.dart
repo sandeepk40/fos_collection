@@ -22,31 +22,19 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
 
   NotificationBloc({NotificationsRepository? notificationsRepository})
       : super(NotificationState(notificationList: [])) {
-    repository = notificationsRepository ??
-        NotificationsRepositoryImpl(
-            notificationsApi: NotificationsApi(CollectionNetworkClient().dio));
+    repository = notificationsRepository ?? NotificationsRepositoryImpl(notificationsApi: NotificationsApi(CollectionNetworkClient().dio), notificationsDbDataSource: NotificationsDbDataSourceImpl());
     on<GetInitialValues>(_getInitialValues);
   }
 
   Future<void> _getInitialValues(
       GetInitialValues event, Emitter<NotificationState> emit) async {
-    await _addDummyDataForNotification();
+    await _fetchUserNotification();
     count++;
     emit(state.copyWith(notificationList: notificationList,state_key: ValueKey(count)));
   }
 
-  Future<void> _addDummyDataForNotification() async {
-    var value = NotificationEntity(
-        isNotificationReadByUser: false,
-        notificationContent: "5"+kNewAllocatedAccountCaseNotificationBody,
-        notificationType: kCCReferedNotificationType,
-        notificationTitle: kNewAllocatedAccountCaseNotificationHeader);
-    notificationList.add(value);
-    value = NotificationEntity(
-        isNotificationReadByUser: true,
-        notificationContent: "2"+kNewAllocatedAccountCaseNotificationBody,
-        notificationType: kAllocatedAccountsNotificationType,
-        notificationTitle: kNewAllocatedAccountCaseNotificationHeader);
-    notificationList.add(value);
+  Future<void> _fetchUserNotification() async {
+    var notificationSource = NotificationsDbDataSourceImpl();
+    notificationList= notificationSource.fetchNotifications();
   }
 }

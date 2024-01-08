@@ -57,11 +57,13 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
   String? buildQuery() {
     DateTime now = DateTime.now();
     DateTime lastSevenDays = now.subtract(Duration(days: 7));
+    int lastSevenDaysQuery = DateTime.parse(lastSevenDays.toString()).millisecondsSinceEpoch;
 
-    return "notificationTime = $lastSevenDays TRUEPREDICATE SORT (notificationTime DESC)";
+    return "notificationTime > $lastSevenDaysQuery";
   }
 
-  String? getReadableDateTime(DateTime? dateTime) {
+  String? getReadableDateTime(int? dateTimeInMilliSeconds) {
+    DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(dateTimeInMilliSeconds ?? 0);
     bool isItSameDay = DateTimeHelper.isSameDay(
         DateTimeHelper.dayOfToday(), dateTime ?? DateTime.now());
 

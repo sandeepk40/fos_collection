@@ -76,8 +76,8 @@ class NotificationsRepositoryImpl extends NotificationsRepository {
     return notificationDBDataList;
   }
 
-  DateTime? getMostUpdatedNotificationTime(List<NotificationsListData> notificationsData) {
-      return notificationsData.first.notificationDateEpoch;
+  int? getMostUpdatedNotificationTime(List<NotificationsListData> notificationsData) {
+      return  notificationsData?.first?.notificationDateEpoch;
   }
 
   Iterable<NotificationDetailDB> getLoanAccounts(List<NotificationsListData> notificationsData) {

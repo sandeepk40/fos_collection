@@ -109,15 +109,11 @@ class NotificationListingScreenViewState
   }
 
   void navigateToTappedScreen(NotificationEntity notificationList){
-    switch(notificationList.notificationType){
-      case kAllocatedAccountsNotificationType :
-      case kAllocatedAccountsNotificationType :  collectionGlobalNavigatorKey.currentState
-          ?.push(MaterialPageRoute(builder: (context) {
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (context) {
       return AllocatedAccountsPage(
           allocatedAccountsActions:
           AllocatedAccountsActions());
-      }));
-      break;
-    }
+    }));
   }
 }

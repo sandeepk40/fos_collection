@@ -52,7 +52,7 @@ class NotificationsListData {
   late int? notificationId;
 
   @JsonKey(name: "notificationdateepoch")
-  late DateTime? notificationDateEpoch;
+  late int? notificationDateEpoch;
   
   @JsonKey(name: "loanaccountnumber")
   late String? loanAccountNumber;

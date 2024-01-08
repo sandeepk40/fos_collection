@@ -24,6 +24,7 @@ class HomeScreenCompletedState extends HomeScreenState {
       this.isSearched = false,
       this.userInfoEntity,
       this.errorMessage = "",
+      this.notificationCount =0,
       this.status = HomeScreenStatus.none});
   final List<AllocatedAccountEntity> listAccounts;
   final bool isSearched;
@@ -31,12 +32,14 @@ class HomeScreenCompletedState extends HomeScreenState {
   final UserInfoEntity? userInfoEntity;
   final String errorMessage;
   final HomeScreenStatus status;
+  final int? notificationCount;
 
   HomeScreenCompletedState copyWith(
       {List<AllocatedAccountEntity>? listAccounts,
       bool? isSearched,
       String? searchText,
       UserInfoEntity? userInfoEntity,
+      int? notificationCount,
       String? errorMessage,
       HomeScreenStatus? status}) {
     return HomeScreenCompletedState(
@@ -44,6 +47,7 @@ class HomeScreenCompletedState extends HomeScreenState {
         isSearched: isSearched ?? this.isSearched,
         searchText: searchText ?? this.searchText,
         userInfoEntity: userInfoEntity ?? this.userInfoEntity,
+        notificationCount: notificationCount ?? this.notificationCount,
         errorMessage: errorMessage ?? this.errorMessage,
         status: status ?? this.status);
   }
@@ -54,6 +58,7 @@ class HomeScreenCompletedState extends HomeScreenState {
         isSearched,
         searchText,
         userInfoEntity,
+        notificationCount,
         errorMessage,
         status
       ];

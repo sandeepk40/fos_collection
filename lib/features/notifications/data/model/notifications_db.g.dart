@@ -11,7 +11,7 @@ class NotificationsDB extends _NotificationsDB
   NotificationsDB(
     String id, {
     String? notificationType,
-    DateTime? notificationTime,
+    int? notificationTime,
     bool? isNotificationRead,
     Iterable<NotificationDetailDB> notifications = const [],
   }) {
@@ -46,10 +46,10 @@ class NotificationsDB extends _NotificationsDB
       throw RealmUnsupportedSetError();
 
   @override
-  DateTime? get notificationTime =>
-      RealmObjectBase.get<DateTime>(this, 'notificationTime') as DateTime?;
+  int? get notificationTime =>
+      RealmObjectBase.get<int>(this, 'notificationTime') as int?;
   @override
-  set notificationTime(DateTime? value) =>
+  set notificationTime(int? value) =>
       RealmObjectBase.set(this, 'notificationTime', value);
 
   @override
@@ -79,8 +79,7 @@ class NotificationsDB extends _NotificationsDB
       SchemaProperty('notifications', RealmPropertyType.object,
           linkTarget: 'NotificationDetailDB',
           collectionType: RealmCollectionType.list),
-      SchemaProperty('notificationTime', RealmPropertyType.timestamp,
-          optional: true),
+      SchemaProperty('notificationTime', RealmPropertyType.int, optional: true),
       SchemaProperty('isNotificationRead', RealmPropertyType.bool,
           optional: true),
     ]);
@@ -92,7 +91,7 @@ class NotificationDetailDB extends _NotificationDetailDB
   NotificationDetailDB(
     int notificationId,
     String loanAccountNumber, {
-    DateTime? notificationTime,
+    int? notificationTime,
   }) {
     RealmObjectBase.set(this, 'notificationId', notificationId);
     RealmObjectBase.set(this, 'loanAccountNumber', loanAccountNumber);
@@ -116,10 +115,10 @@ class NotificationDetailDB extends _NotificationDetailDB
       RealmObjectBase.set(this, 'loanAccountNumber', value);
 
   @override
-  DateTime? get notificationTime =>
-      RealmObjectBase.get<DateTime>(this, 'notificationTime') as DateTime?;
+  int? get notificationTime =>
+      RealmObjectBase.get<int>(this, 'notificationTime') as int?;
   @override
-  set notificationTime(DateTime? value) =>
+  set notificationTime(int? value) =>
       RealmObjectBase.set(this, 'notificationTime', value);
 
   @override
@@ -138,8 +137,7 @@ class NotificationDetailDB extends _NotificationDetailDB
         ObjectType.realmObject, NotificationDetailDB, 'NotificationDetailDB', [
       SchemaProperty('notificationId', RealmPropertyType.int, primaryKey: true),
       SchemaProperty('loanAccountNumber', RealmPropertyType.string),
-      SchemaProperty('notificationTime', RealmPropertyType.timestamp,
-          optional: true),
+      SchemaProperty('notificationTime', RealmPropertyType.int, optional: true),
     ]);
   }
 }

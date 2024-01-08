@@ -549,3 +549,4 @@ const String kReceivedAmountLessError =
     "Total received amount cannot be lesser than total transaction amount";
 const String kSubmitBankDepositionWithAllAutofinContracts =
     "Please visit branch for submission of bank acknowledgement copy";
+const String kNotification = "Notifications";

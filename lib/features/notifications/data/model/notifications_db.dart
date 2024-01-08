@@ -9,7 +9,7 @@ class _NotificationsDB {
   late String id;
   late String? notificationType;
   late List<_NotificationDetailDB> notifications;
-  late DateTime? notificationTime;
+  late int? notificationTime;
   late bool? isNotificationRead;
 }
 
@@ -18,5 +18,5 @@ class _NotificationDetailDB {
   @PrimaryKey()
   late int notificationId;
   late String loanAccountNumber;
-  late DateTime? notificationTime;
+  late int? notificationTime;
 }

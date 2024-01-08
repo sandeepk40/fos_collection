@@ -46,7 +46,7 @@ class UnReadNotificationCardWidget extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        kNewAllocatedAccountCaseNotificationHeader,
+                        item.notificationTitle ?? "",
                         style: TextStyle(
                             fontWeight: FontWeight.bold,
                             color: context.getColor(AppColor.primary_black)),
@@ -60,7 +60,7 @@ class UnReadNotificationCardWidget extends StatelessWidget {
                     ],
                   ),
                   Text(
-                    kNewAllocatedAccountCaseNotificationBody,
+                    item.notificationContent ?? "",
                     style: TextStyle(
                         fontWeight: FontWeight.normal,
                         color: context.getColor(AppColor.primary_black)),

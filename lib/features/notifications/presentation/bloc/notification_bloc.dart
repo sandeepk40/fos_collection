@@ -17,12 +17,14 @@ part 'notification_state.dart';
 
 class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
   late NotificationsRepository repository;
+  late NetworkConnectivityInfo networkConnectivityInfo;
   List<NotificationEntity> notificationList = [];
   int count =0;
 
   NotificationBloc({NotificationsRepository? notificationsRepository})
       : super(NotificationState(notificationList: [])) {
     repository = notificationsRepository ?? NotificationsRepositoryImpl(notificationsApi: NotificationsApi(CollectionNetworkClient().dio), notificationsDbDataSource: NotificationsDbDataSourceImpl());
+    networkConnectivityInfo = NetworkConnectivityInfo();
     on<GetInitialValues>(_getInitialValues);
     on<UpdateReadStatus>(_updateReadStatus);
   }
@@ -31,7 +33,7 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
       GetInitialValues event, Emitter<NotificationState> emit) async {
     await _fetchUserNotification();
     count++;
-    emit(state.copyWith(notificationList: notificationList,state_key: ValueKey(count)));
+    emit(state.copyWith(notificationList: notificationList,isNotificationItemClicked: false,state_key: ValueKey(count), networkStatus: await networkConnectivityInfo.isConnected()));
   }
 
   Future<void> _updateReadStatus(
@@ -39,12 +41,17 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
     await _updateStatusOfNotification(event.notificationId);
     notificationList.firstWhere((element) => element.notificationId == event.notificationId).isNotificationReadByUser = true;
     count++;
-    emit(state.copyWith(notificationList: notificationList,state_key: ValueKey(count)));
+    emit(state.copyWith(notificationList: notificationList,isNotificationItemClicked: true, selectedNotification: notificationList.firstWhere((element) => element.notificationId == event.notificationId), state_key: ValueKey(count),networkStatus: await networkConnectivityInfo.isConnected()));
   }
 
   Future<void> _fetchUserNotification() async {
     var notificationSource = NotificationsDbDataSourceImpl();
     notificationList= notificationSource.fetchReceivedNotifications();
+    if(await networkConnectivityInfo.isConnected() == false){
+    var now = DateTime.now();
+    var lastMidnight = DateTime(now.year, now.month, now.day);
+     notificationList = notificationList.where((element) => element.notificationTimeStamp! > lastMidnight.millisecondsSinceEpoch).toList();
+    }
   }
   Future<void> _updateStatusOfNotification(String notificationId) async {
     var notificationSource = NotificationsDbDataSourceImpl();

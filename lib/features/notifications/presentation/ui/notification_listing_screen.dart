@@ -12,6 +12,8 @@ import "package:dls/colors/app_color.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:image_picker/image_picker.dart";
 import "package:localization/localization.dart";
+import "package:network/utils/connectivity_info.dart";
+import "package:storage/storage_manager.dart";
 
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
@@ -21,6 +23,7 @@ import "../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_
 import "../../../disposition/record_ptp/presentation/ui/components/image_capture_component.dart";
 import "../../../disposition/record_ptp/presentation/ui/components/textarea_with_character_count.dart";
 import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
+import "../../../widgets/offline_widget.dart";
 import "../../domain/entities/notification_entity.dart";
 import "../bloc/notification_bloc.dart";
 import "component/un_read_notification_widget.dart";
@@ -73,22 +76,32 @@ class NotificationListingScreenViewState
       ),
       body: SingleChildScrollView(
         child: BlocConsumer<NotificationBloc, NotificationState>(
-            listener: (context, state) {},
+            listener: (context, state) {
+              if(state.networkStatus??false ){
+                if(state.isNotificationItemClicked??false){
+                navigateToTappedScreen(state.selectedNotification??NotificationEntity());
+                }
+              }
+            },
             builder: (context, state) {
               if (state is NotificationState) {
-                return ListView.builder(
-                    physics: const NeverScrollableScrollPhysics(),
-                    shrinkWrap: true,
-                    itemCount: state.notificationList.length,
-                    itemBuilder: (context, index) {
-                      return UnReadNotificationCardWidget(
-                          state.notificationList[index],
-                          onTap: (item) {
-                            context.read<NotificationBloc>().add(
-                                UpdateReadStatus(item.notificationId??""));
-                            navigateToTappedScreen(item);
-                          });
-                    });
+                return Column(children: [
+                  FutureBuilder<bool>(
+                    future: NetworkConnectivityInfo().isConnected(),
+                    builder: (context, snapshot) {
+                      if (snapshot.connectionState == ConnectionState.waiting) {
+                        return const SizedBox();
+                      } else if (snapshot.hasError) {
+                        return const SizedBox();
+                      } else {
+                        return snapshot.requireData
+                            ? const SizedBox()
+                            : OfflineWidget(localStorage: Storage.localManager);
+                      }
+                    },
+                  ),
+                  showListView(state)
+                ],);
               } else {
                 return Container();
               }
@@ -104,5 +117,20 @@ class NotificationListingScreenViewState
           allocatedAccountsActions:
           AllocatedAccountsActions());
     }));
+  }
+
+  Widget showListView(NotificationState state) {
+    return ListView.builder(
+        physics: const NeverScrollableScrollPhysics(),
+        shrinkWrap: true,
+        itemCount: state.notificationList.length,
+        itemBuilder: (context, index) {
+          return UnReadNotificationCardWidget(
+              state.notificationList[index],
+              onTap: (item) {
+                context.read<NotificationBloc>().add(
+                    UpdateReadStatus(item.notificationId??""));
+              });
+        });
   }
 }

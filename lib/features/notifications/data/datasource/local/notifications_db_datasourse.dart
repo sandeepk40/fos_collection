@@ -3,6 +3,7 @@ import "dart:core";
 import "package:intl/intl.dart";
 import "package:realm/realm.dart";
 import "../../../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/utils/date_time_helper.dart";
 import "../../../domain/entities/notification_entity.dart";
 import "../../model/notifications_db.dart";
@@ -67,22 +68,22 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
 
   String? getReadableTitle(String? category) {
     switch (category) {
-      case "allocationuser":
-        return "New cases have been allocated to you";
+      case kAllocatedAccountsNotificationType:
+        return kNewAllocatedAccountCaseNotificationHeader;
 
-      case "ccreferred":
-        return "Call Center has referred cases to you.";
+      case kCCReferedNotificationType:
+        return kNewCCCaseNotificationHeader;
     }
     return null;
   }
 
   String? getReadbleContent(String? category, int count) {
     switch (category) {
-      case "allocationuser":
-        return "$count new cases have been allocated to you";
+      case kAllocatedAccountsNotificationType:
+        return count.toString()+kNewAllocatedAccountCaseNotificationBody;
 
-      case "ccreferred":
-        return "Call Center has referred  $count new cases to you that require your action.";
+      case kCCReferedNotificationType:
+        return kCCNotificationBodyPrefix+count.toString()+kCCNotificationBodySuffix;
     }
     return null;
   }
@@ -122,6 +123,7 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
         notificationId: dbNotification.id,
         notificationType: dbNotification.notificationType,
         notificationTime: getReadableDateTime(dbNotification.notificationTime),
+        notificationTimeStamp: dbNotification.notificationTime,
         loanAccounts: dbNotification.notifications
             .map((e) => e.loanAccountNumber)
             .toList(),

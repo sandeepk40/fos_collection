@@ -154,7 +154,7 @@ abstract class AllocatedAccountLocalizations {
   /// No description provided for @coBorrowerTitleText.
   ///
   /// In en, this message translates to:
-  /// **'CoBorrower'**
+  /// **'Co-Borrower'**
   String get coBorrowerTitleText;
 
   /// No description provided for @guarantorTitleText.

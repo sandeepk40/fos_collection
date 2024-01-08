@@ -9,7 +9,7 @@
   "collectPaymentText": "Collect payment",
   "paymentLinkText": "Payment\nlink",
   "borrowerTitleText": "Basic Profile",
-  "coBorrowerTitleText": "CoBorrower",
+  "coBorrowerTitleText": "Co-Borrower",
   "guarantorTitleText": "Guarantor",
   "borrowerLabelText": "Borrower/Co-Borrower/Guarantor",
   "paymentDetailsLabelText": "Loan Details",

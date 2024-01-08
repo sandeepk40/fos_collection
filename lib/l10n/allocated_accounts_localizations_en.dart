@@ -35,7 +35,7 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get borrowerTitleText => 'Basic Profile';
 
   @override
-  String get coBorrowerTitleText => 'CoBorrower';
+  String get coBorrowerTitleText => 'Co-Borrower';
 
   @override
   String get guarantorTitleText => 'Guarantor';

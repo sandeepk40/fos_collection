@@ -82,7 +82,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   late AccountDetailsRepository accountDetailsRepository;
   late UnDepositedPaymentsRepository unDepositedPaymentsRepository;
   RecordPtpEntity recordPtpMomEntity = RecordPtpEntity();
-  List<UnDepositedPaymentsEntity> unDepositedPaymentsListEntity = [];
   PtpMomFieldError? fieldError;
   int counter = 0;
 
@@ -466,12 +465,11 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     final Result<List<UnDepositedPaymentsEntity>> result =
         await unDepositedPaymentsRepository.fetchUnDepositedPayments();
     if (result is Success<List<UnDepositedPaymentsEntity>>) {
-      unDepositedPaymentsListEntity = result.data;
       emit(state.copyWith(
         showLoader: false,
       ));
-      if (unDepositedPaymentsListEntity.isNotEmpty) {
-        String errMsg = _getRestrictionMsg(unDepositedPaymentsListEntity);
+      if (result.data.isNotEmpty) {
+        String errMsg = _getRestrictionMsg(result.data);
         if (errMsg.isNotEmpty) {
           emit(state.copyWith(
               unDepositedPaymentsErrMsg: errMsg, isUnDepositedPayments: true));

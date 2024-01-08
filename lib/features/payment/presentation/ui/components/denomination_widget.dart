@@ -247,22 +247,19 @@ class _DenominationRowState extends State<_DenominationRow> {
               keyBoardType: TextInputType.number,
             ),
           ),
-          Visibility(
-            visible: widget.index > 0,
-            child: Padding(
-              padding: EdgeInsets.only(top: 8, right: 8),
-              child: IconButton(
-                key: ValueKey("k_delete_button"),
-                icon: Icon(
-                  FOSIcons.delete,
-                  size: Constants.kSize20,
-                  color: Colors.black,
-                  semanticLabel: "deleteButton",
-                ),
-                onPressed: () {
-                  _onDeleteButtonPopup();
-                },
+          Padding(
+            padding: EdgeInsets.only(top: 8, right: 8),
+            child: IconButton(
+              key: ValueKey("k_delete_button"),
+              icon: Icon(
+                FOSIcons.delete,
+                size: Constants.kSize20,
+                color: Colors.black,
+                semanticLabel: "deleteButton",
               ),
+              onPressed: () {
+                _onDeleteButtonPopup();
+              },
             ),
           ),
         ],

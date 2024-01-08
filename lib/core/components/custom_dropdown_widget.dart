@@ -9,102 +9,104 @@ class CustomDropDownWidget extends StatelessWidget {
       {Key? key,
       required this.labelText,
       this.valueText = "",
-      this.hintText = "",
+      required this.hintText,
       this.isMandatoryField = false,
       this.hasError = false,
       required this.openBottomSheet})
       : super(key: key);
   final String labelText;
   final String? valueText;
-  final String? hintText;
+  final String hintText;
   final bool isMandatoryField;
   final bool hasError;
   final Function() openBottomSheet;
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(
-            top: Constants.kPadding20,
-            left: Constants.kPadding20,
-            right: Constants.kPadding20,
-          ),
-          child: Container(
+    return GestureDetector(
+      onTap: () => openBottomSheet(),
+      child: Column(
+        children: [
+          Container(
+            padding: const EdgeInsets.only(
+              top: Constants.kPadding20,
+              left: Constants.kPadding20,
+              right: Constants.kPadding20,
+            ),
             child: InputDecorator(
               decoration: InputDecoration(
-                  // labelText: labelText,
-                  label: Container(
-                    color: context.getColor(AppColor.primary_white),
-                    child: Padding(
-                      padding: EdgeInsets.only(
-                          left: Constants.kPadding4,
-                          right: Constants.kPadding4),
-                      child: isMandatoryField
-                          ? Text.rich(
-                              TextSpan(
-                                children: <InlineSpan>[
-                                  WidgetSpan(
-                                      child: Text(
-                                    labelText,
-                                    style: TextStyle(
-                                        color: context.getColor(
-                                            AppColor.primary_dark_grey)),
-                                  )),
-                                  WidgetSpan(
-                                    child: Text(
-                                      "*",
-                                      style: TextStyle(
-                                        color: context
-                                            .getColor(AppColor.primary_red),
-                                      ),
-                                    ),
-                                  )
-                                ],
-                              ),
-                            )
-                          : Text.rich(WidgetSpan(
-                              child: Text(labelText,
-                                  style: TextStyle(
-                                      color: context.getColor(
-                                          AppColor.primary_dark_grey))))),
-                    ),
-                  ),
-                  labelStyle: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        color: context.getColor(AppColor.primary_dark_grey),
-                      ),
-                  hintText: hintText,
-                  hintStyle: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      color: context.getColor(AppColor.primary_grey)),
+                  label: labelText.isNotEmpty
+                      ? Container(
+                          color: context.getColor(AppColor.primary_white),
+                          child: Padding(
+                            padding: EdgeInsets.only(
+                                left: Constants.kPadding4,
+                                right: Constants.kPadding4),
+                            child: _LabelText(
+                                text: labelText ?? "",
+                                isRequired: isMandatoryField),
+                          ),
+                        )
+                      : IgnorePointer(),
                   constraints: BoxConstraints(minHeight: Constants.height56),
                   fillColor: context.getColor(AppColor.primary_white),
-                  border: OutlineInputBorder(
+                  enabledBorder: OutlineInputBorder(
                     borderRadius:
                         BorderRadius.circular(Constants.kBorderRadius4),
                     borderSide: BorderSide(
-                      color: (hasError)
+                      color: hasError
                           ? context.getColor(AppColor.dark_error_red)
-                          : context.getColor(AppColor.primary_grey),
+                          : context.getColor(AppColor.primary_dark_grey),
                     ),
                   ),
-                  suffixIcon: Padding(
-                    padding: const EdgeInsetsDirectional.only(end: 0.0),
-                    child: IconButton(
-                      icon: Icon(
-                        FOSIcons.drop_down_down_arrow,
-                        size: Constants.kSize24,
-                        color: context.getColor(AppColor.primary_dark_grey),
-                      ),
-                      onPressed: () {
-                        openBottomSheet();
-                      },
-                    ), // myIcon is a 48px-wide widget.
+                  suffixIcon: Icon(
+                      FOSIcons.drop_down_down_arrow,
+                      size: Constants.kSize24,
+                      color: context.getColor(AppColor.primary_dark_grey),
+                  //  ),
                   )),
-              child: Text(valueText ?? hintText ?? ""),
+              child: (valueText?.isNotEmpty ?? false)
+                  ? Text(valueText ?? "",
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            color: context.getColor(AppColor.primary_dark_grey),
+                          ))
+                  : _LabelText(text: hintText, isRequired: isMandatoryField),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
+    );
+  }
+}
+
+class _LabelText extends StatelessWidget {
+  const _LabelText({Key? key, this.text = "", this.isRequired = false})
+      : super(key: key);
+  final String text;
+  final bool isRequired;
+
+  @override
+  Widget build(BuildContext context) {
+    return Text.rich(
+      TextSpan(
+        children: <InlineSpan>[
+          WidgetSpan(
+              child: Text(
+            text,
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  color: context.getColor(AppColor.primary_dark_grey),
+                ),
+          )),
+          if (isRequired)
+            WidgetSpan(
+              child: Text(
+                "*",
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      color: context.getColor(AppColor.primary_red),
+                    ),
+              ),
+            )
+        ],
+      ),
     );
   }
 }

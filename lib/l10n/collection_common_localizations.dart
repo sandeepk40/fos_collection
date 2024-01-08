@@ -136,7 +136,7 @@ abstract class CollectionCommonLocalizations {
   /// No description provided for @lastSyncOnText.
   ///
   /// In en, this message translates to:
-  /// **'Last Sync on :'**
+  /// **'Last Sync on'**
   String get lastSyncOnText;
 
   /// No description provided for @hpaText.
@@ -150,6 +150,30 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'Quick Utilities'**
   String get quickUtilitiesText;
+
+  /// No description provided for @raiseATicketText.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise a Ticket'**
+  String get raiseATicketText;
+
+  /// No description provided for @failureText.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong !...'**
+  String get failureText;
+
+  /// No description provided for @receiptNumberText.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt no.'**
+  String get receiptNumberText;
+
+  /// No description provided for @modeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Mode'**
+  String get modeText;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

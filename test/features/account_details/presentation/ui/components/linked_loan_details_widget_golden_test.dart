@@ -1,9 +1,9 @@
-import "package:dls/theme/app_theme.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/accounts/account_details/domain/entities/account_details_entity.dart";
 import "package:fos_collection/features/accounts/account_details/domain/entities/linked_loan_entity.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/components/linked_loan_details_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
+import "../../../../common/testable_widget_wrapper.dart";
 
 void main() {
   var builder;
@@ -32,9 +32,7 @@ void main() {
         ),
       );
       await tester.pumpWidgetBuilder(builder.build(),
-          wrapper: materialAppWrapper(
-            theme: AppTheme.lightTheme,
-          ));
+          wrapper: collectionMaterialWidgetWrapper());
       await screenMatchesGolden(tester, "linked_loan_details_golden_test");
     },
   );

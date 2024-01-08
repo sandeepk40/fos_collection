@@ -1,5 +1,9 @@
-import 'package:flutter/material.dart';
-import "package:fos_collection/features/collection_dashboard/presentation/ui/screens/collection_dashboard_screen.dart";
+import "package:dls/theme/app_theme.dart";
+import "package:flutter/material.dart";
+import "package:fos_collection/l10n/allocated_accounts_localizations.dart";
+import "package:fos_collection/l10n/collection_common_localizations.dart";
+import "package:fos_collection/l10n/disposition_deposition_localizations.dart";
+import "package:golden_toolkit/golden_toolkit.dart";
 import "package:mocktail/mocktail.dart";
 
 class FakeRoute extends Fake implements Route {}
@@ -20,7 +24,28 @@ class TestableWidgetWrapper extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      home:childWidget
+      home:childWidget,
+      supportedLocales: [
+        Locale("en", "US"),
+      ],
+      localizationsDelegates: [
+        //Collection Module Localization
+        AllocatedAccountLocalizations.delegate,
+        CollectionCommonLocalizations.delegate,
+        DispositionAndDepositionLocalizations.delegate
+      ],
+
     );
   }
+}
+
+WidgetWrapper collectionMaterialWidgetWrapper() {
+  return materialAppWrapper(
+    theme: AppTheme.lightTheme,
+    localizations: [
+      AllocatedAccountLocalizations.delegate,
+      CollectionCommonLocalizations.delegate,
+      DispositionAndDepositionLocalizations.delegate,
+    ],
+  );
 }

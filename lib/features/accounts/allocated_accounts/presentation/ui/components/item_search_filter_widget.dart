@@ -68,7 +68,7 @@ class SearchFilterItem extends StatelessWidget {
                             FilterCategoryType.none
                         ? Center(
                             child: Text(
-                              "(${selectedFilterCount})",
+                              "($selectedFilterCount)",
                               style: AppFonts.georamaMedium14.copyWith(
                                 color:
                                     context.getColor(AppColor.secondary_blue),

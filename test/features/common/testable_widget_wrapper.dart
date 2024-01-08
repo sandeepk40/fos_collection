@@ -1,5 +1,10 @@
-import 'package:flutter/material.dart';
+import "package:flutter/material.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
+import "package:dls/theme/app_theme.dart";
+import "package:fos_collection/l10n/allocated_accounts_localizations.dart";
+import "package:fos_collection/l10n/collection_common_localizations.dart";
+import "package:fos_collection/l10n/disposition_deposition_localizations.dart";
+import "package:golden_toolkit/golden_toolkit.dart";
 import "package:mocktail/mocktail.dart";
 
 class FakeRoute extends Fake implements Route {}
@@ -18,6 +23,26 @@ class TestableWidgetWrapper extends StatelessWidget {
       home: childWidget,
       navigatorObservers: mockObserver != null ? [mockObserver!] : [],
       navigatorKey: collectionGlobalNavigatorKey,
+      supportedLocales: [
+        Locale("en", "US"),
+      ],
+      localizationsDelegates: [
+        //Collection Module Localization
+        AllocatedAccountLocalizations.delegate,
+        CollectionCommonLocalizations.delegate,
+        DispositionAndDepositionLocalizations.delegate
+      ],
     );
   }
+}
+
+WidgetWrapper collectionMaterialWidgetWrapper() {
+  return materialAppWrapper(
+    theme: AppTheme.lightTheme,
+    localizations: [
+      AllocatedAccountLocalizations.delegate,
+      CollectionCommonLocalizations.delegate,
+      DispositionAndDepositionLocalizations.delegate,
+    ],
+  );
 }

@@ -155,6 +155,11 @@ void main() {
     });
 
     group("Submit PIS Depositon", () {
+      final requestValues = bankBranchDepositionEntity
+          .getRequestModel()
+          .toJson()
+        ..removeWhere((key, value) => value == null);
+
       test("Submit PIS Deposition when network is not available", () async {
         // Stub the `sound` method.
         when(() => mockNetworkConnectivityInfo.isConnected())
@@ -174,11 +179,11 @@ void main() {
         when(() => mockNetworkConnectivityInfo.isConnected())
             .thenAnswer((_) => Future.value(true));
 
-        when(() => mockBankBranchDepositionApi.submitBankBranchDeposition(
-                    requestValues: any(
-                  named: "requestValues",
-                )))
-            .thenAnswer((_) => Future.value(bankBranchDepositionResponseModel));
+        when(
+          () => mockBankBranchDepositionApi.submitBankBranchDeposition(
+            requestValues: requestValues,
+          ),
+        ).thenAnswer((_) => Future.value(bankBranchDepositionResponseModel));
 
         // act
         Result<BankBranchDepositionResponseModel> result =
@@ -195,7 +200,7 @@ void main() {
         when(() => mockNetworkConnectivityInfo.isConnected())
             .thenAnswer((_) => Future.value(true));
         when(() => mockBankBranchDepositionApi.submitBankBranchDeposition(
-                requestValues: any(named: "requestValues")))
+                requestValues: requestValues))
             .thenAnswer(
                 (_) => Future.value(bankBranchDepositionFailureResponseModel));
 
@@ -212,8 +217,7 @@ void main() {
         when(() => mockNetworkConnectivityInfo.isConnected())
             .thenAnswer((_) => Future.value(true));
         when(() => mockBankBranchDepositionApi.submitBankBranchDeposition(
-                requestValues: any(named: "requestValues")))
-            .thenThrow(NotFoundFailure());
+            requestValues: requestValues)).thenThrow(NotFoundFailure());
 
         // act
         Result<BankBranchDepositionResponseModel> result =

@@ -24,6 +24,7 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
       : super(NotificationState(notificationList: [])) {
     repository = notificationsRepository ?? NotificationsRepositoryImpl(notificationsApi: NotificationsApi(CollectionNetworkClient().dio), notificationsDbDataSource: NotificationsDbDataSourceImpl());
     on<GetInitialValues>(_getInitialValues);
+    on<UpdateReadStatus>(_updateReadStatus);
   }
 
   Future<void> _getInitialValues(
@@ -33,8 +34,20 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
     emit(state.copyWith(notificationList: notificationList,state_key: ValueKey(count)));
   }
 
+  Future<void> _updateReadStatus(
+      UpdateReadStatus event, Emitter<NotificationState> emit) async {
+    await _updateStatusOfNotification(event.notificationId);
+    notificationList.firstWhere((element) => element.notificationId == event.notificationId).isNotificationReadByUser = true;
+    count++;
+    emit(state.copyWith(notificationList: notificationList,state_key: ValueKey(count)));
+  }
+
   Future<void> _fetchUserNotification() async {
     var notificationSource = NotificationsDbDataSourceImpl();
     notificationList= notificationSource.fetchReceivedNotifications();
+  }
+  Future<void> _updateStatusOfNotification(String notificationId) async {
+    var notificationSource = NotificationsDbDataSourceImpl();
+    notificationSource.markNotificationsAsRead(notificationId);
   }
 }

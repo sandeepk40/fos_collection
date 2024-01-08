@@ -11,3 +11,10 @@ class GetInitialValues extends NotificationEvent {
   @override
   List<Object?> get props => [];
 }
+class UpdateReadStatus extends NotificationEvent {
+  String notificationId;
+  UpdateReadStatus(this.notificationId);
+
+  @override
+  List<Object?> get props => [notificationId];
+}

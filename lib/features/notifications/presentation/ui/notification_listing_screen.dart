@@ -49,19 +49,6 @@ class NotificationListingScreenViewState
     extends State<NotificationListingScreenView> {
   @override
   Widget build(BuildContext context) {
-    // List<NotificationEntity> notificationList = [];
-    // var value = NotificationEntity(
-    //     isNotificationReadByUser: false,
-    //     notificationContent: kNewAllocatedAccountCaseNotificationBody,
-    //     notificationType: kCCReferedNotificationType,
-    //     notificationTitle: kNewAllocatedAccountCaseNotificationHeader);
-    // notificationList.add(value);
-    // value = NotificationEntity(
-    //     isNotificationReadByUser: true,
-    //     notificationContent: kNewAllocatedAccountCaseNotificationBody,
-    //     notificationType: kAllocatedAccountsNotificationType,
-    //     notificationTitle: kNewAllocatedAccountCaseNotificationHeader);
-    // notificationList.add(value);
     return Scaffold(
       backgroundColor: context.getColor(AppColor.primary_background_white),
       appBar: AppBarFullScreenWidget(
@@ -97,6 +84,8 @@ class NotificationListingScreenViewState
                       return UnReadNotificationCardWidget(
                           state.notificationList[index],
                           onTap: (item) {
+                            context.read<NotificationBloc>().add(
+                                UpdateReadStatus(item.notificationId??""));
                             navigateToTappedScreen(item);
                           });
                     });

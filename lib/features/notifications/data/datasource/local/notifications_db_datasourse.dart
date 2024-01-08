@@ -62,7 +62,7 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
     if (isItSameDay) {
       return DateFormat('HH:mm').format(dateTime ?? DateTime.now());
     }
-    return DateFormat('dd mmm, HH:mm').format(dateTime ?? DateTime.now());
+    return DateFormat('dd MMM, HH:mm').format(dateTime ?? DateTime.now());
   }
 
   String? getReadableTitle(String? category) {
@@ -126,6 +126,7 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
             .map((e) => e.loanAccountNumber)
             .toList(),
         notificationTitle: getReadableTitle(dbNotification.notificationType),
+        isNotificationReadByUser: dbNotification.isNotificationRead,
         notificationContent: getReadbleContent(dbNotification.notificationType,
             dbNotification.notifications.length)));
   }

@@ -16,7 +16,7 @@ class UnReadNotificationCardWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(
-          left: Constants.kSize20, right: Constants.kSize20,top: Constants.kSize5),
+          left: Constants.kSize15, right: Constants.kSize15,top: Constants.kSize5),
       child: GestureDetector(
         onTap: () => onTap(item),
         child: Card(
@@ -37,7 +37,7 @@ class UnReadNotificationCardWidget extends StatelessWidget {
                   ),
                 )),
             child: Padding(
-              padding: const EdgeInsets.all(Constants.kSize15),
+              padding: const EdgeInsets.all(Constants.kSize10),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -52,8 +52,9 @@ class UnReadNotificationCardWidget extends StatelessWidget {
                             color: context.getColor(AppColor.primary_black)),
                       ),
                       Text(
-                        item.notificationTime,
+                        item.notificationTime??"",
                         style: TextStyle(
+                          fontSize: Constants.kSize10,
                             color:
                                 context.getColor(AppColor.primary_disabled_grey)),
                       ),

@@ -18,6 +18,7 @@ import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:intl/intl.dart";
 import "package:localization/localization.dart";
+import "package:storage/storage_manager.dart";
 
 import "../../../../core/components/no_leading_space_formatter.dart";
 import "../../../../core/components/search_widget_component.dart";
@@ -33,6 +34,7 @@ import "../../../common/components/contact_number_list_widget.dart";
 import "../../../common/components/fc_text_field_widget.dart";
 import "../../../disposition/record_ptp/presentation/ui/payment_link_screen.dart";
 import "../../../widgets/custom_dialog_box_widget.dart";
+import "../../../widgets/offline_widget.dart";
 import "../../domain/entities/collect_payment_entity.dart";
 import "../../domain/entities/collect_payment_enum.dart";
 import "../../domain/entities/denomination_entity.dart";
@@ -256,6 +258,22 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                   color: AppColors.primaryBackgroundWhite,
                   child: Column(
                     children: [
+                      FutureBuilder<bool>(
+                        future: CommonUtils.getNetworkStatus(),
+                        builder: (context, snapshot) {
+                          if (snapshot.connectionState ==
+                                  ConnectionState.waiting ||
+                              snapshot.hasError) {
+                            return const SizedBox();
+                          } else {
+                            return snapshot.requireData
+                                ? const SizedBox()
+                                : OfflineWidget(
+                                    subTitle: kOfflineSubTitle,
+                                    localStorage: Storage.localManager);
+                          }
+                        },
+                      ),
                       Expanded(
                         flex: 8,
                         child: SingleChildScrollView(

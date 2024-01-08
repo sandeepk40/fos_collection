@@ -8,8 +8,9 @@ import "../../core/utils/common_utils.dart";
 import "package:storage/storage_manager.dart";
 
 class OfflineWidget extends StatelessWidget {
-  const OfflineWidget({super.key, required this.localStorage});
-
+  const OfflineWidget(
+      {super.key, required this.localStorage, this.subTitle = ""});
+  final String subTitle;
   final Storage localStorage;
 
   @override
@@ -49,7 +50,9 @@ class OfflineWidget extends StatelessWidget {
                           return const SizedBox();
                         } else {
                           return Text(
-                            "${context.collectionCommonLocalization.lastSyncOnText} : ${snapshot.requireData}",
+                            subTitle.isNotEmpty
+                                ? subTitle
+                                : "${context.collectionCommonLocalization.lastSyncOnText} : ${snapshot.requireData}",
                             style: AppFonts.georamaMedium12,
                           );
                         }

@@ -14,13 +14,14 @@ class QuickUtilitiesHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        const Icon(
-            color: AppColors.primaryDarkBlack,
-            FOSIcons.formkit_tools),
+        const Icon(color: AppColors.primaryDarkBlack, FOSIcons.formkit_tools),
         const SizedBox(width: 8),
         Text(
           context.collectionCommonLocalization.quickUtilitiesText,
-          style: TextStyle(fontSize: Constants.kSize14, fontWeight: FontWeight.bold, color: AppColors.primaryDarkGrey),
+          style: TextStyle(
+              fontSize: Constants.kSize14,
+              fontWeight: FontWeight.bold,
+              color: AppColors.primaryDarkGrey),
           textAlign: TextAlign.left,
         ),
       ],
@@ -38,10 +39,10 @@ class QuickUtilitiesDetails extends StatelessWidget {
     list = [
       QuickUtilitiesModel(
           title: context.collectionCommonLocalization.myListOfAccountsText, imageName: "note"),
-      QuickUtilitiesModel(
+      /*QuickUtilitiesModel(
           title: context.collectionCommonLocalization.feTrackingText, imageName: "location"),
       QuickUtilitiesModel(
-          title: context.collectionCommonLocalization.myCalenderText, imageName: "calender", badgeCount: "5"),
+          title: context.collectionCommonLocalization.myCalenderText, imageName: "calender", badgeCount: "5"),*/
     ];
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
@@ -97,50 +98,52 @@ class ImageTextWithColumnWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var icon;
-    switch(imageName){
-      case "location": {
-        icon = Icon(
-            color: AppColors.primaryDarkBlack,
-            Icons.location_on);
-        break;
-      }
-      case "note": {
-        icon = Icon(
-            color: AppColors.primaryDarkBlack,
-            Icons.list_alt);
-        break;
-      }
-      case "calender":{
-        icon = Icon(
-            color: AppColors.primaryDarkBlack,
-            Icons.calendar_month);
-        break;
-      }
+    switch (imageName) {
+      case "location":
+        {
+          icon = Icon(color: AppColors.primaryDarkBlack, Icons.location_on);
+          break;
+        }
+      case "note":
+        {
+          icon = Icon(color: AppColors.primaryDarkBlack, Icons.list_alt);
+          break;
+        }
+      case "calender":
+        {
+          icon = Icon(color: AppColors.primaryDarkBlack, Icons.calendar_month);
+          break;
+        }
     }
     var container = Container(
       width: 60,
       height: 60,
       decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color:AppColors.primaryLightGrey1
-      ),
+          shape: BoxShape.circle, color: AppColors.primaryLightGrey1),
       child: icon,
     );
     return Column(
       children: [
-        const SizedBox(height: 10,),
-          SizedBox(
-            width: imageWidth,
-            height: imageHeight,
-            child:(badgeCount ?? '').isNotEmpty ? Badge(
-              label: Text(badgeCount!),
-              child: container,
-            ) : container,
-          ),
-        const SizedBox(height: 10,),
+        const SizedBox(
+          height: 10,
+        ),
+        SizedBox(
+          width: imageWidth,
+          height: imageHeight,
+          child: (badgeCount ?? '').isNotEmpty
+              ? Badge(
+                  label: Text(badgeCount!),
+                  child: container,
+                )
+              : container,
+        ),
+        const SizedBox(
+          height: 10,
+        ),
         Text(
           title,
-          style: TextStyle(fontSize: Constants.kSize10, color: AppColors.primaryDarkGrey),
+          style: TextStyle(
+              fontSize: Constants.kSize10, color: AppColors.primaryDarkGrey),
           textAlign: TextAlign.center,
         ),
       ],

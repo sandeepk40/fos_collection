@@ -550,3 +550,36 @@ const String kReceivedAmountLessError =
     "Total received amount cannot be lesser than total transaction amount";
 const String kSubmitBankDepositionWithAllAutofinContracts =
     "Please visit branch for submission of bank acknowledgement copy";
+
+const String kState = "STATE ";
+const String kContractNo = "CONTRACT # ";
+const String kDate = "DATE ";
+const String kReceptNo = "RCPT #";
+const String kRcptAmt = "RCPT AMT";
+const String kDenoTotal = "DENO TOT";
+const String kTotalRcptAmt = "TOTAL RCPT AMT";
+const String kInstNo = "INST NO";
+const String kInstDate = "INST DT";
+const String kIfscCode = "IFSC CODE";
+
+const String kInstallment = "INSTALLMENT";
+const String kTxtTotal = "TXN TOT";
+const String kPymtType = "PYMT TYP";
+const String kCustName = "CUST NAME";
+const String kMobile = "MOBILE";
+const String kCustAddr = "CUST ADDR";
+const String kEmpName = "EMP NAME";
+const String kCustState = "CUST STATE";
+const String kOutStand = "OUTSTAND";
+const String kAsOnDate = "As on Date ";
+const String kContNo = "CONT #";
+
+const String kPlaceOfBusiness ="PRINCIPAL PLACE FOR BUSI:";
+const String kDeclaration = "Receipt is subject to actual realisation of payment and in case of litigated contact without prejudice.";
+const String kGSTINNo = "GSTIN NO: ";
+const String kMahindraFINANCE = "Mahindra FINANCE";
+const String kBRANCH = "BRANCH";
+const String kTransactionDetails = "TRANSACTION DETAILS";
+const String kCustExecutiveSign = "Customer Sign                Executive Sign";
+const String kSubHead =
+    "First Floor,Sri Das Foundation Building S 20/51 -5 & Sb 20/52-4 , CANTT, MALL RTT MALL ROAD, Above Ubi Bank, VARANASI M ";

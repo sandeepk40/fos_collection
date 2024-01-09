@@ -1,9 +1,16 @@
 import "dart:convert";
+import "package:database/master/master_database_connector.dart";
+import "package:fos_collection/core/utils/file_handler/file_handler.dart";
+import "package:fos_collection/core/utils/file_handler/file_system.dart";
 import "package:fos_collection/features/data_sync/inbound/data/datasource/ptp_mom_master_data_api.dart";
+import "package:fos_collection/features/data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
+import "package:fos_collection/features/data_sync/outbound/data/datasource/outbound_sync_event_db_source_impl.dart";
+import "package:fos_collection/features/disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "package:fos_collection/features/payment/data/datasource/remote/collect_payment_api.dart";
 import "package:fos_collection/features/payment/data/model/collect_payment_res_model.dart";
 import "package:fos_collection/features/payment/data/model/receipt_number_res_model.dart";
 import "package:mocktail/mocktail.dart";
+import "package:network/utils/connectivity_info.dart";
 
 final collectPaymentSubmitResponse =
     json.decode('''{"status":"success","data":{"receiptNumbers":{
@@ -23,6 +30,38 @@ class MockCollectPaymentApi extends Mock implements CollectPaymentApi {
         CollectPaymentResponseModel.fromJson(collectPaymentSubmitResponse);
     return Future.value(value);
   }
+}
+
+class MockNetworkConnectivityInfo extends Mock
+    implements NetworkConnectivityInfo {
+  @override
+  Future<bool> isConnected() async {
+    return true;
+  }
+}
+
+class MockMasterDatabaseConnector extends Mock implements MasterDatabaseConnector {
+
+}
+
+class MockPTPMOMMasterDataRepository extends Mock implements PTPMOMMasterDataRepository {
+
+}
+
+class MockRecordPtpApi extends Mock implements RecordPtpApi {
+
+}
+
+class MockOutboundSyncEventDBSourceImpl extends Mock implements OutboundSyncEventDBSourceImpl {
+
+}
+
+class MockFileHandler extends Mock implements FileHandler {
+
+  @override
+  final FileSystem fileSystem;
+
+  MockFileHandler({required this.fileSystem});
 }
 
 class MockPTPMOMMasterDataApi extends Mock implements PTPMOMMasterDataApi {

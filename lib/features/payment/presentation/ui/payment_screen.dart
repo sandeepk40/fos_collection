@@ -9,6 +9,7 @@ import "package:dls/widgets/buttons/outlined_buttons/outlined_button_widget.dart
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/collection_enums.dart";
 import "../../../../core/components/search_widget_component.dart";
@@ -23,12 +24,13 @@ import "../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 
 class PaymentScreen extends StatelessWidget {
   AllocatedAccountEntity allocatedAccountEntity;
+
   PaymentScreen({required this.allocatedAccountEntity});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      key: const ValueKey("k_record_ptp_mom_scaffold"),
+      key: PaymentScreenWidgetKeys.scaffold,
       appBar: AppBarFullScreenWidget(
         titleWidget: Text(
           kPayment,
@@ -49,17 +51,17 @@ class PaymentScreen extends StatelessWidget {
           },
         ),
         trailingIcons: <Widget>[
-          kebabMenuButton(key: GlobalKey(),
+          kebabMenuButton(
+              key: GlobalKey(),
               popList: [kRaiseATicket],
               onItemSelected: (onItemSelected) {
                 switch (onItemSelected) {
                   case 0:
                     {
-                      collectionGlobalNavigatorKey.currentState?.push(
-                          MaterialPageRoute(
-                              builder: (context) {
-                                return RaiseATicketScreen();
-                              }));
+                      collectionGlobalNavigatorKey.currentState
+                          ?.push(MaterialPageRoute(builder: (context) {
+                        return RaiseATicketScreen();
+                      }));
                     }
                 }
               }),
@@ -82,6 +84,7 @@ class PaymentScreen extends StatelessWidget {
                     child: Column(
                   children: [
                     AllocatedAccountCard(
+                      key: PaymentScreenWidgetKeys.accountCardKey,
                       accountName: allocatedAccountEntity.accountName,
                       loanAccountNumber:
                           allocatedAccountEntity.loanAccountNumber,
@@ -119,6 +122,7 @@ class PaymentScreen extends StatelessWidget {
                     children: [
                       Expanded(
                           child: OutlinedButtonWidget(
+                        key: PaymentScreenWidgetKeys.sendPaymentButton,
                         title: kSendPaymentLink,
                         onButtonPress: () {
                           openRecordPtpScreen(
@@ -128,6 +132,7 @@ class PaymentScreen extends StatelessWidget {
                       SizedBox(width: Constants.kSize20),
                       Expanded(
                           child: FilledButtonWidget(
+                        key: PaymentScreenWidgetKeys.collectPaymentButton,
                         onButtonPress: () {
                           openRecordPtpScreen(
                               isSendPayment: false, isCollectPayment: true);

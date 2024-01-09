@@ -22,6 +22,7 @@ import "package:storage/storage_manager.dart";
 
 import "../../../../core/components/no_leading_space_formatter.dart";
 import "../../../../core/components/search_widget_component.dart";
+import "../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_route.dart";
 import "../../../../core/constants/app_strings.dart";
@@ -187,7 +188,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        key: const ValueKey("k_record_ptp_mom_scaffold"),
+        key: CollectPaymentWidgetKeys.scaffold,
         resizeToAvoidBottomInset: true,
         appBar: AppBarFullScreenWidget(
           titleWidget: Text(

@@ -24,3 +24,15 @@ class ViewPayInSlipWidgetKeys {
   static final scaffold = Key("scaffold");
   static final listview = Key("listview");
 }
+
+class CollectPaymentWidgetKeys {
+  static final payment_hpa = Key("payment_hpa");
+  static final scaffold = Key("scaffold");
+}
+
+class PaymentScreenWidgetKeys {
+  static final scaffold = Key("scaffold");
+  static final accountCardKey = Key("account_card_key");
+  static final sendPaymentButton = Key("send_payment_button");
+  static final collectPaymentButton = Key("collect_payment_button");
+}

@@ -10,6 +10,7 @@ import "package:flutter/services.dart";
 import "package:localization/localization.dart";
 
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/utils/common_utils.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../domain/entities/denomination_entity.dart";
 
@@ -18,8 +19,7 @@ class DenominationWidget extends StatelessWidget {
   Function onValueChanged;
   Function(String) onDeletePressed;
   Function(String) onAddPressed;
-  //TODO - MAHESH/GURVINDER - MOVE below in CONST
-  List<String> list = ["500", "200", "100", "50", "20", "10", "5", "2", "1"];
+  List<String> list = CommonUtils.getDenominationList();
   List<String> selectedValues = [];
 
   DenominationWidget(
@@ -247,22 +247,20 @@ class _DenominationRowState extends State<_DenominationRow> {
               keyBoardType: TextInputType.number,
             ),
           ),
-          Visibility(
-            visible: widget.index > 0,
-            child: Padding(
-              padding: EdgeInsets.only(top: 8, right: 8),
-              child: IconButton(
-                key: ValueKey("k_delete_button"),
-                icon: Icon(
-                  FOSIcons.delete,
-                  size: Constants.kSize20,
-                  color: Colors.black,
-                  semanticLabel: "deleteButton",
-                ),
-                onPressed: () {
-                  _onDeleteButtonPopup();
-                },
+          Padding(
+            padding:
+                EdgeInsets.only(top: Constants.kSize8, right: Constants.kSize8),
+            child: IconButton(
+              key: ValueKey("k_delete_button"),
+              icon: Icon(
+                FOSIcons.delete,
+                size: Constants.kSize20,
+                color: Colors.black,
+                semanticLabel: "deleteButton",
               ),
+              onPressed: () {
+                _onDeleteButtonPopup();
+              },
             ),
           ),
         ],

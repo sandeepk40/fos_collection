@@ -171,7 +171,7 @@ class AccountDetailsBloc
       await launchUrl(parsedUrl);
       return;
     }
-    if (loggedInUserMobileNumber!.isNotEmpty) {
+    if ((loggedInUserMobileNumber ?? "").isNotEmpty) {
       final result = await onlineCallRepository.requestOnlineCall(
           customerNumber: event.customerNumber,
           agentNumber: loggedInUserMobileNumber);
@@ -262,7 +262,7 @@ class AccountDetailsBloc
       var parsedUrl = Uri.parse(kPhoneCallAction + contactNumber);
       await launchUrl(parsedUrl);
     } else {
-      if (loggedInUserMobileNumber!.isNotEmpty) {
+      if ((loggedInUserMobileNumber ?? "").isNotEmpty) {
         emit(
             SelectedCustomerNumber(contactNumber, event.contactActionItemType));
         // await _onlineCallClick(contactNumber, loggedInUserMobileNumber!, emit);

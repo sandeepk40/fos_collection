@@ -92,7 +92,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
           userLoggedInName: _getUserFirstName(state.userInfoEntity?.name ?? loggedInUserName ?? ""),
           hasBellIcon: true,
           toggleVisibility:
-              state.userInfoEntity?.userRole != UserRole.collections.name,
+              state.userInfoEntity?.userRole != UserRole.collections,
           selectedToggle: [false, true],
           onPressed: widget.onToggleButtonTapped,
           onBellIconClick: () {

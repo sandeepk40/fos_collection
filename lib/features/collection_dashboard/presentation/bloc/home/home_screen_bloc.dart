@@ -106,7 +106,7 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
       {bool isSearchEnabled = false,
       String searchText = "",
       UserInfoEntity? userInfoEntity}) async {
-    bool isNetworkStatus = await getNetworkStatus();
+    bool isNetworkStatus = await _getNetworkStatus();
     //TODO - moved to Singleton class
     loggedInUserMobileNumber = userInfoEntity?.mobileNo;
     loggedInUserEmail = userInfoEntity?.emailId;
@@ -119,7 +119,7 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
         searchText: searchText));
   }
 
-  Future<bool> getNetworkStatus() async {
+  Future<bool> _getNetworkStatus() async {
     return networkConnectivityInfo.isConnected();
   }
 }

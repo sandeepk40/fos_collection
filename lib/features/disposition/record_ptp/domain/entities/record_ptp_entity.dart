@@ -296,6 +296,8 @@ class RecordPtpEntity with EquatableMixin {
     data["autoFollowupUnpaid"] = selectSubDispositionEntity?.autoFollowupUnpaid;
     data["autoFollowupMonthEnd"] =
         selectSubDispositionEntity?.autoFollowupMonthEnd;
+    data["enableSupervisorVisitFlag"] =
+        selectSubDispositionEntity?.enableSupervisorFlag;
     if (selectedSupervisorVisitStatus ?? false) {
       data["enableSRVisit"] = selectedSupervisorVisitStatus;
     }

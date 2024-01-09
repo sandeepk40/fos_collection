@@ -12,4 +12,8 @@ class TimerService {
   void cancelTimer() {
     _timer.cancel();
   }
+
+  bool isActiveTimerStatus() {
+    return _timer != null ? _timer.isActive : false;
+  }
 }

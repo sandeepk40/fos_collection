@@ -11,10 +11,10 @@ AllocatedAccountsFiltersResponseModel
             Map<String, dynamic> json) =>
         AllocatedAccountsFiltersResponseModel(
           status: json['status'] as String? ?? '',
-          accountFilterData: json['data'] == null
-              ? null
-              : AllocatedAccountFilterData.fromJson(
-                  json['data'] as Map<String, dynamic>),
+          filterData: (json['data'] as List<dynamic>?)
+                  ?.map((e) => FilterData.fromJson(e as Map<String, dynamic>))
+                  .toList() ??
+              [],
           errorCode: json['errorCode'] as String? ?? '',
           errorResponse: json['errorMessages'] == null
               ? null
@@ -26,7 +26,7 @@ Map<String, dynamic> _$AllocatedAccountsFiltersResponseModelToJson(
         AllocatedAccountsFiltersResponseModel instance) =>
     <String, dynamic>{
       'status': instance.status,
-      'data': instance.accountFilterData,
+      'data': instance.filterData,
       'errorCode': instance.errorCode,
       'errorMessages': instance.errorResponse,
     };
@@ -47,21 +47,21 @@ Map<String, dynamic> _$AllocatedAccountFilterDataToJson(
     };
 
 FilterData _$FilterDataFromJson(Map<String, dynamic> json) => FilterData(
-      type: json['Type'] as String? ?? '',
+      type: json['type'] as String? ?? '',
       values: (json['values'] as List<dynamic>?)
               ?.map((e) => e as String)
               .toList() ??
           [],
-      typeDisplayName: json['TypeDisplayName'] as String? ?? '',
+      typeDisplayName: json['displayName'] as String? ?? '',
       multiSelect: json['multiSelect'] as bool? ?? false,
-      displayOrder: json['DisplayOrder'] as int? ?? 0,
+      displayOrder: json['displayOrder'] as int? ?? 0,
     );
 
 Map<String, dynamic> _$FilterDataToJson(FilterData instance) =>
     <String, dynamic>{
-      'Type': instance.type,
+      'type': instance.type,
       'values': instance.values,
-      'TypeDisplayName': instance.typeDisplayName,
+      'displayName': instance.typeDisplayName,
       'multiSelect': instance.multiSelect,
-      'DisplayOrder': instance.displayOrder,
+      'displayOrder': instance.displayOrder,
     };

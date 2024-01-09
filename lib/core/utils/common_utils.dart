@@ -4,7 +4,9 @@ import "dart:io";
 import "dart:typed_data";
 import "package:flutter/material.dart";
 import "package:geolocator/geolocator.dart";
+import "package:network/utils/connectivity_info.dart";
 import "../../features/accounts/allocated_accounts/allocated_accounts_constants.dart";
+import "../../features/common/user/domain/entities/user_info_entity.dart";
 import "date_time_helper.dart";
 import "package:storage/storage_manager.dart";
 
@@ -37,6 +39,12 @@ class CommonUtils {
     }
   }
 
+  static UserType getUserType(String typeOfUser) {
+    var userType = UserType.values
+        .firstWhere((element) => element.name == typeOfUser.toLowerCase());
+    return userType;
+  }
+
   static ViewPayInSlipType getViewPayInSlipType(String type) {
     switch (type) {
       case kAll:
@@ -51,6 +59,17 @@ class CommonUtils {
         return ViewPayInSlipType.completed;
       default:
         return ViewPayInSlipType.all;
+    }
+  }
+
+  static SuperVisorVisitStatusTypes getSuperVisorStatusType(String type) {
+    switch (type) {
+      case kSuperVisorStatusDisable:
+        return SuperVisorVisitStatusTypes.disable;
+      case kSuperVisorStatusEnable:
+        return SuperVisorVisitStatusTypes.enable;
+      default:
+        return SuperVisorVisitStatusTypes.hide;
     }
   }
 
@@ -145,7 +164,8 @@ class CommonUtils {
       kPtpDate,
       kTime,
       kChooseAddress,
-      kAddComments
+      kAddComments,
+      kRequestSuperVisorVisit,
     ];
     if ((state.recordPtpEntity?.selectModeOfContact == kVisit &&
             state.recordPtpEntity?.selectDispositionEntity?.name ==
@@ -173,6 +193,7 @@ class CommonUtils {
         kTime,
         kChooseAddress,
         kAddComments,
+        kRequestSuperVisorVisit,
       ];
     } else {
       uiControls[kPromiseToPay + kVisitText] = [
@@ -181,30 +202,35 @@ class CommonUtils {
         kTime,
         kChooseAddress,
         kAddComments,
+        kRequestSuperVisorVisit,
         kHaveYouSeenVehicle,
       ];
     }
     uiControls[kPromiseToPayBranch + kCallText] = [
       kAmount,
       kPtpDate,
-      kAddComments
+      kAddComments,
+      kRequestSuperVisorVisit,
     ];
     uiControls[kPromiseToPayBranch + kVisitText] = [
       kAmount,
       kPtpDate,
       kAddComments,
+      kRequestSuperVisorVisit,
       kHaveYouSeenVehicle,
     ];
 
     uiControls[kFollowUp + kCallText] = [
       kPtpDate,
       kConatctNumber,
-      kAddComments
+      kAddComments,
+      kRequestSuperVisorVisit,
     ];
     uiControls[kFollowUp + kVisitText] = [
       kChooseAddress,
       kPtpDate,
       kAddComments,
+      kRequestSuperVisorVisit,
       kHaveYouSeenVehicle,
     ];
 
@@ -215,8 +241,14 @@ class CommonUtils {
       String subDisposition, String proofOfVisit) {
     final Map<String, dynamic> uiControls = <String, dynamic>{};
 
-    uiControls[kCanNotPay + kCallText] = [kAddComments];
-    uiControls[kWillNotPay + kCallText] = [kAddComments];
+    uiControls[kCanNotPay + kCallText] = [
+      kAddComments,
+      kRequestSuperVisorVisit,
+    ];
+    uiControls[kWillNotPay + kCallText] = [
+      kAddComments,
+      kRequestSuperVisorVisit,
+    ];
     uiControls[kWillNotPay + kVisitText] = [
       kAddComments,
       kRequestSuperVisorVisit,
@@ -230,7 +262,8 @@ class CommonUtils {
 
     uiControls[kCustomerNonContactble + kCallText] = [
       kConatctNumber,
-      kAddComments
+      kAddComments,
+      kRequestSuperVisorVisit,
     ];
 
     uiControls[kCustomerNonContactble + kVisitText] = [
@@ -265,23 +298,28 @@ class CommonUtils {
     if (subDisposition == kCustomerExpired) {
       uiControls[kCanNotPay + kVisitText] = [
         kAddComments,
+        kRequestSuperVisorVisit,
         kDeathCertificate,
         kHaveYouSeenVehicle,
       ];
 
       uiControls[kCanNotPay + kCallText] = [
         kAddComments,
+        kRequestSuperVisorVisit,
         kDeathCertificate,
       ];
     }
 
-    if (subDisposition == kVehicleSeized) {
+    if (subDisposition == kVehicleSeized ||
+        subDisposition == kVehicleSeizedAgency) {
       uiControls[kWillNotPay + kVisitText] = [
         kAddComments,
+        kRequestSuperVisorVisit,
       ];
 
       uiControls[kCanNotPay + kVisitText] = [
         kAddComments,
+        kRequestSuperVisorVisit,
       ];
     }
 
@@ -364,6 +402,14 @@ class CommonUtils {
         ),
       ),
     );
+  }
+
+  static List<String> getDenominationList(){
+    return ["500", "200", "100", "50", "20", "10", "5", "2", "1"];
+  }
+
+  static Future<bool> getNetworkStatus() async {
+    return NetworkConnectivityInfo().isConnected();
   }
 
   static List<String> getControlsList(String key, RecordPtpDataState state) {

@@ -11,7 +11,7 @@ void main() {
         "data": {
           "message": "Knowlarity info",
           "status": "STARTED",
-          "callId": "29918d9b-dc13-4db1-902c-e752d3b663c2",
+          "call_id": "29918d9b-dc13-4db1-902c-e752d3b663c2",
         },
       };
 
@@ -22,22 +22,22 @@ void main() {
       expect(result.status, "success");
       expect(result.data?.message, "Knowlarity info");
       expect(result.data?.status, "STARTED");
-      expect(result.data?.callId, "29918d9b-dc13-4db1-902c-e752d3b663c2");
+      expect(result.data?.call_id, "29918d9b-dc13-4db1-902c-e752d3b663c2");
     });
 
     test("toJson converts CallStatusResponseModel to a valid JSON", () {
       // Arrange
-     var dataModel= CallStatusDetailsResponseModel(
+      var dataModel = CallStatusDetailsResponseModel(
         message: "Knowlarity info",
         status: "STARTED",
-        callId: "29918d9b-dc13-4db1-902c-e752d3b663c2",
+        call_id: "29918d9b-dc13-4db1-902c-e752d3b663c2",
       ).toJson();
       final model = CallStatusResponseModel(
         status: "success",
         data: CallStatusDetailsResponseModel(
           message: "Knowlarity info",
           status: "STARTED",
-          callId: "29918d9b-dc13-4db1-902c-e752d3b663c2",
+          call_id: "29918d9b-dc13-4db1-902c-e752d3b663c2",
         ),
       );
 
@@ -50,9 +50,8 @@ void main() {
       expect(result["data"], isA<CallStatusDetailsResponseModel>());
       expect(result["data"].message, "Knowlarity info");
       expect(result["data"].status, "STARTED");
-      expect(result["data"].callId, "29918d9b-dc13-4db1-902c-e752d3b663c2");
+      expect(result["data"].call_id, "29918d9b-dc13-4db1-902c-e752d3b663c2");
     });
-
 
     test("fromJson handles null values gracefully", () {
       // Arrange
@@ -68,16 +67,16 @@ void main() {
       expect(result.status, isNull);
       expect(result.data, isNull);
     });
-
   });
 
   group("CallStatusDetailsResponseModel", () {
-    test("fromJson creates a valid CallStatusDetailsResponseModel instance", () {
+    test("fromJson creates a valid CallStatusDetailsResponseModel instance",
+        () {
       // Arrange
       final Map<String, dynamic> json = {
         "message": "Knowlarity info",
         "status": "STARTED",
-        "callId": "29918d9b-dc13-4db1-902c-e752d3b663c2",
+        "call_id": "29918d9b-dc13-4db1-902c-e752d3b663c2",
       };
 
       // Act
@@ -86,7 +85,7 @@ void main() {
       // Assert
       expect(result.message, "Knowlarity info");
       expect(result.status, "STARTED");
-      expect(result.callId, "29918d9b-dc13-4db1-902c-e752d3b663c2");
+      expect(result.call_id, "29918d9b-dc13-4db1-902c-e752d3b663c2");
     });
 
     test("toJson converts CallStatusDetailsResponseModel to a valid JSON", () {
@@ -94,7 +93,7 @@ void main() {
       final model = CallStatusDetailsResponseModel(
         message: "Knowlarity info",
         status: "STARTED",
-        callId: "29918d9b-dc13-4db1-902c-e752d3b663c2",
+        call_id: "29918d9b-dc13-4db1-902c-e752d3b663c2",
       );
 
       // Act
@@ -103,16 +102,15 @@ void main() {
       // Assert
       expect(result["message"], "Knowlarity info");
       expect(result["status"], "STARTED");
-      expect(result["callId"], "29918d9b-dc13-4db1-902c-e752d3b663c2");
+      expect(result["call_id"], "29918d9b-dc13-4db1-902c-e752d3b663c2");
     });
-
 
     test("fromJson handles null values gracefully", () {
       // Arrange
       final Map<String, dynamic> json = {
         "message": null,
         "status": null,
-        "callId": null,
+        "call_id": null,
       };
 
       // Act
@@ -121,8 +119,7 @@ void main() {
       // Assert
       expect(result.message, isNull);
       expect(result.status, isNull);
-      expect(result.callId, isNull);
+      expect(result.call_id, isNull);
     });
-
   });
 }

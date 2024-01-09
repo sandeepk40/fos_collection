@@ -134,7 +134,7 @@ void main() {
                 recordPtpEntity: RecordPtpEntity()
                   ..selectSubDispositionEntity =
                       SubDispositionDataOfflineModelEntity("Cheque",
-                          "actionCode", "contactMode", 0, false, false),
+                          "actionCode", "contactMode", 0, false, false, false),
                 denominationList: [DenominationEntity("500", 20, 10000)],
                 contactNumber: "9890473764",
                 totalTransactionAmount: 10000.0,
@@ -168,8 +168,8 @@ void main() {
             paymentEntity: CollectionPaymentEntity(
                 recordPtpEntity: RecordPtpEntity()
                   ..selectSubDispositionEntity =
-                      SubDispositionDataOfflineModelEntity(
-                          "DD", "actionCode", "contactMode", 0, false, false),
+                      SubDispositionDataOfflineModelEntity("DD", "actionCode",
+                          "contactMode", 0, false, false, false),
                 denominationList: [DenominationEntity("500", 20, 10000)],
                 contactNumber: "9890473764",
                 totalTransactionAmount: 10000.0,
@@ -204,7 +204,7 @@ void main() {
                 recordPtpEntity: RecordPtpEntity()
                   ..selectSubDispositionEntity =
                       SubDispositionDataOfflineModelEntity("Dynamic QR",
-                          "actionCode", "contactMode", 0, false, false),
+                          "actionCode", "contactMode", 0, false, false, false),
                 denominationList: [DenominationEntity("500", 20, 10000)],
                 contactNumber: "9890473764",
                 totalTransactionAmount: 10000.0,

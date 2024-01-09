@@ -175,7 +175,7 @@ class AccountDetailsBloc
       await launchUrl(parsedUrl);
       return;
     }
-    if (loggedInUserMobileNumber!.isNotEmpty) {
+    if ((loggedInUserMobileNumber ?? "").isNotEmpty) {
       final result = await onlineCallRepository.requestOnlineCall(
           customerNumber: event.customerNumber,
           agentNumber: loggedInUserMobileNumber);
@@ -266,7 +266,7 @@ class AccountDetailsBloc
       var parsedUrl = Uri.parse(kPhoneCallAction + contactNumber);
       await launchUrl(parsedUrl);
     } else {
-      if (loggedInUserMobileNumber!.isNotEmpty) {
+      if ((loggedInUserMobileNumber ?? "").isNotEmpty) {
         emit(
             SelectedCustomerNumber(contactNumber, event.contactActionItemType));
         // await _onlineCallClick(contactNumber, loggedInUserMobileNumber!, emit);
@@ -310,6 +310,8 @@ class AccountDetailsBloc
   void _handleAccountDetailsSuccess(
       Emitter<AccountDetailsState> emit, AccountDetailsEntity accEntity) {
     AccountDetailsEntity entity = accEntity;
+    contactNumberListEntity =
+        accEntity.borrowerDetailsEntity?.contactNumbers ?? [];
     var customerDetailsEntity = entity.customerDetailsEntity;
     customerDetailsEntity = customerDetailsEntity?.copyWith(
         contactActionItemModelList: customerDetailsEntity.getContactActionItems(

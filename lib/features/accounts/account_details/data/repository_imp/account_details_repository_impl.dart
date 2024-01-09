@@ -131,6 +131,8 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
           ?.map((e) => GuarantorEntity(
               title: kGuarantorTitle,
               firstName: e.firstName,
+              middleName: e.middleName,
+              lastName: e.lastName,
               contactAddresses: e.contactAddress
                   ?.map((e) => ContactAddressEntity(
                       type: e.type,

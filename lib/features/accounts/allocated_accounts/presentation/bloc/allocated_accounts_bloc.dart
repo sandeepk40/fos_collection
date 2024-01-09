@@ -163,7 +163,7 @@ class AllocatedAccountsBloc
       var parsedUrl = Uri.parse(kPhoneCallAction + contactNumber);
       await launchUrl(parsedUrl);
     } else {
-      if (loggedInUserMobileNumber!.isNotEmpty) {
+      if ((loggedInUserMobileNumber ?? "").isNotEmpty) {
         await _onlineCallClick(contactNumber, loggedInUserMobileNumber!, emit);
       } else {
         emit(state.copyWith(
@@ -432,9 +432,9 @@ class AllocatedAccountsBloc
             .toList();
         if (subCategory?.isNotEmpty ?? false) {
           var options = Uri.encodeComponent(subCategory!.join(", "));
-          selectedFilterData[category.type] = options;
+          selectedFilterData[category.type.toLowerCase()] = options;
         } else {
-          selectedFilterData[category.type] = null;
+          selectedFilterData[category.type.toLowerCase()] = null;
         }
       }
     }

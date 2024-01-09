@@ -5,7 +5,7 @@ import "package:fos_collection/core/constants/app_colors.dart";
 import "package:fos_collection/core/extensions/enum_extensions.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/presentation/ui/components/allocated_account_card.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
-import "package:dls/theme/app_theme.dart";
+import "../../../../common/testable_widget_wrapper.dart";
 
 void main() {
   var builder;
@@ -52,9 +52,7 @@ void main() {
               risktype: RiskType.veryLowRisk, caseType: CaseType.NPC),
         );
       await tester.pumpWidgetBuilder(builder.build(),
-          wrapper: materialAppWrapper(
-            theme: AppTheme.lightTheme,
-          ));
+          wrapper: collectionMaterialWidgetWrapper());
       // await Future.delayed(const Duration(seconds: 1));
       await screenMatchesGolden(tester, "account_listing_card_golden_test_npc");
     },
@@ -76,9 +74,7 @@ void main() {
               caseType: CaseType.BD),
         );
       await tester.pumpWidgetBuilder(builder.build(),
-          wrapper: materialAppWrapper(
-            theme: AppTheme.lightTheme,
-          ));
+          wrapper: collectionMaterialWidgetWrapper());
       // await Future.delayed(const Duration(seconds: 1));
       await screenMatchesGolden(
           tester, "account_listing_card_golden_test_bd_cc_referred");
@@ -99,9 +95,7 @@ void main() {
               risktype: RiskType.lowRisk, caseType: CaseType.BD),
         );
       await tester.pumpWidgetBuilder(builder.build(),
-          wrapper: materialAppWrapper(
-            theme: AppTheme.lightTheme,
-          ));
+          wrapper: collectionMaterialWidgetWrapper());
       // await Future.delayed(const Duration(seconds: 1));
       await screenMatchesGolden(
           tester, "account_listing_card_golden_test_bd_risk_type");
@@ -124,9 +118,7 @@ void main() {
               caseType: CaseType.DL),
         );
       await tester.pumpWidgetBuilder(builder.build(),
-          wrapper: materialAppWrapper(
-            theme: AppTheme.lightTheme,
-          ));
+          wrapper: collectionMaterialWidgetWrapper());
       // await Future.delayed(const Duration(seconds: 1));
       await screenMatchesGolden(
           tester, "account_listing_card_golden_test_dl_cc_referred");
@@ -147,9 +139,7 @@ void main() {
               risktype: RiskType.highRisk, caseType: CaseType.DL),
         );
       await tester.pumpWidgetBuilder(builder.build(),
-          wrapper: materialAppWrapper(
-            theme: AppTheme.lightTheme,
-          ));
+          wrapper: collectionMaterialWidgetWrapper());
       // await Future.delayed(const Duration(seconds: 1));
       await screenMatchesGolden(
           tester, "account_listing_card_golden_test_dl_risk_type");
@@ -191,9 +181,7 @@ void main() {
               caseType: CaseType.PD),
         );
       await tester.pumpWidgetBuilder(builder.build(),
-          wrapper: materialAppWrapper(
-            theme: AppTheme.lightTheme,
-          ));
+          wrapper: collectionMaterialWidgetWrapper());
       // await Future.delayed(const Duration(seconds: 1));
       await screenMatchesGolden(tester, "account_listing_card_pd_golden_test");
     },
@@ -215,9 +203,7 @@ void main() {
               caseType: CaseType.SBC),
         );
       await tester.pumpWidgetBuilder(builder.build(),
-          wrapper: materialAppWrapper(
-            theme: AppTheme.lightTheme,
-          ));
+          wrapper: collectionMaterialWidgetWrapper());
       // await Future.delayed(const Duration(seconds: 1));
       await screenMatchesGolden(tester, "account_listing_card_sbc_golden_test");
     },
@@ -239,10 +225,7 @@ void main() {
               caseType: CaseType.HBC),
         );
       await tester.pumpWidgetBuilder(builder.build(),
-          wrapper: materialAppWrapper(
-            theme: AppTheme.lightTheme,
-          ));
-      // await Future.delayed(const Duration(seconds: 1));
+          wrapper: collectionMaterialWidgetWrapper());
       await screenMatchesGolden(tester, "account_listing_card_hbc_golden_test");
     },
   );

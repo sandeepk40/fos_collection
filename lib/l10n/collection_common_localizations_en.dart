@@ -26,11 +26,23 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get offlineMessage => 'Currently you are in an Offline Mode.';
 
   @override
-  String get lastSyncOnText => 'Last Sync on :';
+  String get lastSyncOnText => 'Last Sync on';
 
   @override
   String get hpaText => 'HPA';
 
   @override
   String get quickUtilitiesText => 'Quick Utilities';
+
+  @override
+  String get raiseATicketText => 'Raise a Ticket';
+
+  @override
+  String get failureText => 'Something went wrong !...';
+
+  @override
+  String get receiptNumberText => 'Receipt no.';
+
+  @override
+  String get modeText => 'Mode';
 }

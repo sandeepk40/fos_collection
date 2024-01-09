@@ -15,6 +15,8 @@ import "package:fos_collection/features/common/account/domain/entities/allocated
 import "package:mocktail/mocktail.dart";
 import "package:mocktail/mocktail.dart" as mocktail;
 
+import "../common/testable_widget_wrapper.dart";
+
 class HomeScreenSearchBlocMock
     extends bloc_test.MockBloc<HomeScreenEvent, HomeScreenCompletedState>
     implements HomeScreenBloc {}
@@ -22,10 +24,12 @@ class HomeScreenSearchBlocMock
 class MockBuildContext extends Mock implements BuildContext {}
 
 void main() {
-  Widget makeTestableWidget({Widget? child, required HomeScreenBloc bloc}) {
+  Widget makeTestableWidget({required Widget child, required HomeScreenBloc bloc}) {
     return BlocProvider<HomeScreenBloc>(
       create: (context) => bloc,
-      child: MaterialApp(home: child),
+      child: TestableWidgetWrapper(
+        childWidget: child,
+      ),
     );
   }
 
@@ -80,9 +84,9 @@ void main() {
         expect(
             find.byKey(const Key("k_home_screen_search_initial")), findsOneWidget);
 
-        await tester.tap(find.byType(IconButton).first);
-        await tester.pumpAndSettle();
-      });
+    await tester.tap(find.byType(IconButton).first);
+    await tester.pumpAndSettle();
+  });
 
   testWidgets("renders HomeScreenSearch Loading State",
       (WidgetTester tester) async {
@@ -131,7 +135,6 @@ void main() {
     // assert
     expect(
         find.byKey(const Key("k_home_screen_search_scaffold")), findsOneWidget);
-
   });
 
   testWidgets("renders HomeScreenSearch Data State",
@@ -210,8 +213,7 @@ void main() {
                   riskRatingText: CommonUtils.getRiskType(
                       AllocatedAccountsConstants.kVeryLowRisk)
                       .riskTypeText,
-                  allocatedUser: false
-              )
+                  allocatedUser: false)
             ],
           ));
           //act
@@ -262,13 +264,12 @@ void main() {
                   openingDPD: "10",
                   currentDPD: "20",
                   riskRatingColor: CommonUtils.getRiskType(
-                      AllocatedAccountsConstants.kVeryLowRisk)
+                          AllocatedAccountsConstants.kVeryLowRisk)
                       .riskTypeColor,
                   riskRatingText: CommonUtils.getRiskType(
-                      AllocatedAccountsConstants.kVeryLowRisk)
+                          AllocatedAccountsConstants.kVeryLowRisk)
                       .riskTypeText,
-                  allocatedUser: false
-              )
+                  allocatedUser: false)
             ],
           ));
           //act

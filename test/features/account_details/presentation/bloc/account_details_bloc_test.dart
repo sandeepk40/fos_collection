@@ -1,8 +1,10 @@
+import "package:dls/assets/app_asset.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/account_details_request_model.dart";
+import "package:fos_collection/features/accounts/account_details/data/model/resend_receipt_response_model.dart";
 import "package:fos_collection/features/accounts/account_details/domain/entities/account_details_entity.dart";
 import "package:fos_collection/features/accounts/account_details/domain/entities/borrower_details_entity.dart";
 import "package:fos_collection/features/accounts/account_details/domain/entities/co_borrower_guarantor_entity.dart";
@@ -376,6 +378,73 @@ void main() {
         AccountDetailsCompletedState(
             accountDetailsEntity: accountDetailsEntity),
         AccountDetailsCompletedState(accountDetailsEntity: accDetailsEntity),
+      ];
+      expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emits AccountDetailsCompletedState when ResendReceiptEvent is added"
+        "with resend receipt success response", () async {
+        accountDetailsBloc.accountDetailsEntity = accountDetailsEntity;
+        accountDetailsBloc.hpaNumber = hpaNo;
+          accountDetailsBloc.customerEmail = "test@testmail.com";
+      var paymentItemEntity = PaymentHistoryItemEntity(
+          mobileNo: "9845634567",
+          paymentMode: "Cash",
+          receiptNo: "1004260261",
+          amount: 15000.00,
+          paymentDate: "2024-01-09");
+      when(() => mockResendReceiptRepository.resendReceipt(
+              hpaNumber: hpaNo,
+              receiptEmail: accountDetailsBloc.customerEmail,
+              paymentItemEntity: paymentItemEntity))
+          .thenAnswer((_) => Future.value(Success(true)));
+      accountDetailsBloc.add(ResendReceiptEvent(paymentHistoryItemEntity: paymentItemEntity));
+      final expectedStates = [
+        AccountDetailsCompletedState(
+            accountDetailsEntity: accountDetailsEntity,
+            status: AccountDetailStatus.resendReceiptLoading),
+        AccountDetailsCompletedState(
+            accountDetailsEntity: accountDetailsEntity,
+            status: AccountDetailStatus.resendReceiptSuccess,
+            accountDetailsAlert: AccountDetailsAlert(
+                image: AppAsset.document_success,
+                title: kResendReceiptSuccess,
+                description: kResendReceiptSuccessMsg ?? "")),
+      ];
+      expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emits AccountDetailsCompletedState when ResendReceiptEvent is added"
+        "with resend receipt success response", () async {
+      accountDetailsBloc.accountDetailsEntity = accountDetailsEntity;
+      accountDetailsBloc.hpaNumber = hpaNo;
+      accountDetailsBloc.customerEmail = "test@testmail.com";
+      var paymentItemEntity = PaymentHistoryItemEntity(
+          mobileNo: "9845634567",
+          paymentMode: "Cash",
+          receiptNo: "1004260261",
+          amount: 15000.00,
+          paymentDate: "2024-01-09");
+      when(() => mockResendReceiptRepository.resendReceipt(
+              hpaNumber: hpaNo,
+              receiptEmail: accountDetailsBloc.customerEmail,
+              paymentItemEntity: paymentItemEntity))
+          .thenAnswer(
+              (_) => Future.value(Fail(ErrorResponse("", []))));
+      accountDetailsBloc.add(ResendReceiptEvent(paymentHistoryItemEntity: paymentItemEntity));
+      final expectedStates = [
+        AccountDetailsCompletedState(
+            accountDetailsEntity: accountDetailsEntity,
+            status: AccountDetailStatus.resendReceiptLoading),
+        AccountDetailsCompletedState(
+            accountDetailsEntity: accountDetailsEntity,
+            status: AccountDetailStatus.resendReceiptFailure,
+            accountDetailsAlert: AccountDetailsAlert(
+                image: AppAsset.document_failed,
+                title: kResendReceiptFailed,
+                description: "")),
       ];
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
     });

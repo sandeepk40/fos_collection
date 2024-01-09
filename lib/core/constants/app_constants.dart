@@ -19,6 +19,7 @@ String kSearchRegXText = "[0-9a-zA-Z]";
 String kNoHpaFound = "COL10019";
 int kPageSize = 10;
 String kObscuringCharacterX = "X";
+int kMaxDaysToShowResendReceipt=90;
 
 //Create Singleton class to hold app level data
 String? loggedInUserName = "";

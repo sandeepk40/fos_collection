@@ -370,7 +370,7 @@ class AccountDetailsBloc
         hpaNumber: hpaNumber,
         receiptEmail: customerEmail,
         paymentItemEntity: event.paymentHistoryItemEntity);
-    if (result is Success<bool> && result.data == true) {
+    if (result is Success<dynamic> && result.data == true) {
       emit(AccountDetailsCompletedState(
           accountDetailsEntity: accountDetailsEntity!,
           status: AccountDetailStatus.resendReceiptSuccess,

@@ -3,6 +3,7 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../../core/utils/common_utils.dart";
 import "../../../../../../core/utils/date_time_helper.dart";
@@ -88,51 +89,57 @@ class PaymentHistoryListItemWidget extends StatelessWidget {
             SizedBox(
               height: Constants.kPadding10,
             ),
-            Visibility(
-                visible: DateTimeHelper.checkDateWithinDays(
-                    itemEntity.paymentDate ?? "", 90),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Expanded(
-                      child: InkWell(
-                        onTap: () {
-                          onPrintReceipt(context);
-                        },
-                        child: Text(
-                          kPrintReceipt,
-                          style: Theme.of(context)
-                              .textTheme
-                              .labelMedium
-                              ?.copyWith(
-                                color:
-                                    context.getColor(AppColor.secondary_blue),
-                              ),
-                        ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Visibility(
+                  visible: showPrintReceipt,
+                  child: Expanded(
+                    child: InkWell(
+                      onTap: () {
+                        onPrintReceipt(context);
+                      },
+                      child: Text(
+                        kPrintReceipt,
+                        style: Theme.of(context)
+                            .textTheme
+                            .labelMedium
+                            ?.copyWith(
+                              color: context.getColor(AppColor.secondary_blue),
+                            ),
                       ),
                     ),
-                    SizedBox(
-                      height: Constants.kPadding10,
-                    ),
-                    Expanded(
-                      child: InkWell(
-                        onTap: () {
-                          onResendReceipt(context);
-                        },
-                        child: Text(
-                          kResendReceipt,
-                          style: Theme.of(context)
-                              .textTheme
-                              .labelMedium
-                              ?.copyWith(
-                                color:
-                                    context.getColor(AppColor.secondary_blue),
-                              ),
-                        ),
+                  ),
+                ),
+                Visibility(
+                  visible: showPrintReceipt,
+                  child: SizedBox(
+                    height: Constants.kPadding10,
+                  ),
+                ),
+                Visibility(
+                  visible: DateTimeHelper.checkDateWithinDays(
+                      itemEntity.paymentDate ?? "",
+                      kMaxDaysToShowResendReceipt),
+                  child: Expanded(
+                    child: InkWell(
+                      onTap: () {
+                        onResendReceipt(context);
+                      },
+                      child: Text(
+                        kResendReceipt,
+                        style: Theme.of(context)
+                            .textTheme
+                            .labelMedium
+                            ?.copyWith(
+                              color: context.getColor(AppColor.secondary_blue),
+                            ),
                       ),
-                    )
-                  ],
-                ))
+                    ),
+                  ),
+                )
+              ],
+            )
           ],
         ),
       ),
@@ -142,6 +149,8 @@ class PaymentHistoryListItemWidget extends StatelessWidget {
   void onPrintReceipt(BuildContext context) {}
 
   void onResendReceipt(BuildContext context) {
-    context.read<AccountDetailsBloc>().add(ResendReceiptEvent(paymentHistoryItemEntity: itemEntity));
+    context
+        .read<AccountDetailsBloc>()
+        .add(ResendReceiptEvent(paymentHistoryItemEntity: itemEntity));
   }
 }

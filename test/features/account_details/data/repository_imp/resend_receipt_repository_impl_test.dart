@@ -1,8 +1,10 @@
 import "package:dio/dio.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/accounts/account_details/data/datasource/remote/resend_receipt_api.dart";
+import "package:fos_collection/features/accounts/account_details/data/model/resend_receipt_request_model.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/resend_receipt_response_model.dart";
 import "package:fos_collection/features/accounts/account_details/data/repository_imp/resend_receipt_repository_impl.dart";
+import "package:fos_collection/features/accounts/account_details/domain/entities/payment_history_entity.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
@@ -23,13 +25,20 @@ void main() {
   late MockDio mockDio;
   late MockResendReceiptApi mockResendReceiptApi;
   String hpaNo = "1234";
+  String customerEmail = "test@testmail.com";
+  PaymentHistoryItemEntity itemEntity = PaymentHistoryItemEntity(
+      mobileNo: "9845634567",
+      paymentMode: "Cash",
+      receiptNo: "1004260261",
+      amount: 15000.00,
+      paymentDate: "2024-01-09");
 
   setUp(() => {
         mockDio = MockDio(),
         mockResendReceiptApi = MockResendReceiptApi(mockDio),
         mockNetworkConnectivityInfo = MockNetworkConnectivityInfo(),
         resendReceiptRepositoryImpl = ResendReceiptRepositoryImpl(
-            networkInfo: MockNetworkConnectivityInfo(),
+            networkInfo: mockNetworkConnectivityInfo,
             resendReceiptApi: mockResendReceiptApi)
       });
 
@@ -56,10 +65,14 @@ void main() {
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockResendReceiptApi.resendReceipt(requestValues: {}))
-          .thenAnswer((_) =>
-              Future.value(ResendReceiptResponseModel(status: "succcess")));
-      final result = await resendReceiptRepositoryImpl.resendReceipt();
+      when(() => mockResendReceiptApi.resendReceipt(
+          requestValues: ResendReceiptRequestMapper.toJson(
+              itemEntity, hpaNo, customerEmail))).thenAnswer(
+          (_) => Future.value(ResendReceiptResponseModel(status: "success")));
+      final result = await resendReceiptRepositoryImpl.resendReceipt(
+          hpaNumber: hpaNo,
+          paymentItemEntity: itemEntity,
+          receiptEmail: customerEmail);
       expect(result.status, Status.Success);
     });
 
@@ -67,10 +80,15 @@ void main() {
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockResendReceiptApi.resendReceipt(requestValues: {}))
-          .thenAnswer((_) => Future.value(ResendReceiptResponseModel(
+      when(() => mockResendReceiptApi.resendReceipt(
+          requestValues: ResendReceiptRequestMapper.toJson(
+              itemEntity, hpaNo, customerEmail))).thenAnswer((_) =>
+          Future.value(ResendReceiptResponseModel(
               errorResponse: ErrorResponse("", []), status: "failure")));
-      final result = await resendReceiptRepositoryImpl.resendReceipt();
+      final result = await resendReceiptRepositoryImpl.resendReceipt(
+          hpaNumber: hpaNo,
+          paymentItemEntity: itemEntity,
+          receiptEmail: customerEmail);
       expect(result.status, Status.Failure);
     });
   });

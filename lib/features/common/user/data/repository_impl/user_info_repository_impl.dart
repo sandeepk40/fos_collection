@@ -1,33 +1,41 @@
 import "package:network/utils/connectivity_info.dart";
 import "package:network/repository/models/result.dart";
+import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/extensions/enum_extensions.dart";
+import "../../../../../core/utils/common_utils.dart";
 import "../../../../../network/network_service.dart";
 import "../../domain/entities/user_info_entity.dart";
 import "../../domain/repository/user_info_repository.dart";
 import "../datasource/remote/user_info_api.dart";
+import "../models/user_info_data.dart";
 import "../models/user_info_response_model.dart";
+import "user_info_data_db_source_impl.dart";
 
 class UserInfoRepositoryImpl extends UserInfoRepository {
-  final NetworkConnectivityInfo networkInfo;
+  final NetworkConnectivityInfo? networkInfo;
   late UserInfoApi _userInfoApi;
+  late UserInfoDataDBSource? userInfoDataDBSource;
 
   UserInfoRepositoryImpl(
-      {required this.networkInfo, UserInfoApi? userInfoApi}) {
+      {this.networkInfo, this.userInfoDataDBSource, UserInfoApi? userInfoApi}) {
     _userInfoApi = userInfoApi ?? UserInfoApi(CollectionNetworkClient().dio);
   }
 
   @override
   Future<Result<UserInfoEntity>> fetchUserInfoData() async {
-    if (await networkInfo.isConnected() == false) {
-      //TODO: Offline API need to Add
-      //return Result.failure(ErrorResponse("", [noInternetConnection]));
-      return Result.success(userInfoOfflineEntity());
-    }
     try {
       UserInfoResponseModel response =
           await _userInfoApi.fetchLandingCollectionsData();
       switch (checkResponseStatus(response.status!)) {
         case APIStatus.success:
-          return Result.success(userInfoEntity(response.data));
+          final userInfoDB = _mappingDataIntoUserInfoData(response.data);
+          final userOfflineData =
+              await userInfoDataDBSource?.storeUserInfoData(userInfoDB);
+          if (!userOfflineData!) {
+            return Result.apiFailure(kUserDataStorageFailure);
+          }
+          final userEntity = await getUserInfo();
+          return Result.success(userEntity);
         case APIStatus.failure:
           return Result.failure(response.errorResponse);
       }
@@ -36,33 +44,41 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
     }
   }
 
-  UserInfoEntity userInfoEntity(UserInfoResponseData? responseData) {
-    return UserInfoEntity(
-        isOffline: true,
-        roleCount: 2,
-        userDataEntity: UserDataEntity(
-            empCode: responseData?.userData?.empCode,
-            name: responseData?.userData?.name,
-            designationCode: responseData?.userData?.designationCode,
-            branchCode: responseData?.userData?.branchCode,
-            mailId: responseData?.userData?.mailId,
-            mobileNo: responseData?.userData?.mobileNo),
-        directReportsDataEntity: responseData?.directReportsData,
-        rolesDataDataEntity: responseData?.rolesData);
+  @override
+  Future<UserInfoEntity> getUserInfo() async {
+    UserInfoData? userInfo = userInfoDataDBSource?.getUserInfoData();
+    if (userInfo != null) {
+      return _fetchUserInfo(userInfo);
+    }
+    return UserInfoEntity();
   }
 
-  UserInfoEntity userInfoOfflineEntity() {
+  UserInfoData _mappingDataIntoUserInfoData(UserInfoResponseData? responseData) {
+    String userRole =
+        CommonUtils.getUserType(responseData?.userData?.verticalCode ?? "")
+            .userStatus
+            .name;
+    return UserInfoData(
+        responseData?.userData?.empCode ?? "",
+        responseData?.userData?.name ?? "",
+        responseData?.userData?.designationCode ?? "",
+        responseData?.userData?.branchCode ?? "",
+        responseData?.userData?.mailId ?? "",
+        responseData?.userData?.mobileNo ?? "",
+        responseData?.userData?.reportingTo ?? "",
+        userRole);
+  }
+
+  UserInfoEntity _fetchUserInfo(UserInfoData userData) {
+    UserRole userRole = UserRole.values
+        .firstWhere((element) => element.name == userData.userRole);
     return UserInfoEntity(
-        isOffline: false,
-        roleCount: 2,
-        userDataEntity: UserDataEntity(
-            empCode: "24004088",
-            name: "Rohit Agarwalla",
-            designationCode: "L4DH",
-            branchCode: "HO",
-            mailId: "AGARWALLA.ROHIT@MAHINDRA.COM",
-            mobileNo: "9678006780"),
-        directReportsDataEntity: [],
-        rolesDataDataEntity: []);
+        empCode: userData.empCode,
+        name: userData.name,
+        designationCode: userData.designationCode,
+        branchCode: userData.branchCode,
+        emailId: userData.emailId,
+        mobileNo: userData.mobileNo,
+        userRole: userRole);
   }
 }

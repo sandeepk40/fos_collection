@@ -245,6 +245,7 @@ const String kSuperVisorStatusHide = "NO_SR_FLAG";
 const String kSuperVisorStatusDisable = "DISABLE_SR_FLAG";
 const String kSuperVisorStatusEnable = "ENABLE_SR_FLAG";
 const String kAmountErrorMessage = "PTP amount should be greater than 0";
+const String kOfflineSubTitle = "Data will be uploaded when you're online";
 
 //Payments
 const String kDenominationDetails = "Denomination details";
@@ -563,3 +564,4 @@ const String kChequeDdDueDayErrorMessage =
     'Since Cheques/DDs were not deposited within ${PtpConfig.chequeDdDueDayMaxLimit} days, the "Collect Payment" functionality is blocked.';
 const String kDueDayErrorMessage =
     'Since Cash/Cheque/DD was not deposited within ${PtpConfig.cashDueDayMaxLimit} days, the "Collect Payment" functionality is blocked.';
+const String kUserDataStorageFailure = "UserDataStorageFailure";

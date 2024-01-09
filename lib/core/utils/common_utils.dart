@@ -4,7 +4,9 @@ import "dart:io";
 import "dart:typed_data";
 import "package:flutter/material.dart";
 import "package:geolocator/geolocator.dart";
+import "package:network/utils/connectivity_info.dart";
 import "../../features/accounts/allocated_accounts/allocated_accounts_constants.dart";
+import "../../features/common/user/domain/entities/user_info_entity.dart";
 import "date_time_helper.dart";
 import "package:storage/storage_manager.dart";
 
@@ -35,6 +37,12 @@ class CommonUtils {
       default:
         return RiskType.none;
     }
+  }
+
+  static UserType getUserType(String typeOfUser) {
+    var userType = UserType.values
+        .firstWhere((element) => element.name == typeOfUser.toLowerCase());
+    return userType;
   }
 
   static ViewPayInSlipType getViewPayInSlipType(String type) {
@@ -394,6 +402,14 @@ class CommonUtils {
         ),
       ),
     );
+  }
+
+  static List<String> getDenominationList(){
+    return ["500", "200", "100", "50", "20", "10", "5", "2", "1"];
+  }
+
+  static Future<bool> getNetworkStatus() async {
+    return NetworkConnectivityInfo().isConnected();
   }
 
   static List<String> getControlsList(String key, RecordPtpDataState state) {

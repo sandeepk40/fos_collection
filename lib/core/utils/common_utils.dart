@@ -404,6 +404,10 @@ class CommonUtils {
     );
   }
 
+  static List<String> getDenominationList(){
+    return ["500", "200", "100", "50", "20", "10", "5", "2", "1"];
+  }
+
   static Future<bool> getNetworkStatus() async {
     return NetworkConnectivityInfo().isConnected();
   }

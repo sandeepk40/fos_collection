@@ -25,8 +25,8 @@ class OnlineCallResponseModel {
 class Data {
   String? message;
   String? status;
-  String? callId;
-  Data({this.message, this.status, this.callId});
+  String? call_id;
+  Data({this.message, this.status, this.call_id});
   factory Data.fromJson(Map<String, dynamic> json) => _$DataFromJson(json);
   Map<String, dynamic> toJson() => _$DataToJson(this);
 }

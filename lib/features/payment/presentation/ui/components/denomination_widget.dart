@@ -169,6 +169,7 @@ class _DenominationRowState extends State<_DenominationRow> {
   List<String> list = ["500", "200", "100", "50", "20", "10", "5", "2", "1"];
   List<int> listValues = [500, 200, 100, 50, 20, 10, 5, 2, 1];
   bool isDenominationEditable = true;
+  List<String> denominationsList = [];
 
   @override
   void initState() {
@@ -182,6 +183,7 @@ class _DenominationRowState extends State<_DenominationRow> {
         ? ""
         : widget.denominationEntity.quantity.toString();
     totalAmountController.text = widget.denominationEntity.total.toString();
+    denominationsList.addAll(list);
     list.retainWhere((element) =>
         !(widget.selectedValues
             .any((selectedValue) => selectedValue == element)) ||
@@ -193,7 +195,7 @@ class _DenominationRowState extends State<_DenominationRow> {
                 ? amountController.text
                 : "0") ??
             0.0) *
-        listValues[list.indexOf(widget.denominationEntity.value)];
+        listValues[denominationsList.indexOf(widget.denominationEntity.value)];
     totalAmountController.text = "$total";
     widget.denominationEntity.total = total;
     widget.denominationEntity.quantity = int.parse(
@@ -219,8 +221,8 @@ class _DenominationRowState extends State<_DenominationRow> {
       Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Expanded(
-            flex: 5,
+          SizedBox(
+            width: Constants.kSize160,
             child: DropdownWidget(
                 dropdownItems: list,
                 selectedItem: kRupees + widget.denominationEntity.value,
@@ -235,7 +237,6 @@ class _DenominationRowState extends State<_DenominationRow> {
                 }),
           ),
           Expanded(
-            flex: 4,
             child: OutlinedTextFieldWidgetV2(
               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
               key: ValueKey("k_denomination_count${widget.index}"),

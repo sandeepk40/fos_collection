@@ -214,9 +214,10 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                                 },
                               ),
                             ),
-                            Expanded(
+                            Flexible(
                               child: Container(
-                                padding: EdgeInsets.all(Constants.kPadding16),
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: Constants.kPadding16),
                                 decoration: BoxDecoration(
                                   color: context
                                       .getColor(AppColor.secondary_light_blue2),
@@ -238,8 +239,10 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                                     Column(
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
                                       children: [
-                                        Expanded(
+                                        Flexible(
                                           child: Text(
                                             "${CommonUtils.formatAmountWithCommas(unBatchedPaymentListEntity?.totalAmount ?? 0.0)}",
                                             style: Theme.of(context)
@@ -250,14 +253,12 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                                                         FontWeight.w700),
                                           ),
                                         ),
-                                        Expanded(
-                                          child: Text(
-                                            "$kTotalReceipts (${unBatchedPaymentListEntity?.totalReceipts})",
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .bodySmall,
-                                          ),
-                                        )
+                                        Text(
+                                          "$kTotalReceipts (${unBatchedPaymentListEntity?.totalReceipts})",
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall,
+                                        ),
                                       ],
                                     ),
                                     FilledButtonWidget(

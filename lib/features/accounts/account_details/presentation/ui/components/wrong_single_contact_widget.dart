@@ -5,7 +5,7 @@ import "package:flutter/material.dart";
 import "../../../../../../core/components/custom_button.dart";
 import "../../../../../../core/components/custom_radio_button.dart";
 import "../../../../../../core/constants/app_colors.dart";
-import "../../../../../../core/constants/app_strings.dart";
+import "../../../../../../core/extensions/collection_localization_extension.dart";
 
 class WrongSingleContactWidget extends StatefulWidget {
   final String? contactNumber;
@@ -25,7 +25,7 @@ class WrongSingleContactWidgetState extends State<WrongSingleContactWidget> {
 
   @override
   Widget build(BuildContext context) {
-    String buttonText = kCallNow;
+    String buttonText = context.allocatedAccountLocalization.callNowText;
 
     return Wrap(
       children: [
@@ -39,7 +39,7 @@ class WrongSingleContactWidgetState extends State<WrongSingleContactWidget> {
                   color: AppColors.darkErrorRed,
                 ),
                 Text(
-                  kWrongContactNumber,
+                  context.allocatedAccountLocalization.wrongContactNumberText,
                   style: TextStyle(
                       color: AppColors.darkErrorRed,
                       fontWeight: FontWeight.bold),

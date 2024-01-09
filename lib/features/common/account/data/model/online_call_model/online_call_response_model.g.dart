@@ -30,11 +30,11 @@ Map<String, dynamic> _$OnlineCallResponseModelToJson(
 Data _$DataFromJson(Map<String, dynamic> json) => Data(
       message: json['message'] as String?,
       status: json['status'] as String?,
-      callId: json['call_id'] as String?,
+      call_id: json['call_id'] as String?,
     );
 
 Map<String, dynamic> _$DataToJson(Data instance) => <String, dynamic>{
       'message': instance.message,
       'status': instance.status,
-      'call_id': instance.callId,
+      'call_id': instance.call_id,
     };

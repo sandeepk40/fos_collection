@@ -4,6 +4,7 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 
+import "../../../core/components/custom_dropdown_widget.dart";
 import "../../../core/constants/app_strings.dart";
 import "../../accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../account/domain/entities/contact_address_entity.dart";
@@ -22,28 +23,16 @@ class ContactAddressWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () {
-        _showBottomSheetAddress(context, addressEntity);
-      },
-      child: FcTextField(
-        disabledBackgroundWhite: true,
-        isMandatory: true,
-        labelText: kChooseAddress,
-        hintText: "",
-        editEnabled: false,
-        textValue: contactAddressText ?? "",
-        trailingIcon: IconButton(
-          icon: Icon(
-            FOSIcons.drop_down_down_arrow,
-            size: Constants.kSize16,
-            color: context.getColor(AppColor.primary_dark_grey),
-            semanticLabel: AllocatedAccountsConstants.kMenuIconLabel,
-          ),
-          onPressed: () {},
-        ),
-      ),
-    );
+    return  CustomDropDownWidget(
+        labelText: (contactAddressText?.isNotEmpty ?? false) ? kChooseAddress: "",
+          valueText: contactAddressText,
+        hintText: kChooseAddress,
+        isMandatoryField: true,
+        openBottomSheet: () {
+          _showBottomSheetAddress(context, addressEntity);
+        },
+      );
+
   }
 
   void _showBottomSheetAddress(

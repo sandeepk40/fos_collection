@@ -751,6 +751,7 @@ void main() {
           DecideOnlineCallEvent(contactNumberEntity: [], hpaNumber: ""));
       final expectedStates = [
         AllocatedAccountsWithFilterDataState(
+            key: ValueKey(allocatedAccountsBloc.counter),
             listAccounts: [],
             filterListWithSelectedItems: [],
             collectionStatusList: [],

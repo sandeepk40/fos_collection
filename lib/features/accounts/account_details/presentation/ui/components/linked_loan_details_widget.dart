@@ -1,5 +1,6 @@
 import "package:dls/assets/constants.dart";
 import "package:flutter/material.dart";
+import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "no_data_found_widget.dart";
 
 import "../../../domain/entities/account_details_entity.dart";
@@ -23,7 +24,7 @@ class LinkedLoanDetailsWidget extends StatelessWidget {
                     padding: EdgeInsets.only(bottom: Constants.kSize24),
                     child: RichText(
                       text: TextSpan(
-                        text: "Cluster ID (Total # of Accounts): ",
+                        text: "${context.allocatedAccountLocalization.clusterIdText}: ",
                         style: Theme.of(context).textTheme.bodySmall,
                         children: <TextSpan>[
                           TextSpan(

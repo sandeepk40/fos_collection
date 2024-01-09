@@ -58,19 +58,19 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
     }
     try {
       var valueCollectionStatus = accountListingReqModel
-          ?.filterSortAttributes?[kMapKeyCollectionStatus];
-      var valueAgeing =
-          accountListingReqModel?.filterSortAttributes?[kMapKeyAgeing];
-      var valueRollRate =
-          accountListingReqModel?.filterSortAttributes?[kMapKeyRollRate];
-      var valueActions =
-          accountListingReqModel?.filterSortAttributes?[kMapKeyActions];
+          ?.filterSortAttributes?[kMapKeyCollectionStatus.toLowerCase()];
+      var valueAgeing = accountListingReqModel
+          ?.filterSortAttributes?[kMapKeyAgeing.toLowerCase()];
+      var valueRollRate = accountListingReqModel
+          ?.filterSortAttributes?[kMapKeyRollRate.toLowerCase()];
+      var valueActions = accountListingReqModel
+          ?.filterSortAttributes?[kMapKeyActions.toLowerCase()];
       var valueFrequencyOfPayments = accountListingReqModel
-          ?.filterSortAttributes?[kMapKeyFrequencyOfPayments];
-      var valueSortBy =
-          accountListingReqModel?.filterSortAttributes?[kMapKeySortBy];
-      var valueRiskRating =
-          accountListingReqModel?.filterSortAttributes?[kMapKeyRiskRating];
+          ?.filterSortAttributes?[kMapKeyFrequencyOfPayments.toLowerCase()];
+      var valueSortBy = accountListingReqModel
+          ?.filterSortAttributes?[kMapKeySortBy.toLowerCase()];
+      var valueRiskRating = accountListingReqModel
+          ?.filterSortAttributes?[kMapKeyRiskRating.toLowerCase()];
       String? sortOrder = AllocatedAccountsConstants.sortOrderMap[valueSortBy];
       AllocatedAccountRespModel response =
           await _allocatedAccountApi.fetchAllocatedAccounts(
@@ -100,6 +100,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
       return Result.apiFailure(e);
     }
   }
+
   @override
   AllocatedAccountEntity? fetchAccountForSelectedHPA(String? hpaNumber) {
     List<AllocatedAccountDB> account = accountListingDbDataSource
@@ -185,10 +186,10 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
     return accountListing
         .map((account) => AllocatedAccountEntity(
             loanAccountNumber: account.loanAccountNumber,
-            accountName: account.firstName.toString() +
-                    (account.middleName ?? "") +
-                    account.lastName! ??
-                "",
+            accountName: account.firstName.toString().trim() +
+                CommonUtils.appendLeadingSpace(
+                    (account.middleName?.trim() ?? "")) +
+                CommonUtils.appendLeadingSpace(account.lastName?.trim() ?? ""),
             amount: CommonUtils.formatAmountWithCommas(
                 (account.accountStatus.toString() == CaseType.DL.name)
                     ? account.disposalLossAmount != null

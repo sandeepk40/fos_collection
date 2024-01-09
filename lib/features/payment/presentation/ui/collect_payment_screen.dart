@@ -246,19 +246,19 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
               switch (restrictionType) {
                 case RestrictionType.autoTimeZone:
                   UserRestrictionsDialogHelper.showPopUp(buildContext:
-                  context,text:kAutoTimeZoneError,navigationType:RestrictionType.autoTimeZone);
+                  context,navigationType:RestrictionType.autoTimeZone);
                   break;
                 case RestrictionType.gps:
                   UserRestrictionsDialogHelper.showPopUp(buildContext:
-                  context,text:kGpsError,navigationType:RestrictionType.gps);
+                  context,navigationType:RestrictionType.gps);
                   break;
                 case RestrictionType.airplane:
                   UserRestrictionsDialogHelper.showPopUp(buildContext:
-                  context,text:kAirplaneError,navigationType:RestrictionType.airplane);
+                  context,navigationType:RestrictionType.airplane);
                   break;
                 case RestrictionType.network:
                   UserRestrictionsDialogHelper.showPopUp(buildContext:
-                  context,text:kNetworkError,navigationType:RestrictionType.network);
+                  context,navigationType:RestrictionType.network);
                   break;
                 default:
                   break;

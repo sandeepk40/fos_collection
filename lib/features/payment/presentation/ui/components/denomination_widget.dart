@@ -10,6 +10,7 @@ import "package:flutter/services.dart";
 import "package:localization/localization.dart";
 
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/utils/common_utils.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../domain/entities/denomination_entity.dart";
 
@@ -18,9 +19,7 @@ class DenominationWidget extends StatelessWidget {
   Function onValueChanged;
   Function(String) onDeletePressed;
   Function(String) onAddPressed;
-
-  //TODO - MAHESH/GURVINDER - MOVE below in CONST
-  List<String> list = ["500", "200", "100", "50", "20", "10", "5", "2", "1"];
+  List<String> list = CommonUtils.getDenominationList();
   List<String> selectedValues = [];
 
   DenominationWidget(

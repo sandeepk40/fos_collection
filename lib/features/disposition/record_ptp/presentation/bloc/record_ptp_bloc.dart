@@ -126,9 +126,11 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   FutureOr<void> _onCheckAllDeniedRestriction(CheckAllDeniedRestrictionEvent event, Emitter<RecordPtpDataState> emit) async {
     await systemStatusManager.initializeRestrictions();
+
     final deniedRestrictions = systemStatusManager.deniedRestrictions();
     if (deniedRestrictions.isNotEmpty) {
-      emit(state.copyWith(restriction:deniedRestrictions,ptpMomState: RecordPtpStateStatus.checkRestriction));
+      //emit(RecordPtpDataState(restriction:deniedRestrictions,ptpMomState: RecordPtpStateStatus.checkRestriction));
+      emit(state.copyWith(restriction:deniedRestrictions,ptpMomState: RecordPtpStateStatus.checkRestriction,showMessage: ""));
     }else{
       emit(state.copyWith(ptpMomState: RecordPtpStateStatus.submit));
     }

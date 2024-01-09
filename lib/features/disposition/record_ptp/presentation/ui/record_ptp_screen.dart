@@ -23,7 +23,6 @@ import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../common/soa/component/bloc/soa_bloc.dart";
-import "../../../../common/user_action_restriction/presentation/bloc/user_action_restriction_bloc.dart";
 import "../../../../payment/presentation/bloc/collect_payment_bloc.dart";
 import "../../../../payment/presentation/ui/collect_payment_screen.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
@@ -39,6 +38,7 @@ import "package:localization/localization.dart";
 import "payment_link_screen.dart";
 import "view_soa_screen.dart";
 import "package:datetime_setting/datetime_setting.dart";
+import "package:app_settings/app_settings.dart";
 
 
 class RecordPtpScreen extends StatefulWidget {
@@ -377,8 +377,8 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
           onPrimaryButtonClick: () {
             Navigator.pop(context);
             if(text.contains("date")){
-              openDateAndTimeSettings();
-             // AppSettings.openAppSettings(type:AppSettingsType.date);
+              //openDateAndTimeSettings();
+             AppSettings.openAppSettings(type:AppSettingsType.date);
 
 
             } else if(text.contains("GPS")){
@@ -388,7 +388,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
             else if(text.contains("airplane")){
 
             }else if(text.contains("mobile")){
-             // AppSettings.openAppSettingsPanel(AppSettingsPanelType.internetConnectivity);
+              AppSettings.openAppSettingsPanel(AppSettingsPanelType.internetConnectivity);
 
             }
 

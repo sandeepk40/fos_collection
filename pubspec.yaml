@@ -42,6 +42,10 @@ dependencies:
   flutter_inappwebview: ^5.8.0
   flutter_pdfview: ^1.2.7
   screen_protector: ^1.3.0
+  datetime_setting:
+  app_settings: ^5.1.1
+  fos_mobile_common:
+    path: ../packages/fos_mobile_common
 
 
 dev_dependencies:

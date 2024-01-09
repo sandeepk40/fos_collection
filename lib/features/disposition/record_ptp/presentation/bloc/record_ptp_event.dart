@@ -143,3 +143,13 @@ class GetNetworkStatusEvent extends RecordPtpEvent {
   @override
   List<Object?> get props => [];
 }
+class CheckAllDeniedRestrictionEvent extends RecordPtpEvent {
+  @override
+  List<Object?> get props => [];
+}
+class HandleDateTimeEvent extends RecordPtpEvent {
+  final List<RestrictionType>? restrictionType;
+   HandleDateTimeEvent({this.restrictionType});
+  @override
+  List<Object?> get props => [restrictionType];
+}

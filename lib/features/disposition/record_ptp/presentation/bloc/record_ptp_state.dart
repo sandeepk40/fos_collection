@@ -9,7 +9,8 @@ class RecordPtpDataState extends Equatable {
       this.showLoader,
       this.recordPtpMomAlert,
       this.collectPaymentScreenNavigation = false,
-      this.stateCounter = 0});
+      this.stateCounter = 0,
+      this.restriction});
 
   final RecordPtpStateStatus ptpMomState;
   final RecordPtpEntity? recordPtpEntity;
@@ -19,6 +20,7 @@ class RecordPtpDataState extends Equatable {
   final RecordPtpAlert? recordPtpMomAlert;
   final bool collectPaymentScreenNavigation;
   final int? stateCounter;
+  final List<RestrictionType>? restriction;
 
   RecordPtpDataState copyWith(
       {Key? key,
@@ -29,16 +31,19 @@ class RecordPtpDataState extends Equatable {
       RecordPtpAlert? recordPtpMomAlert,
       RecordPtpStateStatus? ptpMomState,
       bool? collectPaymentScreenNavigation,
-      int? stateCounter}) {
+      int? stateCounter,
+      List<RestrictionType>? restriction}) {
     return RecordPtpDataState(
-        ptpMomState: ptpMomState ?? this.ptpMomState,
-        recordPtpEntity: recordPtpEntity ?? this.recordPtpEntity,
-        fieldError: fieldError?.copyWith() ?? this.fieldError,
-        showMessage: showMessage ?? this.showMessage,
-        showLoader: showLoader ?? this.showLoader,
-        recordPtpMomAlert: recordPtpMomAlert?.copyWith() ?? null,
-        collectPaymentScreenNavigation: collectPaymentScreenNavigation ?? false,
-        stateCounter: stateCounter ?? this.stateCounter);
+      ptpMomState: ptpMomState ?? this.ptpMomState,
+      recordPtpEntity: recordPtpEntity ?? this.recordPtpEntity,
+      fieldError: fieldError?.copyWith() ?? this.fieldError,
+      showMessage: showMessage ?? this.showMessage,
+      showLoader: showLoader ?? this.showLoader,
+      recordPtpMomAlert: recordPtpMomAlert?.copyWith() ?? null,
+      collectPaymentScreenNavigation: collectPaymentScreenNavigation ?? false,
+      stateCounter: stateCounter ?? this.stateCounter,
+      restriction: restriction ?? this.restriction,
+    );
   }
 
   @override
@@ -50,5 +55,6 @@ class RecordPtpDataState extends Equatable {
         recordPtpMomAlert,
         collectPaymentScreenNavigation,
         stateCounter,
+        restriction
       ];
 }

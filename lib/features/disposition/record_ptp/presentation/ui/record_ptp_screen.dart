@@ -1,6 +1,7 @@
 import "package:dls/assets/app_asset.dart";
-import "package:dls/assets/app_asset_context_extension.dart";
+import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
+import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
@@ -13,12 +14,16 @@ import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:fos_mobile_common/fos_mobile_common.dart";
+import "package:geolocator/geolocator.dart";
+import "package:url_launcher/url_launcher.dart";
 import "../../../../../core/components/search_widget_component.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../common/soa/component/bloc/soa_bloc.dart";
+import "../../../../common/user_action_restriction/presentation/bloc/user_action_restriction_bloc.dart";
 import "../../../../payment/presentation/bloc/collect_payment_bloc.dart";
 import "../../../../payment/presentation/ui/collect_payment_screen.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
@@ -33,6 +38,8 @@ import "components/record_ptp_mom_field_widget.dart";
 import "package:localization/localization.dart";
 import "payment_link_screen.dart";
 import "view_soa_screen.dart";
+import "package:datetime_setting/datetime_setting.dart";
+
 
 class RecordPtpScreen extends StatefulWidget {
   RecordPtpScreen({super.key});
@@ -119,6 +126,32 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                 ),
               ),
             );
+          }
+          if (state.ptpMomState == RecordPtpStateStatus.checkRestriction) {
+            List<RestrictionType> restriction = state.restriction!;
+            RestrictionType restrictionType =restriction.first;
+            switch(restrictionType){
+              case RestrictionType.autoTimeZone:
+                _showPopUp(kAutoTimeZoneError);
+                break;
+              case RestrictionType.gps:
+                _showPopUp(kGpsError);
+                break;
+              case RestrictionType.airplane:
+                _showPopUp(kAirplaneError);
+                break;
+              case RestrictionType.network:
+                _showPopUp(kNetworkError);
+                break;
+              default:
+                break;
+
+
+            }
+          }else if(state.ptpMomState == RecordPtpStateStatus.submit){
+            context
+                .read<RecordPtpBloc>()
+                .add(RecordPtpFieldSubmitEvent());
           }
         },
         builder: (context, state) {
@@ -300,7 +333,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                       default:
                                         context
                                             .read<RecordPtpBloc>()
-                                            .add(RecordPtpFieldSubmitEvent());
+                                            .add(CheckAllDeniedRestrictionEvent());
                                         break;
                                     }
                                   }
@@ -332,6 +365,46 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
       ),
     );
   }
+
+  void _showPopUp(String text) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return DialogBoxWidget(
+          image: AppAsset.technical_error,
+          title: text,
+          primaryButtonTitle: kSetting,
+          onPrimaryButtonClick: () {
+            Navigator.pop(context);
+            if(text.contains("date")){
+              openDateAndTimeSettings();
+             // AppSettings.openAppSettings(type:AppSettingsType.date);
+
+
+            } else if(text.contains("GPS")){
+              Geolocator.openLocationSettings();
+
+            }
+            else if(text.contains("airplane")){
+
+            }else if(text.contains("mobile")){
+             // AppSettings.openAppSettingsPanel(AppSettingsPanelType.internetConnectivity);
+
+            }
+
+          },
+        );
+      },
+      barrierDismissible: false,
+    );
+  }
+
+  Future<void> openDateAndTimeSettings() async {
+
+    DatetimeSetting.openSetting();
+
+  }
+
 
   void _recordDialogPopup(RecordPtpAlert alert) {
     showDialog(

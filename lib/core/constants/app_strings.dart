@@ -557,3 +557,8 @@ const String kTravelDebtErrorMessage =
 const String kStatusUnknown = "Status unknown";
 const String kReceivedAmountLessError =
     "Total received amount cannot be lesser than total transaction amount";
+const String kAutoTimeZoneError = "Please enable automatic date and time to continue using the app";
+const String kGpsError = "Please enable GPS to continue using the app";
+const String kAirplaneError = "Please enable airplane mode to continue using the app";
+const String kNetworkError = "Please connect to mobile data to continue using the app";
+const String kSetting= "Setting";

@@ -1,14 +1,16 @@
 import "dart:async";
 import "package:bloc/bloc.dart";
+import "package:connectivity_plus/connectivity_plus.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
+import "package:fos_mobile_common/fos_mobile_common.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/number_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
-import "../../../../../core/utils/date_time_helper.dart";
+import "../../../../../core/utils/date_time_helper.dart" as date_time_helper;
 import "../../../../../network/network_service.dart";
 import "../../../../accounts/account_details/data/datasource/remote/account_details_api.dart";
 import "../../../../accounts/account_details/data/model/account_details_request_model.dart";
@@ -76,12 +78,13 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   RecordPtpEntity recordPtpMomEntity = RecordPtpEntity();
   PtpMomFieldError? fieldError;
   int counter = 0;
-
+  late SystemStatusManager systemStatusManager;
   RecordPtpBloc({
     RecordPtpRepository? recordPtpMomRepository,
     PTPMOMMasterDataRepository? masterDataRepositoryObj,
     AllocatedAccountsRepository? allocatedAccountsRepository,
     AccountDetailsRepository? accountDetailsRepository,
+    SystemStatusManager? systemStatusManager,
   }) : super(RecordPtpDataState()) {
     this.allocatedAccountsRepository = allocatedAccountsRepository ??
         AllocatedAccountsRepositoryImpl(
@@ -101,6 +104,14 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             networkInfo: NetworkConnectivityInfo(),
             accountDetailsApi:
                 AccountDetailsApi(CollectionNetworkClient().dio));
+    this.systemStatusManager = systemStatusManager ??
+        SystemStatusManagerImpl(completeRequestList: [
+          RestrictionType.network,RestrictionType.airplane,
+          RestrictionType.gps,RestrictionType.autoTimeZone
+        ], mandatoryRequestList: [],
+            connectivityHelper: ConnectivityHelperImpl(connectivity: Connectivity(),platformWrapper:PlatformWrapper()), locationHelper:
+            LocationHelperImpl(locationProvider: LocationProviderImpl(geoLocatorWrapper: GeoLocatorWrapper())),
+            dateTimeHelper: DateTimeHelperImpl(timeZoneProvider: DateTimeZoneProviderImpl(platformWrapper:PlatformWrapper(),datetimeSettingWrapper: DatetimeSettingWrapper())));
     on<RecordPtpMasterDataEvent>(_getMasterData);
     on<RecordPtpFieldChangeEvent>(_getFieldChange);
     on<RecordPtpFieldSubmitEvent>(_submitButtonClicked);
@@ -108,7 +119,22 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     on<GetAllocatedAccountEvent>(_getAllocatedAccounts);
     on<RecordPtpCollectPaymentProceedEvent>(_collectPaymentProceed);
     on<GetNetworkStatusEvent>(_getNetworkStatus);
+    on<CheckAllDeniedRestrictionEvent>(_onCheckAllDeniedRestriction);
+
   }
+
+
+  FutureOr<void> _onCheckAllDeniedRestriction(CheckAllDeniedRestrictionEvent event, Emitter<RecordPtpDataState> emit) async {
+    await systemStatusManager.initializeRestrictions();
+    final deniedRestrictions = systemStatusManager.deniedRestrictions();
+    if (deniedRestrictions.isNotEmpty) {
+      emit(state.copyWith(restriction:deniedRestrictions,ptpMomState: RecordPtpStateStatus.checkRestriction));
+    }else{
+      emit(state.copyWith(ptpMomState: RecordPtpStateStatus.submit));
+    }
+  }
+
+
 
   int uniqueStateCounter() {
     counter = counter + 1;
@@ -371,7 +397,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       case RecordPtpFieldSelect.date:
         if (event.date != null &&
             recordPtpMomEntity.date != null &&
-            DateTimeHelper.isSameDay(event.date!, recordPtpMomEntity.date!)) {
+            date_time_helper.DateTimeHelper.isSameDay(event.date!, recordPtpMomEntity.date!)) {
           return;
         } else {
           recordPtpMomEntity.date = event.date;
@@ -507,10 +533,10 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     Map<String, dynamic> map = _getDialogData(
         recordPtpMomEntity.selectDispositionEntity?.name,
         recordPtpMomEntity.allocatedAccountEntity?.lineOfBusiness == kBFE
-            ? DateTimeHelper.changeDateFormatRecordPtpPopup(
-                DateTimeHelper.getDateFromString(
+            ? date_time_helper.DateTimeHelper.changeDateFormatRecordPtpPopup(
+            date_time_helper.DateTimeHelper.getDateFromString(
                     recordPtpMomEntity.calenderDate))
-            : DateTimeHelper.changeDateFormatRecordPtpPopup(
+            : date_time_helper.DateTimeHelper.changeDateFormatRecordPtpPopup(
                 recordPtpMomEntity.date));
 
     emit(state.copyWith(
@@ -917,7 +943,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   }
 
   List<DateTime> _getPTPDateList() {
-    List<DateTime> datetimeValuesList = DateTimeHelper.getNextCalenderDays(
+    List<DateTime> datetimeValuesList = date_time_helper.DateTimeHelper.getNextCalenderDays(
         recordPtpMomEntity.allocatedAccountEntity?.lineOfBusiness == kBFE
             ? kNextOneMonth
             : kNextEightDays,

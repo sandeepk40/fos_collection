@@ -11,6 +11,12 @@ class FakeRoute extends Fake implements Route {}
 
 class MockNavigatorObserver extends Mock implements NavigatorObserver {}
 
+// "Fake" routes used to verify the right route was pushed
+final raiseATicketScreen = MaterialPageRoute(builder: (_) => Container());
+final viewPayInSlipScreen = MaterialPageRoute(builder: (_) => Container());
+final bankBranchDepositionScreen =
+    MaterialPageRoute(builder: (_) => Container());
+
 class TestableWidgetWrapper extends StatelessWidget {
   TestableWidgetWrapper(
       {Key? key, required this.childWidget, this.mockObserver})

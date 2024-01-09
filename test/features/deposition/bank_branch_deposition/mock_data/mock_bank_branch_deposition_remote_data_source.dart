@@ -16,6 +16,8 @@ import "package:fos_collection/features/deposition/unbatched_deposition/domain/e
 import "package:geolocator/geolocator.dart";
 import "package:mocktail/mocktail.dart";
 
+import "../../../common/testable_widget_wrapper.dart";
+
 final mappedBankSuccessResponse = json.decode(
     '{"status": "success", "data":[{"branchName": "SBI-AMRAVATI-CURR. 01000005997", "branchKey": 1124,"tcCode": "SBA"},{"branchName": "SBI-AKOLA-C/A-01000005046","branchKey": 1214,"tcCode": "SAK"},{"branchName": "SBI-CHANDRAPUR-C A-01000050386","branchKey": 1703,"tcCode": "SDP"},{"branchName": "SCB-NAGPUR-CMS-OBC","branchKey": 1602,"tcCode": "SNP"},{"branchName": "UBI-NAGPUR-CA-2401010035088","branchKey": 1802,"tcCode": "UNP"}]}');
 final mappedBankFailureResponse =
@@ -151,7 +153,3 @@ class MockBankBranchDepositionActions extends Mock
     collectionGlobalNavigatorKey.currentState?.pop();
   }
 }
-
-// "Fake" routes used to verify the right route was pushed
-final raiseATicketScreen = MaterialPageRoute(builder: (_) => Container());
-final viewPayInSlipScreen = MaterialPageRoute(builder: (_) => Container());

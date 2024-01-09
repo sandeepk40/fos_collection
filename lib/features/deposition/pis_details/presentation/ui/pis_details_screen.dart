@@ -24,10 +24,18 @@ import "../../../common/components/deposition_card_widget.dart";
 import "../../../view_pay_in_slip/domain/entities/view_pay_in_slip_entity.dart";
 import "../bloc/pis_details_bloc.dart";
 import "../bloc/pis_details_state.dart";
+import "pis_details_actions.dart";
 
 class PISDetailsScreen extends StatelessWidget {
   final ViewPayInSlipEntity viewPayInSlipEntity;
-  const PISDetailsScreen({super.key, required this.viewPayInSlipEntity});
+  PISDetailsScreen({
+    super.key,
+    required this.viewPayInSlipEntity,
+    PISDetailsActions? actions,
+  }) : super() {
+    pisDetailsActions = actions ?? PISDetailsActions();
+  }
+  PISDetailsActions? pisDetailsActions;
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +57,7 @@ class PISDetailsScreen extends StatelessWidget {
             semanticLabel: "backButton",
           ),
           onPressed: () {
-            Navigator.pop(context);
+            pisDetailsActions?.onBackButtonTap();
           },
         ),
       ),
@@ -290,30 +298,8 @@ class PISDetailsScreen extends StatelessWidget {
                       title: kDepositPayInSlip,
                       width: Constants.kSize150,
                       onButtonPress: () {
-                        if (state.pisDetailsEntity != null) {
-                          collectionGlobalNavigatorKey.currentState
-                              ?.push(MaterialPageRoute(builder: (context) {
-                            return BankBranchDepositionScreen(
-                              bankBranchDepositionEntity:
-                                  BankBranchDepositionEntity(
-                                      payInSlipNo: state
-                                              .pisDetailsEntity?.payInSlipNo ??
-                                          "",
-                                      paymentMode:
-                                          state.pisDetailsEntity?.paymentMode ??
-                                              "",
-                                      totalNoOfReceipts: state.pisDetailsEntity
-                                              ?.receiptDataEntity?.length ??
-                                          0,
-                                      payInSlipAmount:
-                                          state.pisDetailsEntity?.totalAmount ??
-                                              0.0,
-                                      receiptDetails: state.pisDetailsEntity
-                                              ?.receiptDataEntity ??
-                                          []),
-                            );
-                          }));
-                        }
+                        pisDetailsActions?.onDepositPayInSlipTap(
+                            context, state);
                       },
                     ),
                 ],

@@ -87,10 +87,11 @@ class _HomeScreenViewState extends State<HomeScreenView> {
             }));
           },
           onlineVisibility: true,
-          isOnline: state.userInfoEntity?.isOffline ?? true,
-          userLoggedInName: loggedInUserName,
+          isOnline: state.isNetworkStatus,
+          userLoggedInName: _getUserFirstName(state.userInfoEntity?.name ?? loggedInUserName ?? ""),
           hasBellIcon: true,
-          toggleVisibility: UserType.businessandcollection.userStatus,
+          toggleVisibility:
+              state.userInfoEntity?.userRole != UserRole.collections.name,
           selectedToggle: [false, true],
           onPressed: widget.onToggleButtonTapped,
           onBellIconClick: () {},
@@ -176,14 +177,12 @@ class _HomeScreenViewState extends State<HomeScreenView> {
   }
 }
 
-String userName(HomeScreenCompletedState state) {
-  if (state.userInfoEntity?.userDataEntity?.name?.isNotEmpty == true) {
-    String? firstName =
-        state.userInfoEntity?.userDataEntity?.name?.split(" ").elementAt(0);
-    return firstName!;
-  } else {
-    return "";
+String _getUserFirstName(String name) {
+  String? userName = "";
+  if (name.isNotEmpty) {
+    userName = name.split(" ").elementAt(0);
   }
+  return userName;
 }
 
 Future<bool> getNetworkStatus() async {

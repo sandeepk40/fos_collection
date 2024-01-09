@@ -9,14 +9,14 @@ import "collection_bottom_navigation.dart";
 
 class CollectionDashboard extends StatelessWidget {
   final int? appBuildNumber;
-  final String? userName;
-  final Function(int) onCollectionToggleCallback;
+  final String userName;
+  final Function(int)? onCollectionToggleCallback;
 
   const CollectionDashboard(
       {Key? key,
       this.appBuildNumber,
-      this.userName,
-      required this.onCollectionToggleCallback})
+        this.userName = "",
+        this.onCollectionToggleCallback})
       : super(key: key);
 
   void updateAppInfo() {
@@ -31,7 +31,11 @@ class CollectionDashboard extends StatelessWidget {
         childWidget: BlocProvider(
       create: (context) => CollectionDashboardBloc(),
       child: CollectionBottomNavigationView(
-          onCollectionToggleCallback: onCollectionToggleCallback),
+          onCollectionToggleCallback: (val){
+            if(onCollectionToggleCallback != null){
+              onCollectionToggleCallback!(val) ;
+            }
+          }),
     ));
   }
 }

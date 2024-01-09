@@ -36,14 +36,7 @@ class QuickUtilitiesDetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    list = [
-      QuickUtilitiesModel(
-          title: context.collectionCommonLocalization.myListOfAccountsText, imageName: "note"),
-      QuickUtilitiesModel(
-          title: context.collectionCommonLocalization.feTrackingText, imageName: "location"),
-      QuickUtilitiesModel(
-          title: context.collectionCommonLocalization.myCalenderText, imageName: "calender", badgeCount: "5"),
-    ];
+    _getQuickUtilitiesList(context);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
       decoration: BoxDecoration(
@@ -79,6 +72,23 @@ class QuickUtilitiesDetails extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  void _getQuickUtilitiesList(BuildContext context) {
+    if(list.isEmpty) {
+      list = [
+        QuickUtilitiesModel(
+            title: context.collectionCommonLocalization.myListOfAccountsText,
+            imageName: "note"),
+        QuickUtilitiesModel(
+            title: context.collectionCommonLocalization.feTrackingText,
+            imageName: "location"),
+        QuickUtilitiesModel(
+            title: context.collectionCommonLocalization.myCalenderText,
+            imageName: "calender",
+            badgeCount: "5"),
+      ];
+    }
   }
 }
 

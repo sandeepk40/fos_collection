@@ -55,52 +55,7 @@ class _CollectionBottomNavigationViewState
   @override
   Widget build(BuildContext context) {
     screenSizeWidth = MediaQuery.of(context).size.width;
-    bottomList = <BottomNavigationBarItem>[
-      BottomNavigationBarItem(
-          icon: Column(
-            children: [
-              Icon(FOSIcons.home_icon),
-              SizedBox(height: Constants.kSize8)
-            ],
-          ),
-          label: context.collectionCommonLocalization.homeBottomBarText),
-      BottomNavigationBarItem(
-          icon: Column(
-            children: [
-              Icon(FOSIcons.bx_edit),
-              SizedBox(height: Constants.kSize8)
-            ],
-          ),
-          label: context.collectionCommonLocalization.ptpMomBottomBarText),
-      BottomNavigationBarItem(
-        icon: Column(
-          children: [
-            Icon(FOSIcons.coin_rupee),
-            SizedBox(height: Constants.kSize8)
-          ],
-        ),
-        label: context.collectionCommonLocalization.paymentBottomBarText,
-      ),
-      BottomNavigationBarItem(
-        icon: Column(
-          children: [
-            Icon(FOSIcons.bank_line),
-            SizedBox(height: Constants.kSize8)
-          ],
-        ),
-        label: context.collectionCommonLocalization.depositionBottomBarText,
-      ),
-      BottomNavigationBarItem(
-        icon: Column(
-          children: [
-            Icon(FOSIcons.more_icon),
-            SizedBox(height: Constants.kSize8)
-          ],
-        ),
-        label: context.collectionCommonLocalization.moreBottomBarText,
-      )
-    ];
-
+    _getBottomListItems(context);
     return BlocConsumer<CollectionDashboardBloc, CollectionDashboardDataState>(
       listener: (context, state) {
         /*if (state.tabIndex == 4) {
@@ -320,6 +275,55 @@ class _CollectionBottomNavigationViewState
     );
   }
 
+  void _getBottomListItems(BuildContext context) {
+    if (bottomList.isEmpty) {
+      bottomList = <BottomNavigationBarItem>[
+        BottomNavigationBarItem(
+            icon: Column(
+              children: [
+                Icon(FOSIcons.home_icon),
+                SizedBox(height: Constants.kSize8)
+              ],
+            ),
+            label: context.collectionCommonLocalization.homeBottomBarText),
+        BottomNavigationBarItem(
+            icon: Column(
+              children: [
+                Icon(FOSIcons.bx_edit),
+                SizedBox(height: Constants.kSize8)
+              ],
+            ),
+            label: context.collectionCommonLocalization.ptpMomBottomBarText),
+        BottomNavigationBarItem(
+          icon: Column(
+            children: [
+              Icon(FOSIcons.coin_rupee),
+              SizedBox(height: Constants.kSize8)
+            ],
+          ),
+          label: context.collectionCommonLocalization.paymentBottomBarText,
+        ),
+        BottomNavigationBarItem(
+          icon: Column(
+            children: [
+              Icon(FOSIcons.bank_line),
+              SizedBox(height: Constants.kSize8)
+            ],
+          ),
+          label: context.collectionCommonLocalization.depositionBottomBarText,
+        ),
+        BottomNavigationBarItem(
+          icon: Column(
+            children: [
+              Icon(FOSIcons.more_icon),
+              SizedBox(height: Constants.kSize8)
+            ],
+          ),
+          label: context.collectionCommonLocalization.moreBottomBarText,
+        )
+      ];
+    }
+  }
   @override
   void dispose() {
     _tabController.dispose();

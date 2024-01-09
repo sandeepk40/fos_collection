@@ -174,7 +174,11 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         trailingIcons: <Widget>[
           kebabMenuButton(
               key: GlobalKey(),
-              popList: [context.collectionCommonLocalization.raiseATicketText, context.allocatedAccountLocalization.addContactNumberText, context.allocatedAccountLocalization.addAddressText],
+              popList: [
+                context.collectionCommonLocalization.raiseATicketText,
+                context.allocatedAccountLocalization.addContactNumberText,
+                context.allocatedAccountLocalization.addAddressText
+              ],
               onItemSelected: (onItemSelected) {
                 switch (onItemSelected) {
                   case 0:
@@ -221,7 +225,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                   listener: (context, state) {
                     var msg = "";
                     if (state is AccountDetailsOnlineCallSuccessState) {
-                      msg = context.allocatedAccountLocalization.callSuccessfullyPlacedText;
+                      msg = context.allocatedAccountLocalization
+                          .callSuccessfullyPlacedText;
                     } else if (state is AccountDetailsOnlineCallFailureState) {
                       msg = state.errorMessage; //"Failed to place call";
                     } else if (state is NoContactDetailFoundState) {
@@ -251,8 +256,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                             () => _timerCallBack(state.callerId),
                             AllocatedAccountsConstants
                                 .kFrequencyForPeriodicCall);
-                        _showCallInProgress(
-                            context.allocatedAccountLocalization.callInProgressText);
+                        _showCallInProgress(context
+                            .allocatedAccountLocalization.callInProgressText);
                       } else if (state.status ==
                           AccountDetailStatus.callInProgress) {
                         // if (timerService != null &&
@@ -469,7 +474,11 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
               ..add(GetAllocatedAccountEvent(hpaNumber: hpaNumber)),
             child: RecordPtpScreen(),
           );
-        }));
+        })).then((value) {
+          context.read<AccountDetailsBloc>().add(GetAccountDetailsEvent(
+              accountDetailsRequestModel:
+                  AccountDetailsRequestModel(hpaNumber: hpaNumber ?? "")));
+        });
         break;
       case ContactActionItemType.collectPayment:
         return collectionGlobalNavigatorKey.currentState

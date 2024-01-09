@@ -39,10 +39,10 @@ class QuickUtilitiesDetails extends StatelessWidget {
     list = [
       QuickUtilitiesModel(
           title: context.collectionCommonLocalization.myListOfAccountsText, imageName: "note"),
-      /*QuickUtilitiesModel(
+      QuickUtilitiesModel(
           title: context.collectionCommonLocalization.feTrackingText, imageName: "location"),
       QuickUtilitiesModel(
-          title: context.collectionCommonLocalization.myCalenderText, imageName: "calender", badgeCount: "5"),*/
+          title: context.collectionCommonLocalization.myCalenderText, imageName: "calender", badgeCount: "5"),
     ];
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),

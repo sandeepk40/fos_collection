@@ -6,7 +6,7 @@ import "../models/user_info_data.dart";
 abstract class UserInfoDataDBSource {
   Future<bool> storeUserInfoData(UserInfoData userInfoDataDB);
 
-  UserInfoData getUserInfoData();
+  UserInfoData? getUserInfoData();
 }
 
 class UserInfoDataDBSourceImpl implements UserInfoDataDBSource {
@@ -34,8 +34,13 @@ class UserInfoDataDBSourceImpl implements UserInfoDataDBSource {
   }
 
   @override
-  UserInfoData getUserInfoData() {
-    var userInfoData = realm.all<UserInfoData>().first;
-    return userInfoData;
+  UserInfoData? getUserInfoData() {
+    try{
+      var userInfoData = realm.all<UserInfoData>().first;
+      return userInfoData;
+    }catch(err){
+      return null;
+    }
+
   }
 }

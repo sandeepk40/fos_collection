@@ -47,7 +47,10 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
   @override
   Future<UserInfoEntity> getUserInfo() async {
     UserInfoData? userInfo = userInfoDataDBSource?.getUserInfoData();
-    return fetchUserInfo(userInfo!);
+    if(userInfo != null){
+      return fetchUserInfo(userInfo);
+    }
+    return UserInfoEntity();
   }
 
   UserInfoData userInfoDataDB(UserInfoResponseData? responseData) {

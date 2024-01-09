@@ -34,7 +34,7 @@ class NotificationsRepositoryImpl extends NotificationsRepository {
 
       switch (checkResponseStatus(response.status)) {
         case APIStatus.success:
-          List<NotificationsDB> notifications = transformNotifications(response.notificationData ?? []);
+          List<NotificationsDB> notifications = _transformNotifications(response.notificationData ?? []);
           notificationsDbDataSource.deleteOldNotifications();
           notificationsDbDataSource.saveGroupNotifications(notifications);
           return Result.success(notificationsDbDataSource.fetchReceivedNotifications());
@@ -46,7 +46,7 @@ class NotificationsRepositoryImpl extends NotificationsRepository {
     }
   }
 
-  List<NotificationsDB> transformNotifications(List<NotificationsData> receivedNotifications){
+  List<NotificationsDB> _transformNotifications(List<NotificationsData> receivedNotifications){
     return NotificationDbMapper().transformNotifications(receivedNotifications);
   }
 }

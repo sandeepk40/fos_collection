@@ -34,8 +34,9 @@ import "package:storage/storage.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 
 class AllocatedAccountsPage extends StatelessWidget {
-  const AllocatedAccountsPage({this.allocatedAccountsActions});
+  const AllocatedAccountsPage({this.allocatedAccountsActions,this.hpaNumber});
   final AllocatedAccountsActions? allocatedAccountsActions;
+  final String? hpaNumber;
 
   @override
   Widget build(BuildContext context) {
@@ -43,15 +44,16 @@ class AllocatedAccountsPage extends StatelessWidget {
       body: BlocProvider(
         create: (context) => AllocatedAccountsBloc(),
         child: AllocatedAccountsView(
-            allocatedAccountsActions: allocatedAccountsActions),
+            allocatedAccountsActions: allocatedAccountsActions,hpaNumber: hpaNumber),
       ),
     );
   }
 }
 
 class AllocatedAccountsView extends StatefulWidget {
-  AllocatedAccountsView({this.allocatedAccountsActions});
+  AllocatedAccountsView({this.allocatedAccountsActions,this.hpaNumber});
   final AllocatedAccountsActions? allocatedAccountsActions;
+  final String? hpaNumber;
   @override
   State<AllocatedAccountsView> createState() => _AllocatedAccountsViewState();
 }
@@ -64,6 +66,11 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
   void initState() {
     super.initState();
     context.read<AllocatedAccountsBloc>().add(GetAllocatedAccountsEvent());
+    if(widget.hpaNumber!.isNotEmpty){
+      Future.delayed(Duration(seconds: 2), () {
+    context.read<AllocatedAccountsBloc>().add(OnSearchIconTapEvent(searchText: widget.hpaNumber));
+      });
+    }
     _scrollController.addListener(_loadMoreData);
   }
 

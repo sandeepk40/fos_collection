@@ -110,12 +110,12 @@ class NotificationListingScreenViewState
     );
   }
 
-  void navigateToTappedScreen(NotificationEntity notificationList){
+  void navigateToTappedScreen(NotificationEntity item){
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {
       return AllocatedAccountsPage(
           allocatedAccountsActions:
-          AllocatedAccountsActions());
+          AllocatedAccountsActions(),hpaNumber: item.loanAccounts?.join(","));
     }));
   }
 

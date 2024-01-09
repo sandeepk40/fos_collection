@@ -19,10 +19,15 @@ class _PaymentHistoryApi implements PaymentHistoryApi {
   String? baseUrl;
 
   @override
-  Future<PaymentHistoryResponseModel> fetchPaymentHistory(
-      {String? hpaNumber}) async {
+  Future<PaymentHistoryResponseModel> fetchPaymentHistory({
+    String? hpaNumber,
+    String? agentBranchCode,
+  }) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'hpaNo': hpaNumber};
+    final queryParameters = <String, dynamic>{
+      r'hpaNo': hpaNumber,
+      r'agentBranchCode': agentBranchCode,
+    };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;

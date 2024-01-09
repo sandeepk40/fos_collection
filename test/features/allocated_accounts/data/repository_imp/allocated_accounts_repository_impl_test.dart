@@ -70,13 +70,13 @@ void main() {
       AllocatedAccountsReqEntity allocatedAccountsReqEntity =
           AllocatedAccountsReqEntity();
       Map<String, String?> mapFilters = Map<String, String?>();
-      mapFilters.putIfAbsent("CollectionStatus", () => "");
-      mapFilters.putIfAbsent("Ageing", () => "");
-      mapFilters.putIfAbsent("Rollrate", () => "");
-      mapFilters.putIfAbsent("Actions", () => "");
-      mapFilters.putIfAbsent("frequencyOfPayments", () => "");
-      mapFilters.putIfAbsent("sortBy", () => "");
-      mapFilters.putIfAbsent("RiskRating", () => "");
+      mapFilters.putIfAbsent("CollectionStatus".toLowerCase(), () => "");
+      mapFilters.putIfAbsent("Ageing".toLowerCase(), () => "");
+      mapFilters.putIfAbsent("Rollrate".toLowerCase(), () => "");
+      mapFilters.putIfAbsent("Actions".toLowerCase(), () => "");
+      mapFilters.putIfAbsent("frequencyOfPayments".toLowerCase(), () => "");
+      mapFilters.putIfAbsent("sortBy".toLowerCase(), () => "");
+      mapFilters.putIfAbsent("RiskRating".toLowerCase(), () => "");
       allocatedAccountsReqEntity.pageSize = 10;
       allocatedAccountsReqEntity.pageNumber = 1;
       allocatedAccountsReqEntity.searchText = searchText;

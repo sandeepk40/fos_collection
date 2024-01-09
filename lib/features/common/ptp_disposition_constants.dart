@@ -9,4 +9,6 @@ class DispositionConfig {
 class PtpConfig {
   static const String viewSOASuccessFileName = "Success.html";
   static const String viewSOAContractNotExist = "ContractNotExist.html";
+  static const int cashDueDayMaxLimit = 2;
+  static const int chequeDdDueDayMaxLimit = 4;
 }

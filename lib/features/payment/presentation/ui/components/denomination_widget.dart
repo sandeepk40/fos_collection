@@ -18,6 +18,7 @@ class DenominationWidget extends StatelessWidget {
   Function onValueChanged;
   Function(String) onDeletePressed;
   Function(String) onAddPressed;
+
   //TODO - MAHESH/GURVINDER - MOVE below in CONST
   List<String> list = ["500", "200", "100", "50", "20", "10", "5", "2", "1"];
   List<String> selectedValues = [];
@@ -248,7 +249,8 @@ class _DenominationRowState extends State<_DenominationRow> {
             ),
           ),
           Padding(
-            padding: EdgeInsets.only(top: 8, right: 8),
+            padding:
+                EdgeInsets.only(top: Constants.kSize8, right: Constants.kSize8),
             child: IconButton(
               key: ValueKey("k_delete_button"),
               icon: Icon(

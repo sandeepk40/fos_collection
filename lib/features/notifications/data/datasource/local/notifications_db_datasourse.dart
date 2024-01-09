@@ -39,22 +39,6 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
   }
 
   @override
-  bool saveNotifications(List<NotificationsDB> notifications) {
-    if (notifications.isEmpty) {
-      return false;
-    }
-
-    try {
-      realm.write(() {
-        realm.addAll(notifications, update: true);
-      });
-      return true;
-    } catch (err) {
-      return false;
-    }
-  }
-
-  @override
   bool saveGroupNotifications(List<NotificationsDB> notifications) {
     if (notifications.isEmpty) {
       return false;
@@ -74,9 +58,11 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
   Future<bool> markNotificationsAsRead(String notificationId) async {
     NotificationsDB? event = realm.find<NotificationsDB>(notificationId);
     try {
-      await realm.writeAsync(() {
-        event?.isNotificationRead = true;
-      });
+      if(event != null){
+        await realm.writeAsync(() {
+          event.isNotificationRead = true;
+        });
+      }
       return true;
     } catch (err) {
       return false;

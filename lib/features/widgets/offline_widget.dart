@@ -9,8 +9,9 @@ import "package:storage/storage_manager.dart";
 import "../accounts/allocated_accounts/allocated_accounts_constants.dart";
 
 class OfflineWidget extends StatelessWidget {
-  const OfflineWidget({super.key, required this.localStorage});
-
+  const OfflineWidget(
+      {super.key, required this.localStorage, this.subTitle = ""});
+  final String subTitle;
   final Storage localStorage;
 
   @override
@@ -50,7 +51,9 @@ class OfflineWidget extends StatelessWidget {
                           return const SizedBox();
                         } else {
                           return Text(
-                            "${AllocatedAccountsConstants.kLastSyncOn} ${snapshot.requireData}",
+                            subTitle.isNotEmpty
+                                ? subTitle
+                                : "${AllocatedAccountsConstants.kLastSyncOn} ${snapshot.requireData}",
                             style: AppFonts.georamaMedium12,
                           );
                         }

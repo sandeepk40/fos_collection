@@ -1,8 +1,6 @@
-
-const String kLacs = "lacs";
 import "../../features/common/ptp_disposition_constants.dart";
 
-
+const String kLacs = "lacs";
 //Account Details constants
 const String kCall = "Call";
 const String kBoth = "Both";

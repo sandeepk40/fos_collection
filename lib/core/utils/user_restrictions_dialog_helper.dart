@@ -2,6 +2,7 @@ import "package:app_settings/app_settings.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:flutter/material.dart";
+import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:geolocator/geolocator.dart";
 import "../constants/app_strings.dart";
 
@@ -9,7 +10,7 @@ class UserRestrictionsDialogHelper {
   static void showPopUp(
       {required BuildContext buildContext,
       required String text,
-      required String navigationType}) {
+      required RestrictionType navigationType}) {
     showDialog(
       context: buildContext,
       builder: (BuildContext context) {
@@ -19,13 +20,13 @@ class UserRestrictionsDialogHelper {
           primaryButtonTitle: kSetting,
           onPrimaryButtonClick: () {
             Navigator.pop(context);
-            if (navigationType.contains("date")) {
+            if (navigationType==RestrictionType.autoTimeZone) {
               AppSettings.openAppSettings(type: AppSettingsType.date);
-            } else if (navigationType.contains("gps")) {
+            } else if (navigationType==RestrictionType.gps) {
               Geolocator.openLocationSettings();
-            } else if (navigationType.contains("airplane")) {
+            } else if (navigationType==RestrictionType.airplane) {
               AppSettings.openAppSettings(type: AppSettingsType.device);
-            } else if (navigationType.contains("network")) {
+            } else if (navigationType==RestrictionType.network) {
               AppSettings.openAppSettingsPanel(
                   AppSettingsPanelType.internetConnectivity);
             }

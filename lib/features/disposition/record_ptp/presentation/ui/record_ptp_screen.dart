@@ -130,19 +130,19 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
             switch (restrictionType) {
               case RestrictionType.autoTimeZone:
                 UserRestrictionsDialogHelper.showPopUp(buildContext:
-                context,text:kAutoTimeZoneError,navigationType:"date");
+                context,text:kAutoTimeZoneError,navigationType:RestrictionType.autoTimeZone);
                 break;
               case RestrictionType.gps:
                 UserRestrictionsDialogHelper.showPopUp(buildContext:
-                context,text:kGpsError,navigationType:"gps");
+                context,text:kGpsError,navigationType:RestrictionType.gps);
                 break;
               case RestrictionType.airplane:
                 UserRestrictionsDialogHelper.showPopUp(buildContext:
-                context,text:kAirplaneError,navigationType:"airplane");
+                context,text:kAirplaneError,navigationType:RestrictionType.airplane);
                 break;
               case RestrictionType.network:
                 UserRestrictionsDialogHelper.showPopUp(buildContext:
-                context,text:kNetworkError,navigationType:"network");
+                context,text:kNetworkError,navigationType:RestrictionType.network);
                 break;
               default:
                 break;

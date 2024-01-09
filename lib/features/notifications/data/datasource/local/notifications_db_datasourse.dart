@@ -6,6 +6,7 @@ import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/utils/date_time_helper.dart";
 import "../../../domain/entities/notification_entity.dart";
+import "../../model/notification_entity_mapper.dart";
 import "../../model/notifications_db.dart";
 
 abstract class NotificationsDbDataSource {
@@ -54,40 +55,6 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
     }
   }
 
-  String? getReadableDateTime(int? dateTimeInMilliSeconds) {
-    DateTime dateTime =
-        DateTime.fromMillisecondsSinceEpoch(dateTimeInMilliSeconds ?? 0);
-    bool isItSameDay = DateTimeHelper.isSameDay(
-        DateTimeHelper.dayOfToday(), dateTime ?? DateTime.now());
-
-    if (isItSameDay) {
-      return DateFormat('HH:mm').format(dateTime ?? DateTime.now());
-    }
-    return DateFormat('dd MMM, HH:mm').format(dateTime ?? DateTime.now());
-  }
-
-  String? getReadableTitle(String? category) {
-    switch (category) {
-      case kAllocatedAccountsNotificationType:
-        return kNewAllocatedAccountCaseNotificationHeader;
-
-      case kCCReferedNotificationType:
-        return kNewCCCaseNotificationHeader;
-    }
-    return null;
-  }
-
-  String? getReadbleContent(String? category, int count) {
-    switch (category) {
-      case kAllocatedAccountsNotificationType:
-        return count.toString()+kNewAllocatedAccountCaseNotificationBody;
-
-      case kCCReferedNotificationType:
-        return kCCNotificationBodyPrefix+count.toString()+kCCNotificationBodySuffix;
-    }
-    return null;
-  }
-
   @override
   bool saveGroupNotifications(List<NotificationsDB> notifications) {
     if (notifications.isEmpty) {
@@ -117,20 +84,8 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
     }
   }
 
-  Iterable<NotificationEntity> userNotificationList(
-      List<NotificationsDB> notificationDbData) {
-    return notificationDbData.map((dbNotification) => NotificationEntity(
-        notificationId: dbNotification.id,
-        notificationType: dbNotification.notificationType,
-        notificationTime: getReadableDateTime(dbNotification.notificationTime),
-        notificationTimeStamp: dbNotification.notificationTime,
-        loanAccounts: dbNotification.notifications
-            .map((e) => e.loanAccountNumber)
-            .toList(),
-        notificationTitle: getReadableTitle(dbNotification.notificationType),
-        isNotificationReadByUser: dbNotification.isNotificationRead,
-        notificationContent: getReadbleContent(dbNotification.notificationType,
-            dbNotification.notifications.length)));
+  Iterable<NotificationEntity> userNotificationList(List<NotificationsDB> notificationDbData) {
+     return NotificationEntityMapper().userNotificationList(notificationDbData);
   }
 
   @override

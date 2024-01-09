@@ -1,6 +1,7 @@
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
+import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/file_handler/file_handler.dart";
 import "../../../../../core/utils/file_handler/file_system.dart";
 import "../../../../../network/network_service.dart";
@@ -130,7 +131,8 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
           superVisorVisitResponseModel.status?.toLowerCase() ?? "")) {
         case APIStatus.success:
           SuperVisorVisitEntity superVisorVisitEntity = SuperVisorVisitEntity();
-          superVisorVisitEntity.status = superVisorVisitResponseModel.data;
+          superVisorVisitEntity.status = CommonUtils.getSuperVisorStatusType(
+              superVisorVisitResponseModel.data ?? "");
           return Result.success(superVisorVisitEntity);
         case APIStatus.failure:
           return Result.failure(ErrorResponse(

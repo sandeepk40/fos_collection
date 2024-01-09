@@ -82,7 +82,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   late AccountDetailsRepository accountDetailsRepository;
   late UnDepositedPaymentsRepository unDepositedPaymentsRepository;
   RecordPtpEntity recordPtpMomEntity = RecordPtpEntity();
-  List<UnDepositedPaymentsEntity> unDepositedPaymentsListEntity = [];
   PtpMomFieldError? fieldError;
   int counter = 0;
 
@@ -204,7 +203,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       GetNetworkStatusEvent event, Emitter<RecordPtpDataState> emit) async {
     await NetworkConnectivityInfo().isConnected().then((value) {
       recordPtpMomEntity.isOffline = !value;
-      _updateUIBasedOnFields(emit);
+      _updateUIBasedOnFields(emit,
+          isShowLoader: !(recordPtpMomEntity.isAllocatedUser ?? false));
     });
   }
 
@@ -225,7 +225,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     } else {
       await getAccountDetailsApi(event.hpaNumber ?? "", emit);
     }
-    //await getSuperVisorVisitDetails(event.hpaNumber ?? "", emit);
+    await getSuperVisorVisitDetails(event.hpaNumber ?? "", emit);
   }
 
   Future<void> getSuperVisorVisitDetails(
@@ -461,72 +461,76 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   FutureOr<void> _collectPaymentProceed(
       RecordPtpCollectPaymentProceedEvent event,
       Emitter<RecordPtpDataState> emit) async {
-    emit(state.copyWith(showLoader: true));
-    //Calling UnDepositedPayments Api
-    final Result<List<UnDepositedPaymentsEntity>> result =
-        await unDepositedPaymentsRepository.fetchUnDepositedPayments();
-    if (result is Success<List<UnDepositedPaymentsEntity>>) {
-      unDepositedPaymentsListEntity = result.data;
-      emit(state.copyWith(
-        showLoader: false,
-      ));
-      if (unDepositedPaymentsListEntity.isNotEmpty) {
-        String errMsg = _getRestrictionMsg(unDepositedPaymentsListEntity);
-        if (errMsg.isNotEmpty) {
-          emit(state.copyWith(
-              unDepositedPaymentsErrMsg: errMsg, isUnDepositedPayments: true));
+    if (await recordPtpMomRepository.checkOnline()) {
+      emit(state.copyWith(showLoader: true));
+      //Calling UnDepositedPayments Api
+      final Result<List<UnDepositedPaymentsEntity>> result =
+          await unDepositedPaymentsRepository.fetchUnDepositedPayments();
+      if (result is Success<List<UnDepositedPaymentsEntity>>) {
+        List<UnDepositedPaymentsEntity> unDepositedPaymentsListEntity =
+            result.data;
+        if (unDepositedPaymentsListEntity.isNotEmpty) {
+          String errMsg = _getRestrictionMsg(unDepositedPaymentsListEntity);
+          if (errMsg.isNotEmpty) {
+            emit(state.copyWith(
+                unDepositedPaymentsErrMsg: errMsg,
+                showLoader: false,
+                isUnDepositedPayments: true));
+          } else {
+            await _navigateToCollectPayment(emit);
+          }
         } else {
           await _navigateToCollectPayment(emit);
         }
-      } else {
-        await _navigateToCollectPayment(emit);
+      } else if (result is Fail) {
+        handleRecordPtpMomFailure(emit, result as Fail);
       }
-    } else if (result is Fail) {
-      handleRecordPtpMomFailure(emit, result as Fail);
+    } else {
+      if (await recordPtpMomRepository.checkOnline() == false &&
+          recordPtpMomEntity.selectDispositionEntity?.name == kCollectPayment &&
+          recordPtpMomEntity.selectSubDispositionEntity?.name == kDynamicQR) {
+        return emit(state.copyWith(
+          showLoader: false,
+          stateCounter: uniqueStateCounter(),
+          recordPtpMomAlert: RecordPtpAlert(
+            image: AppAsset.withdraw_prompt,
+            title: noInternetConnection,
+            description: kDynamicQRCodeNotAvailableInOffline,
+            isPopToPrevious: false,
+          ),
+        ));
+      }
+
+      emit(state.copyWith(showLoader: true));
+      final Result offlineResult =
+          await recordPtpMomRepository.offlineRestriction();
+      if (offlineResult is Fail) {
+        var description = "";
+        if (offlineResult.errorCode == "ER001") {
+          description = kReceiptLimitExceededMsg.replaceAll("{1}",
+              "${DispositionConfig.kFEsOfflineNoOfRecipeCollectionLimit}");
+        } else {
+          description = kCashLimitExceededMsg.replaceAll("{1}",
+              "${DispositionConfig.kFEsOfflineAmountCollectionLimit.amountInLacsString()}");
+        }
+        return emit(state.copyWith(
+          stateCounter: uniqueStateCounter(),
+          showLoader: false,
+          recordPtpMomAlert: RecordPtpAlert(
+            image: AppAsset.withdraw_prompt,
+            title: kLimitExceeded,
+            description: description,
+            isPopToPrevious: false,
+          ),
+        ));
+      }
+      await _navigateToCollectPayment(emit);
     }
   }
 
   Future<void> _navigateToCollectPayment(
       Emitter<RecordPtpDataState> emit) async {
-    if (await recordPtpMomRepository.checkOnline() == false &&
-        recordPtpMomEntity.selectDispositionEntity?.name == kCollectPayment &&
-        recordPtpMomEntity.selectSubDispositionEntity?.name == kDynamicQR) {
-      return emit(state.copyWith(
-        showLoader: false,
-        stateCounter: uniqueStateCounter(),
-        recordPtpMomAlert: RecordPtpAlert(
-          image: AppAsset.withdraw_prompt,
-          title: noInternetConnection,
-          description: kDynamicQRCodeNotAvailableInOffline,
-          isPopToPrevious: false,
-        ),
-      ));
-    }
-
-    emit(state.copyWith(showLoader: true));
-    final Result offlineResult =
-        await recordPtpMomRepository.offlineRestriction();
-    if (offlineResult is Fail) {
-      var description = "";
-      if (offlineResult.errorCode == "ER001") {
-        description = kReceiptLimitExceededMsg.replaceAll(
-            "{1}", "${DispositionConfig.kFEsOfflineNoOfRecipeCollectionLimit}");
-      } else {
-        description = kCashLimitExceededMsg.replaceAll("{1}",
-            "${DispositionConfig.kFEsOfflineAmountCollectionLimit.amountInLacsString()}");
-      }
-      return emit(state.copyWith(
-        stateCounter: uniqueStateCounter(),
-        showLoader: false,
-        recordPtpMomAlert: RecordPtpAlert(
-          image: AppAsset.withdraw_prompt,
-          title: kLimitExceeded,
-          description: description,
-          isPopToPrevious: false,
-        ),
-      ));
-    }
-    return emit(state.copyWith(
+    emit(state.copyWith(
       showLoader: false,
       collectPaymentScreenNavigation: true,
     ));
@@ -699,7 +703,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   }
 
   bool validateInsurancePending() {
-    //TODO: Super Visor Visit need to implement
     bool isSubDispositionValid = validateSubDisposition();
     bool isHaveYouSeenInsuranceClaimFormValid =
         validateHaveInsuranceClaimForm();
@@ -716,7 +719,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   }
 
   bool validateVehicleTheftStolen() {
-    //TODO: Super Visor Visit need to implement
     bool isSubDispositionValid = validateSubDisposition();
     bool isHaveYouSeenFIRValid = validateHaveYouSeenFIR();
     return isSubDispositionValid && isHaveYouSeenFIRValid;
@@ -882,7 +884,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           bool isSubDispositionValid = validateSubDisposition();
           return isSubDispositionValid;
         } else {
-          //TODO: Super Visor Visit need to implement
           bool isSubDispositionValid = validateSubDisposition();
           bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
           if (isHaveYouSeenTheVehicleValid) {
@@ -906,7 +907,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           bool isSubDispositionValid = validateSubDisposition();
           return isSubDispositionValid;
         } else {
-          //TODO: Super Visor Visit need to implement
           bool isSubDispositionValid = validateSubDisposition();
           bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
           if (isHaveYouSeenTheVehicleValid) {

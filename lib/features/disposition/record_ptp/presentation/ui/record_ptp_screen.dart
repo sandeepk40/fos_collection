@@ -38,7 +38,6 @@ import "package:localization/localization.dart";
 import "payment_link_screen.dart";
 import "view_soa_screen.dart";
 
-
 class RecordPtpScreen extends StatefulWidget {
   RecordPtpScreen({super.key});
 
@@ -127,29 +126,29 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
           }
           if (state.ptpMomState == RecordPtpStateStatus.checkRestriction) {
             List<RestrictionType> restriction = state.restriction!;
-            RestrictionType restrictionType =restriction.first;
-            switch(restrictionType){
+            RestrictionType restrictionType = restriction.first;
+            switch (restrictionType) {
               case RestrictionType.autoTimeZone:
-                UserRestrictionsDialogHelper.showPopUp(context,kAutoTimeZoneError);
+                UserRestrictionsDialogHelper.showPopUp(buildContext:
+                context,text:kAutoTimeZoneError,navigationType:"date");
                 break;
               case RestrictionType.gps:
-                UserRestrictionsDialogHelper.showPopUp(context,kGpsError);
+                UserRestrictionsDialogHelper.showPopUp(buildContext:
+                context,text:kGpsError,navigationType:"gps");
                 break;
               case RestrictionType.airplane:
-                UserRestrictionsDialogHelper.showPopUp(context,kAirplaneError);
+                UserRestrictionsDialogHelper.showPopUp(buildContext:
+                context,text:kAirplaneError,navigationType:"airplane");
                 break;
               case RestrictionType.network:
-                UserRestrictionsDialogHelper.showPopUp(context,kNetworkError);
+                UserRestrictionsDialogHelper.showPopUp(buildContext:
+                context,text:kNetworkError,navigationType:"network");
                 break;
               default:
                 break;
-
-
             }
-          }else if(state.ptpMomState == RecordPtpStateStatus.submit){
-            context
-                .read<RecordPtpBloc>()
-                .add(RecordPtpFieldSubmitEvent());
+          } else if (state.ptpMomState == RecordPtpStateStatus.submit) {
+            context.read<RecordPtpBloc>().add(RecordPtpFieldSubmitEvent());
           }
           if (state.isUnDepositedPayments == true &&
               state.unDepositedPaymentsErrMsg != null &&
@@ -377,9 +376,8 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                         }
                                         break;
                                       default:
-                                        context
-                                            .read<RecordPtpBloc>()
-                                            .add(CheckAllDeniedRestrictionEvent());
+                                        context.read<RecordPtpBloc>().add(
+                                            CheckAllDeniedRestrictionEvent());
                                         break;
                                     }
                                   }
@@ -411,9 +409,6 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
       ),
     );
   }
-
-
-
 
   void _recordDialogPopup(RecordPtpAlert alert) {
     showDialog(

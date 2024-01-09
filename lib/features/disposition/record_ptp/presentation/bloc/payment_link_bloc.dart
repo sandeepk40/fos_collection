@@ -1,12 +1,13 @@
 import "dart:async";
-
+import "package:connectivity_plus/connectivity_plus.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:flutter/cupertino.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:fos_mobile_common/fos_mobile_common.dart";
+import "../../domain/entities/record_ptp_enums.dart";
 import "record_ptp_bloc.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
-
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../network/network_service.dart";
 import "../../data/datasource/remote/record_ptp_api.dart";
@@ -20,17 +21,54 @@ import "payment_link_state.dart";
 class PaymentLinkBloc extends Bloc<PaymentLinkEvent, PaymentLinkDataState> {
   RecordPtpEntity? ptpEntity;
   late RecordPtpRepository recordPtpMomRepository;
+  late SystemStatusManager systemStatusManager;
 
-  PaymentLinkBloc({RecordPtpRepository? recordPtpMomRepository})
-      : super(PaymentLinkDataState()) {
+  PaymentLinkBloc({
+    RecordPtpRepository? recordPtpMomRepository,
+    SystemStatusManager? systemStatusManager,
+  }) : super(PaymentLinkDataState()) {
     this.recordPtpMomRepository = recordPtpMomRepository ??
         RecordPtpMomRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
             recordPtpMomApi: RecordPtpApi(CollectionNetworkClient().dio));
+    this.systemStatusManager = systemStatusManager ??
+        SystemStatusManagerImpl(
+            completeRequestList: [
+              RestrictionType.network,
+              RestrictionType.airplane,
+              RestrictionType.gps,
+              RestrictionType.autoTimeZone
+            ],
+            mandatoryRequestList: [],
+            connectivityHelper: ConnectivityHelperImpl(
+                connectivity: Connectivity(),
+                platformWrapper: PlatformWrapper()),
+            locationHelper: LocationHelperImpl(
+                locationProvider: LocationProviderImpl(
+                    geoLocatorWrapper: GeoLocatorWrapper())),
+            dateTimeHelper: DateTimeHelperImpl(
+                timeZoneProvider: DateTimeZoneProviderImpl(
+                    platformWrapper: PlatformWrapper(),
+                    datetimeSettingWrapper: DatetimeSettingWrapper())));
     on<InitialPaymentLinkEvent>(_initialSetup);
     on<PaymentLinkFieldChangeEvent>(_getFieldChange);
     on<PaymentLinkSubmitEvent>(_submitButtonClicked);
     on<PaymentLinkOverDueInfoTappedEvent>(_infoButtonClicked);
+    on<CheckAllDeniedRestrictionPaymentEvent>(_onCheckAllDeniedRestriction);
+  }
+  FutureOr<void> _onCheckAllDeniedRestriction(
+      CheckAllDeniedRestrictionPaymentEvent event,
+      Emitter<PaymentLinkDataState> emit) async {
+    await systemStatusManager.initializeRestrictions();
+    final deniedRestrictions = systemStatusManager.deniedRestrictions();
+    if (deniedRestrictions.isNotEmpty) {
+      emit(state.copyWith(
+          restriction: deniedRestrictions,
+          ptpMomState: RecordPtpStateStatus.checkRestriction,
+          key: UniqueKey()));
+    } else {
+      emit(state.copyWith(ptpMomState: RecordPtpStateStatus.submit));
+    }
   }
 
   FutureOr<void> _initialSetup(

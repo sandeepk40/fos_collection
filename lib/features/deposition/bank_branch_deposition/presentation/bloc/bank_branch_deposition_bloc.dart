@@ -1,19 +1,18 @@
 import "dart:async";
 import "package:bloc/bloc.dart";
+import "package:connectivity_plus/connectivity_plus.dart";
 import "package:database/master/tables/bank_master.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/material.dart";
+import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:image_picker/image_picker.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
-
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/utils/common_utils.dart";
-import "../../../../../core/utils/network_helper.dart";
 import "../../../../../network/network_service.dart";
 import "../../data/datasource/remote/bank_branch_deposition_api.dart";
 import "../../data/model/bank_branch_deposition_response_model.dart";
-import "../../data/model/user_mapped_bank_response_model.dart";
 import "../../data/repository_imp/bank_branch_deposition_repository_impl.dart";
 import "../../domain/entities/bank_branch_deposition_entity.dart";
 import "../../domain/entities/mapped_bank_detail_entity.dart";
@@ -26,9 +25,11 @@ class BankBranchDepositionBloc
     extends Bloc<BankBranchDepositionEvent, BankBranchDepositionState> {
   late BankBranchDepositionEntity bankBranchDepositionEntity;
   late BankBranchDepositionRepository bankBranchDepositionRepository;
+  late SystemStatusManager systemStatusManager;
 
   BankBranchDepositionBloc(
-      {BankBranchDepositionRepository? bankBranchDepositionRepository})
+      {BankBranchDepositionRepository? bankBranchDepositionRepository,
+      SystemStatusManager? systemStatusManager})
       : super(BankBranchDepositionState(key: UniqueKey())) {
     this.bankBranchDepositionRepository = bankBranchDepositionRepository ??
         BankBranchDepositionRepositoryImpl(
@@ -36,6 +37,23 @@ class BankBranchDepositionBloc
           bankBranchDepositionApi:
               BankBranchDepositionApi(CollectionNetworkClient().dio),
         );
+    this.systemStatusManager = systemStatusManager ??
+        SystemStatusManagerImpl(
+            completeRequestList: [
+              RestrictionType.gps,
+              RestrictionType.autoTimeZone
+            ],
+            mandatoryRequestList: [],
+            connectivityHelper: ConnectivityHelperImpl(
+                connectivity: Connectivity(),
+                platformWrapper: PlatformWrapper()),
+            locationHelper: LocationHelperImpl(
+                locationProvider: LocationProviderImpl(
+                    geoLocatorWrapper: GeoLocatorWrapper())),
+            dateTimeHelper: DateTimeHelperImpl(
+                timeZoneProvider: DateTimeZoneProviderImpl(
+                    platformWrapper: PlatformWrapper(),
+                    datetimeSettingWrapper: DatetimeSettingWrapper())));
 
     on<GetInitialDetailsEvent>(_getInitialDetails);
     on<SelectPlaceOfDepositEvent>(_selectPlaceOfDeposit);
@@ -47,6 +65,23 @@ class BankBranchDepositionBloc
     on<ClearBankBranchAndCodeEvent>(_clearBankBranchAndCode);
     on<SelectBankAccountEvent>(_selectBankAccount);
     on<GetLocationDetailsEvent>(_getLocationDetails);
+    on<CheckAllDeniedRestrictionBankDepositionEvent>(
+        _onCheckAllDeniedRestriction);
+  }
+  FutureOr<void> _onCheckAllDeniedRestriction(
+      CheckAllDeniedRestrictionBankDepositionEvent event,
+      Emitter<BankBranchDepositionState> emit) async {
+    await systemStatusManager.initializeRestrictions();
+    final deniedRestrictions = systemStatusManager.deniedRestrictions();
+    if (deniedRestrictions.isNotEmpty) {
+      emit(state.copyWith(
+          restriction: deniedRestrictions,
+          depositionState: BankBranchDepositionStateStatus.checkRestriction,
+          key: UniqueKey()));
+    } else {
+      emit(state.copyWith(
+          depositionState: BankBranchDepositionStateStatus.submit));
+    }
   }
 
   FutureOr<void> _selectPlaceOfDeposit(SelectPlaceOfDepositEvent event,

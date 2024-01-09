@@ -3,11 +3,13 @@ import "package:dls/assets/app_asset.dart";
 import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:flutter/material.dart";
 import "package:geolocator/geolocator.dart";
-
 import "../constants/app_strings.dart";
 
-class UserRestrictionsDialogHelper{
-  static void showPopUp(BuildContext buildContext,String text) {
+class UserRestrictionsDialogHelper {
+  static void showPopUp(
+      {required BuildContext buildContext,
+      required String text,
+      required String navigationType}) {
     showDialog(
       context: buildContext,
       builder: (BuildContext context) {
@@ -17,23 +19,20 @@ class UserRestrictionsDialogHelper{
           primaryButtonTitle: kSetting,
           onPrimaryButtonClick: () {
             Navigator.pop(context);
-            if(text.contains("date")){
-              AppSettings.openAppSettings(type:AppSettingsType.date);
-            } else if(text.contains("GPS")){
+            if (navigationType.contains("date")) {
+              AppSettings.openAppSettings(type: AppSettingsType.date);
+            } else if (navigationType.contains("gps")) {
               Geolocator.openLocationSettings();
+            } else if (navigationType.contains("airplane")) {
+              AppSettings.openAppSettings(type: AppSettingsType.device);
+            } else if (navigationType.contains("network")) {
+              AppSettings.openAppSettingsPanel(
+                  AppSettingsPanelType.internetConnectivity);
             }
-            else if(text.contains("airplane")){
-
-            }else if(text.contains("mobile")){
-              AppSettings.openAppSettingsPanel(AppSettingsPanelType.internetConnectivity);
-
-            }
-
           },
         );
       },
       barrierDismissible: false,
     );
   }
-
 }

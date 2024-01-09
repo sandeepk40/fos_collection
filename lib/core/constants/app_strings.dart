@@ -566,8 +566,11 @@ const String kDueDayErrorMessage =
     'Since Cash/Cheque/DD was not deposited within ${PtpConfig.cashDueDayMaxLimit} days, the "Collect Payment" functionality is blocked.';
 const String kUserDataStorageFailure = "UserDataStorageFailure";
 
-const String kAutoTimeZoneError = "Please enable automatic date and time to continue using the app";
+const String kAutoTimeZoneError =
+    "Please enable automatic date and time to continue using the app";
 const String kGpsError = "Please enable GPS to continue using the app";
-const String kAirplaneError = "Please enable airplane mode to continue using the app";
-const String kNetworkError = "Please connect to mobile data to continue using the app";
-const String kSetting= "Setting";
+const String kAirplaneError =
+    "Please connect to mobile data to continue using the app";
+const String kNetworkError =
+    "Please connect to mobile data to continue using the app";
+const String kSetting = "Setting";

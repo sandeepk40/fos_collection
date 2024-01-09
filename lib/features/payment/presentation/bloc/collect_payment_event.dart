@@ -92,3 +92,8 @@ class InitialCollectPaymentEvent extends CollectPaymentEvent {
   @override
   List<Object?> get props => [recordPtpEntity];
 }
+
+class CheckAllDeniedRestrictionCollectPaymentEvent extends CollectPaymentEvent {
+  @override
+  List<Object?> get props => [];
+}

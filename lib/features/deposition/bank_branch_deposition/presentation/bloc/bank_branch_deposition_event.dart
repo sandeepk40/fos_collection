@@ -48,3 +48,9 @@ class SubmitBankBranchDepositionEvent extends BankBranchDepositionEvent {}
 class GetBankListMappedToUserEvent extends BankBranchDepositionEvent {}
 
 class GetLocationDetailsEvent extends BankBranchDepositionEvent {}
+
+class CheckAllDeniedRestrictionBankDepositionEvent
+    extends BankBranchDepositionEvent {
+  @override
+  List<Object?> get props => [];
+}

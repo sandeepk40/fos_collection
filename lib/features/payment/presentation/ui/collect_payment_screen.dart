@@ -16,6 +16,7 @@ import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:intl/intl.dart";
 import "package:localization/localization.dart";
 import "package:storage/storage_manager.dart";
@@ -28,10 +29,12 @@ import "../../../../core/constants/app_strings.dart";
 import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/utils/common_utils.dart";
 
+import "../../../../core/utils/user_restrictions_dialog_helper.dart";
 import "../../../accounts/account_details/domain/entities/payment_history_entity.dart";
 import "../../../accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../../../common/components/contact_number_list_widget.dart";
 import "../../../common/components/fc_text_field_widget.dart";
+import "../../../disposition/record_ptp/domain/entities/record_ptp_enums.dart";
 import "../../../disposition/record_ptp/presentation/ui/payment_link_screen.dart";
 import "../../../widgets/custom_dialog_box_widget.dart";
 import "../../../widgets/offline_widget.dart";
@@ -236,6 +239,34 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
             }
             if (state.showDynamicQrCode == true) {
               _showDynamicQrCodeBottomSheet(context, state);
+            }
+            if (state.ptpMomState == RecordPtpStateStatus.checkRestriction) {
+              List<RestrictionType> restriction = state.restriction!;
+              RestrictionType restrictionType = restriction.first;
+              switch (restrictionType) {
+                case RestrictionType.autoTimeZone:
+                  UserRestrictionsDialogHelper.showPopUp(buildContext:
+                  context,text:kAutoTimeZoneError,navigationType:"date");
+                  break;
+                case RestrictionType.gps:
+                  UserRestrictionsDialogHelper.showPopUp(buildContext:
+                  context,text:kGpsError,navigationType:"gps");
+                  break;
+                case RestrictionType.airplane:
+                  UserRestrictionsDialogHelper.showPopUp(buildContext:
+                  context,text:kAirplaneError,navigationType:"airplane");
+                  break;
+                case RestrictionType.network:
+                  UserRestrictionsDialogHelper.showPopUp(buildContext:
+                  context,text:kNetworkError,navigationType:"network");
+                  break;
+                default:
+                  break;
+              }
+            } else if (state.ptpMomState == RecordPtpStateStatus.submit) {
+              context
+                  .read<CollectPaymentBloc>()
+                  .add(SubmitCollectPaymentEvent());
             }
           },
           builder: (context, state) {
@@ -508,9 +539,8 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                             return FilledButtonWidget(
                               onButtonPress: isShowSubmit == true
                                   ? () {
-                                      context
-                                          .read<CollectPaymentBloc>()
-                                          .add(SubmitCollectPaymentEvent());
+                                      context.read<CollectPaymentBloc>().add(
+                                          CheckAllDeniedRestrictionCollectPaymentEvent());
                                     }
                                   : null,
                               title: kSubmit,

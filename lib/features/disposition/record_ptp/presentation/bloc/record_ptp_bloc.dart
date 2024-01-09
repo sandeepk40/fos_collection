@@ -117,13 +117,24 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
                 UnDepositedPaymentsApi(CollectionNetworkClient().dio));
 
     this.systemStatusManager = systemStatusManager ??
-        SystemStatusManagerImpl(completeRequestList: [
-          RestrictionType.network,RestrictionType.airplane,
-          RestrictionType.gps,RestrictionType.autoTimeZone
-        ], mandatoryRequestList: [],
-            connectivityHelper: ConnectivityHelperImpl(connectivity: Connectivity(),platformWrapper:PlatformWrapper()), locationHelper:
-            LocationHelperImpl(locationProvider: LocationProviderImpl(geoLocatorWrapper: GeoLocatorWrapper())),
-            dateTimeHelper: DateTimeHelperImpl(timeZoneProvider: DateTimeZoneProviderImpl(platformWrapper:PlatformWrapper(),datetimeSettingWrapper: DatetimeSettingWrapper())));
+        SystemStatusManagerImpl(
+            completeRequestList: [
+              RestrictionType.network,
+              RestrictionType.airplane,
+              RestrictionType.gps,
+              RestrictionType.autoTimeZone
+            ],
+            mandatoryRequestList: [],
+            connectivityHelper: ConnectivityHelperImpl(
+                connectivity: Connectivity(),
+                platformWrapper: PlatformWrapper()),
+            locationHelper: LocationHelperImpl(
+                locationProvider: LocationProviderImpl(
+                    geoLocatorWrapper: GeoLocatorWrapper())),
+            dateTimeHelper: DateTimeHelperImpl(
+                timeZoneProvider: DateTimeZoneProviderImpl(
+                    platformWrapper: PlatformWrapper(),
+                    datetimeSettingWrapper: DatetimeSettingWrapper())));
     on<RecordPtpMasterDataEvent>(_getMasterData);
     on<RecordPtpFieldChangeEvent>(_getFieldChange);
     on<RecordPtpFieldSubmitEvent>(_submitButtonClicked);
@@ -132,21 +143,22 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     on<RecordPtpCollectPaymentProceedEvent>(_collectPaymentProceed);
     on<GetNetworkStatusEvent>(_getNetworkStatus);
     on<CheckAllDeniedRestrictionEvent>(_onCheckAllDeniedRestriction);
-
   }
 
-
-  FutureOr<void> _onCheckAllDeniedRestriction(CheckAllDeniedRestrictionEvent event, Emitter<RecordPtpDataState> emit) async {
+  FutureOr<void> _onCheckAllDeniedRestriction(
+      CheckAllDeniedRestrictionEvent event,
+      Emitter<RecordPtpDataState> emit) async {
     await systemStatusManager.initializeRestrictions();
     final deniedRestrictions = systemStatusManager.deniedRestrictions();
     if (deniedRestrictions.isNotEmpty) {
-      emit(state.copyWith(restriction:deniedRestrictions,ptpMomState: RecordPtpStateStatus.checkRestriction,showMessage: ""));
-    }else{
+      emit(state.copyWith(
+          restriction: deniedRestrictions,
+          ptpMomState: RecordPtpStateStatus.checkRestriction,
+          key: UniqueKey()));
+    } else {
       emit(state.copyWith(ptpMomState: RecordPtpStateStatus.submit));
     }
   }
-
-
 
   int uniqueStateCounter() {
     counter = counter + 1;
@@ -421,7 +433,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       case RecordPtpFieldSelect.date:
         if (event.date != null &&
             recordPtpMomEntity.date != null &&
-            date_time_helper.DateTimeHelper.isSameDay(event.date!, recordPtpMomEntity.date!)) {
+            date_time_helper.DateTimeHelper.isSameDay(
+                event.date!, recordPtpMomEntity.date!)) {
           return;
         } else {
           recordPtpMomEntity.date = event.date;
@@ -589,7 +602,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         recordPtpMomEntity.selectDispositionEntity?.name,
         recordPtpMomEntity.allocatedAccountEntity?.lineOfBusiness == kBFE
             ? date_time_helper.DateTimeHelper.changeDateFormatRecordPtpPopup(
-            date_time_helper.DateTimeHelper.getDateFromString(
+                date_time_helper.DateTimeHelper.getDateFromString(
                     recordPtpMomEntity.calenderDate))
             : date_time_helper.DateTimeHelper.changeDateFormatRecordPtpPopup(
                 recordPtpMomEntity.date));
@@ -998,14 +1011,15 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   }
 
   List<DateTime> _getPTPDateList() {
-    List<DateTime> datetimeValuesList = date_time_helper.DateTimeHelper.getNextCalenderDays(
-        recordPtpMomEntity.allocatedAccountEntity?.lineOfBusiness == kBFE
-            ? kNextOneMonth
-            : kNextEightDays,
-        DateTime.now(),
-        recordPtpMomEntity.allocatedAccountEntity?.lineOfBusiness == kBFE
-            ? false
-            : true);
+    List<DateTime> datetimeValuesList =
+        date_time_helper.DateTimeHelper.getNextCalenderDays(
+            recordPtpMomEntity.allocatedAccountEntity?.lineOfBusiness == kBFE
+                ? kNextOneMonth
+                : kNextEightDays,
+            DateTime.now(),
+            recordPtpMomEntity.allocatedAccountEntity?.lineOfBusiness == kBFE
+                ? false
+                : true);
     return datetimeValuesList;
   }
 

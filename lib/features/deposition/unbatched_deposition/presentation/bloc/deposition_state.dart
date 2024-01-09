@@ -6,23 +6,26 @@ enum DepositionStatus {
   createPayInSlipSuccess,
   failure,
   none,
+  checkRestriction,
+  submit
 }
 
 class DepositionDataState extends Equatable {
-  DepositionDataState copyWith({
-    Key? key,
-    final DepositionStatus? depositionState,
-    final String? errorMessage,
-    final UnBatchedPaymentEntity? unBatchedPaymentEntity,
-    final CreatePayInSlipEntity? createPayInSlipEntity,
-  }) {
+  DepositionDataState copyWith(
+      {Key? key,
+      final DepositionStatus? depositionState,
+      final String? errorMessage,
+      final UnBatchedPaymentEntity? unBatchedPaymentEntity,
+      final CreatePayInSlipEntity? createPayInSlipEntity,
+      List<RestrictionType>? restriction}) {
     return DepositionDataState(
         key: key ?? this.key,
         depositionState: depositionState ?? this.depositionState,
         unBatchedPaymentEntity:
             unBatchedPaymentEntity?.copyWith() ?? this.unBatchedPaymentEntity,
         createPayInSlipEntity:
-            createPayInSlipEntity?.copyWith() ?? this.createPayInSlipEntity);
+            createPayInSlipEntity?.copyWith() ?? this.createPayInSlipEntity,
+        restriction: restriction ?? this.restriction);
   }
 
   final DepositionStatus depositionState;
@@ -30,15 +33,22 @@ class DepositionDataState extends Equatable {
   final String? errorMessage;
   final UnBatchedPaymentEntity? unBatchedPaymentEntity;
   final CreatePayInSlipEntity? createPayInSlipEntity;
-
-  const DepositionDataState(
-      {this.depositionState = DepositionStatus.initial,
-      this.key,
-      this.errorMessage,
-      this.unBatchedPaymentEntity,
-      this.createPayInSlipEntity});
+  final List<RestrictionType>? restriction;
+  const DepositionDataState({
+    this.depositionState = DepositionStatus.initial,
+    this.key,
+    this.errorMessage,
+    this.unBatchedPaymentEntity,
+    this.createPayInSlipEntity,
+    this.restriction,
+  });
 
   @override
-  List<Object?> get props =>
-      [depositionState, key, unBatchedPaymentEntity, createPayInSlipEntity];
+  List<Object?> get props => [
+        depositionState,
+        key,
+        unBatchedPaymentEntity,
+        createPayInSlipEntity,
+        restriction,
+      ];
 }

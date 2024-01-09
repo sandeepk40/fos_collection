@@ -28,7 +28,7 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
           await _userInfoApi.fetchLandingCollectionsData();
       switch (checkResponseStatus(response.status!)) {
         case APIStatus.success:
-          final userInfoDB = userInfoDataDB(response.data);
+          final userInfoDB = _mappingDataIntoUserInfoData(response.data);
           final userOfflineData =
               await userInfoDataDBSource?.storeUserInfoData(userInfoDB);
           if (!userOfflineData!) {
@@ -47,13 +47,13 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
   @override
   Future<UserInfoEntity> getUserInfo() async {
     UserInfoData? userInfo = userInfoDataDBSource?.getUserInfoData();
-    if(userInfo != null){
-      return fetchUserInfo(userInfo);
+    if (userInfo != null) {
+      return _fetchUserInfo(userInfo);
     }
     return UserInfoEntity();
   }
 
-  UserInfoData userInfoDataDB(UserInfoResponseData? responseData) {
+  UserInfoData _mappingDataIntoUserInfoData(UserInfoResponseData? responseData) {
     String userRole =
         CommonUtils.getUserType(responseData?.userData?.verticalCode ?? "")
             .userStatus
@@ -69,7 +69,9 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
         userRole);
   }
 
-  UserInfoEntity fetchUserInfo(UserInfoData userData) {
+  UserInfoEntity _fetchUserInfo(UserInfoData userData) {
+    UserRole userRole = UserRole.values
+        .firstWhere((element) => element.name == userData.userRole);
     return UserInfoEntity(
         empCode: userData.empCode,
         name: userData.name,
@@ -77,6 +79,6 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
         branchCode: userData.branchCode,
         emailId: userData.emailId,
         mobileNo: userData.mobileNo,
-        userRole: userData.userRole);
+        userRole: userRole);
   }
 }

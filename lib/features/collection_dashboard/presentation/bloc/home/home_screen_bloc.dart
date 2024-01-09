@@ -15,7 +15,6 @@ import "../../../../common/account/data/repository_imp/allocated_accounts_reposi
 import "../../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../../common/account/domain/entities/allocated_account_request_entity.dart";
 import "../../../../common/account/domain/repositories/allocated_accounts_repository.dart";
-import "../../../../common/user/data/datasource/remote/user_info_api.dart";
 import "../../../../common/user/data/repository_impl/user_info_data_db_source_impl.dart";
 import "../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
@@ -30,7 +29,6 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
   late AllocatedAccountsRepository accountListingRepository;
   HomeScreenEntity? homeScreenEntity = HomeScreenEntity();
   late NetworkConnectivityInfo networkConnectivityInfo;
-  UserInfoEntity? userInfoEntity = UserInfoEntity();
   List<AllocatedAccountEntity> listAccounts = [];
 
   HomeScreenBloc(
@@ -91,7 +89,7 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
   FutureOr<void> _getUserInfo(GetLandingCollectionsEvent event,
       Emitter<HomeScreenCompletedState> emit) async {
     emit(state.copyWith(status: HomeScreenStatus.loading));
-    userInfoEntity = await userInfoRepository.getUserInfo();
+    final userInfoEntity = await userInfoRepository.getUserInfo();
     await _updateHomeScreenData(emit, HomeScreenStatus.success,
         userInfoEntity: userInfoEntity);
   }

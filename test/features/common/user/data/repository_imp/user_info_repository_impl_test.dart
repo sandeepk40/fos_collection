@@ -39,7 +39,7 @@ void main() {
       empCode: "24004088",
       emailId: "AGARWALLA.ROHIT@MAHINDRA.COM",
       mobileNo: "9678006780",
-      userRole: "BLM");
+      userRole: UserRole.businessAndCollections);
   listUserInfoEntity.add(userInfoEntity);
 
   test("Network Status when connected", () async {

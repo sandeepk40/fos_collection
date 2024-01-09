@@ -7,7 +7,7 @@ class UserInfoEntity with EquatableMixin {
   final String? branchCode;
   final String? emailId;
   final String? mobileNo;
-  final String? userRole;
+  final UserRole? userRole;
 
   UserInfoEntity(
       {this.empCode,
@@ -18,7 +18,7 @@ class UserInfoEntity with EquatableMixin {
       this.mobileNo,
       this.userRole});
 
-  UserInfoEntity copyWith({String? name, String? userRole}) {
+  UserInfoEntity copyWith({String? name, UserRole? userRole}) {
     return UserInfoEntity(
         empCode: empCode,
         name: name ?? this.name,
@@ -50,4 +50,4 @@ enum UserType {
   b2w
 }
 
-enum UserRole { businessAndCollections, collections, noAccess, none }
+enum UserRole {businessAndCollections, collections, noAccess, none }

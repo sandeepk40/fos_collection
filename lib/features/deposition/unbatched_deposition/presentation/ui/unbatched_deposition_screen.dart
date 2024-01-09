@@ -16,6 +16,7 @@ import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
+import "../../../../helpdesk/presentation/ui/RaiseHelpDeskMenuItemAction.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
@@ -70,17 +71,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                     break;
 
                   case 1:
-                    if (loggedInUserEmail?.isNotEmpty == true){
-                      collectionGlobalNavigatorKey.currentState?.push(
-                        MaterialPageRoute(
-                          builder: (context) {
-                            return RaiseATicketScreen();
-                          },
-                        ),
-                      );
-                    } else {
-                      CommonUtils.openHelpdeskUrl();
-                    }
+                    RaiseHelpDeskMenuItemAction().onHelpDeskKebabMenuTap(loggedInUserEmail);
                     break;
                 }
               })

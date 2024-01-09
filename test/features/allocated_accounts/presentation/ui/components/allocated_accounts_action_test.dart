@@ -13,6 +13,7 @@ import "package:fos_collection/features/accounts/allocated_accounts/presentation
 import "package:fos_collection/features/common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/call_status_repository_impl.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
+import "package:fos_collection/features/helpdesk/presentation/ui/RaiseHelpDeskMenuItemAction.dart";
 import "package:fos_collection/features/helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "package:mocktail/mocktail.dart";
 import "../../../../account_filter/presentation.ui/filter_screen_test.dart";
@@ -102,7 +103,7 @@ void main() {
     expect(find.byType(ChipFilterWidget), findsWidgets);
     List<ContactNumberEntity>? contactNumberList = [];
     //Tap on Help Desk
-    allocatedAccountsActions.onHelpDeskKebabMenuTap();
+    RaiseHelpDeskMenuItemAction().onHelpDeskKebabMenuTap("test@mahindra.com");
     await tester.pumpAndSettle();
     expect(find.byType(RaiseATicketScreen), findsNothing);
   });

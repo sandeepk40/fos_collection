@@ -16,6 +16,7 @@ import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../deposition/unbatched_deposition/presentation/bloc/deposition_bloc.dart";
 import "../../../../deposition/unbatched_deposition/presentation/ui/unbatched_deposition_screen.dart";
+import "../../../../helpdesk/presentation/ui/RaiseHelpDeskMenuItemAction.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../hpa_search/presentation/bloc/hpa_search_bloc.dart";
 import "../../../../hpa_search/presentation/ui/hpa_search_screen.dart";
@@ -299,18 +300,9 @@ class _CollectionBottomNavigationViewState
                     onTap: (index) {
                       switch (index) {
                         case 0:
-                          {
-                            if(loggedInUserEmail?.isNotEmpty == true) {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) =>
-                                    const RaiseATicketScreen()),
-                              );
-                            } else {
-                              CommonUtils.openHelpdeskUrl();
-                            }
-                          }
+                        {
+                          RaiseHelpDeskMenuItemAction().onHelpDeskKebabMenuTap(loggedInUserEmail);
+                        }
                       }
                     },
                   ),

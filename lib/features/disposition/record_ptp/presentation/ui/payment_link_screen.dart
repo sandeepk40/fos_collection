@@ -16,6 +16,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";
 import "../../../../accounts/allocated_accounts/allocated_accounts_constants.dart";
+import "../../../../helpdesk/presentation/ui/RaiseHelpDeskMenuItemAction.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/offline_widget.dart";
 import "components/mode_of_contact_widget.dart";
@@ -72,15 +73,7 @@ class PaymentLinkScreen extends StatelessWidget {
                 switch (onItemSelected) {
                   case 0:
                     {
-                      if(loggedInUserEmail?.isNotEmpty == true) {
-                        collectionGlobalNavigatorKey.currentState?.push(
-                            MaterialPageRoute(
-                                builder: (context) {
-                                  return RaiseATicketScreen();
-                                }));
-                      } else {
-                        CommonUtils.openHelpdeskUrl();
-                      }
+                      RaiseHelpDeskMenuItemAction().onHelpDeskKebabMenuTap(loggedInUserEmail);
                     }
                 }
               }),

@@ -21,6 +21,7 @@ import "../../../../accounts/allocated_accounts/presentation/ui/components/alloc
 import "../../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
+import "../../../../helpdesk/presentation/ui/RaiseHelpDeskMenuItemAction.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../bloc/home/home_screen_bloc.dart";
@@ -43,15 +44,7 @@ class HomeScreenSearch extends StatelessWidget {
                   switch (onItemSelected) {
                     case 0:
                       {
-                        if(loggedInUserEmail?.isNotEmpty == true){
-                          collectionGlobalNavigatorKey.currentState?.push(
-                              MaterialPageRoute(
-                                  builder: (context) {
-                                    return RaiseATicketScreen();
-                                  }));
-                        } else {
-                          CommonUtils.openHelpdeskUrl();
-                        }
+                        RaiseHelpDeskMenuItemAction().onHelpDeskKebabMenuTap(loggedInUserEmail);
                       }
                   }
                 }),

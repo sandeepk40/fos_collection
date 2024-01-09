@@ -7,6 +7,7 @@ import "package:network_logger/network_logger.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/utils/common_utils.dart";
+import "../../../helpdesk/presentation/ui/RaiseHelpDeskMenuItemAction.dart";
 import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 
 class MoreScreen extends StatefulWidget {
@@ -84,15 +85,9 @@ void showActionBottomSheet(BuildContext context) {
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 GestureDetector(
-                  onTap: () {
-                    if( loggedInUserEmail?.isNotEmpty == true) {
-                      collectionGlobalNavigatorKey.currentState
-                          ?.push(MaterialPageRoute(builder: (context) {
-                        return RaiseATicketScreen();
-                      }));
-                    } else {
-                      CommonUtils.openHelpdeskUrl();
-                    }
+                  onTap: ()
+                  {
+                      RaiseHelpDeskMenuItemAction().onHelpDeskKebabMenuTap(loggedInUserEmail);
                   },
                   child: Container(
                       margin: const EdgeInsets.all(Constants.kSize38),

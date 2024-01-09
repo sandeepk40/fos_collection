@@ -10,17 +10,6 @@ import "../../../account_details/presentation/ui/accounts_details_screen.dart";
 class AllocatedAccountsActions {
   AllocatedAccountsActions();
 
-  Future<void> onHelpDeskKebabMenuTap() async {
-    if(loggedInUserEmail?.isNotEmpty == true) {
-      collectionGlobalNavigatorKey.currentState
-          ?.push(MaterialPageRoute(builder: (context) {
-        return RaiseATicketScreen();
-      }));
-    } else {
-      CommonUtils.openHelpdeskUrl();
-    }
-  }
-
   Future<void> onBackTap(BuildContext context) async {
     Navigator.pop(context);
   }

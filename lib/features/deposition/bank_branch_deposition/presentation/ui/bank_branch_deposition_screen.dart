@@ -5,6 +5,7 @@ import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "../../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../../core/utils/common_utils.dart";
+import "../../../../helpdesk/presentation/ui/RaiseHelpDeskMenuItemAction.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_colors.dart";
@@ -102,14 +103,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                   kHelpdesk,
                 ],
                 onItemSelected: (value) {
-                  if(loggedInUserEmail?.isNotEmpty == true){
-                    collectionGlobalNavigatorKey.currentState
-                        ?.push(MaterialPageRoute(builder: (context) {
-                      return RaiseATicketScreen();
-                    }));
-                  } else {
-                    CommonUtils.openHelpdeskUrl();
-                  }
+                  RaiseHelpDeskMenuItemAction().onHelpDeskKebabMenuTap(loggedInUserEmail);
                 })
           ],
           leadingIcon: IconButton(

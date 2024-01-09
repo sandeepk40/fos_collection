@@ -54,7 +54,6 @@ class AllocatedAccountsBloc
   List<CategoryEntity> filterMasterList = [];
   List<SubCategoryEntity> selectedCollectionStatusList = [];
   List<ContactNumberEntity> contactNumberListEntity = [];
-  OnlineCallResponseModel? callResponseModel;
 
   AllocatedAccountsBloc(
       {AllocatedAccountsRepository? accountListingRepo,
@@ -140,6 +139,7 @@ class AllocatedAccountsBloc
           status: AllocatedAccountsStatus.contactListBottomSheet));
     } else {
       emit(state.copyWith(
+          key: ValueKey(counter++),
           message: noContactDetailFound,
           hpaNumber: event.hpaNumber,
           status: AllocatedAccountsStatus.noDataFound));
@@ -163,7 +163,7 @@ class AllocatedAccountsBloc
       var parsedUrl = Uri.parse(kPhoneCallAction + contactNumber);
       await launchUrl(parsedUrl);
     } else {
-      if (loggedInUserMobileNumber!.isNotEmpty) {
+      if ((loggedInUserMobileNumber ?? "").isNotEmpty) {
         await _onlineCallClick(contactNumber, loggedInUserMobileNumber!, emit);
       } else {
         emit(state.copyWith(
@@ -178,13 +178,12 @@ class AllocatedAccountsBloc
     emit(state.copyWith(status: AllocatedAccountsStatus.callFunctionLoading));
     final result = await onlineCallRepository.requestOnlineCall(
         customerNumber: customerNumber, agentNumber: agentNumber);
-    if (result is Success<OnlineCallResponseModel>) {
-      callResponseModel = result.data;
+    if (result is Success<CallStatusEntity>) {
       emit(state.copyWith(
-          callId: callResponseModel?.data?.callId,
-          message: callResponseModel?.data?.message ?? kCallPlaced,
+          callId: result.data.callId,
+          message: result.data.message ?? kCallPlaced,
           status: AllocatedAccountsStatus.callStarted));
-      await getCallStatusApi(callResponseModel?.data?.callId, emit);
+      await getCallStatusApi(result.data.callId, emit);
     } else if (result is Fail) {
       emit(state.copyWith(
           message: kFailedText, status: AllocatedAccountsStatus.callFailure));
@@ -433,9 +432,9 @@ class AllocatedAccountsBloc
             .toList();
         if (subCategory?.isNotEmpty ?? false) {
           var options = Uri.encodeComponent(subCategory!.join(", "));
-          selectedFilterData[category.type] = options;
+          selectedFilterData[category.type.toLowerCase()] = options;
         } else {
-          selectedFilterData[category.type] = null;
+          selectedFilterData[category.type.toLowerCase()] = null;
         }
       }
     }

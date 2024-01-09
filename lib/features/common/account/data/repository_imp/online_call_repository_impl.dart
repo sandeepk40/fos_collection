@@ -1,11 +1,13 @@
-import "package:fos_collection/features/common/account/data/datasource/remote/online_call_api.dart";
-import "package:fos_collection/features/common/account/data/model/online_call_model/online_call_request_model.dart";
-import "package:fos_collection/features/common/account/data/model/online_call_model/online_call_response_model.dart";
-import "package:fos_collection/features/common/account/domain/repositories/online_call_repository.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
+import "../../../../../core/constants/app_strings.dart";
 import "../../../../../network/network_service.dart";
+import "../../domain/entities/call_status_entity.dart";
+import "../../domain/repositories/online_call_repository.dart";
+import "../datasource/remote/online_call_api.dart";
+import "../model/online_call_model/online_call_request_model.dart";
+import "../model/online_call_model/online_call_response_model.dart";
 
 class OnlineCallRepositoryImpl extends OnlineCallRepository {
   final NetworkConnectivityInfo networkInfo;
@@ -18,10 +20,10 @@ class OnlineCallRepositoryImpl extends OnlineCallRepository {
   }
 
   @override
-  Future<Result<OnlineCallResponseModel>> requestOnlineCall(
+  Future<Result<CallStatusEntity>> requestOnlineCall(
       {String? customerNumber, String? agentNumber}) async {
     if (await networkInfo.isConnected() == false) {
-      return Result.success(OnlineCallResponseModel());
+      return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
       final OnlineCallRequestModel requestModel = OnlineCallRequestModel(
@@ -35,7 +37,11 @@ class OnlineCallRepositoryImpl extends OnlineCallRepository {
           onlineCallRequestModel: requestModel);
       switch (checkResponseStatus(response.status ?? "")) {
         case APIStatus.success:
-          return Result.success(response);
+          CallStatusEntity callStatusEntity = CallStatusEntity();
+          callStatusEntity.status = response.data?.status;
+          callStatusEntity.message = response.data?.message;
+          callStatusEntity.callId = response.data?.call_id;
+          return Result.success(callStatusEntity);
         case APIStatus.failure:
           return Result.failure(ErrorResponse(
               response.errorResponse?.code ?? "",

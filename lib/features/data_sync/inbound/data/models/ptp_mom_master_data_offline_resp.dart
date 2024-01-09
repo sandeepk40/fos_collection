@@ -73,6 +73,9 @@ class SubDispositionDataOfflineModelResp {
   @JsonKey(name: "autoFollowupMonthEnd")
   late bool? autoFollowupMonthEnd;
 
+  @JsonKey(name: "enableSupervisorFlag")
+  late bool? enableSupervisorFlag;
+
   SubDispositionDataOfflineModelResp({
     required this.name,
     required this.actionCode,
@@ -80,6 +83,7 @@ class SubDispositionDataOfflineModelResp {
     required this.autoFollowupDays,
     required this.autoFollowupMonthEnd,
     required this.autoFollowupUnpaid,
+    required this.enableSupervisorFlag,
   });
 
   factory SubDispositionDataOfflineModelResp.fromJson(

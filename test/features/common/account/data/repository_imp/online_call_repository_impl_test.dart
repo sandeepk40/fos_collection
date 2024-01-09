@@ -4,6 +4,7 @@ import "package:fos_collection/features/common/account/data/datasource/remote/on
 import "package:fos_collection/features/common/account/data/model/online_call_model/online_call_request_model.dart";
 import "package:fos_collection/features/common/account/data/model/online_call_model/online_call_response_model.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
+import "package:fos_collection/features/common/account/domain/entities/call_status_entity.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
@@ -72,7 +73,7 @@ void main() {
               onlineCallRequestModel: requestModel))
           .thenAnswer((_) => Future.value(responseModel));
 
-      Result<OnlineCallResponseModel> result =
+      Result<CallStatusEntity> result =
           await onlineCallRepositoryImpl.requestOnlineCall(
               agentNumber: "9123456789", customerNumber: "9187654321");
 

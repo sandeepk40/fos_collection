@@ -1,14 +1,16 @@
 import "package:network/repository/models/result.dart";
 
+import "../../data/model/supervisor_visit_response_model.dart";
 import "../entities/record_ptp_entity.dart";
 import "../entities/record_ptp_hpa_search_entity.dart";
 import "../../data/model/record_ptp_response_model.dart";
+import "../entities/supervisor_visit_entity.dart";
 
 abstract class RecordPtpRepository {
   Future<Result<RecordPtpResponseModel>> recordPtpMom(
       {RecordPtpEntity? recordPtpEntity});
-
+  Future<Result<SuperVisorVisitEntity>> getSuperVisorVisitDetails(
+      {String? hpaNumber});
   Future<Result<void>> offlineRestriction();
-
   Future<bool> checkOnline();
 }

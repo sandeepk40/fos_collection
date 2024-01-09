@@ -38,6 +38,7 @@ void main() {
         autoFollowupDays: 0,
         autoFollowupMonthEnd: false,
         autoFollowupUnpaid: false,
+        enableSupervisorFlag: false,
       )
     ];
 
@@ -50,7 +51,7 @@ void main() {
 
     List<SubDispositionDataOfflineModelEntity> subDispositionDataEntity = [
       SubDispositionDataOfflineModelEntity('Customer not answering call',
-          'CNC_NT_ANS_CALL', 'Call', 0, false, false)
+          'CNC_NT_ANS_CALL', 'Call', 0, false, false, false)
     ];
 
     List<DispositionDataOfflineModelEntity> dispositionDataEntity = [
@@ -81,7 +82,7 @@ void main() {
   test("fetchPTPMOMMasterDataFromLocalDB, success case", () async {
     List<SubDispositionDataOfflineModelEntity> subDispositionDataEntity = [
       SubDispositionDataOfflineModelEntity('Customer not answering call',
-          'CNC_NT_ANS_CALL', 'Call', 0, false, false)
+          'CNC_NT_ANS_CALL', 'Call', 0, false, false, false)
     ];
 
     List<DispositionDataOfflineModelEntity> dispositionDataEntity = [
@@ -93,7 +94,7 @@ void main() {
 
     List<PTPMOMSubDispositionDataDB> subDispositionDB = [
       PTPMOMSubDispositionDataDB('1', 'Customer not answering call',
-          'CNC_NT_ANS_CALL', 'Call', 0, false, false)
+          'CNC_NT_ANS_CALL', 'Call', 0, false, false, false)
     ];
 
     List<PTPMOMDispositionDataDB> dispositionDB = [
@@ -122,6 +123,7 @@ void main() {
         autoFollowupDays: 0,
         autoFollowupMonthEnd: false,
         autoFollowupUnpaid: false,
+        enableSupervisorFlag: false,
       )
     ];
 

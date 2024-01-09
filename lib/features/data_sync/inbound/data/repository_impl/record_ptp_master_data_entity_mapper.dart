@@ -13,13 +13,15 @@ class PTPMOMMasterDataEntityMapper {
         .map((e) => PTPMOMDispositionDataDB('${id++}', e.name, e.actionCode,
             subDispositionData: e.subDispositionDataEntity
                 .map((e) => PTPMOMSubDispositionDataDB(
-                    '${id++}',
-                    e.name,
-                    e.actionCode,
-                    e.contactMode,
-                    e.autoFollowupDays,
-                    e.autoFollowupUnpaid,
-                    e.autoFollowupMonthEnd))
+                      '${id++}',
+                      e.name,
+                      e.actionCode,
+                      e.contactMode,
+                      e.autoFollowupDays,
+                      e.autoFollowupUnpaid,
+                      e.autoFollowupMonthEnd,
+                      e.enableSupervisorFlag,
+                    ))
                 .toList()))
         .toList();
   }
@@ -52,15 +54,18 @@ class PTPMOMMasterDataEntityMapper {
                           contactMode: "",
                           autoFollowupDays: 0,
                           autoFollowupUnpaid: false,
-                          autoFollowupMonthEnd: false)
+                          autoFollowupMonthEnd: false,
+                          enableSupervisorFlag: false)
                     ])
                 .map((e) => SubDispositionDataOfflineModelEntity(
-                    e.name ?? "",
-                    e.actionCode ?? "",
-                    e.contactMode ?? "",
-                    e.autoFollowupDays ?? 0,
-                    e.autoFollowupUnpaid ?? false,
-                    e.autoFollowupMonthEnd ?? false))
+                      e.name ?? "",
+                      e.actionCode ?? "",
+                      e.contactMode ?? "",
+                      e.autoFollowupDays ?? 0,
+                      e.autoFollowupUnpaid ?? false,
+                      e.autoFollowupMonthEnd ?? false,
+                      e.enableSupervisorFlag ?? false,
+                    ))
                 .toList()))
         .toList();
   }

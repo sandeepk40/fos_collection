@@ -52,3 +52,9 @@ enum ViewPayInSlipType {
   completed,
   rejected,
 }
+
+enum SuperVisorVisitStatusTypes {
+  hide,
+  disable,
+  enable,
+}

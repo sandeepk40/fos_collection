@@ -101,21 +101,21 @@ class AccountDetailsEntity extends Equatable {
           isExpanded: false,
           title: kLinkedLoanDetailsLabel,
           accordionType: AccAccordionType.linkedLoanDetails),
-      AccordionEntity(
-          isEnable: false,
-          isExpanded: false,
-          title: kLegalHistoryLabel,
-          accordionType: AccAccordionType.legalHistory),
+      // AccordionEntity(
+      //     isEnable: false,
+      //     isExpanded: false,
+      //     title: kLegalHistoryLabel,
+      //     accordionType: AccAccordionType.legalHistory),
       AccordionEntity(
           isEnable: true,
           isExpanded: false,
           title: kPaymentHistoryLabel,
           accordionType: AccAccordionType.paymentHistory),
-      AccordionEntity(
-          isEnable: false,
-          isExpanded: false,
-          title: kLocationHistoryLabel,
-          accordionType: AccAccordionType.locationHistory),
+      // AccordionEntity(
+      //     isEnable: false,
+      //     isExpanded: false,
+      //     title: kLocationHistoryLabel,
+      //     accordionType: AccAccordionType.locationHistory),
       AccordionEntity(
           isEnable: true,
           isExpanded: false,

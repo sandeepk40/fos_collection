@@ -10,7 +10,10 @@ class RecordPtpDataState extends Equatable {
       this.recordPtpMomAlert,
       this.collectPaymentScreenNavigation = false,
       this.stateCounter = 0,
-      this.restriction});
+      this.restriction,
+      this.isUnDepositedPayments = false,
+      this.unDepositedPaymentsErrMsg,
+      });
 
   final RecordPtpStateStatus ptpMomState;
   final RecordPtpEntity? recordPtpEntity;
@@ -19,6 +22,8 @@ class RecordPtpDataState extends Equatable {
   final String? showMessage;
   final RecordPtpAlert? recordPtpMomAlert;
   final bool collectPaymentScreenNavigation;
+  final bool isUnDepositedPayments;
+  final String? unDepositedPaymentsErrMsg;
   final int? stateCounter;
   final List<RestrictionType>? restriction;
 
@@ -31,18 +36,23 @@ class RecordPtpDataState extends Equatable {
       RecordPtpAlert? recordPtpMomAlert,
       RecordPtpStateStatus? ptpMomState,
       bool? collectPaymentScreenNavigation,
-      int? stateCounter,
-      List<RestrictionType>? restriction}) {
+      List<RestrictionType>? restriction,
+      bool? isUnDepositedPayments,
+      String? unDepositedPaymentsErrMsg,
+      int? stateCounter}) {
     return RecordPtpDataState(
-      ptpMomState: ptpMomState ?? this.ptpMomState,
-      recordPtpEntity: recordPtpEntity ?? this.recordPtpEntity,
-      fieldError: fieldError?.copyWith() ?? this.fieldError,
-      showMessage: showMessage ?? this.showMessage,
-      showLoader: showLoader ?? this.showLoader,
-      recordPtpMomAlert: recordPtpMomAlert?.copyWith() ?? null,
-      collectPaymentScreenNavigation: collectPaymentScreenNavigation ?? false,
-      stateCounter: stateCounter ?? this.stateCounter,
-      restriction: restriction ?? this.restriction,
+        ptpMomState: ptpMomState ?? this.ptpMomState,
+        recordPtpEntity: recordPtpEntity ?? this.recordPtpEntity,
+        fieldError: fieldError?.copyWith() ?? this.fieldError,
+        showMessage: showMessage ?? this.showMessage,
+        showLoader: showLoader ?? this.showLoader,
+        recordPtpMomAlert: recordPtpMomAlert?.copyWith() ?? null,
+        collectPaymentScreenNavigation: collectPaymentScreenNavigation ?? false,
+        isUnDepositedPayments: isUnDepositedPayments ?? false,
+        unDepositedPaymentsErrMsg:
+            unDepositedPaymentsErrMsg ?? this.unDepositedPaymentsErrMsg,
+        stateCounter: stateCounter ?? this.stateCounter,
+        restriction: restriction ?? this.restriction
     );
   }
 
@@ -54,7 +64,10 @@ class RecordPtpDataState extends Equatable {
         showLoader,
         recordPtpMomAlert,
         collectPaymentScreenNavigation,
+        isUnDepositedPayments,
+        unDepositedPaymentsErrMsg,
         stateCounter,
         restriction
       ];
 }
+

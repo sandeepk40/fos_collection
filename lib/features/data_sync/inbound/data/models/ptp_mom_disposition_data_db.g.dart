@@ -85,6 +85,7 @@ class PTPMOMSubDispositionDataDB extends _PTPMOMSubDispositionDataDB
     int autoFollowupDays,
     bool autoFollowupUnpaid,
     bool autoFollowupMonthEnd,
+    bool enableSupervisorFlag,
   ) {
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'name', name);
@@ -93,6 +94,7 @@ class PTPMOMSubDispositionDataDB extends _PTPMOMSubDispositionDataDB
     RealmObjectBase.set(this, 'autoFollowupDays', autoFollowupDays);
     RealmObjectBase.set(this, 'autoFollowupUnpaid', autoFollowupUnpaid);
     RealmObjectBase.set(this, 'autoFollowupMonthEnd', autoFollowupMonthEnd);
+    RealmObjectBase.set(this, 'enableSupervisorFlag', enableSupervisorFlag);
   }
 
   PTPMOMSubDispositionDataDB._();
@@ -143,6 +145,13 @@ class PTPMOMSubDispositionDataDB extends _PTPMOMSubDispositionDataDB
       RealmObjectBase.set(this, 'autoFollowupMonthEnd', value);
 
   @override
+  bool get enableSupervisorFlag =>
+      RealmObjectBase.get<bool>(this, 'enableSupervisorFlag') as bool;
+  @override
+  set enableSupervisorFlag(bool value) =>
+      RealmObjectBase.set(this, 'enableSupervisorFlag', value);
+
+  @override
   Stream<RealmObjectChanges<PTPMOMSubDispositionDataDB>> get changes =>
       RealmObjectBase.getChanges<PTPMOMSubDispositionDataDB>(this);
 
@@ -163,6 +172,7 @@ class PTPMOMSubDispositionDataDB extends _PTPMOMSubDispositionDataDB
       SchemaProperty('autoFollowupDays', RealmPropertyType.int),
       SchemaProperty('autoFollowupUnpaid', RealmPropertyType.bool),
       SchemaProperty('autoFollowupMonthEnd', RealmPropertyType.bool),
+      SchemaProperty('enableSupervisorFlag', RealmPropertyType.bool),
     ]);
   }
 }

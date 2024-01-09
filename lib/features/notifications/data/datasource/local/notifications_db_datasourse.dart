@@ -6,6 +6,7 @@ import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/utils/date_time_helper.dart";
 import "../../../domain/entities/notification_entity.dart";
+import "../../model/notification_entity_mapper.dart";
 import "../../model/notifications_db.dart";
 
 abstract class NotificationsDbDataSource {
@@ -29,11 +30,10 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
 
   @override
   List<NotificationEntity> fetchReceivedNotifications() {
-    var formedQuery = "notificationTime > ${getNDaysBefore(7)}";
+    var formedQuery = "notificationTime > ${_getNDaysBefore(7)}  SORT (notificationTime DESC)";
     if (formedQuery?.isNotEmpty ?? false) {
-      final notificationData =
-          realm.query<NotificationsDB>(formedQuery!).toList();
-      return userNotificationList(notificationData).toList();
+      final notificationData = realm.query<NotificationsDB>(formedQuery!).toList();
+      return _userNotificationList(notificationData).toList();
     }
     return [];
   }
@@ -52,40 +52,6 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
     } catch (err) {
       return false;
     }
-  }
-
-  String? getReadableDateTime(int? dateTimeInMilliSeconds) {
-    DateTime dateTime =
-        DateTime.fromMillisecondsSinceEpoch(dateTimeInMilliSeconds ?? 0);
-    bool isItSameDay = DateTimeHelper.isSameDay(
-        DateTimeHelper.dayOfToday(), dateTime ?? DateTime.now());
-
-    if (isItSameDay) {
-      return DateFormat('HH:mm').format(dateTime ?? DateTime.now());
-    }
-    return DateFormat('dd MMM, HH:mm').format(dateTime ?? DateTime.now());
-  }
-
-  String? getReadableTitle(String? category) {
-    switch (category) {
-      case kAllocatedAccountsNotificationType:
-        return kNewAllocatedAccountCaseNotificationHeader;
-
-      case kCCReferedNotificationType:
-        return kNewCCCaseNotificationHeader;
-    }
-    return null;
-  }
-
-  String? getReadbleContent(String? category, int count) {
-    switch (category) {
-      case kAllocatedAccountsNotificationType:
-        return count.toString()+kNewAllocatedAccountCaseNotificationBody;
-
-      case kCCReferedNotificationType:
-        return kCCNotificationBodyPrefix+count.toString()+kCCNotificationBodySuffix;
-    }
-    return null;
   }
 
   @override
@@ -117,26 +83,10 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
     }
   }
 
-  Iterable<NotificationEntity> userNotificationList(
-      List<NotificationsDB> notificationDbData) {
-    return notificationDbData.map((dbNotification) => NotificationEntity(
-        notificationId: dbNotification.id,
-        notificationType: dbNotification.notificationType,
-        notificationTime: getReadableDateTime(dbNotification.notificationTime),
-        notificationTimeStamp: dbNotification.notificationTime,
-        loanAccounts: dbNotification.notifications
-            .map((e) => e.loanAccountNumber)
-            .toList(),
-        notificationTitle: getReadableTitle(dbNotification.notificationType),
-        isNotificationReadByUser: dbNotification.isNotificationRead,
-        notificationContent: getReadbleContent(dbNotification.notificationType,
-            dbNotification.notifications.length)));
-  }
-
   @override
   bool deleteOldNotifications() {
     try {
-      int lastNDays = getNDaysBefore(7);
+      int lastNDays = _getNDaysBefore(7);
       List<NotificationsDB> oldNotifications = realm.query<NotificationsDB>(
           r"notificationTime < $0", [lastNDays]).toList();
       realm.write(() {
@@ -146,12 +96,6 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
     } catch (err) {
       return false;
     }
-  }
-
-  int getNDaysBefore(int daysBackwardCount) {
-    DateTime now = DateTime.now();
-    DateTime lastSevenDays = now.subtract(Duration(days: daysBackwardCount));
-    return DateTime.parse(lastSevenDays.toString()).millisecondsSinceEpoch;
   }
 
   @override
@@ -164,4 +108,16 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
     }
     return null;
   }
+
+  Iterable<NotificationEntity> _userNotificationList(List<NotificationsDB> notificationDbData) {
+    return NotificationEntityMapper().userNotificationList(notificationDbData);
+  }
+
+  int _getNDaysBefore(int daysBackwardCount) {
+    DateTime now = DateTime.now();
+    DateTime lastSevenDays = now.subtract(Duration(days: daysBackwardCount));
+    return DateTime.parse(lastSevenDays.toString()).millisecondsSinceEpoch;
+  }
+
+
 }

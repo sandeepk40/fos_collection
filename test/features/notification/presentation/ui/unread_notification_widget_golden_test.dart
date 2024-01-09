@@ -16,7 +16,7 @@ void main() {
   var value = NotificationEntity(
       isNotificationReadByUser: false,
       notificationContent: "8 $kNewAllocatedAccountCaseNotificationBody",
-      notificationType: kCCReferedNotificationType,
+      notificationType: kCCReferredNotificationType,
       notificationTime: "06-Jan, 20:38",
       notificationTitle: kNewAllocatedAccountCaseNotificationHeader);
   notificationList.add(value);

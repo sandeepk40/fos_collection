@@ -11,6 +11,7 @@ import "../../domain/entities/notification_entity.dart";
 import "../../domain/repositories/notifications_repository.dart";
 import "../datasource/local/notifications_db_datasourse.dart";
 import "../datasource/remote/notifications_api.dart";
+import "../model/notification_db_mapper.dart";
 import "../model/notifications_db.dart";
 import "../model/notifications_response_model.dart";
 
@@ -33,7 +34,7 @@ class NotificationsRepositoryImpl extends NotificationsRepository {
 
       switch (checkResponseStatus(response.status)) {
         case APIStatus.success:
-          List<NotificationsDB> notifications = transformNotifications(response.notificationData ?? []);
+          List<NotificationsDB> notifications = _transformNotifications(response.notificationData ?? []);
           notificationsDbDataSource.deleteOldNotifications();
           notificationsDbDataSource.saveGroupNotifications(notifications);
           return Result.success(notificationsDbDataSource.fetchReceivedNotifications());
@@ -45,51 +46,7 @@ class NotificationsRepositoryImpl extends NotificationsRepository {
     }
   }
 
-  List<NotificationsDB> transformNotifications(List<NotificationsData> receivedNotifications){
-    List<NotificationsDB> notificationDBDataList = [];
-    List<String?>? notificationCategories = receivedNotifications.map((notification) => notification.notificationsType).toSet().toList();
-    if (notificationCategories.isNotEmpty){
-      HashMap<String, List<NotificationsListData>> map = HashMap();
-      for (var element in notificationCategories) {
-         if(element?.isNotEmpty == true){
-           List<NotificationsData> categorisedNotifications = receivedNotifications.where((notification) => notification.notificationsType == element).toList();
-           List<NotificationsListData> categorisedClubbedNotification = [];
-           for (var element in categorisedNotifications) {
-             element.notificationsListData?.forEach((element) {
-               categorisedClubbedNotification.add(element);
-             });
-           }
-           map[element!] = categorisedClubbedNotification;
-         }
-      }
-
-      for(var key in map.keys) {
-        var element = map[key];
-        if(element != null){
-          notificationDBDataList.add(
-              NotificationsDB(
-                  ObjectId().toString(),
-                  notificationType:key,
-                  notificationTime: getMostUpdatedNotificationTime(element),
-                  isNotificationRead: false,
-                  notifications: getLoanAccounts(element)
-              )
-          );
-        }
-      }
-    }
-    return notificationDBDataList;
-  }
-
-  int? getMostUpdatedNotificationTime(List<NotificationsListData> notificationsData) {
-      return  notificationsData?.first?.notificationDateEpoch;
-  }
-
-  Iterable<NotificationDetailDB> getLoanAccounts(List<NotificationsListData> notificationsData) {
-   return notificationsData.map((data) => NotificationDetailDB(
-       data.notificationId ?? -1,
-       data.loanAccountNumber ?? "",
-       notificationTime: data.notificationDateEpoch
-   ));
+  List<NotificationsDB> _transformNotifications(List<NotificationsData> receivedNotifications){
+    return NotificationDbMapper().transformNotifications(receivedNotifications);
   }
 }

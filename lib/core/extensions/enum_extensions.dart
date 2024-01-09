@@ -43,14 +43,26 @@ extension RiskTypeExtension on RiskType {
 }
 
 extension UserTypeExtension on UserType {
-  bool get userStatus {
+  UserRole get userStatus {
     switch (this) {
-      case UserType.business:
-        return false;
-      case UserType.collection:
-        return false;
+      case UserType.bau:
+      case UserType.bcv:
+      case UserType.bfe:
+      case UserType.blm:
+      case UserType.bre:
+      case UserType.bso:
+      case UserType.bdm:
+        return UserRole.businessAndCollections;
+      case UserType.csb:
+      case UserType.chb:
+      case UserType.cnp:
+      case UserType.cbd:
+        return UserRole.collections;
+      case UserType.bpl:
+      case UserType.b2w:
+        return UserRole.noAccess;
       default:
-        return true;
+        return UserRole.businessAndCollections;
     }
   }
 }

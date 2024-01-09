@@ -1,4 +1,6 @@
 // Common
+import "../../features/common/ptp_disposition_constants.dart";
+
 const String kLacs = "lacs";
 
 //Account Details constants
@@ -12,7 +14,7 @@ const String kRecordPtp = "Record\nPTP/MOM";
 const String kCollectPayment = "Collect payment";
 const String kPaymentLink = "Payment\nlink";
 const String kBorrowerTitle = "Basic Profile";
-const String kCoBorrowerTitle = "CoBorrower";
+const String kCoBorrowerTitle = "Co-Borrower";
 const String kGuarantorTitle = "Guarantor";
 const String kBorrowerLabel = "Borrower/Co-Borrower/Guarantor";
 const String kLoanDetailsLabel = "Loan Details";
@@ -195,7 +197,7 @@ const String kVehicleSeizedAgency = "Vehicle seized by government agency";
 const String kHaveYouSeenFIR = "Have you seen the FIR?";
 const String kFIR = "FIR";
 const String kInsuranceImageToolTip =
-    "Acceptable file formats: .jpeg, .png. Maximum size per image: 2 MB";
+    "Acceptable file formats: .pdf, .jpeg, .png. Maximum size per image: 2 MB";
 const String kCustomerExpired = "Customer expired";
 const String kDeathCertificate = "Capture death certificate";
 const String kCustomerShifted = "Customer shifted";
@@ -239,6 +241,11 @@ const String kViewSOA = "View SOA";
 const String kProceed = "Proceed";
 const String kQuickPay = "Quick pay";
 const String kPaymentLinkNavBarTitle = "Payment Link";
+const String kSuperVisorStatusHide = "NO_SR_FLAG";
+const String kSuperVisorStatusDisable = "DISABLE_SR_FLAG";
+const String kSuperVisorStatusEnable = "ENABLE_SR_FLAG";
+const String kAmountErrorMessage = "PTP amount should be greater than 0";
+const String kOfflineSubTitle = "Data will be uploaded when you're online";
 
 //Payments
 const String kDenominationDetails = "Denomination details";
@@ -549,3 +556,11 @@ const String kReceivedAmountLessError =
     "Total received amount cannot be lesser than total transaction amount";
 const String kSubmitBankDepositionWithAllAutofinContracts =
     "Please visit branch for submission of bank acknowledgement copy";
+const String kDepositNow = "Deposit Now";
+const String kDepositRestrictMsg = "Please complete\ndeposition to proceed";
+const String kCashDueDayErrorMessage =
+    'Since cash was not deposited within ${PtpConfig.cashDueDayMaxLimit} days, the "Collect Payment" functionality is blocked.';
+const String kChequeDdDueDayErrorMessage =
+    'Since Cheques/DDs were not deposited within ${PtpConfig.chequeDdDueDayMaxLimit} days, the "Collect Payment" functionality is blocked.';
+const String kDueDayErrorMessage =
+    'Since Cash/Cheque/DD was not deposited within ${PtpConfig.cashDueDayMaxLimit} days, the "Collect Payment" functionality is blocked.';

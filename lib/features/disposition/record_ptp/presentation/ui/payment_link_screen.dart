@@ -13,8 +13,11 @@ import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:network/utils/connectivity_info.dart";
+import "package:storage/storage_manager.dart";
 import "../../../../accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
+import "../../../../widgets/offline_widget.dart";
 import "components/mode_of_contact_widget.dart";
 import "package:localization/localization.dart";
 import "../../../../../core/components/search_widget_component.dart";
@@ -62,7 +65,8 @@ class PaymentLinkScreen extends StatelessWidget {
           },
         ),
         trailingIcons: <Widget>[
-          kebabMenuButton(key: GlobalKey(),
+          kebabMenuButton(
+              key: GlobalKey(),
               popList: [kRaiseATicket],
               onItemSelected: (onItemSelected) {
                 switch (onItemSelected) {
@@ -98,6 +102,22 @@ class PaymentLinkScreen extends StatelessWidget {
               children: [
                 Column(
                   children: [
+                    FutureBuilder<bool>(
+                      future: CommonUtils.getNetworkStatus(),
+                      builder: (context, snapshot) {
+                        if (snapshot.connectionState ==
+                                ConnectionState.waiting ||
+                            snapshot.hasError) {
+                          return const SizedBox();
+                        } else {
+                          return snapshot.requireData
+                              ? const SizedBox()
+                              : OfflineWidget(
+                                  subTitle: kOfflineSubTitle,
+                                  localStorage: Storage.localManager);
+                        }
+                      },
+                    ),
                     Expanded(
                       child: SingleChildScrollView(
                         child: Container(

@@ -82,7 +82,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   late AccountDetailsRepository accountDetailsRepository;
   late UnDepositedPaymentsRepository unDepositedPaymentsRepository;
   RecordPtpEntity recordPtpMomEntity = RecordPtpEntity();
-  List<UnDepositedPaymentsEntity> unDepositedPaymentsListEntity = [];
   PtpMomFieldError? fieldError;
   int counter = 0;
 
@@ -204,7 +203,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       GetNetworkStatusEvent event, Emitter<RecordPtpDataState> emit) async {
     await NetworkConnectivityInfo().isConnected().then((value) {
       recordPtpMomEntity.isOffline = !value;
-      _updateUIBasedOnFields(emit);
+      _updateUIBasedOnFields(emit,
+          isShowLoader: !(recordPtpMomEntity.isAllocatedUser ?? false));
     });
   }
 
@@ -225,7 +225,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     } else {
       await getAccountDetailsApi(event.hpaNumber ?? "", emit);
     }
-    //await getSuperVisorVisitDetails(event.hpaNumber ?? "", emit);
+    await getSuperVisorVisitDetails(event.hpaNumber ?? "", emit);
   }
 
   Future<void> getSuperVisorVisitDetails(
@@ -466,12 +466,11 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     final Result<List<UnDepositedPaymentsEntity>> result =
         await unDepositedPaymentsRepository.fetchUnDepositedPayments();
     if (result is Success<List<UnDepositedPaymentsEntity>>) {
-      unDepositedPaymentsListEntity = result.data;
       emit(state.copyWith(
         showLoader: false,
       ));
-      if (unDepositedPaymentsListEntity.isNotEmpty) {
-        String errMsg = _getRestrictionMsg(unDepositedPaymentsListEntity);
+      if (result.data.isNotEmpty) {
+        String errMsg = _getRestrictionMsg(result.data);
         if (errMsg.isNotEmpty) {
           emit(state.copyWith(
               unDepositedPaymentsErrMsg: errMsg, isUnDepositedPayments: true));
@@ -699,7 +698,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   }
 
   bool validateInsurancePending() {
-    //TODO: Super Visor Visit need to implement
     bool isSubDispositionValid = validateSubDisposition();
     bool isHaveYouSeenInsuranceClaimFormValid =
         validateHaveInsuranceClaimForm();
@@ -716,7 +714,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   }
 
   bool validateVehicleTheftStolen() {
-    //TODO: Super Visor Visit need to implement
     bool isSubDispositionValid = validateSubDisposition();
     bool isHaveYouSeenFIRValid = validateHaveYouSeenFIR();
     return isSubDispositionValid && isHaveYouSeenFIRValid;
@@ -882,7 +879,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           bool isSubDispositionValid = validateSubDisposition();
           return isSubDispositionValid;
         } else {
-          //TODO: Super Visor Visit need to implement
           bool isSubDispositionValid = validateSubDisposition();
           bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
           if (isHaveYouSeenTheVehicleValid) {
@@ -906,7 +902,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           bool isSubDispositionValid = validateSubDisposition();
           return isSubDispositionValid;
         } else {
-          //TODO: Super Visor Visit need to implement
           bool isSubDispositionValid = validateSubDisposition();
           bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
           if (isHaveYouSeenTheVehicleValid) {

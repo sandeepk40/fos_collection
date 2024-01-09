@@ -10,7 +10,7 @@ SuperVisorVisitResponseModel _$SuperVisorVisitResponseModelFromJson(
         Map<String, dynamic> json) =>
     SuperVisorVisitResponseModel(
       status: json['status'] as String? ?? '',
-      data: json['data'] as bool?,
+      data: json['data'] as String?,
       errorCode: json['errorCode'] as String? ?? '',
       errorResponse: json['errorResponse'] == null
           ? null

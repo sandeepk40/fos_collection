@@ -551,3 +551,17 @@ const String kReceivedAmountLessError =
 const String kSubmitBankDepositionWithAllAutofinContracts =
     "Please visit branch for submission of bank acknowledgement copy";
 const String kNotification = "Notifications";
+const String kNewAllocatedAccountCaseNotificationHeader =
+    "New cases have been allocated to you.";
+const String kNewCCCaseNotificationHeader =
+    "Call Center has referred cases to you.";
+const String kNewAllocatedAccountCaseNotificationBody =
+    " new cases have been allocated to you.";
+const String kCCNotificationBodyPrefix =
+    "Call Center has referred ";
+const String kCCNotificationBodySuffix =
+    " new cases to you that require your action.";
+const String kAllocatedAccountsNotificationType =
+    "allocationuser";
+const String kCCReferedNotificationType =
+    "ccreferred";

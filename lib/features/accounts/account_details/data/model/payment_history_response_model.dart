@@ -37,6 +37,19 @@ class PaymentHistoryData {
   @JsonKey(name: "natchStatus", defaultValue: false)
   late bool? currentNACHMandateStatus;
 
+  @JsonKey(name: "principalPlaceForBusiness", defaultValue: "")
+  late String? principalPlaceForBusiness;
+
+  @JsonKey(name: "branch", defaultValue: "")
+  late String? branch;
+
+  @JsonKey(name: "state", defaultValue: "")
+  late String? state;
+
+
+  @JsonKey(name: "gstinnumber", defaultValue: "")
+  late String? gstinnumber;
+
 
   PaymentHistoryData({this.paymentHistory,this.currentNACHMandateStatus});
 
@@ -65,6 +78,12 @@ class PaymentsData {
 
   @JsonKey(name: "mobileNumber", defaultValue: "")
   late String? mobileNo;
+
+  @JsonKey(name: "date", defaultValue: "")
+  late String? date;
+
+  @JsonKey(name: "ifscCode", defaultValue: "")
+  late String? ifscCode;
 
   PaymentsData(
       {this.receiptNo,

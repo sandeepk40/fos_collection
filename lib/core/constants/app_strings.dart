@@ -573,4 +573,4 @@ const String kCCNotificationBodySuffix = " new cases to you that require your ac
 const String kAllocatedAccountsNotificationType = "allocationuser";
 const String kCCReferredNotificationType = "ccreferred";
 const String kTimeFormat24Hours = "HH:mm";
-const String kDateTimeFormat24HourMonthInName = "'dd MMM, HH:mm'";
+const String kDateTimeFormat24HourMonthInName = "dd MMM, HH:mm";

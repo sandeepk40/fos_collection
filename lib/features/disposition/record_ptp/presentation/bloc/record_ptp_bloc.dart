@@ -35,7 +35,6 @@ import "../../domain/entities/record_ptp_enums.dart";
 import "package:image_picker/image_picker.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
-import "../../domain/entities/record_ptp_hpa_search_entity.dart";
 import "../../data/datasource/remote/record_ptp_api.dart";
 import "../../data/model/record_ptp_response_model.dart";
 import "../../data/repository_impl/record_ptp_repository_impl.dart";
@@ -368,6 +367,17 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           } catch (_) {}
           recordPtpMomEntity.selectSubDispositionEntity =
               selectedSubDispositionValue;
+        } else if (recordPtpMomEntity.selectDispositionEntity?.name ==
+                kPromiseToPay ||
+            recordPtpMomEntity.selectDispositionEntity?.name ==
+                kPromiseToPayBranch ||
+            recordPtpMomEntity.selectDispositionEntity?.name == kFollowUp) {
+          recordPtpMomEntity.selectSubDispositionEntity = recordPtpMomEntity
+                      .selectDispositionEntity?.subDispositionDataEntity !=
+                  null
+              ? recordPtpMomEntity
+                  .selectDispositionEntity?.subDispositionDataEntity.first
+              : null;
         } else {
           recordPtpMomEntity.selectSubDispositionEntity = null;
         }

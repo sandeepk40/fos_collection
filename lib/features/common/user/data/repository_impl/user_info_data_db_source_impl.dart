@@ -1,30 +1,30 @@
 import "package:realm/realm.dart";
 
 import "../../../../../core/constants/app_constants.dart";
-import "../models/user_info_data_db.dart";
+import "../models/user_info_data.dart";
 
 abstract class UserInfoDataDBSource {
-  bool storeUserInfoData(UserInfoDataDB userInfoDataDB);
+  Future<bool> storeUserInfoData(UserInfoData userInfoDataDB);
 
-  UserInfoDataDB getAUserInfoDataDB();
+  UserInfoData getUserInfoData();
 }
 
 class UserInfoDataDBSourceImpl implements UserInfoDataDBSource {
   late Realm realm;
 
-  UserInfoDataDBSourceImpl({Realm? realm}) {
+  UserInfoDataDBSourceImpl({int? buildNumber, Realm? realm}) {
     this.realm = realm ??
         Realm(Configuration.local(
           [
-            UserInfoDataDB.schema,
+            UserInfoData.schema,
           ],
-          schemaVersion: databaseSchemaVersion,
+          schemaVersion: buildNumber ?? databaseSchemaVersion,
         ));
   }
   @override
-  bool storeUserInfoData(UserInfoDataDB userInfoDataDB) {
+  Future<bool> storeUserInfoData(UserInfoData userInfoDataDB) async{
     try {
-      realm.writeAsync(() {
+      await realm.writeAsync(() {
         realm.add(userInfoDataDB, update: true);
       });
       return true;
@@ -34,8 +34,8 @@ class UserInfoDataDBSourceImpl implements UserInfoDataDBSource {
   }
 
   @override
-  UserInfoDataDB getAUserInfoDataDB() {
-    var userInfoData = realm.all<UserInfoDataDB>().single;
+  UserInfoData getUserInfoData() {
+    var userInfoData = realm.all<UserInfoData>().first;
     return userInfoData;
   }
 }

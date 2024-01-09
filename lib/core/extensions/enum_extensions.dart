@@ -43,7 +43,7 @@ extension RiskTypeExtension on RiskType {
 }
 
 extension UserTypeExtension on UserType {
-  String get userStatus {
+  UserRole get userStatus {
     switch (this) {
       case UserType.bau:
       case UserType.bcv:
@@ -52,17 +52,17 @@ extension UserTypeExtension on UserType {
       case UserType.bre:
       case UserType.bso:
       case UserType.bdm:
-        return kBusinessCollection;
+        return UserRole.businessAndCollections;
       case UserType.csb:
       case UserType.chb:
       case UserType.cnp:
       case UserType.cbd:
-        return kCollectionOnly;
+        return UserRole.collections;
       case UserType.bpl:
       case UserType.b2w:
-        return kNoAccess;
+        return UserRole.noAccess;
       default:
-        return kBusinessCollection;
+        return UserRole.businessAndCollections;
     }
   }
 }

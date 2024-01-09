@@ -1,30 +1,28 @@
-import "package:fos_collection/features/common/user/data/repository_impl/user_info_data_db_source_impl.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:network/repository/models/result.dart";
+import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/extensions/enum_extensions.dart";
+import "../../../../../core/utils/common_utils.dart";
 import "../../../../../network/network_service.dart";
 import "../../domain/entities/user_info_entity.dart";
 import "../../domain/repository/user_info_repository.dart";
 import "../datasource/remote/user_info_api.dart";
-import "../models/user_info_data_db.dart";
+import "../models/user_info_data.dart";
 import "../models/user_info_response_model.dart";
+import "user_info_data_db_source_impl.dart";
 
 class UserInfoRepositoryImpl extends UserInfoRepository {
-  final NetworkConnectivityInfo networkInfo;
+  final NetworkConnectivityInfo? networkInfo;
   late UserInfoApi _userInfoApi;
   late UserInfoDataDBSource? userInfoDataDBSource;
 
   UserInfoRepositoryImpl(
-      {required this.networkInfo,
-      this.userInfoDataDBSource,
-      UserInfoApi? userInfoApi}) {
+      {this.networkInfo, this.userInfoDataDBSource, UserInfoApi? userInfoApi}) {
     _userInfoApi = userInfoApi ?? UserInfoApi(CollectionNetworkClient().dio);
   }
 
   @override
   Future<Result<UserInfoEntity>> fetchUserInfoData() async {
-    if (await networkInfo.isConnected() == false) {
-      return Result.success(fetchUserInfoDataOffline());
-    }
     try {
       UserInfoResponseModel response =
           await _userInfoApi.fetchLandingCollectionsData();
@@ -32,11 +30,12 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
         case APIStatus.success:
           final userInfoDB = userInfoDataDB(response.data);
           final userOfflineData =
-              userInfoDataDBSource?.storeUserInfoData(userInfoDB);
+              await userInfoDataDBSource?.storeUserInfoData(userInfoDB);
           if (!userOfflineData!) {
-            return Result.apiFailure("UserDataStorageFailure");
+            return Result.apiFailure(kUserDataStorageFailure);
           }
-          return Result.success(fetchUserInfoDataOnline(response.data));
+          final userEntity = await getUserInfo();
+          return Result.success(userEntity);
         case APIStatus.failure:
           return Result.failure(response.errorResponse);
       }
@@ -45,8 +44,18 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
     }
   }
 
-  UserInfoDataDB userInfoDataDB(UserInfoResponseData? responseData) {
-    return UserInfoDataDB(
+  @override
+  Future<UserInfoEntity> getUserInfo() async {
+    UserInfoData? userInfo = userInfoDataDBSource?.getUserInfoData();
+    return fetchUserInfo(userInfo!);
+  }
+
+  UserInfoData userInfoDataDB(UserInfoResponseData? responseData) {
+    String userRole =
+        CommonUtils.getUserType(responseData?.userData?.verticalCode ?? "")
+            .userStatus
+            .name;
+    return UserInfoData(
         responseData?.userData?.empCode ?? "",
         responseData?.userData?.name ?? "",
         responseData?.userData?.designationCode ?? "",
@@ -54,36 +63,17 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
         responseData?.userData?.mailId ?? "",
         responseData?.userData?.mobileNo ?? "",
         responseData?.userData?.reportingTo ?? "",
-        responseData?.userData?.verticalCode ?? "");
+        userRole);
   }
 
-  UserInfoEntity fetchUserInfoDataOffline() {
-    UserInfoDataDB? userData = userInfoDataDBSource?.getAUserInfoDataDB();
+  UserInfoEntity fetchUserInfo(UserInfoData userData) {
     return UserInfoEntity(
-      isOffline: true,
-      userDataEntity: UserDataEntity(
-          empCode: userData?.empCode,
-          name: userData?.name,
-          designationCode: userData?.designationCode,
-          branchCode: userData?.branchCode,
-          mailId: userData?.mailId,
-          mobileNo: userData?.mobileNo,
-          verticalCode: userData?.verticalCode),
-    );
-  }
-
-  UserInfoEntity fetchUserInfoDataOnline(UserInfoResponseData? responseData) {
-    return UserInfoEntity(
-        isOffline: true,
-        userDataEntity: UserDataEntity(
-            empCode: responseData?.userData?.empCode,
-            name: responseData?.userData?.name,
-            designationCode: responseData?.userData?.designationCode,
-            branchCode: responseData?.userData?.branchCode,
-            mailId: responseData?.userData?.mailId,
-            mobileNo: responseData?.userData?.mobileNo,
-            verticalCode: responseData?.userData?.verticalCode),
-        directReportsDataEntity: responseData?.directReportsData,
-        rolesDataDataEntity: responseData?.rolesData);
+        empCode: userData.empCode,
+        name: userData.name,
+        designationCode: userData.designationCode,
+        branchCode: userData.branchCode,
+        emailId: userData.emailId,
+        mobileNo: userData.mobileNo,
+        userRole: userData.userRole);
   }
 }

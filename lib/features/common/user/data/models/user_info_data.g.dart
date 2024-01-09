@@ -1,34 +1,34 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'user_info_data_db.dart';
+part of 'user_info_data.dart';
 
 // **************************************************************************
 // RealmObjectGenerator
 // **************************************************************************
 
-class UserInfoDataDB extends _UserInfoDataDB
+class UserInfoData extends _UserInfoData
     with RealmEntity, RealmObjectBase, RealmObject {
-  UserInfoDataDB(
+  UserInfoData(
     String empCode,
     String name,
     String designationCode,
     String branchCode,
-    String mailId,
+    String emailId,
     String mobileNo,
     String reportingTo,
-    String verticalCode,
+    String userRole,
   ) {
     RealmObjectBase.set(this, 'empCode', empCode);
     RealmObjectBase.set(this, 'name', name);
     RealmObjectBase.set(this, 'designationCode', designationCode);
     RealmObjectBase.set(this, 'branchCode', branchCode);
-    RealmObjectBase.set(this, 'mailId', mailId);
+    RealmObjectBase.set(this, 'emailId', emailId);
     RealmObjectBase.set(this, 'mobileNo', mobileNo);
     RealmObjectBase.set(this, 'reportingTo', reportingTo);
-    RealmObjectBase.set(this, 'verticalCode', verticalCode);
+    RealmObjectBase.set(this, 'userRole', userRole);
   }
 
-  UserInfoDataDB._();
+  UserInfoData._();
 
   @override
   String get empCode => RealmObjectBase.get<String>(this, 'empCode') as String;
@@ -55,9 +55,9 @@ class UserInfoDataDB extends _UserInfoDataDB
       RealmObjectBase.set(this, 'branchCode', value);
 
   @override
-  String get mailId => RealmObjectBase.get<String>(this, 'mailId') as String;
+  String get emailId => RealmObjectBase.get<String>(this, 'emailId') as String;
   @override
-  set mailId(String value) => RealmObjectBase.set(this, 'mailId', value);
+  set emailId(String value) => RealmObjectBase.set(this, 'emailId', value);
 
   @override
   String get mobileNo =>
@@ -73,33 +73,32 @@ class UserInfoDataDB extends _UserInfoDataDB
       RealmObjectBase.set(this, 'reportingTo', value);
 
   @override
-  String get verticalCode =>
-      RealmObjectBase.get<String>(this, 'verticalCode') as String;
+  String get userRole =>
+      RealmObjectBase.get<String>(this, 'userRole') as String;
   @override
-  set verticalCode(String value) =>
-      RealmObjectBase.set(this, 'verticalCode', value);
+  set userRole(String value) => RealmObjectBase.set(this, 'userRole', value);
 
   @override
-  Stream<RealmObjectChanges<UserInfoDataDB>> get changes =>
-      RealmObjectBase.getChanges<UserInfoDataDB>(this);
+  Stream<RealmObjectChanges<UserInfoData>> get changes =>
+      RealmObjectBase.getChanges<UserInfoData>(this);
 
   @override
-  UserInfoDataDB freeze() => RealmObjectBase.freezeObject<UserInfoDataDB>(this);
+  UserInfoData freeze() => RealmObjectBase.freezeObject<UserInfoData>(this);
 
   static SchemaObject get schema => _schema ??= _initSchema();
   static SchemaObject? _schema;
   static SchemaObject _initSchema() {
-    RealmObjectBase.registerFactory(UserInfoDataDB._);
+    RealmObjectBase.registerFactory(UserInfoData._);
     return const SchemaObject(
-        ObjectType.realmObject, UserInfoDataDB, 'UserInfoDataDB', [
+        ObjectType.realmObject, UserInfoData, 'UserInfoData', [
       SchemaProperty('empCode', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('name', RealmPropertyType.string),
       SchemaProperty('designationCode', RealmPropertyType.string),
       SchemaProperty('branchCode', RealmPropertyType.string),
-      SchemaProperty('mailId', RealmPropertyType.string),
+      SchemaProperty('emailId', RealmPropertyType.string),
       SchemaProperty('mobileNo', RealmPropertyType.string),
       SchemaProperty('reportingTo', RealmPropertyType.string),
-      SchemaProperty('verticalCode', RealmPropertyType.string),
+      SchemaProperty('userRole', RealmPropertyType.string),
     ]);
   }
 }

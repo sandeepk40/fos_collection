@@ -29,27 +29,28 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
   late UserInfoRepository userInfoRepository;
   late AllocatedAccountsRepository accountListingRepository;
   HomeScreenEntity? homeScreenEntity = HomeScreenEntity();
-  NetworkConnectivityInfo networkConnectivityInfo = NetworkConnectivityInfo();
+  late NetworkConnectivityInfo networkConnectivityInfo;
   UserInfoEntity? userInfoEntity = UserInfoEntity();
   List<AllocatedAccountEntity> listAccounts = [];
 
   HomeScreenBloc(
       {UserInfoRepository? userInfoRepository,
-      AllocatedAccountsRepository? accountListingRepo})
+      AllocatedAccountsRepository? accountListingRepo,
+      NetworkConnectivityInfo? networkConnectivityInfo})
       : super(HomeScreenCompletedState(status: HomeScreenStatus.initial)) {
+    this.networkConnectivityInfo =
+        networkConnectivityInfo ?? NetworkConnectivityInfo();
     this.userInfoRepository = userInfoRepository ??
         UserInfoRepositoryImpl(
-            networkInfo: NetworkConnectivityInfo(),
-            userInfoDataDBSource: UserInfoDataDBSourceImpl(),
-            userInfoApi: UserInfoApi(CollectionNetworkClient().dio));
+            userInfoDataDBSource: UserInfoDataDBSourceImpl());
     accountListingRepository = accountListingRepo ??
         AllocatedAccountsRepositoryImpl(
-            networkInfo: NetworkConnectivityInfo(),
+            networkInfo: this.networkConnectivityInfo,
             accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
             allocatedAccountApi:
                 AllocatedAccountApi(CollectionNetworkClient().dio));
 
-    on<GetLandingCollectionsEvent>(_getLandingCollectionsData);
+    on<GetLandingCollectionsEvent>(_getUserInfo);
     on<HomeSearchIconTapEvent>(_homeScreenSearchIconTap);
     on<SearchScreenSearchIconTapEvent>(_onFetchAllocatedAccountsOnSearch);
   }
@@ -64,7 +65,7 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
     reqEntity.globalSearch = true;
     listAccounts.clear();
     await _fetchAllocatedAccounts(emit, reqEntity);
-    _updateHomeScreenData(emit, HomeScreenStatus.success,
+    await _updateHomeScreenData(emit, HomeScreenStatus.success,
         searchText: searchText!, isSearchEnabled: true);
   }
 
@@ -87,18 +88,12 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
     }
   }
 
-  FutureOr<void> _getLandingCollectionsData(GetLandingCollectionsEvent event,
+  FutureOr<void> _getUserInfo(GetLandingCollectionsEvent event,
       Emitter<HomeScreenCompletedState> emit) async {
     emit(state.copyWith(status: HomeScreenStatus.loading));
-    final Result<UserInfoEntity> result =
-        await userInfoRepository.fetchUserInfoData();
-    if (result is Success<UserInfoEntity>) {
-      userInfoEntity = result.data;
-      _updateHomeScreenData(emit, HomeScreenStatus.success,
-          userInfoEntity: userInfoEntity);
-    } else if (result is Fail) {
-      handleFailure(emit, result as Fail);
-    }
+    userInfoEntity = await userInfoRepository.getUserInfo();
+    await _updateHomeScreenData(emit, HomeScreenStatus.success,
+        userInfoEntity: userInfoEntity);
   }
 
   void handleFailure(Emitter<HomeScreenCompletedState> emit, Fail failure) {
@@ -113,14 +108,20 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
       {bool isSearchEnabled = false,
       String searchText = "",
       UserInfoEntity? userInfoEntity}) async {
+    bool isNetworkStatus = await getNetworkStatus();
     //TODO - moved to Singleton class
-    loggedInUserMobileNumber = userInfoEntity?.userDataEntity?.mobileNo;
-    loggedInUserEmail = userInfoEntity?.userDataEntity?.mailId;
+    loggedInUserMobileNumber = userInfoEntity?.mobileNo;
+    loggedInUserEmail = userInfoEntity?.emailId;
     emit(state.copyWith(
         listAccounts: listAccounts,
         isSearched: isSearchEnabled,
         status: status,
+        isNetworkStatus: isNetworkStatus,
         userInfoEntity: userInfoEntity,
         searchText: searchText));
+  }
+
+  Future<bool> getNetworkStatus() async {
+    return networkConnectivityInfo.isConnected();
   }
 }

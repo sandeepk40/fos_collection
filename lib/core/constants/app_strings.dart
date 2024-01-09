@@ -557,6 +557,4 @@ const String kTravelDebtErrorMessage =
 const String kStatusUnknown = "Status unknown";
 const String kReceivedAmountLessError =
     "Total received amount cannot be lesser than total transaction amount";
-const String kBusinessCollection = "BusinessCollections";
-const String kCollectionOnly = "Collections";
-const String kNoAccess = "NoAccess";
+const String kUserDataStorageFailure = "UserDataStorageFailure";

@@ -1,15 +1,14 @@
 import "package:realm/realm.dart";
-
-part "user_info_data_db.g.dart";
+part "user_info_data.g.dart";
 @RealmModel()
-class _UserInfoDataDB {
+class _UserInfoData {
   @PrimaryKey()
   late String empCode;
   late String name;
   late String designationCode;
   late String branchCode;
-  late String mailId;
+  late String emailId;
   late String mobileNo;
   late String reportingTo;
-  late String verticalCode;
+  late String userRole;
 }

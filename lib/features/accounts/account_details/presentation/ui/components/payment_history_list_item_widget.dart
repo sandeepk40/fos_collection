@@ -27,13 +27,14 @@ class PaymentHistoryListItemWidget extends StatefulWidget {
 
 class _PaymentHistoryListItemWidgetState
     extends State<PaymentHistoryListItemWidget> {
-  final _flutterBluetoothVt97PrinterPlugin =
-      FlutterBluetoothVt97PrinterPlugin();
+  late FlutterBluetoothVt97PrinterPlugin _flutterBluetoothVt97PrinterPlugin ;
 
   @override
   void initState() {
     super.initState();
     try {
+      _flutterBluetoothVt97PrinterPlugin =
+          FlutterBluetoothVt97PrinterPlugin();
       _flutterBluetoothVt97PrinterPlugin
           .openDeviceConnection("5C:B6:CC:86:DF:26");
     }catch(e){

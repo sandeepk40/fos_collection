@@ -8,169 +8,170 @@ import "../models/allocated_account_offline_resp.dart";
 
 class AllocatedAccountOfflineEntityMapper {
   static List<AllocatedAccountDB> mapToDbModel(
-      List<AllocatedAccountOfflineEntity?>? accounts) {
+      List<AllocatedAccountOfflineEntity> accounts) {
     DateTime currentDate = DateTime.now();
     currentDate =
         DateTime(currentDate.year, currentDate.month, currentDate.day);
     return accounts
-            ?.map((e) => AllocatedAccountDB(
-                e?.firstName ?? "",
-                e?.lastName ?? "",
-                e?.amount ?? 0.0,
-                e?.riskRating?.dbValue ?? "",
-                e?.loanAccountNumber ?? "",
-                currentDate,
-                e?.accountStatus?.dbValue ?? "",
-                middleName: e?.middleName,
-                currentDemand: e?.currentDemand,
-                dDate: e?.dDate,
-                openingDpd: e?.openingDpd,
-                currentDpd: e?.currentDpd,
-                ccReferred: e?.ccReferred,
-                lastEmiDate: e?.lastEmiDate,
-                frequency: e?.paymentFrequency?.dbValue,
-                ageing: e?.ageing,
-                dDay: e?.nextDueDay,
-                openPTP: e?.openPTP,
-                brokenPTP: e?.brokenPTP,
-                newAllocation: e?.newAllocation,
-                followUp: e?.isFollowup,
-                nbd: e?.assetClassificationNPA,
-                fullyPaid: e?.fullyPaid,
-                partiallyPaid: e?.partiallyPaid,
-                unpaidThisMonth: e?.unpaidForThisMonth,
-                lastTwoMonthNoMovement: e?.lastTwoMonthNoMovement,
-                lastThreeMonthNoMovement: e?.lastThreeMonthNoMovement,
-                supervisorVisitNeeded: e?.supervisorVisitNeeded,
-                preApprovedSettlementOffer: e?.isPresettlementApproved,
-                approvedSettlement: e?.isSettlementApproved,
-                legalInitiated: e?.legalInitiated,
-                nachActive: e?.nachStatus,
-                nonStarter: e?.nonStarter,
-                monthOnBook36: e?.thirtyPlusSixMonthOnBook,
-                aic: e?.aic,
-                legalCharges: e?.legalCharges,
-                cashHandlingCharges: e?.cashHandlingCharges,
-                vehicleReleaseCharges: e?.vehicleReleaseCharges,
-                chequeReturnCharges: e?.chequeReturnCharges,
-                accountType: e?.accountType,
-                totalOutstanding: e?.totalOutstanding,
-                thirtyPlusSixtyOnBooks: e?.thirtyPlusSixMonthOnBook,
-                assetClassificationNPA: e?.assetClassificationNPA,
-                forwardFlow: e?.forwardFlow,
-                rollBack: e?.rollBack,
-                normalised: e?.normalised,
-                stabilised: e?.stabilised,
-                vehicleRegNumber: e?.vehicleRegNumber,
-                lineOfBusiness: e?.lineOfBusiness,
-                contractStatus: e?.contractStatus,
-                clusterId: e?.clusterId,
-                customerEmail: e?.customerEmail,
-                customerName: e?.customerName,
-                repoStatus: e?.repoStatus,
-                totalOverdue: e?.totalOverdue,
-                contactAddressDBList: e?.contactAddressEntityList
-                        ?.map((e) => ContactAddressListDB(e.primaryBorrowerAddressId,
-                            primaryBorrowerAddressType:
-                                e.primaryBorrowerAddressType,
-                            addressLine1: e.addressLine1,
-                            addressLine2: e.addressLine2,
-                            addressLine3: e.addressLine3,
-                            state: e.state,
-                            city: e.city))
-                        .toList() ??
-                    [],
-                contactNumberDBList: e?.contactNumberEntityList
-                        ?.map((e) => ContactNumberListDB(e.id, primaryBorrowerContactNumberType: e.type, contactNumber: e.phoneNumber, invalidContactNumber: e.isContactNumberValid))
-                        .toList() ??
-                    [],
-                paymentHistoryDBList: e?.paymentHistoryItemEntityList?.map((e) => PaymentHistoryListDB(e.paymentId, paymentDate: e.paymentDate, amount: e.amount, receiptNo: e.receiptNo, paymentMode: e.paymentMode, mobileNo: e.mobileNo)).toList() ?? []))
-            .toList() ??
-        [];
+        .map((e) => AllocatedAccountDB(
+            e.firstName ?? "",
+            e.lastName ?? "",
+            e.amount ?? 0.0,
+            e.riskRating?.dbValue ?? "",
+            e.loanAccountNumber ?? "",
+            currentDate,
+            e.accountStatus?.dbValue ?? "",
+            middleName: e.middleName,
+            currentDemand: e.currentDemand,
+            dDate: e.dDate,
+            openingDpd: e.openingDpd,
+            currentDpd: e.currentDpd,
+            ccReferred: e.ccReferred,
+            lastEmiDate: e.lastEmiDate,
+            frequency: e.paymentFrequency?.dbValue,
+            ageing: e.ageing,
+            dDay: e.nextDueDay,
+            openPTP: e.openPTP,
+            brokenPTP: e.brokenPTP,
+            newAllocation: e.newAllocation,
+            followUp: e.isFollowup,
+            nbd: e.assetClassificationNPA,
+            fullyPaid: e.fullyPaid,
+            partiallyPaid: e.partiallyPaid,
+            unpaidThisMonth: e.unpaidForThisMonth,
+            lastTwoMonthNoMovement: e.lastTwoMonthNoMovement,
+            lastThreeMonthNoMovement: e.lastThreeMonthNoMovement,
+            supervisorVisitNeeded: e.supervisorVisitNeeded,
+            preApprovedSettlementOffer: e.isPresettlementApproved,
+            approvedSettlement: e.isSettlementApproved,
+            legalInitiated: e.legalInitiated,
+            nachActive: e.nachStatus,
+            nonStarter: e.nonStarter,
+            monthOnBook36: e.thirtyPlusSixMonthOnBook,
+            aic: e.aic,
+            legalCharges: e.legalCharges,
+            cashHandlingCharges: e.cashHandlingCharges,
+            vehicleReleaseCharges: e.vehicleReleaseCharges,
+            chequeReturnCharges: e.chequeReturnCharges,
+            accountType: e.accountType,
+            totalOutstanding: e.totalOutstanding,
+            thirtyPlusSixtyOnBooks: e.thirtyPlusSixMonthOnBook,
+            assetClassificationNPA: e.assetClassificationNPA,
+            forwardFlow: e.forwardFlow,
+            rollBack: e.rollBack,
+            normalised: e.normalised,
+            stabilised: e.stabilised,
+            vehicleRegNumber: e.vehicleRegNumber,
+            lineOfBusiness: e.lineOfBusiness,
+            contractStatus: e.contractStatus,
+            clusterId: e.clusterId,
+            customerEmail: e.customerEmail,
+            customerName: e.customerName,
+            repoStatus: e.repoStatus,
+            totalOverdue: e.totalOverdue,
+            contactAddressDBList: e.contactAddressEntityList
+                    ?.map((e) => ContactAddressListDB(e.primaryBorrowerAddressId,
+                        primaryBorrowerAddressType:
+                            e.primaryBorrowerAddressType,
+                        addressLine1: e.addressLine1,
+                        addressLine2: e.addressLine2,
+                        addressLine3: e.addressLine3,
+                        state: e.state,
+                        city: e.city))
+                    .toList() ??
+                [],
+            contactNumberDBList: e.contactNumberEntityList
+                    ?.map((e) => ContactNumberListDB(e.id, primaryBorrowerContactNumberType: e.type, contactNumber: e.phoneNumber, invalidContactNumber: e.isContactNumberValid))
+                    .toList() ??
+                [],
+            paymentHistoryDBList: e.paymentHistoryItemEntityList?.map((e) => PaymentHistoryListDB(e.paymentId, paymentDate: e.paymentDate, amount: e.amount, receiptNo: e.receiptNo, paymentMode: e.paymentMode, mobileNo: e.mobileNo)).toList() ?? []))
+        .toList();
   }
 
-  static List<AllocatedAccountOfflineEntity>? mapToEntity(
+  static List<AllocatedAccountOfflineEntity> mapToEntity(
       List<AllocatedAccountOfflineModel?>? models) {
-    return models?.map((e) {
-      CaseType? caseType = getAccountStatus(e?.accountStatus ?? "");
-      DateTime? dlDate = parseDateFromString(e?.disposalLossDate ?? "");
-      DateTime? bdDate = parseDateFromString(e?.badDebtDate ?? "");
-      DateTime? dueDate = parseDateFromString(e?.dueDate ?? "");
-      DateTime? lastEMIDate = parseDateFromString(e?.lastEMIDate ?? "");
+    var tempModels =
+        (models ?? []).whereType<AllocatedAccountOfflineModel>().toList();
+    return tempModels.map((e) {
+      CaseType? caseType = getAccountStatus(e.accountStatus ?? "");
+      DateTime? dlDate = parseDateFromString(e.disposalLossDate ?? "");
+      DateTime? bdDate = parseDateFromString(e.badDebtDate ?? "");
+      DateTime? dueDate = parseDateFromString(e.dueDate ?? "");
+      DateTime? lastEMIDate = parseDateFromString(e.lastEMIDate ?? "");
       // DateTime? allocationDate = parseDateFromString(e.allocationDate);
       // DateTime? lastRecieptDate = parseDateFromString(e.lastRecieptDate);
       // DateTime? ccReferredDate = parseDateFromString(e.ccReferredDate);
 
       return AllocatedAccountOfflineEntity(
-          firstName: e?.firstName,
-          middleName: e?.middleName,
-          lastName: e?.lastName,
-          loanAccountNumber: e?.loanAccountNumber,
+          firstName: e.firstName,
+          middleName: e.middleName,
+          lastName: e.lastName,
+          loanAccountNumber: e.loanAccountNumber,
           accountStatus: caseType,
           amount: (caseType == CaseType.DL)
-              ? e?.disposalLossAmount ?? 0.0
-              : e?.overdueDemand ?? 0.0,
-          currentDemand: e?.currentDemand,
-          riskRating: getRiskType(e?.riskRating),
+              ? e.disposalLossAmount ?? 0.0
+              : e.overdueDemand ?? 0.0,
+          currentDemand: e.currentDemand,
+          riskRating: getRiskType(e.riskRating),
           dDate: caseType == CaseType.DL
               ? dlDate
               : (caseType == CaseType.BD ? bdDate : dueDate),
-          openingDpd: int.tryParse(e?.openingDPD ?? ""),
-          currentDpd: int.tryParse(e?.currentDPD ?? ""),
+          openingDpd: int.tryParse(e.openingDPD ?? ""),
+          currentDpd: int.tryParse(e.currentDPD ?? ""),
           lastEmiDate: lastEMIDate,
-          openPTP: e?.openPTP,
-          brokenPTP: e?.brokenPTP,
-          assetClassificationNPA: e?.assetClassificationNPA,
-          fullyPaid: e?.fullyPaid,
-          partiallyPaid: e?.partiallyPaid,
-          unpaidForThisMonth: e?.unpaidForThisMonth,
-          nextDueDay: parseIntOrNull(e?.nextDueDay),
-          ageing: e?.ageing,
-          paymentFrequency: getPaymentFrequency(e?.paymentFrequency ?? ""),
-          nachStatus: e?.nachStatus,
-          nonStarter: e?.nonStarter,
-          supervisorVisitNeeded: e?.supervisorVisit,
-          isPresettlementApproved: e?.isPresettlementApproved,
-          isSettlementApproved: e?.isSettlementApproved,
-          ccReferred: e?.isCCReferred,
-          thirtyPlusSixMonthOnBook: e?.thirtyPlusSixOnBooks,
-          isFollowup: e?.isFollowup,
-          forwardFlow: e?.forwardFlow,
-          rollBack: e?.rollBack,
-          normalised: e?.normalised,
-          stabilised: e?.stabilised,
-          lastTwoMonthNoMovement: e?.lastTwoMonthNoMovement,
-          lastThreeMonthNoMovement: e?.lastThreeMonthNoMovement,
-          newAllocation: e?.newAllocation,
-          legalInitiated: e?.legalInitiated,
-          aic: e?.aic,
-          legalCharges: e?.legalCharges,
-          cashHandlingCharges: e?.cashHandlingCharges,
-          vehicleReleaseCharges: e?.vehicleReleaseCharges,
-          chequeReturnCharges: e?.chequeReturnCharges,
-          accountType: e?.accountType,
-          totalOutstanding: e?.totalOutstanding,
+          openPTP: e.openPTP,
+          brokenPTP: e.brokenPTP,
+          assetClassificationNPA: e.assetClassificationNPA,
+          fullyPaid: e.fullyPaid,
+          partiallyPaid: e.partiallyPaid,
+          unpaidForThisMonth: e.unpaidForThisMonth,
+          nextDueDay: parseIntOrNull(e.nextDueDay),
+          ageing: e.ageing,
+          paymentFrequency: getPaymentFrequency(e.paymentFrequency ?? ""),
+          nachStatus: e.nachStatus,
+          nonStarter: e.nonStarter,
+          supervisorVisitNeeded: e.supervisorVisit,
+          isPresettlementApproved: e.isPresettlementApproved,
+          isSettlementApproved: e.isSettlementApproved,
+          ccReferred: e.isCCReferred,
+          thirtyPlusSixMonthOnBook: e.thirtyPlusSixOnBooks,
+          isFollowup: e.isFollowup,
+          forwardFlow: e.forwardFlow,
+          rollBack: e.rollBack,
+          normalised: e.normalised,
+          stabilised: e.stabilised,
+          lastTwoMonthNoMovement: e.lastTwoMonthNoMovement,
+          lastThreeMonthNoMovement: e.lastThreeMonthNoMovement,
+          newAllocation: e.newAllocation,
+          legalInitiated: e.legalInitiated,
+          aic: e.aic,
+          legalCharges: e.legalCharges,
+          cashHandlingCharges: e.cashHandlingCharges,
+          vehicleReleaseCharges: e.vehicleReleaseCharges,
+          chequeReturnCharges: e.chequeReturnCharges,
+          accountType: e.accountType,
+          totalOutstanding: e.totalOutstanding,
           // fatherName: e.fatherName,
           // allocationDate: allocationDate,
           // lastRecieptDate: lastRecieptDate,
           // totalOutstanding: e.totalOutstanding,
           // ccReferredDate: ccReferredDate,
-          vehicleRegNumber: e?.vehicleRegNumber,
-          lineOfBusiness: e?.lineOfBusiness,
-          contractStatus: e?.contractStatus,
-          clusterId: e?.clusterId,
-          customerEmail: e?.customerEmail,
-          customerName: e?.customerName,
-          repoStatus: e?.repoStatus,
-          totalOverdue: e?.totalOverdue,
-          contactNumberEntityList: e?.contactNumberList
+          vehicleRegNumber: e.vehicleRegNumber,
+          lineOfBusiness: e.lineOfBusiness,
+          contractStatus: e.contractStatus,
+          clusterId: e.clusterId,
+          customerEmail: e.customerEmail,
+          customerName: e.customerName,
+          repoStatus: e.repoStatus,
+          totalOverdue: e.totalOverdue,
+          contactNumberEntityList: e.contactNumberList
               ?.map((e) => ContactNumberEntity(
                   id: e.primaryBorrowerContactNumberId,
                   type: e.primaryBorrowerContactNumberType,
                   phoneNumber: e.contactNumber,
                   isContactNumberValid: e.invalidContactNumber))
               .toList(),
-          contactAddressEntityList: e?.contactAddressList
+          contactAddressEntityList: e.contactAddressList
               ?.map((e) => ContactAddressEntity(
                   primaryBorrowerAddressId: e.primaryBorrowerAddressId,
                   primaryBorrowerAddressType: e.primaryBorrowerAddressType,
@@ -180,7 +181,7 @@ class AllocatedAccountOfflineEntityMapper {
                   state: e.state,
                   city: e.city))
               .toList(),
-          paymentHistoryItemEntityList: e?.paymentHistory
+          paymentHistoryItemEntityList: e.paymentHistory
               ?.map((e) => PaymentHistoryItemEntity(
                   paymentId: e.paymentId,
                   mobileNo: e.mobileNo,

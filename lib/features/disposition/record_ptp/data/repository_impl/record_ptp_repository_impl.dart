@@ -1,3 +1,4 @@
+import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/utils/common_utils.dart";
@@ -82,14 +83,16 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
     }
     var requestBody = recordPtpEntity.toJson();
     if (await networkInfo.isConnected() == false) {
-      return await recordPtpInOffline(recordPtpEntity: recordPtpEntity);
+      return recordPtpInOffline(recordPtpEntity: recordPtpEntity);
       // return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
       int? idempotentId;
+      var idempotentIdResponse = await _recordPtpMomApi
+          .createRecordPtpUniqueIdempotentId(requestType: "disposition");
       RecordPtpIdempotentIdResponseModel idempotentIdResponseModel =
-          await _recordPtpMomApi.createRecordPtpUniqueIdempotentId(
-              requestType: "disposition");
+          idempotentIdResponse.data;
+
       switch (checkResponseStatus(
           idempotentIdResponseModel.status?.toLowerCase() ?? "")) {
         case APIStatus.success:
@@ -99,19 +102,18 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
           return Result.failure(idempotentIdResponseModel.errorResponse);
       }
 
-      RecordPtpResponseModel response = await _recordPtpMomApi.recordPtp(
+      var httpResponse = await _recordPtpMomApi.recordPtp(
           idempotencyId: idempotentId, requestValues: requestBody);
-      switch (checkResponseStatus(response.status?.toLowerCase() ?? "")) {
+      RecordPtpResponseModel responseModel = httpResponse.data;
+      switch (checkResponseStatus(responseModel.status?.toLowerCase() ?? "")) {
         case APIStatus.success:
-          return Result.success(response);
+          return Result.success(responseModel);
         case APIStatus.failure:
-          if (response.status != "error") {
+          if (responseModel.status != NetworkConstants.error) {
+            // error from backend and ERROR from apigee
             return await recordPtpInOffline(recordPtpEntity: recordPtpEntity);
           }
-          List<String> messages = [];
-          messages.add(response.recordPtpMomResponseData?.message ?? "");
-          ErrorResponse errorResponse = ErrorResponse("", messages);
-          return Result.failure(errorResponse);
+          return Result.failure(responseModel.errorResponse);
       }
     } catch (e) {
       return Result.apiFailure(e);

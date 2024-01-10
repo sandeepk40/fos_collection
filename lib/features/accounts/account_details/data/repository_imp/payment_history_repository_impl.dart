@@ -25,13 +25,13 @@ class PaymentHistoryRepositoryImpl extends PaymentHistoryRepository {
 
   @override
   Future<Result<PaymentHistoryEntity>> fetchPaymentHistory(
-      {String? hpaNumber}) async {
+      {String? hpaNumber,String? agentBranchCode}) async {
     if (await networkInfo.isConnected() == false) {
       return Result.success(_fetchOfflinePaymentHistory(hpaNumber ?? ""));
     }
     try {
       PaymentHistoryResponseModel response = await _paymentHistoryApi
-          .fetchPaymentHistory(hpaNumber: hpaNumber ?? "");
+          .fetchPaymentHistory(hpaNumber: hpaNumber ?? "",agentBranchCode: agentBranchCode ?? "");
 
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:

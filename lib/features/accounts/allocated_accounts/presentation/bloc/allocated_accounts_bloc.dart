@@ -11,7 +11,6 @@ import "../../../../common/account/data/datasource/local/allocated_accounts_db_d
 import "../../../../common/account/data/datasource/remote/allocated_account_api.dart";
 import "../../../../common/account/data/datasource/remote/call_status_api.dart";
 import "../../../../common/account/data/datasource/remote/online_call_api.dart";
-import "../../../../common/account/data/model/online_call_model/online_call_response_model.dart";
 import "../../../../common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "../../../../common/account/data/repository_imp/call_status_repository_impl.dart";
 import "../../../../common/account/data/repository_imp/online_call_repository_impl.dart";
@@ -232,6 +231,9 @@ class AllocatedAccountsBloc
       if (filterList.isNotEmpty) filterMasterList = filterList;
     }
     AllocatedAccountsReqEntity reqEntity = AllocatedAccountsReqEntity();
+    if (event.hpaNumbers.isNotEmpty) {
+      reqEntity.searchText = event.hpaNumbers.toUpperCase();
+    }
     await _fetchAllocatedAccounts(emit, reqEntity);
 
     _updateFilterAndAllocatedAccountsData(

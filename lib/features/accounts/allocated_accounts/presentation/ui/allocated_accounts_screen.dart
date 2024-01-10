@@ -33,9 +33,10 @@ import "package:storage/storage.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 
 class AllocatedAccountsPage extends StatelessWidget {
-  const AllocatedAccountsPage({this.allocatedAccountsActions});
+  const AllocatedAccountsPage(
+      {this.allocatedAccountsActions, this.hpaNumbers = ""});
   final AllocatedAccountsActions? allocatedAccountsActions;
-
+  final String hpaNumbers;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -49,8 +50,9 @@ class AllocatedAccountsPage extends StatelessWidget {
 }
 
 class AllocatedAccountsView extends StatefulWidget {
-  AllocatedAccountsView({this.allocatedAccountsActions});
+  AllocatedAccountsView({this.allocatedAccountsActions, this.hpaNumbers = ""});
   final AllocatedAccountsActions? allocatedAccountsActions;
+  final String hpaNumbers;
   @override
   State<AllocatedAccountsView> createState() => _AllocatedAccountsViewState();
 }
@@ -62,7 +64,9 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
   @override
   void initState() {
     super.initState();
-    context.read<AllocatedAccountsBloc>().add(GetAllocatedAccountsEvent());
+    context
+        .read<AllocatedAccountsBloc>()
+        .add(GetAllocatedAccountsEvent(hpaNumbers: widget.hpaNumbers));
     _scrollController.addListener(_loadMoreData);
   }
 
@@ -140,7 +144,8 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
         }
         timerService?.startTimer(() => _timerCallBack(state.callId),
             AllocatedAccountsConstants.kFrequencyForPeriodicCall);
-        _showCallInProgress(context.allocatedAccountLocalization.callInProgressText);
+        _showCallInProgress(
+            context.allocatedAccountLocalization.callInProgressText);
       } else if (state.status == AllocatedAccountsStatus.callInProgress) {
         // if (timerService != null &&
         //     !(timerService?.isActiveTimerStatus() ?? false)) {
@@ -208,7 +213,11 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                     ),
               kebabMenuButton(
                   key: GlobalKey(),
-                  popList: [context.collectionCommonLocalization.raiseATicketText, context.allocatedAccountLocalization.addContactNumberText, context.allocatedAccountLocalization.addAddressText],
+                  popList: [
+                    context.collectionCommonLocalization.raiseATicketText,
+                    context.allocatedAccountLocalization.addContactNumberText,
+                    context.allocatedAccountLocalization.addAddressText
+                  ],
                   onItemSelected: (onItemSelected) {
                     switch (onItemSelected) {
                       case 0:

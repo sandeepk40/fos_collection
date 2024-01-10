@@ -564,6 +564,16 @@ const String kChequeDdDueDayErrorMessage =
     'Since Cheques/DDs were not deposited within ${PtpConfig.chequeDdDueDayMaxLimit} days, the "Collect Payment" functionality is blocked.';
 const String kDueDayErrorMessage =
     'Since Cash/Cheque/DD was not deposited within ${PtpConfig.cashDueDayMaxLimit} days, the "Collect Payment" functionality is blocked.';
+const String kNotification = "Notifications";
+const String kNewAllocatedAccountCaseNotificationHeader = "New cases have been allocated to you.";
+const String kNewCCCaseNotificationHeader = "Call Center has referred cases to you.";
+const String kNewAllocatedAccountCaseNotificationBody = " new cases have been allocated to you.";
+const String kCCNotificationBodyPrefix = "Call Center has referred ";
+const String kCCNotificationBodySuffix = " new cases to you that require your action.";
+const String kAllocatedAccountsNotificationType = "allocationuser";
+const String kCCReferredNotificationType = "ccreferred";
+const String kTimeFormat24Hours = "HH:mm";
+const String kDateTimeFormat24HourMonthInName = "dd MMM, HH:mm";
 const String kUserDataStorageFailure = "UserDataStorageFailure";
 
 const String kState = "STATE ";

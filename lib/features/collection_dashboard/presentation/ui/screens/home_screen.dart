@@ -8,6 +8,7 @@ import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
+import "../../../../notifications/presentation/ui/notification_listing_screen.dart";
 import "home_screen_search.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";
@@ -90,11 +91,17 @@ class _HomeScreenViewState extends State<HomeScreenView> {
           isOnline: state.isNetworkStatus,
           userLoggedInName: _getUserFirstName(state.userInfoEntity?.name ?? loggedInUserName ?? ""),
           hasBellIcon: true,
+          notificationCount: state.notificationCount??0,
           toggleVisibility:
               state.userInfoEntity?.userRole != UserRole.collections,
           selectedToggle: [false, true],
           onPressed: widget.onToggleButtonTapped,
-          onBellIconClick: () {},
+          onBellIconClick: () {
+            collectionGlobalNavigatorKey.currentState
+                ?.push(MaterialPageRoute(builder: (context) {
+              return NotificationListingScreen();
+            }));
+          },
         ),
         body: getHomeScreenWidget(state),
       );

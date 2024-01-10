@@ -79,4 +79,6 @@ class AllocatedAccountsBlocConstants {
 class DateFormater {
   static const String ddMMyyyy = "dd/MM/yyyy";
   static const String dMMyyyy = "d/MM/yyyy";
+  static const String yyyyMMdd = "yyyy-MM-dd";
+  static const String ddMMMyyyy = "dd MMM yyyy";
 }

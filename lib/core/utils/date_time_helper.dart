@@ -2,6 +2,7 @@ import "package:flutter/material.dart";
 import "package:intl/intl.dart";
 
 import "../constants/app_constants.dart";
+import "../extensions/date_time_extensions.dart";
 
 class DateTimeHelper {
   static const String dateFormat_ddMMMyyyy = "dd MMM yyyy";
@@ -118,11 +119,10 @@ class DateTimeHelper {
   }
 
   static bool checkDateWithinDays(String date, int days,
-      {String dateFormat = "yyyy-MM-dd"}) {
-    if(date.isNotEmpty){
-      DateTime currentDate = DateTime.now();
+      {String dateFormat = DateFormater.yyyyMMdd}) {
+    if (date.isNotEmpty) {
       DateTime requestedDate = DateFormat(dateFormat).parse(date);
-      if ((currentDate.difference(requestedDate).inHours / 24).round() <= days) {
+      if (requestedDate.numberOfDaysFromCurrentDate() <= days) {
         return true;
       }
     }
@@ -130,8 +130,8 @@ class DateTimeHelper {
   }
 
   static String changeDateFormatPaymentHistory(String inputDate) {
-    final inputFormat = DateFormat("yyyy-MM-dd");
-    final outputFormat = DateFormat("dd MMM yyyy");
+    final inputFormat = DateFormat(DateFormater.yyyyMMdd);
+    final outputFormat = DateFormat(DateFormater.ddMMMyyyy);
     final parsedDate = inputFormat.parse(inputDate);
     final formattedDate = outputFormat.format(parsedDate);
     return formattedDate;

@@ -20,51 +20,38 @@ void main() {
     TestWidgetsFlutterBinding.ensureInitialized();
     WidgetsFlutterBinding.ensureInitialized();
     registerFallbackValue(FakeRoute());
-    mockNavigatorObserver = MockNavigatorObserver();
   });
 
   testWidgets("Payment Screen Intial State", (WidgetTester tester) async {
+    mockNavigatorObserver = MockNavigatorObserver();
+
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: mockNavigatorObserver,
       childWidget: PaymentScreen(
         allocatedAccountEntity: allocatedAccountEntity,
-      ),
-      mockObserver: mockNavigatorObserver,
-    );
-
-    await tester.pumpWidget(
-      MaterialApp(
-        home: widget,
-        navigatorObservers: [mockNavigatorObserver],
       ),
     );
 
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
-    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    await tester.pump();
     expect(find.byKey(PaymentScreenWidgetKeys.scaffold), findsWidgets);
-
-    final cardKey = find.byKey(PaymentScreenWidgetKeys.accountCardKey).first;
-    expect(cardKey, findsOneWidget);
-    //tap on card
-    await tester.tap(cardKey);
-    await tester.pumpAndSettle();
-    verify(() => mockNavigatorObserver.didPush(any(), any()));
   });
 
   testWidgets("Tap On Allocated Account Card", (WidgetTester tester) async {
+    mockNavigatorObserver = MockNavigatorObserver();
+
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: mockNavigatorObserver,
       childWidget: PaymentScreen(
         allocatedAccountEntity: allocatedAccountEntity,
       ),
-      mockObserver: mockNavigatorObserver,
     );
 
-    await tester.pumpWidget(
-      MaterialApp(
-        home: widget,
-        navigatorObservers: [mockNavigatorObserver],
-      ),
-    );
+    await tester.pumpWidget(MaterialApp(
+      home: widget,
+      navigatorObservers: [mockNavigatorObserver],
+    ));
 
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
@@ -79,19 +66,19 @@ void main() {
   });
 
   testWidgets("Tap Send Payment", (WidgetTester tester) async {
+    mockNavigatorObserver = MockNavigatorObserver();
+
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: mockNavigatorObserver,
       childWidget: PaymentScreen(
         allocatedAccountEntity: allocatedAccountEntity,
       ),
-      mockObserver: mockNavigatorObserver,
     );
 
-    await tester.pumpWidget(
-      MaterialApp(
-        home: widget,
-        navigatorObservers: [mockNavigatorObserver],
-      ),
-    );
+    await tester.pumpWidget(MaterialApp(
+      home: widget,
+      navigatorObservers: [mockNavigatorObserver],
+    ));
 
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
@@ -107,19 +94,18 @@ void main() {
   });
 
   testWidgets("Tap Collect Payment", (WidgetTester tester) async {
+    mockNavigatorObserver = MockNavigatorObserver();
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: mockNavigatorObserver,
       childWidget: PaymentScreen(
         allocatedAccountEntity: allocatedAccountEntity,
       ),
-      mockObserver: mockNavigatorObserver,
     );
 
-    await tester.pumpWidget(
-      MaterialApp(
-        home: widget,
-        navigatorObservers: [mockNavigatorObserver],
-      ),
-    );
+    await tester.pumpWidget(MaterialApp(
+      home: widget,
+      navigatorObservers: [mockNavigatorObserver],
+    ));
 
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
@@ -131,8 +117,8 @@ void main() {
     //tap on send Collect Payment Button
     await tester.tap(collectPaymentButton);
     await tester.pumpAndSettle();
-    verify(() => mockNavigatorObserver.didPush(, any()));
-
+    verify(() => mockNavigatorObserver.didPush(any(), any()))
+        .called(1);
+    expect(find.byType(Scaffold), findsOneWidget);
   });
-
 }

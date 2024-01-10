@@ -7,6 +7,9 @@ import "package:golden_toolkit/golden_toolkit.dart";
 import "package:mocktail/mocktail.dart";
 
 class FakeRoute extends Fake implements Route {}
+
+final recordPtpScreen = MaterialPageRoute(builder: (_) => Scaffold());
+
 class MockNavigatorObserver extends Mock implements NavigatorObserver {}
 class MockNavigatorObserver1 extends Mock implements NavigatorObserver {
   @override

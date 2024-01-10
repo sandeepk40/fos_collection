@@ -4,6 +4,7 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
+import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/extensions/enum_extensions.dart";
 import "package:fos_collection/core/utils/common_utils.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/allocated_accounts_constants.dart";
@@ -16,6 +17,7 @@ import "package:mocktail/mocktail.dart";
 import "package:mocktail/mocktail.dart" as mocktail;
 
 import "../common/testable_widget_wrapper.dart";
+import "mock_data/mock_home_screen_search_data_source.dart";
 
 class HomeScreenSearchBlocMock
     extends bloc_test.MockBloc<HomeScreenEvent, HomeScreenCompletedState>
@@ -24,19 +26,26 @@ class HomeScreenSearchBlocMock
 class MockBuildContext extends Mock implements BuildContext {}
 
 void main() {
-  Widget makeTestableWidget({required Widget child, required HomeScreenBloc bloc}) {
+  Widget makeTestableWidget({
+    required Widget child,
+    required HomeScreenBloc bloc,
+    MockNavigatorObserver? navigatorObserver,
+  }) {
     return BlocProvider<HomeScreenBloc>(
       create: (context) => bloc,
       child: TestableWidgetWrapper(
+        mockObserver: navigatorObserver ?? MockNavigatorObserver(),
         childWidget: child,
       ),
     );
   }
 
   late MockBuildContext mockBuildContext;
+  late MockHomeScreenSearchActions mockActions;
 
   setUp(() {
     mockBuildContext = MockBuildContext();
+    mockActions = MockHomeScreenSearchActions();
   });
 
   testWidgets("renders HomeScreenSearch Initial State",
@@ -63,26 +72,28 @@ void main() {
   });
 
   testWidgets("renders HomeScreenSearch AppBar OnClick State",
-          (WidgetTester tester) async {
-        final page = HomeScreenSearch();
-        final bloc = HomeScreenSearchBlocMock();
-        try {
-          // arrange
-          mocktail.when(() => bloc.state).thenReturn(
-              HomeScreenCompletedState(status: HomeScreenStatus.initial));
-          //act
-          await tester.pumpWidget(makeTestableWidget(
-            child: page,
-            bloc: bloc,
-          ));
-        } catch (e) {
-          debugPrint(e.toString());
-        }
-        // assert
-        expect(
-            find.byKey(const Key("k_home_screen_search_scaffold")), findsOneWidget);
-        expect(
-            find.byKey(const Key("k_home_screen_search_initial")), findsOneWidget);
+      (WidgetTester tester) async {
+    final page = HomeScreenSearch(
+      actions: mockActions,
+    );
+    final bloc = HomeScreenSearchBlocMock();
+    try {
+      // arrange
+      mocktail.when(() => bloc.state).thenReturn(
+          HomeScreenCompletedState(status: HomeScreenStatus.initial));
+      //act
+      await tester.pumpWidget(makeTestableWidget(
+        child: page,
+        bloc: bloc,
+      ));
+    } catch (e) {
+      debugPrint(e.toString());
+    }
+    // assert
+    expect(
+        find.byKey(const Key("k_home_screen_search_scaffold")), findsOneWidget);
+    expect(
+        find.byKey(const Key("k_home_screen_search_initial")), findsOneWidget);
 
     await tester.tap(find.byType(IconButton).first);
     await tester.pumpAndSettle();
@@ -90,7 +101,9 @@ void main() {
 
   testWidgets("renders HomeScreenSearch Loading State",
       (WidgetTester tester) async {
-    final page = HomeScreenSearch();
+    final page = HomeScreenSearch(
+      actions: mockActions,
+    );
     final bloc = HomeScreenSearchBlocMock();
     try {
       // arrange
@@ -116,7 +129,9 @@ void main() {
 
   testWidgets("renders HomeScreenSearch NoData State",
       (WidgetTester tester) async {
-    final page = HomeScreenSearch();
+    final page = HomeScreenSearch(
+      actions: mockActions,
+    );
     final bloc = HomeScreenSearchBlocMock();
     try {
       // arrange
@@ -139,7 +154,9 @@ void main() {
 
   testWidgets("renders HomeScreenSearch Data State",
       (WidgetTester tester) async {
-    final page = HomeScreenSearch();
+    final page = HomeScreenSearch(
+      actions: mockActions,
+    );
     final bloc = HomeScreenSearchBlocMock();
     try {
       // arrange
@@ -148,22 +165,21 @@ void main() {
             isSearched: true,
             listAccounts: [
               AllocatedAccountEntity(
-                accountName: "Balram",
-                loanAccountNumber: "LOREM123456354",
-                amount: "10000",
-                dDate: "23 Sep 2023",
-                caseType: CaseType.PD,
-                ccReferred: true,
-                openingDPD: "10",
-                currentDPD: "20",
-                riskRatingColor: CommonUtils.getRiskType(
-                        AllocatedAccountsConstants.kVeryLowRisk)
-                    .riskTypeColor,
-                riskRatingText: CommonUtils.getRiskType(
-                        AllocatedAccountsConstants.kVeryLowRisk)
-                    .riskTypeText,
-                allocatedUser: false
-              )
+                  accountName: "Balram",
+                  loanAccountNumber: "LOREM123456354",
+                  amount: "10000",
+                  dDate: "23 Sep 2023",
+                  caseType: CaseType.PD,
+                  ccReferred: true,
+                  openingDPD: "10",
+                  currentDPD: "20",
+                  riskRatingColor: CommonUtils.getRiskType(
+                          AllocatedAccountsConstants.kVeryLowRisk)
+                      .riskTypeColor,
+                  riskRatingText: CommonUtils.getRiskType(
+                          AllocatedAccountsConstants.kVeryLowRisk)
+                      .riskTypeText,
+                  allocatedUser: false)
             ],
           ));
       //act
@@ -189,12 +205,14 @@ void main() {
   });
 
   testWidgets("renders HomeScreenSearch Popup RecordPTP/MOM Button Tap State",
-          (WidgetTester tester) async {
-        final page = HomeScreenSearch();
-        final bloc = HomeScreenSearchBlocMock();
-        try {
-          // arrange
-          mocktail.when(() => bloc.state).thenReturn(HomeScreenCompletedState(
+      (WidgetTester tester) async {
+    final page = HomeScreenSearch(
+      actions: mockActions,
+    );
+    final bloc = HomeScreenSearchBlocMock();
+    try {
+      // arrange
+      mocktail.when(() => bloc.state).thenReturn(HomeScreenCompletedState(
             searchText: "123456",
             isSearched: true,
             listAccounts: [
@@ -208,49 +226,48 @@ void main() {
                   openingDPD: "10",
                   currentDPD: "20",
                   riskRatingColor: CommonUtils.getRiskType(
-                      AllocatedAccountsConstants.kVeryLowRisk)
+                          AllocatedAccountsConstants.kVeryLowRisk)
                       .riskTypeColor,
                   riskRatingText: CommonUtils.getRiskType(
-                      AllocatedAccountsConstants.kVeryLowRisk)
+                          AllocatedAccountsConstants.kVeryLowRisk)
                       .riskTypeText,
                   allocatedUser: false)
             ],
           ));
-          //act
-          await tester.pumpWidget(makeTestableWidget(
-            child: page,
-            bloc: bloc,
-          ));
-        } catch (e) {
-          debugPrint(e.toString());
-        }
-        // assert
-        expect(
-            find.byKey(const Key("k_home_screen_search_scaffold")), findsOneWidget);
-        expect(find.byKey(const Key("k_home_screen_search_count_text")),
-            findsOneWidget);
-        expect(find.byKey(const Key("k_home_screen_search_accountList")),
-            findsOneWidget);
-        expect(find.byKey(const Key("k_home_screen_search_account_card")),
-            findsOneWidget);
-        await tester.tap(find.byType(AllocatedAccountCard));
-        await tester.pumpAndSettle();
-        expect(find.byKey(const Key("k_DialogBoxWidget_UserType")),
-            findsOneWidget);
+      //act
+      await tester.pumpWidget(makeTestableWidget(
+        child: page,
+        bloc: bloc,
+      ));
+    } catch (e) {
+      debugPrint(e.toString());
+    }
+    // assert
+    expect(
+        find.byKey(const Key("k_home_screen_search_scaffold")), findsOneWidget);
+    expect(find.byKey(const Key("k_home_screen_search_count_text")),
+        findsOneWidget);
+    expect(find.byKey(const Key("k_home_screen_search_accountList")),
+        findsOneWidget);
+    expect(find.byKey(const Key("k_home_screen_search_account_card")),
+        findsOneWidget);
+    await tester.tap(find.byType(AllocatedAccountCard));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key("k_DialogBoxWidget_UserType")), findsOneWidget);
 
-        await tester.tap(find.byType(OutlinedButtonWidget));
-        await tester.pumpAndSettle();
-
-      });
-
+    await tester.tap(find.text(kRecordPtpMom).first);
+    await tester.pumpAndSettle();
+  });
 
   testWidgets("renders HomeScreenSearch Popup Payment Button Tap State",
-          (WidgetTester tester) async {
-        final page = HomeScreenSearch();
-        final bloc = HomeScreenSearchBlocMock();
-        try {
-          // arrange
-          mocktail.when(() => bloc.state).thenReturn(HomeScreenCompletedState(
+      (WidgetTester tester) async {
+    final page = HomeScreenSearch(
+      actions: mockActions,
+    );
+    final bloc = HomeScreenSearchBlocMock();
+    try {
+      // arrange
+      mocktail.when(() => bloc.state).thenReturn(HomeScreenCompletedState(
             searchText: "123456",
             isSearched: true,
             listAccounts: [
@@ -272,30 +289,28 @@ void main() {
                   allocatedUser: false)
             ],
           ));
-          //act
-          await tester.pumpWidget(makeTestableWidget(
-            child: page,
-            bloc: bloc,
-          ));
-        } catch (e) {
-          debugPrint(e.toString());
-        }
-        // assert
-        expect(
-            find.byKey(const Key("k_home_screen_search_scaffold")), findsOneWidget);
-        expect(find.byKey(const Key("k_home_screen_search_count_text")),
-            findsOneWidget);
-        expect(find.byKey(const Key("k_home_screen_search_accountList")),
-            findsOneWidget);
-        expect(find.byKey(const Key("k_home_screen_search_account_card")),
-            findsOneWidget);
-        await tester.tap(find.byType(AllocatedAccountCard));
-        await tester.pumpAndSettle();
-        expect(find.byKey(const Key("k_DialogBoxWidget_UserType")),
-            findsOneWidget);
+      //act
+      await tester.pumpWidget(makeTestableWidget(
+        child: page,
+        bloc: bloc,
+      ));
+    } catch (e) {
+      debugPrint(e.toString());
+    }
+    // assert
+    expect(
+        find.byKey(const Key("k_home_screen_search_scaffold")), findsOneWidget);
+    expect(find.byKey(const Key("k_home_screen_search_count_text")),
+        findsOneWidget);
+    expect(find.byKey(const Key("k_home_screen_search_accountList")),
+        findsOneWidget);
+    expect(find.byKey(const Key("k_home_screen_search_account_card")),
+        findsOneWidget);
+    await tester.tap(find.byType(AllocatedAccountCard));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key("k_DialogBoxWidget_UserType")), findsOneWidget);
 
-        await tester.tap(find.byType(FilledButtonWidget));
-        await tester.pumpAndSettle();
-
-      });
+    await tester.tap(find.text(kPayment).first);
+    await tester.pumpAndSettle();
+  });
 }

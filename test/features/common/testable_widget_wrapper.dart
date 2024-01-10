@@ -16,6 +16,7 @@ final raiseATicketScreen = MaterialPageRoute(builder: (_) => Container());
 final viewPayInSlipScreen = MaterialPageRoute(builder: (_) => Container());
 final bankBranchDepositionScreen =
     MaterialPageRoute(builder: (_) => Container());
+final recordPtpScreen = MaterialPageRoute(builder: (_) => Container());
 
 class TestableWidgetWrapper extends StatelessWidget {
   TestableWidgetWrapper(

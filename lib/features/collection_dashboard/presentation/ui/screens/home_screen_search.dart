@@ -23,9 +23,13 @@ import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dar
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../bloc/home/home_screen_bloc.dart";
+import "home_screen_search_actions.dart";
 
 class HomeScreenSearch extends StatelessWidget {
-  const HomeScreenSearch({super.key});
+  HomeScreenSearch({super.key, HomeScreenSearchActions? actions}) {
+    homeScreenSearchActions = actions ?? HomeScreenSearchActions();
+  }
+  HomeScreenSearchActions? homeScreenSearchActions;
 
   @override
   Widget build(BuildContext context) {
@@ -36,17 +40,14 @@ class HomeScreenSearch extends StatelessWidget {
           centerTitle: false,
           automaticallyImplyLeading: false,
           trailingIcons: <Widget>[
-            kebabMenuButton(key: GlobalKey(),
+            kebabMenuButton(
+                key: GlobalKey(),
                 popList: [kRaiseATicket],
                 onItemSelected: (onItemSelected) {
                   switch (onItemSelected) {
                     case 0:
                       {
-                        collectionGlobalNavigatorKey.currentState?.push(
-                            MaterialPageRoute(
-                                builder: (context) {
-                                  return RaiseATicketScreen();
-                                }));
+                        homeScreenSearchActions?.onHelpDeskKebabMenuTap();
                       }
                   }
                 }),
@@ -108,9 +109,11 @@ class HomeScreenSearch extends StatelessWidget {
                       ),
                     )),
                 AccountsListSearchWidget(
-                    accountListKey:
-                        const ValueKey("k_home_screen_search_accountList"),
-                    listAccounts: state.listAccounts)
+                  accountListKey:
+                      const ValueKey("k_home_screen_search_accountList"),
+                  listAccounts: state.listAccounts,
+                  actions: homeScreenSearchActions,
+                )
               ],
             );
           } else {
@@ -139,8 +142,9 @@ class HomeScreenSearch extends StatelessWidget {
 class AccountsListSearchWidget extends StatelessWidget {
   final List<AllocatedAccountEntity> listAccounts;
   final Key? accountListKey;
-  const AccountsListSearchWidget(
-      {required this.listAccounts, this.accountListKey});
+  HomeScreenSearchActions? actions;
+  AccountsListSearchWidget(
+      {required this.listAccounts, this.accountListKey, this.actions});
 
   @override
   Widget build(BuildContext context) {
@@ -200,31 +204,10 @@ class AccountsListSearchWidget extends StatelessWidget {
           primaryButtonTitle: kRecordPtpMom,
           secondaryButtonTitle: kPayment,
           onPrimaryButtonClick: () {
-            Navigator.pop(context);
-            collectionGlobalNavigatorKey.currentState
-                ?.push(MaterialPageRoute(builder: (context) {
-              return BlocProvider(
-                create: (context) => RecordPtpBloc()
-                  ..add(GetAllocatedAccountEvent(
-                      hpaNumber: hpaNumber, isAllocatedUser: false)),
-                child: RecordPtpScreen(),
-              );
-            }));
+            actions?.onRecordPTPAndMOMButtonTap(context, hpaNumber);
           },
           onSecondaryButtonClick: () {
-            Navigator.pop(context);
-            collectionGlobalNavigatorKey.currentState
-                ?.push(MaterialPageRoute(builder: (context) {
-              return BlocProvider(
-                create: (context) => RecordPtpBloc()
-                  ..add(GetAllocatedAccountEvent(
-                      hpaNumber: hpaNumber,
-                      isAllocatedUser: false,
-                      isSendPaymentLinkStatus: false,
-                      isCollectPaymentStatus: true)),
-                child: RecordPtpScreen(),
-              );
-            }));
+            actions?.onPaymentButtonTap(context, hpaNumber);
           },
           isCloseButtonVisible: true,
           onCloseButtonClick: () {

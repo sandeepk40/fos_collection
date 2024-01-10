@@ -10,6 +10,7 @@ ResendReceiptResponseModel _$ResendReceiptResponseModelFromJson(
         Map<String, dynamic> json) =>
     ResendReceiptResponseModel(
       status: json['status'] as String? ?? '',
+      errorCode: json['errorCode'] as String? ?? '',
       errorResponse: json['errorResponse'] == null
           ? null
           : ErrorResponse.fromJson(
@@ -20,5 +21,6 @@ Map<String, dynamic> _$ResendReceiptResponseModelToJson(
         ResendReceiptResponseModel instance) =>
     <String, dynamic>{
       'status': instance.status,
+      'errorCode': instance.errorCode,
       'errorResponse': instance.errorResponse,
     };

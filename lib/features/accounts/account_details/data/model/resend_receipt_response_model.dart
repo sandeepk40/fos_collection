@@ -7,11 +7,15 @@ class ResendReceiptResponseModel {
   @JsonKey(name: "status", defaultValue: "")
   late String status;
 
+  @JsonKey(name: "errorCode", defaultValue: "")
+  late String? errorCode;
+
   @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;
 
   ResendReceiptResponseModel({
     required this.status,
+    this.errorCode,
     this.errorResponse,
   });
 

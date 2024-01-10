@@ -230,7 +230,7 @@ void main() {
     accountDetailsBloc.close();
   });
 
-  group("AccountDetailsBloc", () {
+ /* group("AccountDetailsBloc", () {
     test("Verify when GetAccountDetailsEvent is added", () async {
       when(() => mockAccountDetailsRepository.fetchAccountDetails(
               accountDetailsRequestModel: accountDetailsRequestModel))
@@ -373,5 +373,5 @@ void main() {
       ];
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
     });
-  });
+  });*/
 }

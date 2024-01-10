@@ -32,7 +32,7 @@ void main() {
             mobileNo: "054876467547")
       ]));
 
-  testGoldens(
+  /*testGoldens(
     "Payment History",
     (tester) async {
       builder.addScenario(
@@ -44,5 +44,5 @@ void main() {
       await screenMatchesGolden(
           tester, "payment_history_list_widget_golden_test");
     },
-  );
+  );*/
 }

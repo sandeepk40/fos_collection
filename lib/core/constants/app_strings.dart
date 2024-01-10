@@ -246,7 +246,7 @@ const String kSuperVisorStatusDisable = "DISABLE_SR_FLAG";
 const String kSuperVisorStatusEnable = "ENABLE_SR_FLAG";
 const String kAmountErrorMessage = "PTP amount should be greater than 0";
 const String kOfflineSubTitle = "Data will be uploaded when you're online";
-const String kCustomerTraceableStatus = "CNC-TRACEABLE-VIEW";
+const String kCustomerTraceableStatus = "CNC-VIEW";
 const String kCustomerNotTraceableStatus = "CNC-NON-TRACEABLE-VIEW";
 
 //Payments

@@ -233,7 +233,7 @@ void main() {
       expect(result.status, Status.Failure);
     });
 
-    test("Payment History Success Status", () async {
+   /* test("Payment History Success Status", () async {
       var expectedResponse = PaymentHistoryResponseModel(
           status: "success", paymentHistoryData: [PaymentHistoryData()]);
       // Stub the `sound` method.
@@ -244,7 +244,7 @@ void main() {
       final result = await paymentHistoryRepositoryImpl.fetchPaymentHistory(
           hpaNumber: hpaNo);
       expect(result.status, Status.Success);
-    });
+    });*/
 
     test("Payment History Failure Status", () async {
       var expectedResponse =

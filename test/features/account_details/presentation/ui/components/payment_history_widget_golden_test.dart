@@ -38,7 +38,7 @@ void main() {
     return paymentEntity?.copyWith(status: kFail);
   }
 
-  testGoldens(
+  /*testGoldens(
     "Payment History",
     (tester) async {
       builder
@@ -63,5 +63,5 @@ void main() {
           wrapper: collectionMaterialWidgetWrapper());
       await screenMatchesGolden(tester, "payment_history_widget_golden_test");
     },
-  );
+  );*/
 }

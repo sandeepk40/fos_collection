@@ -1,6 +1,8 @@
+// Common
 import "../../features/common/ptp_disposition_constants.dart";
 
 const String kLacs = "lacs";
+
 //Account Details constants
 const String kCall = "Call";
 const String kBoth = "Both";
@@ -562,6 +564,7 @@ const String kChequeDdDueDayErrorMessage =
     'Since Cheques/DDs were not deposited within ${PtpConfig.chequeDdDueDayMaxLimit} days, the "Collect Payment" functionality is blocked.';
 const String kDueDayErrorMessage =
     'Since Cash/Cheque/DD was not deposited within ${PtpConfig.cashDueDayMaxLimit} days, the "Collect Payment" functionality is blocked.';
+const String kUserDataStorageFailure = "UserDataStorageFailure";
 
 const String kState = "STATE ";
 const String kContractNo = "CONTRACT # ";

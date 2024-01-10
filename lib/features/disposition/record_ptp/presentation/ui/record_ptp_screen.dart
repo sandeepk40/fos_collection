@@ -136,15 +136,6 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                   isCloseButtonVisible: true,
                   onCloseButtonClick: () {
                     Navigator.pop(context);
-                    //TODO: ask about bottom navigation
-                    collectionGlobalNavigatorKey.currentState
-                        ?.push(MaterialPageRoute(builder: (context) {
-                      return BlocProvider(
-                        create: (context) => DepositionBloc()
-                          ..add(GetDepositionUnBatchedPaymentsEvent()),
-                        child: UnBatchedDepositionScreen(),
-                      );
-                    }));
                   },
                   onPrimaryButtonClick: () {
                     Navigator.pop(context);

@@ -2,8 +2,8 @@ import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 
 import "../../../../../core/constants/app_constants.dart";
-import '../../../../../core/utils/file_handler/file_handler.dart';
-import "../../../../../network/network_service.dart";
+import "../../../../../core/utils/file_handler/file_handler.dart";
+import "../../../../common/services/domain/repository/common_service_repository.dart";
 import "../../../../disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "../../../../disposition/record_ptp/data/model/record_ptp_idempotent_res_model.dart";
 import "../../../../disposition/record_ptp/data/model/record_ptp_response_model.dart";
@@ -13,19 +13,20 @@ import "../models/record_ptp_request_mapper.dart";
 import "../../domain/repository/outbound_sync_event.dart";
 
 class PtpOutboundSyncEventImpl implements PtpOutboundSyncEvent {
+  late CommonServiceRepository commonServiceRepository;
   late RecordPtpApi recordPtpApi;
   late OutboundSyncEventDBSource dbSource;
   late FileHandler fileHandler;
 
   PtpOutboundSyncEventImpl({
     required this.recordPtpApi,
+    required this.commonServiceRepository,
     required this.dbSource,
     required this.fileHandler,
   });
 
   @override
   Future<bool> execute({required String id}) async {
-    // await Future.delayed(const Duration(seconds: 5));
     var dbModel = dbSource.getPtpRecord(id: id);
     if (dbModel != null) {
       // Execute api
@@ -48,7 +49,7 @@ class PtpOutboundSyncEventImpl implements PtpOutboundSyncEvent {
         );
         return true;
       } else if (result is Fail) {
-        if (result.errorCode == "error") {
+        if (result.errorCode == NetworkConstants.error) {
           // should be "error", not "interceptor error" or "ERROR"
           await dbSource.updateSyncEvent(
             id: id,
@@ -63,15 +64,20 @@ class PtpOutboundSyncEventImpl implements PtpOutboundSyncEvent {
 
   Future<Result<int?>> _idempotentIdRequest() async {
     try {
-      RecordPtpIdempotentIdResponseModel idempotentIdResponseModel =
-          await recordPtpApi.createRecordPtpUniqueIdempotentId(
-              requestType: "disposition");
-      switch (checkResponseStatus(
-          idempotentIdResponseModel.status?.toLowerCase() ?? "")) {
+      var httpResponse = await recordPtpApi.createRecordPtpUniqueIdempotentId(
+          requestType: "disposition");
+      RecordPtpIdempotentIdResponseModel responseModel = httpResponse.data;
+
+      switch (checkResponseStatus(responseModel.status?.toLowerCase() ?? "")) {
         case APIStatus.success:
-          return Result.success(idempotentIdResponseModel.data?.idempotenetId);
+          return Result.success(responseModel.data?.idempotenetId);
         case APIStatus.failure:
-          return Result.failure(idempotentIdResponseModel.errorResponse);
+          if (responseModel.status?.toLowerCase() == NetworkConstants.error) {
+            await commonServiceRepository.sendErrorApiDetails(
+                response: httpResponse.response,
+                page: ApiPageConstants.recordPtpPage);
+          }
+          return Result.failure(responseModel.errorResponse);
       }
     } catch (e) {
       return Result.apiFailure(e);
@@ -84,17 +90,21 @@ class PtpOutboundSyncEventImpl implements PtpOutboundSyncEvent {
     var requestBody = await RecordPtpRequestMapper(fileHandler: fileHandler)
         .toJson(dbModel: dbModel);
     try {
-      RecordPtpResponseModel response = await recordPtpApi.recordPtp(
+      var httpResponse = await recordPtpApi.recordPtp(
           idempotencyId: idempotentId, requestValues: requestBody);
-      switch (checkResponseStatus(response.status?.toLowerCase() ?? "")) {
+      RecordPtpResponseModel responseModel = httpResponse.data;
+      switch (checkResponseStatus(responseModel.status?.toLowerCase() ?? "")) {
         case APIStatus.success:
-          return Result.success(response);
+          return Result.success(responseModel);
         case APIStatus.failure:
-          List<String> messages = [];
-          messages.add(response.recordPtpMomResponseData?.message ?? "");
-          ErrorResponse errorResponse =
-              ErrorResponse(response.status ?? "", messages);
-          return Result.failure(errorResponse);
+          if (responseModel.status?.toLowerCase() == NetworkConstants.error) {
+            await commonServiceRepository.sendErrorApiDetails(
+                requestBody: requestBody,
+                response: httpResponse.response,
+                page: ApiPageConstants.recordPtpPage);
+          }
+          return Result.failure(ErrorResponse(responseModel.status ?? "",
+              responseModel.errorResponse?.messages ?? []));
       }
     } catch (e) {
       return Result.apiFailure(e);

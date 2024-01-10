@@ -407,6 +407,7 @@ const String legalInitiatedText = "Legal initiated";
 const String nachActiveText = "NACH Active";
 const String nonStarterText = "Non Starter";
 const String monthOnBook36Text = "30+6 Month on Book";
+const String kNewMonthOnBook36Text = "30plus6MonthOnBook";
 const String stabilisedText = "Stabilized";
 const String partiallyPaidText = "Partially Paid";
 const String lastTwoMonthNoMovementText = "Last 2 months no movement";

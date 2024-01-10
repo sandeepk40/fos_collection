@@ -40,19 +40,18 @@ class AllocatedAccountSyncRepositoryImpl
           .fetchAllocatedAccountsForOffline(dateString, pageNumber, pageSize);
       switch (checkResponseStatus(response.status?.toLowerCase() ?? "")) {
         case APIStatus.success:
-          var accounts =
-              AllocatedAccountOfflineEntityMapper.mapToEntity(
-                  response.offlineData?.allocatedAccounts ?? []);
-
           // Save into database
           final accountsForDb =
-              AllocatedAccountOfflineEntityMapper.mapToDbModel(accounts);
+              AllocatedAccountOfflineEntityMapper.mapToDbModel(
+                  response.offlineData?.allocatedAccounts ?? []);
           final result = _accountSyncDb.storeAllocatedAccounts(accountsForDb);
           if (!result) {
             return Result.apiFailure("Storage Failure");
           }
           return Result.success(AllocatedAccountOfflineDataEntity(
-              accounts, response.offlineData?.totalCount));
+              allocatedAccountsCounts:
+                  response.offlineData?.allocatedAccounts?.length ?? 0,
+              totalCount: response.offlineData?.totalCount));
         case APIStatus.failure:
           return Result.failure(response.errorResponse);
       }

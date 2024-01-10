@@ -67,12 +67,12 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
     final Result<dynamic> result = await accountSyncRepository
         .fetchAllocatedAccountsForOffline(null, currentPageNumber, pageSize);
     if (result is Success<AllocatedAccountOfflineDataEntity>) {
-      var accounts = result.data.allocatedAccounts;
+      var allocatedAccountsCounts = result.data.allocatedAccountsCounts;
 
       // Server records got null
       totalCount ??= result.data.totalCount;
 
-      if (accounts?.isEmpty == true || totalCount == null) {
+      if (allocatedAccountsCounts == 0 || totalCount == null) {
         await _finishedAccountSync(currentDate);
         return;
       }

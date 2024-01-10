@@ -19,6 +19,11 @@ import "../../../../common/account/domain/entities/call_status_entity.dart";
 import "../../../../common/account/domain/entities/call_status_entity.dart";
 import "../../../../common/account/domain/repositories/call_status_repository.dart";
 import "../../../../common/account/domain/repositories/online_call_repository.dart";
+import "../../../../common/user/data/datasource/remote/user_info_api.dart";
+import "../../../../common/user/data/repository_impl/user_info_data_db_source_impl.dart";
+import "../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
+import "../../../../common/user/domain/entities/user_info_entity.dart";
+import "../../../../common/user/domain/repository/user_info_repository.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../data/datasource/remote/payment_history_api.dart";
 import "../../data/datasource/remote/account_details_api.dart";
@@ -45,6 +50,7 @@ class AccountDetailsBloc
     extends Bloc<AccountDetailsEvent, AccountDetailsState> {
   AccountDetailsEntity? accountDetailsEntity;
   late AccountDetailsRepository accountDetailsRepository;
+  late UserInfoRepository userInfoRepository;
   late PaymentHistoryRepository paymentHistoryRepository;
   late String hpaNumber;
   late bool hasMultipleContactNumbers;
@@ -62,6 +68,11 @@ class AccountDetailsBloc
     OnlineCallRepository? onlineCallRepo,
     ResendReceiptRepository? resendReceiptRepo,
   }) : super(AccountDetailsInitialState()) {
+    userInfoRepository = UserInfoRepositoryImpl(
+        userInfoDataDBSource: UserInfoDataDBSourceImpl(),
+        networkInfo: NetworkConnectivityInfo(),
+        userInfoApi: UserInfoApi(CollectionNetworkClient().dio)
+        );
     accountDetailsRepository = accountDetailsRepo ??
         AccountDetailsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
@@ -335,32 +346,46 @@ class AccountDetailsBloc
         paymentHistoryEntity: paymentHistoryEntity.copyWith(isLoading: true));
     emit(AccountDetailsCompletedState(
         accountDetailsEntity: accountDetailsEntity!));
-    final Result<PaymentHistoryEntity> result = await paymentHistoryRepository
-        .fetchPaymentHistory(hpaNumber: hpaNumber);
 
-    ContactNumberEntity? contactNumberEntity;
-    String contactNo = "";
-    if ((accountDetailsEntity?.borrowerDetailsEntity?.contactNumbers?.length ??
-            0) >
-        0) {
-      contactNumberEntity = accountDetailsEntity
-          ?.borrowerDetailsEntity?.contactNumbers
-          ?.firstWhere((element) => element.type == kPrimaryNumber);
-      contactNo = contactNumberEntity?.phoneNumber ?? "";
-    }
+     UserInfoEntity? userInfoEntity;
+    final Result<UserInfoEntity> result1 =
+    await userInfoRepository.fetchUserInfoData();
+    if (result1 is Success<UserInfoEntity>) {
+      userInfoEntity = result1.data;
+      final Result<PaymentHistoryEntity> result = await paymentHistoryRepository
+          .fetchPaymentHistory(hpaNumber: hpaNumber, agentBranchCode: userInfoEntity?.branchCode ?? "");
 
-    if (result is Success<PaymentHistoryEntity>) {
-      accountDetailsEntity = accountDetailsEntity?.copyWith(
-          paymentHistoryEntity:
-              result.data.copyWith(hpaNo: hpaNumber, contactNo: contactNo));
-      emit(AccountDetailsCompletedState(
-          accountDetailsEntity: accountDetailsEntity!));
-    } else if (result is Fail) {
+      ContactNumberEntity? contactNumberEntity;
+      String contactNo = "";
+      if ((accountDetailsEntity?.borrowerDetailsEntity?.contactNumbers?.length ??
+          0) >
+          0) {
+        contactNumberEntity = accountDetailsEntity
+            ?.borrowerDetailsEntity?.contactNumbers
+            ?.firstWhere((element) => element.type == kPrimaryNumber);
+        contactNo = contactNumberEntity?.phoneNumber ?? "";
+      }
+
+      if (result is Success<PaymentHistoryEntity>) {
+        accountDetailsEntity = accountDetailsEntity?.copyWith(
+            paymentHistoryEntity:
+            result.data.copyWith(hpaNo: hpaNumber, contactNo: contactNo));
+        emit(AccountDetailsCompletedState(
+            accountDetailsEntity: accountDetailsEntity!));
+      } else if (result is Fail) {
+        accountDetailsEntity = accountDetailsEntity?.copyWith(
+            paymentHistoryEntity: PaymentHistoryEntity(status: kFail));
+        emit(AccountDetailsCompletedState(
+            accountDetailsEntity: accountDetailsEntity!));
+      }
+    } else if (result1 is Fail) {
       accountDetailsEntity = accountDetailsEntity?.copyWith(
           paymentHistoryEntity: PaymentHistoryEntity(status: kFail));
       emit(AccountDetailsCompletedState(
           accountDetailsEntity: accountDetailsEntity!));
     }
+
+
   }
 
   FutureOr<void> _resendReceipt(

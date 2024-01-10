@@ -141,14 +141,14 @@ ContactNumber _$ContactNumberFromJson(Map<String, dynamic> json) =>
     ContactNumber(
       phoneNumber: json['phoneNumber'] as String? ?? '',
       type: json['type'] as String? ?? '',
-      isContactNumberValid: json['contactNumberValid'] as bool? ?? false,
+      isContactNumberValid: json['invalidContactNumber'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$ContactNumberToJson(ContactNumber instance) =>
     <String, dynamic>{
       'phoneNumber': instance.phoneNumber,
       'type': instance.type,
-      'contactNumberValid': instance.isContactNumberValid,
+      'invalidContactNumber': instance.isContactNumberValid,
     };
 
 Address _$AddressFromJson(Map<String, dynamic> json) => Address(

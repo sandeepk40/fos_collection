@@ -1,7 +1,12 @@
 import "dart:convert";
 import "package:database/master/master_database_connector.dart";
+import "package:fos_collection/core/collection_enums.dart";
+import "package:fos_collection/core/extensions/enum_extensions.dart";
+import "package:fos_collection/core/utils/common_utils.dart";
 import "package:fos_collection/core/utils/file_handler/file_handler.dart";
 import "package:fos_collection/core/utils/file_handler/file_system.dart";
+import "package:fos_collection/features/accounts/allocated_accounts/allocated_accounts_constants.dart";
+import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
 import "package:fos_collection/features/data_sync/inbound/data/datasource/ptp_mom_master_data_api.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
 import "package:fos_collection/features/data_sync/outbound/data/datasource/outbound_sync_event_db_source_impl.dart";
@@ -17,6 +22,23 @@ final collectPaymentSubmitResponse =
     "AUTOFIN":["123354"],
     "FINNONE":["645654"]
     }}}''');
+
+AllocatedAccountEntity allocatedAccountEntity = AllocatedAccountEntity(
+    accountName: "Balram",
+    loanAccountNumber: "LOREM123456354",
+    amount: "10000",
+    dDate: "23 Sep 2023",
+    caseType: CaseType.PD,
+    ccReferred: true,
+    openingDPD: "10",
+    currentDPD: "20",
+    riskRatingColor:
+    CommonUtils.getRiskType(AllocatedAccountsConstants.kVeryLowRisk)
+        .riskTypeColor,
+    riskRatingText:
+    CommonUtils.getRiskType(AllocatedAccountsConstants.kVeryLowRisk)
+        .riskTypeText,
+    allocatedUser: true);
 
 final receiptNumberResponse =
     json.decode('''{"status":"success","data":{"message":"success"}}''');

@@ -10,7 +10,8 @@ abstract class AllocatedAccountsEvent extends Equatable {
 class LoadMoreAllocatedAccountsEvent extends AllocatedAccountsEvent {}
 
 class GetAllocatedAccountsEvent extends AllocatedAccountsEvent {
-  const GetAllocatedAccountsEvent();
+  const GetAllocatedAccountsEvent({this.hpaNumbers = ""});
+  final String hpaNumbers;
 }
 
 class OnSearchWidgetTapEvent extends AllocatedAccountsEvent {

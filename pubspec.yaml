@@ -42,7 +42,10 @@ dependencies:
   flutter_inappwebview: ^5.8.0
   flutter_pdfview: ^1.2.7
   screen_protector: ^1.3.0
-  fos_mobile_plugin: 0.0.1
+  fos_mobile_plugin:
+    git:
+      url: git@bitbucket.org:mmfss/fos-mobile-plugin.git
+      ver: 0.0.1
 
 dev_dependencies:
   golden_toolkit: 0.15.0

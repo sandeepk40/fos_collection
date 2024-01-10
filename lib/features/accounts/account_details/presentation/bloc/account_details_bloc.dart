@@ -19,6 +19,7 @@ import "../../../../common/account/domain/entities/call_status_entity.dart";
 import "../../../../common/account/domain/repositories/call_status_repository.dart";
 import "../../../../common/account/domain/repositories/online_call_repository.dart";
 import "../../../../common/user/data/datasource/remote/user_info_api.dart";
+import "../../../../common/user/data/repository_impl/user_info_data_db_source_impl.dart";
 import "../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../common/user/domain/repository/user_info_repository.dart";
@@ -61,8 +62,10 @@ class AccountDetailsBloc
       OnlineCallRepository? onlineCallRepo})
       : super(AccountDetailsInitialState()) {
     userInfoRepository = UserInfoRepositoryImpl(
+        userInfoDataDBSource: UserInfoDataDBSourceImpl(),
         networkInfo: NetworkConnectivityInfo(),
-        userInfoApi: UserInfoApi(CollectionNetworkClient().dio));
+        userInfoApi: UserInfoApi(CollectionNetworkClient().dio)
+        );
 
     accountDetailsRepository = accountDetailsRepo ??
         AccountDetailsRepositoryImpl(

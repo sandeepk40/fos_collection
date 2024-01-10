@@ -337,36 +337,39 @@ class AccountDetailsBloc
     await userInfoRepository.fetchUserInfoData();
     if (result1 is Success<UserInfoEntity>) {
       userInfoEntity = result1.data;
-      
+      final Result<PaymentHistoryEntity> result = await paymentHistoryRepository
+          .fetchPaymentHistory(hpaNumber: hpaNumber, agentBranchCode: userInfoEntity?.branchCode ?? "");
+
+      ContactNumberEntity? contactNumberEntity;
+      String contactNo = "";
+      if ((accountDetailsEntity?.borrowerDetailsEntity?.contactNumbers?.length ??
+          0) >
+          0) {
+        contactNumberEntity = accountDetailsEntity
+            ?.borrowerDetailsEntity?.contactNumbers
+            ?.firstWhere((element) => element.type == kPrimaryNumber);
+        contactNo = contactNumberEntity?.phoneNumber ?? "";
+      }
+
+      if (result is Success<PaymentHistoryEntity>) {
+        accountDetailsEntity = accountDetailsEntity?.copyWith(
+            paymentHistoryEntity:
+            result.data.copyWith(hpaNo: hpaNumber, contactNo: contactNo));
+        emit(AccountDetailsCompletedState(
+            accountDetailsEntity: accountDetailsEntity!));
+      } else if (result is Fail) {
+        accountDetailsEntity = accountDetailsEntity?.copyWith(
+            paymentHistoryEntity: PaymentHistoryEntity(status: kFail));
+        emit(AccountDetailsCompletedState(
+            accountDetailsEntity: accountDetailsEntity!));
+      }
     } else if (result1 is Fail) {
-
-    }
-
-    final Result<PaymentHistoryEntity> result = await paymentHistoryRepository
-        .fetchPaymentHistory(hpaNumber: hpaNumber, agentBranchCode: userInfoEntity?.branchCode ?? "");
-
-    ContactNumberEntity? contactNumberEntity;
-    String contactNo = "";
-    if ((accountDetailsEntity?.borrowerDetailsEntity?.contactNumbers?.length ??
-            0) >
-        0) {
-      contactNumberEntity = accountDetailsEntity
-          ?.borrowerDetailsEntity?.contactNumbers
-          ?.firstWhere((element) => element.type == kPrimaryNumber);
-      contactNo = contactNumberEntity?.phoneNumber ?? "";
-    }
-
-    if (result is Success<PaymentHistoryEntity>) {
-      accountDetailsEntity = accountDetailsEntity?.copyWith(
-          paymentHistoryEntity:
-              result.data.copyWith(hpaNo: hpaNumber, contactNo: contactNo));
-      emit(AccountDetailsCompletedState(
-          accountDetailsEntity: accountDetailsEntity!));
-    } else if (result is Fail) {
       accountDetailsEntity = accountDetailsEntity?.copyWith(
           paymentHistoryEntity: PaymentHistoryEntity(status: kFail));
       emit(AccountDetailsCompletedState(
           accountDetailsEntity: accountDetailsEntity!));
     }
+
+
   }
 }

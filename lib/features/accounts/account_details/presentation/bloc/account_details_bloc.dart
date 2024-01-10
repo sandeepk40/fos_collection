@@ -297,6 +297,8 @@ class AccountDetailsBloc
   void _handleAccountDetailsSuccess(
       Emitter<AccountDetailsState> emit, AccountDetailsEntity accEntity) {
     AccountDetailsEntity entity = accEntity;
+    contactNumberListEntity =
+        accEntity.borrowerDetailsEntity?.contactNumbers ?? [];
     var customerDetailsEntity = entity.customerDetailsEntity;
     customerDetailsEntity = customerDetailsEntity?.copyWith(
         contactActionItemModelList: customerDetailsEntity.getContactActionItems(

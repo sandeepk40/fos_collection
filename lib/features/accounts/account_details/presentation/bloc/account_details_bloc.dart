@@ -335,13 +335,12 @@ class AccountDetailsBloc
     emit(AccountDetailsCompletedState(
         accountDetailsEntity: accountDetailsEntity!));
 
-     UserInfoEntity? userInfoEntity;
-    final Result<UserInfoEntity> result1 =
-    await userInfoRepository.fetchUserInfoData();
-    if (result1 is Success<UserInfoEntity>) {
-      userInfoEntity = result1.data;
+
+    final UserInfoEntity result1 = await userInfoRepository.getUserInfo();
+    if (result1.branchCode != null && (result1.branchCode?.isNotEmpty ?? false) ) {
+      final userInfoEntity = result1;
       final Result<PaymentHistoryEntity> result = await paymentHistoryRepository
-          .fetchPaymentHistory(hpaNumber: hpaNumber, agentBranchCode: userInfoEntity?.branchCode ?? "");
+          .fetchPaymentHistory(hpaNumber: hpaNumber, agentBranchCode: userInfoEntity.branchCode ?? "");
 
       ContactNumberEntity? contactNumberEntity;
       String contactNo = "";

@@ -6,6 +6,7 @@ import "package:flutter/material.dart";
 import "package:geolocator/geolocator.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../features/accounts/allocated_accounts/allocated_accounts_constants.dart";
+import "../../features/common/user/domain/entities/user_info_entity.dart";
 import "date_time_helper.dart";
 import "package:storage/storage_manager.dart";
 
@@ -397,7 +398,7 @@ class CommonUtils {
     );
   }
 
-  static List<String> getDenominationList(){
+  static List<String> getDenominationList() {
     return ["500", "200", "100", "50", "20", "10", "5", "2", "1"];
   }
 

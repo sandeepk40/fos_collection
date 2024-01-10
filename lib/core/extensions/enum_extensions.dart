@@ -42,19 +42,6 @@ extension RiskTypeExtension on RiskType {
   }
 }
 
-extension UserTypeExtension on UserType {
-  bool get userStatus {
-    switch (this) {
-      case UserType.business:
-        return false;
-      case UserType.collection:
-        return false;
-      default:
-        return true;
-    }
-  }
-}
-
 extension ViewPayInSlipTypeExtension on ViewPayInSlipType {
   String get text {
     switch (this) {

@@ -1,5 +1,6 @@
 import "package:dio/dio.dart";
 import "package:retrofit/retrofit.dart";
+import "../../model/cutsomer_traceable_response_model.dart";
 import "../../model/record_ptp_idempotent_res_model.dart";
 import "../../model/record_ptp_response_model.dart";
 import "../../model/supervisor_visit_response_model.dart";
@@ -23,5 +24,12 @@ abstract class RecordPtpApi {
   @GET("disposition/supervisorvisit")
   Future<SuperVisorVisitResponseModel> getSuperVisorVisitDetails({
     @Query("hpaNo") required String? hpaNumber,
+  });
+
+  @GET("disposition/getdisposotionexclusions")
+  Future<CustomerTraceableResponseModel> getCustomerTraceableDetails({
+    @Query("hpaNo") required String? hpaNumber,
+    @Query("dispositionType") required String? dispositionType,
+    @Query("contactMode") required String? contactMode,
   });
 }

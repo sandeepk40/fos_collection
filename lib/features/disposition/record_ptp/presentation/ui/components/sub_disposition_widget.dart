@@ -2,6 +2,7 @@ import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 
+import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../common/ptp_disposition_constants.dart";
 import "../../../../../data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
@@ -114,9 +115,8 @@ class SubDispositionWidget extends StatelessWidget {
         nameList.remove(kTakeLegalAction);
       }
 
-      if (state.recordPtpEntity?.allocatedAccountEntity
-                  ?.isCustomerVehicleTracebleStatus ==
-              false &&
+      if (state.recordPtpEntity?.customerTraceableStatusTypes ==
+              CustomerTraceableStatusTypes.customerTraceable &&
           state.recordPtpEntity?.selectDispositionEntity?.name ==
               kCustomerNonContactble) {
         nameList.remove(kCustomerNotTrackableAndVehicleTraceable);

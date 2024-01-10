@@ -15,6 +15,8 @@ import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
+import "../../../data_sync/outbound/mock_data/mock_outbound_sync_event.dart";
+
 class MockRecordPtpMomApi extends Mock implements RecordPtpApi {
   MockRecordPtpMomApi(MockDio mockDio);
 }
@@ -56,7 +58,7 @@ void main() {
 
   //TODO: Need to Fix
   group("Record PTP MOM", () {
-  test("Network Status when connected", () async {
+    test("Network Status when connected", () async {
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
       final result = await mockNetworkConnectivityInfo.isConnected();
@@ -70,21 +72,19 @@ void main() {
       expect(result, equals(false));
     });
 
-
     test("RecordPtpMom Idempotent Success Response ", () async {
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
 
       when(() => mockRecordPtpMomApi.createRecordPtpUniqueIdempotentId(
               requestType: "disposition"))
-          .thenAnswer((_) => Future.value(RecordPtpIdempotentIdResponseModel(
-              status: success,
-              data: RecordPtpIdempotentIdResponseData(idempotenetId: 0))));
+          .thenAnswer((_) => Future.value(idempotentIdSuccessResponse));
 
       when(() => mockRecordPtpMomApi.recordPtp(
-              idempotencyId: 0, requestValues: recordPtpEntity.toJson()))
-          .thenAnswer((_) => Future.value(RecordPtpResponseModel(
-              status: success, recordPtpMomResponseData: null)));
+              idempotencyId:
+                  idempotentIdSuccessResponse.data.data?.idempotenetId ?? 0,
+              requestValues: recordPtpEntity.toJson()))
+          .thenAnswer((_) => Future.value(recordPtpSuccessResponse));
 
       Result<RecordPtpResponseModel> result = await recordPtpMomRepositoryImpl
           .recordPtpMom(recordPtpEntity: recordPtpEntity);
@@ -96,9 +96,7 @@ void main() {
           .thenAnswer((_) => Future.value(true));
       when(() => mockRecordPtpMomApi
               .recordPtp(idempotencyId: 0, requestValues: {}))
-          .thenAnswer((_) => Future.value(RecordPtpResponseModel(
-              status: failure,
-              recordPtpMomResponseData: RecordPtpMomResponseData())));
+          .thenAnswer((_) => Future.value(recordPtpFailureResponse));
 
       Result<RecordPtpResponseModel> result = await recordPtpMomRepositoryImpl
           .recordPtpMom(recordPtpEntity: recordPtpEntity);

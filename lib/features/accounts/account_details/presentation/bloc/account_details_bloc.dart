@@ -62,10 +62,7 @@ class AccountDetailsBloc
       OnlineCallRepository? onlineCallRepo})
       : super(AccountDetailsInitialState()) {
     userInfoRepository = UserInfoRepositoryImpl(
-        userInfoDataDBSource: UserInfoDataDBSourceImpl(),
-        networkInfo: NetworkConnectivityInfo(),
-        userInfoApi: UserInfoApi(CollectionNetworkClient().dio)
-        );
+        userInfoDataDBSource: UserInfoDataDBSourceImpl());
 
     accountDetailsRepository = accountDetailsRepo ??
         AccountDetailsRepositoryImpl(

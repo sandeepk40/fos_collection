@@ -3,6 +3,7 @@ import "package:network/repository/models/result.dart";
 
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/utils/file_handler/file_handler.dart";
+import "../../../../common/services/domain/repository/common_service_repository.dart";
 import "../../../../disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "../../../../disposition/record_ptp/data/model/record_ptp_idempotent_res_model.dart";
 import "../../../../payment/data/datasource/remote/collect_payment_api.dart";
@@ -13,13 +14,14 @@ import "../../domain/repository/outbound_sync_event.dart";
 import "../models/collect_payment_db.dart";
 
 class PaymentOutboundSyncEventImpl implements PaymentOutboundSyncEvent {
-  // late PTPMOMMasterDataRepository masterRepository;
+  late CommonServiceRepository commonServiceRepository;
   late RecordPtpApi recordPtpApi;
   late CollectPaymentApi paymentApi;
   late OutboundSyncEventDBSource dbSource;
   late FileHandler fileHandler;
 
   PaymentOutboundSyncEventImpl({
+    required this.commonServiceRepository,
     required this.recordPtpApi,
     required this.paymentApi,
     required this.dbSource,
@@ -65,7 +67,7 @@ class PaymentOutboundSyncEventImpl implements PaymentOutboundSyncEvent {
         //     receiptNo: dbModel.receiptNo ?? "");
         return true;
       } else if (result is Fail) {
-        if (result.errorCode == "error") {
+        if (result.errorCode == NetworkConstants.error) {
           // should be "error", not "interceptor error" or "ERROR"
           await dbSource.updateSyncEvent(
             id: id,
@@ -80,15 +82,20 @@ class PaymentOutboundSyncEventImpl implements PaymentOutboundSyncEvent {
 
   Future<Result<int?>> _idempotentIdRequest() async {
     try {
-      RecordPtpIdempotentIdResponseModel idempotentIdResponseModel =
-          await recordPtpApi.createRecordPtpUniqueIdempotentId(
-              requestType: "disposition");
-      switch (checkResponseStatus(
-          idempotentIdResponseModel.status?.toLowerCase() ?? "")) {
+      var httpResponse = await recordPtpApi.createRecordPtpUniqueIdempotentId(
+          requestType: "disposition");
+      RecordPtpIdempotentIdResponseModel responseModel = httpResponse.data;
+
+      switch (checkResponseStatus(responseModel.status?.toLowerCase() ?? "")) {
         case APIStatus.success:
-          return Result.success(idempotentIdResponseModel.data?.idempotenetId);
+          return Result.success(responseModel.data?.idempotenetId);
         case APIStatus.failure:
-          return Result.failure(idempotentIdResponseModel.errorResponse);
+          if (responseModel.status?.toLowerCase() == NetworkConstants.error) {
+            await commonServiceRepository.sendErrorApiDetails(
+                response: httpResponse.response,
+                page: ApiPageConstants.collectPaymentPage);
+          }
+          return Result.failure(responseModel.errorResponse);
       }
     } catch (e) {
       return Result.apiFailure(e);
@@ -105,17 +112,21 @@ class PaymentOutboundSyncEventImpl implements PaymentOutboundSyncEvent {
         await CollectPaymentRequestMapper(fileHandler: fileHandler)
             .toJsonFromOffline(dbModel: dbModel); //, receiptNo: receiptNo
     try {
-      CollectPaymentResponseModel response = await paymentApi.submitPayment(
+      var httpResponse = await paymentApi.submitPayment(
           idempotencyId: idempotentId, requestValues: requestBody);
-      switch (checkResponseStatus(response.status.toLowerCase())) {
+      CollectPaymentResponseModel responseModel = httpResponse.data;
+      switch (checkResponseStatus(responseModel.status.toLowerCase())) {
         case APIStatus.success:
-          return Result.success(response);
+          return Result.success(responseModel);
         case APIStatus.failure:
-          List<String> messages = [];
-          messages.add(response.data?.message ?? "");
-          ErrorResponse errorResponse =
-              ErrorResponse(response.status, messages);
-          return Result.failure(errorResponse);
+          if (responseModel.status.toLowerCase() == NetworkConstants.error) {
+            await commonServiceRepository.sendErrorApiDetails(
+                requestBody: requestBody,
+                response: httpResponse.response,
+                page: ApiPageConstants.collectPaymentPage);
+          }
+          return Result.failure(ErrorResponse(responseModel.status,
+              responseModel.errorResponse?.messages ?? []));
       }
     } catch (e) {
       return Result.apiFailure(e);

@@ -45,6 +45,7 @@ dependencies:
   fos_mobile_plugin:
     git:
       url: git@bitbucket.org:mmfss/fos-mobile-plugin.git
+      ver: 0.0.1
 
 dev_dependencies:
   golden_toolkit: 0.15.0

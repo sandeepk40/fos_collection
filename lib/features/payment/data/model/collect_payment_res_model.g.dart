@@ -14,13 +14,20 @@ CollectPaymentResponseModel _$CollectPaymentResponseModelFromJson(
           ? null
           : CollectPaymentResponseData.fromJson(
               json['data'] as Map<String, dynamic>),
-    );
+    )
+      ..errorCode = json['errorCode'] as String? ?? ''
+      ..errorResponse = json['errorResponse'] == null
+          ? null
+          : ErrorResponse.fromJson(
+              json['errorResponse'] as Map<String, dynamic>);
 
 Map<String, dynamic> _$CollectPaymentResponseModelToJson(
         CollectPaymentResponseModel instance) =>
     <String, dynamic>{
       'status': instance.status,
       'data': instance.data?.toJson(),
+      'errorCode': instance.errorCode,
+      'errorResponse': instance.errorResponse?.toJson(),
     };
 
 CollectPaymentResponseData _$CollectPaymentResponseDataFromJson(

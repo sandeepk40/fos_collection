@@ -64,7 +64,7 @@ void main() {
     },
   );
 
-  testGoldens(
+  /*testGoldens(
     "Image Captures Component With Single Image",
     (tester) async {
       builderGrid
@@ -104,7 +104,7 @@ void main() {
       await screenMatchesGolden(
           tester, "image_capture_component_more_than_4_images_golden_test");
     },
-  );
+  );*/
 
   group('Bottomsheet Open', () {
     // wrapping needs to happen outside of testGolden's

@@ -26,7 +26,7 @@ abstract class RecordPtpApi {
     @Query("hpaNo") required String? hpaNumber,
   });
 
-  @GET("disposition/getdisposotionexclusions")
+  @GET("disposition/getdispositionexclusions")
   Future<CustomerTraceableResponseModel> getCustomerTraceableDetails({
     @Query("hpaNo") required String? hpaNumber,
     @Query("dispositionType") required String? dispositionType,

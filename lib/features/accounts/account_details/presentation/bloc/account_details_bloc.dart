@@ -343,7 +343,7 @@ class AccountDetailsBloc
     }
 
     final Result<PaymentHistoryEntity> result = await paymentHistoryRepository
-        .fetchPaymentHistory(hpaNumber: hpaNumber, agentBranchCode: userInfoEntity?.userDataEntity?.branchCode ?? "");
+        .fetchPaymentHistory(hpaNumber: hpaNumber, agentBranchCode: userInfoEntity?.branchCode ?? "");
 
     ContactNumberEntity? contactNumberEntity;
     String contactNo = "";

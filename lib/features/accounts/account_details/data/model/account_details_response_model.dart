@@ -73,7 +73,7 @@ class AccountDetailsData {
 
   AccountDetailsData(
       {this.loanAccountNumber,
-        this.accountType,
+      this.accountType,
       this.primaryBorrower,
       this.coBorrowers,
       this.loanDetails,
@@ -173,7 +173,7 @@ class ContactNumber {
   @JsonKey(name: "type", defaultValue: "")
   late String? type;
 
-  @JsonKey(name: "contactNumberValid", defaultValue: false)
+  @JsonKey(name: "invalidContactNumber", defaultValue: false)
   late bool? isContactNumberValid;
 
   ContactNumber({this.phoneNumber, this.type, this.isContactNumberValid});

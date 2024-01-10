@@ -30,28 +30,12 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
 
   @override
   List<NotificationEntity> fetchReceivedNotifications() {
-    var formedQuery = "notificationTime > ${_getNDaysBefore(7)}  SORT (notificationTime DESC)";
+    var formedQuery = "notificationTime > ${_getNDaysBefore(kNotificationThresholdPeriod)}  SORT (notificationTime DESC)";
     if (formedQuery?.isNotEmpty ?? false) {
       final notificationData = realm.query<NotificationsDB>(formedQuery!).toList();
       return _userNotificationList(notificationData).toList();
     }
     return [];
-  }
-
-  @override
-  bool saveNotifications(List<NotificationsDB> notifications) {
-    if (notifications.isEmpty) {
-      return false;
-    }
-
-    try {
-      realm.write(() {
-        realm.addAll(notifications, update: true);
-      });
-      return true;
-    } catch (err) {
-      return false;
-    }
   }
 
   @override
@@ -74,9 +58,11 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
   Future<bool> markNotificationsAsRead(String notificationId) async {
     NotificationsDB? event = realm.find<NotificationsDB>(notificationId);
     try {
-      await realm.writeAsync(() {
-        event?.isNotificationRead = true;
-      });
+      if(event != null){
+        await realm.writeAsync(() {
+          event.isNotificationRead = true;
+        });
+      }
       return true;
     } catch (err) {
       return false;
@@ -86,7 +72,7 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
   @override
   bool deleteOldNotifications() {
     try {
-      int lastNDays = _getNDaysBefore(7);
+      int lastNDays = _getNDaysBefore(kNotificationThresholdPeriod);
       List<NotificationsDB> oldNotifications = realm.query<NotificationsDB>(
           r"notificationTime < $0", [lastNDays]).toList();
       realm.write(() {

@@ -245,11 +245,13 @@ class _CollectionBottomNavigationViewState
                 ),
                 Expanded(
                   child: UtilitiesGrid(
-                    gridFirstTitle: [context.collectionCommonLocalization.raiseATicketText, context.collectionCommonLocalization.uploadDebugText, context.collectionCommonLocalization.logoutText],
+                    gridFirstTitle: [context.collectionCommonLocalization.raiseATicketText, context.collectionCommonLocalization.uploadDebugText,
+                      // context.collectionCommonLocalization.logoutText
+                    ],
                     gridOneIconList: [
                       Icons.support_agent,
                       Icons.file_upload_outlined,
-                      Icons.power_settings_new
+                     // Icons.power_settings_new
                     ],
                     onTap: (index) {
                       switch (index) {

@@ -1,14 +1,40 @@
 import "dart:convert";
+import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_idempotent_res_model.dart";
+import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_response_model.dart";
+import "package:fos_collection/features/payment/data/model/collect_payment_res_model.dart";
+import "package:mocktail/mocktail.dart";
+import "package:flutter_test/flutter_test.dart";
+import "package:dio/dio.dart";
+import "package:retrofit/dio.dart";
 
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
+import "package:fos_collection/features/common/services/domain/repository/common_service_repository.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
+import "package:fos_collection/features/data_sync/outbound/data/datasource/outbound_sync_event_db_source_impl.dart";
+import "package:fos_collection/features/disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_entity.dart";
+import "package:fos_collection/features/payment/data/datasource/remote/collect_payment_api.dart";
 import "package:fos_collection/features/payment/domain/entities/collect_payment_entity.dart";
 import "package:fos_collection/features/payment/domain/entities/denomination_entity.dart";
 import "package:fos_collection/features/payment/domain/entities/transaction_type_entity.dart";
 import "package:image_picker/image_picker.dart";
+import "package:fos_collection/core/utils/file_handler/file_system.dart";
+
+class MockRecordPtpApi extends Mock implements RecordPtpApi {}
+
+class MockCollectPaymentApi extends Mock implements CollectPaymentApi {}
+
+class MockFileSystem extends Mock implements FileSystem {}
+
+class MockOutboundSyncEventDBSource extends Mock
+    implements OutboundSyncEventDBSource {}
+
+class MockCommonServiceRepository extends Mock
+    implements CommonServiceRepository {}
+
+class FakeResponse extends Fake implements Response {}
 
 final idempotentIdResponseSuccess = json.decode('''
    {
@@ -51,6 +77,40 @@ final recordPtpResponseFailure = json.decode('''
      }
    }
    ''');
+
+HttpResponse<RecordPtpIdempotentIdResponseModel> idempotentIdSuccessResponse =
+    HttpResponse(
+  RecordPtpIdempotentIdResponseModel.fromJson(idempotentIdResponseSuccess),
+  Response(requestOptions: RequestOptions()),
+);
+
+HttpResponse<RecordPtpIdempotentIdResponseModel> idempotentIdFailureResponse =
+    HttpResponse(
+  RecordPtpIdempotentIdResponseModel.fromJson(idempotentIdResponseFailure),
+  Response(requestOptions: RequestOptions()),
+);
+
+HttpResponse<CollectPaymentResponseModel> collectPaymentSuccessResponse =
+    HttpResponse(
+  CollectPaymentResponseModel.fromJson(collectPaymentResponseSuccess),
+  Response(requestOptions: RequestOptions()),
+);
+
+HttpResponse<CollectPaymentResponseModel> collectPaymentFailureResponse =
+    HttpResponse(
+  CollectPaymentResponseModel.fromJson(collectPaymentResponseFailure),
+  Response(requestOptions: RequestOptions()),
+);
+
+HttpResponse<RecordPtpResponseModel> recordPtpSuccessResponse = HttpResponse(
+  RecordPtpResponseModel.fromJson(recordPtpResponseSuccess),
+  Response(requestOptions: RequestOptions()),
+);
+
+HttpResponse<RecordPtpResponseModel> recordPtpFailureResponse = HttpResponse(
+  RecordPtpResponseModel.fromJson(recordPtpResponseFailure),
+  Response(requestOptions: RequestOptions()),
+);
 
 RecordPtpEntity createSampleRecordPtpEntity({
   required String modeOfContact,

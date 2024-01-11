@@ -238,6 +238,7 @@ class _DenominationRowState extends State<_DenominationRow> {
           ),
           Expanded(
             child: OutlinedTextFieldWidgetV2(
+              padding: EdgeInsets.only(top: Constants.kSize20),
               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
               key: ValueKey("k_denomination_count${widget.index}"),
               hintText: "",
@@ -248,8 +249,8 @@ class _DenominationRowState extends State<_DenominationRow> {
             ),
           ),
           Padding(
-            padding:
-                EdgeInsets.only(top: Constants.kSize8, right: Constants.kSize8),
+            padding: EdgeInsets.only(
+                top: Constants.kSize14, right: Constants.kSize4),
             child: IconButton(
               key: ValueKey("k_delete_button"),
               icon: Icon(

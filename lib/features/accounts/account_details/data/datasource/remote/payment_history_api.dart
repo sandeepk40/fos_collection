@@ -10,5 +10,6 @@ abstract class PaymentHistoryApi {
   @GET("payment/paymenthistory")
   Future<PaymentHistoryResponseModel> fetchPaymentHistory({
     @Query("hpaNo") String? hpaNumber,
+    @Query("agentBranchCode") String? agentBranchCode,
   });
 }

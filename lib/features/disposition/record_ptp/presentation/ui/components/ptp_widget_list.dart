@@ -1,3 +1,5 @@
+import "package:dls/assets/constants.dart";
+import "package:dls/colors/app_color.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/supervisor_visit_widget.dart";
@@ -125,6 +127,10 @@ class PTPWidgetList extends StatelessWidget {
                       ? true
                       : false,
                   child: SuperVisorVisitWidget(
+                    appColor: state.recordPtpEntity?.superVisorVisitStatus ==
+                            SuperVisorVisitStatusTypes.disable
+                        ? AppColor.primary_disabled_grey
+                        : AppColor.secondary_blue,
                     selectedSupervisorVisitStatus: state
                                 .recordPtpEntity?.superVisorVisitStatus ==
                             SuperVisorVisitStatusTypes.disable

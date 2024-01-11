@@ -19,6 +19,7 @@ String kSearchRegXText = "[0-9a-zA-Z]";
 String kNoHpaFound = "COL10019";
 int kPageSize = 10;
 String kObscuringCharacterX = "X";
+int kNotificationThresholdPeriod = 7;
 
 //Create Singleton class to hold app level data
 String? loggedInUserName = "";
@@ -51,7 +52,12 @@ class LocalStorageKey {
 }
 
 class NetworkConstants {
-  static const String error = "error";
+  static const String error = "error"; // from backend
+}
+
+class ApiPageConstants {
+  static const String recordPtpPage = "Record PTP";
+  static const String collectPaymentPage = "Collect Payment";
 }
 
 class DatabaseConstants {

@@ -449,6 +449,10 @@ class AllocatedAccountsBloc
     if (category.type.toLowerCase() == kSortByKey.toLowerCase()) {
       return AllocatedAccountsConstants.sortQueryMap[subCategoryEntity.name] ??
           "";
+    } else if (category.type.toLowerCase() == kMapKeyActions.toLowerCase() &&
+        subCategoryEntity.name.toLowerCase() ==
+            monthOnBook36Text.toLowerCase()) {
+      return kNewMonthOnBook36Text;
     } else {
       return subCategoryEntity.name;
     }

@@ -15,14 +15,11 @@ import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/components/search_widget_component.dart";
 import "../../../../../core/constants/app_constants.dart";
-import "../../../../../core/constants/app_route.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../collection_dashboard/presentation/bloc/collection_dashboard_bloc.dart";
 import "../../../../common/soa/component/bloc/soa_bloc.dart";
-import "../../../../deposition/unbatched_deposition/presentation/bloc/deposition_bloc.dart";
-import "../../../../deposition/unbatched_deposition/presentation/ui/unbatched_deposition_screen.dart";
 import "../../../../payment/presentation/bloc/collect_payment_bloc.dart";
 import "../../../../payment/presentation/ui/collect_payment_screen.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
@@ -141,15 +138,11 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                   },
                   onPrimaryButtonClick: () {
                     Navigator.pop(context);
-                    //TODO: ask about bottom navigation
                     collectionGlobalNavigatorKey.currentState
-                        ?.push(MaterialPageRoute(builder: (context) {
-                      return BlocProvider(
-                        create: (context) => DepositionBloc()
-                          ..add(GetDepositionUnBatchedPaymentsEvent()),
-                        child: UnBatchedDepositionScreen(),
-                      );
-                    }));
+                        ?.popUntil((route) => route.isFirst);
+                    homeNavigatorKey.currentContext
+                        ?.read<CollectionDashboardBloc>()
+                        .add(TabChangeEvent(tabIndex: 3));
                   },
                   subTitle: RichText(
                     textAlign: TextAlign.center,

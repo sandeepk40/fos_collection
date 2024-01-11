@@ -1,11 +1,13 @@
+import "dart:ffi";
+
 import "package:dartz/dartz_unsafe.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
+import "package:fos_mobile_plugin/flutter_bluetooth_vt97_printer_plugin.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:flutter_bluetooth_vt97_printer_plugin/flutter_bluetooth_vt97_printer_plugin.dart";
 import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../../core/utils/common_utils.dart";
 import "../../../../../payment/domain/entities/denomination_entity.dart";
@@ -13,6 +15,8 @@ import "../../../domain/entities/payment_history_entity.dart";
 import "../../../domain/entities/payment_receipt_entity.dart";
 import "../../bloc/account_details_bloc.dart";
 import "column_data_widget.dart";
+import "package:permission_handler/permission_handler.dart"
+as permission_package;
 
 class PaymentHistoryListItemWidget extends StatefulWidget {
   PaymentHistoryListItemWidget(
@@ -32,16 +36,34 @@ class _PaymentHistoryListItemWidgetState
   @override
   void initState() {
     super.initState();
-    try {
-      _flutterBluetoothVt97PrinterPlugin =
-          FlutterBluetoothVt97PrinterPlugin();
-      _flutterBluetoothVt97PrinterPlugin
-          .openDeviceConnection("5C:B6:CC:86:DF:26");
-    }catch(e){
-      debugPrint(e.toString());
-    }
-  }
 
+    askPermission();
+  }
+  Future<bool> askPermission() async{
+    List<permission_package.Permission> permissions = [];
+    permissions.add(permission_package.Permission.bluetoothScan);
+    permissions.add(permission_package.Permission.bluetoothConnect);
+
+    Map<permission_package.Permission, permission_package.PermissionStatus>
+    statuses = await permissions.request();
+
+    if(statuses.entries.first.value.isDenied == true)
+    {
+      askPermission();
+    }
+    else
+    {
+      try {
+        _flutterBluetoothVt97PrinterPlugin =
+            FlutterBluetoothVt97PrinterPlugin();
+        _flutterBluetoothVt97PrinterPlugin
+            .openDeviceConnection("5C:B6:CC:86:DF:26");
+      }catch(e){
+        debugPrint(e.toString());
+      }
+    }
+    return true;
+  }
   @override
   void dispose() {
     _flutterBluetoothVt97PrinterPlugin.disconnectDevice();

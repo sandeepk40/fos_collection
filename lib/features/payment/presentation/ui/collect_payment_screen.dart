@@ -507,6 +507,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                           builder: (context, state) {
                             bool? isShowSubmit = state.isSubmitEnable;
                             return FilledButtonWidget(
+                              key: ValueKey(CollectPaymentWidgetKeys.submit_button),
                               onButtonPress: isShowSubmit == true
                                   ? () {
                                       context

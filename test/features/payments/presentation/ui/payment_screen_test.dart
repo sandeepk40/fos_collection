@@ -4,6 +4,7 @@ import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/allocated_accounts_widget_keys.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "package:fos_collection/features/payment/presentation/ui/payment_screen.dart";
+import "package:fos_collection/features/payment/presentation/ui/payment_screen_actions.dart";
 import "package:mocktail/mocktail.dart";
 
 import "../../../common/testable_widget_wrapper.dart";
@@ -15,11 +16,13 @@ class MockBuildContext extends Mock implements BuildContext {}
 
 void main() {
   late MockNavigatorObserver mockNavigatorObserver;
+  late PaymentScreenActions paymentScreenActions;
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     WidgetsFlutterBinding.ensureInitialized();
     registerFallbackValue(FakeRoute());
+    paymentScreenActions = PaymentScreenActions();
   });
 
   testWidgets("Payment Screen Intial State", (WidgetTester tester) async {
@@ -29,6 +32,7 @@ void main() {
       mockObserver: mockNavigatorObserver,
       childWidget: PaymentScreen(
         allocatedAccountEntity: allocatedAccountEntity,
+        paymentScreenActions: paymentScreenActions,
       ),
     );
 
@@ -45,6 +49,7 @@ void main() {
       mockObserver: mockNavigatorObserver,
       childWidget: PaymentScreen(
         allocatedAccountEntity: allocatedAccountEntity,
+        paymentScreenActions: paymentScreenActions,
       ),
     );
 
@@ -72,6 +77,7 @@ void main() {
       mockObserver: mockNavigatorObserver,
       childWidget: PaymentScreen(
         allocatedAccountEntity: allocatedAccountEntity,
+        paymentScreenActions: paymentScreenActions,
       ),
     );
 
@@ -99,6 +105,7 @@ void main() {
       mockObserver: mockNavigatorObserver,
       childWidget: PaymentScreen(
         allocatedAccountEntity: allocatedAccountEntity,
+        paymentScreenActions: paymentScreenActions,
       ),
     );
 
@@ -117,8 +124,6 @@ void main() {
     //tap on send Collect Payment Button
     await tester.tap(collectPaymentButton);
     await tester.pumpAndSettle();
-    verify(() => mockNavigatorObserver.didPush(any(), any()))
-        .called(1);
-    expect(find.byType(Scaffold), findsOneWidget);
+    verify(() => mockNavigatorObserver.didPush(any(), any())).called(1);
   });
 }

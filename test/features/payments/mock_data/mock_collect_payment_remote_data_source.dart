@@ -1,6 +1,8 @@
 import "dart:convert";
 import "package:database/master/master_database_connector.dart";
 import "package:fos_collection/core/collection_enums.dart";
+import "package:fos_collection/core/constants/app_strings.dart";
+import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:fos_collection/core/extensions/enum_extensions.dart";
 import "package:fos_collection/core/utils/common_utils.dart";
 import "package:fos_collection/core/utils/file_handler/file_handler.dart";
@@ -8,12 +10,21 @@ import "package:fos_collection/core/utils/file_handler/file_system.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
 import "package:fos_collection/features/data_sync/inbound/data/datasource/ptp_mom_master_data_api.dart";
+import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
 import "package:fos_collection/features/data_sync/outbound/data/datasource/outbound_sync_event_db_source_impl.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
+import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_entity.dart";
+import "package:fos_collection/features/disposition/record_ptp/domain/repositories/record_ptp_repository.dart";
 import "package:fos_collection/features/payment/data/datasource/remote/collect_payment_api.dart";
 import "package:fos_collection/features/payment/data/model/collect_payment_res_model.dart";
 import "package:fos_collection/features/payment/data/model/receipt_number_res_model.dart";
+import "package:fos_collection/features/payment/domain/entities/collect_payment_entity.dart";
+import "package:fos_collection/features/payment/domain/entities/collect_payment_enum.dart";
+import "package:fos_collection/features/payment/domain/entities/denomination_entity.dart";
+import "package:fos_collection/features/payment/domain/entities/transaction_type_entity.dart";
+import "package:fos_collection/features/payment/domain/repositories/payment_repository.dart";
+import "package:fos_collection/features/payment/presentation/bloc/collect_payment_bloc.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
 
@@ -33,11 +44,11 @@ AllocatedAccountEntity allocatedAccountEntity = AllocatedAccountEntity(
     openingDPD: "10",
     currentDPD: "20",
     riskRatingColor:
-    CommonUtils.getRiskType(AllocatedAccountsConstants.kVeryLowRisk)
-        .riskTypeColor,
+        CommonUtils.getRiskType(AllocatedAccountsConstants.kVeryLowRisk)
+            .riskTypeColor,
     riskRatingText:
-    CommonUtils.getRiskType(AllocatedAccountsConstants.kVeryLowRisk)
-        .riskTypeText,
+        CommonUtils.getRiskType(AllocatedAccountsConstants.kVeryLowRisk)
+            .riskTypeText,
     allocatedUser: true);
 
 final receiptNumberResponse =
@@ -54,6 +65,49 @@ class MockCollectPaymentApi extends Mock implements CollectPaymentApi {
   }
 }
 
+CollectPaymentFieldChangeEvent getCollectionFieldChangeEvent(){
+  return CollectPaymentFieldChangeEvent(
+      selectField: CollectPaymentEnum.contact,
+      denominationList: [
+        DenominationEntity("500", 1, 500)
+      ],
+      contactNumberEntity: ContactNumberEntity(id:1,phoneNumber: "1234566789",type: "",isContactNumberValid: true),
+      transactionList: [
+        TransactionType("Installment amount", 100, null),
+        TransactionType("Insurance", 200, "MLS"),
+      ]);
+}
+
+RecordPtpEntity getRecordPtpEntity({required String type}){
+  return RecordPtpEntity(
+    allocatedAccountEntity: AllocatedAccountEntity(
+      accountName: "Balram",
+      accountType: kAutofin,
+      loanAccountNumber: "LOREM123456354",
+      amount: "10000",
+      dDate: "23 Sep 2023",
+      caseType: CaseType.PD,
+      ccReferred: true,
+      openingDPD: "10",
+      currentDPD: "20",
+      riskRatingColor:
+      CommonUtils.getRiskType(AllocatedAccountsConstants.kVeryLowRisk)
+          .riskTypeColor,
+      riskRatingText:
+      CommonUtils.getRiskType(AllocatedAccountsConstants.kVeryLowRisk)
+          .riskTypeText,
+    ),
+    selectSubDispositionEntity: SubDispositionDataOfflineModelEntity(
+        type, "", "", 0, false, false, false),
+  );
+}
+
+class MockCollectPaymentBloc extends Mock implements CollectPaymentBloc {
+  MockCollectPaymentBloc(
+      {RecordPtpRepository? recordPtpMomRepository,
+      PaymentRepository? paymentRepository});
+}
+
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {
   @override
@@ -62,24 +116,18 @@ class MockNetworkConnectivityInfo extends Mock
   }
 }
 
-class MockMasterDatabaseConnector extends Mock implements MasterDatabaseConnector {
+class MockMasterDatabaseConnector extends Mock
+    implements MasterDatabaseConnector {}
 
-}
+class MockPTPMOMMasterDataRepository extends Mock
+    implements PTPMOMMasterDataRepository {}
 
-class MockPTPMOMMasterDataRepository extends Mock implements PTPMOMMasterDataRepository {
+class MockRecordPtpApi extends Mock implements RecordPtpApi {}
 
-}
-
-class MockRecordPtpApi extends Mock implements RecordPtpApi {
-
-}
-
-class MockOutboundSyncEventDBSourceImpl extends Mock implements OutboundSyncEventDBSourceImpl {
-
-}
+class MockOutboundSyncEventDBSourceImpl extends Mock
+    implements OutboundSyncEventDBSourceImpl {}
 
 class MockFileHandler extends Mock implements FileHandler {
-
   @override
   final FileSystem fileSystem;
 

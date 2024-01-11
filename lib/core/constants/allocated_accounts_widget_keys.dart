@@ -28,6 +28,7 @@ class ViewPayInSlipWidgetKeys {
 class CollectPaymentWidgetKeys {
   static final payment_hpa = Key("payment_hpa");
   static final scaffold = Key("scaffold");
+  static final submit_button = Key("submit_button");
 }
 
 class PaymentScreenWidgetKeys {

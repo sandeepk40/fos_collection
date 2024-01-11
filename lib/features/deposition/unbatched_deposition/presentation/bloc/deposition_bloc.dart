@@ -48,16 +48,16 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
     this.systemStatusManager = systemStatusManager ??
         SystemStatusManagerImpl(
             completeRequestList: [RestrictionType.autoTimeZone],
-            mandatoryRequestList: [],
+            mandatoryRequestList: [RestrictionType.autoTimeZone],
             connectivityHelper: ConnectivityHelperImpl(
                 connectivity: Connectivity(),
-                platformWrapper: PlatformWrapper()),
+                platformWrapper: SystemPlatformWrapper()),
             locationHelper: LocationHelperImpl(
                 locationProvider: LocationProviderImpl(
                     geoLocatorWrapper: GeoLocatorWrapper())),
             dateTimeHelper: DateTimeHelperImpl(
                 timeZoneProvider: DateTimeZoneProviderImpl(
-                    platformWrapper: PlatformWrapper(),
+                    platformWrapper: SystemPlatformWrapper(),
                     datetimeSettingWrapper: DatetimeSettingWrapper())));
 
     on<GetDepositionUnBatchedPaymentsEvent>(
@@ -71,8 +71,8 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
   FutureOr<void> _onCheckAllDeniedRestriction(
       CheckAllDeniedRestrictionDepositionEvent event,
       Emitter<DepositionDataState> emit) async {
-    await systemStatusManager.initializeRestrictions();
-    final deniedRestrictions = systemStatusManager.deniedRestrictions();
+    await systemStatusManager.requestAllRestrictions();
+    final deniedRestrictions = systemStatusManager.permanentlyDeniedMandatoryRestrictions();
     if (deniedRestrictions.isNotEmpty) {
       emit(state.copyWith(
           restriction: deniedRestrictions,

@@ -124,16 +124,21 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
               RestrictionType.gps,
               RestrictionType.autoTimeZone
             ],
-            mandatoryRequestList: [],
+            mandatoryRequestList: [
+              RestrictionType.network,
+              RestrictionType.airplane,
+              RestrictionType.gps,
+              RestrictionType.autoTimeZone
+            ],
             connectivityHelper: ConnectivityHelperImpl(
                 connectivity: Connectivity(),
-                platformWrapper: PlatformWrapper()),
+                platformWrapper: SystemPlatformWrapper()),
             locationHelper: LocationHelperImpl(
                 locationProvider: LocationProviderImpl(
                     geoLocatorWrapper: GeoLocatorWrapper())),
             dateTimeHelper: DateTimeHelperImpl(
                 timeZoneProvider: DateTimeZoneProviderImpl(
-                    platformWrapper: PlatformWrapper(),
+                    platformWrapper: SystemPlatformWrapper(),
                     datetimeSettingWrapper: DatetimeSettingWrapper())));
     on<RecordPtpMasterDataEvent>(_getMasterData);
     on<RecordPtpFieldChangeEvent>(_getFieldChange);
@@ -148,8 +153,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   FutureOr<void> _onCheckAllDeniedRestriction(
       CheckAllDeniedRestrictionEvent event,
       Emitter<RecordPtpDataState> emit) async {
-    await systemStatusManager.initializeRestrictions();
-    final deniedRestrictions = systemStatusManager.deniedRestrictions();
+    await systemStatusManager.requestAllRestrictions();
+    final deniedRestrictions = systemStatusManager.permanentlyDeniedMandatoryRestrictions();
     if (deniedRestrictions.isNotEmpty) {
       emit(state.copyWith(
           restriction: deniedRestrictions,

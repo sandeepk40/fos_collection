@@ -39,16 +39,21 @@ class PaymentLinkBloc extends Bloc<PaymentLinkEvent, PaymentLinkDataState> {
               RestrictionType.gps,
               RestrictionType.autoTimeZone
             ],
-            mandatoryRequestList: [],
+            mandatoryRequestList: [
+              RestrictionType.network,
+              RestrictionType.airplane,
+              RestrictionType.gps,
+              RestrictionType.autoTimeZone
+            ],
             connectivityHelper: ConnectivityHelperImpl(
                 connectivity: Connectivity(),
-                platformWrapper: PlatformWrapper()),
+                platformWrapper: SystemPlatformWrapper()),
             locationHelper: LocationHelperImpl(
                 locationProvider: LocationProviderImpl(
                     geoLocatorWrapper: GeoLocatorWrapper())),
             dateTimeHelper: DateTimeHelperImpl(
                 timeZoneProvider: DateTimeZoneProviderImpl(
-                    platformWrapper: PlatformWrapper(),
+                    platformWrapper: SystemPlatformWrapper(),
                     datetimeSettingWrapper: DatetimeSettingWrapper())));
     on<InitialPaymentLinkEvent>(_initialSetup);
     on<PaymentLinkFieldChangeEvent>(_getFieldChange);
@@ -59,8 +64,8 @@ class PaymentLinkBloc extends Bloc<PaymentLinkEvent, PaymentLinkDataState> {
   FutureOr<void> _onCheckAllDeniedRestriction(
       CheckAllDeniedRestrictionPaymentEvent event,
       Emitter<PaymentLinkDataState> emit) async {
-    await systemStatusManager.initializeRestrictions();
-    final deniedRestrictions = systemStatusManager.deniedRestrictions();
+    await systemStatusManager.requestAllRestrictions();
+    final deniedRestrictions = systemStatusManager.permanentlyDeniedMandatoryRestrictions();
     if (deniedRestrictions.isNotEmpty) {
       emit(state.copyWith(
           restriction: deniedRestrictions,

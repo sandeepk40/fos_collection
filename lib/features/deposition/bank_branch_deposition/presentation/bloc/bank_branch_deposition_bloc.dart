@@ -43,16 +43,19 @@ class BankBranchDepositionBloc
               RestrictionType.gps,
               RestrictionType.autoTimeZone
             ],
-            mandatoryRequestList: [],
+            mandatoryRequestList: [
+              RestrictionType.gps,
+              RestrictionType.autoTimeZone
+            ],
             connectivityHelper: ConnectivityHelperImpl(
                 connectivity: Connectivity(),
-                platformWrapper: PlatformWrapper()),
+                platformWrapper: SystemPlatformWrapper()),
             locationHelper: LocationHelperImpl(
                 locationProvider: LocationProviderImpl(
                     geoLocatorWrapper: GeoLocatorWrapper())),
             dateTimeHelper: DateTimeHelperImpl(
                 timeZoneProvider: DateTimeZoneProviderImpl(
-                    platformWrapper: PlatformWrapper(),
+                    platformWrapper: SystemPlatformWrapper(),
                     datetimeSettingWrapper: DatetimeSettingWrapper())));
 
     on<GetInitialDetailsEvent>(_getInitialDetails);
@@ -71,8 +74,8 @@ class BankBranchDepositionBloc
   FutureOr<void> _onCheckAllDeniedRestriction(
       CheckAllDeniedRestrictionBankDepositionEvent event,
       Emitter<BankBranchDepositionState> emit) async {
-    await systemStatusManager.initializeRestrictions();
-    final deniedRestrictions = systemStatusManager.deniedRestrictions();
+    await systemStatusManager.requestAllRestrictions();
+    final deniedRestrictions = systemStatusManager.permanentlyDeniedMandatoryRestrictions();
     if (deniedRestrictions.isNotEmpty) {
       emit(state.copyWith(
           restriction: deniedRestrictions,

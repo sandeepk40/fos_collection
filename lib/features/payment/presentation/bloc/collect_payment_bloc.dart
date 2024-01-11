@@ -75,23 +75,28 @@ class CollectPaymentBloc
               RestrictionType.gps,
               RestrictionType.autoTimeZone
             ],
-            mandatoryRequestList: [],
+            mandatoryRequestList: [
+              RestrictionType.network,
+              RestrictionType.airplane,
+              RestrictionType.gps,
+              RestrictionType.autoTimeZone
+            ],
             connectivityHelper: ConnectivityHelperImpl(
                 connectivity: Connectivity(),
-                platformWrapper: PlatformWrapper()),
+                platformWrapper: SystemPlatformWrapper()),
             locationHelper: LocationHelperImpl(
                 locationProvider: LocationProviderImpl(
                     geoLocatorWrapper: GeoLocatorWrapper())),
             dateTimeHelper: DateTimeHelperImpl(
                 timeZoneProvider: DateTimeZoneProviderImpl(
-                    platformWrapper: PlatformWrapper(),
+                    platformWrapper: SystemPlatformWrapper(),
                     datetimeSettingWrapper: DatetimeSettingWrapper())));
   }
   FutureOr<void> _onCheckAllDeniedRestriction(
       CheckAllDeniedRestrictionCollectPaymentEvent event,
       Emitter<CollectPaymentDataState> emit) async {
-    await systemStatusManager.initializeRestrictions();
-    final deniedRestrictions = systemStatusManager.deniedRestrictions();
+    await systemStatusManager.requestAllRestrictions();
+    final deniedRestrictions = systemStatusManager.permanentlyDeniedMandatoryRestrictions();
     if (deniedRestrictions.isNotEmpty) {
       emit(state.copyWith(
           restriction: deniedRestrictions,

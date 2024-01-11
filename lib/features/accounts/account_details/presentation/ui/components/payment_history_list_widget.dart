@@ -1,5 +1,6 @@
 import "package:dls/assets/constants.dart";
 import "package:flutter/material.dart";
+import "../../../../../../core/constants/app_constants.dart";
 import "../../../domain/entities/payment_history_entity.dart";
 import "payment_history_list_item_widget.dart";
 
@@ -21,7 +22,8 @@ class PaymentHistoryListWidget extends StatelessWidget {
                 children: [
                   PaymentHistoryListItemWidget(
                       itemEntity: paymentHistoryEntity!.payments![index],
-                      showPrintReceipt: index == 0),
+                      showPrintReceipt:
+                          index < kMaxTransactionsToShowPrintReceipt),
                   const SizedBox(
                     height: Constants.kPadding16,
                   )

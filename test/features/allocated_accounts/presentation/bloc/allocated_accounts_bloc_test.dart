@@ -959,14 +959,14 @@ void main() {
     act: (allocatedAccountsBloc) {
       when(()=>  mockCallStatusRepository.getCallStatus(callerId: callerId))
           .thenAnswer((_)  => Future.value(Success<CallStatusEntity>(
-          CallStatusEntity(status: AllocatedAccountsConstants.kCallStarted, message: "COMPLETED"))
+          CallStatusEntity(status: AllocatedAccountsConstants.kCallCompleted, message: "COMPLETED"))
       ));
       allocatedAccountsBloc.add(OnlineCallStatusEvent(callerId: callerId));
     },
     expect: () => [
       AllocatedAccountsWithFilterDataState(
         message: "COMPLETED",
-        status: AllocatedAccountsStatus.callInProgress,
+        status: AllocatedAccountsStatus.callCompleted,
       ),
     ],
   );
@@ -975,15 +975,14 @@ void main() {
     build: () => allocatedAccountsBloc,
     act: (allocatedAccountsBloc) {
       when(()=>  mockCallStatusRepository.getCallStatus(callerId: callerId))
-          .thenAnswer((_)  => Future.value(Success<CallStatusEntity>(
-          CallStatusEntity(status: AllocatedAccountsConstants.kCallStarted, message: kFailedText))
+          .thenAnswer((_)  => Future.value(Fail<CallStatusEntity>(ErrorResponse("", [""]))
       ));
       allocatedAccountsBloc.add(OnlineCallStatusEvent(callerId: callerId));
     },
     expect: () => [
       AllocatedAccountsWithFilterDataState(
         message: kFailedText,
-        status: AllocatedAccountsStatus.callInProgress,
+        status: AllocatedAccountsStatus.callStatusFailure,
       ),
     ],
   );

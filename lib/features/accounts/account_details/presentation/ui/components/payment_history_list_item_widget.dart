@@ -287,7 +287,7 @@ try {
   _flutterBluetoothVt97PrinterPlugin.printData(kSubHead, 1, 1, 0);
 
   _flutterBluetoothVt97PrinterPlugin.printData(
-      formatString(kBRANCH,widget.paymentHistoryEntity.branch, 1, 1, 0);
+      formatString(kBRANCH,widget.paymentHistoryEntity?.branch ?? ""), 1, 1, 0);
 
   _flutterBluetoothVt97PrinterPlugin.printData("RECEIPT (Regular)", 1, 1, 0);
   _flutterBluetoothVt97PrinterPlugin.printData(

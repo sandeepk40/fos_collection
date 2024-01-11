@@ -47,8 +47,8 @@ dependencies:
       url: git@bitbucket.org:mmfss/fos-mobile-plugin.git
       ver: 0.0.1
   app_settings: ^5.1.1
-  fos_mobile_common:
-    path: ../packages/fos_mobile_common
+  fos_mobile_common: 1.0.0
+
 
 
 dev_dependencies:

@@ -20,6 +20,7 @@ String kNoHpaFound = "COL10019";
 int kPageSize = 10;
 String kObscuringCharacterX = "X";
 int kNotificationThresholdPeriod = 7;
+int kMaxDaysToShowResendReceipt=90;
 
 //Create Singleton class to hold app level data
 String? loggedInUserName = "";
@@ -84,4 +85,6 @@ class AllocatedAccountsBlocConstants {
 class DateFormater {
   static const String ddMMyyyy = "dd/MM/yyyy";
   static const String dMMyyyy = "d/MM/yyyy";
+  static const String yyyyMMdd = "yyyy-MM-dd";
+  static const String ddMMMyyyy = "dd MMM yyyy";
 }

@@ -150,14 +150,14 @@ class PaymentsData {
       {
         this.paymentId,
         this.receiptNo,
-      this.amount,
-      this.paymentDate,
-      this.paymentMode,
+        this.amount,
+        this.paymentDate,
+        this.paymentMode,
         this.denominationList,
-      this.mobileNo,
-      this.instrumentNo,
-      this.instrumentDate,
-      this.ifscCode,
+        this.mobileNo,
+        this.instrumentNo,
+        this.instrumentDate,
+        this.ifscCode,
         this.transactionDetails,
       });
 

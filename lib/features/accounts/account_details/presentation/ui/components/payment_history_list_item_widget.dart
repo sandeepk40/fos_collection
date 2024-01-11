@@ -7,10 +7,15 @@ import "package:fos_mobile_plugin/flutter_bluetooth_vt97_printer_plugin.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../../core/constants/app_strings.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../../../core/constants/app_constants.dart";
+import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../../core/utils/common_utils.dart";
 import "../../../../../payment/domain/entities/denomination_entity.dart";
+import "../../../../../../core/utils/date_time_helper.dart";
 import "../../../domain/entities/payment_history_entity.dart";
 import "../../../domain/entities/payment_receipt_entity.dart";
+import "../../bloc/account_details_bloc.dart";
 import "../../bloc/account_details_bloc.dart";
 import "column_data_widget.dart";
 
@@ -93,7 +98,8 @@ class _PaymentHistoryListItemWidgetState
                                   color: context
                                       .getColor(AppColor.primary_shadow_black),
                                   fontWeight: FontWeight.bold))),
-                  Text("${widget.itemEntity.paymentDate}",
+                  Text(
+                      "${DateTimeHelper.changeDateFormatPaymentHistory(widget.itemEntity.paymentDate ?? "")}",
                       style: Theme.of(context).textTheme.labelMedium?.copyWith(
                             color:
                                 context.getColor(AppColor.primary_shadow_black),
@@ -129,50 +135,57 @@ class _PaymentHistoryListItemWidgetState
             SizedBox(
               height: Constants.kPadding10,
             ),
-            Visibility(
-                visible: widget.showPrintReceipt,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Expanded(
-                      child: InkWell(
-                        onTap: () {
-                          onPrintReceipt(context);
-                        },
-                        child: Text(
-                          context.allocatedAccountLocalization.printReceiptText,
-                          style: Theme.of(context)
-                              .textTheme
-                              .labelMedium
-                              ?.copyWith(
-                                color:
-                                    context.getColor(AppColor.secondary_blue),
-                              ),
-                        ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Visibility(
+                  visible: widget.showPrintReceipt,
+                  child: Expanded(
+                    child: InkWell(
+                      onTap: () {
+                        onPrintReceipt(context);
+                      },
+                      child: Text(
+                        context.allocatedAccountLocalization.printReceiptText,
+                        style: Theme.of(context)
+                            .textTheme
+                            .labelMedium
+                            ?.copyWith(
+                              color: context.getColor(AppColor.secondary_blue),
+                            ),
                       ),
                     ),
-                    SizedBox(
-                      height: Constants.kPadding10,
-                    ),
-                    Expanded(
-                      child: InkWell(
-                        onTap: () {
-                          onResendReceipt(context);
-                        },
-                        child: Text(
-                          context.allocatedAccountLocalization.resendReceiptText,
-                          style: Theme.of(context)
-                              .textTheme
-                              .labelMedium
-                              ?.copyWith(
-                                color:
-                                    context.getColor(AppColor.secondary_blue),
-                              ),
-                        ),
+                  ),
+                ),
+                Visibility(
+                  visible: widget.showPrintReceipt,
+                  child: SizedBox(
+                    height: Constants.kPadding10,
+                  ),
+                ),
+                Visibility(
+                  visible: DateTimeHelper.checkDateWithinDays(
+                      widget.itemEntity.paymentDate ?? "",
+                      kMaxDaysToShowResendReceipt),
+                  child: Expanded(
+                    child: InkWell(
+                      onTap: () {
+                        onResendReceipt(context);
+                      },
+                      child: Text(
+                        context.allocatedAccountLocalization.resendReceiptText,
+                        style: Theme.of(context)
+                            .textTheme
+                            .labelMedium
+                            ?.copyWith(
+                              color: context.getColor(AppColor.secondary_blue),
+                            ),
                       ),
-                    )
-                  ],
-                ))
+                    ),
+                  ),
+                )
+              ],
+            )
           ],
         ),
       ),
@@ -304,5 +317,9 @@ try {
 }
   }
 
-  void onResendReceipt(BuildContext context) {}
+  void onResendReceipt(BuildContext context) {
+    context
+        .read<AccountDetailsBloc>()
+        .add(ResendReceiptEvent(paymentHistoryItemEntity: widget.itemEntity));
+  }
 }

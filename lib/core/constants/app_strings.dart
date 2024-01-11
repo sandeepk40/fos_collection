@@ -578,6 +578,9 @@ const String kCCReferredNotificationType = "ccreferred";
 const String kTimeFormat24Hours = "HH:mm";
 const String kDateTimeFormat24HourMonthInName = "dd MMM, HH:mm";
 const String kUserDataStorageFailure = "UserDataStorageFailure";
+const String kResendReceiptSuccessMsg = "Receipt sent successfully.";
+const String kResendReceiptSuccess = "Resend Receipt";
+const String kResendReceiptFailed = "Resend Receipt Failure";
 
 const String kState = "STATE ";
 const String kContractNo = "CONTRACT # ";

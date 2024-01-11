@@ -30,9 +30,13 @@ import "components/wrong_single_contact_widget.dart";
 class AccountDetailsScreen extends StatelessWidget {
   final String hpaNumber;
   final List<ContactNumberEntity> contactNumbers;
+  final String? userName;
 
   const AccountDetailsScreen(
-      {super.key, required this.hpaNumber, required this.contactNumbers});
+      {super.key,
+      required this.hpaNumber,
+      required this.contactNumbers,
+      this.userName});
 
   @override
   Widget build(BuildContext context) {
@@ -50,6 +54,7 @@ class AccountDetailsScreen extends StatelessWidget {
       child: AccountDetailsView(
         hpaNumber: hpaNumber,
         listContactNumber: contactNumbers,
+        userName: userName,
       ),
     );
   }
@@ -58,10 +63,12 @@ class AccountDetailsScreen extends StatelessWidget {
 class AccountDetailsView extends StatefulWidget {
   final String hpaNumber;
   final List<ContactNumberEntity> listContactNumber;
+  final String? userName;
   const AccountDetailsView({
     Key? key,
     required this.hpaNumber,
     required this.listContactNumber,
+    this.userName,
   }) : super(key: key);
 
   @override
@@ -294,6 +301,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                             CustomerDetailsWidget(
                               accountDetailsEntity: state.accountDetailsEntity,
                               hpaNumber: widget.hpaNumber,
+                              userName: widget.userName,
                               onActionTap: (actionType) {
                                 switch (actionType) {
                                   case ContactActionItemType.call:
@@ -381,38 +389,6 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
           ],
         ),
       ),
-    );
-  }
-
-  RecordPtpHpaSearchEntity mapToHpaNumberEntity(
-      AccountDetailsEntity accountDetailsEntity) {
-    return RecordPtpHpaSearchEntity(
-      hpaNumber: accountDetailsEntity.hpaNumber,
-      overDueAmount:
-          accountDetailsEntity.loanDetailsEntity?.totalOverdue.toString(),
-      contactNumberEntity:
-          accountDetailsEntity.borrowerDetailsEntity?.contactNumbers,
-      contactAddressEntity:
-          accountDetailsEntity.borrowerDetailsEntity?.contactAddress,
-      lineOfBusiness: accountDetailsEntity.loanDetailsEntity?.lineOfBusiness,
-      contractStatus: accountDetailsEntity.loanDetailsEntity?.contractStatus,
-      repoStatus: accountDetailsEntity.loanDetailsEntity?.repoStatus,
-      customerEmail: "",
-      //TODO: Need to add here not coming from API
-      customerName: accountDetailsEntity.borrowerDetailsEntity?.name(),
-      clusterId: accountDetailsEntity.borrowerDetailsEntity?.clusterId,
-      legalInitiated: "",
-      chequeReturnCharges:
-          accountDetailsEntity.loanDetailsEntity?.chequeReturnCharges,
-      aic: accountDetailsEntity.loanDetailsEntity?.aic,
-      legalCharges: accountDetailsEntity.loanDetailsEntity?.legalCharges,
-      vehicleReleaseCharges:
-          accountDetailsEntity.loanDetailsEntity?.vehicleReleaseCharges,
-      cashHandlingCharges:
-          accountDetailsEntity.loanDetailsEntity?.cashHandlingCharges,
-      currentDemand: accountDetailsEntity.loanDetailsEntity?.currentDemand,
-      overdueDemand: accountDetailsEntity.loanDetailsEntity?.overdueDemand,
-      accountType: accountDetailsEntity.accountType,
     );
   }
 

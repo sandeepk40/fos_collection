@@ -77,7 +77,7 @@ void main() {
     expect(find.byType(ChipFilterWidget), findsWidgets);
     List<ContactNumberEntity>? contactNumberList = [];
     //Tap on Account Card
-    allocatedAccountsActions.onCardTap("123456", contactNumberList);
+    allocatedAccountsActions.onCardTap("123456", contactNumberList, "Testing");
     await tester.pumpAndSettle();
     expect(find.byType(AccountDetailsScreen), findsNothing);
   });

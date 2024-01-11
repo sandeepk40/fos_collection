@@ -27,18 +27,18 @@ class OfflineWidget extends StatelessWidget {
             Icon(
               FOSIcons.offline_internet,
               color: Colors.black,
-              size: Constants.kSize28,
+              size: Constants.kSize24,
             ),
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.only(
-                    left: Constants.kSize16, right: Constants.kSize16),
+                    left: Constants.kSize12, right: Constants.kSize16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text(
                       AllocatedAccountsConstants.kCurrentlyYouAreOffline,
-                      style: AppFonts.georamaMedium14,
+                      style: AppFonts.georamaSemiBold12,
                     ),
                     const SizedBox(height: Constants.kSize5),
                     FutureBuilder<String>(
@@ -54,7 +54,7 @@ class OfflineWidget extends StatelessWidget {
                             subTitle.isNotEmpty
                                 ? subTitle
                                 : "${AllocatedAccountsConstants.kLastSyncOn} ${snapshot.requireData}",
-                            style: AppFonts.georamaMedium12,
+                            style: AppFonts.georamaMedium12.copyWith(fontWeight: FontWeight.w400),
                           );
                         }
                       },

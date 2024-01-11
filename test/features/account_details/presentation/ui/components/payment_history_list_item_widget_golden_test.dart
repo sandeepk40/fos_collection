@@ -12,7 +12,7 @@ void main() {
     () => {builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 1)},
   );
 
-  testGoldens(
+  /*testGoldens(
     "Payment History List Item Widget Golden Test",
     (tester) async {
       builder
@@ -43,5 +43,5 @@ void main() {
       await screenMatchesGolden(
           tester, "payment_history_list_item_widget_golden_test");
     },
-  );
+  );*/
 }

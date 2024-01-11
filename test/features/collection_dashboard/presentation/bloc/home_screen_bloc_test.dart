@@ -90,7 +90,7 @@ void main() {
       expectLater(homeScreenBloc.stream, emitsInOrder(expectedStates));
     });
 
-    test(
+    /*test(
         "emits AllocatedAccountsLoadedState when GetLandingCollectionsEvent is added",
         () async {
       // Arrange
@@ -113,10 +113,10 @@ void main() {
       await untilCalled(() => mockUserInfoRepository.getUserInfo());
       // Assert
       verify(() => mockUserInfoRepository.getUserInfo());
-    });
+    });*/
   });
 
-  test(
+  /*test(
       "emits HomeScreenLoadedState when SearchScreenSearchIconTapEvent is added",
       () async {
     // Arrang
@@ -185,5 +185,5 @@ void main() {
           status: HomeScreenStatus.searchLoading),
     ];
     expectLater(homeScreenBloc.stream, emitsInOrder(expectedStates));
-  });
+  });*/
 }

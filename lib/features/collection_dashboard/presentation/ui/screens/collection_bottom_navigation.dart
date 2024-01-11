@@ -106,6 +106,10 @@ class _CollectionBottomNavigationViewState
           _currentPageNotifier.value = 4;
           showMoreUtilities();
         }*/
+        if (state.tabIndex == 3) {
+          _currentPageNotifier.value = state.tabIndex;
+          _tabController.animateTo(state.tabIndex);
+        }
       },
       builder: (context, state) {
         return Stack(
@@ -167,7 +171,7 @@ class _CollectionBottomNavigationViewState
                               return;
                             }
 
-                            if(index == 4) {
+                            if (index == 4) {
                               showMoreUtilities();
                             }
 
@@ -269,7 +273,7 @@ class _CollectionBottomNavigationViewState
                     ),
                     IconButton(
                       onPressed: () {
-                       /* context
+                        /* context
                             .read<CollectionDashboardBloc>()
                             .add(TabChangeEvent(tabIndex: previousTabIndex));*/
                         _currentPageNotifier.value = previousTabIndex;

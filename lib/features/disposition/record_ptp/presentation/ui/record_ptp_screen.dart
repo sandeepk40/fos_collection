@@ -126,7 +126,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
               state.unDepositedPaymentsErrMsg!.isNotEmpty) {
             showDialog(
               context: collectionGlobalNavigatorKey.currentContext!,
-              barrierDismissible: true, //TODO: change it to false
+              barrierDismissible: true,
               builder: (context) {
                 return CustomDialogBoxWidget(
                   title: kDepositRestrictMsg,

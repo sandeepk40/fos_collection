@@ -562,11 +562,11 @@ const String kSubmitBankDepositionWithAllAutofinContracts =
 const String kDepositNow = "Deposit Now";
 const String kDepositRestrictMsg = "Please complete\ndeposition to proceed";
 const String kCashDueDayErrorMessage =
-    'Since cash was not deposited within ${PtpConfig.cashDueDayMaxLimit} days, the "Collect Payment" functionality is blocked.';
+    'Since Cash was not deposited within ${PtpConfig.cashDueDayMaxLimit} days, the "Cash/Cheque/DD" payment is blocked.';
 const String kChequeDdDueDayErrorMessage =
-    'Since Cheques/DDs were not deposited within ${PtpConfig.chequeDdDueDayMaxLimit} days, the "Collect Payment" functionality is blocked.';
+    'Since Cheques/DDs were not deposited within ${PtpConfig.chequeDdDueDayMaxLimit} days, the "Cash/Cheque/DD" payment is blocked.';
 const String kDueDayErrorMessage =
-    'Since Cash/Cheque/DD was not deposited within ${PtpConfig.cashDueDayMaxLimit} days, the "Collect Payment" functionality is blocked.';
+    'Since Cash/Cheque/DD was not deposited within prescribed timeline, the "Cash/Cheque/DD" payment is blocked.';
 const String kNotification = "Notifications";
 const String kNewAllocatedAccountCaseNotificationHeader =
     "New cases have been allocated to you.";

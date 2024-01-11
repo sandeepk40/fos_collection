@@ -82,6 +82,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   late AccountDetailsRepository accountDetailsRepository;
   late UnDepositedPaymentsRepository unDepositedPaymentsRepository;
   RecordPtpEntity recordPtpMomEntity = RecordPtpEntity();
+  List<UnDepositedPaymentsEntity> unDepositedPaymentsListEntity = [];
   PtpMomFieldError? fieldError;
   int counter = 0;
 
@@ -227,6 +228,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     }
     await getSuperVisorVisitDetails(event.hpaNumber ?? "", emit);
     await getCustomerTraceableDetails(event.hpaNumber ?? "", emit);
+    await getUnDepositedPayments(emit);
   }
 
   Future<void> getSuperVisorVisitDetails(
@@ -253,6 +255,20 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       _updateUIBasedOnFields(emit);
     } else if (result is Fail) {
       emit(state.copyWith(showLoader: false));
+    }
+  }
+
+  FutureOr<void> getUnDepositedPayments(
+      Emitter<RecordPtpDataState> emit) async {
+    if (await recordPtpMomRepository.checkOnline() == true) {
+      //Calling UnDepositedPayments Api
+      final Result<List<UnDepositedPaymentsEntity>> result =
+          await unDepositedPaymentsRepository.fetchUnDepositedPayments();
+      if (result is Success<List<UnDepositedPaymentsEntity>>) {
+        unDepositedPaymentsListEntity = result.data;
+      } else if (result is Fail) {
+        emit(state.copyWith(showLoader: false));
+      }
     }
   }
 
@@ -1015,25 +1031,13 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   }
 
   FutureOr<void> _restrictNonDigitalPayment(emit) async {
-    if (await NetworkConnectivityInfo().isConnected()) {
-      emit(state.copyWith(showLoader: true));
-      //Calling UnDepositedPayments Api
-      final Result<List<UnDepositedPaymentsEntity>> result =
-          await unDepositedPaymentsRepository.fetchUnDepositedPayments();
-      if (result is Success<List<UnDepositedPaymentsEntity>>) {
-        List<UnDepositedPaymentsEntity> unDepositedPaymentsListEntity =
-            result.data;
-        if (unDepositedPaymentsListEntity.isNotEmpty) {
-          String errMsg = _getRestrictionMsg(unDepositedPaymentsListEntity);
-          if (errMsg.isNotEmpty) {
-            emit(state.copyWith(
-                unDepositedPaymentsErrMsg: errMsg,
-                showLoader: false,
-                isUnDepositedPayments: true));
-          }
-        }
-      } else if (result is Fail) {
-        handleRecordPtpMomFailure(emit, result as Fail);
+    if (unDepositedPaymentsListEntity.isNotEmpty) {
+      String errMsg = _getRestrictionMsg(unDepositedPaymentsListEntity);
+      if (errMsg.isNotEmpty) {
+        emit(state.copyWith(
+            unDepositedPaymentsErrMsg: errMsg,
+            showLoader: false,
+            isUnDepositedPayments: true));
       }
     }
   }

@@ -20,7 +20,6 @@ import "package:image_picker/image_picker.dart";
 import "../collection_enums.dart";
 
 import "package:intl/intl.dart";
-import 'package:url_launcher/url_launcher.dart';
 
 class CommonUtils {
   static RiskType getRiskType(String riskRating) {
@@ -495,12 +494,4 @@ class CommonUtils {
     }
     return "";
   }
-
-  static Future<void> openHelpdeskUrl() async {
-    final Uri url = Uri.parse("https://smartserve.mahindrafs.com/support/home");
-    if (!await launchUrl(url)) {
-    throw Exception('Could not launch $url');
-    }
-  }
-
 }

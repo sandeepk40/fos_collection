@@ -15,12 +15,10 @@ import "../../../../../core/components/contact_list_bottom_sheet.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
-import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/timer_service.dart";
 import "../../../../disposition/record_ptp/domain/entities/record_ptp_hpa_search_entity.dart";
 import "../../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
-import "../../../../helpdesk/presentation/ui/RaiseHelpDeskMenuItemAction.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
@@ -193,7 +191,10 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                 switch (onItemSelected) {
                   case 0:
                     {
-                      RaiseHelpDeskMenuItemAction().onHelpDeskKebabMenuTap(loggedInUserEmail);
+                      collectionGlobalNavigatorKey.currentState
+                          ?.push(MaterialPageRoute(builder: (context) {
+                        return RaiseATicketScreen();
+                      }));
                     }
                 }
               }),

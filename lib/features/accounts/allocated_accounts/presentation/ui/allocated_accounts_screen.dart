@@ -21,7 +21,6 @@ import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/utils/timer_service.dart";
 import "../../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
-import "../../../../helpdesk/presentation/ui/RaiseHelpDeskMenuItemAction.dart";
 import "../../../../widgets/offline_widget.dart";
 import "../../../account_filter/domain/entities/category_entity.dart";
 import "../../allocated_accounts_constants.dart";
@@ -224,7 +223,8 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                     switch (onItemSelected) {
                       case 0:
                         {
-                          RaiseHelpDeskMenuItemAction().onHelpDeskKebabMenuTap(loggedInUserEmail);
+                          widget.allocatedAccountsActions
+                              ?.onHelpDeskKebabMenuTap();
                         }
                     }
                   }),

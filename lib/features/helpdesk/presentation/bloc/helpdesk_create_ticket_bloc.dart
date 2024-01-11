@@ -8,7 +8,6 @@ import "package:image_picker/image_picker.dart";
 import "package:meta/meta.dart";
 import "package:network/repository/models/result.dart";
 import "../../../../core/constants/app_strings.dart";
-import "../../../../core/utils/common_utils.dart";
 import "../../data/model/helpdesk_issue_data_model.dart";
 import "../../data/model/helpdesk_create_ticket_response_model.dart";
 import "../../data/model/helpdesk_create_ticket_request_model.dart";
@@ -20,7 +19,6 @@ import "package:network/utils/connectivity_info.dart";
 import "../../../../network/network_service.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "package:network/endpoints/common/error_response.dart";
-import 'package:url_launcher/url_launcher.dart';
 
 part "helpdesk_create_ticket_event.dart";
 
@@ -152,7 +150,6 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
           emit,
           Fail(ErrorResponse("user_email_error",
               <String>["FOS APP lacks information- email"])));
-      CommonUtils.openHelpdeskUrl();
     }
   }
 

@@ -13,8 +13,6 @@ class RaiseHelpDeskMenuItemAction {
           ?.push(MaterialPageRoute(builder: (context) {
         return RaiseATicketScreen();
       }));
-    } else {
-      CommonUtils.openHelpdeskUrl();
     }
   }
 

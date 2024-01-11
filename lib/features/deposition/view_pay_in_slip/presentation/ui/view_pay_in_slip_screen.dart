@@ -15,7 +15,6 @@ import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
-import "../../../../helpdesk/presentation/ui/RaiseHelpDeskMenuItemAction.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../common/components/chip_filter_list_widget.dart";
 import "../../../pis_details/data/model/pis_details_request_model.dart";
@@ -48,7 +47,10 @@ class ViewPayInSlipScreen extends StatelessWidget {
                 kHelpdesk,
               ],
               onItemSelected: (value) {
-                RaiseHelpDeskMenuItemAction().onHelpDeskKebabMenuTap(loggedInUserEmail);
+                collectionGlobalNavigatorKey.currentState
+                    ?.push(MaterialPageRoute(builder: (context) {
+                  return RaiseATicketScreen();
+                }));
               })
         ],
         leadingIcon: IconButton(

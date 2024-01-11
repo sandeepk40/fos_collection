@@ -72,8 +72,8 @@ void main() {
         () {
       // Arrange
       final mockAccountList = [
-        AllocatedAccountDB("", "", 10, "", "", DateTime.now(), "PD"),
-        AllocatedAccountDB("", "", 20, "", "", DateTime.now(), "BD")
+        AllocatedAccountDB("", "", 10, "", DateTime.now(), "", "PD"),
+        AllocatedAccountDB("", "", 20, "", DateTime.now(), "", "BD")
       ];
       // Act
       final result = dataSource.sortByDateAmount(mockAccountList);

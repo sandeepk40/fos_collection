@@ -228,6 +228,12 @@ class AllocatedAccountOfflineModel {
   @JsonKey(name: "totalOverdue", defaultValue: 0.0)
   final double? totalOverdue;
 
+  @JsonKey(name: "isIndivdual", defaultValue: false)
+  final bool? isIndividual;
+
+  @JsonKey(name: "entityName", defaultValue: "")
+  final String? entityName;
+
   @JsonKey(name: "contactNumbers", defaultValue: [])
   final List<ContactNumberListModel>? contactNumberList;
 
@@ -297,6 +303,8 @@ class AllocatedAccountOfflineModel {
       this.customerName,
       this.repoStatus,
       this.totalOverdue,
+      this.entityName,
+      this.isIndividual,
       this.contactNumberList,
       this.contactAddressList,
       this.paymentHistory});

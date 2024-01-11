@@ -16,7 +16,7 @@ import "package:fos_collection/features/common/account/data/repository_imp/onlin
 import "package:fos_collection/features/helpdesk/presentation/ui/RaiseHelpDeskMenuItemAction.dart";
 import "package:fos_collection/features/helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "package:mocktail/mocktail.dart";
-import "../../../../account_filter/presentation.ui/filter_screen_test.dart";
+import '../../../../account_filter/presentation/ui/filter_screen_test.dart';
 import "../../../../common/testable_widget_wrapper.dart";
 import "../../../mock_data/mock_allocated_accounts_remote_data_source.dart";
 
@@ -63,7 +63,7 @@ void main() {
         filterRepositoryRepo: filterRepositoryImpl,
         onlineCallRepo: onlineCallRepositoryImpl,
         callStatusRepository: callStatusRepositoryImpl);
-    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+    final widget = TestableWidgetWrapperWithoutNavigator(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
         create: (_) => accountsBloc,
         child: AllocatedAccountsView(
@@ -78,7 +78,7 @@ void main() {
     expect(find.byType(ChipFilterWidget), findsWidgets);
     List<ContactNumberEntity>? contactNumberList = [];
     //Tap on Account Card
-    allocatedAccountsActions.onCardTap("123456", contactNumberList);
+    allocatedAccountsActions.onCardTap("123456", contactNumberList,"");
     await tester.pumpAndSettle();
     expect(find.byType(AccountDetailsScreen), findsNothing);
   });
@@ -89,7 +89,7 @@ void main() {
         filterRepositoryRepo: filterRepositoryImpl,
         onlineCallRepo: onlineCallRepositoryImpl,
         callStatusRepository: callStatusRepositoryImpl);
-    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+    final widget = TestableWidgetWrapperWithoutNavigator(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
         create: (_) => accountsBloc,
         child: AllocatedAccountsView(
@@ -115,7 +115,7 @@ void main() {
         filterRepositoryRepo: filterRepositoryImpl,
         onlineCallRepo: onlineCallRepositoryImpl,
         callStatusRepository: callStatusRepositoryImpl);
-    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+    final widget = TestableWidgetWrapperWithoutNavigator(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
         create: (_) => accountsBloc,
         child: AllocatedAccountsView(

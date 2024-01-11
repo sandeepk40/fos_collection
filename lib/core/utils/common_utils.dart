@@ -40,12 +40,6 @@ class CommonUtils {
     }
   }
 
-  static UserType getUserType(String typeOfUser) {
-    var userType = UserType.values
-        .firstWhere((element) => element.name == typeOfUser.toLowerCase());
-    return userType;
-  }
-
   static ViewPayInSlipType getViewPayInSlipType(String type) {
     switch (type) {
       case kAll:
@@ -71,6 +65,15 @@ class CommonUtils {
         return SuperVisorVisitStatusTypes.enable;
       default:
         return SuperVisorVisitStatusTypes.hide;
+    }
+  }
+
+  static CustomerTraceableStatusTypes getCustomerTraceableStatus(String type) {
+    switch (type) {
+      case kCustomerNotTraceableStatus:
+        return CustomerTraceableStatusTypes.customerNotTraceable;
+      default:
+        return CustomerTraceableStatusTypes.customerTraceable;
     }
   }
 
@@ -405,7 +408,7 @@ class CommonUtils {
     );
   }
 
-  static List<String> getDenominationList(){
+  static List<String> getDenominationList() {
     return ["500", "200", "100", "50", "20", "10", "5", "2", "1"];
   }
 

@@ -31,11 +31,31 @@ class PaymentHistoryResponseModel {
 
 @JsonSerializable()
 class PaymentHistoryData {
-  @JsonKey(name: "paymentHistory", defaultValue: [])
-  late List<PaymentsData>? paymentHistory;
+
+  @JsonKey(name: "hpaNo", defaultValue: "")
+  late String? hpaNo;
 
   @JsonKey(name: "natchStatus", defaultValue: false)
   late bool? currentNACHMandateStatus;
+
+  @JsonKey(name: "paymentHistory", defaultValue: [])
+  late List<PaymentsData>? paymentHistory;
+
+  @JsonKey(name: "principalPlaceForBusiness", defaultValue: "")
+  late String? principalPlaceForBusiness;
+
+  @JsonKey(name: "mahindraFinanceBranchAddress", defaultValue: "")
+  late String? mahindraFinanceBranchAddress;
+
+  @JsonKey(name: "branch", defaultValue: "")
+  late String? branch;
+
+  @JsonKey(name: "state", defaultValue: "")
+  late String? state;
+
+
+  @JsonKey(name: "gstinnumber", defaultValue: "")
+  late String? gstinnumber;
 
 
   PaymentHistoryData({this.paymentHistory,this.currentNACHMandateStatus});
@@ -65,6 +85,15 @@ class PaymentsData {
 
   @JsonKey(name: "mobileNumber", defaultValue: "")
   late String? mobileNo;
+
+  @JsonKey(name: "instrumentNo", defaultValue: "")
+  late String? instrumentNo;
+
+  @JsonKey(name: "instrumentDate", defaultValue: "")
+  late String? instrumentDate;
+
+  @JsonKey(name: "ifscCode", defaultValue: "")
+  late String? ifscCode;
 
   PaymentsData(
       {this.receiptNo,

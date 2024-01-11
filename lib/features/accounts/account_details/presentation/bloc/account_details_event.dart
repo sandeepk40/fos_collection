@@ -15,7 +15,8 @@ class GetAccountDetailsEvent extends AccountDetailsEvent {
 
 class GetInitialAccountDetailsEvent extends AccountDetailsEvent {
   final List<ContactNumberEntity> listContactNumbers;
-  const GetInitialAccountDetailsEvent({required this.listContactNumbers});
+  final String customerEmail;
+  const GetInitialAccountDetailsEvent({required this.listContactNumbers,required this.customerEmail});
 }
 
 class DecideOnlineCall extends AccountDetailsEvent {
@@ -56,4 +57,9 @@ class OnlineCallStatusEvent extends AccountDetailsEvent {
   const OnlineCallStatusEvent({required this.callerId});
   @override
   List<Object> get props => [callerId];
+}
+
+class ResendReceiptEvent extends AccountDetailsEvent {
+  final PaymentHistoryItemEntity paymentHistoryItemEntity;
+  const ResendReceiptEvent({required this.paymentHistoryItemEntity});
 }

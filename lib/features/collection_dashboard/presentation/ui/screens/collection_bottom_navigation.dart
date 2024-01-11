@@ -291,11 +291,15 @@ class _CollectionBottomNavigationViewState
                 ),
                 Expanded(
                   child: UtilitiesGrid(
-                    gridFirstTitle: [kRaiseATicket, kUploadDebug, kLogout],
+                    gridFirstTitle: [
+                      kRaiseATicket,
+                      kUploadDebug,
+                     // kLogout
+                    ],
                     gridOneIconList: [
                       Icons.support_agent,
                       Icons.file_upload_outlined,
-                      Icons.power_settings_new
+                     // Icons.power_settings_new
                     ],
                     onTap: (index) {
                       switch (index) {

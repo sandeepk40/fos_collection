@@ -7,7 +7,6 @@ import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:logger/logger.dart";
 
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
@@ -21,13 +20,16 @@ import "../../../../accounts/allocated_accounts/presentation/ui/components/alloc
 import "../../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
-import "../../../../helpdesk/presentation/ui/RaiseHelpDeskMenuItemAction.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../bloc/home/home_screen_bloc.dart";
+import "home_screen_search_actions.dart";
 
 class HomeScreenSearch extends StatelessWidget {
-  const HomeScreenSearch({super.key});
+  HomeScreenSearch({super.key, HomeScreenSearchActions? actions}) {
+    homeScreenSearchActions = actions ?? HomeScreenSearchActions();
+  }
+  HomeScreenSearchActions? homeScreenSearchActions;
 
   @override
   Widget build(BuildContext context) {
@@ -38,13 +40,14 @@ class HomeScreenSearch extends StatelessWidget {
           centerTitle: false,
           automaticallyImplyLeading: false,
           trailingIcons: <Widget>[
-            kebabMenuButton(key: GlobalKey(),
+            kebabMenuButton(
+                key: GlobalKey(),
                 popList: [kRaiseATicket],
                 onItemSelected: (onItemSelected) {
                   switch (onItemSelected) {
                     case 0:
                       {
-                        RaiseHelpDeskMenuItemAction().onHelpDeskKebabMenuTap(loggedInUserEmail);
+                        homeScreenSearchActions?.onHelpDeskKebabMenuTap();
                       }
                   }
                 }),
@@ -106,9 +109,11 @@ class HomeScreenSearch extends StatelessWidget {
                       ),
                     )),
                 AccountsListSearchWidget(
-                    accountListKey:
-                        const ValueKey("k_home_screen_search_accountList"),
-                    listAccounts: state.listAccounts)
+                  accountListKey:
+                      const ValueKey("k_home_screen_search_accountList"),
+                  listAccounts: state.listAccounts,
+                  actions: homeScreenSearchActions,
+                )
               ],
             );
           } else {
@@ -137,8 +142,9 @@ class HomeScreenSearch extends StatelessWidget {
 class AccountsListSearchWidget extends StatelessWidget {
   final List<AllocatedAccountEntity> listAccounts;
   final Key? accountListKey;
-  const AccountsListSearchWidget(
-      {required this.listAccounts, this.accountListKey});
+  HomeScreenSearchActions? actions;
+  AccountsListSearchWidget(
+      {required this.listAccounts, this.accountListKey, this.actions});
 
   @override
   Widget build(BuildContext context) {
@@ -175,6 +181,7 @@ class AccountsListSearchWidget extends StatelessWidget {
                   return AccountDetailsScreen(
                     hpaNumber: listAccounts[index].loanAccountNumber,
                     contactNumbers: listAccounts[index].contactNumberList ?? [],
+                    customerEmail: listAccounts[index].customerEmail ?? "",
                   );
                 }));
               }
@@ -198,31 +205,10 @@ class AccountsListSearchWidget extends StatelessWidget {
           primaryButtonTitle: kRecordPtpMom,
           secondaryButtonTitle: kPayment,
           onPrimaryButtonClick: () {
-            Navigator.pop(context);
-            collectionGlobalNavigatorKey.currentState
-                ?.push(MaterialPageRoute(builder: (context) {
-              return BlocProvider(
-                create: (context) => RecordPtpBloc()
-                  ..add(GetAllocatedAccountEvent(
-                      hpaNumber: hpaNumber, isAllocatedUser: false)),
-                child: RecordPtpScreen(),
-              );
-            }));
+            actions?.onRecordPTPAndMOMButtonTap(context, hpaNumber);
           },
           onSecondaryButtonClick: () {
-            Navigator.pop(context);
-            collectionGlobalNavigatorKey.currentState
-                ?.push(MaterialPageRoute(builder: (context) {
-              return BlocProvider(
-                create: (context) => RecordPtpBloc()
-                  ..add(GetAllocatedAccountEvent(
-                      hpaNumber: hpaNumber,
-                      isAllocatedUser: false,
-                      isSendPaymentLinkStatus: false,
-                      isCollectPaymentStatus: true)),
-                child: RecordPtpScreen(),
-              );
-            }));
+            actions?.onPaymentButtonTap(context, hpaNumber);
           },
           isCloseButtonVisible: true,
           onCloseButtonClick: () {

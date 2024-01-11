@@ -16,7 +16,6 @@ import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
-import "../../../../helpdesk/presentation/ui/RaiseHelpDeskMenuItemAction.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
@@ -29,11 +28,18 @@ import "../../data/model/create_pay_in_slip_request_model.dart";
 import "../../domain/entities/create_pay_in_slip_entity.dart";
 import "../../domain/entities/unbatched_payment_entity.dart";
 import "../bloc/deposition_bloc.dart";
+import "unbatched_deposition_actions.dart";
 
 class UnBatchedDepositionScreen extends StatelessWidget {
-  UnBatchedDepositionScreen({Key? key}) : super(key: key);
+  UnBatchedDepositionScreen({
+    Key? key,
+    UnbatchedDepositionActions? actions,
+  }) : super(key: key) {
+    unbatchedDepositionActions = actions ?? UnbatchedDepositionActions();
+  }
   UnBatchedPaymentTypeEntity? unBatchedPaymentListEntity;
   CreatePayInSlipEntity? createPayInSlipEntity;
+  UnbatchedDepositionActions? unbatchedDepositionActions;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -71,7 +77,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                     break;
 
                   case 1:
-                    RaiseHelpDeskMenuItemAction().onHelpDeskKebabMenuTap(loggedInUserEmail);
+                    unbatchedDepositionActions?.onHelpDeskKebabMenuTap();
                     break;
                 }
               })

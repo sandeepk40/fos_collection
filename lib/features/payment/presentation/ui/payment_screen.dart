@@ -16,7 +16,6 @@ import "../../../../core/constants/app_constants.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../accounts/account_details/presentation/ui/accounts_details_screen.dart";
 import "../../../accounts/allocated_accounts/presentation/ui/components/allocated_account_card.dart";
-import "../../../helpdesk/presentation/ui/RaiseHelpDeskMenuItemAction.dart";
 import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
@@ -50,14 +49,18 @@ class PaymentScreen extends StatelessWidget {
           },
         ),
         trailingIcons: <Widget>[
-          kebabMenuButton(key: GlobalKey(),
+          kebabMenuButton(
+              key: GlobalKey(),
               popList: [kRaiseATicket],
               onItemSelected: (onItemSelected) {
                 switch (onItemSelected) {
                   case 0:
-                   {
-                     RaiseHelpDeskMenuItemAction().onHelpDeskKebabMenuTap(loggedInUserEmail);
-                   }
+                    {
+                      collectionGlobalNavigatorKey.currentState
+                          ?.push(MaterialPageRoute(builder: (context) {
+                        return RaiseATicketScreen();
+                      }));
+                    }
                 }
               }),
         ],
@@ -103,6 +106,8 @@ class PaymentScreen extends StatelessWidget {
                               hpaNumber:
                                   allocatedAccountEntity.loanAccountNumber,
                               contactNumbers: [],
+                              customerEmail:
+                                  allocatedAccountEntity.customerEmail ?? "",
                             );
                           }));
                         }

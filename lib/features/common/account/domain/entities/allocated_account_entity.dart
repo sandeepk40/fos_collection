@@ -46,7 +46,6 @@ class AllocatedAccountEntity with EquatableMixin {
       this.totalOutstanding,
       this.accountType,
       this.assetClassificationNPA,
-      this.isCustomerVehicleTracebleStatus = false,
       this.contactNumberList = const [],
       this.addressEntity = const []});
 
@@ -84,7 +83,6 @@ class AllocatedAccountEntity with EquatableMixin {
   final bool? assetClassificationNPA;
   final bool? thirtyPlusSixtyOnBooks;
   final String? accountType;
-  final bool? isCustomerVehicleTracebleStatus;
 
   AllocatedAccountEntity copyWith(
       {String? accountName,
@@ -159,8 +157,6 @@ class AllocatedAccountEntity with EquatableMixin {
         thirtyPlusSixtyOnBooks:
             thirtyPlusSixtyOnBooks ?? this.thirtyPlusSixtyOnBooks,
         contactNumberList: contactNumberList ?? this.contactNumberList,
-        isCustomerVehicleTracebleStatus: isCustomerVehicleTracebleStatus ??
-            this.isCustomerVehicleTracebleStatus,
         addressEntity: addressEntity ?? this.addressEntity);
   }
 
@@ -192,6 +188,5 @@ class AllocatedAccountEntity with EquatableMixin {
         repoStatus,
         totalOverdue,
         addressEntity,
-        isCustomerVehicleTracebleStatus
       ];
 }

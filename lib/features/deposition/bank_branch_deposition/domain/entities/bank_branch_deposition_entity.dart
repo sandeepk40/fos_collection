@@ -33,7 +33,7 @@ class BankBranchDepositionEntity with EquatableMixin {
   final String payInSlipNo;
   final double payInSlipAmount;
   final int totalNoOfReceipts;
-  final String paymentMode;
+  String paymentMode;
   String? bankBranch;
   String? bankBranchCode;
   PlaceOfDepositType? placeOfDepositType;

@@ -3,7 +3,7 @@ import "package:json_annotation/json_annotation.dart";
 import "../../../unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
 part "bank_branch_deposition_request_model.g.dart";
 
-@JsonSerializable()
+@JsonSerializable(explicitToJson: true)
 class BankBranchDepositionRequestModel {
   String? pisNumber;
   double? pisAmount;

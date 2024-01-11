@@ -1,5 +1,6 @@
 import "dart:async";
 
+import "package:bloc_test/bloc_test.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
@@ -18,6 +19,7 @@ import "package:fos_collection/features/common/account/data/repository_imp/call_
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
 import "package:fos_collection/features/common/account/domain/entities/call_status_entity.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
+import "package:fos_collection/features/common/account/domain/repositories/call_status_repository.dart";
 import "package:fos_collection/features/common/account/domain/repositories/online_call_repository.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/endpoints/common/error_response.dart";
@@ -30,7 +32,7 @@ class MockAllocatedAccountsRepository extends Mock
     implements AllocatedAccountsRepository {}
 
 class MockOnlineCallRepository extends Mock implements OnlineCallRepository {}
-
+class MockCallStatusRepository extends Mock implements CallStatusRepository {}
 class MockAllocatedAccountsFiltersRepository extends Mock
     implements AllocatedAccountsFiltersRepository {}
 
@@ -42,31 +44,28 @@ class MockAllocatedAccountsDbDataSourceImpl extends Mock
 
 late MockAllocatedAccountsRepository mockAllocatedAccountsRepository;
 late MockOnlineCallRepository mockOnlineCallRepository;
-late MockAllocatedAccountsFiltersRepository
-    mockAllocatedAccountsFiltersRepository;
+late MockCallStatusRepository mockCallStatusRepository;
+late MockAllocatedAccountsFiltersRepository mockAllocatedAccountsFiltersRepository;
 late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
 late AllocatedAccountsBloc allocatedAccountsBloc;
 late MockCallStatusStartedApi mockCallStatusStartedApi;
 late MockCallStatusCompletedApi mockCallStatusCompletedApi;
-late CallStatusRepositoryImpl callStatusRepositoryImpl;
 List<SubCategoryEntity> subList = [SubCategoryEntity(name: "New Allocation")];
 
 void init() {
   mockAllocatedAccountsRepository = MockAllocatedAccountsRepository();
   mockOnlineCallRepository = MockOnlineCallRepository();
+  mockCallStatusRepository = MockCallStatusRepository();
   mockAllocatedAccountsFiltersRepository =
       MockAllocatedAccountsFiltersRepository();
   mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
   mockCallStatusCompletedApi = MockCallStatusCompletedApi();
-  callStatusRepositoryImpl = CallStatusRepositoryImpl(
-      networkInfo: mockNetworkConnectivityInfo,
-      callStatusInfoApi: mockCallStatusCompletedApi);
   allocatedAccountsBloc = AllocatedAccountsBloc(
       accountListingRepo: mockAllocatedAccountsRepository,
       filterRepositoryRepo: mockAllocatedAccountsFiltersRepository,
       onlineCallRepo: mockOnlineCallRepository,
       connectivityInfo: mockNetworkConnectivityInfo,
-      callStatusRepository: callStatusRepositoryImpl);
+      callStatusRepository: mockCallStatusRepository);
   allocatedAccountsBloc.filterMasterList = [
     CategoryEntity(
         name: AllocatedAccountsConstants.CollectionStatusText,
@@ -148,6 +147,8 @@ void main() {
             .riskTypeText,
   );
   listAllocatedAccounts.add(allocatedAccountEntity);
+  String callerId = "29918d9b-dc13-4db1-902c-e752d3b663c2";
+
 
   group("AllocatedAccountsBloc", () {
     test(
@@ -932,4 +933,57 @@ void main() {
     ];
     expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
   });
+
+
+  blocTest<AllocatedAccountsBloc, AllocatedAccountsWithFilterDataState>(
+    "emits the STARTED state for a successful call in AllocatedAccountsStatus.callInProgress",
+    build: () => allocatedAccountsBloc,
+    act: (allocatedAccountsBloc) {
+      when(()=>  mockCallStatusRepository.getCallStatus(callerId: callerId))
+          .thenAnswer((_)  => Future.value(Success<CallStatusEntity>(
+        CallStatusEntity(status: AllocatedAccountsConstants.kCallStarted, message: "STARTED"))
+      ));
+      allocatedAccountsBloc.add(OnlineCallStatusEvent(callerId: callerId));
+    },
+    expect: () => [
+      AllocatedAccountsWithFilterDataState(
+        message: "STARTED",
+        status: AllocatedAccountsStatus.callInProgress,
+      ),
+    ],
+  );
+
+  blocTest<AllocatedAccountsBloc, AllocatedAccountsWithFilterDataState>(
+    "emits the COMPLETED state for a successful call in AllocatedAccountsStatus.callCompleted",
+    build: () => allocatedAccountsBloc,
+    act: (allocatedAccountsBloc) {
+      when(()=>  mockCallStatusRepository.getCallStatus(callerId: callerId))
+          .thenAnswer((_)  => Future.value(Success<CallStatusEntity>(
+          CallStatusEntity(status: AllocatedAccountsConstants.kCallCompleted, message: "COMPLETED"))
+      ));
+      allocatedAccountsBloc.add(OnlineCallStatusEvent(callerId: callerId));
+    },
+    expect: () => [
+      AllocatedAccountsWithFilterDataState(
+        message: "COMPLETED",
+        status: AllocatedAccountsStatus.callCompleted,
+      ),
+    ],
+  );
+  blocTest<AllocatedAccountsBloc, AllocatedAccountsWithFilterDataState>(
+    "emits the Failed state for a Failed call in AllocatedAccountsStatus.callFailed",
+    build: () => allocatedAccountsBloc,
+    act: (allocatedAccountsBloc) {
+      when(()=>  mockCallStatusRepository.getCallStatus(callerId: callerId))
+          .thenAnswer((_)  => Future.value(Fail<CallStatusEntity>(ErrorResponse("", [""]))
+      ));
+      allocatedAccountsBloc.add(OnlineCallStatusEvent(callerId: callerId));
+    },
+    expect: () => [
+      AllocatedAccountsWithFilterDataState(
+        message: kFailedText,
+        status: AllocatedAccountsStatus.callStatusFailure,
+      ),
+    ],
+  );
 }

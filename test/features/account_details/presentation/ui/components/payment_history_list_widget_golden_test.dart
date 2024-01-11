@@ -1,10 +1,14 @@
+import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/accounts/account_details/domain/entities/account_details_entity.dart";
 import "package:fos_collection/features/accounts/account_details/domain/entities/payment_history_entity.dart";
+import "package:fos_collection/features/accounts/account_details/presentation/bloc/account_details_bloc.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/components/payment_history_list_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 
 import "../../../../common/testable_widget_wrapper.dart";
+import "../../bloc/account_details_bloc_test.dart";
 
 void main() {
   var builder;
@@ -32,17 +36,26 @@ void main() {
             mobileNo: "054876467547")
       ]));
 
-  /*testGoldens(
+  testGoldens(
     "Payment History",
     (tester) async {
       builder.addScenario(
           "Payment History List",
-          PaymentHistoryListWidget(
-              paymentHistoryEntity: entity.paymentHistoryEntity));
+          BlocProvider<AccountDetailsBloc>(
+            create: (BuildContext context) => AccountDetailsBloc(
+                userInfoRepo: MockUserInfoRepository(),
+                resendReceiptRepo: MockResendReceiptRepository(),
+                paymentHistoryRepo: MockPaymentHistoryRepository(),
+                onlineCallRepo: MockOnlineCallRepository(),
+                accountDetailsRepo: MockAccountDetailsRepository(),
+                callStatusRepository: MockCallStatusRepository()),
+            child: PaymentHistoryListWidget(
+                paymentHistoryEntity: entity.paymentHistoryEntity),
+          ));
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: collectionMaterialWidgetWrapper());
       await screenMatchesGolden(
           tester, "payment_history_list_widget_golden_test");
     },
-  );*/
+  );
 }

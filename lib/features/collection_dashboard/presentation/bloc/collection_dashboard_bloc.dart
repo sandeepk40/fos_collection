@@ -11,6 +11,9 @@ import "../../../data_sync/inbound/data/repository_impl/record_ptp_master_data_r
 import "../../../data_sync/inbound/domain/repository/allocated_accountsync_manager.dart";
 import "../../../data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
 import "../../../data_sync/outbound/domain/repository/Isolate_outbound_sync_manager.dart";
+import "../../../notifications/data/datasource/local/notifications_db_datasourse.dart";
+import "../../../notifications/data/repository_impl/notifications_repository_impl.dart";
+import "../../../notifications/domain/repositories/notifications_repository.dart";
 
 part "collection_dashboard_event.dart";
 
@@ -21,11 +24,14 @@ class CollectionDashboardBloc
   late AllocatedAccountSyncManager accountSyncManager;
   late NetworkConnectivityInfo connectivityInfo;
   late PTPMOMMasterDataRepository ptpmomMasterDataRepository;
+  late NotificationsRepository notificationsRepository;
 
   CollectionDashboardBloc(
       {NetworkConnectivityInfo? connectivityInfo,
       AllocatedAccountSyncManager? accountSyncManager,
-      PTPMOMMasterDataRepository? ptpmomMasterDataRepository})
+      PTPMOMMasterDataRepository? ptpmomMasterDataRepository,
+      NotificationsRepository? notificationsRepository
+      })
       : super(const CollectionDashboardDataState(
             tabIndex: 0, status: CollectionDashboardStatus.intial)) {
     this.connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo();
@@ -36,6 +42,7 @@ class CollectionDashboardBloc
     this.ptpmomMasterDataRepository = ptpmomMasterDataRepository ??
         PTPMOMMasterDataRepositoryImpl(
             dataSource: PTPMOMMasterDataDBSourceImpl());
+    this.notificationsRepository = notificationsRepository ?? NotificationsRepositoryImpl(notificationsDbDataSource: NotificationsDbDataSourceImpl ());
     on<TabChangeEvent>((event, emit) async {
       emit(state.copyWith(
           tabIndex: event.tabIndex, isOffline: await getNetworkStatus()));
@@ -58,6 +65,7 @@ class CollectionDashboardBloc
       await this.ptpmomMasterDataRepository.fetchPtpMomMasterData();
       await this.ptpmomMasterDataRepository.fetchPtpMomConfigurationsData();
       await this.ptpmomMasterDataRepository.getReceiptNumbers();
+      await this.notificationsRepository.fetchNotifications();
       emit(state.copyWith(status: CollectionDashboardStatus.loaded));
     });
   }

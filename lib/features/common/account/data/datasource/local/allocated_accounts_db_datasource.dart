@@ -30,7 +30,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
     kColumnLegalInitiated: kLegalInitiated,
     kColumnNACHActive: kNACHActive,
     kColumnNonStarter: kNonStarter,
-    kColumnMonthOnBook36: k30PlusMonthOnBook,
+    kColumnMonthOnBook36: kNewMonthOnBook36Text,
     kColumnStabilised: kStabilized,
     kColumnPartiallyPaid: kPartiallyPaid,
     kColumnLastTwoMonthNoMovement: kLast2MonthsNoMovement,

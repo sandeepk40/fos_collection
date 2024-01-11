@@ -235,6 +235,8 @@ const String kSuperVisorStatusDisable = "DISABLE_SR_FLAG";
 const String kSuperVisorStatusEnable = "ENABLE_SR_FLAG";
 const String kAmountErrorMessage = "PTP amount should be greater than 0";
 const String kOfflineSubTitle = "Data will be uploaded when you're online";
+const String kCustomerTraceableStatus = "CNC-VIEW";
+const String kCustomerNotTraceableStatus = "CNC-NON-TRACEABLE-VIEW";
 
 //Payments
 const String kDenominationDetails = "Denomination details";
@@ -394,6 +396,7 @@ const String legalInitiatedText = "Legal initiated";
 const String nachActiveText = "NACH Active";
 const String nonStarterText = "Non Starter";
 const String monthOnBook36Text = "30+6 Month on Book";
+const String kNewMonthOnBook36Text = "30plus6MonthOnBook";
 const String stabilisedText = "Stabilized";
 const String partiallyPaidText = "Partially Paid";
 const String lastTwoMonthNoMovementText = "Last 2 months no movement";
@@ -540,6 +543,16 @@ const String kChequeDdDueDayErrorMessage =
     'Since Cheques/DDs were not deposited within ${PtpConfig.chequeDdDueDayMaxLimit} days, the "Collect Payment" functionality is blocked.';
 const String kDueDayErrorMessage =
     'Since Cash/Cheque/DD was not deposited within ${PtpConfig.cashDueDayMaxLimit} days, the "Collect Payment" functionality is blocked.';
+const String kNotification = "Notifications";
+const String kNewAllocatedAccountCaseNotificationHeader = "New cases have been allocated to you.";
+const String kNewCCCaseNotificationHeader = "Call Center has referred cases to you.";
+const String kNewAllocatedAccountCaseNotificationBody = " new cases have been allocated to you.";
+const String kCCNotificationBodyPrefix = "Call Center has referred ";
+const String kCCNotificationBodySuffix = " new cases to you that require your action.";
+const String kAllocatedAccountsNotificationType = "allocationuser";
+const String kCCReferredNotificationType = "ccreferred";
+const String kTimeFormat24Hours = "HH:mm";
+const String kDateTimeFormat24HourMonthInName = "dd MMM, HH:mm";
 const String kUserDataStorageFailure = "UserDataStorageFailure";
 
 const String kState = "STATE ";

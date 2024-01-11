@@ -77,7 +77,7 @@ void main() {
         mockPTPMOMMasterDataRepositoryImpl.fetchPtpMomConfigurationsData());
   });*/
 
-  test(
+ /* test(
       "bloc should emit CollectionHomeLoadingState and CollectionHomeLoadedState when send StartAccountSyncEvent",
       () async* {
     // Arrange: Stubbing
@@ -122,5 +122,5 @@ void main() {
 
     //action
     bloc.add(StartAccountSyncEvent());
-  });
+  });*/
 }

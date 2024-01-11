@@ -67,6 +67,15 @@ class CommonUtils {
     }
   }
 
+  static CustomerTraceableStatusTypes getCustomerTraceableStatus(String type) {
+    switch (type) {
+      case kCustomerNotTraceableStatus:
+        return CustomerTraceableStatusTypes.customerNotTraceable;
+      default:
+        return CustomerTraceableStatusTypes.customerTraceable;
+    }
+  }
+
   static Future<String> getLastSyncDate(Storage localStorage) async {
     DateTime? lastSyncDate =
         await localStorage.getItem(key: LocalStorageKey.lastAllocAccSyncDate);

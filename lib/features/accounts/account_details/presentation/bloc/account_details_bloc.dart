@@ -62,10 +62,7 @@ class AccountDetailsBloc
       OnlineCallRepository? onlineCallRepo})
       : super(AccountDetailsInitialState()) {
     userInfoRepository = UserInfoRepositoryImpl(
-        userInfoDataDBSource: UserInfoDataDBSourceImpl(),
-        networkInfo: NetworkConnectivityInfo(),
-        userInfoApi: UserInfoApi(CollectionNetworkClient().dio)
-        );
+        userInfoDataDBSource: UserInfoDataDBSourceImpl());
 
     accountDetailsRepository = accountDetailsRepo ??
         AccountDetailsRepositoryImpl(
@@ -335,18 +332,20 @@ class AccountDetailsBloc
     emit(AccountDetailsCompletedState(
         accountDetailsEntity: accountDetailsEntity!));
 
-     UserInfoEntity? userInfoEntity;
-    final Result<UserInfoEntity> result1 =
-    await userInfoRepository.fetchUserInfoData();
-    if (result1 is Success<UserInfoEntity>) {
-      userInfoEntity = result1.data;
-      final Result<PaymentHistoryEntity> result = await paymentHistoryRepository
-          .fetchPaymentHistory(hpaNumber: hpaNumber, agentBranchCode: userInfoEntity?.branchCode ?? "");
+    final UserInfoEntity result1 = await userInfoRepository.getUserInfo();
+    if (result1.branchCode != null &&
+        (result1.branchCode?.isNotEmpty ?? false)) {
+      final userInfoEntity = result1;
+      final Result<PaymentHistoryEntity> result =
+          await paymentHistoryRepository.fetchPaymentHistory(
+              hpaNumber: hpaNumber,
+              agentBranchCode: userInfoEntity.branchCode ?? "");
 
       ContactNumberEntity? contactNumberEntity;
       String contactNo = "";
-      if ((accountDetailsEntity?.borrowerDetailsEntity?.contactNumbers?.length ??
-          0) >
+      if ((accountDetailsEntity
+                  ?.borrowerDetailsEntity?.contactNumbers?.length ??
+              0) >
           0) {
         contactNumberEntity = accountDetailsEntity
             ?.borrowerDetailsEntity?.contactNumbers
@@ -357,7 +356,7 @@ class AccountDetailsBloc
       if (result is Success<PaymentHistoryEntity>) {
         accountDetailsEntity = accountDetailsEntity?.copyWith(
             paymentHistoryEntity:
-            result.data.copyWith(hpaNo: hpaNumber, contactNo: contactNo));
+                result.data.copyWith(hpaNo: hpaNumber, contactNo: contactNo));
         emit(AccountDetailsCompletedState(
             accountDetailsEntity: accountDetailsEntity!));
       } else if (result is Fail) {
@@ -366,13 +365,11 @@ class AccountDetailsBloc
         emit(AccountDetailsCompletedState(
             accountDetailsEntity: accountDetailsEntity!));
       }
-    } else if (result1 is Fail) {
+    } else {
       accountDetailsEntity = accountDetailsEntity?.copyWith(
           paymentHistoryEntity: PaymentHistoryEntity(status: kFail));
       emit(AccountDetailsCompletedState(
           accountDetailsEntity: accountDetailsEntity!));
     }
-
-
   }
 }

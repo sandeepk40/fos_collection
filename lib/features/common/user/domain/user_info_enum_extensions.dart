@@ -1,0 +1,27 @@
+
+import "entities/user_info_entity.dart";
+
+extension UserTypeExtension on UserType {
+  UserRole get userStatus {
+    switch (this) {
+      case UserType.bau:
+      case UserType.bcv:
+      case UserType.bfe:
+      case UserType.blm:
+      case UserType.bre:
+      case UserType.bso:
+      case UserType.bdm:
+        return UserRole.businessAndCollections;
+      case UserType.csb:
+      case UserType.chb:
+      case UserType.cnp:
+      case UserType.cbd:
+        return UserRole.collections;
+      case UserType.bpl:
+      case UserType.b2w:
+        return UserRole.noAccess;
+      default:
+        return UserRole.businessAndCollections;
+    }
+  }
+}

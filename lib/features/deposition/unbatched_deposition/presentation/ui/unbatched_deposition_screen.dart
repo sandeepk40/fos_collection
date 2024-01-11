@@ -30,11 +30,18 @@ import "../../data/model/create_pay_in_slip_request_model.dart";
 import "../../domain/entities/create_pay_in_slip_entity.dart";
 import "../../domain/entities/unbatched_payment_entity.dart";
 import "../bloc/deposition_bloc.dart";
+import "unbatched_deposition_actions.dart";
 
 class UnBatchedDepositionScreen extends StatelessWidget {
-  UnBatchedDepositionScreen({Key? key}) : super(key: key);
+  UnBatchedDepositionScreen({
+    Key? key,
+    UnbatchedDepositionActions? actions,
+  }) : super(key: key) {
+    unbatchedDepositionActions = actions ?? UnbatchedDepositionActions();
+  }
   UnBatchedPaymentTypeEntity? unBatchedPaymentListEntity;
   CreatePayInSlipEntity? createPayInSlipEntity;
+  UnbatchedDepositionActions? unbatchedDepositionActions;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -72,13 +79,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                     break;
 
                   case 1:
-                    collectionGlobalNavigatorKey.currentState?.push(
-                      MaterialPageRoute(
-                        builder: (context) {
-                          return RaiseATicketScreen();
-                        },
-                      ),
-                    );
+                    unbatchedDepositionActions?.onHelpDeskKebabMenuTap();
                     break;
                 }
               })

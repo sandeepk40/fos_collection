@@ -19,6 +19,7 @@ import "../../../../common/user/data/repository_impl/user_info_data_db_source_im
 import "../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../common/user/domain/repository/user_info_repository.dart";
+import "../../../../notifications/data/datasource/local/notifications_db_datasourse.dart";
 import "../../../domain/entities/home_screen_entity.dart";
 
 part "home_screen_event.dart";
@@ -106,20 +107,23 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
       {bool isSearchEnabled = false,
       String searchText = "",
       UserInfoEntity? userInfoEntity}) async {
-    bool isNetworkStatus = await getNetworkStatus();
+    bool isNetworkStatus = await _getNetworkStatus();
     //TODO - moved to Singleton class
     loggedInUserMobileNumber = userInfoEntity?.mobileNo;
     loggedInUserEmail = userInfoEntity?.emailId;
+    var notificationSource = NotificationsDbDataSourceImpl();
+    int notificationCount=  notificationSource.getUnReadNotificationCount() ?? 0;
     emit(state.copyWith(
         listAccounts: listAccounts,
         isSearched: isSearchEnabled,
         status: status,
+        notificationCount: notificationCount,
         isNetworkStatus: isNetworkStatus,
         userInfoEntity: userInfoEntity,
         searchText: searchText));
   }
 
-  Future<bool> getNetworkStatus() async {
+  Future<bool> _getNetworkStatus() async {
     return networkConnectivityInfo.isConnected();
   }
 }

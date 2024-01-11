@@ -33,6 +33,7 @@ import "../../../../data_sync/inbound/domain/entities/ptp_mom_master_data_offlin
 import "../../../../data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
 import "../../data/datasource/remote/undeposited_payments_api.dart";
 import "../../data/repository_impl/undeposited_payments_repository_impl.dart";
+import "../../domain/entities/customer_traceable_entity.dart";
 import "../../domain/entities/record_ptp_enums.dart";
 import "package:image_picker/image_picker.dart";
 import "package:network/repository/models/result.dart";
@@ -266,6 +267,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       await getAccountDetailsApi(event.hpaNumber ?? "", emit);
     }
     await getSuperVisorVisitDetails(event.hpaNumber ?? "", emit);
+    await getCustomerTraceableDetails(event.hpaNumber ?? "", emit);
   }
 
   Future<void> getSuperVisorVisitDetails(
@@ -274,6 +276,21 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         .getSuperVisorVisitDetails(hpaNumber: hpaNumber);
     if (result is Success<SuperVisorVisitEntity>) {
       recordPtpMomEntity.superVisorVisitStatus = result.data.status;
+      _updateUIBasedOnFields(emit);
+    } else if (result is Fail) {
+      emit(state.copyWith(showLoader: false));
+    }
+  }
+
+  Future<void> getCustomerTraceableDetails(
+      String hpaNumber, Emitter<RecordPtpDataState> emit) async {
+    final Result<CustomerTraceableEntity> result =
+        await recordPtpMomRepository.getCustomerTraceableDetails(
+            hpaNumber: hpaNumber,
+            dispositionType: kCustomerNonContactble,
+            contactMode: kVisit);
+    if (result is Success<CustomerTraceableEntity>) {
+      recordPtpMomEntity.customerTraceableStatusTypes = result.data.status;
       _updateUIBasedOnFields(emit);
     } else if (result is Fail) {
       emit(state.copyWith(showLoader: false));
@@ -409,6 +426,17 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           } catch (_) {}
           recordPtpMomEntity.selectSubDispositionEntity =
               selectedSubDispositionValue;
+        } else if (recordPtpMomEntity.selectDispositionEntity?.name ==
+                kPromiseToPay ||
+            recordPtpMomEntity.selectDispositionEntity?.name ==
+                kPromiseToPayBranch ||
+            recordPtpMomEntity.selectDispositionEntity?.name == kFollowUp) {
+          recordPtpMomEntity.selectSubDispositionEntity = recordPtpMomEntity
+                      .selectDispositionEntity?.subDispositionDataEntity !=
+                  null
+              ? recordPtpMomEntity
+                  .selectDispositionEntity?.subDispositionDataEntity.first
+              : null;
         } else {
           recordPtpMomEntity.selectSubDispositionEntity = null;
         }

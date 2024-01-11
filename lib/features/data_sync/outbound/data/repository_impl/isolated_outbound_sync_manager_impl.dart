@@ -1,6 +1,7 @@
 import '../../../../../core/utils/file_handler/file_handler.dart';
 import "../../../../../core/utils/file_handler/file_system.dart";
 import "../../../../../network/network_service.dart";
+import "../../../../common/services/data/respository_impl/common_service_repository_impl.dart";
 import "../../../../disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "../../../../payment/data/datasource/remote/collect_payment_api.dart";
 import "../../../inbound/data/datasource/ptp_mom_master_data_api.dart";
@@ -50,12 +51,14 @@ class IsolateOutboundSyncManagerImpl implements IsolateOutboundSyncManager {
         dbSource: dataSource,
         recordPtpApi: recordPtpApi,
         fileHandler: fileHandler,
+        commonServiceRepository: CommonServiceRepositoryImpl(),
       ),
       paymentOutboundSyncEvent: PaymentOutboundSyncEventImpl(
         dbSource: dataSource,
         recordPtpApi: recordPtpApi,
         paymentApi: collectPaymentApi,
         fileHandler: fileHandler,
+        commonServiceRepository: CommonServiceRepositoryImpl(),
       ),
     );
     await manager.execute();

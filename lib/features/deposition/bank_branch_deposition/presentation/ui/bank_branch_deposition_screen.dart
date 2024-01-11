@@ -24,12 +24,12 @@ import "../../../../../core/constants/app_route.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../disposition/record_ptp/presentation/ui/components/image_capture_component.dart";
-import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../view_pay_in_slip/presentation/bloc/view_pay_in_slip_bloc.dart";
 import "../../../view_pay_in_slip/presentation/ui/view_pay_in_slip_screen.dart";
 import "../../domain/entities/bank_branch_deposition_entity.dart";
 import "../bloc/bank_branch_deposition_bloc.dart";
+import "bank_branch_deposition_actions.dart";
 import "components/bank_branch_deposition_key_value_widget.dart";
 import "components/place_of_deposit_widget.dart";
 import "components/searchable_drop_down_widget.dart";
@@ -38,9 +38,11 @@ class BankBranchDepositionScreen extends StatelessWidget {
   BankBranchDepositionScreen({
     super.key,
     required this.bankBranchDepositionEntity,
+    this.bankBranchDepositionActions,
   });
 
   final BankBranchDepositionEntity bankBranchDepositionEntity;
+  final BankBranchDepositionActions? bankBranchDepositionActions;
 
   @override
   Widget build(BuildContext context) {
@@ -48,6 +50,8 @@ class BankBranchDepositionScreen extends StatelessWidget {
       create: (context) => BankBranchDepositionBloc(),
       child: BankBranchDepositionView(
         bankBranchDepositionEntity: bankBranchDepositionEntity,
+        bankBranchDepositionActions:
+            bankBranchDepositionActions ?? BankBranchDepositionActions(),
       ),
     );
   }
@@ -55,9 +59,12 @@ class BankBranchDepositionScreen extends StatelessWidget {
 
 class BankBranchDepositionView extends StatefulWidget {
   final BankBranchDepositionEntity bankBranchDepositionEntity;
+  final BankBranchDepositionActions? bankBranchDepositionActions;
 
   const BankBranchDepositionView(
-      {super.key, required this.bankBranchDepositionEntity});
+      {super.key,
+      required this.bankBranchDepositionEntity,
+      this.bankBranchDepositionActions});
 
   @override
   State<BankBranchDepositionView> createState() =>
@@ -103,13 +110,11 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                   kHelpdesk,
                 ],
                 onItemSelected: (value) {
-                  collectionGlobalNavigatorKey.currentState
-                      ?.push(MaterialPageRoute(builder: (context) {
-                    return RaiseATicketScreen();
-                  }));
+                  widget.bankBranchDepositionActions?.onHelpDeskKebabMenuTap();
                 })
           ],
           leadingIcon: IconButton(
+            key: BankBranchDepositionWidgetKeys.backButton,
             icon: Icon(
               FOSIcons.back_icon,
               size: Constants.kSize16,
@@ -117,7 +122,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
               semanticLabel: "backButton",
             ),
             onPressed: () {
-              Navigator.pop(context);
+              widget.bankBranchDepositionActions?.onBackButtonTap();
             },
           ),
         ),
@@ -126,7 +131,10 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
             // TODO: implement listener
             if (state.depositionState ==
                 BankBranchDepositionStateStatus.failure) {
-              context.showSnackBarView(state.errorMessage ?? kFailedText);
+              context.showSnackBarView(
+                state.errorMessage ?? kFailedText,
+                key: ValueKey("snackbarview_bank_branch_deposition"),
+              );
             } else if (state.depositionState ==
                 BankBranchDepositionStateStatus.submitDepositionSuccess) {
               showDialog(
@@ -137,42 +145,12 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                     primaryButtonTitle: kOk,
                     isCloseButtonVisible: true,
                     onCloseButtonClick: () {
-                      Navigator.pop(context);
-                      collectionGlobalNavigatorKey.currentState
-                          ?.pushAndRemoveUntil(
-                        MaterialPageRoute(
-                          settings: RouteSettings(
-                            name: AppRouteNames.viewPayInSlip,
-                          ),
-                          builder: (context) {
-                            return BlocProvider(
-                              create: (context) => ViewPayInSlipBloc()
-                                ..add(GetViewPaySlipEvent()),
-                              child: ViewPayInSlipScreen(),
-                            );
-                          },
-                        ),
-                        (route) => route.isFirst,
-                      );
+                      widget.bankBranchDepositionActions
+                          ?.onCloseOrOkButtonTapFromCustomDialog(context);
                     },
                     onPrimaryButtonClick: () {
-                      Navigator.pop(context);
-                      collectionGlobalNavigatorKey.currentState
-                          ?.pushAndRemoveUntil(
-                        MaterialPageRoute(
-                          settings: RouteSettings(
-                            name: AppRouteNames.viewPayInSlip,
-                          ),
-                          builder: (context) {
-                            return BlocProvider(
-                              create: (context) => ViewPayInSlipBloc()
-                                ..add(GetViewPaySlipEvent()),
-                              child: ViewPayInSlipScreen(),
-                            );
-                          },
-                        ),
-                        (route) => route.isFirst,
-                      );
+                      widget.bankBranchDepositionActions
+                          ?.onCloseOrOkButtonTapFromCustomDialog(context);
                     },
                     title: _getSuccessMessage(state),
                   );
@@ -311,6 +289,8 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                                     padding:
                                         const EdgeInsets.all(Constants.kSize20),
                                     child: ImageCaptureWidget(
+                                      key: BankBranchDepositionWidgetKeys
+                                          .ackSlip,
                                       title: kAcknowledgementSlip,
                                       subTitle: "",
                                       isMultipleImageRequired: false,

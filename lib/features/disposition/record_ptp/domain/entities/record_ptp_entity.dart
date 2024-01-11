@@ -64,6 +64,7 @@ class RecordPtpEntity with EquatableMixin {
     this.ptpDateList,
     this.userId,
     this.superVisorVisitStatus,
+    this.customerTraceableStatusTypes,
   });
   AllocatedAccountEntity? allocatedAccountEntity;
   List<String> modeOfContact;
@@ -115,7 +116,7 @@ class RecordPtpEntity with EquatableMixin {
   List<DateTime>? ptpDateList;
   String? userId;
   SuperVisorVisitStatusTypes? superVisorVisitStatus;
-
+  CustomerTraceableStatusTypes? customerTraceableStatusTypes;
   @override
   List<Object?> get props => [
         modeOfContact,
@@ -164,6 +165,7 @@ class RecordPtpEntity with EquatableMixin {
         isSubmitEnable,
         userId,
         superVisorVisitStatus,
+        customerTraceableStatusTypes,
       ];
 
   RecordPtpWhichForm? whichFormCase() {
@@ -296,6 +298,8 @@ class RecordPtpEntity with EquatableMixin {
     data["autoFollowupUnpaid"] = selectSubDispositionEntity?.autoFollowupUnpaid;
     data["autoFollowupMonthEnd"] =
         selectSubDispositionEntity?.autoFollowupMonthEnd;
+    data["enableSupervisorVisitFlag"] =
+        selectSubDispositionEntity?.enableSupervisorFlag;
     if (selectedSupervisorVisitStatus ?? false) {
       data["enableSRVisit"] = selectedSupervisorVisitStatus;
     }

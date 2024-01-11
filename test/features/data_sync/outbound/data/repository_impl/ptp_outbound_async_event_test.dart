@@ -34,42 +34,42 @@ void main() {
   late PtpOutboundSyncEvent ptpOutboundSyncEvent;
   late MockOutboundSyncEventDBSource mockDBSource;
   late MockRecordPtpApi mockRecordPtpApi;
+  late MockCommonServiceRepository mockCommonServiceRepository;
 
   late FileHandler fileHandler;
   late MockFileSystem mockFileSystem;
   setUp(() {
+    registerFallbackValue(FakeResponse());
+
     mockRecordPtpApi = MockRecordPtpApi();
     mockDBSource = MockOutboundSyncEventDBSource();
     mockFileSystem = MockFileSystem();
     fileHandler = FileHandler(fileSystem: mockFileSystem);
+    mockCommonServiceRepository = MockCommonServiceRepository();
     ptpOutboundSyncEvent = PtpOutboundSyncEventImpl(
-        dbSource: mockDBSource,
-        recordPtpApi: mockRecordPtpApi,
-        fileHandler: fileHandler);
+      dbSource: mockDBSource,
+      recordPtpApi: mockRecordPtpApi,
+      fileHandler: fileHandler,
+      commonServiceRepository: mockCommonServiceRepository,
+    );
   });
 
   Future<void> ptpSuccessCaseExecute(RecordPtpDB recordPtpDB) async {
-    RecordPtpIdempotentIdResponseModel idempotentIdResponseModel =
-        RecordPtpIdempotentIdResponseModel.fromJson(
-            idempotentIdResponseSuccess);
-    expect(idempotentIdResponseModel.toJson().isNotEmpty, true);
-
-    RecordPtpResponseModel recordPtpResponseModel =
-        RecordPtpResponseModel.fromJson(recordPtpResponseSuccess);
-    expect(recordPtpResponseModel.toJson().isNotEmpty, true);
+    expect(recordPtpSuccessResponse.data.toJson().isNotEmpty, true);
 
     when(() => mockDBSource.getPtpRecord(id: recordPtpDB.id))
         .thenAnswer((_) => recordPtpDB);
     when(() => mockRecordPtpApi.createRecordPtpUniqueIdempotentId(
             requestType: "disposition"))
-        .thenAnswer((_) => Future.value(idempotentIdResponseModel));
+        .thenAnswer((_) => Future.value(idempotentIdSuccessResponse));
     when(() => mockRecordPtpApi.recordPtp(
-            idempotencyId: idempotentIdResponseModel.data?.idempotenetId ?? 0,
+            idempotencyId:
+                idempotentIdSuccessResponse.data.data?.idempotenetId ?? 0,
             requestValues: any(
                 named: "requestValues",
                 that: containsPair(
                     RecordPtpRequestMapper.hpaNo, recordPtpDB.hpaNumber))))
-        .thenAnswer((_) => Future.value(recordPtpResponseModel));
+        .thenAnswer((_) => Future.value(recordPtpSuccessResponse));
     when(() => mockDBSource.updateSyncEvent(
             id: recordPtpDB.id, syncStatus: DatabaseConstants.completed))
         .thenAnswer((_) => Future.value(true));
@@ -217,15 +217,16 @@ void main() {
         await RecordPtpRequestMapper(fileHandler: fileHandler)
             .createRecordPtp(recordPtpEntity: recordPtpEntity);
 
-    RecordPtpIdempotentIdResponseModel idempotentIdResponseModel =
-        RecordPtpIdempotentIdResponseModel.fromJson(
-            idempotentIdResponseFailure);
-
     when(() => mockDBSource.getPtpRecord(id: recordPtpDB.id))
         .thenAnswer((_) => recordPtpDB);
     when(() => mockRecordPtpApi.createRecordPtpUniqueIdempotentId(
             requestType: "disposition"))
-        .thenAnswer((_) => Future.value(idempotentIdResponseModel));
+        .thenAnswer((_) => Future.value(idempotentIdFailureResponse));
+    when(() => mockCommonServiceRepository.sendErrorApiDetails(
+          requestBody: any(named: "requestBody"),
+          response: any(named: "response"),
+          page: ApiPageConstants.recordPtpPage,
+        )).thenAnswer((_) async => true);
     //act
     bool result = await ptpOutboundSyncEvent.execute(id: recordPtpDB.id);
     //expect
@@ -245,25 +246,24 @@ void main() {
         await RecordPtpRequestMapper(fileHandler: fileHandler)
             .createRecordPtp(recordPtpEntity: recordPtpEntity);
 
-    RecordPtpIdempotentIdResponseModel idempotentIdResponseModel =
-        RecordPtpIdempotentIdResponseModel.fromJson(
-            idempotentIdResponseSuccess);
-
-    RecordPtpResponseModel recordPtpResponseModel =
-        RecordPtpResponseModel.fromJson(recordPtpResponseFailure);
-
     when(() => mockDBSource.getPtpRecord(id: recordPtpDB.id))
         .thenAnswer((_) => recordPtpDB);
     when(() => mockRecordPtpApi.createRecordPtpUniqueIdempotentId(
             requestType: "disposition"))
-        .thenAnswer((_) => Future.value(idempotentIdResponseModel));
+        .thenAnswer((_) => Future.value(idempotentIdSuccessResponse));
     when(() => mockRecordPtpApi.recordPtp(
-            idempotencyId: idempotentIdResponseModel.data?.idempotenetId ?? 0,
+            idempotencyId:
+                idempotentIdSuccessResponse.data.data?.idempotenetId ?? 0,
             requestValues: any(
                 named: "requestValues",
                 that: containsPair(
                     RecordPtpRequestMapper.hpaNo, recordPtpDB.hpaNumber))))
-        .thenAnswer((_) => Future.value(recordPtpResponseModel));
+        .thenAnswer((_) => Future.value(recordPtpFailureResponse));
+    when(() => mockCommonServiceRepository.sendErrorApiDetails(
+          requestBody: any(named: "requestBody"),
+          response: any(named: "response"),
+          page: ApiPageConstants.recordPtpPage,
+        )).thenAnswer((_) async => true);
     when(() => mockDBSource.updateSyncEvent(
             id: recordPtpDB.id,
             syncStatus: DatabaseConstants.failed,
@@ -319,20 +319,14 @@ void main() {
         await RecordPtpRequestMapper(fileHandler: fileHandler)
             .createRecordPtp(recordPtpEntity: recordPtpEntity);
 
-    RecordPtpIdempotentIdResponseModel idempotentIdResponseModel =
-        RecordPtpIdempotentIdResponseModel.fromJson(
-            idempotentIdResponseSuccess);
-
-    RecordPtpResponseModel recordPtpResponseModel =
-        RecordPtpResponseModel.fromJson(recordPtpResponseFailure);
-
     when(() => mockDBSource.getPtpRecord(id: recordPtpDB.id))
         .thenAnswer((_) => recordPtpDB);
     when(() => mockRecordPtpApi.createRecordPtpUniqueIdempotentId(
             requestType: "disposition"))
-        .thenAnswer((_) => Future.value(idempotentIdResponseModel));
+        .thenAnswer((_) => Future.value(idempotentIdSuccessResponse));
     when(() => mockRecordPtpApi.recordPtp(
-            idempotencyId: idempotentIdResponseModel.data?.idempotenetId ?? 0,
+            idempotencyId:
+                idempotentIdSuccessResponse.data.data?.idempotenetId ?? 0,
             requestValues: any(
                 named: "requestValues",
                 that: containsPair(

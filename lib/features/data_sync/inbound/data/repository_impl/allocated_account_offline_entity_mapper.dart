@@ -18,9 +18,9 @@ class AllocatedAccountOfflineEntityMapper {
                 e?.lastName ?? "",
                 e?.amount ?? 0.0,
                 e?.riskRating?.dbValue ?? "",
-                e?.loanAccountNumber ?? "",
                 currentDate,
                 e?.accountStatus?.dbValue ?? "",
+                e?.loanAccountNumber ?? "",
                 middleName: e?.middleName,
                 currentDemand: e?.currentDemand,
                 dDate: e?.dDate,
@@ -69,6 +69,8 @@ class AllocatedAccountOfflineEntityMapper {
                 customerName: e?.customerName,
                 repoStatus: e?.repoStatus,
                 totalOverdue: e?.totalOverdue,
+                entityName: e?.entityName,
+                isIndividual: e?.isIndividual,
                 contactAddressDBList: e?.contactAddressEntityList
                         ?.map((e) => ContactAddressListDB(e.primaryBorrowerAddressId,
                             primaryBorrowerAddressType:
@@ -163,6 +165,8 @@ class AllocatedAccountOfflineEntityMapper {
           customerName: e?.customerName,
           repoStatus: e?.repoStatus,
           totalOverdue: e?.totalOverdue,
+          entityName: e?.entityName,
+          isIndividual: e?.isIndividual,
           contactNumberEntityList: e?.contactNumberList
               ?.map((e) => ContactNumberEntity(
                   id: e.primaryBorrowerContactNumberId,

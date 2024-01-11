@@ -118,6 +118,8 @@ AllocatedAccountOfflineModel _$AllocatedAccountOfflineModelFromJson(
       customerName: json['customerName'] as String? ?? '',
       repoStatus: json['repoStatus'] as String? ?? '',
       totalOverdue: (json['totalOverdue'] as num?)?.toDouble() ?? 0.0,
+      entityName: json['entityName'] as String? ?? '',
+      isIndividual: json['isIndivdual'] as bool? ?? false,
       contactNumberList: (json['contactNumbers'] as List<dynamic>?)
               ?.map((e) =>
                   ContactNumberListModel.fromJson(e as Map<String, dynamic>))
@@ -197,6 +199,8 @@ Map<String, dynamic> _$AllocatedAccountOfflineModelToJson(
       'customerName': instance.customerName,
       'repoStatus': instance.repoStatus,
       'totalOverdue': instance.totalOverdue,
+      'isIndivdual': instance.isIndividual,
+      'entityName': instance.entityName,
       'contactNumbers': instance.contactNumberList,
       'contactAddress': instance.contactAddressList,
       'paymentHistory': instance.paymentHistory,

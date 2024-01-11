@@ -67,8 +67,9 @@ class AccountDetailsBloc
     CallStatusRepository? callStatusRepository,
     OnlineCallRepository? onlineCallRepo,
     ResendReceiptRepository? resendReceiptRepo,
+    UserInfoRepository? userInfoRepo,
   }) : super(AccountDetailsInitialState()) {
-    userInfoRepository = UserInfoRepositoryImpl(
+    userInfoRepository = userInfoRepo ?? UserInfoRepositoryImpl(
         userInfoDataDBSource: UserInfoDataDBSourceImpl());
 
     accountDetailsRepository = accountDetailsRepo ??

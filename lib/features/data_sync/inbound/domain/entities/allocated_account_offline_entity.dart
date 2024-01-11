@@ -96,6 +96,8 @@ class AllocatedAccountOfflineEntity with EquatableMixin {
   final String? customerName;
   final String? repoStatus;
   final double? totalOverdue;
+  final bool? isIndividual;
+  final String? entityName;
   final List<ContactNumberEntity>? contactNumberEntityList;
   final List<ContactAddressEntity>? contactAddressEntityList;
   final List<PaymentHistoryItemEntity>? paymentHistoryItemEntityList;
@@ -158,6 +160,8 @@ class AllocatedAccountOfflineEntity with EquatableMixin {
       this.customerName,
       this.repoStatus,
       this.totalOverdue,
+      this.entityName,
+      this.isIndividual,
       this.contactNumberEntityList,
       this.contactAddressEntityList,
       this.paymentHistoryItemEntityList});

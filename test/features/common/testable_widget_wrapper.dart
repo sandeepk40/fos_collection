@@ -43,6 +43,27 @@ class TestableWidgetWrapper extends StatelessWidget {
   }
 }
 
+class TestableWidgetWrapperWithoutNavigator extends StatelessWidget {
+  TestableWidgetWrapperWithoutNavigator({Key? key, required this.childWidget})
+      : super(key: key);
+  final Widget childWidget;
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: childWidget,
+      supportedLocales: [
+        Locale("en", "US"),
+      ],
+      localizationsDelegates: [
+        //Collection Module Localization
+        AllocatedAccountLocalizations.delegate,
+        CollectionCommonLocalizations.delegate,
+        DispositionAndDepositionLocalizations.delegate
+      ],
+    );
+  }
+}
+
 WidgetWrapper collectionMaterialWidgetWrapper() {
   return materialAppWrapper(
     theme: AppTheme.lightTheme,

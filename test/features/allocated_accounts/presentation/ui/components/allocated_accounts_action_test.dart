@@ -62,7 +62,7 @@ void main() {
         filterRepositoryRepo: filterRepositoryImpl,
         onlineCallRepo: onlineCallRepositoryImpl,
         callStatusRepository: callStatusRepositoryImpl);
-    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+    final widget = TestableWidgetWrapperWithoutNavigator(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
         create: (_) => accountsBloc,
         child: AllocatedAccountsView(
@@ -88,7 +88,7 @@ void main() {
         filterRepositoryRepo: filterRepositoryImpl,
         onlineCallRepo: onlineCallRepositoryImpl,
         callStatusRepository: callStatusRepositoryImpl);
-    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+    final widget = TestableWidgetWrapperWithoutNavigator(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
         create: (_) => accountsBloc,
         child: AllocatedAccountsView(
@@ -114,7 +114,7 @@ void main() {
         filterRepositoryRepo: filterRepositoryImpl,
         onlineCallRepo: onlineCallRepositoryImpl,
         callStatusRepository: callStatusRepositoryImpl);
-    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+    final widget = TestableWidgetWrapperWithoutNavigator(
       childWidget: BlocProvider<AllocatedAccountsBloc>(
         create: (_) => accountsBloc,
         child: AllocatedAccountsView(

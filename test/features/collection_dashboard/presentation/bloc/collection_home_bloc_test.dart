@@ -3,6 +3,7 @@ import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/collection_dashboard/presentation/bloc/collection_dashboard_bloc.dart";
 import "package:fos_collection/features/data_sync/inbound/data/datasource/ptp_mom_master_data_api.dart";
 import "package:fos_collection/features/data_sync/inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
+import "package:fos_collection/features/notifications/domain/repositories/notifications_repository.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/repository/allocated_accountsync_manager.dart";
@@ -17,6 +18,8 @@ class MockPTPMOMMasterDataApi extends Mock implements PTPMOMMasterDataApi {}
 
 class MockPTPMOMMasterDataDBSource extends Mock
     implements PTPMOMMasterDataDBSource {}
+class MockNotificationsRepository extends Mock
+    implements NotificationsRepository {}
 
 void main() {
   late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
@@ -25,17 +28,20 @@ void main() {
   late MockPTPMOMMasterDataApi mockApi;
   late MockPTPMOMMasterDataDBSource mockDBSource;
   late CollectionDashboardBloc bloc;
+  late MockNotificationsRepository mockNotificationsRepository;
   setUp(() {
     mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
     mockAllocatedAccountSyncManager = MockAllocatedAccountSyncManager();
     mockApi = MockPTPMOMMasterDataApi();
     mockDBSource = MockPTPMOMMasterDataDBSource();
+    mockNotificationsRepository = MockNotificationsRepository();
     mockPTPMOMMasterDataRepositoryImpl = PTPMOMMasterDataRepositoryImpl(
         ptpMomMasterDataApi: mockApi, dataSource: mockDBSource);
     bloc = CollectionDashboardBloc(
         connectivityInfo: mockNetworkConnectivityInfo,
         accountSyncManager: mockAllocatedAccountSyncManager,
-        ptpmomMasterDataRepository: mockPTPMOMMasterDataRepositoryImpl);
+        ptpmomMasterDataRepository: mockPTPMOMMasterDataRepositoryImpl,
+        notificationsRepository:mockNotificationsRepository);
   });
 
   tearDown(() {
@@ -77,7 +83,7 @@ void main() {
         mockPTPMOMMasterDataRepositoryImpl.fetchPtpMomConfigurationsData());
   });*/
 
- /* test(
+  test(
       "bloc should emit CollectionHomeLoadingState and CollectionHomeLoadedState when send StartAccountSyncEvent",
       () async* {
     // Arrange: Stubbing
@@ -122,5 +128,5 @@ void main() {
 
     //action
     bloc.add(StartAccountSyncEvent());
-  });*/
+  });
 }

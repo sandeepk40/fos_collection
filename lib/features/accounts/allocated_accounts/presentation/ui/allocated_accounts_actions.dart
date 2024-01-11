@@ -20,14 +20,18 @@ class AllocatedAccountsActions {
     Navigator.pop(context);
   }
 
-  Future<void> onCardTap(String loanAccountNumber,
-      List<ContactNumberEntity>? contactNumberList,String? customerEmail) async {
+  Future<void> onCardTap(
+      String loanAccountNumber,
+      List<ContactNumberEntity>? contactNumberList,
+      String? userName,
+      String? customerEmail) async {
     collectionGlobalNavigatorKey.currentState?.push(MaterialPageRoute(
         settings: RouteSettings(name: AppRouteNames.accountDetails),
         builder: (context) {
           return AccountDetailsScreen(
             hpaNumber: loanAccountNumber,
             contactNumbers: contactNumberList ?? [],
+            userName: userName,
             customerEmail: customerEmail ?? "",
           );
         }));

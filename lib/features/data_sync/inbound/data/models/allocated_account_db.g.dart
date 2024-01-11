@@ -13,9 +13,9 @@ class AllocatedAccountDB extends _AllocatedAccountDB
     String lastName,
     double amount,
     String riskRating,
-    String hpaNumber,
     DateTime syncDate,
-    String accountStatus, {
+    String accountStatus,
+    String hpaNumber, {
     String? clusterId,
     String? middleName,
     double? currentDemand,
@@ -30,16 +30,17 @@ class AllocatedAccountDB extends _AllocatedAccountDB
     String? vehicleRegNumber,
     String? customerEmail,
     String? repoStatus,
+    String? entityName,
     bool? nbd,
     String? customerName,
     bool? partiallyPaid,
     String? accountType,
-    bool? forwardFlow,
     bool? supervisorVisitNeeded,
     bool? normalised,
     bool? assetClassificationNPA,
     bool? nachActive,
     String? lineOfBusiness,
+    bool? isIndividual,
     bool? fullyPaid,
     DateTime? lastEmiDate,
     bool? unpaidThisMonth,
@@ -62,11 +63,12 @@ class AllocatedAccountDB extends _AllocatedAccountDB
     double? legalCharges,
     bool? newAllocation,
     double? vehicleReleaseCharges,
-    bool? followUp,
     double? cashHandlingCharges,
+    bool? followUp,
+    bool? forwardFlow,
     Iterable<ContactAddressListDB> contactAddressDBList = const [],
-    Iterable<PaymentHistoryListDB> paymentHistoryDBList = const [],
     Iterable<ContactNumberListDB> contactNumberDBList = const [],
+    Iterable<PaymentHistoryListDB> paymentHistoryDBList = const [],
   }) {
     RealmObjectBase.set(this, 'clusterId', clusterId);
     RealmObjectBase.set(this, 'firstName', firstName);
@@ -86,18 +88,18 @@ class AllocatedAccountDB extends _AllocatedAccountDB
     RealmObjectBase.set(this, 'vehicleRegNumber', vehicleRegNumber);
     RealmObjectBase.set(this, 'customerEmail', customerEmail);
     RealmObjectBase.set(this, 'repoStatus', repoStatus);
-    RealmObjectBase.set(this, 'hpaNumber', hpaNumber);
+    RealmObjectBase.set(this, 'entityName', entityName);
     RealmObjectBase.set(this, 'nbd', nbd);
     RealmObjectBase.set(this, 'customerName', customerName);
     RealmObjectBase.set(this, 'partiallyPaid', partiallyPaid);
     RealmObjectBase.set(this, 'accountType', accountType);
-    RealmObjectBase.set(this, 'forwardFlow', forwardFlow);
     RealmObjectBase.set(this, 'supervisorVisitNeeded', supervisorVisitNeeded);
     RealmObjectBase.set(this, 'normalised', normalised);
     RealmObjectBase.set(this, 'assetClassificationNPA', assetClassificationNPA);
     RealmObjectBase.set(this, 'syncDate', syncDate);
     RealmObjectBase.set(this, 'nachActive', nachActive);
     RealmObjectBase.set(this, 'lineOfBusiness', lineOfBusiness);
+    RealmObjectBase.set(this, 'isIndividual', isIndividual);
     RealmObjectBase.set(this, 'fullyPaid', fullyPaid);
     RealmObjectBase.set(this, 'lastEmiDate', lastEmiDate);
     RealmObjectBase.set(this, 'unpaidThisMonth', unpaidThisMonth);
@@ -123,20 +125,22 @@ class AllocatedAccountDB extends _AllocatedAccountDB
     RealmObjectBase.set(this, 'legalCharges', legalCharges);
     RealmObjectBase.set(this, 'newAllocation', newAllocation);
     RealmObjectBase.set(this, 'vehicleReleaseCharges', vehicleReleaseCharges);
-    RealmObjectBase.set(this, 'followUp', followUp);
+    RealmObjectBase.set(this, 'hpaNumber', hpaNumber);
     RealmObjectBase.set(this, 'cashHandlingCharges', cashHandlingCharges);
+    RealmObjectBase.set(this, 'followUp', followUp);
+    RealmObjectBase.set(this, 'forwardFlow', forwardFlow);
     RealmObjectBase.set<RealmList<ContactAddressListDB>>(
         this,
         'contactAddressDBList',
         RealmList<ContactAddressListDB>(contactAddressDBList));
-    RealmObjectBase.set<RealmList<PaymentHistoryListDB>>(
-        this,
-        'paymentHistoryDBList',
-        RealmList<PaymentHistoryListDB>(paymentHistoryDBList));
     RealmObjectBase.set<RealmList<ContactNumberListDB>>(
         this,
         'contactNumberDBList',
         RealmList<ContactNumberListDB>(contactNumberDBList));
+    RealmObjectBase.set<RealmList<PaymentHistoryListDB>>(
+        this,
+        'paymentHistoryDBList',
+        RealmList<PaymentHistoryListDB>(paymentHistoryDBList));
   }
 
   AllocatedAccountDB._();
@@ -255,18 +259,19 @@ class AllocatedAccountDB extends _AllocatedAccountDB
       RealmObjectBase.set(this, 'repoStatus', value);
 
   @override
+  String? get entityName =>
+      RealmObjectBase.get<String>(this, 'entityName') as String?;
+  @override
+  set entityName(String? value) =>
+      RealmObjectBase.set(this, 'entityName', value);
+
+  @override
   RealmList<ContactAddressListDB> get contactAddressDBList =>
       RealmObjectBase.get<ContactAddressListDB>(this, 'contactAddressDBList')
           as RealmList<ContactAddressListDB>;
   @override
   set contactAddressDBList(covariant RealmList<ContactAddressListDB> value) =>
       throw RealmUnsupportedSetError();
-
-  @override
-  String get hpaNumber =>
-      RealmObjectBase.get<String>(this, 'hpaNumber') as String;
-  @override
-  set hpaNumber(String value) => RealmObjectBase.set(this, 'hpaNumber', value);
 
   @override
   bool? get nbd => RealmObjectBase.get<bool>(this, 'nbd') as bool?;
@@ -295,19 +300,20 @@ class AllocatedAccountDB extends _AllocatedAccountDB
       RealmObjectBase.set(this, 'accountType', value);
 
   @override
+  RealmList<ContactNumberListDB> get contactNumberDBList =>
+      RealmObjectBase.get<ContactNumberListDB>(this, 'contactNumberDBList')
+          as RealmList<ContactNumberListDB>;
+  @override
+  set contactNumberDBList(covariant RealmList<ContactNumberListDB> value) =>
+      throw RealmUnsupportedSetError();
+
+  @override
   RealmList<PaymentHistoryListDB> get paymentHistoryDBList =>
       RealmObjectBase.get<PaymentHistoryListDB>(this, 'paymentHistoryDBList')
           as RealmList<PaymentHistoryListDB>;
   @override
   set paymentHistoryDBList(covariant RealmList<PaymentHistoryListDB> value) =>
       throw RealmUnsupportedSetError();
-
-  @override
-  bool? get forwardFlow =>
-      RealmObjectBase.get<bool>(this, 'forwardFlow') as bool?;
-  @override
-  set forwardFlow(bool? value) =>
-      RealmObjectBase.set(this, 'forwardFlow', value);
 
   @override
   bool? get supervisorVisitNeeded =>
@@ -349,12 +355,11 @@ class AllocatedAccountDB extends _AllocatedAccountDB
       RealmObjectBase.set(this, 'lineOfBusiness', value);
 
   @override
-  RealmList<ContactNumberListDB> get contactNumberDBList =>
-      RealmObjectBase.get<ContactNumberListDB>(this, 'contactNumberDBList')
-          as RealmList<ContactNumberListDB>;
+  bool? get isIndividual =>
+      RealmObjectBase.get<bool>(this, 'isIndividual') as bool?;
   @override
-  set contactNumberDBList(covariant RealmList<ContactNumberListDB> value) =>
-      throw RealmUnsupportedSetError();
+  set isIndividual(bool? value) =>
+      RealmObjectBase.set(this, 'isIndividual', value);
 
   @override
   bool? get fullyPaid => RealmObjectBase.get<bool>(this, 'fullyPaid') as bool?;
@@ -503,9 +508,10 @@ class AllocatedAccountDB extends _AllocatedAccountDB
       RealmObjectBase.set(this, 'vehicleReleaseCharges', value);
 
   @override
-  bool? get followUp => RealmObjectBase.get<bool>(this, 'followUp') as bool?;
+  String get hpaNumber =>
+      RealmObjectBase.get<String>(this, 'hpaNumber') as String;
   @override
-  set followUp(bool? value) => RealmObjectBase.set(this, 'followUp', value);
+  set hpaNumber(String value) => RealmObjectBase.set(this, 'hpaNumber', value);
 
   @override
   double? get cashHandlingCharges =>
@@ -513,6 +519,18 @@ class AllocatedAccountDB extends _AllocatedAccountDB
   @override
   set cashHandlingCharges(double? value) =>
       RealmObjectBase.set(this, 'cashHandlingCharges', value);
+
+  @override
+  bool? get followUp => RealmObjectBase.get<bool>(this, 'followUp') as bool?;
+  @override
+  set followUp(bool? value) => RealmObjectBase.set(this, 'followUp', value);
+
+  @override
+  bool? get forwardFlow =>
+      RealmObjectBase.get<bool>(this, 'forwardFlow') as bool?;
+  @override
+  set forwardFlow(bool? value) =>
+      RealmObjectBase.set(this, 'forwardFlow', value);
 
   @override
   Stream<RealmObjectChanges<AllocatedAccountDB>> get changes =>
@@ -550,18 +568,20 @@ class AllocatedAccountDB extends _AllocatedAccountDB
           optional: true),
       SchemaProperty('customerEmail', RealmPropertyType.string, optional: true),
       SchemaProperty('repoStatus', RealmPropertyType.string, optional: true),
+      SchemaProperty('entityName', RealmPropertyType.string, optional: true),
       SchemaProperty('contactAddressDBList', RealmPropertyType.object,
           linkTarget: 'ContactAddressListDB',
           collectionType: RealmCollectionType.list),
-      SchemaProperty('hpaNumber', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('nbd', RealmPropertyType.bool, optional: true),
       SchemaProperty('customerName', RealmPropertyType.string, optional: true),
       SchemaProperty('partiallyPaid', RealmPropertyType.bool, optional: true),
       SchemaProperty('accountType', RealmPropertyType.string, optional: true),
+      SchemaProperty('contactNumberDBList', RealmPropertyType.object,
+          linkTarget: 'ContactNumberListDB',
+          collectionType: RealmCollectionType.list),
       SchemaProperty('paymentHistoryDBList', RealmPropertyType.object,
           linkTarget: 'PaymentHistoryListDB',
           collectionType: RealmCollectionType.list),
-      SchemaProperty('forwardFlow', RealmPropertyType.bool, optional: true),
       SchemaProperty('supervisorVisitNeeded', RealmPropertyType.bool,
           optional: true),
       SchemaProperty('normalised', RealmPropertyType.bool, optional: true),
@@ -571,9 +591,7 @@ class AllocatedAccountDB extends _AllocatedAccountDB
       SchemaProperty('nachActive', RealmPropertyType.bool, optional: true),
       SchemaProperty('lineOfBusiness', RealmPropertyType.string,
           optional: true),
-      SchemaProperty('contactNumberDBList', RealmPropertyType.object,
-          linkTarget: 'ContactNumberListDB',
-          collectionType: RealmCollectionType.list),
+      SchemaProperty('isIndividual', RealmPropertyType.bool, optional: true),
       SchemaProperty('fullyPaid', RealmPropertyType.bool, optional: true),
       SchemaProperty('lastEmiDate', RealmPropertyType.timestamp,
           optional: true),
@@ -604,9 +622,11 @@ class AllocatedAccountDB extends _AllocatedAccountDB
       SchemaProperty('newAllocation', RealmPropertyType.bool, optional: true),
       SchemaProperty('vehicleReleaseCharges', RealmPropertyType.double,
           optional: true),
-      SchemaProperty('followUp', RealmPropertyType.bool, optional: true),
+      SchemaProperty('hpaNumber', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('cashHandlingCharges', RealmPropertyType.double,
           optional: true),
+      SchemaProperty('followUp', RealmPropertyType.bool, optional: true),
+      SchemaProperty('forwardFlow', RealmPropertyType.bool, optional: true),
     ]);
   }
 }

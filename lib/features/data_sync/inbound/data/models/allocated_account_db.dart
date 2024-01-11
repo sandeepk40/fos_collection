@@ -61,6 +61,8 @@ class _AllocatedAccountDB {
   late String? repoStatus;
   late String? accountType;
   late double? totalOverdue;
+  late bool? isIndividual;
+  late String? entityName;
   late List<_ContactNumberListDB> contactNumberDBList;
   late List<_ContactAddressListDB> contactAddressDBList;
   late List<_PaymentHistoryListDB> paymentHistoryDBList;

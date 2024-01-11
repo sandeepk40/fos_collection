@@ -239,18 +239,18 @@ void main() {
       expect(result.status, Status.Failure);
     });
 
-   /* test("Payment History Success Status", () async {
+    test("Payment History Success Status", () async {
       var expectedResponse = PaymentHistoryResponseModel(
           status: "success", paymentHistoryData: [PaymentHistoryData()]);
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockPaymentHistoryApi.fetchPaymentHistory(hpaNumber: hpaNo))
+      when(() => mockPaymentHistoryApi.fetchPaymentHistory(hpaNumber: hpaNo,agentBranchCode: ""))
           .thenAnswer((_) => Future.value(expectedResponse));
       final result = await paymentHistoryRepositoryImpl.fetchPaymentHistory(
           hpaNumber: hpaNo);
       expect(result.status, Status.Success);
-    });*/
+    });
 
     test("Payment History Failure Status", () async {
       var expectedResponse =

@@ -81,11 +81,9 @@ class _PaymentHistoryListItemWidgetState
 
   late StringBuffer receiptBuffer, transactionBuffer, bottomBuffer;
 
-  late AccountDetailsBloc block;
 
   @override
   Widget build(BuildContext context) {
-    block = context.read<AccountDetailsBloc>();
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(Constants.kBorderRadius4),

@@ -13,9 +13,12 @@ import "package:fos_collection/features/accounts/account_details/domain/entities
 import "package:fos_collection/features/accounts/account_details/domain/entities/guarantor_entity.dart";
 import "package:fos_collection/features/common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "package:fos_collection/features/common/account/data/datasource/remote/online_call_api.dart";
+import "package:fos_collection/features/common/user/data/repository_impl/user_info_data_db_source_impl.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
+
+import "../../../collection_dashboard/presentation/bloc/home_screen_bloc_test.dart";
 
 class MockAccountDetailsApi extends Mock implements AccountDetailsApi {
   MockAccountDetailsApi(MockDio mockDio);
@@ -45,12 +48,14 @@ void main() {
   late MockAllocatedAccountsDbDataSourceImpl mockAllocatedAccountsDbDataSource;
   late MockDio mockDio;
   late MockPaymentHistoryApi mockPaymentHistoryApi;
+  late MockUserInfoRepository mockUserInfoRepository;
   String hpaNo = "1234";
 
   setUp(() => {
         mockDio = MockDio(),
         mockAccountDetailsApi = MockAccountDetailsApi(mockDio),
         mockPaymentHistoryApi = MockPaymentHistoryApi(mockDio),
+      mockUserInfoRepository = MockUserInfoRepository(),
         mockAllocatedAccountsDbDataSource =
             MockAllocatedAccountsDbDataSourceImpl(),
         mockNetworkConnectivityInfo = MockNetworkConnectivityInfo(),
@@ -61,6 +66,7 @@ void main() {
         paymentHistoryRepositoryImpl = PaymentHistoryRepositoryImpl(
             networkInfo: mockNetworkConnectivityInfo,
             paymentHistoryApi: mockPaymentHistoryApi,
+            userInfoRepository: mockUserInfoRepository,
             accountListingDbDataSource: mockAllocatedAccountsDbDataSource)
       });
 

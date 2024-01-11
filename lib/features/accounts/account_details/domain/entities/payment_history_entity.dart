@@ -1,6 +1,7 @@
 import "dart:collection";
 import "package:equatable/equatable.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../data/model/payment_history_response_model.dart";
 import "../../presentation/ui/components/table_widget.dart";
 
 class PaymentHistoryEntity extends Equatable {
@@ -9,8 +10,13 @@ class PaymentHistoryEntity extends Equatable {
   String? currentNACHMandateStatus;
   bool? isLoading;
   String? status;
+  String? state;
   String? contactNo;
   String? hpaNo;
+  String? principalPlaceForBusiness;
+  String? mahindraFinanceBranchAddress;
+  String? branch;
+  String? gstinnumber;
 
   PaymentHistoryEntity(
       {this.payments,
@@ -18,8 +24,14 @@ class PaymentHistoryEntity extends Equatable {
       this.currentNACHMandateStatus,
       this.isLoading = false,
       this.status,
+      this.state,
       this.hpaNo,
-      this.contactNo});
+      this.contactNo,
+      this.principalPlaceForBusiness,
+      this.mahindraFinanceBranchAddress,
+      this.branch,
+      this.gstinnumber,
+      });
 
   PaymentHistoryEntity copyWith(
       {List<PaymentHistoryItemEntity>? payments,
@@ -27,8 +39,13 @@ class PaymentHistoryEntity extends Equatable {
       String? currentNACHMandateStatus,
       bool? isLoading,
       String? status,
+      String? state,
+      String? contactNo,
       String? hpaNo,
-      String? contactNo}) {
+      String? principalPlaceForBusiness,
+      String? mahindraFinanceBranchAddress,
+      String? branch,
+      String? gstinnumber}) {
     return PaymentHistoryEntity(
         currentNACHMandateStatus:
             currentNACHMandateStatus ?? this.currentNACHMandateStatus,
@@ -37,8 +54,14 @@ class PaymentHistoryEntity extends Equatable {
         payments: payments ?? this.payments,
         isLoading: isLoading ?? this.isLoading,
         status: status ?? this.status,
+        state: state ?? this.state,
         hpaNo: hpaNo ?? this.hpaNo,
-        contactNo: contactNo ?? this.contactNo);
+        contactNo: contactNo ?? this.contactNo,
+      branch: branch ?? this.branch,
+      gstinnumber: gstinnumber ?? this.gstinnumber,
+      mahindraFinanceBranchAddress: mahindraFinanceBranchAddress ?? this.mahindraFinanceBranchAddress,
+      principalPlaceForBusiness: principalPlaceForBusiness ?? this.principalPlaceForBusiness
+    );
   }
 
   LinkedHashMap<String, List<TableCell>>? paymentHistoryDetails() {
@@ -67,32 +90,58 @@ class PaymentHistoryEntity extends Equatable {
 }
 
 class PaymentHistoryItemEntity extends Equatable {
-  String? receiptNo;
-  String? paymentDate;
-  double? amount;
-  String? paymentMode;
-  String? mobileNo;
-  int? paymentId;
+  late int? paymentId;
+  late String? receiptNo;
+  late double? amount;
+  late String? paymentDate;
+  late String? paymentMode;
+  late List<DenominationEntity>? denominationList;
+  late String? mobileNo;
+  late String? instrumentNo;
+  late String? instrumentDate;
+  late String? ifscCode;
+  late List<TransactionType>? transactionDetails;
+
 
   PaymentHistoryItemEntity(
-      {this.receiptNo,
-      this.paymentDate,
-      this.amount,
-      this.paymentMode,
-      this.mobileNo,
-      this.paymentId});
+      {this.paymentId,
+        this.receiptNo,
+        this.amount,
+        this.paymentDate,
+        this.paymentMode,
+        this.denominationList,
+        this.mobileNo,
+        this.instrumentNo,
+        this.instrumentDate,
+        this.ifscCode,
+        this.transactionDetails,});
 
   PaymentHistoryItemEntity copyWith() {
     return PaymentHistoryItemEntity(
-        mobileNo: mobileNo,
-        amount: amount,
-        paymentMode: paymentMode,
-        paymentDate: paymentDate,
-        receiptNo: receiptNo,
-        paymentId: paymentId);
+      paymentId:paymentId,
+      receiptNo:receiptNo,
+      amount:amount,
+      paymentDate:paymentDate,
+      paymentMode:paymentMode,
+      denominationList:denominationList,
+      mobileNo:mobileNo,
+      instrumentNo:instrumentNo,
+      instrumentDate:instrumentDate,
+      ifscCode:ifscCode,
+      transactionDetails:transactionDetails,);
   }
 
   @override
   List<Object?> get props =>
-      [mobileNo, amount, paymentMode, paymentDate, receiptNo, paymentId];
+      [paymentId,
+        receiptNo,
+        amount,
+        paymentDate,
+        paymentMode,
+        denominationList,
+        mobileNo,
+        instrumentNo,
+        instrumentDate,
+        ifscCode,
+        transactionDetails,];
 }

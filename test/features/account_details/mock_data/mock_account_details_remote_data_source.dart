@@ -236,7 +236,7 @@ class MockAccountDetailsFailureApi extends Mock implements AccountDetailsApi {
 class MockPaymentHistoryApi extends Mock implements PaymentHistoryApi {
   @override
   Future<PaymentHistoryResponseModel> fetchPaymentHistory(
-      {String? hpaNumber}) async {
+      {String? hpaNumber,String? agentBranchCode}) async {
     final value =
         PaymentHistoryResponseModel.fromJson(paymentHistorySuccessResponse);
     return Future.value(value);
@@ -246,7 +246,7 @@ class MockPaymentHistoryApi extends Mock implements PaymentHistoryApi {
 class MockPaymentHistoryFailureApi extends Mock implements PaymentHistoryApi {
   @override
   Future<PaymentHistoryResponseModel> fetchPaymentHistory(
-      {String? hpaNumber}) async {
+      {String? hpaNumber,String? agentBranchCode}) async {
     final value =
     PaymentHistoryResponseModel.fromJson(failureResponse);
     return Future.value(value);

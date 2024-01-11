@@ -177,6 +177,7 @@ class AccountsListSearchWidget extends StatelessWidget {
                   return AccountDetailsScreen(
                     hpaNumber: listAccounts[index].loanAccountNumber,
                     contactNumbers: listAccounts[index].contactNumberList ?? [],
+                    customerEmail: listAccounts[index].customerEmail ?? "",
                   );
                 }));
               }

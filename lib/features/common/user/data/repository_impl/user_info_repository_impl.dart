@@ -1,11 +1,10 @@
 import "package:network/utils/connectivity_info.dart";
 import "package:network/repository/models/result.dart";
 import "../../../../../core/constants/app_strings.dart";
-import "../../../../../core/extensions/enum_extensions.dart";
-import "../../../../../core/utils/common_utils.dart";
 import "../../../../../network/network_service.dart";
 import "../../domain/entities/user_info_entity.dart";
 import "../../domain/repository/user_info_repository.dart";
+import "../../domain/user_info_enum_extensions.dart";
 import "../datasource/remote/user_info_api.dart";
 import "../models/user_info_data.dart";
 import "../models/user_info_response_model.dart";
@@ -54,8 +53,7 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
   }
 
   UserInfoData _mappingDataIntoUserInfoData(UserInfoResponseData? responseData) {
-    String userRole =
-        CommonUtils.getUserType(responseData?.userData?.verticalCode ?? "")
+    String userRole = _getUserType(responseData?.userData?.verticalCode ?? "")
             .userStatus
             .name;
     return UserInfoData(
@@ -80,5 +78,11 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
         emailId: userData.emailId,
         mobileNo: userData.mobileNo,
         userRole: userRole);
+  }
+
+  UserType _getUserType(String typeOfUser) {
+    var userType = UserType.values
+        .firstWhere((element) => element.name == typeOfUser.toLowerCase());
+    return userType;
   }
 }

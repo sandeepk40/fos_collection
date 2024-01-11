@@ -58,3 +58,5 @@ enum SuperVisorVisitStatusTypes {
   disable,
   enable,
 }
+
+enum CustomerTraceableStatusTypes { customerTraceable, customerNotTraceable }

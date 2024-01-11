@@ -5,6 +5,8 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import "dart:async";
 
+import "../../../../../../core/constants/allocated_accounts_widget_keys.dart";
+
 class TextFieldSearch extends StatefulWidget {
   /// A default list of values that can be used for an initial list of elements to select from
   final List? initialList;
@@ -220,6 +222,7 @@ class _TextFieldSearchState extends State<TextFieldSearch> {
       itemCount: filteredList!.length,
       itemBuilder: (context, i) {
         return GestureDetector(
+            key: ValueKey('search_list_detector_${i}'),
             onTap: () {
               // set the controller value to what was selected
               setState(() {
@@ -412,6 +415,7 @@ class _TextFieldSearchState extends State<TextFieldSearch> {
             ),
           ),
           suffixIcon: IconButton(
+            key: ValueKey("textfield_search_clear"),
             onPressed: () {
               resetList();
               widget.onClear?.call();

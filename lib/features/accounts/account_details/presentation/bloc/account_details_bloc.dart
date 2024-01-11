@@ -1,5 +1,6 @@
 import "dart:async";
 import "package:bloc/bloc.dart";
+import "package:database/user/user_info_data_db_source_impl.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/foundation.dart";
@@ -16,11 +17,8 @@ import "../../../../common/account/data/model/online_call_model/online_call_resp
 import "../../../../common/account/data/repository_imp/call_status_repository_impl.dart";
 import "../../../../common/account/data/repository_imp/online_call_repository_impl.dart";
 import "../../../../common/account/domain/entities/call_status_entity.dart";
-import "../../../../common/account/domain/entities/call_status_entity.dart";
 import "../../../../common/account/domain/repositories/call_status_repository.dart";
 import "../../../../common/account/domain/repositories/online_call_repository.dart";
-import "../../../../common/user/data/datasource/remote/user_info_api.dart";
-import "../../../../common/user/data/repository_impl/user_info_data_db_source_impl.dart";
 import "../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../common/user/domain/repository/user_info_repository.dart";
@@ -44,6 +42,7 @@ import "../../domain/repositories/payment_history_repository.dart";
 import "../../domain/repositories/resend_receipt_repository.dart";
 
 part "account_details_event.dart";
+
 part "account_details_state.dart";
 
 class AccountDetailsBloc
@@ -69,7 +68,8 @@ class AccountDetailsBloc
     ResendReceiptRepository? resendReceiptRepo,
   }) : super(AccountDetailsInitialState()) {
     userInfoRepository = UserInfoRepositoryImpl(
-        userInfoDataDBSource: UserInfoDataDBSourceImpl());
+        userInfoDataDBSource:
+            UserInfoDataDBSourceImpl(buildNumber: databaseSchemaVersion));
 
     accountDetailsRepository = accountDetailsRepo ??
         AccountDetailsRepositoryImpl(
@@ -384,8 +384,6 @@ class AccountDetailsBloc
       emit(AccountDetailsCompletedState(
           accountDetailsEntity: accountDetailsEntity!));
     }
-
-
   }
 
   FutureOr<void> _resendReceipt(

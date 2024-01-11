@@ -1,5 +1,7 @@
 import "package:database/data_sync/models/constants.dart";
+import "package:database/data_sync/ptp_mom_master_data_db_source_impl.dart";
 import "package:database/data_sync/tables/collect_payment_receipt_no_db.dart";
+import "package:database/data_sync/tables/ptp_mom_config_collections_data_db.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/utils/connectivity_info.dart";
 
@@ -7,8 +9,6 @@ import "../../../../../core/constants/app_strings.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../payment/data/model/receipt_number_res_model.dart";
 import "../datasource/ptp_mom_master_data_api.dart";
-import "../datasource/ptp_mom_master_data_db_source_impl.dart";
-import "../models/ptp_mom_config_collections_data_db.dart";
 import "../models/ptp_mom_config_collections_data_response.dart";
 import "record_ptp_master_data_entity_mapper.dart";
 import "../../domain/entities/ptp_mom_config_collections_data_entity.dart";

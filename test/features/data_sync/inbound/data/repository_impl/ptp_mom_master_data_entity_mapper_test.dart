@@ -1,9 +1,9 @@
 import "dart:convert";
 
+import "package:database/data_sync/tables/ptp_mom_config_collections_data_db.dart";
+import "package:database/data_sync/tables/ptp_mom_disposition_data_db.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/data_sync/inbound/data/models/ptp_mom_config_collections_data_db.dart";
 import "package:fos_collection/features/data_sync/inbound/data/models/ptp_mom_config_collections_data_response.dart";
-import "package:fos_collection/features/data_sync/inbound/data/models/ptp_mom_disposition_data_db.dart";
 import "package:fos_collection/features/data_sync/inbound/data/models/ptp_mom_master_data_offline_resp.dart";
 import "package:fos_collection/features/data_sync/inbound/data/repository_impl/record_ptp_master_data_entity_mapper.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";

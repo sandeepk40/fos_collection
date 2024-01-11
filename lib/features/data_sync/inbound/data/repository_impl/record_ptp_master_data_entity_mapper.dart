@@ -1,8 +1,9 @@
-import "../models/ptp_mom_disposition_data_db.dart";
+import "package:database/data_sync/tables/ptp_mom_config_collections_data_db.dart";
+import "package:database/data_sync/tables/ptp_mom_disposition_data_db.dart";
+
 import "../models/ptp_mom_master_data_offline_resp.dart";
 import "../../domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "../../domain/entities/ptp_mom_config_collections_data_entity.dart";
-import "../models/ptp_mom_config_collections_data_db.dart";
 import "../models/ptp_mom_config_collections_data_response.dart";
 
 class PTPMOMMasterDataEntityMapper {

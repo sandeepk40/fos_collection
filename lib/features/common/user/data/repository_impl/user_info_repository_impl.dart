@@ -1,3 +1,5 @@
+import "package:database/user/tables/user_info_data.dart";
+import "package:database/user/user_info_data_db_source_impl.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:network/repository/models/result.dart";
 import "../../../../../core/constants/app_strings.dart";
@@ -6,9 +8,7 @@ import "../../domain/entities/user_info_entity.dart";
 import "../../domain/repository/user_info_repository.dart";
 import "../../domain/user_info_enum_extensions.dart";
 import "../datasource/remote/user_info_api.dart";
-import "../models/user_info_data.dart";
 import "../models/user_info_response_model.dart";
-import "user_info_data_db_source_impl.dart";
 
 class UserInfoRepositoryImpl extends UserInfoRepository {
   final NetworkConnectivityInfo? networkInfo;

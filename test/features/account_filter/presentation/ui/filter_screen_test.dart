@@ -9,7 +9,7 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
 
-import "../../common/testable_widget_wrapper.dart";
+import '../../../common/testable_widget_wrapper.dart';
 
 class AllocatedAccountsFilterBlocMock
     extends bloc_test.MockBloc<AllocatedAccountsFilterEvent, FilterDataState>
@@ -30,11 +30,12 @@ void main() {
       ),
     );
   }
-    late MockBuildContext mockBuildContext;
 
-    setUp(() {
-      mockBuildContext = MockBuildContext();
-    });
+  late MockBuildContext mockBuildContext;
+
+  setUp(() {
+    mockBuildContext = MockBuildContext();
+  });
 
   List<SubCategoryEntity> items = [
     SubCategoryEntity(name: "High"),
@@ -43,15 +44,25 @@ void main() {
   ];
 
   List<CategoryEntity>? filterData = [
-    CategoryEntity(name: "Collection Status",type:"CollectionStatus",subCategories: items,  viewType: 0, order: 0, isSelected: true)
+    CategoryEntity(
+        name: "Collection Status",
+        type: "CollectionStatus",
+        subCategories: items,
+        viewType: 0,
+        order: 0,
+        isSelected: true)
   ];
 
   testWidgets("renders RecordPtpMomInitial State", (WidgetTester tester) async {
-    final page = FilterScreen(filterData, (selectedFilters) => null, () => null);
+    final page =
+        FilterScreen(filterData, (selectedFilters) => null, () => null);
     final bloc = AllocatedAccountsFilterBlocMock();
     try {
       // arrange
-      mocktail.when(() => bloc.state).thenReturn(FilterDataState(filterList: [],status: FilterDataStatus.loaded,currentSelectedFilterIndex: 0));
+      mocktail.when(() => bloc.state).thenReturn(FilterDataState(
+          filterList: [],
+          status: FilterDataStatus.loaded,
+          currentSelectedFilterIndex: 0));
       //act
       await tester.pumpWidget(makeTestableWidget(
         child: page,
@@ -61,7 +72,8 @@ void main() {
       debugPrint(e.toString());
     }
     // assert
-    expect(find.byKey(AllocatedAccountsWidgetKeys.filterAndSortKey), findsOneWidget);
+    expect(find.byKey(AllocatedAccountsWidgetKeys.filterAndSortKey),
+        findsOneWidget);
   });
 
   testWidgets("renders PtpMomFieldChangeState State",

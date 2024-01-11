@@ -565,3 +565,6 @@ const String kChequeDdDueDayErrorMessage =
 const String kDueDayErrorMessage =
     'Since Cash/Cheque/DD was not deposited within ${PtpConfig.cashDueDayMaxLimit} days, the "Collect Payment" functionality is blocked.';
 const String kUserDataStorageFailure = "UserDataStorageFailure";
+const String kCashActionCode = "COLLPAY_CASH";
+const String kChequeActionCode = "COLLPAY_CHEQUE";
+const String kDdActionCode = "COLLPAY_DD";

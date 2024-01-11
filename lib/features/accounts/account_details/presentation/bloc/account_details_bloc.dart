@@ -84,7 +84,7 @@ class AccountDetailsBloc
             allocatedAccountApi:
             AllocatedAccountApi(CollectionNetworkClient().dio));
 
-    this.userInfoRepository = userInfoRepo ?? UserInfoRepositoryImpl(
+    userInfoRepository = userInfoRepo ?? UserInfoRepositoryImpl(
         userInfoDataDBSource: UserInfoDataDBSourceImpl());
 
     accountDetailsRepository = accountDetailsRepo ??

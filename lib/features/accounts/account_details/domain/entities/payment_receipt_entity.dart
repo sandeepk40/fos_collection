@@ -57,7 +57,7 @@ class PaymentReceiptEntity {
 PaymentReceiptEntity copy(
   PaymentHistoryEntity paymentHistoryEntity,
   PaymentHistoryItemEntity itemEntity,
-  AllocatedAccountDataEntity accountEntity,
+    AllocatedAccountEntity accountEntity,
     UserInfoEntity userInfoEntity,
 ) {
   return PaymentReceiptEntity(
@@ -77,9 +77,9 @@ PaymentReceiptEntity copy(
         itemEntity.instrumentNo ?? "",
         itemEntity.instrumentDate ?? "",
         itemEntity.ifscCode ?? ""),
-    custName: accountEntity.allocatedAccounts.first.customerName,
+    custName: accountEntity.customerName,
     custMobile: itemEntity.mobileNo,
-    custAddress: accountEntity.allocatedAccounts.first.addressEntity?.first.address() ?? "",
+    custAddress: accountEntity.addressEntity?.first.address() ?? "",
     empName: '${userInfoEntity.name}  ${userInfoEntity.empCode}',
     outstanding: itemEntity.amount.toString(),
     asOnDate: DateFormat('yyyy-MM-dd').format(DateTime.now()),

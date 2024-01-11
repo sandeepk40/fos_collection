@@ -11,6 +11,8 @@ import "package:fos_collection/features/accounts/account_details/data/repository
 import "package:fos_collection/features/accounts/account_details/domain/entities/account_details_entity.dart";
 import "package:fos_collection/features/accounts/account_details/domain/entities/co_borrower_guarantor_entity.dart";
 import "package:fos_collection/features/accounts/account_details/domain/entities/guarantor_entity.dart";
+import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
+
 import "package:fos_collection/features/common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "package:fos_collection/features/common/account/data/datasource/remote/online_call_api.dart";
 import "package:fos_collection/features/common/user/data/repository_impl/user_info_data_db_source_impl.dart";
@@ -242,11 +244,15 @@ void main() {
     test("Payment History Success Status", () async {
       var expectedResponse = PaymentHistoryResponseModel(
           status: "success", paymentHistoryData: [PaymentHistoryData()]);
+      UserInfoEntity userInfoEntity = UserInfoEntity(branchCode: "");
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockPaymentHistoryApi.fetchPaymentHistory(hpaNumber: hpaNo,agentBranchCode: ""))
+      when(() => mockUserInfoRepository.getUserInfo())
+          .thenAnswer((_) => Future.value(userInfoEntity));
+      when(() => mockPaymentHistoryApi.fetchPaymentHistory(hpaNumber: hpaNo,agentBranchCode: userInfoEntity.branchCode))
           .thenAnswer((_) => Future.value(expectedResponse));
+
       final result = await paymentHistoryRepositoryImpl.fetchPaymentHistory(
           hpaNumber: hpaNo);
       expect(result.status, Status.Success);

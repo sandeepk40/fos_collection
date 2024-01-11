@@ -66,7 +66,7 @@ class AccountDetailsBloc
   late CallStatusRepository callStatusRepository;
   late ResendReceiptRepository resendReceiptRepository;
   late String customerEmail;
-  late AllocatedAccountsRepositoryImpl allocatedAccountsRepository;
+  late AllocatedAccountsRepository allocatedAccountsRepository;
 
   AccountDetailsBloc({
     AccountDetailsRepository? accountDetailsRepo,
@@ -75,9 +75,10 @@ class AccountDetailsBloc
     OnlineCallRepository? onlineCallRepo,
     UserInfoRepository? userInfoRepo,
     ResendReceiptRepository? resendReceiptRepo,
+    AllocatedAccountsRepository? allocatedAccountsRepository,
   }) : super(AccountDetailsInitialState()) {
 
-    this.allocatedAccountsRepository =
+    this.allocatedAccountsRepository = allocatedAccountsRepository ??
         AllocatedAccountsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
             accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
@@ -436,13 +437,13 @@ class AccountDetailsBloc
 
     UserInfoEntity userInfoEntity = await userInfoRepository.getUserInfo();
 
-    AllocatedAccountDataEntity result= allocatedAccountsRepository.fetchAllocatedAccountListingOffline(
-        accountListingReqModel: AllocatedAccountsReqEntity(searchText: paymentHistoryEntity.hpaNo));
+    AllocatedAccountEntity? result= allocatedAccountsRepository.fetchAccountForSelectedHPA(
+        paymentHistoryEntity.hpaNo);
 
     return Future.value(PaymentReceiptEntity().copy(
         paymentHistoryEntity,
         paymentHistoryItemEntity,
-        result,
+        result!,
         userInfoEntity));
 
   }

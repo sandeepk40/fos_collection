@@ -56,12 +56,12 @@ void main() {
   late MockPaymentHistoryFailureApi mockPaymentHistoryFailureApi;
   late MockPaymentHistoryApi mockPaymentHistoryApi;
   late MockUserInfoRepository mockUserInfoRepository;
+  late MockAllocatedAccountsRepository mockAllocatedAccountsRepository;
   late MockCallStatusApi mockCallStatusApi;
   final String hpaNumber = "1234";
   late AllocatedAccountsDbDataSource allocatedAccountsDbDataSource;
   late MockRealm mockRealm;
   late TimerService timerService;
-  late MockUserInfoRepository mockUserInfoRepository;
   late MockResendReceiptRepository mockResendReceiptRepository;
   setUpAll(() {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -69,6 +69,7 @@ void main() {
     mockAccountDetailsApi = MockAccountDetailsApi();
     mockAccountDetailsFailureApi = MockAccountDetailsFailureApi();
     mockPaymentHistoryFailureApi = MockPaymentHistoryFailureApi();
+    mockAllocatedAccountsRepository = MockAllocatedAccountsRepository();
     mockOnlineCallApi = MockOnlineCallApi();
     mockUserInfoRepository = MockUserInfoRepository();
     mockPaymentHistoryApi = MockPaymentHistoryApi();
@@ -104,7 +105,8 @@ void main() {
         callStatusRepository: callStatusRepositoryImpl,
         accountDetailsRepo: accountDetailsRepositoryImpl,
         onlineCallRepo: onlineCallRepositoryImpl,
-        paymentHistoryRepo: paymentHistoryRepositoryImpl);
+        paymentHistoryRepo: paymentHistoryRepositoryImpl,
+        allocatedAccountsRepository: mockAllocatedAccountsRepository);
     accountDetailsBloc.accountDetailsEntity = AccountDetailsEntity();
     accountDetailsBloc.accountDetailsEntity =
         accountDetailsBloc.accountDetailsEntity?.copyWith(
@@ -140,7 +142,8 @@ void main() {
         callStatusRepository: callStatusRepositoryImpl,
         accountDetailsRepo: accountDetailsRepositoryImpl,
         onlineCallRepo: onlineCallRepositoryImpl,
-        paymentHistoryRepo: paymentHistoryRepositoryImpl);
+        paymentHistoryRepo: paymentHistoryRepositoryImpl,
+        allocatedAccountsRepository: mockAllocatedAccountsRepository);
     accountDetailsBloc.accountDetailsEntity = AccountDetailsEntity();
     accountDetailsBloc.accountDetailsEntity =
         accountDetailsBloc.accountDetailsEntity?.copyWith(
@@ -176,7 +179,8 @@ void main() {
         callStatusRepository: callStatusRepositoryImpl,
         accountDetailsRepo: accountDetailsRepositoryImpl,
         onlineCallRepo: onlineCallRepositoryImpl,
-        paymentHistoryRepo: paymentHistoryRepositoryImpl);
+        paymentHistoryRepo: paymentHistoryRepositoryImpl,
+        allocatedAccountsRepository: mockAllocatedAccountsRepository);
     accountDetailsBloc.accountDetailsEntity = AccountDetailsEntity();
     accountDetailsBloc.accountDetailsEntity =
         accountDetailsBloc.accountDetailsEntity?.copyWith(
@@ -212,7 +216,8 @@ void main() {
         callStatusRepository: callStatusRepositoryImpl,
         accountDetailsRepo: accountDetailsRepositoryImpl,
         onlineCallRepo: onlineCallRepositoryImpl,
-        paymentHistoryRepo: paymentHistoryRepositoryImpl);
+        paymentHistoryRepo: paymentHistoryRepositoryImpl,
+        allocatedAccountsRepository: mockAllocatedAccountsRepository);
     accountDetailsBloc.accountDetailsEntity = AccountDetailsEntity();
     accountDetailsBloc.accountDetailsEntity =
         accountDetailsBloc.accountDetailsEntity?.copyWith(

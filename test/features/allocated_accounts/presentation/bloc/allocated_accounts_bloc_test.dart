@@ -939,7 +939,6 @@ void main() {
     "emits the STARTED state for a successful call in AllocatedAccountsStatus.callInProgress",
     build: () => allocatedAccountsBloc,
     act: (allocatedAccountsBloc) {
-      // Mocking a successful call in callStatusRepository.getCallStatus
       when(()=>  mockCallStatusRepository.getCallStatus(callerId: callerId))
           .thenAnswer((_)  => Future.value(Success<CallStatusEntity>(
         CallStatusEntity(status: AllocatedAccountsConstants.kCallStarted, message: "STARTED"))
@@ -958,7 +957,6 @@ void main() {
     "emits the COMPLETED state for a successful call in AllocatedAccountsStatus.callCompleted",
     build: () => allocatedAccountsBloc,
     act: (allocatedAccountsBloc) {
-      // Mocking a successful call in callStatusRepository.getCallStatus
       when(()=>  mockCallStatusRepository.getCallStatus(callerId: callerId))
           .thenAnswer((_)  => Future.value(Success<CallStatusEntity>(
           CallStatusEntity(status: AllocatedAccountsConstants.kCallStarted, message: "COMPLETED"))
@@ -976,7 +974,6 @@ void main() {
     "emits the Failed state for a Failed call in AllocatedAccountsStatus.callFailed",
     build: () => allocatedAccountsBloc,
     act: (allocatedAccountsBloc) {
-      // Mocking a successful call in callStatusRepository.getCallStatus
       when(()=>  mockCallStatusRepository.getCallStatus(callerId: callerId))
           .thenAnswer((_)  => Future.value(Success<CallStatusEntity>(
           CallStatusEntity(status: AllocatedAccountsConstants.kCallStarted, message: kFailedText))

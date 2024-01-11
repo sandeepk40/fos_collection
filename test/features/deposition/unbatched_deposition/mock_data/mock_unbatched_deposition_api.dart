@@ -1,7 +1,11 @@
 import "dart:convert";
+import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/data/datasource/remote/unbatched_deposition_api.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/data/model/deposition_response_model.dart";
+import "package:fos_collection/features/deposition/unbatched_deposition/presentation/ui/unbatched_deposition_actions.dart";
 import "package:mocktail/mocktail.dart";
+
+import "../../../common/testable_widget_wrapper.dart";
 
 final unBatchedPaymentListResponse = json.decode('''{
   "status": "SUCCESS",
@@ -82,5 +86,18 @@ class MockUnBatchedDepositionSuccessApi extends Mock
     final value =
         DepositionResponseModel.fromJson(unBatchedPaymentListResponse);
     return Future.value(value);
+  }
+}
+
+class MockUnbatchedDepositionActions extends Mock
+    implements UnbatchedDepositionActions {
+  @override
+  Future<void> onHelpDeskKebabMenuTap() async {
+    collectionGlobalNavigatorKey.currentState?.push(raiseATicketScreen);
+  }
+
+  @override
+  void onBackButtonTap() {
+    collectionGlobalNavigatorKey.currentState?.pop();
   }
 }

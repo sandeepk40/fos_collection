@@ -19,18 +19,18 @@ void main() {
           currentNACHMandateStatus: "Inactive",
           lastReceiptIssuedMobileNo: "9845634567",
           payments: [
-        PaymentHistoryItemEntity(
-            mobileNo: "9845634567",
-            paymentMode: "Cash",
-            receiptNo: "1004260261",
-            amount: 15000.00,
-            paymentDate: "05 Feb 2023"),
-        PaymentHistoryItemEntity(
-            mobileNo: "9445634564",
-            paymentMode: "Cash",
-            receiptNo: "1004260262",
-            amount: 25000.00,
-            paymentDate: "05 Jan 2023")
+            PaymentHistoryItemEntity(
+                paymentDate: "2023-03-02",
+                amount: 1000.00,
+                receiptNo: "120343",
+                paymentMode: "Cash",
+                mobileNo: "123655467547"),
+            PaymentHistoryItemEntity(
+                paymentDate: "2023-04-02",
+                amount: 1500.00,
+                receiptNo: "355650343",
+                paymentMode: "Cash",
+                mobileNo: "054876467547")
       ]));
 
   PaymentHistoryEntity? getErrorState() {

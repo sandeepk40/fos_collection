@@ -9,19 +9,19 @@ import "package:flutter/material.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:localization/localization.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/components/contact_list_bottom_sheet.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/timer_service.dart";
-import "../../../../disposition/record_ptp/domain/entities/record_ptp_hpa_search_entity.dart";
 import "../../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
+import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../data/model/account_details_request_model.dart";
-import "../../domain/entities/account_details_entity.dart";
 import "../bloc/account_details_bloc.dart";
 import "components/account_details_accordions_widget.dart";
 import "components/customer_details_widget.dart";
@@ -31,12 +31,14 @@ class AccountDetailsScreen extends StatelessWidget {
   final String hpaNumber;
   final List<ContactNumberEntity> contactNumbers;
   final String? userName;
+  final String customerEmail;
 
   const AccountDetailsScreen(
       {super.key,
       required this.hpaNumber,
       required this.contactNumbers,
-      this.userName});
+      this.userName,
+      required this.customerEmail});
 
   @override
   Widget build(BuildContext context) {
@@ -55,6 +57,7 @@ class AccountDetailsScreen extends StatelessWidget {
         hpaNumber: hpaNumber,
         listContactNumber: contactNumbers,
         userName: userName,
+        customerEmail: customerEmail,
       ),
     );
   }
@@ -64,12 +67,14 @@ class AccountDetailsView extends StatefulWidget {
   final String hpaNumber;
   final List<ContactNumberEntity> listContactNumber;
   final String? userName;
-  const AccountDetailsView({
-    Key? key,
-    required this.hpaNumber,
-    required this.listContactNumber,
-    this.userName,
-  }) : super(key: key);
+  final String customerEmail;
+  const AccountDetailsView(
+      {Key? key,
+      required this.hpaNumber,
+      required this.listContactNumber,
+      this.userName,
+      required this.customerEmail})
+      : super(key: key);
 
   @override
   State<AccountDetailsView> createState() => _AccountDetailsViewState();
@@ -87,7 +92,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     //TODO CLUB both(GetInitialAccountDetailsEvent,GetAccountDetailsEvent) add event to single
     BlocProvider.of<AccountDetailsBloc>(context).add(
         GetInitialAccountDetailsEvent(
-            listContactNumbers: widget.listContactNumber));
+            listContactNumbers: widget.listContactNumber,
+            customerEmail: widget.customerEmail));
 
     BlocProvider.of<AccountDetailsBloc>(context).add(GetAccountDetailsEvent(
         accountDetailsRequestModel:
@@ -290,6 +296,20 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                           _navigateToRecordPTP(state.hpaNumber ?? "");
                         }
                       }
+                    } else if (state is AccountDetailsCompletedState) {
+                      if (state.status ==
+                          AccountDetailStatus.resendReceiptLoading) {
+                        _showCallInProgress(
+                          context
+                              .allocatedAccountLocalization.resendReceiptText,
+                        );
+                      } else if (state.status ==
+                              AccountDetailStatus.resendReceiptSuccess ||
+                          state.status ==
+                              AccountDetailStatus.resendReceiptFailure) {
+                        Navigator.pop(context);
+                        _resendReceiptDialogPopup(state.accountDetailsAlert);
+                      }
                     }
                   },
                   builder: (context, state) {
@@ -390,6 +410,38 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         ),
       ),
     );
+  }
+
+  void _resendReceiptDialogPopup(AccountDetailsAlert? alert) {
+    if (alert != null) {
+      showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return CustomDialogBoxWidget(
+            key: ValueKey("k_DialogBoxWidget_OnResendReceipt"),
+            image: alert.image,
+            title: alert.title,
+            subTitle: RichText(
+              textAlign: TextAlign.center,
+              text: TextSpan(
+                  text: alert.description,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      fontSize: Constants.kSize14,
+                      color: context.getColor(AppColor.primary_black))),
+            ),
+            primaryButtonTitle: getTranslated(context, "ok_text"),
+            onPrimaryButtonClick: () {
+              Navigator.of(context).pop();
+            },
+            isCloseButtonVisible: true,
+            onCloseButtonClick: () {
+              Navigator.of(context).pop();
+            },
+          );
+        },
+        barrierDismissible: false,
+      );
+    }
   }
 
   Future<dynamic>? showWrongContact(

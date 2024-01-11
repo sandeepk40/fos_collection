@@ -354,8 +354,11 @@ class MockAllocatedAccountNoResponseApi extends Mock
 class MockAllocatedAccountsActions extends Mock
     implements AllocatedAccountsActions {
   @override
-  Future<void> onCardTap(String loanAccountNumber,
-      List<ContactNumberEntity>? contactNumberList, String? userName) async {
+  Future<void> onCardTap(
+      String loanAccountNumber,
+      List<ContactNumberEntity>? contactNumberList,
+      String? userName,
+      String? customerEmail) async {
     //return nothing
   }
   @override

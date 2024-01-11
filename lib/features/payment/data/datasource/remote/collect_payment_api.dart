@@ -1,7 +1,6 @@
 import "package:dio/dio.dart";
 import "package:retrofit/retrofit.dart";
 import "../../model/collect_payment_res_model.dart";
-import "../../model/receipt_number_res_model.dart";
 
 part "collect_payment_api.g.dart";
 
@@ -10,7 +9,7 @@ abstract class CollectPaymentApi {
   factory CollectPaymentApi(Dio dio) = _CollectPaymentApi;
 
   @POST("payment/submitpayment")
-  Future<CollectPaymentResponseModel> submitPayment({
+  Future<HttpResponse<CollectPaymentResponseModel>> submitPayment({
     @Header("idempotencyId") required int idempotencyId,
     @Body() required Map<String, dynamic> requestValues,
   });

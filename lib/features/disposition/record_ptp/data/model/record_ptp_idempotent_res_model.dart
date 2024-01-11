@@ -1,5 +1,6 @@
 import "package:json_annotation/json_annotation.dart";
 import "package:network/endpoints/common/error_response.dart";
+
 part "record_ptp_idempotent_res_model.g.dart";
 
 @JsonSerializable(explicitToJson: true)

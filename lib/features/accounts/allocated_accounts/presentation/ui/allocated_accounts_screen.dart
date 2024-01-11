@@ -44,7 +44,7 @@ class AllocatedAccountsPage extends StatelessWidget {
       body: BlocProvider(
         create: (context) => AllocatedAccountsBloc(),
         child: AllocatedAccountsView(
-            allocatedAccountsActions: allocatedAccountsActions),
+            allocatedAccountsActions: allocatedAccountsActions, hpaNumbers: hpaNumbers),
       ),
     );
   }

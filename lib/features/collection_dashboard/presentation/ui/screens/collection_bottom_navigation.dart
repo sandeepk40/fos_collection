@@ -18,7 +18,6 @@ import "../../../../deposition/unbatched_deposition/presentation/ui/unbatched_de
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../hpa_search/presentation/bloc/hpa_search_bloc.dart";
 import "../../../../hpa_search/presentation/ui/hpa_search_screen.dart";
-import "../../../../more/presentation/ui/more_screen.dart";
 import "../../bloc/collection_dashboard_bloc.dart";
 
 import "home_screen.dart";

@@ -1,14 +1,13 @@
 import "dart:io";
+import "package:database/data_sync/models/constants.dart";
+import "package:database/data_sync/tables/collect_payment_db.dart";
 import "package:mocktail/mocktail.dart";
 import "package:flutter_test/flutter_test.dart";
 
 import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
-import "package:fos_collection/features/data_sync/outbound/data/models/collect_payment_db.dart";
 import "package:fos_collection/features/data_sync/outbound/data/models/record_ptp_request_mapper.dart";
-import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_idempotent_res_model.dart";
 import "package:fos_collection/features/payment/data/model/collect_payment_req_model.dart";
-import "package:fos_collection/features/payment/data/model/collect_payment_res_model.dart";
 import "package:fos_collection/features/data_sync/outbound/data/repository_impl/payment_outbound_sync_event.dart";
 import "package:fos_collection/features/data_sync/outbound/domain/repository/outbound_sync_event.dart";
 import "package:fos_collection/core/utils/file_handler/file_handler.dart";

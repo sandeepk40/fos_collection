@@ -1,7 +1,8 @@
-import "../../../../../core/constants/app_constants.dart";
+import "package:database/data_sync/models/constants.dart";
+import "package:database/data_sync/outbound_sync_event_db_source_impl.dart";
+import "package:database/data_sync/tables/outbound_sync_event_db.dart";
+
 import "../../domain/repository/outbound_sync_manager.dart";
-import "../datasource/outbound_sync_event_db_source_impl.dart";
-import "../models/outbound_sync_event_db.dart";
 import "../../domain/repository/outbound_sync_event.dart";
 
 class OutboundSyncManagerImpl implements OutboundSyncManager {

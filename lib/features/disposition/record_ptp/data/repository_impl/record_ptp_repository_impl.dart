@@ -1,3 +1,6 @@
+import "package:database/data_sync/outbound_sync_event_db_source_impl.dart";
+import "package:database/data_sync/tables/collect_payment_db.dart";
+
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
@@ -7,10 +10,7 @@ import "../../../../../core/utils/file_handler/file_system.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../accounts/account_details/data/model/account_details_response_model.dart";
 import "../../../../accounts/account_details/domain/entities/contact_address_entity.dart";
-import "../../../../accounts/account_details/domain/entities/customer_details_entity.dart";
 import "../../../../common/ptp_disposition_constants.dart";
-import "../../../../data_sync/outbound/data/datasource/outbound_sync_event_db_source_impl.dart";
-import "../../../../data_sync/outbound/data/models/collect_payment_db.dart";
 import "../../../../data_sync/outbound/data/models/record_ptp_request_mapper.dart";
 import "../../domain/entities/customer_traceable_entity.dart";
 import "../../domain/entities/record_ptp_entity.dart";
@@ -39,7 +39,8 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
       FileHandler? fileHandler}) {
     _recordPtpMomApi = recordPtpMomApi ??
         RecordPtpApi(CollectionNetworkClient().dio); //DioHelper.getDioClient()
-    _dataSource = dataSource ?? OutboundSyncEventDBSourceImpl();
+    _dataSource = dataSource ??
+        OutboundSyncEventDBSourceImpl(buildNumber: databaseSchemaVersion);
     _fileHandler = fileHandler ?? FileHandler(fileSystem: FileSystem());
   }
 

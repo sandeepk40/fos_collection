@@ -1,3 +1,6 @@
+import "package:database/data_sync/models/constants.dart";
+import "package:database/data_sync/outbound_sync_event_db_source_impl.dart";
+import "package:database/data_sync/tables/collect_payment_db.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 
@@ -9,9 +12,7 @@ import "../../../../disposition/record_ptp/data/model/record_ptp_idempotent_res_
 import "../../../../payment/data/datasource/remote/collect_payment_api.dart";
 import "../../../../payment/data/model/collect_payment_req_model.dart";
 import "../../../../payment/data/model/collect_payment_res_model.dart";
-import "../datasource/outbound_sync_event_db_source_impl.dart";
 import "../../domain/repository/outbound_sync_event.dart";
-import "../models/collect_payment_db.dart";
 
 class PaymentOutboundSyncEventImpl implements PaymentOutboundSyncEvent {
   late CommonServiceRepository commonServiceRepository;

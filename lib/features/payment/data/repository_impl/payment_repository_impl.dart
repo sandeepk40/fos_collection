@@ -1,3 +1,4 @@
+import "package:database/data_sync/outbound_sync_event_db_source_impl.dart";
 import "package:database/master/master_database_connector.dart";
 import "package:database/master/master_database_connector_impl.dart";
 import "package:database/master/tables/bank_master.dart";
@@ -7,13 +8,12 @@ import "package:network/repository/models/result.dart";
 
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
-import '../../../../core/utils/file_handler/file_handler.dart';
+import "../../../../core/utils/file_handler/file_handler.dart";
 import "../../../../core/utils/file_handler/file_system.dart";
 import "../../../../core/utils/network_helper.dart";
 import "../../../../network/network_service.dart";
 import "../../../data_sync/inbound/data/datasource/ptp_mom_master_data_db_source_impl.dart";
 import "../../../data_sync/inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
-import "../../../data_sync/outbound/data/datasource/outbound_sync_event_db_source_impl.dart";
 import "../../../data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
 
 import "../../../disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
@@ -51,7 +51,8 @@ class PaymentRepositoryImpl extends PaymentRepository {
     this.masterDataRepository = masterDataRepository ??
         PTPMOMMasterDataRepositoryImpl(
             dataSource: PTPMOMMasterDataDBSourceImpl());
-    _dataSource = dataSource ?? OutboundSyncEventDBSourceImpl();
+    _dataSource = dataSource ??
+        OutboundSyncEventDBSourceImpl(buildNumber: databaseSchemaVersion);
     _fileHandler = fileHandler ?? FileHandler(fileSystem: FileSystem());
   }
 

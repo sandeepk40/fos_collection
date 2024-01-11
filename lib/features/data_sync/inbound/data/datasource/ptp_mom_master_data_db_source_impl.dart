@@ -1,7 +1,8 @@
+import "package:database/data_sync/models/constants.dart";
+import "package:database/data_sync/tables/collect_payment_receipt_no_db.dart";
 import "package:realm/realm.dart";
 
 import "../../../../../core/constants/app_constants.dart";
-import "../../../outbound/data/models/collect_payment_receipt_no_db.dart";
 import "../models/ptp_mom_config_collections_data_db.dart";
 import "../models/ptp_mom_disposition_data_db.dart";
 

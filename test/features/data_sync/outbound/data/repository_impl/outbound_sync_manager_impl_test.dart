@@ -1,6 +1,6 @@
-import "package:fos_collection/core/constants/app_constants.dart";
-import "package:fos_collection/features/data_sync/outbound/data/datasource/outbound_sync_event_db_source_impl.dart";
-import "package:fos_collection/features/data_sync/outbound/data/models/outbound_sync_event_db.dart";
+import "package:database/data_sync/models/constants.dart";
+import "package:database/data_sync/outbound_sync_event_db_source_impl.dart";
+import "package:database/data_sync/tables/outbound_sync_event_db.dart";
 import "package:fos_collection/features/data_sync/outbound/data/repository_impl/outbound_sync_manager_impl.dart";
 import "package:fos_collection/features/data_sync/outbound/domain/repository/outbound_sync_event.dart";
 import "package:fos_collection/features/data_sync/outbound/domain/repository/outbound_sync_manager.dart";

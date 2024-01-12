@@ -7,12 +7,13 @@ import "package:realm/realm.dart";
 import "../../../../../network/network_service.dart";
 import "package:network/utils/connectivity_info.dart";
 
+import "../../../../core/constants/app_constants.dart";
 import "../../domain/entities/notification_entity.dart";
 import "../../domain/repositories/notifications_repository.dart";
 import "../datasource/local/notifications_db_datasourse.dart";
 import "../datasource/remote/notifications_api.dart";
+import "../model/collections_notifications_db.dart";
 import "../model/notification_db_mapper.dart";
-import "../model/notifications_db.dart";
 import "../model/notifications_response_model.dart";
 
 class NotificationsRepositoryImpl extends NotificationsRepository {
@@ -34,10 +35,10 @@ class NotificationsRepositoryImpl extends NotificationsRepository {
 
       switch (checkResponseStatus(response.status)) {
         case APIStatus.success:
-          List<NotificationsDB> notifications = _transformNotifications(response.notificationData ?? []);
+          List<CollectionsNotificationsDB> notifications = _transformNotifications(response.notificationData ?? []);
           notificationsDbDataSource.deleteOldNotifications();
           notificationsDbDataSource.saveGroupNotifications(notifications);
-          return Result.success(notificationsDbDataSource.fetchReceivedNotifications());
+          return Result.success(notificationsDbDataSource.fetchReceivedNotifications(kNotificationThresholdPeriod));
         case APIStatus.failure:
           return Result.failure(response.errorResponse);
       }
@@ -46,7 +47,7 @@ class NotificationsRepositoryImpl extends NotificationsRepository {
     }
   }
 
-  List<NotificationsDB> _transformNotifications(List<NotificationsData> receivedNotifications){
+  List<CollectionsNotificationsDB> _transformNotifications(List<NotificationsData> receivedNotifications){
     return NotificationDbMapper().transformNotifications(receivedNotifications);
   }
 }

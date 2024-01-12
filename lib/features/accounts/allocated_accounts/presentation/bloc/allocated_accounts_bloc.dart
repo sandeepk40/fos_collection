@@ -33,6 +33,7 @@ import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
 part "allocated_accounts_event.dart";
+
 part "allocated_accounts_state.dart";
 
 class AllocatedAccountsBloc
@@ -70,7 +71,8 @@ class AllocatedAccountsBloc
     accountListingRepository = accountListingRepo ??
         AllocatedAccountsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
-            accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
+            accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(
+                buildNumber: databaseSchemaVersion),
             allocatedAccountApi:
                 AllocatedAccountApi(CollectionNetworkClient().dio));
     filterRepository = filterRepositoryRepo ??

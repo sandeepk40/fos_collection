@@ -22,7 +22,8 @@ void main() {
     setUp(() {
       mockRealm = MockRealm();
       mockResults = MockRealmResults<AllocatedAccountDB>();
-      dataSource = AllocatedAccountsDbDataSourceImpl(mockRealm);
+      dataSource =
+          AllocatedAccountsDbDataSourceImpl(realm: mockRealm, buildNumber: 0);
     });
 
     test("fetchAccountListing should return a list of AllocatedAccountDB", () {

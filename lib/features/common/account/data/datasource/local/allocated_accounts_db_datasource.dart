@@ -1,6 +1,5 @@
 import "package:realm/realm.dart";
 
-import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../../core/constants/app_strings.dart";
 import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 
@@ -39,8 +38,8 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
     kColumnCcReferred: kCcReferred
   };
 
-  AllocatedAccountsDbDataSourceImpl([Realm? realmObject]) {
-    realm = realmObject ??
+  AllocatedAccountsDbDataSourceImpl({Realm? realm, required int buildNumber}) {
+    this.realm = realm ??
         Realm(Configuration.local(
           [
             AllocatedAccountDB.schema,
@@ -48,7 +47,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
             ContactAddressListDB.schema,
             PaymentHistoryListDB.schema
           ],
-          schemaVersion: databaseSchemaVersion,
+          schemaVersion: buildNumber,
         ));
   }
 

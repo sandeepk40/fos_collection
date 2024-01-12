@@ -26,7 +26,8 @@ class HpaSearchBloc extends Bloc<HpaSearchEvent, HpaSearchDataState> {
     this.allocatedAccountsRepository = allocatedAccountsRepository ??
         AllocatedAccountsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
-            accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
+            accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(
+                buildNumber: databaseSchemaVersion),
             allocatedAccountApi:
                 AllocatedAccountApi(CollectionNetworkClient().dio));
 

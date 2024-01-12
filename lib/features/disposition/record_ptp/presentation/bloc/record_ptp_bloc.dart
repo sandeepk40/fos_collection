@@ -95,7 +95,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     this.allocatedAccountsRepository = allocatedAccountsRepository ??
         AllocatedAccountsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
-            accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
+            accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(
+                buildNumber: databaseSchemaVersion),
             allocatedAccountApi:
                 AllocatedAccountApi(CollectionNetworkClient().dio));
     masterDataRepository = masterDataRepositoryObj ??

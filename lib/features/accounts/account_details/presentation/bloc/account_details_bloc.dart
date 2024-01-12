@@ -50,6 +50,7 @@ import "../../domain/repositories/payment_history_repository.dart";
 import "../../domain/repositories/resend_receipt_repository.dart";
 
 part "account_details_event.dart";
+
 part "account_details_state.dart";
 
 class AccountDetailsBloc
@@ -77,11 +78,11 @@ class AccountDetailsBloc
     ResendReceiptRepository? resendReceiptRepo,
     AllocatedAccountsRepository? allocatedAccountsRepository,
   }) : super(AccountDetailsInitialState()) {
-
     this.allocatedAccountsRepository = allocatedAccountsRepository ??
         AllocatedAccountsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
-            accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
+            accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(
+                buildNumber: databaseSchemaVersion),
             allocatedAccountApi:
             AllocatedAccountApi(CollectionNetworkClient().dio));
 
@@ -101,7 +102,8 @@ class AccountDetailsBloc
     paymentHistoryRepository = paymentHistoryRepo ??
         PaymentHistoryRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
-            accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
+            accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(
+                buildNumber: databaseSchemaVersion),
             paymentHistoryApi:
                 PaymentHistoryApi(CollectionNetworkClient().dio));
     this.callStatusRepository = callStatusRepository ??

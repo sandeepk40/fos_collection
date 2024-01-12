@@ -86,6 +86,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
             .toList(),
         contactNumbers: accountDetailsData.primaryBorrower?.contactNumber
             ?.map((e) => ContactNumberEntity(
+                id: e.primaryBorrowerContactNumberId,
                 type: e.type,
                 phoneNumber: e.phoneNumber,
                 isContactNumberValid: e.isContactNumberValid))

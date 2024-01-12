@@ -167,6 +167,9 @@ class PrimaryBorrower {
 
 @JsonSerializable()
 class ContactNumber {
+  @JsonKey(name: "primaryBorrowerContactNumberId", defaultValue: 0)
+  final int? primaryBorrowerContactNumberId;
+
   @JsonKey(name: "phoneNumber", defaultValue: "")
   late String? phoneNumber;
 
@@ -176,7 +179,11 @@ class ContactNumber {
   @JsonKey(name: "invalidContactNumber", defaultValue: false)
   late bool? isContactNumberValid;
 
-  ContactNumber({this.phoneNumber, this.type, this.isContactNumberValid});
+  ContactNumber(
+      {this.primaryBorrowerContactNumberId,
+      this.phoneNumber,
+      this.type,
+      this.isContactNumberValid});
   factory ContactNumber.fromJson(Map<String, dynamic> json) =>
       _$ContactNumberFromJson(json);
 

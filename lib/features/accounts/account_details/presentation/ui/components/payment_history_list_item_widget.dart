@@ -52,6 +52,8 @@ class _PaymentHistoryListItemWidgetState
 
   @override
   Widget build(BuildContext context) {
+    bool isEnablePrintReceipt =
+        enablePrintReceipt(widget.itemEntity.paymentMode ?? "");
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(Constants.kBorderRadius4),
@@ -130,16 +132,18 @@ class _PaymentHistoryListItemWidgetState
                   child: Expanded(
                     child: InkWell(
                       onTap: () {
-                        askPermission(context);
+                        if(isEnablePrintReceipt) {
+                          askPermission(context);
+                        }
                       },
                       child: Text(
                         context.allocatedAccountLocalization.printReceiptText,
-                        style: Theme.of(context)
-                            .textTheme
-                            .labelMedium
-                            ?.copyWith(
-                          color: context.getColor(AppColor.secondary_blue),
-                        ),
+                        style:
+                            Theme.of(context).textTheme.labelMedium?.copyWith(
+                                  color: context.getColor(isEnablePrintReceipt
+                                      ? AppColor.secondary_blue
+                                      : AppColor.primary_light_grey1),
+                                ),
                       ),
                     ),
                   ),
@@ -189,5 +193,10 @@ class _PaymentHistoryListItemWidgetState
     context
         .read<AccountDetailsBloc>()
         .add(ResendReceiptEvent(paymentHistoryItemEntity: widget.itemEntity));
+  }
+
+  bool enablePrintReceipt(String paymentMode) {
+    return kShowPrintReceiptModes
+        .any((mode) => mode.toLowerCase() == paymentMode.toLowerCase());
   }
 }

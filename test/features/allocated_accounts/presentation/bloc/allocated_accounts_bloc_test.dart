@@ -550,8 +550,7 @@ void main() {
       expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
     });
 
-    //TODO: Need To FIX
-    /*test(
+    test(
         "Bloc States Verify when DecideOnlineCallEvent is added with single contact",
         () async {
       // Arrange
@@ -578,9 +577,14 @@ void main() {
       when(() => mockOnlineCallRepository.requestOnlineCall(
           customerNumber: customerNumber, agentNumber: agentNumber)).thenAnswer(
         (_) => Future.value(
-          Success(CallStatusEntity(status: "success")),
+          Success(CallStatusEntity(status: "success",callId: callerId)),
         ),
       );
+
+      when(()=>  mockCallStatusRepository.getCallStatus(callerId: callerId))
+          .thenAnswer((_)  => Future.value(Success<CallStatusEntity>(
+          CallStatusEntity(status: AllocatedAccountsConstants.kCallStarted, message: "STARTED"))
+      ));
 
       allocatedAccountsBloc.filterMasterList = filterList;
       // Act
@@ -611,6 +615,7 @@ void main() {
             totalAllocatedAccounts: 0,
             isSearched: false,
             searchText: "",
+            callId: callerId,
             message: kCallPlaced,
             status: AllocatedAccountsStatus.callStarted),
         AllocatedAccountsWithFilterDataState(
@@ -623,11 +628,12 @@ void main() {
             totalAllocatedAccounts: 0,
             isSearched: false,
             searchText: "",
-            message: "test",
-            status: AllocatedAccountsStatus.callCompleted)
+            callId: callerId,
+            message: "STARTED",
+            status: AllocatedAccountsStatus.callInProgress)
       ];
       expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
-    });*/
+    });
 
     test(
         "Bloc States Verify when DecideOnlineCallEvent is added with single contact invalid",
@@ -812,8 +818,7 @@ void main() {
       expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
     });
 
-    //TODO: Need To FIX
-    /*test("Bloc States Verify when OnlineOfflineContactsCallEvent is added",
+    test("Bloc States Verify when OnlineOfflineContactsCallEvent is added",
         () async {
       // Arrange
       when(() => mockNetworkConnectivityInfo.isConnected())
@@ -837,9 +842,13 @@ void main() {
       when(() => mockOnlineCallRepository.requestOnlineCall(
           customerNumber: customerNumber, agentNumber: agentNumber)).thenAnswer(
         (_) => Future.value(
-          Success(CallStatusEntity(status: "success")),
+          Success(CallStatusEntity(status: "success",callId: callerId)),
         ),
       );
+      when(()=>  mockCallStatusRepository.getCallStatus(callerId: callerId))
+          .thenAnswer((_)  => Future.value(Success<CallStatusEntity>(
+          CallStatusEntity(status: AllocatedAccountsConstants.kCallStarted, message: "STARTED"))
+      ));
 
       allocatedAccountsBloc.filterMasterList = filterList;
       // Act
@@ -868,11 +877,25 @@ void main() {
             totalAllocatedAccounts: 0,
             isSearched: false,
             searchText: "",
+            callId: callerId,
             message: kCallPlaced,
             status: AllocatedAccountsStatus.callStarted),
+        AllocatedAccountsWithFilterDataState(
+            listAccounts: [],
+            filterListWithSelectedItems: [],
+            collectionStatusList: [],
+            selectedFilterCount: 0,
+            searchFilterModel: null,
+            loadMore: false,
+            totalAllocatedAccounts: 0,
+            isSearched: false,
+            searchText: "",
+            callId: callerId,
+            message: "STARTED",
+            status: AllocatedAccountsStatus.callInProgress)
       ];
       expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
-    });*/
+    });
   });
 
   test("check updated accounts list", () {

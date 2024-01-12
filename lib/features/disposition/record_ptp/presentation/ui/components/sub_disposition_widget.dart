@@ -120,6 +120,7 @@ class SubDispositionWidget extends StatelessWidget {
           state.recordPtpEntity?.selectDispositionEntity?.name ==
               kCustomerNonContactble) {
         nameList.remove(kCustomerNotTrackableAndVehicleTraceable);
+        nameList.remove(kCustomerNotTraceableAndVehicleTraceable);
         nameList.remove(kCustomerAndVehicleNotTraceable);
       }
       nameList.sort();

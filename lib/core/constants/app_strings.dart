@@ -183,6 +183,8 @@ const String kCustomerNotAvailableAddress =
 const String kCustomerOutOFStation = "Customer is out of station";
 const String kCustomerNotTrackableAndVehicleTraceable =
     "Customer not trackable and vehicle traceable";
+const String kCustomerNotTraceableAndVehicleTraceable =
+    "Customer not traceable and vehicle traceable";
 const String kDoorLocked = "Door locked";
 const String kAmountCanNotBeMoreThanOverdue =
     "PTP amt. cannot be more than overdue amt.";
@@ -568,11 +570,15 @@ const String kChequeDdDueDayErrorMessage =
 const String kDueDayErrorMessage =
     'Since Cash/Cheque/DD was not deposited within ${PtpConfig.cashDueDayMaxLimit} days, the "Collect Payment" functionality is blocked.';
 const String kNotification = "Notifications";
-const String kNewAllocatedAccountCaseNotificationHeader = "New cases have been allocated to you.";
-const String kNewCCCaseNotificationHeader = "Call Center has referred cases to you.";
-const String kNewAllocatedAccountCaseNotificationBody = " new cases have been allocated to you.";
+const String kNewAllocatedAccountCaseNotificationHeader =
+    "New cases have been allocated to you.";
+const String kNewCCCaseNotificationHeader =
+    "Call Center has referred cases to you.";
+const String kNewAllocatedAccountCaseNotificationBody =
+    " new cases have been allocated to you.";
 const String kCCNotificationBodyPrefix = "Call Center has referred ";
-const String kCCNotificationBodySuffix = " new cases to you that require your action.";
+const String kCCNotificationBodySuffix =
+    " new cases to you that require your action.";
 const String kAllocatedAccountsNotificationType = "allocationuser";
 const String kCCReferredNotificationType = "ccreferred";
 const String kTimeFormat24Hours = "HH:mm";
@@ -605,8 +611,9 @@ const String kOutStand = "OUTSTAND";
 const String kAsOnDate = "As on Date ";
 const String kContNo = "CONT #";
 
-const String kPlaceOfBusiness ="PRINCIPAL PLACE FOR BUSI:";
-const String kDeclaration = "Receipt is subject to actual realisation of payment and in case of litigated contact without prejudice.";
+const String kPlaceOfBusiness = "PRINCIPAL PLACE FOR BUSI:";
+const String kDeclaration =
+    "Receipt is subject to actual realisation of payment and in case of litigated contact without prejudice.";
 const String kGSTINNo = "GSTIN NO: ";
 const String kMahindraFINANCE = "Mahindra FINANCE";
 const String kBRANCH = "BRANCH";

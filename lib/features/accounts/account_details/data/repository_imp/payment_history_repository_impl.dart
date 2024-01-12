@@ -7,7 +7,7 @@ import "../../../../common/account/data/datasource/local/allocated_accounts_db_d
 import "../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../common/user/domain/repository/user_info_repository.dart";
-import "../../../../data_sync/inbound/data/models/allocated_account_db.dart";
+import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../datasource/remote/payment_history_api.dart";
 import "../model/payment_history_response_model.dart";

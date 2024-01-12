@@ -1,5 +1,5 @@
-import "package:database/user/tables/user_info_data.dart";
-import "package:database/user/user_info_data_db_source_impl.dart";
+import "package:database/collection/user/tables/user_info_data.dart";
+import "package:database/collection/user/user_info_data_db_source_impl.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:network/repository/models/result.dart";
 import "../../../../../core/constants/app_strings.dart";

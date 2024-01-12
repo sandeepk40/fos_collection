@@ -1,6 +1,6 @@
-import "package:database/data_sync/ptp_mom_master_data_db_source_impl.dart";
-import "package:database/data_sync/tables/ptp_mom_config_collections_data_db.dart";
-import "package:database/data_sync/tables/ptp_mom_disposition_data_db.dart";
+import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
+import "package:database/collection/data_sync/tables/ptp_mom_config_collections_data_db.dart";
+import "package:database/collection/data_sync/tables/ptp_mom_disposition_data_db.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/data_sync/inbound/data/datasource/ptp_mom_master_data_api.dart";

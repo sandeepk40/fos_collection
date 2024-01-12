@@ -1,5 +1,5 @@
 import "dart:convert";
-import "package:database/data_sync/outbound_sync_event_db_source_impl.dart";
+import "package:database/collection/data_sync/outbound_sync_event_db_source_impl.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_idempotent_res_model.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_response_model.dart";
 import "package:fos_collection/features/payment/data/model/collect_payment_res_model.dart";

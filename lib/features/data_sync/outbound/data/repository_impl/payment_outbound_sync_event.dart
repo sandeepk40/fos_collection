@@ -1,6 +1,6 @@
-import "package:database/data_sync/models/constants.dart";
-import "package:database/data_sync/outbound_sync_event_db_source_impl.dart";
-import "package:database/data_sync/tables/collect_payment_db.dart";
+import "package:database/collection/data_sync/models/constants.dart";
+import "package:database/collection/data_sync/outbound_sync_event_db_source_impl.dart";
+import "package:database/collection/data_sync/tables/collect_payment_db.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 

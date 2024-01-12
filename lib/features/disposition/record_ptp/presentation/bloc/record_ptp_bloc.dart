@@ -1,6 +1,6 @@
 import "dart:async";
 import "package:bloc/bloc.dart";
-import "package:database/data_sync/ptp_mom_master_data_db_source_impl.dart";
+import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";

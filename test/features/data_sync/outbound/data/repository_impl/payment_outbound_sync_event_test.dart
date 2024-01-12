@@ -1,6 +1,6 @@
 import "dart:io";
-import "package:database/data_sync/models/constants.dart";
-import "package:database/data_sync/tables/collect_payment_db.dart";
+import "package:database/collection/data_sync/models/constants.dart";
+import "package:database/collection/data_sync/tables/collect_payment_db.dart";
 import "package:mocktail/mocktail.dart";
 import "package:flutter_test/flutter_test.dart";
 

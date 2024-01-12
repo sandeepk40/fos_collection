@@ -1,6 +1,6 @@
 import "package:image_picker/image_picker.dart";
 import "package:realm/realm.dart";
-import "package:database/data_sync/tables/record_ptp_db.dart";
+import "package:database/collection/data_sync/tables/record_ptp_db.dart";
 
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/utils/file_handler/file_handler.dart";

@@ -1,6 +1,6 @@
 import "dart:async";
 import "package:bloc/bloc.dart";
-import "package:database/user/user_info_data_db_source_impl.dart";
+import "package:database/collection/user/user_info_data_db_source_impl.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/foundation.dart";

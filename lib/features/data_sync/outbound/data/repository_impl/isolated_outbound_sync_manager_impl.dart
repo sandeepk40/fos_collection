@@ -7,7 +7,7 @@ import "../../../../disposition/record_ptp/data/datasource/remote/record_ptp_api
 import "../../../../payment/data/datasource/remote/collect_payment_api.dart";
 import "../../domain/repository/Isolate_outbound_sync_manager.dart";
 import "../../domain/repository/outbound_sync_manager.dart";
-import "package:database/data_sync/outbound_sync_event_db_source_impl.dart";
+import "package:database/collection/data_sync/outbound_sync_event_db_source_impl.dart";
 import "outbound_sync_manager_impl.dart";
 import "payment_outbound_sync_event.dart";
 import "ptp_outbound_sync_event.dart";

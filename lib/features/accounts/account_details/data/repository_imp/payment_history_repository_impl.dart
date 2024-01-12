@@ -1,4 +1,4 @@
-import "package:database/user/user_info_data_db_source_impl.dart";
+import "package:database/collection/user/user_info_data_db_source_impl.dart";
 
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";

@@ -1,7 +1,6 @@
-import "package:database/data_sync/models/constants.dart";
-import "package:database/data_sync/ptp_mom_master_data_db_source_impl.dart";
-import "package:database/data_sync/tables/collect_payment_receipt_no_db.dart";
-import "package:database/data_sync/tables/ptp_mom_config_collections_data_db.dart";
+import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
+import "package:database/collection/data_sync/tables/collect_payment_receipt_no_db.dart";
+import "package:database/collection/data_sync/tables/ptp_mom_config_collections_data_db.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/utils/connectivity_info.dart";
 

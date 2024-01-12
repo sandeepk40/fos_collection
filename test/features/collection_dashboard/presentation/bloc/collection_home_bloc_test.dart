@@ -1,4 +1,4 @@
-import "package:database/data_sync/ptp_mom_master_data_db_source_impl.dart";
+import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/collection_dashboard/presentation/bloc/collection_dashboard_bloc.dart";
 import "package:fos_collection/features/data_sync/inbound/data/datasource/ptp_mom_master_data_api.dart";

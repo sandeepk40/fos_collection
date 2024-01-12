@@ -1,5 +1,5 @@
-import "package:database/data_sync/outbound_sync_event_db_source_impl.dart";
-import "package:database/data_sync/ptp_mom_master_data_db_source_impl.dart";
+import "package:database/collection/data_sync/outbound_sync_event_db_source_impl.dart";
+import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
 import "package:database/master/master_database_connector_impl.dart";
 import "package:database/master/tables/bank_master.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";

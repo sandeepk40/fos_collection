@@ -1,5 +1,5 @@
-import "package:database/data_sync/outbound_sync_event_db_source_impl.dart";
-import "package:database/data_sync/tables/collect_payment_db.dart";
+import "package:database/collection/data_sync/outbound_sync_event_db_source_impl.dart";
+import "package:database/collection/data_sync/tables/collect_payment_db.dart";
 import "package:dio/dio.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/utils/file_handler/file_handler.dart";

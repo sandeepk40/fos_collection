@@ -1,4 +1,4 @@
-import "package:database/data_sync/tables/collect_payment_db.dart";
+import "package:database/collection/data_sync/tables/collect_payment_db.dart";
 import "package:realm/realm.dart";
 
 import "../../../../core/constants/app_strings.dart";

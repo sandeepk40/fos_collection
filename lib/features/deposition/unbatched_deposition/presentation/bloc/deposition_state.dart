@@ -4,10 +4,9 @@ enum DepositionStatus {
   initial,
   unBatchedSuccess,
   createPayInSlipSuccess,
+  permissionCheck,
   failure,
   none,
-  checkRestriction,
-  submit
 }
 
 class DepositionDataState extends Equatable {
@@ -25,7 +24,7 @@ class DepositionDataState extends Equatable {
             unBatchedPaymentEntity?.copyWith() ?? this.unBatchedPaymentEntity,
         createPayInSlipEntity:
             createPayInSlipEntity?.copyWith() ?? this.createPayInSlipEntity,
-        restriction: restriction ?? this.restriction);
+        restriction: restriction ?? null);
   }
 
   final DepositionStatus depositionState;

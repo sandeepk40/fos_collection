@@ -143,26 +143,23 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
                     datetimeSettingWrapper: DatetimeSettingWrapper())));
     on<RecordPtpMasterDataEvent>(_getMasterData);
     on<RecordPtpFieldChangeEvent>(_getFieldChange);
-    on<RecordPtpFieldSubmitEvent>(_submitButtonClicked);
+    on<RecordPtpFieldSubmitEvent>(_onCheckAllDeniedRestriction);
     on<RecordPtpGetLocationDetailsEvent>(_getLocationDetails);
     on<GetAllocatedAccountEvent>(_getAllocatedAccounts);
     on<RecordPtpCollectPaymentProceedEvent>(_collectPaymentProceed);
     on<GetNetworkStatusEvent>(_getNetworkStatus);
-    on<CheckAllDeniedRestrictionEvent>(_onCheckAllDeniedRestriction);
   }
-
   FutureOr<void> _onCheckAllDeniedRestriction(
-      CheckAllDeniedRestrictionEvent event,
-      Emitter<RecordPtpDataState> emit) async {
+      RecordPtpFieldSubmitEvent event, Emitter<RecordPtpDataState> emit) async {
     await systemStatusManager.requestAllRestrictions();
-    final deniedRestrictions = systemStatusManager.permanentlyDeniedMandatoryRestrictions();
+    final deniedRestrictions =
+        systemStatusManager.permanentlyDeniedMandatoryRestrictions();
     if (deniedRestrictions.isNotEmpty) {
       emit(state.copyWith(
           restriction: deniedRestrictions,
-          ptpMomState: RecordPtpStateStatus.checkRestriction,
           key: UniqueKey()));
     } else {
-      emit(state.copyWith(ptpMomState: RecordPtpStateStatus.submit));
+     await _submitButtonClicked(event, emit);
     }
   }
 

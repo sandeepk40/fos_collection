@@ -45,6 +45,6 @@ enum RecordPtpWhichForm {
   collectPaymentVisit,
 }
 
-enum RecordPtpStateStatus { initial, updateField, loading ,checkRestriction,submit}
+enum RecordPtpStateStatus { initial, updateField, loading }
 
 

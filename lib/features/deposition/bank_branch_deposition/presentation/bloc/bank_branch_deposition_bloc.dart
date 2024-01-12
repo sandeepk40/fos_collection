@@ -63,27 +63,24 @@ class BankBranchDepositionBloc
     on<SearchBankBranchAndCode>(_searchBankBranchAndCode);
     on<SelectAcknowledgmentSlipEvent>(_selectAcknowledgmentSlip);
     on<SelectBankBranchAndCodeEvent>(_selectBankBranchAndCode);
-    on<SubmitBankBranchDepositionEvent>(_submitBankBranchDeposition);
+    on<SubmitBankBranchDepositionEvent>(_onCheckAllDeniedRestriction);
     on<GetBankListMappedToUserEvent>(_getBankListMappedToUser);
     on<ClearBankBranchAndCodeEvent>(_clearBankBranchAndCode);
     on<SelectBankAccountEvent>(_selectBankAccount);
     on<GetLocationDetailsEvent>(_getLocationDetails);
-    on<CheckAllDeniedRestrictionBankDepositionEvent>(
-        _onCheckAllDeniedRestriction);
   }
   FutureOr<void> _onCheckAllDeniedRestriction(
-      CheckAllDeniedRestrictionBankDepositionEvent event,
+      SubmitBankBranchDepositionEvent event,
       Emitter<BankBranchDepositionState> emit) async {
     await systemStatusManager.requestAllRestrictions();
-    final deniedRestrictions = systemStatusManager.permanentlyDeniedMandatoryRestrictions();
+    final deniedRestrictions =
+        systemStatusManager.permanentlyDeniedMandatoryRestrictions();
     if (deniedRestrictions.isNotEmpty) {
       emit(state.copyWith(
           restriction: deniedRestrictions,
-          depositionState: BankBranchDepositionStateStatus.checkRestriction,
           key: UniqueKey()));
     } else {
-      emit(state.copyWith(
-          depositionState: BankBranchDepositionStateStatus.submit));
+      await _submitBankBranchDeposition(event, emit);
     }
   }
 

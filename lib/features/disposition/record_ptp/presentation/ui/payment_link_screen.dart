@@ -89,13 +89,11 @@ class PaymentLinkScreen extends StatelessWidget {
           if (state.recordPtpMomAlert != null) {
             _recordDialogPopup(state.recordPtpMomAlert!, context);
           }
-          if (state.ptpMomState == RecordPtpStateStatus.checkRestriction) {
+          if (state.restriction?.isNotEmpty ?? false) {
             List<RestrictionType> restriction = state.restriction!;
             UserRestrictionsDialogHelper.showPopUp(buildContext:
             context,restrictionType:restriction.first);
 
-          } else if (state.ptpMomState == RecordPtpStateStatus.submit) {
-            context.read<PaymentLinkBloc>().add(PaymentLinkSubmitEvent());
           }
         },
         builder: (context, state) {
@@ -240,7 +238,7 @@ class PaymentLinkScreen extends StatelessWidget {
                             onButtonPress: isShowSubmit == true
                                 ? () {
                                     context.read<PaymentLinkBloc>().add(
-                                        CheckAllDeniedRestrictionPaymentEvent());
+                                        PaymentLinkSubmitEvent());
                                   }
                                 : null,
                             title: kSubmit,

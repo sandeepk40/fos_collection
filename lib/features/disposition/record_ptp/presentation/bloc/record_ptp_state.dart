@@ -57,7 +57,7 @@ class RecordPtpDataState extends Equatable {
         unDepositedPaymentsErrMsg:
             unDepositedPaymentsErrMsg ?? this.unDepositedPaymentsErrMsg,
         stateCounter: stateCounter ?? this.stateCounter,
-        restriction: restriction ?? this.restriction
+        restriction: restriction ?? null
     );
   }
 

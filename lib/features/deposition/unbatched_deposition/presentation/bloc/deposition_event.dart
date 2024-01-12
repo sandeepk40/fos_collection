@@ -23,5 +23,3 @@ class ConfirmDepositionUnBatchedPaymentsEvent extends DepositionEvent {
   ConfirmDepositionUnBatchedPaymentsEvent(
       {required this.createPayInSlipRequestModel});
 }
-
-class CheckAllDeniedRestrictionDepositionEvent extends DepositionEvent {}

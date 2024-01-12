@@ -63,23 +63,22 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
     on<GetDepositionUnBatchedPaymentsEvent>(
         _getDepositionUnBatchedPaymentsEvent);
     on<OnTapDepositionChipFilterTypeEvent>(_onTapDepositionChipFilterTypeEvent);
-    on<ConfirmDepositionUnBatchedPaymentsEvent>(
-        _confirmDepositionUnBatchedPaymentsEvent);
-    on<CheckAllDeniedRestrictionDepositionEvent>(_onCheckAllDeniedRestriction);
+    on<ConfirmDepositionUnBatchedPaymentsEvent>(_onCheckAllDeniedRestriction);
   }
 
   FutureOr<void> _onCheckAllDeniedRestriction(
-      CheckAllDeniedRestrictionDepositionEvent event,
+      ConfirmDepositionUnBatchedPaymentsEvent event,
       Emitter<DepositionDataState> emit) async {
     await systemStatusManager.requestAllRestrictions();
-    final deniedRestrictions = systemStatusManager.permanentlyDeniedMandatoryRestrictions();
+    final deniedRestrictions =
+        systemStatusManager.permanentlyDeniedMandatoryRestrictions();
     if (deniedRestrictions.isNotEmpty) {
       emit(state.copyWith(
+          depositionState:DepositionStatus.permissionCheck,
           restriction: deniedRestrictions,
-          depositionState: DepositionStatus.checkRestriction,
           key: UniqueKey()));
     } else {
-      emit(state.copyWith(depositionState: DepositionStatus.submit));
+     await _confirmDepositionUnBatchedPaymentsEvent(event, emit);
     }
   }
 

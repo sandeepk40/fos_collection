@@ -18,7 +18,7 @@ class CollectPaymentDataState {
   ContactNumberEntity? contactNumberEntity;
   List<CollectionPaymentFieldError>? listCollectionPaymentFieldError;
   final List<RestrictionType>? restriction;
-  final RecordPtpStateStatus ptpMomState;
+  final RecordPtpStateStatus? ptpMomState;
   CollectPaymentDataState copyWith(
       {Key? key,
       CollectionPaymentEntity? paymentEntity,
@@ -44,23 +44,22 @@ class CollectPaymentDataState {
         contactNumberEntity: contactNumberEntity ?? null,
         listCollectionPaymentFieldError: listCollectionPaymentFieldError,
         ptpMomState: ptpMomState ?? this.ptpMomState,
-        restriction: restriction ?? this.restriction);
+        restriction: restriction ?? null);
   }
 
-  CollectPaymentDataState({
-    this.key,
-    this.paymentEntity,
-    this.listCollectionPaymentFieldError,
-    this.showLoader = false,
-    this.succesAlert = false,
-    this.showDynamicQrCode = false,
-    this.showMessage = "",
-    this.showInfoView = false,
-    this.contactNumberEntity,
-    this.isSubmitEnable = false,
-    this.ptpMomState = RecordPtpStateStatus.initial,
-    this.restriction
-  });
+  CollectPaymentDataState(
+      {this.key,
+      this.paymentEntity,
+      this.listCollectionPaymentFieldError,
+      this.showLoader = false,
+      this.succesAlert = false,
+      this.showDynamicQrCode = false,
+      this.showMessage = "",
+      this.showInfoView = false,
+      this.contactNumberEntity,
+      this.isSubmitEnable = false,
+      this.ptpMomState = RecordPtpStateStatus.initial,
+      this.restriction});
 
   @override
   List<Object?> get props => [

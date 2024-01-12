@@ -90,7 +90,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
           if (state.depositionState == DepositionStatus.failure) {
             context.showSnackBarView(state.errorMessage ?? kFailedText);
           }
-          if (state.depositionState ==
+           if (state.depositionState ==
               DepositionStatus.createPayInSlipSuccess) {
             createPayInSlipEntity = state.createPayInSlipEntity;
             //TODO: update code after integrating actual api
@@ -153,33 +153,12 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                 barrierDismissible: true,
               );
             }
-          } else if (state.depositionState ==
-              DepositionStatus.checkRestriction) {
+          }
+          else if (state.depositionState ==
+               DepositionStatus.permissionCheck && state.restriction != null && state.restriction!.isNotEmpty) {
             List<RestrictionType> restriction = state.restriction!;
-            UserRestrictionsDialogHelper.showPopUp(buildContext:
-            context,restrictionType:restriction.first);
-          } else if (state.depositionState == DepositionStatus.submit) {
-            List<PaymentCollections> paymentCollectionsList = [];
-            unBatchedPaymentListEntity?.paymentTypeList
-                ?.map((e) => paymentCollectionsList.add(PaymentCollections(
-                    hpaNO: e.hpaNo ?? "",
-                    receiptNo: e.receiptNo ?? "",
-                    receiptAmount: e.receiptAmount ?? 0.0,
-                    branch: e.branch,
-                    customerName: e.customerName ?? "",
-                    receiptDate: e.receiptDate ?? "",
-                    accountType: e.accountType ?? "")))
-                .toList();
-
-            BlocProvider.of<DepositionBloc>(context).add(
-              ConfirmDepositionUnBatchedPaymentsEvent(
-                  createPayInSlipRequestModel: CreatePayInSlipRequestModel(
-                      paymentMode: state
-                              .unBatchedPaymentEntity?.selectedFilterType?.name
-                              .toUpperCase() ??
-                          "",
-                      paymentCollections: paymentCollectionsList)),
-            );
+            UserRestrictionsDialogHelper.showPopUp(
+                buildContext: context, restrictionType: restriction.first);
           }
         },
         buildWhen: (preState, currentState) {
@@ -295,8 +274,40 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                                       title: kConfirm,
                                       width: Constants.kSize150,
                                       onButtonPress: () {
-                                        context.read<DepositionBloc>().add(
-                                            CheckAllDeniedRestrictionDepositionEvent());
+                                        List<PaymentCollections>
+                                            paymentCollectionsList = [];
+                                        unBatchedPaymentListEntity
+                                            ?.paymentTypeList
+                                            ?.map((e) => paymentCollectionsList
+                                                .add(PaymentCollections(
+                                                    hpaNO: e.hpaNo ?? "",
+                                                    receiptNo:
+                                                        e.receiptNo ?? "",
+                                                    receiptAmount:
+                                                        e.receiptAmount ?? 0.0,
+                                                    branch: e.branch,
+                                                    customerName:
+                                                        e.customerName ?? "",
+                                                    receiptDate:
+                                                        e.receiptDate ?? "",
+                                                    accountType:
+                                                        e.accountType ?? "")))
+                                            .toList();
+
+                                        BlocProvider.of<DepositionBloc>(context)
+                                            .add(
+                                          ConfirmDepositionUnBatchedPaymentsEvent(
+                                              createPayInSlipRequestModel:
+                                                  CreatePayInSlipRequestModel(
+                                                      paymentMode: state
+                                                              .unBatchedPaymentEntity
+                                                              ?.selectedFilterType
+                                                              ?.name
+                                                              .toUpperCase() ??
+                                                          "",
+                                                      paymentCollections:
+                                                          paymentCollectionsList)),
+                                        );
                                       },
                                     ),
                                   ],

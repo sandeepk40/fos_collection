@@ -240,14 +240,10 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
             if (state.showDynamicQrCode == true) {
               _showDynamicQrCodeBottomSheet(context, state);
             }
-            if (state.ptpMomState == RecordPtpStateStatus.checkRestriction) {
+            if (state.restriction != null && state.restriction!.isNotEmpty) {
               List<RestrictionType> restriction = state.restriction!;
-              UserRestrictionsDialogHelper.showPopUp(buildContext:
-              context,restrictionType:restriction.first);
-            } else if (state.ptpMomState == RecordPtpStateStatus.submit) {
-              context
-                  .read<CollectPaymentBloc>()
-                  .add(SubmitCollectPaymentEvent());
+              UserRestrictionsDialogHelper.showPopUp(
+                  buildContext: context, restrictionType: restriction.first);
             }
           },
           builder: (context, state) {
@@ -520,8 +516,9 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                             return FilledButtonWidget(
                               onButtonPress: isShowSubmit == true
                                   ? () {
-                                      context.read<CollectPaymentBloc>().add(
-                                          CheckAllDeniedRestrictionCollectPaymentEvent());
+                                      context
+                                          .read<CollectPaymentBloc>()
+                                          .add(SubmitCollectPaymentEvent());
                                     }
                                   : null,
                               title: kSubmit,

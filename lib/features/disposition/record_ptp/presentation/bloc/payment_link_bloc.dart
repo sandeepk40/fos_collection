@@ -57,22 +57,20 @@ class PaymentLinkBloc extends Bloc<PaymentLinkEvent, PaymentLinkDataState> {
                     datetimeSettingWrapper: DatetimeSettingWrapper())));
     on<InitialPaymentLinkEvent>(_initialSetup);
     on<PaymentLinkFieldChangeEvent>(_getFieldChange);
-    on<PaymentLinkSubmitEvent>(_submitButtonClicked);
+    on<PaymentLinkSubmitEvent>(_onCheckAllDeniedRestriction);
     on<PaymentLinkOverDueInfoTappedEvent>(_infoButtonClicked);
-    on<CheckAllDeniedRestrictionPaymentEvent>(_onCheckAllDeniedRestriction);
   }
   FutureOr<void> _onCheckAllDeniedRestriction(
-      CheckAllDeniedRestrictionPaymentEvent event,
-      Emitter<PaymentLinkDataState> emit) async {
+      PaymentLinkSubmitEvent event, Emitter<PaymentLinkDataState> emit) async {
     await systemStatusManager.requestAllRestrictions();
-    final deniedRestrictions = systemStatusManager.permanentlyDeniedMandatoryRestrictions();
+    final deniedRestrictions =
+        systemStatusManager.permanentlyDeniedMandatoryRestrictions();
     if (deniedRestrictions.isNotEmpty) {
       emit(state.copyWith(
           restriction: deniedRestrictions,
-          ptpMomState: RecordPtpStateStatus.checkRestriction,
           key: UniqueKey()));
     } else {
-      emit(state.copyWith(ptpMomState: RecordPtpStateStatus.submit));
+      await _submitButtonClicked(event, emit);
     }
   }
 

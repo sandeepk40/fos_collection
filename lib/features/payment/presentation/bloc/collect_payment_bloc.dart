@@ -48,14 +48,11 @@ class CollectPaymentBloc
     on<InitialCollectPaymentEvent>(_initialSetup);
     on<CollectPaymentFieldChangeEvent>(_getFieldChange);
     on<SearchIfscCodeEvent>(_searchIfscCode);
-    on<SubmitCollectPaymentEvent>(_submitCollectPayment);
+    on<SubmitCollectPaymentEvent>(_onCheckAllDeniedRestriction);
     on<TransactionListEvent>(_transactionList);
     on<DenominationListEvent>(_denominationList);
     on<FailurePaymentEvent>(_failurePayment);
     on<PaymentOverDueInfoTappedEvent>(_infoButtonClicked);
-    on<CheckAllDeniedRestrictionCollectPaymentEvent>(
-        _onCheckAllDeniedRestriction);
-
     this.paymentRepository = paymentRepository ??
         PaymentRepositoryImpl(
           networkInfo: NetworkConnectivityInfo(),
@@ -92,18 +89,18 @@ class CollectPaymentBloc
                     platformWrapper: SystemPlatformWrapper(),
                     datetimeSettingWrapper: DatetimeSettingWrapper())));
   }
-  FutureOr<void> _onCheckAllDeniedRestriction(
-      CheckAllDeniedRestrictionCollectPaymentEvent event,
+  FutureOr<void> _onCheckAllDeniedRestriction(SubmitCollectPaymentEvent event,
       Emitter<CollectPaymentDataState> emit) async {
     await systemStatusManager.requestAllRestrictions();
-    final deniedRestrictions = systemStatusManager.permanentlyDeniedMandatoryRestrictions();
+    final deniedRestrictions =
+        systemStatusManager.permanentlyDeniedMandatoryRestrictions();
     if (deniedRestrictions.isNotEmpty) {
       emit(state.copyWith(
-          restriction: deniedRestrictions,
-          ptpMomState: RecordPtpStateStatus.checkRestriction,
-          key: UniqueKey()));
+        key: UniqueKey(),
+        restriction: deniedRestrictions,
+      ));
     } else {
-      emit(state.copyWith(ptpMomState: RecordPtpStateStatus.submit));
+      await _submitCollectPayment(event, emit);
     }
   }
 

@@ -6,8 +6,6 @@ enum BankBranchDepositionStateStatus {
   submitDepositionSuccess,
   loaded,
   failure,
-  checkRestriction,
-  submit
 }
 
 class BankBranchDepositionState extends Equatable {
@@ -32,7 +30,7 @@ class BankBranchDepositionState extends Equatable {
             this.bankBranchDepositionEntity?.copyWith(),
         isSubmitEnable: isSubmitEnable ?? this.isSubmitEnable,
         errorMessage: errorMessage ?? this.errorMessage,
-        restriction: restriction ?? this.restriction);
+        restriction: restriction ?? null);
   }
 
   BankBranchDepositionState({

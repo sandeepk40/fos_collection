@@ -157,15 +157,10 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                 },
                 barrierDismissible: true,
               );
-            } else if (state.depositionState ==
-                BankBranchDepositionStateStatus.checkRestriction) {
+            } else if (state.restriction != null && state.restriction!.isNotEmpty) {
               List<RestrictionType> restriction = state.restriction!;
               UserRestrictionsDialogHelper.showPopUp(buildContext:
               context,restrictionType:restriction.first);
-            } else if (state.depositionState ==
-                BankBranchDepositionStateStatus.submit) {
-              BlocProvider.of<BankBranchDepositionBloc>(context)
-                  .add(SubmitBankBranchDepositionEvent());
             }
           },
           builder: (context, state) {
@@ -384,7 +379,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                               ? () {
                                   FocusManager.instance.primaryFocus?.unfocus();
                                   context.read<BankBranchDepositionBloc>().add(
-                                      CheckAllDeniedRestrictionBankDepositionEvent());
+                                      SubmitBankBranchDepositionEvent());
                                 }
                               : null,
                           title: kSubmit,

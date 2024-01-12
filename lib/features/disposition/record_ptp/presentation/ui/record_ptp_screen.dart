@@ -124,12 +124,10 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
               ),
             );
           }
-          if (state.ptpMomState == RecordPtpStateStatus.checkRestriction) {
+          if (state.restriction != null && state.restriction!.isNotEmpty) {
             List<RestrictionType> restriction = state.restriction!;
             UserRestrictionsDialogHelper.showPopUp(buildContext:
             context,restrictionType:restriction.first);
-          } else if (state.ptpMomState == RecordPtpStateStatus.submit) {
-            context.read<RecordPtpBloc>().add(RecordPtpFieldSubmitEvent());
           }
           if (state.isUnDepositedPayments == true &&
               state.unDepositedPaymentsErrMsg != null &&
@@ -349,7 +347,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                         break;
                                       default:
                                         context.read<RecordPtpBloc>().add(
-                                            CheckAllDeniedRestrictionEvent());
+                                            RecordPtpFieldSubmitEvent());
                                         break;
                                     }
                                   }

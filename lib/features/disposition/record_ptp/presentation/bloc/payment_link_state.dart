@@ -19,7 +19,7 @@ class PaymentLinkDataState {
   bool? showInfoView;
   RecordPtpAlert? recordPtpMomAlert;
   final List<RestrictionType>? restriction;
-  final RecordPtpStateStatus ptpMomState;
+  final RecordPtpStateStatus? ptpMomState;
 
   PaymentLinkDataState copyWith({
     Key? key,
@@ -39,7 +39,7 @@ class PaymentLinkDataState {
         showLoader: showLoader ?? this.showLoader,
         recordPtpMomAlert: recordPtpMomAlert ?? this.recordPtpMomAlert,
         showInfoView: showInfoView ?? this.showInfoView,
-        restriction: restriction ?? this.restriction);
+        restriction: restriction ?? null);
   }
 
   PaymentLinkDataState({

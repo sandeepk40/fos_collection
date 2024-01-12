@@ -34,8 +34,3 @@ class PaymentLinkSubmitEvent extends PaymentLinkEvent {
   @override
   List<Object?> get props => [];
 }
-
-class CheckAllDeniedRestrictionPaymentEvent extends PaymentLinkEvent {
-  @override
-  List<Object?> get props => [];
-}

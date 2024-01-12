@@ -173,7 +173,7 @@ class FilterScreen extends StatelessWidget {
                         .read<AllocatedAccountsFilterBloc>()
                         .add(ResetFilterDataEvent());
                   },
-                  disabled: checkClearAllEnabled(),
+                  disabled: checkClearAllEnabled(state),
                   strApply: context.allocatedAccountLocalization.applyText,
                   strClearAll: context.allocatedAccountLocalization.clearAllText,
                 ),
@@ -186,8 +186,9 @@ class FilterScreen extends StatelessWidget {
     });
   }
 
-  bool checkClearAllEnabled() {
-    return false; //TODO
+  bool checkClearAllEnabled(FilterDataState filterDataState) {
+    bool anySubCategorySelected = filterDataState.filterList.any((category) => category.filterSelectedCount > 0);
+    return !anySubCategorySelected;
   }
 
   void dismissFilterDialog(BuildContext context) {

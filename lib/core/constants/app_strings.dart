@@ -568,6 +568,7 @@ const String kChequeDdDueDayErrorMessage =
 const String kDueDayErrorMessage =
     'Since Cash/Cheque/DD was not deposited within ${PtpConfig.cashDueDayMaxLimit} days, the "Collect Payment" functionality is blocked.';
 const String kNotification = "Notifications";
+const String kNoNotificationMessage = "No Notification Found for User";
 const String kNewAllocatedAccountCaseNotificationHeader = "New cases have been allocated to you.";
 const String kNewCCCaseNotificationHeader = "Call Center has referred cases to you.";
 const String kNewAllocatedAccountCaseNotificationBody = " new cases have been allocated to you.";

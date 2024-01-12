@@ -13,6 +13,7 @@ class NotificationState extends Equatable {
     return NotificationState(
         state_key: state_key ?? this.state_key,
         networkStatus: networkStatus ?? this.networkStatus,
+        errorMessage: errorMessage??this.errorMessage,
         isNotificationItemClicked: isNotificationItemClicked ?? this.isNotificationItemClicked,
         selectedNotification: selectedNotification ?? this.selectedNotification,
         notificationList:
@@ -36,5 +37,5 @@ class NotificationState extends Equatable {
 
   @override
   List<Object?> get props =>
-      [ state_key, notificationList,networkStatus,selectedNotification,isNotificationItemClicked];
+      [ state_key, notificationList,errorMessage,networkStatus,selectedNotification,isNotificationItemClicked];
 }

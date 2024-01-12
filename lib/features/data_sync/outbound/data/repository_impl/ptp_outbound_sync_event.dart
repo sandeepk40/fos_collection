@@ -46,7 +46,7 @@ class PtpOutboundSyncEventImpl implements PtpOutboundSyncEvent {
         // _dbSource.deletePtpRecord(dbModel: dbModel);
         await dbSource.updateSyncEvent(
           id: id,
-          syncStatus: DatabaseConstants.completed,
+          syncStatus: OutboundSyncEventDBConstants.completed,
         );
         return true;
       } else if (result is Fail) {
@@ -54,7 +54,7 @@ class PtpOutboundSyncEventImpl implements PtpOutboundSyncEvent {
           // should be "error", not "interceptor error" or "ERROR"
           await dbSource.updateSyncEvent(
             id: id,
-            syncStatus: DatabaseConstants.failed,
+            syncStatus: OutboundSyncEventDBConstants.failed,
             syncError: result.errorMessage,
           );
         }

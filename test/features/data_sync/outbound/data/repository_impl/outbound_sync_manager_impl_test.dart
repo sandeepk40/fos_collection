@@ -34,18 +34,18 @@ void main() {
   test("n numbers operation execute parallel", () async {
     //given
     List<OutboundSyncEventDB> events = [
-      OutboundSyncEventDB(
-          "1", DatabaseConstants.ptp, DatabaseConstants.created),
-      OutboundSyncEventDB(
-          "2", DatabaseConstants.ptp, DatabaseConstants.created),
-      OutboundSyncEventDB(
-          "3", DatabaseConstants.ptp, DatabaseConstants.created),
-      OutboundSyncEventDB(
-          "4", DatabaseConstants.payment, DatabaseConstants.created),
-      OutboundSyncEventDB(
-          "5", DatabaseConstants.payment, DatabaseConstants.created),
-      OutboundSyncEventDB(
-          "6", DatabaseConstants.payment, DatabaseConstants.created),
+      OutboundSyncEventDB("1", OutboundSyncEventDBConstants.ptp,
+          OutboundSyncEventDBConstants.created),
+      OutboundSyncEventDB("2", OutboundSyncEventDBConstants.ptp,
+          OutboundSyncEventDBConstants.created),
+      OutboundSyncEventDB("3", OutboundSyncEventDBConstants.ptp,
+          OutboundSyncEventDBConstants.created),
+      OutboundSyncEventDB("4", OutboundSyncEventDBConstants.payment,
+          OutboundSyncEventDBConstants.created),
+      OutboundSyncEventDB("5", OutboundSyncEventDBConstants.payment,
+          OutboundSyncEventDBConstants.created),
+      OutboundSyncEventDB("6", OutboundSyncEventDBConstants.payment,
+          OutboundSyncEventDBConstants.created),
     ];
     when(() => mockDBSource.getPendingSyncEvents()).thenAnswer((_) => events);
     when(() => mockPtpSyncEvent.execute(id: "1"))

@@ -34,11 +34,11 @@ class OutboundSyncManagerImpl implements OutboundSyncManager {
       var syncEvent = pendingSyncEvents[index];
 
       // start all ptp sync for specific hpa number
-      if (syncEvent.recordType == DatabaseConstants.ptp) {
+      if (syncEvent.recordType == OutboundSyncEventDBConstants.ptp) {
         // start all payment sync for specific hpa number
         Future<void> value = ptpOutboundSyncEvent.execute(id: syncEvent.id);
         awaitList.add(value);
-      } else if (syncEvent.recordType == DatabaseConstants.payment) {
+      } else if (syncEvent.recordType == OutboundSyncEventDBConstants.payment) {
         Future<void> value = paymentOutboundSyncEvent.execute(id: syncEvent.id);
         awaitList.add(value);
       }

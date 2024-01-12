@@ -62,7 +62,7 @@ class PaymentOutboundSyncEventImpl implements PaymentOutboundSyncEvent {
         // _dbSource.deletePtpRecord(dbModel: dbModel);
         await dbSource.updateSyncEvent(
           id: id,
-          syncStatus: DatabaseConstants.completed,
+          syncStatus: OutboundSyncEventDBConstants.completed,
         );
         // await dbSource.updateReceiptNoToAssigned(
         //     receiptNo: dbModel.receiptNo ?? "");
@@ -72,7 +72,7 @@ class PaymentOutboundSyncEventImpl implements PaymentOutboundSyncEvent {
           // should be "error", not "interceptor error" or "ERROR"
           await dbSource.updateSyncEvent(
             id: id,
-            syncStatus: DatabaseConstants.failed,
+            syncStatus: OutboundSyncEventDBConstants.failed,
             syncError: result.errorMessage,
           );
         }

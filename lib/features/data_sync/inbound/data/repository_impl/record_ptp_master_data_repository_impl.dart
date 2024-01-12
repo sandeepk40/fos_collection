@@ -5,6 +5,7 @@ import "package:database/data_sync/tables/ptp_mom_config_collections_data_db.dar
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/utils/connectivity_info.dart";
 
+import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../payment/data/model/receipt_number_res_model.dart";
@@ -184,15 +185,15 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
           finnOneReceiptNos.length <= 5) {
         pendingAccountType = accountType;
       } else if (autoFinReceiptNos.length <= 5) {
-        pendingAccountType = DatabaseConstants.autoFin;
+        pendingAccountType = ApiParamsConstants.autoFin;
       } else if (finnOneReceiptNos.length <= 5) {
-        pendingAccountType = DatabaseConstants.finnOne;
+        pendingAccountType = ApiParamsConstants.finnOne;
       }
-    } else if (accountType == DatabaseConstants.autoFin) {
+    } else if (accountType == ApiParamsConstants.autoFin) {
       if (autoFinReceiptNos.isNotEmpty) {
         return Result.success(autoFinReceiptNos[0].receiptNo);
       }
-    } else if (accountType == DatabaseConstants.finnOne) {
+    } else if (accountType == ApiParamsConstants.finnOne) {
       if (finnOneReceiptNos.isNotEmpty) {
         return Result.success(finnOneReceiptNos[0].receiptNo);
       }
@@ -214,10 +215,10 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
               finOneList.isNotEmpty &&
               autoFinList.isNotEmpty) {
             return Result.success(""); // pass which accountType you needed
-          } else if (accountType == DatabaseConstants.finnOne &&
+          } else if (accountType == ApiParamsConstants.finnOne &&
               finOneList.isNotEmpty) {
             return Result.success(finOneList[0]);
-          } else if (accountType == DatabaseConstants.autoFin &&
+          } else if (accountType == ApiParamsConstants.autoFin &&
               autoFinList.isNotEmpty) {
             return Result.success(autoFinList[0]);
           } else {

@@ -65,13 +65,15 @@ void main() {
                     RecordPtpRequestMapper.hpaNo, recordPtpDB.hpaNumber))))
         .thenAnswer((_) => Future.value(recordPtpSuccessResponse));
     when(() => mockDBSource.updateSyncEvent(
-            id: recordPtpDB.id, syncStatus: DatabaseConstants.completed))
+            id: recordPtpDB.id,
+            syncStatus: OutboundSyncEventDBConstants.completed))
         .thenAnswer((_) => Future.value(true));
     //act
     await ptpOutboundSyncEvent.execute(id: recordPtpDB.id);
     //expect
     verify(() => mockDBSource.updateSyncEvent(
-        id: recordPtpDB.id, syncStatus: DatabaseConstants.completed));
+        id: recordPtpDB.id,
+        syncStatus: OutboundSyncEventDBConstants.completed));
   }
 
   test("execute method with success for call - FollowUp", () async {
@@ -260,7 +262,7 @@ void main() {
         )).thenAnswer((_) async => true);
     when(() => mockDBSource.updateSyncEvent(
             id: recordPtpDB.id,
-            syncStatus: DatabaseConstants.failed,
+            syncStatus: OutboundSyncEventDBConstants.failed,
             syncError: any(named: "syncError")))
         .thenAnswer((_) => Future.value(true));
     //act
@@ -269,7 +271,7 @@ void main() {
     expect(result, false);
     verify(() => mockDBSource.updateSyncEvent(
         id: recordPtpDB.id,
-        syncStatus: DatabaseConstants.failed,
+        syncStatus: OutboundSyncEventDBConstants.failed,
         syncError: "record ptp failure"));
   });
 

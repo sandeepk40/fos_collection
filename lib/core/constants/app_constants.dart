@@ -58,6 +58,11 @@ class NetworkConstants {
   static const String error = "error"; // from backend
 }
 
+class ApiParamsConstants {
+  static const String finnOne = "FINNONE";
+  static const String autoFin = "AUTOFIN";
+}
+
 class ApiPageConstants {
   static const String recordPtpPage = "Record PTP";
   static const String collectPaymentPage = "Collect Payment";

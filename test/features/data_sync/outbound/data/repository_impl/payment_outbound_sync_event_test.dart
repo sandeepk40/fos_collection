@@ -73,13 +73,15 @@ void main() {
                     collectPaymentDB.recordPtpDB!.hpaNumber))))
         .thenAnswer((_) => Future.value(collectPaymentSuccessResponse));
     when(() => mockDBSource.updateSyncEvent(
-            id: collectPaymentDB.id, syncStatus: DatabaseConstants.completed))
+            id: collectPaymentDB.id,
+            syncStatus: OutboundSyncEventDBConstants.completed))
         .thenAnswer((_) => Future.value(true));
     //act
     await paymentOutboundSyncEvent.execute(id: collectPaymentDB.id);
     //expect
     verify(() => mockDBSource.updateSyncEvent(
-        id: collectPaymentDB.id, syncStatus: DatabaseConstants.completed));
+        id: collectPaymentDB.id,
+        syncStatus: OutboundSyncEventDBConstants.completed));
   }
 
   test("execute method with success for call - FollowUp", () async {
@@ -199,7 +201,7 @@ void main() {
         )).thenAnswer((_) async => true);
     when(() => mockDBSource.updateSyncEvent(
             id: collectPaymentDB.id,
-            syncStatus: DatabaseConstants.failed,
+            syncStatus: OutboundSyncEventDBConstants.failed,
             syncError: any(named: "syncError")))
         .thenAnswer((_) => Future.value(true));
     //act
@@ -209,7 +211,7 @@ void main() {
     expect(result, false);
     verify(() => mockDBSource.updateSyncEvent(
         id: collectPaymentDB.id,
-        syncStatus: DatabaseConstants.failed,
+        syncStatus: OutboundSyncEventDBConstants.failed,
         syncError: "collect payment failure"));
   });
 

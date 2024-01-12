@@ -157,7 +157,8 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                 },
                 barrierDismissible: true,
               );
-            } else if (state.restriction != null && state.restriction!.isNotEmpty) {
+            } else if (state.depositionState ==
+                BankBranchDepositionStateStatus.permissionCheck && state.restriction != null && state.restriction!.isNotEmpty) {
               List<RestrictionType> restriction = state.restriction!;
               UserRestrictionsDialogHelper.showPopUp(buildContext:
               context,restrictionType:restriction.first);

@@ -77,6 +77,7 @@ class BankBranchDepositionBloc
         systemStatusManager.permanentlyDeniedMandatoryRestrictions();
     if (deniedRestrictions.isNotEmpty) {
       emit(state.copyWith(
+          depositionState:BankBranchDepositionStateStatus.permissionCheck,
           restriction: deniedRestrictions,
           key: UniqueKey()));
     } else {

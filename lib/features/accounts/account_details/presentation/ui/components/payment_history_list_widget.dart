@@ -21,6 +21,7 @@ class PaymentHistoryListWidget extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   PaymentHistoryListItemWidget(
+                    paymentHistoryEntity: paymentHistoryEntity!,
                       itemEntity: paymentHistoryEntity!.payments![index],
                       showPrintReceipt:
                           index < kMaxTransactionsToShowPrintReceipt),

@@ -551,4 +551,10 @@ class AccountDetailsBloc
     bottom_details = bottomBuffer.toString();
   }
 
+  @override
+  Future<void>  close(){
+    _flutterBluetoothVt97PrinterPlugin.disconnectDevice();
+    return super.close();
+  }
+
 }

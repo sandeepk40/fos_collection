@@ -1,7 +1,7 @@
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/accounts/account_filter/data/datasource/local/allocated_accounts_filters_db_datasource.dart";
+import "package:database/collection/data_sync/allocated_accounts_filters_db_datasource.dart";
 import "package:fos_collection/features/accounts/account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
-import "package:fos_collection/features/accounts/account_filter/data/model/allocated_accounts_filters_db.dart";
+import "package:database/collection/data_sync/tables/allocated_accounts_filters_db.dart";
 import "package:fos_collection/features/accounts/account_filter/data/repository_imp/allocated_accounts_filters_repository_impl.dart";
 import "package:fos_collection/features/accounts/account_filter/domain/entities/category_entity.dart";
 import "package:fos_collection/features/accounts/account_filter/domain/repositories/allocated_accounts_filters_repository.dart";

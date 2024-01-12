@@ -23,7 +23,7 @@ import "../../../../common/account/domain/repositories/allocated_accounts_reposi
 import "../../../../common/account/domain/repositories/call_status_repository.dart";
 import "../../../../common/account/domain/repositories/online_call_repository.dart";
 import "package:url_launcher/url_launcher.dart";
-import "../../../account_filter/data/datasource/local/allocated_accounts_filters_db_datasource.dart";
+import "package:database/collection/data_sync/allocated_accounts_filters_db_datasource.dart";
 import "../../../account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
 import "../../../account_filter/data/repository_imp/allocated_accounts_filters_repository_impl.dart";
 import "../../../account_filter/domain/entities/category_entity.dart";
@@ -76,7 +76,8 @@ class AllocatedAccountsBloc
     filterRepository = filterRepositoryRepo ??
         AllocatedAccountsFiltersRepositoryImpl(
             AllocatedAccountsFiltersDataSourceImpl(),
-            AllocatedAccountsFiltersDbDataSourceImpl());
+            AllocatedAccountsFiltersDbDataSourceImpl(
+                buildNumber: databaseSchemaVersion));
     this.callStatusRepository = callStatusRepository ??
         CallStatusRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),

@@ -3,6 +3,7 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:network/utils/connectivity_info.dart";
 
+import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../network/network_service.dart";
 import "../../data/datasource/local/notifications_db_datasourse.dart";
@@ -46,13 +47,14 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
 
   Future<void> _fetchUserNotification() async {
     var notificationSource = NotificationsDbDataSourceImpl();
-    notificationList= notificationSource.fetchReceivedNotifications();
-    if(await networkConnectivityInfo.isConnected() == false){
-    var now = DateTime.now();
-    var lastMidnight = DateTime(now.year, now.month, now.day);
-     notificationList = notificationList.where((element) => element.notificationTimeStamp! > lastMidnight.millisecondsSinceEpoch).toList();
+    bool isNetworkConnected =await networkConnectivityInfo.isConnected();
+    int notificationDays = kNotificationThresholdPeriod;
+    if(!isNetworkConnected){
+      notificationDays = kNotificationThresholdPeriodOffline;
     }
+    notificationList= notificationSource.fetchReceivedNotifications(notificationDays);
   }
+
   Future<void> _updateStatusOfNotification(String notificationId) async {
     var notificationSource = NotificationsDbDataSourceImpl();
     notificationSource.markNotificationsAsRead(notificationId);

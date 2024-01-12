@@ -104,8 +104,8 @@ class DateTimeHelper {
   }
 
   static DateTime dayOfToday() {
-    DateTime currentDate = DateTime.now();
-    return DateTime(currentDate.year, currentDate.month, currentDate.day);
+    DateTime currentDate = DateTime.now().toLocal();
+    return DateTime(currentDate.year, currentDate.month, currentDate.day).toLocal();
   }
 
   static bool isSameDay(DateTime date1, DateTime date2) {

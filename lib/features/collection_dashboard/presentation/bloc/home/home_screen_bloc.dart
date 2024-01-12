@@ -19,7 +19,7 @@ import "package:database/collection/user/user_info_data_db_source_impl.dart";
 import "../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../common/user/domain/repository/user_info_repository.dart";
-import "../../../../notifications/data/datasource/local/notifications_db_datasourse.dart";
+import "package:database/collection/notifications/notifications_db_datasourse.dart";
 import "../../../domain/entities/home_screen_entity.dart";
 
 part "home_screen_event.dart";

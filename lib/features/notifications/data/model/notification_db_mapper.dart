@@ -2,8 +2,7 @@ import "dart:collection";
 
 import "package:realm/realm.dart";
 
-import "collections_notifications_db.dart";
-import "collections_notifications_db.dart";
+import "package:database/collection/notifications/tables/collections_notifications_db.dart";
 import "notifications_response_model.dart";
 
 class NotificationDbMapper {

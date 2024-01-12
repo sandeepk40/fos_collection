@@ -33,7 +33,7 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
       GetInitialValues event, Emitter<NotificationState> emit) async {
     await _fetchUserNotification();
     count++;
-    emit(state.copyWith(notificationList: notificationList,isNotificationItemClicked: false,state_key: ValueKey(count), networkStatus: await networkConnectivityInfo.isConnected()));
+    emit(state.copyWith(notificationList: notificationList,errorMessage : notificationList.isEmpty ? kNoNotificationMessage : "",isNotificationItemClicked: false,state_key: ValueKey(count), networkStatus: await networkConnectivityInfo.isConnected()));
   }
 
   Future<void> _updateReadStatus(

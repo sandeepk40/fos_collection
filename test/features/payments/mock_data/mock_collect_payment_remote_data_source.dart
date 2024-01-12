@@ -1,6 +1,8 @@
 import "dart:convert";
 import "package:database/master/master_database_connector.dart";
+import "package:flutter/cupertino.dart";
 import "package:fos_collection/core/collection_enums.dart";
+import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:fos_collection/core/extensions/enum_extensions.dart";
@@ -27,9 +29,12 @@ import "package:fos_collection/features/payment/domain/entities/denomination_ent
 import "package:fos_collection/features/payment/domain/entities/transaction_type_entity.dart";
 import "package:fos_collection/features/payment/domain/repositories/payment_repository.dart";
 import "package:fos_collection/features/payment/presentation/bloc/collect_payment_bloc.dart";
+import "package:fos_collection/features/payment/presentation/ui/payment_screen_actions.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:retrofit/dio.dart";
+
+import "../../common/testable_widget_wrapper.dart";
 
 final collectPaymentSubmitResponse =
     json.decode('''{"status":"success","data":{"receiptNumbers":{
@@ -145,6 +150,23 @@ class MockFileHandler extends Mock implements FileHandler {
   final FileSystem fileSystem;
 
   MockFileHandler({required this.fileSystem});
+}
+
+class MockPaymentScreenActions extends Mock implements PaymentScreenActions {
+
+  @override
+  Future<void> openAccountDetailsScreen(BuildContext context, {required AllocatedAccountEntity allocatedAccountEntity}) async {
+    collectionGlobalNavigatorKey.currentState?.push(accountDetailsScreen);
+  }
+
+  @override
+  Future<void> openRaiseTicketScreen(BuildContext context) async {
+    collectionGlobalNavigatorKey.currentState?.push(raiseATicketScreen);
+  }
+  @override
+  Future<void> openRecordPtpScreen(BuildContext context, {bool? isSendPayment, bool? isCollectPayment, required AllocatedAccountEntity allocatedAccountEntity}) async {
+    collectionGlobalNavigatorKey.currentState?.push(recordPtpScreen);
+  }
 }
 
 class MockPTPMOMMasterDataApi extends Mock implements PTPMOMMasterDataApi {

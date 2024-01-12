@@ -10,13 +10,13 @@ class CollectPaymentFieldChangeEvent extends CollectPaymentEvent {
   final List<TransactionType>? transactionList;
   final CollectPaymentEnum? selectField;
   final String? selectedFieldValue;
-  final ContactNumberEntity? contactNumberEntity;
+  final int? selectedContactNumberIndex;
 
   CollectPaymentFieldChangeEvent(
       {this.selectField,
       this.selectedFieldValue,
       this.denominationList,
-      this.contactNumberEntity,
+      this.selectedContactNumberIndex,
       this.transactionList});
 
   @override
@@ -25,7 +25,7 @@ class CollectPaymentFieldChangeEvent extends CollectPaymentEvent {
         denominationList,
         transactionList,
         selectedFieldValue,
-        contactNumberEntity
+        selectedContactNumberIndex
       ];
 }
 

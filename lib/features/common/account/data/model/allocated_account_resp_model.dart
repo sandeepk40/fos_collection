@@ -136,6 +136,9 @@ class AllocatedAccountModel {
   @JsonKey(name: "entityName", defaultValue: "")
   final String? entityName;
 
+  @JsonKey(name: "clusterId", defaultValue: "")
+  late String? clusterId;
+
   @JsonKey(name: "contactNumber", defaultValue: [])
   final List<ContactNumberListModel>? contactNumberList;
 
@@ -168,6 +171,7 @@ class AllocatedAccountModel {
       this.aic,
       this.entityName,
       this.isIndividual,
+      this.clusterId,
       this.contactNumberList});
 
   factory AllocatedAccountModel.fromJson(Map<String, dynamic> json) =>

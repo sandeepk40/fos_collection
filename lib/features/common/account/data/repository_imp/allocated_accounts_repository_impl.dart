@@ -237,6 +237,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             accountType: account.accountType,
             isIndividual: account.isIndividual,
             entityName: account.entityName,
+            clusterId: account.clusterId,
             contactNumberList: account.contactNumberList
                 ?.map(
                   (e) => ContactNumberEntity(

@@ -113,8 +113,10 @@ class CollectPaymentRequestMapper {
         int.parse(paymentEntity.paymentReceiptNumber ?? "0");
     collectPaymentMap[loanAccountTypeKey] =
         paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType;
-    collectPaymentMap[totalOverdueAmountKey] = CommonUtils.computeTotalOverDueAmount(paymentEntity.recordPtpEntity);
-    collectPaymentMap[mobileNumberKey] = paymentEntity.contactNumber;
+    collectPaymentMap[totalOverdueAmountKey] =
+        CommonUtils.computeTotalOverDueAmount(paymentEntity.recordPtpEntity);
+    collectPaymentMap[mobileNumberKey] =
+        paymentEntity.recordPtpEntity.contactNumberText;
     collectPaymentMap[paymentModeKey] = paymentEntity
         .recordPtpEntity.selectSubDispositionEntity?.name
         .toUpperCase();

@@ -15,7 +15,6 @@ class CollectPaymentDataState {
   bool? showInfoView;
   String? showMessage;
   String? receiptNumber;
-  ContactNumberEntity? contactNumberEntity;
   List<CollectionPaymentFieldError>? listCollectionPaymentFieldError;
 
   CollectPaymentDataState copyWith({
@@ -39,7 +38,6 @@ class CollectPaymentDataState {
         showInfoView: showInfoView ?? false,
         showDynamicQrCode: showDynamicQrCode ?? false,
         showMessage: showMessage ?? "",
-        contactNumberEntity: contactNumberEntity ?? null,
         listCollectionPaymentFieldError: listCollectionPaymentFieldError);
   }
 
@@ -52,7 +50,6 @@ class CollectPaymentDataState {
       this.showDynamicQrCode = false,
       this.showMessage = "",
       this.showInfoView = false,
-      this.contactNumberEntity,
       this.isSubmitEnable = false});
 
   @override
@@ -66,6 +63,5 @@ class CollectPaymentDataState {
         succesAlert,
         showLoader,
         showMessage,
-        contactNumberEntity
       ];
 }

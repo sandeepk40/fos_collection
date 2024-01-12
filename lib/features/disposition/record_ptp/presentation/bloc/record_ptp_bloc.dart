@@ -322,6 +322,9 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       chequeReturnCharges:
           accountDetailsEntity.loanDetailsEntity?.chequeReturnCharges,
       accountType: accountDetailsEntity.accountType,
+      clusterId: accountDetailsEntity.customerDetailsEntity?.clusterId,
+      isIndividual: accountDetailsEntity.borrowerDetailsEntity?.isIndividual,
+      entityName: accountDetailsEntity.borrowerDetailsEntity?.entityName,
       contactNumberList:
           accountDetailsEntity.borrowerDetailsEntity?.contactNumbers
               ?.map(
@@ -587,8 +590,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       showLoader: false,
       recordPtpMomAlert: RecordPtpAlert(
           image: AppAsset.document_failed,
-          title: kPtpFailure,
-          description: result.errorMessage ?? ""),
+          title: kPtpSubmitFailureMessage,
+          description: ""),
     ));
   }
 

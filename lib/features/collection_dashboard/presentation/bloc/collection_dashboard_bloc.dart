@@ -46,7 +46,8 @@ class CollectionDashboardBloc
                 buildNumber: databaseSchemaVersion));
     this.notificationsRepository = notificationsRepository ??
         NotificationsRepositoryImpl(
-            notificationsDbDataSource: NotificationsDbDataSourceImpl());
+            notificationsDbDataSource: NotificationsDbDataSourceImpl(
+                buildNumber: databaseSchemaVersion));
     on<TabChangeEvent>((event, emit) async {
       emit(state.copyWith(
           tabIndex: event.tabIndex,

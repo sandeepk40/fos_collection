@@ -113,7 +113,8 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
     //TODO - moved to Singleton class
     loggedInUserMobileNumber = userInfoEntity?.mobileNo;
     loggedInUserEmail = userInfoEntity?.emailId;
-    var notificationSource = NotificationsDbDataSourceImpl();
+    var notificationSource =
+        NotificationsDbDataSourceImpl(buildNumber: databaseSchemaVersion);
     int notificationCount =
         notificationSource.getUnReadNotificationCount() ?? 0;
     emit(state.copyWith(

@@ -160,7 +160,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
             switch (restrictionType) {
               case RestrictionType.autoTimeZone:
                 UserRestrictionsDialogHelper.showPopUp(buildContext:
-                context,navigationType:RestrictionType.autoTimeZone);
+                context,restrictionType:RestrictionType.autoTimeZone);
                 break;
 
               default:

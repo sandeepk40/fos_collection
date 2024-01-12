@@ -9,19 +9,19 @@ import "../constants/app_strings.dart";
 class UserRestrictionsDialogHelper {
   static void showPopUp(
       {required BuildContext buildContext,
-      required RestrictionType navigationType}) {
-    switch (navigationType) {
+      required RestrictionType restrictionType}) {
+    switch (restrictionType) {
       case RestrictionType.autoTimeZone:
-        _showPopup(buildContext, kAutoTimeZoneError, navigationType);
+        _showPopup(buildContext, kAutoTimeZoneError, restrictionType);
         break;
       case RestrictionType.gps:
-        _showPopup(buildContext, kGpsError, navigationType);
+        _showPopup(buildContext, kGpsError, restrictionType);
         break;
       case RestrictionType.airplane:
-        _showPopup(buildContext, kAirplaneError, navigationType);
+        _showPopup(buildContext, kAirplaneError, restrictionType);
         break;
       case RestrictionType.network:
-        _showPopup(buildContext, kNetworkError, navigationType);
+        _showPopup(buildContext, kNetworkError, restrictionType);
         break;
       default:
         break;
@@ -29,7 +29,7 @@ class UserRestrictionsDialogHelper {
   }
 
   static void _showPopup(BuildContext buildContext, String textError,
-      RestrictionType navigationType) {
+      RestrictionType restrictionType) {
     showDialog(
       context: buildContext,
       builder: (BuildContext context) {
@@ -39,7 +39,7 @@ class UserRestrictionsDialogHelper {
             primaryButtonTitle: kSetting,
             onPrimaryButtonClick: () {
               Navigator.pop(context);
-              switch (navigationType) {
+              switch (restrictionType) {
                 case RestrictionType.autoTimeZone:
                   AppSettings.openAppSettings(type: AppSettingsType.date);
                   break;

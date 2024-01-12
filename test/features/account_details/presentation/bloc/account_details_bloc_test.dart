@@ -22,6 +22,8 @@ import "package:fos_collection/features/common/user/data/datasource/remote/user_
 import "package:fos_collection/features/common/user/data/repository_impl/user_info_repository_impl.dart";
 import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
+import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
+
 import "package:mocktail/mocktail.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
@@ -45,6 +47,7 @@ class MockResendReceiptRepository extends Mock
     implements ResendReceiptRepository {}
 
 class MockUserInfoRepository extends Mock implements UserInfoRepository {}
+class MockAllocatedAccountsRepository extends Mock implements AllocatedAccountsRepository {}
 
 void main() {
   late MockAccountDetailsRepository mockAccountDetailsRepository;
@@ -55,6 +58,7 @@ void main() {
   late MockCallStatusRepository mockCallStatusRepository;
   late MockResendReceiptRepository mockResendReceiptRepository;
   late MockUserInfoRepository mockUserInfoRepository;
+  late MockAllocatedAccountsRepository mockAllocatedAccountsRepository;
 
   AccountDetailsRequestModel accountDetailsRequestModel =
       AccountDetailsRequestModel(hpaNumber: "12345");
@@ -232,13 +236,16 @@ void main() {
     mockCallStatusRepository = MockCallStatusRepository();
     mockResendReceiptRepository = MockResendReceiptRepository();
     mockUserInfoRepository = MockUserInfoRepository();
+    mockAllocatedAccountsRepository = MockAllocatedAccountsRepository();
+
     accountDetailsBloc = AccountDetailsBloc(
         accountDetailsRepo: mockAccountDetailsRepository,
         onlineCallRepo: mockOnlineCallRepository,
         paymentHistoryRepo: mockPaymentHistoryRepository,
         callStatusRepository: mockCallStatusRepository,
         resendReceiptRepo: mockResendReceiptRepository,
-        userInfoRepo: mockUserInfoRepository);
+        userInfoRepo: mockUserInfoRepository,
+        allocatedAccountsRepository: mockAllocatedAccountsRepository);
     accountDetailsEntity = getAccountDetails();
     accountDetailsEntity = accountDetailsEntity.copyWith(
         accordionsEntity: accountDetailsEntity.getAccordions());

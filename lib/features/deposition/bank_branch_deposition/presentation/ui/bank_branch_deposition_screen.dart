@@ -164,11 +164,11 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
               switch (restrictionType) {
                 case RestrictionType.autoTimeZone:
                   UserRestrictionsDialogHelper.showPopUp(buildContext:
-                      context,navigationType:RestrictionType.autoTimeZone);
+                      context,restrictionType:RestrictionType.autoTimeZone);
                   break;
                 case RestrictionType.gps:
                   UserRestrictionsDialogHelper.showPopUp(buildContext:
-                  context,navigationType:RestrictionType.gps);
+                  context,restrictionType:RestrictionType.gps);
                   break;
                 default:
                   break;

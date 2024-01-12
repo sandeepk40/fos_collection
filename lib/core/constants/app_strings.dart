@@ -614,3 +614,6 @@ const String kTransactionDetails = "TRANSACTION DETAILS";
 const String kCustExecutiveSign = "Customer Sign                Executive Sign";
 const String kSubHead =
     "First Floor,Sri Das Foundation Building S 20/51 -5 & Sb 20/52-4 , CANTT, MALL RTT MALL ROAD, Above Ubi Bank, VARANASI M ";
+const String kDuplicateAccount = " DUPLICATE - ACCOUNT";
+const String kReceiptRegular = "RECEIPT (Regular)";
+const String kQrCodeUrl = "https://do_qr_uat.mahindrafs.com:8081/UI/ValidateQR.aspx?Flag=RT&QRCode=<key>";

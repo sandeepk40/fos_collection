@@ -21,6 +21,12 @@ int kPageSize = 10;
 String kObscuringCharacterX = "X";
 int kNotificationThresholdPeriod = 7;
 int kMaxDaysToShowResendReceipt=90;
+int kFontBold = 2;
+int kFontNormal = 1;
+int kFontSize1 = 1;
+int kFontSize2 = 2;
+int kFontAlignLeft = 0;
+int kFontAlignCenter = 1;
 
 //Create Singleton class to hold app level data
 String? loggedInUserName = "";

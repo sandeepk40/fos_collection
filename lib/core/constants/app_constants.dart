@@ -21,6 +21,8 @@ int kPageSize = 10;
 String kObscuringCharacterX = "X";
 int kNotificationThresholdPeriod = 7;
 int kMaxDaysToShowResendReceipt=90;
+int kMaxTransactionsToShowPrintReceipt=3;
+List<String> kShowPrintReceiptModes = ["cash","dd","cheque"];
 
 //Create Singleton class to hold app level data
 String? loggedInUserName = "";

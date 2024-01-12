@@ -138,11 +138,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                   },
                   onPrimaryButtonClick: () {
                     Navigator.pop(context);
-                    collectionGlobalNavigatorKey.currentState
-                        ?.popUntil((route) => route.isFirst);
-                    homeNavigatorKey.currentContext
-                        ?.read<CollectionDashboardBloc>()
-                        .add(TabChangeEvent(tabIndex: 3));
+                    _navigateToDeposition();
                   },
                   subTitle: RichText(
                     textAlign: TextAlign.center,
@@ -433,5 +429,23 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
       },
       barrierDismissible: false,
     );
+  }
+
+  void _navigateToDeposition() {
+    collectionGlobalNavigatorKey.currentState
+        ?.popUntil((route) => route.isFirst);
+    if (homeNavigatorKey.currentContext != null) {
+      homeNavigatorKey.currentContext
+          ?.read<CollectionDashboardBloc>()
+          .add(TabChangeEvent(tabIndex: 3));
+    } else if (dispositionNavigatorKey.currentContext != null) {
+      dispositionNavigatorKey.currentContext
+          ?.read<CollectionDashboardBloc>()
+          .add(TabChangeEvent(tabIndex: 3));
+    } else if (paymentNavigatorKey.currentContext != null) {
+      paymentNavigatorKey.currentContext
+          ?.read<CollectionDashboardBloc>()
+          .add(TabChangeEvent(tabIndex: 3));
+    }
   }
 }

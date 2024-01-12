@@ -117,8 +117,9 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
         .map(
           (account) => AllocatedAccountEntity(
             loanAccountNumber: account.hpaNumber,
-            accountName:
-                '${account.firstName.toString()} ${(account.middleName ?? "")} ${account.lastName}',
+            accountName: account.isIndividual ?? true
+                ? '${account.firstName.toString()} ${(account.middleName ?? "")} ${account.lastName}'
+                : account.entityName ?? "",
             amount: CommonUtils.formatAmountWithCommas(account.amount),
             currentDemand: account.currentDemand,
             riskType: CommonUtils.getRiskType(account.riskRating),
@@ -188,10 +189,13 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
     return accountListing
         .map((account) => AllocatedAccountEntity(
             loanAccountNumber: account.loanAccountNumber,
-            accountName: account.firstName.toString().trim() +
-                CommonUtils.appendLeadingSpace(
-                    (account.middleName?.trim() ?? "")) +
-                CommonUtils.appendLeadingSpace(account.lastName?.trim() ?? ""),
+            accountName: account.isIndividual ?? true
+                ? (account.firstName.toString().trim() +
+                    CommonUtils.appendLeadingSpace(
+                        (account.middleName?.trim() ?? "")) +
+                    CommonUtils.appendLeadingSpace(
+                        account.lastName?.trim() ?? ""))
+                : account.entityName ?? "",
             amount: CommonUtils.formatAmountWithCommas(
                 (account.accountStatus.toString() == CaseType.DL.name)
                     ? account.disposalLossAmount != null
@@ -231,6 +235,8 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             chequeReturnCharges: account.chequeReturnCharges,
             totalOutstanding: account.totalOutstanding,
             accountType: account.accountType,
+            isIndividual: account.isIndividual,
+            entityName: account.entityName,
             contactNumberList: account.contactNumberList
                 ?.map(
                   (e) => ContactNumberEntity(

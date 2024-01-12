@@ -419,6 +419,8 @@ const String frequencyText = "Frequency of payments";
 const String lastThreeMonthNoMovementText = "Last 3 months no movement";
 const String noInternetConnection = "No Internet Connection";
 const String kPtpFailure = "PTP Failure.";
+const String kPtpSubmitFailureMessage =
+    "Disposition could not be registered successfully. Please retry after some time or contact helpdesk.";
 const String kPtpRecordedSuccessfully = "PTP recorded successfully.";
 const String kConfigCollectionsDataStorageFailure =
     "Config CollectionsData Storage Failure";

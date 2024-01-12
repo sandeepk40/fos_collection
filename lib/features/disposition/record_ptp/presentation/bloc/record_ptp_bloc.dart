@@ -582,8 +582,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       showLoader: false,
       recordPtpMomAlert: RecordPtpAlert(
           image: AppAsset.document_failed,
-          title: kPtpFailure,
-          description: result.errorMessage ?? ""),
+          title: kPtpSubmitFailureMessage,
+          description: ""),
     ));
   }
 

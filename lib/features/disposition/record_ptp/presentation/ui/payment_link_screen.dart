@@ -459,25 +459,3 @@ class OverDueDetailKeyValueWidget extends StatelessWidget {
     );
   }
 }
-
-class MobileNumberWidget extends StatelessWidget {
-  MobileNumberWidget(
-      {super.key, this.contactNumberList, this.contactNumberText});
-  final List<ContactNumberEntity>? contactNumberList;
-  String? contactNumberText;
-
-  @override
-  Widget build(BuildContext context) {
-    return ContactNumbersWidget(
-      contactNumberList: contactNumberList ?? [],
-      contactNumberText: contactNumberText,
-      onSelectedContactNumber: (selectedIndex) {
-        context.read<PaymentLinkBloc>().add(
-              PaymentLinkFieldChangeEvent(
-                selectedContactNumberIndex: selectedIndex,
-              ),
-            );
-      },
-    );
-  }
-}

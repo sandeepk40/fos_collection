@@ -6,12 +6,12 @@ import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/utils/date_time_helper.dart";
 import "../../../domain/entities/notification_entity.dart";
+import "../../model/collections_notifications_db.dart";
 import "../../model/notification_entity_mapper.dart";
-import "../../model/notifications_db.dart";
 
 abstract class NotificationsDbDataSource {
-  List<NotificationEntity> fetchReceivedNotifications();
-  bool saveGroupNotifications(List<NotificationsDB> notifications);
+  List<NotificationEntity> fetchReceivedNotifications(int? requiredDays);
+  bool saveGroupNotifications(List<CollectionsNotificationsDB> notifications);
   Future<bool> markNotificationsAsRead(String notificationId);
   bool deleteOldNotifications();
   int? getUnReadNotificationCount();
@@ -23,23 +23,20 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
   NotificationsDbDataSourceImpl([Realm? realmObject]) {
     realm = realmObject ??
         Realm(Configuration.local(
-          [NotificationsDB.schema, NotificationDetailDB.schema],
+          [CollectionsNotificationsDB.schema],
           schemaVersion: databaseSchemaVersion,
         ));
   }
 
   @override
-  List<NotificationEntity> fetchReceivedNotifications() {
-    var formedQuery = "notificationTime > ${_getNDaysBefore(kNotificationThresholdPeriod)}  SORT (notificationTime DESC)";
-    if (formedQuery?.isNotEmpty ?? false) {
-      final notificationData = realm.query<NotificationsDB>(formedQuery!).toList();
-      return _userNotificationList(notificationData).toList();
-    }
-    return [];
+  List<NotificationEntity> fetchReceivedNotifications(int? requiredDays) {
+    int requiredDaysOfNotification = requiredDays ?? kNotificationThresholdPeriod;
+    final notificationData = realm.query<CollectionsNotificationsDB>(r'notificationTime >= $0', [_getNDaysBefore(requiredDaysOfNotification)]).toList();
+    return _userNotificationList(notificationData).toList();
   }
 
   @override
-  bool saveGroupNotifications(List<NotificationsDB> notifications) {
+  bool saveGroupNotifications(List<CollectionsNotificationsDB> notifications) {
     if (notifications.isEmpty) {
       return false;
     }
@@ -56,7 +53,7 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
 
   @override
   Future<bool> markNotificationsAsRead(String notificationId) async {
-    NotificationsDB? event = realm.find<NotificationsDB>(notificationId);
+    CollectionsNotificationsDB? event = realm.find<CollectionsNotificationsDB>(notificationId);
     try {
       if(event != null){
         await realm.writeAsync(() {
@@ -72,8 +69,8 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
   @override
   bool deleteOldNotifications() {
     try {
-      int lastNDays = _getNDaysBefore(kNotificationThresholdPeriod);
-      List<NotificationsDB> oldNotifications = realm.query<NotificationsDB>(
+      DateTime lastNDays = _getNDaysBefore(kNotificationThresholdPeriod);
+      List<CollectionsNotificationsDB> oldNotifications = realm.query<CollectionsNotificationsDB>(
           r"notificationTime < $0", [lastNDays]).toList();
       realm.write(() {
         realm.deleteMany(oldNotifications);
@@ -89,21 +86,19 @@ class NotificationsDbDataSourceImpl extends NotificationsDbDataSource {
     var formedQuery = "isNotificationRead == false";
     if (formedQuery.isNotEmpty) {
       final notificationCount =
-          realm.query<NotificationsDB>(formedQuery).toList().length;
+          realm.query<CollectionsNotificationsDB>(formedQuery).toList().length;
       return notificationCount;
     }
     return null;
   }
 
-  Iterable<NotificationEntity> _userNotificationList(List<NotificationsDB> notificationDbData) {
+  Iterable<NotificationEntity> _userNotificationList(List<CollectionsNotificationsDB> notificationDbData) {
     return NotificationEntityMapper().userNotificationList(notificationDbData);
   }
 
-  int _getNDaysBefore(int daysBackwardCount) {
-    DateTime now = DateTime.now();
-    DateTime lastSevenDays = now.subtract(Duration(days: daysBackwardCount));
-    return DateTime.parse(lastSevenDays.toString()).millisecondsSinceEpoch;
+  DateTime _getNDaysBefore(int daysBackwardCount) {
+    DateTime now = DateTime.now().toLocal();
+    DateTime nDaysFromNow = now.subtract(Duration(days: daysBackwardCount));
+    return DateTime(nDaysFromNow.year, nDaysFromNow.month, nDaysFromNow.day, nDaysFromNow.hour, nDaysFromNow.minute);
   }
-
-
 }

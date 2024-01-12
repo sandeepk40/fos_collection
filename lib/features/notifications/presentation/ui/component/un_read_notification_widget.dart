@@ -27,7 +27,6 @@ class UnReadNotificationCardWidget extends StatelessWidget {
           color: context
               .getColor(AppColor.primary_white), // Set the card to transparent
           child: Container(
-            height: Constants.kSize100,
             decoration: BoxDecoration(
                 color: context.getColor(item.isNotificationReadByUser??false ?AppColor.primary_white:AppColor.secondary_light_blue2),
                 border: Border(
@@ -38,9 +37,8 @@ class UnReadNotificationCardWidget extends StatelessWidget {
                 )),
             child: Padding(
               padding: const EdgeInsets.all(Constants.kSize10),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.start,
+              child: Wrap(
+                runSpacing: Constants.kSize8,
                 children: [
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,

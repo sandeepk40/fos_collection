@@ -18,9 +18,8 @@ import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/utils/common_utils.dart";
+import "../../../../collection_dashboard/presentation/bloc/collection_dashboard_bloc.dart";
 import "../../../../common/soa/component/bloc/soa_bloc.dart";
-import "../../../../deposition/unbatched_deposition/presentation/bloc/deposition_bloc.dart";
-import "../../../../deposition/unbatched_deposition/presentation/ui/unbatched_deposition_screen.dart";
 import "../../../../payment/presentation/bloc/collect_payment_bloc.dart";
 import "../../../../payment/presentation/ui/collect_payment_screen.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
@@ -127,7 +126,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
               state.unDepositedPaymentsErrMsg!.isNotEmpty) {
             showDialog(
               context: collectionGlobalNavigatorKey.currentContext!,
-              barrierDismissible: true, //TODO: change it to false
+              barrierDismissible: true,
               builder: (context) {
                 return CustomDialogBoxWidget(
                   title: kDepositRestrictMsg,
@@ -139,15 +138,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                   },
                   onPrimaryButtonClick: () {
                     Navigator.pop(context);
-                    //TODO: ask about bottom navigation
-                    collectionGlobalNavigatorKey.currentState
-                        ?.push(MaterialPageRoute(builder: (context) {
-                      return BlocProvider(
-                        create: (context) => DepositionBloc()
-                          ..add(GetDepositionUnBatchedPaymentsEvent()),
-                        child: UnBatchedDepositionScreen(),
-                      );
-                    }));
+                    _navigateToDeposition();
                   },
                   subTitle: RichText(
                     textAlign: TextAlign.center,
@@ -438,5 +429,23 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
       },
       barrierDismissible: false,
     );
+  }
+
+  void _navigateToDeposition() {
+    collectionGlobalNavigatorKey.currentState
+        ?.popUntil((route) => route.isFirst);
+    if (homeNavigatorKey.currentContext != null) {
+      homeNavigatorKey.currentContext
+          ?.read<CollectionDashboardBloc>()
+          .add(TabChangeEvent(tabIndex: 3));
+    } else if (dispositionNavigatorKey.currentContext != null) {
+      dispositionNavigatorKey.currentContext
+          ?.read<CollectionDashboardBloc>()
+          .add(TabChangeEvent(tabIndex: 3));
+    } else if (paymentNavigatorKey.currentContext != null) {
+      paymentNavigatorKey.currentContext
+          ?.read<CollectionDashboardBloc>()
+          .add(TabChangeEvent(tabIndex: 3));
+    }
   }
 }

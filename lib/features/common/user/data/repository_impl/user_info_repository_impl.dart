@@ -53,9 +53,10 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
   }
 
   UserInfoData _mappingDataIntoUserInfoData(UserInfoResponseData? responseData) {
-    String userRole = _getUserType(responseData?.userData?.verticalCode ?? "")
-            .userStatus
-            .name;
+
+    UserType userType = _getUserType(responseData?.userData?.verticalCode ?? "BLM");
+    String userRole = userType.userStatus.name;
+
     return UserInfoData(
         responseData?.userData?.empCode ?? "",
         responseData?.userData?.name ?? "",

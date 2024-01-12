@@ -160,19 +160,8 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
             } else if (state.depositionState ==
                 BankBranchDepositionStateStatus.checkRestriction) {
               List<RestrictionType> restriction = state.restriction!;
-              RestrictionType restrictionType = restriction.first;
-              switch (restrictionType) {
-                case RestrictionType.autoTimeZone:
-                  UserRestrictionsDialogHelper.showPopUp(buildContext:
-                      context,restrictionType:RestrictionType.autoTimeZone);
-                  break;
-                case RestrictionType.gps:
-                  UserRestrictionsDialogHelper.showPopUp(buildContext:
-                  context,restrictionType:RestrictionType.gps);
-                  break;
-                default:
-                  break;
-              }
+              UserRestrictionsDialogHelper.showPopUp(buildContext:
+              context,restrictionType:restriction.first);
             } else if (state.depositionState ==
                 BankBranchDepositionStateStatus.submit) {
               BlocProvider.of<BankBranchDepositionBloc>(context)

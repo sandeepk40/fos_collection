@@ -91,27 +91,9 @@ class PaymentLinkScreen extends StatelessWidget {
           }
           if (state.ptpMomState == RecordPtpStateStatus.checkRestriction) {
             List<RestrictionType> restriction = state.restriction!;
-            RestrictionType restrictionType = restriction.first;
-            switch (restrictionType) {
-              case RestrictionType.autoTimeZone:
-                UserRestrictionsDialogHelper.showPopUp(buildContext:
-                context,restrictionType:RestrictionType.autoTimeZone);
-                break;
-              case RestrictionType.gps:
-                UserRestrictionsDialogHelper.showPopUp(buildContext:
-                context,restrictionType:RestrictionType.gps);
-                break;
-              case RestrictionType.airplane:
-                UserRestrictionsDialogHelper.showPopUp(buildContext:
-                context,restrictionType:RestrictionType.airplane);
-                break;
-              case RestrictionType.network:
-                UserRestrictionsDialogHelper.showPopUp(buildContext:
-                context,restrictionType:RestrictionType.network);
-                break;
-              default:
-                break;
-            }
+            UserRestrictionsDialogHelper.showPopUp(buildContext:
+            context,restrictionType:restriction.first);
+
           } else if (state.ptpMomState == RecordPtpStateStatus.submit) {
             context.read<PaymentLinkBloc>().add(PaymentLinkSubmitEvent());
           }

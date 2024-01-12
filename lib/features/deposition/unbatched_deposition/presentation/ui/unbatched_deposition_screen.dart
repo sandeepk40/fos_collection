@@ -156,16 +156,8 @@ class UnBatchedDepositionScreen extends StatelessWidget {
           } else if (state.depositionState ==
               DepositionStatus.checkRestriction) {
             List<RestrictionType> restriction = state.restriction!;
-            RestrictionType restrictionType = restriction.first;
-            switch (restrictionType) {
-              case RestrictionType.autoTimeZone:
-                UserRestrictionsDialogHelper.showPopUp(buildContext:
-                context,restrictionType:RestrictionType.autoTimeZone);
-                break;
-
-              default:
-                break;
-            }
+            UserRestrictionsDialogHelper.showPopUp(buildContext:
+            context,restrictionType:restriction.first);
           } else if (state.depositionState == DepositionStatus.submit) {
             List<PaymentCollections> paymentCollectionsList = [];
             unBatchedPaymentListEntity?.paymentTypeList

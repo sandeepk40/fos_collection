@@ -171,7 +171,7 @@ class _CollectionBottomNavigationViewState
 
                             if (index == 4) {
                               showMoreUtilities();
-                            }else{
+                            } else {
                               sheetController?.close();
                             }
 

@@ -20,8 +20,9 @@ class PaymentHistoryListWidget extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   PaymentHistoryListItemWidget(
+                    paymentHistoryEntity: paymentHistoryEntity!,
                       itemEntity: paymentHistoryEntity!.payments![index],
-                      showPrintReceipt: index == 0),
+                      showPrintReceipt: index == 1),
                   const SizedBox(
                     height: Constants.kPadding16,
                   )

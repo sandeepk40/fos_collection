@@ -53,17 +53,62 @@ class PaymentHistoryData {
   @JsonKey(name: "state", defaultValue: "")
   late String? state;
 
-
   @JsonKey(name: "gstinnumber", defaultValue: "")
   late String? gstinnumber;
 
-
-  PaymentHistoryData({this.paymentHistory,this.currentNACHMandateStatus});
+  PaymentHistoryData({
+    this.hpaNo,
+    this.paymentHistory,
+    this.currentNACHMandateStatus,
+    this.principalPlaceForBusiness,
+    this.mahindraFinanceBranchAddress,
+    this.branch,
+    this.state,
+    this.gstinnumber,
+  });
 
   factory PaymentHistoryData.fromJson(Map<String, dynamic> json) =>
       _$PaymentHistoryDataFromJson(json);
 
   Map<String, dynamic> toJson() => _$PaymentHistoryDataToJson(this);
+}
+
+@JsonSerializable()
+class TransactionType {
+  @JsonKey(name: "transactionType", defaultValue: "")
+  String name;
+
+  @JsonKey(name: "insurance", defaultValue: "")
+  String? insurance;
+
+  @JsonKey(name: "transactionAmount", defaultValue: 0.0)
+  double value;
+  String? transactionErrorMessage;
+
+  TransactionType(this.name, this.value, this.insurance,
+      {this.transactionErrorMessage});
+
+  factory TransactionType.fromJson(Map<String, dynamic> json) =>
+      _$TransactionTypeFromJson(json);
+
+  Map<String, dynamic> toJson() => _$TransactionTypeToJson(this);
+}
+
+
+@JsonSerializable()
+class DenominationEntity {
+  @JsonKey(name: "denominationValue", defaultValue: "")
+  String value = "";
+  @JsonKey(name: "quantity", defaultValue: 0)
+  int quantity = 0;
+  @JsonKey(name: "amount", defaultValue: 0.0)
+  double total = 0;
+  DenominationEntity(this.value,this.quantity,this.total);
+
+  factory DenominationEntity.fromJson(Map<String, dynamic> json) =>
+      _$DenominationEntityFromJson(json);
+
+  Map<String, dynamic> toJson() => _$DenominationEntityToJson(this);
 }
 
 @JsonSerializable()
@@ -83,6 +128,9 @@ class PaymentsData {
   @JsonKey(name: "mode", defaultValue: "")
   late String? paymentMode;
 
+  @JsonKey(name: "denomination", defaultValue: [])
+  late List<DenominationEntity>? denominationList;
+
   @JsonKey(name: "mobileNumber", defaultValue: "")
   late String? mobileNo;
 
@@ -95,12 +143,23 @@ class PaymentsData {
   @JsonKey(name: "ifscCode", defaultValue: "")
   late String? ifscCode;
 
+  @JsonKey(name: "transactionDetails", defaultValue: [])
+  late List<TransactionType>? transactionDetails;
+
   PaymentsData(
-      {this.receiptNo,
-      this.paymentMode,
-      this.mobileNo,
-      this.amount,
-      this.paymentDate});
+      {
+        this.paymentId,
+        this.receiptNo,
+        this.amount,
+        this.paymentDate,
+        this.paymentMode,
+        this.denominationList,
+        this.mobileNo,
+        this.instrumentNo,
+        this.instrumentDate,
+        this.ifscCode,
+        this.transactionDetails,
+      });
 
   factory PaymentsData.fromJson(Map<String, dynamic> json) =>
       _$PaymentsDataFromJson(json);

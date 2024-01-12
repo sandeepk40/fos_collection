@@ -8,16 +8,17 @@ import "../../../../../../core/extensions/collection_localization_extension.dart
 import "../../../domain/entities/account_details_entity.dart";
 import "contact_action_item_widget.dart";
 
-
 class CustomerDetailsWidget extends StatelessWidget {
   final AccountDetailsEntity accountDetailsEntity;
   final String? hpaNumber;
+  final String? userName;
   final Function(ContactActionItemType actionType)? onActionTap;
 
   const CustomerDetailsWidget(
       {Key? key,
       required this.accountDetailsEntity,
       this.hpaNumber = "",
+      this.userName = "",
       this.onActionTap})
       : super(key: key);
 
@@ -36,15 +37,19 @@ class CustomerDetailsWidget extends StatelessWidget {
             tileColor: kLightGreyColor,
             leading: const CircleAvatar(child: Icon(Icons.person)),
             title: Text(
-              accountDetailsEntity.borrowerDetailsEntity?.isIndividual ?? false
-                  ? "${accountDetailsEntity.customerDetailsEntity?.name()}"
-                  : "${accountDetailsEntity.borrowerDetailsEntity?.entityName}",
+              accountDetailsEntity.isOffline ?? false
+                  ? userName.toString()
+                  : accountDetailsEntity.borrowerDetailsEntity?.isIndividual ??
+                          false
+                      ? "${accountDetailsEntity.customerDetailsEntity?.name()}"
+                      : "${accountDetailsEntity.borrowerDetailsEntity?.entityName}",
               style: Theme.of(context).textTheme.displayLarge?.copyWith(
                   fontWeight: FontWeight.w600,
                   fontSize: Constants.kSize16,
                   color: context.getColor(AppColor.primary_shadow_black)),
             ),
-            subtitle: Text("${context.collectionCommonLocalization.hpaText}: $hpaNumber",
+            subtitle: Text(
+                "${context.collectionCommonLocalization.hpaText}: $hpaNumber",
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: context.getColor(AppColor.primary_shadow_black))),
           ),

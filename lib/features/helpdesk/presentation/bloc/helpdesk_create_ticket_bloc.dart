@@ -124,6 +124,9 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
         attachment.add(await imageToBase64(file));
       }
     }
+    if(data.comments.isEmpty){
+      data.comments = "None";
+    }
 
     if (loggedInUserEmail?.isNotEmpty == true) {
       var request = HelpdeskCreateTicketRequestModel(

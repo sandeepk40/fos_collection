@@ -15,6 +15,7 @@ enum AccountDetailStatus {
   contactNumberBottomSheet,
   resendReceiptLoading,
   resendReceiptSuccess,
+  printReceipt,
   resendReceiptFailure,
   none,
 }
@@ -103,11 +104,11 @@ class AccountDetailsCompletedState extends AccountDetailsState {
   final AccountDetailsEntity accountDetailsEntity;
   final AccountDetailStatus status;
   final AccountDetailsAlert? accountDetailsAlert;
-
+  final PaymentReceiptEntity? receiptEntity;
   @override
-  List<Object?> get props => [accountDetailsEntity,status,accountDetailsAlert];
+  List<Object?> get props => [accountDetailsEntity,status,accountDetailsAlert,receiptEntity];
 
-  const AccountDetailsCompletedState({required this.accountDetailsEntity,this.status = AccountDetailStatus.none,this.accountDetailsAlert});
+  const AccountDetailsCompletedState({required this.accountDetailsEntity,this.status = AccountDetailStatus.none,this.accountDetailsAlert, this.receiptEntity});
 }
 
 class AccountDetailsAlert  extends Equatable{

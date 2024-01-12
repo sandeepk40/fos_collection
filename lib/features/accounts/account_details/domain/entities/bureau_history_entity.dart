@@ -1,6 +1,7 @@
 import "dart:collection";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
+import "../../../../../core/utils/common_utils.dart";
 import "../../presentation/ui/components/table_widget.dart";
 import "contact_address_entity.dart";
 
@@ -33,7 +34,7 @@ class BureauHistoryEntity {
       TableCell(cellText: offUsLastPaymentDate ?? "")
     ];
     data[kOffUsPaymentAmount] = [
-      TableCell(cellText: "$offUsLastPaymentAmount")
+      TableCell(cellText: "${CommonUtils.formatAmountWithCommas(offUsLastPaymentAmount ?? 0.00)}")
     ];
     data[kOffUsDefaultDate] = [TableCell(cellText: offUsDefaultDate ?? "")];
     data[kOffUsDefaultDPD] = [

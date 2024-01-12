@@ -18,10 +18,17 @@ import "package:fos_collection/features/accounts/account_details/domain/reposito
 import "package:fos_collection/features/accounts/account_details/presentation/bloc/account_details_bloc.dart";
 import "package:fos_collection/features/common/account/domain/repositories/call_status_repository.dart";
 import "package:fos_collection/features/common/account/domain/repositories/online_call_repository.dart";
+import "package:fos_collection/features/common/user/data/datasource/remote/user_info_api.dart";
+import "package:fos_collection/features/common/user/data/repository_impl/user_info_repository_impl.dart";
+import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
+import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
+import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
+
 import "package:mocktail/mocktail.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
+import "package:realm/realm.dart";
 
 class MockAccountDetailsRepository extends Mock
     implements AccountDetailsRepository {}
@@ -39,6 +46,9 @@ class MockCallStatusRepository extends Mock implements CallStatusRepository {}
 class MockResendReceiptRepository extends Mock
     implements ResendReceiptRepository {}
 
+class MockUserInfoRepository extends Mock implements UserInfoRepository {}
+class MockAllocatedAccountsRepository extends Mock implements AllocatedAccountsRepository {}
+
 void main() {
   late MockAccountDetailsRepository mockAccountDetailsRepository;
   late MockOnlineCallRepository mockOnlineCallRepository;
@@ -47,6 +57,8 @@ void main() {
   late AccountDetailsEntity accountDetailsEntity;
   late MockCallStatusRepository mockCallStatusRepository;
   late MockResendReceiptRepository mockResendReceiptRepository;
+  late MockUserInfoRepository mockUserInfoRepository;
+  late MockAllocatedAccountsRepository mockAllocatedAccountsRepository;
 
   AccountDetailsRequestModel accountDetailsRequestModel =
       AccountDetailsRequestModel(hpaNumber: "12345");
@@ -223,12 +235,17 @@ void main() {
     mockOnlineCallRepository = MockOnlineCallRepository();
     mockCallStatusRepository = MockCallStatusRepository();
     mockResendReceiptRepository = MockResendReceiptRepository();
+    mockUserInfoRepository = MockUserInfoRepository();
+    mockAllocatedAccountsRepository = MockAllocatedAccountsRepository();
+
     accountDetailsBloc = AccountDetailsBloc(
         accountDetailsRepo: mockAccountDetailsRepository,
         onlineCallRepo: mockOnlineCallRepository,
         paymentHistoryRepo: mockPaymentHistoryRepository,
         callStatusRepository: mockCallStatusRepository,
-        resendReceiptRepo: mockResendReceiptRepository);
+        resendReceiptRepo: mockResendReceiptRepository,
+        userInfoRepo: mockUserInfoRepository,
+        allocatedAccountsRepository: mockAllocatedAccountsRepository);
     accountDetailsEntity = getAccountDetails();
     accountDetailsEntity = accountDetailsEntity.copyWith(
         accordionsEntity: accountDetailsEntity.getAccordions());
@@ -238,7 +255,7 @@ void main() {
     accountDetailsBloc.close();
   });
 
- /* group("AccountDetailsBloc", () {
+  group("AccountDetailsBloc", () {
     test("Verify when GetAccountDetailsEvent is added", () async {
       when(() => mockAccountDetailsRepository.fetchAccountDetails(
               accountDetailsRequestModel: accountDetailsRequestModel))
@@ -344,6 +361,8 @@ void main() {
               ));
       accountDetailsEntity = accountDetailsEntity.copyWith(
           paymentHistoryEntity: PaymentHistoryEntity(isLoading: true));
+      when(() => mockUserInfoRepository.getUserInfo())
+          .thenAnswer((_) => Future.value(UserInfoEntity()));
       final expectedStates = [
         AccountDetailsCompletedState(
             accountDetailsEntity: accountDetailsEntity),
@@ -369,6 +388,8 @@ void main() {
           .thenAnswer((_) => Future.value(
                 Fail(ErrorResponse("", [""])),
               ));
+      when(() => mockUserInfoRepository.getUserInfo())
+          .thenAnswer((_) => Future.value(UserInfoEntity()));
       accountDetailsEntity = accountDetailsEntity.copyWith(
           paymentHistoryEntity: PaymentHistoryEntity(isLoading: true));
       var failureEntity = PaymentHistoryEntity(status: kFail);
@@ -385,9 +406,9 @@ void main() {
     test(
         "emits AccountDetailsCompletedState when ResendReceiptEvent is added"
         "with resend receipt success response", () async {
-        accountDetailsBloc.accountDetailsEntity = accountDetailsEntity;
-        accountDetailsBloc.hpaNumber = hpaNo;
-          accountDetailsBloc.customerEmail = "test@testmail.com";
+      accountDetailsBloc.accountDetailsEntity = accountDetailsEntity;
+      accountDetailsBloc.hpaNumber = hpaNo;
+      accountDetailsBloc.customerEmail = "test@testmail.com";
       var paymentItemEntity = PaymentHistoryItemEntity(
           mobileNo: "9845634567",
           paymentMode: "Cash",
@@ -399,7 +420,8 @@ void main() {
               receiptEmail: accountDetailsBloc.customerEmail,
               paymentItemEntity: paymentItemEntity))
           .thenAnswer((_) => Future.value(Success(true)));
-      accountDetailsBloc.add(ResendReceiptEvent(paymentHistoryItemEntity: paymentItemEntity));
+      accountDetailsBloc
+          .add(ResendReceiptEvent(paymentHistoryItemEntity: paymentItemEntity));
       final expectedStates = [
         AccountDetailsCompletedState(
             accountDetailsEntity: accountDetailsEntity,
@@ -431,9 +453,9 @@ void main() {
               hpaNumber: hpaNo,
               receiptEmail: accountDetailsBloc.customerEmail,
               paymentItemEntity: paymentItemEntity))
-          .thenAnswer(
-              (_) => Future.value(Fail(ErrorResponse("", []))));
-      accountDetailsBloc.add(ResendReceiptEvent(paymentHistoryItemEntity: paymentItemEntity));
+          .thenAnswer((_) => Future.value(Fail(ErrorResponse("", []))));
+      accountDetailsBloc
+          .add(ResendReceiptEvent(paymentHistoryItemEntity: paymentItemEntity));
       final expectedStates = [
         AccountDetailsCompletedState(
             accountDetailsEntity: accountDetailsEntity,
@@ -448,5 +470,5 @@ void main() {
       ];
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
     });
-  });*/
+  });
 }

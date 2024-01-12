@@ -147,6 +147,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                                 },
                               ),
                               TextAreaWithCharacterCountWidget(
+                                key: const ValueKey("k_add_comments"),
                                 textValue: addCommentTextController.text,
                                 maxLines: kAddCommentsMinLength,
                                 maxLength: kAddCommentsMaxLength,
@@ -222,6 +223,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                             bool? isShowSubmit;
                               isShowSubmit = state.data?.isSubmitEnabled;
                             return FilledButtonWidget(
+                              key: const ValueKey("k_submit"),
                               onButtonPress: isShowSubmit == true
                                   ? () {
                                       context

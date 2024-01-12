@@ -8,7 +8,9 @@ import "package:fos_collection/core/utils/common_utils.dart";
 import "package:fos_collection/core/utils/file_handler/file_handler.dart";
 import "package:fos_collection/core/utils/file_handler/file_system.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/allocated_accounts_constants.dart";
+import "package:fos_collection/features/common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
+import "package:dio/dio.dart";
 import "package:fos_collection/features/data_sync/inbound/data/datasource/ptp_mom_master_data_api.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
@@ -27,6 +29,7 @@ import "package:fos_collection/features/payment/domain/repositories/payment_repo
 import "package:fos_collection/features/payment/presentation/bloc/collect_payment_bloc.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
+import "package:retrofit/dio.dart";
 
 final collectPaymentSubmitResponse =
     json.decode('''{"status":"success","data":{"receiptNumbers":{
@@ -54,14 +57,19 @@ AllocatedAccountEntity allocatedAccountEntity = AllocatedAccountEntity(
 final receiptNumberResponse =
     json.decode('''{"status":"success","data":{"message":"success"}}''');
 
+
+
 class MockCollectPaymentApi extends Mock implements CollectPaymentApi {
   @override
-  Future<CollectPaymentResponseModel> submitPayment(
+  Future<HttpResponse<CollectPaymentResponseModel>> submitPayment(
       {required int? idempotencyId,
       required Map<String, dynamic> requestValues}) async {
     final value =
         CollectPaymentResponseModel.fromJson(collectPaymentSubmitResponse);
-    return Future.value(value);
+    return Future.value(HttpResponse(
+      value,
+      Response(requestOptions: RequestOptions()),
+    ));
   }
 }
 
@@ -108,6 +116,8 @@ class MockCollectPaymentBloc extends Mock implements CollectPaymentBloc {
       PaymentRepository? paymentRepository});
 }
 
+class MockDio extends Mock implements Dio {}
+
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {
   @override
@@ -115,6 +125,9 @@ class MockNetworkConnectivityInfo extends Mock
     return true;
   }
 }
+
+class MockAllocatedAccountsDbDataSourceImpl extends Mock
+    implements AllocatedAccountsDbDataSourceImpl {}
 
 class MockMasterDatabaseConnector extends Mock
     implements MasterDatabaseConnector {}

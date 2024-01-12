@@ -5,7 +5,7 @@ import "helpdesk_issue_data_model.dart";
 class RaiseATicketData extends Equatable {
   List<IssueSubIssueData> issueList = [];
   String selectedIssue = "";
-  String comments = "None";
+  String comments = "";
   int selectedIssuePosition = -1;
   String selectedSubIssue = "";
   String ticketId = "";

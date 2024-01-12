@@ -43,7 +43,8 @@ Map<String, dynamic> _$BankBranchDepositionRequestModelToJson(
       'longitude': instance.longitude,
       'latitude': instance.latitude,
       'custName': instance.custName,
-      'receiptDetails': instance.receiptDetails,
+      'receiptDetails':
+          instance.receiptDetails?.map((e) => e.toJson()).toList(),
       'acknowledgementSlip': instance.acknowledgementSlip,
     };
 

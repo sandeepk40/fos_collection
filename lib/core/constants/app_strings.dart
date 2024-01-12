@@ -168,7 +168,7 @@ const String kAmount = "Amount";
 const String kPtpDate = "PTP Date";
 const String kAddComments = "Add comments";
 const String kHaveYouSeenVehicle = "Have you Seen Vehicle";
-const String kVehicleWith = "Vehicle With";
+const String kVehicleWith = "Vehicle is with";
 const String kProofOfVisitType = "Proof of visit type";
 const String kConatctNumber = "Contact Number";
 const String kVehicleSeenTitle = "Have you seen the vehicle?";
@@ -246,6 +246,8 @@ const String kSuperVisorStatusDisable = "DISABLE_SR_FLAG";
 const String kSuperVisorStatusEnable = "ENABLE_SR_FLAG";
 const String kAmountErrorMessage = "PTP amount should be greater than 0";
 const String kOfflineSubTitle = "Data will be uploaded when you're online";
+const String kCustomerTraceableStatus = "CNC-VIEW";
+const String kCustomerNotTraceableStatus = "CNC-NON-TRACEABLE-VIEW";
 
 //Payments
 const String kDenominationDetails = "Denomination details";
@@ -407,6 +409,7 @@ const String legalInitiatedText = "Legal initiated";
 const String nachActiveText = "NACH Active";
 const String nonStarterText = "Non Starter";
 const String monthOnBook36Text = "30+6 Month on Book";
+const String kNewMonthOnBook36Text = "30plus6MonthOnBook";
 const String stabilisedText = "Stabilized";
 const String partiallyPaidText = "Partially Paid";
 const String lastTwoMonthNoMovementText = "Last 2 months no movement";
@@ -564,4 +567,51 @@ const String kChequeDdDueDayErrorMessage =
     'Since Cheques/DDs were not deposited within ${PtpConfig.chequeDdDueDayMaxLimit} days, the "Collect Payment" functionality is blocked.';
 const String kDueDayErrorMessage =
     'Since Cash/Cheque/DD was not deposited within ${PtpConfig.cashDueDayMaxLimit} days, the "Collect Payment" functionality is blocked.';
+const String kNotification = "Notifications";
+const String kNoNotificationMessage = "No Notification Found for User";
+const String kNewAllocatedAccountCaseNotificationHeader = "New cases have been allocated to you.";
+const String kNewCCCaseNotificationHeader = "Call Center has referred cases to you.";
+const String kNewAllocatedAccountCaseNotificationBody = " new cases have been allocated to you.";
+const String kCCNotificationBodyPrefix = "Call Center has referred ";
+const String kCCNotificationBodySuffix = " new cases to you that require your action.";
+const String kAllocatedAccountsNotificationType = "allocationuser";
+const String kCCReferredNotificationType = "ccreferred";
+const String kTimeFormat24Hours = "HH:mm";
+const String kDateTimeFormat24HourMonthInName = "dd MMM, HH:mm";
 const String kUserDataStorageFailure = "UserDataStorageFailure";
+const String kResendReceiptSuccessMsg = "Receipt sent successfully.";
+const String kResendReceiptSuccess = "Resend Receipt";
+const String kResendReceiptFailed = "Resend Receipt Failure";
+
+const String kState = "STATE ";
+const String kContractNo = "CONTRACT # ";
+const String kDate = "DATE ";
+const String kReceptNo = "RCPT #";
+const String kRcptAmt = "RCPT AMT";
+const String kDenoTotal = "DENO TOT";
+const String kTotalRcptAmt = "TOTAL RCPT AMT";
+const String kInstNo = "INST NO";
+const String kInstDate = "INST DT";
+const String kIfscCode = "IFSC CODE";
+
+const String kInstallment = "INSTALLMENT";
+const String kTxtTotal = "TXN TOT";
+const String kPymtType = "PYMT TYP";
+const String kCustName = "CUST NAME";
+const String kMobile = "MOBILE";
+const String kCustAddr = "CUST ADDR";
+const String kEmpName = "EMP NAME";
+const String kCustState = "CUST STATE";
+const String kOutStand = "OUTSTAND";
+const String kAsOnDate = "As on Date ";
+const String kContNo = "CONT #";
+
+const String kPlaceOfBusiness ="PRINCIPAL PLACE FOR BUSI:";
+const String kDeclaration = "Receipt is subject to actual realisation of payment and in case of litigated contact without prejudice.";
+const String kGSTINNo = "GSTIN NO: ";
+const String kMahindraFINANCE = "Mahindra FINANCE";
+const String kBRANCH = "BRANCH";
+const String kTransactionDetails = "TRANSACTION DETAILS";
+const String kCustExecutiveSign = "Customer Sign                Executive Sign";
+const String kSubHead =
+    "First Floor,Sri Das Foundation Building S 20/51 -5 & Sb 20/52-4 , CANTT, MALL RTT MALL ROAD, Above Ubi Bank, VARANASI M ";

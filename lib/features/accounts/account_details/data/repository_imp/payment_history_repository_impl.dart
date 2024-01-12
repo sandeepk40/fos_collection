@@ -1,6 +1,10 @@
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
+import "../../../../common/user/data/repository_impl/user_info_data_db_source_impl.dart";
+import "../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
+import "../../../../common/user/domain/entities/user_info_entity.dart";
+import "../../../../common/user/domain/repository/user_info_repository.dart";
 import "../../../../data_sync/inbound/data/models/allocated_account_db.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../datasource/remote/payment_history_api.dart";
@@ -14,13 +18,18 @@ class PaymentHistoryRepositoryImpl extends PaymentHistoryRepository {
   final NetworkConnectivityInfo networkInfo;
   late final PaymentHistoryApi _paymentHistoryApi;
   final AllocatedAccountsDbDataSource accountListingDbDataSource;
+  late UserInfoRepository userInfoRepository;
 
   PaymentHistoryRepositoryImpl(
       {required this.networkInfo,
-      required PaymentHistoryApi? paymentHistoryApi,
+        required PaymentHistoryApi? paymentHistoryApi,
+        UserInfoRepository? userInfoRepository,
       required this.accountListingDbDataSource}) {
     _paymentHistoryApi =
         paymentHistoryApi ?? PaymentHistoryApi(CollectionNetworkClient().dio);
+    this.userInfoRepository = userInfoRepository ?? UserInfoRepositoryImpl(
+        userInfoDataDBSource: UserInfoDataDBSourceImpl());
+
   }
 
   @override
@@ -30,8 +39,9 @@ class PaymentHistoryRepositoryImpl extends PaymentHistoryRepository {
       return Result.success(_fetchOfflinePaymentHistory(hpaNumber ?? ""));
     }
     try {
+      final UserInfoEntity userInfoEntity = await userInfoRepository.getUserInfo();
       PaymentHistoryResponseModel response = await _paymentHistoryApi
-          .fetchPaymentHistory(hpaNumber: hpaNumber ?? "");
+          .fetchPaymentHistory(hpaNumber: hpaNumber ?? "",agentBranchCode: userInfoEntity.branchCode ?? "");
 
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
@@ -61,8 +71,20 @@ class PaymentHistoryRepositoryImpl extends PaymentHistoryRepository {
                 paymentDate: e.paymentDate,
                 paymentMode: e.paymentMode,
                 amount: e.amount,
-                mobileNo: e.mobileNo))
-            .toList());
+                mobileNo: e.mobileNo,
+                denominationList: e.denominationList,
+                ifscCode: e.ifscCode,
+                instrumentDate: e.instrumentDate,
+                instrumentNo: e.instrumentNo,
+                transactionDetails: e.transactionDetails
+        )).toList(),
+      branch: paymentHistoryData.branch,
+      principalPlaceForBusiness: paymentHistoryData.principalPlaceForBusiness,
+      mahindraFinanceBranchAddress: paymentHistoryData.mahindraFinanceBranchAddress,
+      gstinnumber: paymentHistoryData.gstinnumber,
+      state: paymentHistoryData.state,
+      hpaNo: paymentHistoryData.hpaNo,
+    );
   }
 
   PaymentHistoryEntity _fetchOfflinePaymentHistory(String hpaNumber) {

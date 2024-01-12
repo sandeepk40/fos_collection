@@ -2,6 +2,7 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 
 import "../../../../core/constants/app_constants.dart";
+import "../../../../core/constants/app_route.dart";
 import "../../../accounts/account_details/presentation/ui/accounts_details_screen.dart";
 import "../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
@@ -24,13 +25,15 @@ class PaymentScreenActions {
 
   Future<void> openAccountDetailsScreen(BuildContext context,
       {required AllocatedAccountEntity allocatedAccountEntity}) async {
-    collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
-      return AccountDetailsScreen(
-        hpaNumber: allocatedAccountEntity.loanAccountNumber,
-        contactNumbers: [],
-      );
-    }));
+    collectionGlobalNavigatorKey.currentState?.push(MaterialPageRoute(
+        settings: RouteSettings(name: AppRouteNames.accountDetails),
+        builder: (context) {
+          return AccountDetailsScreen(
+            hpaNumber: allocatedAccountEntity.loanAccountNumber,
+            contactNumbers: [],
+            customerEmail: allocatedAccountEntity.customerEmail ?? "",
+          );
+        }));
   }
 
   Future<void> openRecordPtpScreen(BuildContext context,

@@ -1,4 +1,6 @@
+import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_colors.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -9,15 +11,18 @@ import "../../bloc/record_ptp_bloc.dart";
 
 class SuperVisorVisitWidget extends StatelessWidget {
   SuperVisorVisitWidget(
-      {super.key, required this.selectedSupervisorVisitStatus});
+      {super.key,
+      required this.selectedSupervisorVisitStatus,
+      this.appColor = AppColor.secondary_blue});
   bool? selectedSupervisorVisitStatus;
+  AppColor appColor;
 
   @override
   Widget build(BuildContext context) {
     return ListTile(
       leading: Checkbox(
         value: selectedSupervisorVisitStatus ?? false,
-        activeColor: AppColors.secondaryBlue,
+        activeColor: context.getColor(appColor),
         onChanged: (selectedValue) {
           context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(
                 selectField: RecordPtpFieldSelect.supervisorVisit,

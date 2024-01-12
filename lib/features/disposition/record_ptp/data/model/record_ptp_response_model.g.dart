@@ -14,13 +14,20 @@ RecordPtpResponseModel _$RecordPtpResponseModelFromJson(
           ? null
           : RecordPtpMomResponseData.fromJson(
               json['data'] as Map<String, dynamic>),
-    );
+    )
+      ..errorCode = json['errorCode'] as String? ?? ''
+      ..errorResponse = json['errorResponse'] == null
+          ? null
+          : ErrorResponse.fromJson(
+              json['errorResponse'] as Map<String, dynamic>);
 
 Map<String, dynamic> _$RecordPtpResponseModelToJson(
         RecordPtpResponseModel instance) =>
     <String, dynamic>{
       'status': instance.status,
       'data': instance.recordPtpMomResponseData?.toJson(),
+      'errorCode': instance.errorCode,
+      'errorResponse': instance.errorResponse?.toJson(),
     };
 
 RecordPtpMomResponseData _$RecordPtpMomResponseDataFromJson(

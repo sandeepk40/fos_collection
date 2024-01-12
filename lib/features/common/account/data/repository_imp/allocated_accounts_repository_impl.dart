@@ -154,6 +154,8 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             chequeReturnCharges: account.chequeReturnCharges,
             totalOutstanding: account.totalOutstanding,
             accountType: account.accountType,
+            isIndividual: account.isIndividual,
+            entityName: account.entityName,
             contactNumberList: account.contactNumberDBList
                 .map(
                   (e) => ContactNumberEntity(

@@ -19,6 +19,10 @@ String kSearchRegXText = "[0-9a-zA-Z]";
 String kNoHpaFound = "COL10019";
 int kPageSize = 10;
 String kObscuringCharacterX = "X";
+int kNotificationThresholdPeriod = 7;
+int kMaxDaysToShowResendReceipt=90;
+int kMaxTransactionsToShowPrintReceipt=3;
+List<String> kShowPrintReceiptModes = ["cash","dd","cheque"];
 
 //Create Singleton class to hold app level data
 String? loggedInUserName = "";
@@ -51,7 +55,12 @@ class LocalStorageKey {
 }
 
 class NetworkConstants {
-  static const String error = "error";
+  static const String error = "error"; // from backend
+}
+
+class ApiPageConstants {
+  static const String recordPtpPage = "Record PTP";
+  static const String collectPaymentPage = "Collect Payment";
 }
 
 class DatabaseConstants {
@@ -78,4 +87,6 @@ class AllocatedAccountsBlocConstants {
 class DateFormater {
   static const String ddMMyyyy = "dd/MM/yyyy";
   static const String dMMyyyy = "d/MM/yyyy";
+  static const String yyyyMMdd = "yyyy-MM-dd";
+  static const String ddMMMyyyy = "dd MMM yyyy";
 }

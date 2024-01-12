@@ -25,6 +25,11 @@ class ViewPayInSlipWidgetKeys {
   static final listview = Key("listview");
 }
 
+class BankBranchDepositionWidgetKeys {
+  static final backButton = Key("back_button");
+  static final ackSlip = Key("ack_slip");
+}
+
 class CollectPaymentWidgetKeys {
   static final payment_hpa = Key("payment_hpa");
   static final scaffold = Key("scaffold");

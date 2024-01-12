@@ -19,7 +19,7 @@ class _CollectPaymentApi implements CollectPaymentApi {
   String? baseUrl;
 
   @override
-  Future<CollectPaymentResponseModel> submitPayment({
+  Future<HttpResponse<CollectPaymentResponseModel>> submitPayment({
     required int idempotencyId,
     required Map<String, dynamic> requestValues,
   }) async {
@@ -30,7 +30,7 @@ class _CollectPaymentApi implements CollectPaymentApi {
     final _data = <String, dynamic>{};
     _data.addAll(requestValues);
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<CollectPaymentResponseModel>(Options(
+        _setStreamType<HttpResponse<CollectPaymentResponseModel>>(Options(
       method: 'POST',
       headers: _headers,
       extra: _extra,
@@ -47,7 +47,8 @@ class _CollectPaymentApi implements CollectPaymentApi {
               baseUrl,
             ))));
     final value = CollectPaymentResponseModel.fromJson(_result.data!);
-    return value;
+    final httpResponse = HttpResponse(value, _result);
+    return httpResponse;
   }
 
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {

@@ -798,6 +798,7 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
               subDispositionType.contains(kCheque) ? kChequeNumber : kDDNumber,
           isMandatory: true,
           hintText: "",
+          keyBoardType: TextInputType.number,
           textEditingController: ddChequeNumberTextController,
           inputFormatters: [
             FilteringTextInputFormatter.allow(RegExp(kAlphaNumericRegXText))

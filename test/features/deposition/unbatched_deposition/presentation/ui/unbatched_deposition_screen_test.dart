@@ -36,6 +36,8 @@ void main() {
   late DepositionRepositoryImpl depositionRepositoryImpl;
   late CreatePayInSlipRepositoryImpl createPayInSlipRepositoryImpl;
   late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
+  late MockUnbatchedDepositionActions mockActions;
+  late MockNavigatorObserver mockNavigatorObserver;
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -43,6 +45,7 @@ void main() {
     mockUnBatchedDepositionApi = MockUnBatchedDepositionApi();
     mockCreatePayInSlipApi = MockCreatePayInSlipApi();
     mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
+    mockActions = MockUnbatchedDepositionActions();
   });
 
   Widget makeTestableWidget({Widget? child, required DepositionBloc bloc}) {
@@ -67,27 +70,31 @@ void main() {
       depositionRepositoryImpl,
       createPayInSlipRepositoryImpl,
     );
+
+    mockNavigatorObserver = MockNavigatorObserver();
+
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: mockNavigatorObserver,
       childWidget: BlocProvider<DepositionBloc>(
         create: (_) =>
             depositionBloc..add(GetDepositionUnBatchedPaymentsEvent()),
-        child: UnBatchedDepositionScreen(),
+        child: UnBatchedDepositionScreen(
+          actions: mockActions,
+        ),
       ),
     );
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
 
+    //UnBatchedDepositionScreen
+    expect(find.byType(UnBatchedDepositionScreen), findsWidgets);
+    expect(find.byType(CustomChipFilterListWidget), findsWidgets);
+
     await tester.tap(find.byType(kebabMenuButton));
     await tester.pumpAndSettle();
     await tester.tap(find.text(kHelpdesk));
     await tester.pumpAndSettle();
-
-    // CustomChipFilterListWidget
-    // final customChipFilterListWidget = find.byType(CustomChipFilterListWidget);
-
-    //UnBatchedDepositionScreen
-    expect(find.byType(UnBatchedDepositionScreen), findsWidgets);
-    expect(find.byType(CustomChipFilterListWidget), findsWidgets);
+    verify(() => mockNavigatorObserver.didPush(raiseATicketScreen, any()));
   });
 }

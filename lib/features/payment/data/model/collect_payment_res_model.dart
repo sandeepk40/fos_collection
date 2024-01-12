@@ -1,4 +1,6 @@
 import "package:json_annotation/json_annotation.dart";
+import "package:network/endpoints/common/error_response.dart";
+
 part "collect_payment_res_model.g.dart";
 
 @JsonSerializable(explicitToJson: true)
@@ -8,6 +10,12 @@ class CollectPaymentResponseModel {
 
   @JsonKey(name: "data")
   late CollectPaymentResponseData? data;
+
+  @JsonKey(name: "errorCode", defaultValue: "")
+  late String? errorCode;
+
+  @JsonKey(name: "errorResponse")
+  ErrorResponse? errorResponse;
 
   CollectPaymentResponseModel({required this.status, required this.data});
 

@@ -57,7 +57,7 @@ class BankBranchDepositionRepositoryImpl
           await _bankBranchDepositionApi.submitBankBranchDeposition(
               requestValues: jsonRequest
                 ..removeWhere(
-                  (key, value) => key == null || value == null,
+                  (key, value) => value == null,
                 ));
 
       switch (checkResponseStatus(responseModel.status.toLowerCase())) {

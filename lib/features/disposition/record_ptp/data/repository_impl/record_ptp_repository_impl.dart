@@ -1,3 +1,4 @@
+import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/utils/common_utils.dart";
@@ -6,10 +7,12 @@ import "../../../../../core/utils/file_handler/file_system.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../accounts/account_details/data/model/account_details_response_model.dart";
 import "../../../../accounts/account_details/domain/entities/contact_address_entity.dart";
+import "../../../../accounts/account_details/domain/entities/customer_details_entity.dart";
 import "../../../../common/ptp_disposition_constants.dart";
 import "../../../../data_sync/outbound/data/datasource/outbound_sync_event_db_source_impl.dart";
 import "../../../../data_sync/outbound/data/models/collect_payment_db.dart";
 import "../../../../data_sync/outbound/data/models/record_ptp_request_mapper.dart";
+import "../../domain/entities/customer_traceable_entity.dart";
 import "../../domain/entities/record_ptp_entity.dart";
 import "../../domain/entities/record_ptp_hpa_search_entity.dart";
 import "package:network/endpoints/common/error_response.dart";
@@ -18,6 +21,7 @@ import "package:network/utils/connectivity_info.dart";
 import "../../domain/entities/supervisor_visit_entity.dart";
 import "../../domain/repositories/record_ptp_repository.dart";
 import "../datasource/remote/record_ptp_api.dart";
+import "../model/cutsomer_traceable_response_model.dart";
 import "../model/record_ptp_idempotent_res_model.dart";
 import "../model/record_ptp_response_model.dart";
 import "../model/supervisor_visit_response_model.dart";
@@ -79,14 +83,16 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
     }
     var requestBody = recordPtpEntity.toJson();
     if (await networkInfo.isConnected() == false) {
-      return await recordPtpInOffline(recordPtpEntity: recordPtpEntity);
+      return recordPtpInOffline(recordPtpEntity: recordPtpEntity);
       // return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
       int? idempotentId;
+      var idempotentIdResponse = await _recordPtpMomApi
+          .createRecordPtpUniqueIdempotentId(requestType: "disposition");
       RecordPtpIdempotentIdResponseModel idempotentIdResponseModel =
-          await _recordPtpMomApi.createRecordPtpUniqueIdempotentId(
-              requestType: "disposition");
+          idempotentIdResponse.data;
+
       switch (checkResponseStatus(
           idempotentIdResponseModel.status?.toLowerCase() ?? "")) {
         case APIStatus.success:
@@ -96,19 +102,49 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
           return Result.failure(idempotentIdResponseModel.errorResponse);
       }
 
-      RecordPtpResponseModel response = await _recordPtpMomApi.recordPtp(
+      var httpResponse = await _recordPtpMomApi.recordPtp(
           idempotencyId: idempotentId, requestValues: requestBody);
-      switch (checkResponseStatus(response.status?.toLowerCase() ?? "")) {
+      RecordPtpResponseModel responseModel = httpResponse.data;
+      switch (checkResponseStatus(responseModel.status?.toLowerCase() ?? "")) {
         case APIStatus.success:
-          return Result.success(response);
+          return Result.success(responseModel);
         case APIStatus.failure:
-          if (response.status != "error") {
+          if (responseModel.status != NetworkConstants.error) {
+            // error from backend and ERROR from apigee
             return await recordPtpInOffline(recordPtpEntity: recordPtpEntity);
           }
-          List<String> messages = [];
-          messages.add(response.recordPtpMomResponseData?.message ?? "");
-          ErrorResponse errorResponse = ErrorResponse("", messages);
-          return Result.failure(errorResponse);
+          return Result.failure(responseModel.errorResponse);
+      }
+    } catch (e) {
+      return Result.apiFailure(e);
+    }
+  }
+
+  @override
+  Future<Result<CustomerTraceableEntity>> getCustomerTraceableDetails(
+      {String? hpaNumber, String? dispositionType, String? contactMode}) async {
+    if (await networkInfo.isConnected() == false) {
+      return Result.failure(ErrorResponse("", [noInternetConnection]));
+    }
+    try {
+      CustomerTraceableResponseModel customerTraceableResponseModel =
+          await _recordPtpMomApi.getCustomerTraceableDetails(
+              hpaNumber: hpaNumber,
+              dispositionType: dispositionType,
+              contactMode: contactMode);
+      switch (checkResponseStatus(
+          customerTraceableResponseModel.status?.toLowerCase() ?? "")) {
+        case APIStatus.success:
+          CustomerTraceableEntity customerTraceableEntity =
+              CustomerTraceableEntity();
+          customerTraceableEntity.status =
+              CommonUtils.getCustomerTraceableStatus(
+                  customerTraceableResponseModel.data ?? "");
+          return Result.success(customerTraceableEntity);
+        case APIStatus.failure:
+          return Result.failure(ErrorResponse(
+              customerTraceableResponseModel.errorResponse?.code ?? "",
+              customerTraceableResponseModel.errorResponse?.messages ?? []));
       }
     } catch (e) {
       return Result.apiFailure(e);

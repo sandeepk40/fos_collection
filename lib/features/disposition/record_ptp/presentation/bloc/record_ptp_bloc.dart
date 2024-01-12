@@ -427,7 +427,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             case kChequeActionCode:
             case kDdActionCode:
               await _restrictNonDigitalPayment(emit);
-              recordPtpMomEntity.selectSubDispositionEntity = null;
               break;
 
             default:
@@ -1038,6 +1037,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             unDepositedPaymentsErrMsg: errMsg,
             showLoader: false,
             isUnDepositedPayments: true));
+        recordPtpMomEntity.selectSubDispositionEntity = null;
       }
     }
   }

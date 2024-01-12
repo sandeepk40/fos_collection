@@ -111,8 +111,9 @@ void main() {
 
   RecordPtpAlert failureRecordPtpMomAlert = RecordPtpAlert(
       image: AppAsset.document_failed,
-      title: "PTP Failure.",
-      description: "PTP scheduled for SEP 24 Jun 2023, Wednesday is Failure");
+      title:
+          "Disposition could not be registered successfully. Please retry after some time or contact helpdesk.",
+      description: "");
 
   List<ConfigurationsDataEntity>? configDataEntity = [];
 
@@ -221,7 +222,7 @@ void main() {
         break;
       case "failure":
         failureRecordPtpMomAlert = RecordPtpAlert(
-            title: kPtpFailure,
+            title: kPtpSubmitFailureMessage,
             description: errorMessage ?? "",
             image: AppAsset.document_failed);
     }

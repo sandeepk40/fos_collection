@@ -566,12 +566,13 @@ const String kSubmitBankDepositionWithAllAutofinContracts =
 const String kDepositNow = "Deposit Now";
 const String kDepositRestrictMsg = "Please complete\ndeposition to proceed";
 const String kCashDueDayErrorMessage =
-    'Since cash was not deposited within ${PtpConfig.cashDueDayMaxLimit} days, the "Collect Payment" functionality is blocked.';
+    'Since Cash was not deposited within ${PtpConfig.cashDueDayMaxLimit} days, the "Cash/Cheque/DD" payment is blocked.';
 const String kChequeDdDueDayErrorMessage =
-    'Since Cheques/DDs were not deposited within ${PtpConfig.chequeDdDueDayMaxLimit} days, the "Collect Payment" functionality is blocked.';
+    'Since Cheques/DDs were not deposited within ${PtpConfig.chequeDdDueDayMaxLimit} days, the "Cash/Cheque/DD" payment is blocked.';
 const String kDueDayErrorMessage =
-    'Since Cash/Cheque/DD was not deposited within ${PtpConfig.cashDueDayMaxLimit} days, the "Collect Payment" functionality is blocked.';
+    'Since Cash/Cheque/DD was not deposited within prescribed timeline, the "Cash/Cheque/DD" payment is blocked.';
 const String kNotification = "Notifications";
+const String kNoNotificationMessage = "No Notification Found for User";
 const String kNewAllocatedAccountCaseNotificationHeader =
     "New cases have been allocated to you.";
 const String kNewCCCaseNotificationHeader =
@@ -600,6 +601,9 @@ const String kTotalRcptAmt = "TOTAL RCPT AMT";
 const String kInstNo = "INST NO";
 const String kInstDate = "INST DT";
 const String kIfscCode = "IFSC CODE";
+const String kCashActionCode = "COLLPAY_CASH";
+const String kChequeActionCode = "COLLPAY_CHEQUE";
+const String kDdActionCode = "COLLPAY_DD";
 
 const String kInstallment = "INSTALLMENT";
 const String kTxtTotal = "TXN TOT";

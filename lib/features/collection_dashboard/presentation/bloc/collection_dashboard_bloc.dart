@@ -1,4 +1,5 @@
 import "package:equatable/equatable.dart";
+import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";
@@ -30,8 +31,7 @@ class CollectionDashboardBloc
       {NetworkConnectivityInfo? connectivityInfo,
       AllocatedAccountSyncManager? accountSyncManager,
       PTPMOMMasterDataRepository? ptpmomMasterDataRepository,
-      NotificationsRepository? notificationsRepository
-      })
+      NotificationsRepository? notificationsRepository})
       : super(const CollectionDashboardDataState(
             tabIndex: 0, status: CollectionDashboardStatus.intial)) {
     this.connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo();
@@ -42,10 +42,14 @@ class CollectionDashboardBloc
     this.ptpmomMasterDataRepository = ptpmomMasterDataRepository ??
         PTPMOMMasterDataRepositoryImpl(
             dataSource: PTPMOMMasterDataDBSourceImpl());
-    this.notificationsRepository = notificationsRepository ?? NotificationsRepositoryImpl(notificationsDbDataSource: NotificationsDbDataSourceImpl ());
+    this.notificationsRepository = notificationsRepository ??
+        NotificationsRepositoryImpl(
+            notificationsDbDataSource: NotificationsDbDataSourceImpl());
     on<TabChangeEvent>((event, emit) async {
       emit(state.copyWith(
-          tabIndex: event.tabIndex, isOffline: await getNetworkStatus()));
+          tabIndex: event.tabIndex,
+          isOffline: await getNetworkStatus(),
+          key: UniqueKey()));
     });
 
     on<StartAccountSyncEvent>((event, emit) async {

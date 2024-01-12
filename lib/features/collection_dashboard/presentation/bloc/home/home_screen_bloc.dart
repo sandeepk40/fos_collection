@@ -47,8 +47,7 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
     accountListingRepository = accountListingRepo ??
         AllocatedAccountsRepositoryImpl(
             networkInfo: this.networkConnectivityInfo,
-            accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(
-                buildNumber: databaseSchemaVersion),
+            accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
             allocatedAccountApi:
                 AllocatedAccountApi(CollectionNetworkClient().dio));
 

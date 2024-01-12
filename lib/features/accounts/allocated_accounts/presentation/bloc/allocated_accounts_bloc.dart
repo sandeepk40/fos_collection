@@ -71,8 +71,7 @@ class AllocatedAccountsBloc
     accountListingRepository = accountListingRepo ??
         AllocatedAccountsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
-            accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(
-                buildNumber: databaseSchemaVersion),
+            accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
             allocatedAccountApi:
                 AllocatedAccountApi(CollectionNetworkClient().dio));
     filterRepository = filterRepositoryRepo ??

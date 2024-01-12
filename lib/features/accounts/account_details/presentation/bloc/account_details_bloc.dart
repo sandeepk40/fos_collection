@@ -81,8 +81,7 @@ class AccountDetailsBloc
     this.allocatedAccountsRepository = allocatedAccountsRepository ??
         AllocatedAccountsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
-            accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(
-                buildNumber: databaseSchemaVersion),
+            accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
             allocatedAccountApi:
             AllocatedAccountApi(CollectionNetworkClient().dio));
 
@@ -102,8 +101,7 @@ class AccountDetailsBloc
     paymentHistoryRepository = paymentHistoryRepo ??
         PaymentHistoryRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
-            accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(
-                buildNumber: databaseSchemaVersion),
+            accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
             paymentHistoryApi:
                 PaymentHistoryApi(CollectionNetworkClient().dio));
     this.callStatusRepository = callStatusRepository ??

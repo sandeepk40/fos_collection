@@ -78,7 +78,7 @@ void main() {
     mockUserInfoRepository = MockUserInfoRepository();
     mockResendReceiptRepository = MockResendReceiptRepository();
     allocatedAccountsDbDataSource =
-        AllocatedAccountsDbDataSourceImpl(realm: mockRealm, buildNumber: 0);
+        AllocatedAccountsDbDataSourceImpl();
     accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),
         accountDetailsApi: mockAccountDetailsApi);

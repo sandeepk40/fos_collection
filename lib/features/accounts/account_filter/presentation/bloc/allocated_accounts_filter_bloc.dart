@@ -7,6 +7,7 @@ import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../domain/entities/category_entity.dart";
 
 part "allocated_accounts_filter_event.dart";
+
 part "allocated_accounts_filter_state.dart";
 
 class AllocatedAccountsFilterBloc
@@ -23,6 +24,7 @@ class AllocatedAccountsFilterBloc
         _onUpdateSelectedFilterSubCategoryDataEvent);
     on<ResetFilterDataEvent>(_onResetFilterDataDataEvent);
   }
+
   FutureOr<void> _onResetFilterDataDataEvent(
       ResetFilterDataEvent event, Emitter<FilterDataState> emit) async {
     List<CategoryEntity>? filterCategories = _resetFilterData();
@@ -80,10 +82,11 @@ class AllocatedAccountsFilterBloc
                   ? selectedCount = selectedCount + 1
                   : selectedCount;
             } else {
-              if (catFilter.viewType == AllocatedAccountsConstants.SortOptionViewTypeIndex){
+              if (catFilter.viewType ==
+                  AllocatedAccountsConstants.SortOptionViewTypeIndex) {
                 element.isOptionSelected = false;
                 element.isApplied = false;
-              }else {
+              } else {
                 if (element.isOptionSelected) {
                   selectedCount = selectedCount + 1;
                 }

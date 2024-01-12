@@ -343,23 +343,33 @@ class CollectPaymentBloc
         }
       case CollectPaymentEnum.contact:
         {
-          state.paymentEntity?.recordPtpEntity.selectContactEntity =
-              event.contactNumberEntity;
-          state.contactNumberEntity = event.contactNumberEntity;
-          paymentEntity.contactNumber = event?.contactNumberEntity?.phoneNumber;
+          state.paymentEntity?.recordPtpEntity.selectedPhoneIndex =
+              event.selectedContactNumberIndex;
+          _getContactNumberText();
           break;
         }
     }
     _checkValidationsAndEmit();
   }
 
+  void _getContactNumberText() {
+    paymentEntity.recordPtpEntity.contactNumberText =
+        paymentEntity.recordPtpEntity.selectedPhoneIndex != -1
+            ? (paymentEntity
+                .recordPtpEntity
+                .allocatedAccountEntity
+                ?.contactNumberList?[
+                    paymentEntity.recordPtpEntity.selectedPhoneIndex ?? 0]
+                .phoneNumber)
+            : "";
+  }
+
   void _checkValidationsAndEmit() {
     List<CollectionPaymentFieldError>? listCollectionPaymentFieldError = [];
     bool isDataValid = true;
 
-    if (paymentEntity.contactNumber?.isEmpty ?? true) {
-      isDataValid = false;
-    }
+    isDataValid =
+        paymentEntity.recordPtpEntity.selectedPhoneIndex == -1 ? false : true;
 
     if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
         .contains(kCash)) {

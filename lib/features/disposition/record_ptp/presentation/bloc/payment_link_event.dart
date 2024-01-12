@@ -10,11 +10,11 @@ abstract class PaymentLinkEvent extends Equatable {
 }
 
 class PaymentLinkFieldChangeEvent extends PaymentLinkEvent {
-  PaymentLinkFieldChangeEvent({this.selectContactEntity});
-  final ContactNumberEntity? selectContactEntity;
+  PaymentLinkFieldChangeEvent({this.selectedContactNumberIndex});
+  final int? selectedContactNumberIndex;
 
   @override
-  List<Object?> get props => [selectContactEntity];
+  List<Object?> get props => [selectedContactNumberIndex];
 }
 
 class InitialPaymentLinkEvent extends PaymentLinkEvent {

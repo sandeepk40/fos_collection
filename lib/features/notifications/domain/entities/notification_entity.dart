@@ -3,9 +3,8 @@ import "package:equatable/equatable.dart";
 class NotificationEntity extends Equatable{
   final String? notificationId;
   final String? notificationType;
-  final List<String>? loanAccounts;
+  final List<String?>? loanAccounts;
   final String? notificationTime;
-  final int? notificationTimeStamp;
   final String? notificationTitle;
   final String? notificationContent;
   bool? isNotificationReadByUser;
@@ -15,7 +14,6 @@ class NotificationEntity extends Equatable{
     this.notificationType,
     this.loanAccounts,
     this.notificationTime,
-    this.notificationTimeStamp,
     this.notificationTitle,
     this.notificationContent,
     this.isNotificationReadByUser,
@@ -27,7 +25,6 @@ class NotificationEntity extends Equatable{
     notificationType,
     loanAccounts,
     notificationTime,
-    notificationTimeStamp,
     notificationTitle,
     notificationContent,
     isNotificationReadByUser,];

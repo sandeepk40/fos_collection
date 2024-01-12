@@ -85,7 +85,8 @@ class PaymentLinkBloc extends Bloc<PaymentLinkEvent, PaymentLinkDataState> {
 
   FutureOr<void> _getFieldChange(PaymentLinkFieldChangeEvent event,
       Emitter<PaymentLinkDataState> emit) async {
-    ptpEntity?.selectContactEntity = event.selectContactEntity;
+    ptpEntity?.selectedPhoneIndex = event.selectedContactNumberIndex;
+    _getContactNumberText();
     emit(state.copyWith(
         key: UniqueKey(),
         isSubmitEnable: validateContact(),
@@ -134,7 +135,16 @@ class PaymentLinkBloc extends Bloc<PaymentLinkEvent, PaymentLinkDataState> {
     ));
   }
 
+  void _getContactNumberText() {
+    ptpEntity?.contactNumberText = ptpEntity?.selectedPhoneIndex != -1
+        ? (ptpEntity
+            ?.allocatedAccountEntity
+            ?.contactNumberList?[ptpEntity?.selectedPhoneIndex ?? 0]
+            .phoneNumber)
+        : "";
+  }
+
   bool validateContact() {
-    return ptpEntity?.selectContactEntity == null ? false : true;
+    return ptpEntity?.selectedPhoneIndex == -1 ? false : true;
   }
 }

@@ -41,10 +41,9 @@ class CollectPaymentDataState {
         showInfoView: showInfoView ?? false,
         showDynamicQrCode: showDynamicQrCode ?? false,
         showMessage: showMessage ?? "",
-        contactNumberEntity: contactNumberEntity ?? null,
-        listCollectionPaymentFieldError: listCollectionPaymentFieldError,
         ptpMomState: ptpMomState ?? this.ptpMomState,
-        restriction: restriction ?? null);
+        restriction: restriction ?? null,
+        listCollectionPaymentFieldError: listCollectionPaymentFieldError);
   }
 
   CollectPaymentDataState(
@@ -56,10 +55,9 @@ class CollectPaymentDataState {
       this.showDynamicQrCode = false,
       this.showMessage = "",
       this.showInfoView = false,
-      this.contactNumberEntity,
-      this.isSubmitEnable = false,
-      this.ptpMomState = RecordPtpStateStatus.initial,
-      this.restriction});
+        this.ptpMomState = RecordPtpStateStatus.initial,
+      this.restriction,
+      this.isSubmitEnable = false});
 
   @override
   List<Object?> get props => [
@@ -72,7 +70,6 @@ class CollectPaymentDataState {
         succesAlert,
         showLoader,
         showMessage,
-        contactNumberEntity,
         restriction,
         ptpMomState,
       ];

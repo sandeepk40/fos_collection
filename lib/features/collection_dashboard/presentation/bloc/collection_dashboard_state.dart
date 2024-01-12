@@ -8,6 +8,7 @@ enum CollectionDashboardStatus { intial, loading, loaded, failure }
 
 class CollectionDashboardDataState extends CollectionDashboardState {
   CollectionDashboardDataState copyWith({
+    Key? key,
     int? tabIndex,
     CollectionDashboardStatus? status,
     String? errorMessage,
@@ -15,6 +16,7 @@ class CollectionDashboardDataState extends CollectionDashboardState {
     String? message,
   }) {
     return CollectionDashboardDataState(
+      key: key ?? this.key,
       tabIndex: tabIndex ?? this.tabIndex,
       status: status ?? this.status,
       errorMessage: errorMessage ?? this.errorMessage,
@@ -23,6 +25,7 @@ class CollectionDashboardDataState extends CollectionDashboardState {
     );
   }
 
+  final Key? key;
   final int tabIndex;
   final CollectionDashboardStatus? status;
   final String? errorMessage;
@@ -30,6 +33,7 @@ class CollectionDashboardDataState extends CollectionDashboardState {
   final String? toastMessage;
 
   const CollectionDashboardDataState({
+    this.key,
     required this.tabIndex,
     required this.status,
     this.errorMessage,
@@ -39,5 +43,5 @@ class CollectionDashboardDataState extends CollectionDashboardState {
 
   @override
   List<Object?> get props =>
-      [tabIndex, status, errorMessage, isOffline, toastMessage];
+      [key, tabIndex, status, errorMessage, isOffline, toastMessage];
 }

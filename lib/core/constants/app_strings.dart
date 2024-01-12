@@ -562,18 +562,22 @@ const String kSubmitBankDepositionWithAllAutofinContracts =
 const String kDepositNow = "Deposit Now";
 const String kDepositRestrictMsg = "Please complete\ndeposition to proceed";
 const String kCashDueDayErrorMessage =
-    'Since cash was not deposited within ${PtpConfig.cashDueDayMaxLimit} days, the "Collect Payment" functionality is blocked.';
+    'Since Cash was not deposited within ${PtpConfig.cashDueDayMaxLimit} days, the "Cash/Cheque/DD" payment is blocked.';
 const String kChequeDdDueDayErrorMessage =
-    'Since Cheques/DDs were not deposited within ${PtpConfig.chequeDdDueDayMaxLimit} days, the "Collect Payment" functionality is blocked.';
+    'Since Cheques/DDs were not deposited within ${PtpConfig.chequeDdDueDayMaxLimit} days, the "Cash/Cheque/DD" payment is blocked.';
 const String kDueDayErrorMessage =
-    'Since Cash/Cheque/DD was not deposited within ${PtpConfig.cashDueDayMaxLimit} days, the "Collect Payment" functionality is blocked.';
+    'Since Cash/Cheque/DD was not deposited within prescribed timeline, the "Cash/Cheque/DD" payment is blocked.';
 const String kNotification = "Notifications";
 const String kNoNotificationMessage = "No Notification Found for User";
-const String kNewAllocatedAccountCaseNotificationHeader = "New cases have been allocated to you.";
-const String kNewCCCaseNotificationHeader = "Call Center has referred cases to you.";
-const String kNewAllocatedAccountCaseNotificationBody = " new cases have been allocated to you.";
+const String kNewAllocatedAccountCaseNotificationHeader =
+    "New cases have been allocated to you.";
+const String kNewCCCaseNotificationHeader =
+    "Call Center has referred cases to you.";
+const String kNewAllocatedAccountCaseNotificationBody =
+    " new cases have been allocated to you.";
 const String kCCNotificationBodyPrefix = "Call Center has referred ";
-const String kCCNotificationBodySuffix = " new cases to you that require your action.";
+const String kCCNotificationBodySuffix =
+    " new cases to you that require your action.";
 const String kAllocatedAccountsNotificationType = "allocationuser";
 const String kCCReferredNotificationType = "ccreferred";
 const String kTimeFormat24Hours = "HH:mm";
@@ -593,6 +597,9 @@ const String kTotalRcptAmt = "TOTAL RCPT AMT";
 const String kInstNo = "INST NO";
 const String kInstDate = "INST DT";
 const String kIfscCode = "IFSC CODE";
+const String kCashActionCode = "COLLPAY_CASH";
+const String kChequeActionCode = "COLLPAY_CHEQUE";
+const String kDdActionCode = "COLLPAY_DD";
 
 const String kInstallment = "INSTALLMENT";
 const String kTxtTotal = "TXN TOT";
@@ -606,8 +613,9 @@ const String kOutStand = "OUTSTAND";
 const String kAsOnDate = "As on Date ";
 const String kContNo = "CONT #";
 
-const String kPlaceOfBusiness ="PRINCIPAL PLACE FOR BUSI:";
-const String kDeclaration = "Receipt is subject to actual realisation of payment and in case of litigated contact without prejudice.";
+const String kPlaceOfBusiness = "PRINCIPAL PLACE FOR BUSI:";
+const String kDeclaration =
+    "Receipt is subject to actual realisation of payment and in case of litigated contact without prejudice.";
 const String kGSTINNo = "GSTIN NO: ";
 const String kMahindraFINANCE = "Mahindra FINANCE";
 const String kBRANCH = "BRANCH";

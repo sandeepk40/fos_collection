@@ -4,17 +4,17 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 
-class CustomDropDownWidget extends StatelessWidget {
-  const CustomDropDownWidget(
+class BottomSheetDropDownWidget extends StatelessWidget {
+  const BottomSheetDropDownWidget(
       {Key? key,
-      required this.labelText,
+      this.helperText = "",
       this.valueText = "",
       required this.hintText,
       this.isMandatoryField = false,
       this.hasError = false,
       required this.openBottomSheet})
       : super(key: key);
-  final String labelText;
+  final String helperText;
   final String? valueText;
   final String hintText;
   final bool isMandatoryField;
@@ -34,7 +34,7 @@ class CustomDropDownWidget extends StatelessWidget {
             ),
             child: InputDecorator(
               decoration: InputDecoration(
-                  label: labelText.isNotEmpty
+                  label: helperText.isNotEmpty
                       ? Container(
                           color: context.getColor(AppColor.primary_white),
                           child: Padding(
@@ -42,7 +42,7 @@ class CustomDropDownWidget extends StatelessWidget {
                                 left: Constants.kPadding4,
                                 right: Constants.kPadding4),
                             child: _LabelText(
-                                text: labelText ?? "",
+                                text: helperText ?? "",
                                 isRequired: isMandatoryField),
                           ),
                         )
@@ -59,10 +59,10 @@ class CustomDropDownWidget extends StatelessWidget {
                     ),
                   ),
                   suffixIcon: Icon(
-                      FOSIcons.drop_down_down_arrow,
-                      size: Constants.kSize24,
-                      color: context.getColor(AppColor.primary_dark_grey),
-                  //  ),
+                    FOSIcons.drop_down_down_arrow,
+                    size: Constants.kSize24,
+                    color: context.getColor(AppColor.primary_dark_grey),
+                    //  ),
                   )),
               child: (valueText?.isNotEmpty ?? false)
                   ? Text(valueText ?? "",

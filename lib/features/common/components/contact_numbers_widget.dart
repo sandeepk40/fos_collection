@@ -1,6 +1,6 @@
 import "package:dls/assets/constants.dart";
 import "package:flutter/material.dart";
-import "../../../core/components/custom_dropdown_widget.dart";
+import "../../../core/components/bottom_sheet_dropdown_widget.dart";
 import "../../../core/constants/app_strings.dart";
 import "../../../core/entity/contact_number_entity.dart";
 import "contact_number_list_widget.dart";
@@ -17,8 +17,8 @@ class ContactNumbersWidget extends StatelessWidget {
   final Function(int selectedIndex) onSelectedContactNumber;
   @override
   Widget build(BuildContext context) {
-    return CustomDropDownWidget(
-      labelText:
+    return BottomSheetDropDownWidget(
+      helperText:
           (contactNumberText?.isNotEmpty ?? false) ? kChooseContactNumber : "",
       valueText: contactNumberText,
       hintText: kChooseContactNumber,

@@ -4,8 +4,8 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 
-class CustomDropDownViewWidget extends StatelessWidget {
-  const CustomDropDownViewWidget(
+class CustomDropDownListWidget extends StatelessWidget {
+  const CustomDropDownListWidget(
       {Key? key,
       required this.dropDownValues,
       this.helperText = "",
@@ -119,11 +119,56 @@ class DropDownItem {
   final String itemText;
 }
 
-class DropDownItem1 extends StatelessWidget {
-  const DropDownItem1({Key? key}) : super(key: key);
+class DropDownOption extends StatelessWidget {
+  DropDownOption(
+      {Key? key,
+      required this.dropDownItem,
+      this.selectedValue = "",
+      this.dropdownValueChangeNotifier, // = ValueNotifier<DropDownItem>(DropDownItem(itemText: "")),
+      required this.onDropdownItemSelection})
+      : super(key: key);
+
+  final DropDownItem dropDownItem;
+  final String? selectedValue;
+  final ValueNotifier<DropDownItem>? dropdownValueChangeNotifier;
+  final Function(DropDownItem selectedItem) onDropdownItemSelection;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () {
+        dropdownValueChangeNotifier?.value = dropDownItem;
+        onDropdownItemSelection(dropDownItem);
+      },
+      child: Container(
+        color: selectedValue == dropDownItem.itemText
+            ? context.getColor(AppColor.primary_light_grey1)
+            : Colors.transparent,
+        padding: EdgeInsets.symmetric(
+            horizontal: Constants.kSize16, vertical: Constants.kSize16),
+        child: Row(
+          children: [
+            Flexible(
+              child: Text(
+                dropDownItem.itemText,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    color: context.getColor(AppColor.primary_dark_grey)),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+class DropdownOptions extends StatelessWidget {
+  const DropdownOptions({Key? key, required this.dropDownValues}) : super(key: key);
+  final List<DropDownItem> dropDownValues;
 
   @override
   Widget build(BuildContext context) {
     return const Placeholder();
   }
 }
+

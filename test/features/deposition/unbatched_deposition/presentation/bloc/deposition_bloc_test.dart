@@ -17,8 +17,6 @@ import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
-class MockEmitter<T> extends Mock implements Emitter<T> {}
-
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {}
 

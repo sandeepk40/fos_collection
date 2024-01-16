@@ -27,6 +27,8 @@
  "addNewAddressText": "Add new address",
  "helpdeskText": "Helpdesk",
  "uploadDebugText": "Upload Debug",
- "logoutText": "Logout"
-
+ "logoutText": "Logout",
+ "searchFieldHintTextText": "Search using HPA & Vehicle no.",
+ "allocatedAccountSearchResultText1Text": "results",
+ "allocatedAccountSearchResultText2Text": "found for"
 }

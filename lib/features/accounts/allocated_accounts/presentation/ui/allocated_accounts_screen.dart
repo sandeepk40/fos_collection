@@ -182,7 +182,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                     searchTextMaxLength:
                         AllocatedAccountsConstants.kMaxLength15,
                     searchFieldHintText:
-                        context.allocatedAccountLocalization.searchFieldHintTextText,
+                        context.collectionCommonLocalization.searchFieldHintTextText,
                     searchRegXText: AllocatedAccountsConstants.kSearchRegXText,
                     onClickSearchIcon: (searchText) {
                       context
@@ -294,12 +294,12 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                         child: Text.rich(
                           TextSpan(
                             text:
-                                "${state.totalAllocatedAccounts} ${context.allocatedAccountLocalization.allocatedAccountSearchResultText1Text} ",
+                                "${state.totalAllocatedAccounts} ${context.collectionCommonLocalization.allocatedAccountSearchResultText1Text} ",
                             style: Theme.of(context).textTheme.bodyLarge,
                             children: <InlineSpan>[
                               TextSpan(
                                 text:
-                                    "${context.allocatedAccountLocalization.allocatedAccountSearchResultText2Text} ${state.searchText}",
+                                    "${context.collectionCommonLocalization.allocatedAccountSearchResultText2Text} ${state.searchText}",
                                 style: Theme.of(context).textTheme.bodyLarge,
                               ),
                             ],

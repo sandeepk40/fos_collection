@@ -91,12 +91,12 @@ class HomeScreenSearch extends StatelessWidget {
                       child: Text.rich(
                         TextSpan(
                           text:
-                              "${state.listAccounts.length} ${context.allocatedAccountLocalization.allocatedAccountSearchResultText1Text} ",
+                              "${state.listAccounts.length} ${context.collectionCommonLocalization.allocatedAccountSearchResultText1Text} ",
                           style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
                           children: <InlineSpan>[
                             TextSpan(
                               text:
-                                  "${context.allocatedAccountLocalization.allocatedAccountSearchResultText2Text} ",
+                                  "${context.collectionCommonLocalization.allocatedAccountSearchResultText2Text} ",
                               style: Theme.of(context).textTheme.bodyMedium,
                             ), TextSpan(
                               text:
@@ -129,7 +129,7 @@ class HomeScreenSearch extends StatelessWidget {
   Widget showSearchWidget(BuildContext context) {
     return SearchWidget(
       searchTextMaxLength: AllocatedAccountsConstants.kMaxLength15,
-      searchFieldHintText: context.allocatedAccountLocalization.searchFieldHintTextText,
+      searchFieldHintText: context.collectionCommonLocalization.searchFieldHintTextText,
       searchRegXText: AllocatedAccountsConstants.kSearchRegXText,
       onClickSearchIcon: (searchText) {
         context

@@ -1183,29 +1183,11 @@ abstract class AllocatedAccountLocalizations {
   /// **'No result found for'**
   String get noResultFoundText;
 
-  /// No description provided for @searchFieldHintTextText.
-  ///
-  /// In en, this message translates to:
-  /// **'Search using HPA & Vehicle no.'**
-  String get searchFieldHintTextText;
-
   /// No description provided for @collectionStatusTextText.
   ///
   /// In en, this message translates to:
   /// **'CollectionStatus'**
   String get collectionStatusTextText;
-
-  /// No description provided for @allocatedAccountSearchResultText1Text.
-  ///
-  /// In en, this message translates to:
-  /// **'results'**
-  String get allocatedAccountSearchResultText1Text;
-
-  /// No description provided for @allocatedAccountSearchResultText2Text.
-  ///
-  /// In en, this message translates to:
-  /// **'found for'**
-  String get allocatedAccountSearchResultText2Text;
 
   /// No description provided for @frequencyTextText.
   ///

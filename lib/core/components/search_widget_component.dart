@@ -84,7 +84,7 @@ class _SearchWidgetState extends State<SearchWidgetComponent> {
                               ],
                               decoration: InputDecoration(
                                   counterText: "",
-                                  hintText: context.allocatedAccountLocalization.searchFieldHintTextText,
+                                  hintText: context.collectionCommonLocalization.searchFieldHintTextText,
                                   border: InputBorder.none),
                             ),
                           ),

@@ -90,4 +90,13 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get logoutText => 'Logout';
+
+  @override
+  String get searchFieldHintTextText => 'Search using HPA & Vehicle no.';
+
+  @override
+  String get allocatedAccountSearchResultText1Text => 'results';
+
+  @override
+  String get allocatedAccountSearchResultText2Text => 'found for';
 }

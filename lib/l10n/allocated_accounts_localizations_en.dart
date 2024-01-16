@@ -551,16 +551,7 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get noResultFoundText => 'No result found for';
 
   @override
-  String get searchFieldHintTextText => 'Search using HPA & Vehicle no.';
-
-  @override
   String get collectionStatusTextText => 'CollectionStatus';
-
-  @override
-  String get allocatedAccountSearchResultText1Text => 'results';
-
-  @override
-  String get allocatedAccountSearchResultText2Text => 'found for';
 
   @override
   String get frequencyTextText => 'Frequency of payments';

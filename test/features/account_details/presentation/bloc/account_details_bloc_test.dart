@@ -431,8 +431,9 @@ void main() {
           accordionType: AccAccordionType.paymentHistory));
       accountDetailsBloc.accountDetailsEntity?.paymentHistoryEntity = null;
       var paymentHistoryEnty = paymentHistoryEntity.copyWith(isLoading: false);
+      UserInfoEntity userInfo = UserInfoEntity(branchCode: "ABH");
       when(() => mockPaymentHistoryRepository
-              .fetchPaymentHistory(hpaNumber: hpaNo))
+              .fetchPaymentHistory(hpaNumber: hpaNo,branchCode: userInfo.branchCode ?? ""))
           .thenAnswer((_) => Future.value(
                 Success(paymentHistoryEnty),
               ));
@@ -460,8 +461,9 @@ void main() {
           accordionIndex: 5,
           accordionType: AccAccordionType.paymentHistory));
       accountDetailsBloc.accountDetailsEntity?.paymentHistoryEntity = null;
+      UserInfoEntity userInfo = UserInfoEntity(branchCode: "ABH");
       when(() => mockPaymentHistoryRepository
-              .fetchPaymentHistory(hpaNumber: hpaNo))
+              .fetchPaymentHistory(hpaNumber: hpaNo,branchCode: userInfo.branchCode ??""))
           .thenAnswer((_) => Future.value(
                 Fail(ErrorResponse("", [""])),
               ));

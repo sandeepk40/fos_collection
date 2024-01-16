@@ -15,10 +15,11 @@ import "column_data_widget.dart";
 
 class PaymentHistoryListItemWidget extends StatefulWidget {
   PaymentHistoryListItemWidget(
-      {super.key, required this.paymentHistoryEntity, required this.itemEntity, required this.showPrintReceipt});
+      {super.key, required this.paymentHistoryEntity, required this.itemEntity, required this.showPrintReceipt, required this.printData}
+      );
   final PaymentHistoryItemEntity itemEntity;
   final bool showPrintReceipt;
-
+  Function(PaymentHistoryItemEntity, PaymentHistoryEntity) printData;
   PaymentHistoryEntity paymentHistoryEntity;
 
   @override
@@ -38,14 +39,7 @@ class _PaymentHistoryListItemWidgetState
     statuses = await permissions.request();
 
     if(statuses.entries.first.value.isGranted == true){
-      try {
-        debugPrint(widget.itemEntity.toString());
-        if(widget.showPrintReceipt) {
-          onPrintReceipt(context);
-        }
-      }catch(e){
-        debugPrint(e.toString());
-      }
+          widget.printData(widget.itemEntity,widget.paymentHistoryEntity);
     }
     return true;
   }
@@ -181,12 +175,6 @@ class _PaymentHistoryListItemWidgetState
         ),
       ),
     );
-  }
-
-  void onPrintReceipt(BuildContext context) {
-    context
-        .read<AccountDetailsBloc>()
-        .onPrintReceipt(widget.paymentHistoryEntity, widget.itemEntity);
   }
 
   void onResendReceipt(BuildContext context) {

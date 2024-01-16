@@ -327,6 +327,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                       ),
                                       GestureDetector(
                                         child: OutlinedTextFieldWidgetV2(
+                                          key: CollectPaymentWidgetKeys.totalOverdueAmount,
                                           labelText: kTotalOverdueAmount,
                                           isMandatory: false,
                                           hintText: "",

@@ -33,6 +33,7 @@ import "package:fos_collection/features/payment/domain/entities/transaction_type
 import "package:fos_collection/features/payment/domain/repositories/payment_repository.dart";
 import "package:fos_collection/features/payment/presentation/bloc/collect_payment_bloc.dart";
 import "package:fos_collection/features/payment/presentation/ui/payment_screen_actions.dart";
+import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
@@ -133,6 +134,13 @@ RecordPtpEntity getRecordPtpEntity(
       openingDPD: "10",
       currentDPD: "20",
       totalOverdue: 200,
+      contactNumberList: [
+        ContactNumberEntity(
+            id: 1,
+            phoneNumber: "1234566789",
+            type: "",
+            isContactNumberValid: true)
+      ],
       riskRatingColor:
           CommonUtils.getRiskType(AllocatedAccountsConstants.kVeryLowRisk)
               .riskTypeColor,
@@ -246,6 +254,18 @@ HttpResponse<RecordPtpResponseModel> recordPtpSuccessResponse = HttpResponse(
   RecordPtpResponseModel.fromJson(recordPtpResponseSuccess),
   Response(requestOptions: RequestOptions()),
 );
+
+class MockSystemStatusManager extends Mock implements SystemStatusManager{
+  @override
+  Future<void> requestAllRestrictions() {
+    return Future.value();
+  }
+
+  @override
+  List<RestrictionType> permanentlyDeniedMandatoryRestrictions() {
+    return [];
+  }
+}
 
 class MockRecordPtpApi extends Mock implements RecordPtpApi {
   @override

@@ -32,7 +32,7 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
   DepositionBloc(
       [DepositionUnBatchedPaymentRepository? depositionUnBatchedPaymentRepo,
       CreatePayInSlipRepository? createPayInSlipRepo,
-      SystemStatusManager? systemStatusManager])
+      SystemStatusManager? systemStatusManagerImp])
       : super(DepositionDataState(key: UniqueKey())) {
     depositionUnBatchedPaymentRepository = depositionUnBatchedPaymentRepo ??
         DepositionRepositoryImpl(
@@ -45,7 +45,7 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
           networkInfo: NetworkConnectivityInfo(),
           createPayInSlipApi: CreatePayInSlipApi(CollectionNetworkClient().dio),
         );
-    this.systemStatusManager = systemStatusManager ??
+    systemStatusManager = systemStatusManagerImp ??
         SystemStatusManagerImpl(
             completeRequestList: [RestrictionType.autoTimeZone],
             mandatoryRequestList: [RestrictionType.autoTimeZone],
@@ -78,7 +78,7 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
           restriction: deniedRestrictions,
           key: UniqueKey()));
     } else {
-     await _confirmDepositionUnBatchedPaymentsEvent(event, emit);
+      await _confirmDepositionUnBatchedPaymentsEvent(event, emit);
     }
   }
 

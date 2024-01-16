@@ -173,7 +173,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
     if (buildQuery.trim().endsWith("OR")) {
       buildQuery = buildQuery.substring(0, buildQuery.length - 3);
     }
-    var valueOfSortBy = query?["sortBy"] as String?;
+    var valueOfSortBy = query?["sortby"] as String?;
     if (valueOfSortBy?.isNotEmpty ?? false) {
       if (buildQuery.isNotEmpty) {
         buildQuery += " AND ${sortBy(valueOfSortBy)}";

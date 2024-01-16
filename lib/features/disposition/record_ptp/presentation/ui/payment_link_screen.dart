@@ -107,11 +107,12 @@ class PaymentLinkScreen extends StatelessWidget {
                 if (state.recordPtpMomAlert != null) {
                   _recordDialogPopup(state.recordPtpMomAlert!, context);
                 }
-                if (state.restriction?.isNotEmpty ?? false) {
+                if (state.restriction != null &&
+                    state.restriction!.isNotEmpty) {
                   List<RestrictionType> restriction = state.restriction!;
-                  UserRestrictionsDialogHelper.showPopUp(buildContext:
-                  context,restrictionType:restriction.first);
-
+                  UserRestrictionsDialogHelper.showPopUp(
+                      buildContext: context,
+                      restrictionType: restriction.first);
                 }
               },
               builder: (context, state) {

@@ -3,6 +3,7 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:network/utils/connectivity_info.dart";
 
+import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../network/network_service.dart";
 import "../../data/datasource/local/notifications_db_datasourse.dart";
@@ -18,13 +19,21 @@ part 'notification_state.dart';
 class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
   late NotificationsRepository repository;
   late NetworkConnectivityInfo networkConnectivityInfo;
+  late NotificationsDbDataSource notificationSource;
+
   List<NotificationEntity> notificationList = [];
   int count =0;
 
-  NotificationBloc({NotificationsRepository? notificationsRepository})
+  NotificationBloc({NotificationsRepository? notificationsRepository, NotificationsDbDataSource? notificationSource})
       : super(NotificationState(notificationList: [])) {
-    repository = notificationsRepository ?? NotificationsRepositoryImpl(notificationsApi: NotificationsApi(CollectionNetworkClient().dio), notificationsDbDataSource: NotificationsDbDataSourceImpl());
+    repository = notificationsRepository ??
+        NotificationsRepositoryImpl(
+            notificationsApi: NotificationsApi(CollectionNetworkClient().dio),
+            notificationsDbDataSource: NotificationsDbDataSourceImpl(
+                buildNumber: databaseSchemaVersion));
     networkConnectivityInfo = NetworkConnectivityInfo();
+    this.notificationSource = notificationSource ??
+        NotificationsDbDataSourceImpl(buildNumber: databaseSchemaVersion);
     on<GetInitialValues>(_getInitialValues);
     on<UpdateReadStatus>(_updateReadStatus);
   }
@@ -33,7 +42,7 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
       GetInitialValues event, Emitter<NotificationState> emit) async {
     await _fetchUserNotification();
     count++;
-    emit(state.copyWith(notificationList: notificationList,isNotificationItemClicked: false,state_key: ValueKey(count), networkStatus: await networkConnectivityInfo.isConnected()));
+    emit(state.copyWith(notificationList: notificationList,errorMessage : notificationList.isEmpty ? kNoNotificationMessage : "",isNotificationItemClicked: false,state_key: ValueKey(count), networkStatus: await networkConnectivityInfo.isConnected()));
   }
 
   Future<void> _updateReadStatus(
@@ -45,16 +54,10 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
   }
 
   Future<void> _fetchUserNotification() async {
-    var notificationSource = NotificationsDbDataSourceImpl();
-    notificationList= notificationSource.fetchReceivedNotifications();
-    if(await networkConnectivityInfo.isConnected() == false){
-    var now = DateTime.now();
-    var lastMidnight = DateTime(now.year, now.month, now.day);
-     notificationList = notificationList.where((element) => element.notificationTimeStamp! > lastMidnight.millisecondsSinceEpoch).toList();
-    }
+    notificationList = await repository.fetchStoredUserNotification();
   }
+
   Future<void> _updateStatusOfNotification(String notificationId) async {
-    var notificationSource = NotificationsDbDataSourceImpl();
     notificationSource.markNotificationsAsRead(notificationId);
   }
 }

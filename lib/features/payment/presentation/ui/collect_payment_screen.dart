@@ -16,6 +16,7 @@ import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:intl/intl.dart";
 import "package:localization/localization.dart";
 import "package:storage/storage_manager.dart";
@@ -29,9 +30,13 @@ import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/utils/common_utils.dart";
 
+import "../../../../core/utils/user_restrictions_dialog_helper.dart";
+import "../../../accounts/account_details/domain/entities/payment_history_entity.dart";
 import "../../../accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../../../common/components/contact_number_list_widget.dart";
+import "../../../common/components/contact_numbers_widget.dart";
 import "../../../common/components/fc_text_field_widget.dart";
+import "../../../disposition/record_ptp/domain/entities/record_ptp_enums.dart";
 import "../../../disposition/record_ptp/presentation/ui/payment_link_screen.dart";
 import "../../../widgets/custom_dialog_box_widget.dart";
 import "../../../widgets/offline_widget.dart";
@@ -225,318 +230,376 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
             )
           ],
         ),
-        body: BlocConsumer<CollectPaymentBloc, CollectPaymentDataState>(
-          listener: (context, state) {
-            if (state.showMessage != null && state.showMessage!.isNotEmpty) {
-              CommonUtils.showSnackBar(state.showMessage.toString(), context);
-            }
-            if (state.succesAlert == true) {
-              _collectPaymentSuccessDialogPopup(
-                  state.paymentEntity?.paymentReceiptNumber ?? "", state);
-            }
-            if (state.showDynamicQrCode == true) {
-              _showDynamicQrCodeBottomSheet(context, state);
-            }
-          },
-          builder: (context, state) {
-            overdueAmountController.text =
-                CommonUtils.computeTotalOverDueAmount(
-                            state.paymentEntity?.recordPtpEntity)
-                        .toString() ??
-                    "0";
-            notesAndCoinsCollectController.text =
-                "${state.paymentEntity?.totalNoteAndCoins ?? 0}";
-            receivedAmountController.text =
-                "${state.paymentEntity?.totalReceivedAmount ?? 0}";
-            transactAmountController.text =
-                "${state.paymentEntity?.totalTransactionAmount ?? 0}";
-            amountToBeReturnedController.text =
-                "${state.paymentEntity?.amountToBeReturned ?? 0}";
-            return Stack(
-              children: [
-                Container(
-                  color: AppColors.primaryBackgroundWhite,
-                  child: Column(
+        body: Column(
+          children: [
+            FutureBuilder<bool>(
+              future: CommonUtils.getNetworkStatus(),
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting ||
+                    snapshot.hasError) {
+                  return const SizedBox();
+                } else {
+                  return snapshot.requireData
+                      ? const SizedBox()
+                      : OfflineWidget(
+                          subTitle: kOfflineSubTitle,
+                          localStorage: Storage.localManager);
+                }
+              },
+            ),
+            Expanded(
+              child: BlocConsumer<CollectPaymentBloc, CollectPaymentDataState>(
+                listener: (context, state) {
+                  if (state.showMessage != null &&
+                      state.showMessage!.isNotEmpty) {
+                    CommonUtils.showSnackBar(
+                        state.showMessage.toString(), context);
+                  }
+                  if (state.succesAlert == true) {
+                    _collectPaymentSuccessDialogPopup(
+                        state.paymentEntity?.paymentReceiptNumber ?? "", state);
+                  }
+                  if (state.showDynamicQrCode == true) {
+                    _showDynamicQrCodeBottomSheet(context, state);
+                  }
+                  if (state.restriction != null && state.restriction!.isNotEmpty) {
+                    List<RestrictionType> restriction = state.restriction!;
+                    UserRestrictionsDialogHelper.showPopUp(
+                        buildContext: context, restrictionType: restriction.first);
+                  }
+                },
+                builder: (context, state) {
+                  overdueAmountController.text =
+                      CommonUtils.computeTotalOverDueAmount(
+                                  state.paymentEntity?.recordPtpEntity)
+                              .toString() ??
+                          "0";
+                  notesAndCoinsCollectController.text =
+                      "${state.paymentEntity?.totalNoteAndCoins ?? 0}";
+                  receivedAmountController.text =
+                      "${state.paymentEntity?.totalReceivedAmount ?? 0}";
+                  transactAmountController.text =
+                      "${state.paymentEntity?.totalTransactionAmount ?? 0}";
+                  amountToBeReturnedController.text =
+                      "${state.paymentEntity?.amountToBeReturned ?? 0}";
+                  return Stack(
                     children: [
-                      FutureBuilder<bool>(
-                        future: CommonUtils.getNetworkStatus(),
-                        builder: (context, snapshot) {
-                          if (snapshot.connectionState ==
-                                  ConnectionState.waiting ||
-                              snapshot.hasError) {
-                            return const SizedBox();
-                          } else {
-                            return snapshot.requireData
-                                ? const SizedBox()
-                                : OfflineWidget(
-                                    subTitle: kOfflineSubTitle,
-                                    localStorage: Storage.localManager);
-                          }
-                        },
-                      ),
-                      Expanded(
-                        flex: 8,
-                        child: SingleChildScrollView(
-                          child: Container(
-                            margin: EdgeInsets.only(
-                              left: Constants.kPadding20,
-                              right: Constants.kPadding20,
-                              top: Constants.kPadding16,
-                              bottom: Constants.kPadding40,
-                            ),
-                            padding: EdgeInsets.symmetric(
-                                vertical: Constants.kPadding12),
-                            decoration: BoxDecoration(
-                              color: AppColors.primaryWhite,
-                              borderRadius: BorderRadius.circular(10),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.grey.withOpacity(0.3),
-                                  blurRadius: 10.0,
-                                ),
-                              ],
-                            ),
-                            child: Wrap(
-                              children: [
-                                SearchWidgetComponent(
-                                  key: ValueKey(kpaymentHpa),
-                                  hpaNumber: state
-                                          .paymentEntity
-                                          ?.recordPtpEntity
-                                          .allocatedAccountEntity
-                                          ?.loanAccountNumber ??
-                                      "",
-                                  isDisableSearch: true,
-                                  label: kHpa,
-                                  isOutLinedSearchBox: true,
-                                ),
-                                GestureDetector(
-                                  child: OutlinedTextFieldWidgetV2(
-                                    labelText: kTotalOverdueAmount,
-                                    isMandatory: false,
-                                    hintText: "",
-                                    prefixText: kRupees,
-                                    textEditingController:
-                                        overdueAmountController,
-                                    inputText:
-                                        CommonUtils.computeTotalOverDueAmount(
-                                                state.paymentEntity
-                                                    ?.recordPtpEntity)
-                                            .toString(),
-                                    readOnly: true,
-                                    editEnabled: false,
-                                    trailingIcon: Icon(
-                                      FOSIcons.info_blue,
-                                      color: AppColors.secondaryBlue,
-                                    ),
+                      Container(
+                        color: AppColors.primaryBackgroundWhite,
+                        child: Column(
+                          children: [
+                            Expanded(
+                              flex: 8,
+                              child: SingleChildScrollView(
+                                child: Container(
+                                  margin: EdgeInsets.only(
+                                    left: Constants.kPadding20,
+                                    right: Constants.kPadding20,
+                                    top: Constants.kPadding16,
+                                    bottom: Constants.kPadding40,
                                   ),
-                                  onTap: () {
-                                    context
-                                        .read<CollectPaymentBloc>()
-                                        .add(PaymentOverDueInfoTappedEvent());
-                                  },
-                                ),
-                                if ((state.showInfoView ?? false) &&
-                                    (state
+                                  padding: EdgeInsets.symmetric(
+                                      vertical: Constants.kPadding12),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.primaryWhite,
+                                    borderRadius: BorderRadius.circular(10),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.grey.withOpacity(0.3),
+                                        blurRadius: 10.0,
+                                      ),
+                                    ],
+                                  ),
+                                  child: Wrap(
+                                    children: [
+                                      SearchWidgetComponent(
+                                        key: ValueKey(kpaymentHpa),
+                                        hpaNumber: state
                                                 .paymentEntity
                                                 ?.recordPtpEntity
                                                 .allocatedAccountEntity
-                                                ?.totalOverdue ??
-                                            0) >
-                                        0) ...[
-                                  OverDueDetailWidget(
-                                      recordPtpEntity:
-                                          state.paymentEntity?.recordPtpEntity),
-                                ],
-                                DropdownWidget(
-                                  dropdownItems: [
-                                    state.paymentEntity?.recordPtpEntity
-                                            .selectSubDispositionEntity?.name ??
-                                        ""
-                                  ],
-                                  selectedItem: state
-                                          .paymentEntity
-                                          ?.recordPtpEntity
-                                          .selectSubDispositionEntity
-                                          ?.name ??
-                                      "",
-                                  labelText: kPaymentMode,
-                                  jsonKey: "FC_PaymentMode",
-                                  isEditable: false,
-                                  isMandatory: true,
-                                  onDropDownSelection: (p0) {},
-                                ),
-                                ContactNumberWidget(state: state),
-                                Padding(
-                                    padding:
-                                        EdgeInsets.all(Constants.kPadding10)),
-                                Padding(
-                                    padding:
-                                        EdgeInsets.all(Constants.kPadding10)),
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: Constants.kPadding16),
-                                  child: Divider(
-                                    thickness: kValueOne,
-                                    color: context
-                                        .getColor(AppColor.primary_light_grey1),
-                                  ),
-                                ),
-                                TransactionWidget(
-                                  subDispostion: state
-                                          .paymentEntity
-                                          ?.recordPtpEntity
-                                          .selectSubDispositionEntity
-                                          ?.name ??
-                                      "",
-                                  accountType: state
-                                          .paymentEntity
-                                          ?.recordPtpEntity
-                                          .allocatedAccountEntity
-                                          ?.accountType ??
-                                      "",
-                                  transactionList:
-                                      state.paymentEntity?.transactionList ??
-                                          [],
-                                  onValueChanged: () {
-                                    context.read<CollectPaymentBloc>().add(
-                                        CollectPaymentFieldChangeEvent(
-                                            selectField: CollectPaymentEnum
-                                                .transactionList));
-                                  },
-                                  onDeletePressed: (value) {
-                                    context.read<CollectPaymentBloc>().add(
-                                        TransactionListEvent(
-                                            isDelete: true, value: value));
-                                    context.read<CollectPaymentBloc>().add(
-                                        CollectPaymentFieldChangeEvent(
-                                            selectField: CollectPaymentEnum
-                                                .transactionList,
-                                            transactionList: state.paymentEntity
-                                                ?.transactionList));
-                                  },
-                                  onAddPressed: (value) {
-                                    context.read<CollectPaymentBloc>().add(
-                                        TransactionListEvent(
-                                            isAdd: true, value: value));
-                                    context
-                                        .read<CollectPaymentBloc>()
-                                        .add(CollectPaymentFieldChangeEvent(
-                                          selectField: CollectPaymentEnum
-                                              .denominationList,
-                                          transactionList: state
-                                              .paymentEntity?.transactionList,
-                                        ));
-                                  },
-                                ),
-                                state.paymentEntity?.recordPtpEntity
-                                            .selectSubDispositionEntity?.name ==
-                                        kDynamicQR
-                                    ? SizedBox()
-                                    : Padding(
-                                        padding: const EdgeInsets.only(
-                                            right: Constants.kPadding16,
-                                            left: Constants.kPadding16),
+                                                ?.loanAccountNumber ??
+                                            "",
+                                        isDisableSearch: true,
+                                        label: kHpa,
+                                        isOutLinedSearchBox: true,
+                                      ),
+                                      GestureDetector(
+                                        child: OutlinedTextFieldWidgetV2(
+                                          labelText: kTotalOverdueAmount,
+                                          isMandatory: false,
+                                          hintText: "",
+                                          prefixText: kRupees,
+                                          textEditingController:
+                                              overdueAmountController,
+                                          inputText: CommonUtils
+                                                  .computeTotalOverDueAmount(
+                                                      state.paymentEntity
+                                                          ?.recordPtpEntity)
+                                              .toString(),
+                                          readOnly: true,
+                                          editEnabled: false,
+                                          trailingIcon: Icon(
+                                            FOSIcons.info_blue,
+                                            color: AppColors.secondaryBlue,
+                                          ),
+                                        ),
+                                        onTap: () {
+                                          context.read<CollectPaymentBloc>().add(
+                                              PaymentOverDueInfoTappedEvent());
+                                        },
+                                      ),
+                                      if ((state.showInfoView ?? false) &&
+                                          (state
+                                                      .paymentEntity
+                                                      ?.recordPtpEntity
+                                                      .allocatedAccountEntity
+                                                      ?.totalOverdue ??
+                                                  0) >
+                                              0) ...[
+                                        OverDueDetailWidget(
+                                            recordPtpEntity: state.paymentEntity
+                                                ?.recordPtpEntity),
+                                      ],
+                                      DropdownWidget(
+                                        dropdownItems: [
+                                          state
+                                                  .paymentEntity
+                                                  ?.recordPtpEntity
+                                                  .selectSubDispositionEntity
+                                                  ?.name ??
+                                              ""
+                                        ],
+                                        selectedItem: state
+                                                .paymentEntity
+                                                ?.recordPtpEntity
+                                                .selectSubDispositionEntity
+                                                ?.name ??
+                                            "",
+                                        labelText: kPaymentMode,
+                                        jsonKey: "FC_PaymentMode",
+                                        isEditable: false,
+                                        isMandatory: true,
+                                        onDropDownSelection: (p0) {},
+                                      ),
+                                      ContactNumbersWidget(
+                                        contactNumberList: state
+                                                .paymentEntity
+                                                ?.recordPtpEntity
+                                                ?.allocatedAccountEntity
+                                                ?.contactNumberList ??
+                                            [],
+                                        contactNumberText: state
+                                            .paymentEntity
+                                            ?.recordPtpEntity
+                                            ?.contactNumberText,
+                                        onSelectedContactNumber:
+                                            (selectedIndex) {
+                                          context
+                                              .read<CollectPaymentBloc>()
+                                              .add(
+                                                CollectPaymentFieldChangeEvent(
+                                                  selectField:
+                                                      CollectPaymentEnum
+                                                          .contact,
+                                                  selectedContactNumberIndex:
+                                                      selectedIndex,
+                                                ),
+                                              );
+                                        },
+                                      ),
+                                      Padding(
+                                          padding: EdgeInsets.all(
+                                              Constants.kPadding10)),
+                                      Padding(
+                                          padding: EdgeInsets.all(
+                                              Constants.kPadding10)),
+                                      Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: Constants.kPadding16),
                                         child: Divider(
                                           thickness: kValueOne,
                                           color: context.getColor(
                                               AppColor.primary_light_grey1),
                                         ),
                                       ),
-                                if (state.paymentEntity?.recordPtpEntity
-                                        .selectSubDispositionEntity?.name
-                                        .contains(kCash) ==
-                                    true) ...{
-                                  PaymentCashWidgets(
-                                      paymentEntity: state.paymentEntity,
-                                      denominationList:
-                                          state.paymentEntity?.denominationList,
-                                      overdueAmountController:
-                                          overdueAmountController,
-                                      notesAndCoinsCollectController:
-                                          notesAndCoinsCollectController,
-                                      receivedAmountController:
-                                          receivedAmountController,
-                                      amountToBeReturnedController:
-                                          amountToBeReturnedController,
-                                      transactAmountController:
-                                          transactAmountController),
-                                } else if (state.paymentEntity?.recordPtpEntity
-                                            .selectSubDispositionEntity?.name
-                                            .contains(kCheque) ==
-                                        true ||
-                                    state.paymentEntity?.recordPtpEntity
-                                            .selectSubDispositionEntity?.name
-                                            .contains(kDD) ==
-                                        true) ...{
-                                  DDChequeInstrumentDetailsWidgets(
-                                    collectPaymentDataState: state,
-                                    subDispositionType: state
-                                            .paymentEntity
-                                            ?.recordPtpEntity
-                                            .selectSubDispositionEntity
-                                            ?.name ??
-                                        "",
-                                    accountHolderNameTextController:
-                                        accountHolderNameTextController,
-                                    accountNumberTextController:
-                                        accountNumberTextController,
-                                    confirmAccountNumberTextController:
-                                        confirmAccountNumberTextController,
-                                    ddChequeNumberTextController:
-                                        ddChequeNumberTextController,
-                                    totalTransactAmountTextController:
-                                        transactAmountController,
-                                    bankNameTextController:
-                                        bankNameTextController,
+                                      TransactionWidget(
+                                        subDispostion: state
+                                                .paymentEntity
+                                                ?.recordPtpEntity
+                                                .selectSubDispositionEntity
+                                                ?.name ??
+                                            "",
+                                        accountType: state
+                                                .paymentEntity
+                                                ?.recordPtpEntity
+                                                .allocatedAccountEntity
+                                                ?.accountType ??
+                                            "",
+                                        transactionList: state.paymentEntity
+                                                ?.transactionList ??
+                                            [],
+                                        onValueChanged: () {
+                                          context.read<CollectPaymentBloc>().add(
+                                              CollectPaymentFieldChangeEvent(
+                                                  selectField:
+                                                      CollectPaymentEnum
+                                                          .transactionList));
+                                        },
+                                        onDeletePressed: (value) {
+                                          context
+                                              .read<CollectPaymentBloc>()
+                                              .add(TransactionListEvent(
+                                                  isDelete: true,
+                                                  value: value));
+                                          context.read<CollectPaymentBloc>().add(
+                                              CollectPaymentFieldChangeEvent(
+                                                  selectField:
+                                                      CollectPaymentEnum
+                                                          .transactionList,
+                                                  transactionList: state
+                                                      .paymentEntity
+                                                      ?.transactionList));
+                                        },
+                                        onAddPressed: (value) {
+                                          context
+                                              .read<CollectPaymentBloc>()
+                                              .add(TransactionListEvent(
+                                                  isAdd: true, value: value));
+                                          context
+                                              .read<CollectPaymentBloc>()
+                                              .add(
+                                                  CollectPaymentFieldChangeEvent(
+                                                selectField: CollectPaymentEnum
+                                                    .denominationList,
+                                                transactionList: state
+                                                    .paymentEntity
+                                                    ?.transactionList,
+                                              ));
+                                        },
+                                      ),
+                                      state
+                                                  .paymentEntity
+                                                  ?.recordPtpEntity
+                                                  .selectSubDispositionEntity
+                                                  ?.name ==
+                                              kDynamicQR
+                                          ? SizedBox()
+                                          : Padding(
+                                              padding: const EdgeInsets.only(
+                                                  right: Constants.kPadding16,
+                                                  left: Constants.kPadding16),
+                                              child: Divider(
+                                                thickness: kValueOne,
+                                                color: context.getColor(AppColor
+                                                    .primary_light_grey1),
+                                              ),
+                                            ),
+                                      if (state.paymentEntity?.recordPtpEntity
+                                              .selectSubDispositionEntity?.name
+                                              .contains(kCash) ==
+                                          true) ...{
+                                        PaymentCashWidgets(
+                                            paymentEntity: state.paymentEntity,
+                                            denominationList: state
+                                                .paymentEntity
+                                                ?.denominationList,
+                                            overdueAmountController:
+                                                overdueAmountController,
+                                            notesAndCoinsCollectController:
+                                                notesAndCoinsCollectController,
+                                            receivedAmountController:
+                                                receivedAmountController,
+                                            amountToBeReturnedController:
+                                                amountToBeReturnedController,
+                                            transactAmountController:
+                                                transactAmountController),
+                                      } else if (state
+                                                  .paymentEntity
+                                                  ?.recordPtpEntity
+                                                  .selectSubDispositionEntity
+                                                  ?.name
+                                                  .contains(kCheque) ==
+                                              true ||
+                                          state
+                                                  .paymentEntity
+                                                  ?.recordPtpEntity
+                                                  .selectSubDispositionEntity
+                                                  ?.name
+                                                  .contains(kDD) ==
+                                              true) ...{
+                                        DDChequeInstrumentDetailsWidgets(
+                                          collectPaymentDataState: state,
+                                          subDispositionType: state
+                                                  .paymentEntity
+                                                  ?.recordPtpEntity
+                                                  .selectSubDispositionEntity
+                                                  ?.name ??
+                                              "",
+                                          accountHolderNameTextController:
+                                              accountHolderNameTextController,
+                                          accountNumberTextController:
+                                              accountNumberTextController,
+                                          confirmAccountNumberTextController:
+                                              confirmAccountNumberTextController,
+                                          ddChequeNumberTextController:
+                                              ddChequeNumberTextController,
+                                          totalTransactAmountTextController:
+                                              transactAmountController,
+                                          bankNameTextController:
+                                              bankNameTextController,
+                                        ),
+                                      }
+                                    ],
                                   ),
-                                }
-                              ],
+                                ),
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(
+                                  left: Constants.kPadding20,
+                                  right: Constants.kPadding20,
+                                  bottom: Constants.kPadding20),
+                              child: BlocBuilder<CollectPaymentBloc,
+                                  CollectPaymentDataState>(
+                                builder: (context, state) {
+                                  bool? isShowSubmit = state.isSubmitEnable;
+                                  return FilledButtonWidget(
+                                    onButtonPress: isShowSubmit == true
+                                        ? () {
+                                            context
+                                                .read<CollectPaymentBloc>()
+                                                .add(
+                                                    SubmitCollectPaymentEvent());
+                                          }
+                                        : null,
+                                    title: kSubmit,
+                                  );
+                                },
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      if (state.showLoader == true) ...[
+                        Container(
+                          key: ValueKey("k_showLoader_ImageViewWidget"),
+                          color: Colors.transparent,
+                          child: Center(
+                            child: ImageViewWidget(
+                              asset: AppAsset.circular_loader,
+                              height: Constants.kSize60,
+                              width: Constants.kSize60,
                             ),
                           ),
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.only(
-                            left: Constants.kPadding20,
-                            right: Constants.kPadding20,
-                            bottom: Constants.kPadding20),
-                        child: BlocBuilder<CollectPaymentBloc,
-                            CollectPaymentDataState>(
-                          builder: (context, state) {
-                            bool? isShowSubmit = state.isSubmitEnable;
-                            return FilledButtonWidget(
-                              onButtonPress: isShowSubmit == true
-                                  ? () {
-                                      context
-                                          .read<CollectPaymentBloc>()
-                                          .add(SubmitCollectPaymentEvent());
-                                    }
-                                  : null,
-                              title: kSubmit,
-                            );
-                          },
-                        ),
-                      ),
+                        )
+                      ],
                     ],
-                  ),
-                ),
-                if (state.showLoader == true) ...[
-                  Container(
-                    key: ValueKey("k_showLoader_ImageViewWidget"),
-                    color: Colors.transparent,
-                    child: Center(
-                      child: ImageViewWidget(
-                        asset: AppAsset.circular_loader,
-                        height: Constants.kSize60,
-                        width: Constants.kSize60,
-                      ),
-                    ),
-                  )
-                ],
-              ],
-            );
-          },
+                  );
+                },
+              ),
+            ),
+          ],
         ));
   }
 }
@@ -796,6 +859,7 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
               subDispositionType.contains(kCheque) ? kChequeNumber : kDDNumber,
           isMandatory: true,
           hintText: "",
+          keyBoardType: TextInputType.number,
           textEditingController: ddChequeNumberTextController,
           inputFormatters: [
             FilteringTextInputFormatter.allow(RegExp(kAlphaNumericRegXText))
@@ -935,71 +999,6 @@ class _OutlinedTextFieldWidgetWithLoaderState
       inputFormatters: [
         FilteringTextInputFormatter.allow(RegExp(kAlphaNumericRegXText))
       ],
-    );
-  }
-}
-
-//TODO - MAHESH/Gurvinder ContactNumberWidget already in Recorod PTP component, use that but first move it component folder
-class ContactNumberWidget extends StatelessWidget {
-  ContactNumberWidget({super.key, required this.state});
-
-  final CollectPaymentDataState state;
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () {
-        _showBottomSheetContact(
-            context,
-            state.paymentEntity?.recordPtpEntity.allocatedAccountEntity
-                    ?.contactNumberList ??
-                []);
-      },
-      child: FcTextField(
-        isMandatory: true,
-        labelText: context.collectionCommonLocalization.selectAContactText,
-        hintText: "",
-        readOnly: true,
-        disabledBackgroundWhite: true,
-        editEnabled: false,
-        textValue: state.paymentEntity?.contactNumber ?? context.collectionCommonLocalization.selectAContactText,
-        trailingIcon: IconButton(
-          icon: Icon(
-            FOSIcons.drop_down_down_arrow,
-            size: Constants.kSize16,
-            color: context.getColor(AppColor.primary_dark_grey),
-            semanticLabel: AllocatedAccountsConstants.kMenuIconLabel,
-          ),
-          onPressed: () {},
-        ),
-      ),
-    );
-  }
-
-  void _showBottomSheetContact(
-      BuildContext buildContext, List<ContactNumberEntity> listContactsEntity) {
-    showModalBottomSheet(
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(Constants.kSize16),
-            topRight: Radius.circular(Constants.kSize16)),
-      ),
-      useSafeArea: true,
-      isScrollControlled: true,
-      context: buildContext,
-      builder: (context) {
-        return ContactNumberListWidget(
-          listContactEntity: listContactsEntity,
-          onTapContactItem: (contactNumberEntity, selectedIndex) {
-            buildContext.read<CollectPaymentBloc>().add(
-                  CollectPaymentFieldChangeEvent(
-                    selectField: CollectPaymentEnum.contact,
-                    contactNumberEntity: contactNumberEntity,
-                  ),
-                );
-          },
-        );
-      },
     );
   }
 }

@@ -1,5 +1,6 @@
 import "package:dls/assets/app_asset.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
+import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
@@ -11,15 +12,16 @@ import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:fos_mobile_common/fos_mobile_common.dart";
 import "../../../../../core/components/search_widget_component.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/common_utils.dart";
+import "../../../../collection_dashboard/presentation/bloc/collection_dashboard_bloc.dart";
+import "../../../../../core/utils/user_restrictions_dialog_helper.dart";
 import "../../../../common/soa/component/bloc/soa_bloc.dart";
-import "../../../../deposition/unbatched_deposition/presentation/bloc/deposition_bloc.dart";
-import "../../../../deposition/unbatched_deposition/presentation/ui/unbatched_deposition_screen.dart";
 import "../../../../payment/presentation/bloc/collect_payment_bloc.dart";
 import "../../../../payment/presentation/ui/collect_payment_screen.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
@@ -121,12 +123,17 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
               ),
             );
           }
+          if (state.restriction != null && state.restriction!.isNotEmpty) {
+            List<RestrictionType> restriction = state.restriction!;
+            UserRestrictionsDialogHelper.showPopUp(buildContext:
+            context,restrictionType:restriction.first);
+          }
           if (state.isUnDepositedPayments == true &&
               state.unDepositedPaymentsErrMsg != null &&
               state.unDepositedPaymentsErrMsg!.isNotEmpty) {
             showDialog(
               context: collectionGlobalNavigatorKey.currentContext!,
-              barrierDismissible: true, //TODO: change it to false
+              barrierDismissible: true,
               builder: (context) {
                 return CustomDialogBoxWidget(
                   title: kDepositRestrictMsg,
@@ -138,15 +145,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                   },
                   onPrimaryButtonClick: () {
                     Navigator.pop(context);
-                    //TODO: ask about bottom navigation
-                    collectionGlobalNavigatorKey.currentState
-                        ?.push(MaterialPageRoute(builder: (context) {
-                      return BlocProvider(
-                        create: (context) => DepositionBloc()
-                          ..add(GetDepositionUnBatchedPaymentsEvent()),
-                        child: UnBatchedDepositionScreen(),
-                      );
-                    }));
+                    _navigateToDeposition();
                   },
                   subTitle: RichText(
                     textAlign: TextAlign.center,
@@ -338,9 +337,8 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                         }
                                         break;
                                       default:
-                                        context
-                                            .read<RecordPtpBloc>()
-                                            .add(RecordPtpFieldSubmitEvent());
+                                        context.read<RecordPtpBloc>().add(
+                                            RecordPtpFieldSubmitEvent());
                                         break;
                                     }
                                   }
@@ -437,5 +435,23 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
       },
       barrierDismissible: false,
     );
+  }
+
+  void _navigateToDeposition() {
+    collectionGlobalNavigatorKey.currentState
+        ?.popUntil((route) => route.isFirst);
+    if (homeNavigatorKey.currentContext != null) {
+      homeNavigatorKey.currentContext
+          ?.read<CollectionDashboardBloc>()
+          .add(TabChangeEvent(tabIndex: 3));
+    } else if (dispositionNavigatorKey.currentContext != null) {
+      dispositionNavigatorKey.currentContext
+          ?.read<CollectionDashboardBloc>()
+          .add(TabChangeEvent(tabIndex: 3));
+    } else if (paymentNavigatorKey.currentContext != null) {
+      paymentNavigatorKey.currentContext
+          ?.read<CollectionDashboardBloc>()
+          .add(TabChangeEvent(tabIndex: 3));
+    }
   }
 }

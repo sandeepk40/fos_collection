@@ -11,6 +11,7 @@ import 'package:fos_collection/core/utils/file_handler/file_handler.dart';
 import "package:fos_collection/features/accounts/account_details/data/datasource/remote/account_details_api.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
 import "package:fos_collection/features/common/components/contact_number_list_widget.dart";
+import "package:fos_collection/features/common/components/contact_numbers_widget.dart";
 import "package:fos_collection/features/data_sync/inbound/data/datasource/ptp_mom_master_data_db_source_impl.dart";
 import "package:fos_collection/features/data_sync/inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
@@ -272,8 +273,8 @@ void main() {
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
     expect(find.byType(DenominationWidget), findsOneWidget);
-    expect(find.byType(ContactNumberWidget), findsOneWidget);
-    await tester.tap(find.byType(ContactNumberWidget, skipOffstage: false));
+    expect(find.byType(ContactNumbersWidget), findsOneWidget);
+    await tester.tap(find.byType(ContactNumbersWidget, skipOffstage: false));
     await tester.pumpAndSettle();
     expect(find.byType(ContactNumberListWidget), findsOneWidget);
     await tester.tap(find.byType(FcContactDetailsWidget, skipOffstage: false));
@@ -324,10 +325,10 @@ void main() {
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
-    expect(find.byType(ContactNumberWidget), findsOneWidget);
+    expect(find.byType(ContactNumbersWidget), findsOneWidget);
 
     //tap contactNumber Input widget to select contact.
-    await tester.tap(find.byType(ContactNumberWidget, skipOffstage: false));
+    await tester.tap(find.byType(ContactNumbersWidget, skipOffstage: false));
     await tester.pumpAndSettle();
     expect(find.byType(ContactNumberListWidget), findsOneWidget);
     await tester.pumpAndSettle();

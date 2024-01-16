@@ -68,7 +68,6 @@ void main() {
         paymentHistoryRepositoryImpl = PaymentHistoryRepositoryImpl(
             networkInfo: mockNetworkConnectivityInfo,
             paymentHistoryApi: mockPaymentHistoryApi,
-            userInfoRepository: mockUserInfoRepository,
             accountListingDbDataSource: mockAllocatedAccountsDbDataSource)
       });
 

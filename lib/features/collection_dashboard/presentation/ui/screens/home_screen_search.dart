@@ -11,7 +11,6 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
 import "../../../../../core/components/search_widget.dart";
-import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/common_utils.dart";
@@ -19,9 +18,6 @@ import "../../../../accounts/account_details/presentation/ui/accounts_details_sc
 import "../../../../accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/components/allocated_account_card.dart";
 import "../../../../common/account/domain/entities/allocated_account_entity.dart";
-import "../../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
-import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
-import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../bloc/home/home_screen_bloc.dart";
 import "home_screen_search_actions.dart";
@@ -95,13 +91,17 @@ class HomeScreenSearch extends StatelessWidget {
                       child: Text.rich(
                         TextSpan(
                           text:
-                              "${state.listAccounts.length} ${context.allocatedAccountLocalization.allocatedAccountSearchResultText1Text}",
-                          style: Theme.of(context).textTheme.bodyLarge,
+                              "${state.listAccounts.length} ${context.allocatedAccountLocalization.allocatedAccountSearchResultText1Text} ",
+                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
                           children: <InlineSpan>[
                             TextSpan(
                               text:
-                                  "${context.allocatedAccountLocalization.allocatedAccountSearchResultText2Text} ${state.searchText}",
-                              style: Theme.of(context).textTheme.bodyLarge,
+                                  "${context.allocatedAccountLocalization.allocatedAccountSearchResultText2Text} ",
+                              style: Theme.of(context).textTheme.bodyMedium,
+                            ), TextSpan(
+                              text:
+                                  "\'${state.searchText}\'",
+                              style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
                             ),
                           ],
                         ),

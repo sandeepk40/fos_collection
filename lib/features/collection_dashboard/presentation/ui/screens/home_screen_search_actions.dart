@@ -22,7 +22,7 @@ class HomeScreenSearchActions {
 
   Future<void> onRecordPTPAndMOMButtonTap(
       BuildContext context, String? hpaNumber) async {
-    collectionGlobalNavigatorKey.currentState?.pop(context);
+    Navigator.pop(context);
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {
       return BlocProvider(
@@ -36,7 +36,7 @@ class HomeScreenSearchActions {
 
   Future<void> onPaymentButtonTap(
       BuildContext context, String? hpaNumber) async {
-    collectionGlobalNavigatorKey.currentState?.pop(context);
+    Navigator.pop(context);
     collectionGlobalNavigatorKey.currentState?.push(
       MaterialPageRoute(
         builder: (context) {

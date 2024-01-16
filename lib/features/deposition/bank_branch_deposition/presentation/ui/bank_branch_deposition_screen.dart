@@ -2,8 +2,10 @@
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
+import "package:fos_mobile_common/fos_mobile_common.dart";
 import "../../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../core/utils/user_restrictions_dialog_helper.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_colors.dart";
@@ -154,6 +156,11 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                 },
                 barrierDismissible: true,
               );
+            } else if (state.depositionState ==
+                BankBranchDepositionStateStatus.permissionCheck && state.restriction != null && state.restriction!.isNotEmpty) {
+              List<RestrictionType> restriction = state.restriction!;
+              UserRestrictionsDialogHelper.showPopUp(buildContext:
+              context,restrictionType:restriction.first);
             }
           },
           builder: (context, state) {
@@ -371,9 +378,8 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                           onButtonPress: state.isSubmitEnable ?? false
                               ? () {
                                   FocusManager.instance.primaryFocus?.unfocus();
-                                  BlocProvider.of<BankBranchDepositionBloc>(
-                                          context)
-                                      .add(SubmitBankBranchDepositionEvent());
+                                  context.read<BankBranchDepositionBloc>().add(
+                                      SubmitBankBranchDepositionEvent());
                                 }
                               : null,
                           title: kSubmit,

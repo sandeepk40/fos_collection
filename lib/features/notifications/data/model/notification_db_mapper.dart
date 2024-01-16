@@ -2,13 +2,14 @@ import "dart:collection";
 
 import "package:realm/realm.dart";
 
-import "notifications_db.dart";
+import "collections_notifications_db.dart";
+import "collections_notifications_db.dart";
 import "notifications_response_model.dart";
 
 class NotificationDbMapper {
-  List<NotificationsDB> transformNotifications(
+  List<CollectionsNotificationsDB> transformNotifications(
       List<NotificationsData> receivedNotifications) {
-    List<NotificationsDB> notificationDBDataList = [];
+    List<CollectionsNotificationsDB> notificationDBDataList = [];
     List<String?>? notificationCategories = receivedNotifications
         .map((notification) => notification.notificationsType)
         .toSet()
@@ -35,26 +36,26 @@ class NotificationDbMapper {
       for (var key in map.keys) {
         var element = map[key];
         if (element != null) {
-          notificationDBDataList.add(NotificationsDB(ObjectId().toString(),
+          notificationDBDataList.add(
+              CollectionsNotificationsDB(ObjectId().toString(),
+              notificationTime: _getMostUpdatedNotificationTime(),
               notificationType: key,
-              notificationTime: _getMostUpdatedNotificationTime(element),
-              isNotificationRead: false,
-              notifications: _getLoanAccounts(element)));
+              loanAccounts: _getLoanAccounts(element) ?? [],
+              isNotificationRead: false
+             ));
         }
       }
     }
     return notificationDBDataList;
   }
 
-  int? _getMostUpdatedNotificationTime(
-      List<NotificationsListData> notificationsData) {
-    return notificationsData.first.notificationDateEpoch;
+  DateTime _getMostUpdatedNotificationTime() {
+    DateTime currentDate = DateTime.now().toLocal();
+    currentDate = DateTime(currentDate.year, currentDate.month, currentDate.day, currentDate.hour, currentDate.minute);
+    return currentDate;
   }
 
-  Iterable<NotificationDetailDB> _getLoanAccounts(
-      List<NotificationsListData> notificationsData) {
-    return notificationsData.map((data) => NotificationDetailDB(
-        data.notificationId ?? -1, data.loanAccountNumber ?? "",
-        notificationTime: data.notificationDateEpoch));
+  Iterable<String?>? _getLoanAccounts(List<NotificationsListData> notificationsData) {
+    return notificationsData.map((data) => data.loanAccountNumber);
   }
 }

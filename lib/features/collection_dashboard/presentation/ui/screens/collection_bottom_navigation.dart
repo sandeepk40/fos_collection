@@ -59,7 +59,12 @@ class _CollectionBottomNavigationViewState
     screenSizeWidth = MediaQuery.of(context).size.width;
     _getBottomListItems(context);
     return BlocConsumer<CollectionDashboardBloc, CollectionDashboardDataState>(
-      listener: (context, state) {},
+      listener: (context, state) {
+        if (state.tabIndex == 3) {
+          _currentPageNotifier.value = state.tabIndex;
+          _tabController.animateTo(state.tabIndex);
+        }
+      },
       builder: (context, state) {
         return Stack(
           children: [
@@ -123,7 +128,7 @@ class _CollectionBottomNavigationViewState
 
                             if (index == 4) {
                               showMoreUtilities();
-                            }else{
+                            } else {
                               sheetController?.close();
                             }
 

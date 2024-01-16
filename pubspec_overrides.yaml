@@ -18,6 +18,7 @@ dependency_overrides:
     path: ../packages/fnc
   logger:
     path: ../packages/logger
-
+  fos_mobile_common:
+    path: ../packages/fos_mobile_common
 
 

@@ -183,6 +183,8 @@ const String kCustomerNotAvailableAddress =
 const String kCustomerOutOFStation = "Customer is out of station";
 const String kCustomerNotTrackableAndVehicleTraceable =
     "Customer not trackable and vehicle traceable";
+const String kCustomerNotTraceableAndVehicleTraceable =
+    "Customer not traceable and vehicle traceable";
 const String kDoorLocked = "Door locked";
 const String kAmountCanNotBeMoreThanOverdue =
     "PTP amt. cannot be more than overdue amt.";
@@ -417,6 +419,8 @@ const String frequencyText = "Frequency of payments";
 const String lastThreeMonthNoMovementText = "Last 3 months no movement";
 const String noInternetConnection = "No Internet Connection";
 const String kPtpFailure = "PTP Failure.";
+const String kPtpSubmitFailureMessage =
+    "Disposition could not be registered successfully. Please retry after some time or contact helpdesk.";
 const String kPtpRecordedSuccessfully = "PTP recorded successfully.";
 const String kConfigCollectionsDataStorageFailure =
     "Config CollectionsData Storage Failure";
@@ -623,3 +627,14 @@ const String kTransactionDetails = "TRANSACTION DETAILS";
 const String kCustExecutiveSign = "Customer Sign                Executive Sign";
 const String kSubHead =
     "First Floor,Sri Das Foundation Building S 20/51 -5 & Sb 20/52-4 , CANTT, MALL RTT MALL ROAD, Above Ubi Bank, VARANASI M ";
+const String kDuplicateAccount = " DUPLICATE - ACCOUNT";
+const String kReceiptRegular = "RECEIPT (Regular)";
+const String kQrCodeUrl = "https://do_qr_uat.mahindrafs.com:8081/UI/ValidateQR.aspx?Flag=RT&QRCode=<key>";
+const String kAutoTimeZoneError =
+    "Please enable automatic date and time to continue using the app";
+const String kGpsError = "Please enable GPS to continue using the app";
+const String kAirplaneError =
+    "Please connect to mobile data to continue using the app";
+const String kNetworkError =
+    "Please connect to mobile data to continue using the app";
+const String kSetting = "Setting";

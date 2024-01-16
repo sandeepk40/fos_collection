@@ -13,11 +13,15 @@ import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";
+import "../../../../../core/utils/user_restrictions_dialog_helper.dart";
 import "../../../../accounts/allocated_accounts/allocated_accounts_constants.dart";
+import "../../../../common/components/contact_numbers_widget.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/offline_widget.dart";
+import "../../domain/entities/record_ptp_enums.dart";
 import "components/mode_of_contact_widget.dart";
 import "package:localization/localization.dart";
 import "../../../../../core/components/search_widget_component.dart";
@@ -81,182 +85,217 @@ class PaymentLinkScreen extends StatelessWidget {
               }),
         ],
       ),
-      body: BlocConsumer<PaymentLinkBloc, PaymentLinkDataState>(
-        listener: (context, state) {
-          if (state.recordPtpMomAlert != null) {
-            _recordDialogPopup(state.recordPtpMomAlert!, context);
-          }
-        },
-        builder: (context, state) {
-          overdueAmountController.text =
-              CommonUtils.computeTotalOverDueAmount(state.recordPtpEntity)
-                  .toString();
-          return Container(
-            color: AppColors.primaryBackgroundWhite,
-            child: Stack(
-              children: [
-                Column(
-                  children: [
-                    FutureBuilder<bool>(
-                      future: CommonUtils.getNetworkStatus(),
-                      builder: (context, snapshot) {
-                        if (snapshot.connectionState ==
-                                ConnectionState.waiting ||
-                            snapshot.hasError) {
-                          return const SizedBox();
-                        } else {
-                          return snapshot.requireData
-                              ? const SizedBox()
-                              : OfflineWidget(
-                                  subTitle: kOfflineSubTitle,
-                                  localStorage: Storage.localManager);
-                        }
-                      },
-                    ),
-                    Expanded(
-                      child: SingleChildScrollView(
-                        child: Container(
-                          margin: EdgeInsets.only(
-                            left: Constants.kPadding20,
-                            right: Constants.kPadding20,
-                            top: Constants.kPadding16,
-                            bottom: Constants.kPadding40,
-                          ),
-                          padding: EdgeInsets.symmetric(
-                              vertical: Constants.kPadding12),
-                          decoration: BoxDecoration(
-                            color: AppColors.primaryWhite,
-                            borderRadius: BorderRadius.circular(
-                                Constants.kBorderRadius10),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.grey.withOpacity(0.3),
-                                blurRadius: Constants.kBorderRadius10,
-                              ),
-                            ],
-                          ),
-                          child: Wrap(
-                            children: [
-                              SearchWidgetComponent(
-                                key: ValueKey(kpaymentHpa),
-                                hpaNumber: state
-                                        .recordPtpEntity
-                                        ?.allocatedAccountEntity
-                                        ?.loanAccountNumber ??
-                                    "",
-                                isDisableSearch: true,
-                                label: kHpa,
-                                isOutLinedSearchBox: true,
-                              ),
-                              GestureDetector(
-                                child: OutlinedTextFieldWidgetV2(
-                                  labelText: kTotalOverdueAmount,
-                                  hintText: "",
-                                  textEditingController:
-                                      overdueAmountController,
-                                  inputText:
-                                      CommonUtils.computeTotalOverDueAmount(
-                                              state.recordPtpEntity)
-                                          .toString(),
-                                  readOnly: true,
-                                  editEnabled: false,
-                                  trailingIcon: Icon(
-                                    FOSIcons.info_blue,
-                                    color: AppColors.secondaryBlue,
-                                  ),
+      body: Column(
+        children: [
+          FutureBuilder<bool>(
+            future: CommonUtils.getNetworkStatus(),
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.waiting ||
+                  snapshot.hasError) {
+                return const SizedBox();
+              } else {
+                return snapshot.requireData
+                    ? const SizedBox()
+                    : OfflineWidget(
+                        subTitle: kOfflineSubTitle,
+                        localStorage: Storage.localManager);
+              }
+            },
+          ),
+          Expanded(
+            child: BlocConsumer<PaymentLinkBloc, PaymentLinkDataState>(
+              listener: (context, state) {
+                if (state.recordPtpMomAlert != null) {
+                  _recordDialogPopup(state.recordPtpMomAlert!, context);
+                }
+                if (state.restriction?.isNotEmpty ?? false) {
+                  List<RestrictionType> restriction = state.restriction!;
+                  UserRestrictionsDialogHelper.showPopUp(buildContext:
+                  context,restrictionType:restriction.first);
+
+                }
+              },
+              builder: (context, state) {
+                overdueAmountController.text =
+                    CommonUtils.computeTotalOverDueAmount(state.recordPtpEntity)
+                        .toString();
+                return Container(
+                  color: AppColors.primaryBackgroundWhite,
+                  child: Stack(
+                    children: [
+                      Column(
+                        children: [
+                          Expanded(
+                            child: SingleChildScrollView(
+                              child: Container(
+                                margin: EdgeInsets.only(
+                                  left: Constants.kPadding20,
+                                  right: Constants.kPadding20,
+                                  top: Constants.kPadding16,
+                                  bottom: Constants.kPadding40,
                                 ),
-                                onTap: () {
-                                  context
-                                      .read<PaymentLinkBloc>()
-                                      .add(PaymentLinkOverDueInfoTappedEvent());
-                                },
-                              ),
-                              if ((state.showInfoView ?? false) &&
-                                  (state.recordPtpEntity?.allocatedAccountEntity
-                                              ?.totalOverdue ??
-                                          0) >
-                                      0) ...[
-                                OverDueDetailWidget(
-                                    recordPtpEntity: state.recordPtpEntity),
-                              ],
-                              Padding(
-                                padding: const EdgeInsets.only(
-                                    top: Constants.kPadding20),
-                                child: ModeOfContactWidget(
-                                  isEnabled: false,
-                                  key: ValueKey(state
-                                      .recordPtpEntity?.selectModeOfContact),
-                                  title: kModeOfContact,
-                                  isMandatory: true,
-                                  titleTextStyle: AppFonts.georamaRegular14,
-                                  radioOptions:
-                                      state.recordPtpEntity?.modeOfContact,
-                                  selectedOption: state
-                                      .recordPtpEntity?.selectModeOfContact,
-                                  onSelected: (selectedValue) {},
+                                padding: EdgeInsets.symmetric(
+                                    vertical: Constants.kPadding12),
+                                decoration: BoxDecoration(
+                                  color: AppColors.primaryWhite,
+                                  borderRadius: BorderRadius.circular(
+                                      Constants.kBorderRadius10),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.grey.withOpacity(0.3),
+                                      blurRadius: Constants.kBorderRadius10,
+                                    ),
+                                  ],
+                                ),
+                                child: Wrap(
+                                  children: [
+                                    SearchWidgetComponent(
+                                      key: ValueKey(kpaymentHpa),
+                                      hpaNumber: state
+                                              .recordPtpEntity
+                                              ?.allocatedAccountEntity
+                                              ?.loanAccountNumber ??
+                                          "",
+                                      isDisableSearch: true,
+                                      label: kHpa,
+                                      isOutLinedSearchBox: true,
+                                    ),
+                                    GestureDetector(
+                                      child: OutlinedTextFieldWidgetV2(
+                                        labelText: kTotalOverdueAmount,
+                                        hintText: "",
+                                        textEditingController:
+                                            overdueAmountController,
+                                        inputText: CommonUtils
+                                                .computeTotalOverDueAmount(
+                                                    state.recordPtpEntity)
+                                            .toString(),
+                                        readOnly: true,
+                                        editEnabled: false,
+                                        trailingIcon: Icon(
+                                          FOSIcons.info_blue,
+                                          color: AppColors.secondaryBlue,
+                                        ),
+                                      ),
+                                      onTap: () {
+                                        context.read<PaymentLinkBloc>().add(
+                                            PaymentLinkOverDueInfoTappedEvent());
+                                      },
+                                    ),
+                                    if ((state.showInfoView ?? false) &&
+                                        (state
+                                                    .recordPtpEntity
+                                                    ?.allocatedAccountEntity
+                                                    ?.totalOverdue ??
+                                                0) >
+                                            0) ...[
+                                      OverDueDetailWidget(
+                                          recordPtpEntity:
+                                              state.recordPtpEntity),
+                                    ],
+                                    Padding(
+                                      padding: const EdgeInsets.only(
+                                          top: Constants.kPadding20),
+                                      child: ModeOfContactWidget(
+                                        isEnabled: false,
+                                        key: ValueKey(state.recordPtpEntity
+                                            ?.selectModeOfContact),
+                                        title: kModeOfContact,
+                                        isMandatory: true,
+                                        titleTextStyle:
+                                            AppFonts.georamaRegular14,
+                                        radioOptions: state
+                                            .recordPtpEntity?.modeOfContact,
+                                        selectedOption: state.recordPtpEntity
+                                            ?.selectModeOfContact,
+                                        onSelected: (selectedValue) {},
+                                      ),
+                                    ),
+                                    DropdownWidget(
+                                      dropdownItems: [
+                                        state
+                                                .recordPtpEntity
+                                                ?.selectSubDispositionEntity
+                                                ?.name ??
+                                            ""
+                                      ],
+                                      selectedItem: state
+                                              .recordPtpEntity
+                                              ?.selectSubDispositionEntity
+                                              ?.name ??
+                                          "",
+                                      labelText: kPaymentMode,
+                                      jsonKey: "FC_PaymentMode",
+                                      isEditable: false,
+                                      isMandatory: true,
+                                      onDropDownSelection: (value) {},
+                                    ),
+                                    ContactNumbersWidget(
+                                      contactNumberList: state
+                                              .recordPtpEntity
+                                              ?.allocatedAccountEntity
+                                              ?.contactNumberList ??
+                                          [],
+                                      contactNumberText: state
+                                          .recordPtpEntity?.contactNumberText,
+                                      onSelectedContactNumber: (selectedIndex) {
+                                        context.read<PaymentLinkBloc>().add(
+                                              PaymentLinkFieldChangeEvent(
+                                                selectedContactNumberIndex:
+                                                    selectedIndex,
+                                              ),
+                                            );
+                                      },
+                                    ),
+                                  ],
                                 ),
                               ),
-                              DropdownWidget(
-                                dropdownItems: [
-                                  state.recordPtpEntity
-                                          ?.selectSubDispositionEntity?.name ??
-                                      ""
-                                ],
-                                selectedItem: state.recordPtpEntity
-                                        ?.selectSubDispositionEntity?.name ??
-                                    "",
-                                labelText: kPaymentMode,
-                                jsonKey: "FC_PaymentMode",
-                                isEditable: false,
-                                isMandatory: true,
-                                onDropDownSelection: (value) {},
-                              ),
-                              MobileNumberWidget(state: state),
-                            ],
+                            ),
                           ),
-                        ),
+                          Padding(
+                            padding: const EdgeInsets.only(
+                                left: Constants.kPadding20,
+                                right: Constants.kPadding20,
+                                bottom: Constants.kPadding20),
+                            child: BlocBuilder<PaymentLinkBloc,
+                                PaymentLinkDataState>(
+                              builder: (context, state) {
+                                bool? isShowSubmit = state.isSubmitEnable;
+                                return FilledButtonWidget(
+                                  onButtonPress: isShowSubmit == true
+                                      ? () {
+                                          context
+                                              .read<PaymentLinkBloc>()
+                                              .add(PaymentLinkSubmitEvent());
+                                        }
+                                      : null,
+                                  title: kSubmit,
+                                );
+                              },
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.only(
-                          left: Constants.kPadding20,
-                          right: Constants.kPadding20,
-                          bottom: Constants.kPadding20),
-                      child: BlocBuilder<PaymentLinkBloc, PaymentLinkDataState>(
-                        builder: (context, state) {
-                          bool? isShowSubmit = state.isSubmitEnable;
-                          return FilledButtonWidget(
-                            onButtonPress: isShowSubmit == true
-                                ? () {
-                                    context
-                                        .read<PaymentLinkBloc>()
-                                        .add(PaymentLinkSubmitEvent());
-                                  }
-                                : null,
-                            title: kSubmit,
-                          );
-                        },
-                      ),
-                    ),
-                  ],
-                ),
-                if (state.showLoader == true) ...[
-                  Container(
-                    key: ValueKey("k_showLoader_ImageViewWidget"),
-                    color: Colors.transparent,
-                    child: Center(
-                      child: ImageViewWidget(
-                        asset: AppAsset.circular_loader,
-                        height: Constants.kSize60,
-                        width: Constants.kSize60,
-                      ),
-                    ),
-                  )
-                ],
-              ],
+                      if (state.showLoader == true) ...[
+                        Container(
+                          key: ValueKey("k_showLoader_ImageViewWidget"),
+                          color: Colors.transparent,
+                          child: Center(
+                            child: ImageViewWidget(
+                              asset: AppAsset.circular_loader,
+                              height: Constants.kSize60,
+                              width: Constants.kSize60,
+                            ),
+                          ),
+                        )
+                      ],
+                    ],
+                  ),
+                );
+              },
             ),
-          );
-        },
+          ),
+        ],
       ),
     );
   }
@@ -427,68 +466,6 @@ class OverDueDetailKeyValueWidget extends StatelessWidget {
               AppFonts.georamaRegular12.copyWith(fontWeight: FontWeight.w700),
         )
       ],
-    );
-  }
-}
-
-class MobileNumberWidget extends StatelessWidget {
-  MobileNumberWidget({super.key, required this.state});
-
-  final PaymentLinkDataState state;
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () {
-        _showBottomSheetContact(context,
-            state.recordPtpEntity?.allocatedAccountEntity?.contactNumberList);
-      },
-      child: FcTextField(
-        isMandatory: true,
-        labelText: kChooseContactNumber,
-        hintText: "",
-        readOnly: true,
-        disabledBackgroundWhite: true,
-        editEnabled: false,
-        textValue: state.recordPtpEntity?.selectContactEntity?.phoneNumber
-                .toString() ??
-            "",
-        trailingIcon: IconButton(
-          icon: Icon(
-            FOSIcons.drop_down_down_arrow,
-            size: Constants.kSize16,
-            color: context.getColor(AppColor.primary_dark_grey),
-            semanticLabel: AllocatedAccountsConstants.kMenuIconLabel,
-          ),
-          onPressed: () {},
-        ),
-      ),
-    );
-  }
-
-  void _showBottomSheetContact(BuildContext buildContext,
-      List<ContactNumberEntity>? listContactsEntity) {
-    showModalBottomSheet(
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(Constants.kSize16),
-            topRight: Radius.circular(Constants.kSize16)),
-      ),
-      useSafeArea: true,
-      isScrollControlled: true,
-      context: buildContext,
-      builder: (context) {
-        return ContactNumberListWidget(
-          listContactEntity: listContactsEntity ?? [],
-          onTapContactItem: (contactNumberEntity, selectedIndex) {
-            buildContext.read<PaymentLinkBloc>().add(
-                  PaymentLinkFieldChangeEvent(
-                    selectContactEntity: contactNumberEntity,
-                  ),
-                );
-          },
-        );
-      },
     );
   }
 }

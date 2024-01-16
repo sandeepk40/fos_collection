@@ -19,13 +19,21 @@ part 'notification_state.dart';
 class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
   late NotificationsRepository repository;
   late NetworkConnectivityInfo networkConnectivityInfo;
+  late NotificationsDbDataSource notificationSource;
+
   List<NotificationEntity> notificationList = [];
   int count =0;
 
-  NotificationBloc({NotificationsRepository? notificationsRepository})
+  NotificationBloc({NotificationsRepository? notificationsRepository, NotificationsDbDataSource? notificationSource})
       : super(NotificationState(notificationList: [])) {
-    repository = notificationsRepository ?? NotificationsRepositoryImpl(notificationsApi: NotificationsApi(CollectionNetworkClient().dio), notificationsDbDataSource: NotificationsDbDataSourceImpl());
+    repository = notificationsRepository ??
+        NotificationsRepositoryImpl(
+            notificationsApi: NotificationsApi(CollectionNetworkClient().dio),
+            notificationsDbDataSource: NotificationsDbDataSourceImpl(
+                buildNumber: databaseSchemaVersion));
     networkConnectivityInfo = NetworkConnectivityInfo();
+    this.notificationSource = notificationSource ??
+        NotificationsDbDataSourceImpl(buildNumber: databaseSchemaVersion);
     on<GetInitialValues>(_getInitialValues);
     on<UpdateReadStatus>(_updateReadStatus);
   }
@@ -46,17 +54,10 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
   }
 
   Future<void> _fetchUserNotification() async {
-    var notificationSource = NotificationsDbDataSourceImpl();
-    bool isNetworkConnected =await networkConnectivityInfo.isConnected();
-    int notificationDays = kNotificationThresholdPeriod;
-    if(!isNetworkConnected){
-      notificationDays = kNotificationThresholdPeriodOffline;
-    }
-    notificationList= notificationSource.fetchReceivedNotifications(notificationDays);
+    notificationList = await repository.fetchStoredUserNotification();
   }
 
   Future<void> _updateStatusOfNotification(String notificationId) async {
-    var notificationSource = NotificationsDbDataSourceImpl();
     notificationSource.markNotificationsAsRead(notificationId);
   }
 }

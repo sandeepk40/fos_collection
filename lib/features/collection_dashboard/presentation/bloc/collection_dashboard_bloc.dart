@@ -4,6 +4,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";
 
+import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../data_sync/inbound/data/datasource/ptp_mom_master_data_db_source_impl.dart";
 import "../../../data_sync/inbound/data/repository_impl/allocated_accountsync_manager_impl.dart";
@@ -44,7 +45,8 @@ class CollectionDashboardBloc
             dataSource: PTPMOMMasterDataDBSourceImpl());
     this.notificationsRepository = notificationsRepository ??
         NotificationsRepositoryImpl(
-            notificationsDbDataSource: NotificationsDbDataSourceImpl());
+            notificationsDbDataSource: NotificationsDbDataSourceImpl(
+                buildNumber: databaseSchemaVersion));
     on<TabChangeEvent>((event, emit) async {
       emit(state.copyWith(
           tabIndex: event.tabIndex,

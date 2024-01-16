@@ -4,6 +4,7 @@ enum BankBranchDepositionStateStatus {
   initial,
   loading,
   submitDepositionSuccess,
+  permissionCheck,
   loaded,
   failure,
 }
@@ -14,22 +15,23 @@ class BankBranchDepositionState extends Equatable {
   final BankBranchDepositionEntity? bankBranchDepositionEntity;
   bool? isSubmitEnable;
   String? errorMessage;
+  final List<RestrictionType>? restriction;
 
-  BankBranchDepositionState copyWith({
-    Key? key,
-    final BankBranchDepositionStateStatus? depositionState,
-    final BankBranchDepositionEntity? bankBranchDepositionEntity,
-    bool? isSubmitEnable,
-    String? errorMessage,
-  }) {
+  BankBranchDepositionState copyWith(
+      {Key? key,
+      final BankBranchDepositionStateStatus? depositionState,
+      final BankBranchDepositionEntity? bankBranchDepositionEntity,
+      bool? isSubmitEnable,
+      String? errorMessage,
+      List<RestrictionType>? restriction}) {
     return BankBranchDepositionState(
-      key: key ?? this.key,
-      depositionState: depositionState ?? this.depositionState,
-      bankBranchDepositionEntity: bankBranchDepositionEntity?.copyWith() ??
-          this.bankBranchDepositionEntity?.copyWith(),
-      isSubmitEnable: isSubmitEnable ?? this.isSubmitEnable,
-      errorMessage: errorMessage ?? this.errorMessage,
-    );
+        key: key ?? this.key,
+        depositionState: depositionState ?? this.depositionState,
+        bankBranchDepositionEntity: bankBranchDepositionEntity?.copyWith() ??
+            this.bankBranchDepositionEntity?.copyWith(),
+        isSubmitEnable: isSubmitEnable ?? this.isSubmitEnable,
+        errorMessage: errorMessage ?? this.errorMessage,
+        restriction: restriction ?? null);
   }
 
   BankBranchDepositionState({
@@ -38,6 +40,7 @@ class BankBranchDepositionState extends Equatable {
     this.bankBranchDepositionEntity,
     this.isSubmitEnable,
     this.errorMessage,
+    this.restriction,
   });
 
   @override
@@ -47,6 +50,7 @@ class BankBranchDepositionState extends Equatable {
         bankBranchDepositionEntity,
         isSubmitEnable,
         errorMessage,
+        restriction,
       ];
 }
 

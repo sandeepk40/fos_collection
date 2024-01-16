@@ -111,12 +111,9 @@ CollectPaymentFieldChangeEvent getCollectionFieldChangeEvent(
   return CollectPaymentFieldChangeEvent(
       selectField: collectPaymentEnum,
       selectedFieldValue: "1234566789",
-      denominationList: [DenominationEntity("500", 1, 500)],
-      contactNumberEntity: ContactNumberEntity(
-          id: 1,
-          phoneNumber: "1234566789",
-          type: "",
-          isContactNumberValid: true),
+      denominationList: [
+        DenominationEntity("500", 1, 500)
+      ],
       transactionList: [
         TransactionType("Insurance", 200, "MLS"),
       ]);
@@ -258,10 +255,11 @@ class MockRecordPtpApi extends Mock implements RecordPtpApi {
   }
 
   @override
-  Future<HttpResponse<RecordPtpResponseModel>> recordPtp({required int idempotencyId, required Map<String, dynamic> requestValues}) async {
+  Future<HttpResponse<RecordPtpResponseModel>> recordPtp(
+      {required int idempotencyId,
+      required Map<String, dynamic> requestValues}) async {
     return recordPtpSuccessResponse;
   }
-
 }
 
 class MockRecordPtpApiFailure extends Mock implements RecordPtpApi {
@@ -274,7 +272,6 @@ class MockRecordPtpApiFailure extends Mock implements RecordPtpApi {
 
 class MockOutboundSyncEventDBSourceImpl extends Mock
     implements OutboundSyncEventDBSourceImpl {
-
   @override
   Future<bool> addCollectPayment({required CollectPaymentDB dbModel}) {
     return Future.value(true);

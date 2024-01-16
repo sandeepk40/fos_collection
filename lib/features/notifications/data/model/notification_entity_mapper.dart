@@ -9,7 +9,7 @@ import "../../domain/entities/notification_entity.dart";
 import "collections_notifications_db.dart";
 
 class NotificationEntityMapper {
-  Iterable<NotificationEntity> userNotificationList(
+  static List<NotificationEntity> userNotificationList(
       List<CollectionsNotificationsDB> notificationDbData) {
     return notificationDbData.map((dbNotification) => NotificationEntity(
         notificationId: dbNotification.id,
@@ -20,10 +20,10 @@ class NotificationEntityMapper {
         isNotificationReadByUser: dbNotification.isNotificationRead,
         notificationContent: _getReadableContent(
             dbNotification.notificationType,
-            dbNotification.loanAccounts.length)));
+            dbNotification.loanAccounts.length))).toList();
   }
 
-  String? _getReadableDateTime(DateTime? dateTime) {
+  static String? _getReadableDateTime(DateTime? dateTime) {
     bool isItSameDay = DateTimeHelper.isSameDay(DateTimeHelper.dayOfToday(), dateTime ?? DateTime.now().toLocal());
 
     if (isItSameDay) {
@@ -32,7 +32,7 @@ class NotificationEntityMapper {
     return DateFormat(kDateTimeFormat24HourMonthInName).format(dateTime ?? DateTime.now().toLocal());
   }
 
-  String? _getReadableTitle(String? category) {
+  static String? _getReadableTitle(String? category) {
     switch (category) {
       case kAllocatedAccountsNotificationType:
         return kNewAllocatedAccountCaseNotificationHeader;
@@ -43,7 +43,7 @@ class NotificationEntityMapper {
     return null;
   }
 
-  String? _getReadableContent(String? category, int count) {
+  static String? _getReadableContent(String? category, int count) {
     switch (category) {
       case kAllocatedAccountsNotificationType:
         return count.toString() + kNewAllocatedAccountCaseNotificationBody;

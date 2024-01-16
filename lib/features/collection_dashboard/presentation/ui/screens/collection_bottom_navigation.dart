@@ -42,6 +42,7 @@ class _CollectionBottomNavigationViewState
   int previousTabIndex = 0;
   final GlobalKey<ScaffoldState> _key = GlobalKey<ScaffoldState>();
   PersistentBottomSheetController? sheetController;
+  List<BottomNavigationBarItem> bottomList = <BottomNavigationBarItem>[];
 
   @override
   void initState() {
@@ -52,12 +53,16 @@ class _CollectionBottomNavigationViewState
     context.read<CollectionDashboardBloc>().add(StartAccountSyncEvent());
   }
 
-  List<BottomNavigationBarItem> bottomList = <BottomNavigationBarItem>[];
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _getBottomListItems(context);
+  }
+
 
   @override
   Widget build(BuildContext context) {
     screenSizeWidth = MediaQuery.of(context).size.width;
-    _getBottomListItems(context);
     return BlocConsumer<CollectionDashboardBloc, CollectionDashboardDataState>(
       listener: (context, state) {
         if (state.tabIndex == 3) {

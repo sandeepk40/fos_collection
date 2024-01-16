@@ -1,3 +1,5 @@
+import "dart:ffi";
+
 import "package:dartz/dartz_unsafe.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_color.dart";
@@ -7,18 +9,27 @@ import "package:fos_mobile_plugin/flutter_bluetooth_vt97_printer_plugin.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../../core/constants/app_strings.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../../../core/constants/app_constants.dart";
+import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../../core/utils/common_utils.dart";
+import "../../../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../../../payment/domain/entities/denomination_entity.dart";
+import "../../../../../../core/utils/date_time_helper.dart";
 import "../../../domain/entities/payment_history_entity.dart";
 import "../../../domain/entities/payment_receipt_entity.dart";
 import "../../bloc/account_details_bloc.dart";
 import "column_data_widget.dart";
+import "package:permission_handler/permission_handler.dart"
+as permission_package;
 
 class PaymentHistoryListItemWidget extends StatefulWidget {
   PaymentHistoryListItemWidget(
-      {super.key, required this.itemEntity, required this.showPrintReceipt});
+      {super.key, required this.paymentHistoryEntity, required this.itemEntity, required this.showPrintReceipt});
   final PaymentHistoryItemEntity itemEntity;
   final bool showPrintReceipt;
+
+  PaymentHistoryEntity paymentHistoryEntity;
 
   @override
   State<PaymentHistoryListItemWidget> createState() =>
@@ -33,15 +44,30 @@ class _PaymentHistoryListItemWidgetState
   void initState() {
     super.initState();
     try {
+      debugPrint(widget.itemEntity.toString());
       _flutterBluetoothVt97PrinterPlugin =
           FlutterBluetoothVt97PrinterPlugin();
-      _flutterBluetoothVt97PrinterPlugin
-          .openDeviceConnection("5C:B6:CC:86:DF:26");
+      if(widget.showPrintReceipt) {
+        _flutterBluetoothVt97PrinterPlugin?.openDeviceConnection(
+            "5C:B6:CC:86:DF:26");
+      }
     }catch(e){
       debugPrint(e.toString());
     }
   }
+  Future<bool> askPermission(BuildContext context) async{
+    List<permission_package.Permission> permissions = [];
+    permissions.add(permission_package.Permission.bluetoothScan);
+    permissions.add(permission_package.Permission.bluetoothConnect);
 
+    Map<permission_package.Permission, permission_package.PermissionStatus>
+    statuses = await permissions.request();
+
+    if(statuses.entries.first.value.isGranted == true){
+          onPrintReceipt(context);
+    }
+    return true;
+  }
   @override
   void dispose() {
     _flutterBluetoothVt97PrinterPlugin.disconnectDevice();
@@ -55,11 +81,11 @@ class _PaymentHistoryListItemWidgetState
 
   late StringBuffer receiptBuffer, transactionBuffer, bottomBuffer;
 
-  late AccountDetailsBloc block;
 
   @override
   Widget build(BuildContext context) {
-    block = context.read<AccountDetailsBloc>();
+    bool isEnablePrintReceipt =
+        enablePrintReceipt(widget.itemEntity.paymentMode ?? "");
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(Constants.kBorderRadius4),
@@ -93,7 +119,8 @@ class _PaymentHistoryListItemWidgetState
                                   color: context
                                       .getColor(AppColor.primary_shadow_black),
                                   fontWeight: FontWeight.bold))),
-                  Text("${widget.itemEntity.paymentDate}",
+                  Text(
+                      "${DateTimeHelper.changeDateFormatPaymentHistory(widget.itemEntity.paymentDate ?? "")}",
                       style: Theme.of(context).textTheme.labelMedium?.copyWith(
                             color:
                                 context.getColor(AppColor.primary_shadow_black),
@@ -129,50 +156,59 @@ class _PaymentHistoryListItemWidgetState
             SizedBox(
               height: Constants.kPadding10,
             ),
-            Visibility(
-                visible: widget.showPrintReceipt,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Expanded(
-                      child: InkWell(
-                        onTap: () {
-                          onPrintReceipt(context);
-                        },
-                        child: Text(
-                          context.allocatedAccountLocalization.printReceiptText,
-                          style: Theme.of(context)
-                              .textTheme
-                              .labelMedium
-                              ?.copyWith(
-                                color:
-                                    context.getColor(AppColor.secondary_blue),
-                              ),
-                        ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Visibility(
+                  visible: widget.showPrintReceipt,
+                  child: Expanded(
+                    child: InkWell(
+                      onTap: () {
+                        if(isEnablePrintReceipt) {
+                          askPermission(context);
+                        }
+                      },
+                      child: Text(
+                        context.allocatedAccountLocalization.printReceiptText,
+                        style:
+                            Theme.of(context).textTheme.labelMedium?.copyWith(
+                                  color: context.getColor(isEnablePrintReceipt
+                                      ? AppColor.secondary_blue
+                                      : AppColor.primary_light_grey1),
+                                ),
                       ),
                     ),
-                    SizedBox(
-                      height: Constants.kPadding10,
-                    ),
-                    Expanded(
-                      child: InkWell(
-                        onTap: () {
-                          onResendReceipt(context);
-                        },
-                        child: Text(
-                          context.allocatedAccountLocalization.resendReceiptText,
-                          style: Theme.of(context)
-                              .textTheme
-                              .labelMedium
-                              ?.copyWith(
-                                color:
-                                    context.getColor(AppColor.secondary_blue),
-                              ),
-                        ),
+                  ),
+                ),
+                Visibility(
+                  visible: widget.showPrintReceipt,
+                  child: SizedBox(
+                    height: Constants.kPadding10,
+                  ),
+                ),
+                Visibility(
+                  visible: DateTimeHelper.checkDateWithinDays(
+                      widget.itemEntity.paymentDate ?? "",
+                      kMaxDaysToShowResendReceipt),
+                  child: Expanded(
+                    child: InkWell(
+                      onTap: () {
+                        onResendReceipt(context);
+                      },
+                      child: Text(
+                        context.allocatedAccountLocalization.resendReceiptText,
+                        style: Theme.of(context)
+                            .textTheme
+                            .labelMedium
+                            ?.copyWith(
+                              color: context.getColor(AppColor.secondary_blue),
+                            ),
                       ),
-                    )
-                  ],
-                ))
+                    ),
+                  ),
+                )
+              ],
+            )
           ],
         ),
       ),
@@ -183,29 +219,8 @@ class _PaymentHistoryListItemWidgetState
     return '${key.padRight(30 - key.length, ' ')}: ${value}\n';
   }
 
-  PaymentReceiptEntity receiptEntity = PaymentReceiptEntity(
-      denominationList: [DenominationEntity("500", 29, 14500),DenominationEntity("50", 1, 50),DenominationEntity("1", 1, 1)],
-      instrumentDetailsENtity: InstrumentDetailsEntity("031894","16/06/2023","UBIN0564664"),
-      asOnDate: "2023-10-12",
-      branch: "VARANASI - LCK",
-      contractNo: "500987224",
-      custAddress: "VILL- NARAVANPUR.CHRUBEYP UR,RJAMGH, NEARMAR KALI TEMPLE,VARANASI CB.UTTAR PRADESH,Varanasi,VERANAS 1CB TLK,221104",
-      custMobile: "9890473764",
-      custName: "RAMVANT YADAV",
-      dateTime: "16/06/2023 15:58:1",
-      empName: "23239848 _ Manish Kumar Singh",
-      gstinNo:"09AACH2931R121",
-      outstanding: "14851",
-      pymtType:"CHEQUE" ,
-      receiptNo: "6647013352",
-      receiptAmt:"14851",
-      state: "Utter pradesh",
-      txtInstallment: "14851.90",
-      txtTotal: "14851",
-      branchAddr: "2nd Floor,MahindraTower,GopalTirath Plaza, Op. Faizabad Road, Luckn Hal 2 26016, Faizabad' Road, .0 DO. HAL Faizabad Road (R)Lucknow M( Corp. ),LucknowTIk,Lucknow Dist,Uttar Pradesh-226016");
 
   void fetchDetails(PaymentReceiptEntity receiptEntity) {
-
     receiptBuffer = StringBuffer();
     receiptBuffer.write(formatString(kState, receiptEntity.state ?? ""));
     receiptBuffer.write(formatString( kContractNo, receiptEntity.contractNo ?? ""));
@@ -223,9 +238,9 @@ class _PaymentHistoryListItemWidgetState
       transactionBuffer.write(formatString(kDenoTotal,(receiptEntity.denominationList?.fold<double>(0, (sum, item) => sum + item.total)).toString()));
       transactionBuffer.write(formatString(kTotalRcptAmt,(receiptEntity.denominationList?.fold<double>(0, (sum, item) => sum + item.total)).toString()));
     }else {
-      transactionBuffer.write(formatString(kInstNo, receiptEntity.instrumentDetailsENtity?.instumentNo ?? ""));
-      transactionBuffer.write(formatString(kInstDate, receiptEntity.instrumentDetailsENtity?.instumentDate ?? ""));
-      transactionBuffer.write(formatString(kIfscCode,  receiptEntity.instrumentDetailsENtity?.ifscCode ?? ""));
+      transactionBuffer.write(formatString(kInstNo, receiptEntity.instrumentDetailsEntity?.instumentNo ?? ""));
+      transactionBuffer.write(formatString(kInstDate, receiptEntity.instrumentDetailsEntity?.instumentDate ?? ""));
+      transactionBuffer.write(formatString(kIfscCode,  receiptEntity.instrumentDetailsEntity?.ifscCode ?? ""));
       transactionBuffer.write(formatString(kTotalRcptAmt, receiptEntity.txtTotal?? "0"));
 
     }
@@ -256,8 +271,12 @@ class _PaymentHistoryListItemWidgetState
   }
 
   Future<void> onPrintReceipt(BuildContext context) async {
-    fetchDetails(receiptEntity);
 
+    PaymentReceiptEntity receiptEntity = await context
+        .read<AccountDetailsBloc>()
+        .onPrintReceipt(widget.paymentHistoryEntity,widget.itemEntity);
+
+    fetchDetails(receiptEntity);
 
 try {
 
@@ -272,7 +291,7 @@ try {
   _flutterBluetoothVt97PrinterPlugin.printData(kSubHead, 1, 1, 0);
 
   _flutterBluetoothVt97PrinterPlugin.printData(
-      "$kBRANCH           : VARANASI - LCK ", 1, 1, 0);
+      formatString(kBRANCH,widget.paymentHistoryEntity?.branch ?? ""), 1, 1, 0);
 
   _flutterBluetoothVt97PrinterPlugin.printData("RECEIPT (Regular)", 1, 1, 0);
   _flutterBluetoothVt97PrinterPlugin.printData(
@@ -287,10 +306,10 @@ try {
   _flutterBluetoothVt97PrinterPlugin.printData(bottom_details, 1, 1, 0);
 
   _flutterBluetoothVt97PrinterPlugin.printData(kCustExecutiveSign, 1, 1, 1);
-  _flutterBluetoothVt97PrinterPlugin.printData(kPlaceOfBusiness, 1, 1, 0);
+  _flutterBluetoothVt97PrinterPlugin.printData(formatString(kPlaceOfBusiness, widget.paymentHistoryEntity.principalPlaceForBusiness ?? ""), 1, 1, 0);
   _flutterBluetoothVt97PrinterPlugin.printData(receiptEntity.branchAddr ?? "", 1, 1, 0);
 
-  _flutterBluetoothVt97PrinterPlugin.printData(" ${receiptEntity.gstinNo}", 1, 1, 0);
+  _flutterBluetoothVt97PrinterPlugin.printData(formatString(kGSTINNo,receiptEntity.gstinNo ?? ""), 1, 1, 0);
   _flutterBluetoothVt97PrinterPlugin.printData( kDeclaration
       ,
       1,
@@ -304,5 +323,14 @@ try {
 }
   }
 
-  void onResendReceipt(BuildContext context) {}
+  void onResendReceipt(BuildContext context) {
+    context
+        .read<AccountDetailsBloc>()
+        .add(ResendReceiptEvent(paymentHistoryItemEntity: widget.itemEntity));
+  }
+
+  bool enablePrintReceipt(String paymentMode) {
+    return kShowPrintReceiptModes
+        .any((mode) => mode.toLowerCase() == paymentMode.toLowerCase());
+  }
 }

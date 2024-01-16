@@ -37,6 +37,7 @@ void main() {
   late MockPISDetailsSuccessWithPendingStatusApi
       mockPISDetailsSuccessWithPendingStatusApi;
   late MockNavigatorObserver navigatorObserver;
+  late MockPISDetailsActions mockActions;
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -48,6 +49,7 @@ void main() {
     mockPISDetailsSuccessWithPendingStatusApi =
         MockPISDetailsSuccessWithPendingStatusApi();
     navigatorObserver = MockNavigatorObserver();
+    mockActions = MockPISDetailsActions();
   });
 
   testWidgets("Deposition-PIS - Initial Setup", (WidgetTester tester) async {
@@ -65,8 +67,10 @@ void main() {
                     PISDetailsRequestModel(payInSlipNo: "3456"),
               ),
             ),
-          child:
-              PISDetailsScreen(viewPayInSlipEntity: viewPayInSlipDataEntity)),
+          child: PISDetailsScreen(
+            viewPayInSlipEntity: viewPayInSlipDataEntity,
+            actions: mockActions,
+          )),
     );
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
@@ -85,6 +89,7 @@ void main() {
     final PISDetailsBloc depositionBloc = PISDetailsBloc(pisDetailsRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: navigatorObserver,
       childWidget: BlocProvider<PISDetailsBloc>(
           create: (_) => depositionBloc
             ..add(
@@ -93,16 +98,13 @@ void main() {
                     PISDetailsRequestModel(payInSlipNo: "3456"),
               ),
             ),
-          child:
-              PISDetailsScreen(viewPayInSlipEntity: viewPayInSlipDataEntity)),
-    );
-    await tester.pumpWidget(
-      MaterialApp(
-        home: widget,
-        navigatorObservers: [navigatorObserver],
-      ),
+          child: PISDetailsScreen(
+            viewPayInSlipEntity: viewPayInSlipDataEntity,
+            actions: mockActions,
+          )),
     );
 
+    await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle();
     expect(find.byType(SingleChildScrollView, skipOffstage: false),
@@ -134,8 +136,10 @@ void main() {
                   pisDetailsRequestModel:
                       PISDetailsRequestModel(payInSlipNo: "3456")),
             ),
-          child:
-              PISDetailsScreen(viewPayInSlipEntity: viewPayInSlipDataEntity)),
+          child: PISDetailsScreen(
+            viewPayInSlipEntity: viewPayInSlipDataEntity,
+            actions: mockActions,
+          )),
     );
 
     await tester.pumpWidget(widget);
@@ -170,8 +174,10 @@ void main() {
                     PISDetailsRequestModel(payInSlipNo: "3456"),
               ),
             ),
-          child:
-              PISDetailsScreen(viewPayInSlipEntity: viewPayInSlipDataEntity)),
+          child: PISDetailsScreen(
+            viewPayInSlipEntity: viewPayInSlipDataEntity,
+            actions: mockActions,
+          )),
     );
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));

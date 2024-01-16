@@ -40,6 +40,8 @@ class _CollectionBottomNavigationViewState
   final _currentPageNotifier = ValueNotifier<int>(0);
   late double screenSizeWidth;
   int previousTabIndex = 0;
+  final GlobalKey<ScaffoldState> _key = GlobalKey<ScaffoldState>();
+  PersistentBottomSheetController? sheetController;
 
   @override
   void initState() {
@@ -57,16 +59,12 @@ class _CollectionBottomNavigationViewState
     screenSizeWidth = MediaQuery.of(context).size.width;
     _getBottomListItems(context);
     return BlocConsumer<CollectionDashboardBloc, CollectionDashboardDataState>(
-      listener: (context, state) {
-        /*if (state.tabIndex == 4) {
-          _currentPageNotifier.value = 4;
-          showMoreUtilities();
-        }*/
-      },
+      listener: (context, state) {},
       builder: (context, state) {
         return Stack(
           children: [
             Scaffold(
+              key: _key,
               body: TabBarView(
                 controller: _tabController,
                 physics: NeverScrollableScrollPhysics(),
@@ -123,8 +121,10 @@ class _CollectionBottomNavigationViewState
                               return;
                             }
 
-                            if(index == 4) {
+                            if (index == 4) {
                               showMoreUtilities();
+                            }else{
+                              sheetController?.close();
                             }
 
                             previousTabIndex = _currentPageNotifier.value;
@@ -166,21 +166,19 @@ class _CollectionBottomNavigationViewState
   }
 
   void showMoreUtilities() {
-    showModalBottomSheet(
-      useRootNavigator: true,
-      enableDrag: false,
+    sheetController = _key.currentState?.showBottomSheet(
       constraints: BoxConstraints(
         maxHeight: Platform.isAndroid
             ? MediaQuery.of(context).size.height > Constants.kMinHeightMobile
-                ? Constants.kSiz350
-                : Constants.kSize280
+                ? Constants.kSize200
+                : Constants.kSize180
             : MediaQuery.of(context).size.height > Constants.kMinHeightMobile
                 ? Constants.kSiz380
                 : Constants.kSiz340,
         minHeight: Platform.isAndroid
             ? MediaQuery.of(context).size.height > Constants.kMinHeightMobile
-                ? Constants.kSiz350
-                : Constants.kSize280
+                ? Constants.kSize200
+                : Constants.kSize180
             : MediaQuery.of(context).size.height > Constants.kMinHeightMobile
                 ? Constants.kSiz380
                 : Constants.kSiz340,
@@ -191,13 +189,12 @@ class _CollectionBottomNavigationViewState
           topRight: Radius.circular(Constants.kBorderRadius16),
         ),
       ),
-      builder: (context) => ClipRRect(
+      (context) => ClipRRect(
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(Constants.kSize16),
           topRight: Radius.circular(Constants.kSize16),
         ),
         child: Container(
-          margin: EdgeInsets.only(bottom: 80),
           decoration: BoxDecoration(
             boxShadow: [
               BoxShadow(
@@ -225,9 +222,6 @@ class _CollectionBottomNavigationViewState
                     ),
                     IconButton(
                       onPressed: () {
-                       /* context
-                            .read<CollectionDashboardBloc>()
-                            .add(TabChangeEvent(tabIndex: previousTabIndex));*/
                         _currentPageNotifier.value = previousTabIndex;
                         Navigator.pop(context);
                         _tabController.animateTo(previousTabIndex);
@@ -251,7 +245,7 @@ class _CollectionBottomNavigationViewState
                     gridOneIconList: [
                       Icons.support_agent,
                       Icons.file_upload_outlined,
-                     // Icons.power_settings_new
+                      // Icons.power_settings_new
                     ],
                     onTap: (index) {
                       switch (index) {
@@ -273,8 +267,10 @@ class _CollectionBottomNavigationViewState
           ),
         ),
       ),
-      context: context,
     );
+    sheetController?.closed.then((value) {
+      // Navigator.pop(context);
+    });
   }
 
   void _getBottomListItems(BuildContext context) {

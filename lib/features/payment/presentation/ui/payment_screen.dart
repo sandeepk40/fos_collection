@@ -50,17 +50,17 @@ class PaymentScreen extends StatelessWidget {
           },
         ),
         trailingIcons: <Widget>[
-          kebabMenuButton(key: GlobalKey(),
+          kebabMenuButton(
+              key: GlobalKey(),
               popList: [context.collectionCommonLocalization.raiseATicketText],
               onItemSelected: (onItemSelected) {
                 switch (onItemSelected) {
                   case 0:
                     {
-                      collectionGlobalNavigatorKey.currentState?.push(
-                          MaterialPageRoute(
-                              builder: (context) {
-                                return RaiseATicketScreen();
-                              }));
+                      collectionGlobalNavigatorKey.currentState
+                          ?.push(MaterialPageRoute(builder: (context) {
+                        return RaiseATicketScreen();
+                      }));
                     }
                 }
               }),
@@ -107,6 +107,8 @@ class PaymentScreen extends StatelessWidget {
                               hpaNumber:
                                   allocatedAccountEntity.loanAccountNumber,
                               contactNumbers: [],
+                              customerEmail:
+                                  allocatedAccountEntity.customerEmail ?? "",
                             );
                           }));
                         }

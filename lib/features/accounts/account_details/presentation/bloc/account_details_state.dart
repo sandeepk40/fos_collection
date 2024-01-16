@@ -1,3 +1,4 @@
+/*
 part of "account_details_bloc.dart";
 
 enum AccountDetailStatus {
@@ -251,3 +252,4 @@ class AccountDetailsDataState extends Equatable {
         onlineCallResponseModel,
       ];
 }
+*/

@@ -50,10 +50,10 @@ import "../../domain/repositories/payment_history_repository.dart";
 import "../../domain/repositories/resend_receipt_repository.dart";
 
 part "account_details_event.dart";
-part "account_details_state.dart";
+part "account_details_data_state.dart";
 
 class AccountDetailsBloc
-    extends Bloc<AccountDetailsEvent, AccountDetailsState> {
+    extends Bloc<AccountDetailsEvent, AccountDetailsDataState> {
   AccountDetailsEntity? accountDetailsEntity;
   late AccountDetailsRepository accountDetailsRepository;
   late UserInfoRepository userInfoRepository;
@@ -76,17 +76,17 @@ class AccountDetailsBloc
     UserInfoRepository? userInfoRepo,
     ResendReceiptRepository? resendReceiptRepo,
     AllocatedAccountsRepository? allocatedAccountsRepository,
-  }) : super(AccountDetailsInitialState()) {
-
+  }) : super(AccountDetailsDataState(status: AccountDetailStatus.initial)) {
     this.allocatedAccountsRepository = allocatedAccountsRepository ??
         AllocatedAccountsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
             accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
             allocatedAccountApi:
-            AllocatedAccountApi(CollectionNetworkClient().dio));
+                AllocatedAccountApi(CollectionNetworkClient().dio));
 
-    userInfoRepository = userInfoRepo ?? UserInfoRepositoryImpl(
-        userInfoDataDBSource: UserInfoDataDBSourceImpl());
+    userInfoRepository = userInfoRepo ??
+        UserInfoRepositoryImpl(
+            userInfoDataDBSource: UserInfoDataDBSourceImpl());
 
     accountDetailsRepository = accountDetailsRepo ??
         AccountDetailsRepositoryImpl(
@@ -123,14 +123,14 @@ class AccountDetailsBloc
   }
 
   FutureOr<void> _getInitialAccountDetails(GetInitialAccountDetailsEvent event,
-      Emitter<AccountDetailsState> emit) async {
+      Emitter<AccountDetailsDataState> emit) async {
     contactNumberListEntity = event.listContactNumbers;
     customerEmail = event.customerEmail;
   }
 
-  FutureOr<void> _getAccountDetails(
-      GetAccountDetailsEvent event, Emitter<AccountDetailsState> emit) async {
-    emit(AccountDetailsInitialState());
+  FutureOr<void> _getAccountDetails(GetAccountDetailsEvent event,
+      Emitter<AccountDetailsDataState> emit) async {
+    emit(AccountDetailsDataState());
     hpaNumber = event.accountDetailsRequestModel.hpaNumber;
     final Result<AccountDetailsEntity> result =
         await accountDetailsRepository.fetchAccountDetails(
@@ -143,7 +143,7 @@ class AccountDetailsBloc
   }
 
   FutureOr<void> _selectContactsForCall(
-      DecideOnlineCall event, Emitter<AccountDetailsState> emit) async {
+      DecideOnlineCall event, Emitter<AccountDetailsDataState> emit) async {
     hasMultipleContactNumbers =
         _checkForNumberOfContacts(contactNumberListEntity) > 1 ? true : false;
     if (_checkForNumberOfContacts(contactNumberListEntity) == 1) {
@@ -159,9 +159,11 @@ class AccountDetailsBloc
         tempContactList
             .retainWhere((element) => element.phoneNumber?.isNotEmpty ?? false);
         filterContactNumberListEntity.addAll(tempContactList);
-        emit(ShowBottomSheet(event.contactActionItemType, accountDetailsEntity,
-            filterContactNumberListEntity));
-        emit(AccountDetailsCompletedState(
+        emit(AccountDetailsDataState(
+            actionType: event.contactActionItemType,
+            accountDetailsEntity: accountDetailsEntity,
+            contactNumberListEntity: filterContactNumberListEntity));
+        emit(AccountDetailsDataState(
             accountDetailsEntity:
                 accountDetailsEntity ?? AccountDetailsEntity()));
         return;
@@ -174,12 +176,14 @@ class AccountDetailsBloc
       tempContactList
           .retainWhere((element) => element.phoneNumber?.isNotEmpty ?? false);
       filterContactNumberListEntity.addAll(tempContactList);
-      emit(ShowBottomSheet(event.contactActionItemType, accountDetailsEntity,
-          filterContactNumberListEntity));
+      emit(AccountDetailsDataState(
+          actionType: event.contactActionItemType,
+          accountDetailsEntity: accountDetailsEntity,
+          contactNumberListEntity: filterContactNumberListEntity));
     } else {
-      emit(NoContactDetailFoundState(noContactDetailFound));
+      emit(AccountDetailsDataState(errorMessage: noContactDetailFound));
     }
-    emit(AccountDetailsCompletedState(
+    emit(AccountDetailsDataState(
         accountDetailsEntity: accountDetailsEntity ?? AccountDetailsEntity()));
   }
 
@@ -194,7 +198,7 @@ class AccountDetailsBloc
   }
 
   FutureOr<void> _onlineCallClick(
-      OnlineCallClickEvent event, Emitter<AccountDetailsState> emit) async {
+      OnlineCallClickEvent event, Emitter<AccountDetailsDataState> emit) async {
     var networkInfo = await _getNetworkStatus();
     if (networkInfo == false) {
       var parsedUrl = Uri.parse(kPhoneCallAction + event.customerNumber!);
@@ -206,86 +210,85 @@ class AccountDetailsBloc
           customerNumber: event.customerNumber,
           agentNumber: loggedInUserMobileNumber);
       if (result is Success<CallStatusEntity>) {
-        emit(AccountDetailsOnlineCallSuccessState(
-            callStatusEntity: result.data));
-        emit(AccountDetailsCompletedState(
+        emit(AccountDetailsDataState(callStatusEntity: result.data));
+        emit(AccountDetailsDataState(
             accountDetailsEntity:
                 accountDetailsEntity ?? AccountDetailsEntity()));
-        emit(AccountDetailsViewState(
+        emit(AccountDetailsDataState(
             callerId: result.data.callId,
             status: AccountDetailStatus.callStarted,
             hasMultipleContactNumbers: hasMultipleContactNumbers,
             contactNumberListEntity: contactNumberListEntity));
         await getCallStatusApi(result.data.callId, emit);
       } else if (result is Fail) {
-        emit(AccountDetailsOnlineCallFailureState(kFailedText));
-        emit(AccountDetailsCompletedState(
+        emit(AccountDetailsDataState(errorMessage: kFailedText,status: AccountDetailStatus.onlineCallFailure));
+        emit(AccountDetailsDataState(
             accountDetailsEntity:
                 accountDetailsEntity ?? AccountDetailsEntity()));
       }
     } else {
-      emit(AccountDetailsOnlineCallFailureState(noAgentDetailFound));
-      emit(AccountDetailsCompletedState(
+      emit(AccountDetailsDataState(errorMessage: noAgentDetailFound,status:  AccountDetailStatus.noContactFound));
+      emit(AccountDetailsDataState(
           accountDetailsEntity:
               accountDetailsEntity ?? AccountDetailsEntity()));
     }
   }
 
-  FutureOr<void> _onCallStatusMethod(
-      OnlineCallStatusEvent event, Emitter<AccountDetailsState> emit) async {
+  FutureOr<void> _onCallStatusMethod(OnlineCallStatusEvent event,
+      Emitter<AccountDetailsDataState> emit) async {
     await getCallStatusApi(event.callerId, emit);
   }
 
   Future<void> getCallStatusApi(
-      String? callerId, Emitter<AccountDetailsState> emit) async {
+      String? callerId, Emitter<AccountDetailsDataState> emit) async {
     final Result<CallStatusEntity> result =
         await callStatusRepository.getCallStatus(callerId: callerId);
     if (result is Success<CallStatusEntity>) {
       if (result.data.status == AllocatedAccountsConstants.kCallStarted) {
-        emit(AccountDetailsViewState(
+        emit(AccountDetailsDataState(
             key: UniqueKey(),
             callerId: callerId,
             status: AccountDetailStatus.callInProgress,
             hasMultipleContactNumbers: hasMultipleContactNumbers,
             contactNumberListEntity: contactNumberListEntity));
-        emit(AccountDetailsCompletedState(
+        emit(AccountDetailsDataState(
             accountDetailsEntity:
                 accountDetailsEntity ?? AccountDetailsEntity()));
       } else if (result.data.status ==
           AllocatedAccountsConstants.kCallCompleted) {
-        emit(AccountDetailsViewState(
+        emit(AccountDetailsDataState(
             key: UniqueKey(),
             callerId: callerId,
             status: AccountDetailStatus.callCompleted,
             hasMultipleContactNumbers: hasMultipleContactNumbers,
             contactNumberListEntity: contactNumberListEntity));
-        emit(AccountDetailsCompletedState(
+        emit(AccountDetailsDataState(
             accountDetailsEntity:
                 accountDetailsEntity ?? AccountDetailsEntity()));
       }
     } else if (result is Fail) {
-      emit(AccountDetailsViewState(
+      emit(AccountDetailsDataState(
           callerId: callerId,
           status: AccountDetailStatus.callStatusFailure,
           hasMultipleContactNumbers: hasMultipleContactNumbers,
           contactNumberListEntity: contactNumberListEntity));
-      emit(AccountDetailsCompletedState(
+      emit(AccountDetailsDataState(
           accountDetailsEntity:
               accountDetailsEntity ?? AccountDetailsEntity()));
     }
   }
 
-  FutureOr<void> _noContactDetailsPresent(
-      noContactDetailsPresent event, Emitter<AccountDetailsState> emit) async {
-    emit(NoContactDetailFoundState(noContactDetailFound));
-    emit(AccountDetailsCompletedState(
+  FutureOr<void> _noContactDetailsPresent(noContactDetailsPresent event,
+      Emitter<AccountDetailsDataState> emit) async {
+    emit(AccountDetailsDataState(errorMessage: noContactDetailFound));
+    emit(AccountDetailsDataState(
         accountDetailsEntity: accountDetailsEntity ?? AccountDetailsEntity()));
   }
 
   FutureOr<void> _selectOnlineOfflineCallType(
     String contactNumber,
     DecideOnlineCall event,
-    Emitter<AccountDetailsState> emit,
+    Emitter<AccountDetailsDataState> emit,
   ) async {
     var networkInfo = await _getNetworkStatus();
     if (networkInfo == false) {
@@ -293,13 +296,14 @@ class AccountDetailsBloc
       await launchUrl(parsedUrl);
     } else {
       if ((loggedInUserMobileNumber ?? "").isNotEmpty) {
-        emit(
-            SelectedCustomerNumber(contactNumber, event.contactActionItemType));
+        emit(AccountDetailsDataState(
+            customerNumber: contactNumber,
+            actionType: event.contactActionItemType));
         // await _onlineCallClick(contactNumber, loggedInUserMobileNumber!, emit);
       } else {
-        emit(AccountDetailsOnlineCallFailureState(
-            "Agent mobile number is not found. Please check."));
-        emit(AccountDetailsCompletedState(
+        emit(AccountDetailsDataState(
+            errorMessage: "Agent mobile number is not found. Please check.",status: AccountDetailStatus.noContactFound));
+        emit(AccountDetailsDataState(
             accountDetailsEntity:
                 accountDetailsEntity ?? AccountDetailsEntity()));
       }
@@ -307,7 +311,7 @@ class AccountDetailsBloc
   }
 
   FutureOr<void> _onExpansionChanged(AccountAccordionExpandEvent event,
-      Emitter<AccountDetailsState> emit) async {
+      Emitter<AccountDetailsDataState> emit) async {
     List<AccordionEntity> accordions = [];
     accordions.addAll(accountDetailsEntity?.accordionsEntity ?? []);
     accordions[event.accordionIndex] =
@@ -322,19 +326,21 @@ class AccountDetailsBloc
                 accountDetailsEntity?.paymentHistoryEntity?.status == kFail))) {
       await _getPaymentHistory(emit);
     } else {
-      emit(AccountDetailsCompletedState(
+      emit(AccountDetailsDataState(
         accountDetailsEntity: accountDetailsEntity!,
       ));
     }
   }
 
   void _handleAccountDetailsFailure(
-      Emitter<AccountDetailsState> emit, Fail failure) {
-    emit(AccountDetailsFailedState(failure.errorMessage ?? ""));
+      Emitter<AccountDetailsDataState> emit, Fail failure) {
+    emit(AccountDetailsDataState(
+        errorMessage: failure.errorMessage ?? "",
+        status: AccountDetailStatus.accountDetailsFailure));
   }
 
   void _handleAccountDetailsSuccess(
-      Emitter<AccountDetailsState> emit, AccountDetailsEntity accEntity) {
+      Emitter<AccountDetailsDataState> emit, AccountDetailsEntity accEntity) {
     AccountDetailsEntity entity = accEntity;
     contactNumberListEntity =
         accEntity.borrowerDetailsEntity?.contactNumbers ?? [];
@@ -347,64 +353,62 @@ class AccountDetailsBloc
         accordionsEntity: entity.getAccordions(),
         borrowerCoBorrowerTabs: entity.getBorrowerCoBorrowerTabs());
     accountDetailsEntity = entity;
-    emit(AccountDetailsCompletedState(accountDetailsEntity: entity));
+    emit(AccountDetailsDataState(accountDetailsEntity: entity));
   }
 
   Future<bool> _getNetworkStatus() async {
     return NetworkConnectivityInfo().isConnected();
   }
 
-  Future<void> _getPaymentHistory(Emitter<AccountDetailsState> emit) async {
+  Future<void> _getPaymentHistory(Emitter<AccountDetailsDataState> emit) async {
     var paymentHistoryEntity =
         accountDetailsEntity?.paymentHistoryEntity ?? PaymentHistoryEntity();
     accountDetailsEntity = accountDetailsEntity?.copyWith(
         paymentHistoryEntity: paymentHistoryEntity.copyWith(isLoading: true));
-    emit(AccountDetailsCompletedState(
-        accountDetailsEntity: accountDetailsEntity!));
+    emit(AccountDetailsDataState(accountDetailsEntity: accountDetailsEntity!));
 
-      final Result<PaymentHistoryEntity> result =
-          await paymentHistoryRepository.fetchPaymentHistory(
-              hpaNumber: hpaNumber,
-          );
+    final Result<PaymentHistoryEntity> result =
+        await paymentHistoryRepository.fetchPaymentHistory(
+      hpaNumber: hpaNumber,
+    );
 
-      ContactNumberEntity? contactNumberEntity;
-      String contactNo = "";
-      if ((accountDetailsEntity
-                  ?.borrowerDetailsEntity?.contactNumbers?.length ??
-              0) >
-          0) {
-        contactNumberEntity = accountDetailsEntity
-            ?.borrowerDetailsEntity?.contactNumbers
-            ?.firstWhere((element) => element.type == kPrimaryNumber);
-        contactNo = contactNumberEntity?.phoneNumber ?? "";
-      }
+    ContactNumberEntity? contactNumberEntity;
+    String contactNo = "";
+    if ((accountDetailsEntity?.borrowerDetailsEntity?.contactNumbers?.length ??
+            0) >
+        0) {
+      contactNumberEntity = accountDetailsEntity
+          ?.borrowerDetailsEntity?.contactNumbers
+          ?.firstWhere((element) => element.type == kPrimaryNumber);
+      contactNo = contactNumberEntity?.phoneNumber ?? "";
+    }
 
-      if (result is Success<PaymentHistoryEntity>) {
-        accountDetailsEntity = accountDetailsEntity?.copyWith(
-            paymentHistoryEntity:
-                result.data.copyWith(hpaNo: hpaNumber,
-                    contactNo: contactNo,
-                  state: result.data.state,
-                  gstinnumber: result.data.gstinnumber,
-                  mahindraFinanceBranchAddress: result.data.mahindraFinanceBranchAddress,
-                  principalPlaceForBusiness: result.data.principalPlaceForBusiness,
-                  branch: result.data.branch,
-                  currentNACHMandateStatus: result.data.currentNACHMandateStatus,
-                  payments: result.data.payments,
-                ));
-        emit(AccountDetailsCompletedState(
-            accountDetailsEntity: accountDetailsEntity!));
-      } else if (result is Fail) {
-        accountDetailsEntity = accountDetailsEntity?.copyWith(
-            paymentHistoryEntity: PaymentHistoryEntity(status: kFail));
-        emit(AccountDetailsCompletedState(
-            accountDetailsEntity: accountDetailsEntity!));
-      }
+    if (result is Success<PaymentHistoryEntity>) {
+      accountDetailsEntity = accountDetailsEntity?.copyWith(
+          paymentHistoryEntity: result.data.copyWith(
+        hpaNo: hpaNumber,
+        contactNo: contactNo,
+        state: result.data.state,
+        gstinnumber: result.data.gstinnumber,
+        mahindraFinanceBranchAddress: result.data.mahindraFinanceBranchAddress,
+        principalPlaceForBusiness: result.data.principalPlaceForBusiness,
+        branch: result.data.branch,
+        currentNACHMandateStatus: result.data.currentNACHMandateStatus,
+        payments: result.data.payments,
+      ));
+      emit(
+          AccountDetailsDataState(accountDetailsEntity: accountDetailsEntity!));
+    } else if (result is Fail) {
+      accountDetailsEntity = accountDetailsEntity?.copyWith(
+          paymentHistoryEntity: PaymentHistoryEntity(status: kFail));
+      emit(
+          AccountDetailsDataState(accountDetailsEntity: accountDetailsEntity!));
+    }
   }
 
   FutureOr<void> _resendReceipt(
-      ResendReceiptEvent event, Emitter<AccountDetailsState> emit) async {
-    emit(AccountDetailsCompletedState(
+      ResendReceiptEvent event, Emitter<AccountDetailsDataState> emit) async {
+    emit(AccountDetailsDataState(
         accountDetailsEntity: accountDetailsEntity!,
         status: AccountDetailStatus.resendReceiptLoading));
     final Result<dynamic> result = await resendReceiptRepository.resendReceipt(
@@ -412,7 +416,7 @@ class AccountDetailsBloc
         receiptEmail: customerEmail,
         paymentItemEntity: event.paymentHistoryItemEntity);
     if (result is Success<dynamic> && result.data == true) {
-      emit(AccountDetailsCompletedState(
+      emit(AccountDetailsDataState(
           accountDetailsEntity: accountDetailsEntity!,
           status: AccountDetailStatus.resendReceiptSuccess,
           accountDetailsAlert: AccountDetailsAlert(
@@ -420,7 +424,7 @@ class AccountDetailsBloc
               title: kResendReceiptSuccess,
               description: kResendReceiptSuccessMsg ?? "")));
     } else if (result is Fail) {
-      emit(AccountDetailsCompletedState(
+      emit(AccountDetailsDataState(
         accountDetailsEntity: accountDetailsEntity!,
         status: AccountDetailStatus.resendReceiptFailure,
         accountDetailsAlert: AccountDetailsAlert(
@@ -432,19 +436,14 @@ class AccountDetailsBloc
   }
 
   FutureOr<PaymentReceiptEntity> onPrintReceipt(
-   PaymentHistoryEntity paymentHistoryEntity,
-   PaymentHistoryItemEntity paymentHistoryItemEntity) async {
-
+      PaymentHistoryEntity paymentHistoryEntity,
+      PaymentHistoryItemEntity paymentHistoryItemEntity) async {
     UserInfoEntity userInfoEntity = await userInfoRepository.getUserInfo();
 
-    AllocatedAccountEntity? result= allocatedAccountsRepository.fetchAccountForSelectedHPA(
-        paymentHistoryEntity.hpaNo);
+    AllocatedAccountEntity? result = allocatedAccountsRepository
+        .fetchAccountForSelectedHPA(paymentHistoryEntity.hpaNo);
 
-    return Future.value(PaymentReceiptEntity().copy(
-        paymentHistoryEntity,
-        paymentHistoryItemEntity,
-        result!,
-        userInfoEntity));
-
+    return Future.value(PaymentReceiptEntity().copy(paymentHistoryEntity,
+        paymentHistoryItemEntity, result!, userInfoEntity));
   }
 }

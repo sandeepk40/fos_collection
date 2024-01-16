@@ -47,7 +47,9 @@ class MockResendReceiptRepository extends Mock
     implements ResendReceiptRepository {}
 
 class MockUserInfoRepository extends Mock implements UserInfoRepository {}
-class MockAllocatedAccountsRepository extends Mock implements AllocatedAccountsRepository {}
+
+class MockAllocatedAccountsRepository extends Mock
+    implements AllocatedAccountsRepository {}
 
 void main() {
   late MockAccountDetailsRepository mockAccountDetailsRepository;
@@ -270,8 +272,7 @@ void main() {
           accountDetailsRequestModel: accountDetailsRequestModel));
     });
 
-    test(
-        "emits AccountDetailsCompletedState when GetAccountDetailsEvent is added",
+    test("emits AccountDetailsDataState when GetAccountDetailsEvent is added",
         () async {
       when(() => mockAccountDetailsRepository.fetchAccountDetails(
               accountDetailsRequestModel: accountDetailsRequestModel))
@@ -281,14 +282,13 @@ void main() {
       accountDetailsBloc.add(GetAccountDetailsEvent(
           accountDetailsRequestModel: accountDetailsRequestModel));
       final expectedStates = [
-        AccountDetailsInitialState(),
-        AccountDetailsCompletedState(
-            accountDetailsEntity: accountDetailsEntity),
+        AccountDetailsDataState(),
+        AccountDetailsDataState(accountDetailsEntity: accountDetailsEntity),
       ];
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
     });
 
-    test("emits AccountDetailsFailedState when GetAccountDetailsEvent is added",
+    test("emits AccountDetailsDataState when GetAccountDetailsEvent is added",
         () async {
       when(() => mockAccountDetailsRepository.fetchAccountDetails(
               accountDetailsRequestModel: accountDetailsRequestModel))
@@ -299,14 +299,16 @@ void main() {
       accountDetailsBloc.add(GetAccountDetailsEvent(
           accountDetailsRequestModel: accountDetailsRequestModel));
       final expectedStates = [
-        AccountDetailsInitialState(),
-        const AccountDetailsFailedState(""),
+        AccountDetailsDataState(),
+        AccountDetailsDataState(
+            errorMessage: "",
+            status: AccountDetailStatus.accountDetailsFailure),
       ];
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
     });
 
     test(
-        "emits AccountDetailsCompletedState when AccountAccordionExpandEvent "
+        "emits AccountDetailsDataState when AccountAccordionExpandEvent "
         " with is Expanded true is added", () async {
       accountDetailsEntity.accordionsEntity![0] =
           accountDetailsEntity.accordionsEntity![0].copyWith(isExpanded: true);
@@ -317,14 +319,13 @@ void main() {
           accordionType: AccAccordionType.borrowerDetails));
 
       final expectedStates = [
-        AccountDetailsCompletedState(
-            accountDetailsEntity: accountDetailsEntity),
+        AccountDetailsDataState(accountDetailsEntity: accountDetailsEntity),
       ];
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
     });
 
     test(
-        "emits AccountDetailsCompletedState when AccountAccordionExpandEvent "
+        "emits AccountDetailsDataState when AccountAccordionExpandEvent "
         " with is Expanded false is added", () {
       accountDetailsEntity.accordionsEntity![0] =
           accountDetailsEntity.accordionsEntity![0].copyWith(isExpanded: false);
@@ -334,14 +335,13 @@ void main() {
           accordionIndex: 0,
           accordionType: AccAccordionType.borrowerDetails));
       final expectedStates = [
-        AccountDetailsCompletedState(
-            accountDetailsEntity: accountDetailsEntity),
+        AccountDetailsDataState(accountDetailsEntity: accountDetailsEntity),
       ];
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
     });
 
     test(
-        "emits AccountDetailsCompletedState when AccountAccordionExpandEvent "
+        "emits AccountDetailsDataState when AccountAccordionExpandEvent "
         "with is Expanded true and AccAccordionType paymentHistory is added "
         "with fetchPaymentHistory success response", () async {
       accountDetailsEntity.accordionsEntity![5] =
@@ -364,14 +364,13 @@ void main() {
       when(() => mockUserInfoRepository.getUserInfo())
           .thenAnswer((_) => Future.value(UserInfoEntity()));
       final expectedStates = [
-        AccountDetailsCompletedState(
-            accountDetailsEntity: accountDetailsEntity),
+        AccountDetailsDataState(accountDetailsEntity: accountDetailsEntity),
       ];
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
     });
 
     test(
-        "emits AccountDetailsCompletedState when AccountAccordionExpandEvent "
+        "emits AccountDetailsDataState when AccountAccordionExpandEvent "
         "with is Expanded true and AccAccordionType paymentHistory is added "
         "with fetchPaymentHistory failure response", () async {
       accountDetailsEntity.accordionsEntity![5] =
@@ -396,15 +395,14 @@ void main() {
       var accDetailsEntity =
           accountDetailsEntity.copyWith(paymentHistoryEntity: failureEntity);
       final expectedStates = [
-        AccountDetailsCompletedState(
-            accountDetailsEntity: accountDetailsEntity),
-        AccountDetailsCompletedState(accountDetailsEntity: accDetailsEntity),
+        AccountDetailsDataState(accountDetailsEntity: accountDetailsEntity),
+        AccountDetailsDataState(accountDetailsEntity: accDetailsEntity),
       ];
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
     });
 
     test(
-        "emits AccountDetailsCompletedState when ResendReceiptEvent is added"
+        "emits AccountDetailsDataState when ResendReceiptEvent is added"
         "with resend receipt success response", () async {
       accountDetailsBloc.accountDetailsEntity = accountDetailsEntity;
       accountDetailsBloc.hpaNumber = hpaNo;
@@ -423,10 +421,10 @@ void main() {
       accountDetailsBloc
           .add(ResendReceiptEvent(paymentHistoryItemEntity: paymentItemEntity));
       final expectedStates = [
-        AccountDetailsCompletedState(
+        AccountDetailsDataState(
             accountDetailsEntity: accountDetailsEntity,
             status: AccountDetailStatus.resendReceiptLoading),
-        AccountDetailsCompletedState(
+        AccountDetailsDataState(
             accountDetailsEntity: accountDetailsEntity,
             status: AccountDetailStatus.resendReceiptSuccess,
             accountDetailsAlert: AccountDetailsAlert(
@@ -438,7 +436,7 @@ void main() {
     });
 
     test(
-        "emits AccountDetailsCompletedState when ResendReceiptEvent is added"
+        "emits AccountDetailsDataState when ResendReceiptEvent is added"
         "with resend receipt success response", () async {
       accountDetailsBloc.accountDetailsEntity = accountDetailsEntity;
       accountDetailsBloc.hpaNumber = hpaNo;
@@ -457,10 +455,10 @@ void main() {
       accountDetailsBloc
           .add(ResendReceiptEvent(paymentHistoryItemEntity: paymentItemEntity));
       final expectedStates = [
-        AccountDetailsCompletedState(
+        AccountDetailsDataState(
             accountDetailsEntity: accountDetailsEntity,
             status: AccountDetailStatus.resendReceiptLoading),
-        AccountDetailsCompletedState(
+        AccountDetailsDataState(
             accountDetailsEntity: accountDetailsEntity,
             status: AccountDetailStatus.resendReceiptFailure,
             accountDetailsAlert: AccountDetailsAlert(

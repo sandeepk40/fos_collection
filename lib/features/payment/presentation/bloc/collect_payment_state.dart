@@ -55,7 +55,7 @@ class CollectPaymentDataState {
       this.showDynamicQrCode = false,
       this.showMessage = "",
       this.showInfoView = false,
-        this.ptpMomState = RecordPtpStateStatus.initial,
+      this.ptpMomState = RecordPtpStateStatus.initial,
       this.restriction,
       this.isSubmitEnable = false});
 

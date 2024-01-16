@@ -13,9 +13,11 @@ import "payment_history_list_widget.dart";
 import "table_widget.dart";
 
 class PaymentHistoryWidget extends StatelessWidget {
-  const PaymentHistoryWidget(
-      {super.key, required this.paymentHistoryEntity, required this.isOffline});
+  PaymentHistoryWidget(
+      {super.key, required this.paymentHistoryEntity, required this.isOffline, required this.printData});
   final PaymentHistoryEntity? paymentHistoryEntity;
+  Function(PaymentHistoryItemEntity, PaymentHistoryEntity) printData;
+
   final bool isOffline;
   @override
   Widget build(BuildContext context) {
@@ -39,7 +41,7 @@ class PaymentHistoryWidget extends StatelessWidget {
                         child: Column(
                           children: [
                             PaymentHistoryListWidget(
-                                paymentHistoryEntity: paymentHistoryEntity),
+                                paymentHistoryEntity: paymentHistoryEntity, printData: printData,),
                             //SizedBox(height: Constants.kPadding4),
                             TableWidget(
                               keyValueHash: paymentHistoryEntity!

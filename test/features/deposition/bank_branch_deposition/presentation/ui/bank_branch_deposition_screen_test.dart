@@ -252,7 +252,7 @@ void main() {
     BankBranchDepositionBloc bankBranchDepositionBloc =
         BankBranchDepositionBloc(
             bankBranchDepositionRepository: bankBranchDepositionRepositoryImpl,
-            systemStatusManager: mockSystemStatusManagerNoData);
+            systemStatusManagerImp: mockSystemStatusManagerNoData);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       mockObserver: mockNavigatorObserver,

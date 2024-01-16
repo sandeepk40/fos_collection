@@ -98,7 +98,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
       context: context,
       builder: (BuildContext context) {
         return CustomDialogBoxWidget(
-          key: ValueKey("k_DialogBoxWidget_OnSubmit"),
+          key: CollectPaymentWidgetKeys.successAlert,
           image: AppAsset.document_success,
           title: collectPaymentDataState.paymentEntity!.recordPtpEntity
                   .selectSubDispositionEntity!.name
@@ -172,6 +172,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                       .toInt()
                       .toString())),
             child: DynamicQrCodeWidget(
+              key: CollectPaymentWidgetKeys.dynamicQr,
               onSuccessPayment: (success) {
                 buildContext
                     .read<CollectPaymentBloc>()
@@ -313,6 +314,8 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                 ),
                                 GestureDetector(
                                   child: OutlinedTextFieldWidgetV2(
+                                    key: CollectPaymentWidgetKeys
+                                        .totalOverdueAmount,
                                     labelText: kTotalOverdueAmount,
                                     isMandatory: false,
                                     hintText: "",
@@ -346,6 +349,8 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                             0) >
                                         0) ...[
                                   OverDueDetailWidget(
+                                      key: CollectPaymentWidgetKeys
+                                          .showAmountInfoView,
                                       recordPtpEntity:
                                           state.paymentEntity?.recordPtpEntity),
                                 ],
@@ -507,7 +512,8 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                           builder: (context, state) {
                             bool? isShowSubmit = state.isSubmitEnable;
                             return FilledButtonWidget(
-                              key: ValueKey(CollectPaymentWidgetKeys.submit_button),
+                              key: ValueKey(
+                                  CollectPaymentWidgetKeys.submitButton),
                               onButtonPress: isShowSubmit == true
                                   ? () {
                                       context

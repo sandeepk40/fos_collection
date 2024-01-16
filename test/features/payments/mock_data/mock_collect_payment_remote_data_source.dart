@@ -17,7 +17,10 @@ import "package:fos_collection/features/data_sync/inbound/data/datasource/ptp_mo
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
 import "package:fos_collection/features/data_sync/outbound/data/datasource/outbound_sync_event_db_source_impl.dart";
+import "package:fos_collection/features/data_sync/outbound/data/models/collect_payment_db.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
+import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_idempotent_res_model.dart";
+import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_response_model.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_entity.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/repositories/record_ptp_repository.dart";
 import "package:fos_collection/features/payment/data/datasource/remote/collect_payment_api.dart";
@@ -31,6 +34,8 @@ import "package:fos_collection/features/payment/domain/repositories/payment_repo
 import "package:fos_collection/features/payment/presentation/bloc/collect_payment_bloc.dart";
 import "package:fos_collection/features/payment/presentation/ui/payment_screen_actions.dart";
 import "package:mocktail/mocktail.dart";
+import "package:network/endpoints/common/error_response.dart";
+import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:retrofit/dio.dart";
 
@@ -38,6 +43,12 @@ import "../../common/testable_widget_wrapper.dart";
 
 final collectPaymentSubmitResponse =
     json.decode('''{"status":"success","data":{"receiptNumbers":{
+    "AUTOFIN":["123354"],
+    "FINNONE":["645654"]
+    }}}''');
+
+final collectPaymentSubmitResponseFailure = json.decode(
+    '''{"status":"error","errorResponse" : {"messages" : [],"code":""},"data":{"receiptNumbers":{
     "AUTOFIN":["123354"],
     "FINNONE":["645654"]
     }}}''');
@@ -62,40 +73,61 @@ AllocatedAccountEntity allocatedAccountEntity = AllocatedAccountEntity(
 final receiptNumberResponse =
     json.decode('''{"status":"success","data":{"message":"success"}}''');
 
+final recordPtpIdComponnet =
+    json.decode('''{"status":"success","data":{"message":"success"}}''');
 
+HttpResponse<CollectPaymentResponseModel> submitCollectPaymentSuccessRes =
+    HttpResponse(
+  CollectPaymentResponseModel.fromJson(collectPaymentSubmitResponse),
+  Response(requestOptions: RequestOptions()),
+);
+
+HttpResponse<CollectPaymentResponseModel> submitCollectPaymentFailureRes =
+    HttpResponse(
+  CollectPaymentResponseModel.fromJson(collectPaymentSubmitResponseFailure),
+  Response(requestOptions: RequestOptions()),
+);
 
 class MockCollectPaymentApi extends Mock implements CollectPaymentApi {
   @override
   Future<HttpResponse<CollectPaymentResponseModel>> submitPayment(
       {required int? idempotencyId,
       required Map<String, dynamic> requestValues}) async {
-    final value =
-        CollectPaymentResponseModel.fromJson(collectPaymentSubmitResponse);
-    return Future.value(HttpResponse(
-      value,
-      Response(requestOptions: RequestOptions()),
-    ));
+    return submitCollectPaymentSuccessRes;
   }
 }
 
-CollectPaymentFieldChangeEvent getCollectionFieldChangeEvent(){
+class MockCollectPaymentApiFailue extends Mock implements CollectPaymentApi {
+  @override
+  Future<HttpResponse<CollectPaymentResponseModel>> submitPayment(
+      {required int? idempotencyId,
+      required Map<String, dynamic> requestValues}) async {
+    return submitCollectPaymentFailureRes;
+  }
+}
+
+CollectPaymentFieldChangeEvent getCollectionFieldChangeEvent(
+    CollectPaymentEnum collectPaymentEnum) {
   return CollectPaymentFieldChangeEvent(
-      selectField: CollectPaymentEnum.contact,
-      denominationList: [
-        DenominationEntity("500", 1, 500)
-      ],
-      contactNumberEntity: ContactNumberEntity(id:1,phoneNumber: "1234566789",type: "",isContactNumberValid: true),
+      selectField: collectPaymentEnum,
+      selectedFieldValue: "1234566789",
+      denominationList: [DenominationEntity("500", 1, 500)],
+      contactNumberEntity: ContactNumberEntity(
+          id: 1,
+          phoneNumber: "1234566789",
+          type: "",
+          isContactNumberValid: true),
       transactionList: [
-        TransactionType("Installment amount", 100, null),
         TransactionType("Insurance", 200, "MLS"),
       ]);
 }
 
-RecordPtpEntity getRecordPtpEntity({required String type}){
+RecordPtpEntity getRecordPtpEntity(
+    {required String type, required String accountType}) {
   return RecordPtpEntity(
     allocatedAccountEntity: AllocatedAccountEntity(
       accountName: "Balram",
-      accountType: kAutofin,
+      accountType: accountType,
       loanAccountNumber: "LOREM123456354",
       amount: "10000",
       dDate: "23 Sep 2023",
@@ -103,12 +135,13 @@ RecordPtpEntity getRecordPtpEntity({required String type}){
       ccReferred: true,
       openingDPD: "10",
       currentDPD: "20",
+      totalOverdue: 200,
       riskRatingColor:
-      CommonUtils.getRiskType(AllocatedAccountsConstants.kVeryLowRisk)
-          .riskTypeColor,
+          CommonUtils.getRiskType(AllocatedAccountsConstants.kVeryLowRisk)
+              .riskTypeColor,
       riskRatingText:
-      CommonUtils.getRiskType(AllocatedAccountsConstants.kVeryLowRisk)
-          .riskTypeText,
+          CommonUtils.getRiskType(AllocatedAccountsConstants.kVeryLowRisk)
+              .riskTypeText,
     ),
     selectSubDispositionEntity: SubDispositionDataOfflineModelEntity(
         type, "", "", 0, false, false, false),
@@ -122,6 +155,14 @@ class MockCollectPaymentBloc extends Mock implements CollectPaymentBloc {
 }
 
 class MockDio extends Mock implements Dio {}
+
+class MockNetworkConnectivityInfoNotConnected extends Mock
+    implements NetworkConnectivityInfo {
+  @override
+  Future<bool> isConnected() async {
+    return false;
+  }
+}
 
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {
@@ -137,13 +178,113 @@ class MockAllocatedAccountsDbDataSourceImpl extends Mock
 class MockMasterDatabaseConnector extends Mock
     implements MasterDatabaseConnector {}
 
-class MockPTPMOMMasterDataRepository extends Mock
-    implements PTPMOMMasterDataRepository {}
+class MockPTPMOMMasterDataRepositoryFailure extends Mock
+    implements PTPMOMMasterDataRepository {
+  @override
+  Future<bool> updateReceiptNumbersAssigned({required String receiptNumber}) {
+    return Future.value(false);
+  }
 
-class MockRecordPtpApi extends Mock implements RecordPtpApi {}
+  @override
+  Future<Result<String>> getReceiptNumbers({String? accountType}) async {
+    return Result.failure(ErrorResponse("", ["No Receipt Number Found"]));
+  }
+}
+
+class MockPTPMOMMasterDataRepository extends Mock
+    implements PTPMOMMasterDataRepository {
+  @override
+  Future<bool> updateReceiptNumbersAssigned({required String receiptNumber}) {
+    return Future.value(true);
+  }
+
+  @override
+  Future<Result<String>> getReceiptNumbers({String? accountType}) async {
+    return Result.success("12345678");
+  }
+}
+
+final idempotentIdResponseSuccess = json.decode('''
+   {
+     "status": "success",
+      "data": {
+        "idempotenetId": 123,
+        "status": "unique id generated"
+      }
+   }
+   ''');
+
+final idempotentIdResponseFailure = json.decode('''
+   {
+     "status": "failure",
+      "data": {
+        "idempotenetId": "",
+        "status": ""
+      }
+   }
+   ''');
+
+HttpResponse<RecordPtpIdempotentIdResponseModel> idempotentIdSuccessResponse =
+    HttpResponse(
+  RecordPtpIdempotentIdResponseModel.fromJson(idempotentIdResponseSuccess),
+  Response(requestOptions: RequestOptions()),
+);
+
+HttpResponse<RecordPtpIdempotentIdResponseModel> idempotentIdFailureResponse =
+    HttpResponse(
+  RecordPtpIdempotentIdResponseModel.fromJson(idempotentIdResponseFailure),
+  Response(requestOptions: RequestOptions()),
+);
+
+final recordPtpResponseSuccess = json.decode('''
+   {
+     "status": "success",
+      "data": {
+        "message": "ptp recorded successfully"
+      }
+   }
+   ''');
+
+HttpResponse<RecordPtpResponseModel> recordPtpSuccessResponse = HttpResponse(
+  RecordPtpResponseModel.fromJson(recordPtpResponseSuccess),
+  Response(requestOptions: RequestOptions()),
+);
+
+class MockRecordPtpApi extends Mock implements RecordPtpApi {
+  @override
+  Future<HttpResponse<RecordPtpIdempotentIdResponseModel>>
+      createRecordPtpUniqueIdempotentId({required String? requestType}) async {
+    return idempotentIdSuccessResponse;
+  }
+
+  @override
+  Future<HttpResponse<RecordPtpResponseModel>> recordPtp({required int idempotencyId, required Map<String, dynamic> requestValues}) async {
+    return recordPtpSuccessResponse;
+  }
+
+}
+
+class MockRecordPtpApiFailure extends Mock implements RecordPtpApi {
+  @override
+  Future<HttpResponse<RecordPtpIdempotentIdResponseModel>>
+      createRecordPtpUniqueIdempotentId({required String? requestType}) async {
+    return idempotentIdFailureResponse;
+  }
+}
 
 class MockOutboundSyncEventDBSourceImpl extends Mock
-    implements OutboundSyncEventDBSourceImpl {}
+    implements OutboundSyncEventDBSourceImpl {
+
+  @override
+  Future<bool> addCollectPayment({required CollectPaymentDB dbModel}) {
+    return Future.value(true);
+  }
+
+  @override
+  Future<bool> updateReceiptNoToAssigned({required String receiptNo}) {
+    return Future.value(true);
+  }
+}
 
 class MockFileHandler extends Mock implements FileHandler {
   @override
@@ -153,9 +294,9 @@ class MockFileHandler extends Mock implements FileHandler {
 }
 
 class MockPaymentScreenActions extends Mock implements PaymentScreenActions {
-
   @override
-  Future<void> openAccountDetailsScreen(BuildContext context, {required AllocatedAccountEntity allocatedAccountEntity}) async {
+  Future<void> openAccountDetailsScreen(BuildContext context,
+      {required AllocatedAccountEntity allocatedAccountEntity}) async {
     collectionGlobalNavigatorKey.currentState?.push(accountDetailsScreen);
   }
 
@@ -163,8 +304,12 @@ class MockPaymentScreenActions extends Mock implements PaymentScreenActions {
   Future<void> openRaiseTicketScreen(BuildContext context) async {
     collectionGlobalNavigatorKey.currentState?.push(raiseATicketScreen);
   }
+
   @override
-  Future<void> openRecordPtpScreen(BuildContext context, {bool? isSendPayment, bool? isCollectPayment, required AllocatedAccountEntity allocatedAccountEntity}) async {
+  Future<void> openRecordPtpScreen(BuildContext context,
+      {bool? isSendPayment,
+      bool? isCollectPayment,
+      required AllocatedAccountEntity allocatedAccountEntity}) async {
     collectionGlobalNavigatorKey.currentState?.push(recordPtpScreen);
   }
 }

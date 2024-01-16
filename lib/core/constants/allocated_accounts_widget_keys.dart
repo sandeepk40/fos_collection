@@ -31,9 +31,12 @@ class BankBranchDepositionWidgetKeys {
 }
 
 class CollectPaymentWidgetKeys {
-  static final payment_hpa = Key("payment_hpa");
   static final scaffold = Key("scaffold");
-  static final submit_button = Key("submit_button");
+  static final submitButton = Key("submit_button");
+  static final dynamicQr = Key("dynamic_qr");
+  static final successAlert = Key("success_alert");
+  static final totalOverdueAmount = Key("total_overdue_amount");
+  static final showAmountInfoView = Key("show_amount_info_view");
 }
 
 class PaymentScreenWidgetKeys {

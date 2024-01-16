@@ -78,7 +78,7 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
           restriction: deniedRestrictions,
           key: UniqueKey()));
     } else {
-     await _confirmDepositionUnBatchedPaymentsEvent(event, emit);
+      await _confirmDepositionUnBatchedPaymentsEvent(event, emit);
     }
   }
 

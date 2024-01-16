@@ -119,8 +119,8 @@ class DropDownItem {
   final String itemText;
 }
 
-class DropDownOption extends StatelessWidget {
-  DropDownOption(
+class DropDownField extends StatelessWidget {
+  DropDownField(
       {Key? key,
       required this.dropDownItem,
       this.selectedValue = "",
@@ -162,13 +162,83 @@ class DropDownOption extends StatelessWidget {
     );
   }
 }
+
 class DropdownOptions extends StatelessWidget {
-  const DropdownOptions({Key? key, required this.dropDownValues}) : super(key: key);
+  const DropdownOptions(
+      {Key? key,
+      required this.dropDownValues,
+      this.selectedValue,
+      this.dropdownValueChangeNotifier,
+      required this.yPosition,
+      required this.onDropdownItemSelection})
+      : super(key: key);
   final List<DropDownItem> dropDownValues;
+  final double yPosition;
+  final String? selectedValue;
+  final ValueNotifier<DropDownItem>? dropdownValueChangeNotifier;
+  final Function(DropDownItem selectedItem) onDropdownItemSelection;
+
+  double _getListContainerHeight(double yPosition, Size deviseSize) {
+    double bottomDifference =
+        deviseSize.height - yPosition;
+    double maxHeight = 200;
+    if (bottomDifference < 190) {
+      maxHeight = 100;
+    } else if (bottomDifference < 230) {
+      maxHeight = 150;
+    }
+    return maxHeight;
+  }
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    double optionListHeight =
+        _getListContainerHeight(yPosition, MediaQuery.of(context).size);
+
+    return Column(
+      children: [
+        Container(
+          decoration: BoxDecoration(
+            boxShadow: [
+              BoxShadow(
+                  color: context
+                      .getColor(AppColor.primary_shadow_black)
+                      .withOpacity(0.16),
+                  blurRadius: 10,
+                  offset: Offset(0, 0)),
+            ],
+          ),
+          child: Card(
+            //margin: EdgeInsets.all(0),
+            color: context.getColor(AppColor.primary_white),
+            shape: RoundedRectangleBorder(
+              borderRadius: const BorderRadius.all(
+                  Radius.circular(Constants.kBorderRadius4)),
+            ),
+            child: Container(
+              constraints: BoxConstraints(
+                maxHeight: optionListHeight,
+              ),
+              child: MediaQuery.removePadding(
+                  removeTop: true,
+                  removeBottom: true,
+                  context: context,
+                  child: ListView.builder(
+                    shrinkWrap: true,
+                    itemCount: dropDownValues.length,
+                    itemBuilder: (BuildContext context, int index) {
+                      return DropDownField(
+                          dropDownItem: dropDownValues[index],
+                          selectedValue: selectedValue,
+                          dropdownValueChangeNotifier:
+                              dropdownValueChangeNotifier,
+                          onDropdownItemSelection: onDropdownItemSelection);
+                    },
+                  )),
+            ),
+          ),
+        ),
+      ],
+    );
   }
 }
-

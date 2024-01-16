@@ -88,7 +88,6 @@ void main() {
     paymentHistoryRepositoryImpl = PaymentHistoryRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),
         paymentHistoryApi: mockPaymentHistoryApi,
-        userInfoRepository: mockUserInfoRepository,
         accountListingDbDataSource: allocatedAccountsDbDataSource);
     timerService = TimerService();
     callStatusRepositoryImpl = CallStatusRepositoryImpl(networkInfo: MockNetworkConnectivityInfo(),callStatusInfoApi: mockCallStatusApi);

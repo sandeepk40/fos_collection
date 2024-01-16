@@ -29,7 +29,7 @@ class BankBranchDepositionBloc
 
   BankBranchDepositionBloc(
       {BankBranchDepositionRepository? bankBranchDepositionRepository,
-      SystemStatusManager? systemStatusManager})
+      SystemStatusManager? systemStatusManagerImp})
       : super(BankBranchDepositionState(key: UniqueKey())) {
     this.bankBranchDepositionRepository = bankBranchDepositionRepository ??
         BankBranchDepositionRepositoryImpl(
@@ -37,7 +37,7 @@ class BankBranchDepositionBloc
           bankBranchDepositionApi:
               BankBranchDepositionApi(CollectionNetworkClient().dio),
         );
-    this.systemStatusManager = systemStatusManager ??
+    systemStatusManager = systemStatusManagerImp ??
         SystemStatusManagerImpl(
             completeRequestList: [
               RestrictionType.gps,
@@ -77,9 +77,10 @@ class BankBranchDepositionBloc
         systemStatusManager.permanentlyDeniedMandatoryRestrictions();
     if (deniedRestrictions.isNotEmpty) {
       emit(state.copyWith(
+          key: UniqueKey(),
           depositionState:BankBranchDepositionStateStatus.permissionCheck,
           restriction: deniedRestrictions,
-          key: UniqueKey()));
+         ));
     } else {
       await _submitBankBranchDeposition(event, emit);
     }

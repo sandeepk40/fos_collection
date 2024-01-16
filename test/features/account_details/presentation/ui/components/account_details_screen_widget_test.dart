@@ -103,154 +103,154 @@ void main() {
   });
 
   testWidgets("Account Details Screen - Something went wrong",
-      (WidgetTester tester) async {
-    var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
-        networkInfo: MockNetworkConnectivityInfo(),
-        accountDetailsApi: mockAccountDetailsFailureApi);
-    AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
-        resendReceiptRepo: mockResendReceiptRepository,
-        userInfoRepo: mockUserInfoRepository,
-        callStatusRepository: callStatusRepositoryImpl,
-        accountDetailsRepo: accountDetailsRepositoryImpl,
-        onlineCallRepo: onlineCallRepositoryImpl,
-        paymentHistoryRepo: paymentHistoryRepositoryImpl,
-        allocatedAccountsRepository: mockAllocatedAccountsRepository);
-    accountDetailsBloc.accountDetailsEntity = AccountDetailsEntity();
-    accountDetailsBloc.accountDetailsEntity =
-        accountDetailsBloc.accountDetailsEntity?.copyWith(
-            accordionsEntity:
+          (WidgetTester tester) async {
+        var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            accountDetailsApi: mockAccountDetailsFailureApi);
+        AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+            resendReceiptRepo: mockResendReceiptRepository,
+            userInfoRepo: mockUserInfoRepository,
+            callStatusRepository: callStatusRepositoryImpl,
+            accountDetailsRepo: accountDetailsRepositoryImpl,
+            onlineCallRepo: onlineCallRepositoryImpl,
+            paymentHistoryRepo: paymentHistoryRepositoryImpl,
+            allocatedAccountsRepository: mockAllocatedAccountsRepository);
+        accountDetailsBloc.accountDetailsEntity = AccountDetailsEntity();
+        accountDetailsBloc.accountDetailsEntity =
+            accountDetailsBloc.accountDetailsEntity?.copyWith(
+                accordionsEntity:
                 accountDetailsBloc.accountDetailsEntity?.getAccordions(),
-            borrowerCoBorrowerTabs: accountDetailsBloc.accountDetailsEntity
-                ?.getBorrowerCoBorrowerTabs());
-    final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: BlocProvider<AccountDetailsBloc>(
-        create: (_) => accountDetailsBloc
-          ..add(GetInitialAccountDetailsEvent(
-              listContactNumbers: [], customerEmail: ""))
-          ..add(GetAccountDetailsEvent(
-              accountDetailsRequestModel:
+                borrowerCoBorrowerTabs: accountDetailsBloc.accountDetailsEntity
+                    ?.getBorrowerCoBorrowerTabs());
+        final TestableWidgetWrapper widget = TestableWidgetWrapper(
+          childWidget: BlocProvider<AccountDetailsBloc>(
+            create: (_) => accountDetailsBloc
+              ..add(GetInitialAccountDetailsEvent(
+                  listContactNumbers: [], customerEmail: ""))
+              ..add(GetAccountDetailsEvent(
+                  accountDetailsRequestModel:
                   AccountDetailsRequestModel(hpaNumber: ""))),
-        child: AccountDetailsView(
-          hpaNumber: hpaNumber,
-          listContactNumber: [],
-          customerEmail: "",
-        ),
-      ),
-    );
-    await tester.pumpWidget(widget);
-    await tester.binding.setSurfaceSize(Size(1064, 768));
-    await tester.pumpAndSettle();
-    expect(find.text("Something went wrong !..."), findsOneWidget);
-  });
+            child: AccountDetailsView(
+              hpaNumber: hpaNumber,
+              listContactNumber: [],
+              customerEmail: "",
+            ),
+          ),
+        );
+        await tester.pumpWidget(widget);
+        await tester.binding.setSurfaceSize(Size(1064, 768));
+        await tester.pumpAndSettle();
+        expect(find.text("Something went wrong !..."), findsOneWidget);
+      });
 
   testWidgets("Account Details Screen - Initial Setup",
-      (WidgetTester tester) async {
-    AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
-        resendReceiptRepo: mockResendReceiptRepository,
-        userInfoRepo: mockUserInfoRepository,
-        callStatusRepository: callStatusRepositoryImpl,
-        accountDetailsRepo: accountDetailsRepositoryImpl,
-        onlineCallRepo: onlineCallRepositoryImpl,
-        paymentHistoryRepo: paymentHistoryRepositoryImpl,
-        allocatedAccountsRepository: mockAllocatedAccountsRepository);
-    accountDetailsBloc.accountDetailsEntity = AccountDetailsEntity();
-    accountDetailsBloc.accountDetailsEntity =
-        accountDetailsBloc.accountDetailsEntity?.copyWith(
-            accordionsEntity:
+          (WidgetTester tester) async {
+        AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+            resendReceiptRepo: mockResendReceiptRepository,
+            userInfoRepo: mockUserInfoRepository,
+            callStatusRepository: callStatusRepositoryImpl,
+            accountDetailsRepo: accountDetailsRepositoryImpl,
+            onlineCallRepo: onlineCallRepositoryImpl,
+            paymentHistoryRepo: paymentHistoryRepositoryImpl,
+            allocatedAccountsRepository: mockAllocatedAccountsRepository);
+        accountDetailsBloc.accountDetailsEntity = AccountDetailsEntity();
+        accountDetailsBloc.accountDetailsEntity =
+            accountDetailsBloc.accountDetailsEntity?.copyWith(
+                accordionsEntity:
                 accountDetailsBloc.accountDetailsEntity?.getAccordions(),
-            borrowerCoBorrowerTabs: accountDetailsBloc.accountDetailsEntity
-                ?.getBorrowerCoBorrowerTabs());
-    final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: BlocProvider<AccountDetailsBloc>(
-        create: (_) => accountDetailsBloc
-          ..add(GetInitialAccountDetailsEvent(
-              listContactNumbers: [], customerEmail: ""))
-          ..add(GetAccountDetailsEvent(
-              accountDetailsRequestModel:
+                borrowerCoBorrowerTabs: accountDetailsBloc.accountDetailsEntity
+                    ?.getBorrowerCoBorrowerTabs());
+        final TestableWidgetWrapper widget = TestableWidgetWrapper(
+          childWidget: BlocProvider<AccountDetailsBloc>(
+            create: (_) => accountDetailsBloc
+              ..add(GetInitialAccountDetailsEvent(
+                  listContactNumbers: [], customerEmail: ""))
+              ..add(GetAccountDetailsEvent(
+                  accountDetailsRequestModel:
                   AccountDetailsRequestModel(hpaNumber: hpaNumber))),
-        child: AccountDetailsView(
-            hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
-      ),
-    );
-    await tester.pumpWidget(widget);
-    await tester.binding.setSurfaceSize(Size(1064, 768));
-    await tester.pump();
-    expect(find.byType(AccountDetailsAccordionsWidget, skipOffstage: false),
-        findsOneWidget);
-  });
+            child: AccountDetailsView(
+                hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
+          ),
+        );
+        await tester.pumpWidget(widget);
+        await tester.binding.setSurfaceSize(Size(1064, 768));
+        await tester.pump();
+        expect(find.byType(AccountDetailsAccordionsWidget, skipOffstage: false),
+            findsOneWidget);
+      });
 
   testWidgets("Account Details Screen - Tap on Customer Details Call",
-      (WidgetTester tester) async {
-    AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
-        resendReceiptRepo: mockResendReceiptRepository,
-        userInfoRepo: mockUserInfoRepository,
-        callStatusRepository: callStatusRepositoryImpl,
-        accountDetailsRepo: accountDetailsRepositoryImpl,
-        onlineCallRepo: onlineCallRepositoryImpl,
-        paymentHistoryRepo: paymentHistoryRepositoryImpl,
-        allocatedAccountsRepository: mockAllocatedAccountsRepository);
-    accountDetailsBloc.accountDetailsEntity = AccountDetailsEntity();
-    accountDetailsBloc.accountDetailsEntity =
-        accountDetailsBloc.accountDetailsEntity?.copyWith(
-            accordionsEntity:
+          (WidgetTester tester) async {
+        AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+            resendReceiptRepo: mockResendReceiptRepository,
+            userInfoRepo: mockUserInfoRepository,
+            callStatusRepository: callStatusRepositoryImpl,
+            accountDetailsRepo: accountDetailsRepositoryImpl,
+            onlineCallRepo: onlineCallRepositoryImpl,
+            paymentHistoryRepo: paymentHistoryRepositoryImpl,
+            allocatedAccountsRepository: mockAllocatedAccountsRepository);
+        accountDetailsBloc.accountDetailsEntity = AccountDetailsEntity();
+        accountDetailsBloc.accountDetailsEntity =
+            accountDetailsBloc.accountDetailsEntity?.copyWith(
+                accordionsEntity:
                 accountDetailsBloc.accountDetailsEntity?.getAccordions(),
-            borrowerCoBorrowerTabs: accountDetailsBloc.accountDetailsEntity
-                ?.getBorrowerCoBorrowerTabs());
-    final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: BlocProvider<AccountDetailsBloc>(
-        create: (_) => accountDetailsBloc
-          ..add(GetInitialAccountDetailsEvent(
-              listContactNumbers: [], customerEmail: ""))
-          ..add(GetAccountDetailsEvent(
-              accountDetailsRequestModel:
+                borrowerCoBorrowerTabs: accountDetailsBloc.accountDetailsEntity
+                    ?.getBorrowerCoBorrowerTabs());
+        final TestableWidgetWrapper widget = TestableWidgetWrapper(
+          childWidget: BlocProvider<AccountDetailsBloc>(
+            create: (_) => accountDetailsBloc
+              ..add(GetInitialAccountDetailsEvent(
+                  listContactNumbers: [], customerEmail: ""))
+              ..add(GetAccountDetailsEvent(
+                  accountDetailsRequestModel:
                   AccountDetailsRequestModel(hpaNumber: hpaNumber))),
-        child: AccountDetailsView(
-            hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
-      ),
-    );
-    await tester.pumpWidget(widget);
-    await tester.binding.setSurfaceSize(Size(1064, 768));
-    await tester.pumpAndSettle();
-    expect(find.byType(CustomerDetailsWidget), findsOneWidget);
-  });
+            child: AccountDetailsView(
+                hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
+          ),
+        );
+        await tester.pumpWidget(widget);
+        await tester.binding.setSurfaceSize(Size(1064, 768));
+        await tester.pumpAndSettle();
+        expect(find.byType(CustomerDetailsWidget), findsOneWidget);
+      });
 
   testWidgets("Account Details Screen - Tap on Borrower/CoBorrower/Guarantor",
-      (WidgetTester tester) async {
-    AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
-        resendReceiptRepo: mockResendReceiptRepository,
-        userInfoRepo: mockUserInfoRepository,
-        callStatusRepository: callStatusRepositoryImpl,
-        accountDetailsRepo: accountDetailsRepositoryImpl,
-        onlineCallRepo: onlineCallRepositoryImpl,
-        paymentHistoryRepo: paymentHistoryRepositoryImpl,
-        allocatedAccountsRepository: mockAllocatedAccountsRepository);
-    accountDetailsBloc.accountDetailsEntity = AccountDetailsEntity();
-    accountDetailsBloc.accountDetailsEntity =
-        accountDetailsBloc.accountDetailsEntity?.copyWith(
-            accordionsEntity:
+          (WidgetTester tester) async {
+        AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+            resendReceiptRepo: mockResendReceiptRepository,
+            userInfoRepo: mockUserInfoRepository,
+            callStatusRepository: callStatusRepositoryImpl,
+            accountDetailsRepo: accountDetailsRepositoryImpl,
+            onlineCallRepo: onlineCallRepositoryImpl,
+            paymentHistoryRepo: paymentHistoryRepositoryImpl,
+            allocatedAccountsRepository: mockAllocatedAccountsRepository);
+        accountDetailsBloc.accountDetailsEntity = AccountDetailsEntity();
+        accountDetailsBloc.accountDetailsEntity =
+            accountDetailsBloc.accountDetailsEntity?.copyWith(
+                accordionsEntity:
                 accountDetailsBloc.accountDetailsEntity?.getAccordions(),
-            borrowerCoBorrowerTabs: accountDetailsBloc.accountDetailsEntity
-                ?.getBorrowerCoBorrowerTabs());
-    final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: BlocProvider<AccountDetailsBloc>(
-        create: (_) => accountDetailsBloc
-          ..add(GetInitialAccountDetailsEvent(
-              listContactNumbers: [], customerEmail: ""))
-          ..add(GetAccountDetailsEvent(
-              accountDetailsRequestModel:
+                borrowerCoBorrowerTabs: accountDetailsBloc.accountDetailsEntity
+                    ?.getBorrowerCoBorrowerTabs());
+        final TestableWidgetWrapper widget = TestableWidgetWrapper(
+          childWidget: BlocProvider<AccountDetailsBloc>(
+            create: (_) => accountDetailsBloc
+              ..add(GetInitialAccountDetailsEvent(
+                  listContactNumbers: [], customerEmail: ""))
+              ..add(GetAccountDetailsEvent(
+                  accountDetailsRequestModel:
                   AccountDetailsRequestModel(hpaNumber: hpaNumber))),
-        child: AccountDetailsView(
-            hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
-      ),
-    );
-    await tester.pumpWidget(widget);
-    await tester.binding.setSurfaceSize(Size(1064, 768));
-    await tester.pump();
-    expect(find.byType(AccountDetailsAccordionsWidget), findsOneWidget);
-    await tester.tap(find.text(kBorrowerLabel));
-    await tester.pumpAndSettle();
-    expect(find.byType(BorrowerCoBorrowerWidget), findsOneWidget);
-  });
+            child: AccountDetailsView(
+                hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
+          ),
+        );
+        await tester.pumpWidget(widget);
+        await tester.binding.setSurfaceSize(Size(1064, 768));
+        await tester.pump();
+        expect(find.byType(AccountDetailsAccordionsWidget), findsOneWidget);
+        await tester.tap(find.text(kBorrowerLabel));
+        await tester.pumpAndSettle();
+        expect(find.byType(BorrowerCoBorrowerWidget), findsOneWidget);
+      });
 
   // testWidgets("Account Details Screen - Tap on Loan Details",
   //     (WidgetTester tester) async {

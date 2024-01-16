@@ -129,7 +129,7 @@ void main() {
     await tester.tap(kebabMenu);
     await tester.pumpAndSettle();
 
-    final helpDeskMenu = find.text(kHelpdesk).first;
+    final helpDeskMenu = find.text("Helpdesk").first;
     await tester.tap(helpDeskMenu);
     await tester.pumpAndSettle();
     verify(() => mockNavigatorObserver.didPush(raiseATicketScreen, any()));

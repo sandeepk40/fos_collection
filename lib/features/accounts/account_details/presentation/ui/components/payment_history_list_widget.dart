@@ -5,9 +5,10 @@ import "../../../domain/entities/payment_history_entity.dart";
 import "payment_history_list_item_widget.dart";
 
 class PaymentHistoryListWidget extends StatelessWidget {
-  const PaymentHistoryListWidget(
-      {super.key, required this.paymentHistoryEntity});
-  final PaymentHistoryEntity? paymentHistoryEntity;
+  PaymentHistoryListWidget(
+      {super.key, required this.paymentHistoryEntity, required this.printData});
+  PaymentHistoryEntity? paymentHistoryEntity;
+  Function(PaymentHistoryItemEntity, PaymentHistoryEntity) printData;
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +25,7 @@ class PaymentHistoryListWidget extends StatelessWidget {
                     paymentHistoryEntity: paymentHistoryEntity!,
                       itemEntity: paymentHistoryEntity!.payments![index],
                       showPrintReceipt:
-                          index < kMaxTransactionsToShowPrintReceipt),
+                          index < kMaxTransactionsToShowPrintReceipt,printData: printData,),
                   const SizedBox(
                     height: Constants.kPadding16,
                   )

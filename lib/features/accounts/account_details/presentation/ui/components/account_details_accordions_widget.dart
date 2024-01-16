@@ -2,6 +2,7 @@ import "package:dls/assets/constants.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../../core/collection_enums.dart";
+import "../../../domain/entities/payment_history_entity.dart";
 import "linked_loan_details_widget.dart";
 import "loan_details_widget.dart";
 import "payment_history_widget.dart";
@@ -15,7 +16,8 @@ import "bureau_history_widget.dart";
 
 class AccountDetailsAccordionsWidget extends StatelessWidget {
   final AccountDetailsEntity entity;
-  const AccountDetailsAccordionsWidget({super.key, required this.entity});
+  AccountDetailsAccordionsWidget({super.key, required this.entity, required this.printData});
+  Function(PaymentHistoryItemEntity, PaymentHistoryEntity) printData;
 
   @override
   Widget build(BuildContext context) {
@@ -84,6 +86,7 @@ class AccountDetailsAccordionsWidget extends StatelessWidget {
         return PaymentHistoryWidget(
           paymentHistoryEntity: entity.paymentHistoryEntity,
           isOffline: entity.isOffline ?? false,
+          printData: printData,
         );
       case AccAccordionType.locationHistory:
         // TODO: Handle this case.

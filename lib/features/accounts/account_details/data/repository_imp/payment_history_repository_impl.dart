@@ -34,7 +34,6 @@ class PaymentHistoryRepositoryImpl extends PaymentHistoryRepository {
       return Result.success(_fetchOfflinePaymentHistory(hpaNumber ?? ""));
     }
     try {
-      UserInfoData? userInfo = userInfoDataDBSource?.getUserInfoData();
 
       PaymentHistoryResponseModel response = await _paymentHistoryApi
           .fetchPaymentHistory(hpaNumber: hpaNumber ?? "",agentBranchCode: branchCode ?? "");

@@ -32,7 +32,7 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
   DepositionBloc(
       [DepositionUnBatchedPaymentRepository? depositionUnBatchedPaymentRepo,
       CreatePayInSlipRepository? createPayInSlipRepo,
-      SystemStatusManager? systemStatusManager])
+      SystemStatusManager? systemStatusManagerImp])
       : super(DepositionDataState(key: UniqueKey())) {
     depositionUnBatchedPaymentRepository = depositionUnBatchedPaymentRepo ??
         DepositionRepositoryImpl(
@@ -45,7 +45,7 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
           networkInfo: NetworkConnectivityInfo(),
           createPayInSlipApi: CreatePayInSlipApi(CollectionNetworkClient().dio),
         );
-    this.systemStatusManager = systemStatusManager ??
+    systemStatusManager = systemStatusManagerImp ??
         SystemStatusManagerImpl(
             completeRequestList: [RestrictionType.autoTimeZone],
             mandatoryRequestList: [RestrictionType.autoTimeZone],
@@ -78,7 +78,7 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
           restriction: deniedRestrictions,
           key: UniqueKey()));
     } else {
-     await _confirmDepositionUnBatchedPaymentsEvent(event, emit);
+     await confirmDepositionUnBatchedPaymentsEvent(event.createPayInSlipRequestModel, emit);
     }
   }
 
@@ -124,7 +124,25 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
         unBatchedPaymentEntity: depositionUnBatchedPaymentEntity));
   }
 
-  FutureOr<void> _confirmDepositionUnBatchedPaymentsEvent(
+  FutureOr<void> confirmDepositionUnBatchedPaymentsEvent(
+      CreatePayInSlipRequestModel createPayInSlipRequestModel,
+      Emitter<DepositionDataState> emit) async {
+    emit(state.copyWith(
+      depositionState: DepositionStatus.initial,
+    ));
+    final Result<CreatePayInSlipEntity> result = await createPayInSlipRepository
+        .createPayInSlip(createPayInSlipRequestModel);
+    if (result is Success<CreatePayInSlipEntity>) {
+      createPayInSlipEntity = result.data;
+      emit(state.copyWith(
+          depositionState: DepositionStatus.createPayInSlipSuccess,
+          createPayInSlipEntity: createPayInSlipEntity));
+    } else if (result is Fail) {
+      _handleDepositionFailure(emit, result as Fail);
+    }
+  }
+
+/*  FutureOr<void> confirmDepositionUnBatchedPaymentsEvent(
       ConfirmDepositionUnBatchedPaymentsEvent event,
       Emitter<DepositionDataState> emit) async {
     emit(state.copyWith(
@@ -140,5 +158,5 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
     } else if (result is Fail) {
       _handleDepositionFailure(emit, result as Fail);
     }
-  }
+  }*/
 }

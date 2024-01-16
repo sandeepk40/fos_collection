@@ -1,4 +1,5 @@
 import "package:dio/dio.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
@@ -10,10 +11,13 @@ import "package:fos_collection/features/deposition/unbatched_deposition/data/rep
 import "package:fos_collection/features/deposition/unbatched_deposition/domain/entities/create_pay_in_slip_entity.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/presentation/bloc/deposition_bloc.dart";
+import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
+
+class MockEmitter<T> extends Mock implements Emitter<T> {}
 
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {}
@@ -45,6 +49,8 @@ class MockCreatePayInSlipRepositoryImpl extends Mock
 
 class MockDio extends Mock implements Dio {}
 
+class MockSystemStatusManager extends Mock implements SystemStatusManagerImpl {}
+
 void main() {
   late DepositionBloc depositionBloc;
   late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
@@ -53,11 +59,14 @@ void main() {
   late MockDio mockDio;
   late MockDepositionRepositoryImpl mockDepositionRepositoryImpl;
   late MockCreatePayInSlipRepositoryImpl mockCreatePayInSlipRepositoryImpl;
+  late MockSystemStatusManager mockSystemStatusManager;
+
   setUp(() => {
         mockDio = MockDio(),
         mockNetworkConnectivityInfo = MockNetworkConnectivityInfo(),
         mockDepositionListApi = MockUnBatchedDepositionApi(mockDio),
         mockCreatePayInSlipApi = MockCreatePayInSlipApi(mockDio),
+        mockSystemStatusManager = MockSystemStatusManager(),
         mockDepositionRepositoryImpl = MockDepositionRepositoryImpl(
           mockNetworkConnectivityInfo,
           mockDepositionListApi,
@@ -66,8 +75,8 @@ void main() {
           mockNetworkConnectivityInfo,
           mockCreatePayInSlipApi,
         ),
-        depositionBloc = DepositionBloc(
-            mockDepositionRepositoryImpl, mockCreatePayInSlipRepositoryImpl)
+        depositionBloc = DepositionBloc(mockDepositionRepositoryImpl,
+            mockCreatePayInSlipRepositoryImpl, mockSystemStatusManager)
       });
 
   UnBatchedPaymentEntity unBatchedPaymentEntity = UnBatchedPaymentEntity(
@@ -216,14 +225,18 @@ void main() {
           depositionChipFilterType: DepositionChipFilterType.cash));
     });
 
-    //TODO:- Indrajit need to fix
-    /*test(
+    test(
         "emits CreatedPayInSlipCompletedSlipState when ConfirmDepositionUnBatchedPaymentsEvent is added and verify function called",
         () async {
       // Arrange
       when(() => mockCreatePayInSlipRepositoryImpl
               .createPayInSlip(createPayInSlipRequestModel))
           .thenAnswer((_) => Future.value(Success(createPayInSlipEntity)));
+      when(() => mockSystemStatusManager.requestAllRestrictions())
+          .thenAnswer((_) => Future.value());
+      when(() =>
+              mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
+          .thenAnswer((_) => []);
       // Act
       depositionBloc.add(ConfirmDepositionUnBatchedPaymentsEvent(
           createPayInSlipRequestModel: createPayInSlipRequestModel));
@@ -242,6 +255,11 @@ void main() {
       when(() => mockCreatePayInSlipRepositoryImpl
               .createPayInSlip(createPayInSlipRequestModel))
           .thenAnswer((_) => Future.value(Success(createPayInSlipEntity)));
+      when(() => mockSystemStatusManager.requestAllRestrictions())
+          .thenAnswer((_) => Future.value());
+      when(() =>
+              mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
+          .thenAnswer((_) => []);
       // Act
       depositionBloc.add(ConfirmDepositionUnBatchedPaymentsEvent(
           createPayInSlipRequestModel: createPayInSlipRequestModel));
@@ -258,6 +276,11 @@ void main() {
       when(() => mockCreatePayInSlipRepositoryImpl
               .createPayInSlip(createPayInSlipRequestModel))
           .thenAnswer((_) => Future.value(Success(createPayInSlipEntity)));
+      when(() => mockSystemStatusManager.requestAllRestrictions())
+          .thenAnswer((_) => Future.value());
+      when(() =>
+              mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
+          .thenAnswer((_) => []);
       var initialState = depositionBloc.state
           .copyWith(depositionState: DepositionStatus.initial);
       var createPayInSlipSuccessState = depositionBloc.state.copyWith(
@@ -286,15 +309,21 @@ void main() {
           .copyWith(depositionState: DepositionStatus.initial);
       var failureState = depositionBloc.state.copyWith(
           depositionState: DepositionStatus.failure, errorMessage: "Error");
-      // Assert Later
-      final expectedStates = [initialState, failureState];
-      expectLater(depositionBloc.stream, emitsInOrder(expectedStates));
+      when(() => mockSystemStatusManager.requestAllRestrictions())
+          .thenAnswer((_) => Future.value());
+      when(() =>
+              mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
+          .thenAnswer((_) => []);
 
       // Act
       depositionBloc.add(ConfirmDepositionUnBatchedPaymentsEvent(
           createPayInSlipRequestModel: createPayInSlipRequestModel));
+
+      // Assert Later
+      final expectedStates = [initialState, failureState];
+      expectLater(depositionBloc.stream, emitsInOrder(expectedStates));
       await untilCalled(() => mockCreatePayInSlipRepositoryImpl
           .createPayInSlip(createPayInSlipRequestModel));
-    });*/
+    });
   });
 }

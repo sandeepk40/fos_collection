@@ -38,7 +38,9 @@ void main() {
       builder.addScenario(
           "Payment History List",
           PaymentHistoryListWidget(
-              paymentHistoryEntity: entity.paymentHistoryEntity));
+            paymentHistoryEntity: entity.paymentHistoryEntity,
+            printData: (PaymentHistoryItemEntity, PaymentHistoryEntity) {},
+          ));
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: collectionMaterialWidgetWrapper());
       await screenMatchesGolden(

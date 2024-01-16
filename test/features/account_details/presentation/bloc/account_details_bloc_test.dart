@@ -440,7 +440,7 @@ void main() {
       accountDetailsEntity = accountDetailsEntity.copyWith(
           paymentHistoryEntity: PaymentHistoryEntity(isLoading: true));
       when(() => mockUserInfoRepository.getUserInfo())
-          .thenAnswer((_) => Future.value(UserInfoEntity()));
+          .thenAnswer((_) => Future.value(userInfo));
       final expectedStates = [
         AccountDetailsCompletedState(
             accountDetailsEntity: accountDetailsEntity),
@@ -468,7 +468,7 @@ void main() {
                 Fail(ErrorResponse("", [""])),
               ));
       when(() => mockUserInfoRepository.getUserInfo())
-          .thenAnswer((_) => Future.value(UserInfoEntity()));
+          .thenAnswer((_) => Future.value(userInfo));
       accountDetailsEntity = accountDetailsEntity.copyWith(
           paymentHistoryEntity: PaymentHistoryEntity(isLoading: true));
       var failureEntity = PaymentHistoryEntity(status: kFail);

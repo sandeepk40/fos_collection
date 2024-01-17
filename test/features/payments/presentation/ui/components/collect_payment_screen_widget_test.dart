@@ -1,3 +1,5 @@
+import "package:database/collection/data_sync/outbound_sync_event_db_source_impl.dart";
+import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
 import "package:database/master/master_database_connector_impl.dart";
 import "package:database/master/tables/bank_master.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
@@ -7,15 +9,13 @@ import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/components/search_widget_component.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/entity/contact_number_entity.dart";
-import 'package:fos_collection/core/utils/file_handler/file_handler.dart';
+import "package:fos_collection/core/utils/file_handler/file_handler.dart";
 import "package:fos_collection/features/accounts/account_details/data/datasource/remote/account_details_api.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
 import "package:fos_collection/features/common/components/contact_number_list_widget.dart";
 import "package:fos_collection/features/common/components/contact_numbers_widget.dart";
-import "package:fos_collection/features/data_sync/inbound/data/datasource/ptp_mom_master_data_db_source_impl.dart";
 import "package:fos_collection/features/data_sync/inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
-import "package:fos_collection/features/data_sync/outbound/data/datasource/outbound_sync_event_db_source_impl.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/record_ptp_repository_impl.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_entity.dart";
@@ -70,7 +70,6 @@ void main() {
   late MockCollectPaymentApi mockCollectPaymentApi;
   late MockPTPMOMMasterDataApi mockPTPMOMMasterDataApi;
 
-  late MockAccountDetailsApi mockAccountDetailsApi;
   late MockFileHandler mockFileHandler;
   late OutboundSyncEventDBSource dataSource;
   late PTPMOMMasterDataRepositoryImpl ptpmomMasterDataRepositoryImpl;
@@ -87,8 +86,10 @@ void main() {
     mockFileHandler = MockFileHandler();
     mockRealm = MockRealm();
     mockMasterDatabaseConnectorImpl = MockMasterDatabaseConnectorImpl();
-    dataSource = OutboundSyncEventDBSourceImpl(realm: mockRealm);
-    ptpmomMasterDataDBSource = PTPMOMMasterDataDBSourceImpl(realm: mockRealm);
+    dataSource =
+        OutboundSyncEventDBSourceImpl(realm: mockRealm, buildNumber: 0);
+    ptpmomMasterDataDBSource =
+        PTPMOMMasterDataDBSourceImpl(realm: mockRealm, buildNumber: 0);
     ptpmomMasterDataRepositoryImpl = PTPMOMMasterDataRepositoryImpl(
         dataSource: ptpmomMasterDataDBSource,
         networkInfo: MockNetworkConnectivityInfo(),

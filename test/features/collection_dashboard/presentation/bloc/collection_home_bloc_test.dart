@@ -1,12 +1,12 @@
+import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/collection_dashboard/presentation/bloc/collection_dashboard_bloc.dart";
 import "package:fos_collection/features/data_sync/inbound/data/datasource/ptp_mom_master_data_api.dart";
-import "package:fos_collection/features/data_sync/inbound/data/datasource/ptp_mom_master_data_db_source_impl.dart";
 import "package:fos_collection/features/data_sync/inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
 import "package:fos_collection/features/notifications/domain/repositories/notifications_repository.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
-import 'package:fos_collection/features/data_sync/inbound/domain/repository/allocated_accountsync_manager.dart';
+import "package:fos_collection/features/data_sync/inbound/domain/repository/allocated_accountsync_manager.dart";
 
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {}

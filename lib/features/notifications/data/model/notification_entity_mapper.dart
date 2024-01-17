@@ -6,7 +6,7 @@ import "package:intl/intl.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/utils/date_time_helper.dart";
 import "../../domain/entities/notification_entity.dart";
-import "collections_notifications_db.dart";
+import "package:database/collection/notifications/tables/collections_notifications_db.dart";
 
 class NotificationEntityMapper {
   static List<NotificationEntity> userNotificationList(

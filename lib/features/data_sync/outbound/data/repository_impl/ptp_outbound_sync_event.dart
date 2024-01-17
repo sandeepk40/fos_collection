@@ -1,3 +1,6 @@
+import "package:database/collection/data_sync/models/constants.dart";
+import "package:database/collection/data_sync/outbound_sync_event_db_source_impl.dart";
+import "package:database/collection/data_sync/tables/record_ptp_db.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 
@@ -7,8 +10,6 @@ import "../../../../common/services/domain/repository/common_service_repository.
 import "../../../../disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "../../../../disposition/record_ptp/data/model/record_ptp_idempotent_res_model.dart";
 import "../../../../disposition/record_ptp/data/model/record_ptp_response_model.dart";
-import "../datasource/outbound_sync_event_db_source_impl.dart";
-import "../models/record_ptp_db.dart";
 import "../models/record_ptp_request_mapper.dart";
 import "../../domain/repository/outbound_sync_event.dart";
 
@@ -45,7 +46,7 @@ class PtpOutboundSyncEventImpl implements PtpOutboundSyncEvent {
         // _dbSource.deletePtpRecord(dbModel: dbModel);
         await dbSource.updateSyncEvent(
           id: id,
-          syncStatus: DatabaseConstants.completed,
+          syncStatus: OutboundSyncEventDBConstants.completed,
         );
         return true;
       } else if (result is Fail) {
@@ -53,7 +54,7 @@ class PtpOutboundSyncEventImpl implements PtpOutboundSyncEvent {
           // should be "error", not "interceptor error" or "ERROR"
           await dbSource.updateSyncEvent(
             id: id,
-            syncStatus: DatabaseConstants.failed,
+            syncStatus: OutboundSyncEventDBConstants.failed,
             syncError: result.errorMessage,
           );
         }

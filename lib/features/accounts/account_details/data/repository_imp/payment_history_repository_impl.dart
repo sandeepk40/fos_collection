@@ -1,9 +1,10 @@
+import "package:database/collection/data_sync/tables/allocated_account_db.dart";
+import "package:database/collection/user/user_info_data_db_source_impl.dart";
+
+import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
-import "../../../../common/user/data/models/user_info_data.dart";
-import "../../../../common/user/data/repository_impl/user_info_data_db_source_impl.dart";
-import "../../../../data_sync/inbound/data/models/allocated_account_db.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../datasource/remote/payment_history_api.dart";
 import "../model/payment_history_response_model.dart";
@@ -24,7 +25,8 @@ class PaymentHistoryRepositoryImpl extends PaymentHistoryRepository {
       required this.accountListingDbDataSource}) {
     _paymentHistoryApi =
         paymentHistoryApi ?? PaymentHistoryApi(CollectionNetworkClient().dio);
-    userInfoDataDBSource = userInfoDataDBSource ?? UserInfoDataDBSourceImpl();
+    userInfoDataDBSource = userInfoDataDBSource ??
+        UserInfoDataDBSourceImpl(buildNumber: databaseSchemaVersion);
   }
 
   @override

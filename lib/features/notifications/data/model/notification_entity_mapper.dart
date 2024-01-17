@@ -24,7 +24,7 @@ class NotificationEntityMapper {
   }
 
   static String? _getReadableDateTime(DateTime? dateTime) {
-    bool isItSameDay = DateTimeHelper.isSameDay(DateTimeHelper.dayOfToday(), dateTime ?? DateTime.now().toLocal());
+    bool isItSameDay = DateTimeHelper.isSameDay(DateTimeHelper.dayOfToday(), dateTime ?? DateTime.now());
 
     if (isItSameDay) {
       return DateFormat(kTimeFormat24Hours).format(dateTime?.toLocal() ?? DateTime.now().toLocal());

@@ -1,4 +1,5 @@
 import "package:dio/dio.dart";
+import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/accounts/account_details/data/datasource/remote/account_details_api.dart";
@@ -11,11 +12,17 @@ import "package:fos_collection/features/accounts/account_details/data/repository
 import "package:fos_collection/features/accounts/account_details/domain/entities/account_details_entity.dart";
 import "package:fos_collection/features/accounts/account_details/domain/entities/co_borrower_guarantor_entity.dart";
 import "package:fos_collection/features/accounts/account_details/domain/entities/guarantor_entity.dart";
+import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
+
 import "package:fos_collection/features/common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "package:fos_collection/features/common/account/data/datasource/remote/online_call_api.dart";
+import "package:fos_collection/features/common/user/data/repository_impl/user_info_data_db_source_impl.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
+import "package:realm/realm.dart";
+
+import "../../../collection_dashboard/presentation/bloc/home_screen_bloc_test.dart";
 
 class MockAccountDetailsApi extends Mock implements AccountDetailsApi {
   MockAccountDetailsApi(MockDio mockDio);
@@ -37,6 +44,8 @@ class MockNetworkConnectivityInfo extends Mock
 
 class MockDio extends Mock implements Dio {}
 
+class MockRealm extends Mock implements Realm {}
+
 void main() {
   late MockAccountDetailsApi mockAccountDetailsApi;
   late AccountDetailsRepositoryImpl accountDetailsRepositoryImpl;
@@ -45,15 +54,22 @@ void main() {
   late MockAllocatedAccountsDbDataSourceImpl mockAllocatedAccountsDbDataSource;
   late MockDio mockDio;
   late MockPaymentHistoryApi mockPaymentHistoryApi;
+  late MockUserInfoRepository mockUserInfoRepository;
   String hpaNo = "1234";
+  late UserInfoDataDBSource userInfoDataDBSource;
+  late MockRealm mockRealm;
 
   setUp(() => {
         mockDio = MockDio(),
         mockAccountDetailsApi = MockAccountDetailsApi(mockDio),
         mockPaymentHistoryApi = MockPaymentHistoryApi(mockDio),
+        mockRealm = MockRealm(),
+        mockUserInfoRepository = MockUserInfoRepository(),
         mockAllocatedAccountsDbDataSource =
             MockAllocatedAccountsDbDataSourceImpl(),
         mockNetworkConnectivityInfo = MockNetworkConnectivityInfo(),
+        userInfoDataDBSource = UserInfoDataDBSourceImpl(
+            realm: mockRealm, buildNumber: databaseSchemaVersion),
         accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
           networkInfo: mockNetworkConnectivityInfo,
           accountDetailsApi: mockAccountDetailsApi,
@@ -61,6 +77,7 @@ void main() {
         paymentHistoryRepositoryImpl = PaymentHistoryRepositoryImpl(
             networkInfo: mockNetworkConnectivityInfo,
             paymentHistoryApi: mockPaymentHistoryApi,
+            userInfoDataDBSource: userInfoDataDBSource,
             accountListingDbDataSource: mockAllocatedAccountsDbDataSource)
       });
 
@@ -233,18 +250,23 @@ void main() {
       expect(result.status, Status.Failure);
     });
 
-   /* test("Payment History Success Status", () async {
+    test("Payment History Success Status", () async {
       var expectedResponse = PaymentHistoryResponseModel(
           status: "success", paymentHistoryData: [PaymentHistoryData()]);
+      UserInfoEntity userInfoEntity = UserInfoEntity(branchCode: "");
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockPaymentHistoryApi.fetchPaymentHistory(hpaNumber: hpaNo))
+      when(() => mockUserInfoRepository.getUserInfo())
+          .thenAnswer((_) => Future.value(userInfoEntity));
+      when(() => mockPaymentHistoryApi.fetchPaymentHistory(
+              hpaNumber: hpaNo, agentBranchCode: userInfoEntity.branchCode))
           .thenAnswer((_) => Future.value(expectedResponse));
+
       final result = await paymentHistoryRepositoryImpl.fetchPaymentHistory(
           hpaNumber: hpaNo);
       expect(result.status, Status.Success);
-    });*/
+    });
 
     test("Payment History Failure Status", () async {
       var expectedResponse =

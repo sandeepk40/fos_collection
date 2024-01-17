@@ -20,7 +20,16 @@ String kNoHpaFound = "COL10019";
 int kPageSize = 10;
 String kObscuringCharacterX = "X";
 int kNotificationThresholdPeriod = 7;
+int kNotificationThresholdPeriodOffline= 1;
 int kMaxDaysToShowResendReceipt=90;
+int kFontBold = 2;
+int kFontNormal = 1;
+int kFontSize1 = 1;
+int kFontSize2 = 2;
+int kFontAlignLeft = 0;
+int kFontAlignCenter = 1;
+int kMaxTransactionsToShowPrintReceipt=3;
+List<String> kShowPrintReceiptModes = ["cash","dd","cheque"];
 
 //Create Singleton class to hold app level data
 String? loggedInUserName = "";

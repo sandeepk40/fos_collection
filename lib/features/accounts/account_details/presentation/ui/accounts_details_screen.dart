@@ -9,6 +9,7 @@ import "package:flutter/material.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:fos_mobile_plugin/flutter_bluetooth_vt97_printer_plugin.dart";
 import "package:localization/localization.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/components/contact_list_bottom_sheet.dart";
@@ -16,15 +17,15 @@ import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/timer_service.dart";
-import "../../../../disposition/record_ptp/domain/entities/record_ptp_hpa_search_entity.dart";
 import "../../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../data/model/account_details_request_model.dart";
-import "../../domain/entities/account_details_entity.dart";
+import "../../domain/entities/payment_history_entity.dart";
 import "../bloc/account_details_bloc.dart";
+import "../../../../../core/utils/PrinterUtils.dart";
 import "components/account_details_accordions_widget.dart";
 import "components/customer_details_widget.dart";
 import "components/wrong_single_contact_widget.dart";
@@ -32,30 +33,24 @@ import "components/wrong_single_contact_widget.dart";
 class AccountDetailsScreen extends StatelessWidget {
   final String hpaNumber;
   final List<ContactNumberEntity> contactNumbers;
+  final String? userName;
   final String customerEmail;
 
   const AccountDetailsScreen(
       {super.key,
       required this.hpaNumber,
       required this.contactNumbers,
+      this.userName,
       required this.customerEmail});
 
   @override
   Widget build(BuildContext context) {
-    // return Scaffold(
-    //   body: BlocProvider(
-    //     create: (context) => AccountDetailsBloc(),
-    //     child: AccountDetailsView(
-    //       hpaNumber: hpaNumber,
-    //       listContactNumber: contactNumbers,
-    //     ),
-    //   ),
-    // );
     return BlocProvider(
       create: (context) => AccountDetailsBloc(),
       child: AccountDetailsView(
         hpaNumber: hpaNumber,
         listContactNumber: contactNumbers,
+        userName: userName,
         customerEmail: customerEmail,
       ),
     );
@@ -65,11 +60,13 @@ class AccountDetailsScreen extends StatelessWidget {
 class AccountDetailsView extends StatefulWidget {
   final String hpaNumber;
   final List<ContactNumberEntity> listContactNumber;
+  final String? userName;
   final String customerEmail;
   const AccountDetailsView(
       {Key? key,
       required this.hpaNumber,
       required this.listContactNumber,
+      this.userName,
       required this.customerEmail})
       : super(key: key);
 
@@ -81,11 +78,22 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   bool showBackToTopButton = false;
   late ScrollController _scrollController;
   TimerService? timerService;
+  late FlutterBluetoothVt97PrinterPlugin _flutterBluetoothVt97PrinterPlugin ;
 
   @override
   void initState() {
     super.initState();
-
+    try {
+      _flutterBluetoothVt97PrinterPlugin =
+          FlutterBluetoothVt97PrinterPlugin();
+      _flutterBluetoothVt97PrinterPlugin.openDeviceConnection(
+          "5C:B6:CC:86:DF:26").then((value) {
+        var snackBar = SnackBar(content: Text(" result $value"));
+        ScaffoldMessenger.of(context).showSnackBar(snackBar);
+      });
+    }catch(e){
+      debugPrint(e.toString());
+    }
     //TODO CLUB both(GetInitialAccountDetailsEvent,GetAccountDetailsEvent) add event to single
     BlocProvider.of<AccountDetailsBloc>(context).add(
         GetInitialAccountDetailsEvent(
@@ -318,6 +326,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                             CustomerDetailsWidget(
                               accountDetailsEntity: state.accountDetailsEntity,
                               hpaNumber: widget.hpaNumber,
+                              userName: widget.userName,
                               onActionTap: (actionType) {
                                 switch (actionType) {
                                   case ContactActionItemType.call:
@@ -366,6 +375,13 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                             ),
                             AccountDetailsAccordionsWidget(
                               entity: state.accountDetailsEntity,
+                              printData: (itemEntity,historyEntity) async {
+
+                                PaymentReceiptEntity receiptEntity =  await context
+                                    .read<AccountDetailsBloc>()
+                                    .onPrintReceipt(_flutterBluetoothVt97PrinterPlugin,historyEntity, itemEntity);
+                                await PrinterUtils.PrintReceipt(_flutterBluetoothVt97PrinterPlugin, historyEntity, itemEntity, receiptEntity);
+                              },
                             ),
                             const SizedBox(
                               height: Constants.kSize48,
@@ -440,38 +456,6 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     }
   }
 
-  RecordPtpHpaSearchEntity mapToHpaNumberEntity(
-      AccountDetailsEntity accountDetailsEntity) {
-    return RecordPtpHpaSearchEntity(
-      hpaNumber: accountDetailsEntity.hpaNumber,
-      overDueAmount:
-          accountDetailsEntity.loanDetailsEntity?.totalOverdue.toString(),
-      contactNumberEntity:
-          accountDetailsEntity.borrowerDetailsEntity?.contactNumbers,
-      contactAddressEntity:
-          accountDetailsEntity.borrowerDetailsEntity?.contactAddress,
-      lineOfBusiness: accountDetailsEntity.loanDetailsEntity?.lineOfBusiness,
-      contractStatus: accountDetailsEntity.loanDetailsEntity?.contractStatus,
-      repoStatus: accountDetailsEntity.loanDetailsEntity?.repoStatus,
-      customerEmail: "",
-      //TODO: Need to add here not coming from API
-      customerName: accountDetailsEntity.borrowerDetailsEntity?.name(),
-      clusterId: accountDetailsEntity.borrowerDetailsEntity?.clusterId,
-      legalInitiated: "",
-      chequeReturnCharges:
-          accountDetailsEntity.loanDetailsEntity?.chequeReturnCharges,
-      aic: accountDetailsEntity.loanDetailsEntity?.aic,
-      legalCharges: accountDetailsEntity.loanDetailsEntity?.legalCharges,
-      vehicleReleaseCharges:
-          accountDetailsEntity.loanDetailsEntity?.vehicleReleaseCharges,
-      cashHandlingCharges:
-          accountDetailsEntity.loanDetailsEntity?.cashHandlingCharges,
-      currentDemand: accountDetailsEntity.loanDetailsEntity?.currentDemand,
-      overdueDemand: accountDetailsEntity.loanDetailsEntity?.overdueDemand,
-      accountType: accountDetailsEntity.accountType,
-    );
-  }
-
   Future<dynamic>? showWrongContact(
       BuildContext buildContext, String contactNumber) {
     return showModalBottomSheet(
@@ -536,7 +520,6 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
               accountDetailsRequestModel:
                   AccountDetailsRequestModel(hpaNumber: hpaNumber ?? "")));
         });
-        break;
       case ContactActionItemType.collectPayment:
         return collectionGlobalNavigatorKey.currentState
             ?.push(MaterialPageRoute(builder: (context) {
@@ -568,6 +551,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     //_stopTimer();
     debugPrint("timerService Account Detail $timerService");
     _scrollController.dispose();
+    _flutterBluetoothVt97PrinterPlugin.disconnectDevice();
     super.dispose();
   }
 

@@ -1,17 +1,14 @@
 import "package:intl/intl.dart";
 import "../../../../../core/collection_enums.dart";
-import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/utils/date_time_helper.dart";
-import "../../../../accounts/account_details/domain/entities/payment_history_entity.dart";
 import "../models/allocated_account_db.dart";
-import "../../domain/entities/allocated_account_offline_entity.dart";
 import "../models/allocated_account_offline_resp.dart";
 
 class AllocatedAccountOfflineEntityMapper {
   static List<AllocatedAccountDB> mapToDbModel(
       List<AllocatedAccountOfflineModel?>? models) {
     var tempModels =
-        (models ?? []).whereType<AllocatedAccountOfflineModel>().toList();
+    (models ?? []).whereType<AllocatedAccountOfflineModel>().toList();
     DateTime currentDate = DateTimeHelper.dayOfToday();
     return tempModels.map((e) {
       CaseType? caseType = getAccountStatus(e.accountStatus ?? "");
@@ -30,9 +27,9 @@ class AllocatedAccountOfflineEntityMapper {
               ? e.disposalLossAmount ?? 0.0
               : e.overdueDemand ?? 0.0,
           e.riskRating,
-          e.loanAccountNumber,
           currentDate,
           e.accountStatus,
+          e.loanAccountNumber,
           middleName: e.middleName,
           currentDemand: e.currentDemand,
           dDate: caseType == CaseType.DL
@@ -84,33 +81,35 @@ class AllocatedAccountOfflineEntityMapper {
           customerName: e.customerName,
           repoStatus: e.repoStatus,
           totalOverdue: e.totalOverdue,
+          entityName: e.entityName,
+          isIndividual: e.isIndividual,
           contactAddressDBList: e.contactAddressList
-                  ?.map((e) => ContactAddressListDB(e.primaryBorrowerAddressId,
-                      primaryBorrowerAddressType: e.primaryBorrowerAddressType,
-                      addressLine1: e.addressLine1,
-                      addressLine2: e.addressLine2,
-                      addressLine3: e.addressLine3,
-                      state: e.state,
-                      city: e.city))
-                  .toList() ??
+              ?.map((e) => ContactAddressListDB(e.primaryBorrowerAddressId,
+              primaryBorrowerAddressType: e.primaryBorrowerAddressType,
+              addressLine1: e.addressLine1,
+              addressLine2: e.addressLine2,
+              addressLine3: e.addressLine3,
+              state: e.state,
+              city: e.city))
+              .toList() ??
               [],
           contactNumberDBList: e.contactNumberList
-                  ?.map((e) => ContactNumberListDB(
-                      e.primaryBorrowerContactNumberId,
-                      primaryBorrowerContactNumberType:
-                          e.primaryBorrowerContactNumberType,
-                      contactNumber: e.contactNumber,
-                      invalidContactNumber: e.invalidContactNumber))
-                  .toList() ??
+              ?.map((e) => ContactNumberListDB(
+              e.primaryBorrowerContactNumberId,
+              primaryBorrowerContactNumberType:
+              e.primaryBorrowerContactNumberType,
+              contactNumber: e.contactNumber,
+              invalidContactNumber: e.invalidContactNumber))
+              .toList() ??
               [],
           paymentHistoryDBList: e.paymentHistory
-                  ?.map((e) => PaymentHistoryListDB(e.paymentId,
-                      paymentDate: e.paymentDate,
-                      amount: e.amount,
-                      receiptNo: e.receiptNo,
-                      paymentMode: e.paymentMode,
-                      mobileNo: e.mobileNo))
-                  .toList() ??
+              ?.map((e) => PaymentHistoryListDB(e.paymentId,
+              paymentDate: e.paymentDate,
+              amount: e.amount,
+              receiptNo: e.receiptNo,
+              paymentMode: e.paymentMode,
+              mobileNo: e.mobileNo))
+              .toList() ??
               []);
     }).toList();
   }

@@ -1,7 +1,11 @@
 import "dart:collection";
 import "package:equatable/equatable.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../data/model/payment_history_response_model.dart";
 import "../../presentation/ui/components/table_widget.dart";
+import "package:intl/intl.dart";
+import "../../../../common/account/domain/entities/allocated_account_entity.dart";
+import "../../../../common/user/domain/entities/user_info_entity.dart";
 
 class PaymentHistoryEntity extends Equatable {
   List<PaymentHistoryItemEntity>? payments;
@@ -9,8 +13,13 @@ class PaymentHistoryEntity extends Equatable {
   String? currentNACHMandateStatus;
   bool? isLoading;
   String? status;
+  String? state;
   String? contactNo;
   String? hpaNo;
+  String? principalPlaceForBusiness;
+  String? mahindraFinanceBranchAddress;
+  String? branch;
+  String? gstinnumber;
 
   PaymentHistoryEntity(
       {this.payments,
@@ -18,8 +27,14 @@ class PaymentHistoryEntity extends Equatable {
       this.currentNACHMandateStatus,
       this.isLoading = false,
       this.status,
+      this.state,
       this.hpaNo,
-      this.contactNo});
+      this.contactNo,
+      this.principalPlaceForBusiness,
+      this.mahindraFinanceBranchAddress,
+      this.branch,
+      this.gstinnumber,
+      });
 
   PaymentHistoryEntity copyWith(
       {List<PaymentHistoryItemEntity>? payments,
@@ -27,8 +42,13 @@ class PaymentHistoryEntity extends Equatable {
       String? currentNACHMandateStatus,
       bool? isLoading,
       String? status,
+      String? state,
+      String? contactNo,
       String? hpaNo,
-      String? contactNo}) {
+      String? principalPlaceForBusiness,
+      String? mahindraFinanceBranchAddress,
+      String? branch,
+      String? gstinnumber}) {
     return PaymentHistoryEntity(
         currentNACHMandateStatus:
             currentNACHMandateStatus ?? this.currentNACHMandateStatus,
@@ -37,8 +57,14 @@ class PaymentHistoryEntity extends Equatable {
         payments: payments ?? this.payments,
         isLoading: isLoading ?? this.isLoading,
         status: status ?? this.status,
+        state: state ?? this.state,
         hpaNo: hpaNo ?? this.hpaNo,
-        contactNo: contactNo ?? this.contactNo);
+        contactNo: contactNo ?? this.contactNo,
+      branch: branch ?? this.branch,
+      gstinnumber: gstinnumber ?? this.gstinnumber,
+      mahindraFinanceBranchAddress: mahindraFinanceBranchAddress ?? this.mahindraFinanceBranchAddress,
+      principalPlaceForBusiness: principalPlaceForBusiness ?? this.principalPlaceForBusiness
+    );
   }
 
   LinkedHashMap<String, List<TableCell>>? paymentHistoryDetails() {
@@ -67,32 +93,147 @@ class PaymentHistoryEntity extends Equatable {
 }
 
 class PaymentHistoryItemEntity extends Equatable {
-  String? receiptNo;
-  String? paymentDate;
-  double? amount;
-  String? paymentMode;
-  String? mobileNo;
-  int? paymentId;
+  late int? paymentId;
+  late String? receiptNo;
+  late double? amount;
+  late String? paymentDate;
+  late String? paymentMode;
+  late List<DenominationEntity>? denominationList;
+  late String? mobileNo;
+  late String? instrumentNo;
+  late String? instrumentDate;
+  late String? ifscCode;
+  late List<TransactionType>? transactionDetails;
+
 
   PaymentHistoryItemEntity(
-      {this.receiptNo,
-      this.paymentDate,
-      this.amount,
-      this.paymentMode,
-      this.mobileNo,
-      this.paymentId});
+      {this.paymentId,
+        this.receiptNo,
+        this.amount,
+        this.paymentDate,
+        this.paymentMode,
+        this.denominationList,
+        this.mobileNo,
+        this.instrumentNo,
+        this.instrumentDate,
+        this.ifscCode,
+        this.transactionDetails,});
 
   PaymentHistoryItemEntity copyWith() {
     return PaymentHistoryItemEntity(
-        mobileNo: mobileNo,
-        amount: amount,
-        paymentMode: paymentMode,
-        paymentDate: paymentDate,
-        receiptNo: receiptNo,
-        paymentId: paymentId);
+      paymentId:paymentId,
+      receiptNo:receiptNo,
+      amount:amount,
+      paymentDate:paymentDate,
+      paymentMode:paymentMode,
+      denominationList:denominationList,
+      mobileNo:mobileNo,
+      instrumentNo:instrumentNo,
+      instrumentDate:instrumentDate,
+      ifscCode:ifscCode,
+      transactionDetails:transactionDetails,);
   }
 
   @override
   List<Object?> get props =>
-      [mobileNo, amount, paymentMode, paymentDate, receiptNo, paymentId];
+      [paymentId,
+        receiptNo,
+        amount,
+        paymentDate,
+        paymentMode,
+        denominationList,
+        mobileNo,
+        instrumentNo,
+        instrumentDate,
+        ifscCode,
+        transactionDetails,];
+}
+
+class PaymentReceiptEntity {
+  String? branch;
+  String? state;
+  String? hdrKey;
+  String? macNo;
+  String? contractNo;
+  String? dateTime;
+  String? receiptNo;
+  String? receiptAmt;
+  String? txtInstallment;
+  String? txtTotal;
+  String? pymtType;
+  List<DenominationEntity>? denominationList;
+  InstrumentDetailsEntity? instrumentDetailsEntity;
+  String? custName;
+  String? custMobile;
+  String? custAddress;
+  String? empName;
+  String? outstanding;
+  String? asOnDate;
+  String? gstinNo;
+  String? branchAddr;
+
+  PaymentReceiptEntity({
+    this.branch,
+    this.state,
+    this.hdrKey,
+    this.macNo,
+    this.contractNo,
+    this.dateTime,
+    this.receiptNo,
+    this.receiptAmt,
+    this.txtInstallment,
+    this.txtTotal,
+    this.pymtType,
+    this.denominationList,
+    this.instrumentDetailsEntity,
+    this.custName,
+    this.custMobile,
+    this.custAddress,
+    this.empName,
+    this.outstanding,
+    this.asOnDate,
+    this.gstinNo,
+    this.branchAddr,
+  });
+
+
+  PaymentReceiptEntity copy(
+      PaymentHistoryEntity paymentHistoryEntity,
+      PaymentHistoryItemEntity itemEntity,
+      AllocatedAccountEntity accountEntity,
+      UserInfoEntity userInfoEntity,
+      ) {
+    return PaymentReceiptEntity(
+      branch: paymentHistoryEntity.branch,
+      state: paymentHistoryEntity.status,
+      hdrKey: "",
+      macNo: "",
+      contractNo: itemEntity.mobileNo,
+      dateTime: itemEntity.paymentDate,
+      receiptNo: itemEntity.receiptNo,
+      receiptAmt: itemEntity.amount.toString(),
+      txtInstallment: '${itemEntity.transactionDetails?.isNotEmpty == true ? itemEntity?.transactionDetails?.first?.value : 0.0}',
+      txtTotal: itemEntity.amount.toString(),
+      pymtType: itemEntity.paymentMode ?? "",
+      denominationList: itemEntity.denominationList,
+      instrumentDetailsEntity: InstrumentDetailsEntity(
+          itemEntity.instrumentNo ?? "",
+          itemEntity.instrumentDate ?? "",
+          itemEntity.ifscCode ?? ""),
+      custName: accountEntity.customerName,
+      custMobile: itemEntity.mobileNo,
+      custAddress: accountEntity.addressEntity?.first?.address() ?? "",
+      empName: '${userInfoEntity.name}  ${userInfoEntity.empCode}',
+      outstanding: itemEntity.amount.toString(),
+      asOnDate: DateFormat('yyyy-MM-dd').format(DateTime.now()),
+      gstinNo: paymentHistoryEntity.gstinnumber,
+      branchAddr: paymentHistoryEntity.mahindraFinanceBranchAddress,
+    );
+  }
+}
+class InstrumentDetailsEntity {
+  String instumentNo;
+  String instumentDate;
+  String ifscCode;
+  InstrumentDetailsEntity(this.instumentNo, this.instumentDate, this.ifscCode);
 }

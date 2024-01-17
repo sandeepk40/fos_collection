@@ -33,15 +33,6 @@ void main() {
       riskRating: "",
       accountStatus: "",
     );
-    var resEntity1 = AllocatedAccountOfflineEntity(
-      firstName: "",
-      lastName: "",
-      loanAccountNumber: "",
-      riskRating: null,
-      accountStatus: null,
-      amount: 0,
-      dDate: null,
-    );
     var response = AllocatedAccountOfflineResp(
         status: "success",
         offlineData: AllocatedAccountOfflineData(
@@ -60,7 +51,8 @@ void main() {
     expect(
         (result as Success<AllocatedAccountOfflineDataEntity>).data,
         AllocatedAccountOfflineDataEntity(
-            [resEntity1], response.offlineData?.totalCount));
+            allocatedAccountsCounts: 1,
+            totalCount: response.offlineData?.totalCount));
   });
 
   test("fetchAllocatedAccountsForOffline, failure => Storage Failure",

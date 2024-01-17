@@ -1,9 +1,9 @@
 import "dart:async";
-
 import "package:bloc/bloc.dart";
-import "package:dio/dio.dart";
+import "package:connectivity_plus/connectivity_plus.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/material.dart";
+import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/collection_enums.dart";
@@ -27,10 +27,12 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
   late DepositionUnBatchedPaymentRepository
       depositionUnBatchedPaymentRepository;
   late CreatePayInSlipRepository createPayInSlipRepository;
+  late SystemStatusManager systemStatusManager;
 
   DepositionBloc(
       [DepositionUnBatchedPaymentRepository? depositionUnBatchedPaymentRepo,
-      CreatePayInSlipRepository? createPayInSlipRepo])
+      CreatePayInSlipRepository? createPayInSlipRepo,
+      SystemStatusManager? systemStatusManagerImp])
       : super(DepositionDataState(key: UniqueKey())) {
     depositionUnBatchedPaymentRepository = depositionUnBatchedPaymentRepo ??
         DepositionRepositoryImpl(
@@ -43,12 +45,41 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
           networkInfo: NetworkConnectivityInfo(),
           createPayInSlipApi: CreatePayInSlipApi(CollectionNetworkClient().dio),
         );
+    systemStatusManager = systemStatusManagerImp ??
+        SystemStatusManagerImpl(
+            completeRequestList: [RestrictionType.autoTimeZone],
+            mandatoryRequestList: [RestrictionType.autoTimeZone],
+            connectivityHelper: ConnectivityHelperImpl(
+                connectivity: Connectivity(),
+                platformWrapper: SystemPlatformWrapper()),
+            locationHelper: LocationHelperImpl(
+                locationProvider: LocationProviderImpl(
+                    geoLocatorWrapper: GeoLocatorWrapper())),
+            dateTimeHelper: DateTimeHelperImpl(
+                timeZoneProvider: DateTimeZoneProviderImpl(
+                    platformWrapper: SystemPlatformWrapper(),
+                    datetimeSettingWrapper: DatetimeSettingWrapper())));
 
     on<GetDepositionUnBatchedPaymentsEvent>(
         _getDepositionUnBatchedPaymentsEvent);
     on<OnTapDepositionChipFilterTypeEvent>(_onTapDepositionChipFilterTypeEvent);
-    on<ConfirmDepositionUnBatchedPaymentsEvent>(
-        _confirmDepositionUnBatchedPaymentsEvent);
+    on<ConfirmDepositionUnBatchedPaymentsEvent>(_onCheckAllDeniedRestriction);
+  }
+
+  FutureOr<void> _onCheckAllDeniedRestriction(
+      ConfirmDepositionUnBatchedPaymentsEvent event,
+      Emitter<DepositionDataState> emit) async {
+    await systemStatusManager.requestAllRestrictions();
+    final deniedRestrictions =
+        systemStatusManager.permanentlyDeniedMandatoryRestrictions();
+    if (deniedRestrictions.isNotEmpty) {
+      emit(state.copyWith(
+          depositionState:DepositionStatus.permissionCheck,
+          restriction: deniedRestrictions,
+          key: UniqueKey()));
+    } else {
+      await _confirmDepositionUnBatchedPaymentsEvent(event, emit);
+    }
   }
 
   Future<FutureOr<void>> _getDepositionUnBatchedPaymentsEvent(

@@ -1,5 +1,7 @@
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
+import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
+import "package:database/collection/user/user_info_data_db_source_impl.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/components/contact_list_bottom_sheet.dart";
@@ -26,7 +28,6 @@ import "package:fos_collection/features/common/account/data/datasource/remote/ca
 import "package:fos_collection/features/common/account/data/datasource/remote/online_call_api.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/call_status_repository_impl.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
-import "package:fos_collection/features/common/user/data/repository_impl/user_info_data_db_source_impl.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "package:mocktail/mocktail.dart";
@@ -56,6 +57,9 @@ class MockUserInfoRepository extends Mock implements UserInfoRepository {}
 class MockResendReceiptRepository extends Mock
     implements ResendReceiptRepository {}
 
+class MockAllocatedAccountSyncDBSource extends Mock
+    implements AllocatedAccountSyncDBSource {}
+
 void main() {
   late AccountDetailsRepositoryImpl accountDetailsRepositoryImpl;
   late OnlineCallRepositoryImpl onlineCallRepositoryImpl;
@@ -72,6 +76,7 @@ void main() {
   final String hpaNumber = "1234";
   late AllocatedAccountsDbDataSource allocatedAccountsDbDataSource;
   late MockRealm mockRealm;
+  late MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource;
   late TimerService timerService;
   late MockResendReceiptRepository mockResendReceiptRepository;
   late UserInfoDataDBSource userInfoDataDBSource;
@@ -90,10 +95,11 @@ void main() {
     mockCallStatusApi = MockCallStatusApi();
     mockNavigatorObserver = MockNavigatorObserver();
     mockRealm = MockRealm();
+    mockAllocatedAccountSyncDBSource = MockAllocatedAccountSyncDBSource();
     mockUserInfoRepository = MockUserInfoRepository();
     mockResendReceiptRepository = MockResendReceiptRepository();
     allocatedAccountsDbDataSource =
-        AllocatedAccountsDbDataSourceImpl(mockRealm);
+        AllocatedAccountsDbDataSourceImpl(dbSource: mockAllocatedAccountSyncDBSource);
     userInfoDataDBSource = UserInfoDataDBSourceImpl(
         realm: mockRealm, buildNumber: databaseSchemaVersion);
     accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(

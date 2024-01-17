@@ -512,7 +512,9 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                             amountToBeReturnedController:
                                                 amountToBeReturnedController,
                                             transactAmountController:
-                                                transactAmountController),
+                                                transactAmountController,
+                                            collectPaymentDataState: state,
+                                        ),
                                       } else if (state
                                                   .paymentEntity
                                                   ?.recordPtpEntity
@@ -612,6 +614,7 @@ class PaymentCashWidgets extends StatelessWidget {
   TextEditingController receivedAmountController;
   TextEditingController transactAmountController;
   TextEditingController amountToBeReturnedController;
+  CollectPaymentDataState collectPaymentDataState;
 
   PaymentCashWidgets({
     super.key,
@@ -622,6 +625,7 @@ class PaymentCashWidgets extends StatelessWidget {
     required this.receivedAmountController,
     required this.transactAmountController,
     required this.amountToBeReturnedController,
+    required this.collectPaymentDataState
   });
 
   @override
@@ -689,6 +693,12 @@ class PaymentCashWidgets extends StatelessWidget {
         ),
         OutlinedTextFieldWidgetV2(
           labelText: kTotalTransactionAmount,
+          isError: fieldErrorExist(
+              collectPaymentDataState.listCollectionPaymentFieldError,
+              CollectPaymentEnum.totalTransactionAmount),
+          helperText: fieldErrorHelperText(
+              collectPaymentDataState.listCollectionPaymentFieldError,
+              CollectPaymentEnum.totalTransactionAmount),
           hintText: "",
           prefixText: kRupees,
           textEditingController: transactAmountController,

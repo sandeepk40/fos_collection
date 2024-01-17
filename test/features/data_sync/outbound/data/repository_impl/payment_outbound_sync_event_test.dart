@@ -1,14 +1,13 @@
 import "dart:io";
+import "package:database/collection/data_sync/models/constants.dart";
+import "package:database/collection/data_sync/tables/collect_payment_db.dart";
 import "package:mocktail/mocktail.dart";
 import "package:flutter_test/flutter_test.dart";
 
 import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
-import "package:fos_collection/features/data_sync/outbound/data/models/collect_payment_db.dart";
 import "package:fos_collection/features/data_sync/outbound/data/models/record_ptp_request_mapper.dart";
-import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_idempotent_res_model.dart";
 import "package:fos_collection/features/payment/data/model/collect_payment_req_model.dart";
-import "package:fos_collection/features/payment/data/model/collect_payment_res_model.dart";
 import "package:fos_collection/features/data_sync/outbound/data/repository_impl/payment_outbound_sync_event.dart";
 import "package:fos_collection/features/data_sync/outbound/domain/repository/outbound_sync_event.dart";
 import "package:fos_collection/core/utils/file_handler/file_handler.dart";
@@ -74,13 +73,15 @@ void main() {
                     collectPaymentDB.recordPtpDB!.hpaNumber))))
         .thenAnswer((_) => Future.value(collectPaymentSuccessResponse));
     when(() => mockDBSource.updateSyncEvent(
-            id: collectPaymentDB.id, syncStatus: DatabaseConstants.completed))
+            id: collectPaymentDB.id,
+            syncStatus: OutboundSyncEventDBConstants.completed))
         .thenAnswer((_) => Future.value(true));
     //act
     await paymentOutboundSyncEvent.execute(id: collectPaymentDB.id);
     //expect
     verify(() => mockDBSource.updateSyncEvent(
-        id: collectPaymentDB.id, syncStatus: DatabaseConstants.completed));
+        id: collectPaymentDB.id,
+        syncStatus: OutboundSyncEventDBConstants.completed));
   }
 
   test("execute method with success for call - FollowUp", () async {
@@ -200,7 +201,7 @@ void main() {
         )).thenAnswer((_) async => true);
     when(() => mockDBSource.updateSyncEvent(
             id: collectPaymentDB.id,
-            syncStatus: DatabaseConstants.failed,
+            syncStatus: OutboundSyncEventDBConstants.failed,
             syncError: any(named: "syncError")))
         .thenAnswer((_) => Future.value(true));
     //act
@@ -210,7 +211,7 @@ void main() {
     expect(result, false);
     verify(() => mockDBSource.updateSyncEvent(
         id: collectPaymentDB.id,
-        syncStatus: DatabaseConstants.failed,
+        syncStatus: OutboundSyncEventDBConstants.failed,
         syncError: "collect payment failure"));
   });
 

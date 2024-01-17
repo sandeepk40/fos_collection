@@ -1,3 +1,4 @@
+import "package:database/collection/notifications/notifications_db_datasourse.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/extensions/enum_extensions.dart";
@@ -9,7 +10,6 @@ import "package:fos_collection/features/common/account/domain/entities/allocated
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
-import "package:fos_collection/features/notifications/data/datasource/local/notifications_db_datasourse.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
@@ -23,7 +23,8 @@ class MockAllocatedAccountsRepository extends Mock
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {}
 
-class MockNotificationsDbDataSource extends Mock implements NotificationsDbDataSource{}
+class MockNotificationsDbDataSource extends Mock
+    implements NotificationsDbDataSource {}
 
 late MockAllocatedAccountsRepository mockAllocatedAccountsRepository;
 late MockUserInfoRepository mockUserInfoRepository;

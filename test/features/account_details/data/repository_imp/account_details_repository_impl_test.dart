@@ -1,3 +1,5 @@
+import "package:database/collection/data_sync/tables/allocated_account_db.dart";
+import "package:database/collection/user/user_info_data_db_source_impl.dart";
 import "package:dio/dio.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
@@ -17,8 +19,6 @@ import "package:fos_collection/features/common/user/domain/entities/user_info_en
 
 import "package:fos_collection/features/common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "package:fos_collection/features/common/account/data/datasource/remote/online_call_api.dart";
-import "package:fos_collection/features/common/user/data/repository_impl/user_info_data_db_source_impl.dart";
-import "package:fos_collection/features/data_sync/inbound/data/models/allocated_account_db.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";

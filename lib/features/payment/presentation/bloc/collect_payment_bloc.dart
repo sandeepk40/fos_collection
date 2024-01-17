@@ -13,6 +13,7 @@ import "../../../../core/constants/app_strings.dart";
 import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../../network/network_service.dart";
+import "../../../common/ptp_disposition_constants.dart";
 import "../../../disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "../../../disposition/record_ptp/data/model/record_ptp_response_model.dart";
 import "../../../disposition/record_ptp/data/repository_impl/record_ptp_repository_impl.dart";
@@ -89,6 +90,7 @@ class CollectPaymentBloc
                     platformWrapper: SystemPlatformWrapper(),
                     datetimeSettingWrapper: DatetimeSettingWrapper())));
   }
+
   FutureOr<void> _onCheckAllDeniedRestriction(SubmitCollectPaymentEvent event,
       Emitter<CollectPaymentDataState> emit) async {
     await systemStatusManager.requestAllRestrictions();
@@ -383,6 +385,16 @@ class CollectPaymentBloc
         }
       } else {
         isDataValid = false;
+      }
+
+      if ((paymentEntity.totalTransactionAmount ?? 0.0) >
+          DispositionConfig.kDailyCashCollectionLimit) {
+        isDataValid = false;
+        CollectionPaymentFieldError collectionPaymentFieldError =
+            CollectionPaymentFieldError(
+                errorMessage: DispositionConfig.kDailyCashLimitErrorMessage,
+                collectPaymentEnum: CollectPaymentEnum.totalTransactionAmount);
+        listCollectionPaymentFieldError.add(collectionPaymentFieldError);
       }
 
       if ((paymentEntity.totalReceivedAmount ?? 0) <

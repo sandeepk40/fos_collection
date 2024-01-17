@@ -11,8 +11,8 @@ void main() {
   setUp(
     () => {builder = GoldenBuilder.grid(columns: 3, widthToHeightRatio: 1)},
   );
-
-  /*testGoldens(
+  PaymentHistoryEntity paymentHistoryEntity = PaymentHistoryEntity();
+  testGoldens(
     "Payment History List Item Widget Golden Test",
     (tester) async {
       builder
@@ -26,6 +26,8 @@ void main() {
                   paymentMode: "Cash",
                   mobileNo: "123655467547"),
               showPrintReceipt: true,
+              paymentHistoryEntity: paymentHistoryEntity,
+              printData: (PaymentHistoryItemEntity, PaymentHistoryEntity) {},
             ))
         ..addScenario(
             "Payment History List Item with showPrintReceipt false",
@@ -37,6 +39,8 @@ void main() {
                   paymentMode: "Cash",
                   mobileNo: "123655467547"),
               showPrintReceipt: false,
+              paymentHistoryEntity: paymentHistoryEntity,
+              printData: (PaymentHistoryItemEntity, PaymentHistoryEntity) {},
             ))
         ..addScenario(
             "Payment History List Item with showPrintReceipt true and Resend Receipt true",
@@ -48,11 +52,13 @@ void main() {
                   paymentMode: "Cash",
                   mobileNo: "123655467547"),
               showPrintReceipt: true,
+              paymentHistoryEntity: paymentHistoryEntity,
+              printData: (PaymentHistoryItemEntity, PaymentHistoryEntity) {},
             ));
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: collectionMaterialWidgetWrapper());
       await screenMatchesGolden(
           tester, "payment_history_list_item_widget_golden_test");
     },
-  );*/
+  );
 }

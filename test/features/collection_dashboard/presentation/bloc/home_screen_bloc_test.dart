@@ -9,6 +9,7 @@ import "package:fos_collection/features/common/account/domain/entities/allocated
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
+import "package:fos_collection/features/notifications/data/datasource/local/notifications_db_datasourse.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
@@ -22,18 +23,24 @@ class MockAllocatedAccountsRepository extends Mock
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {}
 
+class MockNotificationsDbDataSource extends Mock implements NotificationsDbDataSource{}
+
 late MockAllocatedAccountsRepository mockAllocatedAccountsRepository;
 late MockUserInfoRepository mockUserInfoRepository;
 late HomeScreenBloc homeScreenBloc;
 late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
+late MockNotificationsDbDataSource mockNotificationsDbDataSource;
+
 void init() {
   mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
   mockUserInfoRepository = MockUserInfoRepository();
   mockAllocatedAccountsRepository = MockAllocatedAccountsRepository();
+  mockNotificationsDbDataSource = MockNotificationsDbDataSource();
   homeScreenBloc = HomeScreenBloc(
     networkConnectivityInfo: mockNetworkConnectivityInfo,
       accountListingRepo: mockAllocatedAccountsRepository,
-      userInfoRepository: mockUserInfoRepository);
+      userInfoRepository: mockUserInfoRepository,
+  notificationsDbDataSource: mockNotificationsDbDataSource);
 }
 
 void main() {
@@ -90,7 +97,7 @@ void main() {
       expectLater(homeScreenBloc.stream, emitsInOrder(expectedStates));
     });
 
-    /*test(
+    test(
         "emits AllocatedAccountsLoadedState when GetLandingCollectionsEvent is added",
         () async {
       // Arrange
@@ -113,10 +120,10 @@ void main() {
       await untilCalled(() => mockUserInfoRepository.getUserInfo());
       // Assert
       verify(() => mockUserInfoRepository.getUserInfo());
-    });*/
+    });
   });
 
-  /*test(
+  test(
       "emits HomeScreenLoadedState when SearchScreenSearchIconTapEvent is added",
       () async {
     // Arrang
@@ -185,5 +192,5 @@ void main() {
           status: HomeScreenStatus.searchLoading),
     ];
     expectLater(homeScreenBloc.stream, emitsInOrder(expectedStates));
-  });*/
+  });
 }

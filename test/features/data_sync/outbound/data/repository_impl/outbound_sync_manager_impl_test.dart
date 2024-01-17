@@ -1,6 +1,6 @@
-import "package:fos_collection/core/constants/app_constants.dart";
-import "package:fos_collection/features/data_sync/outbound/data/datasource/outbound_sync_event_db_source_impl.dart";
-import "package:fos_collection/features/data_sync/outbound/data/models/outbound_sync_event_db.dart";
+import "package:database/collection/data_sync/models/constants.dart";
+import "package:database/collection/data_sync/outbound_sync_event_db_source_impl.dart";
+import "package:database/collection/data_sync/tables/outbound_sync_event_db.dart";
 import "package:fos_collection/features/data_sync/outbound/data/repository_impl/outbound_sync_manager_impl.dart";
 import "package:fos_collection/features/data_sync/outbound/domain/repository/outbound_sync_event.dart";
 import "package:fos_collection/features/data_sync/outbound/domain/repository/outbound_sync_manager.dart";
@@ -34,18 +34,18 @@ void main() {
   test("n numbers operation execute parallel", () async {
     //given
     List<OutboundSyncEventDB> events = [
-      OutboundSyncEventDB(
-          "1", DatabaseConstants.ptp, DatabaseConstants.created),
-      OutboundSyncEventDB(
-          "2", DatabaseConstants.ptp, DatabaseConstants.created),
-      OutboundSyncEventDB(
-          "3", DatabaseConstants.ptp, DatabaseConstants.created),
-      OutboundSyncEventDB(
-          "4", DatabaseConstants.payment, DatabaseConstants.created),
-      OutboundSyncEventDB(
-          "5", DatabaseConstants.payment, DatabaseConstants.created),
-      OutboundSyncEventDB(
-          "6", DatabaseConstants.payment, DatabaseConstants.created),
+      OutboundSyncEventDB("1", OutboundSyncEventDBConstants.ptp,
+          OutboundSyncEventDBConstants.created),
+      OutboundSyncEventDB("2", OutboundSyncEventDBConstants.ptp,
+          OutboundSyncEventDBConstants.created),
+      OutboundSyncEventDB("3", OutboundSyncEventDBConstants.ptp,
+          OutboundSyncEventDBConstants.created),
+      OutboundSyncEventDB("4", OutboundSyncEventDBConstants.payment,
+          OutboundSyncEventDBConstants.created),
+      OutboundSyncEventDB("5", OutboundSyncEventDBConstants.payment,
+          OutboundSyncEventDBConstants.created),
+      OutboundSyncEventDB("6", OutboundSyncEventDBConstants.payment,
+          OutboundSyncEventDBConstants.created),
     ];
     when(() => mockDBSource.getPendingSyncEvents()).thenAnswer((_) => events);
     when(() => mockPtpSyncEvent.execute(id: "1"))

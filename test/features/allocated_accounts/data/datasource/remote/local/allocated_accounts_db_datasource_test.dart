@@ -1,28 +1,29 @@
+import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_request_entity.dart";
-import 'package:fos_collection/features/data_sync/inbound/data/models/allocated_account_db.dart';
+import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "package:mocktail/mocktail.dart";
-import "package:realm/realm.dart";
 
-class MockRealm extends Mock implements Realm {}
+class MockAllocatedAccountSyncDBSource extends Mock implements AllocatedAccountSyncDBSource {}
 
 class MockAllocatedAccountsDbDataSource extends Mock
     implements AllocatedAccountsDbDataSource {}
 
-class MockRealmResults<T> extends Mock implements RealmResults<T> {}
+// class MockRealmResults<T> extends Mock implements RealmResults<T> {}
 
 void main() {
   group("Allocated Accounts Local Db DataSource", () {
     late AllocatedAccountsDbDataSourceImpl dataSource;
-    late MockRealm mockRealm;
-    late MockRealmResults<AllocatedAccountDB> mockResults;
+    late MockAllocatedAccountSyncDBSource mockDBSource;
+    late List<AllocatedAccountDB> mockResults;
 
     setUp(() {
-      mockRealm = MockRealm();
-      mockResults = MockRealmResults<AllocatedAccountDB>();
-      dataSource = AllocatedAccountsDbDataSourceImpl(mockRealm);
+      mockDBSource = MockAllocatedAccountSyncDBSource();
+      mockResults = <AllocatedAccountDB>[];
+      dataSource =
+          AllocatedAccountsDbDataSourceImpl(dbSource: mockDBSource);
     });
 
     test("fetchAccountListing should return a list of AllocatedAccountDB", () {
@@ -31,34 +32,34 @@ void main() {
       const itemsPerPage = 10;
       final mockAccountList = [];
 
-      when(() => mockRealm.query<AllocatedAccountDB>("unpaidThisMonth = true"))
+      when(() => mockDBSource.getAllocatedAccounts("unpaidThisMonth = true"))
           .thenAnswer((_) => mockResults);
 
-      when(() => mockRealm.query<AllocatedAccountDB>(
+      when(() => mockDBSource.getAllocatedAccounts(
               '$kColumnPartiallyPaid = true AND $kColumnFrequency = "$kMonthly"'))
           .thenAnswer((_) => mockResults);
 
-      when(() => mockRealm.query<AllocatedAccountDB>(
+      when(() => mockDBSource.getAllocatedAccounts(
               '$kColumnPartiallyPaid = true AND $kColumnFrequency = "$kQuarterly"'))
           .thenAnswer((_) => mockResults);
 
-      when(() => mockRealm.query<AllocatedAccountDB>(
+      when(() => mockDBSource.getAllocatedAccounts(
               '$kColumnPartiallyPaid = true AND $kColumnFrequency = "$kHalfYearly"'))
           .thenAnswer((_) => mockResults);
 
-      when(() => mockRealm.query<AllocatedAccountDB>(
+      when(() => mockDBSource.getAllocatedAccounts(
               '$kColumnFullyPaid = true AND $kColumnFrequency = "$kMonthly"'))
           .thenAnswer((_) => mockResults);
 
-      when(() => mockRealm.query<AllocatedAccountDB>(
+      when(() => mockDBSource.getAllocatedAccounts(
               '$kColumnFullyPaid = true AND $kColumnFrequency = "$kQuarterly"'))
           .thenAnswer((_) => mockResults);
 
-      when(() => mockRealm.query<AllocatedAccountDB>(
+      when(() => mockDBSource.getAllocatedAccounts(
               '$kColumnFullyPaid = true AND $kColumnFrequency = "$kHalfYearly"'))
           .thenAnswer((_) => mockResults);
 
-      when(() => mockResults.toList()).thenReturn([]);
+      // when(() => mockResults.toList()).thenReturn([]);
       // Act
       final result =
           dataSource.fetchAccountListing(currentPage, itemsPerPage, null);
@@ -100,13 +101,13 @@ void main() {
       allocatedAccountsReqEntity.searchText = "";
       allocatedAccountsReqEntity.filterSortAttributes = mapFilters;
 
-      when(() => mockResults.toList()).thenReturn([]);
+      // when(() => mockResults.toList()).thenReturn([]);
 
       Map<String, String?>? query = allocatedAccountsReqEntity
           .filterSortAttributes
           ?.cast<String, String?>();
 
-      when(() => mockRealm.query<AllocatedAccountDB>(any()))
+      when(() => mockDBSource.getAllocatedAccounts(any()))
           .thenAnswer((_) => mockResults);
       // Act
       final result =
@@ -137,13 +138,13 @@ void main() {
       allocatedAccountsReqEntity.searchText = "";
       allocatedAccountsReqEntity.filterSortAttributes = mapFilters;
 
-      when(() => mockResults.toList()).thenReturn([]);
+      // when(() => mockResults.toList()).thenReturn([]);
 
       Map<String, String?>? query = allocatedAccountsReqEntity
           .filterSortAttributes
           ?.cast<String, String?>();
 
-      when(() => mockRealm.query<AllocatedAccountDB>(any()))
+      when(() => mockDBSource.getAllocatedAccounts(any()))
           .thenAnswer((_) => mockResults);
       // Act
       final result =
@@ -174,13 +175,13 @@ void main() {
       allocatedAccountsReqEntity.searchText = "";
       allocatedAccountsReqEntity.filterSortAttributes = mapFilters;
 
-      when(() => mockResults.toList()).thenReturn([]);
+      // when(() => mockResults.toList()).thenReturn([]);
 
       Map<String, String?>? query = allocatedAccountsReqEntity
           .filterSortAttributes
           ?.cast<String, String?>();
 
-      when(() => mockRealm.query<AllocatedAccountDB>(any()))
+      when(() => mockDBSource.getAllocatedAccounts(any()))
           .thenAnswer((_) => mockResults);
       // Act
       final result =
@@ -212,13 +213,13 @@ void main() {
       allocatedAccountsReqEntity.searchText = "";
       allocatedAccountsReqEntity.filterSortAttributes = mapFilters;
 
-      when(() => mockResults.toList()).thenReturn([]);
+      // when(() => mockResults.toList()).thenReturn([]);
 
       Map<String, String?>? query = allocatedAccountsReqEntity
           .filterSortAttributes
           ?.cast<String, String?>();
 
-      when(() => mockRealm.query<AllocatedAccountDB>(any()))
+      when(() => mockDBSource.getAllocatedAccounts(any()))
           .thenAnswer((_) => mockResults);
       // Act
       final result =
@@ -239,9 +240,9 @@ void main() {
             AllocatedAccountsReqEntity();
         allocatedAccountsReqEntity.searchText = "LOREM123456354";
 
-        when(() => mockResults.toList()).thenReturn([]);
+        // when(() => mockResults.toList()).thenReturn([]);
         // Mocking the query method to return mockResults
-        when(() => mockRealm.query<AllocatedAccountDB>(
+        when(() => mockDBSource.getAllocatedAccounts(
                 "hpaNumber == \$0 OR vehicleRegNumber == \$0 LIMIT(1)",
                 [allocatedAccountsReqEntity.searchText]))
             .thenAnswer((_) => mockResults);

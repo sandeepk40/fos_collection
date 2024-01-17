@@ -6,9 +6,9 @@ import "package:network/utils/connectivity_info.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../domain/entities/notification_entity.dart";
 import "../../domain/repositories/notifications_repository.dart";
-import "../datasource/local/notifications_db_datasourse.dart";
+import "package:database/collection/notifications/notifications_db_datasourse.dart";
 import "../datasource/remote/notifications_api.dart";
-import "../model/collections_notifications_db.dart";
+import "package:database/collection/notifications/tables/collections_notifications_db.dart";
 import "../model/notification_db_mapper.dart";
 import "../model/notification_entity_mapper.dart";
 import "../model/notifications_response_model.dart";
@@ -85,7 +85,7 @@ class NotificationsRepositoryImpl extends NotificationsRepository {
   }
 
   DateTime _getNDaysBefore(int daysBackwardCount) {
-    DateTime now = DateTime.now().toLocal();
+    DateTime now = DateTime.now();
     DateTime nDaysFromNow = now.subtract(Duration(days: daysBackwardCount));
     return DateTime(nDaysFromNow.year, nDaysFromNow.month, nDaysFromNow.day,
         nDaysFromNow.hour, nDaysFromNow.minute);

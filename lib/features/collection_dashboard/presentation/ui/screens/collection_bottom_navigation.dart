@@ -178,20 +178,12 @@ class _CollectionBottomNavigationViewState
   void showMoreUtilities() {
     sheetController = _key.currentState?.showBottomSheet(
       constraints: BoxConstraints(
-        maxHeight: Platform.isAndroid
-            ? MediaQuery.of(context).size.height > Constants.kMinHeightMobile
+        maxHeight:  MediaQuery.of(context).size.height > Constants.kMinHeightMobile
                 ? Constants.kSize200
-                : Constants.kSize180
-            : MediaQuery.of(context).size.height > Constants.kMinHeightMobile
-                ? Constants.kSiz380
-                : Constants.kSiz340,
-        minHeight: Platform.isAndroid
-            ? MediaQuery.of(context).size.height > Constants.kMinHeightMobile
+                : Constants.kSize180,
+        minHeight: MediaQuery.of(context).size.height > Constants.kMinHeightMobile
                 ? Constants.kSize200
-                : Constants.kSize180
-            : MediaQuery.of(context).size.height > Constants.kMinHeightMobile
-                ? Constants.kSiz380
-                : Constants.kSiz340,
+                : Constants.kSize180,
       ),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.only(

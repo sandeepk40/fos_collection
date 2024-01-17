@@ -1,23 +1,17 @@
-import "dart:convert";
 import "dart:io";
 
+import "package:database/collection/data_sync/models/constants.dart";
+import "package:database/collection/data_sync/outbound_sync_event_db_source_impl.dart";
+import "package:database/collection/data_sync/tables/record_ptp_db.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/utils/file_handler/file_handler.dart";
 import "package:fos_collection/core/utils/file_handler/file_system.dart";
-import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
-import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
-import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
-import "package:fos_collection/features/data_sync/outbound/data/datasource/outbound_sync_event_db_source_impl.dart";
-import "package:fos_collection/features/data_sync/outbound/data/models/record_ptp_db.dart";
 import "package:fos_collection/features/data_sync/outbound/data/models/record_ptp_request_mapper.dart";
 import "package:fos_collection/features/data_sync/outbound/data/repository_impl/ptp_outbound_sync_event.dart";
 import "package:fos_collection/features/data_sync/outbound/domain/repository/outbound_sync_event.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_idempotent_res_model.dart";
-import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_response_model.dart";
-import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_entity.dart";
-import "package:image_picker/image_picker.dart";
 import "package:test/test.dart";
 import "package:mocktail/mocktail.dart";
 
@@ -71,13 +65,15 @@ void main() {
                     RecordPtpRequestMapper.hpaNo, recordPtpDB.hpaNumber))))
         .thenAnswer((_) => Future.value(recordPtpSuccessResponse));
     when(() => mockDBSource.updateSyncEvent(
-            id: recordPtpDB.id, syncStatus: DatabaseConstants.completed))
+            id: recordPtpDB.id,
+            syncStatus: OutboundSyncEventDBConstants.completed))
         .thenAnswer((_) => Future.value(true));
     //act
     await ptpOutboundSyncEvent.execute(id: recordPtpDB.id);
     //expect
     verify(() => mockDBSource.updateSyncEvent(
-        id: recordPtpDB.id, syncStatus: DatabaseConstants.completed));
+        id: recordPtpDB.id,
+        syncStatus: OutboundSyncEventDBConstants.completed));
   }
 
   test("execute method with success for call - FollowUp", () async {
@@ -266,7 +262,7 @@ void main() {
         )).thenAnswer((_) async => true);
     when(() => mockDBSource.updateSyncEvent(
             id: recordPtpDB.id,
-            syncStatus: DatabaseConstants.failed,
+            syncStatus: OutboundSyncEventDBConstants.failed,
             syncError: any(named: "syncError")))
         .thenAnswer((_) => Future.value(true));
     //act
@@ -275,7 +271,7 @@ void main() {
     expect(result, false);
     verify(() => mockDBSource.updateSyncEvent(
         id: recordPtpDB.id,
-        syncStatus: DatabaseConstants.failed,
+        syncStatus: OutboundSyncEventDBConstants.failed,
         syncError: "record ptp failure"));
   });
 

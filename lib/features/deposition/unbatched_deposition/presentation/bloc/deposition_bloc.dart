@@ -123,7 +123,6 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
         depositionState: DepositionStatus.unBatchedSuccess,
         unBatchedPaymentEntity: depositionUnBatchedPaymentEntity));
   }
-
   FutureOr<void> _confirmDepositionUnBatchedPaymentsEvent(
       ConfirmDepositionUnBatchedPaymentsEvent event,
       Emitter<DepositionDataState> emit) async {

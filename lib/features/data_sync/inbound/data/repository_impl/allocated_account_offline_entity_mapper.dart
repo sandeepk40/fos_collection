@@ -1,7 +1,8 @@
 import "package:intl/intl.dart";
+import "package:database/collection/data_sync/tables/allocated_account_db.dart";
+
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/utils/date_time_helper.dart";
-import "../models/allocated_account_db.dart";
 import "../models/allocated_account_offline_resp.dart";
 
 class AllocatedAccountOfflineEntityMapper {

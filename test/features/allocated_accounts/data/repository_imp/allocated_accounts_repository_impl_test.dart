@@ -9,7 +9,7 @@ import "package:fos_collection/features/common/account/data/model/allocated_acco
 import "package:fos_collection/features/common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_request_entity.dart";
-import "package:fos_collection/features/data_sync/inbound/data/models/allocated_account_db.dart";
+import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "package:network/repository/models/result.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:mocktail/mocktail.dart";

@@ -7,6 +7,7 @@ enum CollectPaymentEnum{
   confirmAccountNumber,
   ddChequeNumber,
   calenderDate,
+  totalTransactionAmount,
   ifsc, contact,
 }
 enum CollectPaymentStateStatus { initial, updateField, loading }

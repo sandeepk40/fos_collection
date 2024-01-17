@@ -5,7 +5,7 @@ import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/date_time_helper.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../accounts/allocated_accounts/allocated_accounts_constants.dart";
-import "../../../../data_sync/inbound/data/models/allocated_account_db.dart";
+import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "../../domain/entities/contact_address_entity.dart";
 import "../datasource/local/allocated_accounts_db_datasource.dart";
 import "../datasource/remote/allocated_account_api.dart";

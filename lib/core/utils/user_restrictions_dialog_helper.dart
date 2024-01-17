@@ -1,3 +1,4 @@
+import "dart:io";
 import "package:app_settings/app_settings.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:dls/widgets/dialog_box/custom_dialog_box_widget.dart";
@@ -39,6 +40,10 @@ class UserRestrictionsDialogHelper {
             primaryButtonTitle: kSetting,
             onPrimaryButtonClick: () {
               Navigator.pop(context);
+              if(Platform.isIOS){
+                AppSettings.openAppSettings(type: AppSettingsType.device);
+                return;
+              }
               switch (restrictionType) {
                 case RestrictionType.autoTimeZone:
                   AppSettings.openAppSettings(type: AppSettingsType.date);

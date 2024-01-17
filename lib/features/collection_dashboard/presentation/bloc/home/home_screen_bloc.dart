@@ -32,11 +32,13 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
   HomeScreenEntity? homeScreenEntity = HomeScreenEntity();
   late NetworkConnectivityInfo networkConnectivityInfo;
   List<AllocatedAccountEntity> listAccounts = [];
+  late NotificationsDbDataSource notificationSource;
 
   HomeScreenBloc(
       {UserInfoRepository? userInfoRepository,
       AllocatedAccountsRepository? accountListingRepo,
-      NetworkConnectivityInfo? networkConnectivityInfo})
+      NetworkConnectivityInfo? networkConnectivityInfo,
+        NotificationsDbDataSource? notificationsDbDataSource})
       : super(HomeScreenCompletedState(status: HomeScreenStatus.initial)) {
     this.networkConnectivityInfo =
         networkConnectivityInfo ?? NetworkConnectivityInfo();
@@ -49,6 +51,7 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
             accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
             allocatedAccountApi:
                 AllocatedAccountApi(CollectionNetworkClient().dio));
+    notificationSource = notificationsDbDataSource ?? NotificationsDbDataSourceImpl(buildNumber: databaseSchemaVersion);
 
     on<GetLandingCollectionsEvent>(_getUserInfo);
     on<HomeSearchIconTapEvent>(_homeScreenSearchIconTap);
@@ -112,8 +115,6 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
     //TODO - moved to Singleton class
     loggedInUserMobileNumber = userInfoEntity?.mobileNo;
     loggedInUserEmail = userInfoEntity?.emailId;
-    var notificationSource =
-        NotificationsDbDataSourceImpl(buildNumber: databaseSchemaVersion);
     int notificationCount =
         notificationSource.getUnReadNotificationCount() ?? 0;
     emit(state.copyWith(

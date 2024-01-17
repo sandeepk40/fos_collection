@@ -1,4 +1,6 @@
 import "dart:convert";
+import "package:database/collection/data_sync/outbound_sync_event_db_source_impl.dart";
+import "package:database/collection/data_sync/tables/collect_payment_db.dart";
 import "package:database/master/master_database_connector.dart";
 import "package:flutter/cupertino.dart";
 import "package:fos_collection/core/collection_enums.dart";
@@ -16,8 +18,6 @@ import "package:dio/dio.dart";
 import "package:fos_collection/features/data_sync/inbound/data/datasource/ptp_mom_master_data_api.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
-import "package:fos_collection/features/data_sync/outbound/data/datasource/outbound_sync_event_db_source_impl.dart";
-import "package:fos_collection/features/data_sync/outbound/data/models/collect_payment_db.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_idempotent_res_model.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_response_model.dart";

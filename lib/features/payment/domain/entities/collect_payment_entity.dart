@@ -51,48 +51,6 @@ class CollectionPaymentEntity extends Equatable {
       this.contactNumber,
       this.collectionPaymentFieldError});
 
-  CollectionPaymentEntity copyWith(
-    String? hpaNumber,
-    String? totalOverdueAmount,
-    List<String>? transactionTypeDropdownList,
-    List<TransactionType>? transactionList,
-    List<DenominationEntity>? denominationList,
-    int? totalNoteAndCoins,
-    double? totalReceivedAmount,
-    double? totalTransactionAmount,
-    double? amountToBeReturned,
-    String? accountHolderName,
-    String? accountNumber,
-    String? confirmAccountNumber,
-    String? ddNumber,
-    String? chequeNumber,
-    String? calenderDate,
-    String? paymentReceiptNumber,
-    String? ifsc,
-    String? contactNumber,
-    bool? isSubmit,
-  ) {
-    return CollectionPaymentEntity(
-      transactionList: transactionList ?? this.transactionList,
-      denominationList: denominationList ?? this.denominationList,
-      totalNoteAndCoins: totalNoteAndCoins ?? this.totalNoteAndCoins,
-      paymentReceiptNumber: paymentReceiptNumber ?? this.paymentReceiptNumber,
-      totalReceivedAmount: totalReceivedAmount ?? this.totalReceivedAmount,
-      totalTransactionAmount:
-          totalTransactionAmount ?? this.totalTransactionAmount,
-      amountToBeReturned: amountToBeReturned ?? this.amountToBeReturned,
-      isSubmit: isSubmit ?? this.isSubmit,
-      accountHolderName: accountHolderName ?? this.accountHolderName,
-      accountNumber: accountNumber ?? this.accountNumber,
-      confirmAccountNumber: confirmAccountNumber ?? this.confirmAccountNumber,
-      ddNumber: ddNumber ?? this.ddNumber,
-      chequeNumber: chequeNumber ?? this.chequeNumber,
-      ifsc: ifsc ?? this.ifsc,
-      contactNumber: contactNumber ?? this.contactNumber,
-      recordPtpEntity: this.recordPtpEntity,
-    );
-  }
-
   @override
   List<Object?> get props => [
         transactionList,
@@ -101,16 +59,20 @@ class CollectionPaymentEntity extends Equatable {
         totalReceivedAmount,
         totalTransactionAmount,
         amountToBeReturned,
+        recordPtpEntity,
         isSubmit,
         accountHolderName,
         accountNumber,
         confirmAccountNumber,
         ddNumber,
+        bankName,
+        branchName,
         chequeNumber,
         calenderDate,
         ifsc,
         paymentReceiptNumber,
         contactNumber,
+        collectionPaymentFieldError
       ];
 }
 

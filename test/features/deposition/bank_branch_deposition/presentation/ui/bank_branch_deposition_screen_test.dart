@@ -35,6 +35,8 @@ void main() {
   late MockMasterDatabaseConnector mockMasterDatabaseConnector;
   late MockNavigatorObserver mockNavigatorObserver;
   late MockBankBranchDepositionActions mockActions;
+  late MockSystemStatusManagerNoData mockSystemStatusManagerNoData;
+  late MockSystemStatusManagerData mockSystemStatusManagerData;
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -45,6 +47,8 @@ void main() {
         MockMasterDatabaseConnector(databaseSchemaVersion);
     mockBankBranchDepositionSuccessApi = MockBankBranchDepositionSuccessApi();
     mockBankBranchDepositionFailureApi = MockBankBranchDepositionFailureApi();
+    mockSystemStatusManagerNoData = MockSystemStatusManagerNoData();
+    mockSystemStatusManagerData = MockSystemStatusManagerData();
   });
 
   testWidgets("Bank Branch Deposition Screen - Initial Setup with Go Back Tap",
@@ -247,7 +251,8 @@ void main() {
 
     BankBranchDepositionBloc bankBranchDepositionBloc =
         BankBranchDepositionBloc(
-            bankBranchDepositionRepository: bankBranchDepositionRepositoryImpl);
+            bankBranchDepositionRepository: bankBranchDepositionRepositoryImpl,
+            systemStatusManagerImp: mockSystemStatusManagerNoData);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       mockObserver: mockNavigatorObserver,

@@ -82,7 +82,7 @@ AllocatedAccountModel _$AllocatedAccountModelFromJson(
       legalCharges: (json['legalCharges'] as num?)?.toDouble() ?? 0.0,
       aic: (json['aic'] as num?)?.toDouble() ?? 0.0,
       entityName: json['entityName'] as String? ?? '',
-      isIndividual: json['isIndivdual'] as bool? ?? false,
+      isIndividual: json['isIndivdual'] as bool? ?? true,
       clusterId: json['clusterId'] as String? ?? '',
       contactNumberList: (json['contactNumber'] as List<dynamic>?)
               ?.map((e) =>

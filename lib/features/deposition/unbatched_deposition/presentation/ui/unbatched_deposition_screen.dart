@@ -7,6 +7,7 @@ import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:fos_mobile_common/fos_mobile_common.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
@@ -16,6 +17,7 @@ import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
+import "../../../../../core/utils/user_restrictions_dialog_helper.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
@@ -88,7 +90,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
           if (state.depositionState == DepositionStatus.failure) {
             context.showSnackBarView(state.errorMessage ?? kFailedText);
           }
-          if (state.depositionState ==
+           if (state.depositionState ==
               DepositionStatus.createPayInSlipSuccess) {
             createPayInSlipEntity = state.createPayInSlipEntity;
             //TODO: update code after integrating actual api
@@ -151,6 +153,12 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                 barrierDismissible: true,
               );
             }
+          }
+          else if (state.depositionState ==
+               DepositionStatus.permissionCheck && state.restriction != null && state.restriction!.isNotEmpty) {
+            List<RestrictionType> restriction = state.restriction!;
+            UserRestrictionsDialogHelper.showPopUp(
+                buildContext: context, restrictionType: restriction.first);
           }
         },
         buildWhen: (preState, currentState) {

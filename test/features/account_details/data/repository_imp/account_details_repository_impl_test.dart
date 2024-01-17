@@ -1,4 +1,6 @@
+import "package:database/collection/user/user_info_data_db_source_impl.dart";
 import "package:dio/dio.dart";
+import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/accounts/account_details/data/datasource/remote/account_details_api.dart";
@@ -18,6 +20,7 @@ import "package:fos_collection/features/common/account/data/datasource/remote/on
 import "package:mocktail/mocktail.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
+import "package:realm/realm.dart";
 
 import "../../../collection_dashboard/presentation/bloc/home_screen_bloc_test.dart";
 
@@ -41,6 +44,8 @@ class MockNetworkConnectivityInfo extends Mock
 
 class MockDio extends Mock implements Dio {}
 
+class MockRealm extends Mock implements Realm {}
+
 void main() {
   late MockAccountDetailsApi mockAccountDetailsApi;
   late AccountDetailsRepositoryImpl accountDetailsRepositoryImpl;
@@ -51,15 +56,20 @@ void main() {
   late MockPaymentHistoryApi mockPaymentHistoryApi;
   late MockUserInfoRepository mockUserInfoRepository;
   String hpaNo = "1234";
+  late UserInfoDataDBSource userInfoDataDBSource;
+  late MockRealm mockRealm;
 
   setUp(() => {
         mockDio = MockDio(),
         mockAccountDetailsApi = MockAccountDetailsApi(mockDio),
         mockPaymentHistoryApi = MockPaymentHistoryApi(mockDio),
-      mockUserInfoRepository = MockUserInfoRepository(),
+        mockRealm = MockRealm(),
+        mockUserInfoRepository = MockUserInfoRepository(),
         mockAllocatedAccountsDbDataSource =
             MockAllocatedAccountsDbDataSourceImpl(),
         mockNetworkConnectivityInfo = MockNetworkConnectivityInfo(),
+        userInfoDataDBSource = UserInfoDataDBSourceImpl(
+            realm: mockRealm, buildNumber: databaseSchemaVersion),
         accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
           networkInfo: mockNetworkConnectivityInfo,
           accountDetailsApi: mockAccountDetailsApi,
@@ -67,7 +77,7 @@ void main() {
         paymentHistoryRepositoryImpl = PaymentHistoryRepositoryImpl(
             networkInfo: mockNetworkConnectivityInfo,
             paymentHistoryApi: mockPaymentHistoryApi,
-            userInfoRepository: mockUserInfoRepository,
+            userInfoDataDBSource: userInfoDataDBSource,
             accountListingDbDataSource: mockAllocatedAccountsDbDataSource)
       });
 
@@ -249,7 +259,8 @@ void main() {
           .thenAnswer((_) => Future.value(true));
       when(() => mockUserInfoRepository.getUserInfo())
           .thenAnswer((_) => Future.value(userInfoEntity));
-      when(() => mockPaymentHistoryApi.fetchPaymentHistory(hpaNumber: hpaNo,agentBranchCode: userInfoEntity.branchCode))
+      when(() => mockPaymentHistoryApi.fetchPaymentHistory(
+              hpaNumber: hpaNo, agentBranchCode: userInfoEntity.branchCode))
           .thenAnswer((_) => Future.value(expectedResponse));
 
       final result = await paymentHistoryRepositoryImpl.fetchPaymentHistory(

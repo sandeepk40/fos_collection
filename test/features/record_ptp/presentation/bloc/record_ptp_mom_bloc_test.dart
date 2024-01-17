@@ -2,7 +2,8 @@ import "package:dls/assets/app_asset.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/extensions/number_extensions.dart";
-import "package:fos_collection/core/utils/date_time_helper.dart";
+import "package:fos_collection/core/utils/date_time_helper.dart"
+    as date_time_helper;
 import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/account_details_request_model.dart";
 import "package:fos_collection/features/accounts/account_details/domain/repositories/account_details_repository.dart";
@@ -19,6 +20,7 @@ import "package:fos_collection/features/disposition/record_ptp/domain/entities/r
 import "package:fos_collection/features/disposition/record_ptp/domain/repositories/record_ptp_repository.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/repositories/undeposited_payments_repository.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
+import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:image_picker/image_picker.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/endpoints/common/error_response.dart";
@@ -42,6 +44,8 @@ class MockAccountDetailsRepository extends Mock
 class MockUnDepositedPaymentsRepository extends Mock
     implements UnDepositedPaymentsRepository {}
 
+class MockSystemStatusManager extends Mock implements SystemStatusManagerImpl {}
+
 void main() {
   late MockRecordPtpMomRepository mockRecordPtpMomRepository;
   late RecordPtpBloc recordPtpMomBloc;
@@ -49,6 +53,7 @@ void main() {
   late MockAllocatedAccountsRepository mockAllocatedAccountsRepository;
   late MockAccountDetailsRepository mockAccountDetailsRepository;
   late MockUnDepositedPaymentsRepository mockUnDepositedPaymentsRepository;
+  late MockSystemStatusManager mockSystemStatusManager;
 
   List<DispositionDataOfflineModelEntity> dispositionDataEntity = [];
   List<ConfigurationsDataCommonEntity> personContactedDataEntity = [];
@@ -123,12 +128,14 @@ void main() {
     mockAllocatedAccountsRepository = MockAllocatedAccountsRepository();
     mockAccountDetailsRepository = MockAccountDetailsRepository();
     mockUnDepositedPaymentsRepository = MockUnDepositedPaymentsRepository();
+    mockSystemStatusManager = MockSystemStatusManager();
     recordPtpMomBloc = RecordPtpBloc(
         recordPtpMomRepository: mockRecordPtpMomRepository,
         masterDataRepositoryObj: mockPTPMOMMasterDataRepository,
         accountDetailsRepository: mockAccountDetailsRepository,
         allocatedAccountsRepository: mockAllocatedAccountsRepository,
-        unDepositedPaymentsRepository: mockUnDepositedPaymentsRepository);
+        unDepositedPaymentsRepository: mockUnDepositedPaymentsRepository,
+        systemStatusManager: mockSystemStatusManager);
     recordPtpMomBloc.recordPtpMomEntity = RecordPtpEntity();
     recordPtpMomBloc.recordPtpMomEntity.addressEntities = addressEntities;
     recordPtpMomBloc.recordPtpMomEntity.contactEntities = contactEntities;
@@ -173,7 +180,8 @@ void main() {
   Map<String, dynamic> getDialogData(
       String? dispositionName, DateTime? selectedDate) {
     String? selectedDateString =
-        DateTimeHelper.changeDateFormatRecordPtpPopup(selectedDate);
+        date_time_helper.DateTimeHelper.changeDateFormatRecordPtpPopup(
+            selectedDate);
     Map<String, dynamic> dialogDetailsMap = {};
     switch (dispositionName) {
       case kPromiseToPay:
@@ -685,8 +693,7 @@ void main() {
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
 
-    //TODO: - Indrajit Need to fix
-    /*test(
+    test(
         "emit RecordPtpDataState when RecordPtpFieldSubmitEvent is added "
         "with RecordPtpWhichForm as promiseToPayCall and success result",
         () async {
@@ -704,6 +711,11 @@ void main() {
                     status: "",
                     recordPtpMomResponseData: RecordPtpMomResponseData())),
               ));
+      when(() => mockSystemStatusManager.requestAllRestrictions())
+          .thenAnswer((_) => Future.value());
+      when(() =>
+              mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
+          .thenAnswer((_) => []);
       recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
       var loadingState =
           recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
@@ -733,6 +745,11 @@ void main() {
                     status: "",
                     recordPtpMomResponseData: RecordPtpMomResponseData())),
               ));
+      when(() => mockSystemStatusManager.requestAllRestrictions())
+          .thenAnswer((_) => Future.value());
+      when(() =>
+              mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
+          .thenAnswer((_) => []);
       recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
       var loadingState =
           recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
@@ -761,6 +778,11 @@ void main() {
                     status: "",
                     recordPtpMomResponseData: RecordPtpMomResponseData())),
               ));
+      when(() => mockSystemStatusManager.requestAllRestrictions())
+          .thenAnswer((_) => Future.value());
+      when(() =>
+              mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
+          .thenAnswer((_) => []);
       recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
       var loadingState =
           recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
@@ -794,6 +816,11 @@ void main() {
                     status: "",
                     recordPtpMomResponseData: RecordPtpMomResponseData())),
               ));
+      when(() => mockSystemStatusManager.requestAllRestrictions())
+          .thenAnswer((_) => Future.value());
+      when(() =>
+              mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
+          .thenAnswer((_) => []);
       recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
       var loadingState =
           recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
@@ -827,6 +854,11 @@ void main() {
                     status: "",
                     recordPtpMomResponseData: RecordPtpMomResponseData())),
               ));
+      when(() => mockSystemStatusManager.requestAllRestrictions())
+          .thenAnswer((_) => Future.value());
+      when(() =>
+              mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
+          .thenAnswer((_) => []);
       recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
       var loadingState =
           recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
@@ -860,6 +892,11 @@ void main() {
                     status: "",
                     recordPtpMomResponseData: RecordPtpMomResponseData())),
               ));
+      when(() => mockSystemStatusManager.requestAllRestrictions())
+          .thenAnswer((_) => Future.value());
+      when(() =>
+              mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
+          .thenAnswer((_) => []);
       recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
       var loadingState =
           recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
@@ -891,6 +928,11 @@ void main() {
                     status: "",
                     recordPtpMomResponseData: RecordPtpMomResponseData())),
               ));
+      when(() => mockSystemStatusManager.requestAllRestrictions())
+          .thenAnswer((_) => Future.value());
+      when(() =>
+              mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
+          .thenAnswer((_) => []);
       recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
       var loadingState =
           recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
@@ -929,6 +971,11 @@ void main() {
                     status: "",
                     recordPtpMomResponseData: RecordPtpMomResponseData())),
               ));
+      when(() => mockSystemStatusManager.requestAllRestrictions())
+          .thenAnswer((_) => Future.value());
+      when(() =>
+              mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
+          .thenAnswer((_) => []);
       recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
       var loadingState =
           recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
@@ -962,6 +1009,11 @@ void main() {
                     status: "",
                     recordPtpMomResponseData: RecordPtpMomResponseData())),
               ));
+      when(() => mockSystemStatusManager.requestAllRestrictions())
+          .thenAnswer((_) => Future.value());
+      when(() =>
+              mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
+          .thenAnswer((_) => []);
       recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
       var loadingState =
           recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
@@ -993,6 +1045,11 @@ void main() {
           .thenAnswer((_) => Future.value(
                 Fail(ErrorResponse("", [""])),
               ));
+      when(() => mockSystemStatusManager.requestAllRestrictions())
+          .thenAnswer((_) => Future.value());
+      when(() =>
+              mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
+          .thenAnswer((_) => []);
       recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
       var loadingState =
           recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
@@ -1024,6 +1081,11 @@ void main() {
                     status: "",
                     recordPtpMomResponseData: RecordPtpMomResponseData())),
               ));
+      when(() => mockSystemStatusManager.requestAllRestrictions())
+          .thenAnswer((_) => Future.value());
+      when(() =>
+              mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
+          .thenAnswer((_) => []);
       recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
       var loadingState =
           recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
@@ -1061,6 +1123,11 @@ void main() {
                     status: "",
                     recordPtpMomResponseData: RecordPtpMomResponseData())),
               ));
+      when(() => mockSystemStatusManager.requestAllRestrictions())
+          .thenAnswer((_) => Future.value());
+      when(() =>
+              mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
+          .thenAnswer((_) => []);
       recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
       var loadingState =
           recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
@@ -1094,6 +1161,11 @@ void main() {
                     status: "",
                     recordPtpMomResponseData: RecordPtpMomResponseData())),
               ));
+      when(() => mockSystemStatusManager.requestAllRestrictions())
+          .thenAnswer((_) => Future.value());
+      when(() =>
+              mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
+          .thenAnswer((_) => []);
       recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
       var loadingState =
           recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
@@ -1125,6 +1197,11 @@ void main() {
                     status: "",
                     recordPtpMomResponseData: RecordPtpMomResponseData())),
               ));
+      when(() => mockSystemStatusManager.requestAllRestrictions())
+          .thenAnswer((_) => Future.value());
+      when(() =>
+              mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
+          .thenAnswer((_) => []);
       recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
       var loadingState =
           recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
@@ -1158,6 +1235,11 @@ void main() {
                     status: "",
                     recordPtpMomResponseData: RecordPtpMomResponseData())),
               ));
+      when(() => mockSystemStatusManager.requestAllRestrictions())
+          .thenAnswer((_) => Future.value());
+      when(() =>
+              mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
+          .thenAnswer((_) => []);
       recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
       var loadingState =
           recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
@@ -1167,7 +1249,7 @@ void main() {
           recordPtpMomAlert: successRecordPtpMomAlert);
       final expectedStates = [loadingState, updatedState];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
-    });*/
+    });
 
     //cases to cover field validations
     test(

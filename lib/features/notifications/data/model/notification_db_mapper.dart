@@ -1,8 +1,6 @@
 import "dart:collection";
-
+import "dart:math";
 import "package:realm/realm.dart";
-
-import "collections_notifications_db.dart";
 import "collections_notifications_db.dart";
 import "notifications_response_model.dart";
 
@@ -50,7 +48,7 @@ class NotificationDbMapper {
   }
 
   DateTime _getMostUpdatedNotificationTime() {
-    DateTime currentDate = DateTime.now().toLocal();
+    DateTime currentDate = DateTime.now();
     currentDate = DateTime(currentDate.year, currentDate.month, currentDate.day, currentDate.hour, currentDate.minute);
     return currentDate;
   }

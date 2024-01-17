@@ -85,7 +85,7 @@ class NotificationsRepositoryImpl extends NotificationsRepository {
   }
 
   DateTime _getNDaysBefore(int daysBackwardCount) {
-    DateTime now = DateTime.now().toLocal();
+    DateTime now = DateTime.now();
     DateTime nDaysFromNow = now.subtract(Duration(days: daysBackwardCount));
     return DateTime(nDaysFromNow.year, nDaysFromNow.month, nDaysFromNow.day,
         nDaysFromNow.hour, nDaysFromNow.minute);

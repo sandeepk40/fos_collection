@@ -1,8 +1,8 @@
 import "../../domain/entities/category_entity.dart";
 import "../../domain/repositories/allocated_accounts_filters_repository.dart";
-import "../datasource/local/allocated_accounts_filters_db_datasource.dart";
+import "package:database/collection/data_sync/allocated_accounts_filters_db_datasource.dart";
 import "../datasource/remote/allocated_accounts_filters_remote_datasource.dart";
-import "../model/allocated_accounts_filters_db.dart";
+import "package:database/collection/data_sync/tables/allocated_accounts_filters_db.dart";
 
 class AllocatedAccountsFiltersRepositoryImpl extends AllocatedAccountsFiltersRepository {
   final AllocatedAccountsFiltersRemoteDataSource dataSource;

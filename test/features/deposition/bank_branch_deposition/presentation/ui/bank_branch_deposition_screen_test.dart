@@ -35,6 +35,8 @@ void main() {
   late MockMasterDatabaseConnector mockMasterDatabaseConnector;
   late MockNavigatorObserver mockNavigatorObserver;
   late MockBankBranchDepositionActions mockActions;
+  late MockSystemStatusManagerNoData mockSystemStatusManagerNoData;
+  late MockSystemStatusManagerData mockSystemStatusManagerData;
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -45,6 +47,8 @@ void main() {
         MockMasterDatabaseConnector(databaseSchemaVersion);
     mockBankBranchDepositionSuccessApi = MockBankBranchDepositionSuccessApi();
     mockBankBranchDepositionFailureApi = MockBankBranchDepositionFailureApi();
+    mockSystemStatusManagerNoData = MockSystemStatusManagerNoData();
+    mockSystemStatusManagerData = MockSystemStatusManagerData();
   });
 
   testWidgets("Bank Branch Deposition Screen - Initial Setup with Go Back Tap",
@@ -234,8 +238,7 @@ void main() {
         findsOneWidget);
   });
 
-  //TODO:- Indrajit need to Fix
-  /* testWidgets(
+  testWidgets(
       "Bank Branch Deposition Screen - Select Place of Deposit MMFSL Branch",
       (WidgetTester tester) async {
     bankBranchDepositionRepositoryImpl = BankBranchDepositionRepositoryImpl(
@@ -248,7 +251,8 @@ void main() {
 
     BankBranchDepositionBloc bankBranchDepositionBloc =
         BankBranchDepositionBloc(
-            bankBranchDepositionRepository: bankBranchDepositionRepositoryImpl);
+            bankBranchDepositionRepository: bankBranchDepositionRepositoryImpl,
+            systemStatusManagerImp: mockSystemStatusManagerNoData);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       mockObserver: mockNavigatorObserver,
@@ -331,7 +335,7 @@ void main() {
     verify(() => mockNavigatorObserver.didPop(any(), any()));
     verify(() => mockNavigatorObserver.didPush(viewPayInSlipScreen, any()));
     expect(find.byType(Container), findsOneWidget);
-  });*/
+  });
 
   testWidgets(
       "Bank Branch Deposition Screen - Get Failure after submiting deposition slips",

@@ -19,18 +19,18 @@ void main() {
           currentNACHMandateStatus: "Inactive",
           lastReceiptIssuedMobileNo: "9845634567",
           payments: [
-            PaymentHistoryItemEntity(
-                paymentDate: "2023-03-02",
-                amount: 1000.00,
-                receiptNo: "120343",
-                paymentMode: "Cash",
-                mobileNo: "123655467547"),
-            PaymentHistoryItemEntity(
-                paymentDate: "2023-04-02",
-                amount: 1500.00,
-                receiptNo: "355650343",
-                paymentMode: "Cash",
-                mobileNo: "054876467547")
+        PaymentHistoryItemEntity(
+            paymentDate: "2023-03-02",
+            amount: 1000.00,
+            receiptNo: "120343",
+            paymentMode: "Cash",
+            mobileNo: "123655467547"),
+        PaymentHistoryItemEntity(
+            paymentDate: "2023-04-02",
+            amount: 1500.00,
+            receiptNo: "355650343",
+            paymentMode: "Cash",
+            mobileNo: "054876467547")
       ]));
 
   PaymentHistoryEntity? getErrorState() {
@@ -38,7 +38,7 @@ void main() {
     return paymentEntity?.copyWith(status: kFail);
   }
 
-  /*testGoldens(
+  testGoldens(
     "Payment History",
     (tester) async {
       builder
@@ -48,6 +48,7 @@ void main() {
               child: PaymentHistoryWidget(
                 paymentHistoryEntity: entity.paymentHistoryEntity,
                 isOffline: false,
+                printData: (PaymentHistoryItemEntity, PaymentHistoryEntity) {},
               ),
             ))
         ..addScenario(
@@ -57,11 +58,12 @@ void main() {
               child: PaymentHistoryWidget(
                 paymentHistoryEntity: getErrorState(),
                 isOffline: false,
+                printData: (PaymentHistoryItemEntity, PaymentHistoryEntity) {},
               ),
             ));
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: collectionMaterialWidgetWrapper());
       await screenMatchesGolden(tester, "payment_history_widget_golden_test");
     },
-  );*/
+  );
 }

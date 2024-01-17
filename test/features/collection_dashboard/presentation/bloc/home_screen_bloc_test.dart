@@ -1,3 +1,4 @@
+import "package:database/collection/notifications/notifications_db_datasourse.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/extensions/enum_extensions.dart";
@@ -22,18 +23,25 @@ class MockAllocatedAccountsRepository extends Mock
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {}
 
+class MockNotificationsDbDataSource extends Mock
+    implements NotificationsDbDataSource {}
+
 late MockAllocatedAccountsRepository mockAllocatedAccountsRepository;
 late MockUserInfoRepository mockUserInfoRepository;
 late HomeScreenBloc homeScreenBloc;
 late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
+late MockNotificationsDbDataSource mockNotificationsDbDataSource;
+
 void init() {
   mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
   mockUserInfoRepository = MockUserInfoRepository();
   mockAllocatedAccountsRepository = MockAllocatedAccountsRepository();
+  mockNotificationsDbDataSource = MockNotificationsDbDataSource();
   homeScreenBloc = HomeScreenBloc(
     networkConnectivityInfo: mockNetworkConnectivityInfo,
       accountListingRepo: mockAllocatedAccountsRepository,
-      userInfoRepository: mockUserInfoRepository);
+      userInfoRepository: mockUserInfoRepository,
+  notificationsDbDataSource: mockNotificationsDbDataSource);
 }
 
 void main() {
@@ -90,7 +98,7 @@ void main() {
       expectLater(homeScreenBloc.stream, emitsInOrder(expectedStates));
     });
 
-    /*test(
+    test(
         "emits AllocatedAccountsLoadedState when GetLandingCollectionsEvent is added",
         () async {
       // Arrange
@@ -113,10 +121,10 @@ void main() {
       await untilCalled(() => mockUserInfoRepository.getUserInfo());
       // Assert
       verify(() => mockUserInfoRepository.getUserInfo());
-    });*/
+    });
   });
 
-  /*test(
+  test(
       "emits HomeScreenLoadedState when SearchScreenSearchIconTapEvent is added",
       () async {
     // Arrang
@@ -185,5 +193,5 @@ void main() {
           status: HomeScreenStatus.searchLoading),
     ];
     expectLater(homeScreenBloc.stream, emitsInOrder(expectedStates));
-  });*/
+  });
 }

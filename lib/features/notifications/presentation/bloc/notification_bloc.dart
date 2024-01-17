@@ -6,7 +6,7 @@ import "package:network/utils/connectivity_info.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../network/network_service.dart";
-import "../../data/datasource/local/notifications_db_datasourse.dart";
+import "package:database/collection/notifications/notifications_db_datasourse.dart";
 import "../../data/datasource/remote/notifications_api.dart";
 import "../../data/repository_impl/notifications_repository_impl.dart";
 import "../../domain/entities/notification_entity.dart";

@@ -1,5 +1,6 @@
 import "dart:async";
 import "package:bloc/bloc.dart";
+import "package:database/collection/user/user_info_data_db_source_impl.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/foundation.dart";
@@ -23,7 +24,6 @@ import "../../../../common/account/domain/entities/call_status_entity.dart";
 import "../../../../common/account/domain/repositories/allocated_accounts_repository.dart";
 import "../../../../common/account/domain/repositories/call_status_repository.dart";
 import "../../../../common/account/domain/repositories/online_call_repository.dart";
-import "../../../../common/user/data/repository_impl/user_info_data_db_source_impl.dart";
 import "../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../common/user/domain/repository/user_info_repository.dart";
@@ -45,6 +45,7 @@ import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../domain/repositories/payment_history_repository.dart";
 import "../../domain/repositories/resend_receipt_repository.dart";
+import '../../../../../core/utils/PrinterUtils.dart';
 
 part "account_details_event.dart";
 part "account_details_state.dart";
@@ -64,7 +65,6 @@ class AccountDetailsBloc
   late ResendReceiptRepository resendReceiptRepository;
   late String customerEmail;
   late AllocatedAccountsRepository allocatedAccountsRepository;
-  late FlutterBluetoothVt97PrinterPlugin _flutterBluetoothVt97PrinterPlugin ;
 
   AccountDetailsBloc({
     AccountDetailsRepository? accountDetailsRepo,
@@ -76,15 +76,6 @@ class AccountDetailsBloc
     AllocatedAccountsRepository? allocatedAccountsRepository,
   }) : super(AccountDetailsInitialState()) {
 
-    try {
-      _flutterBluetoothVt97PrinterPlugin =
-          FlutterBluetoothVt97PrinterPlugin();
-        _flutterBluetoothVt97PrinterPlugin?.openDeviceConnection(
-            "5C:B6:CC:86:DF:26");
-    }catch(e){
-      debugPrint(e.toString());
-    }
-
     this.allocatedAccountsRepository = allocatedAccountsRepository ??
         AllocatedAccountsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
@@ -93,7 +84,8 @@ class AccountDetailsBloc
             AllocatedAccountApi(CollectionNetworkClient().dio));
 
     userInfoRepository = userInfoRepo ?? UserInfoRepositoryImpl(
-        userInfoDataDBSource: UserInfoDataDBSourceImpl());
+            userInfoDataDBSource:
+                UserInfoDataDBSourceImpl(buildNumber: databaseSchemaVersion));
 
     accountDetailsRepository = accountDetailsRepo ??
         AccountDetailsRepositoryImpl(
@@ -371,7 +363,7 @@ class AccountDetailsBloc
     final UserInfoEntity userInfoEntity = await userInfoRepository.getUserInfo();
       final Result<PaymentHistoryEntity> result =
           await paymentHistoryRepository.fetchPaymentHistory(
-              hpaNumber: hpaNumber,
+              hpaNumber: hpaNumber,branchCode: userInfoEntity.branchCode ?? ""
           );
 
       ContactNumberEntity? contactNumberEntity;
@@ -438,7 +430,7 @@ class AccountDetailsBloc
     }
   }
 
-  Future<void> onPrintReceipt(
+  Future<PaymentReceiptEntity> onPrintReceipt(FlutterBluetoothVt97PrinterPlugin _flutterBluetoothVt97PrinterPlugin,
    PaymentHistoryEntity paymentHistoryEntity,
    PaymentHistoryItemEntity paymentHistoryItemEntity) async {
 
@@ -452,109 +444,7 @@ class AccountDetailsBloc
         paymentHistoryItemEntity,
         result!,
         userInfoEntity);
-
-    fetchDetails(receiptEntity);
-
-    try {
-
-      _flutterBluetoothVt97PrinterPlugin.printData("    ", kFontBold, kFontSize1, kFontAlignCenter);
-      _flutterBluetoothVt97PrinterPlugin.printData("    ", kFontBold, kFontSize1, kFontAlignCenter);
-      _flutterBluetoothVt97PrinterPlugin.printData(kMahindraFINANCE, kFontBold, kFontSize1, kFontAlignCenter);
-      _flutterBluetoothVt97PrinterPlugin.printData(" ", kFontBold, kFontSize1, kFontAlignCenter);
-      _flutterBluetoothVt97PrinterPlugin.printData(
-          kDuplicateAccount, kFontNormal, kFontSize1, kFontAlignLeft);
-      _flutterBluetoothVt97PrinterPlugin.printData(
-          "$kMahindraFINANCE : (27366843287473847) ", kFontNormal, kFontSize1, kFontAlignLeft);
-      _flutterBluetoothVt97PrinterPlugin.printData(kSubHead, kFontNormal, kFontSize1, kFontAlignLeft);
-
-      _flutterBluetoothVt97PrinterPlugin.printData(
-          formatString(kBRANCH,paymentHistoryEntity?.branch ?? ""), kFontNormal, kFontSize1, kFontAlignLeft);
-
-      _flutterBluetoothVt97PrinterPlugin.printData(kReceiptRegular, kFontNormal, kFontSize1, kFontAlignLeft);
-      _flutterBluetoothVt97PrinterPlugin.printData(
-          '------------------------------------------------------', kFontBold, kFontSize1, kFontAlignLeft);
-      _flutterBluetoothVt97PrinterPlugin.printData(details, kFontNormal, kFontSize1, kFontAlignLeft);
-      _flutterBluetoothVt97PrinterPlugin.printData(
-          '------------------------------------------------------', kFontBold, kFontSize1, kFontAlignLeft);
-      _flutterBluetoothVt97PrinterPlugin.printData(kTransactionDetails, kFontNormal, kFontSize1, kFontAlignCenter);
-      _flutterBluetoothVt97PrinterPlugin.printData(
-          '------------------------------------------------------', kFontBold, kFontSize1, kFontAlignLeft);
-      _flutterBluetoothVt97PrinterPlugin.printData(trans_details, kFontNormal, kFontSize1, kFontAlignLeft);
-      _flutterBluetoothVt97PrinterPlugin.printData(bottom_details, kFontNormal, kFontSize1, kFontAlignLeft);
-
-      _flutterBluetoothVt97PrinterPlugin.printData(kCustExecutiveSign, kFontNormal, kFontSize1, kFontAlignCenter);
-      _flutterBluetoothVt97PrinterPlugin.printData(formatString(kPlaceOfBusiness, paymentHistoryEntity.principalPlaceForBusiness ?? ""), kFontNormal, kFontSize1, kFontAlignLeft);
-      _flutterBluetoothVt97PrinterPlugin.printData(receiptEntity.branchAddr ?? "", kFontNormal, kFontSize1, kFontAlignLeft);
-
-      _flutterBluetoothVt97PrinterPlugin.printData(formatString(kGSTINNo,receiptEntity.gstinNo ?? ""), kFontNormal, kFontSize1, kFontAlignLeft);
-      _flutterBluetoothVt97PrinterPlugin.printData( kDeclaration, kFontNormal, kFontSize1, kFontAlignLeft);
-      _flutterBluetoothVt97PrinterPlugin.printData("    ", kFontBold, kFontSize1, kFontAlignCenter);
-      _flutterBluetoothVt97PrinterPlugin.printQRCode(kQrCodeUrl);
-
-    }catch(e){
-      debugPrint(e.toString());
-    }
-  }
-
-  String formatString(String key, String value) {
-    return '${key.padRight(30 - key.length, ' ')}: ${value}\n';
-  }
-  String details = '', trans_details = '',bottom_details = '';
-
-  late StringBuffer receiptBuffer, transactionBuffer, bottomBuffer;
-
-  void fetchDetails(PaymentReceiptEntity receiptEntity) {
-    receiptBuffer = StringBuffer();
-    receiptBuffer.write(formatString(kState, receiptEntity.state ?? ""));
-    receiptBuffer.write(formatString( kContractNo, receiptEntity.contractNo ?? ""));
-    receiptBuffer.write(formatString(kDate, receiptEntity.dateTime ?? ""));
-    receiptBuffer.write(formatString(kReceptNo, receiptEntity.receiptNo ?? ""));
-    receiptBuffer.write(formatString(kRcptAmt, receiptEntity.receiptAmt ?? "0"));
-    receiptBuffer.write('\n');
-    // receiptBuffer.write("FOURTEEN THOUSAND EIGHT HUNDRED AND FIFTY ONE RUPEES ONLY");
-    details = receiptBuffer.toString();
-    transactionBuffer = StringBuffer();
-    if(receiptEntity.pymtType?.contains(kCash.toUpperCase())==true){
-      receiptEntity.denominationList?.forEach((element) {
-        transactionBuffer.write("${element.value} X ${element.quantity}  = ${element.total} \n");
-      });
-      transactionBuffer.write(formatString(kDenoTotal,(receiptEntity.denominationList?.fold<double>(0, (sum, item) => sum + item.total)).toString()));
-      transactionBuffer.write(formatString(kTotalRcptAmt,(receiptEntity.denominationList?.fold<double>(0, (sum, item) => sum + item.total)).toString()));
-    }else {
-      transactionBuffer.write(formatString(kInstNo, receiptEntity.instrumentDetailsEntity?.instumentNo ?? ""));
-      transactionBuffer.write(formatString(kInstDate, receiptEntity.instrumentDetailsEntity?.instumentDate ?? ""));
-      transactionBuffer.write(formatString(kIfscCode,  receiptEntity.instrumentDetailsEntity?.ifscCode ?? ""));
-      transactionBuffer.write(formatString(kTotalRcptAmt, receiptEntity.txtTotal?? "0"));
-
-    }
-    transactionBuffer.write('------------------------------------------------------\n');
-
-    transactionBuffer.write(formatString(kInstallment, receiptEntity.txtInstallment?? "0"));
-    transactionBuffer.write(formatString(kTxtTotal, receiptEntity.txtTotal ?? "0"));
-    transactionBuffer.write(
-        formatString(kPymtType, receiptEntity.pymtType ?? ""));
-    transactionBuffer.write('------------------------------------------------------');
-    bottomBuffer = StringBuffer();
-    bottomBuffer.write(formatString(kCustName,receiptEntity.custName ?? ""));
-    bottomBuffer.write(formatString(kMobile,receiptEntity.custMobile ?? ""));
-    bottomBuffer.write(formatString(kCustAddr, receiptEntity.custAddress ?? ""));
-    bottomBuffer.write(formatString(kEmpName, receiptEntity.empName ?? ""));
-    bottomBuffer.write(formatString(kCustState, receiptEntity.state ?? ""));
-    bottomBuffer.write(formatString(kOutStand, receiptEntity.outstanding ?? "" ));
-    bottomBuffer.write(formatString(kAsOnDate, receiptEntity.asOnDate ?? ""));
-    bottomBuffer.write(formatString(kReceptNo, "---------------------"));
-    bottomBuffer.write(formatString(kRcptAmt, "---------------------"));
-    bottomBuffer.write(formatString(kContNo, "---------------------"));
-    bottomBuffer.write("  ");
-
-    trans_details = transactionBuffer.toString();
-    bottom_details = bottomBuffer.toString();
-  }
-
-  @override
-  Future<void>  close(){
-    _flutterBluetoothVt97PrinterPlugin.disconnectDevice();
-    return super.close();
+    return receiptEntity;
   }
 
 }

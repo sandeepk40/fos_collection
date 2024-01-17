@@ -1,8 +1,8 @@
 import "dart:convert";
 import "package:fos_collection/core/entity/contact_number_entity.dart";
-import "package:fos_collection/features/accounts/account_filter/data/datasource/local/allocated_accounts_filters_db_datasource.dart";
+import "package:database/collection/data_sync/allocated_accounts_filters_db_datasource.dart";
 import "package:fos_collection/features/accounts/account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
-import "package:fos_collection/features/accounts/account_filter/data/model/allocated_accounts_filters_db.dart";
+import "package:database/collection/data_sync/tables/allocated_accounts_filters_db.dart";
 import "package:fos_collection/features/accounts/account_filter/data/model/allocated_accounts_filters_response_model.dart";
 import "package:fos_collection/features/accounts/account_filter/domain/entities/category_entity.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";

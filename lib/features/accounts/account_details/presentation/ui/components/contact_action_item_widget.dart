@@ -29,7 +29,9 @@ class ContactActionItemWidget extends StatelessWidget {
         children: <Widget>[
           Icon(
             iconData,
-            color: context.getColor(AppColor.primary_shadow_black),
+            color: isEnable
+                ? context.getColor(AppColor.primary_shadow_black)
+                : context.getColor(AppColor.primary_disabled_grey),
             size: Constants.kSize16,
             //semanticLabel: "phoneIcon",
           ),
@@ -40,7 +42,10 @@ class ContactActionItemWidget extends StatelessWidget {
             padding: const EdgeInsets.all(8.0),
             child: Text(
               label,
-              style: Theme.of(context).textTheme.bodySmall,
+              style: isEnable
+                  ? Theme.of(context).textTheme.bodySmall
+                  : Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: context.getColor(AppColor.primary_disabled_grey)),
               textAlign: TextAlign.center,
             ),
           ), // <-- Text

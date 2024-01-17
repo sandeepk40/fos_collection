@@ -22,6 +22,12 @@ String kObscuringCharacterX = "X";
 int kNotificationThresholdPeriod = 7;
 int kNotificationThresholdPeriodOffline= 1;
 int kMaxDaysToShowResendReceipt=90;
+int kFontBold = 2;
+int kFontNormal = 1;
+int kFontSize1 = 1;
+int kFontSize2 = 2;
+int kFontAlignLeft = 0;
+int kFontAlignCenter = 1;
 int kMaxTransactionsToShowPrintReceipt=3;
 List<String> kShowPrintReceiptModes = ["cash","dd","cheque"];
 
@@ -59,21 +65,14 @@ class NetworkConstants {
   static const String error = "error"; // from backend
 }
 
+class ApiParamsConstants {
+  static const String finnOne = "FINNONE";
+  static const String autoFin = "AUTOFIN";
+}
+
 class ApiPageConstants {
   static const String recordPtpPage = "Record PTP";
   static const String collectPaymentPage = "Collect Payment";
-}
-
-class DatabaseConstants {
-  static const String created = "Created";
-  static const String failed = "Failed";
-  static const String completed = "Completed";
-  static const String ptp = "Ptp";
-  static const String payment = "Payment";
-  static const String assigned = "Assigned";
-  static const String unassigned = "Unassigned";
-  static const String finnOne = "FINNONE";
-  static const String autoFin = "AUTOFIN";
 }
 
 class FileConstants {

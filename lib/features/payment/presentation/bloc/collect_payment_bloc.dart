@@ -1,8 +1,10 @@
 import "dart:async";
 import "package:bloc/bloc.dart";
+import "package:connectivity_plus/connectivity_plus.dart";
 import "package:database/master/tables/bank_master.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
+import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:meta/meta.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
@@ -11,11 +13,12 @@ import "../../../../core/constants/app_strings.dart";
 import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../../network/network_service.dart";
-
+import "../../../common/ptp_disposition_constants.dart";
 import "../../../disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "../../../disposition/record_ptp/data/model/record_ptp_response_model.dart";
 import "../../../disposition/record_ptp/data/repository_impl/record_ptp_repository_impl.dart";
 import "../../../disposition/record_ptp/domain/entities/record_ptp_entity.dart";
+import "../../../disposition/record_ptp/domain/entities/record_ptp_enums.dart";
 import "../../../disposition/record_ptp/domain/repositories/record_ptp_repository.dart";
 import "../../data/datasource/remote/collect_payment_api.dart";
 import "../../data/model/collect_payment_res_model.dart";
@@ -36,20 +39,21 @@ class CollectPaymentBloc
   late RecordPtpRepository recordPtpMomRepository;
   late PaymentRepository paymentRepository;
   bool isValidIfsc = false;
+  late SystemStatusManager systemStatusManager;
 
   CollectPaymentBloc(
       {RecordPtpRepository? recordPtpMomRepository,
-      PaymentRepository? paymentRepository})
+      PaymentRepository? paymentRepository,
+      SystemStatusManager? systemStatusManager})
       : super(CollectPaymentDataState()) {
     on<InitialCollectPaymentEvent>(_initialSetup);
     on<CollectPaymentFieldChangeEvent>(_getFieldChange);
     on<SearchIfscCodeEvent>(_searchIfscCode);
-    on<SubmitCollectPaymentEvent>(_submitCollectPayment);
+    on<SubmitCollectPaymentEvent>(_onCheckAllDeniedRestriction);
     on<TransactionListEvent>(_transactionList);
     on<DenominationListEvent>(_denominationList);
     on<FailurePaymentEvent>(_failurePayment);
     on<PaymentOverDueInfoTappedEvent>(_infoButtonClicked);
-
     this.paymentRepository = paymentRepository ??
         PaymentRepositoryImpl(
           networkInfo: NetworkConnectivityInfo(),
@@ -61,6 +65,45 @@ class CollectPaymentBloc
           networkInfo: NetworkConnectivityInfo(),
           recordPtpMomApi: RecordPtpApi(CollectionNetworkClient().dio),
         );
+    this.systemStatusManager = systemStatusManager ??
+        SystemStatusManagerImpl(
+            completeRequestList: [
+              RestrictionType.network,
+              RestrictionType.airplane,
+              RestrictionType.gps,
+              RestrictionType.autoTimeZone
+            ],
+            mandatoryRequestList: [
+              RestrictionType.network,
+              RestrictionType.airplane,
+              RestrictionType.gps,
+              RestrictionType.autoTimeZone
+            ],
+            connectivityHelper: ConnectivityHelperImpl(
+                connectivity: Connectivity(),
+                platformWrapper: SystemPlatformWrapper()),
+            locationHelper: LocationHelperImpl(
+                locationProvider: LocationProviderImpl(
+                    geoLocatorWrapper: GeoLocatorWrapper())),
+            dateTimeHelper: DateTimeHelperImpl(
+                timeZoneProvider: DateTimeZoneProviderImpl(
+                    platformWrapper: SystemPlatformWrapper(),
+                    datetimeSettingWrapper: DatetimeSettingWrapper())));
+  }
+
+  FutureOr<void> _onCheckAllDeniedRestriction(SubmitCollectPaymentEvent event,
+      Emitter<CollectPaymentDataState> emit) async {
+    await systemStatusManager.requestAllRestrictions();
+    final deniedRestrictions =
+        systemStatusManager.permanentlyDeniedMandatoryRestrictions();
+    if (deniedRestrictions.isNotEmpty) {
+      emit(state.copyWith(
+        key: UniqueKey(),
+        restriction: deniedRestrictions,
+      ));
+    } else {
+      await _submitCollectPayment(event, emit);
+    }
   }
 
   FutureOr<void> _failurePayment(
@@ -342,6 +385,16 @@ class CollectPaymentBloc
         }
       } else {
         isDataValid = false;
+      }
+
+      if ((paymentEntity.totalTransactionAmount ?? 0.0) >
+          DispositionConfig.kDailyCashCollectionLimit) {
+        isDataValid = false;
+        CollectionPaymentFieldError collectionPaymentFieldError =
+            CollectionPaymentFieldError(
+                errorMessage: DispositionConfig.kDailyCashLimitErrorMessage,
+                collectPaymentEnum: CollectPaymentEnum.totalTransactionAmount);
+        listCollectionPaymentFieldError.add(collectionPaymentFieldError);
       }
 
       if ((paymentEntity.totalReceivedAmount ?? 0) <

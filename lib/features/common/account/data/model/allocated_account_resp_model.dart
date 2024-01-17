@@ -130,7 +130,7 @@ class AllocatedAccountModel {
   @JsonKey(name: "isAllocatedUser", defaultValue: false)
   final bool? allocatedUser;
 
-  @JsonKey(name: "isIndivdual", defaultValue: false)
+  @JsonKey(name: "isIndivdual", defaultValue: true)
   final bool? isIndividual;
 
   @JsonKey(name: "entityName", defaultValue: "")

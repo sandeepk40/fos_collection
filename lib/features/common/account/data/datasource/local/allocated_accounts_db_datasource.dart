@@ -1,8 +1,7 @@
-import "package:realm/realm.dart";
-
+import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../../core/constants/app_strings.dart";
-import "../../../../../data_sync/inbound/data/models/allocated_account_db.dart";
+import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 
 abstract class AllocatedAccountsDbDataSource {
   List<AllocatedAccountDB> fetchAccountListing(
@@ -11,7 +10,7 @@ abstract class AllocatedAccountsDbDataSource {
 }
 
 class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
-  late Realm realm;
+  late AllocatedAccountSyncDBSource dbSource;
   final Map<String, String> mapFilterFieldAndValues = {
     kColumnAIC: kAIC,
     kColumnRollBack: kRollback,
@@ -39,17 +38,9 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
     kColumnCcReferred: kCcReferred
   };
 
-  AllocatedAccountsDbDataSourceImpl([Realm? realmObject]) {
-    realm = realmObject ??
-        Realm(Configuration.local(
-          [
-            AllocatedAccountDB.schema,
-            ContactNumberListDB.schema,
-            ContactAddressListDB.schema,
-            PaymentHistoryListDB.schema
-          ],
-          schemaVersion: databaseSchemaVersion,
-        ));
+  AllocatedAccountsDbDataSourceImpl({AllocatedAccountSyncDBSource? dbSource}) {
+    this.dbSource = dbSource ??
+        AllocatedAccountSyncDBSourceImpl(buildNumber: databaseSchemaVersion);
   }
 
   @override
@@ -60,15 +51,15 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
       var formedQuery = buildQuery(query);
       if (formedQuery?.isNotEmpty ?? false) {
         final filteredResult =
-            realm.query<AllocatedAccountDB>(formedQuery!).toList();
+            dbSource.getAllocatedAccounts(formedQuery!).toList();
         return filteredResult;
       }
     }
     if (searchText != null && searchText.isNotEmpty) {
-      final filteredResult = realm.query<AllocatedAccountDB>(
+      final filteredResult = dbSource.getAllocatedAccounts(
         "$kColumnHPANumber == \$0 OR $kColumnVehicleRegNumber == \$0 LIMIT(1)",
         [searchText],
-      ).toList();
+      );
       return filteredResult;
     }
     return buildSortDefaultQuery();
@@ -80,46 +71,43 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
     String buildQuery = "";
 
     buildQuery = "$kColumnUnpaidMonth = true";
-    var accountListUnpaid =
-        realm.query<AllocatedAccountDB>(buildQuery).toList();
+    var accountListUnpaid = dbSource.getAllocatedAccounts(buildQuery);
     listAllocatedAccounts.addAll(sortByDateAmount(accountListUnpaid));
 
     buildQuery =
         '$kColumnPartiallyPaid = true AND $kColumnFrequency = "$kMonthly"';
-    var accountListPartially =
-        realm.query<AllocatedAccountDB>(buildQuery).toList();
+    var accountListPartially = dbSource.getAllocatedAccounts(buildQuery);
     listAllocatedAccounts.addAll(sortByDateAmount(accountListPartially));
 
     buildQuery =
         '$kColumnPartiallyPaid = true AND $kColumnFrequency = "$kQuarterly"';
     var accountListPartiallyQuarterly =
-        realm.query<AllocatedAccountDB>(buildQuery).toList();
+        dbSource.getAllocatedAccounts(buildQuery);
     listAllocatedAccounts
         .addAll(sortByDateAmount(accountListPartiallyQuarterly));
 
     buildQuery =
         '$kColumnPartiallyPaid = true AND $kColumnFrequency = "$kHalfYearly"';
     var accountListPartiallyHalfYearly =
-        realm.query<AllocatedAccountDB>(buildQuery).toList();
+        dbSource.getAllocatedAccounts(buildQuery);
     listAllocatedAccounts
         .addAll(sortByDateAmount(accountListPartiallyHalfYearly));
 
     buildQuery = '$kColumnFullyPaid = true AND $kColumnFrequency = "$kMonthly"';
-    var accountListFullyPaid =
-        realm.query<AllocatedAccountDB>(buildQuery).toList();
+    var accountListFullyPaid = dbSource.getAllocatedAccounts(buildQuery);
     listAllocatedAccounts.addAll(sortByDateAmount(accountListFullyPaid));
 
     buildQuery =
         '$kColumnFullyPaid = true AND $kColumnFrequency = "$kQuarterly"';
     var accountListFullyPaidQuarterly =
-        realm.query<AllocatedAccountDB>(buildQuery).toList();
+        dbSource.getAllocatedAccounts(buildQuery);
     listAllocatedAccounts
         .addAll(sortByDateAmount(accountListFullyPaidQuarterly));
 
     buildQuery =
         '$kColumnFullyPaid = true AND $kColumnFrequency = "$kHalfYearly"';
     var accountListFullyPaidHalfYearly =
-        realm.query<AllocatedAccountDB>(buildQuery).toList();
+        dbSource.getAllocatedAccounts(buildQuery);
     listAllocatedAccounts
         .addAll(sortByDateAmount(accountListFullyPaidHalfYearly));
     return listAllocatedAccounts;
@@ -173,7 +161,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
     if (buildQuery.trim().endsWith("OR")) {
       buildQuery = buildQuery.substring(0, buildQuery.length - 3);
     }
-    var valueOfSortBy = query?["sortBy"] as String?;
+    var valueOfSortBy = query?["sortby"] as String?;
     if (valueOfSortBy?.isNotEmpty ?? false) {
       if (buildQuery.isNotEmpty) {
         buildQuery += " AND ${sortBy(valueOfSortBy)}";

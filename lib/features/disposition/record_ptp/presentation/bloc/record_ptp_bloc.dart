@@ -1,16 +1,19 @@
 import "dart:async";
 import "package:bloc/bloc.dart";
+import "package:connectivity_plus/connectivity_plus.dart";
+import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
 import "package:network/assets/constants.dart";
 import "package:storage/storage_manager.dart";
+import "package:fos_mobile_common/fos_mobile_common.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/number_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
-import "../../../../../core/utils/date_time_helper.dart";
+import "../../../../../core/utils/date_time_helper.dart" as date_time_helper;
 import "../../../../../network/network_service.dart";
 import "../../../../accounts/account_details/data/datasource/remote/account_details_api.dart";
 import "../../../../accounts/account_details/data/model/account_details_request_model.dart";
@@ -24,7 +27,6 @@ import "../../../../common/account/domain/entities/allocated_account_entity.dart
 import "../../../../common/account/domain/entities/contact_address_entity.dart";
 import "../../../../common/account/domain/repositories/allocated_accounts_repository.dart";
 import "../../../../common/ptp_disposition_constants.dart";
-import "../../../../data_sync/inbound/data/datasource/ptp_mom_master_data_db_source_impl.dart";
 import "../../../../data_sync/inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
 import "../../../../data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "../../../../data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
@@ -44,9 +46,7 @@ import "../../domain/entities/supervisor_visit_entity.dart";
 import "../../domain/entities/undeposited_payments_entity.dart";
 import "../../domain/repositories/record_ptp_repository.dart";
 import "../../domain/repositories/undeposited_payments_repository.dart";
-
 part "record_ptp_event.dart";
-
 part "record_ptp_state.dart";
 
 class RecordPtpAlert extends Equatable {
@@ -85,13 +85,14 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   List<UnDepositedPaymentsEntity> unDepositedPaymentsListEntity = [];
   PtpMomFieldError? fieldError;
   int counter = 0;
-
+  late SystemStatusManager systemStatusManager;
   RecordPtpBloc({
     RecordPtpRepository? recordPtpMomRepository,
     PTPMOMMasterDataRepository? masterDataRepositoryObj,
     AllocatedAccountsRepository? allocatedAccountsRepository,
     AccountDetailsRepository? accountDetailsRepository,
     UnDepositedPaymentsRepository? unDepositedPaymentsRepository,
+    SystemStatusManager? systemStatusManager,
   }) : super(RecordPtpDataState()) {
     this.allocatedAccountsRepository = allocatedAccountsRepository ??
         AllocatedAccountsRepositoryImpl(
@@ -101,7 +102,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
                 AllocatedAccountApi(CollectionNetworkClient().dio));
     masterDataRepository = masterDataRepositoryObj ??
         PTPMOMMasterDataRepositoryImpl(
-            dataSource: PTPMOMMasterDataDBSourceImpl());
+            dataSource: PTPMOMMasterDataDBSourceImpl(
+                buildNumber: databaseSchemaVersion));
     this.recordPtpMomRepository = recordPtpMomRepository ??
         RecordPtpMomRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
@@ -117,13 +119,50 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             unDepositedPaymentsApi:
                 UnDepositedPaymentsApi(CollectionNetworkClient().dio));
 
+    this.systemStatusManager = systemStatusManager ??
+        SystemStatusManagerImpl(
+            completeRequestList: [
+              RestrictionType.network,
+              RestrictionType.airplane,
+              RestrictionType.gps,
+              RestrictionType.autoTimeZone
+            ],
+            mandatoryRequestList: [
+              RestrictionType.network,
+              RestrictionType.airplane,
+              RestrictionType.gps,
+              RestrictionType.autoTimeZone
+            ],
+            connectivityHelper: ConnectivityHelperImpl(
+                connectivity: Connectivity(),
+                platformWrapper: SystemPlatformWrapper()),
+            locationHelper: LocationHelperImpl(
+                locationProvider: LocationProviderImpl(
+                    geoLocatorWrapper: GeoLocatorWrapper())),
+            dateTimeHelper: DateTimeHelperImpl(
+                timeZoneProvider: DateTimeZoneProviderImpl(
+                    platformWrapper: SystemPlatformWrapper(),
+                    datetimeSettingWrapper: DatetimeSettingWrapper())));
     on<RecordPtpMasterDataEvent>(_getMasterData);
     on<RecordPtpFieldChangeEvent>(_getFieldChange);
-    on<RecordPtpFieldSubmitEvent>(_submitButtonClicked);
+    on<RecordPtpFieldSubmitEvent>(_onCheckAllDeniedRestriction);
     on<RecordPtpGetLocationDetailsEvent>(_getLocationDetails);
     on<GetAllocatedAccountEvent>(_getAllocatedAccounts);
     on<RecordPtpCollectPaymentProceedEvent>(_collectPaymentProceed);
     on<GetNetworkStatusEvent>(_getNetworkStatus);
+  }
+  FutureOr<void> _onCheckAllDeniedRestriction(
+      RecordPtpFieldSubmitEvent event, Emitter<RecordPtpDataState> emit) async {
+    await systemStatusManager.requestAllRestrictions();
+    final deniedRestrictions =
+        systemStatusManager.permanentlyDeniedMandatoryRestrictions();
+    if (deniedRestrictions.isNotEmpty) {
+      emit(state.copyWith(
+          restriction: deniedRestrictions,
+          key: UniqueKey()));
+    } else {
+     await _submitButtonClicked(event, emit);
+    }
   }
 
   int uniqueStateCounter() {
@@ -458,7 +497,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       case RecordPtpFieldSelect.date:
         if (event.date != null &&
             recordPtpMomEntity.date != null &&
-            DateTimeHelper.isSameDay(event.date!, recordPtpMomEntity.date!)) {
+            date_time_helper.DateTimeHelper.isSameDay(
+                event.date!, recordPtpMomEntity.date!)) {
           return;
         } else {
           recordPtpMomEntity.date = event.date;
@@ -599,10 +639,10 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     Map<String, dynamic> map = _getDialogData(
         recordPtpMomEntity.selectDispositionEntity?.name,
         recordPtpMomEntity.allocatedAccountEntity?.lineOfBusiness == kBFE
-            ? DateTimeHelper.changeDateFormatRecordPtpPopup(
-                DateTimeHelper.getDateFromString(
+            ? date_time_helper.DateTimeHelper.changeDateFormatRecordPtpPopup(
+                date_time_helper.DateTimeHelper.getDateFromString(
                     recordPtpMomEntity.calenderDate))
-            : DateTimeHelper.changeDateFormatRecordPtpPopup(
+            : date_time_helper.DateTimeHelper.changeDateFormatRecordPtpPopup(
                 recordPtpMomEntity.date));
 
     emit(state.copyWith(
@@ -1009,14 +1049,15 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   }
 
   List<DateTime> _getPTPDateList() {
-    List<DateTime> datetimeValuesList = DateTimeHelper.getNextCalenderDays(
-        recordPtpMomEntity.allocatedAccountEntity?.lineOfBusiness == kBFE
-            ? kNextOneMonth
-            : kNextEightDays,
-        DateTime.now(),
-        recordPtpMomEntity.allocatedAccountEntity?.lineOfBusiness == kBFE
-            ? false
-            : true);
+    List<DateTime> datetimeValuesList =
+        date_time_helper.DateTimeHelper.getNextCalenderDays(
+            recordPtpMomEntity.allocatedAccountEntity?.lineOfBusiness == kBFE
+                ? kNextOneMonth
+                : kNextEightDays,
+            DateTime.now(),
+            recordPtpMomEntity.allocatedAccountEntity?.lineOfBusiness == kBFE
+                ? false
+                : true);
     return datetimeValuesList;
   }
 

@@ -1,10 +1,10 @@
+import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
+import "package:database/collection/data_sync/tables/ptp_mom_config_collections_data_db.dart";
+import "package:database/collection/data_sync/tables/ptp_mom_disposition_data_db.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/data_sync/inbound/data/datasource/ptp_mom_master_data_api.dart";
-import "package:fos_collection/features/data_sync/inbound/data/datasource/ptp_mom_master_data_db_source_impl.dart";
-import "package:fos_collection/features/data_sync/inbound/data/models/ptp_mom_config_collections_data_db.dart";
 import "package:fos_collection/features/data_sync/inbound/data/models/ptp_mom_config_collections_data_response.dart";
-import "package:fos_collection/features/data_sync/inbound/data/models/ptp_mom_disposition_data_db.dart";
 import "package:fos_collection/features/data_sync/inbound/data/models/ptp_mom_master_data_offline_resp.dart";
 import "package:fos_collection/features/data_sync/inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";

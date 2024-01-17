@@ -2,7 +2,7 @@ import "package:intl/intl.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../accounts/account_details/domain/entities/payment_history_entity.dart";
-import "../models/allocated_account_db.dart";
+import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "../../domain/entities/allocated_account_offline_entity.dart";
 import "../models/allocated_account_offline_resp.dart";
 

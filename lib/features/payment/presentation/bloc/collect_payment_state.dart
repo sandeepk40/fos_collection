@@ -15,22 +15,25 @@ class CollectPaymentDataState {
   bool? showInfoView;
   String? showMessage;
   String? receiptNumber;
+  ContactNumberEntity? contactNumberEntity;
   List<CollectionPaymentFieldError>? listCollectionPaymentFieldError;
-
-  CollectPaymentDataState copyWith({
-    Key? key,
-    CollectionPaymentEntity? paymentEntity,
-    bool? showLoader,
-    String? showMessage,
-    bool? succesAlert,
-    bool? showInfoView,
-    bool? showDynamicQrCode,
-    List<CollectionPaymentFieldError>? listCollectionPaymentFieldError,
-    bool? isSubmitEnable,
-    ContactNumberEntity? contactNumberEntity,
-  }) {
+  final List<RestrictionType>? restriction;
+  final RecordPtpStateStatus? ptpMomState;
+  CollectPaymentDataState copyWith(
+      {Key? key,
+      CollectionPaymentEntity? paymentEntity,
+      bool? showLoader,
+      String? showMessage,
+      bool? succesAlert,
+      bool? showInfoView,
+      bool? showDynamicQrCode,
+      List<CollectionPaymentFieldError>? listCollectionPaymentFieldError,
+      bool? isSubmitEnable,
+      ContactNumberEntity? contactNumberEntity,
+      RecordPtpStateStatus? ptpMomState,
+      List<RestrictionType>? restriction}) {
     return CollectPaymentDataState(
-        key: key,
+        key: key ?? this.key,
         paymentEntity: paymentEntity ?? this.paymentEntity,
         isSubmitEnable: isSubmitEnable ?? this.isSubmitEnable,
         showLoader: showLoader ?? false,
@@ -38,6 +41,8 @@ class CollectPaymentDataState {
         showInfoView: showInfoView ?? false,
         showDynamicQrCode: showDynamicQrCode ?? false,
         showMessage: showMessage ?? "",
+        ptpMomState: ptpMomState ?? this.ptpMomState,
+        restriction: restriction ?? null,
         listCollectionPaymentFieldError: listCollectionPaymentFieldError);
   }
 
@@ -50,6 +55,8 @@ class CollectPaymentDataState {
       this.showDynamicQrCode = false,
       this.showMessage = "",
       this.showInfoView = false,
+      this.ptpMomState = RecordPtpStateStatus.initial,
+      this.restriction,
       this.isSubmitEnable = false});
 
   @override
@@ -63,5 +70,7 @@ class CollectPaymentDataState {
         succesAlert,
         showLoader,
         showMessage,
+        restriction,
+        ptpMomState,
       ];
 }

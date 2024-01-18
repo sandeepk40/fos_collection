@@ -27,6 +27,7 @@ import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_route.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/entity/contact_number_entity.dart";
+import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/utils/common_utils.dart";
 
 import "../../../../core/utils/user_restrictions_dialog_helper.dart";

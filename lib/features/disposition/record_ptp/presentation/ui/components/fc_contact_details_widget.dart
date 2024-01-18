@@ -8,6 +8,7 @@ import "package:flutter/material.dart";
 import "../../../../../../core/constants/app_colors.dart";
 import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../../core/entity/contact_number_entity.dart";
+import "../../../../../../core/extensions/collection_localization_extension.dart";
 
 class FcContactDetailsWidget extends StatelessWidget {
   final ContactNumberEntity contactEntity;
@@ -63,7 +64,7 @@ class FcContactDetailsWidget extends StatelessWidget {
                                         context.getColor(AppColor.primary_red)),
                                 SizedBox(width: Constants.kSize10),
                                 Text(
-                                  kWrongContactNumber,
+                                  context.dispositionAndDepositionLocalization.wrongContactNumberText,
                                   style: AppFonts.georamaRegular12.copyWith(
                                       color: context
                                           .getColor(AppColor.dark_error_red)),

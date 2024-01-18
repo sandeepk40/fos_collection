@@ -12,6 +12,8 @@ import "package:mocktail/mocktail.dart" as mocktail;
 import "package:bloc_test/bloc_test.dart" as bloc_test;
 import "package:mocktail/mocktail.dart";
 
+import "../../../common/testable_widget_wrapper.dart";
+
 class CollectPaymentBlocMock
     extends bloc_test.MockBloc<CollectPaymentEvent, CollectPaymentDataState>
     implements CollectPaymentBloc {}
@@ -21,10 +23,10 @@ class MockBuildContext extends Mock implements BuildContext {}
 void main() {
   // IntegrationTestWidgetsFlutterBinding.ensureInitialized(); // NEW
 
-  Widget makeTestableWidget({Widget? child, required CollectPaymentBloc bloc}) {
+  Widget makeTestableWidget({required Widget child, required CollectPaymentBloc bloc}) {
     return BlocProvider<CollectPaymentBloc>(
       create: (context) => bloc,
-      child: MaterialApp(home: child),
+      child: TestableWidgetWrapper(childWidget: child),
     );
   }
 

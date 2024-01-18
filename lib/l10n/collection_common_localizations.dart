@@ -174,6 +174,114 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'Mode'**
   String get modeText;
+
+  /// No description provided for @selectAContactText.
+  ///
+  /// In en, this message translates to:
+  /// **'Select one contact number'**
+  String get selectAContactText;
+
+  /// No description provided for @recordPTPOrMOMText.
+  ///
+  /// In en, this message translates to:
+  /// **'Record PTP/MOM'**
+  String get recordPTPOrMOMText;
+
+  /// No description provided for @noRecordFoundText.
+  ///
+  /// In en, this message translates to:
+  /// **'No record found'**
+  String get noRecordFoundText;
+
+  /// No description provided for @noMatchingRecordFoundText.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching record found'**
+  String get noMatchingRecordFoundText;
+
+  /// No description provided for @utilitiesText.
+  ///
+  /// In en, this message translates to:
+  /// **'Utilities'**
+  String get utilitiesText;
+
+  /// No description provided for @collectionDashboardText.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection Dashboard'**
+  String get collectionDashboardText;
+
+  /// No description provided for @myListOfAccountsText.
+  ///
+  /// In en, this message translates to:
+  /// **'My list of accounts'**
+  String get myListOfAccountsText;
+
+  /// No description provided for @feTrackingText.
+  ///
+  /// In en, this message translates to:
+  /// **'FE Tracking'**
+  String get feTrackingText;
+
+  /// No description provided for @myCalenderText.
+  ///
+  /// In en, this message translates to:
+  /// **'My Calender'**
+  String get myCalenderText;
+
+  /// No description provided for @chooseAddressText.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Address'**
+  String get chooseAddressText;
+
+  /// No description provided for @showingAllAddressDetailsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing all address details'**
+  String get showingAllAddressDetailsText;
+
+  /// No description provided for @addNewAddressText.
+  ///
+  /// In en, this message translates to:
+  /// **'Add new address'**
+  String get addNewAddressText;
+
+  /// No description provided for @helpdeskText.
+  ///
+  /// In en, this message translates to:
+  /// **'Helpdesk'**
+  String get helpdeskText;
+
+  /// No description provided for @uploadDebugText.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload Debug'**
+  String get uploadDebugText;
+
+  /// No description provided for @logoutText.
+  ///
+  /// In en, this message translates to:
+  /// **'Logout'**
+  String get logoutText;
+
+  /// No description provided for @searchFieldHintTextText.
+  ///
+  /// In en, this message translates to:
+  /// **'Search using HPA & Vehicle no.'**
+  String get searchFieldHintTextText;
+
+  /// No description provided for @allocatedAccountSearchResultText1Text.
+  ///
+  /// In en, this message translates to:
+  /// **'results'**
+  String get allocatedAccountSearchResultText1Text;
+
+  /// No description provided for @allocatedAccountSearchResultText2Text.
+  ///
+  /// In en, this message translates to:
+  /// **'found for'**
+  String get allocatedAccountSearchResultText2Text;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

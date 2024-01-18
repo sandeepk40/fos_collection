@@ -76,6 +76,7 @@ class CloudTelephonyBloc
             key: UniqueKey(),
             hpaNumber: event.hpaNumber,
             hasMultipleContactNumbers: hasMultipleContactNumbers,
+            contactNumberListEntity :contactNumberListEntity,
             status: CloudTelephonyStateStatus.contactListBottomSheet));
         return;
       }
@@ -91,12 +92,14 @@ class CloudTelephonyBloc
           key: UniqueKey(),
           hpaNumber: event.hpaNumber,
           hasMultipleContactNumbers: hasMultipleContactNumbers,
+         contactNumberListEntity :contactNumberListEntity,
           status: CloudTelephonyStateStatus.contactListBottomSheet));
     } else {
       emit(state.copyWith(
           key: UniqueKey(),
           message: noContactDetailFound,
           hpaNumber: event.hpaNumber,
+          contactNumberListEntity :contactNumberListEntity,
           status: CloudTelephonyStateStatus.noDataFound));
     }
   }

@@ -114,7 +114,7 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
       UserInfoEntity? userInfoEntity}) async {
     bool isNetworkStatus = await _getNetworkStatus();
     //TODO - moved to Singleton class
-    // loggedInUserMobileNumber = userInfoEntity?.mobileNo;
+    loggedInUserMobileNumber = userInfoEntity?.mobileNo;
     loggedInUserEmail = userInfoEntity?.emailId;
     int notificationCount =
         notificationSource.getUnReadNotificationCount() ?? 0;

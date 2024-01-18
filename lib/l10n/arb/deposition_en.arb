@@ -12,11 +12,12 @@
   "selectImageSourceText": "Select image source",
   "chooseAddressText": "Choose Address",
   "wrongContactNumberText": "Wrong contact no.",
-  "recordPTPOrMOMText":"Record PTP/MOM",
   "subtitleText":"Subtitle Text",
   "captureAdditionalVehicleImagesText":"Capture Additional Vehicle images",
   "captureAdditionalImagesText":"Capture additional images",
   "youCanUploadMax4ImagesText":"You can upload max 4 images.",
   "vehicleTooltipText":"Capture vehicle for all 4 sides \n(Front, back and both sides)",
-  "addText":"Add"
+  "addText":"Add",
+  "selectPTPDateText": "Select PTP date",
+  "selectFollowUpDateText": "Select follow up date"
 }

@@ -3,10 +3,9 @@ import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 import "../../core/constants/app_colors.dart";
+import "../../core/extensions/collection_localization_extension.dart";
 import "../../core/utils/common_utils.dart";
 import "package:storage/storage_manager.dart";
-
-import "../accounts/allocated_accounts/allocated_accounts_constants.dart";
 
 class OfflineWidget extends StatelessWidget {
   const OfflineWidget(
@@ -36,8 +35,8 @@ class OfflineWidget extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      AllocatedAccountsConstants.kCurrentlyYouAreOffline,
+                     Text(
+                      context.allocatedAccountLocalization.currentlyYouAreInOfflineModeText,
                       style: AppFonts.georamaSemiBold12,
                     ),
                     const SizedBox(height: Constants.kSize5),
@@ -53,7 +52,7 @@ class OfflineWidget extends StatelessWidget {
                           return Text(
                             subTitle.isNotEmpty
                                 ? subTitle
-                                : "${AllocatedAccountsConstants.kLastSyncOn} ${snapshot.requireData}",
+                                : "${context.collectionCommonLocalization.lastSyncOnText} : ${snapshot.requireData}",
                             style: AppFonts.georamaMedium12.copyWith(fontWeight: FontWeight.w400),
                           );
                         }

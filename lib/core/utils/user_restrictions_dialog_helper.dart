@@ -1,10 +1,10 @@
 import "dart:io";
 import "package:app_settings/app_settings.dart";
 import "package:dls/assets/app_asset.dart";
-import "package:dls/widgets/dialog_box/custom_dialog_box_widget.dart";
 import "package:flutter/material.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:geolocator/geolocator.dart";
+import "../../features/widgets/custom_dialog_box_widget.dart";
 import "../constants/app_strings.dart";
 
 class UserRestrictionsDialogHelper {

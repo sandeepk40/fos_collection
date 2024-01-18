@@ -1,6 +1,6 @@
 import "package:dls/assets/constants.dart";
 import "package:dls/fonts/app_fonts.dart";
-import 'package:flutter/material.dart';
+import "package:flutter/material.dart";
 
 class BottomTabBar extends StatelessWidget {
   const BottomTabBar({

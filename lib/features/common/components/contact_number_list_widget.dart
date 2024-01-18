@@ -4,10 +4,10 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
-import '../../../core/constants/app_colors.dart';
-import '../../../core/constants/app_strings.dart';
-import '../../../core/entity/contact_number_entity.dart';
-import '../../disposition/record_ptp/presentation/ui/components/fc_contact_details_widget.dart';
+import "../../../core/constants/app_colors.dart";
+import "../../../core/entity/contact_number_entity.dart";
+import "../../../core/extensions/collection_localization_extension.dart";
+import "../../disposition/record_ptp/presentation/ui/components/fc_contact_details_widget.dart";
 
 class ContactNumberListWidget extends StatelessWidget {
   final List<ContactNumberEntity>? listContactEntity;
@@ -39,7 +39,7 @@ class ContactNumberListWidget extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          kChooseContactNumber,
+                          context.collectionCommonLocalization.selectAContactText,
                           style: AppFonts.georamaSemiBold16,
                         ),
                       ],

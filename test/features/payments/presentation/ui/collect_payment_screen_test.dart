@@ -30,6 +30,13 @@ void main() {
     TestWidgetsFlutterBinding.ensureInitialized();
   });
 
+  Widget makeTestableWidget({required Widget child, required CollectPaymentBloc bloc}) {
+    return BlocProvider<CollectPaymentBloc>(
+      create: (context) => bloc,
+      child: TestableWidgetWrapper(childWidget: child),
+    );
+  }
+
   testWidgets("Collect Payment Screen Intial State",
       (WidgetTester tester) async {
     final RecordPtpMomRepositoryImpl recordPtpMomRepositoryImpl =

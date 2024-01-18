@@ -13,6 +13,8 @@ import "../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/collection_enums.dart";
 import "../../../../core/components/search_widget_component.dart";
+import "../../../../core/constants/app_constants.dart";
+import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../accounts/allocated_accounts/presentation/ui/components/allocated_account_card.dart";
 import "../../../common/account/domain/entities/allocated_account_entity.dart";
@@ -46,7 +48,7 @@ class PaymentScreenView extends StatelessWidget {
       key: PaymentScreenWidgetKeys.scaffold,
       appBar: AppBarFullScreenWidget(
         titleWidget: Text(
-          kPayment,
+          context.collectionCommonLocalization.paymentBottomBarText,
           style: AppFonts.georamaMedium16,
         ),
         centerTitle: false,
@@ -66,7 +68,7 @@ class PaymentScreenView extends StatelessWidget {
         trailingIcons: <Widget>[
           kebabMenuButton(
               key: GlobalKey(),
-              popList: [kRaiseATicket],
+              popList: [context.collectionCommonLocalization.raiseATicketText],
               onItemSelected: (onItemSelected) {
                 switch (onItemSelected) {
                   case 0:

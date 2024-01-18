@@ -24,12 +24,12 @@ class NotificationEntityMapper {
   }
 
   static String? _getReadableDateTime(DateTime? dateTime) {
-    bool isItSameDay = DateTimeHelper.isSameDay(DateTimeHelper.dayOfToday(), dateTime ?? DateTime.now().toLocal());
+    bool isItSameDay = DateTimeHelper.isSameDay(DateTimeHelper.dayOfToday(), dateTime ?? DateTime.now());
 
     if (isItSameDay) {
-      return DateFormat(kTimeFormat24Hours).format(dateTime ?? DateTime.now().toLocal());
+      return DateFormat(kTimeFormat24Hours).format(dateTime?.toLocal() ?? DateTime.now().toLocal());
     }
-    return DateFormat(kDateTimeFormat24HourMonthInName).format(dateTime ?? DateTime.now().toLocal());
+    return DateFormat(kDateTimeFormat24HourMonthInName).format(dateTime?.toLocal() ?? DateTime.now().toLocal());
   }
 
   static String? _getReadableTitle(String? category) {

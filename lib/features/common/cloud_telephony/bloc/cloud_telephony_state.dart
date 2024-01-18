@@ -54,6 +54,7 @@ class CloudTelephonyDataState extends CloudTelephonyState {
             contactNumberListEntity ?? this.contactNumberListEntity,
         status: status ?? this.status,
         callId: callId ?? this.callId,
+        message: message ?? this.message,
         hasMultipleContactNumbers:
             hasMultipleContactNumbers ?? this.hasMultipleContactNumbers,
         hpaNumber: hpaNumber ?? this.hpaNumber,
@@ -67,6 +68,7 @@ class CloudTelephonyDataState extends CloudTelephonyState {
         callId,
         hasMultipleContactNumbers,
         hpaNumber,
-        key
+        key,
+        message
       ];
 }

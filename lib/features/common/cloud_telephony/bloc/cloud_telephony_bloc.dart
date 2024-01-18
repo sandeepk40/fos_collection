@@ -33,7 +33,8 @@ class CloudTelephonyBloc
       {OnlineCallRepository? onlineCallRepo,
       CallStatusRepository? callStatusRepository,
       NetworkConnectivityInfo? connectivityInfo})
-      : super(CloudTelephonyDataState(  status: CloudTelephonyStateStatus.initial)) {
+      : super(CloudTelephonyDataState(
+            status: CloudTelephonyStateStatus.initial)) {
     this.connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo();
     onlineCallRepository = onlineCallRepo ??
         OnlineCallRepositoryImpl(
@@ -43,7 +44,6 @@ class CloudTelephonyBloc
         CallStatusRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
             callStatusInfoApi: CallStatusApi(CollectionNetworkClient().dio));
-
 
     on<DecideOnlineCallEvent>(_selectContactsForCall);
     on<OnlineOfflineContactsCallEvent>(_selectOnlineOfflineCall);
@@ -58,7 +58,7 @@ class CloudTelephonyBloc
   FutureOr<void> _selectContactsForCall(DecideOnlineCallEvent event,
       Emitter<CloudTelephonyDataState> emit) async {
     bool hasMultipleContactNumbers =
-    checkForNumberOfContacts(event.contactNumberEntity) > 1 ? true : false;
+        checkForNumberOfContacts(event.contactNumberEntity) > 1 ? true : false;
     if (checkForNumberOfContacts(event.contactNumberEntity) == 1) {
       var selectedValue;
       selectedValue = event.contactNumberEntity
@@ -111,8 +111,8 @@ class CloudTelephonyBloc
     return contactCount;
   }
 
-  FutureOr<void> _selectOnlineOfflineCallType(String contactNumber,
-      Emitter<CloudTelephonyDataState> emit) async {
+  FutureOr<void> _selectOnlineOfflineCallType(
+      String contactNumber, Emitter<CloudTelephonyDataState> emit) async {
     var networkInfo = await getNetworkStatus();
     if (networkInfo == false) {
       var parsedUrl = Uri.parse(kPhoneCallAction + contactNumber);
@@ -122,6 +122,7 @@ class CloudTelephonyBloc
         await _onlineCallClick(contactNumber, loggedInUserMobileNumber!, emit);
       } else {
         emit(state.copyWith(
+            key: UniqueKey(),
             message: noAgentDetailFound,
             status: CloudTelephonyStateStatus.noDataFound));
       }
@@ -135,13 +136,16 @@ class CloudTelephonyBloc
         customerNumber: customerNumber, agentNumber: agentNumber);
     if (result is Success<CallStatusEntity>) {
       emit(state.copyWith(
+          key: UniqueKey(),
           callId: result.data.callId,
           message: result.data.message ?? kCallPlaced,
           status: CloudTelephonyStateStatus.callStarted));
       await getCallStatusApi(result.data.callId, emit);
     } else if (result is Fail) {
       emit(state.copyWith(
-          message: kFailedText, status: CloudTelephonyStateStatus.callFailure));
+          key: UniqueKey(),
+          message: kFailedText,
+          status: CloudTelephonyStateStatus.callFailure));
     }
   }
 
@@ -150,29 +154,31 @@ class CloudTelephonyBloc
     await getCallStatusApi(event.callerId, emit);
   }
 
-  Future<void> getCallStatusApi(String? callerId,
-      Emitter<CloudTelephonyDataState> emit) async {
+  Future<void> getCallStatusApi(
+      String? callerId, Emitter<CloudTelephonyDataState> emit) async {
     final Result<CallStatusEntity> result =
-    await callStatusRepository.getCallStatus(callerId: callerId);
+        await callStatusRepository.getCallStatus(callerId: callerId);
     if (result is Success<CallStatusEntity>) {
       if (result.data.status == kCallStarted) {
         emit(state.copyWith(
+            key: UniqueKey(),
             message: result.data.message,
             status: CloudTelephonyStateStatus.callInProgress));
-      } else if (result.data.status ==
-          kCallCompleted) {
+      } else if (result.data.status == kCallCompleted) {
         emit(state.copyWith(
+            key: UniqueKey(),
             message: result.data.message,
             status: CloudTelephonyStateStatus.callCompleted));
       }
     } else if (result is Fail) {
       emit(state.copyWith(
+          key: UniqueKey(),
           message: kFailedText,
           status: CloudTelephonyStateStatus.callStatusFailure));
     }
   }
+
   Future<bool> getNetworkStatus() async {
     return connectivityInfo.isConnected();
   }
-  
 }

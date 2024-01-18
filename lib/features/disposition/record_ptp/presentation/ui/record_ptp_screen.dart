@@ -11,13 +11,13 @@ import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
-import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
 import "../../../../../core/components/search_widget_component.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
+import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../collection_dashboard/presentation/bloc/collection_dashboard_bloc.dart";
 import "../../../../../core/utils/user_restrictions_dialog_helper.dart";
@@ -60,7 +60,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
       resizeToAvoidBottomInset: true,
       appBar: AppBarFullScreenWidget(
         titleWidget: Text(
-          kRecordPtpMom,
+          context.collectionCommonLocalization.recordPTPOrMOMText,
           style: AppFonts.georamaMedium16,
         ),
         centerTitle: false,
@@ -87,7 +87,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
         trailingIcons: <Widget>[
           kebabMenuButton(
               key: GlobalKey(),
-              popList: [kRaiseATicket],
+              popList: [ context.collectionCommonLocalization.raiseATicketText],
               onItemSelected: (onItemSelected) {
                 switch (onItemSelected) {
                   case 0:

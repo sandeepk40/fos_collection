@@ -45,4 +45,61 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get modeText => 'Mode';
+
+  @override
+  String get selectAContactText => 'Select one contact number';
+
+  @override
+  String get recordPTPOrMOMText => 'Record PTP/MOM';
+
+  @override
+  String get noRecordFoundText => 'No record found';
+
+  @override
+  String get noMatchingRecordFoundText => 'No matching record found';
+
+  @override
+  String get utilitiesText => 'Utilities';
+
+  @override
+  String get collectionDashboardText => 'Collection Dashboard';
+
+  @override
+  String get myListOfAccountsText => 'My list of accounts';
+
+  @override
+  String get feTrackingText => 'FE Tracking';
+
+  @override
+  String get myCalenderText => 'My Calender';
+
+  @override
+  String get chooseAddressText => 'Choose Address';
+
+  @override
+  String get showingAllAddressDetailsText => 'Showing all address details';
+
+  @override
+  String get addNewAddressText => 'Add new address';
+
+  @override
+  String get helpdeskText => 'Helpdesk';
+
+  @override
+  String get uploadDebugText => 'Upload Debug';
+
+  @override
+  String get logoutText => 'Logout';
+
+  @override
+  String get searchFieldHintTextText => 'Search using HPA & Vehicle no.';
+
+  @override
+  String get allocatedAccountSearchResultText1Text => 'results';
+
+  @override
+  String get allocatedAccountSearchResultText2Text => 'found for';
+
+  @override
+  String get mobileNo => 'Mobile no.';
 }

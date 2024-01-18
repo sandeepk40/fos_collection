@@ -1,3 +1,4 @@
+import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "package:database/collection/user/user_info_data_db_source_impl.dart";
 import "package:dio/dio.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
@@ -13,6 +14,7 @@ import "package:fos_collection/features/accounts/account_details/data/repository
 import "package:fos_collection/features/accounts/account_details/domain/entities/account_details_entity.dart";
 import "package:fos_collection/features/accounts/account_details/domain/entities/co_borrower_guarantor_entity.dart";
 import "package:fos_collection/features/accounts/account_details/domain/entities/guarantor_entity.dart";
+import "package:fos_collection/features/accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
 
 import "package:fos_collection/features/common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
@@ -44,7 +46,8 @@ class MockNetworkConnectivityInfo extends Mock
 
 class MockDio extends Mock implements Dio {}
 
-class MockRealm extends Mock implements Realm {}
+class MockUserInfoDataDBSourceImpl extends Mock
+    implements UserInfoDataDBSourceImpl {}
 
 void main() {
   late MockAccountDetailsApi mockAccountDetailsApi;
@@ -57,19 +60,16 @@ void main() {
   late MockUserInfoRepository mockUserInfoRepository;
   String hpaNo = "1234";
   late UserInfoDataDBSource userInfoDataDBSource;
-  late MockRealm mockRealm;
 
   setUp(() => {
         mockDio = MockDio(),
         mockAccountDetailsApi = MockAccountDetailsApi(mockDio),
         mockPaymentHistoryApi = MockPaymentHistoryApi(mockDio),
-        mockRealm = MockRealm(),
         mockUserInfoRepository = MockUserInfoRepository(),
         mockAllocatedAccountsDbDataSource =
             MockAllocatedAccountsDbDataSourceImpl(),
         mockNetworkConnectivityInfo = MockNetworkConnectivityInfo(),
-        userInfoDataDBSource = UserInfoDataDBSourceImpl(
-            realm: mockRealm, buildNumber: databaseSchemaVersion),
+        userInfoDataDBSource = MockUserInfoDataDBSourceImpl(),
         accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
           networkInfo: mockNetworkConnectivityInfo,
           accountDetailsApi: mockAccountDetailsApi,
@@ -251,8 +251,23 @@ void main() {
     });
 
     test("Payment History Success Status", () async {
-      var expectedResponse = PaymentHistoryResponseModel(
-          status: "success", paymentHistoryData: [PaymentHistoryData()]);
+      var expectedResponse =
+          PaymentHistoryResponseModel(status: "success", paymentHistoryData: [
+        PaymentHistoryData(paymentHistory: [
+          PaymentsData(
+              mobileNo: "",
+              paymentMode: "",
+              receiptNo: "",
+              amount: 0.0,
+              paymentDate: "",
+              paymentId: 0,
+              denominationList: [],
+              ifscCode: "",
+              instrumentDate: "",
+              instrumentNo: "",
+              transactionDetails: [])
+        ])
+      ]);
       UserInfoEntity userInfoEntity = UserInfoEntity(branchCode: "");
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isConnected())
@@ -278,6 +293,20 @@ void main() {
           .thenAnswer((_) => Future.value(expectedResponse));
       final result = await paymentHistoryRepositoryImpl.fetchPaymentHistory();
       expect(result.status, Status.Failure);
+    });
+
+    test("Payment History Offline", () async {
+      Map<String, String?>? query = {};
+      when(() => mockNetworkConnectivityInfo.isConnected())
+          .thenAnswer((_) => Future.value(false));
+      when(() => mockAllocatedAccountsDbDataSource
+          .fetchAccountListing(0, AllocatedAccountsConstants.kPageSize, query,
+              searchText: hpaNo)).thenAnswer(
+          (_) => [AllocatedAccountDB("", "", 0.0, "", DateTime.now(), "", "",paymentHistoryDBList: [PaymentHistoryListDB(1)])]);
+
+      final result = await paymentHistoryRepositoryImpl.fetchPaymentHistory(
+          hpaNumber: hpaNo);
+      expect(result.status, Status.Success);
     });
   });
 }

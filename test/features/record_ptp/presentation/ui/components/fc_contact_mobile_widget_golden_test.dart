@@ -1,10 +1,10 @@
-import "package:dls/theme/app_theme.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:fos_collection/features/common/components/contact_number_list_widget.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/fc_contact_details_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
+import "../../../../common/testable_widget_wrapper.dart";
 
 void main() {
   var builder;
@@ -55,8 +55,8 @@ void main() {
 
     Widget testWidget = MediaQuery(
         data: MediaQueryData(),
-        child: MaterialApp(
-            home: Scaffold(
+        child: TestableWidgetWrapper(
+            childWidget: Scaffold(
                 body: SizedBox(
           width: 300.0,
           height: 500.0,
@@ -64,7 +64,7 @@ void main() {
             listContactEntity: listContacts,
             onTapContactItem: (entity, selectedIndex) {},
           ),
-        ))));
+        )), ));
 
     // Build the widget.
     await tester.pumpWidget(testWidget);
@@ -85,9 +85,7 @@ void main() {
           buildAddressListWidget(),
         );
       await tester.pumpWidgetBuilder(builder.build(),
-          wrapper: materialAppWrapper(
-            theme: AppTheme.lightTheme,
-          ));
+          wrapper:collectionMaterialWidgetWrapper());
       // await Future.delayed(const Duration(seconds: 1));
       await screenMatchesGolden(tester, "fc_contact_mobile_widget_golden_test");
     },

@@ -1,8 +1,8 @@
 import "package:dls/assets/constants.dart";
 import "package:flutter/material.dart";
 import "../../../core/components/custom_dropdown_widget.dart";
-import "../../../core/constants/app_strings.dart";
 import "../../../core/entity/contact_number_entity.dart";
+import "../../../core/extensions/collection_localization_extension.dart";
 import "contact_number_list_widget.dart";
 
 class ContactNumbersWidget extends StatelessWidget {
@@ -10,18 +10,19 @@ class ContactNumbersWidget extends StatelessWidget {
       {super.key,
       this.contactNumberList,
       this.contactNumberText,
-      required this.onSelectedContactNumber});
+      required this.onSelectedContactNumber, this.hintText});
 
   final List<ContactNumberEntity>? contactNumberList;
   final String? contactNumberText;
+  final String? hintText;
   final Function(int selectedIndex) onSelectedContactNumber;
   @override
   Widget build(BuildContext context) {
     return CustomDropDownWidget(
       labelText:
-          (contactNumberText?.isNotEmpty ?? false) ? kChooseContactNumber : "",
+          (contactNumberText?.isNotEmpty ?? false) ? hintText ?? context.collectionCommonLocalization.selectAContactText : "",
       valueText: contactNumberText,
-      hintText: kChooseContactNumber,
+      hintText: hintText ?? context.collectionCommonLocalization.selectAContactText,
       isMandatoryField: true,
       openBottomSheet: () {
         _showBottomSheetContact(context, contactNumberList ?? []);

@@ -57,11 +57,15 @@ class NotificationsListData {
   @JsonKey(name: "loanaccountnumber")
   late String? loanAccountNumber;
 
+  @JsonKey(name: "notificationdatetime")
+  late DateTime? notificationDateTime;
 
   NotificationsListData(
       {this.notificationId,
       this.notificationDateEpoch,
-      this.loanAccountNumber});
+      this.loanAccountNumber,
+      this.notificationDateTime
+      });
 
   factory NotificationsListData.fromJson(Map<String, dynamic> json) =>
       _$NotificationsListDataFromJson(json);

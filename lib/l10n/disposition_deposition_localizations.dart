@@ -169,12 +169,6 @@ abstract class DispositionAndDepositionLocalizations {
   /// **'Wrong contact no.'**
   String get wrongContactNumberText;
 
-  /// No description provided for @recordPTPOrMOMText.
-  ///
-  /// In en, this message translates to:
-  /// **'Record PTP/MOM'**
-  String get recordPTPOrMOMText;
-
   /// No description provided for @subtitleText.
   ///
   /// In en, this message translates to:
@@ -210,6 +204,18 @@ abstract class DispositionAndDepositionLocalizations {
   /// In en, this message translates to:
   /// **'Add'**
   String get addText;
+
+  /// No description provided for @selectPTPDateText.
+  ///
+  /// In en, this message translates to:
+  /// **'Select PTP date'**
+  String get selectPTPDateText;
+
+  /// No description provided for @selectFollowUpDateText.
+  ///
+  /// In en, this message translates to:
+  /// **'Select follow up date'**
+  String get selectFollowUpDateText;
 }
 
 class _DispositionAndDepositionLocalizationsDelegate extends LocalizationsDelegate<DispositionAndDepositionLocalizations> {

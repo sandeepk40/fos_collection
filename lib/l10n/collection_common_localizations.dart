@@ -282,6 +282,12 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'found for'**
   String get allocatedAccountSearchResultText2Text;
+
+  /// No description provided for @mobileNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile no.'**
+  String get mobileNo;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

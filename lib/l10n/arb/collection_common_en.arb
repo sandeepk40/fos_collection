@@ -30,5 +30,6 @@
  "logoutText": "Logout",
  "searchFieldHintTextText": "Search using HPA & Vehicle no.",
  "allocatedAccountSearchResultText1Text": "results",
- "allocatedAccountSearchResultText2Text": "found for"
+ "allocatedAccountSearchResultText2Text": "found for",
+ "mobileNo": "Mobile no."
 }

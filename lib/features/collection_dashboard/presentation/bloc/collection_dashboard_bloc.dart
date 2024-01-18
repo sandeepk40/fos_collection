@@ -72,7 +72,7 @@ class CollectionDashboardBloc
       await this.ptpmomMasterDataRepository.fetchPtpMomMasterData();
       await this.ptpmomMasterDataRepository.fetchPtpMomConfigurationsData();
       await this.ptpmomMasterDataRepository.getReceiptNumbers();
-      await this.notificationsRepository.fetchNotifications();
+      await this.notificationsRepository.fetchStoredUserNotification();
       emit(state.copyWith(status: CollectionDashboardStatus.loaded));
     });
   }

@@ -47,7 +47,11 @@ class MockAccountDetailsApi extends Mock implements AccountDetailsApi {}
 
 class MockFileHandler extends Mock implements FileHandler {}
 
-class MockRealm extends Mock implements Realm {}
+class MockOutboundSyncEventDBSourceImpl extends Mock
+    implements OutboundSyncEventDBSourceImpl {}
+
+class MockPTPMOMMasterDataDBSourceImpl extends Mock
+    implements PTPMOMMasterDataDBSourceImpl {}
 
 class MockMasterDatabaseConnectorImpl extends Mock
     implements MasterDatabaseConnectorImpl {
@@ -74,7 +78,6 @@ void main() {
   late OutboundSyncEventDBSource dataSource;
   late PTPMOMMasterDataRepositoryImpl ptpmomMasterDataRepositoryImpl;
   late PTPMOMMasterDataDBSource ptpmomMasterDataDBSource;
-  late MockRealm mockRealm;
   late MockMasterDatabaseConnectorImpl mockMasterDatabaseConnectorImpl;
 
   setUpAll(() {
@@ -84,12 +87,9 @@ void main() {
     mockRecordPtpApi = MockRecordPtpApi();
     mockPTPMOMMasterDataApi = MockPTPMOMMasterDataApi();
     mockFileHandler = MockFileHandler();
-    mockRealm = MockRealm();
     mockMasterDatabaseConnectorImpl = MockMasterDatabaseConnectorImpl();
-    dataSource =
-        OutboundSyncEventDBSourceImpl(realm: mockRealm, buildNumber: 0);
-    ptpmomMasterDataDBSource =
-        PTPMOMMasterDataDBSourceImpl(realm: mockRealm, buildNumber: 0);
+    dataSource = MockOutboundSyncEventDBSourceImpl();
+    ptpmomMasterDataDBSource = MockPTPMOMMasterDataDBSourceImpl();
     ptpmomMasterDataRepositoryImpl = PTPMOMMasterDataRepositoryImpl(
         dataSource: ptpmomMasterDataDBSource,
         networkInfo: MockNetworkConnectivityInfo(),

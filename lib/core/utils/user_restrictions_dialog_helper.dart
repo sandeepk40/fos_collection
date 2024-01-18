@@ -40,10 +40,9 @@ class UserRestrictionsDialogHelper {
             primaryButtonTitle: kSetting,
             onPrimaryButtonClick: () {
               Navigator.pop(context);
-              if(Platform.isIOS){
-                AppSettings.openAppSettings(type: AppSettingsType.device);
-                return;
-              }
+              if (Platform.isIOS) {
+                AppSettings.openAppSettings();
+              } else {
               switch (restrictionType) {
                 case RestrictionType.autoTimeZone:
                   AppSettings.openAppSettings(type: AppSettingsType.date);
@@ -61,7 +60,7 @@ class UserRestrictionsDialogHelper {
                 default:
                   break;
               }
-            });
+            }});
       },
       barrierDismissible: false,
     );

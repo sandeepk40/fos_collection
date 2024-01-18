@@ -18,7 +18,7 @@ void main() {
         ..addScenario(
           "Denomination component ",
           DenominationWidget(
-            denominationList: [DenominationEntity("500", 0, 0)],
+            denominationList: [DenominationEntity("500", 0, 0),DenominationEntity("600", 0, 0)],
             onDeletePressed: (value) { },
             onValueChanged: (int, value ) { },
             onAddPressed: (value) { },)

@@ -65,6 +65,7 @@ class AccountDetailsBloc
   late ResendReceiptRepository resendReceiptRepository;
   late String customerEmail;
   late AllocatedAccountsRepository allocatedAccountsRepository;
+  int stateCounter = 0;
 
   AccountDetailsBloc({
     AccountDetailsRepository? accountDetailsRepo,
@@ -82,7 +83,8 @@ class AccountDetailsBloc
             allocatedAccountApi:
                 AllocatedAccountApi(CollectionNetworkClient().dio));
 
-    userInfoRepository = userInfoRepo ?? UserInfoRepositoryImpl(
+    userInfoRepository = userInfoRepo ??
+        UserInfoRepositoryImpl(
             userInfoDataDBSource:
                 UserInfoDataDBSourceImpl(buildNumber: databaseSchemaVersion));
 
@@ -118,6 +120,11 @@ class AccountDetailsBloc
     on<noContactDetailsPresent>(_noContactDetailsPresent);
     on<OnlineCallStatusEvent>(_onCallStatusMethod);
     on<ResendReceiptEvent>(_resendReceipt);
+  }
+
+  int uniqueStateCounter() {
+    stateCounter = stateCounter + 1;
+    return stateCounter;
   }
 
   FutureOr<void> _getInitialAccountDetails(GetInitialAccountDetailsEvent event,
@@ -160,6 +167,7 @@ class AccountDetailsBloc
             .retainWhere((element) => element.phoneNumber?.isNotEmpty ?? false);
         filterContactNumberListEntity.addAll(tempContactList);
         emit(AccountDetailsDataState(
+            status: AccountDetailStatus.showBottomSheet,
             actionType: event.contactActionItemType,
             accountDetailsEntity: accountDetailsEntity,
             contactNumberListEntity: filterContactNumberListEntity));
@@ -178,6 +186,7 @@ class AccountDetailsBloc
           .retainWhere((element) => element.phoneNumber?.isNotEmpty ?? false);
       filterContactNumberListEntity.addAll(tempContactList);
       emit(AccountDetailsDataState(
+          status: AccountDetailStatus.showBottomSheet,
           actionType: event.contactActionItemType,
           accountDetailsEntity: accountDetailsEntity,
           contactNumberListEntity: filterContactNumberListEntity));
@@ -260,7 +269,7 @@ class AccountDetailsBloc
     if (result is Success<CallStatusEntity>) {
       if (result.data.status == AllocatedAccountsConstants.kCallStarted) {
         emit(AccountDetailsDataState(
-            key: UniqueKey(),
+            stateCounter: uniqueStateCounter(),
             callerId: callerId,
             status: AccountDetailStatus.callInProgress,
             hasMultipleContactNumbers: hasMultipleContactNumbers,
@@ -272,7 +281,7 @@ class AccountDetailsBloc
       } else if (result.data.status ==
           AllocatedAccountsConstants.kCallCompleted) {
         emit(AccountDetailsDataState(
-            key: UniqueKey(),
+            stateCounter: uniqueStateCounter(),
             callerId: callerId,
             status: AccountDetailStatus.callCompleted,
             hasMultipleContactNumbers: hasMultipleContactNumbers,
@@ -317,6 +326,7 @@ class AccountDetailsBloc
     } else {
       if ((loggedInUserMobileNumber ?? "").isNotEmpty) {
         emit(AccountDetailsDataState(
+            status: AccountDetailStatus.selectedCustomerNumber,
             customerNumber: contactNumber,
             actionType: event.contactActionItemType));
         // await _onlineCallClick(contactNumber, loggedInUserMobileNumber!, emit);
@@ -393,11 +403,11 @@ class AccountDetailsBloc
     emit(AccountDetailsDataState(
         status: AccountDetailStatus.accountDetailsSuccess,
         accountDetailsEntity: accountDetailsEntity!));
-    final UserInfoEntity userInfoEntity = await userInfoRepository.getUserInfo();
-      final Result<PaymentHistoryEntity> result =
-          await paymentHistoryRepository.fetchPaymentHistory(
-              hpaNumber: hpaNumber,branchCode: userInfoEntity.branchCode ?? ""
-          );
+    final UserInfoEntity userInfoEntity =
+        await userInfoRepository.getUserInfo();
+    final Result<PaymentHistoryEntity> result =
+        await paymentHistoryRepository.fetchPaymentHistory(
+            hpaNumber: hpaNumber, branchCode: userInfoEntity.branchCode ?? "");
 
     ContactNumberEntity? contactNumberEntity;
     String contactNo = "";
@@ -464,14 +474,14 @@ class AccountDetailsBloc
     }
   }
 
-  Future<PaymentReceiptEntity> onPrintReceipt(FlutterBluetoothVt97PrinterPlugin _flutterBluetoothVt97PrinterPlugin,
-   PaymentHistoryEntity paymentHistoryEntity,
-   PaymentHistoryItemEntity paymentHistoryItemEntity) async {
-
+  Future<PaymentReceiptEntity> onPrintReceipt(
+      FlutterBluetoothVt97PrinterPlugin _flutterBluetoothVt97PrinterPlugin,
+      PaymentHistoryEntity paymentHistoryEntity,
+      PaymentHistoryItemEntity paymentHistoryItemEntity) async {
     UserInfoEntity userInfoEntity = await userInfoRepository.getUserInfo();
 
-    AllocatedAccountEntity? result= allocatedAccountsRepository.fetchAccountForSelectedHPA(
-        paymentHistoryEntity.hpaNo);
+    AllocatedAccountEntity? result = allocatedAccountsRepository
+        .fetchAccountForSelectedHPA(paymentHistoryEntity.hpaNo);
 
     PaymentReceiptEntity receiptEntity = PaymentReceiptEntity().copy(
         paymentHistoryEntity,
@@ -480,5 +490,4 @@ class AccountDetailsBloc
         userInfoEntity);
     return receiptEntity;
   }
-
 }

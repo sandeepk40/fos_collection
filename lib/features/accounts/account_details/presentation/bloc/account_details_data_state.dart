@@ -21,6 +21,7 @@ enum AccountDetailStatus {
   showBottomSheet,
   onlineCallSuccess,
   onlineCallFailure,
+  selectedCustomerNumber,
   none,
 }
 
@@ -63,9 +64,8 @@ class AccountDetailsDataState extends Equatable {
       this.receiptEntity,
       this.customerNumber,
       this.actionType,
-      this.listContactNumberEntity = const [],
       this.errorMessage,
-      this.callStatusEntity});
+      this.callStatusEntity,this.stateCounter=0});
 
   final String? callerId;
   final AccountDetailStatus? status;
@@ -81,10 +81,9 @@ class AccountDetailsDataState extends Equatable {
   final String? customerNumber;
   final ContactActionItemType? actionType;
 
-  final List<ContactNumberEntity> listContactNumberEntity;
-
   final String? errorMessage;
   final CallStatusEntity? callStatusEntity;
+  final int stateCounter;
 
   AccountDetailsDataState copyWith(
       {String? callerId,
@@ -100,7 +99,7 @@ class AccountDetailsDataState extends Equatable {
       ContactActionItemType? actionType,
       List<ContactNumberEntity>? listContactNumberEntity,
       String? errorMessage,
-      CallStatusEntity? callStatusEntity}) {
+      CallStatusEntity? callStatusEntity,int? stateCounter}) {
     return AccountDetailsDataState(
       callerId: callerId ?? this.callerId,
       status: status ?? this.status,
@@ -115,10 +114,9 @@ class AccountDetailsDataState extends Equatable {
       receiptEntity: receiptEntity ?? this.receiptEntity,
       customerNumber: customerNumber ?? this.customerNumber,
       actionType: actionType ?? this.actionType,
-      listContactNumberEntity:
-          listContactNumberEntity ?? this.listContactNumberEntity,
       errorMessage: errorMessage ?? this.errorMessage,
       callStatusEntity: callStatusEntity ?? this.callStatusEntity,
+      stateCounter: stateCounter ?? this.stateCounter
     );
   }
 
@@ -127,7 +125,6 @@ class AccountDetailsDataState extends Equatable {
         callerId,
         status,
         hpaNumber,
-        key,
         hasMultipleContactNumbers,
         contactNumberListEntity,
         accountDetailsEntity,
@@ -135,8 +132,8 @@ class AccountDetailsDataState extends Equatable {
         receiptEntity,
         customerNumber,
         actionType,
-        listContactNumberEntity,
         errorMessage,
-        callStatusEntity
+        callStatusEntity,
+        stateCounter
       ];
 }

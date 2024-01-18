@@ -440,8 +440,8 @@ void main() {
       accountDetailsBloc.accountDetailsEntity?.paymentHistoryEntity = null;
       var paymentHistoryEnty = paymentHistoryEntity.copyWith(isLoading: false);
       UserInfoEntity userInfo = UserInfoEntity(branchCode: "ABH");
-      when(() => mockPaymentHistoryRepository
-              .fetchPaymentHistory(hpaNumber: hpaNo,branchCode: userInfo.branchCode ?? ""))
+      when(() => mockPaymentHistoryRepository.fetchPaymentHistory(
+              hpaNumber: hpaNo, branchCode: userInfo.branchCode ?? ""))
           .thenAnswer((_) => Future.value(
                 Success(paymentHistoryEnty),
               ));
@@ -471,8 +471,8 @@ void main() {
           accordionType: AccAccordionType.paymentHistory));
       accountDetailsBloc.accountDetailsEntity?.paymentHistoryEntity = null;
       UserInfoEntity userInfo = UserInfoEntity(branchCode: "ABH");
-      when(() => mockPaymentHistoryRepository
-              .fetchPaymentHistory(hpaNumber: hpaNo,branchCode: userInfo.branchCode ??""))
+      when(() => mockPaymentHistoryRepository.fetchPaymentHistory(
+              hpaNumber: hpaNo, branchCode: userInfo.branchCode ?? ""))
           .thenAnswer((_) => Future.value(
                 Fail(ErrorResponse("", [""])),
               ));
@@ -593,8 +593,8 @@ void main() {
         AccountDetailsDataState(
             status: AccountDetailStatus.showBottomSheet,
             actionType: ContactActionItemType.call,
-            accountDetailsEntity: accountDetailsEntity,
-            contactNumberListEntity: accountDetailsBloc.contactNumberListEntity),
+            contactNumberListEntity:
+                accountDetailsBloc.contactNumberListEntity),
         AccountDetailsDataState(
           status: AccountDetailStatus.accountDetailsSuccess,
           accountDetailsEntity: AccountDetailsEntity(),
@@ -651,10 +651,9 @@ void main() {
       final expectedStates = [
         AccountDetailsDataState(
             status: AccountDetailStatus.showBottomSheet,
-            actionType: ContactActionItemType.call,accountDetailsEntity:
-             accountDetailsEntity,
+            actionType: ContactActionItemType.call,
             contactNumberListEntity:
-            accountDetailsBloc.contactNumberListEntity),
+                accountDetailsBloc.contactNumberListEntity),
         AccountDetailsDataState(
           status: AccountDetailStatus.accountDetailsSuccess,
           accountDetailsEntity: AccountDetailsEntity(),
@@ -674,8 +673,8 @@ void main() {
           contactActionItemType: ContactActionItemType.call));
       final expectedStates = [
         AccountDetailsDataState(
-            status: AccountDetailStatus.noContactFound,errorMessage:
-            noContactDetailFound),
+            status: AccountDetailStatus.noContactFound,
+            errorMessage: noContactDetailFound),
         AccountDetailsDataState(
           status: AccountDetailStatus.accountDetailsSuccess,
           accountDetailsEntity: AccountDetailsEntity(),
@@ -718,6 +717,7 @@ void main() {
             key: UniqueKey(),
             callerId: callerId,
             status: AccountDetailStatus.callInProgress,
+            stateCounter: 1,
             hasMultipleContactNumbers:
                 accountDetailsBloc.hasMultipleContactNumbers,
             contactNumberListEntity:
@@ -746,7 +746,8 @@ void main() {
         AccountDetailsDataState(
             key: UniqueKey(),
             callerId: callerId,
-            status: AccountDetailStatus.callInProgress,
+            status: AccountDetailStatus.callCompleted,
+            stateCounter: 1,
             hasMultipleContactNumbers:
                 accountDetailsBloc.hasMultipleContactNumbers,
             contactNumberListEntity:
@@ -794,6 +795,5 @@ void main() {
       final expectedStates = [];
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
     });
-
   });
 }

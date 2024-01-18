@@ -78,20 +78,20 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   bool showBackToTopButton = false;
   late ScrollController _scrollController;
   TimerService? timerService;
-  late FlutterBluetoothVt97PrinterPlugin _flutterBluetoothVt97PrinterPlugin ;
+  late FlutterBluetoothVt97PrinterPlugin _flutterBluetoothVt97PrinterPlugin;
 
   @override
   void initState() {
     super.initState();
     try {
-      _flutterBluetoothVt97PrinterPlugin =
-          FlutterBluetoothVt97PrinterPlugin();
-      _flutterBluetoothVt97PrinterPlugin.openDeviceConnection(
-          "5C:B6:CC:86:DF:26").then((value) {
+      _flutterBluetoothVt97PrinterPlugin = FlutterBluetoothVt97PrinterPlugin();
+      _flutterBluetoothVt97PrinterPlugin
+          .openDeviceConnection("5C:B6:CC:86:DF:26")
+          .then((value) {
         var snackBar = SnackBar(content: Text(" result $value"));
         ScaffoldMessenger.of(context).showSnackBar(snackBar);
       });
-    }catch(e){
+    } catch (e) {
       debugPrint(e.toString());
     }
     //TODO CLUB both(GetInitialAccountDetailsEvent,GetAccountDetailsEvent) add event to single
@@ -261,11 +261,14 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                       performActionOnClick(
                           state.actionType, context, widget.hpaNumber,
                           listContactNumberEntity:
-                              state.listContactNumberEntity);
-                    } else if (state.actionType == ContactActionItemType.call) {
-                      context.read<AccountDetailsBloc>().add(
-                          OnlineCallClickEvent(
-                              customerNumber: state.customerNumber));
+                              state.contactNumberListEntity);
+                    } else if (state.status ==
+                        AccountDetailStatus.selectedCustomerNumber) {
+                      if (state.actionType == ContactActionItemType.call) {
+                        context.read<AccountDetailsBloc>().add(
+                            OnlineCallClickEvent(
+                                customerNumber: state.customerNumber));
+                      }
                     } else if (state.status ==
                         AccountDetailStatus.callStarted) {
                       if (timerService == null) {
@@ -396,12 +399,19 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                             ),
                             AccountDetailsAccordionsWidget(
                               entity: state.accountDetailsEntity!,
-                              printData: (itemEntity,historyEntity) async {
-
-                                PaymentReceiptEntity receiptEntity =  await context
-                                    .read<AccountDetailsBloc>()
-                                    .onPrintReceipt(_flutterBluetoothVt97PrinterPlugin,historyEntity, itemEntity);
-                                await PrinterUtils.PrintReceipt(_flutterBluetoothVt97PrinterPlugin, historyEntity, itemEntity, receiptEntity);
+                              printData: (itemEntity, historyEntity) async {
+                                PaymentReceiptEntity receiptEntity =
+                                    await context
+                                        .read<AccountDetailsBloc>()
+                                        .onPrintReceipt(
+                                            _flutterBluetoothVt97PrinterPlugin,
+                                            historyEntity,
+                                            itemEntity);
+                                await PrinterUtils.PrintReceipt(
+                                    _flutterBluetoothVt97PrinterPlugin,
+                                    historyEntity,
+                                    itemEntity,
+                                    receiptEntity);
                               },
                             ),
                             const SizedBox(

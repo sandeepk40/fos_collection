@@ -99,4 +99,7 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get allocatedAccountSearchResultText2Text => 'found for';
+
+  @override
+  String get mobileNo => 'Mobile no.';
 }

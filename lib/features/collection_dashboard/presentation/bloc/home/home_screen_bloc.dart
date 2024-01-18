@@ -15,14 +15,15 @@ import "../../../../common/account/data/repository_imp/allocated_accounts_reposi
 import "../../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../../common/account/domain/entities/allocated_account_request_entity.dart";
 import "../../../../common/account/domain/repositories/allocated_accounts_repository.dart";
-import "../../../../common/user/data/repository_impl/user_info_data_db_source_impl.dart";
+import "package:database/collection/user/user_info_data_db_source_impl.dart";
 import "../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../common/user/domain/repository/user_info_repository.dart";
-import "../../../../notifications/data/datasource/local/notifications_db_datasourse.dart";
+import "package:database/collection/notifications/notifications_db_datasourse.dart";
 import "../../../domain/entities/home_screen_entity.dart";
 
 part "home_screen_event.dart";
+
 part "home_screen_state.dart";
 
 class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
@@ -31,23 +32,27 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
   HomeScreenEntity? homeScreenEntity = HomeScreenEntity();
   late NetworkConnectivityInfo networkConnectivityInfo;
   List<AllocatedAccountEntity> listAccounts = [];
+  late NotificationsDbDataSource notificationSource;
 
   HomeScreenBloc(
       {UserInfoRepository? userInfoRepository,
       AllocatedAccountsRepository? accountListingRepo,
-      NetworkConnectivityInfo? networkConnectivityInfo})
+      NetworkConnectivityInfo? networkConnectivityInfo,
+        NotificationsDbDataSource? notificationsDbDataSource})
       : super(HomeScreenCompletedState(status: HomeScreenStatus.initial)) {
     this.networkConnectivityInfo =
         networkConnectivityInfo ?? NetworkConnectivityInfo();
     this.userInfoRepository = userInfoRepository ??
         UserInfoRepositoryImpl(
-            userInfoDataDBSource: UserInfoDataDBSourceImpl());
+            userInfoDataDBSource:
+                UserInfoDataDBSourceImpl(buildNumber: databaseSchemaVersion));
     accountListingRepository = accountListingRepo ??
         AllocatedAccountsRepositoryImpl(
             networkInfo: this.networkConnectivityInfo,
             accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
             allocatedAccountApi:
                 AllocatedAccountApi(CollectionNetworkClient().dio));
+    notificationSource = notificationsDbDataSource ?? NotificationsDbDataSourceImpl(buildNumber: databaseSchemaVersion);
 
     on<GetLandingCollectionsEvent>(_getUserInfo);
     on<HomeSearchIconTapEvent>(_homeScreenSearchIconTap);
@@ -111,8 +116,8 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
     //TODO - moved to Singleton class
     loggedInUserMobileNumber = userInfoEntity?.mobileNo;
     loggedInUserEmail = userInfoEntity?.emailId;
-    var notificationSource = NotificationsDbDataSourceImpl();
-    int notificationCount=  notificationSource.getUnReadNotificationCount() ?? 0;
+    int notificationCount =
+        notificationSource.getUnReadNotificationCount() ?? 0;
     emit(state.copyWith(
         listAccounts: listAccounts,
         isSearched: isSearchEnabled,

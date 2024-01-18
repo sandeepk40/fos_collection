@@ -5,7 +5,7 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/constants/app_colors.dart";
-import "../../../../../../core/constants/app_strings.dart";
+import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../bloc/account_details_bloc.dart";
 import "../../../domain/entities/borrower_details_entity.dart";
 import "../../../../../../core/components/custom_button.dart";
@@ -46,13 +46,13 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
         : borrowerDetailsEntity.officePhoneNo.toString();
     switch (actionItemType) {
       case ContactActionItemType.call:
-        buttonText = kCallNow;
+        buttonText = context.allocatedAccountLocalization.callNowText;
         break;
       case ContactActionItemType.sms:
-        buttonText = kSMSNow;
+        buttonText = context.allocatedAccountLocalization.smsNowText;
         break;
       case ContactActionItemType.whatsApp:
-        buttonText = kSMSNow;
+        buttonText = context.allocatedAccountLocalization.whatsappNowText;
         break;
       case ContactActionItemType.location:
         // TODO: Handle this case.
@@ -75,7 +75,7 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
         Padding(
             padding: const EdgeInsets.fromLTRB(10, 25, 10, 25),
             child: Text(
-              kSelectAContact,
+              context.collectionCommonLocalization.selectAContactText,
               style: TextStyle(
                   color: context.getColor(AppColor.primary_black),
                   fontWeight: FontWeight.w600,
@@ -83,7 +83,7 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
             )),
         CustomRadioButton(
           actualValue: mobile_number,
-          label: "$kPrimaryContact\n\n$mobile_number",
+          label: "${context.allocatedAccountLocalization.primaryContactText}\n\n$mobile_number",
           fontSize: 18.0,
           group: selectedValue,
           radioColor: context.getColor(AppColor.primary_black),
@@ -108,7 +108,7 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
                   color: AppColors.darkErrorRed,
                 ),
                 Text(
-                  kWrongContactNumber,
+                  context.allocatedAccountLocalization.wrongContactNumberText,
                   style: TextStyle(
                       color: AppColors.darkErrorRed,
                       fontWeight: FontWeight.bold),
@@ -124,7 +124,7 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
         ),
         CustomRadioButton(
           actualValue: alt_mobile_number,
-          label: "$kAlternateContact\n\n$alt_mobile_number",
+          label: "${context.allocatedAccountLocalization.alternateContactText}\n\n$alt_mobile_number",
           fontSize: 18.0,
           group: selectedValue,
           radioColor: context.getColor(AppColor.primary_black),
@@ -149,7 +149,7 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
                   color: AppColors.darkErrorRed,
                 ),
                 Text(
-                  kWrongContactNumber,
+                  context.allocatedAccountLocalization.wrongContactNumberText,
                   style: TextStyle(
                       color: AppColors.darkErrorRed,
                       fontWeight: FontWeight.bold),

@@ -38,12 +38,12 @@ final accountDetailsSuccessResponse = json.decode('''{
             {
               "phoneNumber": "9705926466",
               "type": "PRIMARYMOBILENO",
-              "contactNumberValid": false
+              "invalidContactNumber": true
             },
             {
               "type": "ALTERNATEMOBILENO",
               "phoneNumber": "",
-              "contactNumberValid": false
+              "invalidContactNumber": true
             }
           ],
           "representativeName": "DASARI   KAVITHA YADIREDDY METTU null",

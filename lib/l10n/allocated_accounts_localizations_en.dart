@@ -35,7 +35,7 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get borrowerTitleText => 'Basic Profile';
 
   @override
-  String get coBorrowerTitleText => 'CoBorrower';
+  String get coBorrowerTitleText => 'Co-Borrower';
 
   @override
   String get guarantorTitleText => 'Guarantor';
@@ -299,9 +299,6 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get representativeEmailIdText => 'Representative email-ID';
 
   @override
-  String get selectAContactText => 'Select one contact number';
-
-  @override
   String get primaryContactText => 'Primary contact no.';
 
   @override
@@ -554,16 +551,7 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get noResultFoundText => 'No result found for';
 
   @override
-  String get searchFieldHintTextText => 'Search using HPA & Vehicle no.';
-
-  @override
   String get collectionStatusTextText => 'CollectionStatus';
-
-  @override
-  String get allocatedAccountSearchResultText1Text => 'results';
-
-  @override
-  String get allocatedAccountSearchResultText2Text => 'found for';
 
   @override
   String get frequencyTextText => 'Frequency of payments';
@@ -612,4 +600,7 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
 
   @override
   String get resendReceiptText => 'Resend receipt';
+
+  @override
+  String get bdDateText => 'BD Date';
 }

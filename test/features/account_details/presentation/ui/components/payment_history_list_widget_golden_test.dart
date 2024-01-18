@@ -32,17 +32,19 @@ void main() {
             mobileNo: "054876467547")
       ]));
 
-  /*testGoldens(
+  testGoldens(
     "Payment History",
     (tester) async {
       builder.addScenario(
           "Payment History List",
           PaymentHistoryListWidget(
-              paymentHistoryEntity: entity.paymentHistoryEntity));
+            paymentHistoryEntity: entity.paymentHistoryEntity,
+            printData: (PaymentHistoryItemEntity, PaymentHistoryEntity) {},
+          ));
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: collectionMaterialWidgetWrapper());
       await screenMatchesGolden(
           tester, "payment_history_list_widget_golden_test");
     },
-  );*/
+  );
 }

@@ -1,9 +1,11 @@
-import "dart:developer";
 
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
+import "package:fos_mobile_common/fos_mobile_common.dart";
 import "../../../../../core/constants/allocated_accounts_widget_keys.dart";
+import "../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../core/utils/user_restrictions_dialog_helper.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_colors.dart";
@@ -16,7 +18,6 @@ import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:image_picker/image_picker.dart";
-import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_route.dart";
 import "../../../../../core/constants/app_strings.dart";
@@ -105,7 +106,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
             kebabMenuButton(
                 key: GlobalKey(),
                 popList: [
-                  kHelpdesk,
+                  context.collectionCommonLocalization.helpdeskText,
                 ],
                 onItemSelected: (value) {
                   widget.bankBranchDepositionActions?.onHelpDeskKebabMenuTap();
@@ -130,7 +131,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
             if (state.depositionState ==
                 BankBranchDepositionStateStatus.failure) {
               context.showSnackBarView(
-                state.errorMessage ?? kFailedText,
+                state.errorMessage ?? context.collectionCommonLocalization.failureText,
                 key: ValueKey("snackbarview_bank_branch_deposition"),
               );
             } else if (state.depositionState ==
@@ -155,6 +156,11 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                 },
                 barrierDismissible: true,
               );
+            } else if (state.depositionState ==
+                BankBranchDepositionStateStatus.permissionCheck && state.restriction != null && state.restriction!.isNotEmpty) {
+              List<RestrictionType> restriction = state.restriction!;
+              UserRestrictionsDialogHelper.showPopUp(buildContext:
+              context,restrictionType:restriction.first);
             }
           },
           builder: (context, state) {
@@ -372,9 +378,8 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                           onButtonPress: state.isSubmitEnable ?? false
                               ? () {
                                   FocusManager.instance.primaryFocus?.unfocus();
-                                  BlocProvider.of<BankBranchDepositionBloc>(
-                                          context)
-                                      .add(SubmitBankBranchDepositionEvent());
+                                  context.read<BankBranchDepositionBloc>().add(
+                                      SubmitBankBranchDepositionEvent());
                                 }
                               : null,
                           title: kSubmit,

@@ -1,5 +1,5 @@
-import "package:fos_collection/features/accounts/account_filter/data/datasource/local/allocated_accounts_filters_db_datasource.dart";
-import "package:fos_collection/features/accounts/account_filter/data/model/allocated_accounts_filters_db.dart";
+import "package:database/collection/data_sync/allocated_accounts_filters_db_datasource.dart";
+import "package:database/collection/data_sync/tables/allocated_accounts_filters_db.dart";
 import "package:test/test.dart";
 import "package:mocktail/mocktail.dart";
 import "package:realm/realm.dart";
@@ -14,7 +14,8 @@ void main() {
 
   setUp(() {
     mockRealm = MockRealm();
-    dbDataSource = AllocatedAccountsFiltersDbDataSourceImpl(mockRealm);
+    dbDataSource = AllocatedAccountsFiltersDbDataSourceImpl(
+        realm: mockRealm, buildNumber: 0);
   });
 
   tearDown(() {

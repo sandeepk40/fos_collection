@@ -6,7 +6,9 @@ import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 
 import "../../../../../../core/constants/app_colors.dart";
+import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../../core/entity/contact_number_entity.dart";
+import "../../../../../../core/extensions/collection_localization_extension.dart";
 
 class FcContactDetailsWidget extends StatelessWidget {
   final ContactNumberEntity contactEntity;
@@ -53,24 +55,23 @@ class FcContactDetailsWidget extends StatelessWidget {
                         style: AppFonts.georamaSemiBold16,
                       ),
                       SizedBox(height: Constants.kSize5),
-                      /*TODO - BALA  NOTE: Uncomment it
-                      !contactEntity.isNumberValid
+                      contactEntity.isContactNumberValid ?? false
                           ? Row(
                               children: [
                                 Icon(FOSIcons.error_icon,
                                     size: Constants.kSize16,
-                                    color: context.getColor(AppColor.primary_red)),
+                                    color:
+                                        context.getColor(AppColor.primary_red)),
                                 SizedBox(width: Constants.kSize10),
                                 Text(
-                                  kWrongContactNumber,
+                                  context.dispositionAndDepositionLocalization.wrongContactNumberText,
                                   style: AppFonts.georamaRegular12.copyWith(
-                                      color:
-                                          context.getColor(AppColor.dark_error_red)),
+                                      color: context
+                                          .getColor(AppColor.dark_error_red)),
                                 ),
                               ],
                             )
                           : SizedBox(),
-                       */
                     ],
                   ),
                 ),

@@ -68,12 +68,12 @@ void main() {
             "Accordions List",
             Expanded(
                 child: AccountDetailsAccordionsWidget(
-                    entity: getAccountDetails())))
+                    entity: getAccountDetails(), printData: (PaymentHistoryItemEntity , PaymentHistoryEntity ) {  },)))
         ..addScenario(
             "Borrower/CoBorrower/Guarantor",
             Expanded(
               child: AccountDetailsAccordionsWidget(
-                  entity: getAccountDetails(isExpanded: true)),
+                  entity: getAccountDetails(isExpanded: true), printData: (PaymentHistoryItemEntity , PaymentHistoryEntity ) {  },),
             ));
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: materialAppWrapper(

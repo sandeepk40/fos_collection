@@ -1,11 +1,9 @@
-import "dart:ffi";
-
+import "package:database/collection/data_sync/tables/collect_payment_db.dart";
 import "package:realm/realm.dart";
 
 import "../../../../core/constants/app_strings.dart";
-import '../../../../core/utils/file_handler/file_handler.dart';
+import "../../../../core/utils/file_handler/file_handler.dart";
 import "../../../../core/utils/common_utils.dart";
-import "../../../data_sync/outbound/data/models/collect_payment_db.dart";
 import "../../../data_sync/outbound/data/models/record_ptp_request_mapper.dart";
 import "../../domain/entities/collect_payment_entity.dart";
 
@@ -115,8 +113,10 @@ class CollectPaymentRequestMapper {
         int.parse(paymentEntity.paymentReceiptNumber ?? "0");
     collectPaymentMap[loanAccountTypeKey] =
         paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType;
-    collectPaymentMap[totalOverdueAmountKey] = CommonUtils.computeTotalOverDueAmount(paymentEntity.recordPtpEntity);
-    collectPaymentMap[mobileNumberKey] = paymentEntity.contactNumber;
+    collectPaymentMap[totalOverdueAmountKey] =
+        CommonUtils.computeTotalOverDueAmount(paymentEntity.recordPtpEntity);
+    collectPaymentMap[mobileNumberKey] =
+        paymentEntity.recordPtpEntity.contactNumberText;
     collectPaymentMap[paymentModeKey] = paymentEntity
         .recordPtpEntity.selectSubDispositionEntity?.name
         .toUpperCase();

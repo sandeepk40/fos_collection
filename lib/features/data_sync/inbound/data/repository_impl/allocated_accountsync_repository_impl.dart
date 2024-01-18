@@ -1,11 +1,12 @@
 import "package:intl/intl.dart";
 import "package:network/repository/models/result.dart";
 
+import "../../../../../core/constants/app_constants.dart";
 import "../../../../../network/network_service.dart";
 import "../../domain/entities/allocated_account_offline_entity.dart";
 import "../../domain/repository/allocated_accountsync_repository.dart";
 import "../datasource/allocated_accountsync_api.dart";
-import "../datasource/allocated_accountsync_db_source_impl.dart";
+import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "../models/allocated_account_offline_resp.dart";
 import "allocated_account_offline_entity_mapper.dart";
 
@@ -25,7 +26,8 @@ class AllocatedAccountSyncRepositoryImpl
     // );
     _accountSyncApi = accountSyncApi ??
         AllocatedAccountSyncApi(CollectionNetworkClient().dio);
-    _accountSyncDb = accountSyncDb ?? AllocatedAccountSyncDBSourceImpl();
+    _accountSyncDb = accountSyncDb ??
+        AllocatedAccountSyncDBSourceImpl(buildNumber: databaseSchemaVersion);
   }
 
   @override

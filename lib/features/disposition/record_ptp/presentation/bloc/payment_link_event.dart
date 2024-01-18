@@ -1,7 +1,6 @@
 import "package:equatable/equatable.dart";
 import "package:flutter/foundation.dart";
 
-
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../domain/entities/record_ptp_entity.dart";
 
@@ -11,11 +10,11 @@ abstract class PaymentLinkEvent extends Equatable {
 }
 
 class PaymentLinkFieldChangeEvent extends PaymentLinkEvent {
-  PaymentLinkFieldChangeEvent({this.selectContactEntity});
-  final ContactNumberEntity? selectContactEntity;
+  PaymentLinkFieldChangeEvent({this.selectedContactNumberIndex});
+  final int? selectedContactNumberIndex;
 
   @override
-  List<Object?> get props => [selectContactEntity];
+  List<Object?> get props => [selectedContactNumberIndex];
 }
 
 class InitialPaymentLinkEvent extends PaymentLinkEvent {

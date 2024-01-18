@@ -7,15 +7,18 @@ import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:fos_mobile_common/fos_mobile_common.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_route.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
+import "../../../../../core/utils/user_restrictions_dialog_helper.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
@@ -57,7 +60,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
         trailingIcons: <Widget>[
           kebabMenuButton(
               key: GlobalKey(),
-              popList: [kViewAllPayInSlips, kHelpdesk],
+              popList: [kViewAllPayInSlips, context.collectionCommonLocalization.helpdeskText,],
               onItemSelected: (value) {
                 switch (value) {
                   case 0:
@@ -86,25 +89,24 @@ class UnBatchedDepositionScreen extends StatelessWidget {
       body: BlocConsumer<DepositionBloc, DepositionDataState>(
         listener: (context, state) {
           if (state.depositionState == DepositionStatus.failure) {
-            context.showSnackBarView(state.errorMessage ?? kFailedText);
+            context.showSnackBarView(state.errorMessage ??  context.collectionCommonLocalization.failureText);
           }
-          if (state.depositionState ==
+           if (state.depositionState ==
               DepositionStatus.createPayInSlipSuccess) {
             createPayInSlipEntity = state.createPayInSlipEntity;
             //TODO: update code after integrating actual api
             if (createPayInSlipEntity?.status.toLowerCase() == kSuccess) {
               showDialog(
                 context: collectionGlobalNavigatorKey.currentContext!,
-                builder: (context) {
+                builder: (dialogContext) {
                   return CustomDialogBoxWidget(
                     image: AppAsset.document_success,
                     primaryButtonTitle: kViewAllPayInSlips,
                     isColumnButton: true,
                     onSecondaryButtonClick: () {
-                      //TODO: on click of deposite pay in slip COL-468 add required parameters
-                      Navigator.pop(context);
+                      Navigator.pop(dialogContext);
                       collectionGlobalNavigatorKey.currentState
-                          ?.push(MaterialPageRoute(builder: (context) {
+                          ?.push(MaterialPageRoute(builder: (pageRouteContext) {
                         final selectedFilterType =
                             state.unBatchedPaymentEntity?.selectedFilterType ??
                                 DepositionChipFilterType.cash;
@@ -112,6 +114,8 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                             .unBatchedPaymentEntity
                             ?.getUnBatchedPaymentTypeEntityByType(
                                 selectedFilterType);
+                        BlocProvider.of<DepositionBloc>(context)
+                            .add(GetDepositionUnBatchedPaymentsEvent());
                         return BankBranchDepositionScreen(
                           bankBranchDepositionEntity:
                               BankBranchDepositionEntity(
@@ -129,6 +133,8 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                       }));
                     },
                     onPrimaryButtonClick: () {
+                      BlocProvider.of<DepositionBloc>(context)
+                          .add(GetDepositionUnBatchedPaymentsEvent());
                       Navigator.pop(context);
                       collectionGlobalNavigatorKey.currentState?.push(
                         MaterialPageRoute(
@@ -148,9 +154,15 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                     title: state.createPayInSlipEntity?.message ?? "",
                   );
                 },
-                barrierDismissible: true,
+                barrierDismissible: false,
               );
             }
+          }
+          else if (state.depositionState ==
+               DepositionStatus.permissionCheck && state.restriction != null && state.restriction!.isNotEmpty) {
+            List<RestrictionType> restriction = state.restriction!;
+            UserRestrictionsDialogHelper.showPopUp(
+                buildContext: context, restrictionType: restriction.first);
           }
         },
         buildWhen: (preState, currentState) {
@@ -317,7 +329,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
           } else {
             return Center(
               child: Text(
-                kFailedText,
+                context.collectionCommonLocalization.failureText,
                 style: TextStyle(
                     color: context.getColor(
                       AppColor.primary_disabled_grey,

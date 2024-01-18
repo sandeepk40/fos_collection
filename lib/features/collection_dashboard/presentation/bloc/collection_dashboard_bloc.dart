@@ -4,15 +4,16 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";
 
+import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
-import "../../../data_sync/inbound/data/datasource/ptp_mom_master_data_db_source_impl.dart";
+import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
 import "../../../data_sync/inbound/data/repository_impl/allocated_accountsync_manager_impl.dart";
 import "../../../data_sync/inbound/data/repository_impl/allocated_accountsync_repository_impl.dart";
 import "../../../data_sync/inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
 import "../../../data_sync/inbound/domain/repository/allocated_accountsync_manager.dart";
 import "../../../data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
 import "../../../data_sync/outbound/domain/repository/Isolate_outbound_sync_manager.dart";
-import "../../../notifications/data/datasource/local/notifications_db_datasourse.dart";
+import "package:database/collection/notifications/notifications_db_datasourse.dart";
 import "../../../notifications/data/repository_impl/notifications_repository_impl.dart";
 import "../../../notifications/domain/repositories/notifications_repository.dart";
 
@@ -41,10 +42,12 @@ class CollectionDashboardBloc
             storage: Storage.localManager);
     this.ptpmomMasterDataRepository = ptpmomMasterDataRepository ??
         PTPMOMMasterDataRepositoryImpl(
-            dataSource: PTPMOMMasterDataDBSourceImpl());
+            dataSource: PTPMOMMasterDataDBSourceImpl(
+                buildNumber: databaseSchemaVersion));
     this.notificationsRepository = notificationsRepository ??
         NotificationsRepositoryImpl(
-            notificationsDbDataSource: NotificationsDbDataSourceImpl());
+            notificationsDbDataSource: NotificationsDbDataSourceImpl(
+                buildNumber: databaseSchemaVersion));
     on<TabChangeEvent>((event, emit) async {
       emit(state.copyWith(
           tabIndex: event.tabIndex,

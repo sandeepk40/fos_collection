@@ -1,8 +1,10 @@
 import "dart:async";
 import "package:bloc/bloc.dart";
+import "package:database/collection/user/user_info_data_db_source_impl.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/foundation.dart";
+import "package:fos_mobile_plugin/flutter_bluetooth_vt97_printer_plugin.dart";
 import "package:url_launcher/url_launcher.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_constants.dart";
@@ -18,14 +20,10 @@ import "../../../../common/account/data/repository_imp/allocated_accounts_reposi
 import "../../../../common/account/data/repository_imp/call_status_repository_impl.dart";
 import "../../../../common/account/data/repository_imp/online_call_repository_impl.dart";
 import "../../../../common/account/domain/entities/allocated_account_entity.dart";
-import "../../../../common/account/domain/entities/allocated_account_request_entity.dart";
-import "../../../../common/account/domain/entities/call_status_entity.dart";
 import "../../../../common/account/domain/entities/call_status_entity.dart";
 import "../../../../common/account/domain/repositories/allocated_accounts_repository.dart";
 import "../../../../common/account/domain/repositories/call_status_repository.dart";
 import "../../../../common/account/domain/repositories/online_call_repository.dart";
-import "../../../../common/user/data/datasource/remote/user_info_api.dart";
-import "../../../../common/user/data/repository_impl/user_info_data_db_source_impl.dart";
 import "../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../common/user/domain/repository/user_info_repository.dart";
@@ -41,13 +39,13 @@ import "../../domain/entities/accordion_entity.dart";
 import "../../domain/entities/account_details_entity.dart";
 import "../../domain/entities/borrower_details_entity.dart";
 import "../../domain/entities/payment_history_entity.dart";
-import "../../domain/entities/payment_receipt_entity.dart";
 import "../../domain/repositories/account_details_repository.dart";
 import "package:meta/meta.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../domain/repositories/payment_history_repository.dart";
 import "../../domain/repositories/resend_receipt_repository.dart";
+import '../../../../../core/utils/PrinterUtils.dart';
 
 part "account_details_event.dart";
 part "account_details_data_state.dart";
@@ -84,9 +82,9 @@ class AccountDetailsBloc
             allocatedAccountApi:
                 AllocatedAccountApi(CollectionNetworkClient().dio));
 
-    userInfoRepository = userInfoRepo ??
-        UserInfoRepositoryImpl(
-            userInfoDataDBSource: UserInfoDataDBSourceImpl());
+    userInfoRepository = userInfoRepo ?? UserInfoRepositoryImpl(
+            userInfoDataDBSource:
+                UserInfoDataDBSourceImpl(buildNumber: databaseSchemaVersion));
 
     accountDetailsRepository = accountDetailsRepo ??
         AccountDetailsRepositoryImpl(
@@ -395,11 +393,11 @@ class AccountDetailsBloc
     emit(AccountDetailsDataState(
         status: AccountDetailStatus.accountDetailsSuccess,
         accountDetailsEntity: accountDetailsEntity!));
-
-    final Result<PaymentHistoryEntity> result =
-        await paymentHistoryRepository.fetchPaymentHistory(
-      hpaNumber: hpaNumber,
-    );
+    final UserInfoEntity userInfoEntity = await userInfoRepository.getUserInfo();
+      final Result<PaymentHistoryEntity> result =
+          await paymentHistoryRepository.fetchPaymentHistory(
+              hpaNumber: hpaNumber,branchCode: userInfoEntity.branchCode ?? ""
+          );
 
     ContactNumberEntity? contactNumberEntity;
     String contactNo = "";
@@ -466,15 +464,21 @@ class AccountDetailsBloc
     }
   }
 
-  FutureOr<PaymentReceiptEntity> onPrintReceipt(
-      PaymentHistoryEntity paymentHistoryEntity,
-      PaymentHistoryItemEntity paymentHistoryItemEntity) async {
+  Future<PaymentReceiptEntity> onPrintReceipt(FlutterBluetoothVt97PrinterPlugin _flutterBluetoothVt97PrinterPlugin,
+   PaymentHistoryEntity paymentHistoryEntity,
+   PaymentHistoryItemEntity paymentHistoryItemEntity) async {
+
     UserInfoEntity userInfoEntity = await userInfoRepository.getUserInfo();
 
-    AllocatedAccountEntity? result = allocatedAccountsRepository
-        .fetchAccountForSelectedHPA(paymentHistoryEntity.hpaNo);
+    AllocatedAccountEntity? result= allocatedAccountsRepository.fetchAccountForSelectedHPA(
+        paymentHistoryEntity.hpaNo);
 
-    return Future.value(PaymentReceiptEntity().copy(paymentHistoryEntity,
-        paymentHistoryItemEntity, result!, userInfoEntity));
+    PaymentReceiptEntity receiptEntity = PaymentReceiptEntity().copy(
+        paymentHistoryEntity,
+        paymentHistoryItemEntity,
+        result!,
+        userInfoEntity);
+    return receiptEntity;
   }
+
 }

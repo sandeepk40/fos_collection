@@ -1,9 +1,6 @@
 import "package:test/test.dart";
 import "dart:convert";
-import 'package:fos_collection/features/data_sync/inbound/data/repository_impl/allocated_account_offline_entity_mapper.dart';
-import 'package:fos_collection/features/data_sync/inbound/data/models/allocated_account_offline_resp.dart';
-import 'package:fos_collection/features/data_sync/inbound/domain/entities/allocated_account_offline_entity.dart';
-import 'package:fos_collection/features/data_sync/inbound/data/models/allocated_account_db.dart';
+import "package:fos_collection/features/data_sync/inbound/data/models/allocated_account_offline_resp.dart";
 
 void main() {
   String jsonString = """

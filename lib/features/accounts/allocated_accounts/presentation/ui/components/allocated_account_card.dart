@@ -81,7 +81,7 @@ class AllocatedAccountCard extends StatelessWidget {
                 ),
                 const SizedBox(height: Constants.kPadding4),
                 KeyValueWidget(
-                    "${AllocatedAccountsConstants.kHpa} ", loanAccountNumber),
+                    "${context.collectionCommonLocalization.hpaText}: ", loanAccountNumber),
                 const SizedBox(height: Constants.kPadding8),
                 Row(
                   children: [
@@ -269,14 +269,14 @@ class _BottomBadDebtSection extends StatelessWidget {
         Expanded(
           child: _KeyValueColumn(
             fieldKey: caseType == CaseType.BD
-                ? AllocatedAccountsConstants.kBadDebtDate
-                : AllocatedAccountsConstants.kDlDate,
+                ? context.allocatedAccountLocalization.bdDateText
+                : context.allocatedAccountLocalization.dlDateText,
             fieldValue: dDate,
           ),
         ),
         Expanded(
           child: _KeyValueColumn(
-            fieldKey: AllocatedAccountsConstants.kLastEmiDate,
+            fieldKey: context.allocatedAccountLocalization.lastEmiDateText,
             fieldValue: lastEmiDate.toString(),
           ),
         ),

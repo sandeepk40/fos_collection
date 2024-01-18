@@ -8,30 +8,47 @@ import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/buttons/outlined_buttons/outlined_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
-import "package:flutter_bloc/flutter_bloc.dart";
+import "package:fos_collection/features/payment/presentation/ui/payment_screen_actions.dart";
+import "../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/collection_enums.dart";
 import "../../../../core/components/search_widget_component.dart";
 import "../../../../core/constants/app_constants.dart";
+import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/utils/common_utils.dart";
-import "../../../accounts/account_details/presentation/ui/accounts_details_screen.dart";
 import "../../../accounts/allocated_accounts/presentation/ui/components/allocated_account_card.dart";
-import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../common/account/domain/entities/allocated_account_entity.dart";
-import "../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
-import "../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 
 class PaymentScreen extends StatelessWidget {
   AllocatedAccountEntity allocatedAccountEntity;
-  PaymentScreen({required this.allocatedAccountEntity});
+  PaymentScreenActions? paymentScreenActions;
+
+  PaymentScreen(
+      {required this.allocatedAccountEntity, this.paymentScreenActions});
+
+  @override
+  Widget build(BuildContext context) {
+    return PaymentScreenView(
+      allocatedAccountEntity: allocatedAccountEntity,
+      paymentScreenActions: paymentScreenActions ?? PaymentScreenActions(),
+    );
+  }
+}
+
+class PaymentScreenView extends StatelessWidget {
+  AllocatedAccountEntity allocatedAccountEntity;
+  PaymentScreenActions? paymentScreenActions;
+
+  PaymentScreenView(
+      {required this.allocatedAccountEntity, this.paymentScreenActions});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      key: const ValueKey("k_record_ptp_mom_scaffold"),
+      key: PaymentScreenWidgetKeys.scaffold,
       appBar: AppBarFullScreenWidget(
         titleWidget: Text(
-          kPayment,
+          context.collectionCommonLocalization.paymentBottomBarText,
           style: AppFonts.georamaMedium16,
         ),
         centerTitle: false,
@@ -45,21 +62,18 @@ class PaymentScreen extends StatelessWidget {
             semanticLabel: "backButton",
           ),
           onPressed: () {
-            collectionGlobalNavigatorKey.currentState?.pop();
+            paymentScreenActions?.onBackButtonTap();
           },
         ),
         trailingIcons: <Widget>[
           kebabMenuButton(
               key: GlobalKey(),
-              popList: [kRaiseATicket],
+              popList: [context.collectionCommonLocalization.raiseATicketText],
               onItemSelected: (onItemSelected) {
                 switch (onItemSelected) {
                   case 0:
                     {
-                      collectionGlobalNavigatorKey.currentState
-                          ?.push(MaterialPageRoute(builder: (context) {
-                        return RaiseATicketScreen();
-                      }));
+                      paymentScreenActions?.openRaiseTicketScreen(context);
                     }
                 }
               }),
@@ -82,6 +96,7 @@ class PaymentScreen extends StatelessWidget {
                     child: Column(
                   children: [
                     AllocatedAccountCard(
+                      key: PaymentScreenWidgetKeys.accountCardKey,
                       accountName: allocatedAccountEntity.accountName,
                       loanAccountNumber:
                           allocatedAccountEntity.loanAccountNumber,
@@ -100,16 +115,9 @@ class PaymentScreen extends StatelessWidget {
                           context.getColor(AppColor.primary_red),
                       onTapCard: () {
                         if (allocatedAccountEntity.allocatedUser == true) {
-                          collectionGlobalNavigatorKey.currentState
-                              ?.push(MaterialPageRoute(builder: (context) {
-                            return AccountDetailsScreen(
-                              hpaNumber:
-                                  allocatedAccountEntity.loanAccountNumber,
-                              contactNumbers: [],
-                              customerEmail:
-                                  allocatedAccountEntity.customerEmail ?? "",
-                            );
-                          }));
+                          paymentScreenActions?.openAccountDetailsScreen(
+                              context,
+                              allocatedAccountEntity: allocatedAccountEntity);
                         }
                       },
                     ),
@@ -121,18 +129,24 @@ class PaymentScreen extends StatelessWidget {
                     children: [
                       Expanded(
                           child: OutlinedButtonWidget(
+                        key: PaymentScreenWidgetKeys.sendPaymentButton,
                         title: kSendPaymentLink,
                         onButtonPress: () {
-                          openRecordPtpScreen(
-                              isSendPayment: true, isCollectPayment: false);
+                          paymentScreenActions?.openRecordPtpScreen(context,
+                              allocatedAccountEntity: allocatedAccountEntity,
+                              isSendPayment: true,
+                              isCollectPayment: false);
                         },
                       )),
                       SizedBox(width: Constants.kSize20),
                       Expanded(
                           child: FilledButtonWidget(
+                        key: PaymentScreenWidgetKeys.collectPaymentButton,
                         onButtonPress: () {
-                          openRecordPtpScreen(
-                              isSendPayment: false, isCollectPayment: true);
+                          paymentScreenActions?.openRecordPtpScreen(context,
+                              allocatedAccountEntity: allocatedAccountEntity,
+                              isSendPayment: false,
+                              isCollectPayment: true);
                         },
                         title: kCollectPayment,
                       )),
@@ -146,20 +160,5 @@ class PaymentScreen extends StatelessWidget {
         ],
       ),
     );
-  }
-
-  void openRecordPtpScreen({bool? isSendPayment, bool? isCollectPayment}) {
-    collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
-      return BlocProvider(
-        create: (context) => RecordPtpBloc()
-          ..add(GetAllocatedAccountEvent(
-              hpaNumber: allocatedAccountEntity.loanAccountNumber,
-              isAllocatedUser: allocatedAccountEntity.allocatedUser ?? true,
-              isSendPaymentLinkStatus: isSendPayment,
-              isCollectPaymentStatus: isCollectPayment)),
-        child: RecordPtpScreen(),
-      );
-    }));
   }
 }

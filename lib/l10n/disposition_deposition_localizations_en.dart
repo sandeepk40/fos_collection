@@ -44,9 +44,6 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
   String get wrongContactNumberText => 'Wrong contact no.';
 
   @override
-  String get recordPTPOrMOMText => 'Record PTP/MOM';
-
-  @override
   String get subtitleText => 'Subtitle Text';
 
   @override
@@ -63,4 +60,10 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
 
   @override
   String get addText => 'Add';
+
+  @override
+  String get selectPTPDateText => 'Select PTP date';
+
+  @override
+  String get selectFollowUpDateText => 'Select follow up date';
 }

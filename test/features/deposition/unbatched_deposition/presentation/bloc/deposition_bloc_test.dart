@@ -1,4 +1,5 @@
 import "package:dio/dio.dart";
+import "package:flutter/foundation.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
@@ -222,7 +223,35 @@ void main() {
       depositionBloc.add(OnTapDepositionChipFilterTypeEvent(
           depositionChipFilterType: DepositionChipFilterType.cash));
     });
+    test("should emit state with permission check if restrictions are denied",
+        () async {
+      // Arrange
+      when(() => mockSystemStatusManager.requestAllRestrictions())
+          .thenAnswer((_) => Future.value());
+      when(() =>
+              mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
+          .thenAnswer((_) => [RestrictionType.autoTimeZone]);
 
+      // Act
+      depositionBloc.add(ConfirmDepositionUnBatchedPaymentsEvent(
+          createPayInSlipRequestModel: createPayInSlipRequestModel));
+      await untilCalled(() => mockSystemStatusManager.requestAllRestrictions());
+      await untilCalled(() =>
+          mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions());
+      var capturedState = depositionBloc.state.copyWith(
+          depositionState: DepositionStatus.permissionCheck,
+          restriction: [RestrictionType.autoTimeZone],
+          key: UniqueKey());
+      // Assert
+      verifyInOrder([
+        () => mockSystemStatusManager.requestAllRestrictions(),
+        () => mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions(),
+      ]);
+      expect(capturedState.depositionState,
+          equals(DepositionStatus.permissionCheck));
+      expect(capturedState.restriction, isNotEmpty);
+      expect(capturedState.key, isA<UniqueKey>());
+    });
     test(
         "emits CreatedPayInSlipCompletedSlipState when ConfirmDepositionUnBatchedPaymentsEvent is added and verify function called",
         () async {

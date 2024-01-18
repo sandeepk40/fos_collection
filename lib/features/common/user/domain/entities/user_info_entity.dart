@@ -16,7 +16,7 @@ class UserInfoEntity with EquatableMixin {
       this.branchCode,
       this.emailId,
       this.mobileNo,
-      this.userRole});
+      this.userRole = UserRole.businessAndCollections});
 
   UserInfoEntity copyWith({String? name, UserRole? userRole}) {
     return UserInfoEntity(

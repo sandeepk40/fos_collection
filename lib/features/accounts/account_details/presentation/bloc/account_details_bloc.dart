@@ -130,7 +130,9 @@ class AccountDetailsBloc
 
   FutureOr<void> _getAccountDetails(GetAccountDetailsEvent event,
       Emitter<AccountDetailsDataState> emit) async {
-    emit(AccountDetailsDataState());
+    emit(AccountDetailsDataState(
+      status: AccountDetailStatus.loading,
+    ));
     hpaNumber = event.accountDetailsRequestModel.hpaNumber;
     final Result<AccountDetailsEntity> result =
         await accountDetailsRepository.fetchAccountDetails(
@@ -164,6 +166,7 @@ class AccountDetailsBloc
             accountDetailsEntity: accountDetailsEntity,
             contactNumberListEntity: filterContactNumberListEntity));
         emit(AccountDetailsDataState(
+            status: AccountDetailStatus.accountDetailsSuccess,
             accountDetailsEntity:
                 accountDetailsEntity ?? AccountDetailsEntity()));
         return;
@@ -181,9 +184,13 @@ class AccountDetailsBloc
           accountDetailsEntity: accountDetailsEntity,
           contactNumberListEntity: filterContactNumberListEntity));
     } else {
-      emit(AccountDetailsDataState(errorMessage: noContactDetailFound));
+      emit(AccountDetailsDataState(
+        errorMessage: noContactDetailFound,
+        status: AccountDetailStatus.noContactFound,
+      ));
     }
     emit(AccountDetailsDataState(
+        status: AccountDetailStatus.accountDetailsSuccess,
         accountDetailsEntity: accountDetailsEntity ?? AccountDetailsEntity()));
   }
 
@@ -210,8 +217,11 @@ class AccountDetailsBloc
           customerNumber: event.customerNumber,
           agentNumber: loggedInUserMobileNumber);
       if (result is Success<CallStatusEntity>) {
-        emit(AccountDetailsDataState(callStatusEntity: result.data));
         emit(AccountDetailsDataState(
+            callStatusEntity: result.data,
+            status: AccountDetailStatus.onlineCallSuccess));
+        emit(AccountDetailsDataState(
+            status: AccountDetailStatus.accountDetailsSuccess,
             accountDetailsEntity:
                 accountDetailsEntity ?? AccountDetailsEntity()));
         emit(AccountDetailsDataState(
@@ -221,14 +231,20 @@ class AccountDetailsBloc
             contactNumberListEntity: contactNumberListEntity));
         await getCallStatusApi(result.data.callId, emit);
       } else if (result is Fail) {
-        emit(AccountDetailsDataState(errorMessage: kFailedText,status: AccountDetailStatus.onlineCallFailure));
         emit(AccountDetailsDataState(
+            errorMessage: kFailedText,
+            status: AccountDetailStatus.onlineCallFailure));
+        emit(AccountDetailsDataState(
+            status: AccountDetailStatus.accountDetailsSuccess,
             accountDetailsEntity:
                 accountDetailsEntity ?? AccountDetailsEntity()));
       }
     } else {
-      emit(AccountDetailsDataState(errorMessage: noAgentDetailFound,status:  AccountDetailStatus.noContactFound));
       emit(AccountDetailsDataState(
+          errorMessage: noAgentDetailFound,
+          status: AccountDetailStatus.noContactFound));
+      emit(AccountDetailsDataState(
+          status: AccountDetailStatus.accountDetailsSuccess,
           accountDetailsEntity:
               accountDetailsEntity ?? AccountDetailsEntity()));
     }
@@ -252,6 +268,7 @@ class AccountDetailsBloc
             hasMultipleContactNumbers: hasMultipleContactNumbers,
             contactNumberListEntity: contactNumberListEntity));
         emit(AccountDetailsDataState(
+            status: AccountDetailStatus.accountDetailsSuccess,
             accountDetailsEntity:
                 accountDetailsEntity ?? AccountDetailsEntity()));
       } else if (result.data.status ==
@@ -263,6 +280,7 @@ class AccountDetailsBloc
             hasMultipleContactNumbers: hasMultipleContactNumbers,
             contactNumberListEntity: contactNumberListEntity));
         emit(AccountDetailsDataState(
+            status: AccountDetailStatus.accountDetailsSuccess,
             accountDetailsEntity:
                 accountDetailsEntity ?? AccountDetailsEntity()));
       }
@@ -273,6 +291,7 @@ class AccountDetailsBloc
           hasMultipleContactNumbers: hasMultipleContactNumbers,
           contactNumberListEntity: contactNumberListEntity));
       emit(AccountDetailsDataState(
+          status: AccountDetailStatus.accountDetailsSuccess,
           accountDetailsEntity:
               accountDetailsEntity ?? AccountDetailsEntity()));
     }
@@ -280,8 +299,11 @@ class AccountDetailsBloc
 
   FutureOr<void> _noContactDetailsPresent(noContactDetailsPresent event,
       Emitter<AccountDetailsDataState> emit) async {
-    emit(AccountDetailsDataState(errorMessage: noContactDetailFound));
     emit(AccountDetailsDataState(
+        errorMessage: noContactDetailFound,
+        status: AccountDetailStatus.noContactFound));
+    emit(AccountDetailsDataState(
+        status: AccountDetailStatus.accountDetailsSuccess,
         accountDetailsEntity: accountDetailsEntity ?? AccountDetailsEntity()));
   }
 
@@ -302,8 +324,10 @@ class AccountDetailsBloc
         // await _onlineCallClick(contactNumber, loggedInUserMobileNumber!, emit);
       } else {
         emit(AccountDetailsDataState(
-            errorMessage: "Agent mobile number is not found. Please check.",status: AccountDetailStatus.noContactFound));
+            errorMessage: "Agent mobile number is not found. Please check.",
+            status: AccountDetailStatus.noContactFound));
         emit(AccountDetailsDataState(
+            status: AccountDetailStatus.accountDetailsSuccess,
             accountDetailsEntity:
                 accountDetailsEntity ?? AccountDetailsEntity()));
       }
@@ -327,6 +351,7 @@ class AccountDetailsBloc
       await _getPaymentHistory(emit);
     } else {
       emit(AccountDetailsDataState(
+        status: AccountDetailStatus.accountDetailsSuccess,
         accountDetailsEntity: accountDetailsEntity!,
       ));
     }
@@ -353,7 +378,9 @@ class AccountDetailsBloc
         accordionsEntity: entity.getAccordions(),
         borrowerCoBorrowerTabs: entity.getBorrowerCoBorrowerTabs());
     accountDetailsEntity = entity;
-    emit(AccountDetailsDataState(accountDetailsEntity: entity));
+    emit(AccountDetailsDataState(
+        status: AccountDetailStatus.accountDetailsSuccess,
+        accountDetailsEntity: entity));
   }
 
   Future<bool> _getNetworkStatus() async {
@@ -365,7 +392,9 @@ class AccountDetailsBloc
         accountDetailsEntity?.paymentHistoryEntity ?? PaymentHistoryEntity();
     accountDetailsEntity = accountDetailsEntity?.copyWith(
         paymentHistoryEntity: paymentHistoryEntity.copyWith(isLoading: true));
-    emit(AccountDetailsDataState(accountDetailsEntity: accountDetailsEntity!));
+    emit(AccountDetailsDataState(
+        status: AccountDetailStatus.accountDetailsSuccess,
+        accountDetailsEntity: accountDetailsEntity!));
 
     final Result<PaymentHistoryEntity> result =
         await paymentHistoryRepository.fetchPaymentHistory(
@@ -396,13 +425,15 @@ class AccountDetailsBloc
         currentNACHMandateStatus: result.data.currentNACHMandateStatus,
         payments: result.data.payments,
       ));
-      emit(
-          AccountDetailsDataState(accountDetailsEntity: accountDetailsEntity!));
+      emit(AccountDetailsDataState(
+          status: AccountDetailStatus.accountDetailsSuccess,
+          accountDetailsEntity: accountDetailsEntity!));
     } else if (result is Fail) {
       accountDetailsEntity = accountDetailsEntity?.copyWith(
           paymentHistoryEntity: PaymentHistoryEntity(status: kFail));
-      emit(
-          AccountDetailsDataState(accountDetailsEntity: accountDetailsEntity!));
+      emit(AccountDetailsDataState(
+          status: AccountDetailStatus.accountDetailsSuccess,
+          accountDetailsEntity: accountDetailsEntity!));
     }
   }
 

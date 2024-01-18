@@ -282,8 +282,12 @@ void main() {
       accountDetailsBloc.add(GetAccountDetailsEvent(
           accountDetailsRequestModel: accountDetailsRequestModel));
       final expectedStates = [
-        AccountDetailsDataState(),
-        AccountDetailsDataState(accountDetailsEntity: accountDetailsEntity),
+        AccountDetailsDataState(
+          status: AccountDetailStatus.loading,
+        ),
+        AccountDetailsDataState(
+            status: AccountDetailStatus.accountDetailsSuccess,
+            accountDetailsEntity: accountDetailsEntity),
       ];
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
     });
@@ -299,7 +303,9 @@ void main() {
       accountDetailsBloc.add(GetAccountDetailsEvent(
           accountDetailsRequestModel: accountDetailsRequestModel));
       final expectedStates = [
-        AccountDetailsDataState(),
+        AccountDetailsDataState(
+          status: AccountDetailStatus.loading,
+        ),
         AccountDetailsDataState(
             errorMessage: "",
             status: AccountDetailStatus.accountDetailsFailure),
@@ -319,7 +325,9 @@ void main() {
           accordionType: AccAccordionType.borrowerDetails));
 
       final expectedStates = [
-        AccountDetailsDataState(accountDetailsEntity: accountDetailsEntity),
+        AccountDetailsDataState(
+            status: AccountDetailStatus.accountDetailsSuccess,
+            accountDetailsEntity: accountDetailsEntity),
       ];
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
     });
@@ -335,7 +343,9 @@ void main() {
           accordionIndex: 0,
           accordionType: AccAccordionType.borrowerDetails));
       final expectedStates = [
-        AccountDetailsDataState(accountDetailsEntity: accountDetailsEntity),
+        AccountDetailsDataState(
+            status: AccountDetailStatus.accountDetailsSuccess,
+            accountDetailsEntity: accountDetailsEntity),
       ];
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
     });
@@ -364,7 +374,9 @@ void main() {
       when(() => mockUserInfoRepository.getUserInfo())
           .thenAnswer((_) => Future.value(UserInfoEntity()));
       final expectedStates = [
-        AccountDetailsDataState(accountDetailsEntity: accountDetailsEntity),
+        AccountDetailsDataState(
+            status: AccountDetailStatus.accountDetailsSuccess,
+            accountDetailsEntity: accountDetailsEntity),
       ];
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
     });
@@ -395,8 +407,12 @@ void main() {
       var accDetailsEntity =
           accountDetailsEntity.copyWith(paymentHistoryEntity: failureEntity);
       final expectedStates = [
-        AccountDetailsDataState(accountDetailsEntity: accountDetailsEntity),
-        AccountDetailsDataState(accountDetailsEntity: accDetailsEntity),
+        AccountDetailsDataState(
+            status: AccountDetailStatus.accountDetailsSuccess,
+            accountDetailsEntity: accountDetailsEntity),
+        AccountDetailsDataState(
+            status: AccountDetailStatus.accountDetailsSuccess,
+            accountDetailsEntity: accDetailsEntity),
       ];
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
     });

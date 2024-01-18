@@ -238,19 +238,21 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                 BlocConsumer<AccountDetailsBloc, AccountDetailsDataState>(
                   listener: (context, state) {
                     var msg = "";
-                    if (state.status == AccountDetailStatus.onlineCallSuccess){
+                    if (state.status == AccountDetailStatus.onlineCallSuccess) {
                       msg = context.allocatedAccountLocalization
                           .callSuccessfullyPlacedText;
-                    } else if (state.status == AccountDetailStatus.onlineCallFailure){
+                    } else if (state.status ==
+                        AccountDetailStatus.onlineCallFailure) {
                       msg = state.errorMessage ?? ""; //"Failed to place call";
-                    } else if (state.status == AccountDetailStatus.noContactFound) {
+                    } else if (state.status ==
+                        AccountDetailStatus.noContactFound) {
                       msg = state.errorMessage ?? "";
                     }
                     if (msg != "") {
                       var snackBar = SnackBar(content: Text(msg));
                       ScaffoldMessenger.of(context).showSnackBar(snackBar);
-                    }
-                    else if (state.status == AccountDetailStatus.showBottomSheet) {
+                    } else if (state.status ==
+                        AccountDetailStatus.showBottomSheet) {
                       performActionOnClick(
                           state.actionType, context, widget.hpaNumber,
                           listContactNumberEntity:
@@ -331,7 +333,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                           ),
                         ),
                       );
-                    } else {
+                    } else if (state.status ==
+                        AccountDetailStatus.accountDetailsSuccess) {
                       return Container(
                         padding: const EdgeInsets.all(Constants.kSize24),
                         child: Column(
@@ -396,6 +399,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                         ),
                       );
                     }
+                    return SizedBox();
                   },
                 ),
               ],

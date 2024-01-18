@@ -98,16 +98,15 @@ class UnBatchedDepositionScreen extends StatelessWidget {
             if (createPayInSlipEntity?.status.toLowerCase() == kSuccess) {
               showDialog(
                 context: collectionGlobalNavigatorKey.currentContext!,
-                builder: (context) {
+                builder: (dialogContext) {
                   return CustomDialogBoxWidget(
                     image: AppAsset.document_success,
                     primaryButtonTitle: kViewAllPayInSlips,
                     isColumnButton: true,
                     onSecondaryButtonClick: () {
-                      //TODO: on click of deposite pay in slip COL-468 add required parameters
-                      Navigator.pop(context);
+                      Navigator.pop(dialogContext);
                       collectionGlobalNavigatorKey.currentState
-                          ?.push(MaterialPageRoute(builder: (context) {
+                          ?.push(MaterialPageRoute(builder: (pageRouteContext) {
                         final selectedFilterType =
                             state.unBatchedPaymentEntity?.selectedFilterType ??
                                 DepositionChipFilterType.cash;
@@ -115,6 +114,8 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                             .unBatchedPaymentEntity
                             ?.getUnBatchedPaymentTypeEntityByType(
                                 selectedFilterType);
+                        BlocProvider.of<DepositionBloc>(context)
+                            .add(GetDepositionUnBatchedPaymentsEvent());
                         return BankBranchDepositionScreen(
                           bankBranchDepositionEntity:
                               BankBranchDepositionEntity(
@@ -132,6 +133,8 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                       }));
                     },
                     onPrimaryButtonClick: () {
+                      BlocProvider.of<DepositionBloc>(context)
+                          .add(GetDepositionUnBatchedPaymentsEvent());
                       Navigator.pop(context);
                       collectionGlobalNavigatorKey.currentState?.push(
                         MaterialPageRoute(
@@ -151,7 +154,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                     title: state.createPayInSlipEntity?.message ?? "",
                   );
                 },
-                barrierDismissible: true,
+                barrierDismissible: false,
               );
             }
           }

@@ -1,4 +1,3 @@
-import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
@@ -8,10 +7,9 @@ import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/buttons/outlined_buttons/outlined_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
-import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:fos_collection/features/payment/presentation/ui/payment_screen_actions.dart";
+import "payment_screen_actions.dart";
 import "../../../../core/components/contact_list_bottom_sheet.dart";
 import "../../../../core/components/transperent_loader_widget.dart";
 import "../../../../core/constants/allocated_accounts_widget_keys.dart";

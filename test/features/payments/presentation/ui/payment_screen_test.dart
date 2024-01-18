@@ -6,7 +6,6 @@ import "package:fos_collection/core/constants/allocated_accounts_widget_keys.dar
 import "package:fos_collection/features/common/account/data/repository_imp/call_status_repository_impl.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
 import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
-import "package:fos_collection/features/payment/presentation/bloc/collect_payment_bloc.dart";
 import "package:fos_collection/features/payment/presentation/ui/payment_screen.dart";
 import "package:mocktail/mocktail.dart";
 import "../../../common/testable_widget_wrapper.dart";

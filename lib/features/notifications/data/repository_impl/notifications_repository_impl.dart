@@ -1,3 +1,5 @@
+import "dart:math";
+
 import "package:network/repository/models/result.dart";
 
 import "../../../../../network/network_service.dart";
@@ -60,18 +62,17 @@ class NotificationsRepositoryImpl extends NotificationsRepository {
   }
 
   @override
-  Future<List<NotificationEntity>> fetchStoredUserNotification() async {
+  Future<Result<List<NotificationEntity>>> fetchStoredUserNotification() async {
     bool isNetworkConnected = await networkConnectivityInfo.isConnected();
     int notificationDays = kNotificationThresholdPeriod;
     if (!isNetworkConnected) {
       notificationDays = kNotificationThresholdPeriodOffline;
+      DateTime nDaysBeforeDate = _getNDaysBefore(notificationDays);
+      var notificationDBList = notificationsDbDataSource.fetchReceivedNotifications(nDaysBeforeDate);
+      return Result.success(_userNotificationList(notificationDBList));
+    } else {
+     return fetchNotifications();
     }
-    DateTime nDaysBeforeDate = _getNDaysBefore(notificationDays);
-
-    var notificationDBList =
-        notificationsDbDataSource.fetchReceivedNotifications(nDaysBeforeDate);
-
-    return _userNotificationList(notificationDBList);
   }
 
   List<CollectionsNotificationsDB> _transformNotifications(
@@ -87,7 +88,6 @@ class NotificationsRepositoryImpl extends NotificationsRepository {
   DateTime _getNDaysBefore(int daysBackwardCount) {
     DateTime now = DateTime.now();
     DateTime nDaysFromNow = now.subtract(Duration(days: daysBackwardCount));
-    return DateTime(nDaysFromNow.year, nDaysFromNow.month, nDaysFromNow.day,
-        nDaysFromNow.hour, nDaysFromNow.minute);
+    return DateTime(nDaysFromNow.year, nDaysFromNow.month, nDaysFromNow.day);
   }
 }

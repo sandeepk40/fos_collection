@@ -85,7 +85,9 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                   create: (context) =>
                       HomeScreenBloc()..add(HomeSearchIconTapEvent()),
                   child: HomeScreenSearch());
-            }));
+            })).then((value) {
+              context.read<HomeScreenBloc>().add(GetLandingCollectionsEvent());
+            });
           },
           onlineVisibility: true,
           isOnline: state.isNetworkStatus,

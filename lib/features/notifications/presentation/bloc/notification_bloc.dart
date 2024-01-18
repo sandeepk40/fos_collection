@@ -1,6 +1,7 @@
 import "package:equatable/equatable.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
 import "../../../../core/constants/app_constants.dart";
@@ -54,7 +55,12 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
   }
 
   Future<void> _fetchUserNotification() async {
-    notificationList = await repository.fetchStoredUserNotification();
+    final Result result = await  repository.fetchStoredUserNotification();;
+    if (result is Success<List<NotificationEntity>>) {
+      notificationList = result.data;
+    } else {
+      notificationList = [];
+    }
   }
 
   Future<void> _updateStatusOfNotification(String notificationId) async {

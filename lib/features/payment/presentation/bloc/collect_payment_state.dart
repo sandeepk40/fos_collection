@@ -1,10 +1,5 @@
 part of 'collect_payment_bloc.dart';
 
-@immutable
-abstract class CollectPaymentState extends Equatable {
-  const CollectPaymentState();
-}
-
 class CollectPaymentDataState {
   CollectionPaymentEntity? paymentEntity;
   Key? key;

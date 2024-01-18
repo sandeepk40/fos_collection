@@ -19,7 +19,6 @@ import "../../../data_sync/inbound/domain/repository/ptp_mom_master_data_reposit
 import "../../../disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "../../../disposition/record_ptp/data/model/record_ptp_idempotent_res_model.dart";
 import "../../domain/entities/collect_payment_entity.dart";
-import "../../domain/entities/payment_hpa_search_entity.dart";
 import "../../domain/repositories/payment_repository.dart";
 import "../datasource/remote/collect_payment_api.dart";
 import "../model/collect_payment_req_model.dart";
@@ -55,12 +54,6 @@ class PaymentRepositoryImpl extends PaymentRepository {
     _dataSource = dataSource ??
         OutboundSyncEventDBSourceImpl(buildNumber: databaseSchemaVersion);
     _fileHandler = fileHandler ?? FileHandler(fileSystem: FileSystem());
-  }
-
-  @override
-  Future<Result<PaymentHpaSearchEntity>> searchHpaNumber(
-      {String? hpaNumber}) async {
-    return Result.apiFailure(ErrorResponse("", []));
   }
 
   @override

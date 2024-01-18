@@ -23,6 +23,7 @@ import "package:storage/storage_manager.dart";
 
 import "../../../../core/components/no_leading_space_formatter.dart";
 import "../../../../core/components/search_widget_component.dart";
+import "../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_route.dart";
 import "../../../../core/constants/app_strings.dart";
@@ -102,7 +103,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
       context: context,
       builder: (BuildContext context) {
         return CustomDialogBoxWidget(
-          key: ValueKey("k_DialogBoxWidget_OnSubmit"),
+          key: CollectPaymentWidgetKeys.successAlert,
           image: AppAsset.document_success,
           title: collectPaymentDataState.paymentEntity!.recordPtpEntity
                   .selectSubDispositionEntity!.name
@@ -176,6 +177,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                       .toInt()
                       .toString())),
             child: DynamicQrCodeWidget(
+              key: CollectPaymentWidgetKeys.dynamicQr,
               onSuccessPayment: (success) {
                 buildContext
                     .read<CollectPaymentBloc>()
@@ -192,7 +194,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        key: const ValueKey("k_record_ptp_mom_scaffold"),
+        key: CollectPaymentWidgetKeys.scaffold,
         resizeToAvoidBottomInset: true,
         appBar: AppBarFullScreenWidget(
           titleWidget: Text(
@@ -326,6 +328,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                       ),
                                       GestureDetector(
                                         child: OutlinedTextFieldWidgetV2(
+                                          key: CollectPaymentWidgetKeys.totalOverdueAmount,
                                           labelText: kTotalOverdueAmount,
                                           isMandatory: false,
                                           hintText: "",

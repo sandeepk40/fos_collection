@@ -40,26 +40,26 @@ class UserRestrictionsDialogHelper {
             primaryButtonTitle: kSetting,
             onPrimaryButtonClick: () {
               Navigator.pop(context);
-              if(Platform.isIOS){
-                AppSettings.openAppSettings(type: AppSettingsType.device);
-                return;
-              }
-              switch (restrictionType) {
-                case RestrictionType.autoTimeZone:
-                  AppSettings.openAppSettings(type: AppSettingsType.date);
-                  break;
-                case RestrictionType.gps:
-                  Geolocator.openLocationSettings();
-                  break;
-                case RestrictionType.airplane:
-                  AppSettings.openAppSettings(type: AppSettingsType.device);
-                  break;
-                case RestrictionType.network:
-                  AppSettings.openAppSettingsPanel(
-                      AppSettingsPanelType.internetConnectivity);
-                  break;
-                default:
-                  break;
+              if (Platform.isIOS) {
+                AppSettings.openAppSettings();
+              } else {
+                switch (restrictionType) {
+                  case RestrictionType.autoTimeZone:
+                    AppSettings.openAppSettings(type: AppSettingsType.date);
+                    break;
+                  case RestrictionType.gps:
+                    Geolocator.openLocationSettings();
+                    break;
+                  case RestrictionType.airplane:
+                    AppSettings.openAppSettings(type: AppSettingsType.device);
+                    break;
+                  case RestrictionType.network:
+                    AppSettings.openAppSettingsPanel(
+                        AppSettingsPanelType.internetConnectivity);
+                    break;
+                  default:
+                    break;
+                }
               }
             });
       },

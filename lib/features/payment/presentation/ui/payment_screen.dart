@@ -110,8 +110,7 @@ class PaymentScreenView extends StatelessWidget {
             paymentScreenActions?.showCallInProgressDialog(
                 context.allocatedAccountLocalization.callInProgressText,
                 context);
-          } else if (state.status == CloudTelephonyStateStatus.callInProgress) {
-          } else if (state.status == CloudTelephonyStateStatus.callCompleted) {
+          }  else if (state.status == CloudTelephonyStateStatus.callCompleted) {
             _stopTimer();
             Navigator.pop(context);
             paymentScreenActions?.openRecordPtpScreen(context,

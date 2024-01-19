@@ -58,50 +58,48 @@ class CloudTelephonyBloc
   FutureOr<void> _selectContactsForCall(DecideOnlineCallEvent event,
       Emitter<CloudTelephonyDataState> emit) async {
     bool hasMultipleContactNumbers =
-        checkForNumberOfContacts(event.contactNumberEntity) > 1 ? true : false;
+        checkForNumberOfContacts(event.contactNumberEntity) > 1;
     if (checkForNumberOfContacts(event.contactNumberEntity) == 1) {
-      var selectedValue;
-      selectedValue = event.contactNumberEntity
+      var selectedValue = event.contactNumberEntity
           .firstWhere((element) => element.phoneNumber?.isNotEmpty == true)
           .phoneNumber;
       if (event.contactNumberEntity
           .any((element) => element.isContactNumberValid ?? false)) {
-        contactNumberListEntity.clear();
-        List<ContactNumberEntity> tempContactList = [];
-        tempContactList.addAll(event.contactNumberEntity);
-        tempContactList
-            .retainWhere((element) => element.phoneNumber?.isNotEmpty ?? false);
-        contactNumberListEntity.addAll(tempContactList);
+        _updateContactNumberListEntity(event);
         emit(state.copyWith(
             key: UniqueKey(),
             hpaNumber: event.hpaNumber,
             hasMultipleContactNumbers: hasMultipleContactNumbers,
-            contactNumberListEntity :contactNumberListEntity,
+            contactNumberListEntity: contactNumberListEntity,
             status: CloudTelephonyStateStatus.contactListBottomSheet));
         return;
       }
-      await _selectOnlineOfflineCallType(selectedValue, emit);
-    } else if (checkForNumberOfContacts(event.contactNumberEntity) > 1) {
-      contactNumberListEntity.clear();
-      List<ContactNumberEntity> tempContactList = [];
-      tempContactList.addAll(event.contactNumberEntity);
-      tempContactList
-          .retainWhere((element) => element.phoneNumber?.isNotEmpty ?? false);
-      contactNumberListEntity.addAll(tempContactList);
+      await _selectOnlineOfflineCallType(selectedValue!, emit);
+    } else if (hasMultipleContactNumbers) {
+      _updateContactNumberListEntity(event);
       emit(state.copyWith(
           key: UniqueKey(),
           hpaNumber: event.hpaNumber,
           hasMultipleContactNumbers: hasMultipleContactNumbers,
-         contactNumberListEntity :contactNumberListEntity,
+          contactNumberListEntity: contactNumberListEntity,
           status: CloudTelephonyStateStatus.contactListBottomSheet));
     } else {
       emit(state.copyWith(
           key: UniqueKey(),
           message: noContactDetailFound,
           hpaNumber: event.hpaNumber,
-          contactNumberListEntity :contactNumberListEntity,
+          contactNumberListEntity: contactNumberListEntity,
           status: CloudTelephonyStateStatus.noDataFound));
     }
+  }
+
+  void _updateContactNumberListEntity(DecideOnlineCallEvent event) {
+    contactNumberListEntity.clear();
+    List<ContactNumberEntity> tempContactList = [];
+    tempContactList.addAll(event.contactNumberEntity);
+    tempContactList
+        .retainWhere((element) => element.phoneNumber?.isNotEmpty ?? false);
+    contactNumberListEntity.addAll(tempContactList);
   }
 
   int checkForNumberOfContacts(List<ContactNumberEntity> contactNumberEntity) {

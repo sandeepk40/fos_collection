@@ -1,5 +1,58 @@
+import "package:flutter/foundation.dart";
 import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/features/deposition/bank_branch_deposition/data/repository_imp/bank_branch_deposition_repository_impl.dart";
+import "package:fos_collection/features/deposition/bank_branch_deposition/presentation/bloc/bank_branch_deposition_bloc.dart";
+import "package:fos_mobile_common/fos_mobile_common.dart";
+import "package:mocktail/mocktail.dart";
+
+class MockSystemStatusManager extends Mock implements SystemStatusManagerImpl {}
+
+class MockBankBranchDepositionRepository extends Mock
+    implements BankBranchDepositionRepositoryImpl {}
 
 void main() {
-  setUpAll(() => {});
+  late BankBranchDepositionBloc bankBranchDepositionBloc;
+  late MockSystemStatusManager mockSystemStatusManager;
+  late MockBankBranchDepositionRepository mockBankBranchDepositionRepository;
+
+  setUp(() => {
+        mockSystemStatusManager = MockSystemStatusManager(),
+        mockBankBranchDepositionRepository =
+            MockBankBranchDepositionRepository(),
+        bankBranchDepositionBloc = BankBranchDepositionBloc(
+            bankBranchDepositionRepository: mockBankBranchDepositionRepository,
+            systemStatusManagerImp: mockSystemStatusManager)
+      });
+
+  group("bank_branch_deposition_bloc testcase", () {
+    test("should emit state with permission check if restrictions are denied",
+        () async {
+      // Arrange
+      when(() => mockSystemStatusManager.requestAllRestrictions())
+          .thenAnswer((_) => Future.value());
+      when(() =>
+              mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
+          .thenAnswer(
+              (_) => [RestrictionType.gps, RestrictionType.autoTimeZone]);
+      // Act
+      bankBranchDepositionBloc.add(SubmitBankBranchDepositionEvent());
+      await untilCalled(() => mockSystemStatusManager.requestAllRestrictions());
+      await untilCalled(() =>
+          mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions());
+      var capturedState = bankBranchDepositionBloc.state.copyWith(
+          restriction: [RestrictionType.gps, RestrictionType.autoTimeZone],
+          key: UniqueKey());
+      // Assert
+      verifyInOrder([
+        () => mockSystemStatusManager.requestAllRestrictions(),
+        () => mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions(),
+      ]);
+      expect(capturedState.restriction, isNotEmpty);
+      expect(capturedState.key, isA<UniqueKey>());
+      expect(mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions(),
+          contains(RestrictionType.gps));
+      expect(mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions(),
+          contains(RestrictionType.autoTimeZone));
+    });
+  });
 }

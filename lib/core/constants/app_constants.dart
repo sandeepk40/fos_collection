@@ -29,6 +29,7 @@ int kFontSize2 = 2;
 int kFontAlignLeft = 0;
 int kFontAlignCenter = 1;
 int kMaxTransactionsToShowPrintReceipt=3;
+int kPeriod=20;
 List<String> kShowPrintReceiptModes = ["cash","dd","cheque"];
 
 //Create Singleton class to hold app level data

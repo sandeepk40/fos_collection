@@ -40,8 +40,7 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
       {UserInfoRepository? userInfoRepository,
       AllocatedAccountsRepository? accountListingRepo,
       NotificationsRepository? notificationsRepo,
-      NetworkConnectivityInfo? networkConnectivityInfo,
-        NotificationsDbDataSource? notificationsDbDataSource})
+      NetworkConnectivityInfo? networkConnectivityInfo})
       : super(HomeScreenCompletedState(status: HomeScreenStatus.initial)) {
     this.networkConnectivityInfo =
         networkConnectivityInfo ?? NetworkConnectivityInfo();

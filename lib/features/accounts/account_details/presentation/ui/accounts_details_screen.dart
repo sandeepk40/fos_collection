@@ -79,6 +79,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   late ScrollController _scrollController;
   TimerService? timerService;
   late FlutterBluetoothVt97PrinterPlugin _flutterBluetoothVt97PrinterPlugin ;
+  FlutterScanBluetooth  _bluetooth = FlutterScanBluetooth();
 
   @override
   void initState() {
@@ -86,8 +87,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     try {
       _flutterBluetoothVt97PrinterPlugin =
           FlutterBluetoothVt97PrinterPlugin();
-      _flutterBluetoothVt97PrinterPlugin.openDeviceConnection(
-          "5C:B6:CC:86:DF:26").then((value) {
+      _flutterBluetoothVt97PrinterPlugin.openEvoluteDeviceConnection(
+          "00:04:3E:70:96:0F").then((value) {
         var snackBar = SnackBar(content: Text(" result $value"));
         ScaffoldMessenger.of(context).showSnackBar(snackBar);
       });
@@ -380,7 +381,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                 PaymentReceiptEntity receiptEntity =  await context
                                     .read<AccountDetailsBloc>()
                                     .onPrintReceipt(_flutterBluetoothVt97PrinterPlugin,historyEntity, itemEntity);
-                                await PrinterUtils.PrintReceipt(_flutterBluetoothVt97PrinterPlugin, historyEntity, itemEntity, receiptEntity);
+                                await PrinterUtils.PrintEvoluteReceipt(_flutterBluetoothVt97PrinterPlugin, historyEntity, itemEntity, receiptEntity);
                               },
                             ),
                             const SizedBox(
@@ -551,7 +552,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     //_stopTimer();
     debugPrint("timerService Account Detail $timerService");
     _scrollController.dispose();
-    _flutterBluetoothVt97PrinterPlugin.disconnectDevice();
+    _flutterBluetoothVt97PrinterPlugin.disconnectEvoluteDevice();
     super.dispose();
   }
 

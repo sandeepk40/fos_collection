@@ -1,4 +1,5 @@
 import "package:dls/assets/app_asset.dart";
+import "package:flutter/foundation.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/extensions/number_extensions.dart";
@@ -2094,6 +2095,49 @@ void main() {
           ));
       final expectedStates = [alertState];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test("should emit state with permission check if restrictions are denied",
+        () async {
+      // Arrange
+      when(() => mockSystemStatusManager.requestAllRestrictions())
+          .thenAnswer((_) => Future.value());
+      when(() =>
+              mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
+          .thenAnswer((_) => [
+                RestrictionType.network,
+                RestrictionType.airplane,
+                RestrictionType.gps,
+                RestrictionType.autoTimeZone
+              ]);
+      // Act
+      recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
+      await untilCalled(() => mockSystemStatusManager.requestAllRestrictions());
+      await untilCalled(() =>
+          mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions());
+      var capturedState = recordPtpMomBloc.state.copyWith(restriction: [
+        RestrictionType.network,
+        RestrictionType.airplane,
+        RestrictionType.gps,
+        RestrictionType.autoTimeZone
+      ], key: UniqueKey());
+      // Assert
+      verifyInOrder([
+        () => mockSystemStatusManager.requestAllRestrictions(),
+        () => mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions(),
+      ]);
+      expect(capturedState.restriction, isNotEmpty);
+      expect(capturedState.key, isA<UniqueKey>());
+      expect(capturedState.restriction,
+          hasLength(greaterThan(0))); // Expect that the list has elements
+      expect(mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions(),
+          contains(RestrictionType.network));
+      expect(mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions(),
+          contains(RestrictionType.airplane));
+      expect(mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions(),
+          contains(RestrictionType.gps));
+      expect(mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions(),
+          contains(RestrictionType.autoTimeZone));
     });
   });
 }

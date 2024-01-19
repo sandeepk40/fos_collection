@@ -69,8 +69,9 @@ class PaymentLinkScreen extends StatelessWidget {
           },
         ),
         trailingIcons: <Widget>[
-          kebabMenuButton(key: GlobalKey(),
-              popList: [ context.collectionCommonLocalization.raiseATicketText],
+          kebabMenuButton(
+              key: GlobalKey(),
+              popList: [context.collectionCommonLocalization.raiseATicketText],
               onItemSelected: (onItemSelected) {
                 switch (onItemSelected) {
                   case 0:
@@ -231,6 +232,9 @@ class PaymentLinkScreen extends StatelessWidget {
                                       onDropDownSelection: (value) {},
                                     ),
                                     ContactNumbersWidget(
+                                      hintText: context
+                                          .collectionCommonLocalization
+                                          .selectAContactText,
                                       contactNumberList: state
                                               .recordPtpEntity
                                               ?.allocatedAccountEntity
@@ -382,13 +386,13 @@ class OverDueDetailWidget extends StatelessWidget {
                       " $kRupees ${recordPtpEntity?.allocatedAccountEntity?.currentDemand.toString()}"),
             ),
             Visibility(
-              visible:
-                  (recordPtpEntity?.allocatedAccountEntity?.totalOverdue ?? 0) >
-                      0,
+              visible: (CommonUtils.convertAmount(
+                      recordPtpEntity?.allocatedAccountEntity?.amount ?? "0")) >
+                  0,
               child: OverDueDetailKeyValueWidget(
                   keyString: kOverDueDemand,
                   valueString:
-                      " $kRupees ${recordPtpEntity?.allocatedAccountEntity?.totalOverdue.toString()}"),
+                      " $kRupees ${CommonUtils.convertAmount(recordPtpEntity?.allocatedAccountEntity?.amount ?? "0")}"),
             ),
             Visibility(
               visible: (recordPtpEntity?.allocatedAccountEntity?.aic ?? 0) > 0,

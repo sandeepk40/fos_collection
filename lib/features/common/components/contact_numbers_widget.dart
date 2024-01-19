@@ -10,18 +10,19 @@ class ContactNumbersWidget extends StatelessWidget {
       {super.key,
       this.contactNumberList,
       this.contactNumberText,
-      required this.onSelectedContactNumber});
+      required this.onSelectedContactNumber, this.hintText});
 
   final List<ContactNumberEntity>? contactNumberList;
   final String? contactNumberText;
+  final String? hintText;
   final Function(int selectedIndex) onSelectedContactNumber;
   @override
   Widget build(BuildContext context) {
     return CustomDropDownWidget(
       labelText:
-          (contactNumberText?.isNotEmpty ?? false) ? context.collectionCommonLocalization.selectAContactText : "",
+          (contactNumberText?.isNotEmpty ?? false) ? hintText ?? context.collectionCommonLocalization.selectAContactText : "",
       valueText: contactNumberText,
-      hintText: context.collectionCommonLocalization.selectAContactText,
+      hintText: hintText ?? context.collectionCommonLocalization.selectAContactText,
       isMandatoryField: true,
       openBottomSheet: () {
         _showBottomSheetContact(context, contactNumberList ?? []);

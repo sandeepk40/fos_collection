@@ -264,10 +264,12 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                   if (state.showDynamicQrCode == true) {
                     _showDynamicQrCodeBottomSheet(context, state);
                   }
-                  if (state.restriction != null && state.restriction!.isNotEmpty) {
+                  if (state.restriction != null &&
+                      state.restriction!.isNotEmpty) {
                     List<RestrictionType> restriction = state.restriction!;
                     UserRestrictionsDialogHelper.showPopUp(
-                        buildContext: context, restrictionType: restriction.first);
+                        buildContext: context,
+                        restrictionType: restriction.first);
                   }
                 },
                 builder: (context, state) {
@@ -328,7 +330,8 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                       ),
                                       GestureDetector(
                                         child: OutlinedTextFieldWidgetV2(
-                                          key: CollectPaymentWidgetKeys.totalOverdueAmount,
+                                          key: CollectPaymentWidgetKeys
+                                              .totalOverdueAmount,
                                           labelText: kTotalOverdueAmount,
                                           isMandatory: false,
                                           hintText: "",
@@ -352,14 +355,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                               PaymentOverDueInfoTappedEvent());
                                         },
                                       ),
-                                      if ((state.showInfoView ?? false) &&
-                                          (state
-                                                      .paymentEntity
-                                                      ?.recordPtpEntity
-                                                      .allocatedAccountEntity
-                                                      ?.totalOverdue ??
-                                                  0) >
-                                              0) ...[
+                                      if (state.showInfoView ?? false)...[
                                         OverDueDetailWidget(
                                             recordPtpEntity: state.paymentEntity
                                                 ?.recordPtpEntity),
@@ -386,6 +382,9 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                         onDropDownSelection: (p0) {},
                                       ),
                                       ContactNumbersWidget(
+                                        hintText: context
+                                            .collectionCommonLocalization
+                                            .mobileNo,
                                         contactNumberList: state
                                                 .paymentEntity
                                                 ?.recordPtpEntity
@@ -503,21 +502,20 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                               .contains(kCash) ==
                                           true) ...{
                                         PaymentCashWidgets(
-                                            paymentEntity: state.paymentEntity,
-                                            denominationList: state
-                                                .paymentEntity
-                                                ?.denominationList,
-                                            overdueAmountController:
-                                                overdueAmountController,
-                                            notesAndCoinsCollectController:
-                                                notesAndCoinsCollectController,
-                                            receivedAmountController:
-                                                receivedAmountController,
-                                            amountToBeReturnedController:
-                                                amountToBeReturnedController,
-                                            transactAmountController:
-                                                transactAmountController,
-                                            collectPaymentDataState: state,
+                                          paymentEntity: state.paymentEntity,
+                                          denominationList: state
+                                              .paymentEntity?.denominationList,
+                                          overdueAmountController:
+                                              overdueAmountController,
+                                          notesAndCoinsCollectController:
+                                              notesAndCoinsCollectController,
+                                          receivedAmountController:
+                                              receivedAmountController,
+                                          amountToBeReturnedController:
+                                              amountToBeReturnedController,
+                                          transactAmountController:
+                                              transactAmountController,
+                                          collectPaymentDataState: state,
                                         ),
                                       } else if (state
                                                   .paymentEntity
@@ -620,17 +618,16 @@ class PaymentCashWidgets extends StatelessWidget {
   TextEditingController amountToBeReturnedController;
   CollectPaymentDataState collectPaymentDataState;
 
-  PaymentCashWidgets({
-    super.key,
-    required this.paymentEntity,
-    required this.denominationList,
-    required this.overdueAmountController,
-    required this.notesAndCoinsCollectController,
-    required this.receivedAmountController,
-    required this.transactAmountController,
-    required this.amountToBeReturnedController,
-    required this.collectPaymentDataState
-  });
+  PaymentCashWidgets(
+      {super.key,
+      required this.paymentEntity,
+      required this.denominationList,
+      required this.overdueAmountController,
+      required this.notesAndCoinsCollectController,
+      required this.receivedAmountController,
+      required this.transactAmountController,
+      required this.amountToBeReturnedController,
+      required this.collectPaymentDataState});
 
   @override
   Widget build(BuildContext context) {
@@ -865,8 +862,6 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
           inputFormatters: [FilteringTextInputFormatter.digitsOnly],
         ),
         OutlinedTextFieldWidgetV2(
-          obscureText: true,
-          obscuringCharacter: kObscuringCharacterX,
           maxLines: 1,
           labelText:
               subDispositionType.contains(kCheque) ? kChequeNumber : kDDNumber,
@@ -981,8 +976,6 @@ class _OutlinedTextFieldWidgetWithLoaderState
   @override
   Widget build(BuildContext context) {
     return OutlinedTextFieldWidgetV2(
-      obscureText: true,
-      obscuringCharacter: kObscuringCharacterX,
       helperIconData: FOSIcons.error_icon,
       isError: fieldErrorExist(
           widget.collectPaymentDataState.listCollectionPaymentFieldError,

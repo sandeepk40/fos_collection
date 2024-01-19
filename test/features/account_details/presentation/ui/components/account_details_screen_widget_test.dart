@@ -50,7 +50,8 @@ class MockOnlineCallApi extends Mock implements OnlineCallApi {}
 
 class MockCallStatusApi extends Mock implements CallStatusApi {}
 
-class MockRealm extends Mock implements Realm {}
+class MockUserInfoDataDBSourceImpl extends Mock
+    implements UserInfoDataDBSourceImpl {}
 
 class MockUserInfoRepository extends Mock implements UserInfoRepository {}
 
@@ -75,7 +76,6 @@ void main() {
   late MockCallStatusApi mockCallStatusApi;
   final String hpaNumber = "1234";
   late AllocatedAccountsDbDataSource allocatedAccountsDbDataSource;
-  late MockRealm mockRealm;
   late MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource;
   late TimerService timerService;
   late MockResendReceiptRepository mockResendReceiptRepository;
@@ -94,14 +94,12 @@ void main() {
     mockPaymentHistoryApi = MockPaymentHistoryApi();
     mockCallStatusApi = MockCallStatusApi();
     mockNavigatorObserver = MockNavigatorObserver();
-    mockRealm = MockRealm();
     mockAllocatedAccountSyncDBSource = MockAllocatedAccountSyncDBSource();
     mockUserInfoRepository = MockUserInfoRepository();
     mockResendReceiptRepository = MockResendReceiptRepository();
     allocatedAccountsDbDataSource =
         AllocatedAccountsDbDataSourceImpl(dbSource: mockAllocatedAccountSyncDBSource);
-    userInfoDataDBSource = UserInfoDataDBSourceImpl(
-        realm: mockRealm, buildNumber: databaseSchemaVersion);
+    userInfoDataDBSource = MockUserInfoDataDBSourceImpl();
     accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),
         accountDetailsApi: mockAccountDetailsApi);

@@ -46,7 +46,8 @@ class MockNetworkConnectivityInfo extends Mock
 
 class MockDio extends Mock implements Dio {}
 
-class MockRealm extends Mock implements Realm {}
+class MockUserInfoDataDBSourceImpl extends Mock
+    implements UserInfoDataDBSourceImpl {}
 
 void main() {
   late MockAccountDetailsApi mockAccountDetailsApi;
@@ -59,19 +60,16 @@ void main() {
   late MockUserInfoRepository mockUserInfoRepository;
   String hpaNo = "1234";
   late UserInfoDataDBSource userInfoDataDBSource;
-  late MockRealm mockRealm;
 
   setUp(() => {
         mockDio = MockDio(),
         mockAccountDetailsApi = MockAccountDetailsApi(mockDio),
         mockPaymentHistoryApi = MockPaymentHistoryApi(mockDio),
-        mockRealm = MockRealm(),
         mockUserInfoRepository = MockUserInfoRepository(),
         mockAllocatedAccountsDbDataSource =
             MockAllocatedAccountsDbDataSourceImpl(),
         mockNetworkConnectivityInfo = MockNetworkConnectivityInfo(),
-        userInfoDataDBSource = UserInfoDataDBSourceImpl(
-            realm: mockRealm, buildNumber: databaseSchemaVersion),
+        userInfoDataDBSource = MockUserInfoDataDBSourceImpl(),
         accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
           networkInfo: mockNetworkConnectivityInfo,
           accountDetailsApi: mockAccountDetailsApi,

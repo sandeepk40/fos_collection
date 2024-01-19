@@ -164,7 +164,10 @@ class ImageCaptureWidget extends StatelessWidget {
   }
 
   Future<void> _onPdfCapturePressed() async {
-    FilePickerResult? result = await FilePicker.platform.pickFiles();
+    FilePickerResult? result = await FilePicker.platform.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: ['pdf'],
+    );
     if (result != null) {
       File file = File(result.files.single.path!);
       _setImageFileListFromFile(XFile(file.path,

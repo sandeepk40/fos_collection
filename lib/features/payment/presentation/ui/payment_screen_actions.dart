@@ -64,15 +64,9 @@ class PaymentScreenActions {
         return DialogBoxWidget(
           image: AppAsset.circular_loader,
           title: message,
-          subTitle: RichText(
-              textAlign: TextAlign.center,
-              text: TextSpan(
-                children: [],
-              )),
         );
       },
       barrierDismissible: false,
     );
   }
-
 }

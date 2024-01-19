@@ -135,7 +135,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                     onPrimaryButtonClick: () {
                       BlocProvider.of<DepositionBloc>(context)
                           .add(GetDepositionUnBatchedPaymentsEvent());
-                      Navigator.pop(context);
+                      Navigator.pop(dialogContext);
                       collectionGlobalNavigatorKey.currentState?.push(
                         MaterialPageRoute(
                           settings:

@@ -355,14 +355,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                               PaymentOverDueInfoTappedEvent());
                                         },
                                       ),
-                                      if ((state.showInfoView ?? false) &&
-                                          (state
-                                                      .paymentEntity
-                                                      ?.recordPtpEntity
-                                                      .allocatedAccountEntity
-                                                      ?.totalOverdue ??
-                                                  0) >
-                                              0) ...[
+                                      if (state.showInfoView ?? false)...[
                                         OverDueDetailWidget(
                                             recordPtpEntity: state.paymentEntity
                                                 ?.recordPtpEntity),
@@ -869,8 +862,6 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
           inputFormatters: [FilteringTextInputFormatter.digitsOnly],
         ),
         OutlinedTextFieldWidgetV2(
-          obscureText: true,
-          obscuringCharacter: kObscuringCharacterX,
           maxLines: 1,
           labelText:
               subDispositionType.contains(kCheque) ? kChequeNumber : kDDNumber,
@@ -985,8 +976,6 @@ class _OutlinedTextFieldWidgetWithLoaderState
   @override
   Widget build(BuildContext context) {
     return OutlinedTextFieldWidgetV2(
-      obscureText: true,
-      obscuringCharacter: kObscuringCharacterX,
       helperIconData: FOSIcons.error_icon,
       isError: fieldErrorExist(
           widget.collectPaymentDataState.listCollectionPaymentFieldError,

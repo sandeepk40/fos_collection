@@ -1,3 +1,5 @@
+import "package:dls/assets/app_asset.dart";
+import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 
@@ -53,4 +55,24 @@ class PaymentScreenActions {
       );
     }));
   }
+
+  void showCallInProgressDialog(String message, BuildContext context) {
+    showDialog(
+      useRootNavigator: false,
+      context: context,
+      builder: (BuildContext context) {
+        return DialogBoxWidget(
+          image: AppAsset.circular_loader,
+          title: message,
+          subTitle: RichText(
+              textAlign: TextAlign.center,
+              text: TextSpan(
+                children: [],
+              )),
+        );
+      },
+      barrierDismissible: false,
+    );
+  }
+
 }

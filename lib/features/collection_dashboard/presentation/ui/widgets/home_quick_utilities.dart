@@ -80,13 +80,14 @@ class QuickUtilitiesDetails extends StatelessWidget {
         QuickUtilitiesModel(
             title: context.collectionCommonLocalization.myListOfAccountsText,
             imageName: "note"),
-        QuickUtilitiesModel(
-            title: context.collectionCommonLocalization.feTrackingText,
-            imageName: "location"),
-        QuickUtilitiesModel(
-            title: context.collectionCommonLocalization.myCalenderText,
-            imageName: "calender",
-            badgeCount: "5"),
+        //TODO: Phase 2 functionality
+        // QuickUtilitiesModel(
+        //     title: context.collectionCommonLocalization.feTrackingText,
+        //     imageName: "location"),
+        // QuickUtilitiesModel(
+        //     title: context.collectionCommonLocalization.myCalenderText,
+        //     imageName: "calender",
+        //     badgeCount: "5"),
       ];
     }
   }

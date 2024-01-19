@@ -60,7 +60,10 @@ class UnBatchedDepositionScreen extends StatelessWidget {
         trailingIcons: <Widget>[
           kebabMenuButton(
               key: GlobalKey(),
-              popList: [kViewAllPayInSlips, context.collectionCommonLocalization.helpdeskText,],
+              popList: [
+                kViewAllPayInSlips,
+                context.collectionCommonLocalization.helpdeskText,
+              ],
               onItemSelected: (value) {
                 switch (value) {
                   case 0:
@@ -89,9 +92,10 @@ class UnBatchedDepositionScreen extends StatelessWidget {
       body: BlocConsumer<DepositionBloc, DepositionDataState>(
         listener: (context, state) {
           if (state.depositionState == DepositionStatus.failure) {
-            context.showSnackBarView(state.errorMessage ??  context.collectionCommonLocalization.failureText);
+            context.showSnackBarView(state.errorMessage ??
+                context.collectionCommonLocalization.failureText);
           }
-           if (state.depositionState ==
+          if (state.depositionState ==
               DepositionStatus.createPayInSlipSuccess) {
             createPayInSlipEntity = state.createPayInSlipEntity;
             //TODO: update code after integrating actual api
@@ -135,7 +139,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                     onPrimaryButtonClick: () {
                       BlocProvider.of<DepositionBloc>(context)
                           .add(GetDepositionUnBatchedPaymentsEvent());
-                      Navigator.pop(context);
+                      Navigator.pop(dialogContext);
                       collectionGlobalNavigatorKey.currentState?.push(
                         MaterialPageRoute(
                           settings:
@@ -157,9 +161,10 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                 barrierDismissible: false,
               );
             }
-          }
-          else if (state.depositionState ==
-               DepositionStatus.permissionCheck && state.restriction != null && state.restriction!.isNotEmpty) {
+          } else if (state.depositionState ==
+                  DepositionStatus.permissionCheck &&
+              state.restriction != null &&
+              state.restriction!.isNotEmpty) {
             List<RestrictionType> restriction = state.restriction!;
             UserRestrictionsDialogHelper.showPopUp(
                 buildContext: context, restrictionType: restriction.first);

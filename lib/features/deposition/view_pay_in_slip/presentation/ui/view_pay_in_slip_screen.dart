@@ -12,6 +12,7 @@ import "../../../../../core/components/no_data_found_widget.dart";
 import "../../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
@@ -44,7 +45,7 @@ class ViewPayInSlipScreen extends StatelessWidget {
           kebabMenuButton(
               key: GlobalKey(),
               popList: [
-                kHelpdesk,
+                context.collectionCommonLocalization.helpdeskText,
               ],
               onItemSelected: (value) {
                 collectionGlobalNavigatorKey.currentState

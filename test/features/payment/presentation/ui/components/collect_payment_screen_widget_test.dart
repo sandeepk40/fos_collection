@@ -47,7 +47,11 @@ class MockAccountDetailsApi extends Mock implements AccountDetailsApi {}
 
 class MockFileHandler extends Mock implements FileHandler {}
 
-class MockRealm extends Mock implements Realm {}
+class MockOutboundSyncEventDBSourceImpl extends Mock
+    implements OutboundSyncEventDBSourceImpl {}
+
+class MockPTPMOMMasterDataDBSourceImpl extends Mock
+    implements PTPMOMMasterDataDBSourceImpl {}
 
 class MockMasterDatabaseConnectorImpl extends Mock
     implements MasterDatabaseConnectorImpl {
@@ -74,7 +78,6 @@ void main() {
   late OutboundSyncEventDBSource dataSource;
   late PTPMOMMasterDataRepositoryImpl ptpmomMasterDataRepositoryImpl;
   late PTPMOMMasterDataDBSource ptpmomMasterDataDBSource;
-  late MockRealm mockRealm;
   late MockMasterDatabaseConnectorImpl mockMasterDatabaseConnectorImpl;
 
   setUpAll(() {
@@ -84,12 +87,9 @@ void main() {
     mockRecordPtpApi = MockRecordPtpApi();
     mockPTPMOMMasterDataApi = MockPTPMOMMasterDataApi();
     mockFileHandler = MockFileHandler();
-    mockRealm = MockRealm();
     mockMasterDatabaseConnectorImpl = MockMasterDatabaseConnectorImpl();
-    dataSource =
-        OutboundSyncEventDBSourceImpl(realm: mockRealm, buildNumber: 0);
-    ptpmomMasterDataDBSource =
-        PTPMOMMasterDataDBSourceImpl(realm: mockRealm, buildNumber: 0);
+    dataSource = MockOutboundSyncEventDBSourceImpl();
+    ptpmomMasterDataDBSource = MockPTPMOMMasterDataDBSourceImpl();
     ptpmomMasterDataRepositoryImpl = PTPMOMMasterDataRepositoryImpl(
         dataSource: ptpmomMasterDataDBSource,
         networkInfo: MockNetworkConnectivityInfo(),
@@ -109,6 +109,7 @@ void main() {
     );
     recordPtpEntity = RecordPtpEntity();
     recordPtpEntity.allocatedAccountEntity = AllocatedAccountEntity(
+        amount: "100",
         totalOverdue: 1000.00,
         loanAccountNumber: "123456575",
         accountType: kAutofin,
@@ -160,7 +161,7 @@ void main() {
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
 
     await tester.tap(find.byIcon(FOSIcons.info_blue), warnIfMissed: false);
-    await tester.pumpAndSettle();
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
     expect(find.byType(OverDueDetailWidget), findsOneWidget);
   });
 

@@ -21,7 +21,7 @@ void main() {
           left: Constants.kPadding12, right: Constants.kPadding12),
       child: SearchWidget(
           searchTextMaxLength: AllocatedAccountsConstants.kMaxLength15,
-          searchFieldHintText: AllocatedAccountsConstants.kSearchFieldHintText,
+          searchFieldHintText: "Search using HPA & Vehicle no.",
           searchRegXText: AllocatedAccountsConstants.kSearchRegXText,
           onClickSearchIcon: (searchText){
             //TODO
@@ -38,7 +38,7 @@ void main() {
           left: Constants.kPadding12, right: Constants.kPadding12),
       child: SearchWidget(
           searchTextMaxLength: AllocatedAccountsConstants.kMaxLength15,
-          searchFieldHintText: AllocatedAccountsConstants.kSearchFieldHintText,
+          searchFieldHintText: "Search using HPA & Vehicle no.",
           searchRegXText: AllocatedAccountsConstants.kSearchRegXText,
         onClickSearchIcon: (searchText){
           //TODO

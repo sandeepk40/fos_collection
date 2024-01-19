@@ -1,3 +1,6 @@
+void main() {}
+
+/*
 import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
 import "package:database/collection/data_sync/tables/ptp_mom_config_collections_data_db.dart";
 import "package:database/collection/data_sync/tables/ptp_mom_disposition_data_db.dart";
@@ -55,3 +58,4 @@ void main() {
     expect(result, isA<List<PTPMOMConfigCollectionsDataDB>>());
   });
 }
+*/

@@ -392,7 +392,7 @@ class CollectPaymentBloc
         isDataValid = false;
         CollectionPaymentFieldError collectionPaymentFieldError =
             CollectionPaymentFieldError(
-                errorMessage: DispositionConfig.kDailyCashLimitErrorMessage,
+                errorMessage: DispositionConfig.kDailyCashLimitCollectPaymentErrorMessage,
                 collectPaymentEnum: CollectPaymentEnum.totalTransactionAmount);
         listCollectionPaymentFieldError.add(collectionPaymentFieldError);
       }

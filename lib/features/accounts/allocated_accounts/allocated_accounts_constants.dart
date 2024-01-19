@@ -5,17 +5,6 @@ class AllocatedAccountsConstants {
   static const String kRiskRatingVeryLow = "Very Low Risk";
   static const String kRiskRatingLow = "Low Risk";
   static const String kPackageName = "fos_collection";
-  static const String kDisposalLossAmount = "DL Amount:";
-  static const String kOverdueDemand = "Overdue Demand:";
-  static const String kCurrentDemand = "Current Demand:";
-  static const String kDueDate = "Due Date";
-  static const String kOpeningDPD = "Opening DPD";
-  static const String kCurrentDPD = "Current DPD";
-  static const String kBadDebtDate = "BD Date";
-  static const String kDlDate = "DL Date";
-  static const String kLastEmiDate = "Last EMI Date";
-  static const String kHpa = "HPA:";
-  static const String kCcReferred = "CC Referred";
   static const String kSortBy = "Sort by";
   static const String kFilter = "Filter";
   static const int kPageSize = 10;
@@ -26,16 +15,9 @@ class AllocatedAccountsConstants {
   static const String kVeryHighRisk = "very high";
   static const int kDefaultCaseValue = 0;
   static const int kDefaultValueOne = 1;
-  static const String kNoDataFound = "No Data Found";
-  static const String kNoRecordFound = "No records found";
-  static const String kNoResultFound = "No result found for ";
   static const String kBackButtonLabel = "backButton";
   static const String kSearchIconLabel = "searchIcon";
   static const String kMenuIconLabel = "menuIcon";
-  static const String kLastSyncOn = "Last Sync on :";
-  static const String kCurrentlyYouAreOffline =
-      "Currently you're in an offline mode.";
-  static const String kSearchFieldHintText = "Search using HPA & Vehicle no.";
   static const String kSearchRegXText = "[0-9a-zA-Z]";
   static const String kAlphaNumericRegXText = "[0-9a-zA-Z ]";
   static const String kSearchWidgetSearchIconKey = "search_widget_search_icon";
@@ -43,8 +25,6 @@ class AllocatedAccountsConstants {
   static const double kSize50 = 50;
   static const int kMaxLength15 = 15;
   static const String CollectionStatusText = "CollectionStatus";
-  static const String AllocatedAccountSearchResultText1 = "results";
-  static const String AllocatedAccountSearchResultText2 = "found for";
   static const String SortByText = "sortBy";
   static const int SortOptionViewTypeIndex = 2;
   static const String kCallStarted = "STARTED";

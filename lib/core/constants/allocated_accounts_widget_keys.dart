@@ -29,3 +29,19 @@ class BankBranchDepositionWidgetKeys {
   static final backButton = Key("back_button");
   static final ackSlip = Key("ack_slip");
 }
+
+class CollectPaymentWidgetKeys {
+  static final scaffold = Key("scaffold");
+  static final submitButton = Key("submit_button");
+  static final dynamicQr = Key("dynamic_qr");
+  static final successAlert = Key("success_alert");
+  static final totalOverdueAmount = Key("total_overdue_amount");
+  static final showAmountInfoView = Key("show_amount_info_view");
+}
+
+class PaymentScreenWidgetKeys {
+  static final scaffold = Key("scaffold");
+  static final accountCardKey = Key("account_card_key");
+  static final sendPaymentButton = Key("send_payment_button");
+  static final collectPaymentButton = Key("collect_payment_button");
+}

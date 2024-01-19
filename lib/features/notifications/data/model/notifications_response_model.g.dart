@@ -51,6 +51,9 @@ NotificationsListData _$NotificationsListDataFromJson(
       notificationId: json['notificationid'] as int?,
       notificationDateEpoch: json['notificationdateepoch'] as int?,
       loanAccountNumber: json['loanaccountnumber'] as String?,
+      notificationDateTime: json['notificationdatetime'] == null
+          ? null
+          : DateTime.parse(json['notificationdatetime'] as String),
     );
 
 Map<String, dynamic> _$NotificationsListDataToJson(
@@ -59,4 +62,5 @@ Map<String, dynamic> _$NotificationsListDataToJson(
       'notificationid': instance.notificationId,
       'notificationdateepoch': instance.notificationDateEpoch,
       'loanaccountnumber': instance.loanAccountNumber,
+      'notificationdatetime': instance.notificationDateTime?.toIso8601String(),
     };

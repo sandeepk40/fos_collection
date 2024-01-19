@@ -1,5 +1,6 @@
 import "package:dio/dio.dart";
 import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/accounts/account_details/data/datasource/remote/resend_receipt_api.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/resend_receipt_request_model.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/resend_receipt_response_model.dart";
@@ -85,6 +86,17 @@ void main() {
               itemEntity, hpaNo, customerEmail))).thenAnswer((_) =>
           Future.value(ResendReceiptResponseModel(
               errorResponse: ErrorResponse("", []), status: "failure")));
+      final result = await resendReceiptRepositoryImpl.resendReceipt(
+          hpaNumber: hpaNo,
+          paymentItemEntity: itemEntity,
+          receiptEmail: customerEmail);
+      expect(result.status, Status.Failure);
+    });
+
+    test("Resend Receipt Failure when network false", () async {
+      // Stub the `sound` method.
+      when(() => mockNetworkConnectivityInfo.isConnected())
+          .thenAnswer((_) => Future.value(false));
       final result = await resendReceiptRepositoryImpl.resendReceipt(
           hpaNumber: hpaNo,
           paymentItemEntity: itemEntity,

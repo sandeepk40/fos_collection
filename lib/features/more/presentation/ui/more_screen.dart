@@ -5,7 +5,7 @@ import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:flutter/material.dart";
 import "package:network_logger/network_logger.dart";
 import "../../../../core/constants/app_constants.dart";
-import "../../../../core/constants/app_strings.dart";
+import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 
 class MoreScreen extends StatefulWidget {
@@ -74,7 +74,7 @@ void showActionBottomSheet(BuildContext context) {
           runSpacing: Constants.kPadding56,
           children: [
             Text(
-              kUtilities,
+              context.collectionCommonLocalization.utilitiesText,
               style: TextStyle(
                   fontSize: Constants.kSize16, fontWeight: FontWeight.bold),
             ),
@@ -100,7 +100,7 @@ void showActionBottomSheet(BuildContext context) {
                           children: [
                             Icon(Icons.support_agent, size: Constants.kSize32),
                             Text(
-                              kHelpdesk,
+                              context.collectionCommonLocalization.helpdeskText,
                               style: TextStyle(
                                 color: AppColors.primaryDarkGrey,
                               ),
@@ -122,7 +122,7 @@ void showActionBottomSheet(BuildContext context) {
                             Icon(Icons.file_upload_outlined,
                                 size: Constants.kSize32),
                             Text(
-                              kUploadDebug,
+                              context.collectionCommonLocalization.uploadDebugText,
                               style: TextStyle(
                                 color: AppColors.primaryDarkGrey,
                               ),
@@ -144,7 +144,7 @@ void showActionBottomSheet(BuildContext context) {
                             Icon(Icons.power_settings_new,
                                 size: Constants.kSize32),
                             Text(
-                              kLogout,
+                              context.collectionCommonLocalization.logoutText,
                               style: TextStyle(
                                 color: AppColors.primaryDarkGrey,
                               ),

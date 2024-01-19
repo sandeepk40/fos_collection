@@ -614,3 +614,5 @@ const String kAirplaneError =
 const String kNetworkError =
     "Please connect to mobile data to continue using the app";
 const String kSetting = "Setting";
+const String kCallStarted = "STARTED";
+const String kCallCompleted = "COMPLETED";

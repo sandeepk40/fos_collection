@@ -13,6 +13,8 @@ import "../../../../accounts/account_details/domain/entities/contact_address_ent
 import "../../../../common/ptp_disposition_constants.dart";
 import "../../../../data_sync/outbound/data/models/record_ptp_request_mapper.dart";
 import "../../domain/entities/customer_traceable_entity.dart";
+import "../../domain/entities/media_upload_entity.dart";
+import "../../domain/entities/media_upload_request_entity.dart";
 import "../../domain/entities/record_ptp_entity.dart";
 import "../../domain/entities/record_ptp_hpa_search_entity.dart";
 import "package:network/endpoints/common/error_response.dart";
@@ -22,6 +24,7 @@ import "../../domain/entities/supervisor_visit_entity.dart";
 import "../../domain/repositories/record_ptp_repository.dart";
 import "../datasource/remote/record_ptp_api.dart";
 import "../model/cutsomer_traceable_response_model.dart";
+import "../model/media_upload_response_model.dart";
 import "../model/record_ptp_idempotent_res_model.dart";
 import "../model/record_ptp_response_model.dart";
 import "../model/supervisor_visit_response_model.dart";
@@ -115,6 +118,42 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
             return await recordPtpInOffline(recordPtpEntity: recordPtpEntity);
           }
           return Result.failure(responseModel.errorResponse);
+      }
+    } catch (e) {
+      return Result.apiFailure(e);
+    }
+  }
+
+  @override
+  Future<Result<MediaUploadEntity>> getMediaUploadDetails(
+      {MediaUploadRequestEntity? mediaUploadRequestEntity}) async {
+    if (mediaUploadRequestEntity == null) {
+      return Result.failure(ErrorResponse("", [kPtpFailure]));
+    }
+    var requestBody = mediaUploadRequestEntity.toJson();
+    if (await networkInfo.isConnected() == false) {
+      return Result.failure(ErrorResponse("", [noInternetConnection]));
+    }
+    try {
+      var responseModel = await _recordPtpMomApi.getUploadMediaFiles(
+          requestValues: requestBody);
+      MediaUploadResponseModel mediaUploadResponseModel = responseModel.data;
+      switch (checkResponseStatus(
+          mediaUploadResponseModel.status?.toLowerCase() ?? "")) {
+        case APIStatus.success:
+          MediaUploadEntity mediaUploadEntity = MediaUploadEntity();
+          mediaUploadEntity.imageExtension =
+              mediaUploadResponseModel.mediaUploadResponseData?.extension;
+          mediaUploadEntity.imageName =
+              mediaUploadResponseModel.mediaUploadResponseData?.name;
+          mediaUploadEntity.imageS3key =
+              mediaUploadResponseModel.mediaUploadResponseData?.s3Key;
+
+          return Result.success(mediaUploadEntity);
+        case APIStatus.failure:
+          return Result.failure(ErrorResponse(
+              mediaUploadResponseModel.errorResponse?.code ?? "",
+              mediaUploadResponseModel.errorResponse?.messages ?? []));
       }
     } catch (e) {
       return Result.apiFailure(e);

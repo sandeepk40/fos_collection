@@ -34,6 +34,8 @@ import "../../../../data_sync/inbound/domain/repository/ptp_mom_master_data_repo
 import "../../data/datasource/remote/undeposited_payments_api.dart";
 import "../../data/repository_impl/undeposited_payments_repository_impl.dart";
 import "../../domain/entities/customer_traceable_entity.dart";
+import "../../domain/entities/media_upload_entity.dart";
+import "../../domain/entities/media_upload_request_entity.dart";
 import "../../domain/entities/record_ptp_enums.dart";
 import "package:image_picker/image_picker.dart";
 import "package:network/repository/models/result.dart";
@@ -610,16 +612,175 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     ));
   }
 
+  Future<void> _uploadMediaToS3() async {
+    RecordPtpWhichForm? whichCase = recordPtpMomEntity.whichFormCase();
+    switch (whichCase) {
+      case RecordPtpWhichForm.promiseToPayVisit:
+        if (recordPtpMomEntity.selectedVehicleSeenOption == kYes &&
+            recordPtpMomEntity.selectedVehicleImages.isNotEmpty) {
+          _uploadMediaFiles(recordPtpMomEntity.selectedVehicleImages);
+          // data["vehicleImage"] = CommonUtils.convertImagesToBase64(recordPtpMomEntity.selectedVehicleImages);
+        }
+        break;
+      case RecordPtpWhichForm.promiseToPayWalkInBranchVisit:
+        if (recordPtpMomEntity.selectedVehicleSeenOption == kYes &&
+            recordPtpMomEntity.selectedVehicleImages.isNotEmpty) {
+          _uploadMediaFiles(recordPtpMomEntity.selectedVehicleImages);
+          //data["vehicleImage"] = CommonUtils.convertImagesToBase64(selectedVehicleImages);
+        }
+        break;
+      case RecordPtpWhichForm.followupVisit:
+        if (recordPtpMomEntity.selectedVehicleSeenOption == kYes &&
+            recordPtpMomEntity.selectedVehicleImages.isNotEmpty) {
+          _uploadMediaFiles(recordPtpMomEntity.selectedVehicleImages);
+          // data["vehicleImage"] = CommonUtils.convertImagesToBase64(selectedVehicleImages);
+        }
+        break;
+      case RecordPtpWhichForm.willNotPayCall:
+        break;
+      case RecordPtpWhichForm.willNotPayVisit:
+        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+            kInsuranceClaimPending) {
+          if (recordPtpMomEntity.selectedInsuranceClaimFormOption == kYes &&
+              recordPtpMomEntity.selectedInsuranceClaimFormImages.isNotEmpty) {
+            _uploadMediaFiles(recordPtpMomEntity.selectedVehicleImages);
+            //data["insuranceClaimFormImage"] = CommonUtils.convertImagesToBase64(selectedInsuranceClaimFormImages);
+          }
+        }
+        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+            kVehicleTheftStolen) {
+          if (recordPtpMomEntity.selectedHaveSeenFIROption == kYes &&
+              recordPtpMomEntity.selectedFIRImages.isNotEmpty) {
+            _uploadMediaFiles(recordPtpMomEntity.selectedVehicleImages);
+            //data["fir"] = CommonUtils.convertImagesToBase64(selectedFIRImages);
+          }
+        }
+        if (recordPtpMomEntity.selectedVehicleSeenOption == kYes &&
+            recordPtpMomEntity.selectedVehicleImages.isNotEmpty) {
+          _uploadMediaFiles(recordPtpMomEntity.selectedVehicleImages);
+          //data["vehicleImage"] = CommonUtils.convertImagesToBase64(selectedVehicleImages);
+        }
+        break;
+      case RecordPtpWhichForm.canNotPayCall:
+        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+            kCustomerExpired) {
+          if (recordPtpMomEntity.selectedDeathCertificateImages.isNotEmpty) {
+            _uploadMediaFiles(recordPtpMomEntity.selectedVehicleImages);
+            //data["deathCertificateImage"] = CommonUtils.convertImagesToBase64(selectedDeathCertificateImages);
+          }
+        }
+        break;
+      case RecordPtpWhichForm.canNotPayVisit:
+        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+            kInsuranceClaimPending) {
+          if (recordPtpMomEntity.selectedInsuranceClaimFormOption == kYes &&
+              recordPtpMomEntity.selectedInsuranceClaimFormImages.isNotEmpty) {
+            _uploadMediaFiles(recordPtpMomEntity.selectedVehicleImages);
+            //data["insuranceClaimFormImage"] = CommonUtils.convertImagesToBase64(selectedInsuranceClaimFormImages);
+          }
+        }
+        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+            kVehicleTheftStolen) {
+          if (recordPtpMomEntity.selectedHaveSeenFIROption == kYes &&
+              recordPtpMomEntity.selectedFIRImages.isNotEmpty) {
+            _uploadMediaFiles(recordPtpMomEntity.selectedVehicleImages);
+            //data["fir"] = CommonUtils.convertImagesToBase64(selectedFIRImages);
+          }
+        }
+        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+            kCustomerExpired) {
+          if (recordPtpMomEntity.selectedDeathCertificateImages.isNotEmpty) {
+            _uploadMediaFiles(recordPtpMomEntity.selectedVehicleImages);
+            //data["deathCertificateImage"] = CommonUtils.convertImagesToBase64(selectedDeathCertificateImages);
+          }
+        }
+        if (recordPtpMomEntity.selectedVehicleSeenOption == kYes &&
+            recordPtpMomEntity.selectedVehicleImages.isNotEmpty) {
+          _uploadMediaFiles(recordPtpMomEntity.selectedVehicleImages);
+          //data["vehicleImage"] = CommonUtils.convertImagesToBase64(selectedVehicleImages);
+        }
+        break;
+      case RecordPtpWhichForm.customerNonContactableVisit:
+        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+            kDoorLocked) {
+          _uploadMediaFiles(recordPtpMomEntity.selectedVehicleImages);
+          //data["imageProof"] = CommonUtils.convertImagesToBase64(selectedProofOfImages);
+          if (recordPtpMomEntity.selectedVehicleImages.isNotEmpty) {
+            _uploadMediaFiles(recordPtpMomEntity.selectedVehicleImages);
+            //data["vehicleImage"] = CommonUtils.convertImagesToBase64(selectedVehicleImages);
+          }
+        }
+        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+                kCustomerNotAvailableAddress ||
+            recordPtpMomEntity.selectSubDispositionEntity?.name ==
+                kCustomerOutOFStation ||
+            recordPtpMomEntity.selectSubDispositionEntity?.name ==
+                kCustomerNotTrackableAndVehicleTraceable) {
+          if (recordPtpMomEntity.selectedVehicleImages.isNotEmpty) {
+            _uploadMediaFiles(recordPtpMomEntity.selectedVehicleImages);
+            // data["vehicleImage"] = CommonUtils.convertImagesToBase64(selectedVehicleImages);
+          }
+        }
+        break;
+      case RecordPtpWhichForm.paymentDoneByCustomerCall:
+        break;
+      case RecordPtpWhichForm.paymentDoneByCustomerVisit:
+        if (recordPtpMomEntity.selectedVehicleImages.isNotEmpty) {
+          _uploadMediaFiles(recordPtpMomEntity.selectedVehicleImages);
+          //data["vehicleImage"] = CommonUtils.convertImagesToBase64(selectedVehicleImages);
+        }
+        break;
+      case RecordPtpWhichForm.sendPaymentLinkCall:
+        break;
+      case RecordPtpWhichForm.sendPaymentLinkVisit:
+        if (recordPtpMomEntity.selectedVehicleImages.isNotEmpty) {
+          _uploadMediaFiles(recordPtpMomEntity.selectedVehicleImages);
+          // data["vehicleImage"] = CommonUtils.convertImagesToBase64(selectedVehicleImages);
+        }
+        break;
+      case RecordPtpWhichForm.collectPaymentVisit:
+        if (recordPtpMomEntity.selectedVehicleImages.isNotEmpty) {
+          var files = _uploadMediaFiles(recordPtpMomEntity.selectedVehicleImages);
+          // data["vehicleImage"] = CommonUtils.convertImagesToBase64(selectedVehicleImages);
+        }
+        break;
+      default:
+        break;
+    }
+  }
+
+  Future<List<MediaUploadEntity>> _uploadMediaFiles(List<XFile> imagesList) async {
+    List<MediaUploadEntity> uploadedMediaEntity = [];
+    List<Future<Result<MediaUploadEntity>>> uploadMedia = [];
+    for (var image in imagesList) {
+      String base64 = CommonUtils.getImageToBase64(image);
+      String? fileType = image.mimeType;
+      String fileName = image.name;
+      uploadMedia.add(recordPtpMomRepository.getMediaUploadDetails(
+          mediaUploadRequestEntity: MediaUploadRequestEntity(
+              name: fileName, content: base64, extension: fileType)));
+    }
+
+    Future.wait([...uploadMedia]).then((results) => results.forEach((result) {
+          if (result is Success<MediaUploadEntity>) {
+            uploadedMediaEntity.add(result.data);
+          }
+        }));
+
+    return uploadedMediaEntity;
+  }
+
   FutureOr<void> _submitButtonClicked(
       RecordPtpFieldSubmitEvent event, Emitter<RecordPtpDataState> emit) async {
     emit(state.copyWith(showLoader: true));
-    final Result<RecordPtpResponseModel> result = await recordPtpMomRepository
+    _uploadMediaToS3();
+    /*final Result<RecordPtpResponseModel> result = await recordPtpMomRepository
         .recordPtpMom(recordPtpEntity: recordPtpMomEntity);
     if (result is Success<RecordPtpResponseModel>) {
       handleRecordPtpSuccess(emit, result);
     } else if (result is Fail) {
       handleRecordPtpMomFailure(emit, result as Fail);
-    }
+    }*/
   }
 
   void handleRecordPtpMomFailure(

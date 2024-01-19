@@ -9,6 +9,7 @@ import "../../../../common/account/domain/entities/contact_address_entity.dart";
 import "../../../../data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "../../../../data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "../../../../payment/domain/entities/transaction_type_entity.dart";
+import "media_upload_entity.dart";
 import "record_ptp_enums.dart";
 import "package:image_picker/image_picker.dart";
 
@@ -47,6 +48,11 @@ class RecordPtpEntity with EquatableMixin {
     this.selectedProofOfImages = const [],
     this.selectedFIRImages = const [],
     this.selectedDeathCertificateImages = const [],
+    this.uploadedVehicleImages = const [],
+    this.uploadedInsuranceClaimFormImages = const [],
+    this.uploadedFIRImages = const [],
+    this.uploadedProofOfImages = const [],
+    this.uploadedDeathCertificateImages = const [],
     this.selectedSupervisorVisitStatus,
     this.longitude,
     this.latitude,
@@ -99,6 +105,11 @@ class RecordPtpEntity with EquatableMixin {
   List<XFile> selectedProofOfImages;
   List<XFile> selectedFIRImages;
   List<XFile> selectedDeathCertificateImages;
+  List<MediaUploadEntity> uploadedVehicleImages;
+  List<MediaUploadEntity> uploadedInsuranceClaimFormImages;
+  List<MediaUploadEntity> uploadedProofOfImages;
+  List<MediaUploadEntity> uploadedFIRImages;
+  List<MediaUploadEntity> uploadedDeathCertificateImages;
   bool? selectedSupervisorVisitStatus;
   double? longitude;
   double? latitude;
@@ -146,6 +157,11 @@ class RecordPtpEntity with EquatableMixin {
         selectProofOfVisitEntity,
         selectedInsuranceClaimFormOption,
         selectedInsuranceClaimFormImages,
+        uploadedVehicleImages,
+        uploadedInsuranceClaimFormImages,
+        uploadedDeathCertificateImages,
+        uploadedProofOfImages,
+        uploadedFIRImages,
         selectedHaveSeenFIROption,
         selectedFIRImages,
         selectedSupervisorVisitStatus,

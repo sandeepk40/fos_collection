@@ -99,8 +99,25 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
       Emitter<HomeScreenCompletedState> emit) async {
     emit(state.copyWith(status: HomeScreenStatus.loading));
     final userInfoEntity = await userInfoRepository.getUserInfo();
-    await _updateHomeScreenData(emit, HomeScreenStatus.success,
-        userInfoEntity: userInfoEntity);
+    if (userInfoEntity.name != null &&
+        (userInfoEntity.name?.isNotEmpty ?? false) &&
+        userInfoEntity.branchCode != null &&
+        (userInfoEntity.branchCode?.isNotEmpty ?? false) &&
+        userInfoEntity.mobileNo != null &&
+        (userInfoEntity.mobileNo?.isNotEmpty ?? false)) {
+      await _updateHomeScreenData(emit, HomeScreenStatus.success,
+          userInfoEntity: userInfoEntity);
+    } else {
+      final Result<UserInfoEntity> result =
+          await userInfoRepository.fetchUserInfoData();
+      if (result is Success<UserInfoEntity>) {
+        UserInfoEntity entity = result.data;
+        await _updateHomeScreenData(emit, HomeScreenStatus.success,
+            userInfoEntity: entity);
+      } else if (result is Fail) {
+        handleFailure(emit, result as Fail);
+      }
+    }
   }
 
   void handleFailure(Emitter<HomeScreenCompletedState> emit, Fail failure) {

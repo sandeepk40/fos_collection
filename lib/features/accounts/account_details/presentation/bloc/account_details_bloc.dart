@@ -456,7 +456,6 @@ class AccountDetailsBloc
         paymentItemEntity: event.paymentHistoryItemEntity);
     if (result is Success<dynamic> && result.data == true) {
       emit(AccountDetailsDataState(
-          accountDetailsEntity: accountDetailsEntity!,
           status: AccountDetailStatus.resendReceiptSuccess,
           accountDetailsAlert: AccountDetailsAlert(
               image: AppAsset.document_success,
@@ -464,7 +463,6 @@ class AccountDetailsBloc
               description: kResendReceiptSuccessMsg ?? "")));
     } else if (result is Fail) {
       emit(AccountDetailsDataState(
-        accountDetailsEntity: accountDetailsEntity!,
         status: AccountDetailStatus.resendReceiptFailure,
         accountDetailsAlert: AccountDetailsAlert(
             image: AppAsset.document_failed,

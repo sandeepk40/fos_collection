@@ -518,7 +518,6 @@ void main() {
             accountDetailsEntity: accountDetailsEntity,
             status: AccountDetailStatus.resendReceiptLoading),
         AccountDetailsDataState(
-            accountDetailsEntity: accountDetailsEntity,
             status: AccountDetailStatus.resendReceiptSuccess,
             accountDetailsAlert: AccountDetailsAlert(
                 image: AppAsset.document_success,
@@ -530,7 +529,7 @@ void main() {
 
     test(
         "emits AccountDetailsDataState when ResendReceiptEvent is added"
-        "with resend receipt success response", () async {
+        "with resend receipt ErrorResponse response", () async {
       accountDetailsBloc.accountDetailsEntity = accountDetailsEntity;
       accountDetailsBloc.hpaNumber = hpaNo;
       accountDetailsBloc.customerEmail = "test@testmail.com";
@@ -552,7 +551,6 @@ void main() {
             accountDetailsEntity: accountDetailsEntity,
             status: AccountDetailStatus.resendReceiptLoading),
         AccountDetailsDataState(
-            accountDetailsEntity: accountDetailsEntity,
             status: AccountDetailStatus.resendReceiptFailure,
             accountDetailsAlert: AccountDetailsAlert(
                 image: AppAsset.document_failed,

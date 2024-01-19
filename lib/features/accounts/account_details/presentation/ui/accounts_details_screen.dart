@@ -315,6 +315,15 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                       _resendReceiptDialogPopup(state.accountDetailsAlert);
                     }
                   },
+                  buildWhen: (preState, currentState) {
+                    return !(currentState.status != null &&
+                        (currentState.status ==
+                                AccountDetailStatus.resendReceiptLoading ||
+                            currentState.status ==
+                                AccountDetailStatus.resendReceiptSuccess ||
+                            currentState.status ==
+                                AccountDetailStatus.resendReceiptFailure));
+                  },
                   builder: (context, state) {
                     if (state.status == AccountDetailStatus.loading ||
                         state.status == AccountDetailStatus.initial) {

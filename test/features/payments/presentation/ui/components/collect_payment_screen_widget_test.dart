@@ -109,6 +109,7 @@ void main() {
     );
     recordPtpEntity = RecordPtpEntity();
     recordPtpEntity.allocatedAccountEntity = AllocatedAccountEntity(
+        amount: "100",
         totalOverdue: 1000.00,
         loanAccountNumber: "123456575",
         accountType: kAutofin,
@@ -160,7 +161,7 @@ void main() {
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
 
     await tester.tap(find.byIcon(FOSIcons.info_blue), warnIfMissed: false);
-    await tester.pumpAndSettle();
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
     expect(find.byType(OverDueDetailWidget), findsOneWidget);
   });
 

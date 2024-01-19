@@ -2,6 +2,7 @@ import "dart:async";
 import "package:bloc/bloc.dart";
 import "package:connectivity_plus/connectivity_plus.dart";
 import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
+import "package:database/collection/undeposited_payments/undeposited_payments_db_source_impl.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
@@ -116,6 +117,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     this.unDepositedPaymentsRepository = unDepositedPaymentsRepository ??
         UnDepositedPaymentsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
+            dataSource: UnDepositedPaymentsDbDataSourceImpl(
+                buildNumber: databaseSchemaVersion),
             unDepositedPaymentsApi:
                 UnDepositedPaymentsApi(CollectionNetworkClient().dio));
 
@@ -157,11 +160,9 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     final deniedRestrictions =
         systemStatusManager.permanentlyDeniedMandatoryRestrictions();
     if (deniedRestrictions.isNotEmpty) {
-      emit(state.copyWith(
-          restriction: deniedRestrictions,
-          key: UniqueKey()));
+      emit(state.copyWith(restriction: deniedRestrictions, key: UniqueKey()));
     } else {
-     await _submitButtonClicked(event, emit);
+      await _submitButtonClicked(event, emit);
     }
   }
 
@@ -299,15 +300,13 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   FutureOr<void> getUnDepositedPayments(
       Emitter<RecordPtpDataState> emit) async {
-    if (await recordPtpMomRepository.checkOnline() == true) {
-      //Calling UnDepositedPayments Api
-      final Result<List<UnDepositedPaymentsEntity>> result =
-          await unDepositedPaymentsRepository.fetchUnDepositedPayments();
-      if (result is Success<List<UnDepositedPaymentsEntity>>) {
-        unDepositedPaymentsListEntity = result.data;
-      } else if (result is Fail) {
-        emit(state.copyWith(showLoader: false));
-      }
+    //Calling UnDepositedPayments Api
+    final Result<List<UnDepositedPaymentsEntity>> result =
+        await unDepositedPaymentsRepository.fetchUnDepositedPayments();
+    if (result is Success<List<UnDepositedPaymentsEntity>>) {
+      unDepositedPaymentsListEntity = result.data;
+    } else if (result is Fail) {
+      emit(state.copyWith(showLoader: false));
     }
   }
 

@@ -10,6 +10,7 @@ import "package:fos_collection/features/common/account/domain/entities/allocated
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
+import "package:fos_collection/features/notifications/domain/repositories/notifications_repository.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
@@ -23,25 +24,25 @@ class MockAllocatedAccountsRepository extends Mock
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {}
 
-class MockNotificationsDbDataSource extends Mock
-    implements NotificationsDbDataSource {}
+class MockNotificationRepository extends Mock
+    implements NotificationsRepository {}
 
 late MockAllocatedAccountsRepository mockAllocatedAccountsRepository;
 late MockUserInfoRepository mockUserInfoRepository;
 late HomeScreenBloc homeScreenBloc;
 late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
-late MockNotificationsDbDataSource mockNotificationsDbDataSource;
+late MockNotificationRepository mockNotificationRepository;
 
 void init() {
   mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
   mockUserInfoRepository = MockUserInfoRepository();
   mockAllocatedAccountsRepository = MockAllocatedAccountsRepository();
-  mockNotificationsDbDataSource = MockNotificationsDbDataSource();
+  mockNotificationRepository = MockNotificationRepository();
   homeScreenBloc = HomeScreenBloc(
-    networkConnectivityInfo: mockNetworkConnectivityInfo,
+      networkConnectivityInfo: mockNetworkConnectivityInfo,
       accountListingRepo: mockAllocatedAccountsRepository,
       userInfoRepository: mockUserInfoRepository,
-  notificationsDbDataSource: mockNotificationsDbDataSource);
+      notificationsRepo: mockNotificationRepository);
 }
 
 void main() {
@@ -90,6 +91,7 @@ void main() {
       // Act
           when(() => mockNetworkConnectivityInfo.isConnected())
               .thenAnswer((_) => Future.value(true));
+          when(() => mockNotificationRepository.getUnReadNotificationCount()).thenAnswer((_) => Future.value(2));
 
       homeScreenBloc.add(HomeSearchIconTapEvent());
       final expectedStates = [
@@ -104,6 +106,7 @@ void main() {
       // Arrange
           when(() => mockNetworkConnectivityInfo.isConnected())
               .thenAnswer((_) => Future.value(true));
+          when(() => mockNotificationRepository.getUnReadNotificationCount()).thenAnswer((_) => Future.value(2));
 
       when(() => mockUserInfoRepository.getUserInfo()).thenAnswer(
         (_) => Future.value(UserInfoEntity(
@@ -130,6 +133,7 @@ void main() {
     // Arrang
         when(() => mockNetworkConnectivityInfo.isConnected())
             .thenAnswer((_) => Future.value(true));
+        when(() => mockNotificationRepository.getUnReadNotificationCount()).thenAnswer((_) => Future.value(2));
 
     when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
         .thenAnswer(
@@ -152,6 +156,7 @@ void main() {
     // Arrange
         when(() => mockNetworkConnectivityInfo.isConnected())
             .thenAnswer((_) => Future.value(true));
+        when(() => mockNotificationRepository.getUnReadNotificationCount()).thenAnswer((_) => Future.value(2));
 
     List<AllocatedAccountEntity> allocatedAccounts = [];
     when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
@@ -176,6 +181,8 @@ void main() {
 
     when(() => mockNetworkConnectivityInfo.isConnected())
         .thenAnswer((_) => Future.value(true));
+
+    when(() => mockNotificationRepository.getUnReadNotificationCount()).thenAnswer((_) => Future.value(2));
 
     when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
         .thenAnswer((_) => Future.value(

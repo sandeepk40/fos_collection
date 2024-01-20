@@ -14,7 +14,6 @@ import "../../../../../core/components/search_widget.dart";
 import "../../../../../core/components/transperent_loader_widget.dart";
 import "../../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../../core/constants/app_constants.dart";
-import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
@@ -133,7 +132,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
         AllocatedAccountsWithFilterDataState>(listener: (context, state) {
       if (state.status == AllocatedAccountsStatus.failure ||
           state.status == AllocatedAccountsStatus.callFailure) {
-        context.showSnackBarView(state.message ?? kFailedText);
+        context.showSnackBarView(state.message ??  context.collectionCommonLocalization.failureText);
       } else if (state.status == AllocatedAccountsStatus.noDataFound) {
         context.showSnackBarView(state.message.toString());
       } else if (state.status ==
@@ -183,7 +182,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                     searchTextMaxLength:
                         AllocatedAccountsConstants.kMaxLength15,
                     searchFieldHintText:
-                        AllocatedAccountsConstants.kSearchFieldHintText,
+                        context.collectionCommonLocalization.searchFieldHintTextText,
                     searchRegXText: AllocatedAccountsConstants.kSearchRegXText,
                     onClickSearchIcon: (searchText) {
                       context
@@ -295,12 +294,12 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                         child: Text.rich(
                           TextSpan(
                             text:
-                                "${state.totalAllocatedAccounts} ${context.allocatedAccountLocalization.allocatedAccountSearchResultText1Text} ",
+                                "${state.totalAllocatedAccounts} ${context.collectionCommonLocalization.allocatedAccountSearchResultText1Text} ",
                             style: Theme.of(context).textTheme.bodyLarge,
                             children: <InlineSpan>[
                               TextSpan(
                                 text:
-                                    "${context.allocatedAccountLocalization.allocatedAccountSearchResultText2Text} ${state.searchText}",
+                                    "${context.collectionCommonLocalization.allocatedAccountSearchResultText2Text} ${state.searchText}",
                                 style: Theme.of(context).textTheme.bodyLarge,
                               ),
                             ],

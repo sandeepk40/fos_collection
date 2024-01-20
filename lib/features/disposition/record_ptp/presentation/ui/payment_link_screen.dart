@@ -13,6 +13,7 @@ import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../../core/extensions/collection_localization_extension.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";
@@ -38,7 +39,6 @@ import "../bloc/payment_link_state.dart";
 import "../bloc/record_ptp_bloc.dart";
 import "../../../../common/components/contact_number_list_widget.dart";
 import "../../../../common/components/fc_text_field_widget.dart";
-import "components/mode_of_contact_widget.dart";
 
 class PaymentLinkScreen extends StatelessWidget {
   PaymentLinkScreen({super.key});
@@ -71,7 +71,7 @@ class PaymentLinkScreen extends StatelessWidget {
         trailingIcons: <Widget>[
           kebabMenuButton(
               key: GlobalKey(),
-              popList: [kRaiseATicket],
+              popList: [context.collectionCommonLocalization.raiseATicketText],
               onItemSelected: (onItemSelected) {
                 switch (onItemSelected) {
                   case 0:
@@ -232,6 +232,9 @@ class PaymentLinkScreen extends StatelessWidget {
                                       onDropDownSelection: (value) {},
                                     ),
                                     ContactNumbersWidget(
+                                      hintText: context
+                                          .collectionCommonLocalization
+                                          .selectAContactText,
                                       contactNumberList: state
                                               .recordPtpEntity
                                               ?.allocatedAccountEntity
@@ -383,13 +386,13 @@ class OverDueDetailWidget extends StatelessWidget {
                       " $kRupees ${recordPtpEntity?.allocatedAccountEntity?.currentDemand.toString()}"),
             ),
             Visibility(
-              visible:
-                  (recordPtpEntity?.allocatedAccountEntity?.totalOverdue ?? 0) >
-                      0,
+              visible: (CommonUtils.convertAmount(
+                      recordPtpEntity?.allocatedAccountEntity?.amount ?? "0")) >
+                  0,
               child: OverDueDetailKeyValueWidget(
                   keyString: kOverDueDemand,
                   valueString:
-                      " $kRupees ${recordPtpEntity?.allocatedAccountEntity?.totalOverdue.toString()}"),
+                      " $kRupees ${CommonUtils.convertAmount(recordPtpEntity?.allocatedAccountEntity?.amount ?? "0")}"),
             ),
             Visibility(
               visible: (recordPtpEntity?.allocatedAccountEntity?.aic ?? 0) > 0,

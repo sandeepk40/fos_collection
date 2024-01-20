@@ -12,7 +12,7 @@ import "../../../../../core/components/bottom_navigation_bar.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/section_container.dart";
 import "../../../../../core/constants/app_constants.dart";
-import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../deposition/unbatched_deposition/presentation/bloc/deposition_bloc.dart";
 import "../../../../deposition/unbatched_deposition/presentation/ui/unbatched_deposition_screen.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
@@ -42,6 +42,7 @@ class _CollectionBottomNavigationViewState
   int previousTabIndex = 0;
   final GlobalKey<ScaffoldState> _key = GlobalKey<ScaffoldState>();
   PersistentBottomSheetController? sheetController;
+  List<BottomNavigationBarItem> bottomList = <BottomNavigationBarItem>[];
 
   @override
   void initState() {
@@ -52,51 +53,12 @@ class _CollectionBottomNavigationViewState
     context.read<CollectionDashboardBloc>().add(StartAccountSyncEvent());
   }
 
-  List<BottomNavigationBarItem> bottomList = <BottomNavigationBarItem>[
-    BottomNavigationBarItem(
-        icon: Column(
-          children: [
-            Icon(FOSIcons.home_icon),
-            SizedBox(height: Constants.kSize8)
-          ],
-        ),
-        label: kHome),
-    BottomNavigationBarItem(
-        icon: Column(
-          children: [
-            Icon(FOSIcons.bx_edit),
-            SizedBox(height: Constants.kSize8)
-          ],
-        ),
-        label: kPtpMom),
-    BottomNavigationBarItem(
-      icon: Column(
-        children: [
-          Icon(FOSIcons.coin_rupee),
-          SizedBox(height: Constants.kSize8)
-        ],
-      ),
-      label: kPayment,
-    ),
-    BottomNavigationBarItem(
-      icon: Column(
-        children: [
-          Icon(FOSIcons.bank_line),
-          SizedBox(height: Constants.kSize8)
-        ],
-      ),
-      label: kDeposition,
-    ),
-    BottomNavigationBarItem(
-      icon: Column(
-        children: [
-          Icon(FOSIcons.more_icon),
-          SizedBox(height: Constants.kSize8)
-        ],
-      ),
-      label: kMore,
-    ),
-  ];
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _getBottomListItems(context);
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -216,20 +178,12 @@ class _CollectionBottomNavigationViewState
   void showMoreUtilities() {
     sheetController = _key.currentState?.showBottomSheet(
       constraints: BoxConstraints(
-        maxHeight: Platform.isAndroid
-            ? MediaQuery.of(context).size.height > Constants.kMinHeightMobile
+        maxHeight:  MediaQuery.of(context).size.height > Constants.kMinHeightMobile
                 ? Constants.kSize200
-                : Constants.kSize180
-            : MediaQuery.of(context).size.height > Constants.kMinHeightMobile
-                ? Constants.kSiz380
-                : Constants.kSiz340,
-        minHeight: Platform.isAndroid
-            ? MediaQuery.of(context).size.height > Constants.kMinHeightMobile
+                : Constants.kSize180,
+        minHeight: MediaQuery.of(context).size.height > Constants.kMinHeightMobile
                 ? Constants.kSize200
-                : Constants.kSize180
-            : MediaQuery.of(context).size.height > Constants.kMinHeightMobile
-                ? Constants.kSiz380
-                : Constants.kSiz340,
+                : Constants.kSize180,
       ),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
@@ -264,7 +218,7 @@ class _CollectionBottomNavigationViewState
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      kUtilities,
+                      context.collectionCommonLocalization.utilitiesText,
                       style: AppFonts.georamaRegular20
                           .copyWith(fontWeight: FontWeight.w600),
                     ),
@@ -287,10 +241,8 @@ class _CollectionBottomNavigationViewState
                 ),
                 Expanded(
                   child: UtilitiesGrid(
-                    gridFirstTitle: [
-                      kRaiseATicket,
-                      kUploadDebug,
-                      // kLogout
+                    gridFirstTitle: [context.collectionCommonLocalization.raiseATicketText, context.collectionCommonLocalization.uploadDebugText,
+                      // context.collectionCommonLocalization.logoutText
                     ],
                     gridOneIconList: [
                       Icons.support_agent,
@@ -323,6 +275,55 @@ class _CollectionBottomNavigationViewState
     });
   }
 
+  void _getBottomListItems(BuildContext context) {
+    if (bottomList.isEmpty) {
+      bottomList = <BottomNavigationBarItem>[
+        BottomNavigationBarItem(
+            icon: Column(
+              children: [
+                Icon(FOSIcons.home_icon),
+                SizedBox(height: Constants.kSize8)
+              ],
+            ),
+            label: context.collectionCommonLocalization.homeBottomBarText),
+        BottomNavigationBarItem(
+            icon: Column(
+              children: [
+                Icon(FOSIcons.bx_edit),
+                SizedBox(height: Constants.kSize8)
+              ],
+            ),
+            label: context.collectionCommonLocalization.ptpMomBottomBarText),
+        BottomNavigationBarItem(
+          icon: Column(
+            children: [
+              Icon(FOSIcons.coin_rupee),
+              SizedBox(height: Constants.kSize8)
+            ],
+          ),
+          label: context.collectionCommonLocalization.paymentBottomBarText,
+        ),
+        BottomNavigationBarItem(
+          icon: Column(
+            children: [
+              Icon(FOSIcons.bank_line),
+              SizedBox(height: Constants.kSize8)
+            ],
+          ),
+          label: context.collectionCommonLocalization.depositionBottomBarText,
+        ),
+        BottomNavigationBarItem(
+          icon: Column(
+            children: [
+              Icon(FOSIcons.more_icon),
+              SizedBox(height: Constants.kSize8)
+            ],
+          ),
+          label: context.collectionCommonLocalization.moreBottomBarText,
+        )
+      ];
+    }
+  }
   @override
   void dispose() {
     _tabController.dispose();

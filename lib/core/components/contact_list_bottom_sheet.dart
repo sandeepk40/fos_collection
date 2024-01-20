@@ -7,6 +7,7 @@ import "../../../../../core/constants/app_colors.dart";
 import "../../../../../core/constants/app_strings.dart";
 
 import "../entity/contact_number_entity.dart";
+import "../extensions/collection_localization_extension.dart";
 import "custom_button.dart";
 import "custom_radio_button.dart";
 
@@ -71,7 +72,7 @@ class GetTitleWidget extends StatelessWidget {
         padding: EdgeInsets.fromLTRB(Constants.kSize10, Constants.kSize24,
             Constants.kSize10, Constants.kSize24),
         child: Text(
-          kSelectAContact,
+          context.collectionCommonLocalization.selectAContactText,
           style: TextStyle(
               color: context.getColor(AppColor.primary_black),
               fontWeight: FontWeight.w600,
@@ -118,7 +119,7 @@ class GetContactListWidget extends StatelessWidget {
                               color: AppColors.darkErrorRed,
                             ),
                             Text(
-                              kWrongContactNumber,
+                              context.allocatedAccountLocalization.wrongContactNumberText,
                               style: TextStyle(
                                   color: AppColors.darkErrorRed,
                                   fontWeight: FontWeight.bold),
@@ -128,8 +129,8 @@ class GetContactListWidget extends StatelessWidget {
                       ),
                       actualValue: entity.id?.toString() ?? "",
                       label: entity.type == kPrimaryNumber
-                          ? "$kPrimaryContact\n\n${entity.phoneNumber}"
-                          : "$kAlternateContact\n\n${entity.phoneNumber}",
+                          ? "${context.allocatedAccountLocalization.primaryContactText}\n\n${entity.phoneNumber}"
+                          : "${context.allocatedAccountLocalization.alternateContactText}\n\n${entity.phoneNumber}",
                       fontSize: Constants.kSize18,
                       group: id ?? "",
                       radioColor: context.getColor(AppColor.primary_black),
@@ -168,7 +169,7 @@ class GetCallNowButtonWidget extends StatelessWidget {
         width: double.infinity,
         child: CustomButton(
           borderColor: kLightGreyColor,
-          label: kCallNow,
+          label: context.allocatedAccountLocalization.callNowText,
           style: TextStyle(color: context.getColor(AppColor.primary_white)),
           backgroundColor: MaterialStateColor.resolveWith(
               (states) => context.getColor(AppColor.primary_black)),

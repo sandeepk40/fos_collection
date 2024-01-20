@@ -1,10 +1,10 @@
-import "package:dls/theme/app_theme.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/components/contact_list_bottom_sheet.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
+import "../../../../common/testable_widget_wrapper.dart";
 
 void main() {
   var builder;
@@ -24,7 +24,7 @@ void main() {
         isContactNumberValid: isContactNumberValid));
     contactNumberListEntity.add(ContactNumberEntity(
         phoneNumber: altContact,
-        type: kAlternateContact,
+        type: "Alternate contact no.",
         isContactNumberValid: isContactNumberValid));
     return contactNumberListEntity;
   }
@@ -63,9 +63,7 @@ void main() {
         ),
       );
       await tester.pumpWidgetBuilder(builder.build(),
-          wrapper: materialAppWrapper(
-            theme: AppTheme.lightTheme,
-          ));
+          wrapper: collectionMaterialWidgetWrapper());
       await screenMatchesGolden(
           tester, "contact_list_bottom_sheet_golden_test");
     },

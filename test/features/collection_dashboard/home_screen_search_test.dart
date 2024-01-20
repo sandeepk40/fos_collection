@@ -1,10 +1,7 @@
-import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
-import "package:dls/widgets/buttons/outlined_buttons/outlined_button_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
-import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/extensions/enum_extensions.dart";
 import "package:fos_collection/core/utils/common_utils.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/allocated_accounts_constants.dart";
@@ -255,7 +252,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key("k_DialogBoxWidget_UserType")), findsOneWidget);
 
-    await tester.tap(find.text(kRecordPtpMom).first);
+    await tester.tap(find.text("Record PTP/MOM").first);
     await tester.pumpAndSettle();
   });
 

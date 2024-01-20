@@ -104,7 +104,7 @@ class DateTimeHelper {
   }
 
   static DateTime dayOfToday() {
-    DateTime currentDate = DateTime.now().toLocal();
+    DateTime currentDate = DateTime.now();
     return DateTime(currentDate.year, currentDate.month, currentDate.day).toLocal();
   }
 

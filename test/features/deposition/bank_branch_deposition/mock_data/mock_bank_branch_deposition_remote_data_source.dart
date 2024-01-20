@@ -13,6 +13,7 @@ import "package:fos_collection/features/deposition/bank_branch_deposition/domain
 import "package:fos_collection/features/deposition/bank_branch_deposition/presentation/bloc/bank_branch_deposition_bloc.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/presentation/ui/bank_branch_deposition_actions.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
+import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:geolocator/geolocator.dart";
 import "package:mocktail/mocktail.dart";
 
@@ -152,4 +153,28 @@ class MockBankBranchDepositionActions extends Mock
   void onBackButtonTap() {
     collectionGlobalNavigatorKey.currentState?.pop();
   }
+}
+
+class MockSystemStatusManagerData extends Mock
+    implements SystemStatusManagerImpl {
+  @override
+  List<RestrictionType> permanentlyDeniedMandatoryRestrictions() {
+    return [RestrictionType.autoTimeZone];
+  }
+}
+
+class MockSystemStatusManagerNoData extends Mock
+    implements SystemStatusManagerImpl {
+  @override
+  List<RestrictionType> permanentlyDeniedMandatoryRestrictions() {
+    return [];
+  }
+
+  @override
+  Future<void> requestAllRestrictions() {
+    // TODO: implement requestAllRestrictions
+    return Future.value();
+  }
+
+
 }

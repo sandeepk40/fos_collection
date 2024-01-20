@@ -2,8 +2,7 @@ import "dart:collection";
 
 import "package:realm/realm.dart";
 
-import "collections_notifications_db.dart";
-import "collections_notifications_db.dart";
+import "package:database/collection/notifications/tables/collections_notifications_db.dart";
 import "notifications_response_model.dart";
 
 class NotificationDbMapper {
@@ -38,7 +37,7 @@ class NotificationDbMapper {
         if (element != null) {
           notificationDBDataList.add(
               CollectionsNotificationsDB(ObjectId().toString(),
-              notificationTime: _getMostUpdatedNotificationTime(),
+              notificationTime: _getMostUpdatedNotificationTime(element),
               notificationType: key,
               loanAccounts: _getLoanAccounts(element) ?? [],
               isNotificationRead: false
@@ -49,8 +48,8 @@ class NotificationDbMapper {
     return notificationDBDataList;
   }
 
-  DateTime _getMostUpdatedNotificationTime() {
-    DateTime currentDate = DateTime.now().toLocal();
+  DateTime _getMostUpdatedNotificationTime(List<NotificationsListData> notificationList) {
+    DateTime currentDate = notificationList.last.notificationDateTime  ?? DateTime.now().toLocal();
     currentDate = DateTime(currentDate.year, currentDate.month, currentDate.day, currentDate.hour, currentDate.minute);
     return currentDate;
   }

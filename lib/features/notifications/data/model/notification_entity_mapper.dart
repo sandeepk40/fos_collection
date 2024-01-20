@@ -6,7 +6,7 @@ import "package:intl/intl.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/utils/date_time_helper.dart";
 import "../../domain/entities/notification_entity.dart";
-import "collections_notifications_db.dart";
+import "package:database/collection/notifications/tables/collections_notifications_db.dart";
 
 class NotificationEntityMapper {
   static List<NotificationEntity> userNotificationList(
@@ -24,12 +24,12 @@ class NotificationEntityMapper {
   }
 
   static String? _getReadableDateTime(DateTime? dateTime) {
-    bool isItSameDay = DateTimeHelper.isSameDay(DateTimeHelper.dayOfToday(), dateTime ?? DateTime.now().toLocal());
+    bool isItSameDay = DateTimeHelper.isSameDay(DateTimeHelper.dayOfToday(), dateTime ?? DateTime.now());
 
     if (isItSameDay) {
-      return DateFormat(kTimeFormat24Hours).format(dateTime ?? DateTime.now().toLocal());
+      return DateFormat(kTimeFormat24Hours).format(dateTime?.toLocal() ?? DateTime.now().toLocal());
     }
-    return DateFormat(kDateTimeFormat24HourMonthInName).format(dateTime ?? DateTime.now().toLocal());
+    return DateFormat(kDateTimeFormat24HourMonthInName).format(dateTime?.toLocal() ?? DateTime.now().toLocal());
   }
 
   static String? _getReadableTitle(String? category) {

@@ -1,3 +1,5 @@
+import "package:database/collection/user/tables/user_info_data.dart";
+import "package:database/collection/user/user_info_data_db_source_impl.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:network/repository/models/result.dart";
 import "../../../../../core/constants/app_strings.dart";
@@ -6,9 +8,7 @@ import "../../domain/entities/user_info_entity.dart";
 import "../../domain/repository/user_info_repository.dart";
 import "../../domain/user_info_enum_extensions.dart";
 import "../datasource/remote/user_info_api.dart";
-import "../models/user_info_data.dart";
 import "../models/user_info_response_model.dart";
-import "user_info_data_db_source_impl.dart";
 
 class UserInfoRepositoryImpl extends UserInfoRepository {
   final NetworkConnectivityInfo? networkInfo;
@@ -36,7 +36,11 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
           final userEntity = await getUserInfo();
           return Result.success(userEntity);
         case APIStatus.failure:
-          return Result.failure(response.errorResponse);
+          final userEntity = await getUserInfo();
+          return Result.success(userEntity);
+          /// TODO- Skipped failure case until QA server is available.
+          /// uncomment & replace with below once available
+          //return Result.failure(response.errorResponse);
       }
     } catch (e) {
       return Result.apiFailure(e);

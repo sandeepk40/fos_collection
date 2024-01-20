@@ -3,6 +3,7 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 
 import "../../../../../../core/constants/app_strings.dart";
+import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../domain/entities/record_ptp_enums.dart";
 import "../../bloc/record_ptp_bloc.dart";
 import "fc_date_component_widget.dart";
@@ -24,8 +25,8 @@ class PTPDateWidget extends StatelessWidget {
           bottom: Constants.kPadding10),
       child: FcDateComponentWidget(
         title: (dispositionName == kFollowUp)
-            ? kSelectFollowUpDate
-            : kSelectPTPDate,
+            ? context.dispositionAndDepositionLocalization.selectFollowUpDateText
+            : context.dispositionAndDepositionLocalization.selectPTPDateText,
         selectedDate: date,
         dateOption: ptpDateList ?? [],
         onSelected: (selectedValue) {

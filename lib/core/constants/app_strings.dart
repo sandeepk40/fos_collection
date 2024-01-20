@@ -4,8 +4,8 @@ import "../../features/common/ptp_disposition_constants.dart";
 const String kLacs = "lacs";
 
 //Account Details constants
+//customer_details entity
 const String kCall = "Call";
-const String kBoth = "Both";
 const String kWhatsapp = "WhatsApp";
 const String kSms = "SMS";
 const String kLocation = "Location";
@@ -16,6 +16,7 @@ const String kPaymentLink = "Payment\nlink";
 const String kBorrowerTitle = "Basic Profile";
 const String kCoBorrowerTitle = "Co-Borrower";
 const String kGuarantorTitle = "Guarantor";
+//account_details_entity
 const String kBorrowerLabel = "Borrower/Co-Borrower/Guarantor";
 const String kLoanDetailsLabel = "Loan Details";
 const String kVehicleDetailsLabel = "Vehicle/Collateral Details";
@@ -24,23 +25,15 @@ const String kLegalHistoryLabel = "Legal History";
 const String kPaymentHistoryLabel = "Payment History";
 const String kLocationHistoryLabel = "Location History";
 const String kBureauHistoryLabel = "Bureau History";
-const String kFailedText = "Something went wrong !...";
-const String kNoDataFound = "No Data Found!";
-const String kRecordPtpMomTitle = "Record PTP/MOM";
-const String kSelectPTPDate = "Select PTP date";
-const String kSelectFollowUpDate = "Select follow up date";
+//TODO: Remove this string from bloc and repository_impl
+ const String kFailedText = "Something went wrong !...";
 const String kStar = " *";
 const String kTime = "Time";
 const String kAddressNotFound = "This address was not found";
-const String kWrongContactNumber = "Wrong contact no.";
 const String kChooseAddress = "Choose Address";
-const String kChooseContactNumber = "Select one contact number";
 const String kChooseImageSourceNumber = "Select image source";
 const String kChooseNumberContacted = "Choose Number Contacted";
-const String kShowingAllAddressDetails = "Showing all address details";
-const String kAddNewAddress = "Add new address";
 const String kSelectHpa = "Select HPA";
-const String kRecordPtpMom = "Record PTP/MOM";
 const String kHpa = "HPA";
 const String kLineOfBusiness = "Line of business";
 const String kContractType = "Contract type";
@@ -143,14 +136,10 @@ const String kVehicleTooltip =
 const String kAdd = "Add";
 const String kDelete = "Delete";
 
-const String kSelectAContact = "Select one contact number";
-const String kPrimaryContact = "Primary contact no.";
-const String kAlternateContact = "Alternate contact no.";
-
 // Action for launcher
-const String kCallNow = "Call Now";
-const String kSMSNow = "SMS Now";
-const String kWhatsappNow = "Whatsapp Now";
+// const String kCallNow = "Call Now";
+// const String kSMSNow = "SMS Now";
+// const String kWhatsappNow = "Whatsapp Now";
 const String kPhoneCallAction = "tel://";
 
 // PTP/MOM
@@ -362,8 +351,6 @@ const String kLast2MonthsNoMovement = "Last 2 months no movement";
 const String kFrequencyOfPayments = "Frequency of payments";
 const String kLast3MonthsNoMovement = "Last 3 months no movement";
 const String kCcReferred = "CC Referred";
-const String kCollectionDashboard = "Collection Dashboard";
-
 const String kKeyFrequencyOfPayments = "frequencyOfPayments";
 const String kKeyAgeing = "ageing";
 
@@ -428,14 +415,8 @@ const String kDispositionStorageFailure = "Disposition Storage Failure";
 const String kMyListOfAccounts = "My list of accounts";
 const String kFeTracking = "FE Tracking";
 const String kMyCalendar = "My Calender";
-const String kHome = "Home";
-const String kPtpMom = "PTP/MOM";
-const String kPayment = "Payment";
 const String kDeposition = "Deposition";
 const String kAllPayInSlips = "All Pay-In Slips";
-const String kMore = "More";
-const String kNoResultsFoundFor = "No matching record found";
-const String kNoRecordFound = "No record found";
 const String kSelectOneTask = "Select one Task";
 const String kMenuIconLabel = "menuIcon";
 const String kBackButtonLabel = "backButton";
@@ -483,14 +464,10 @@ const String kCustomerName = "Customer name";
 const String kReceiptDate = "Receipt date";
 const String kBranch = "Branch";
 const String kViewAllPayInSlips = "View all Pay-in Slips";
-const String kHelpdesk = "Helpdesk";
 const String kSuccess = "success";
 const String kDepositPayInSlip = "Deposit pay-in slip";
-
 const String kPaymentReciptGeneratedTitle =
     "Payment receipt generated and MOM recorded successfully";
-const String kRaiseATicket = "Raise a ticket";
-
 const String kIssueType1 = "Technical issues";
 const String kIssueType2 = "Collections issues";
 
@@ -543,9 +520,8 @@ const String kEnsureAmountAndSlipIsCorrectInfo =
     "Ensure the pay-in slip amount and acknowledgement slip is Correct";
 const String kAcknowledgementSlipTooltip =
     "Acceptable file formats: .pdf, .jpeg, .png, .tiff. Maximum size per image: 2 MB";
-const String kUtilities = "Utilities";
-const String kUploadDebug = "Upload Debug";
-const String kLogout = "Logout";
+// const String kUploadDebug = "Upload Debug";
+// const String kLogout = "Logout";
 const String kOutboundSynchronizationInProgressMsg =
     "Outbound synchronization is in progress...";
 const String kSelectBranch = "Select Branch";
@@ -638,3 +614,5 @@ const String kAirplaneError =
 const String kNetworkError =
     "Please connect to mobile data to continue using the app";
 const String kSetting = "Setting";
+const String kCallStarted = "STARTED";
+const String kCallCompleted = "COMPLETED";

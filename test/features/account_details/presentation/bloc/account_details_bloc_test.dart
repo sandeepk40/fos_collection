@@ -1,6 +1,10 @@
+import "package:connectivity_plus/connectivity_plus.dart";
 import "package:dls/assets/app_asset.dart";
+import "package:flutter/material.dart";
+import "package:flutter/services.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
+import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/account_details_request_model.dart";
@@ -16,6 +20,8 @@ import "package:fos_collection/features/accounts/account_details/domain/reposito
 import "package:fos_collection/features/accounts/account_details/domain/repositories/payment_history_repository.dart";
 import "package:fos_collection/features/accounts/account_details/domain/repositories/resend_receipt_repository.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/bloc/account_details_bloc.dart";
+import "package:fos_collection/features/accounts/allocated_accounts/allocated_accounts_constants.dart";
+import "package:fos_collection/features/common/account/domain/entities/call_status_entity.dart";
 import "package:fos_collection/features/common/account/domain/repositories/call_status_repository.dart";
 import "package:fos_collection/features/common/account/domain/repositories/online_call_repository.dart";
 import "package:fos_collection/features/common/user/data/datasource/remote/user_info_api.dart";
@@ -29,6 +35,7 @@ import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:realm/realm.dart";
+import "package:permission_handler/permission_handler.dart";
 
 class MockAccountDetailsRepository extends Mock
     implements AccountDetailsRepository {}
@@ -47,7 +54,9 @@ class MockResendReceiptRepository extends Mock
     implements ResendReceiptRepository {}
 
 class MockUserInfoRepository extends Mock implements UserInfoRepository {}
-class MockAllocatedAccountsRepository extends Mock implements AllocatedAccountsRepository {}
+
+class MockAllocatedAccountsRepository extends Mock
+    implements AllocatedAccountsRepository {}
 
 void main() {
   late MockAccountDetailsRepository mockAccountDetailsRepository;
@@ -229,6 +238,67 @@ void main() {
     return entity;
   }
 
+  Set<int> askedPermissions = {};
+  void setupPermissions(Map<int, int> permissions) {
+    MethodChannel("flutter.baseflow.com/permissions/methods")
+        .setMockMethodCallHandler((MethodCall methodCall) async {
+      switch (methodCall.method) {
+        case "requestPermissions":
+          return permissions;
+        case "checkPermissionStatus":
+          int askedPermission = methodCall.arguments;
+          askedPermissions.add(askedPermission);
+          for (MapEntry<int, int> permissionKey in permissions.entries) {
+            if (permissionKey.key == methodCall.arguments) {
+              return permissionKey.value;
+            }
+          }
+          return PermissionStatus.permanentlyDenied.index;
+      }
+    });
+  }
+
+  void setupBluetoothConnection() {
+    MethodChannel("flutter_bluetooth_vt97_printer_plugin")
+        .setMockMethodCallHandler((MethodCall methodCall) async {
+      if (methodCall.method == "openDeviceConnection") {
+        return ""; // set initial values here if desired
+      }
+      if (methodCall.method == "disconnectDevice") {
+        return ""; // set initial values here if desired
+      }
+      return null;
+    });
+  }
+
+  void checkNetwork() {
+    MethodChannel("dev.fluttercommunity.plus/connectivity")
+        .setMockMethodCallHandler((MethodCall methodCall) async {
+      if (methodCall.method == "isConnected") {
+        return true; // set initial values here if desired
+      }
+      return null;
+    });
+
+    MethodChannel("dev.fluttercommunity.plus/NetworkConnectivityInfo")
+        .setMockMethodCallHandler((MethodCall methodCall) async {
+      if (methodCall.method == "isConnected") {
+        return true; // set initial values here if desired
+      }
+      return null;
+    });
+  }
+
+  void launchUri() {
+    MethodChannel("plugins.flutter.io/url_launcher")
+        .setMockMethodCallHandler((MethodCall methodCall) async {
+      if (methodCall.method == "launchUrl") {
+        return true; // set initial values here if desired
+      }
+      return null;
+    });
+  }
+
   setUp(() {
     mockAccountDetailsRepository = MockAccountDetailsRepository();
     mockPaymentHistoryRepository = MockPaymentHistoryRepository();
@@ -237,6 +307,13 @@ void main() {
     mockResendReceiptRepository = MockResendReceiptRepository();
     mockUserInfoRepository = MockUserInfoRepository();
     mockAllocatedAccountsRepository = MockAllocatedAccountsRepository();
+
+    setupPermissions(<int, int>{
+      Permission.bluetooth.value: PermissionStatus.granted.index,
+    });
+    setupBluetoothConnection();
+    checkNetwork();
+    launchUri();
 
     accountDetailsBloc = AccountDetailsBloc(
         accountDetailsRepo: mockAccountDetailsRepository,
@@ -255,7 +332,7 @@ void main() {
     accountDetailsBloc.close();
   });
 
-  /*group("AccountDetailsBloc", () {
+  group("AccountDetailsBloc", () {
     test("Verify when GetAccountDetailsEvent is added", () async {
       when(() => mockAccountDetailsRepository.fetchAccountDetails(
               accountDetailsRequestModel: accountDetailsRequestModel))
@@ -270,8 +347,7 @@ void main() {
           accountDetailsRequestModel: accountDetailsRequestModel));
     });
 
-    test(
-        "emits AccountDetailsCompletedState when GetAccountDetailsEvent is added",
+    test("emits AccountDetailsDataState when GetAccountDetailsEvent is added",
         () async {
       when(() => mockAccountDetailsRepository.fetchAccountDetails(
               accountDetailsRequestModel: accountDetailsRequestModel))
@@ -281,14 +357,17 @@ void main() {
       accountDetailsBloc.add(GetAccountDetailsEvent(
           accountDetailsRequestModel: accountDetailsRequestModel));
       final expectedStates = [
-        AccountDetailsInitialState(),
-        AccountDetailsCompletedState(
+        AccountDetailsDataState(
+          status: AccountDetailStatus.loading,
+        ),
+        AccountDetailsDataState(
+            status: AccountDetailStatus.accountDetailsSuccess,
             accountDetailsEntity: accountDetailsEntity),
       ];
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
     });
 
-    test("emits AccountDetailsFailedState when GetAccountDetailsEvent is added",
+    test("emits AccountDetailsDataState when GetAccountDetailsEvent is added",
         () async {
       when(() => mockAccountDetailsRepository.fetchAccountDetails(
               accountDetailsRequestModel: accountDetailsRequestModel))
@@ -299,14 +378,18 @@ void main() {
       accountDetailsBloc.add(GetAccountDetailsEvent(
           accountDetailsRequestModel: accountDetailsRequestModel));
       final expectedStates = [
-        AccountDetailsInitialState(),
-        const AccountDetailsFailedState(""),
+        AccountDetailsDataState(
+          status: AccountDetailStatus.loading,
+        ),
+        AccountDetailsDataState(
+            errorMessage: "",
+            status: AccountDetailStatus.accountDetailsFailure),
       ];
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
     });
 
     test(
-        "emits AccountDetailsCompletedState when AccountAccordionExpandEvent "
+        "emits AccountDetailsDataState when AccountAccordionExpandEvent "
         " with is Expanded true is added", () async {
       accountDetailsEntity.accordionsEntity![0] =
           accountDetailsEntity.accordionsEntity![0].copyWith(isExpanded: true);
@@ -317,14 +400,15 @@ void main() {
           accordionType: AccAccordionType.borrowerDetails));
 
       final expectedStates = [
-        AccountDetailsCompletedState(
+        AccountDetailsDataState(
+            status: AccountDetailStatus.accountDetailsSuccess,
             accountDetailsEntity: accountDetailsEntity),
       ];
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
     });
 
     test(
-        "emits AccountDetailsCompletedState when AccountAccordionExpandEvent "
+        "emits AccountDetailsDataState when AccountAccordionExpandEvent "
         " with is Expanded false is added", () {
       accountDetailsEntity.accordionsEntity![0] =
           accountDetailsEntity.accordionsEntity![0].copyWith(isExpanded: false);
@@ -334,14 +418,15 @@ void main() {
           accordionIndex: 0,
           accordionType: AccAccordionType.borrowerDetails));
       final expectedStates = [
-        AccountDetailsCompletedState(
+        AccountDetailsDataState(
+            status: AccountDetailStatus.accountDetailsSuccess,
             accountDetailsEntity: accountDetailsEntity),
       ];
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
     });
 
     test(
-        "emits AccountDetailsCompletedState when AccountAccordionExpandEvent "
+        "emits AccountDetailsDataState when AccountAccordionExpandEvent "
         "with is Expanded true and AccAccordionType paymentHistory is added "
         "with fetchPaymentHistory success response", () async {
       accountDetailsEntity.accordionsEntity![5] =
@@ -355,24 +440,25 @@ void main() {
       accountDetailsBloc.accountDetailsEntity?.paymentHistoryEntity = null;
       var paymentHistoryEnty = paymentHistoryEntity.copyWith(isLoading: false);
       UserInfoEntity userInfo = UserInfoEntity(branchCode: "ABH");
-      when(() => mockPaymentHistoryRepository
-              .fetchPaymentHistory(hpaNumber: hpaNo,branchCode: userInfo.branchCode ?? ""))
+      when(() => mockPaymentHistoryRepository.fetchPaymentHistory(
+              hpaNumber: hpaNo, branchCode: userInfo.branchCode ?? ""))
           .thenAnswer((_) => Future.value(
                 Success(paymentHistoryEnty),
               ));
       accountDetailsEntity = accountDetailsEntity.copyWith(
           paymentHistoryEntity: PaymentHistoryEntity(isLoading: true));
       when(() => mockUserInfoRepository.getUserInfo())
-          .thenAnswer((_) => Future.value(UserInfoEntity()));
+          .thenAnswer((_) => Future.value(userInfo));
       final expectedStates = [
-        AccountDetailsCompletedState(
+        AccountDetailsDataState(
+            status: AccountDetailStatus.accountDetailsSuccess,
             accountDetailsEntity: accountDetailsEntity),
       ];
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
     });
 
     test(
-        "emits AccountDetailsCompletedState when AccountAccordionExpandEvent "
+        "emits AccountDetailsDataState when AccountAccordionExpandEvent "
         "with is Expanded true and AccAccordionType paymentHistory is added "
         "with fetchPaymentHistory failure response", () async {
       accountDetailsEntity.accordionsEntity![5] =
@@ -385,28 +471,31 @@ void main() {
           accordionType: AccAccordionType.paymentHistory));
       accountDetailsBloc.accountDetailsEntity?.paymentHistoryEntity = null;
       UserInfoEntity userInfo = UserInfoEntity(branchCode: "ABH");
-      when(() => mockPaymentHistoryRepository
-              .fetchPaymentHistory(hpaNumber: hpaNo,branchCode: userInfo.branchCode ??""))
+      when(() => mockPaymentHistoryRepository.fetchPaymentHistory(
+              hpaNumber: hpaNo, branchCode: userInfo.branchCode ?? ""))
           .thenAnswer((_) => Future.value(
                 Fail(ErrorResponse("", [""])),
               ));
       when(() => mockUserInfoRepository.getUserInfo())
-          .thenAnswer((_) => Future.value(UserInfoEntity()));
+          .thenAnswer((_) => Future.value(userInfo));
       accountDetailsEntity = accountDetailsEntity.copyWith(
           paymentHistoryEntity: PaymentHistoryEntity(isLoading: true));
       var failureEntity = PaymentHistoryEntity(status: kFail);
       var accDetailsEntity =
           accountDetailsEntity.copyWith(paymentHistoryEntity: failureEntity);
       final expectedStates = [
-        AccountDetailsCompletedState(
+        AccountDetailsDataState(
+            status: AccountDetailStatus.accountDetailsSuccess,
             accountDetailsEntity: accountDetailsEntity),
-        AccountDetailsCompletedState(accountDetailsEntity: accDetailsEntity),
+        AccountDetailsDataState(
+            status: AccountDetailStatus.accountDetailsSuccess,
+            accountDetailsEntity: accDetailsEntity),
       ];
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
     });
 
     test(
-        "emits AccountDetailsCompletedState when ResendReceiptEvent is added"
+        "emits AccountDetailsDataState when ResendReceiptEvent is added"
         "with resend receipt success response", () async {
       accountDetailsBloc.accountDetailsEntity = accountDetailsEntity;
       accountDetailsBloc.hpaNumber = hpaNo;
@@ -425,11 +514,10 @@ void main() {
       accountDetailsBloc
           .add(ResendReceiptEvent(paymentHistoryItemEntity: paymentItemEntity));
       final expectedStates = [
-        AccountDetailsCompletedState(
+        AccountDetailsDataState(
             accountDetailsEntity: accountDetailsEntity,
             status: AccountDetailStatus.resendReceiptLoading),
-        AccountDetailsCompletedState(
-            accountDetailsEntity: accountDetailsEntity,
+        AccountDetailsDataState(
             status: AccountDetailStatus.resendReceiptSuccess,
             accountDetailsAlert: AccountDetailsAlert(
                 image: AppAsset.document_success,
@@ -440,8 +528,8 @@ void main() {
     });
 
     test(
-        "emits AccountDetailsCompletedState when ResendReceiptEvent is added"
-        "with resend receipt success response", () async {
+        "emits AccountDetailsDataState when ResendReceiptEvent is added"
+        "with resend receipt ErrorResponse response", () async {
       accountDetailsBloc.accountDetailsEntity = accountDetailsEntity;
       accountDetailsBloc.hpaNumber = hpaNo;
       accountDetailsBloc.customerEmail = "test@testmail.com";
@@ -459,11 +547,10 @@ void main() {
       accountDetailsBloc
           .add(ResendReceiptEvent(paymentHistoryItemEntity: paymentItemEntity));
       final expectedStates = [
-        AccountDetailsCompletedState(
+        AccountDetailsDataState(
             accountDetailsEntity: accountDetailsEntity,
             status: AccountDetailStatus.resendReceiptLoading),
-        AccountDetailsCompletedState(
-            accountDetailsEntity: accountDetailsEntity,
+        AccountDetailsDataState(
             status: AccountDetailStatus.resendReceiptFailure,
             accountDetailsAlert: AccountDetailsAlert(
                 image: AppAsset.document_failed,
@@ -472,5 +559,239 @@ void main() {
       ];
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
     });
-  });*/
+
+    test(
+        "initialize accountDetails when GetInitialAccountDetailsEvent is added",
+        () async {
+      var customerEmail = "";
+      accountDetailsBloc.contactNumberListEntity = [];
+      accountDetailsBloc.customerEmail = "";
+      accountDetailsBloc.add(GetInitialAccountDetailsEvent(
+          listContactNumbers: [], customerEmail: customerEmail));
+      expectLater(accountDetailsBloc.contactNumberListEntity, []);
+      expectLater(accountDetailsBloc.customerEmail, customerEmail);
+    });
+
+    test(
+        "emit ShowBottomSheet when DecideOnlineCall is added"
+        "with single invalid contactNumber show bottomSheet", () {
+      accountDetailsBloc.contactNumberListEntity = [
+        ContactNumberEntity(
+          type: "primaryNumber",
+          phoneNumber: "12334667890",
+          id: 1,
+          isContactNumberValid: true,
+        )
+      ];
+      accountDetailsBloc.add(DecideOnlineCall(
+          borrowerDetailsEntity:
+              accountDetailsBloc.accountDetailsEntity?.borrowerDetailsEntity,
+          contactActionItemType: ContactActionItemType.call));
+      final expectedStates = [
+        AccountDetailsDataState(
+            status: AccountDetailStatus.showBottomSheet,
+            actionType: ContactActionItemType.call,
+            contactNumberListEntity:
+                accountDetailsBloc.contactNumberListEntity),
+        AccountDetailsDataState(
+          status: AccountDetailStatus.accountDetailsSuccess,
+          accountDetailsEntity: AccountDetailsEntity(),
+        ),
+      ];
+      expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit AccountDetailsCompletedState when DecideOnlineCall is added"
+        "with single valid contactNumber do api call", () {
+      accountDetailsBloc.contactNumberListEntity = [
+        ContactNumberEntity(
+          type: "primaryNumber",
+          phoneNumber: "12334667890",
+          id: 1,
+          isContactNumberValid: false,
+        )
+      ];
+      accountDetailsBloc.add(DecideOnlineCall(
+          borrowerDetailsEntity:
+              accountDetailsBloc.accountDetailsEntity?.borrowerDetailsEntity,
+          contactActionItemType: ContactActionItemType.call));
+      final expectedStates = [
+        AccountDetailsDataState(
+          status: AccountDetailStatus.accountDetailsSuccess,
+          accountDetailsEntity: AccountDetailsEntity(),
+        ),
+      ];
+      expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit ShowBottomSheet when DecideOnlineCall is added "
+        "with multiple contactNumbers show bottomSheet", () {
+      accountDetailsBloc.contactNumberListEntity = [
+        ContactNumberEntity(
+          type: "primaryNumber",
+          phoneNumber: "12334667890",
+          id: 1,
+          isContactNumberValid: true,
+        ),
+        ContactNumberEntity(
+          type: "alternateNumber",
+          phoneNumber: "12334667890",
+          id: 2,
+          isContactNumberValid: true,
+        )
+      ];
+      accountDetailsBloc.add(DecideOnlineCall(
+          borrowerDetailsEntity:
+              accountDetailsBloc.accountDetailsEntity?.borrowerDetailsEntity,
+          contactActionItemType: ContactActionItemType.call));
+      final expectedStates = [
+        AccountDetailsDataState(
+            status: AccountDetailStatus.showBottomSheet,
+            actionType: ContactActionItemType.call,
+            contactNumberListEntity:
+                accountDetailsBloc.contactNumberListEntity),
+        AccountDetailsDataState(
+          status: AccountDetailStatus.accountDetailsSuccess,
+          accountDetailsEntity: AccountDetailsEntity(),
+        ),
+      ];
+      expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit NoContactDetailFoundState "
+        "when DecideOnlineCall is added "
+        "with no contactNumbers show bottomSheet", () {
+      accountDetailsBloc.contactNumberListEntity = [];
+      accountDetailsBloc.add(DecideOnlineCall(
+          borrowerDetailsEntity:
+              accountDetailsBloc.accountDetailsEntity?.borrowerDetailsEntity,
+          contactActionItemType: ContactActionItemType.call));
+      final expectedStates = [
+        AccountDetailsDataState(
+            status: AccountDetailStatus.noContactFound,
+            errorMessage: noContactDetailFound),
+        AccountDetailsDataState(
+          status: AccountDetailStatus.accountDetailsSuccess,
+          accountDetailsEntity: AccountDetailsEntity(),
+        ),
+      ];
+      expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit NoContactDetailFoundState "
+        "when noContactDetailsPresent is added "
+        "when requestOnlineCall failure and noAgentNumber", () async {
+      accountDetailsBloc.add(noContactDetailsPresent());
+      final expectedStates = [
+        AccountDetailsDataState(
+            status: AccountDetailStatus.noContactFound,
+            errorMessage: noContactDetailFound),
+        AccountDetailsDataState(
+          status: AccountDetailStatus.accountDetailsSuccess,
+          accountDetailsEntity: AccountDetailsEntity(),
+        ),
+      ];
+      expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit AccountDetailsViewState "
+        "when OnlineCallStatusEvent is added "
+        "when getCallStatus with success", () async {
+      final callerId = "123456";
+      accountDetailsBloc.hasMultipleContactNumbers = true;
+      accountDetailsBloc.contactNumberListEntity = [];
+      when(() => mockCallStatusRepository.getCallStatus(callerId: callerId))
+          .thenAnswer((_) => Future.value(Success(CallStatusEntity(
+              callId: callerId,
+              status: AllocatedAccountsConstants.kCallStarted))));
+      accountDetailsBloc.add(OnlineCallStatusEvent(callerId: callerId));
+      final expectedStates = [
+        AccountDetailsDataState(
+            key: UniqueKey(),
+            callerId: callerId,
+            status: AccountDetailStatus.callInProgress,
+            stateCounter: 1,
+            hasMultipleContactNumbers:
+                accountDetailsBloc.hasMultipleContactNumbers,
+            contactNumberListEntity:
+                accountDetailsBloc.contactNumberListEntity),
+        AccountDetailsDataState(
+          status: AccountDetailStatus.accountDetailsSuccess,
+          accountDetailsEntity: AccountDetailsEntity(),
+        ),
+      ];
+      expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit AccountDetailsViewState "
+        "when OnlineCallStatusEvent is added "
+        "when getCallStatus with success", () async {
+      final callerId = "123456";
+      accountDetailsBloc.hasMultipleContactNumbers = true;
+      accountDetailsBloc.contactNumberListEntity = [];
+      when(() => mockCallStatusRepository.getCallStatus(callerId: callerId))
+          .thenAnswer((_) => Future.value(Success(CallStatusEntity(
+              callId: callerId,
+              status: AllocatedAccountsConstants.kCallCompleted))));
+      accountDetailsBloc.add(OnlineCallStatusEvent(callerId: callerId));
+      final expectedStates = [
+        AccountDetailsDataState(
+            key: UniqueKey(),
+            callerId: callerId,
+            status: AccountDetailStatus.callCompleted,
+            stateCounter: 1,
+            hasMultipleContactNumbers:
+                accountDetailsBloc.hasMultipleContactNumbers,
+            contactNumberListEntity:
+                accountDetailsBloc.contactNumberListEntity),
+        AccountDetailsDataState(
+          status: AccountDetailStatus.accountDetailsSuccess,
+          accountDetailsEntity: AccountDetailsEntity(),
+        ),
+      ];
+      expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit AccountDetailsViewState "
+        "when OnlineCallStatusEvent is added "
+        "when getCallStatus with failure", () async {
+      final callerId = "123456";
+      accountDetailsBloc.hasMultipleContactNumbers = true;
+      accountDetailsBloc.contactNumberListEntity = [];
+      when(() => mockCallStatusRepository.getCallStatus(callerId: callerId))
+          .thenAnswer((_) => Future.value(Fail(ErrorResponse("", []))));
+      accountDetailsBloc.add(OnlineCallStatusEvent(callerId: callerId));
+      final expectedStates = [
+        AccountDetailsDataState(
+            callerId: callerId,
+            status: AccountDetailStatus.callStatusFailure,
+            hasMultipleContactNumbers:
+                accountDetailsBloc.hasMultipleContactNumbers,
+            contactNumberListEntity:
+                accountDetailsBloc.contactNumberListEntity),
+        AccountDetailsDataState(
+          status: AccountDetailStatus.accountDetailsSuccess,
+          accountDetailsEntity: AccountDetailsEntity(),
+        ),
+      ];
+      expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit initiate call network is false "
+        "when OnlineCallClickEvent is added "
+        "when launch dialPad with number", () async {
+      var number = "12345678890";
+      accountDetailsBloc.add(OnlineCallClickEvent(customerNumber: number));
+      final expectedStates = [];
+      expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
+    });
+  });
 }

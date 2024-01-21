@@ -4,7 +4,7 @@ import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:fos_collection/features/common/components/contact_number_list_widget.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/fc_contact_details_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
-import "../../../../common/testable_widget_wrapper.dart";
+import "../../../../../common/testable_widget_wrapper.dart";
 
 void main() {
   var builder;

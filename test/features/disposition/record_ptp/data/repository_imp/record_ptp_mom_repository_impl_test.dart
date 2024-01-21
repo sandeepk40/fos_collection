@@ -7,12 +7,12 @@ import "package:fos_collection/features/disposition/record_ptp/data/datasource/r
 import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_response_model.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/record_ptp_repository_impl.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_entity.dart";
-
 import "package:mocktail/mocktail.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
-import "../../../data_sync/outbound/mock_data/mock_outbound_sync_event.dart";
+import "../../../../data_sync/outbound/mock_data/mock_outbound_sync_event.dart";
+
 
 class MockRecordPtpMomApi extends Mock implements RecordPtpApi {
   MockRecordPtpMomApi(MockDio mockDio);

@@ -88,4 +88,17 @@ class NotificationsRepositoryImpl extends NotificationsRepository {
     DateTime nDaysFromNow = now.subtract(Duration(days: daysBackwardCount));
     return DateTime(nDaysFromNow.year, nDaysFromNow.month, nDaysFromNow.day);
   }
+
+  @override
+  Future<int?> getUnReadNotificationCount() async{
+    bool isNetworkConnected = await networkConnectivityInfo.isConnected();
+    int notificationDays = kNotificationThresholdPeriod;
+    if (!isNetworkConnected) {
+      notificationDays = kNotificationThresholdPeriodOffline;
+    }
+    DateTime fromDateTime = _getNDaysBefore(notificationDays);
+    //TODO - Dinesh FIX IT
+   // return notificationsDbDataSource.getUnReadNotificationCount(fromDateTime);
+    return 2;
+  }
 }

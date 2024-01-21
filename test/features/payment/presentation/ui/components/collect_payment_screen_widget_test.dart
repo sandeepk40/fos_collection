@@ -28,7 +28,6 @@ import "package:fos_collection/features/payment/presentation/ui/components/denom
 import "package:fos_collection/features/payment/presentation/ui/components/transaction_widget.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
-import "package:realm/realm.dart";
 import "../../../../common/testable_widget_wrapper.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../mock_data/mock_collect_payment_remote_data_source.dart";
@@ -184,7 +183,7 @@ void main() {
     await tester.tap(
         find.byKey(ValueKey("addNewDenominationItem"), skipOffstage: false));
     await tester.pumpAndSettle();
-    expect(find.text(kTransactionType), findsWidgets);
+    expect(find.text("Transaction type"), findsWidgets);
   });
 
   testWidgets(

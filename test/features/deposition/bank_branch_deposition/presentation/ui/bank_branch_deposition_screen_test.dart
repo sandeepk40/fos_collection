@@ -1,5 +1,4 @@
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
-import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
@@ -36,7 +35,6 @@ void main() {
   late MockNavigatorObserver mockNavigatorObserver;
   late MockBankBranchDepositionActions mockActions;
   late MockSystemStatusManagerNoData mockSystemStatusManagerNoData;
-  late MockSystemStatusManagerData mockSystemStatusManagerData;
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -48,7 +46,6 @@ void main() {
     mockBankBranchDepositionSuccessApi = MockBankBranchDepositionSuccessApi();
     mockBankBranchDepositionFailureApi = MockBankBranchDepositionFailureApi();
     mockSystemStatusManagerNoData = MockSystemStatusManagerNoData();
-    mockSystemStatusManagerData = MockSystemStatusManagerData();
   });
 
   testWidgets("Bank Branch Deposition Screen - Initial Setup with Go Back Tap",
@@ -327,7 +324,7 @@ void main() {
     expect(find.byType(CustomDialogBoxWidget), findsOneWidget);
 
     // Check ok button from dailog
-    final okButton = find.text(kOk);
+    final okButton = find.text("Ok");
     expect(okButton, findsOneWidget);
 
     // Tap on Ok button from dialog

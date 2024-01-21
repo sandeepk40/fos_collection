@@ -86,7 +86,6 @@ class CloudTelephonyBloc
     } else {
       emit(state.copyWith(
           key: UniqueKey(),
-          message: noContactDetailFound,
           hpaNumber: event.hpaNumber,
           contactNumberListEntity: contactNumberListEntity,
           status: CloudTelephonyStateStatus.noDataFound));
@@ -119,12 +118,11 @@ class CloudTelephonyBloc
       var parsedUrl = Uri.parse(kPhoneCallAction + contactNumber);
       await launchUrl(parsedUrl);
     } else {
-      if ((loggedInUserMobileNumber ?? "8619693261").isNotEmpty) {
-        await _onlineCallClick(contactNumber, "8619693261", emit);
+      if ((loggedInUserMobileNumber ?? "").isNotEmpty) {
+        await _onlineCallClick(contactNumber, loggedInUserMobileNumber!, emit);
       } else {
         emit(state.copyWith(
             key: UniqueKey(),
-            message: noAgentDetailFound,
             status: CloudTelephonyStateStatus.noDataFound));
       }
     }
@@ -139,14 +137,11 @@ class CloudTelephonyBloc
       emit(state.copyWith(
           key: UniqueKey(),
           callId: result.data.callId,
-          message: result.data.message ?? kCallPlaced,
           status: CloudTelephonyStateStatus.callStarted));
       await _getCallStatusApi(result.data.callId, emit);
     } else if (result is Fail) {
       emit(state.copyWith(
-          key: UniqueKey(),
-          message: kFailedText,
-          status: CloudTelephonyStateStatus.callFailure));
+          key: UniqueKey(), status: CloudTelephonyStateStatus.callFailure));
     }
   }
 
@@ -174,7 +169,6 @@ class CloudTelephonyBloc
     } else if (result is Fail) {
       emit(state.copyWith(
           key: UniqueKey(),
-          message: kFailedText,
           status: CloudTelephonyStateStatus.callStatusFailure));
     }
   }

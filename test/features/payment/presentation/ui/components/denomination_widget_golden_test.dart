@@ -1,8 +1,9 @@
-import "package:dls/theme/app_theme.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/payment/domain/entities/denomination_entity.dart";
 import "package:fos_collection/features/payment/presentation/ui/components/denomination_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
+
+import "../../../../common/testable_widget_wrapper.dart";
 
 void main() {
   var builder;
@@ -24,8 +25,7 @@ void main() {
             onAddPressed: (value) { },)
         );
       await tester.pumpWidgetBuilder(builder.build(),
-          wrapper: materialAppWrapper(
-            theme: AppTheme.lightTheme,
+          wrapper: collectionMaterialWidgetWrapper(
           ));
       await screenMatchesGolden(tester, "fc_denomination_component_golden_test");
     },

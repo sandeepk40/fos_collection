@@ -4,6 +4,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 
 import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/constants/app_strings.dart";
+import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../common/ptp_disposition_constants.dart";
 import "../../../../../data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "../../../domain/entities/record_ptp_enums.dart";
@@ -20,7 +21,7 @@ class SubDispositionWidget extends StatelessWidget {
       dropdownItems: _getSubDispositionList(),
       selectedItem:
           state.recordPtpEntity?.selectSubDispositionEntity?.name ?? "",
-      labelText: kSubDisposition,
+      labelText: context.dispositionAndDepositionLocalization.subDispositionText,
       jsonKey: "FC_SubDisposition",
       isEditable: (state.recordPtpEntity?.selectDispositionEntity?.name ==
               kSendPaymentLink)

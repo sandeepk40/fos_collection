@@ -114,7 +114,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                                     .map((element) => element.issueName)
                                     .toList()??[],
                                 selectedItem: state.data?.selectedIssue??"",
-                                labelText: kIssueType,
+                                labelText: context.dispositionAndDepositionLocalization.issueType,
                                 jsonKey: kEmptyString,
                                 isEditable: true,
                                 isMandatory: true,
@@ -136,7 +136,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                                                 .data?.selectedIssuePosition ?? 0].subIssues??[]
                                         : [],
                                 selectedItem: state.data?.selectedSubIssue??"",
-                                labelText: kSubIssueType,
+                                labelText: context.dispositionAndDepositionLocalization.subIssueType,
                                 jsonKey: kEmptyString,
                                 isEditable: true,
                                 isMandatory: true,
@@ -177,9 +177,9 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                               (state.data?.files.length??0) < kMaxFileLength
                                   ? ImageCaptureWidget(
                                       isFileUpload: true,
-                                      title: kAddAttachment,
-                                      toolTiptext: kInsuranceImageToolTip,
-                                      subTitle: kCaptureAdditionalImages,
+                                      title: context.dispositionAndDepositionLocalization.addAttachmentText,
+                                      toolTiptext: context.dispositionAndDepositionLocalization.acceptableTooltipText,
+                                      subTitle: context.collectionCommonLocalization.captureAdditionalImagesText,
                                       onCaptureSuccess: (imageList) {
                                         for (var element in imageList) {
                                           if (element.mimeType == kVideoMime ||
@@ -202,7 +202,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                               ),
                               (state.data?.files.length??0) < kMaxFileLength
                                   ? Text(
-                                      "$kAcceptedFormats $kPdfFormats, $kJPGFormats, $kPNGFormats, $kTiffFormats . Maximum size per image: ${Constants.kSize2} MB",
+                                      context.dispositionAndDepositionLocalization.acknowledgmentImageTooltipText,
                                       style: TextStyle(
                                           fontSize: Constants.kSize8,
                                           color: context.getColor(
@@ -232,7 +232,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                                       // _showSuccessPopUp();
                                     }
                                   : null,
-                              title: kSubmit,
+                              title: context.collectionCommonLocalization.submitText,
                             );
                           },
                         ),
@@ -280,7 +280,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
       builder: (BuildContext context) {
         return DialogBoxWidget(
           image: AppAsset.application_success,
-          title: kTicketRaised,
+          title: context.dispositionAndDepositionLocalization.yourTicketHasBeenRaisedSuccessfullyText,
           subTitle: RichText(
               textAlign: TextAlign.center,
               text: TextSpan(

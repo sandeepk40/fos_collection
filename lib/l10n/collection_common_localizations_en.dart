@@ -102,4 +102,46 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get mobileNo => 'Mobile no.';
+
+  @override
+  String get submitText => 'Submit';
+
+  @override
+  String get amountText => 'Amount';
+
+  @override
+  String get currentlyYouAreInOfflineModeText => 'Currently you are in an Offline Mode.';
+
+  @override
+  String get dataWillBeUploadedWhenYouAreOnlineText => 'Data will be uploaded when you\'re online';
+
+  @override
+  String get locationPermissionPermanentlyDeniedText => 'Location permissions are permanently denied, we cannot request permissions.';
+
+  @override
+  String get agentMobileNumberNotFoundText => 'Agent mobile number is not found. Please check.';
+
+  @override
+  String get noContactDetailFoundMessage => 'No contact details found for this account';
+
+  @override
+  String get backButtonLabelText => 'backButton';
+
+  @override
+  String get captureAdditionalImagesText => 'Capture additional images';
+
+  @override
+  String get notificationText => 'Notifications';
+
+  @override
+  String get settingText => 'Setting';
+
+  @override
+  String get pleaseConnectToMobileDataText => 'Please connect to mobile data to continue using the app';
+
+  @override
+  String get pleaseEnableGPSText => 'Please enable GPS to continue using the app';
+
+  @override
+  String get pleaseEnableAutomaticDateAndTimeText => 'Please enable automatic date and time to continue using the app';
 }

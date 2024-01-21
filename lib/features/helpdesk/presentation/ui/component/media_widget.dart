@@ -6,6 +6,7 @@ import "package:flutter/material.dart";
 import "package:image_picker/image_picker.dart";
 
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/extensions/collection_localization_extension.dart";
 
 class MediaWidget extends StatelessWidget {
   final Function(int, List<XFile>) onDeleted;
@@ -70,7 +71,7 @@ class MediaWidget extends StatelessWidget {
     showDialog(context: context,
         builder: (BuildContext context) {
           return AlertDialog(
-            title: const Text(kDeleteDialog),
+            title:  Text(context.dispositionAndDepositionLocalization.doYouWantToDeleteThisItemText),
             actions: [
               ElevatedButton(
                   onPressed: () {

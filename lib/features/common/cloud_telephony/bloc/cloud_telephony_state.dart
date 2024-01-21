@@ -12,6 +12,7 @@ enum CloudTelephonyStateStatus {
   callStarted,
   callCompleted,
   callStatusFailure,
+  noAgentNumberFound,
   none,
 }
 

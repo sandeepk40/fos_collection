@@ -6,6 +6,7 @@ import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/secure_screen_helper.dart";
 import "../../../../common/soa/component/widget/soa_widget.dart";
 import "../bloc/record_ptp_bloc.dart";
@@ -78,7 +79,7 @@ class ViewSOAScreenState extends State<ViewSOAScreen> {
                     .add(RecordPtpFieldSubmitEvent());
                 Navigator.pop(context);
               },
-              title: kSubmit,
+              title: context.collectionCommonLocalization.submitText,
             ),
           ),
         ],

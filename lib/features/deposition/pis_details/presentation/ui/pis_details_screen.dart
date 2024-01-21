@@ -13,14 +13,11 @@ import "package:flutter_bloc/flutter_bloc.dart";
 
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
-import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
-import "../../../bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
-import "../../../bank_branch_deposition/presentation/ui/bank_branch_deposition_screen.dart";
 import "../../../common/components/deposition_card_widget.dart";
 import "../../../view_pay_in_slip/domain/entities/view_pay_in_slip_entity.dart";
 import "../bloc/pis_details_bloc.dart";
@@ -45,7 +42,7 @@ class PISDetailsScreen extends StatelessWidget {
       resizeToAvoidBottomInset: true,
       appBar: AppBarFullScreenWidget(
         titleWidget: Text(
-          kPayInSlipDetail,
+          context.dispositionAndDepositionLocalization.payInSlipDetailText,
           style: Theme.of(context).textTheme.titleMedium,
         ),
         centerTitle: false,
@@ -105,7 +102,7 @@ class PISDetailsScreen extends StatelessWidget {
                         const SizedBox(height: Constants.kSize4),
                         Row(
                           children: [
-                            Text("$kStatus: ",
+                            Text("${context.dispositionAndDepositionLocalization.statusText}: ",
                                 style: Theme.of(context).textTheme.titleSmall),
                             Text(
                               "${state.pisDetailsEntity?.status?.capitalizeWithLowercase()}",
@@ -126,7 +123,7 @@ class PISDetailsScreen extends StatelessWidget {
                         const SizedBox(height: Constants.kSize4),
                         Row(
                           children: [
-                            Text("$kTotalAmount: ",
+                            Text("${context.dispositionAndDepositionLocalization.totalAmountText}: ",
                                 style: Theme.of(context).textTheme.titleSmall),
                             Text(
                                 "${CommonUtils.formatAmountWithCommas(state.pisDetailsEntity?.totalAmount ?? 0)}",
@@ -136,7 +133,7 @@ class PISDetailsScreen extends StatelessWidget {
                         const SizedBox(height: Constants.kSize4),
                         Row(
                           children: [
-                            Text("$kMode: ",
+                            Text("${context.collectionCommonLocalization.modeText}: ",
                                 style: Theme.of(context).textTheme.titleSmall),
                             Text("${state.pisDetailsEntity?.paymentMode}",
                                 style: Theme.of(context).textTheme.titleSmall),
@@ -150,12 +147,12 @@ class PISDetailsScreen extends StatelessWidget {
                         if (state.pisDetailsEntity?.status?.toLowerCase() !=
                             ViewPayInSlipType.created.name.toLowerCase()) ...[
                           Text(
-                            "$kPlaceOfDeposit",
+                             context.dispositionAndDepositionLocalization.placeOfDepositText,
                             style: Theme.of(context).textTheme.displayMedium,
                           ),
                           const SizedBox(height: Constants.kSize4),
                           Text(
-                            "$kBank: ${state.pisDetailsEntity?.placeOfDeposit}",
+                            "${context.dispositionAndDepositionLocalization.bankText}: ${state.pisDetailsEntity?.placeOfDeposit}",
                             style: Theme.of(context).textTheme.bodyMedium,
                           ),
                           const SizedBox(height: Constants.kSize20),
@@ -185,7 +182,7 @@ class PISDetailsScreen extends StatelessWidget {
                                     child: Row(children: [
                                       RichText(
                                         text: TextSpan(
-                                          text: kAcknowledgmentSlip,
+                                          text: context.dispositionAndDepositionLocalization.acknowledgementSlipText,
                                           style: Theme.of(context)
                                               .textTheme
                                               .labelMedium
@@ -267,7 +264,7 @@ class PISDetailsScreen extends StatelessWidget {
                           ),
                         ],
                         Text(
-                          "$kReceipts (${state.pisDetailsEntity?.receiptDataEntity?.length})",
+                          "${context.dispositionAndDepositionLocalization.receiptsText} (${state.pisDetailsEntity?.receiptDataEntity?.length})",
                           style: Theme.of(context).textTheme.displayMedium,
                         ),
                         const SizedBox(height: Constants.kSize20),
@@ -296,7 +293,7 @@ class PISDetailsScreen extends StatelessWidget {
                   if (state.pisDetailsEntity?.status?.toLowerCase() ==
                       ViewPayInSlipType.created.name.toLowerCase())
                     FilledButtonWidget(
-                      title: kDepositPayInSlip,
+                      title: context.dispositionAndDepositionLocalization.depositPayInSlipText,
                       width: Constants.kSize150,
                       onButtonPress: () {
                         pisDetailsActions?.onDepositPayInSlipTap(

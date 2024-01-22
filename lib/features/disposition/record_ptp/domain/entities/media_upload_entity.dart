@@ -9,4 +9,15 @@ class MediaUploadEntity with EquatableMixin {
 
   @override
   List<Object?> get props => [imageS3key, imageExtension, imageName];
+
+  Map<String, dynamic> toMap() {
+    return {
+      "s3Key": imageS3key,
+      "extension": imageExtension,
+      "name": imageName,
+    };
+  }
 }
+
+
+

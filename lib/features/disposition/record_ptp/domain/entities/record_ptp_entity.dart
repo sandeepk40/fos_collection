@@ -48,11 +48,11 @@ class RecordPtpEntity with EquatableMixin {
     this.selectedProofOfImages = const [],
     this.selectedFIRImages = const [],
     this.selectedDeathCertificateImages = const [],
-    this.uploadedVehicleImages = const [],
-    this.uploadedInsuranceClaimFormImages = const [],
-    this.uploadedFIRImages = const [],
-    this.uploadedProofOfImages = const [],
-    this.uploadedDeathCertificateImages = const [],
+    this.uploadedVehicleImages,
+    this.uploadedInsuranceClaimFormImages,
+    this.uploadedFIRImages,
+    this.uploadedProofOfImages,
+    this.uploadedDeathCertificateImages,
     this.selectedSupervisorVisitStatus,
     this.longitude,
     this.latitude,
@@ -105,11 +105,11 @@ class RecordPtpEntity with EquatableMixin {
   List<XFile> selectedProofOfImages;
   List<XFile> selectedFIRImages;
   List<XFile> selectedDeathCertificateImages;
-  List<MediaUploadEntity> uploadedVehicleImages;
-  List<MediaUploadEntity> uploadedInsuranceClaimFormImages;
-  List<MediaUploadEntity> uploadedProofOfImages;
-  List<MediaUploadEntity> uploadedFIRImages;
-  List<MediaUploadEntity> uploadedDeathCertificateImages;
+  List<MediaUploadEntity>? uploadedVehicleImages;
+  List<MediaUploadEntity>? uploadedInsuranceClaimFormImages;
+  List<MediaUploadEntity>? uploadedProofOfImages;
+  List<MediaUploadEntity>? uploadedFIRImages;
+  List<MediaUploadEntity>? uploadedDeathCertificateImages;
   bool? selectedSupervisorVisitStatus;
   double? longitude;
   double? latitude;
@@ -352,8 +352,7 @@ class RecordPtpEntity with EquatableMixin {
         }
         if (selectedVehicleSeenOption == kYes &&
             selectedVehicleImages.isNotEmpty) {
-          data["vehicleImage"] =
-              CommonUtils.convertImagesToBase64(selectedVehicleImages);
+          data["vehicleImageData"] = uploadedVehicleImages?.map((e) => e.toMap()).toList();
         }
         break;
       case RecordPtpWhichForm.promiseToPayWalkInBranchVisit:
@@ -367,8 +366,7 @@ class RecordPtpEntity with EquatableMixin {
         }
         if (selectedVehicleSeenOption == kYes &&
             selectedVehicleImages.isNotEmpty) {
-          data["vehicleImage"] =
-              CommonUtils.convertImagesToBase64(selectedVehicleImages);
+          data["vehicleImageData"] = uploadedVehicleImages?.map((e) => e.toMap()).toList();
         }
         break;
       case RecordPtpWhichForm.followupVisit:
@@ -386,8 +384,7 @@ class RecordPtpEntity with EquatableMixin {
         }
         if (selectedVehicleSeenOption == kYes &&
             selectedVehicleImages.isNotEmpty) {
-          data["vehicleImage"] =
-              CommonUtils.convertImagesToBase64(selectedVehicleImages);
+          data["vehicleImageData"] = uploadedVehicleImages?.map((e) => e.toMap()).toList();
         }
         break;
       case RecordPtpWhichForm.willNotPayCall:
@@ -402,20 +399,18 @@ class RecordPtpEntity with EquatableMixin {
         if (selectSubDispositionEntity?.name == kInsuranceClaimPending) {
           if (selectedInsuranceClaimFormOption == kYes &&
               selectedInsuranceClaimFormImages.isNotEmpty) {
-            data["insuranceClaimFormImage"] = CommonUtils.convertImagesToBase64(
-                selectedInsuranceClaimFormImages);
+            data["insuranceClaimFormImageData"] = uploadedInsuranceClaimFormImages?.map((e) => e.toMap()).toList();
           }
         }
         if (selectSubDispositionEntity?.name == kVehicleTheftStolen) {
           if (selectedHaveSeenFIROption == kYes &&
               selectedFIRImages.isNotEmpty) {
-            data["fir"] = CommonUtils.convertImagesToBase64(selectedFIRImages);
+            data["firData"] = uploadedFIRImages?.map((e) => e.toMap()).toList();
           }
         }
         if (selectedVehicleSeenOption == kYes &&
             selectedVehicleImages.isNotEmpty) {
-          data["vehicleImage"] =
-              CommonUtils.convertImagesToBase64(selectedVehicleImages);
+          data["vehicleImageData"] = uploadedVehicleImages?.map((e) => e.toMap()).toList();
         }
         if (selectedVehicleSeenOption == kYes) {
           data["vehicleIsWith"] = selectVehicleWithEntity?.name ?? "";
@@ -424,8 +419,7 @@ class RecordPtpEntity with EquatableMixin {
       case RecordPtpWhichForm.canNotPayCall:
         if (selectSubDispositionEntity?.name == kCustomerExpired) {
           if (selectedDeathCertificateImages.isNotEmpty) {
-            data["deathCertificateImage"] = CommonUtils.convertImagesToBase64(
-                selectedDeathCertificateImages);
+            data["deathCertificateImageData"] = uploadedDeathCertificateImages?.map((e) => e.toMap()).toList();
           }
         }
         break;
@@ -439,26 +433,23 @@ class RecordPtpEntity with EquatableMixin {
         if (selectSubDispositionEntity?.name == kInsuranceClaimPending) {
           if (selectedInsuranceClaimFormOption == kYes &&
               selectedInsuranceClaimFormImages.isNotEmpty) {
-            data["insuranceClaimFormImage"] = CommonUtils.convertImagesToBase64(
-                selectedInsuranceClaimFormImages);
+            data["insuranceClaimFormImageData"] = uploadedInsuranceClaimFormImages?.map((e) => e.toMap()).toList();
           }
         }
         if (selectSubDispositionEntity?.name == kVehicleTheftStolen) {
           if (selectedHaveSeenFIROption == kYes &&
               selectedFIRImages.isNotEmpty) {
-            data["fir"] = CommonUtils.convertImagesToBase64(selectedFIRImages);
+            data["firData"] = uploadedFIRImages?.map((e) => e.toMap()).toList();
           }
         }
         if (selectSubDispositionEntity?.name == kCustomerExpired) {
           if (selectedDeathCertificateImages.isNotEmpty) {
-            data["deathCertificateImage"] = CommonUtils.convertImagesToBase64(
-                selectedDeathCertificateImages);
+            data["deathCertificateImageData"] = uploadedDeathCertificateImages?.map((e) => e.toMap()).toList();
           }
         }
         if (selectedVehicleSeenOption == kYes &&
             selectedVehicleImages.isNotEmpty) {
-          data["vehicleImage"] =
-              CommonUtils.convertImagesToBase64(selectedVehicleImages);
+          data["vehicleImageData"] = uploadedVehicleImages?.map((e) => e.toMap()).toList();
         }
         if (selectedVehicleSeenOption == kYes) {
           data["vehicleIsWith"] = selectVehicleWithEntity?.name ?? "";
@@ -475,15 +466,14 @@ class RecordPtpEntity with EquatableMixin {
           if (selectProofOfVisitEntity?.name == kOther) {
             data["mentionText"] = mentionText ?? "";
           }
-          data["imageProof"] =
-              CommonUtils.convertImagesToBase64(selectedProofOfImages);
+          data["imageProofData"] =
+              uploadedProofOfImages?.map((e) => e.toMap()).toList();
           data["isVehicleSeen"] =
               selectedVehicleSeenOption == kYes ? true : false;
           if (selectedVehicleSeenOption == kYes) {
             data["vehicleIsWith"] = selectVehicleWithEntity?.name ?? "";
             if (selectedVehicleImages.isNotEmpty) {
-              data["vehicleImage"] =
-                  CommonUtils.convertImagesToBase64(selectedVehicleImages);
+              data["vehicleImageData"] = uploadedVehicleImages?.map((e) => e.toMap()).toList();
             }
           }
         }
@@ -496,8 +486,7 @@ class RecordPtpEntity with EquatableMixin {
           if (selectedVehicleSeenOption == kYes) {
             data["vehicleIsWith"] = selectVehicleWithEntity?.name ?? "";
             if (selectedVehicleImages.isNotEmpty) {
-              data["vehicleImage"] =
-                  CommonUtils.convertImagesToBase64(selectedVehicleImages);
+              data["vehicleImageData"] = uploadedVehicleImages?.map((e) => e.toMap()).toList();
             }
           }
         }
@@ -511,8 +500,7 @@ class RecordPtpEntity with EquatableMixin {
         if (selectedVehicleSeenOption == kYes) {
           data["vehicleIsWith"] = selectVehicleWithEntity?.name ?? "";
           if (selectedVehicleImages.isNotEmpty) {
-            data["vehicleImage"] =
-                CommonUtils.convertImagesToBase64(selectedVehicleImages);
+            data["vehicleImageData"] = uploadedVehicleImages?.map((e) => e.toMap()).toList();
           }
         }
         break;
@@ -525,8 +513,7 @@ class RecordPtpEntity with EquatableMixin {
         if (selectedVehicleSeenOption == kYes) {
           data["vehicleIsWith"] = selectVehicleWithEntity?.name ?? "";
           if (selectedVehicleImages.isNotEmpty) {
-            data["vehicleImage"] =
-                CommonUtils.convertImagesToBase64(selectedVehicleImages);
+            data["vehicleImageData"] = uploadedVehicleImages?.map((e) => e.toMap()).toList();
           }
         }
         break;
@@ -537,8 +524,7 @@ class RecordPtpEntity with EquatableMixin {
         if (selectedVehicleSeenOption == kYes) {
           data["vehicleIsWith"] = selectVehicleWithEntity?.name ?? "";
           if (selectedVehicleImages.isNotEmpty) {
-            data["vehicleImage"] =
-                CommonUtils.convertImagesToBase64(selectedVehicleImages);
+            data["vehicleImageData"] = uploadedVehicleImages?.map((e) => e.toMap()).toList();
           }
         }
         List<Map<String, dynamic>> listTransactionDetails = [];

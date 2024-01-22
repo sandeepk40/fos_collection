@@ -37,7 +37,7 @@ abstract class RecordPtpApi {
   });
 
   @POST("document/uploadfiletos3")
-  Future<HttpResponse<MediaUploadResponseModel>> getUploadMediaFiles({
+  Future<HttpResponse<MediaUploadResponseModel>> uploadMediaFilesToS3({
     @Body() required Map<String, dynamic> requestValues,
   });
 }

@@ -34,36 +34,35 @@ class BottomSheetDropDownWidget extends StatelessWidget {
             ),
             child: InputDecorator(
               decoration: InputDecoration(
-                  label: helperText.isNotEmpty
-                      ? Container(
-                          color: context.getColor(AppColor.primary_white),
-                          child: Padding(
-                            padding: EdgeInsets.only(
-                                left: Constants.kPadding4,
-                                right: Constants.kPadding4),
-                            child: _LabelText(
-                                text: helperText ?? "",
-                                isRequired: isMandatoryField),
-                          ),
-                        )
-                      : IgnorePointer(),
-                  constraints: BoxConstraints(minHeight: Constants.height56),
-                  fillColor: context.getColor(AppColor.primary_white),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius:
-                        BorderRadius.circular(Constants.kBorderRadius4),
-                    borderSide: BorderSide(
-                      color: hasError
-                          ? context.getColor(AppColor.dark_error_red)
-                          : context.getColor(AppColor.primary_dark_grey),
-                    ),
+                label: helperText.isNotEmpty
+                    ? Container(
+                        color: context.getColor(AppColor.primary_white),
+                        child: Padding(
+                          padding: EdgeInsets.only(
+                              left: Constants.kPadding4,
+                              right: Constants.kPadding4),
+                          child: _LabelText(
+                              text: helperText ?? "",
+                              isRequired: isMandatoryField),
+                        ),
+                      )
+                    : IgnorePointer(),
+                constraints: BoxConstraints(minHeight: Constants.height56),
+                fillColor: context.getColor(AppColor.primary_white),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(Constants.kBorderRadius4),
+                  borderSide: BorderSide(
+                    color: hasError
+                        ? context.getColor(AppColor.dark_error_red)
+                        : context.getColor(AppColor.primary_dark_grey),
                   ),
-                  suffixIcon: Icon(
-                    FOSIcons.drop_down_down_arrow,
-                    size: Constants.kSize24,
-                    color: context.getColor(AppColor.primary_dark_grey),
-                    //  ),
-                  )),
+                ),
+                suffixIcon: Icon(
+                  FOSIcons.drop_down_down_arrow,
+                  size: Constants.kSize24,
+                  color: context.getColor(AppColor.primary_dark_grey),
+                ),
+              ),
               child: (valueText?.isNotEmpty ?? false)
                   ? Text(valueText ?? "",
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(

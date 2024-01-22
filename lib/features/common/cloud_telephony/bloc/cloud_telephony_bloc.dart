@@ -119,7 +119,7 @@ class CloudTelephonyBloc
       await launchUrl(parsedUrl);
     } else {
       if ((loggedInUserMobileNumber ?? "").isNotEmpty) {
-        await _onlineCallClick(contactNumber, loggedInUserMobileNumber!, emit);
+        await _onlineCallClick(contactNumber,loggedInUserMobileNumber! , emit);
       } else {
         emit(state.copyWith(
             key: UniqueKey(),

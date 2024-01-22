@@ -97,8 +97,6 @@ class NotificationsRepositoryImpl extends NotificationsRepository {
       notificationDays = kNotificationThresholdPeriodOffline;
     }
     DateTime fromDateTime = _getNDaysBefore(notificationDays);
-    //TODO - Dinesh FIX IT
-   // return notificationsDbDataSource.getUnReadNotificationCount(fromDateTime);
-    return 2;
+    return notificationsDbDataSource.getUnReadNotificationCount(fromDateTime);
   }
 }

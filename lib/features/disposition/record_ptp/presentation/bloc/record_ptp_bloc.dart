@@ -639,15 +639,21 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   }
 
   Future<void> updateInvalidContactStatusToDB() async {
-    int? primaryBorrowerId = recordPtpMomEntity.selectedPhoneIndex != -1
-        ? (recordPtpMomEntity.allocatedAccountEntity
-            ?.contactNumberList?[recordPtpMomEntity.selectedPhoneIndex!].id)
-        : 0;
-    bool status = await allocatedAccountsRepository.updateAllocatedAccounts(
-        hpaNumber:
-            recordPtpMomEntity.allocatedAccountEntity?.loanAccountNumber ?? "",
-        primaryBorrowerId: primaryBorrowerId,
-        invalidContactNumberStatus: true);
+    ContactNumberEntity? contactNumberList =
+        recordPtpMomEntity.selectedPhoneIndex != -1
+            ? (recordPtpMomEntity.allocatedAccountEntity
+                ?.contactNumberList?[recordPtpMomEntity.selectedPhoneIndex!])
+            : null;
+    if (contactNumberList != null) {
+      if (contactNumberList.isContactNumberValid == false) {
+        await allocatedAccountsRepository.updateAllocatedAccounts(
+            hpaNumber:
+                recordPtpMomEntity.allocatedAccountEntity?.loanAccountNumber ??
+                    "",
+            contactNumberId: contactNumberList.id,
+            invalidContactNumberStatus: true);
+      }
+    }
   }
 
   void handleRecordPtpSuccess(Emitter<RecordPtpDataState> emit,

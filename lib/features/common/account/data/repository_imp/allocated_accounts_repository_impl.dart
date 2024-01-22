@@ -261,11 +261,11 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
   @override
   Future<bool> updateAllocatedAccounts(
       {required String hpaNumber,
-      int? primaryBorrowerId,
+      int? contactNumberId,
       bool? invalidContactNumberStatus}) async {
     return _dbSource.updateAllocatedAccounts(
         hpaNumber: hpaNumber,
-        primaryBorrowerId: primaryBorrowerId,
+        contactNumberId: contactNumberId,
         invalidContactNumberStatus: invalidContactNumberStatus);
   }
 }

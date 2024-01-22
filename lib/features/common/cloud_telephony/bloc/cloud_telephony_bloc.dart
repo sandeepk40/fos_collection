@@ -119,8 +119,8 @@ class CloudTelephonyBloc
       var parsedUrl = Uri.parse(kPhoneCallAction + contactNumber);
       await launchUrl(parsedUrl);
     } else {
-      if ((loggedInUserMobileNumber ?? "8619693261").isNotEmpty) {
-        await _onlineCallClick(contactNumber, "8619693261", emit);
+      if ((loggedInUserMobileNumber ?? "").isNotEmpty) {
+        await _onlineCallClick(contactNumber,loggedInUserMobileNumber! , emit);
       } else {
         emit(state.copyWith(
             key: UniqueKey(),

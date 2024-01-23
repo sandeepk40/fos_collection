@@ -144,4 +144,37 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get pleaseEnableAutomaticDateAndTimeText => 'Please enable automatic date and time to continue using the app';
+
+  @override
+  String get performance => 'Performance';
+
+  @override
+  String get collectEfficiency => 'Collection efficiency';
+
+  @override
+  String get cdEfficiency => 'CD efficiency';
+
+  @override
+  String get forwardFlow => 'Forward flow';
+
+  @override
+  String get thirtyPlusSixMOB => '30+6 MOB';
+
+  @override
+  String get ageing1FF => 'Ageing 1 FF';
+
+  @override
+  String get pnPaCountResolution => 'PNPA count resolution';
+
+  @override
+  String get nilODToLiveCases => 'Nil OD to Live cases';
+
+  @override
+  String get incentiveThisMonth => 'Incentive this month';
+
+  @override
+  String get collected => 'Collected';
+
+  @override
+  String get bdBooked => 'BD Booked';
 }

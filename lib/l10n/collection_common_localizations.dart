@@ -372,6 +372,72 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'Please enable automatic date and time to continue using the app'**
   String get pleaseEnableAutomaticDateAndTimeText;
+
+  /// No description provided for @performance.
+  ///
+  /// In en, this message translates to:
+  /// **'Performance'**
+  String get performance;
+
+  /// No description provided for @collectEfficiency.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection efficiency'**
+  String get collectEfficiency;
+
+  /// No description provided for @cdEfficiency.
+  ///
+  /// In en, this message translates to:
+  /// **'CD efficiency'**
+  String get cdEfficiency;
+
+  /// No description provided for @forwardFlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Forward flow'**
+  String get forwardFlow;
+
+  /// No description provided for @thirtyPlusSixMOB.
+  ///
+  /// In en, this message translates to:
+  /// **'30+6 MOB'**
+  String get thirtyPlusSixMOB;
+
+  /// No description provided for @ageing1FF.
+  ///
+  /// In en, this message translates to:
+  /// **'Ageing 1 FF'**
+  String get ageing1FF;
+
+  /// No description provided for @pnPaCountResolution.
+  ///
+  /// In en, this message translates to:
+  /// **'PNPA count resolution'**
+  String get pnPaCountResolution;
+
+  /// No description provided for @nilODToLiveCases.
+  ///
+  /// In en, this message translates to:
+  /// **'Nil OD to Live cases'**
+  String get nilODToLiveCases;
+
+  /// No description provided for @incentiveThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Incentive this month'**
+  String get incentiveThisMonth;
+
+  /// No description provided for @collected.
+  ///
+  /// In en, this message translates to:
+  /// **'Collected'**
+  String get collected;
+
+  /// No description provided for @bdBooked.
+  ///
+  /// In en, this message translates to:
+  /// **'BD Booked'**
+  String get bdBooked;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

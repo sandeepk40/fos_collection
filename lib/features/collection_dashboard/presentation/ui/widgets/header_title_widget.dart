@@ -1,34 +1,36 @@
 import "package:dls/assets/constants.dart";
-import "package:dls/colors/app_colors.dart";
-import 'package:flutter/material.dart';
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
+import "package:flutter/material.dart";
 
-class HeaderTitleWidget extends StatefulWidget {
-  const HeaderTitleWidget({super.key});
+class HeaderTitleWidget extends StatelessWidget {
+  final String title;
+  final IconData iconData;
 
-  @override
-  State<HeaderTitleWidget> createState() => _HeaderTitleWidgetState();
-}
+  const HeaderTitleWidget(
+      {super.key, required this.title, required this.iconData});
 
-class _HeaderTitleWidgetState extends State<HeaderTitleWidget> {
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
         Icon(
-          Icons.add_chart_outlined,
-          size: 14,
+          iconData,
+          color: context.getColor(AppColor.primary_black),
+          size: Constants.kSize14,
         ),
-        const SizedBox(width: 8.0),
         Expanded(
-          child: Text(
-            'My tasks',
-            style: TextStyle(fontSize: Constants.kSize14, fontWeight: FontWeight.bold, color: AppColors.primaryDarkGrey),
+          child: Padding(
+            padding: const EdgeInsets.only(left: Constants.kPadding8),
+            child: Text(
+              title,
+              style: TextStyle(
+                  fontSize: Constants.kSize14,
+                  fontWeight: FontWeight.w600,
+                  color: context.getColor(AppColor.primary_black)),
+            ),
           ),
         ),
-        // const ImageIcon(
-        //   AssetImage(AppAssetImageName.rightArrowGray),
-        //   size: 14,
-        // ),
       ],
     );
   }

@@ -1,4 +1,5 @@
 import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/features/accounts/account_details/data/datasource/remote/payment_history_api.dart";
 import "package:fos_collection/features/data_sync/inbound/data/models/allocated_account_offline_resp.dart";
 import "package:fos_collection/features/data_sync/inbound/data/repository_impl/allocated_accountsync_repository_impl.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/allocated_account_offline_entity.dart";
@@ -10,6 +11,8 @@ import "package:network/repository/models/result.dart";
 class MockAllocatedAccountSyncApi extends Mock
     implements AllocatedAccountSyncApi {}
 
+class MockPaymentHistoryApi extends Mock implements PaymentHistoryApi {}
+
 class MockAllocatedAccountSyncDBSource extends Mock
     implements AllocatedAccountSyncDBSource {}
 
@@ -17,11 +20,17 @@ void main() {
   late AllocatedAccountSyncRepositoryImpl repositoryImpl;
   late MockAllocatedAccountSyncApi mockApi;
   late MockAllocatedAccountSyncDBSource mockDBSource;
+  late MockPaymentHistoryApi mockPaymentHistoryApi;
 
   setUp(() {
     mockApi = MockAllocatedAccountSyncApi();
     mockDBSource = MockAllocatedAccountSyncDBSource();
-    repositoryImpl = AllocatedAccountSyncRepositoryImpl(mockApi, mockDBSource);
+    mockPaymentHistoryApi = MockPaymentHistoryApi();
+    repositoryImpl = AllocatedAccountSyncRepositoryImpl(
+      mockApi,
+      mockPaymentHistoryApi,
+      mockDBSource,
+    );
   });
 
   test("fetchAllocatedAccountsForOffline, success case", () async {

@@ -95,7 +95,7 @@ class PaymentHistoryRepositoryImpl extends PaymentHistoryRepository {
     if (paymentHistoryData.isNotEmpty) {
       return PaymentHistoryEntity(
         lastReceiptIssuedMobileNo: paymentHistoryData
-            .first.paymentHistoryDataDB?.paymentHistory?.first.mobileNo,
+            .first.paymentHistoryDataDB?.paymentHistory.first.mobileNo,
         currentNACHMandateStatus:
             paymentHistoryData.first.nachActive ?? false ? kActive : kInActive,
         payments: paymentHistoryData.first.paymentHistoryDataDB?.paymentHistory

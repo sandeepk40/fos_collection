@@ -138,8 +138,7 @@ void main() {
       var callStartedState = cloudTelephonyBloc.state.copyWith(
           status: CloudTelephonyStateStatus.callStarted,
           key: ValueKey(0),
-          callId: callerId,
-          message: kCallPlaced);
+          callId: callerId);
       var callInProgressState = cloudTelephonyBloc.state.copyWith(
           key: ValueKey(1),
           callId: callerId,
@@ -188,7 +187,6 @@ void main() {
       final expectedStates = [
         CloudTelephonyDataState(
             key: ValueKey(0),
-            message: noAgentDetailFound,
             status: CloudTelephonyStateStatus.noDataFound),
       ];
       expectLater(cloudTelephonyBloc.stream, emitsInOrder(expectedStates));
@@ -203,7 +201,6 @@ void main() {
       final expectedStates = [
         CloudTelephonyDataState(
             key: ValueKey(0),
-            message: noContactDetailFound,
             status: CloudTelephonyStateStatus.noDataFound),
       ];
       expectLater(cloudTelephonyBloc.stream, emitsInOrder(expectedStates));
@@ -258,7 +255,7 @@ void main() {
           status: CloudTelephonyStateStatus.callStarted,
           key: ValueKey(0),
           callId: callerId,
-          message: kCallPlaced);
+        );
       var callInProgressState = cloudTelephonyBloc.state.copyWith(
           key: ValueKey(1),
           callId: callerId,
@@ -296,7 +293,7 @@ void main() {
       var callFailedState = cloudTelephonyBloc.state.copyWith(
           key: ValueKey(0),
           status: CloudTelephonyStateStatus.callFailure,
-          message: kFailedText);
+         );
 
       final expectedStates = [
         callFunctionLoadingState,
@@ -319,7 +316,6 @@ void main() {
       final expectedStates = [
         CloudTelephonyDataState(
             key: ValueKey(0),
-            message: noAgentDetailFound,
             status: CloudTelephonyStateStatus.noDataFound),
       ];
       expectLater(cloudTelephonyBloc.stream, emitsInOrder(expectedStates));

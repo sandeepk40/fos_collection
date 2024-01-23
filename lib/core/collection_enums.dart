@@ -45,6 +45,8 @@ enum PTPMoMFields {
 
 enum DepositionChipFilterType { cash, dD, cheque }
 
+enum PtpMomHistoryFilterType { ptpHistory, allMom}
+
 enum ViewPayInSlipType {
   all,
   created,

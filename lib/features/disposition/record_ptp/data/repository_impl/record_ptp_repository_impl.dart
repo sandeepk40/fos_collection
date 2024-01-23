@@ -139,12 +139,8 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
-      if (kDebugMode) {
-        print("API call Started: ${DateTime.now()}");
-      }
-      var responseModel =  await _recordPtpMomApi.uploadMediaFilesToS3(
+      var responseModel = await _recordPtpMomApi.uploadMediaFilesToS3(
           requestValues: requestBody);
-
       MediaUploadResponseModel mediaUploadResponseModel = responseModel.data;
       switch (checkResponseStatus(
           mediaUploadResponseModel.status?.toLowerCase() ?? "")) {
@@ -269,136 +265,43 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
   }
 
   Future<void> _uploadMediaToS3(RecordPtpEntity recordPtpMomEntity) async {
-    RecordPtpWhichForm? whichCase = recordPtpMomEntity.whichFormCase();
-    switch (whichCase) {
-      case RecordPtpWhichForm.promiseToPayVisit:
-      case RecordPtpWhichForm.promiseToPayWalkInBranchVisit:
-      case RecordPtpWhichForm.followupVisit:
-      case RecordPtpWhichForm.paymentDoneByCustomerVisit:
-      case RecordPtpWhichForm.sendPaymentLinkVisit:
-      case RecordPtpWhichForm.collectPaymentVisit:
-        if (recordPtpMomEntity.selectedVehicleSeenOption == kYes &&
-            recordPtpMomEntity.selectedVehicleImages.isNotEmpty) {
-          var uploadedMediaList =  await _uploadMediaFiles(recordPtpMomEntity.selectedVehicleImages);
-          recordPtpMomEntity.uploadedVehicleImages = uploadedMediaList;
-        }
-        break;
-      case RecordPtpWhichForm.willNotPayVisit:
-        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
-            kInsuranceClaimPending) {
-          if (recordPtpMomEntity.selectedInsuranceClaimFormOption == kYes &&
-              recordPtpMomEntity.selectedInsuranceClaimFormImages.isNotEmpty) {
-            var uploadedMediaList =  await _uploadMediaFiles(recordPtpMomEntity.selectedInsuranceClaimFormImages);
-            recordPtpMomEntity.uploadedInsuranceClaimFormImages = uploadedMediaList;
-          }
-        }
-        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
-            kVehicleTheftStolen) {
-          if (recordPtpMomEntity.selectedHaveSeenFIROption == kYes &&
-              recordPtpMomEntity.selectedFIRImages.isNotEmpty) {
-            var uploadedMediaList =  await _uploadMediaFiles(recordPtpMomEntity.selectedFIRImages);
-            recordPtpMomEntity.uploadedFIRImages = uploadedMediaList;
-          }
-        }
-        if (recordPtpMomEntity.selectedVehicleSeenOption == kYes &&
-            recordPtpMomEntity.selectedVehicleImages.isNotEmpty) {
-          var uploadedMediaList =  await _uploadMediaFiles(recordPtpMomEntity.selectedVehicleImages);
-          recordPtpMomEntity.uploadedVehicleImages = uploadedMediaList;
-        }
-        break;
-      case RecordPtpWhichForm.canNotPayCall:
-        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
-            kCustomerExpired) {
-          if (recordPtpMomEntity.selectedDeathCertificateImages.isNotEmpty) {
-            var uploadedMediaList =  await _uploadMediaFiles(recordPtpMomEntity.selectedDeathCertificateImages);
-            recordPtpMomEntity.uploadedDeathCertificateImages = uploadedMediaList;
-          }
-        }
-        break;
-      case RecordPtpWhichForm.canNotPayVisit:
-        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
-            kInsuranceClaimPending) {
-          if (recordPtpMomEntity.selectedInsuranceClaimFormOption == kYes &&
-              recordPtpMomEntity.selectedInsuranceClaimFormImages.isNotEmpty) {
-            var uploadedMediaList =  await _uploadMediaFiles(recordPtpMomEntity.selectedInsuranceClaimFormImages);
-            recordPtpMomEntity.uploadedInsuranceClaimFormImages = uploadedMediaList;
-          }
-        }
-        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
-            kVehicleTheftStolen) {
-          if (recordPtpMomEntity.selectedHaveSeenFIROption == kYes &&
-              recordPtpMomEntity.selectedFIRImages.isNotEmpty) {
-            var uploadedMediaList =  await _uploadMediaFiles(recordPtpMomEntity.selectedFIRImages);
-            recordPtpMomEntity.uploadedFIRImages = uploadedMediaList;
-          }
-        }
-        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
-            kCustomerExpired) {
-          if (recordPtpMomEntity.selectedDeathCertificateImages.isNotEmpty) {
-            var uploadedMediaList =  await _uploadMediaFiles(recordPtpMomEntity.selectedDeathCertificateImages);
-            recordPtpMomEntity.uploadedDeathCertificateImages = uploadedMediaList;
-          }
-        }
-        if (recordPtpMomEntity.selectedVehicleSeenOption == kYes &&
-            recordPtpMomEntity.selectedVehicleImages.isNotEmpty) {
-          var uploadedMediaList =  await _uploadMediaFiles(recordPtpMomEntity.selectedVehicleImages);
-          recordPtpMomEntity.uploadedVehicleImages = uploadedMediaList;
-        }
-
-        break;
-      case RecordPtpWhichForm.customerNonContactableVisit:
-        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
-            kDoorLocked) {
-          var uploadedMediaList =  await _uploadMediaFiles(recordPtpMomEntity.selectedProofOfImages);
-          recordPtpMomEntity.uploadedProofOfImages = uploadedMediaList;
-          if (recordPtpMomEntity.selectedVehicleImages.isNotEmpty) {
-            var uploadedMediaList =  await _uploadMediaFiles(recordPtpMomEntity.selectedVehicleImages);
-            recordPtpMomEntity.uploadedVehicleImages = uploadedMediaList;
-          }
-        }
-        if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
-            kCustomerNotAvailableAddress ||
-            recordPtpMomEntity.selectSubDispositionEntity?.name ==
-                kCustomerOutOFStation ||
-            recordPtpMomEntity.selectSubDispositionEntity?.name ==
-                kCustomerNotTrackableAndVehicleTraceable) {
-          if (recordPtpMomEntity.selectedVehicleImages.isNotEmpty) {
-            var uploadedMediaList =  await _uploadMediaFiles(recordPtpMomEntity.selectedVehicleImages);
-            recordPtpMomEntity.uploadedVehicleImages = uploadedMediaList;
-          }
-        }
-        break;
-      default:
-        break;
+    List<UploadMediaS3Model> mediaFilesList =
+        recordPtpMomEntity.getMediaFiles();
+    List<Future<Map<UploadMediaType, List<MediaUploadEntity>>>>
+        typeofMediaFiles = [];
+    for (var mediaFiles in mediaFilesList) {
+      typeofMediaFiles.add(_uploadMediaFiles(
+          imagesList: mediaFiles.mediaFilesList,
+          mediaType: mediaFiles.uploadMediaType));
     }
+    await Future.wait([...typeofMediaFiles]).then((results) {
+      for (var result in results) {
+        recordPtpMomEntity.setMediaFilesToEntity(result);
+      }
+    });
   }
 
-  String _getFileExtension(String fileName) {
-    return ".${fileName.split('.').last}";
-  }
-
-  Future<List<MediaUploadEntity>> _uploadMediaFiles(List<XFile> imagesList) async {
+  Future<Map<UploadMediaType, List<MediaUploadEntity>>> _uploadMediaFiles(
+      {required List<XFile> imagesList,
+      required UploadMediaType mediaType}) async {
     List<MediaUploadEntity> uploadedMediaEntity = [];
     List<Future<Result<MediaUploadEntity>>> uploadMedia = [];
     for (var image in imagesList) {
       String base64Url = CommonUtils.getImageToBase64(image);
-      String? fileType = _getFileExtension(image.path);
+      String? fileType = CommonUtils.getFileExtension(image.path);
       String fileName = image.name;
       uploadMedia.add(getMediaUploadDetails(
           mediaUploadRequestEntity: MediaUploadRequestEntity(
               name: fileName, content: base64Url, extension: fileType)));
     }
 
-    await Future.wait([...uploadMedia]).then((results) => results.forEach((result) {
-      if (result is Success<MediaUploadEntity>) {
-        if (kDebugMode) {
-          print("+++++++++: ${result.data}");
-          print("+++++++++: ${DateTime.now()}");
-        }
-        uploadedMediaEntity.add(result.data);
-      }
-    }));
+    await Future.wait([...uploadMedia])
+        .then((results) => results.forEach((result) {
+              if (result is Success<MediaUploadEntity>) {
+                uploadedMediaEntity.add(result.data);
+              }
+            }));
 
-    return uploadedMediaEntity;
+    return {mediaType: uploadedMediaEntity};
   }
 }

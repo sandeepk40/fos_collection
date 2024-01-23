@@ -124,6 +124,11 @@ class CommonUtils {
         .replaceAll(".00", "");
   }
 
+  static String getFileExtension(String fileName) {
+    return "${fileName.split('.').last}";
+  }
+
+
   static PTPMoMFields getPtpMomFieldNames(String name) {
     switch (name) {
       case kAmount:

@@ -352,7 +352,8 @@ class RecordPtpEntity with EquatableMixin {
         }
         if (selectedVehicleSeenOption == kYes &&
             selectedVehicleImages.isNotEmpty) {
-          data["vehicleImageData"] = uploadedVehicleImages?.map((e) => e.toMap()).toList();
+          data["vehicleImageData"] =
+              uploadedVehicleImages?.map((e) => e.toMap()).toList() ?? [];
         }
         break;
       case RecordPtpWhichForm.promiseToPayWalkInBranchVisit:
@@ -366,7 +367,8 @@ class RecordPtpEntity with EquatableMixin {
         }
         if (selectedVehicleSeenOption == kYes &&
             selectedVehicleImages.isNotEmpty) {
-          data["vehicleImageData"] = uploadedVehicleImages?.map((e) => e.toMap()).toList();
+          data["vehicleImageData"] =
+              uploadedVehicleImages?.map((e) => e.toMap()).toList() ?? [];
         }
         break;
       case RecordPtpWhichForm.followupVisit:
@@ -384,7 +386,8 @@ class RecordPtpEntity with EquatableMixin {
         }
         if (selectedVehicleSeenOption == kYes &&
             selectedVehicleImages.isNotEmpty) {
-          data["vehicleImageData"] = uploadedVehicleImages?.map((e) => e.toMap()).toList();
+          data["vehicleImageData"] =
+              uploadedVehicleImages?.map((e) => e.toMap()).toList() ?? [];
         }
         break;
       case RecordPtpWhichForm.willNotPayCall:
@@ -399,18 +402,22 @@ class RecordPtpEntity with EquatableMixin {
         if (selectSubDispositionEntity?.name == kInsuranceClaimPending) {
           if (selectedInsuranceClaimFormOption == kYes &&
               selectedInsuranceClaimFormImages.isNotEmpty) {
-            data["insuranceClaimFormImageData"] = uploadedInsuranceClaimFormImages?.map((e) => e.toMap()).toList();
+            data["insuranceClaimFormImageData"] =
+                uploadedInsuranceClaimFormImages
+                    ?.map((e) => e.toMap())
+                    .toList() ?? [];
           }
         }
         if (selectSubDispositionEntity?.name == kVehicleTheftStolen) {
           if (selectedHaveSeenFIROption == kYes &&
               selectedFIRImages.isNotEmpty) {
-            data["firData"] = uploadedFIRImages?.map((e) => e.toMap()).toList();
+            data["firData"] = uploadedFIRImages?.map((e) => e.toMap()).toList() ?? [];
           }
         }
         if (selectedVehicleSeenOption == kYes &&
             selectedVehicleImages.isNotEmpty) {
-          data["vehicleImageData"] = uploadedVehicleImages?.map((e) => e.toMap()).toList();
+          data["vehicleImageData"] =
+              uploadedVehicleImages?.map((e) => e.toMap()).toList() ?? [];
         }
         if (selectedVehicleSeenOption == kYes) {
           data["vehicleIsWith"] = selectVehicleWithEntity?.name ?? "";
@@ -419,7 +426,8 @@ class RecordPtpEntity with EquatableMixin {
       case RecordPtpWhichForm.canNotPayCall:
         if (selectSubDispositionEntity?.name == kCustomerExpired) {
           if (selectedDeathCertificateImages.isNotEmpty) {
-            data["deathCertificateImageData"] = uploadedDeathCertificateImages?.map((e) => e.toMap()).toList();
+            data["deathCertificateImageData"] =
+                uploadedDeathCertificateImages?.map((e) => e.toMap()).toList() ?? [];
           }
         }
         break;
@@ -433,23 +441,28 @@ class RecordPtpEntity with EquatableMixin {
         if (selectSubDispositionEntity?.name == kInsuranceClaimPending) {
           if (selectedInsuranceClaimFormOption == kYes &&
               selectedInsuranceClaimFormImages.isNotEmpty) {
-            data["insuranceClaimFormImageData"] = uploadedInsuranceClaimFormImages?.map((e) => e.toMap()).toList();
+            data["insuranceClaimFormImageData"] =
+                uploadedInsuranceClaimFormImages
+                    ?.map((e) => e.toMap())
+                    .toList() ?? [];
           }
         }
         if (selectSubDispositionEntity?.name == kVehicleTheftStolen) {
           if (selectedHaveSeenFIROption == kYes &&
               selectedFIRImages.isNotEmpty) {
-            data["firData"] = uploadedFIRImages?.map((e) => e.toMap()).toList();
+            data["firData"] = uploadedFIRImages?.map((e) => e.toMap()).toList() ?? [];
           }
         }
         if (selectSubDispositionEntity?.name == kCustomerExpired) {
           if (selectedDeathCertificateImages.isNotEmpty) {
-            data["deathCertificateImageData"] = uploadedDeathCertificateImages?.map((e) => e.toMap()).toList();
+            data["deathCertificateImageData"] =
+                uploadedDeathCertificateImages?.map((e) => e.toMap()).toList() ?? [];
           }
         }
         if (selectedVehicleSeenOption == kYes &&
             selectedVehicleImages.isNotEmpty) {
-          data["vehicleImageData"] = uploadedVehicleImages?.map((e) => e.toMap()).toList();
+          data["vehicleImageData"] =
+              uploadedVehicleImages?.map((e) => e.toMap()).toList() ?? [];
         }
         if (selectedVehicleSeenOption == kYes) {
           data["vehicleIsWith"] = selectVehicleWithEntity?.name ?? "";
@@ -467,13 +480,14 @@ class RecordPtpEntity with EquatableMixin {
             data["mentionText"] = mentionText ?? "";
           }
           data["imageProofData"] =
-              uploadedProofOfImages?.map((e) => e.toMap()).toList();
+              uploadedProofOfImages?.map((e) => e.toMap()).toList() ?? [];
           data["isVehicleSeen"] =
               selectedVehicleSeenOption == kYes ? true : false;
           if (selectedVehicleSeenOption == kYes) {
             data["vehicleIsWith"] = selectVehicleWithEntity?.name ?? "";
             if (selectedVehicleImages.isNotEmpty) {
-              data["vehicleImageData"] = uploadedVehicleImages?.map((e) => e.toMap()).toList();
+              data["vehicleImageData"] =
+                  uploadedVehicleImages?.map((e) => e.toMap()).toList() ?? [];
             }
           }
         }
@@ -486,7 +500,8 @@ class RecordPtpEntity with EquatableMixin {
           if (selectedVehicleSeenOption == kYes) {
             data["vehicleIsWith"] = selectVehicleWithEntity?.name ?? "";
             if (selectedVehicleImages.isNotEmpty) {
-              data["vehicleImageData"] = uploadedVehicleImages?.map((e) => e.toMap()).toList();
+              data["vehicleImageData"] =
+                  uploadedVehicleImages?.map((e) => e.toMap()).toList() ?? [];
             }
           }
         }
@@ -500,7 +515,8 @@ class RecordPtpEntity with EquatableMixin {
         if (selectedVehicleSeenOption == kYes) {
           data["vehicleIsWith"] = selectVehicleWithEntity?.name ?? "";
           if (selectedVehicleImages.isNotEmpty) {
-            data["vehicleImageData"] = uploadedVehicleImages?.map((e) => e.toMap()).toList();
+            data["vehicleImageData"] =
+                uploadedVehicleImages?.map((e) => e.toMap()).toList() ?? [];
           }
         }
         break;
@@ -513,7 +529,8 @@ class RecordPtpEntity with EquatableMixin {
         if (selectedVehicleSeenOption == kYes) {
           data["vehicleIsWith"] = selectVehicleWithEntity?.name ?? "";
           if (selectedVehicleImages.isNotEmpty) {
-            data["vehicleImageData"] = uploadedVehicleImages?.map((e) => e.toMap()).toList();
+            data["vehicleImageData"] =
+                uploadedVehicleImages?.map((e) => e.toMap()).toList() ?? [];
           }
         }
         break;
@@ -524,7 +541,8 @@ class RecordPtpEntity with EquatableMixin {
         if (selectedVehicleSeenOption == kYes) {
           data["vehicleIsWith"] = selectVehicleWithEntity?.name ?? "";
           if (selectedVehicleImages.isNotEmpty) {
-            data["vehicleImageData"] = uploadedVehicleImages?.map((e) => e.toMap()).toList();
+            data["vehicleImageData"] =
+                uploadedVehicleImages?.map((e) => e.toMap()).toList() ?? [];
           }
         }
         List<Map<String, dynamic>> listTransactionDetails = [];
@@ -546,4 +564,147 @@ class RecordPtpEntity with EquatableMixin {
     }
     return data;
   }
+
+  List<UploadMediaS3Model> getMediaFiles() {
+    List<UploadMediaS3Model> uploadFiles = [];
+    RecordPtpWhichForm? whichCase = whichFormCase();
+    switch (whichCase) {
+      case RecordPtpWhichForm.promiseToPayVisit:
+      case RecordPtpWhichForm.promiseToPayWalkInBranchVisit:
+      case RecordPtpWhichForm.followupVisit:
+      case RecordPtpWhichForm.paymentDoneByCustomerVisit:
+      case RecordPtpWhichForm.sendPaymentLinkVisit:
+      case RecordPtpWhichForm.collectPaymentVisit:
+        if (selectedVehicleSeenOption == kYes &&
+            selectedVehicleImages.isNotEmpty) {
+          uploadFiles.add(UploadMediaS3Model(
+              mediaFilesList: selectedVehicleImages,
+              uploadMediaType: UploadMediaType.vehicleImage));
+        }
+        break;
+      case RecordPtpWhichForm.willNotPayVisit:
+        if (selectSubDispositionEntity?.name == kInsuranceClaimPending) {
+          if (selectedInsuranceClaimFormOption == kYes &&
+              selectedInsuranceClaimFormImages.isNotEmpty) {
+            uploadFiles.add(UploadMediaS3Model(
+                mediaFilesList: selectedInsuranceClaimFormImages,
+                uploadMediaType: UploadMediaType.insuranceClaimImage));
+          }
+        }
+        if (selectSubDispositionEntity?.name == kVehicleTheftStolen) {
+          if (selectedHaveSeenFIROption == kYes &&
+              selectedFIRImages.isNotEmpty) {
+            uploadFiles.add(UploadMediaS3Model(
+                mediaFilesList: selectedFIRImages,
+                uploadMediaType: UploadMediaType.firImage));
+          }
+        }
+        if (selectedVehicleSeenOption == kYes &&
+            selectedVehicleImages.isNotEmpty) {
+          uploadFiles.add(UploadMediaS3Model(
+              mediaFilesList: selectedVehicleImages,
+              uploadMediaType: UploadMediaType.vehicleImage));
+        }
+        break;
+      case RecordPtpWhichForm.canNotPayCall:
+        if (selectSubDispositionEntity?.name == kCustomerExpired) {
+          if (selectedDeathCertificateImages.isNotEmpty) {
+            uploadFiles.add(UploadMediaS3Model(
+                mediaFilesList: selectedDeathCertificateImages,
+                uploadMediaType: UploadMediaType.deathCertificateImage));
+          }
+        }
+        break;
+      case RecordPtpWhichForm.canNotPayVisit:
+        if (selectSubDispositionEntity?.name == kInsuranceClaimPending) {
+          if (selectedInsuranceClaimFormOption == kYes &&
+              selectedInsuranceClaimFormImages.isNotEmpty) {
+            uploadFiles.add(UploadMediaS3Model(
+                mediaFilesList: selectedInsuranceClaimFormImages,
+                uploadMediaType: UploadMediaType.insuranceClaimImage));
+          }
+        }
+        if (selectSubDispositionEntity?.name == kVehicleTheftStolen) {
+          if (selectedHaveSeenFIROption == kYes &&
+              selectedFIRImages.isNotEmpty) {
+            uploadFiles.add(UploadMediaS3Model(
+                mediaFilesList: selectedFIRImages,
+                uploadMediaType: UploadMediaType.firImage));
+          }
+        }
+        if (selectSubDispositionEntity?.name == kCustomerExpired) {
+          if (selectedDeathCertificateImages.isNotEmpty) {
+            uploadFiles.add(UploadMediaS3Model(
+                mediaFilesList: selectedDeathCertificateImages,
+                uploadMediaType: UploadMediaType.deathCertificateImage));
+          }
+        }
+        if (selectedVehicleSeenOption == kYes &&
+            selectedVehicleImages.isNotEmpty) {
+          uploadFiles.add(UploadMediaS3Model(
+              mediaFilesList: selectedVehicleImages,
+              uploadMediaType: UploadMediaType.vehicleImage));
+        }
+
+        break;
+      case RecordPtpWhichForm.customerNonContactableVisit:
+        if (selectSubDispositionEntity?.name == kDoorLocked) {
+          uploadFiles.add(UploadMediaS3Model(
+              mediaFilesList: selectedProofOfImages,
+              uploadMediaType: UploadMediaType.proofOfImage));
+          if (selectedVehicleImages.isNotEmpty) {
+            uploadFiles.add(UploadMediaS3Model(
+                mediaFilesList: selectedVehicleImages,
+                uploadMediaType: UploadMediaType.vehicleImage));
+          }
+        }
+        if (selectSubDispositionEntity?.name == kCustomerNotAvailableAddress ||
+            selectSubDispositionEntity?.name == kCustomerOutOFStation ||
+            selectSubDispositionEntity?.name ==
+                kCustomerNotTrackableAndVehicleTraceable) {
+          if (selectedVehicleImages.isNotEmpty) {
+            uploadFiles.add(UploadMediaS3Model(
+                mediaFilesList: selectedVehicleImages,
+                uploadMediaType: UploadMediaType.vehicleImage));
+          }
+        }
+        break;
+      default:
+        break;
+    }
+    return uploadFiles;
+  }
+
+  void setMediaFilesToEntity(
+      Map<UploadMediaType, List<MediaUploadEntity>> mediaFiles) {
+    for (var element in mediaFiles.entries) {
+      switch (element.key) {
+        case UploadMediaType.vehicleImage:
+          uploadedVehicleImages = element.value;
+          break;
+        case UploadMediaType.insuranceClaimImage:
+          uploadedInsuranceClaimFormImages = element.value;
+          break;
+        case UploadMediaType.proofOfImage:
+          uploadedProofOfImages = element.value;
+          break;
+        case UploadMediaType.firImage:
+          uploadedFIRImages = element.value;
+          break;
+        case UploadMediaType.deathCertificateImage:
+          uploadedDeathCertificateImages = element.value;
+          break;
+        default:
+          break;
+      }
+    }
+  }
+}
+
+class UploadMediaS3Model {
+  final UploadMediaType uploadMediaType;
+  final List<XFile> mediaFilesList;
+
+  UploadMediaS3Model(
+      {required this.uploadMediaType, required this.mediaFilesList});
 }

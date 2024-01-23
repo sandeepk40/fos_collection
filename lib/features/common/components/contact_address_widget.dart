@@ -1,7 +1,6 @@
 import "package:dls/assets/constants.dart";
 import "package:flutter/material.dart";
-
-import "../../../core/components/custom_dropdown_widget.dart";
+import "../../../core/components/bottom_sheet_dropdown_widget.dart";
 import "../../../core/extensions/collection_localization_extension.dart";
 import "../account/domain/entities/contact_address_entity.dart";
 import "contact_address_list_widget.dart";
@@ -18,16 +17,17 @@ class ContactAddressWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return  CustomDropDownWidget(
-        labelText: (contactAddressText?.isNotEmpty ?? false) ? context.collectionCommonLocalization.chooseAddressText: "",
-          valueText: contactAddressText,
-        hintText: context.collectionCommonLocalization.chooseAddressText,
-        isMandatoryField: true,
-        openBottomSheet: () {
-          _showBottomSheetAddress(context, addressEntity);
-        },
-      );
-
+    return BottomSheetDropDownWidget(
+      helperText: (contactAddressText?.isNotEmpty ?? false)
+          ? context.collectionCommonLocalization.chooseAddressText
+          : "",
+      valueText: contactAddressText,
+      hintText: context.collectionCommonLocalization.chooseAddressText,
+      isMandatoryField: true,
+      openBottomSheet: () {
+        _showBottomSheetAddress(context, addressEntity);
+      },
+    );
   }
 
   void _showBottomSheetAddress(

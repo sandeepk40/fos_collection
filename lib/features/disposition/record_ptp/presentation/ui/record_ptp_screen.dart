@@ -136,8 +136,8 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
               barrierDismissible: true,
               builder: (context) {
                 return CustomDialogBoxWidget(
-                  title: kDepositRestrictMsg,
-                  primaryButtonTitle: kDepositNow,
+                  title: context.dispositionAndDepositionLocalization.pleaseCompleteDepositionToProceedText,
+                  primaryButtonTitle: context.dispositionAndDepositionLocalization.depositNowText,
                   image: AppAsset.document_failed,
                   isCloseButtonVisible: true,
                   onCloseButtonClick: () {
@@ -199,7 +199,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                           ?.loanAccountNumber ??
                                       "",
                                   isDisableSearch: true,
-                                  label: kHpa,
+                                  label: context.collectionCommonLocalization.hpaText,
                                   isOutLinedSearchBox: true,
                                 ),
                                 if (state.recordPtpEntity
@@ -212,7 +212,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                       key: ValueKey("k_ModeOfContactWidget"),
                                       isEnabled: state.recordPtpEntity
                                           ?.isModeOfContactEnable,
-                                      title: kModeOfContact,
+                                      title:  context.dispositionAndDepositionLocalization.modeOfContactText,
                                       isMandatory: true,
                                       titleTextStyle: AppFonts.georamaRegular14,
                                       radioOptions:
@@ -343,7 +343,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                     }
                                   }
                                 : null,
-                            title: buttonTitle ?? "",
+                            title: buttonTitle,
                           );
                         },
                       ),
@@ -413,11 +413,11 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
       builder: (BuildContext context) {
         return CustomDialogBoxWidget(
           key: ValueKey("k_DialogBoxWidget_OnBackPress"),
-          title: kAlert,
+          title: context.dispositionAndDepositionLocalization.alertText,
           subTitle: RichText(
             textAlign: TextAlign.center,
             text: TextSpan(
-                text: kUnsavedInfoWantToGoBack,
+                text: context.dispositionAndDepositionLocalization.youHaveUnsavedInformationText,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     fontSize: Constants.kSize14,
                     color: context.getColor(AppColor.primary_black))),

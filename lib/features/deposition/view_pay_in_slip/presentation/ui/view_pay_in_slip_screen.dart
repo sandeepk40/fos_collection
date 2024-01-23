@@ -11,7 +11,6 @@ import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
 import "../../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../../core/constants/app_constants.dart";
-import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
@@ -36,7 +35,7 @@ class ViewPayInSlipScreen extends StatelessWidget {
       backgroundColor: context.getColor(AppColor.primary_background_white),
       appBar: AppBarFullScreenWidget(
         titleWidget: Text(
-          kAllPayInSlips,
+          context.dispositionAndDepositionLocalization.allPayInSlipsText,
           style: Theme.of(context).textTheme.titleMedium,
         ),
         centerTitle: false,

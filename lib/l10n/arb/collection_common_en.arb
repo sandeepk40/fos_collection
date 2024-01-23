@@ -31,5 +31,20 @@
  "searchFieldHintTextText": "Search using HPA & Vehicle no.",
  "allocatedAccountSearchResultText1Text": "results",
  "allocatedAccountSearchResultText2Text": "found for",
- "mobileNo": "Mobile no."
+ "mobileNo": "Mobile no.",
+ "submitText": "Submit",
+ "amountText":"Amount",
+ "currentlyYouAreInOfflineModeText":"Currently you are in an Offline Mode.",
+ "dataWillBeUploadedWhenYouAreOnlineText": "Data will be uploaded when you're online",
+ "locationPermissionPermanentlyDeniedText":  "Location permissions are permanently denied, we cannot request permissions.",
+ "agentMobileNumberNotFoundText":  "Agent mobile number is not found. Please check.",
+ "noContactDetailFoundMessage": "No contact details found for this account",
+ "backButtonLabelText": "backButton",
+ "captureAdditionalImagesText":"Capture additional images",
+ "notificationText" : "Notifications",
+ "settingText" : "Setting",
+ "pleaseConnectToMobileDataText" : "Please connect to mobile data to continue using the app",
+ "pleaseEnableGPSText" : "Please enable GPS to continue using the app",
+ "pleaseEnableAutomaticDateAndTimeText" : "Please enable automatic date and time to continue using the app"
+
 }

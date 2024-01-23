@@ -55,7 +55,7 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
   }
 
   Future<void> _fetchUserNotification() async {
-    final Result result = await  repository.fetchStoredUserNotification();;
+    final Result result = await  repository.fetchStoredUserNotification();
     if (result is Success<List<NotificationEntity>>) {
       notificationList = result.data;
     } else {

@@ -1,0 +1,71 @@
+import "package:flutter/foundation.dart";
+import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/features/deposition/bank_branch_deposition/data/repository_imp/bank_branch_deposition_repository_impl.dart";
+import "package:fos_collection/features/deposition/bank_branch_deposition/presentation/bloc/bank_branch_deposition_bloc.dart";
+import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/record_ptp_repository_impl.dart";
+import "package:fos_collection/features/disposition/record_ptp/presentation/bloc/payment_link_bloc.dart";
+import "package:fos_collection/features/disposition/record_ptp/presentation/bloc/payment_link_event.dart";
+import "package:fos_mobile_common/fos_mobile_common.dart";
+import "package:mocktail/mocktail.dart";
+
+class MockSystemStatusManager extends Mock implements SystemStatusManagerImpl {}
+
+class MockRecordPtpRepository extends Mock
+    implements RecordPtpMomRepositoryImpl {}
+
+void main() {
+  late PaymentLinkBloc paymentLinkBloc;
+  late MockSystemStatusManager mockSystemStatusManager;
+  late MockRecordPtpRepository mockRecordPtpRepository;
+
+  setUp(() => {
+        mockSystemStatusManager = MockSystemStatusManager(),
+        mockRecordPtpRepository = MockRecordPtpRepository(),
+        paymentLinkBloc = PaymentLinkBloc(
+            recordPtpMomRepository: mockRecordPtpRepository,
+            systemStatusManager: mockSystemStatusManager)
+      });
+
+  group("payment_link_bloc testcase", () {
+    test("should emit state with permission check if restrictions are denied",
+        () async {
+      // Arrange
+      when(() => mockSystemStatusManager.requestAllRestrictions())
+          .thenAnswer((_) => Future.value());
+      when(() =>
+              mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
+          .thenAnswer((_) => [
+                RestrictionType.network,
+                RestrictionType.airplane,
+                RestrictionType.gps,
+                RestrictionType.autoTimeZone
+              ]);
+      // Act
+      paymentLinkBloc.add(PaymentLinkSubmitEvent());
+      await untilCalled(() => mockSystemStatusManager.requestAllRestrictions());
+      await untilCalled(() =>
+          mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions());
+      var capturedState = paymentLinkBloc.state.copyWith(restriction: [
+        RestrictionType.network,
+        RestrictionType.airplane,
+        RestrictionType.gps,
+        RestrictionType.autoTimeZone
+      ], key: UniqueKey());
+      // Assert
+      verifyInOrder([
+        () => mockSystemStatusManager.requestAllRestrictions(),
+        () => mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions(),
+      ]);
+      expect(capturedState.restriction, isNotEmpty);
+      expect(capturedState.key, isA<UniqueKey>());
+      expect(mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions(),
+          contains(RestrictionType.network));
+      expect(mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions(),
+          contains(RestrictionType.airplane));
+      expect(mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions(),
+          contains(RestrictionType.gps));
+      expect(mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions(),
+          contains(RestrictionType.autoTimeZone));
+    });
+  });
+}

@@ -6,7 +6,7 @@ import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 
 import "../../../../../../core/constants/app_colors.dart";
-import "../../../../../../core/constants/app_strings.dart";
+import "../../../../../../core/extensions/collection_localization_extension.dart";
 
 
 class FcCaptureOptionsWidget extends StatelessWidget {
@@ -31,7 +31,7 @@ class FcCaptureOptionsWidget extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        kChooseImageSourceNumber,
+                        context.dispositionAndDepositionLocalization.selectImageSourceText,
                         style: AppFonts.georamaSemiBold16,
                       ),
                     ],

@@ -11,7 +11,7 @@ import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";
 
 import "../../../../core/constants/app_constants.dart";
-import "../../../../core/constants/app_strings.dart";
+import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
 import "../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
 import "../../../widgets/offline_widget.dart";
@@ -47,7 +47,7 @@ class NotificationListingScreenViewState
       backgroundColor: context.getColor(AppColor.primary_background_white),
       appBar: AppBarFullScreenWidget(
         titleWidget: Text(
-          kNotification,
+          context.collectionCommonLocalization.notificationText,
           style: Theme.of(context).textTheme.titleMedium,
         ),
         centerTitle: false,

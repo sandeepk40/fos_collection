@@ -7,6 +7,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 
 import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../../core/constants/app_strings.dart";
+import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../domain/entities/record_ptp_enums.dart";
 import "../../bloc/record_ptp_bloc.dart";
 import "mode_of_contact_widget.dart";
@@ -33,7 +34,7 @@ class HaveYouSeenVehicleWidget extends StatelessWidget {
           height: Constants.kPadding30,
         ),
         ModeOfContactWidget(
-          title: kVehicleSeenTitle,
+          title: context.dispositionAndDepositionLocalization.haveYouSeenTheVehicleText,
           titleTextStyle: AppFonts.georamaRegular14,
           isMandatory: true,
           radioOptions: [kYes, kNo],

@@ -6,4 +6,8 @@ abstract class AllocatedAccountsRepository {
   Future<Result<AllocatedAccountDataEntity>> fetchAllocatedAccounts(
       AllocatedAccountsReqEntity? accountListingReqModel);
   AllocatedAccountEntity? fetchAccountForSelectedHPA(String? hpaNumber);
+  Future<void> updateAllocatedAccounts(
+      {required String hpaNumber,
+      int? contactNumberId,
+      bool? invalidContactNumberStatus});
 }

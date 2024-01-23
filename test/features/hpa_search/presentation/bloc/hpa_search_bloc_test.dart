@@ -14,6 +14,7 @@ import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
+import "../../../allocated_accounts/data/datasource/remote/local/allocated_accounts_db_datasource_test.dart";
 import "../../../allocated_accounts/mock_data/mock_allocated_accounts_remote_data_source.dart";
 
 class MockHpaSearchRepository extends Mock implements HpaSearchRepository {}
@@ -36,21 +37,24 @@ void main() {
   late MockAllocatedAccountSuccessApi mockAllocatedAccountSuccessApi;
   late MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource;
   late MockAllocatedAccountsRepository mockAllocatedAccountsRepository;
+  late MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource;
   setUp(() => {
         mockAllocatedAccountSuccessApi = MockAllocatedAccountSuccessApi(),
         mockAllocatedAccountsDbSource = MockAllocatedAccountsDbSource(),
         mockHpaSearchRepository = MockHpaSearchRepository(),
         mockAllocatedAccountsRepository = MockAllocatedAccountsRepository(),
+        mockAllocatedAccountSyncDBSource = MockAllocatedAccountSyncDBSource(),
         accountsRepositoryImpl = AllocatedAccountsRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfo(),
             allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            dbSource: mockAllocatedAccountSyncDBSource,
             accountListingDbDataSource: mockAllocatedAccountsDbSource),
         hpaSearchBloc = HpaSearchBloc(
             allocatedAccountsRepository: mockAllocatedAccountsRepository)
       });
 
-  List<AllocatedAccountEntity> getAllocatedAccounts(){
-    return [AllocatedAccountEntity(),AllocatedAccountEntity()];
+  List<AllocatedAccountEntity> getAllocatedAccounts() {
+    return [AllocatedAccountEntity(), AllocatedAccountEntity()];
   }
 
   group("HpaSearchBloc", () {
@@ -80,10 +84,10 @@ void main() {
       // Act
       hpaSearchBloc.add(HpaNumberSearchEvent());
       await untilCalled(
-              () => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()));
+          () => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()));
       // Assert
       verify(
-              () => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()));
+          () => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()));
     });
 
     test("Emit Error States Verify when _onApplyFilterDataUpdateEvent is added",

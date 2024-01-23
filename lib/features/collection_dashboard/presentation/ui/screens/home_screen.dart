@@ -88,7 +88,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
           },
           onlineVisibility: true,
           isOnline: state.isNetworkStatus,
-          userLoggedInName: _getUserFirstName(state.userInfoEntity?.name ?? loggedInUserName ?? ""),
+          userLoggedInName: loggedInUserName ?? state.userInfoEntity?.name  ?? "",
           hasBellIcon: true,
           notificationCount: state.notificationCount??0,
           toggleVisibility:

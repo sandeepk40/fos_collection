@@ -1,5 +1,6 @@
 import "dart:async";
 import "dart:convert";
+import "dart:ffi";
 import "dart:io";
 import "dart:typed_data";
 import "package:flutter/material.dart";
@@ -445,11 +446,16 @@ class CommonUtils {
     }
   }
 
+  static double convertAmount(String amount) {
+    return (double.parse(amount.substring(2).replaceAll(",", "")));
+  }
+
   static double computeTotalOverDueAmount(RecordPtpEntity? recordPtpEntity) {
     try {
-      return (recordPtpEntity?.allocatedAccountEntity?.currentDemand ?? 0) +
-          (recordPtpEntity?.allocatedAccountEntity?.totalOverdue ?? 0) +
+      return convertAmount(
+              recordPtpEntity?.allocatedAccountEntity?.amount ?? "0") +
           (recordPtpEntity?.allocatedAccountEntity?.aic ?? 0) +
+          (recordPtpEntity?.allocatedAccountEntity?.currentDemand ?? 0) +
           (recordPtpEntity?.allocatedAccountEntity?.legalCharges ?? 0) +
           (recordPtpEntity?.allocatedAccountEntity?.chequeReturnCharges ?? 0) +
           (recordPtpEntity?.allocatedAccountEntity?.vehicleReleaseCharges ??

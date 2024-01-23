@@ -181,12 +181,6 @@ abstract class DispositionAndDepositionLocalizations {
   /// **'Capture Additional Vehicle images'**
   String get captureAdditionalVehicleImagesText;
 
-  /// No description provided for @captureAdditionalImagesText.
-  ///
-  /// In en, this message translates to:
-  /// **'Capture additional images'**
-  String get captureAdditionalImagesText;
-
   /// No description provided for @youCanUploadMax4ImagesText.
   ///
   /// In en, this message translates to:
@@ -216,6 +210,576 @@ abstract class DispositionAndDepositionLocalizations {
   /// In en, this message translates to:
   /// **'Select follow up date'**
   String get selectFollowUpDateText;
+
+  /// No description provided for @bankBranchDepositionTitleText.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank/Branch Deposition'**
+  String get bankBranchDepositionTitleText;
+
+  /// No description provided for @payInSlipNumberText.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay-In slip no.'**
+  String get payInSlipNumberText;
+
+  /// No description provided for @payInSlipAmountText.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay-In slip amount.'**
+  String get payInSlipAmountText;
+
+  /// No description provided for @totalNumberOfReceiptsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Total no. of receipts'**
+  String get totalNumberOfReceiptsText;
+
+  /// No description provided for @placeOfDepositText.
+  ///
+  /// In en, this message translates to:
+  /// **'Place of Deposit'**
+  String get placeOfDepositText;
+
+  /// No description provided for @bankAccountText.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank account'**
+  String get bankAccountText;
+
+  /// No description provided for @branchText.
+  ///
+  /// In en, this message translates to:
+  /// **'Branch'**
+  String get branchText;
+
+  /// No description provided for @selectBranchText.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Branch'**
+  String get selectBranchText;
+
+  /// No description provided for @acknowledgementSlipText.
+  ///
+  /// In en, this message translates to:
+  /// **'Acknowledgment slip'**
+  String get acknowledgementSlipText;
+
+  /// No description provided for @acknowledgmentImageTooltipText.
+  ///
+  /// In en, this message translates to:
+  /// **'Acceptable file formats: .pdf, .jpeg, .png, .tiff. Maximum size per image: 2 MB'**
+  String get acknowledgmentImageTooltipText;
+
+  /// No description provided for @ensurePISAmountCorrectText.
+  ///
+  /// In en, this message translates to:
+  /// **'Ensure the pay-in slip amount and acknowledgement slip is Correct'**
+  String get ensurePISAmountCorrectText;
+
+  /// No description provided for @pleaseVisitBranchForSubmissionText.
+  ///
+  /// In en, this message translates to:
+  /// **'Please visit branch for submission of bank acknowledgement copy'**
+  String get pleaseVisitBranchForSubmissionText;
+
+  /// No description provided for @detailsUpdatedSuccessfullyForCashierAckText.
+  ///
+  /// In en, this message translates to:
+  /// **'Details updated successfully for cashier acknowledgement'**
+  String get detailsUpdatedSuccessfullyForCashierAckText;
+
+  /// No description provided for @receiptNumberText.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt no.'**
+  String get receiptNumberText;
+
+  /// No description provided for @receiptAmountText.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt amount'**
+  String get receiptAmountText;
+
+  /// No description provided for @collectPaymentText.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect payment'**
+  String get collectPaymentText;
+
+  /// No description provided for @customerNameText.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer name'**
+  String get customerNameText;
+
+  /// No description provided for @receiptDateText.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt date'**
+  String get receiptDateText;
+
+  /// No description provided for @bankText.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank'**
+  String get bankText;
+
+  /// No description provided for @reasonText.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get reasonText;
+
+  /// No description provided for @receiptsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipts'**
+  String get receiptsText;
+
+  /// No description provided for @depositPayInSlipText.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit pay-in slip'**
+  String get depositPayInSlipText;
+
+  /// No description provided for @viewPayInSlipText.
+  ///
+  /// In en, this message translates to:
+  /// **'View all Pay-in Slips'**
+  String get viewPayInSlipText;
+
+  /// No description provided for @totalReceiptsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Total receipts'**
+  String get totalReceiptsText;
+
+  /// No description provided for @confirmText.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirmText;
+
+  /// No description provided for @totalAmountText.
+  ///
+  /// In en, this message translates to:
+  /// **'Total amount'**
+  String get totalAmountText;
+
+  /// No description provided for @allPayInSlipsText.
+  ///
+  /// In en, this message translates to:
+  /// **'All Pay-In Slips'**
+  String get allPayInSlipsText;
+
+  /// No description provided for @statusText.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get statusText;
+
+  /// No description provided for @payInSlipDetailText.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay-In Slip Detail'**
+  String get payInSlipDetailText;
+
+  /// No description provided for @paymentLinkText.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Link'**
+  String get paymentLinkText;
+
+  /// No description provided for @depositNowText.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit Now'**
+  String get depositNowText;
+
+  /// No description provided for @modeOfContactText.
+  ///
+  /// In en, this message translates to:
+  /// **'Mode of contact'**
+  String get modeOfContactText;
+
+  /// No description provided for @alertText.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert'**
+  String get alertText;
+
+  /// No description provided for @totalOverdueAmountText.
+  ///
+  /// In en, this message translates to:
+  /// **'Total overdue amount'**
+  String get totalOverdueAmountText;
+
+  /// No description provided for @paymentModeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Mode'**
+  String get paymentModeText;
+
+  /// No description provided for @currentDemandText.
+  ///
+  /// In en, this message translates to:
+  /// **'Current demand'**
+  String get currentDemandText;
+
+  /// No description provided for @overdueDemandText.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue demand'**
+  String get overdueDemandText;
+
+  /// No description provided for @aicText.
+  ///
+  /// In en, this message translates to:
+  /// **'AIC'**
+  String get aicText;
+
+  /// No description provided for @legalChargesText.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal charges'**
+  String get legalChargesText;
+
+  /// No description provided for @chequeReturnChargesText.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheque return charges'**
+  String get chequeReturnChargesText;
+
+  /// No description provided for @vehicleReleaseChargesText.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle release charges'**
+  String get vehicleReleaseChargesText;
+
+  /// No description provided for @cashHandlingChargesText.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash handling charges'**
+  String get cashHandlingChargesText;
+
+  /// No description provided for @addedCommentsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Add comments'**
+  String get addedCommentsText;
+
+  /// No description provided for @timeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get timeText;
+
+  /// No description provided for @deleteText.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteText;
+
+  /// No description provided for @firText.
+  ///
+  /// In en, this message translates to:
+  /// **'FIR'**
+  String get firText;
+
+  /// No description provided for @vehicleImageText.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle Image'**
+  String get vehicleImageText;
+
+  /// No description provided for @captureDeathCertificatesText.
+  ///
+  /// In en, this message translates to:
+  /// **'Capture death certificate'**
+  String get captureDeathCertificatesText;
+
+  /// No description provided for @youHaveUnsavedInformationText.
+  ///
+  /// In en, this message translates to:
+  /// **'You have unsaved information. Are you sure you want to go back?'**
+  String get youHaveUnsavedInformationText;
+
+  /// No description provided for @pleaseCompleteDepositionToProceedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Please complete\ndeposition to proceed'**
+  String get pleaseCompleteDepositionToProceedText;
+
+  /// No description provided for @acceptableTooltipText.
+  ///
+  /// In en, this message translates to:
+  /// **'Acceptable file formats: .pdf, .jpeg, .png. Maximum size per image: 2 MB'**
+  String get acceptableTooltipText;
+
+  /// No description provided for @cameraText.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get cameraText;
+
+  /// No description provided for @galleryText.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get galleryText;
+
+  /// No description provided for @pdfText.
+  ///
+  /// In en, this message translates to:
+  /// **'Pdf'**
+  String get pdfText;
+
+  /// No description provided for @vehicleWithText.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle is with'**
+  String get vehicleWithText;
+
+  /// No description provided for @proofOfVisitText.
+  ///
+  /// In en, this message translates to:
+  /// **'Proof of visit type'**
+  String get proofOfVisitText;
+
+  /// No description provided for @subDispositionText.
+  ///
+  /// In en, this message translates to:
+  /// **'Sub disposition'**
+  String get subDispositionText;
+
+  /// No description provided for @imageProofText.
+  ///
+  /// In en, this message translates to:
+  /// **'Image proof'**
+  String get imageProofText;
+
+  /// No description provided for @pleaseMentionText.
+  ///
+  /// In en, this message translates to:
+  /// **'Please mention'**
+  String get pleaseMentionText;
+
+  /// No description provided for @insuranceClaimFormText.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance claim form'**
+  String get insuranceClaimFormText;
+
+  /// No description provided for @haveYouSeenTheVehicleText.
+  ///
+  /// In en, this message translates to:
+  /// **'Have you seen the vehicle?'**
+  String get haveYouSeenTheVehicleText;
+
+  /// No description provided for @haveYouSeenTheInsuranceClaimFormText.
+  ///
+  /// In en, this message translates to:
+  /// **'Have you seen insurance claim form?'**
+  String get haveYouSeenTheInsuranceClaimFormText;
+
+  /// No description provided for @haveYouSeenTheFIRText.
+  ///
+  /// In en, this message translates to:
+  /// **'Have you seen the FIR?'**
+  String get haveYouSeenTheFIRText;
+
+  /// No description provided for @errorMessagePTPAmountText.
+  ///
+  /// In en, this message translates to:
+  /// **'PTP amount should be greater than 0'**
+  String get errorMessagePTPAmountText;
+
+  /// No description provided for @chequeNumberText.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheque number'**
+  String get chequeNumberText;
+
+  /// No description provided for @ddNumberText.
+  ///
+  /// In en, this message translates to:
+  /// **'DD number'**
+  String get ddNumberText;
+
+  /// No description provided for @ifscCodeText.
+  ///
+  /// In en, this message translates to:
+  /// **'IFSC Code'**
+  String get ifscCodeText;
+
+  /// No description provided for @okText.
+  ///
+  /// In en, this message translates to:
+  /// **'Ok'**
+  String get okText;
+
+  /// No description provided for @selectOneTaskText.
+  ///
+  /// In en, this message translates to:
+  /// **'Select one Task'**
+  String get selectOneTaskText;
+
+  /// No description provided for @issueType.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue Type'**
+  String get issueType;
+
+  /// No description provided for @subIssueType.
+  ///
+  /// In en, this message translates to:
+  /// **'Sub Issue Type'**
+  String get subIssueType;
+
+  /// No description provided for @addAttachmentText.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Attachment'**
+  String get addAttachmentText;
+
+  /// No description provided for @doYouWantToDeleteThisRecordText.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you want to delete this record?'**
+  String get doYouWantToDeleteThisRecordText;
+
+  /// No description provided for @doYouWantToDeleteThisItemText.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you want to delete this item?'**
+  String get doYouWantToDeleteThisItemText;
+
+  /// No description provided for @ticketIdText.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket ID'**
+  String get ticketIdText;
+
+  /// No description provided for @sendPaymentLinkText.
+  ///
+  /// In en, this message translates to:
+  /// **'Send payment link'**
+  String get sendPaymentLinkText;
+
+  /// No description provided for @yourTicketHasBeenRaisedSuccessfullyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ticket has been raised successfully'**
+  String get yourTicketHasBeenRaisedSuccessfullyText;
+
+  /// No description provided for @totalReceivedAmountLessErrorText.
+  ///
+  /// In en, this message translates to:
+  /// **'Total received amount cannot be lesser than total transaction amount'**
+  String get totalReceivedAmountLessErrorText;
+
+  /// No description provided for @momRecordedSuccessfullyText.
+  ///
+  /// In en, this message translates to:
+  /// **'MOM recorded successfully.'**
+  String get momRecordedSuccessfullyText;
+
+  /// No description provided for @denominationDetailsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Denomination details'**
+  String get denominationDetailsText;
+
+  /// No description provided for @instrumentDetailsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Instrument details'**
+  String get instrumentDetailsText;
+
+  /// No description provided for @countText.
+  ///
+  /// In en, this message translates to:
+  /// **'Count'**
+  String get countText;
+
+  /// No description provided for @valueText.
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get valueText;
+
+  /// No description provided for @transactionTypeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction type'**
+  String get transactionTypeText;
+
+  /// No description provided for @totalReceivedAmountText.
+  ///
+  /// In en, this message translates to:
+  /// **'Total received amount'**
+  String get totalReceivedAmountText;
+
+  /// No description provided for @totalNoOfNotesCoinsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Total no of notes & coins'**
+  String get totalNoOfNotesCoinsText;
+
+  /// No description provided for @totalTransactionAmountText.
+  ///
+  /// In en, this message translates to:
+  /// **'Total transaction amount'**
+  String get totalTransactionAmountText;
+
+  /// No description provided for @amountToBeCollectedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount to be collected'**
+  String get amountToBeCollectedText;
+
+  /// No description provided for @amountToBeReturnedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount to be returned'**
+  String get amountToBeReturnedText;
+
+  /// No description provided for @accountHolderNameText.
+  ///
+  /// In en, this message translates to:
+  /// **'Account holder name'**
+  String get accountHolderNameText;
+
+  /// No description provided for @accountNumberText.
+  ///
+  /// In en, this message translates to:
+  /// **'Account number'**
+  String get accountNumberText;
+
+  /// No description provided for @confirmAccountNumberText.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm account number'**
+  String get confirmAccountNumberText;
+
+  /// No description provided for @chequeDateText.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheque date'**
+  String get chequeDateText;
+
+  /// No description provided for @ddDateText.
+  ///
+  /// In en, this message translates to:
+  /// **'DD date'**
+  String get ddDateText;
+
+  /// No description provided for @paymentReceiptGeneratedAndMOMRecordedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment receipt generated and MOM recorded successfully'**
+  String get paymentReceiptGeneratedAndMOMRecordedSuccessfully;
 }
 
 class _DispositionAndDepositionLocalizationsDelegate extends LocalizationsDelegate<DispositionAndDepositionLocalizations> {

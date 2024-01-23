@@ -1,8 +1,7 @@
 import "package:dls/widgets/text_field/outlined_text_field_currency_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-
-import "../../../../../../core/constants/app_strings.dart";
+import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../domain/entities/record_ptp_enums.dart";
 import "../../bloc/record_ptp_bloc.dart";
 
@@ -14,16 +13,16 @@ class AmountFieldWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return OutlinedTextFieldCurrencyWidget(
       prefixText: " ₹ ",
-      title: kAmount,
-      subtitle: kSubtitleText,
+      title: context.collectionCommonLocalization.amountText,
+      subtitle: context.dispositionAndDepositionLocalization.subtitleText,
       isMandatory: true,
       isEditable: true,
       fieldLength: 12,
       keyBoardType: TextInputType.number,
-      value: amount != null ? "${amount}" : "",
+      value: amount != null ? "$amount" : "",
       jsonKey: "FC_Amount",
       labelText: "Currency",
-      message: kAmountErrorMessage,
+      message: context.dispositionAndDepositionLocalization.errorMessagePTPAmountText,
       onChanged: (value, isError, helperText) {
         double? selectedValue = double.tryParse(value.replaceAll(",", ""));
         context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(

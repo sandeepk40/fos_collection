@@ -1,8 +1,7 @@
 import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-
-import "../../../../../../core/constants/app_strings.dart";
+import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "../../../domain/entities/record_ptp_enums.dart";
 import "../../bloc/record_ptp_bloc.dart";
@@ -20,7 +19,7 @@ class VisitProofWidget extends StatelessWidget {
               .toList() ??
           [],
       selectedItem: state.recordPtpEntity?.selectProofOfVisitEntity?.name ?? "",
-      labelText: kProofOfVisitType,
+      labelText: context.dispositionAndDepositionLocalization.proofOfVisitText,
       jsonKey: "FC_VisitTypeProof",
       isEditable: true,
       isRemoveFloatingOverlay: true,

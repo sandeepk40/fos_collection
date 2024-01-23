@@ -157,11 +157,9 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     final deniedRestrictions =
         systemStatusManager.permanentlyDeniedMandatoryRestrictions();
     if (deniedRestrictions.isNotEmpty) {
-      emit(state.copyWith(
-          restriction: deniedRestrictions,
-          key: UniqueKey()));
+      emit(state.copyWith(restriction: deniedRestrictions, key: UniqueKey()));
     } else {
-     await _submitButtonClicked(event, emit);
+      await _submitButtonClicked(event, emit);
     }
   }
 
@@ -617,6 +615,12 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         .recordPtpMom(recordPtpEntity: recordPtpMomEntity);
     if (result is Success<RecordPtpResponseModel>) {
       handleRecordPtpSuccess(emit, result);
+      if (recordPtpMomEntity.selectDispositionEntity?.name ==
+              kCustomerNonContactble &&
+          recordPtpMomEntity.selectSubDispositionEntity?.actionCode ==
+              kWrongContactActionCode) {
+        await updateInvalidContactStatusToDB();
+      }
     } else if (result is Fail) {
       handleRecordPtpMomFailure(emit, result as Fail);
     }
@@ -632,6 +636,24 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           title: kPtpSubmitFailureMessage,
           description: ""),
     ));
+  }
+
+  Future<void> updateInvalidContactStatusToDB() async {
+    ContactNumberEntity? contactNumberList =
+        recordPtpMomEntity.selectedPhoneIndex != -1
+            ? (recordPtpMomEntity.allocatedAccountEntity
+                ?.contactNumberList?[recordPtpMomEntity.selectedPhoneIndex!])
+            : null;
+    if (contactNumberList != null) {
+      if (contactNumberList.isContactNumberValid == false) {
+        await allocatedAccountsRepository.updateAllocatedAccounts(
+            hpaNumber:
+                recordPtpMomEntity.allocatedAccountEntity?.loanAccountNumber ??
+                    "",
+            contactNumberId: contactNumberList.id,
+            invalidContactNumberStatus: true);
+      }
+    }
   }
 
   void handleRecordPtpSuccess(Emitter<RecordPtpDataState> emit,

@@ -25,9 +25,12 @@ class HomeScreenCompletedState extends HomeScreenState {
       this.userInfoEntity,
       this.errorMessage = "",
       this.isNetworkStatus = false,
-      this.notificationCount =0,
-      this.status = HomeScreenStatus.none});
+      this.notificationCount = 0,
+      this.status = HomeScreenStatus.none,
+      this.homeScreenEntity});
+
   final List<AllocatedAccountEntity> listAccounts;
+  final HomeScreenEntity? homeScreenEntity;
   final bool isSearched;
   final String searchText;
   final UserInfoEntity? userInfoEntity;
@@ -44,8 +47,9 @@ class HomeScreenCompletedState extends HomeScreenState {
       int? notificationCount,
       String? errorMessage,
       bool? isNetworkStatus,
-      HomeScreenStatus? status}) {
+      HomeScreenStatus? status,HomeScreenEntity? homeScreenEntity}) {
     return HomeScreenCompletedState(
+        homeScreenEntity: homeScreenEntity ?? this.homeScreenEntity,
         listAccounts: listAccounts ?? this.listAccounts,
         isSearched: isSearched ?? this.isSearched,
         searchText: searchText ?? this.searchText,

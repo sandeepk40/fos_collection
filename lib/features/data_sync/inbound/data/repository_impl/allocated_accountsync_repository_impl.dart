@@ -1,8 +1,13 @@
+import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "package:intl/intl.dart";
 import "package:network/repository/models/result.dart";
 
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/app_strings.dart";
 import "../../../../../network/network_service.dart";
+import "../../../../accounts/account_details/data/datasource/remote/payment_history_api.dart";
+import "../../../../accounts/account_details/data/model/payment_history_response_model.dart";
+import "../../../../accounts/account_details/domain/entities/payment_history_entity.dart";
 import "../../domain/entities/allocated_account_offline_entity.dart";
 import "../../domain/repository/allocated_accountsync_repository.dart";
 import "../datasource/allocated_accountsync_api.dart";
@@ -13,10 +18,12 @@ import "allocated_account_offline_entity_mapper.dart";
 class AllocatedAccountSyncRepositoryImpl
     implements AllocatedAccountSyncRepository {
   late final AllocatedAccountSyncApi _accountSyncApi;
+  late final PaymentHistoryApi _paymentHistoryApi;
   late final AllocatedAccountSyncDBSource _accountSyncDb;
 
   AllocatedAccountSyncRepositoryImpl(
       [AllocatedAccountSyncApi? accountSyncApi,
+      PaymentHistoryApi? paymentHistoryApi,
       AllocatedAccountSyncDBSource? accountSyncDb]) {
     // Dio dio = Dio(
     //   BaseOptions(
@@ -26,6 +33,8 @@ class AllocatedAccountSyncRepositoryImpl
     // );
     _accountSyncApi = accountSyncApi ??
         AllocatedAccountSyncApi(CollectionNetworkClient().dio);
+    _paymentHistoryApi =
+        paymentHistoryApi ?? PaymentHistoryApi(CollectionNetworkClient().dio);
     _accountSyncDb = accountSyncDb ??
         AllocatedAccountSyncDBSourceImpl(buildNumber: databaseSchemaVersion);
   }
@@ -67,5 +76,38 @@ class AllocatedAccountSyncRepositoryImpl
   @override
   bool clearOutDatedAccountsFromDB(DateTime lastSyncDate) {
     return _accountSyncDb.clearAllocatedAccountsOldThan(lastSyncDate);
+  }
+
+  @override
+  Future<Result<void>> fetchPaymentHistory(
+      List<String> hpaNumbers, String branchCode) async {
+    try {
+      PaymentHistoryResponseModel response =
+          await _paymentHistoryApi.fetchPaymentHistory(
+              hpaNumber: hpaNumbers.join(","),
+              agentBranchCode: branchCode ?? "");
+
+      switch (checkResponseStatus(response.status.toLowerCase())) {
+        case APIStatus.success:
+          // Save into database
+          final listPaymentHistoryDataDB = AllocatedAccountOfflineEntityMapper
+              .mapToPaymentHistoryDataDbModel(response.paymentHistoryData);
+
+          for (var paymentHistoryData in listPaymentHistoryDataDB) {
+            final result =
+                await _accountSyncDb.updatePaymentHistory(paymentHistoryData);
+            if (!result) {
+              return Result.apiFailure("Storage Failure");
+            }
+          }
+          return Result.success(null);
+        case APIStatus.failure:
+          return Result.failure(response.errorResponse);
+      }
+    } on Exception catch (e) {
+      return Result.apiFailure(e);
+    } catch (e) {
+      return Result.apiFailure(e);
+    }
   }
 }

@@ -226,9 +226,7 @@ class PaymentLinkScreen extends StatelessWidget {
                                       onDropDownSelection: (value) {},
                                     ),
                                     ContactNumbersWidget(
-                                      hintText: context
-                                          .collectionCommonLocalization
-                                          .selectAContactText,
+                                      hintText: kMobileNumber,
                                       contactNumberList: state
                                               .recordPtpEntity
                                               ?.allocatedAccountEntity

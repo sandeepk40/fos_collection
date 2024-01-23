@@ -176,7 +176,7 @@ class AllocatedAccountOfflineEntityMapper {
                       instrumentDate: e.instrumentDate,
                       ifscCode: e.ifscCode,
                       denominationList: e.denominationList
-                              ?.map((e) => DenominationDB(
+                              ?.map((e) => PaymentDenominationDB(
                                     ObjectId(),
                                     denominationValue: e.value,
                                     quantity: e.quantity,
@@ -185,7 +185,7 @@ class AllocatedAccountOfflineEntityMapper {
                               .toList() ??
                           [],
                       transactionDetails: e.transactionDetails
-                              ?.map((e) => TransactionDetailDB(
+                              ?.map((e) => PaymentTransactionDetailDB(
                                     ObjectId(),
                                     transactionType: e.name,
                                     transactionAmount: e.value,

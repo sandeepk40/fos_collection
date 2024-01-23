@@ -5,7 +5,6 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
-import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
@@ -20,7 +19,6 @@ import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/user_restrictions_dialog_helper.dart";
-import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
 import "../../../bank_branch_deposition/presentation/ui/bank_branch_deposition_screen.dart";
@@ -52,7 +50,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
         titleWidget: Padding(
           padding: const EdgeInsets.only(left: Constants.kPadding16),
           child: Text(
-            kDeposition,
+            context.collectionCommonLocalization.depositionBottomBarText,
             style: Theme.of(context).textTheme.titleMedium,
           ),
         ),
@@ -62,7 +60,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
           kebabMenuButton(
               key: GlobalKey(),
               popList: [
-                kViewAllPayInSlips,
+                context.dispositionAndDepositionLocalization.viewPayInSlipText,
                 context.collectionCommonLocalization.helpdeskText,
               ],
               onItemSelected: (value) {
@@ -105,7 +103,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                 builder: (dialogContext) {
                   return CustomDialogBoxWidget(
                     image: AppAsset.document_success,
-                    primaryButtonTitle: kViewAllPayInSlips,
+                    primaryButtonTitle: context.dispositionAndDepositionLocalization.viewPayInSlipText,
                     isColumnButton: true,
                     onSecondaryButtonClick: () {
                       Navigator.pop(dialogContext);
@@ -154,7 +152,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                         ),
                       );
                     },
-                    secondaryButtonTitle: kDepositPayInSlip,
+                    secondaryButtonTitle: context.dispositionAndDepositionLocalization.depositPayInSlipText,
                     title: state.createPayInSlipEntity?.message ?? "",
                   );
                 },
@@ -272,7 +270,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                                               ),
                                             ),
                                             Text(
-                                              "$kTotalReceipts (${unBatchedPaymentListEntity?.totalReceipts})",
+                                              "${context.dispositionAndDepositionLocalization.totalReceiptsText} (${unBatchedPaymentListEntity?.totalReceipts})",
                                               style: Theme.of(context)
                                                   .textTheme
                                                   .bodySmall,
@@ -280,7 +278,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                                           ],
                                         ),
                                         FilledButtonWidget(
-                                          title: kConfirm,
+                                          title: context.dispositionAndDepositionLocalization.confirmText,
                                           width: Constants.kSize150,
                                           onButtonPress: () {
                                             List<PaymentCollections>

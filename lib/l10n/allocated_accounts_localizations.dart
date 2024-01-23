@@ -1201,12 +1201,6 @@ abstract class AllocatedAccountLocalizations {
   /// **'Last 3 months no movement'**
   String get lastThreeMonthNoMovementTextText;
 
-  /// No description provided for @noContactDetailFoundMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'No contact details found for this account'**
-  String get noContactDetailFoundMessage;
-
   /// No description provided for @addContactNumberText.
   ///
   /// In en, this message translates to:

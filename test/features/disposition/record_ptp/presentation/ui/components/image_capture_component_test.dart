@@ -1,11 +1,10 @@
 import "package:dls/assets/constants.dart";
-import "package:dls/theme/app_theme.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/image_capture_component.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 import "package:image_picker/image_picker.dart";
+import "../../../../../common/testable_widget_wrapper.dart";
 
 void main() {
   var builder;
@@ -22,8 +21,8 @@ void main() {
     return Padding(
       padding: EdgeInsets.all(Constants.kPadding20),
       child: ImageCaptureWidget(
-        title: kVehicleImage,
-        subTitle: kCaptureAdditionalVehicleImages,
+        title: "Vehicle Image",
+        subTitle: "Capture Additional Vehicle images",
         imageList: selectedVehicleImages,
         onCaptureSuccess: (imageList) {},
         onImageDeleted: (imageList) {},
@@ -40,9 +39,7 @@ void main() {
           buildImageCaptureComponent([]),
         );
       await tester.pumpWidgetBuilder(builder.build(),
-          wrapper: materialAppWrapper(
-            theme: AppTheme.lightTheme,
-          ));
+          wrapper: collectionMaterialWidgetWrapper());
       await screenMatchesGolden(tester, "image_capture_component_golden_test");
     },
   );
@@ -56,9 +53,7 @@ void main() {
           buildImageCaptureComponent([xFile, xFile]),
         );
       await tester.pumpWidgetBuilder(builderGrid.build(),
-          wrapper: materialAppWrapper(
-            theme: AppTheme.lightTheme,
-          ));
+          wrapper: collectionMaterialWidgetWrapper());
       await screenMatchesGolden(
           tester, "image_capture_component_list_golden_test");
     },
@@ -73,9 +68,7 @@ void main() {
           buildImageCaptureComponent([xFile]),
         );
       await tester.pumpWidgetBuilder(builderGrid.build(),
-          wrapper: materialAppWrapper(
-            theme: AppTheme.lightTheme,
-          ));
+          wrapper: collectionMaterialWidgetWrapper());
       await screenMatchesGolden(
           tester, "image_capture_component_single_image_golden_test");
     },
@@ -86,7 +79,7 @@ void main() {
     (tester) async {
       final builder = DeviceBuilder()
         ..overrideDevicesForAllScenarios(devices: [
-          Device(name: 'Phone XS', size: Size(375, 800)),
+          Device(name: "Phone XS", size: Size(375, 800)),
         ])
         ..addScenario(
           widget: SafeArea(
@@ -100,25 +93,26 @@ void main() {
             ),
           )),
         );
-      await tester.pumpDeviceBuilder(builder);
+      await tester.pumpDeviceBuilder(builder,
+          wrapper: collectionMaterialWidgetWrapper());
       await screenMatchesGolden(
           tester, "image_capture_component_more_than_4_images_golden_test");
     },
   );
 
-  group('Bottomsheet Open', () {
+  group("Bottomsheet Open", () {
     // wrapping needs to happen outside of testGolden's
     setUp(() {
       expect(debugDisableShadows, isTrue,
-          reason: 'debugDisableShadows should always be true before test');
+          reason: "debugDisableShadows should always be true before test");
     });
     tearDown(() {
       expect(debugDisableShadows, isTrue,
-          reason: 'debugDisableShadows should always be true after test');
+          reason: "debugDisableShadows should always be true after test");
     });
     GoldenToolkit.runWithConfiguration(
       () => {
-        testGoldens('Empty Widget Capture Golden Test',
+        testGoldens("Empty Widget Capture Golden Test",
             (WidgetTester tester) async {
           await loadAppFonts();
           // await tester.awaitImages();
@@ -139,18 +133,19 @@ void main() {
               onCreate: (scenarioWidgetKey) async {
                 final finder = find.descendant(
                   of: find.byKey(scenarioWidgetKey),
-                  matching: find.byKey(const Key('onEmptyImageCapture')),
+                  matching: find.byKey(const Key("onEmptyImageCapture")),
                 );
                 expect(finder, findsOneWidget);
                 await tester.tap(finder);
                 await tester.pump();
               },
             );
-          await tester.pumpDeviceBuilder(builder);
+          await tester.pumpDeviceBuilder(builder,
+              wrapper: collectionMaterialWidgetWrapper());
           await screenMatchesGolden(
               tester, "image_capture_empty_capture_widget_golden_test");
           expect(debugDisableShadows, isFalse,
-              reason: 'debugDisableShadows should be false during test');
+              reason: "debugDisableShadows should be false during test");
         })
       },
       config: GoldenToolkit.configuration.copyWith(enableRealShadows: true),

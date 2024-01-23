@@ -5,13 +5,12 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
-import 'package:flutter/material.dart';
+import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:localization/localization.dart";
-
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
-import "../../../domain/entities/denomination_entity.dart";
 import "../../../domain/entities/transaction_type_entity.dart";
 
 class TransactionWidget extends StatelessWidget {
@@ -115,9 +114,9 @@ class TransactionWidget extends StatelessWidget {
                   key: ValueKey("addNewDenominationItem"),
                   onPressed: () {
                     List<String> filterList = list;
-                    transactionList!.forEach((element) {
+                    for (var element in transactionList!) {
                       filterList.remove(element.name);
-                    });
+                    }
                     onAddPressed(filterList.first);
                   },
                   child: Row(
@@ -129,7 +128,7 @@ class TransactionWidget extends StatelessWidget {
                         color: context.getColor(AppColor.secondary_blue),
                       ),
                       Text(
-                        "  ${kAdd}",
+                        "  ${context.dispositionAndDepositionLocalization.addText}",
                         style: AppFonts.georamaMedium14.copyWith(
                             color: context.getColor(AppColor.secondary_blue)),
                       ),
@@ -209,7 +208,7 @@ class _TransactionRowState extends State<_TransactionRow> {
               padding: EdgeInsets.only(
                   left: Constants.kPadding16, right: Constants.kSize8),
               child: Text(
-                "${kTransactionType} ${widget.index + 1}",
+                "${context.dispositionAndDepositionLocalization.transactionTypeText} ${widget.index + 1}",
                 style: AppFonts.georamaSemiBold16.copyWith(
                   color: context.getColor(AppColor.primary_dark_black),
                 ),
@@ -235,7 +234,7 @@ class _TransactionRowState extends State<_TransactionRow> {
             child: Padding(
               padding: EdgeInsets.only(right: Constants.kPadding24),
               child: Text(
-                kDelete,
+                context.dispositionAndDepositionLocalization.deleteText,
                 style: AppFonts.georamaMedium14.copyWith(
                   color: context.getColor(AppColor.secondary_blue),
                 ),
@@ -250,7 +249,7 @@ class _TransactionRowState extends State<_TransactionRow> {
       DropdownWidget(
             dropdownItems: widget.list,
             selectedItem: widget.transactionTypeEntity.name,
-            labelText: kTransactionType,
+            labelText: context.dispositionAndDepositionLocalization.transactionTypeText,
             jsonKey: "fc_denomination",
             isEditable:
                 widget.subDispostion.contains(kDynamicQR) ? false : true,
@@ -277,7 +276,7 @@ class _TransactionRowState extends State<_TransactionRow> {
                           ? widget.insurancelist.indexOf(
                               widget.transactionTypeEntity.insurance ?? "")
                           : 0],
-              labelText: kTransactionType,
+              labelText: context.dispositionAndDepositionLocalization.transactionTypeText,
               jsonKey: "fc_denomination",
               isEditable: true,
               onDropDownSelection: (value) {
@@ -298,9 +297,8 @@ class _TransactionRowState extends State<_TransactionRow> {
         inputFormatters: [FilteringTextInputFormatter.digitsOnly],
         hintText: "",
         prefixText: kRupees,
-        labelText: kAmountToBeCollected,
+        labelText: context.dispositionAndDepositionLocalization.amountToBeCollectedText,
         textEditingController: amountController,
-        editEnabled: true,
         isMandatory: true,
         isError: widget.transactionTypeEntity.transactionErrorMessage != null &&
             (widget.transactionTypeEntity.transactionErrorMessage?.isNotEmpty ??
@@ -311,7 +309,6 @@ class _TransactionRowState extends State<_TransactionRow> {
         height: Constants.kSize80,
       ),
     ]);
-    ;
   }
 
   void _onDeleteButtonPopup() {
@@ -320,11 +317,11 @@ class _TransactionRowState extends State<_TransactionRow> {
       builder: (BuildContext context) {
         return CustomDialogBoxWidget(
           key: ValueKey("k_DialogBoxWidget_OnBackPress"),
-          title: kAlert,
+          title: context.dispositionAndDepositionLocalization.alertText,
           subTitle: RichText(
             textAlign: TextAlign.center,
             text: TextSpan(
-                text: kDoyouWantToDeleteRecord,
+                text: context.dispositionAndDepositionLocalization.doYouWantToDeleteThisRecordText,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     fontSize: Constants.kSize14,
                     color: context.getColor(AppColor.primary_black))),

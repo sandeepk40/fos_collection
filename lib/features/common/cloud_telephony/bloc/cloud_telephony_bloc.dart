@@ -176,7 +176,6 @@ class CloudTelephonyBloc
     } else if (result is Fail) {
       emit(state.copyWith(
           key: ValueKey(counter++),
-          message: kFailedText,
           status: CloudTelephonyStateStatus.callStatusFailure));
     }
   }

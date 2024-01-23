@@ -403,7 +403,7 @@ void main() {
       var callFailedState = cloudTelephonyBloc.state.copyWith(
           key: ValueKey(0),
           status: CloudTelephonyStateStatus.callStatusFailure,
-          message: kFailedText);
+        );
 
       final expectedStates = [
         callFailedState,

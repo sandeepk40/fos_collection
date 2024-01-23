@@ -23,9 +23,10 @@ class ViewPayInSlipBloc extends Bloc<ViewPayInSlipEvent, ViewPayInSlipState> {
       : super(ViewPayInSlipInitialState()) {
     viewPayInSlipRepository = viewPayInSlipRepo ??
         ViewPayInSlipRepositoryImpl(
-          networkInfo: NetworkConnectivityInfo(),
-          viewPayInSlipApi: ViewPayInSlipApi(CollectionNetworkClient().dio),
-        );
+            networkInfo: NetworkConnectivityInfo(),
+            viewPayInSlipApi: ViewPayInSlipApi(DioHelper.getDioClientMockoon())
+            // ViewPayInSlipApi(CollectionNetworkClient().dio),
+            );
     on<GetViewPaySlipEvent>(_fetchViewPayInSlips);
     on<OnTapFliterViewPaySlipTypeEvent>(_getFilterViewPayInSlips);
   }
@@ -49,11 +50,14 @@ class ViewPayInSlipBloc extends Bloc<ViewPayInSlipEvent, ViewPayInSlipState> {
       OnTapFliterViewPaySlipTypeEvent event, Emitter<ViewPayInSlipState> emit) {
     emit(ViewPayInSlipInitialState());
     emit(
-      ViewPayInSlipLoadedState(event.viewPayInSlipType == ViewPayInSlipType.all
-          ? listViewPayInSlips
-          : listViewPayInSlips
-              .where((element) => element.statusType == event.viewPayInSlipType)
-              .toList()),
+      ViewPayInSlipLoadedState(
+        event.viewPayInSlipType == ViewPayInSlipType.all
+            ? listViewPayInSlips
+            : listViewPayInSlips
+                .where(
+                    (element) => element.statusType == event.viewPayInSlipType)
+                .toList(),
+      ),
     );
   }
 }

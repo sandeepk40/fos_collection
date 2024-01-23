@@ -48,9 +48,9 @@ enum DepositionChipFilterType { cash, dD, cheque }
 enum ViewPayInSlipType {
   all,
   created,
+  rejected,
   pending,
   completed,
-  rejected,
 }
 
 enum SuperVisorVisitStatusTypes {

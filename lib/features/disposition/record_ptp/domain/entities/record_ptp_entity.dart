@@ -268,7 +268,6 @@ class RecordPtpEntity with EquatableMixin {
       "hpaNo": allocatedAccountEntity?.loanAccountNumber ?? "",
       "contactMode": selectModeOfContact.toString().toUpperCase(),
       "disposition": selectDispositionEntity?.name ?? "",
-      "actionCode": selectDispositionEntity?.actionCode ?? "",
     };
     if (comments != null) {
       data["comments"] = comments;
@@ -290,7 +289,10 @@ class RecordPtpEntity with EquatableMixin {
     if (selectSubDispositionEntity?.name != null) {
       data["subDisposition"] = selectSubDispositionEntity?.name ?? "";
     }
-    if (selectSubDispositionEntity?.actionCode != null) {
+    if (selectDispositionEntity?.actionCode != null &&
+        (selectDispositionEntity?.actionCode ?? "").isNotEmpty) {
+      data["actionCode"] = selectDispositionEntity?.actionCode ?? "";
+    } else if (selectSubDispositionEntity?.actionCode != null) {
       data["actionCode"] = selectSubDispositionEntity?.actionCode ?? "";
     }
 

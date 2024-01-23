@@ -3,6 +3,7 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 
 import "../../../../../../core/constants/app_strings.dart";
+import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../domain/entities/record_ptp_enums.dart";
 import "../../bloc/record_ptp_bloc.dart";
 import "image_capture_component.dart";
@@ -17,9 +18,9 @@ class VehicleImageWidget extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.all(Constants.kPadding20),
       child: ImageCaptureWidget(
-        title: kVehicleImage,
-        subTitle: kCaptureAdditionalVehicleImages,
-        toolTiptext: kVehicleTooltip,
+        title: context.dispositionAndDepositionLocalization.vehicleImageText,
+        subTitle: context.dispositionAndDepositionLocalization.captureAdditionalVehicleImagesText,
+        toolTiptext: context.dispositionAndDepositionLocalization.vehicleTooltipText,
         isCameraOnly:
             state.recordPtpEntity?.selectModeOfContact == kVisit ? true : false,
         imageList: state.recordPtpEntity?.selectedVehicleImages ?? [],

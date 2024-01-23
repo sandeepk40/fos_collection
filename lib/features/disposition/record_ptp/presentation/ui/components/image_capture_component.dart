@@ -16,6 +16,7 @@ import "package:image_picker/image_picker.dart";
 
 import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../../core/constants/app_strings.dart";
+import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "fc_capture_options.dart";
 
 class ImageCaptureWidget extends StatelessWidget {
@@ -110,7 +111,7 @@ class ImageCaptureWidget extends StatelessWidget {
   }
 
   Future<String?> _showBottomSheet(BuildContext context) async {
-    List<String> options = [kCamera, kGallery, kPdf];
+    List<String> options = [context.dispositionAndDepositionLocalization.cameraText, context.dispositionAndDepositionLocalization.galleryText, context.dispositionAndDepositionLocalization.pdfText];
     String? result = await showModalBottomSheet(
         context: context,
         isScrollControlled: true,
@@ -128,10 +129,10 @@ class ImageCaptureWidget extends StatelessWidget {
                   child: FcCaptureOptionsWidget(
                       listOptions: options,
                       onOptionSelection: (option) {
-                        if (option.contains(kPdf)) {
+                        if (option.contains(context.dispositionAndDepositionLocalization.pdfText)) {
                           _onPdfCapturePressed();
                         } else {
-                          imageSource = option.contains(kCamera)
+                          imageSource = option.contains(context.dispositionAndDepositionLocalization.cameraText)
                               ? ImageSource.camera
                               : ImageSource.gallery;
                           _onImageButtonPressed(context, imageSource);
@@ -166,7 +167,7 @@ class ImageCaptureWidget extends StatelessWidget {
   Future<void> _onPdfCapturePressed() async {
     FilePickerResult? result = await FilePicker.platform.pickFiles(
       type: FileType.custom,
-      allowedExtensions: ['pdf'],
+      allowedExtensions: ["pdf"],
     );
     if (result != null) {
       File file = File(result.files.single.path!);
@@ -215,7 +216,7 @@ class ImageGalleryWidget extends StatelessWidget {
                       ),
                       trailing: kebabMenuButton(
                           key: GlobalKey(),
-                          popList: [kDelete],
+                          popList: [context.dispositionAndDepositionLocalization.deleteText],
                           onItemSelected: (value) {
                             if (imageList.isNotEmpty) {
                               onImageDeleted(0);
@@ -277,7 +278,7 @@ class ImageGalleryWidget extends StatelessWidget {
                               ),
                               kebabMenuButton(
                                   key: GlobalKey(),
-                                  popList: [kDelete],
+                                  popList: [context.dispositionAndDepositionLocalization.deleteText],
                                   onItemSelected: (value) {
                                     onImageDeleted(index);
                                   }),
@@ -357,7 +358,7 @@ class ImageGalleryWidget extends StatelessWidget {
                       SizedBox(width: Constants.kPadding8),
                       Expanded(
                         child: Text(
-                          kUploadMax4Images,
+                          context.dispositionAndDepositionLocalization.youCanUploadMax4ImagesText,
                           style: TextStyle(
                               color: AppColors.darkErrorRed,
                               fontFamily: AppFonts.georamaMedium12.fontFamily,
@@ -468,7 +469,7 @@ class EmptyCaptureWidget extends StatelessWidget {
             }
           },
           child: Text(
-            kAdd,
+            context.dispositionAndDepositionLocalization.addText,
             style: TextStyle(
                 color: Colors.lightBlue,
                 fontFamily: AppFonts.georamaMedium12.fontFamily,

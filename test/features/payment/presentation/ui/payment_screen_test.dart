@@ -185,7 +185,7 @@ void main() {
 
       // Trigger the noDataFound state
       cloudTelephonyBloc.emit(CloudTelephonyDataState(
-          status: CloudTelephonyStateStatus.noDataFound,
+          status: CloudTelephonyStateStatus.noAgentNumberFound,
           message: noAgentDetailFound));
 
       await tester.pump();

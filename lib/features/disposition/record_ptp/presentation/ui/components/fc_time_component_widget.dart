@@ -2,7 +2,7 @@ import "package:dls/widgets/drop_down/drop_down_summary_widget.dart";
 import "package:flutter/material.dart";
 
 import "../../../../../../core/constants/app_constants.dart";
-import "../../../../../../core/constants/app_strings.dart";
+import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../../core/utils/date_time_helper.dart";
 
 
@@ -26,7 +26,7 @@ class FcTimeComponentWidget extends StatelessWidget {
       dropdownItems: DateTimeHelper.generateTimeSlots(
           kStartTime, kEndTime, selectedDateTime),
       selectedOption: selectedTime ?? "",
-      title: kTime,
+      title: context.dispositionAndDepositionLocalization.timeText,
       jsonKey: "",
       isEditable: true,
       onDropDownSelection: onDropDownSelection ?? (String? value) {},

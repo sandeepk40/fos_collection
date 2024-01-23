@@ -184,7 +184,6 @@
   "collectionStatusTextText": "CollectionStatus",
   "frequencyTextText": "Frequency of payments",
   "lastThreeMonthNoMovementTextText": "Last 3 months no movement",
-  "noContactDetailFoundMessage": "No contact details found for this account",
   "addContactNumberText": "Add contact number",
   "wrongContactNumberText": "Wrong contact no.",
   "addAddressText": "Add address",

@@ -130,19 +130,12 @@ void main() {
         onlineCallRepo: onlineCallRepositoryImpl,
         paymentHistoryRepo: paymentHistoryRepositoryImpl,
         allocatedAccountsRepository: mockAllocatedAccountsRepository);
-    accountDetailsBloc.accountDetailsEntity = AccountDetailsEntity();
-    accountDetailsBloc.accountDetailsEntity =
-        accountDetailsBloc.accountDetailsEntity?.copyWith(
-            accordionsEntity:
-                accountDetailsBloc.accountDetailsEntity?.getAccordions(),
-            borrowerCoBorrowerTabs: accountDetailsBloc.accountDetailsEntity
-                ?.getBorrowerCoBorrowerTabs());
+
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AccountDetailsBloc>(
         create: (_) => accountDetailsBloc
-          ..add(GetInitialAccountDetailsEvent(
-              listContactNumbers: [], customerEmail: ""))
           ..add(GetAccountDetailsEvent(
+              listContactNumbers: [], customerEmail: "",
               accountDetailsRequestModel:
                   AccountDetailsRequestModel(hpaNumber: ""))),
         child: AccountDetailsView(
@@ -168,21 +161,14 @@ void main() {
         onlineCallRepo: onlineCallRepositoryImpl,
         paymentHistoryRepo: paymentHistoryRepositoryImpl,
         allocatedAccountsRepository: mockAllocatedAccountsRepository);
-    accountDetailsBloc.accountDetailsEntity = AccountDetailsEntity();
-    accountDetailsBloc.accountDetailsEntity =
-        accountDetailsBloc.accountDetailsEntity?.copyWith(
-            accordionsEntity:
-                accountDetailsBloc.accountDetailsEntity?.getAccordions(),
-            borrowerCoBorrowerTabs: accountDetailsBloc.accountDetailsEntity
-                ?.getBorrowerCoBorrowerTabs());
+
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AccountDetailsBloc>(
         create: (_) => accountDetailsBloc
-          ..add(GetInitialAccountDetailsEvent(
-              listContactNumbers: [], customerEmail: ""))
           ..add(GetAccountDetailsEvent(
+              listContactNumbers: [], customerEmail: "",
               accountDetailsRequestModel:
-                  AccountDetailsRequestModel(hpaNumber: hpaNumber))),
+              AccountDetailsRequestModel(hpaNumber: ""))),
         child: AccountDetailsView(
             hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
       ),
@@ -204,21 +190,14 @@ void main() {
         onlineCallRepo: onlineCallRepositoryImpl,
         paymentHistoryRepo: paymentHistoryRepositoryImpl,
         allocatedAccountsRepository: mockAllocatedAccountsRepository);
-    accountDetailsBloc.accountDetailsEntity = AccountDetailsEntity();
-    accountDetailsBloc.accountDetailsEntity =
-        accountDetailsBloc.accountDetailsEntity?.copyWith(
-            accordionsEntity:
-                accountDetailsBloc.accountDetailsEntity?.getAccordions(),
-            borrowerCoBorrowerTabs: accountDetailsBloc.accountDetailsEntity
-                ?.getBorrowerCoBorrowerTabs());
+
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AccountDetailsBloc>(
         create: (_) => accountDetailsBloc
-          ..add(GetInitialAccountDetailsEvent(
-              listContactNumbers: [], customerEmail: ""))
           ..add(GetAccountDetailsEvent(
+              listContactNumbers: [], customerEmail: "",
               accountDetailsRequestModel:
-                  AccountDetailsRequestModel(hpaNumber: hpaNumber))),
+              AccountDetailsRequestModel(hpaNumber: ""))),
         child: AccountDetailsView(
             hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
       ),
@@ -239,21 +218,14 @@ void main() {
         onlineCallRepo: onlineCallRepositoryImpl,
         paymentHistoryRepo: paymentHistoryRepositoryImpl,
         allocatedAccountsRepository: mockAllocatedAccountsRepository);
-    accountDetailsBloc.accountDetailsEntity = AccountDetailsEntity();
-    accountDetailsBloc.accountDetailsEntity =
-        accountDetailsBloc.accountDetailsEntity?.copyWith(
-            accordionsEntity:
-                accountDetailsBloc.accountDetailsEntity?.getAccordions(),
-            borrowerCoBorrowerTabs: accountDetailsBloc.accountDetailsEntity
-                ?.getBorrowerCoBorrowerTabs());
+
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AccountDetailsBloc>(
         create: (_) => accountDetailsBloc
-          ..add(GetInitialAccountDetailsEvent(
-              listContactNumbers: [], customerEmail: ""))
           ..add(GetAccountDetailsEvent(
+              listContactNumbers: [], customerEmail: "",
               accountDetailsRequestModel:
-                  AccountDetailsRequestModel(hpaNumber: hpaNumber))),
+              AccountDetailsRequestModel(hpaNumber: ""))),
         child: AccountDetailsView(
             hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
       ),
@@ -277,21 +249,14 @@ void main() {
             onlineCallRepo: onlineCallRepositoryImpl,
             paymentHistoryRepo: paymentHistoryRepositoryImpl,
             allocatedAccountsRepository: mockAllocatedAccountsRepository);
-        accountDetailsBloc.accountDetailsEntity = AccountDetailsEntity();
-        accountDetailsBloc.accountDetailsEntity =
-            accountDetailsBloc.accountDetailsEntity?.copyWith(
-                accordionsEntity:
-                accountDetailsBloc.accountDetailsEntity?.getAccordions(),
-                borrowerCoBorrowerTabs: accountDetailsBloc.accountDetailsEntity
-                    ?.getBorrowerCoBorrowerTabs());
+
         final TestableWidgetWrapper widget = TestableWidgetWrapper(
           childWidget: BlocProvider<AccountDetailsBloc>(
             create: (_) => accountDetailsBloc
-              ..add(GetInitialAccountDetailsEvent(
-                  listContactNumbers: [], customerEmail: ""))
               ..add(GetAccountDetailsEvent(
+                  listContactNumbers: [], customerEmail: "",
                   accountDetailsRequestModel:
-                  AccountDetailsRequestModel(hpaNumber: hpaNumber))),
+                  AccountDetailsRequestModel(hpaNumber: ""))),
             child: AccountDetailsView(
                 hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
           ),
@@ -314,21 +279,14 @@ void main() {
             onlineCallRepo: onlineCallRepositoryImpl,
             paymentHistoryRepo: paymentHistoryRepositoryImpl,
             allocatedAccountsRepository: mockAllocatedAccountsRepository);
-        accountDetailsBloc.accountDetailsEntity = AccountDetailsEntity();
-        accountDetailsBloc.accountDetailsEntity =
-            accountDetailsBloc.accountDetailsEntity?.copyWith(
-                accordionsEntity:
-                accountDetailsBloc.accountDetailsEntity?.getAccordions(),
-                borrowerCoBorrowerTabs: accountDetailsBloc.accountDetailsEntity
-                    ?.getBorrowerCoBorrowerTabs());
+
         final TestableWidgetWrapper widget = TestableWidgetWrapper(
           childWidget: BlocProvider<AccountDetailsBloc>(
             create: (_) => accountDetailsBloc
-              ..add(GetInitialAccountDetailsEvent(
-                  listContactNumbers: [], customerEmail: ""))
               ..add(GetAccountDetailsEvent(
+                  listContactNumbers: [], customerEmail: "",
                   accountDetailsRequestModel:
-                  AccountDetailsRequestModel(hpaNumber: hpaNumber))),
+                  AccountDetailsRequestModel(hpaNumber: ""))),
             child: AccountDetailsView(
                 hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
           ),

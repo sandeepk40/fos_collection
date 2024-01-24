@@ -21,6 +21,15 @@ class MockOnlineCallApi extends Mock implements OnlineCallApi {
     return Future.value(value);
   }
 }
+
+class MockOnlineCallFailureApi extends Mock implements OnlineCallApi {
+  @override
+  Future<OnlineCallResponseModel> requestOnlineCall(
+      {OnlineCallRequestModel? onlineCallRequestModel}) async {
+    final value = OnlineCallResponseModel.fromJson(failureResponse);
+    return Future.value(value);
+  }
+}
 class MockCallStatusCompletedApi extends Mock implements CallStatusApi {
   @override
   Future<CallStatusResponseModel> getCallStatus({String? callerId}) async {
@@ -30,5 +39,14 @@ class MockCallStatusCompletedApi extends Mock implements CallStatusApi {
             call_id: "123456", message: "test", status: "COMPLETED"));
 
     return Future.value(response);
+  }
+}
+
+class  MockCallStatusFailureApi extends Mock implements CallStatusApi {
+  @override
+  Future<OnlineCallResponseModel> requestOnlineCall(
+      {OnlineCallRequestModel? onlineCallRequestModel}) async {
+    final value = OnlineCallResponseModel.fromJson(failureResponse);
+    return Future.value(value);
   }
 }

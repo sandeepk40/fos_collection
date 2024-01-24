@@ -94,10 +94,15 @@ class PaymentScreenView extends StatelessWidget {
         listener: (context, state) {
           if (state.status == CloudTelephonyStateStatus.failure ||
               state.status == CloudTelephonyStateStatus.callFailure) {
-            context.showSnackBarView(state.message ??
+            context.showSnackBarView(
                 context.collectionCommonLocalization.failureText);
           } else if (state.status == CloudTelephonyStateStatus.noDataFound) {
-            context.showSnackBarView(state.message.toString());
+            context.showSnackBarView(context
+                .collectionCommonLocalization.noContactDetailFoundMessage);
+          } else if (state.status ==
+              CloudTelephonyStateStatus.noAgentNumberFound) {
+            context.showSnackBarView(context
+                .collectionCommonLocalization.agentMobileNumberNotFoundText);
           } else if (state.status ==
               CloudTelephonyStateStatus.contactListBottomSheet) {
             showContactListBottomSheet(context, state.contactNumberListEntity);
@@ -110,7 +115,7 @@ class PaymentScreenView extends StatelessWidget {
             paymentScreenActions?.showCallInProgressDialog(
                 context.allocatedAccountLocalization.callInProgressText,
                 context);
-          }  else if (state.status == CloudTelephonyStateStatus.callCompleted) {
+          } else if (state.status == CloudTelephonyStateStatus.callCompleted) {
             _stopTimer();
             Navigator.pop(context);
             paymentScreenActions?.openRecordPtpScreen(context,
@@ -140,8 +145,8 @@ class PaymentScreenView extends StatelessWidget {
                   SearchWidgetComponent(
                     isDisableSearch: true,
                     hpaNumber: allocatedAccountEntity.loanAccountNumber,
-                    hint: kSelectHpa,
-                    label: kHpa,
+                    label: context.collectionCommonLocalization.hpaText,
+                    hint: context.dispositionAndDepositionLocalization.selectHPAText,
                     isOutLinedSearchBox: true,
                   ),
                   SizedBox(height: Constants.kSize10),
@@ -205,7 +210,7 @@ class PaymentScreenView extends StatelessWidget {
                               Expanded(
                                   child: OutlinedButtonWidget(
                                 key: PaymentScreenWidgetKeys.sendPaymentButton,
-                                title: kSendPaymentLink,
+                                title: context.dispositionAndDepositionLocalization.sendPaymentLinkText,
                                 onButtonPress: () {
                                   paymentScreenActions?.openRecordPtpScreen(
                                       context,

@@ -341,7 +341,7 @@ void main() {
     expect(find.byType(CustomDialogBoxWidget), findsOneWidget);
 
     // Check ok button from dailog
-    final okButton = find.text(kOk);
+    final okButton = find.text("Ok");
     expect(okButton, findsOneWidget);
 
     // Tap on Ok button from dialog

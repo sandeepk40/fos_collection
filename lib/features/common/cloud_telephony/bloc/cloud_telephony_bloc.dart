@@ -28,6 +28,7 @@ class CloudTelephonyBloc
   late NetworkConnectivityInfo connectivityInfo;
   late CallStatusRepository callStatusRepository;
   List<ContactNumberEntity> contactNumberListEntity = [];
+  int counter = 0;
 
   CloudTelephonyBloc(
       {OnlineCallRepository? onlineCallRepo,
@@ -36,7 +37,7 @@ class CloudTelephonyBloc
       : super(CloudTelephonyDataState(
             status: CloudTelephonyStateStatus.initial)) {
     this.connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo();
-    onlineCallRepository = onlineCallRepo ??
+        onlineCallRepository = onlineCallRepo ??
         OnlineCallRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
             onlineCallApi: OnlineCallApi(CollectionNetworkClient().dio));
@@ -67,7 +68,7 @@ class CloudTelephonyBloc
           .any((element) => element.isContactNumberValid ?? false)) {
         _updateContactNumberListEntity(event);
         emit(state.copyWith(
-            key: UniqueKey(),
+            key: ValueKey(counter++),
             hpaNumber: event.hpaNumber,
             hasMultipleContactNumbers: hasMultipleContactNumbers,
             contactNumberListEntity: contactNumberListEntity,
@@ -78,15 +79,14 @@ class CloudTelephonyBloc
     } else if (hasMultipleContactNumbers) {
       _updateContactNumberListEntity(event);
       emit(state.copyWith(
-          key: UniqueKey(),
+          key: ValueKey(counter++),
           hpaNumber: event.hpaNumber,
           hasMultipleContactNumbers: hasMultipleContactNumbers,
           contactNumberListEntity: contactNumberListEntity,
           status: CloudTelephonyStateStatus.contactListBottomSheet));
     } else {
       emit(state.copyWith(
-          key: UniqueKey(),
-          message: noContactDetailFound,
+          key: ValueKey(counter++),
           hpaNumber: event.hpaNumber,
           contactNumberListEntity: contactNumberListEntity,
           status: CloudTelephonyStateStatus.noDataFound));
@@ -119,12 +119,11 @@ class CloudTelephonyBloc
       var parsedUrl = Uri.parse(kPhoneCallAction + contactNumber);
       await launchUrl(parsedUrl);
     } else {
-      if ((loggedInUserMobileNumber ?? "8619693261").isNotEmpty) {
-        await _onlineCallClick(contactNumber, "8619693261", emit);
+      if ((loggedInUserMobileNumber ?? "").isNotEmpty) {
+        await _onlineCallClick(contactNumber, loggedInUserMobileNumber!, emit);
       } else {
         emit(state.copyWith(
-            key: UniqueKey(),
-            message: noAgentDetailFound,
+            key: ValueKey(counter++),
             status: CloudTelephonyStateStatus.noDataFound));
       }
     }
@@ -137,15 +136,13 @@ class CloudTelephonyBloc
         customerNumber: customerNumber, agentNumber: agentNumber);
     if (result is Success<CallStatusEntity>) {
       emit(state.copyWith(
-          key: UniqueKey(),
+          key: ValueKey(counter++),
           callId: result.data.callId,
-          message: result.data.message ?? kCallPlaced,
           status: CloudTelephonyStateStatus.callStarted));
       await _getCallStatusApi(result.data.callId, emit);
     } else if (result is Fail) {
       emit(state.copyWith(
-          key: UniqueKey(),
-          message: kFailedText,
+          key: ValueKey(counter++),
           status: CloudTelephonyStateStatus.callFailure));
     }
   }
@@ -155,26 +152,26 @@ class CloudTelephonyBloc
     await _getCallStatusApi(event.callerId, emit);
   }
 
-  Future<void> _getCallStatusApi(
+
+  FutureOr<void> _getCallStatusApi(
       String? callerId, Emitter<CloudTelephonyDataState> emit) async {
     final Result<CallStatusEntity> result =
         await callStatusRepository.getCallStatus(callerId: callerId);
     if (result is Success<CallStatusEntity>) {
       if (result.data.status == kCallStarted) {
         emit(state.copyWith(
-            key: UniqueKey(),
+            key: ValueKey(counter++),
             message: result.data.message,
             status: CloudTelephonyStateStatus.callInProgress));
       } else if (result.data.status == kCallCompleted) {
         emit(state.copyWith(
-            key: UniqueKey(),
+            key:ValueKey(counter++),
             message: result.data.message,
             status: CloudTelephonyStateStatus.callCompleted));
       }
     } else if (result is Fail) {
       emit(state.copyWith(
-          key: UniqueKey(),
-          message: kFailedText,
+          key: ValueKey(counter++),
           status: CloudTelephonyStateStatus.callStatusFailure));
     }
   }

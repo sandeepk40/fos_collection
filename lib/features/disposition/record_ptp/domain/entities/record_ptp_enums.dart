@@ -47,4 +47,12 @@ enum RecordPtpWhichForm {
 
 enum RecordPtpStateStatus { initial, updateField, loading }
 
+enum UploadMediaType {
+  vehicleImage,
+  insuranceClaimImage,
+  proofOfImage,
+  firImage,
+  deathCertificateImage
+}
+
 

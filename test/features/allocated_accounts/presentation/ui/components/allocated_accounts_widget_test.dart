@@ -16,6 +16,7 @@ import "package:fos_collection/features/common/account/data/repository_imp/call_
 import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
 import "package:mocktail/mocktail.dart";
 import "../../../../common/testable_widget_wrapper.dart";
+import "../../../data/datasource/remote/local/allocated_accounts_db_datasource_test.dart";
 import "../../../mock_data/mock_allocated_accounts_remote_data_source.dart";
 
 class MockNavigatorObserver extends Mock implements NavigatorObserver {}
@@ -61,10 +62,13 @@ void main() {
         MockAllocatedAccountSuccessApi();
     final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
         MockAllocatedAccountsDbSource();
+    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+        MockAllocatedAccountSyncDBSource();
     final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
         AllocatedAccountsRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfo(),
             allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            dbSource: mockAllocatedAccountSyncDBSource,
             accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
@@ -108,10 +112,13 @@ void main() {
         MockAllocatedAccountNoResponseApi();
     final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
         MockAllocatedAccountsDbSource();
+    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+        MockAllocatedAccountSyncDBSource();
     final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
         AllocatedAccountsRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfo(),
             allocatedAccountApi: mockAllocatedAccountsApi,
+            dbSource: mockAllocatedAccountSyncDBSource,
             accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
@@ -136,10 +143,13 @@ void main() {
         MockAllocatedAccountSuccessApi();
     final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
         MockAllocatedAccountsDbSource();
+    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+        MockAllocatedAccountSyncDBSource();
     final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
         AllocatedAccountsRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfo(),
             allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            dbSource: mockAllocatedAccountSyncDBSource,
             accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
@@ -181,10 +191,13 @@ void main() {
         MockAllocatedAccountSuccessApi();
     final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
         MockAllocatedAccountsDbSource();
+    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+        MockAllocatedAccountSyncDBSource();
     final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
         AllocatedAccountsRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfo(),
             allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            dbSource: mockAllocatedAccountSyncDBSource,
             accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
@@ -247,10 +260,13 @@ void main() {
         MockAllocatedAccountNoResponseApi();
     final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
         MockAllocatedAccountsDbSource();
+    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+        MockAllocatedAccountSyncDBSource();
     final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
         AllocatedAccountsRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfo(),
             allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            dbSource: mockAllocatedAccountSyncDBSource,
             accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
@@ -291,10 +307,13 @@ void main() {
         MockAllocatedAccountSuccessApi();
     final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
         MockAllocatedAccountsDbSource();
+    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+        MockAllocatedAccountSyncDBSource();
     final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
         AllocatedAccountsRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfo(),
             allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            dbSource: mockAllocatedAccountSyncDBSource,
             accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
@@ -323,10 +342,13 @@ void main() {
         MockAllocatedAccountSuccessApi();
     final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
         MockAllocatedAccountsDbSource();
+    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+        MockAllocatedAccountSyncDBSource();
     final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
         AllocatedAccountsRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfo(),
             allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            dbSource: mockAllocatedAccountSyncDBSource,
             accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
@@ -356,10 +378,13 @@ void main() {
         MockAllocatedAccountSuccessApi();
     final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
         MockAllocatedAccountsDbSource();
+    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+        MockAllocatedAccountSyncDBSource();
     final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
         AllocatedAccountsRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfo(),
             allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            dbSource: mockAllocatedAccountSyncDBSource,
             accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
@@ -425,10 +450,13 @@ void main() {
         MockAllocatedAccountSuccessApi();
     final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
         MockAllocatedAccountsDbSource();
+    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+        MockAllocatedAccountSyncDBSource();
     final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
         AllocatedAccountsRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfo(),
             allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            dbSource: mockAllocatedAccountSyncDBSource,
             accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
@@ -499,10 +527,13 @@ void main() {
         MockAllocatedAccountSuccessApi();
     final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
         MockAllocatedAccountsDbSource();
+    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+        MockAllocatedAccountSyncDBSource();
     final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
         AllocatedAccountsRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfo(),
             allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            dbSource: mockAllocatedAccountSyncDBSource,
             accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
@@ -541,10 +572,13 @@ void main() {
         MockAllocatedAccountSuccessApi();
     final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
         MockAllocatedAccountsDbSource();
+    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+        MockAllocatedAccountSyncDBSource();
     final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
         AllocatedAccountsRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfo(),
             allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            dbSource: mockAllocatedAccountSyncDBSource,
             accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
@@ -615,10 +649,13 @@ void main() {
         MockAllocatedAccountSuccessApi();
     final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
         MockAllocatedAccountsDbSource();
+    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+        MockAllocatedAccountSyncDBSource();
     final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
         AllocatedAccountsRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfo(),
             allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            dbSource: mockAllocatedAccountSyncDBSource,
             accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
@@ -662,10 +699,13 @@ void main() {
         MockAllocatedAccountSuccessApi();
     final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
         MockAllocatedAccountsDbSource();
+    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+        MockAllocatedAccountSyncDBSource();
     final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
         AllocatedAccountsRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfo(),
             allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            dbSource: mockAllocatedAccountSyncDBSource,
             accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
@@ -695,10 +735,13 @@ void main() {
         MockAllocatedAccountSuccessApi();
     final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
         MockAllocatedAccountsDbSource();
+    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+        MockAllocatedAccountSyncDBSource();
     final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
         AllocatedAccountsRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfo(),
             allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            dbSource: mockAllocatedAccountSyncDBSource,
             accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
@@ -729,11 +772,14 @@ void main() {
         MockAllocatedAccountSuccessApiWithMultipleContacts();
     final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
         MockAllocatedAccountsDbSource();
+    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+        MockAllocatedAccountSyncDBSource();
     final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
         AllocatedAccountsRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfo(),
             allocatedAccountApi:
                 mockAllocatedAccountSuccessApiWithMultipleContacts,
+            dbSource: mockAllocatedAccountSyncDBSource,
             accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
@@ -770,11 +816,14 @@ void main() {
         MockAllocatedAccountSuccessApiWithSingleContact();
     final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
         MockAllocatedAccountsDbSource();
+    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+        MockAllocatedAccountSyncDBSource();
     final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
         AllocatedAccountsRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfo(),
             allocatedAccountApi:
                 mockAllocatedAccountSuccessApiWithSingleContact,
+            dbSource: mockAllocatedAccountSyncDBSource,
             accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
@@ -808,11 +857,14 @@ void main() {
         MockAllocatedAccountSuccessApiWithSingleContact();
     final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
         MockAllocatedAccountsDbSource();
+    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+        MockAllocatedAccountSyncDBSource();
     final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
         AllocatedAccountsRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfo(),
             allocatedAccountApi:
                 mockAllocatedAccountSuccessApiWithSingleContact,
+            dbSource: mockAllocatedAccountSyncDBSource,
             accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(

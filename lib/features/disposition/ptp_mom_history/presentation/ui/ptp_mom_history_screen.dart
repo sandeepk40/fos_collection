@@ -4,18 +4,16 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
+import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "../../../../../core/collection_enums.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
 import "../../../../../core/components/search_widget_component.dart";
-import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../deposition/common/components/chip_filter_list_widget.dart";
-import "../../../../payment/presentation/ui/payment_screen_actions.dart";
 import "../bloc/ptp_mom_history_bloc.dart";
 import "components/ptp_mom_history_card_widget.dart";
 import "ptp_mom_history_actions.dart";
@@ -67,14 +65,12 @@ class PtpMomHistoryView extends StatelessWidget {
           kebabMenuButton(
               key: GlobalKey(),
               popList: [
-                context.dispositionAndDepositionLocalization.viewPayInSlipText,
                 context.collectionCommonLocalization.helpdeskText,
               ],
               onItemSelected: (value) {
                 switch (value) {
                   case 0:
-                    break;
-                  case 1:
+                    ptpMomHistoryActions?.onTapRaiseTicketScreen();
                     break;
                 }
               })
@@ -145,8 +141,11 @@ class PtpMomHistoryView extends StatelessWidget {
                               right: Constants.kPadding20,
                               bottom: Constants.kPadding20),
                           child: PtpMomHistoryCardWidget(
-                              ptpMomHistoryEntity: state.ptpMomHistoryDataEntity
-                                  ?.ptpMomHistory[index]),
+                              index: index,
+                              onTapCard: (index) {},
+                              ptpMomHistoryEntity: state
+                                  .ptpMomHistoryDataEntity!
+                                  .ptpMomHistory[index]),
                         );
                       },
                     ))

@@ -43,7 +43,7 @@ class PtpMomHistoryRepositoryImpl extends PtpMomHistoryRepository {
   }
 
   PtpMomHistoryDataEntity mapPtpMomHistoryEntity() {
-    return PtpMomHistoryDataEntity([
+    return PtpMomHistoryDataEntity(ptpMomHistory: [
       PtpMomHistoryEntity(
           refrenceNumber: "REF#LOREM12756",
           date: "24 May 23",

@@ -804,6 +804,12 @@ abstract class DispositionAndDepositionLocalizations {
   /// In en, this message translates to:
   /// **'All MOM'**
   String get allMom;
+
+  /// No description provided for @disposition.
+  ///
+  /// In en, this message translates to:
+  /// **'Disposition'**
+  String get disposition;
 }
 
 class _DispositionAndDepositionLocalizationsDelegate extends LocalizationsDelegate<DispositionAndDepositionLocalizations> {

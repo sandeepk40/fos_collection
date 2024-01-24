@@ -360,4 +360,7 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
 
   @override
   String get allMom => 'All MOM';
+
+  @override
+  String get disposition => 'Disposition';
 }

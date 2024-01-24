@@ -12,135 +12,148 @@ import "../../../../../../l10n/disposition_deposition_localizations.dart";
 import "../../../domain/entities/ptp_mom_history_entity.dart";
 
 class PtpMomHistoryCardWidget extends StatelessWidget {
-  final PtpMomHistoryEntity? ptpMomHistoryEntity;
+  final PtpMomHistoryEntity ptpMomHistoryEntity;
+  final Function(int)? onTapCard;
+  final int? index;
 
-  const PtpMomHistoryCardWidget({Key? key, this.ptpMomHistoryEntity})
+  const PtpMomHistoryCardWidget(
+      {Key? key, required this.ptpMomHistoryEntity, this.onTapCard, this.index})
       : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: context.getColor(AppColor.primary_white),
-        borderRadius: BorderRadius.circular(Constants.kSize10),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withOpacity(0.13),
-            spreadRadius: 2,
-            blurRadius: 5,
-            offset: Offset(0, 0),
-          ),
-        ],
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(Constants.kSize16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    ptpMomHistoryEntity?.refrenceNumber ?? "",
-                    style: AppFonts.georamaSemiBold14.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.primaryDarkGrey),
-                  ),
-                ),
-                Icon(
-                  FOSIcons.arrow_icon,
-                  color: context.getColor(AppColor.secondary_blue),
-                  size: Constants.kSize18,
-                )
-              ],
+    return GestureDetector(
+      onTap: () {
+        onTapCard?.call(index ?? 0);
+      },
+      child: Container(
+        decoration: BoxDecoration(
+          color: context.getColor(AppColor.primary_white),
+          borderRadius: BorderRadius.circular(Constants.kSize10),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.grey.withOpacity(0.13),
+              spreadRadius: 2,
+              blurRadius: 5,
+              offset: Offset(0, 0),
             ),
-            SizedBox(
-              height: Constants.kSize24,
-            ),
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            "${context.dispositionAndDepositionLocalization.modeOfContactText}:",
-                            style: AppFonts.georamaRegular12.copyWith(
-                                fontWeight: FontWeight.w400,
-                                color: AppColors.primaryDarkGrey),
-                          ),
-                          Padding(
-                            padding:
-                                const EdgeInsets.only(left: Constants.kSize3),
-                            child: Text(
-                              "${ptpMomHistoryEntity?.modeOfContact ?? ""}",
-                              style: AppFonts.georamaMedium12.copyWith(
-                                  fontWeight: FontWeight.w500,
-                                  color: AppColors.primaryDarkGrey),
-                            ),
-                          ),
-                        ],
-                      ),
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            "${context.dispositionAndDepositionLocalization.subDispositionText}:",
-                            style: AppFonts.georamaRegular12.copyWith(
-                                fontWeight: FontWeight.w400,
-                                color: AppColors.primaryDarkGrey),
-                          ),
-                          Padding(
-                            padding:
-                                const EdgeInsets.only(left: Constants.kSize3),
-                            child: Text(
-                              "${ptpMomHistoryEntity?.disposition ?? ""}",
-                              style: AppFonts.georamaMedium12.copyWith(
-                                  fontWeight: FontWeight.w500,
-                                  color: AppColors.primaryDarkGrey),
-                            ),
-                          ),
-                        ],
-                      ),
-                      Row(
-                        children: [
-                          Text(
-                            "${context.dispositionAndDepositionLocalization.subDispositionText}:",
-                            style: AppFonts.georamaRegular12.copyWith(
-                                fontWeight: FontWeight.w400,
-                                color: AppColors.primaryDarkGrey),
-                          ),
-                          Padding(
-                            padding:
-                                const EdgeInsets.only(left: Constants.kSize3),
-                            child: Text(
-                              "${ptpMomHistoryEntity?.subDisposition ?? ""}",
-                              style: AppFonts.georamaMedium12.copyWith(
-                                  fontWeight: FontWeight.w500,
-                                  color: AppColors.primaryDarkGrey),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-                Text(
-                  ptpMomHistoryEntity?.date ?? "",
-                  style: AppFonts.georamaRegular12.copyWith(
-                      fontSize: Constants.kSize10,
-                      fontWeight: FontWeight.w400,
-                      color: AppColors.primaryDarkGrey),
-                )
-              ],
-            )
           ],
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(Constants.kSize16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      ptpMomHistoryEntity.refrenceNumber ?? "",
+                      style: AppFonts.georamaSemiBold14.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.primaryDarkGrey),
+                    ),
+                  ),
+                  Icon(
+                    FOSIcons.arrow_icon,
+                    color: context.getColor(AppColor.secondary_blue),
+                    size: Constants.kSize18,
+                  )
+                ],
+              ),
+              SizedBox(
+                height: Constants.kSize24,
+              ),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "${context.dispositionAndDepositionLocalization.modeOfContactText}:",
+                              style: AppFonts.georamaRegular12.copyWith(
+                                  fontWeight: FontWeight.w400,
+                                  color: AppColors.primaryDarkGrey),
+                            ),
+                            Padding(
+                              padding:
+                                  const EdgeInsets.only(left: Constants.kSize3),
+                              child: Text(
+                                "${ptpMomHistoryEntity.modeOfContact ?? ""}",
+                                style: AppFonts.georamaMedium12.copyWith(
+                                    fontWeight: FontWeight.w500,
+                                    color: AppColors.primaryDarkGrey),
+                              ),
+                            ),
+                          ],
+                        ),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "${context.dispositionAndDepositionLocalization.disposition}:",
+                              style: AppFonts.georamaRegular12.copyWith(
+                                  fontWeight: FontWeight.w400,
+                                  color: AppColors.primaryDarkGrey),
+                            ),
+                            Padding(
+                              padding:
+                                  const EdgeInsets.only(left: Constants.kSize3),
+                              child: Text(
+                                "${ptpMomHistoryEntity.disposition ?? ""}",
+                                style: AppFonts.georamaMedium12.copyWith(
+                                    fontWeight: FontWeight.w500,
+                                    color: AppColors.primaryDarkGrey),
+                              ),
+                            ),
+                          ],
+                        ),
+                        Visibility(
+                          visible: ptpMomHistoryEntity.subDisposition.isNotEmpty
+                              ? true
+                              : false,
+                          child: Row(
+                            children: [
+                              Text(
+                                "${context.dispositionAndDepositionLocalization.subDispositionText}:",
+                                style: AppFonts.georamaRegular12.copyWith(
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.primaryDarkGrey),
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.only(
+                                    left: Constants.kSize3),
+                                child: Text(
+                                  "${ptpMomHistoryEntity.subDisposition ?? ""}",
+                                  style: AppFonts.georamaMedium12.copyWith(
+                                      fontWeight: FontWeight.w500,
+                                      color: AppColors.primaryDarkGrey),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Text(
+                    ptpMomHistoryEntity.date ?? "",
+                    style: AppFonts.georamaRegular12.copyWith(
+                        fontSize: Constants.kSize10,
+                        fontWeight: FontWeight.w400,
+                        color: AppColors.primaryDarkGrey),
+                  )
+                ],
+              )
+            ],
+          ),
         ),
       ),
     );

@@ -38,7 +38,7 @@ class PtpMomHistoryBloc
       Emitter<PtpMomHistoryDataState> emit) async {
     emit(state.copyWith(
         ptpMomHistoryStatus: PtpMomHistoryStatus.ptpMomHistorySuccess,
-        ptpMomHistoryDataEntity: PtpMomHistoryDataEntity([])));
+        ptpMomHistoryDataEntity: PtpMomHistoryDataEntity(ptpMomHistory: [])));
   }
 
   FutureOr<void> _fetchPtpMomHistory(

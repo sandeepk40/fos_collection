@@ -3,7 +3,7 @@ import "package:equatable/equatable.dart";
 class PtpMomHistoryDataEntity {
   final List<PtpMomHistoryEntity> ptpMomHistory;
 
-  PtpMomHistoryDataEntity(this.ptpMomHistory);
+  PtpMomHistoryDataEntity({required this.ptpMomHistory});
 }
 
 class PtpMomHistoryEntity with EquatableMixin {

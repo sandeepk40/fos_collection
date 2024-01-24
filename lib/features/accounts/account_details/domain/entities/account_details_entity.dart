@@ -1,6 +1,7 @@
 import "dart:collection";
 import "dart:core";
 import "package:equatable/equatable.dart";
+import "package:fos_collection/features/accounts/account_details/domain/entities/location_history_entity.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/utils/common_utils.dart";
@@ -33,6 +34,7 @@ class AccountDetailsEntity extends Equatable {
   List<AccordionEntity>? accordionsEntity;
   List<String>? borrowerCoBorrowerTabs;
   bool? isOffline;
+  LocationHistoryEntity? locationHistoryEntity;
 
   AccountDetailsEntity(
       {this.hpaNumber,
@@ -111,11 +113,11 @@ class AccountDetailsEntity extends Equatable {
           isExpanded: false,
           title: kPaymentHistoryLabel,
           accordionType: AccAccordionType.paymentHistory),
-      // AccordionEntity(
-      //     isEnable: false,
-      //     isExpanded: false,
-      //     title: kLocationHistoryLabel,
-      //     accordionType: AccAccordionType.locationHistory),
+      AccordionEntity(
+          isEnable: true,
+          isExpanded: false,
+          title: kLocationHistoryLabel,
+          accordionType: AccAccordionType.locationHistory),
       AccordionEntity(
           isEnable: true,
           isExpanded: false,

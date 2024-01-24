@@ -1,0 +1,116 @@
+import "package:dls/assets/app_asset.dart";
+import "package:dls/assets/constants.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
+import "package:flutter/material.dart";
+import "package:localization/localization.dart";
+import "package:url_launcher/url_launcher.dart";
+import "../../../../../../core/constants/app_strings.dart";
+import "../../../../../widgets/custom_dialog_box_widget.dart";
+import "table_widget.dart";
+
+import "../../../../../../core/components/no_data_found_widget.dart";
+import "../../../domain/entities/location_history_entity.dart";
+
+class LocationHistoryWidget extends StatelessWidget {
+  const LocationHistoryWidget({super.key, required this.locationHistoryEntity});
+  final LocationHistoryEntity? locationHistoryEntity;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(Constants.kSize24),
+      child: locationHistoryEntity != null &&
+              locationHistoryEntity?.lastVisitedAddress != null &&
+              locationHistoryEntity?.lastReceiptGenerationAddress != null
+          ? SingleChildScrollView(
+              child: Column(
+                children: [
+                  TableWidget(
+                    keyValueHash:
+                        locationHistoryEntity!.locationHistoryDetails(),
+                    callBacksMap: getCallBacksMap(),
+                  ),
+                ],
+              ),
+            )
+          : NoDataFoundWidget(),
+    );
+  }
+
+  Map<String, Map<int, void Function(BuildContext)>?>? getCallBacksMap() {
+    Map<String, Map<int, void Function(BuildContext)>?>? callBacksMap =
+        <String, Map<int, void Function(BuildContext)>?>{};
+
+    Map<int, void Function(BuildContext)>? lastVisitAddressCallBackMap =
+        <int, void Function(BuildContext)>{};
+
+    Map<int, void Function(BuildContext)>?
+        lastReceiptGenerationAddressCallBackMap =
+        <int, void Function(BuildContext)>{};
+
+    lastVisitAddressCallBackMap.putIfAbsent(0, () => onLastVisitAddressTap);
+    lastReceiptGenerationAddressCallBackMap.putIfAbsent(
+        0, () => onLastReceiptGeneratedAddressTap);
+
+    callBacksMap.putIfAbsent(
+        kLastVisitAddressTitle, () => lastVisitAddressCallBackMap);
+    callBacksMap.putIfAbsent(kLastReceiptGeneratedAddressTitle,
+        () => lastReceiptGenerationAddressCallBackMap);
+    return callBacksMap;
+  }
+
+  void onLastVisitAddressTap(BuildContext context) {
+    var lastVisitAddress = locationHistoryEntity?.lastVisitedAddress;
+    openMap(context, lastVisitAddress?.latitude ?? 0.0,
+        lastVisitAddress?.longitude ?? 0.0);
+  }
+
+  void onLastReceiptGeneratedAddressTap(BuildContext context) {
+    var lastReceiptGenerationAddress =
+        locationHistoryEntity?.lastReceiptGenerationAddress;
+    openMap(context, lastReceiptGenerationAddress?.latitude ?? 0.0,
+        lastReceiptGenerationAddress?.longitude ?? 0.0);
+  }
+
+  Future<void> openMap(
+      BuildContext context, double latitude, double longitude) async {
+    String googleUrl =
+        "https://www.google.com/maps/search/?api=1&query=$latitude,$longitude";
+    if (await canLaunch(googleUrl)) {
+      await launch(googleUrl);
+    } else {
+      _noNavigationAppDialogPopup(context);
+    }
+  }
+
+  Future<void> _noNavigationAppDialogPopup(BuildContext context) async {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return CustomDialogBoxWidget(
+          key: ValueKey("k_DialogBoxWidget_noNavigationApp"),
+          image: AppAsset.technical_error,
+          title: kNoNavigationAppTitle,
+          subTitle: RichText(
+            textAlign: TextAlign.center,
+            text: TextSpan(
+                text: kNoNavigationAppMessage,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontSize: Constants.kSize14,
+                    color: context.getColor(AppColor.primary_black))),
+          ),
+          primaryButtonTitle: getTranslated(context, "ok_text"),
+          onPrimaryButtonClick: () {
+            Navigator.of(context).pop();
+          },
+          isCloseButtonVisible: true,
+          onCloseButtonClick: () {
+            Navigator.of(context).pop();
+          },
+        );
+      },
+      barrierDismissible: false,
+    );
+  }
+}

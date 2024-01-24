@@ -3,8 +3,11 @@ import "../../../../../core/constants/app_strings.dart";
 import "../../presentation/ui/components/table_widget.dart";
 
 class LocationHistoryEntity {
-  LocationHistoryItemEntity? lastVisitedAddress;
-  LocationHistoryItemEntity? lastReceiptGenerationAddress;
+  LocationHistoryDetailsEntity? lastVisitedAddress;
+  LocationHistoryDetailsEntity? lastReceiptGenerationAddress;
+
+  LocationHistoryEntity(
+      {this.lastVisitedAddress, this.lastReceiptGenerationAddress});
 
   LinkedHashMap<String, List<TableCell>> locationHistoryDetails() {
     LinkedHashMap<String, List<TableCell>> data = LinkedHashMap();
@@ -18,11 +21,11 @@ class LocationHistoryEntity {
   }
 }
 
-class LocationHistoryItemEntity {
+class LocationHistoryDetailsEntity {
   String? contactAddress;
   double? latitude;
   double? longitude;
 
-  LocationHistoryItemEntity(
+  LocationHistoryDetailsEntity(
       {this.contactAddress, this.latitude, this.longitude});
 }

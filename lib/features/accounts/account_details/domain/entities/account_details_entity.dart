@@ -51,7 +51,7 @@ class AccountDetailsEntity extends Equatable {
       this.bureauHistoryEntity,
       this.borrowerCoBorrowerTabs,
       this.accordionsEntity,
-      this.isOffline});
+      this.isOffline,this.locationHistoryEntity});
 
   AccountDetailsEntity copyWith(
       {CustomerDetailsEntity? customerDetailsEntity,
@@ -60,6 +60,7 @@ class AccountDetailsEntity extends Equatable {
       List<CoBorrowerEntity>? coBorrowerEntity,
       List<GuarantorEntity>? guarantorEntity,
       PaymentHistoryEntity? paymentHistoryEntity,
+      LocationHistoryEntity? locationHistoryEntity,
       bool? isOffline}) {
     return AccountDetailsEntity(
         hpaNumber: hpaNumber ?? "",
@@ -78,7 +79,8 @@ class AccountDetailsEntity extends Equatable {
         linkedLoanEntity: linkedLoanEntity,
         loanDetailsEntity: loanDetailsEntity,
         paymentHistoryEntity: paymentHistoryEntity ?? this.paymentHistoryEntity,
-        accordionsEntity: accordionsEntity ?? this.accordionsEntity);
+        accordionsEntity: accordionsEntity ?? this.accordionsEntity,
+        locationHistoryEntity: locationHistoryEntity ?? this.locationHistoryEntity);
   }
 
   List<AccordionEntity>? getAccordions() {

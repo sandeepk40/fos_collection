@@ -201,6 +201,7 @@ const String kSuperVisorStatusDisable = "DISABLE_SR_FLAG";
 const String kSuperVisorStatusEnable = "ENABLE_SR_FLAG";
 const String kCustomerTraceableStatus = "CNC-VIEW";
 const String kCustomerNotTraceableStatus = "CNC-NON-TRACEABLE-VIEW";
+const String kWrongContactActionCode = "CNC_WRONG_NO";
 
 const String kpaymentHpa = "payment_hpa";
 const String kTotalOverdueAmount = "Total overdue amount";

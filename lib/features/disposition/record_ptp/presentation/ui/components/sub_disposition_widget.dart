@@ -124,7 +124,6 @@ class SubDispositionWidget extends StatelessWidget {
         nameList.remove(kCustomerNotTraceableAndVehicleTraceable);
         nameList.remove(kCustomerAndVehicleNotTraceable);
       }
-      nameList.sort();
       return nameList;
     }
     return [];

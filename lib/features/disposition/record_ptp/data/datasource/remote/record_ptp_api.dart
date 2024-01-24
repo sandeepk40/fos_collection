@@ -1,6 +1,7 @@
 import "package:dio/dio.dart";
 import "package:retrofit/retrofit.dart";
 import "../../model/cutsomer_traceable_response_model.dart";
+import "../../model/media_upload_response_model.dart";
 import "../../model/record_ptp_idempotent_res_model.dart";
 import "../../model/record_ptp_response_model.dart";
 
@@ -33,5 +34,10 @@ abstract class RecordPtpApi {
     @Query("hpaNo") required String? hpaNumber,
     @Query("dispositionType") required String? dispositionType,
     @Query("contactMode") required String? contactMode,
+  });
+
+  @POST("document/uploadfiletos3")
+  Future<HttpResponse<MediaUploadResponseModel>> uploadMediaFilesToS3({
+    @Body() required Map<String, dynamic> requestValues,
   });
 }

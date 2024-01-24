@@ -1,3 +1,5 @@
+import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
+import "package:database/collection/user/user_info_data_db_source_impl.dart";
 import "dart:async";
 
 import "package:database/collection/upload_debug/upload_debug_db_datasource.dart";
@@ -10,6 +12,7 @@ import "package:storage/storage_manager.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
+import "../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../../network/network_service.dart";
 import "../../../common/services/data/datasource/common_service_api.dart";
 import "../../../common/services/data/respository_impl/common_service_repository_impl.dart";
@@ -47,8 +50,12 @@ class CollectionDashboardBloc
     this.connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo();
     this.accountSyncManager = accountSyncManager ??
         AllocatedAccountSyncManagerImpl(
-            accountSyncRepository: AllocatedAccountSyncRepositoryImpl(),
-            storage: Storage.localManager);
+          accountSyncRepository: AllocatedAccountSyncRepositoryImpl(),
+          userInfoRepository: UserInfoRepositoryImpl(),
+          storage: Storage.localManager,
+          allocatedAccountSyncDBSource: AllocatedAccountSyncDBSourceImpl(
+              buildNumber: databaseSchemaVersion),
+        );
     this.ptpmomMasterDataRepository = ptpmomMasterDataRepository ??
         PTPMOMMasterDataRepositoryImpl(
             dataSource: PTPMOMMasterDataDBSourceImpl(

@@ -1,24 +1,36 @@
+import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
+import "package:flutter/foundation.dart";
 import "package:network/repository/models/result.dart";
 import "package:storage/storage_manager.dart";
 
-import '../../../../../core/constants/app_constants.dart';
-import '../../../../../core/utils/date_time_helper.dart';
-import '../../domain/entities/allocated_account_offline_entity.dart';
-import '../../domain/repository/allocated_accountsync_manager.dart';
-import '../../domain/repository/allocated_accountsync_repository.dart';
+import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/utils/date_time_helper.dart";
+import "../../../../common/user/domain/repository/user_info_repository.dart";
+import "../../domain/entities/allocated_account_offline_entity.dart";
+import "../../domain/repository/allocated_accountsync_manager.dart";
+import "../../domain/repository/allocated_accountsync_repository.dart";
 
 class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
   late AllocatedAccountSyncRepository accountSyncRepository;
+  late UserInfoRepository userInfoRepository;
   late Storage storage;
+  late AllocatedAccountSyncDBSource allocatedAccountSyncDBSource;
 
   AllocatedAccountSyncManagerImpl(
-      {required this.accountSyncRepository, required this.storage});
+      {required this.accountSyncRepository,
+      required this.userInfoRepository,
+      required this.allocatedAccountSyncDBSource,
+      required this.storage});
 
   bool isStartAccountSync = false;
   int pageSize = 50;
   int? totalCount;
 
   int currentPageNumber = 1;
+
+  final int numberOfGetPaymentHistory = 3;
+  final int apiCallInSingleRequest = 5;
+  late bool oneMoreTryForFailureHPA = true;
 
   @override
   Future<void> startAccountSync() async {
@@ -47,6 +59,7 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
     DateTime currentDate = DateTime.now();
     if (lastSyncDate != null &&
         DateTimeHelper.isSameDay(lastSyncDate, currentDate)) {
+      await fetchHPANumbersAndUserInfo();
       isStartAccountSync = false;
       return;
     }
@@ -67,12 +80,12 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
     final Result<dynamic> result = await accountSyncRepository
         .fetchAllocatedAccountsForOffline(null, currentPageNumber, pageSize);
     if (result is Success<AllocatedAccountOfflineDataEntity>) {
-      var accounts = result.data.allocatedAccounts;
+      var allocatedAccountsCounts = result.data.allocatedAccountsCounts;
 
       // Server records got null
       totalCount ??= result.data.totalCount;
 
-      if (accounts?.isEmpty == true || totalCount == null) {
+      if (allocatedAccountsCounts == 0 || totalCount == null) {
         await _finishedAccountSync(currentDate);
         return;
       }
@@ -115,6 +128,8 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
         key: LocalStorageKey.inProgressAllocAccSyncDate, value: null);
     await storage.setItem(
         key: LocalStorageKey.inProgressAllocAccCurrentPageNumber, value: null);
+    // await new method call
+    await fetchHPANumbersAndUserInfo();
     isStartAccountSync = false;
   }
 
@@ -122,5 +137,55 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
     // Clear the database
     accountSyncRepository
         .clearOutDatedAccountsFromDB(DateTimeHelper.dayOfDate(currentDate));
+  }
+
+  Future<void> fetchHPANumbersAndUserInfo() async {
+    final hpaNumbers =
+        allocatedAccountSyncDBSource.getHPANumbersWithNoPaymentHistory();
+    if (hpaNumbers.isNotEmpty) {
+      final userInfoEntity = await userInfoRepository.getUserInfo();
+      await fetchPaymentHistory(hpaNumbers, userInfoEntity.branchCode ?? "");
+    }
+  }
+
+  Future<void> fetchPaymentHistory(
+      List<String> hpaNumbers, String branchCode) async {
+    if (hpaNumbers.isEmpty) {
+      if (oneMoreTryForFailureHPA) {
+        oneMoreTryForFailureHPA = false;
+        final hpaNumbers =
+            allocatedAccountSyncDBSource.getHPANumbersWithNoPaymentHistory();
+        await fetchPaymentHistory(hpaNumbers, branchCode ?? "");
+      }
+      return; // Base case: no more records to process
+    }
+    // // Take the next batch of records
+    List<String> totalBatchInSingleCall = hpaNumbers
+        .take(numberOfGetPaymentHistory * apiCallInSingleRequest)
+        .toList();
+
+    // Simulate an API call for the current batch
+    List<Future<Result<void>>> paymentHistoryRes = [];
+    for (var i = 0;
+        i < (totalBatchInSingleCall.length / numberOfGetPaymentHistory).round();
+        i++) {
+      final startIndex = i * numberOfGetPaymentHistory;
+      var endIndex = startIndex + numberOfGetPaymentHistory;
+      if (endIndex > hpaNumbers.length) {
+        endIndex = hpaNumbers.length;
+      }
+      List<String> batch = hpaNumbers.getRange(startIndex, endIndex).toList();
+      paymentHistoryRes
+          .add(accountSyncRepository.fetchPaymentHistory(batch, branchCode));
+    }
+    await Future.wait([...paymentHistoryRes]);
+
+    // Remove the processed records from the original list
+    final updatedHPANumbers = hpaNumbers
+        .skip(numberOfGetPaymentHistory * apiCallInSingleRequest)
+        .toList();
+
+    // Recursive call for the remaining records
+    await fetchPaymentHistory(updatedHPANumbers, branchCode);
   }
 }

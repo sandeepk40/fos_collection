@@ -462,4 +462,4 @@ const String kOk = "OK";
 const String kDebugSuccessTitle = "Log information uploaded successfully";
 const String kDebugSuccessSubTitle = "Issue will be resolved shortly";
 const String kNoLogFound = "No Debug log is found !";
-const String kLoading = "Loading";
+const String kLoading = "UpLoading...";

@@ -73,18 +73,23 @@ class _CollectionBottomNavigationViewState
           _currentPageNotifier.value = state.tabIndex;
           _tabController.animateTo(state.tabIndex);
         }
-        if (state.status == CollectionDashboardStatus.uploadFailure) {
-          UserRestrictionsDialogHelper.showProgressDialog(
-              context,kLoading);
+        if (state.status == CollectionDashboardStatus.uploadLoading) {
+          UserRestrictionsDialogHelper.showProgressDialog(context,kLoading);
         }
         else if (state.status == CollectionDashboardStatus.uploadFailure) {
           context.showSnackBarView(
               context.collectionCommonLocalization.failureText);
         } else if (state.status == CollectionDashboardStatus.uploadSuccess) {
+          Navigator.pop(context);
           UserRestrictionsDialogHelper.showPopupForMoreScreen(
               context, kDebugSuccessTitle, kDebugSuccessSubTitle);
         }
+        else if (state.status == CollectionDashboardStatus.uploadPartialSuccess) {
+          context.showSnackBarView(
+              context.collectionCommonLocalization.failureText);
+        }
         else if (state.status == CollectionDashboardStatus.noLogToUpload) {
+          Navigator.pop(context);
           UserRestrictionsDialogHelper.showPopupForMoreScreen(
               context, kNoLogFound,"");
         }

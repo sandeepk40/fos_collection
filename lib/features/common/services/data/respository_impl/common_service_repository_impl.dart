@@ -46,10 +46,10 @@ class CommonServiceRepositoryImpl implements CommonServiceRepository {
           response: response,
           page: page,
           comments: comments);
-      //check string - request body
-      String apiRequest = json.encode(requestModel.toJson());
-      UploadDebugDB uploadDebugDB = UploadDebugDB(ObjectId(), apiRequest);
-      final result = await uploadDebugDbDataSource.saveDebugUploadRequest(uploadDebugDB);
+      String requestBodyStr = json.encode(requestModel.toJson());
+      UploadDebugDB uploadDebugDB = UploadDebugDB(ObjectId(), requestBodyStr);
+      final result =
+          await uploadDebugDbDataSource.saveDebugUploadRequest(uploadDebugDB);
       return result;
     } catch (e) {
       return false;
@@ -87,35 +87,35 @@ class CommonServiceRepositoryImpl implements CommonServiceRepository {
   @override
   Future<DBStatus> sendErrorApiDetails() async {
     try {
-      var fetchApiRequestList = uploadDebugDbDataSource.fetchDebugUploadRequest();
-      if(fetchApiRequestList.isEmpty){
+      var fetchApiRequestList =
+          uploadDebugDbDataSource.fetchDebugUploadRequest();
+      if (fetchApiRequestList.isEmpty) {
         return DBStatus.emptyList;
-      }
-      List<List<UploadDebugDB>> batches = [];
-      if (fetchApiRequestList.isNotEmpty) {
-        for (var i = 0; i < fetchApiRequestList.length; i += batchSize) {
-          var end = (i + batchSize < fetchApiRequestList.length)
-              ? i + batchSize
-              : fetchApiRequestList.length;
-          batches.add(fetchApiRequestList.sublist(i, end));
-        }
-      }
-      // Perform API calls in parallel for each batch
-      bool allSuccess= true;
-      for (var batch in batches) {
-        var batchResults = await performApiBatchParallel(batch);
-        // Check if any batch fails
-        if (batchResults.any((result) => result["status"] == false)) {
-          allSuccess = false;
-        }
+      } else {
+        List<List<UploadDebugDB>> batches = [];
 
-      }
-      // Check if all batches were successful
-      if(allSuccess){
-        return DBStatus.success;
-      }else{
-        return DBStatus.partialSuccess;
+          for (var i = 0; i < fetchApiRequestList.length; i += batchSize) {
+            var end = (i + batchSize < fetchApiRequestList.length)
+                ? i + batchSize
+                : fetchApiRequestList.length;
+            batches.add(fetchApiRequestList.sublist(i, end));
+          }
 
+        // Perform API calls in parallel for each batch
+        bool allSuccess = true;
+        for (var batch in batches) {
+          var batchResults = await performApiBatchParallel(batch);
+          // Check if any batch fails
+          if (batchResults.any((result) => result["status"] == false)) {
+            allSuccess = false;
+          }
+        }
+        // Check if all batches were successful
+        if (allSuccess) {
+          return DBStatus.success;
+        } else {
+          return DBStatus.partialSuccess;
+        }
       }
     } catch (e) {
       return DBStatus.failure;
@@ -136,7 +136,7 @@ class CommonServiceRepositoryImpl implements CommonServiceRepository {
   }
 
   Future<Map<String, dynamic>> performApiCall(UploadDebugDB item) async {
-    Map<String, dynamic>  requestBodyMap = json.decode(item.requestBody);
+    Map<String, dynamic> requestBodyMap = json.decode(item.requestBody);
     var responseModel =
         await commonServiceApi.sendErrorApiDetails(requestBody: requestBodyMap);
     switch (checkResponseStatus(responseModel.status?.toLowerCase() ?? "")) {

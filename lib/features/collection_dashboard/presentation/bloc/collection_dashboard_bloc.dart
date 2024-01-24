@@ -102,12 +102,17 @@ class CollectionDashboardBloc
   FutureOr<void> _onUploadDebug(UploadDebugEvent event,
       Emitter<CollectionDashboardDataState> emit) async {
     emit(state.copyWith(
-        key: UniqueKey(), status: CollectionDashboardStatus.loading));
+        key: UniqueKey(), status: CollectionDashboardStatus.uploadLoading));
     DBStatus status = await commonServiceRepository.sendErrorApiDetails();
     switch (status) {
       case DBStatus.success:
         emit(state.copyWith(
             key: UniqueKey(), status: CollectionDashboardStatus.uploadSuccess));
+        break;
+      case DBStatus.partialSuccess:
+        emit(state.copyWith(
+            key: UniqueKey(),
+            status: CollectionDashboardStatus.uploadPartialSuccess));
         break;
       case DBStatus.emptyList:
         emit(state.copyWith(

@@ -90,8 +90,11 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
                     return BlocProvider(
                       create: (context) => RecordPtpBloc()
                         ..add(GetAllocatedAccountEvent(
-                            hpaNumber: state
-                                .allocatedAccountEntity?.loanAccountNumber)),
+                            hpaNumber:
+                                state.allocatedAccountEntity?.loanAccountNumber,
+                            isAllocatedUser:
+                                state.allocatedAccountEntity?.allocatedUser ??
+                                    true)),
                       child: RecordPtpScreen(),
                     );
                   }));

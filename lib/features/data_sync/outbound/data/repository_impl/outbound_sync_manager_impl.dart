@@ -8,6 +8,7 @@ import "../../domain/repository/outbound_sync_event.dart";
 class OutboundSyncManagerImpl implements OutboundSyncManager {
   late PtpOutboundSyncEvent ptpOutboundSyncEvent;
   late PaymentOutboundSyncEvent paymentOutboundSyncEvent;
+  late MediaUploadOutboundSyncEvent mediaUploadOutboundSyncEvent;
   late OutboundSyncEventDBSource dbSource;
 
   // bool isStartSync = false;
@@ -15,6 +16,7 @@ class OutboundSyncManagerImpl implements OutboundSyncManager {
   OutboundSyncManagerImpl({
     required this.ptpOutboundSyncEvent,
     required this.paymentOutboundSyncEvent,
+    required this.mediaUploadOutboundSyncEvent,
     required this.dbSource,
   });
 
@@ -27,6 +29,7 @@ class OutboundSyncManagerImpl implements OutboundSyncManager {
     // check is there any pending event id available
     List<OutboundSyncEventDB> pendingSyncEvents =
         dbSource.getPendingSyncEvents();
+    await getMediaFilesFromDb(pendingSyncEvents);
     // start iteration to get event id
     var awaitCount = 5;
     List<Future<void>> awaitList = [];
@@ -54,5 +57,26 @@ class OutboundSyncManagerImpl implements OutboundSyncManager {
     return false;
     // end iteration to get event id
     // debugPrint("startedSync: end");
+  }
+
+  Future<bool> getMediaFilesFromDb(
+      List<OutboundSyncEventDB> pendingSyncEvents) async {
+    var awaitCount = 5;
+    List<Future<void>> awaitList = [];
+    for (var index = 0; index < pendingSyncEvents.length; index++) {
+      var syncEvent = pendingSyncEvents[index];
+      Future<void> value = mediaUploadOutboundSyncEvent.execute(
+          id: syncEvent.id, recordType: syncEvent.recordType);
+      awaitList.add(value);
+      if (awaitList.length == awaitCount ||
+          (index + 1) == pendingSyncEvents.length) {
+        await Future.wait(awaitList);
+        awaitList = [];
+        if ((index + 1) == pendingSyncEvents.length) {
+          return true;
+        }
+      }
+    }
+    return false;
   }
 }

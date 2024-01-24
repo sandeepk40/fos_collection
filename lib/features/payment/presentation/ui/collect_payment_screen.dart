@@ -374,19 +374,15 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                         onDropDownSelection: (p0) {},
                                       ),
                                       ContactNumbersWidget(
-                                        hintText: context
-                                            .collectionCommonLocalization
-                                            .mobileNo,
+                                        hintText: kMobileNumber,
                                         contactNumberList: state
                                                 .paymentEntity
                                                 ?.recordPtpEntity
                                                 .allocatedAccountEntity
                                                 ?.contactNumberList ??
                                             [],
-                                        contactNumberText: state
-                                            .paymentEntity
-                                            ?.recordPtpEntity
-                                            .contactNumberText,
+                                        contactNumberText: state.paymentEntity
+                                            ?.recordPtpEntity.contactNumberText,
                                         onSelectedContactNumber:
                                             (selectedIndex) {
                                           context

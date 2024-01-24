@@ -1,8 +1,10 @@
 import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "package:database/collection/user/user_info_data_db_source_impl.dart";
+import "package:intl/intl.dart";
 
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/utils/date_time_helper.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
@@ -20,8 +22,8 @@ class PaymentHistoryRepositoryImpl extends PaymentHistoryRepository {
   late UserInfoDataDBSource? userInfoDataDBSource;
   PaymentHistoryRepositoryImpl(
       {required this.networkInfo,
-        this.userInfoDataDBSource,
-        required PaymentHistoryApi? paymentHistoryApi,
+      this.userInfoDataDBSource,
+      required PaymentHistoryApi? paymentHistoryApi,
       required this.accountListingDbDataSource}) {
     _paymentHistoryApi =
         paymentHistoryApi ?? PaymentHistoryApi(CollectionNetworkClient().dio);
@@ -31,14 +33,14 @@ class PaymentHistoryRepositoryImpl extends PaymentHistoryRepository {
 
   @override
   Future<Result<PaymentHistoryEntity>> fetchPaymentHistory(
-      {String? hpaNumber,String? branchCode}) async {
+      {String? hpaNumber, String? branchCode}) async {
     if (await networkInfo.isConnected() == false) {
       return Result.success(_fetchOfflinePaymentHistory(hpaNumber ?? ""));
     }
     try {
-
-      PaymentHistoryResponseModel response = await _paymentHistoryApi
-          .fetchPaymentHistory(hpaNumber: hpaNumber ?? "",agentBranchCode: branchCode ?? "");
+      PaymentHistoryResponseModel response =
+          await _paymentHistoryApi.fetchPaymentHistory(
+              hpaNumber: hpaNumber ?? "", agentBranchCode: branchCode ?? "");
 
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
@@ -55,29 +57,30 @@ class PaymentHistoryRepositoryImpl extends PaymentHistoryRepository {
   PaymentHistoryEntity _mapPaymentHistoryEntity(
       PaymentHistoryData paymentHistoryData) {
     return PaymentHistoryEntity(
-        lastReceiptIssuedMobileNo:
-            paymentHistoryData.paymentHistory?.first.mobileNo,
-        currentNACHMandateStatus:
-            (paymentHistoryData.currentNACHMandateStatus ?? false)
-                ? kActive
-                : kInActive,
-        payments: paymentHistoryData.paymentHistory
-            ?.map((e) => PaymentHistoryItemEntity(
-                paymentId: e.paymentId,
-                receiptNo: e.receiptNo,
-                paymentDate: e.paymentDate,
-                paymentMode: e.paymentMode,
-                amount: e.amount,
-                mobileNo: e.mobileNo,
-                denominationList: e.denominationList,
-                ifscCode: e.ifscCode,
-                instrumentDate: e.instrumentDate,
-                instrumentNo: e.instrumentNo,
-                transactionDetails: e.transactionDetails
-        )).toList(),
+      lastReceiptIssuedMobileNo:
+          paymentHistoryData.paymentHistory?.first.mobileNo,
+      currentNACHMandateStatus:
+          (paymentHistoryData.currentNACHMandateStatus ?? false)
+              ? kActive
+              : kInActive,
+      payments: paymentHistoryData.paymentHistory
+          ?.map((e) => PaymentHistoryItemEntity(
+              paymentId: e.paymentId,
+              receiptNo: e.receiptNo,
+              paymentDate: e.paymentDate,
+              paymentMode: e.paymentMode,
+              amount: e.amount,
+              mobileNo: e.mobileNo,
+              denominationList: e.denominationList,
+              ifscCode: e.ifscCode,
+              instrumentDate: e.instrumentDate,
+              instrumentNo: e.instrumentNo,
+              transactionDetails: e.transactionDetails))
+          .toList(),
       branch: paymentHistoryData.branch,
       principalPlaceForBusiness: paymentHistoryData.principalPlaceForBusiness,
-      mahindraFinanceBranchAddress: paymentHistoryData.mahindraFinanceBranchAddress,
+      mahindraFinanceBranchAddress:
+          paymentHistoryData.mahindraFinanceBranchAddress,
       gstinnumber: paymentHistoryData.gstinnumber,
       state: paymentHistoryData.state,
       hpaNo: paymentHistoryData.hpaNo,
@@ -91,19 +94,46 @@ class PaymentHistoryRepositoryImpl extends PaymentHistoryRepository {
             searchText: hpaNumber);
     if (paymentHistoryData.isNotEmpty) {
       return PaymentHistoryEntity(
-          lastReceiptIssuedMobileNo:
-              paymentHistoryData.first.paymentHistoryDBList.first.mobileNo,
-          currentNACHMandateStatus: paymentHistoryData.first.nachActive ?? false
-              ? kActive
-              : kInActive,
-          payments: paymentHistoryData.first.paymentHistoryDBList
-              .map((e) => PaymentHistoryItemEntity(
+        lastReceiptIssuedMobileNo: paymentHistoryData
+            .first.paymentHistoryDataDB?.paymentHistory.first.mobileNo,
+        currentNACHMandateStatus:
+            paymentHistoryData.first.nachActive ?? false ? kActive : kInActive,
+        payments: paymentHistoryData.first.paymentHistoryDataDB?.paymentHistory
+            .map((e) => PaymentHistoryItemEntity(
+                  paymentId: e.paymentId,
                   receiptNo: e.receiptNo,
                   paymentDate: e.paymentDate,
                   paymentMode: e.paymentMode,
                   amount: e.amount,
-                  mobileNo: e.mobileNo))
-              .toList());
+                  mobileNo: e.mobileNo,
+                  ifscCode: e.ifscCode,
+                  instrumentDate: e.instrumentNo,
+                  instrumentNo: e.instrumentNo,
+                  denominationList: e.denominationList
+                      .map((e) => DenominationEntity(
+                            e.denominationValue ?? "",
+                            e.quantity ?? 0,
+                            e.total ?? 0.0,
+                          ))
+                      .toList(),
+                  transactionDetails: e.transactionDetails
+                      .map((e) => TransactionType(
+                            e.transactionType ?? "",
+                            e.transactionAmount ?? 0.0,
+                            e.insurance,
+                          ))
+                      .toList(),
+                ))
+            .toList(),
+        branch: paymentHistoryData.first.paymentHistoryDataDB?.branch,
+        principalPlaceForBusiness: paymentHistoryData
+            .first.paymentHistoryDataDB?.principalPlaceForBusiness,
+        mahindraFinanceBranchAddress: paymentHistoryData
+            .first.paymentHistoryDataDB?.mahindraFinanceBranchAddress,
+        gstinnumber: paymentHistoryData.first.paymentHistoryDataDB?.gstinnumber,
+        state: paymentHistoryData.first.paymentHistoryDataDB?.state,
+        hpaNo: paymentHistoryData.first.paymentHistoryDataDB?.hpaNo,
+      );
     }
     return PaymentHistoryEntity();
   }

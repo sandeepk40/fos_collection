@@ -301,8 +301,21 @@ void main() {
           .thenAnswer((_) => Future.value(false));
       when(() => mockAllocatedAccountsDbDataSource
           .fetchAccountListing(0, AllocatedAccountsConstants.kPageSize, query,
-              searchText: hpaNo)).thenAnswer(
-          (_) => [AllocatedAccountDB("", "", 0.0, "", DateTime.now(), "", "",paymentHistoryDBList: [PaymentHistoryListDB(1)])]);
+              searchText: hpaNo)).thenAnswer((_) => [
+            AllocatedAccountDB(
+              "",
+              "",
+              0.0,
+              "",
+              DateTime.now(),
+              "",
+              "",
+              paymentHistoryDataDB:
+                  PaymentHistoryDataDB("123", paymentHistory: [
+                PaymentHistoryDB(12),
+              ]),
+            ),
+          ]);
 
       final result = await paymentHistoryRepositoryImpl.fetchPaymentHistory(
           hpaNumber: hpaNo);

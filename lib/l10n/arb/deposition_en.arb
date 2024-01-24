@@ -113,5 +113,9 @@
   "confirmAccountNumberText":"Confirm account number",
   "chequeDateText":"Cheque date",
   "ddDateText":"DD date",
-  "paymentReceiptGeneratedAndMOMRecordedSuccessfully":"Payment receipt generated and MOM recorded successfully"
+  "paymentReceiptGeneratedAndMOMRecordedSuccessfully":"Payment receipt generated and MOM recorded successfully",
+  "ptpMomHistory":"PTP/MOM history",
+  "viewPtpMomHistory":"View PTP/MOM History",
+  "ptpHistory":"PTP history",
+  "allMom":"All MOM"
 }

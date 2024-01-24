@@ -8,6 +8,7 @@ import "package:geolocator/geolocator.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../features/accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../../features/common/user/domain/entities/user_info_entity.dart";
+import "../extensions/collection_localization_extension.dart";
 import "date_time_helper.dart";
 import "package:storage/storage_manager.dart";
 
@@ -499,5 +500,18 @@ class CommonUtils {
       return " $text";
     }
     return "";
+  }
+
+  static PtpMomHistoryFilterType getPtpMomHistoryFilterType(
+      String filterType, BuildContext context) {
+    if (filterType ==
+        context.dispositionAndDepositionLocalization.ptpMomHistory) {
+      return PtpMomHistoryFilterType.ptpHistory;
+    } else if (filterType ==
+        context.dispositionAndDepositionLocalization.allMom) {
+      return PtpMomHistoryFilterType.allMom;
+    } else {
+      return PtpMomHistoryFilterType.ptpHistory;
+    }
   }
 }

@@ -8,10 +8,12 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
+import "../../../../../core/components/no_data_found_widget.dart";
 import "../../../../../core/components/search_widget_component.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
+import "../../../../../core/utils/common_utils.dart";
 import "../../../../deposition/common/components/chip_filter_list_widget.dart";
 import "../../../../payment/presentation/ui/payment_screen_actions.dart";
 import "../bloc/ptp_mom_history_bloc.dart";
@@ -45,7 +47,7 @@ class PtpMomHistoryView extends StatelessWidget {
         titleWidget: Padding(
           padding: const EdgeInsets.only(left: Constants.kPadding16),
           child: Text(
-            context.collectionCommonLocalization.depositionBottomBarText,
+            context.dispositionAndDepositionLocalization.ptpMomHistory,
             style: Theme.of(context).textTheme.titleMedium,
           ),
         ),
@@ -87,103 +89,83 @@ class PtpMomHistoryView extends StatelessWidget {
           }
         },
         builder: (context, state) {
-          if (state.ptpMomHistoryStatus ==
-                  PtpMomHistoryStatus.ptpMomHistorySuccess ||
-              state.ptpMomHistoryStatus == PtpMomHistoryStatus.initial ||
-              state.ptpMomHistoryStatus == PtpMomHistoryStatus.loading) {
-            return Stack(
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SearchWidgetComponent(
-                      onClickSearchIcon: (value) {
-                        ptpMomHistoryActions?.onTapSearchHpa(context,
-                            hpaNumber: value ?? "");
-                      },
-                      isDisableSearch: state.isSearched ? false : true,
-                      hpaNumber: state.hpaNumber,
-                      label: context.collectionCommonLocalization.hpaText,
-                      hint: context
-                          .dispositionAndDepositionLocalization.selectHPAText,
-                      isOutLinedSearchBox: true,
-                    ),
-                    if (state.ptpMomHistoryStatus ==
-                        PtpMomHistoryStatus.ptpMomHistorySuccess) ...[
-                      Padding(
-                        padding: const EdgeInsets.only(
-                            top: Constants.kPadding20,
-                            bottom: Constants.kPadding20,
-                            left: Constants.kPadding8,
-                            right: Constants.kPadding8),
-                        child: CustomChipFilterListWidget(
-                          onChipSelectionCallback: (val) {
-                            ptpMomHistoryActions?.onTapPtpMomHistoryFilter(
-                                context, getPtpMomHistoryFilterType(val));
-                          },
-                          defaultSelection: kPtpHistory,
-                          chipFilterOption: [kPtpHistory, kAllMom],
-                        ),
-                      ),
-                      Expanded(
-                          child: ListView.builder(
-                        itemCount:
-                            state.ptpMomHistoryDataEntity?.ptpMomHistory.length,
-                        itemBuilder: (context, index) {
-                          return Container(
-                            margin: const EdgeInsets.only(
-                                left: Constants.kPadding20,
-                                right: Constants.kPadding20,
-                                bottom: Constants.kPadding20),
-                            child: PtpMomHistoryCardWidget(
-                                ptpMomHistoryEntity: state
-                                    .ptpMomHistoryDataEntity
-                                    ?.ptpMomHistory[index]),
-                          );
-                        },
-                      ))
-                    ]
+          return Stack(
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SearchWidgetComponent(
+                    onClickSearchIcon: (value) {
+                      ptpMomHistoryActions?.onTapSearchHpa(context,
+                          hpaNumber: value ?? "");
+                    },
+                    isDisableSearch: state.isSearched ? false : true,
+                    hpaNumber: state.hpaNumber,
+                    label: context.collectionCommonLocalization.hpaText,
+                    hint: context
+                        .dispositionAndDepositionLocalization.selectHPAText,
+                    isOutLinedSearchBox: true,
+                  ),
+                  if (state.ptpMomHistoryStatus ==
+                      PtpMomHistoryStatus.ptpMomHistoryFailure) ...[
+                    Expanded(child: NoDataFoundWidget())
                   ],
-                ),
-                if (state.ptpMomHistoryStatus == PtpMomHistoryStatus.loading)
-                  Container(
-                    padding: const EdgeInsets.only(bottom: kToolbarHeight),
-                    key: ValueKey("k_showLoader_ImageViewWidget"),
-                    color: Colors.transparent,
-                    child: Center(
-                      child: CustomLoadingIndicator(),
+                  if (state.ptpMomHistoryStatus ==
+                      PtpMomHistoryStatus.ptpMomHistorySuccess) ...[
+                    Padding(
+                      padding: const EdgeInsets.only(
+                          top: Constants.kPadding20,
+                          bottom: Constants.kPadding20,
+                          left: Constants.kPadding8,
+                          right: Constants.kPadding8),
+                      child: CustomChipFilterListWidget(
+                        onChipSelectionCallback: (val) {
+                          ptpMomHistoryActions?.onTapPtpMomHistoryFilter(
+                              context,
+                              CommonUtils.getPtpMomHistoryFilterType(
+                                  val, context));
+                        },
+                        defaultSelection: context
+                            .dispositionAndDepositionLocalization.ptpHistory,
+                        chipFilterOption: [
+                          context
+                              .dispositionAndDepositionLocalization.ptpHistory,
+                          context.dispositionAndDepositionLocalization.allMom
+                        ],
+                      ),
                     ),
-                  )
-              ],
-            );
-          } else if (state.ptpMomHistoryStatus ==
-              PtpMomHistoryStatus.ptpMomHistoryFailure) {
-            return Center(
-              child: Text(
-                context.collectionCommonLocalization.failureText,
-                style: TextStyle(
-                    color: context.getColor(
-                      AppColor.primary_disabled_grey,
-                    ),
-                    fontSize: Constants.kSize16),
+                    Expanded(
+                        child: ListView.builder(
+                      itemCount:
+                          state.ptpMomHistoryDataEntity?.ptpMomHistory.length,
+                      itemBuilder: (context, index) {
+                        return Container(
+                          margin: const EdgeInsets.only(
+                              left: Constants.kPadding20,
+                              right: Constants.kPadding20,
+                              bottom: Constants.kPadding20),
+                          child: PtpMomHistoryCardWidget(
+                              ptpMomHistoryEntity: state.ptpMomHistoryDataEntity
+                                  ?.ptpMomHistory[index]),
+                        );
+                      },
+                    ))
+                  ]
+                ],
               ),
-            );
-          } else {
-            return IgnorePointer();
-          }
+              if (state.ptpMomHistoryStatus == PtpMomHistoryStatus.loading)
+                Container(
+                  padding: const EdgeInsets.only(bottom: kToolbarHeight),
+                  key: ValueKey("k_showLoader_ImageViewWidget"),
+                  color: Colors.transparent,
+                  child: Center(
+                    child: CustomLoadingIndicator(),
+                  ),
+                )
+            ],
+          );
         },
       ),
     );
-  }
-}
-
-PtpMomHistoryFilterType getPtpMomHistoryFilterType(String filterType) {
-  switch (filterType) {
-    case kPtpHistory:
-      return PtpMomHistoryFilterType.ptpHistory;
-    case kAllMom:
-      return PtpMomHistoryFilterType.allMom;
-    default:
-      return PtpMomHistoryFilterType.ptpHistory;
   }
 }

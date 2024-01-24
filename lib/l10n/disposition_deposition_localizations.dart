@@ -780,6 +780,30 @@ abstract class DispositionAndDepositionLocalizations {
   /// In en, this message translates to:
   /// **'Payment receipt generated and MOM recorded successfully'**
   String get paymentReceiptGeneratedAndMOMRecordedSuccessfully;
+
+  /// No description provided for @ptpMomHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'PTP/MOM history'**
+  String get ptpMomHistory;
+
+  /// No description provided for @viewPtpMomHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'View PTP/MOM History'**
+  String get viewPtpMomHistory;
+
+  /// No description provided for @ptpHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'PTP history'**
+  String get ptpHistory;
+
+  /// No description provided for @allMom.
+  ///
+  /// In en, this message translates to:
+  /// **'All MOM'**
+  String get allMom;
 }
 
 class _DispositionAndDepositionLocalizationsDelegate extends LocalizationsDelegate<DispositionAndDepositionLocalizations> {

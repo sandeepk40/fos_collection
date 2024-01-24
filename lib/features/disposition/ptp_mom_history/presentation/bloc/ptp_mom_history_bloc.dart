@@ -55,7 +55,9 @@ class PtpMomHistoryBloc
           ptpMomHistoryStatus: PtpMomHistoryStatus.ptpMomHistorySuccess,
           ptpMomHistoryDataEntity: result.data));
     } else if (result is Fail) {
-      emit(state.copyWith(errorMessage: (result as Fail).errorMessage ?? ""));
+      emit(state.copyWith(
+          ptpMomHistoryStatus: PtpMomHistoryStatus.ptpMomHistoryFailure,
+          errorMessage: (result as Fail).errorMessage ?? ""));
     }
   }
 

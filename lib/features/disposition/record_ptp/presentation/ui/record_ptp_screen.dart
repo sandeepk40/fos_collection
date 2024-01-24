@@ -90,8 +90,8 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
           kebabMenuButton(
               key: GlobalKey(),
               popList: [
+                context.dispositionAndDepositionLocalization.viewPtpMomHistory,
                 context.collectionCommonLocalization.raiseATicketText,
-                "View PTP/MOM history"
               ],
               onItemSelected: (onItemSelected) {
                 switch (onItemSelected) {
@@ -99,21 +99,22 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                     {
                       collectionGlobalNavigatorKey.currentState
                           ?.push(MaterialPageRoute(builder: (context) {
-                        return RaiseATicketScreen();
-                      }));
-                    }
-                    break;
-                  case 1:
-                    {
-                      collectionGlobalNavigatorKey.currentState
-                          ?.push(MaterialPageRoute(builder: (context) {
                         return BlocProvider(
-                          create: (context) => PtpMomHistoryBloc()..add(IntialDataEvent(hpaNumber:"5382242")),
+                          create: (context) => PtpMomHistoryBloc()
+                            ..add(IntialDataEvent(hpaNumber: "5382242")),
                           child: PtpMomHistoryScreen(),
                         );
                       }));
                       break;
                     }
+                  case 1:
+                    {
+                      collectionGlobalNavigatorKey.currentState
+                          ?.push(MaterialPageRoute(builder: (context) {
+                        return RaiseATicketScreen();
+                      }));
+                    }
+                    break;
                 }
               }),
         ],

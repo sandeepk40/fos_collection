@@ -5,6 +5,7 @@ enum PtpMomHistoryStatus {
   loading,
   ptpMomHistorySuccess,
   ptpMomHistoryFailure,
+  noInternet,
   none,
 }
 

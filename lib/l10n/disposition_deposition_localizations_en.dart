@@ -348,4 +348,16 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
 
   @override
   String get paymentReceiptGeneratedAndMOMRecordedSuccessfully => 'Payment receipt generated and MOM recorded successfully';
+
+  @override
+  String get ptpMomHistory => 'PTP/MOM history';
+
+  @override
+  String get viewPtpMomHistory => 'View PTP/MOM History';
+
+  @override
+  String get ptpHistory => 'PTP history';
+
+  @override
+  String get allMom => 'All MOM';
 }

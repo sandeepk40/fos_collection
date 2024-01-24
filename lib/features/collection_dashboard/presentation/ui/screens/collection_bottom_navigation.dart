@@ -12,12 +12,16 @@ import "../../../../../core/components/bottom_navigation_bar.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/section_container.dart";
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../core/extensions/context_extensions.dart";
+import "../../../../../core/utils/user_restrictions_dialog_helper.dart";
 import "../../../../deposition/unbatched_deposition/presentation/bloc/deposition_bloc.dart";
 import "../../../../deposition/unbatched_deposition/presentation/ui/unbatched_deposition_screen.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../hpa_search/presentation/bloc/hpa_search_bloc.dart";
 import "../../../../hpa_search/presentation/ui/hpa_search_screen.dart";
+import "../../../../more/presentation/ui/more_screen.dart";
 import "../../bloc/collection_dashboard_bloc.dart";
 
 import "home_screen.dart";
@@ -68,6 +72,21 @@ class _CollectionBottomNavigationViewState
         if (state.tabIndex == 3) {
           _currentPageNotifier.value = state.tabIndex;
           _tabController.animateTo(state.tabIndex);
+        }
+        if (state.status == CollectionDashboardStatus.uploadFailure) {
+          UserRestrictionsDialogHelper.showProgressDialog(
+              context,kLoading);
+        }
+        else if (state.status == CollectionDashboardStatus.uploadFailure) {
+          context.showSnackBarView(
+              context.collectionCommonLocalization.failureText);
+        } else if (state.status == CollectionDashboardStatus.uploadSuccess) {
+          UserRestrictionsDialogHelper.showPopupForMoreScreen(
+              context, kDebugSuccessTitle, kDebugSuccessSubTitle);
+        }
+        else if (state.status == CollectionDashboardStatus.noLogToUpload) {
+          UserRestrictionsDialogHelper.showPopupForMoreScreen(
+              context, kNoLogFound,"");
         }
       },
       builder: (context, state) {
@@ -260,6 +279,13 @@ class _CollectionBottomNavigationViewState
                                       const RaiseATicketScreen()),
                             );
                           }
+                          break;
+                        case 1:
+                          {
+                            context.read<CollectionDashboardBloc>().add(UploadDebugEvent());
+
+                          }
+                          break;
                       }
                     },
                   ),

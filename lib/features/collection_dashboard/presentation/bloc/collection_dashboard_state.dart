@@ -4,7 +4,7 @@ abstract class CollectionDashboardState extends Equatable {
   const CollectionDashboardState();
 }
 
-enum CollectionDashboardStatus { intial, loading, loaded, failure }
+enum CollectionDashboardStatus { intial, loading, loaded, failure , uploadSuccess, uploadFailure,noLogToUpload}
 
 class CollectionDashboardDataState extends CollectionDashboardState {
   CollectionDashboardDataState copyWith({

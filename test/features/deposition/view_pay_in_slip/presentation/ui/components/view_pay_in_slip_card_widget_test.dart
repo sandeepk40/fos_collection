@@ -1,10 +1,11 @@
-import "package:dls/theme/app_theme.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/extensions/enum_extensions.dart";
 import "package:fos_collection/features/deposition/view_pay_in_slip/domain/entities/view_pay_in_slip_entity.dart";
 import "package:fos_collection/features/deposition/view_pay_in_slip/presentation/ui/components/view_pay_in_slip_card_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
+
+import "../../../../../common/testable_widget_wrapper.dart";
 
 void main() {
   var builder;
@@ -60,8 +61,7 @@ void main() {
           getViewPayInSlipCardWidget(ViewPayInSlipType.completed),
         );
       await tester.pumpWidgetBuilder(builder.build(),
-          wrapper: materialAppWrapper(
-            theme: AppTheme.lightTheme,
+          wrapper: collectionMaterialWidgetWrapper(
           ));
       // await Future.delayed(const Duration(seconds: 1));
       await screenMatchesGolden(tester, "view_pay_in_slip_card_widget");

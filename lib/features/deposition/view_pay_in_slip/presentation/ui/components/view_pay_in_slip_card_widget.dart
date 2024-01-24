@@ -1,12 +1,12 @@
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
-import "package:dls/colors/app_colors.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 import "../../../../../../core/constants/app_colors.dart";
 import "../../../../../../core/constants/app_strings.dart";
+import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../widgets/key_value_widget.dart";
 import "../../../domain/entities/view_pay_in_slip_entity.dart";
 
@@ -49,7 +49,7 @@ class ViewPayInSlipCardWidget extends StatelessWidget {
                 ),
                 const SizedBox(height: Constants.kPadding4),
                 KeyValueWidget(
-                  "$kStatus: ",
+                  "${context.dispositionAndDepositionLocalization.statusText}: ",
                   viewPayInSlipEntity.status,
                   isBold: true,
                   color: viewPayInSlipEntity.statusColor,
@@ -59,8 +59,8 @@ class ViewPayInSlipCardWidget extends StatelessWidget {
                   children: [
                     Expanded(
                       child: KeyValueWidget(
-                        "$kTotalAmount: ",
-                        "${kRupees}${viewPayInSlipEntity.totalAmount ?? 0.0}",
+                        "${context.dispositionAndDepositionLocalization.totalAmountText}: ",
+                        "$kRupees${viewPayInSlipEntity.totalAmount ?? 0.0}",
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -82,12 +82,12 @@ class ViewPayInSlipCardWidget extends StatelessWidget {
                 if ((viewPayInSlipEntity.placeOfDeposit ?? "").isNotEmpty) ...[
                   const SizedBox(height: Constants.kPadding4),
                   KeyValueWidget(
-                      "$kBank: ", viewPayInSlipEntity.placeOfDeposit ?? ""),
+                      "${context.dispositionAndDepositionLocalization.bankText}: ", viewPayInSlipEntity.placeOfDeposit ?? ""),
                 ],
                 if ((viewPayInSlipEntity.reason ?? "").isNotEmpty) ...[
                   const SizedBox(height: Constants.kPadding4),
                   KeyValueWidget(
-                      "$kReason: ", viewPayInSlipEntity.reason ?? ""),
+                      "${context.dispositionAndDepositionLocalization.reasonText}: ", viewPayInSlipEntity.reason ?? ""),
                 ]
               ],
             ),

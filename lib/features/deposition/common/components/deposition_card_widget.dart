@@ -3,9 +3,9 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
-import '../../../../core/constants/app_strings.dart';
+import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/utils/common_utils.dart";
-import '../../unbatched_deposition/domain/entities/unbatched_payment_entity.dart';
+import "../../unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
 
 class DepositionCardWidget extends StatelessWidget {
   final ReceiptDataEntity? receiptDataEntity;
@@ -33,13 +33,13 @@ class DepositionCardWidget extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              "$kReceiptNo ${receiptDataEntity?.receiptNo}",
+              "${context.dispositionAndDepositionLocalization.receiptNumberText} ${receiptDataEntity?.receiptNo}",
               style: Theme.of(context).textTheme.bodySmall!.copyWith(
                   fontWeight: FontWeight.w600, color: AppColors.primaryBlack),
             ),
             Padding(
               padding: const EdgeInsets.only(top: Constants.kSize2),
-              child: Text("$kHpa ${receiptDataEntity?.hpaNo}",
+              child: Text("${context.collectionCommonLocalization.hpaText} ${receiptDataEntity?.hpaNo}",
                   style: Theme.of(context).textTheme.bodySmall),
             ),
             Divider(thickness: 1, color: AppColors.primaryLightGrey1),
@@ -52,7 +52,7 @@ class DepositionCardWidget extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(kReceiptAmount,
+                      Text(context.dispositionAndDepositionLocalization.receiptAmountText,
                           style: Theme.of(context).textTheme.bodySmall),
                       Padding(
                         padding: const EdgeInsets.only(top: Constants.kSize2),
@@ -69,7 +69,7 @@ class DepositionCardWidget extends StatelessWidget {
                       SizedBox(
                         height: Constants.kPadding16,
                       ),
-                      Text(kCustomerName,
+                      Text(context.dispositionAndDepositionLocalization.customerNameText,
                           style: Theme.of(context).textTheme.bodySmall),
                       Padding(
                         padding: const EdgeInsets.only(top: Constants.kSize2),
@@ -91,7 +91,7 @@ class DepositionCardWidget extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(kReceiptDate,
+                      Text(context.dispositionAndDepositionLocalization.receiptDateText,
                           style: Theme.of(context).textTheme.bodySmall),
                       Padding(
                         padding: const EdgeInsets.only(top: Constants.kSize2),
@@ -108,7 +108,7 @@ class DepositionCardWidget extends StatelessWidget {
                       SizedBox(
                         height: Constants.kPadding16,
                       ),
-                      Text(kBranch,
+                      Text(context.dispositionAndDepositionLocalization.branchText,
                           style: Theme.of(context).textTheme.bodySmall),
                       Padding(
                         padding: const EdgeInsets.only(top: Constants.kSize2),

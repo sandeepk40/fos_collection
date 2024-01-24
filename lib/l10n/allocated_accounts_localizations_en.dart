@@ -560,9 +560,6 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get lastThreeMonthNoMovementTextText => 'Last 3 months no movement';
 
   @override
-  String get noContactDetailFoundMessage => 'No contact details found for this account';
-
-  @override
   String get addContactNumberText => 'Add contact number';
 
   @override

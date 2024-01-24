@@ -8,6 +8,7 @@ import "package:image_picker/image_picker.dart";
 
 import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../../core/constants/app_strings.dart";
+import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../domain/entities/record_ptp_enums.dart";
 import "../../bloc/record_ptp_bloc.dart";
 import "insurance_claim_form_image_widget.dart";
@@ -36,7 +37,7 @@ class HaveYouSeenInsuranceClaimFormWidget extends StatelessWidget {
           height: Constants.kPadding30,
         ),
         ModeOfContactWidget(
-          title: kSeenInsuranceClaimForm,
+          title: context.dispositionAndDepositionLocalization.haveYouSeenTheInsuranceClaimFormText,
           titleTextStyle: AppFonts.georamaRegular14,
           isMandatory: true,
           radioOptions: [kYes, kNo],

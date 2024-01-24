@@ -15,21 +15,17 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
-import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";
 import "../../../../../core/utils/user_restrictions_dialog_helper.dart";
-import "../../../../accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../../../../common/components/contact_numbers_widget.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/offline_widget.dart";
-import "../../domain/entities/record_ptp_enums.dart";
 import "components/mode_of_contact_widget.dart";
 import "package:localization/localization.dart";
 import "../../../../../core/components/search_widget_component.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_route.dart";
 import "../../../../../core/constants/app_strings.dart";
-import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../domain/entities/record_ptp_entity.dart";
@@ -37,8 +33,6 @@ import "../bloc/payment_link_bloc.dart";
 import "../bloc/payment_link_event.dart";
 import "../bloc/payment_link_state.dart";
 import "../bloc/record_ptp_bloc.dart";
-import "../../../../common/components/contact_number_list_widget.dart";
-import "../../../../common/components/fc_text_field_widget.dart";
 
 class PaymentLinkScreen extends StatelessWidget {
   PaymentLinkScreen({super.key});
@@ -51,7 +45,7 @@ class PaymentLinkScreen extends StatelessWidget {
       key: const ValueKey("k_record_ptp_mom_scaffold"),
       appBar: AppBarFullScreenWidget(
         titleWidget: Text(
-          kPaymentLinkNavBarTitle,
+          context.dispositionAndDepositionLocalization.paymentLinkText,
           style: AppFonts.georamaMedium16,
         ),
         centerTitle: false,
@@ -97,7 +91,7 @@ class PaymentLinkScreen extends StatelessWidget {
                 return snapshot.requireData
                     ? const SizedBox()
                     : OfflineWidget(
-                        subTitle: kOfflineSubTitle,
+                        subTitle: context.collectionCommonLocalization.dataWillBeUploadedWhenYouAreOnlineText,
                         localStorage: Storage.localManager);
               }
             },
@@ -158,12 +152,12 @@ class PaymentLinkScreen extends StatelessWidget {
                                               ?.loanAccountNumber ??
                                           "",
                                       isDisableSearch: true,
-                                      label: kHpa,
+                                      label: context.collectionCommonLocalization.hpaText,
                                       isOutLinedSearchBox: true,
                                     ),
                                     GestureDetector(
                                       child: OutlinedTextFieldWidgetV2(
-                                        labelText: kTotalOverdueAmount,
+                                        labelText: context.dispositionAndDepositionLocalization.totalOverdueAmountText,
                                         hintText: "",
                                         textEditingController:
                                             overdueAmountController,
@@ -201,7 +195,7 @@ class PaymentLinkScreen extends StatelessWidget {
                                         isEnabled: false,
                                         key: ValueKey(state.recordPtpEntity
                                             ?.selectModeOfContact),
-                                        title: kModeOfContact,
+                                        title: context.dispositionAndDepositionLocalization.modeOfContactText,
                                         isMandatory: true,
                                         titleTextStyle:
                                             AppFonts.georamaRegular14,
@@ -232,9 +226,7 @@ class PaymentLinkScreen extends StatelessWidget {
                                       onDropDownSelection: (value) {},
                                     ),
                                     ContactNumbersWidget(
-                                      hintText: context
-                                          .collectionCommonLocalization
-                                          .selectAContactText,
+                                      hintText: kMobileNumber,
                                       contactNumberList: state
                                               .recordPtpEntity
                                               ?.allocatedAccountEntity
@@ -273,7 +265,7 @@ class PaymentLinkScreen extends StatelessWidget {
                                               .add(PaymentLinkSubmitEvent());
                                         }
                                       : null,
-                                  title: kSubmit,
+                                  title: context.collectionCommonLocalization.submitText,
                                 );
                               },
                             ),
@@ -381,7 +373,7 @@ class OverDueDetailWidget extends StatelessWidget {
                           0) >
                       0,
               child: OverDueDetailKeyValueWidget(
-                  keyString: kCurrentDemand,
+                  keyString: context.dispositionAndDepositionLocalization.currentDemandText,
                   valueString:
                       " $kRupees ${recordPtpEntity?.allocatedAccountEntity?.currentDemand.toString()}"),
             ),
@@ -390,7 +382,7 @@ class OverDueDetailWidget extends StatelessWidget {
                       recordPtpEntity?.allocatedAccountEntity?.amount ?? "0")) >
                   0,
               child: OverDueDetailKeyValueWidget(
-                  keyString: kOverDueDemand,
+                  keyString: context.dispositionAndDepositionLocalization.overdueDemandText,
                   valueString:
                       " $kRupees ${CommonUtils.convertAmount(recordPtpEntity?.allocatedAccountEntity?.amount ?? "0")}"),
             ),
@@ -406,7 +398,7 @@ class OverDueDetailWidget extends StatelessWidget {
                   (recordPtpEntity?.allocatedAccountEntity?.legalCharges ?? 0) >
                       0,
               child: OverDueDetailKeyValueWidget(
-                  keyString: kLegalCharges,
+                  keyString: context.dispositionAndDepositionLocalization.legalChargesText,
                   valueString:
                       " $kRupees ${recordPtpEntity?.allocatedAccountEntity?.legalCharges.toString()}"),
             ),
@@ -416,7 +408,7 @@ class OverDueDetailWidget extends StatelessWidget {
                       0) >
                   0,
               child: OverDueDetailKeyValueWidget(
-                  keyString: kChequeReturnCharges,
+                  keyString: context.dispositionAndDepositionLocalization.chequeReturnChargesText,
                   valueString:
                       " $kRupees ${recordPtpEntity?.allocatedAccountEntity?.chequeReturnCharges ?? 0}"),
             ),
@@ -436,7 +428,7 @@ class OverDueDetailWidget extends StatelessWidget {
                       0) >
                   0,
               child: OverDueDetailKeyValueWidget(
-                  keyString: kCashHandlingCharges,
+                  keyString: context.dispositionAndDepositionLocalization.cashHandlingChargesText,
                   valueString:
                       " $kRupees ${recordPtpEntity?.allocatedAccountEntity?.cashHandlingCharges.toString()}"),
             ),

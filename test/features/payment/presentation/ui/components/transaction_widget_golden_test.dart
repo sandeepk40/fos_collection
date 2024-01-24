@@ -1,10 +1,11 @@
-import "package:dls/theme/app_theme.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/payment/domain/entities/transaction_type_entity.dart";
 import "package:fos_collection/features/payment/presentation/ui/components/transaction_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
+
+import "../../../../common/testable_widget_wrapper.dart";
 
 void main() {
   var builder;
@@ -52,8 +53,7 @@ void main() {
               ),
             ));
       await tester.pumpWidgetBuilder(builder.build(),
-          wrapper: materialAppWrapper(
-            theme: AppTheme.lightTheme,
+          wrapper: collectionMaterialWidgetWrapper(
           ));
       await screenMatchesGolden(tester, "fc_transaction_component_golden_test");
     },

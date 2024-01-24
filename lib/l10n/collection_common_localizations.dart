@@ -288,6 +288,90 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'Mobile no.'**
   String get mobileNo;
+
+  /// No description provided for @submitText.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get submitText;
+
+  /// No description provided for @amountText.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get amountText;
+
+  /// No description provided for @currentlyYouAreInOfflineModeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Currently you are in an Offline Mode.'**
+  String get currentlyYouAreInOfflineModeText;
+
+  /// No description provided for @dataWillBeUploadedWhenYouAreOnlineText.
+  ///
+  /// In en, this message translates to:
+  /// **'Data will be uploaded when you\'re online'**
+  String get dataWillBeUploadedWhenYouAreOnlineText;
+
+  /// No description provided for @locationPermissionPermanentlyDeniedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permissions are permanently denied, we cannot request permissions.'**
+  String get locationPermissionPermanentlyDeniedText;
+
+  /// No description provided for @agentMobileNumberNotFoundText.
+  ///
+  /// In en, this message translates to:
+  /// **'Agent mobile number is not found. Please check.'**
+  String get agentMobileNumberNotFoundText;
+
+  /// No description provided for @noContactDetailFoundMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'No contact details found for this account'**
+  String get noContactDetailFoundMessage;
+
+  /// No description provided for @backButtonLabelText.
+  ///
+  /// In en, this message translates to:
+  /// **'backButton'**
+  String get backButtonLabelText;
+
+  /// No description provided for @captureAdditionalImagesText.
+  ///
+  /// In en, this message translates to:
+  /// **'Capture additional images'**
+  String get captureAdditionalImagesText;
+
+  /// No description provided for @notificationText.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationText;
+
+  /// No description provided for @settingText.
+  ///
+  /// In en, this message translates to:
+  /// **'Setting'**
+  String get settingText;
+
+  /// No description provided for @pleaseConnectToMobileDataText.
+  ///
+  /// In en, this message translates to:
+  /// **'Please connect to mobile data to continue using the app'**
+  String get pleaseConnectToMobileDataText;
+
+  /// No description provided for @pleaseEnableGPSText.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enable GPS to continue using the app'**
+  String get pleaseEnableGPSText;
+
+  /// No description provided for @pleaseEnableAutomaticDateAndTimeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enable automatic date and time to continue using the app'**
+  String get pleaseEnableAutomaticDateAndTimeText;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

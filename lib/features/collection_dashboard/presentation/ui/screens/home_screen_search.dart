@@ -11,7 +11,6 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
 import "../../../../../core/components/search_widget.dart";
-import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../accounts/account_details/presentation/ui/accounts_details_screen.dart";
@@ -54,7 +53,7 @@ class HomeScreenSearch extends StatelessWidget {
               FOSIcons.back_icon,
               size: Constants.kSize16,
               color: context.getColor(AppColor.primary_dark_grey),
-              semanticLabel: kBackButtonLabel,
+              semanticLabel: context.collectionCommonLocalization.backButtonLabelText,
             ),
             onPressed: () {
               Navigator.pop(context);
@@ -182,6 +181,9 @@ class AccountsListSearchWidget extends StatelessWidget {
                   return AccountDetailsScreen(
                     hpaNumber: listAccounts[index].loanAccountNumber,
                     contactNumbers: listAccounts[index].contactNumberList ?? [],
+                    userName: listAccounts[index].isIndividual ?? false
+                        ? listAccounts[index].accountName
+                        : listAccounts[index].entityName,
                     customerEmail: listAccounts[index].customerEmail ?? "",
                   );
                 }));
@@ -202,7 +204,7 @@ class AccountsListSearchWidget extends StatelessWidget {
         return CustomDialogBoxWidget(
           key: ValueKey("k_DialogBoxWidget_UserType"),
           image: AppAsset.document_warning,
-          title: kSelectOneTask,
+          title: context.dispositionAndDepositionLocalization.selectOneTaskText,
           primaryButtonTitle: context.collectionCommonLocalization.recordPTPOrMOMText,
           secondaryButtonTitle: context.collectionCommonLocalization.paymentBottomBarText,
           onPrimaryButtonClick: () {

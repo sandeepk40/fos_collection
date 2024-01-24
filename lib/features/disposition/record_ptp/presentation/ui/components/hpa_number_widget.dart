@@ -8,7 +8,7 @@ import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 
 import "../../../../../../core/constants/app_constants.dart";
-import "../../../../../../core/constants/app_strings.dart";
+import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../accounts/account_details/data/model/account_details_request_model.dart";
 import "../../../../../accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../../bloc/record_ptp_bloc.dart";
@@ -50,8 +50,8 @@ class _HpaNumberWidgetState extends State<HpaNumberWidget> {
       inputFormatters: [
         FilteringTextInputFormatter.allow(RegExp(kSearchRegXText))
       ],
-      labelText: kHpa,
-      hintText: kSelectHpa,
+      labelText: context.collectionCommonLocalization.hpaText,
+      hintText: context.dispositionAndDepositionLocalization.selectHPAText,
       onChanged: (value) {
         if (value.isEmpty) {
           setState(() {
@@ -117,7 +117,7 @@ class _HpaNumberWidgetState extends State<HpaNumberWidget> {
 
   @override
   void dispose() {
-    searchHpaNumberController?.dispose();
+    searchHpaNumberController.dispose();
     super.dispose();
   }
 }

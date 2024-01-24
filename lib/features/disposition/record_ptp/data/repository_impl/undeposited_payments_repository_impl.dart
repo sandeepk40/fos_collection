@@ -50,10 +50,6 @@ class UnDepositedPaymentsRepositoryImpl extends UnDepositedPaymentsRepository {
                   response.data?.unDepositedPaymentsList));
           return Result.success(mapUnDepositedPaymentsEntity(response.data));
         case APIStatus.failure:
-          if (response.status != NetworkConstants.error) {
-            // error from backend and ERROR from apigee
-            //TODO: ask Ram about error handling
-          }
           return Result.failure(response.errorResponse);
       }
     } catch (e) {

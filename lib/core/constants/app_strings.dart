@@ -26,7 +26,7 @@ const String kPaymentHistoryLabel = "Payment History";
 const String kLocationHistoryLabel = "Location History";
 const String kBureauHistoryLabel = "Bureau History";
 //TODO: Remove this string from bloc and repository_impl
- const String kFailedText = "Something went wrong !...";
+const String kFailedText = "Something went wrong !...";
 const String kStar = " *";
 const String kTime = "Time";
 const String kAddressNotFound = "This address was not found";
@@ -547,6 +547,7 @@ const String kChequeDdDueDayErrorMessage =
     'Since Cheques/DDs were not deposited within ${PtpConfig.chequeDdDueDayMaxLimit} days, the "Cash/Cheque/DD" payment is blocked.';
 const String kDueDayErrorMessage =
     'Since Cash/Cheque/DD was not deposited within prescribed timeline, the "Cash/Cheque/DD" payment is blocked.';
+const String kOfflineErrorMessage = "Please come online to perform deposition";
 const String kNotification = "Notifications";
 const String kNoNotificationMessage = "No Notification Found for User";
 const String kNewAllocatedAccountCaseNotificationHeader =
@@ -605,7 +606,8 @@ const String kSubHead =
     "First Floor,Sri Das Foundation Building S 20/51 -5 & Sb 20/52-4 , CANTT, MALL RTT MALL ROAD, Above Ubi Bank, VARANASI M ";
 const String kDuplicateAccount = " DUPLICATE - ACCOUNT";
 const String kReceiptRegular = "RECEIPT (Regular)";
-const String kQrCodeUrl = "https://do_qr_uat.mahindrafs.com:8081/UI/ValidateQR.aspx?Flag=RT&QRCode=<key>";
+const String kQrCodeUrl =
+    "https://do_qr_uat.mahindrafs.com:8081/UI/ValidateQR.aspx?Flag=RT&QRCode=<key>";
 const String kAutoTimeZoneError =
     "Please enable automatic date and time to continue using the app";
 const String kGpsError = "Please enable GPS to continue using the app";

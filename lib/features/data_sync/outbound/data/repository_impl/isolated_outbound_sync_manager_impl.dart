@@ -8,6 +8,7 @@ import "../../../../payment/data/datasource/remote/collect_payment_api.dart";
 import "../../domain/repository/Isolate_outbound_sync_manager.dart";
 import "../../domain/repository/outbound_sync_manager.dart";
 import "package:database/collection/data_sync/outbound_sync_event_db_source_impl.dart";
+import "media_upload_outbound_sync_event.dart";
 import "outbound_sync_manager_impl.dart";
 import "payment_outbound_sync_event.dart";
 import "ptp_outbound_sync_event.dart";
@@ -46,6 +47,12 @@ class IsolateOutboundSyncManagerImpl implements IsolateOutboundSyncManager {
     FileHandler fileHandler = FileHandler(fileSystem: FileSystem());
     OutboundSyncManager manager = OutboundSyncManagerImpl(
       dbSource: dataSource,
+      mediaUploadOutboundSyncEvent: MediaUploadOutboundSyncEventImpl(
+        dbSource: dataSource,
+        recordPtpApi: recordPtpApi,
+        fileHandler: fileHandler,
+        commonServiceRepository: CommonServiceRepositoryImpl(),
+      ),
       ptpOutboundSyncEvent: PtpOutboundSyncEventImpl(
         dbSource: dataSource,
         recordPtpApi: recordPtpApi,

@@ -135,7 +135,6 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
               context: collectionGlobalNavigatorKey.currentContext!,
               barrierDismissible: true,
               builder: (context) {
-                //TODO: please re-check once data will come
                 if (state.recordPtpEntity?.isOffline ?? false) {
                   return CustomDialogBoxWidget(
                     title: context.dispositionAndDepositionLocalization

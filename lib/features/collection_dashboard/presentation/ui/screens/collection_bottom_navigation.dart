@@ -297,10 +297,15 @@ class _CollectionBottomNavigationViewState
       utilitiesFirstGridTitle: gridFirstTitleList,
       utilitiesSecondGridIcon: utilitiesSecondPage,
       utilitiesSecondGridTitle: gridSecondFirstTitleList,
-      heading: "utilities",
+      heading: context.collectionCommonLocalization.utilitiesText,
       onTapGridFirst: (int index) {
-        if (index == 0) {
-          // widget._newDashboardPageCubit.launchIhmReceiptingUrl();
+        if (index == 1) {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+                builder: (context) =>
+                const RaiseATicketScreen()),
+          );
         }
       },
       onTapGridTwo: (int index) {},

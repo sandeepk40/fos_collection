@@ -418,7 +418,7 @@ Map<String, dynamic> _$LocationHistoryToJson(LocationHistory instance) =>
 LocationHistoryDetails _$LocationHistoryDetailsFromJson(
         Map<String, dynamic> json) =>
     LocationHistoryDetails(
-      contactAddress: json['contactAddress'] as String?,
+      contactAddress: json['contactAddress'] as String? ?? '',
       latitude: (json['latitude'] as num?)?.toDouble() ?? 0.0,
       longitude: (json['longitude'] as num?)?.toDouble() ?? 0.0,
     );

@@ -3,13 +3,12 @@ import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
+import "no_data_found_widget.dart";
 import "package:localization/localization.dart";
 import "package:url_launcher/url_launcher.dart";
 import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../widgets/custom_dialog_box_widget.dart";
 import "table_widget.dart";
-
-import "../../../../../../core/components/no_data_found_widget.dart";
 import "../../../domain/entities/location_history_entity.dart";
 
 class LocationHistoryWidget extends StatelessWidget {

@@ -586,7 +586,7 @@ class LocationHistory {
 
 @JsonSerializable()
 class LocationHistoryDetails {
-  @JsonKey(name: "contactAddress")
+  @JsonKey(name: "contactAddress",defaultValue: "")
   late String? contactAddress;
 
   @JsonKey(name: "latitude", defaultValue: 0.0)

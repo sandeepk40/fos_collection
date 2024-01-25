@@ -61,7 +61,7 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
     UserType userType =
         _getUserType(responseData?.userData?.verticalCode ?? "BLM");
     String userRole = userType.userStatus.name;
-    String verticalCode = responseData?.userData?.verticalCode?.toLowerCase() ?? "blm";
+    String verticalCode = responseData?.userData?.verticalCode?.toLowerCase() ?? UserType.blm.name;
 
     return UserInfoData(
       responseData?.userData?.empCode ?? "",

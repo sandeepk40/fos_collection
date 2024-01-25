@@ -155,7 +155,7 @@ void main() {
           .called(1);
     });
 
-    test("Single Batch API Call Failure", () async {
+    test(" Batch API Call Success", () async {
       // Arrange
       SendErrorApiDetailsReq requestModel = SendErrorApiDetailsReq(
         url: "https://example.com",
@@ -167,95 +167,49 @@ void main() {
         comments: "my comments",
       );
 
-      //UploadDebugDB(ObjectId());
-      when(()=>mockUploadDebugDbDataSource.fetchDebugUploadRequest()).thenReturn([MockUploadDebugDB()]);
+      var uploadDebugDB =
+          UploadDebugDB(ObjectId(), json.encode(requestModel.toJson()));
+      when(() => mockUploadDebugDbDataSource.fetchDebugUploadRequest())
+          .thenReturn([uploadDebugDB]);
+      when(() => mockUploadDebugDbDataSource.clearUploadDebugSuccess(
+          uploadDebugDB.id)).thenAnswer((_) async => Future.value(true));
 
       when(() => mockCommonServiceApi.sendErrorApiDetails(
-            requestBody: requestModel.toJson()))
+              requestBody: requestModel.toJson()))
           .thenAnswer((_) async => sendErrorApiDetailsSuccessResponse);
 
       // Act
       var result = await commonServiceRepository.sendErrorApiDetailsToServer();
 
       // Assert
-      expect(result, DBStatus.failure);
+      expect(result, DBStatus.success);
     });
+    test(" Batch API Call Failure", () async {
+      // Arrange
+      SendErrorApiDetailsReq requestModel = SendErrorApiDetailsReq(
+        url: "https://example.com",
+        requestHeader: {},
+        requestBody: {"Key1": "123", "Key2": "456"},
+        response: sendErrorApiDetailsRespSuccess,
+        statusCode: "200",
+        page: ApiPageConstants.recordPtpPage,
+        comments: "my comments",
+      );
+
+      var uploadDebugDB =
+          UploadDebugDB(ObjectId(), json.encode(requestModel.toJson()));
+      when(() => mockUploadDebugDbDataSource.fetchDebugUploadRequest())
+          .thenReturn([uploadDebugDB]);
+      when(() => mockCommonServiceApi.sendErrorApiDetails(
+              requestBody: requestModel.toJson()))
+          .thenAnswer((_) async => sendErrorApiDetailsFailureResponse);
+      // Act
+      var result = await commonServiceRepository.sendErrorApiDetailsToServer();
+      // Assert
+      expect(result, DBStatus.partialSuccess);
+    });
+
+
   });
 
-  /*  test("sendErrorApiDetails: failure", () async {
-    SendErrorApiDetailsReq requestModel = SendErrorApiDetailsReq(
-      url: "https://example.com",
-      requestHeader: {},
-      requestBody: {},
-      response: sendErrorApiDetailsRespFailure,
-      statusCode: "500",
-      page: ApiPageConstants.recordPtpPage,
-      comments: "my comments",
-    );
-
-    when(() => mockCommonServiceApi.sendErrorApiDetails(
-            requestBody: requestModel.toJson()))
-        .thenAnswer((_) async => sendErrorApiDetailsFailureResponse);
-
-    Map<String, dynamic> requestHeader = Map.from(requestModel.requestHeader);
-
-    var result = await commonServiceRepository.saveErrorApiDetailsIntoDB(
-      response: Response(
-        data: sendErrorApiDetailsRespFailure,
-        requestOptions: RequestOptions(
-          baseUrl: requestModel.url,
-          headers: requestHeader
-            ..addAll({
-              "Authorization": "xxxxxx",
-              "x-correlation-id": "123456",
-              X_ENCRYPTION_KEY: "58345h5hg5h3g5h34g534"
-            }),
-        ),
-        statusCode: int.parse(requestModel.statusCode),
-      ),
-      page: requestModel.page,
-      comments: requestModel.comments,
-    );
-    expect(result, false);
-    verify(() => mockCommonServiceApi.sendErrorApiDetails(
-        requestBody: requestModel.toJson()));
-  });
-
-   test("sendErrorApiDetails: exception", () async {
-    SendErrorApiDetailsReq requestModel = SendErrorApiDetailsReq(
-      url: "https://example.com",
-      requestHeader: {},
-      requestBody: {},
-      response: sendErrorApiDetailsRespFailure,
-      statusCode: "500",
-      page: ApiPageConstants.recordPtpPage,
-      comments: "my comments",
-    );
-
-    when(() => mockCommonServiceApi.sendErrorApiDetails(requestBody: {}))
-        .thenThrow((_) async => Exception());
-
-    Map<String, dynamic> requestHeader = Map.from(requestModel.requestHeader);
-
-    var result = await commonServiceRepository.saveErrorApiDetailsIntoDB(
-      response: Response(
-        data: sendErrorApiDetailsRespFailure,
-        requestOptions: RequestOptions(
-          baseUrl: requestModel.url,
-          headers: requestHeader
-            ..addAll({
-              "Authorization": "xxxxxx",
-              "x-correlation-id": "123456",
-              X_ENCRYPTION_KEY: "58345h5hg5h3g5h34g534"
-            }),
-        ),
-        statusCode: int.parse(requestModel.statusCode),
-      ),
-      page: requestModel.page,
-      comments: requestModel.comments,
-    );
-    expect(result, false);
-    verify(() => mockCommonServiceApi.sendErrorApiDetails(
-        requestBody: requestModel.toJson()));
-  });*/
 }

@@ -140,7 +140,7 @@ class CommonServiceRepositoryImpl implements CommonServiceRepository {
         await commonServiceApi.sendErrorApiDetails(requestBody: requestBodyMap);
     switch (checkResponseStatus(responseModel.status?.toLowerCase() ?? "")) {
       case APIStatus.success:
-        uploadDebugDbDataSource.clearUploadDebugSuccess(item.id);
+        await uploadDebugDbDataSource.clearUploadDebugSuccess(item.id);
         return {"id": item.id, "status": true};
 
       case APIStatus.failure:

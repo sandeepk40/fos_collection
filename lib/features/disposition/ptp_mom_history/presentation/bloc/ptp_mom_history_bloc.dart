@@ -34,11 +34,26 @@ class PtpMomHistoryBloc
     on<PtpMomHistoryApiEvent>(_fetchPtpMomHistory);
   }
 
+  List<PtpMomHistoryEntity>? filterListAccordingFilterType(
+      PtpMomHistoryFilterType ptpMomHistoryFilterType) {
+    return ptpMomHistoryFilterType == PtpMomHistoryFilterType.ptpHistory
+        ? state.ptpMomHistoryDataEntity?.ptpMomHistory
+            .where(
+                (obj) => obj.filterType == PtpMomHistoryFilterType.ptpHistory)
+            .toList()
+        : state.ptpMomHistoryDataEntity?.ptpMomHistory
+            .where((obj) => obj.filterType == PtpMomHistoryFilterType.allMom)
+            .toList();
+  }
+
   FutureOr<void> _filterPtpMomHistory(OnTapPtpMomChipFilterTypeEvent event,
       Emitter<PtpMomHistoryDataState> emit) async {
     emit(state.copyWith(
         ptpMomHistoryStatus: PtpMomHistoryStatus.ptpMomHistorySuccess,
-        ptpMomHistoryDataEntity: PtpMomHistoryDataEntity(ptpMomHistory: [])));
+        ptpMomHistoryDataEntity: PtpMomHistoryDataEntity(
+            ptpMomHistory:
+                filterListAccordingFilterType(event.ptpMomHistoryFilterType) ??
+                    [])));
   }
 
   FutureOr<void> _fetchPtpMomHistory(
@@ -46,14 +61,26 @@ class PtpMomHistoryBloc
     emit(state.copyWith(
         hpaNumber: event.hpaNumber,
         ptpMomHistoryStatus: PtpMomHistoryStatus.loading));
-    await Future.delayed(Duration(seconds: 5));
+    // await Future.delayed(Duration(seconds: 5));
     final Result<PtpMomHistoryDataEntity> result =
         await ptpMomHistoryRepository.fetchPtpMomHistory(event.hpaNumber);
     if (result is Success<PtpMomHistoryDataEntity>) {
-      emit(state.copyWith(
-          isSearched: event.isSearch,
-          ptpMomHistoryStatus: PtpMomHistoryStatus.ptpMomHistorySuccess,
-          ptpMomHistoryDataEntity: result.data));
+      if(result.data.ptpMomHistory.isNotEmpty) {
+        state.copyWith(
+            ptpMomHistoryDataEntity: PtpMomHistoryDataEntity(
+                ptpMomHistory: result.data.ptpMomHistory));
+        emit(state.copyWith(
+            isSearched: event.isSearch,
+            ptpMomHistoryStatus: PtpMomHistoryStatus.ptpMomHistorySuccess,
+            ptpMomHistoryDataEntity: PtpMomHistoryDataEntity(
+                ptpMomHistory: filterListAccordingFilterType(
+                    PtpMomHistoryFilterType.ptpHistory) ??
+                    [])));
+      }else{
+        emit(state.copyWith(
+            ptpMomHistoryStatus: PtpMomHistoryStatus.ptpMomHistoryFailure,
+            errorMessage: (result as Fail).errorMessage ?? ""));
+      }
     } else if (result is Fail) {
       emit(state.copyWith(
           ptpMomHistoryStatus: PtpMomHistoryStatus.ptpMomHistoryFailure,

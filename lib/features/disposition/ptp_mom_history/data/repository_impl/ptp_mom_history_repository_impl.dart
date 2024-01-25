@@ -2,6 +2,7 @@ import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
+import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../network/network_service.dart";
 import "../../domain/entities/ptp_mom_history_entity.dart";
@@ -45,59 +46,85 @@ class PtpMomHistoryRepositoryImpl extends PtpMomHistoryRepository {
   PtpMomHistoryDataEntity mapPtpMomHistoryEntity() {
     return PtpMomHistoryDataEntity(ptpMomHistory: [
       PtpMomHistoryEntity(
-          refrenceNumber: "REF#LOREM12756",
-          date: "24 May 23",
+          referenceNumber: "REF#LOREM12756",
+          creationDate: "24 May 23",
           modeOfContact: "Call",
           disposition: "Refused to pay",
-          subDisposition: "Refused to pay"),
+          subDisposition: "Refused to pay",
+          filterType: PtpMomHistoryFilterType.ptpHistory
+      ),
       PtpMomHistoryEntity(
-          refrenceNumber: "REF#LOREM12756",
-          date: "24 May 23",
+          referenceNumber: "REF#LOREM12756 Mom",
+          creationDate: "24 May 23",
           modeOfContact: "Call",
           disposition: "Refused to pay",
-          subDisposition: "Refused to pay"),
+          subDisposition: "Refused to pay",
+          filterType: PtpMomHistoryFilterType.allMom
+      ),
       PtpMomHistoryEntity(
-          refrenceNumber: "REF#LOREM12756",
-          date: "24 May 23",
+          referenceNumber: "REF#LOREM12756",
+          creationDate: "24 May 23",
           modeOfContact: "Call",
           disposition: "Refused to pay",
-          subDisposition: "Refused to pay"),
+          subDisposition: "Refused to pay",
+          filterType: PtpMomHistoryFilterType.ptpHistory
+      ),
       PtpMomHistoryEntity(
-          refrenceNumber: "REF#LOREM12756",
-          date: "24 May 23",
+          referenceNumber: "REF#LOREM12756 Mom",
+          creationDate: "24 May 23",
           modeOfContact: "Call",
           disposition: "Refused to pay",
-          subDisposition: "Refused to pay"),
+          subDisposition: "Refused to pay",
+          filterType: PtpMomHistoryFilterType.allMom
+      ),
       PtpMomHistoryEntity(
-          refrenceNumber: "REF#LOREM12756",
-          date: "24 May 23",
+          referenceNumber: "REF#LOREM12756",
+          creationDate: "24 May 23",
           modeOfContact: "Call",
           disposition: "Refused to pay",
-          subDisposition: "Refused to pay"),
+          subDisposition: "Refused to pay",
+          filterType: PtpMomHistoryFilterType.ptpHistory
+      ),
       PtpMomHistoryEntity(
-          refrenceNumber: "REF#LOREM12756",
-          date: "24 May 23",
+          referenceNumber: "REF#LOREM12756",
+          creationDate: "24 May 23",
           modeOfContact: "Call",
           disposition: "Refused to pay",
-          subDisposition: "Refused to pay"),
+          subDisposition: "Refused to pay",
+          filterType: PtpMomHistoryFilterType.allMom
+      ),
       PtpMomHistoryEntity(
-          refrenceNumber: "REF#LOREM12756",
-          date: "24 May 23",
+          referenceNumber: "REF#LOREM12756",
+          creationDate: "24 May 23",
           modeOfContact: "Call",
           disposition: "Refused to pay",
-          subDisposition: "Refused to pay"),
+          subDisposition: "Refused to pay",
+          filterType: PtpMomHistoryFilterType.ptpHistory
+      ),
       PtpMomHistoryEntity(
-          refrenceNumber: "REF#LOREM12756",
-          date: "24 May 23",
+          referenceNumber: "REF#LOREM12756",
+          creationDate: "24 May 23",
           modeOfContact: "Call",
           disposition: "Refused to pay",
-          subDisposition: "Refused to pay"),
+          subDisposition: "Refused to pay",
+          filterType: PtpMomHistoryFilterType.allMom
+      ),
       PtpMomHistoryEntity(
-          refrenceNumber: "REF#LOREM12756",
-          date: "24 May 23",
+          referenceNumber: "REF#LOREM12756",
+          creationDate: "24 May 23",
           modeOfContact: "Call",
           disposition: "Refused to pay",
-          subDisposition: "Refused to pay"),
+          subDisposition: "Refused to pay",
+          filterType: PtpMomHistoryFilterType.allMom
+      ),
+      PtpMomHistoryEntity(
+          referenceNumber: "REF#LOREM12756",
+          creationDate: "24 May 23",
+          modeOfContact: "Call",
+          disposition: "Refused to pay",
+          subDisposition: "Refused to pay",
+          filterType: PtpMomHistoryFilterType.ptpHistory
+      ),
     ]);
   }
 }

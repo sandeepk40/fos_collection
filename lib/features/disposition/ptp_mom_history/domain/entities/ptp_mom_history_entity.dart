@@ -1,5 +1,7 @@
 import "package:equatable/equatable.dart";
 
+import "../../../../../core/collection_enums.dart";
+
 class PtpMomHistoryDataEntity {
   final List<PtpMomHistoryEntity> ptpMomHistory;
 
@@ -7,21 +9,23 @@ class PtpMomHistoryDataEntity {
 }
 
 class PtpMomHistoryEntity with EquatableMixin {
-  String refrenceNumber;
-  String date;
+  String referenceNumber;
+  String creationDate;
   String modeOfContact;
   String disposition;
   String subDisposition;
+  PtpMomHistoryFilterType filterType;
 
   PtpMomHistoryEntity({
-    required this.refrenceNumber,
-    required this.date,
+    required this.referenceNumber,
+    required this.creationDate,
     required this.modeOfContact,
     required this.disposition,
     required this.subDisposition,
+    required this.filterType,
   });
 
   @override
   List<Object?> get props =>
-      [refrenceNumber, date, modeOfContact, disposition, subDisposition];
+      [referenceNumber,filterType, creationDate, modeOfContact, disposition, subDisposition];
 }

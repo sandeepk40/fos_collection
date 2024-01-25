@@ -33,7 +33,7 @@ Map<String, dynamic> _$PtpMomHistoryRespModelToJson(
 PtpMomHistoryDataResp _$PtpMomHistoryDataRespFromJson(
         Map<String, dynamic> json) =>
     PtpMomHistoryDataResp(
-      (json['payInSlips'] as List<dynamic>?)
+      (json['dispositionHistory'] as List<dynamic>?)
               ?.map(
                   (e) => PtpMomHistoryModel.fromJson(e as Map<String, dynamic>))
               .toList() ??
@@ -43,15 +43,25 @@ PtpMomHistoryDataResp _$PtpMomHistoryDataRespFromJson(
 Map<String, dynamic> _$PtpMomHistoryDataRespToJson(
         PtpMomHistoryDataResp instance) =>
     <String, dynamic>{
-      'payInSlips': instance.viewPayInSlips,
+      'dispositionHistory': instance.dispositionHistory,
     };
 
 PtpMomHistoryModel _$PtpMomHistoryModelFromJson(Map<String, dynamic> json) =>
     PtpMomHistoryModel(
-      status: json['status'] as String? ?? '',
+      referenceNumber: json['referenceNumber'] as String? ?? '',
+      modeOfContact: json['modeOfContact'] as String? ?? '',
+      disposition: json['disposition'] as String? ?? '',
+      subDisposition: json['subDisposition'] as String? ?? '',
+      creationDate: json['creationDate'] as String? ?? '',
+      actionCode: json['actionCode'] as String? ?? '',
     );
 
 Map<String, dynamic> _$PtpMomHistoryModelToJson(PtpMomHistoryModel instance) =>
     <String, dynamic>{
-      'status': instance.status,
+      'referenceNumber': instance.referenceNumber,
+      'modeOfContact': instance.modeOfContact,
+      'creationDate': instance.creationDate,
+      'disposition': instance.disposition,
+      'subDisposition': instance.subDisposition,
+      'actionCode': instance.actionCode,
     };

@@ -32,29 +32,47 @@ class PtpMomHistoryRespModel {
 
 @JsonSerializable()
 class PtpMomHistoryDataResp {
+  @JsonKey(name: "dispositionHistory", defaultValue: [])
+  late List<PtpMomHistoryModel>? dispositionHistory;
 
-  @JsonKey(name: "payInSlips", defaultValue: [])
-  late List<PtpMomHistoryModel>? viewPayInSlips;
-
-  PtpMomHistoryDataResp(this.viewPayInSlips);
+  PtpMomHistoryDataResp(this.dispositionHistory);
 
   factory PtpMomHistoryDataResp.fromJson(Map<String, dynamic> json) =>
       _$PtpMomHistoryDataRespFromJson(json);
 
   Map<String, dynamic> toJson() => _$PtpMomHistoryDataRespToJson(this);
-
 }
 
 @JsonSerializable()
 class PtpMomHistoryModel {
-  @JsonKey(name: "status", defaultValue: "")
-  final String status;
+  @JsonKey(name: "referenceNumber", defaultValue: "")
+  final String referenceNumber;
 
-  PtpMomHistoryModel({required this.status});
+  @JsonKey(name: "modeOfContact", defaultValue: "")
+  final String modeOfContact;
+
+  @JsonKey(name: "creationDate", defaultValue: "")
+  final String creationDate;
+
+  @JsonKey(name: "disposition", defaultValue: "")
+  final String disposition;
+
+  @JsonKey(name: "subDisposition", defaultValue: "")
+  final String? subDisposition;
+
+  @JsonKey(name: "actionCode", defaultValue: "")
+  final String actionCode;
+
+  PtpMomHistoryModel(
+      {required this.referenceNumber,
+      required this.modeOfContact,
+      required this.disposition,
+      this.subDisposition,
+      required this.creationDate,
+      required this.actionCode});
 
   factory PtpMomHistoryModel.fromJson(Map<String, dynamic> json) =>
       _$PtpMomHistoryModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$PtpMomHistoryModelToJson(this);
-
 }

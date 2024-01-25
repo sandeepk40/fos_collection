@@ -30,6 +30,13 @@ class BankBranchDepositionWidgetKeys {
   static final ackSlip = Key("ack_slip");
 }
 
+class PtpMomHistoryWidgetKeys {
+  static final scaffold = Key("scaffold");
+  static final searchWidget = Key("search_widget");
+  static final chipList = Key("chipList");
+  static final listRecord = Key("list_records");
+}
+
 class CollectPaymentWidgetKeys {
   static final scaffold = Key("scaffold");
   static final submitButton = Key("submit_button");

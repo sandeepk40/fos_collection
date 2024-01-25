@@ -49,7 +49,7 @@ class PtpMomHistoryCardWidget extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      ptpMomHistoryEntity.refrenceNumber ?? "",
+                      ptpMomHistoryEntity.referenceNumber ?? "",
                       style: AppFonts.georamaSemiBold14.copyWith(
                           fontWeight: FontWeight.w600,
                           color: AppColors.primaryDarkGrey),
@@ -144,7 +144,7 @@ class PtpMomHistoryCardWidget extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    ptpMomHistoryEntity.date ?? "",
+                    ptpMomHistoryEntity.creationDate ?? "",
                     style: AppFonts.georamaRegular12.copyWith(
                         fontSize: Constants.kSize10,
                         fontWeight: FontWeight.w400,

@@ -10,6 +10,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
 import "../../../../../core/components/search_widget_component.dart";
+import "../../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
@@ -40,6 +41,7 @@ class PtpMomHistoryView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      key: PtpMomHistoryWidgetKeys.scaffold,
       backgroundColor: context.getColor(AppColor.primary_background_white),
       appBar: AppBarFullScreenWidget(
         titleWidget: Padding(
@@ -91,6 +93,7 @@ class PtpMomHistoryView extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SearchWidgetComponent(
+                    key: PtpMomHistoryWidgetKeys.searchWidget,
                     onClickSearchIcon: (value) {
                       ptpMomHistoryActions?.onTapSearchHpa(context,
                           hpaNumber: value ?? "");
@@ -115,6 +118,7 @@ class PtpMomHistoryView extends StatelessWidget {
                           left: Constants.kPadding8,
                           right: Constants.kPadding8),
                       child: CustomChipFilterListWidget(
+                        key: PtpMomHistoryWidgetKeys.chipList,
                         onChipSelectionCallback: (val) {
                           ptpMomHistoryActions?.onTapPtpMomHistoryFilter(
                               context,
@@ -132,6 +136,7 @@ class PtpMomHistoryView extends StatelessWidget {
                     ),
                     Expanded(
                         child: ListView.builder(
+                      key: PtpMomHistoryWidgetKeys.listRecord,
                       itemCount:
                           state.ptpMomHistoryDataEntity?.ptpMomHistory.length,
                       itemBuilder: (context, index) {

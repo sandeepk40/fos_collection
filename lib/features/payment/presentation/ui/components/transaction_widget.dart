@@ -11,7 +11,6 @@ import "package:localization/localization.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/common_utils.dart";
-import "../../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../../disposition/record_ptp/domain/entities/record_ptp_entity.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../domain/entities/transaction_type_entity.dart";

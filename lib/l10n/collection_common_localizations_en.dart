@@ -177,4 +177,46 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get bdBooked => 'BD Booked';
+
+  @override
+  String get collectionSummary => 'Collection Summary';
+
+  @override
+  String get totalCollections => 'Total Collections';
+
+  @override
+  String get cashDDCheque => 'Cash/DD/Cheque';
+
+  @override
+  String get digitalPayments => 'Digital Payments';
+
+  @override
+  String get cashInHand => 'Cash in hand';
+
+  @override
+  String get activityDetails => 'Activity details';
+
+  @override
+  String get noOfCustomersContacted => 'No. of customers contacted';
+
+  @override
+  String get noOfVisits => 'No. of visits';
+
+  @override
+  String get noOfReceiptsIssued => 'No. of receipts issued';
+
+  @override
+  String get noOfPTPsTaken => 'No. of PTPs taken';
+
+  @override
+  String get noOfBrokenPTPvsDue => 'No. of broken PTP vs. due';
+
+  @override
+  String get ftdText => 'FTD';
+
+  @override
+  String get mtdText => 'MTD';
+
+  @override
+  String get myTasks => 'My tasks';
 }

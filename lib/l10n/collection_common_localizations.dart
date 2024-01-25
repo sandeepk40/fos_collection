@@ -438,6 +438,90 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'BD Booked'**
   String get bdBooked;
+
+  /// No description provided for @collectionSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection Summary'**
+  String get collectionSummary;
+
+  /// No description provided for @totalCollections.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Collections'**
+  String get totalCollections;
+
+  /// No description provided for @cashDDCheque.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash/DD/Cheque'**
+  String get cashDDCheque;
+
+  /// No description provided for @digitalPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Digital Payments'**
+  String get digitalPayments;
+
+  /// No description provided for @cashInHand.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash in hand'**
+  String get cashInHand;
+
+  /// No description provided for @activityDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity details'**
+  String get activityDetails;
+
+  /// No description provided for @noOfCustomersContacted.
+  ///
+  /// In en, this message translates to:
+  /// **'No. of customers contacted'**
+  String get noOfCustomersContacted;
+
+  /// No description provided for @noOfVisits.
+  ///
+  /// In en, this message translates to:
+  /// **'No. of visits'**
+  String get noOfVisits;
+
+  /// No description provided for @noOfReceiptsIssued.
+  ///
+  /// In en, this message translates to:
+  /// **'No. of receipts issued'**
+  String get noOfReceiptsIssued;
+
+  /// No description provided for @noOfPTPsTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'No. of PTPs taken'**
+  String get noOfPTPsTaken;
+
+  /// No description provided for @noOfBrokenPTPvsDue.
+  ///
+  /// In en, this message translates to:
+  /// **'No. of broken PTP vs. due'**
+  String get noOfBrokenPTPvsDue;
+
+  /// No description provided for @ftdText.
+  ///
+  /// In en, this message translates to:
+  /// **'FTD'**
+  String get ftdText;
+
+  /// No description provided for @mtdText.
+  ///
+  /// In en, this message translates to:
+  /// **'MTD'**
+  String get mtdText;
+
+  /// No description provided for @myTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'My tasks'**
+  String get myTasks;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

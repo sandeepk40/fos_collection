@@ -56,5 +56,19 @@
   "nilODToLiveCases": "Nil OD to Live cases",
   "incentiveThisMonth": "Incentive this month",
   "collected": "Collected",
-  "bdBooked": "BD Booked"
+  "bdBooked": "BD Booked",
+  "collectionSummary": "Collection Summary",
+  "totalCollections": "Total Collections",
+  "cashDDCheque": "Cash/DD/Cheque",
+  "digitalPayments": "Digital Payments",
+  "cashInHand": "Cash in hand",
+  "activityDetails": "Activity details",
+  "noOfCustomersContacted": "No. of customers contacted",
+  "noOfVisits": "No. of visits",
+  "noOfReceiptsIssued": "No. of receipts issued",
+  "noOfPTPsTaken": "No. of PTPs taken",
+  "noOfBrokenPTPvsDue": "No. of broken PTP vs. due",
+  "ftdText": "FTD",
+  "mtdText": "MTD",
+  "myTasks": "My tasks"
 }

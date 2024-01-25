@@ -106,7 +106,7 @@ class PtpMomHistoryView extends StatelessWidget {
                     isOutLinedSearchBox: true,
                   ),
                   if (state.ptpMomHistoryStatus ==
-                      PtpMomHistoryStatus.ptpMomHistoryFailure) ...[
+                      PtpMomHistoryStatus.ptpMomHistoryNotfound) ...[
                     Expanded(child: NoDataFoundWidget())
                   ],
                   if (state.ptpMomHistoryStatus ==

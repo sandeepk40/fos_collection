@@ -8,6 +8,7 @@ import "package:flutter/cupertino.dart";
 import "package:flutter/material.dart";
 
 import "../../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../../core/utils/date_time_helper.dart";
 import "../../../../../../l10n/disposition_deposition_localizations.dart";
 import "../../../domain/entities/ptp_mom_history_entity.dart";
 
@@ -144,7 +145,8 @@ class PtpMomHistoryCardWidget extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    ptpMomHistoryEntity.creationDate ?? "",
+                    DateTimeHelper.changeDateFormatPtpMomHistory(
+                        ptpMomHistoryEntity.creationDate),
                     style: AppFonts.georamaRegular12.copyWith(
                         fontSize: Constants.kSize10,
                         fontWeight: FontWeight.w400,

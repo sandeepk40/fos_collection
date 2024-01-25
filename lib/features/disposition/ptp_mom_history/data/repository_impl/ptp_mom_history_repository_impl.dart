@@ -1,3 +1,5 @@
+import "dart:convert";
+
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
@@ -27,14 +29,19 @@ class PtpMomHistoryRepositoryImpl extends PtpMomHistoryRepository {
     if (await networkInfo.isConnected() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
-    return Result.success(mapPtpMomHistoryEntity());
+    return Result.success(mapPtpMomHistoryEntity(
+        PtpMomHistoryDataResp.fromJson(ptpMomHistroySucsessResponse)
+            .dispositionHistory));
     // try {
     //   PtpMomHistoryRespModel response =
     //       await _ptpMomHistoryApi.fetchPtpMomHistory(hpaNumber);
     //   switch (checkResponseStatus(response.status.toLowerCase())) {
     //     case APIStatus.success:
-    //       return Result.success(
-    //           mapPtpMomHistoryEntity(response.data?.viewPayInSlips));
+    //       // return Result.success(
+    //       //     mapPtpMomHistoryEntity(response.data?.dispositionHistory));
+    //       return Result.success(mapPtpMomHistoryEntity(
+    //           PtpMomHistoryDataResp.fromJson(ptpMomHistroySucsessResponse)
+    //               .dispositionHistory));
     //     case APIStatus.failure:
     //       return Result.failure(response.errorResponse);
     //   }
@@ -43,88 +50,49 @@ class PtpMomHistoryRepositoryImpl extends PtpMomHistoryRepository {
     // }
   }
 
-  PtpMomHistoryDataEntity mapPtpMomHistoryEntity() {
-    return PtpMomHistoryDataEntity(ptpMomHistory: [
-      PtpMomHistoryEntity(
-          referenceNumber: "REF#LOREM12756",
-          creationDate: "24 May 23",
-          modeOfContact: "Call",
-          disposition: "Refused to pay",
-          subDisposition: "Refused to pay",
-          filterType: PtpMomHistoryFilterType.ptpHistory
-      ),
-      PtpMomHistoryEntity(
-          referenceNumber: "REF#LOREM12756 Mom",
-          creationDate: "24 May 23",
-          modeOfContact: "Call",
-          disposition: "Refused to pay",
-          subDisposition: "Refused to pay",
-          filterType: PtpMomHistoryFilterType.allMom
-      ),
-      PtpMomHistoryEntity(
-          referenceNumber: "REF#LOREM12756",
-          creationDate: "24 May 23",
-          modeOfContact: "Call",
-          disposition: "Refused to pay",
-          subDisposition: "Refused to pay",
-          filterType: PtpMomHistoryFilterType.ptpHistory
-      ),
-      PtpMomHistoryEntity(
-          referenceNumber: "REF#LOREM12756 Mom",
-          creationDate: "24 May 23",
-          modeOfContact: "Call",
-          disposition: "Refused to pay",
-          subDisposition: "Refused to pay",
-          filterType: PtpMomHistoryFilterType.allMom
-      ),
-      PtpMomHistoryEntity(
-          referenceNumber: "REF#LOREM12756",
-          creationDate: "24 May 23",
-          modeOfContact: "Call",
-          disposition: "Refused to pay",
-          subDisposition: "Refused to pay",
-          filterType: PtpMomHistoryFilterType.ptpHistory
-      ),
-      PtpMomHistoryEntity(
-          referenceNumber: "REF#LOREM12756",
-          creationDate: "24 May 23",
-          modeOfContact: "Call",
-          disposition: "Refused to pay",
-          subDisposition: "Refused to pay",
-          filterType: PtpMomHistoryFilterType.allMom
-      ),
-      PtpMomHistoryEntity(
-          referenceNumber: "REF#LOREM12756",
-          creationDate: "24 May 23",
-          modeOfContact: "Call",
-          disposition: "Refused to pay",
-          subDisposition: "Refused to pay",
-          filterType: PtpMomHistoryFilterType.ptpHistory
-      ),
-      PtpMomHistoryEntity(
-          referenceNumber: "REF#LOREM12756",
-          creationDate: "24 May 23",
-          modeOfContact: "Call",
-          disposition: "Refused to pay",
-          subDisposition: "Refused to pay",
-          filterType: PtpMomHistoryFilterType.allMom
-      ),
-      PtpMomHistoryEntity(
-          referenceNumber: "REF#LOREM12756",
-          creationDate: "24 May 23",
-          modeOfContact: "Call",
-          disposition: "Refused to pay",
-          subDisposition: "Refused to pay",
-          filterType: PtpMomHistoryFilterType.allMom
-      ),
-      PtpMomHistoryEntity(
-          referenceNumber: "REF#LOREM12756",
-          creationDate: "24 May 23",
-          modeOfContact: "Call",
-          disposition: "Refused to pay",
-          subDisposition: "Refused to pay",
-          filterType: PtpMomHistoryFilterType.ptpHistory
-      ),
-    ]);
+  PtpMomHistoryDataEntity mapPtpMomHistoryEntity(
+      List<PtpMomHistoryModel>? dispositionHistory) {
+    return PtpMomHistoryDataEntity(
+        ptpMomHistory: dispositionHistory
+                ?.map((obj) => PtpMomHistoryEntity(
+                      referenceNumber: obj.referenceNumber,
+                      creationDate: obj.creationDate,
+                      modeOfContact: obj.modeOfContact,
+                      disposition: obj.disposition,
+                      subDisposition: obj.subDisposition ?? "",
+                      filterType: obj.actionCode.toLowerCase() == "ptp"
+                          ? PtpMomHistoryFilterType.ptpHistory
+                          : PtpMomHistoryFilterType.allMom,
+                    ))
+                .toList() ??
+            []);
   }
+
+  final ptpMomHistroySucsessResponse = json.decode('''{"dispositionHistory":[
+    {
+        "referenceNumber": "LOREM15687",
+        "modeOfContact": "Visit",
+        "creationDate": "2023-12-25",
+        "disposition": "Non-contactable",
+        "subDisposition": "Door locked",
+        "actionCode": "PTP"
+      },
+      {
+        "referenceNumber": "LOREM13176",
+        "modeOfContact": "Call",
+        "creationDate": "2023-12-15",
+        "disposition": "Call back/Follow up",
+        "subDisposition": "Customer is out of station",
+        "actionCode": "MOM"
+      },
+      {
+        "referenceNumber": "LOREM13176",
+        "modeOfContact": "Call",
+        "creationDate": "2023-12-15",
+        "disposition": "Call back/Follow up",
+        "subDisposition": "Customer is out of station",
+        "actionCode": "PTP"
+      }
+      ]
+    }''');
 }

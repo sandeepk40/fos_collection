@@ -38,16 +38,30 @@ final ptpMomHistroySucsessResponse =
       ]
     }}''');
 
+final ptpMomHistroySucsessResponseListEmpty =
+    json.decode('''{"status":"success","data":{"dispositionHistory":[]
+    }}''');
+
 PtpMomHistoryDataEntity ptpMomHistoryDataEntity =
     PtpMomHistoryDataEntity(ptpMomHistory: []);
 
-PtpMomHistoryRespModel submitCollectPaymentSuccessRes =
+PtpMomHistoryRespModel ptpMomHistorySuccessRes =
     PtpMomHistoryRespModel.fromJson(ptpMomHistroySucsessResponse);
+
+PtpMomHistoryRespModel ptpMomHistorySuccessResListempty =
+PtpMomHistoryRespModel.fromJson(ptpMomHistroySucsessResponseListEmpty);
 
 class MockPtpMomHistoryApi extends Mock implements PtpMomHistoryApi {
   @override
   Future<PtpMomHistoryRespModel> fetchPtpMomHistory(String? hpaNumber) async {
-    return submitCollectPaymentSuccessRes;
+    return ptpMomHistorySuccessRes;
+  }
+}
+
+class MockPtpMomHistoryApiEmptyList extends Mock implements PtpMomHistoryApi {
+  @override
+  Future<PtpMomHistoryRespModel> fetchPtpMomHistory(String? hpaNumber) async {
+    return ptpMomHistorySuccessResListempty;
   }
 }
 
@@ -63,7 +77,7 @@ class MockNetworkConnectivityInfoNotConnected extends Mock
   }
 }
 
-class MockNetworkConnectivityInfoPtpMomHistory extends Mock
+class MockNetworkConnectivityInfoConnected extends Mock
     implements NetworkConnectivityInfo {
   @override
   Future<bool> isConnected() async {

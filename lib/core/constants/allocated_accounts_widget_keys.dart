@@ -35,6 +35,8 @@ class PtpMomHistoryWidgetKeys {
   static final searchWidget = Key("search_widget");
   static final chipList = Key("chipList");
   static final listRecord = Key("list_records");
+  static final ptpHistory = Key("ptp_history");
+  static final allMom = Key("all_mom");
 }
 
 class CollectPaymentWidgetKeys {

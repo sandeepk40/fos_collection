@@ -21,6 +21,7 @@ part 'ptp_mom_history_state.dart';
 class PtpMomHistoryBloc
     extends Bloc<PtpMomHistoryEvent, PtpMomHistoryDataState> {
   late PtpMomHistoryRepository ptpMomHistoryRepository;
+  PtpMomHistoryDataEntity? ptpMomHistoryDataEntity;
 
   PtpMomHistoryBloc({PtpMomHistoryRepository? ptpMomHistoryRepo})
       : super(PtpMomHistoryDataState()) {
@@ -37,11 +38,11 @@ class PtpMomHistoryBloc
   List<PtpMomHistoryEntity>? filterListAccordingFilterType(
       PtpMomHistoryFilterType ptpMomHistoryFilterType) {
     return ptpMomHistoryFilterType == PtpMomHistoryFilterType.ptpHistory
-        ? state.ptpMomHistoryDataEntity?.ptpMomHistory
+        ? ptpMomHistoryDataEntity?.ptpMomHistory
             .where(
                 (obj) => obj.filterType == PtpMomHistoryFilterType.ptpHistory)
             .toList()
-        : state.ptpMomHistoryDataEntity?.ptpMomHistory
+        : ptpMomHistoryDataEntity?.ptpMomHistory
             .where((obj) => obj.filterType == PtpMomHistoryFilterType.allMom)
             .toList();
   }
@@ -61,25 +62,21 @@ class PtpMomHistoryBloc
     emit(state.copyWith(
         hpaNumber: event.hpaNumber,
         ptpMomHistoryStatus: PtpMomHistoryStatus.loading));
-    // await Future.delayed(Duration(seconds: 5));
     final Result<PtpMomHistoryDataEntity> result =
         await ptpMomHistoryRepository.fetchPtpMomHistory(event.hpaNumber);
     if (result is Success<PtpMomHistoryDataEntity>) {
-      if(result.data.ptpMomHistory.isNotEmpty) {
-        state.copyWith(
-            ptpMomHistoryDataEntity: PtpMomHistoryDataEntity(
-                ptpMomHistory: result.data.ptpMomHistory));
+      if (result.data.ptpMomHistory.isNotEmpty) {
+        ptpMomHistoryDataEntity = result.data;
         emit(state.copyWith(
             isSearched: event.isSearch,
             ptpMomHistoryStatus: PtpMomHistoryStatus.ptpMomHistorySuccess,
             ptpMomHistoryDataEntity: PtpMomHistoryDataEntity(
                 ptpMomHistory: filterListAccordingFilterType(
-                    PtpMomHistoryFilterType.ptpHistory) ??
+                        PtpMomHistoryFilterType.ptpHistory) ??
                     [])));
-      }else{
+      } else {
         emit(state.copyWith(
-            ptpMomHistoryStatus: PtpMomHistoryStatus.ptpMomHistoryFailure,
-            errorMessage: (result as Fail).errorMessage ?? ""));
+            ptpMomHistoryStatus: PtpMomHistoryStatus.ptpMomHistoryNotfound));
       }
     } else if (result is Fail) {
       emit(state.copyWith(

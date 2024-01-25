@@ -28,7 +28,6 @@ import "../../../notifications/data/repository_impl/notifications_repository_imp
 import "../../../notifications/domain/repositories/notifications_repository.dart";
 
 part "collection_dashboard_event.dart";
-
 part "collection_dashboard_state.dart";
 
 class CollectionDashboardBloc

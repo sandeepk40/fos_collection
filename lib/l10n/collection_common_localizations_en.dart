@@ -219,4 +219,43 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get myTasks => 'My tasks';
+
+  @override
+  String get casesToday => 'Cases Today';
+
+  @override
+  String get cashTobeDeposited => 'Cash to be deposited';
+
+  @override
+  String get stage3Contracts => 'Stage 3 contracts';
+
+  @override
+  String get thirtyPlus6mobContracts => '30+6 MOB contracts';
+
+  @override
+  String get ffContracts => 'FF Contracts';
+
+  @override
+  String get threeBrokenPtp => '3 Broken PTP';
+
+  @override
+  String get lastCurrentMonthUnpaid => 'Last+current month unpaid';
+
+  @override
+  String get ageing3FF => 'Ageing 3 FF';
+
+  @override
+  String get ageing2FF => 'Ageing 2 FF';
+
+  @override
+  String get unpaidCCCases => 'Unpaid CC cases';
+
+  @override
+  String get ageing4to12FF => 'Ageing 4-12 FF';
+
+  @override
+  String get fiAssigned => 'FI Assigned';
+
+  @override
+  String get repoStock => 'Repo stock';
 }

@@ -23,5 +23,7 @@ enum MyTaskType {
   ageing2FF,
   unpaidCCcases,
   ageing4to12FF,
+  fiAssigned,
+  repoStock,
   undefined,
 }

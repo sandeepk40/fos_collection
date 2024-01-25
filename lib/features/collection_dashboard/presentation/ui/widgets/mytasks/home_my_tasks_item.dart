@@ -6,8 +6,10 @@ import "package:flutter/material.dart";
 class HomeMyTasksItem extends StatelessWidget {
   BoxConstraints constraints;
   Color tileColor;
+  String title;
+  String subTitle;
   HomeMyTasksItem(
-      {super.key, required this.constraints, required this.tileColor});
+      {super.key, required this.constraints, required this.tileColor,required this.title,required this.subTitle});
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +19,7 @@ class HomeMyTasksItem extends StatelessWidget {
         borderRadius: BorderRadius.circular(Constants.kSize8),
       ),
       child: SizedBox(
-        width: ((constraints.maxWidth - Constants.kSize30) / 4),
+        width: ((constraints.maxWidth - Constants.kSize30) / 3.5),
         child: Card(
             clipBehavior: Clip.antiAliasWithSaveLayer,
             elevation: 1,
@@ -32,24 +34,26 @@ class HomeMyTasksItem extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(left: Constants.kSize6, right: Constants.kSize6, top: Constants.kSize8),
                   child: Text(
-                    "₹XX.XX L",
+                    title,
                     style: TextStyle(
                         fontSize: Constants.kSize14,
                         fontWeight: FontWeight.w700,
                         color: context.getColor(AppColor.primary_dark_grey)),
                   ),
                 ),
-                Padding(
-                  padding: const EdgeInsets.only(
-                      left: Constants.kSize6, right: Constants.kSize6, bottom: Constants.kSize8, top: Constants.kSize5),
-                  child: Text(
-                    "Cases Today",
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                        fontSize: Constants.kSize14,
-                        fontWeight: FontWeight.w400,
-                        color: context.getColor(AppColor.primary_dark_grey)),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.only(
+                        left: Constants.kSize6, right: Constants.kSize6, bottom: Constants.kSize8, top: Constants.kSize5),
+                    child: Text(
+                      subTitle,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                          fontSize: Constants.kSize14,
+                          fontWeight: FontWeight.w400,
+                          color: context.getColor(AppColor.primary_dark_grey)),
+                    ),
                   ),
                 ),
               ],

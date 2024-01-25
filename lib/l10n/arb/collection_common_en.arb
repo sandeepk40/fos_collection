@@ -70,5 +70,18 @@
   "noOfBrokenPTPvsDue": "No. of broken PTP vs. due",
   "ftdText": "FTD",
   "mtdText": "MTD",
-  "myTasks": "My tasks"
+  "myTasks": "My tasks",
+  "casesToday": "Cases Today",
+  "cashTobeDeposited": "Cash to be deposited",
+  "stage3Contracts": "Stage 3 contracts",
+  "thirtyPlus6mobContracts": "30+6 MOB contracts",
+  "ffContracts": "FF Contracts",
+  "threeBrokenPtp": "3 Broken PTP",
+  "lastCurrentMonthUnpaid": "Last+current month unpaid",
+  "ageing3FF": "Ageing 3 FF",
+  "ageing2FF": "Ageing 2 FF",
+  "unpaidCCCases": "Unpaid CC cases",
+  "ageing4to12FF": "Ageing 4-12 FF",
+  "fiAssigned": "FI Assigned",
+  "repoStock": "Repo stock"
 }

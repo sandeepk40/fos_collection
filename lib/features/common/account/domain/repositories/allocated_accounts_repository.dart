@@ -9,5 +9,6 @@ abstract class AllocatedAccountsRepository {
   Future<void> updateAllocatedAccounts(
       {required String hpaNumber,
       int? contactNumberId,
-      bool? invalidContactNumberStatus});
+      bool? invalidContactNumberStatus,
+      String? superVisorVisitStatus});
 }

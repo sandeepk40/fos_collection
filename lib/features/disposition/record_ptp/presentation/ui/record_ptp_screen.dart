@@ -138,9 +138,10 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                 //TODO: please re-check once data will come
                 if (state.recordPtpEntity?.isOffline ?? false) {
                   return CustomDialogBoxWidget(
-                    title:
-                        "Please come online to perform deposition", //TODO: add in localization
-                    primaryButtonTitle: "Ok", //TODO: add in localization
+                    title: context.dispositionAndDepositionLocalization
+                        .pleaseComeOnlineMsg,
+                    primaryButtonTitle:
+                        context.dispositionAndDepositionLocalization.okText,
                     image: AppAsset.document_failed,
                     isCloseButtonVisible: true,
                     onCloseButtonClick: () {

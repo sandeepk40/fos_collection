@@ -1,4 +1,3 @@
-import "dart:io";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
@@ -21,9 +20,7 @@ import "../../../../deposition/unbatched_deposition/presentation/ui/unbatched_de
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../hpa_search/presentation/bloc/hpa_search_bloc.dart";
 import "../../../../hpa_search/presentation/ui/hpa_search_screen.dart";
-import "../../../../more/presentation/ui/more_screen.dart";
 import "../../bloc/collection_dashboard_bloc.dart";
-
 import "home_screen.dart";
 
 class CollectionBottomNavigationView extends StatefulWidget {
@@ -63,7 +60,6 @@ class _CollectionBottomNavigationViewState
     _getBottomListItems(context);
   }
 
-
   @override
   Widget build(BuildContext context) {
     screenSizeWidth = MediaQuery.of(context).size.width;
@@ -74,24 +70,22 @@ class _CollectionBottomNavigationViewState
           _tabController.animateTo(state.tabIndex);
         }
         if (state.status == CollectionDashboardStatus.uploadLoading) {
-          UserRestrictionsDialogHelper.showProgressDialog(context,kLoading);
-        }
-        else if (state.status == CollectionDashboardStatus.uploadFailure) {
+          UserRestrictionsDialogHelper.showProgressDialog(context, kLoading);
+        } else if (state.status == CollectionDashboardStatus.uploadFailure) {
           context.showSnackBarView(
               context.collectionCommonLocalization.failureText);
         } else if (state.status == CollectionDashboardStatus.uploadSuccess) {
           Navigator.pop(context);
           UserRestrictionsDialogHelper.showPopupForMoreScreen(
               context, kDebugSuccessTitle, kDebugSuccessSubTitle);
-        }
-        else if (state.status == CollectionDashboardStatus.uploadPartialSuccess) {
+        } else if (state.status ==
+            CollectionDashboardStatus.uploadPartialSuccess) {
           context.showSnackBarView(
               context.collectionCommonLocalization.failureText);
-        }
-        else if (state.status == CollectionDashboardStatus.noLogToUpload) {
+        } else if (state.status == CollectionDashboardStatus.noLogToUpload) {
           Navigator.pop(context);
           UserRestrictionsDialogHelper.showPopupForMoreScreen(
-              context, kNoLogFound,"");
+              context, kNoLogFound, "");
         }
       },
       builder: (context, state) {
@@ -202,10 +196,12 @@ class _CollectionBottomNavigationViewState
   void showMoreUtilities() {
     sheetController = _key.currentState?.showBottomSheet(
       constraints: BoxConstraints(
-        maxHeight:  MediaQuery.of(context).size.height > Constants.kMinHeightMobile
+        maxHeight:
+            MediaQuery.of(context).size.height > Constants.kMinHeightMobile
                 ? Constants.kSize200
                 : Constants.kSize180,
-        minHeight: MediaQuery.of(context).size.height > Constants.kMinHeightMobile
+        minHeight:
+            MediaQuery.of(context).size.height > Constants.kMinHeightMobile
                 ? Constants.kSize200
                 : Constants.kSize180,
       ),
@@ -265,7 +261,9 @@ class _CollectionBottomNavigationViewState
                 ),
                 Expanded(
                   child: UtilitiesGrid(
-                    gridFirstTitle: [context.collectionCommonLocalization.raiseATicketText, context.collectionCommonLocalization.uploadDebugText,
+                    gridFirstTitle: [
+                      context.collectionCommonLocalization.raiseATicketText,
+                      context.collectionCommonLocalization.uploadDebugText,
                       // context.collectionCommonLocalization.logoutText
                     ],
                     gridOneIconList: [
@@ -287,8 +285,9 @@ class _CollectionBottomNavigationViewState
                           break;
                         case 1:
                           {
-                            context.read<CollectionDashboardBloc>().add(UploadDebugEvent());
-
+                            context
+                                .read<CollectionDashboardBloc>()
+                                .add(UploadDebugEvent());
                           }
                           break;
                       }
@@ -355,6 +354,7 @@ class _CollectionBottomNavigationViewState
       ];
     }
   }
+
   @override
   void dispose() {
     _tabController.dispose();

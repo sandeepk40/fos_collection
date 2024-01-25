@@ -1,14 +1,11 @@
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
-import "package:database/collection/user/user_info_data_db_source_impl.dart";
 import "dart:async";
-
 import "package:database/collection/upload_debug/upload_debug_db_datasource.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";
-
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
@@ -74,7 +71,6 @@ class CollectionDashboardBloc
           isOffline: await getNetworkStatus(),
           key: UniqueKey()));
     });
-
     on<StartAccountSyncEvent>((event, emit) async {
       if (!await this.connectivityInfo.isConnected()) {
         emit(state.copyWith(
@@ -95,7 +91,6 @@ class CollectionDashboardBloc
       await this.notificationsRepository.fetchStoredUserNotification();
       emit(state.copyWith(status: CollectionDashboardStatus.loaded));
     });
-
     on<UploadDebugEvent>(_onUploadDebug);
   }
   FutureOr<void> _onUploadDebug(UploadDebugEvent event,

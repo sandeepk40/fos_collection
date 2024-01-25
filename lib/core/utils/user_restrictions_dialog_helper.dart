@@ -18,16 +18,31 @@ class UserRestrictionsDialogHelper {
       required RestrictionType restrictionType}) {
     switch (restrictionType) {
       case RestrictionType.autoTimeZone:
-        _showPopup(buildContext, buildContext.collectionCommonLocalization.pleaseEnableAutomaticDateAndTimeText, restrictionType);
+        _showPopup(
+            buildContext,
+            buildContext.collectionCommonLocalization
+                .pleaseEnableAutomaticDateAndTimeText,
+            restrictionType);
         break;
       case RestrictionType.gps:
-        _showPopup(buildContext, buildContext.collectionCommonLocalization.pleaseEnableGPSText, restrictionType);
+        _showPopup(
+            buildContext,
+            buildContext.collectionCommonLocalization.pleaseEnableGPSText,
+            restrictionType);
         break;
       case RestrictionType.airplane:
-        _showPopup(buildContext, buildContext.collectionCommonLocalization.pleaseConnectToMobileDataText, restrictionType);
+        _showPopup(
+            buildContext,
+            buildContext
+                .collectionCommonLocalization.pleaseConnectToMobileDataText,
+            restrictionType);
         break;
       case RestrictionType.network:
-        _showPopup(buildContext, buildContext.collectionCommonLocalization.pleaseConnectToMobileDataText, restrictionType);
+        _showPopup(
+            buildContext,
+            buildContext
+                .collectionCommonLocalization.pleaseConnectToMobileDataText,
+            restrictionType);
         break;
       default:
         break;
@@ -42,7 +57,8 @@ class UserRestrictionsDialogHelper {
         return CustomDialogBoxWidget(
             image: AppAsset.technical_error,
             title: textError,
-            primaryButtonTitle: context.collectionCommonLocalization.settingText,
+            primaryButtonTitle:
+                context.collectionCommonLocalization.settingText,
             onPrimaryButtonClick: () {
               Navigator.pop(context);
               if (Platform.isIOS) {
@@ -72,7 +88,8 @@ class UserRestrictionsDialogHelper {
     );
   }
 
-  static void showPopupForMoreScreen(BuildContext buildContext, String title,String subTitle) {
+  static void showPopupForMoreScreen(
+      BuildContext buildContext, String title, String subTitle) {
     showDialog(
       context: buildContext,
       builder: (BuildContext context) {
@@ -90,16 +107,16 @@ class UserRestrictionsDialogHelper {
             primaryButtonTitle: kOk,
             onPrimaryButtonClick: () {
               Navigator.pop(context);
-
-
-
             });
       },
       barrierDismissible: false,
     );
   }
 
-  static void showProgressDialog(BuildContext context,String message,) {
+  static void showProgressDialog(
+    BuildContext context,
+    String message,
+  ) {
     showDialog(
       useRootNavigator: false,
       context: context,
@@ -112,5 +129,4 @@ class UserRestrictionsDialogHelper {
       barrierDismissible: false,
     );
   }
-
 }

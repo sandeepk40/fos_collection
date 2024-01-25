@@ -94,12 +94,12 @@ class CommonServiceRepositoryImpl implements CommonServiceRepository {
       } else {
         List<List<UploadDebugDB>> batches = [];
 
-          for (var i = 0; i < fetchApiRequestList.length; i += batchSize) {
-            var end = (i + batchSize < fetchApiRequestList.length)
-                ? i + batchSize
-                : fetchApiRequestList.length;
-            batches.add(fetchApiRequestList.sublist(i, end));
-          }
+        for (var i = 0; i < fetchApiRequestList.length; i += batchSize) {
+          var end = (i + batchSize < fetchApiRequestList.length)
+              ? i + batchSize
+              : fetchApiRequestList.length;
+          batches.add(fetchApiRequestList.sublist(i, end));
+        }
 
         // Perform API calls in parallel for each batch
         bool allSuccess = true;
@@ -125,7 +125,6 @@ class CommonServiceRepositoryImpl implements CommonServiceRepository {
   Future<List<Map<String, dynamic>>> performApiBatchParallel(
       List<UploadDebugDB> batch) async {
     List<Future<Map<String, dynamic>>> apiCallFutures = [];
-
     // Start API calls for each item in the batch
     for (var item in batch) {
       apiCallFutures.add(performApiCall(item));

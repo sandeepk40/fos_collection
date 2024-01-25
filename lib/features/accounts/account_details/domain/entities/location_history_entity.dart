@@ -1,6 +1,9 @@
 import "dart:collection";
+import "package:flutter/material.dart";
+
 import "../../../../../core/constants/app_strings.dart";
-import "../../presentation/ui/components/table_widget.dart";
+import "../../../../../core/extensions/collection_localization_extension.dart";
+import "../../presentation/ui/components/table_widget.dart" as table;
 
 class LocationHistoryEntity {
   LocationHistoryDetailsEntity? lastVisitedAddress;
@@ -9,13 +12,18 @@ class LocationHistoryEntity {
   LocationHistoryEntity(
       {this.lastVisitedAddress, this.lastReceiptGenerationAddress});
 
-  LinkedHashMap<String, List<TableCell>> locationHistoryDetails() {
-    LinkedHashMap<String, List<TableCell>> data = LinkedHashMap();
+  LinkedHashMap<String, List<table.TableCell>> locationHistoryDetails(
+      BuildContext context) {
+    LinkedHashMap<String, List<table.TableCell>> data = LinkedHashMap();
     data[kLastVisitAddressTitle] = [
-      TableCell(cellText: kViewOnMap, isHyperLink: true)
+      table.TableCell(
+          cellText: context.allocatedAccountLocalization.viewOnMap,
+          isHyperLink: true)
     ];
     data[kLastReceiptGeneratedAddressTitle] = [
-      TableCell(cellText: kViewOnMap, isHyperLink: true)
+      table.TableCell(
+          cellText: context.allocatedAccountLocalization.viewOnMap,
+          isHyperLink: true)
     ];
     return data;
   }

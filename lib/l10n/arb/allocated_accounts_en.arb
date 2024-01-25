@@ -197,6 +197,10 @@
   "callInProgressText":"Call In Progress",
   "printReceiptText":"Print receipt",
   "resendReceiptText":"Resend receipt",
-  "bdDateText": "BD Date"
-
+  "bdDateText": "BD Date",
+  "lastVisitAddressTitle": "Last visit address",
+  "lastReceiptGeneratedAddressTitle": "Last receipt generation address",
+  "viewOnMap": "View on map",
+  "noNavigationAppTitle": "Navigation App not found",
+  "noNavigationAppMessage": "Please install any navigation application to proceed further."
 }

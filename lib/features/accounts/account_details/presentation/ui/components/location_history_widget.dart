@@ -3,6 +3,7 @@ import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
+import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "no_data_found_widget.dart";
 import "package:localization/localization.dart";
 import "package:url_launcher/url_launcher.dart";
@@ -27,7 +28,7 @@ class LocationHistoryWidget extends StatelessWidget {
                 children: [
                   TableWidget(
                     keyValueHash:
-                        locationHistoryEntity!.locationHistoryDetails(),
+                        locationHistoryEntity!.locationHistoryDetails(context),
                     callBacksMap: getCallBacksMap(),
                   ),
                 ],
@@ -90,11 +91,12 @@ class LocationHistoryWidget extends StatelessWidget {
         return CustomDialogBoxWidget(
           key: ValueKey("k_DialogBoxWidget_noNavigationApp"),
           image: AppAsset.technical_error,
-          title: kNoNavigationAppTitle,
+          title: context.allocatedAccountLocalization.noNavigationAppTitle,
           subTitle: RichText(
             textAlign: TextAlign.center,
             text: TextSpan(
-                text: kNoNavigationAppMessage,
+                text:
+                    context.allocatedAccountLocalization.noNavigationAppMessage,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     fontSize: Constants.kSize14,
                     color: context.getColor(AppColor.primary_black))),

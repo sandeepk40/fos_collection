@@ -149,6 +149,18 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                     onPrimaryButtonClick: () {
                       Navigator.pop(context);
                     },
+                    subTitle: RichText(
+                      textAlign: TextAlign.center,
+                      text: TextSpan(
+                          text: state.unDepositedPaymentsErrMsg,
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodyMedium
+                              ?.copyWith(
+                                  fontSize: Constants.kSize14,
+                                  color: context
+                                      .getColor(AppColor.primary_black))),
+                    ),
                   );
                 }
                 return CustomDialogBoxWidget(

@@ -56,25 +56,31 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
     return UserInfoEntity();
   }
 
-  UserInfoData _mappingDataIntoUserInfoData(UserInfoResponseData? responseData) {
-
-    UserType userType = _getUserType(responseData?.userData?.verticalCode ?? "BLM");
+  UserInfoData _mappingDataIntoUserInfoData(
+      UserInfoResponseData? responseData) {
+    UserType userType =
+        _getUserType(responseData?.userData?.verticalCode ?? "BLM");
     String userRole = userType.userStatus.name;
+    String verticalCode = responseData?.userData?.verticalCode?.toLowerCase() ?? "blm";
 
     return UserInfoData(
-        responseData?.userData?.empCode ?? "",
-        responseData?.userData?.name ?? "",
-        responseData?.userData?.designationCode ?? "",
-        responseData?.userData?.branchCode ?? "",
-        responseData?.userData?.mailId ?? "",
-        responseData?.userData?.mobileNo ?? "",
-        responseData?.userData?.reportingTo ?? "",
-        userRole);
+      responseData?.userData?.empCode ?? "",
+      responseData?.userData?.name ?? "",
+      responseData?.userData?.designationCode ?? "",
+      responseData?.userData?.branchCode ?? "",
+      responseData?.userData?.mailId ?? "",
+      responseData?.userData?.mobileNo ?? "",
+      responseData?.userData?.reportingTo ?? "",
+      userRole,
+      verticalCode,
+    );
   }
 
   UserInfoEntity _fetchUserInfo(UserInfoData userData) {
     UserRole userRole = UserRole.values
         .firstWhere((element) => element.name == userData.userRole);
+    UserType userType = UserType.values
+        .firstWhere((element) => element.name == userData.verticalCode);
     return UserInfoEntity(
         empCode: userData.empCode,
         name: userData.name,
@@ -82,7 +88,8 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
         branchCode: userData.branchCode,
         emailId: userData.emailId,
         mobileNo: userData.mobileNo,
-        userRole: userRole);
+        userRole: userRole,
+        userType: userType);
   }
 
   UserType _getUserType(String typeOfUser) {

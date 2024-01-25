@@ -85,7 +85,7 @@ class CommonServiceRepositoryImpl implements CommonServiceRepository {
   }
 
   @override
-  Future<DBStatus> sendErrorApiDetails() async {
+  Future<DBStatus> sendErrorApiDetailsToServer() async {
     try {
       var fetchApiRequestList =
           uploadDebugDbDataSource.fetchDebugUploadRequest();

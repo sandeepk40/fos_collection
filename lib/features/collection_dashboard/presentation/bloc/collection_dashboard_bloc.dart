@@ -78,11 +78,7 @@ class CollectionDashboardBloc
             status: CollectionDashboardStatus.loaded));
         return;
       }
-      emit(state.copyWith(
-          status: CollectionDashboardStatus.loading,
-          message: IsolateOutboundSyncManager.shared.isStartSync
-              ? kOutboundSynchronizationInProgressMsg
-              : null));
+      emit(state.copyWith(status: CollectionDashboardStatus.loading));
       await IsolateOutboundSyncManager.shared.executeOutbound();
       await this.accountSyncManager.startAccountSync();
       await this.ptpmomMasterDataRepository.fetchPtpMomMasterData();
@@ -96,25 +92,25 @@ class CollectionDashboardBloc
   FutureOr<void> _onUploadDebug(UploadDebugEvent event,
       Emitter<CollectionDashboardDataState> emit) async {
     emit(state.copyWith(
-        key: UniqueKey(), status: CollectionDashboardStatus.uploadLoading));
-    DBStatus status = await commonServiceRepository.sendErrorApiDetails();
+        key: UniqueKey(), isShowLoader: true));
+    DBStatus status = await commonServiceRepository.sendErrorApiDetailsToServer();
     switch (status) {
       case DBStatus.success:
         emit(state.copyWith(
-            key: UniqueKey(), status: CollectionDashboardStatus.uploadSuccess));
+            key: UniqueKey(), alert: CollectionDashboardAlert.uploadSuccess));
         break;
       case DBStatus.partialSuccess:
         emit(state.copyWith(
             key: UniqueKey(),
-            status: CollectionDashboardStatus.uploadPartialSuccess));
+            toastMessage: CollectionDashboardToastMessage.uploadPartialSuccess));
         break;
       case DBStatus.emptyList:
         emit(state.copyWith(
-            key: UniqueKey(), status: CollectionDashboardStatus.noLogToUpload));
+            key: UniqueKey(), alert: CollectionDashboardAlert.noLogToUpload));
         break;
       case DBStatus.failure:
         emit(state.copyWith(
-            key: UniqueKey(), status: CollectionDashboardStatus.uploadFailure));
+            key: UniqueKey(), toastMessage: CollectionDashboardToastMessage.uploadFailure));
         break;
       default:
         break;

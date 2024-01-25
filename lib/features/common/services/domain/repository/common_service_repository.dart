@@ -9,5 +9,5 @@ abstract class CommonServiceRepository {
     String? comments,
   });
 
-  Future<DBStatus> sendErrorApiDetails();
+  Future<DBStatus> sendErrorApiDetailsToServer();
 }

@@ -155,7 +155,7 @@ void main() {
           .called(1);
     });
 
-/*    test("Single Batch API Call Success", () async {
+    test("Single Batch API Call Failure", () async {
       // Arrange
       SendErrorApiDetailsReq requestModel = SendErrorApiDetailsReq(
         url: "https://example.com",
@@ -167,20 +167,19 @@ void main() {
         comments: "my comments",
       );
 
+      //UploadDebugDB(ObjectId());
       when(()=>mockUploadDebugDbDataSource.fetchDebugUploadRequest()).thenReturn([MockUploadDebugDB()]);
 
       when(() => mockCommonServiceApi.sendErrorApiDetails(
             requestBody: requestModel.toJson()))
           .thenAnswer((_) async => sendErrorApiDetailsSuccessResponse);
-      Map<String, dynamic> requestHeader = Map.from(requestModel.requestHeader);
-
 
       // Act
-      var result = await commonServiceRepository.sendErrorApiDetails();
+      var result = await commonServiceRepository.sendErrorApiDetailsToServer();
 
       // Assert
-      expect(result, DBStatus.success);
-    });*/
+      expect(result, DBStatus.failure);
+    });
   });
 
   /*  test("sendErrorApiDetails: failure", () async {

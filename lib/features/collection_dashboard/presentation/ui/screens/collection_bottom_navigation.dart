@@ -60,6 +60,17 @@ class _CollectionBottomNavigationViewState
     _getBottomListItems(context);
   }
 
+  String getToastMessage(
+      {required CollectionDashboardToastMessage message,
+      required BuildContext context}) {
+    switch (message) {
+      case CollectionDashboardToastMessage.uploadPartialSuccess:
+        return context.collectionCommonLocalization.failureText;
+      case CollectionDashboardToastMessage.uploadFailure:
+        return context.collectionCommonLocalization.failureText;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     screenSizeWidth = MediaQuery.of(context).size.width;
@@ -69,18 +80,17 @@ class _CollectionBottomNavigationViewState
           _currentPageNotifier.value = state.tabIndex;
           _tabController.animateTo(state.tabIndex);
         }
-       else if (state.status == CollectionDashboardStatus.uploadFailure) {
+        var toastMessage = state.toastMessage;
+        if (toastMessage != null) {
           context.showSnackBarView(
-              context.collectionCommonLocalization.failureText);
+              getToastMessage(message: toastMessage, context: context));
         }
-       else if (state.status == CollectionDashboardStatus.uploadSuccess) {
+        if (state.alert == CollectionDashboardAlert.uploadSuccess) {
           UserRestrictionsDialogHelper.showPopupForMoreScreen(
-              context, context.collectionCommonLocalization.debugSuccessTitle, context.collectionCommonLocalization.debugSuccessSubTitle);
-        } else if (state.status ==
-            CollectionDashboardStatus.uploadPartialSuccess) {
-          context.showSnackBarView(
-              context.collectionCommonLocalization.failureText);
-        } else if (state.status == CollectionDashboardStatus.noLogToUpload) {
+              context,
+              context.collectionCommonLocalization.debugSuccessTitle,
+              context.collectionCommonLocalization.debugSuccessSubTitle);
+        } else if (state.alert == CollectionDashboardAlert.noLogToUpload) {
           UserRestrictionsDialogHelper.showPopupForMoreScreen(
               context, context.collectionCommonLocalization.noLogFound, "");
         }
@@ -181,11 +191,8 @@ class _CollectionBottomNavigationViewState
                     );
                   }),
             ),
-            if (state.status == CollectionDashboardStatus.loading||state.status == CollectionDashboardStatus.uploadLoading) ...[
-              CustomLoadingIndicator()
-            ]
-
-
+            if (state.status == CollectionDashboardStatus.loading ||
+                state.isShowLoader == true) ...[CustomLoadingIndicator()]
           ],
         );
       },

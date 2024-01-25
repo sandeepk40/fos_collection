@@ -9,11 +9,13 @@ import "package:fos_collection/features/common/account/data/model/allocated_acco
 import "package:fos_collection/features/common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_request_entity.dart";
-import "package:fos_collection/features/data_sync/inbound/data/models/allocated_account_db.dart";
+import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "package:network/repository/models/result.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
+
+import "../datasource/remote/local/allocated_accounts_db_datasource_test.dart";
 
 class MockAllocatedAccountApi extends Mock implements AllocatedAccountApi {
   MockAllocatedAccountApi(MockDio mockDio);
@@ -33,15 +35,18 @@ void main() {
   late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
   late MockAllocatedAccountsDbDataSource mockAllocatedAccountsDbDataSource;
   late MockDio mockDio;
+  late MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource;
 
   setUp(() => {
         mockDio = MockDio(),
         mockAllocatedAccountApi = MockAllocatedAccountApi(mockDio),
         mockNetworkConnectivityInfo = MockNetworkConnectivityInfo(),
         mockAllocatedAccountsDbDataSource = MockAllocatedAccountsDbDataSource(),
+        mockAllocatedAccountSyncDBSource = MockAllocatedAccountSyncDBSource(),
         allocatedAccountsRepositoryImpl = AllocatedAccountsRepositoryImpl(
             networkInfo: mockNetworkConnectivityInfo,
             accountListingDbDataSource: mockAllocatedAccountsDbDataSource,
+            dbSource: mockAllocatedAccountSyncDBSource,
             allocatedAccountApi: mockAllocatedAccountApi)
       });
 

@@ -1,6 +1,6 @@
-import "package:fos_collection/core/constants/app_constants.dart";
-import "package:fos_collection/features/data_sync/outbound/data/datasource/outbound_sync_event_db_source_impl.dart";
-import "package:fos_collection/features/data_sync/outbound/data/models/outbound_sync_event_db.dart";
+import "package:database/collection/data_sync/models/constants.dart";
+import "package:database/collection/data_sync/outbound_sync_event_db_source_impl.dart";
+import "package:database/collection/data_sync/tables/outbound_sync_event_db.dart";
 import "package:fos_collection/features/data_sync/outbound/data/repository_impl/outbound_sync_manager_impl.dart";
 import "package:fos_collection/features/data_sync/outbound/domain/repository/outbound_sync_event.dart";
 import "package:fos_collection/features/data_sync/outbound/domain/repository/outbound_sync_manager.dart";
@@ -12,6 +12,9 @@ class MockPtpOutboundSyncEvent extends Mock implements PtpOutboundSyncEvent {}
 class MockPaymentOutboundSyncEvent extends Mock
     implements PaymentOutboundSyncEvent {}
 
+class MockMediaUploadOutboundSyncEvent extends Mock
+    implements MediaUploadOutboundSyncEvent {}
+
 class MockOutboundSyncEventDBSource extends Mock
     implements OutboundSyncEventDBSource {}
 
@@ -20,34 +23,55 @@ void main() {
   late MockPtpOutboundSyncEvent mockPtpSyncEvent;
   late MockPaymentOutboundSyncEvent mockPaymentSyncEvent;
   late MockOutboundSyncEventDBSource mockDBSource;
+  late MockMediaUploadOutboundSyncEvent mockPaymentOutboundSyncEvent;
 
   setUp(() {
     mockPtpSyncEvent = MockPtpOutboundSyncEvent();
     mockPaymentSyncEvent = MockPaymentOutboundSyncEvent();
     mockDBSource = MockOutboundSyncEventDBSource();
+    mockPaymentOutboundSyncEvent = MockMediaUploadOutboundSyncEvent();
     manager = OutboundSyncManagerImpl(
         ptpOutboundSyncEvent: mockPtpSyncEvent,
         paymentOutboundSyncEvent: mockPaymentSyncEvent,
-        dbSource: mockDBSource);
+        dbSource: mockDBSource,
+        mediaUploadOutboundSyncEvent: mockPaymentOutboundSyncEvent);
   });
 
   test("n numbers operation execute parallel", () async {
     //given
     List<OutboundSyncEventDB> events = [
-      OutboundSyncEventDB(
-          "1", DatabaseConstants.ptp, DatabaseConstants.created),
-      OutboundSyncEventDB(
-          "2", DatabaseConstants.ptp, DatabaseConstants.created),
-      OutboundSyncEventDB(
-          "3", DatabaseConstants.ptp, DatabaseConstants.created),
-      OutboundSyncEventDB(
-          "4", DatabaseConstants.payment, DatabaseConstants.created),
-      OutboundSyncEventDB(
-          "5", DatabaseConstants.payment, DatabaseConstants.created),
-      OutboundSyncEventDB(
-          "6", DatabaseConstants.payment, DatabaseConstants.created),
+      OutboundSyncEventDB("1", OutboundSyncEventDBConstants.ptp,
+          OutboundSyncEventDBConstants.created),
+      OutboundSyncEventDB("2", OutboundSyncEventDBConstants.ptp,
+          OutboundSyncEventDBConstants.created),
+      OutboundSyncEventDB("3", OutboundSyncEventDBConstants.ptp,
+          OutboundSyncEventDBConstants.created),
+      OutboundSyncEventDB("4", OutboundSyncEventDBConstants.payment,
+          OutboundSyncEventDBConstants.created),
+      OutboundSyncEventDB("5", OutboundSyncEventDBConstants.payment,
+          OutboundSyncEventDBConstants.created),
+      OutboundSyncEventDB("6", OutboundSyncEventDBConstants.payment,
+          OutboundSyncEventDBConstants.created),
     ];
     when(() => mockDBSource.getPendingSyncEvents()).thenAnswer((_) => events);
+    when(() => mockPaymentOutboundSyncEvent.execute(
+            id: "1", recordType: OutboundSyncEventDBConstants.ptp))
+        .thenAnswer((_) => Future.value(true));
+    when(() => mockPaymentOutboundSyncEvent.execute(
+        id: "2", recordType: OutboundSyncEventDBConstants.ptp))
+        .thenAnswer((_) => Future.value(true));
+    when(() => mockPaymentOutboundSyncEvent.execute(
+        id: "3", recordType: OutboundSyncEventDBConstants.ptp))
+        .thenAnswer((_) => Future.value(true));
+    when(() => mockPaymentOutboundSyncEvent.execute(
+        id: "4", recordType: OutboundSyncEventDBConstants.payment))
+        .thenAnswer((_) => Future.value(true));
+    when(() => mockPaymentOutboundSyncEvent.execute(
+        id: "5", recordType: OutboundSyncEventDBConstants.payment))
+        .thenAnswer((_) => Future.value(true));
+    when(() => mockPaymentOutboundSyncEvent.execute(
+        id: "6", recordType: OutboundSyncEventDBConstants.payment))
+        .thenAnswer((_) => Future.value(true));
     when(() => mockPtpSyncEvent.execute(id: "1"))
         .thenAnswer((_) => Future.value(true));
     when(() => mockPtpSyncEvent.execute(id: "2"))
@@ -63,6 +87,18 @@ void main() {
     //act
     bool isCompleted = await manager.execute();
     //expect
+    verify(() => mockPaymentOutboundSyncEvent.execute(
+        id: "1", recordType: OutboundSyncEventDBConstants.ptp));
+    verify(() => mockPaymentOutboundSyncEvent.execute(
+        id: "2", recordType: OutboundSyncEventDBConstants.ptp));
+    verify(() => mockPaymentOutboundSyncEvent.execute(
+        id: "3", recordType: OutboundSyncEventDBConstants.ptp));
+    verify(() => mockPaymentOutboundSyncEvent.execute(
+        id: "4", recordType: OutboundSyncEventDBConstants.payment));
+    verify(() => mockPaymentOutboundSyncEvent.execute(
+        id: "5", recordType: OutboundSyncEventDBConstants.payment));
+    verify(() => mockPaymentOutboundSyncEvent.execute(
+        id: "6", recordType: OutboundSyncEventDBConstants.payment));
     verify(() => mockPtpSyncEvent.execute(id: "1"));
     verify(() => mockPtpSyncEvent.execute(id: "2"));
     verify(() => mockPtpSyncEvent.execute(id: "3"));

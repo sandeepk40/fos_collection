@@ -1,11 +1,13 @@
 import "package:image_picker/image_picker.dart";
 import "package:realm/realm.dart";
+import "package:database/collection/data_sync/tables/record_ptp_db.dart";
 
 import "../../../../../core/constants/app_constants.dart";
-import '../../../../../core/utils/file_handler/file_handler.dart';
-
+import "../../../../../core/utils/common_utils.dart";
+import "../../../../../core/utils/file_handler/file_handler.dart";
+import "../../../../disposition/record_ptp/domain/entities/media_upload_entity.dart";
 import "../../../../disposition/record_ptp/domain/entities/record_ptp_entity.dart";
-import "record_ptp_db.dart";
+import "../../../../payment/data/model/collect_payment_req_model.dart";
 
 class RecordPtpRequestMapper {
   late FileHandler fileHandler;
@@ -29,15 +31,15 @@ class RecordPtpRequestMapper {
   static const String personContacted = "personContacted";
   static const String isVehicleSeen = "isVehicleSeen";
   static const String vehicleIsWith = "vehicleIsWith";
-  static const String vehicleImage = "vehicleImage";
+  static const String vehicleImage = "vehicleImageData";
   static const String subDisposition = "subDisposition";
   static const String isInsuranceClaimSeen = "isInsuranceClaimSeen";
-  static const String insuranceClaimFormImage = "insuranceClaimFormImage";
+  static const String insuranceClaimFormImage = "insuranceClaimFormImageData";
   static const String isFIRSeen = "isFIRSeen";
-  static const String fir = "fir";
-  static const String deathCertificateImage = "deathCertificateImage";
+  static const String fir = "firData";
+  static const String deathCertificateImage = "deathCertificateImageData";
   static const String visitTypeProof = "visitTypeProof";
-  static const String imageProof = "imageProof";
+  static const String imageProof = "imageProofData";
   static const String mentionText = "mentionText";
   static const String longitude = "longitude";
   static const String latitude = "latitude";
@@ -83,7 +85,7 @@ class RecordPtpRequestMapper {
       data[vehicleIsWith] = dbModel.vehicleIsWith;
     }
     var vehicleImageList =
-        await _createBase64String(fileRecords: dbModel.vehicleImages);
+        _createUploadFileRecords(fileRecords: dbModel.vehicleImages);
     data[vehicleImage] = vehicleImageList;
 
     if (dbModel.subDisposition != null) {
@@ -93,17 +95,17 @@ class RecordPtpRequestMapper {
       data[isInsuranceClaimSeen] = dbModel.isInsuranceClaimSeen;
     }
     var insuranceClaimFormImageList =
-        await _createBase64String(fileRecords: dbModel.insuranceClaimFormImages);
+        _createUploadFileRecords(fileRecords: dbModel.insuranceClaimFormImages);
     data[insuranceClaimFormImage] = insuranceClaimFormImageList;
 
     if (dbModel.isFIRSeen != null) {
       data[isFIRSeen] = dbModel.isFIRSeen;
     }
-    var firImageList = await _createBase64String(fileRecords: dbModel.firImages);
+    var firImageList = _createUploadFileRecords(fileRecords: dbModel.firImages);
     data[fir] = firImageList;
 
     var deathCertificateImageList =
-        await _createBase64String(fileRecords: dbModel.deathCertificateImages);
+        _createUploadFileRecords(fileRecords: dbModel.deathCertificateImages);
     data[deathCertificateImage] = deathCertificateImageList;
 
     if (dbModel.visitTypeProof != null) {
@@ -111,7 +113,7 @@ class RecordPtpRequestMapper {
     }
 
     var visitProofImageList =
-        await _createBase64String(fileRecords: dbModel.visitProofImages);
+        _createUploadFileRecords(fileRecords: dbModel.visitProofImages);
     data[imageProof] = visitProofImageList;
 
     if (dbModel.mentionText != null) {
@@ -126,41 +128,48 @@ class RecordPtpRequestMapper {
     return data;
   }
 
-  Future<List<String>> _createBase64String(
-      {required List<RecordPtpFileDB> fileRecords}) async {
-    var list = await Future.wait(fileRecords
-        .map((e) async => fileHandler.base64StringFromDocumentDir(lastFilePath: e.filePath)));
-    return list.whereType<String>().toList();
+  List<Map<String, dynamic>> _createUploadFileRecords(
+      {required List<RecordPtpFileDB> fileRecords}) {
+    List<Map<String, dynamic>> requestMaps = [];
+    for (var fileRecord in fileRecords) {
+      MediaUploadEntity mediaUploadEntity = MediaUploadEntity(
+          imageName: fileRecord.fileName,
+          imageS3key: fileRecord.s3Key,
+          imageExtension: CommonUtils.getFileExtension(fileRecord.filePath));
+      requestMaps.add(mediaUploadEntity.toMap());
+    }
+
+    return requestMaps;
   }
 
   Future<RecordPtpDB> createRecordPtp(
       {required RecordPtpEntity recordPtpEntity}) async {
     Map<String, dynamic> json = recordPtpEntity.toJson();
     List<RecordPtpFileDB> vehicleImageList = [];
-    if ((json[vehicleImage] as List<String>?) != null) {
+    if ((json[vehicleImage] as List<dynamic>?) != null) {
       vehicleImageList = await _createFiles(
           files: recordPtpEntity.selectedVehicleImages,
           fileHandler: fileHandler);
     }
     List<RecordPtpFileDB> insuranceClaimFormImageList = [];
-    if ((json[insuranceClaimFormImage] as List<String>?) != null) {
+    if ((json[insuranceClaimFormImage] as List<dynamic>?) != null) {
       insuranceClaimFormImageList = await _createFiles(
           files: recordPtpEntity.selectedInsuranceClaimFormImages,
           fileHandler: fileHandler);
     }
     List<RecordPtpFileDB> firImageList = [];
-    if ((json[fir] as List<String>?) != null) {
+    if ((json[fir] as List<dynamic>?) != null) {
       firImageList = await _createFiles(
           files: recordPtpEntity.selectedFIRImages, fileHandler: fileHandler);
     }
     List<RecordPtpFileDB> deathCertificateImageList = [];
-    if ((json[deathCertificateImage] as List<String>?) != null) {
+    if ((json[deathCertificateImage] as List<dynamic>?) != null) {
       deathCertificateImageList = await _createFiles(
           files: recordPtpEntity.selectedDeathCertificateImages,
           fileHandler: fileHandler);
     }
     List<RecordPtpFileDB> imageProofList = [];
-    if ((json[imageProof] as List<String>?) != null) {
+    if ((json[imageProof] as List<dynamic>?) != null) {
       imageProofList = await _createFiles(
           files: recordPtpEntity.selectedProofOfImages,
           fileHandler: fileHandler);
@@ -206,7 +215,7 @@ class RecordPtpRequestMapper {
     for (var file in files) {
       String filePath = await fileHandler.copyToDocumentsFolder(
           file.path, FileConstants.recordPtpImagePath);
-      records.add(RecordPtpFileDB(filePath, ""));
+      records.add(RecordPtpFileDB(filePath));
     }
     return records;
   }

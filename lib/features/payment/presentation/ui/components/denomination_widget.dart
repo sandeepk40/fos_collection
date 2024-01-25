@@ -5,11 +5,12 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
-import 'package:flutter/material.dart';
+import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:localization/localization.dart";
 
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../domain/entities/denomination_entity.dart";
@@ -42,7 +43,7 @@ class DenominationWidget extends StatelessWidget {
                     left: Constants.kPadding16,
                     top: Constants.kPadding16),
                 child: Text(
-                  kDenominationDetails,
+                  context.dispositionAndDepositionLocalization.denominationDetailsText,
                   style: AppFonts.georamaRegular14,
                 ),
               ),
@@ -125,7 +126,7 @@ class DenominationWidget extends StatelessWidget {
                     color: context.getColor(AppColor.secondary_blue),
                   ),
                   Text(
-                    "  ${kAdd}",
+                    "  ${context.dispositionAndDepositionLocalization.addText}",
                     style: AppFonts.georamaMedium14.copyWith(
                         color: context.getColor(AppColor.secondary_blue)),
                   ),
@@ -199,8 +200,7 @@ class _DenominationRowState extends State<_DenominationRow> {
     totalAmountController.text = "$total";
     widget.denominationEntity.total = total;
     widget.denominationEntity.quantity = int.parse(
-            amountController.text.isNotEmpty ? amountController.text : "0") ??
-        0;
+            amountController.text.isNotEmpty ? amountController.text : "0");
     widget.onValueChanged.call();
   }
 
@@ -219,14 +219,13 @@ class _DenominationRowState extends State<_DenominationRow> {
   Widget build(BuildContext context) {
     return Wrap(children: [
       Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           SizedBox(
             width: Constants.kSize160,
             child: DropdownWidget(
                 dropdownItems: list,
                 selectedItem: kRupees + widget.denominationEntity.value,
-                labelText: kValue,
+                labelText: context.dispositionAndDepositionLocalization.valueText,
                 jsonKey: "fc_denomination",
                 isEditable: isDenominationEditable,
                 onDropDownSelection: (value) {
@@ -243,7 +242,7 @@ class _DenominationRowState extends State<_DenominationRow> {
               key: ValueKey("k_denomination_count${widget.index}"),
               hintText: "",
               maxLines: 1,
-              labelText: kCount,
+              labelText: context.dispositionAndDepositionLocalization.countText,
               textEditingController: amountController,
               keyBoardType: TextInputType.number,
             ),
@@ -271,7 +270,7 @@ class _DenominationRowState extends State<_DenominationRow> {
       ),
       OutlinedTextFieldWidgetV2(
         hintText: "",
-        labelText: kAmount,
+        labelText:  context.collectionCommonLocalization.amountText,
         textEditingController: totalAmountController,
         editEnabled: false,
         prefixText: kRupees,
@@ -280,7 +279,6 @@ class _DenominationRowState extends State<_DenominationRow> {
         height: Constants.kSize80,
       ),
     ]);
-    ;
   }
 
   void _onDeleteButtonPopup() {
@@ -289,11 +287,11 @@ class _DenominationRowState extends State<_DenominationRow> {
       builder: (BuildContext context) {
         return CustomDialogBoxWidget(
           key: ValueKey("k_DialogBoxWidget_OnBackPress"),
-          title: kAlert,
+          title: context.dispositionAndDepositionLocalization.alertText,
           subTitle: RichText(
             textAlign: TextAlign.center,
             text: TextSpan(
-                text: kDoyouWantToDeleteRecord,
+                text: context.dispositionAndDepositionLocalization.doYouWantToDeleteThisRecordText,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     fontSize: Constants.kSize14,
                     color: context.getColor(AppColor.primary_black))),

@@ -78,7 +78,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   bool showBackToTopButton = false;
   late ScrollController _scrollController;
   TimerService? timerService;
-  late FlutterBluetoothVt97PrinterPlugin _flutterBluetoothVt97PrinterPlugin ;
+  late FlutterBluetoothVt97PrinterPlugin _flutterBluetoothVt97PrinterPlugin;
   FlutterScanBluetooth  _bluetooth = FlutterScanBluetooth();
 
   @override
@@ -92,16 +92,13 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         var snackBar = SnackBar(content: Text(" result $value"));
         ScaffoldMessenger.of(context).showSnackBar(snackBar);
       });
-    }catch(e){
+    } catch (e) {
       debugPrint(e.toString());
     }
-    //TODO CLUB both(GetInitialAccountDetailsEvent,GetAccountDetailsEvent) add event to single
-    BlocProvider.of<AccountDetailsBloc>(context).add(
-        GetInitialAccountDetailsEvent(
-            listContactNumbers: widget.listContactNumber,
-            customerEmail: widget.customerEmail));
 
     BlocProvider.of<AccountDetailsBloc>(context).add(GetAccountDetailsEvent(
+        listContactNumbers: widget.listContactNumber,
+        customerEmail: widget.customerEmail,
         accountDetailsRequestModel:
             AccountDetailsRequestModel(hpaNumber: widget.hpaNumber)));
     _scrollController = ScrollController()
@@ -241,91 +238,124 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                     ),
                   ),
                 ),
-                BlocConsumer<AccountDetailsBloc, AccountDetailsState>(
+                BlocConsumer<AccountDetailsBloc, AccountDetailsDataState>(
                   listener: (context, state) {
                     var msg = "";
-                    if (state is AccountDetailsOnlineCallSuccessState) {
+                    if (state.status == AccountDetailStatus.onlineCallSuccess) {
                       msg = context.allocatedAccountLocalization
                           .callSuccessfullyPlacedText;
-                    } else if (state is AccountDetailsOnlineCallFailureState) {
-                      msg = state.errorMessage; //"Failed to place call";
-                    } else if (state is NoContactDetailFoundState) {
-                      msg = state.errorMessage;
+                    } else if (state.status ==
+                        AccountDetailStatus.onlineCallFailure) {
+                      msg = state.errorMessage ?? ""; //"Failed to place call";
+                    } else if (state.status ==
+                        AccountDetailStatus.noContactFound) {
+                      msg = state.errorMessage ?? "";
                     }
                     if (msg != "") {
                       var snackBar = SnackBar(content: Text(msg));
                       ScaffoldMessenger.of(context).showSnackBar(snackBar);
-                    }
-                    if (state is ShowBottomSheet) {
+                    } else if (state.status ==
+                        AccountDetailStatus.showBottomSheet) {
                       performActionOnClick(
                           state.actionType, context, widget.hpaNumber,
                           listContactNumberEntity:
-                              state.listContactNumberEntity);
-                    } else if (state is SelectedCustomerNumber) {
+                              state.contactNumberListEntity);
+                    } else if (state.status ==
+                        AccountDetailStatus.selectedCustomerNumber) {
                       if (state.actionType == ContactActionItemType.call) {
                         context.read<AccountDetailsBloc>().add(
                             OnlineCallClickEvent(
                                 customerNumber: state.customerNumber));
                       }
-                    } else if (state is AccountDetailsViewState) {
-                      if (state.status == AccountDetailStatus.callStarted) {
-                        if (timerService == null) {
-                          timerService = TimerService();
-                        }
-                        timerService?.startTimer(
-                            () => _timerCallBack(state.callerId),
-                            AllocatedAccountsConstants
-                                .kFrequencyForPeriodicCall);
-                        _showCallInProgress(context
-                            .allocatedAccountLocalization.callInProgressText);
-                      } else if (state.status ==
-                          AccountDetailStatus.callInProgress) {
-                        // if (timerService != null &&
-                        //     !(timerService?.isActiveTimerStatus() ?? false)) {
-                        //   timerService?.startTimer(() => _timerCallBack(state.callId),
-                        //       AllocatedAccountsConstants.kFrequencyForPeriodicCall);
-                        //   _showCallInProgress(context.allocatedAccountLocalization.callInProgressText);
-                        // }
-                      } else if (state.status ==
-                          AccountDetailStatus.callCompleted) {
-                        _stopTimer();
-                        Navigator.pop(context);
+                    } else if (state.status ==
+                        AccountDetailStatus.callStarted) {
+                      if (timerService == null) {
+                        timerService = TimerService();
+                      }
+                      timerService?.startTimer(
+                          () => _timerCallBack(state.callerId),
+                          AllocatedAccountsConstants.kFrequencyForPeriodicCall);
+                      _showCallInProgress(context
+                          .allocatedAccountLocalization.callInProgressText);
+                    } else if (state.status ==
+                        AccountDetailStatus.callInProgress) {
+                      // if (timerService != null &&
+                      //     !(timerService?.isActiveTimerStatus() ?? false)) {
+                      //   timerService?.startTimer(() => _timerCallBack(state.callId),
+                      //       AllocatedAccountsConstants.kFrequencyForPeriodicCall);
+                      //   _showCallInProgress(context.allocatedAccountLocalization.callInProgressText);
+                      // }
+                    } else if (state.status ==
+                        AccountDetailStatus.callCompleted) {
+                      _stopTimer();
+                      Navigator.pop(context);
+                      _navigateToRecordPTP(state.hpaNumber ?? "");
+                    } else if (state.status ==
+                        AccountDetailStatus.callStatusFailure) {
+                      _stopTimer();
+                      Navigator.pop(context);
+                      if (state.hasMultipleContactNumbers ?? false) {
+                        _showContactListBottomSheet(
+                            context, state.contactNumberListEntity);
+                      } else {
                         _navigateToRecordPTP(state.hpaNumber ?? "");
-                      } else if (state.status ==
-                          AccountDetailStatus.callStatusFailure) {
-                        _stopTimer();
-                        Navigator.pop(context);
-                        if (state.hasMultipleContactNumbers ?? false) {
-                          _showContactListBottomSheet(
-                              context, state.contactNumberListEntity);
-                        } else {
-                          _navigateToRecordPTP(state.hpaNumber ?? "");
-                        }
                       }
-                    } else if (state is AccountDetailsCompletedState) {
-                      if (state.status ==
-                          AccountDetailStatus.resendReceiptLoading) {
-                        _showCallInProgress(
-                          context
-                              .allocatedAccountLocalization.resendReceiptText,
-                        );
-                      } else if (state.status ==
-                              AccountDetailStatus.resendReceiptSuccess ||
-                          state.status ==
-                              AccountDetailStatus.resendReceiptFailure) {
-                        Navigator.pop(context);
-                        _resendReceiptDialogPopup(state.accountDetailsAlert);
-                      }
+                    } else if (state.status ==
+                        AccountDetailStatus.resendReceiptLoading) {
+                      _showCallInProgress(
+                        context.allocatedAccountLocalization.resendReceiptText,
+                      );
+                    } else if (state.status ==
+                            AccountDetailStatus.resendReceiptSuccess ||
+                        state.status ==
+                            AccountDetailStatus.resendReceiptFailure) {
+                      Navigator.pop(context);
+                      _resendReceiptDialogPopup(state.accountDetailsAlert);
                     }
                   },
+                  buildWhen: (preState, currentState) {
+                    return !(currentState.status != null &&
+                        (currentState.status ==
+                                AccountDetailStatus.resendReceiptLoading ||
+                            currentState.status ==
+                                AccountDetailStatus.resendReceiptSuccess ||
+                            currentState.status ==
+                                AccountDetailStatus.resendReceiptFailure));
+                  },
                   builder: (context, state) {
-                    if (state is AccountDetailsCompletedState) {
+                    if (state.status == AccountDetailStatus.loading ||
+                        state.status == AccountDetailStatus.initial) {
+                      return Positioned.fill(
+                        child: Container(
+                          height: double.infinity,
+                          padding: const EdgeInsets.all(Constants.kSize24),
+                          child: const Center(
+                            child: CircularProgressIndicator(),
+                          ),
+                        ),
+                      );
+                    } else if (state.status ==
+                        AccountDetailStatus.accountDetailsFailure) {
+                      return Positioned.fill(
+                        child: Center(
+                          child: Text(
+                            context.collectionCommonLocalization.failureText,
+                            style: TextStyle(
+                                color: context.getColor(
+                                  AppColor.primary_disabled_grey,
+                                ),
+                                fontSize: Constants.kSize16),
+                          ),
+                        ),
+                      );
+                    } else if (state.status ==
+                        AccountDetailStatus.accountDetailsSuccess) {
                       return Container(
                         padding: const EdgeInsets.all(Constants.kSize24),
                         child: Column(
                           children: [
                             CustomerDetailsWidget(
-                              accountDetailsEntity: state.accountDetailsEntity,
+                              accountDetailsEntity: state.accountDetailsEntity!,
                               hpaNumber: widget.hpaNumber,
                               userName: widget.userName,
                               onActionTap: (actionType) {
@@ -336,7 +366,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                           .read<AccountDetailsBloc>()
                                           .add(DecideOnlineCall(
                                             borrowerDetailsEntity: state
-                                                .accountDetailsEntity
+                                                .accountDetailsEntity!
                                                 .borrowerDetailsEntity,
                                             contactActionItemType: actionType,
                                           ));
@@ -375,13 +405,20 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                               height: Constants.kPadding24,
                             ),
                             AccountDetailsAccordionsWidget(
-                              entity: state.accountDetailsEntity,
-                              printData: (itemEntity,historyEntity) async {
-
-                                PaymentReceiptEntity receiptEntity =  await context
-                                    .read<AccountDetailsBloc>()
-                                    .onPrintReceipt(_flutterBluetoothVt97PrinterPlugin,historyEntity, itemEntity);
-                                await PrinterUtils.PrintEvoluteReceipt(_flutterBluetoothVt97PrinterPlugin, historyEntity, itemEntity, receiptEntity);
+                              entity: state.accountDetailsEntity!,
+                              printData: (itemEntity, historyEntity) async {
+                                PaymentReceiptEntity receiptEntity =
+                                    await context
+                                        .read<AccountDetailsBloc>()
+                                        .onPrintReceipt(
+                                            _flutterBluetoothVt97PrinterPlugin,
+                                            historyEntity,
+                                            itemEntity);
+                                await PrinterUtils.PrintEvoluteReceipt(
+                                    _flutterBluetoothVt97PrinterPlugin,
+                                    historyEntity,
+                                    itemEntity,
+                                    receiptEntity);
                               },
                             ),
                             const SizedBox(
@@ -390,31 +427,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                           ],
                         ),
                       );
-                    } else if (state is AccountDetailsLoadingState ||
-                        state is AccountDetailsInitialState) {
-                      return Positioned.fill(
-                        child: Container(
-                          height: double.infinity,
-                          padding: const EdgeInsets.all(Constants.kSize24),
-                          child: const Center(
-                            child: CircularProgressIndicator(),
-                          ),
-                        ),
-                      );
-                    } else {
-                      return Positioned.fill(
-                        child: Center(
-                          child: Text(
-                            context.collectionCommonLocalization.failureText,
-                            style: TextStyle(
-                                color: context.getColor(
-                                  AppColor.primary_disabled_grey,
-                                ),
-                                fontSize: Constants.kSize16),
-                          ),
-                        ),
-                      );
                     }
+                    return SizedBox();
                   },
                 ),
               ],
@@ -518,6 +532,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
           );
         })).then((value) {
           context.read<AccountDetailsBloc>().add(GetAccountDetailsEvent(
+              listContactNumbers: widget.listContactNumber,
+              customerEmail: widget.customerEmail,
               accountDetailsRequestModel:
                   AccountDetailsRequestModel(hpaNumber: hpaNumber ?? "")));
         });

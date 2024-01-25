@@ -154,7 +154,7 @@ abstract class AllocatedAccountLocalizations {
   /// No description provided for @coBorrowerTitleText.
   ///
   /// In en, this message translates to:
-  /// **'CoBorrower'**
+  /// **'Co-Borrower'**
   String get coBorrowerTitleText;
 
   /// No description provided for @guarantorTitleText.
@@ -679,12 +679,6 @@ abstract class AllocatedAccountLocalizations {
   /// **'Representative email-ID'**
   String get representativeEmailIdText;
 
-  /// No description provided for @selectAContactText.
-  ///
-  /// In en, this message translates to:
-  /// **'Select one contact number'**
-  String get selectAContactText;
-
   /// No description provided for @primaryContactText.
   ///
   /// In en, this message translates to:
@@ -1189,29 +1183,11 @@ abstract class AllocatedAccountLocalizations {
   /// **'No result found for'**
   String get noResultFoundText;
 
-  /// No description provided for @searchFieldHintTextText.
-  ///
-  /// In en, this message translates to:
-  /// **'Search using HPA & Vehicle no.'**
-  String get searchFieldHintTextText;
-
   /// No description provided for @collectionStatusTextText.
   ///
   /// In en, this message translates to:
   /// **'CollectionStatus'**
   String get collectionStatusTextText;
-
-  /// No description provided for @allocatedAccountSearchResultText1Text.
-  ///
-  /// In en, this message translates to:
-  /// **'results'**
-  String get allocatedAccountSearchResultText1Text;
-
-  /// No description provided for @allocatedAccountSearchResultText2Text.
-  ///
-  /// In en, this message translates to:
-  /// **'found for'**
-  String get allocatedAccountSearchResultText2Text;
 
   /// No description provided for @frequencyTextText.
   ///
@@ -1224,12 +1200,6 @@ abstract class AllocatedAccountLocalizations {
   /// In en, this message translates to:
   /// **'Last 3 months no movement'**
   String get lastThreeMonthNoMovementTextText;
-
-  /// No description provided for @noContactDetailFoundMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'No contact details found for this account'**
-  String get noContactDetailFoundMessage;
 
   /// No description provided for @addContactNumberText.
   ///
@@ -1308,6 +1278,12 @@ abstract class AllocatedAccountLocalizations {
   /// In en, this message translates to:
   /// **'Resend receipt'**
   String get resendReceiptText;
+
+  /// No description provided for @bdDateText.
+  ///
+  /// In en, this message translates to:
+  /// **'BD Date'**
+  String get bdDateText;
 }
 
 class _AllocatedAccountLocalizationsDelegate extends LocalizationsDelegate<AllocatedAccountLocalizations> {

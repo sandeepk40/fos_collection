@@ -1,11 +1,14 @@
+import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
+
 import "../../../../../core/collection_enums.dart";
+import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/date_time_helper.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../accounts/allocated_accounts/allocated_accounts_constants.dart";
-import "../../../../data_sync/inbound/data/models/allocated_account_db.dart";
+import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "../../domain/entities/contact_address_entity.dart";
 import "../datasource/local/allocated_accounts_db_datasource.dart";
 import "../datasource/remote/allocated_account_api.dart";
@@ -21,14 +24,18 @@ import "../../../../../core/constants/app_strings.dart";
 class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
   final NetworkConnectivityInfo networkInfo;
   final AllocatedAccountsDbDataSource accountListingDbDataSource;
+  late AllocatedAccountSyncDBSource _dbSource;
   late AllocatedAccountApi _allocatedAccountApi;
 
   AllocatedAccountsRepositoryImpl(
       {required this.networkInfo,
       required this.accountListingDbDataSource,
+      AllocatedAccountSyncDBSource? dbSource,
       AllocatedAccountApi? allocatedAccountApi}) {
     _allocatedAccountApi = allocatedAccountApi ??
         AllocatedAccountApi(CollectionNetworkClient().dio);
+    _dbSource = dbSource ??
+        AllocatedAccountSyncDBSourceImpl(buildNumber: databaseSchemaVersion);
   }
 
   AllocatedAccountDataEntity fetchAllocatedAccountListingOffline(
@@ -157,6 +164,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             accountType: account.accountType,
             isIndividual: account.isIndividual,
             entityName: account.entityName,
+            superVisorVisitStatus: account.superVisorVisitStatus,
             contactNumberList: account.contactNumberDBList
                 .map(
                   (e) => ContactNumberEntity(
@@ -249,5 +257,18 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                 )
                 .toList()))
         .toList();
+  }
+
+  @override
+  Future<bool> updateAllocatedAccounts(
+      {required String hpaNumber,
+      int? contactNumberId,
+      bool? invalidContactNumberStatus,
+      String? superVisorVisitStatus}) async {
+    return _dbSource.updateAllocatedAccounts(
+        hpaNumber: hpaNumber,
+        contactNumberId: contactNumberId,
+        invalidContactNumberStatus: invalidContactNumberStatus,
+        superVisorVisitStatus: superVisorVisitStatus);
   }
 }

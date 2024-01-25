@@ -45,4 +45,103 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get modeText => 'Mode';
+
+  @override
+  String get selectAContactText => 'Select one contact number';
+
+  @override
+  String get recordPTPOrMOMText => 'Record PTP/MOM';
+
+  @override
+  String get noRecordFoundText => 'No record found';
+
+  @override
+  String get noMatchingRecordFoundText => 'No matching record found';
+
+  @override
+  String get utilitiesText => 'Utilities';
+
+  @override
+  String get collectionDashboardText => 'Collection Dashboard';
+
+  @override
+  String get myListOfAccountsText => 'My list of accounts';
+
+  @override
+  String get feTrackingText => 'FE Tracking';
+
+  @override
+  String get myCalenderText => 'My Calender';
+
+  @override
+  String get chooseAddressText => 'Choose Address';
+
+  @override
+  String get showingAllAddressDetailsText => 'Showing all address details';
+
+  @override
+  String get addNewAddressText => 'Add new address';
+
+  @override
+  String get helpdeskText => 'Helpdesk';
+
+  @override
+  String get uploadDebugText => 'Upload Debug';
+
+  @override
+  String get logoutText => 'Logout';
+
+  @override
+  String get searchFieldHintTextText => 'Search using HPA & Vehicle no.';
+
+  @override
+  String get allocatedAccountSearchResultText1Text => 'results';
+
+  @override
+  String get allocatedAccountSearchResultText2Text => 'found for';
+
+  @override
+  String get mobileNo => 'Mobile no.';
+
+  @override
+  String get submitText => 'Submit';
+
+  @override
+  String get amountText => 'Amount';
+
+  @override
+  String get currentlyYouAreInOfflineModeText => 'Currently you are in an Offline Mode.';
+
+  @override
+  String get dataWillBeUploadedWhenYouAreOnlineText => 'Data will be uploaded when you\'re online';
+
+  @override
+  String get locationPermissionPermanentlyDeniedText => 'Location permissions are permanently denied, we cannot request permissions.';
+
+  @override
+  String get agentMobileNumberNotFoundText => 'Agent mobile number is not found. Please check.';
+
+  @override
+  String get noContactDetailFoundMessage => 'No contact details found for this account';
+
+  @override
+  String get backButtonLabelText => 'backButton';
+
+  @override
+  String get captureAdditionalImagesText => 'Capture additional images';
+
+  @override
+  String get notificationText => 'Notifications';
+
+  @override
+  String get settingText => 'Setting';
+
+  @override
+  String get pleaseConnectToMobileDataText => 'Please connect to mobile data to continue using the app';
+
+  @override
+  String get pleaseEnableGPSText => 'Please enable GPS to continue using the app';
+
+  @override
+  String get pleaseEnableAutomaticDateAndTimeText => 'Please enable automatic date and time to continue using the app';
 }

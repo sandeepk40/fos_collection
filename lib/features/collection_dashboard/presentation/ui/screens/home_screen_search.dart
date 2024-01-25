@@ -11,7 +11,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
 import "../../../../../core/components/search_widget.dart";
-import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../accounts/account_details/presentation/ui/accounts_details_screen.dart";
 import "../../../../accounts/allocated_accounts/allocated_accounts_constants.dart";
@@ -38,7 +38,7 @@ class HomeScreenSearch extends StatelessWidget {
           trailingIcons: <Widget>[
             kebabMenuButton(
                 key: GlobalKey(),
-                popList: [kRaiseATicket],
+                popList: [context.collectionCommonLocalization.raiseATicketText],
                 onItemSelected: (onItemSelected) {
                   switch (onItemSelected) {
                     case 0:
@@ -53,7 +53,7 @@ class HomeScreenSearch extends StatelessWidget {
               FOSIcons.back_icon,
               size: Constants.kSize16,
               color: context.getColor(AppColor.primary_dark_grey),
-              semanticLabel: kBackButtonLabel,
+              semanticLabel: context.collectionCommonLocalization.backButtonLabelText,
             ),
             onPressed: () {
               Navigator.pop(context);
@@ -90,12 +90,12 @@ class HomeScreenSearch extends StatelessWidget {
                       child: Text.rich(
                         TextSpan(
                           text:
-                              "${state.listAccounts.length} ${AllocatedAccountsConstants.AllocatedAccountSearchResultText1} ",
+                              "${state.listAccounts.length} ${context.collectionCommonLocalization.allocatedAccountSearchResultText1Text} ",
                           style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
                           children: <InlineSpan>[
                             TextSpan(
                               text:
-                                  "${AllocatedAccountsConstants.AllocatedAccountSearchResultText2} ",
+                                  "${context.collectionCommonLocalization.allocatedAccountSearchResultText2Text} ",
                               style: Theme.of(context).textTheme.bodyMedium,
                             ), TextSpan(
                               text:
@@ -128,7 +128,7 @@ class HomeScreenSearch extends StatelessWidget {
   Widget showSearchWidget(BuildContext context) {
     return SearchWidget(
       searchTextMaxLength: AllocatedAccountsConstants.kMaxLength15,
-      searchFieldHintText: AllocatedAccountsConstants.kSearchFieldHintText,
+      searchFieldHintText: context.collectionCommonLocalization.searchFieldHintTextText,
       searchRegXText: AllocatedAccountsConstants.kSearchRegXText,
       onClickSearchIcon: (searchText) {
         context
@@ -181,6 +181,9 @@ class AccountsListSearchWidget extends StatelessWidget {
                   return AccountDetailsScreen(
                     hpaNumber: listAccounts[index].loanAccountNumber,
                     contactNumbers: listAccounts[index].contactNumberList ?? [],
+                    userName: listAccounts[index].isIndividual ?? false
+                        ? listAccounts[index].accountName
+                        : listAccounts[index].entityName,
                     customerEmail: listAccounts[index].customerEmail ?? "",
                   );
                 }));
@@ -201,9 +204,9 @@ class AccountsListSearchWidget extends StatelessWidget {
         return CustomDialogBoxWidget(
           key: ValueKey("k_DialogBoxWidget_UserType"),
           image: AppAsset.document_warning,
-          title: kSelectOneTask,
-          primaryButtonTitle: kRecordPtpMom,
-          secondaryButtonTitle: kPayment,
+          title: context.dispositionAndDepositionLocalization.selectOneTaskText,
+          primaryButtonTitle: context.collectionCommonLocalization.recordPTPOrMOMText,
+          secondaryButtonTitle: context.collectionCommonLocalization.paymentBottomBarText,
           onPrimaryButtonClick: () {
             actions?.onRecordPTPAndMOMButtonTap(context, hpaNumber);
           },

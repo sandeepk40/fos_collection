@@ -6,7 +6,6 @@ import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:dls/widgets/drop_down/drop_down_widget.dart";
-import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:dls/colors/app_color.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -15,6 +14,7 @@ import "package:localization/localization.dart";
 
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
+import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/extensions/context_extensions.dart";
 import "../../../disposition/record_ptp/presentation/ui/components/image_capture_component.dart";
 import "../../../disposition/record_ptp/presentation/ui/components/textarea_with_character_count.dart";
@@ -63,7 +63,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
         backgroundColor: context.getColor(AppColor.primary_background_white),
         appBar: AppBarFullScreenWidget(
           titleWidget: Text(
-            kRaiseATicket,
+            context.collectionCommonLocalization.raiseATicketText,
             style: Theme.of(context).textTheme.titleMedium,
           ),
           centerTitle: false,
@@ -114,7 +114,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                                     .map((element) => element.issueName)
                                     .toList()??[],
                                 selectedItem: state.data?.selectedIssue??"",
-                                labelText: kIssueType,
+                                labelText: context.dispositionAndDepositionLocalization.issueType,
                                 jsonKey: kEmptyString,
                                 isEditable: true,
                                 isMandatory: true,
@@ -136,7 +136,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                                                 .data?.selectedIssuePosition ?? 0].subIssues??[]
                                         : [],
                                 selectedItem: state.data?.selectedSubIssue??"",
-                                labelText: kSubIssueType,
+                                labelText: context.dispositionAndDepositionLocalization.subIssueType,
                                 jsonKey: kEmptyString,
                                 isEditable: true,
                                 isMandatory: true,
@@ -177,9 +177,9 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                               (state.data?.files.length??0) < kMaxFileLength
                                   ? ImageCaptureWidget(
                                       isFileUpload: true,
-                                      title: kAddAttachment,
-                                      toolTiptext: kInsuranceImageToolTip,
-                                      subTitle: kCaptureAdditionalImages,
+                                      title: context.dispositionAndDepositionLocalization.addAttachmentText,
+                                      toolTiptext: context.dispositionAndDepositionLocalization.acceptableTooltipText,
+                                      subTitle: context.collectionCommonLocalization.captureAdditionalImagesText,
                                       onCaptureSuccess: (imageList) {
                                         for (var element in imageList) {
                                           if (element.mimeType == kVideoMime ||
@@ -202,7 +202,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                               ),
                               (state.data?.files.length??0) < kMaxFileLength
                                   ? Text(
-                                      "$kAcceptedFormats $kPdfFormats, $kJPGFormats, $kPNGFormats, $kTiffFormats . Maximum size per image: ${Constants.kSize2} MB",
+                                      context.dispositionAndDepositionLocalization.acknowledgmentImageTooltipText,
                                       style: TextStyle(
                                           fontSize: Constants.kSize8,
                                           color: context.getColor(
@@ -232,7 +232,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                                       // _showSuccessPopUp();
                                     }
                                   : null,
-                              title: kSubmit,
+                              title: context.collectionCommonLocalization.submitText,
                             );
                           },
                         ),
@@ -254,7 +254,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                 return Positioned.fill(
                   child: Center(
                     child: Text(
-                      kFailedText,
+                      context.collectionCommonLocalization.failureText,
                       style: TextStyle(
                           color: context.getColor(
                             AppColor.primary_disabled_grey,
@@ -280,7 +280,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
       builder: (BuildContext context) {
         return DialogBoxWidget(
           image: AppAsset.application_success,
-          title: kTicketRaised,
+          title: context.dispositionAndDepositionLocalization.yourTicketHasBeenRaisedSuccessfullyText,
           subTitle: RichText(
               textAlign: TextAlign.center,
               text: TextSpan(

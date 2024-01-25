@@ -1,12 +1,14 @@
-import "../../../../../core/constants/app_constants.dart";
+import "package:database/collection/data_sync/models/constants.dart";
+import "package:database/collection/data_sync/outbound_sync_event_db_source_impl.dart";
+import "package:database/collection/data_sync/tables/outbound_sync_event_db.dart";
+
 import "../../domain/repository/outbound_sync_manager.dart";
-import "../datasource/outbound_sync_event_db_source_impl.dart";
-import "../models/outbound_sync_event_db.dart";
 import "../../domain/repository/outbound_sync_event.dart";
 
 class OutboundSyncManagerImpl implements OutboundSyncManager {
   late PtpOutboundSyncEvent ptpOutboundSyncEvent;
   late PaymentOutboundSyncEvent paymentOutboundSyncEvent;
+  late MediaUploadOutboundSyncEvent mediaUploadOutboundSyncEvent;
   late OutboundSyncEventDBSource dbSource;
 
   // bool isStartSync = false;
@@ -14,6 +16,7 @@ class OutboundSyncManagerImpl implements OutboundSyncManager {
   OutboundSyncManagerImpl({
     required this.ptpOutboundSyncEvent,
     required this.paymentOutboundSyncEvent,
+    required this.mediaUploadOutboundSyncEvent,
     required this.dbSource,
   });
 
@@ -26,6 +29,7 @@ class OutboundSyncManagerImpl implements OutboundSyncManager {
     // check is there any pending event id available
     List<OutboundSyncEventDB> pendingSyncEvents =
         dbSource.getPendingSyncEvents();
+    await getMediaFilesFromDb(pendingSyncEvents);
     // start iteration to get event id
     var awaitCount = 5;
     List<Future<void>> awaitList = [];
@@ -33,11 +37,11 @@ class OutboundSyncManagerImpl implements OutboundSyncManager {
       var syncEvent = pendingSyncEvents[index];
 
       // start all ptp sync for specific hpa number
-      if (syncEvent.recordType == DatabaseConstants.ptp) {
+      if (syncEvent.recordType == OutboundSyncEventDBConstants.ptp) {
         // start all payment sync for specific hpa number
         Future<void> value = ptpOutboundSyncEvent.execute(id: syncEvent.id);
         awaitList.add(value);
-      } else if (syncEvent.recordType == DatabaseConstants.payment) {
+      } else if (syncEvent.recordType == OutboundSyncEventDBConstants.payment) {
         Future<void> value = paymentOutboundSyncEvent.execute(id: syncEvent.id);
         awaitList.add(value);
       }
@@ -53,5 +57,26 @@ class OutboundSyncManagerImpl implements OutboundSyncManager {
     return false;
     // end iteration to get event id
     // debugPrint("startedSync: end");
+  }
+
+  Future<bool> getMediaFilesFromDb(
+      List<OutboundSyncEventDB> pendingSyncEvents) async {
+    var awaitCount = 5;
+    List<Future<void>> awaitList = [];
+    for (var index = 0; index < pendingSyncEvents.length; index++) {
+      var syncEvent = pendingSyncEvents[index];
+      Future<void> value = mediaUploadOutboundSyncEvent.execute(
+          id: syncEvent.id, recordType: syncEvent.recordType);
+      awaitList.add(value);
+      if (awaitList.length == awaitCount ||
+          (index + 1) == pendingSyncEvents.length) {
+        await Future.wait(awaitList);
+        awaitList = [];
+        if ((index + 1) == pendingSyncEvents.length) {
+          return true;
+        }
+      }
+    }
+    return false;
   }
 }

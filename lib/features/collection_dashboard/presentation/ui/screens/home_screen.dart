@@ -3,7 +3,7 @@ import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/new_dashboard_appbar_widget.dart";
 import "package:dls/widgets/toggle_button/toggle_widget.dart";
 import "../../../../../core/constants/app_constants.dart";
-import "../../../../../core/extensions/enum_extensions.dart";
+import "../../../../../core/extensions/collection_localization_extension.dart";
 
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
@@ -12,7 +12,6 @@ import "../../../../notifications/presentation/ui/notification_listing_screen.da
 import "home_screen_search.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";
-import "../../../../../core/constants/app_strings.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -89,7 +88,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
           },
           onlineVisibility: true,
           isOnline: state.isNetworkStatus,
-          userLoggedInName: _getUserFirstName(state.userInfoEntity?.name ?? loggedInUserName ?? ""),
+          userLoggedInName: loggedInUserName ?? state.userInfoEntity?.name  ?? "",
           hasBellIcon: true,
           notificationCount: state.notificationCount??0,
           toggleVisibility:
@@ -229,7 +228,7 @@ class HomePerformanceHeader extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      kCollectionDashboard,
+                      context.collectionCommonLocalization.collectionDashboardText,
                       style: TextStyle(
                           fontSize: 14,
                           color: AppColors.primaryWhite,

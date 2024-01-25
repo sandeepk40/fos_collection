@@ -18,6 +18,7 @@ import "package:fos_collection/features/helpdesk/presentation/ui/raise_a_ticket_
 import "package:mocktail/mocktail.dart";
 import '../../../../account_filter/presentation/ui/filter_screen_test.dart';
 import "../../../../common/testable_widget_wrapper.dart";
+import "../../../data/datasource/remote/local/allocated_accounts_db_datasource_test.dart";
 import "../../../mock_data/mock_allocated_accounts_remote_data_source.dart";
 
 void main() {
@@ -32,6 +33,7 @@ void main() {
   late MockAllocatedAccountsFiltersDbDataSource mockFiltersDbDataSource;
   late MockCallStatusCompletedApi mockCallStatusCompletedApi;
   late CallStatusRepositoryImpl callStatusRepositoryImpl;
+  late MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource;
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     registerFallbackValue(FakeRoute());
@@ -39,9 +41,11 @@ void main() {
     mockOnlineCallApi = MockOnlineCallApi();
     mockAllocatedAccountSuccessApi = MockAllocatedAccountSuccessApi();
     mockAllocatedAccountsDbSource = MockAllocatedAccountsDbSource();
+    mockAllocatedAccountSyncDBSource = MockAllocatedAccountSyncDBSource();
     accountsRepositoryImpl = AllocatedAccountsRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),
         allocatedAccountApi: mockAllocatedAccountSuccessApi,
+        dbSource: mockAllocatedAccountSyncDBSource,
         accountListingDbDataSource: mockAllocatedAccountsDbSource);
     onlineCallRepositoryImpl = OnlineCallRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),

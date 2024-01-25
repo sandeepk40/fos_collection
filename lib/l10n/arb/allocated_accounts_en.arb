@@ -9,7 +9,7 @@
   "collectPaymentText": "Collect payment",
   "paymentLinkText": "Payment\nlink",
   "borrowerTitleText": "Basic Profile",
-  "coBorrowerTitleText": "CoBorrower",
+  "coBorrowerTitleText": "Co-Borrower",
   "guarantorTitleText": "Guarantor",
   "borrowerLabelText": "Borrower/Co-Borrower/Guarantor",
   "paymentDetailsLabelText": "Loan Details",
@@ -97,7 +97,6 @@
   "representativeDesignationText": "Representative designation",
   "representativeMobileNoText": "Representative mobile no.",
   "representativeEmailIdText": "Representative email-ID",
-  "selectAContactText": "Select one contact number",
   "primaryContactText": "Primary contact no.",
   "alternateContactText": "Alternate contact no.",
   "callNowText": "Call Now",
@@ -182,13 +181,9 @@
   "noDataFoundText": "No Data Found!",
   "noRecordFoundText": "No records found",
   "noResultFoundText": "No result found for",
-  "searchFieldHintTextText": "Search using HPA & Vehicle no.",
   "collectionStatusTextText": "CollectionStatus",
-  "allocatedAccountSearchResultText1Text": "results",
-  "allocatedAccountSearchResultText2Text": "found for",
   "frequencyTextText": "Frequency of payments",
   "lastThreeMonthNoMovementTextText": "Last 3 months no movement",
-  "noContactDetailFoundMessage": "No contact details found for this account",
   "addContactNumberText": "Add contact number",
   "wrongContactNumberText": "Wrong contact no.",
   "addAddressText": "Add address",
@@ -201,6 +196,7 @@
   "currentlyYouAreInOfflineModeText":"Currently you are in an Offline Mode.",
   "callInProgressText":"Call In Progress",
   "printReceiptText":"Print receipt",
-  "resendReceiptText":"Resend receipt"
+  "resendReceiptText":"Resend receipt",
+  "bdDateText": "BD Date"
 
 }

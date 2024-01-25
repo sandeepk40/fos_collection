@@ -7,7 +7,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../core/components/no_data_found_widget.dart";
 import "../../../../core/components/search_widget_component.dart";
 import "../../../../core/constants/app_constants.dart";
-import "../../../../core/constants/app_strings.dart";
+import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../common/account/domain/entities/allocated_account_request_entity.dart";
@@ -37,8 +37,8 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
           padding: const EdgeInsets.only(left: Constants.kSize20),
           child: Text(
             widget.navigationFrom == NavigationFrom.ptpMomBottomTab
-                ? kRecordPtpMomTitle
-                : kPayment,
+                ? context.collectionCommonLocalization.recordPTPOrMOMText
+                : context.collectionCommonLocalization.paymentBottomBarText,
             style: AppFonts.georamaMedium16,
           ),
         ),
@@ -46,7 +46,7 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
         automaticallyImplyLeading: false,
         trailingIcons: <Widget>[
           kebabMenuButton(key: GlobalKey(),
-              popList: [kRaiseATicket],
+              popList: [context.collectionCommonLocalization.raiseATicketText],
               onItemSelected: (onItemSelected) {
                 switch (onItemSelected) {
                   case 0:
@@ -65,8 +65,8 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
         children: [
           SearchWidgetComponent(
             key: ValueKey("k_HpaNumberWidget"),
-            hint: kSelectHpa,
-            label: kHpa,
+            hint: context.dispositionAndDepositionLocalization.selectHPAText,
+            label: context.collectionCommonLocalization.hpaText,
             isOutLinedSearchBox: true,
             onClickSearchIcon: (value) {
               context.read<HpaSearchBloc>().add(HpaNumberSearchEvent(
@@ -90,8 +90,11 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
                     return BlocProvider(
                       create: (context) => RecordPtpBloc()
                         ..add(GetAllocatedAccountEvent(
-                            hpaNumber: state
-                                .allocatedAccountEntity?.loanAccountNumber)),
+                            hpaNumber:
+                                state.allocatedAccountEntity?.loanAccountNumber,
+                            isAllocatedUser:
+                                state.allocatedAccountEntity?.allocatedUser ??
+                                    true)),
                       child: RecordPtpScreen(),
                     );
                   }));

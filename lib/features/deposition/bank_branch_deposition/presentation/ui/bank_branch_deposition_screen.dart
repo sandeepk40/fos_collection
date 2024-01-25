@@ -1,12 +1,11 @@
-import "dart:developer";
 
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
 import "../../../../../core/constants/allocated_accounts_widget_keys.dart";
+import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/user_restrictions_dialog_helper.dart";
-import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
@@ -18,15 +17,11 @@ import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:image_picker/image_picker.dart";
-import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/constants/app_constants.dart";
-import "../../../../../core/constants/app_route.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../disposition/record_ptp/presentation/ui/components/image_capture_component.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
-import "../../../view_pay_in_slip/presentation/bloc/view_pay_in_slip_bloc.dart";
-import "../../../view_pay_in_slip/presentation/ui/view_pay_in_slip_screen.dart";
 import "../../domain/entities/bank_branch_deposition_entity.dart";
 import "../bloc/bank_branch_deposition_bloc.dart";
 import "bank_branch_deposition_actions.dart";
@@ -98,7 +93,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
         backgroundColor: context.getColor(AppColor.primary_background_white),
         appBar: AppBarFullScreenWidget(
           titleWidget: Text(
-            kBankBranchDepositionTitle,
+            context.dispositionAndDepositionLocalization.bankBranchDepositionTitleText,
             style: Theme.of(context).textTheme.titleMedium,
           ),
           centerTitle: false,
@@ -107,7 +102,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
             kebabMenuButton(
                 key: GlobalKey(),
                 popList: [
-                  kHelpdesk,
+                  context.collectionCommonLocalization.helpdeskText,
                 ],
                 onItemSelected: (value) {
                   widget.bankBranchDepositionActions?.onHelpDeskKebabMenuTap();
@@ -128,11 +123,10 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
         ),
         body: BlocConsumer<BankBranchDepositionBloc, BankBranchDepositionState>(
           listener: (context, state) {
-            // TODO: implement listener
             if (state.depositionState ==
                 BankBranchDepositionStateStatus.failure) {
               context.showSnackBarView(
-                state.errorMessage ?? kFailedText,
+                state.errorMessage ?? context.collectionCommonLocalization.failureText,
                 key: ValueKey("snackbarview_bank_branch_deposition"),
               );
             } else if (state.depositionState ==
@@ -142,7 +136,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                 builder: (context) {
                   return CustomDialogBoxWidget(
                     image: AppAsset.document_success,
-                    primaryButtonTitle: kOk,
+                    primaryButtonTitle: context.dispositionAndDepositionLocalization.okText,
                     isCloseButtonVisible: true,
                     onCloseButtonClick: () {
                       widget.bankBranchDepositionActions
@@ -195,22 +189,22 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                               children: [
                                 const SizedBox(height: Constants.kSize20),
                                 BankBranchDepositionKeyValueWidget(
-                                  "$kPayInSlipNumber",
+                                  "${context.dispositionAndDepositionLocalization.payInSlipNumberText}",
                                   "${state.bankBranchDepositionEntity?.payInSlipNo}",
                                   bottomPadding: Constants.kPadding10,
                                 ),
                                 BankBranchDepositionKeyValueWidget(
-                                  "$kPayInSlipAmount",
+                                  "${context.dispositionAndDepositionLocalization.payInSlipAmountText}",
                                   "₹${state.bankBranchDepositionEntity?.payInSlipAmount}",
                                   bottomPadding: Constants.kPadding10,
                                 ),
                                 BankBranchDepositionKeyValueWidget(
-                                  "$kTotalNumberOfReceipts",
+                                  "${context.dispositionAndDepositionLocalization.totalNumberOfReceiptsText}",
                                   "${state.bankBranchDepositionEntity?.totalNoOfReceipts}",
                                   bottomPadding: Constants.kPadding10,
                                 ),
                                 BankBranchDepositionKeyValueWidget(
-                                  "$kMode",
+                                  "${context.collectionCommonLocalization.modeText}",
                                   "${state.bankBranchDepositionEntity?.paymentMode}",
                                 ),
                                 Padding(
@@ -222,7 +216,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                                 ),
                                 PlaceOfDepositWidget(
                                   key: UniqueKey(),
-                                  title: kPlaceOfDeposit,
+                                  title: context.dispositionAndDepositionLocalization.placeOfDepositText,
                                   radioOptions: state.bankBranchDepositionEntity
                                       ?.getPlaceOfDepositList(),
                                   selectedOption: state
@@ -256,7 +250,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                                             ?.selectedBankDetail
                                             ?.branchName ??
                                         "",
-                                    labelText: kBankAccount,
+                                    labelText: context.dispositionAndDepositionLocalization.bankAccountText,
                                     jsonKey: "FC_BankAccount",
                                     isEditable: true,
                                     isRemoveFloatingOverlay: true,
@@ -276,10 +270,10 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                                     child: ImageCaptureWidget(
                                       key: BankBranchDepositionWidgetKeys
                                           .ackSlip,
-                                      title: kAcknowledgementSlip,
+                                      title: context.dispositionAndDepositionLocalization.acknowledgementSlipText,
                                       subTitle: "",
                                       isMultipleImageRequired: false,
-                                      toolTiptext: kAcknowledgementSlipTooltip,
+                                      toolTiptext: context.dispositionAndDepositionLocalization.acknowledgmentImageTooltipText,
                                       imageList:
                                           selectedAcknowledgementSlipImages,
                                       isImageMandatory: true,
@@ -316,7 +310,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                                         const SizedBox(width: Constants.kSize4),
                                         Expanded(
                                           child: Text(
-                                            kEnsureAmountAndSlipIsCorrectInfo,
+                                            context.dispositionAndDepositionLocalization.ensurePISAmountCorrectText,
                                             style: Theme.of(context)
                                                 .textTheme
                                                 .bodySmall,
@@ -333,8 +327,8 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                                     padding:
                                         const EdgeInsets.all(Constants.kSize20),
                                     child: TextFieldSearch(
-                                      label: kBranch,
-                                      hintText: kSelectBranch,
+                                      label: context.dispositionAndDepositionLocalization.branchText,
+                                      hintText: context.dispositionAndDepositionLocalization.selectBranchText,
                                       onChange: (val) {
                                         BlocProvider.of<
                                                     BankBranchDepositionBloc>(
@@ -383,7 +377,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                                       SubmitBankBranchDepositionEvent());
                                 }
                               : null,
-                          title: kSubmit,
+                          title: context.collectionCommonLocalization.submitText,
                         )),
                   ],
                 ),
@@ -417,9 +411,9 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                 .length ??
             0) >
         0) {
-      return kSubmitBankDeposition;
+      return context.dispositionAndDepositionLocalization.detailsUpdatedSuccessfullyForCashierAckText;
     } else {
-      return kSubmitBankDepositionWithAllAutofinContracts;
+      return context.dispositionAndDepositionLocalization.pleaseVisitBranchForSubmissionText;
     }
   }
 }

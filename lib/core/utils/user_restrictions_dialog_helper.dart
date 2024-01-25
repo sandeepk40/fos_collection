@@ -1,10 +1,11 @@
+import "dart:io";
 import "package:app_settings/app_settings.dart";
 import "package:dls/assets/app_asset.dart";
-import "package:dls/widgets/dialog_box/custom_dialog_box_widget.dart";
 import "package:flutter/material.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:geolocator/geolocator.dart";
-import "../constants/app_strings.dart";
+import "../../features/widgets/custom_dialog_box_widget.dart";
+import "../extensions/collection_localization_extension.dart";
 
 class UserRestrictionsDialogHelper {
   static void showPopUp(
@@ -12,16 +13,16 @@ class UserRestrictionsDialogHelper {
       required RestrictionType restrictionType}) {
     switch (restrictionType) {
       case RestrictionType.autoTimeZone:
-        _showPopup(buildContext, kAutoTimeZoneError, restrictionType);
+        _showPopup(buildContext, buildContext.collectionCommonLocalization.pleaseEnableAutomaticDateAndTimeText, restrictionType);
         break;
       case RestrictionType.gps:
-        _showPopup(buildContext, kGpsError, restrictionType);
+        _showPopup(buildContext, buildContext.collectionCommonLocalization.pleaseEnableGPSText, restrictionType);
         break;
       case RestrictionType.airplane:
-        _showPopup(buildContext, kAirplaneError, restrictionType);
+        _showPopup(buildContext, buildContext.collectionCommonLocalization.pleaseConnectToMobileDataText, restrictionType);
         break;
       case RestrictionType.network:
-        _showPopup(buildContext, kNetworkError, restrictionType);
+        _showPopup(buildContext, buildContext.collectionCommonLocalization.pleaseConnectToMobileDataText, restrictionType);
         break;
       default:
         break;
@@ -36,25 +37,29 @@ class UserRestrictionsDialogHelper {
         return CustomDialogBoxWidget(
             image: AppAsset.technical_error,
             title: textError,
-            primaryButtonTitle: kSetting,
+            primaryButtonTitle: context.collectionCommonLocalization.settingText,
             onPrimaryButtonClick: () {
               Navigator.pop(context);
-              switch (restrictionType) {
-                case RestrictionType.autoTimeZone:
-                  AppSettings.openAppSettings(type: AppSettingsType.date);
-                  break;
-                case RestrictionType.gps:
-                  Geolocator.openLocationSettings();
-                  break;
-                case RestrictionType.airplane:
-                  AppSettings.openAppSettings(type: AppSettingsType.device);
-                  break;
-                case RestrictionType.network:
-                  AppSettings.openAppSettingsPanel(
-                      AppSettingsPanelType.internetConnectivity);
-                  break;
-                default:
-                  break;
+              if (Platform.isIOS) {
+                AppSettings.openAppSettings();
+              } else {
+                switch (restrictionType) {
+                  case RestrictionType.autoTimeZone:
+                    AppSettings.openAppSettings(type: AppSettingsType.date);
+                    break;
+                  case RestrictionType.gps:
+                    Geolocator.openLocationSettings();
+                    break;
+                  case RestrictionType.airplane:
+                    AppSettings.openAppSettings(type: AppSettingsType.device);
+                    break;
+                  case RestrictionType.network:
+                    AppSettings.openAppSettingsPanel(
+                        AppSettingsPanelType.internetConnectivity);
+                    break;
+                  default:
+                    break;
+                }
               }
             });
       },

@@ -8,6 +8,7 @@ class UserInfoEntity with EquatableMixin {
   final String? emailId;
   final String? mobileNo;
   final UserRole? userRole;
+  final UserType? userType;
 
   UserInfoEntity(
       {this.empCode,
@@ -16,9 +17,11 @@ class UserInfoEntity with EquatableMixin {
       this.branchCode,
       this.emailId,
       this.mobileNo,
-      this.userRole});
+      this.userRole = UserRole.businessAndCollections,
+      this.userType = UserType.blm});
 
-  UserInfoEntity copyWith({String? name, UserRole? userRole}) {
+  UserInfoEntity copyWith(
+      {String? name, UserRole? userRole, UserType? userType}) {
     return UserInfoEntity(
         empCode: empCode,
         name: name ?? this.name,
@@ -26,12 +29,21 @@ class UserInfoEntity with EquatableMixin {
         branchCode: branchCode,
         emailId: emailId,
         mobileNo: mobileNo,
-        userRole: userRole ?? this.userRole);
+        userRole: userRole ?? this.userRole,
+        userType: userType ?? this.userType);
   }
 
   @override
-  List<Object?> get props =>
-      [empCode, name, designationCode, branchCode, emailId, mobileNo, userRole];
+  List<Object?> get props => [
+        empCode,
+        name,
+        designationCode,
+        branchCode,
+        emailId,
+        mobileNo,
+        userRole,
+        userType
+      ];
 }
 
 enum UserType {
@@ -50,4 +62,4 @@ enum UserType {
   b2w
 }
 
-enum UserRole {businessAndCollections, collections, noAccess, none }
+enum UserRole { businessAndCollections, collections, noAccess, none }

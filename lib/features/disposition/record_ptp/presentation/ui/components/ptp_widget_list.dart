@@ -3,6 +3,7 @@ import "package:dls/colors/app_color.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/supervisor_visit_widget.dart";
+import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../domain/entities/record_ptp_enums.dart";
 import "add_comment_widget.dart";
 import "../../../../../common/components/contact_address_widget.dart";
@@ -106,12 +107,31 @@ class PTPWidgetList extends StatelessWidget {
           break;
         case PTPMoMFields.superVisorVisit:
           if (state.recordPtpEntity?.isOffline ?? false) {
-            if (state.recordPtpEntity?.selectSubDispositionEntity
-                    ?.enableSupervisorFlag ==
-                true) {
-              widgetList.add(SuperVisorVisitWidget(
-                  selectedSupervisorVisitStatus:
-                      state.recordPtpEntity?.selectedSupervisorVisitStatus));
+            if (state.recordPtpEntity?.allocatedAccountEntity
+                        ?.superVisorVisitStatus ==
+                    kSuperVisorStatusEnable ||
+                state.recordPtpEntity?.allocatedAccountEntity
+                        ?.superVisorVisitStatus ==
+                    kSuperVisorStatusDisable) {
+              widgetList.add(IgnorePointer(
+                ignoring: state.recordPtpEntity?.allocatedAccountEntity
+                            ?.superVisorVisitStatus ==
+                        kSuperVisorStatusDisable
+                    ? true
+                    : false,
+                child: SuperVisorVisitWidget(
+                  appColor: state.recordPtpEntity?.allocatedAccountEntity
+                              ?.superVisorVisitStatus ==
+                          kSuperVisorStatusDisable
+                      ? AppColor.primary_disabled_grey
+                      : AppColor.secondary_blue,
+                  selectedSupervisorVisitStatus: state.recordPtpEntity
+                              ?.allocatedAccountEntity?.superVisorVisitStatus ==
+                          kSuperVisorStatusDisable
+                      ? true
+                      : state.recordPtpEntity?.selectedSupervisorVisitStatus,
+                ),
+              ));
             }
           } else {
             if (state.recordPtpEntity?.selectSubDispositionEntity
@@ -165,6 +185,7 @@ class PTPWidgetList extends StatelessWidget {
           break;
         case PTPMoMFields.contactNumber:
           widgetList.add(ContactNumbersWidget(
+            hintText: context.collectionCommonLocalization.selectAContactText,
             contactNumberList: state.recordPtpEntity?.allocatedAccountEntity
                     ?.contactNumberList ??
                 [],

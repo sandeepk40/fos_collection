@@ -4,7 +4,6 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:flutter/material.dart";
-import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/secure_screen_helper.dart";
 import "components/table_widget.dart" as tableWidget;
@@ -51,7 +50,7 @@ class RepaymentScheduleViewState extends State<RepaymentScheduleView> {
             FOSIcons.back_icon,
             size: Constants.kSize16,
             color: context.getColor(AppColor.primary_dark_grey),
-            semanticLabel: kBackButton,
+            semanticLabel: context.collectionCommonLocalization.backButtonLabelText,
           ),
           onPressed: () {
             Navigator.pop(context);

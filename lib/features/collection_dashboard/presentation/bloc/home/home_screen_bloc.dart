@@ -22,7 +22,9 @@ import "../../../../common/user/domain/repository/user_info_repository.dart";
 import "package:database/collection/notifications/notifications_db_datasourse.dart";
 import "../../../../notifications/data/repository_impl/notifications_repository_impl.dart";
 import "../../../../notifications/domain/repositories/notifications_repository.dart";
+import "../../../data/dashboard_repository.dart";
 import "../../../domain/entities/home_screen_entity.dart";
+import "../../../domain/repository/dashboard_repository.dart";
 
 part "home_screen_event.dart";
 
@@ -32,15 +34,16 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
   late UserInfoRepository userInfoRepository;
   late AllocatedAccountsRepository accountListingRepository;
   late NotificationsRepository notificationsRepository;
-  HomeScreenEntity? homeScreenEntity = HomeScreenEntity();
   late NetworkConnectivityInfo networkConnectivityInfo;
   List<AllocatedAccountEntity> listAccounts = [];
+  late DashboardRepository dashboardRepository;
 
   HomeScreenBloc(
       {UserInfoRepository? userInfoRepository,
       AllocatedAccountsRepository? accountListingRepo,
       NotificationsRepository? notificationsRepo,
-      NetworkConnectivityInfo? networkConnectivityInfo})
+      NetworkConnectivityInfo? networkConnectivityInfo,
+      DashboardRepository? dashboardRepository})
       : super(HomeScreenCompletedState(status: HomeScreenStatus.initial)) {
     this.networkConnectivityInfo =
         networkConnectivityInfo ?? NetworkConnectivityInfo();
@@ -58,7 +61,7 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
         NotificationsRepositoryImpl(
             notificationsDbDataSource: NotificationsDbDataSourceImpl(
                 buildNumber: databaseSchemaVersion));
-
+    this.dashboardRepository = dashboardRepository ?? DashboardRepositoryImpl();
     on<GetLandingCollectionsEvent>(_getUserInfo);
     on<HomeSearchIconTapEvent>(_homeScreenSearchIconTap);
     on<SearchScreenSearchIconTapEvent>(_onFetchAllocatedAccountsOnSearch);
@@ -99,8 +102,9 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
 
   FutureOr<void> _getUserInfo(GetLandingCollectionsEvent event,
       Emitter<HomeScreenCompletedState> emit) async {
+    late UserInfoEntity userInfoEntity;
     emit(state.copyWith(status: HomeScreenStatus.loading));
-    final userInfoEntity = await userInfoRepository.getUserInfo();
+    userInfoEntity = await userInfoRepository.getUserInfo();
     if (userInfoEntity.name != null &&
         (userInfoEntity.name?.isNotEmpty ?? false) &&
         userInfoEntity.branchCode != null &&
@@ -113,12 +117,20 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
       final Result<UserInfoEntity> result =
           await userInfoRepository.fetchUserInfoData();
       if (result is Success<UserInfoEntity>) {
-        UserInfoEntity entity = result.data;
+        userInfoEntity = result.data;
         await _updateHomeScreenData(emit, HomeScreenStatus.success,
-            userInfoEntity: entity);
+            userInfoEntity: userInfoEntity);
       } else if (result is Fail) {
         handleFailure(emit, result as Fail);
       }
+    }
+
+    final Result<HomeScreenEntity> resultHomeScreenData =
+        await dashboardRepository.fetchDashboardDetails(UserType.bau);
+    if (resultHomeScreenData is Success<HomeScreenEntity>) {
+      var homeScreenEntity = resultHomeScreenData.data;
+      await _updateHomeScreenData(emit, HomeScreenStatus.success,
+          homeScreenEntity: homeScreenEntity);
     }
   }
 
@@ -133,7 +145,8 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
       Emitter<HomeScreenCompletedState> emit, HomeScreenStatus status,
       {bool isSearchEnabled = false,
       String searchText = "",
-      UserInfoEntity? userInfoEntity}) async {
+      UserInfoEntity? userInfoEntity,
+      HomeScreenEntity? homeScreenEntity}) async {
     bool isNetworkStatus = await _getNetworkStatus();
     //TODO - moved to Singleton class
     loggedInUserMobileNumber = userInfoEntity?.mobileNo;

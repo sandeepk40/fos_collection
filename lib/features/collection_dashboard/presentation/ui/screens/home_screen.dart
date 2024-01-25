@@ -14,7 +14,6 @@ import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accoun
 import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../notifications/presentation/ui/notification_listing_screen.dart";
 import "../../../../widgets/offline_widget.dart";
-import "../../../domain/mapper/mapper_home_screen_entity.dart";
 import "../../bloc/home/home_screen_bloc.dart";
 import "../widgets/header/home_header_widget.dart";
 import "../widgets/home_quick_utilities.dart";
@@ -178,11 +177,8 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                         Flexible(
                             child: HomePerformanceWidget(
                           performanceMetricList:
-                              MapperHomeScreenEntity.filterPerformanceMetricsBasedOnUserType(
-                                  performanceMetricList: state.homeScreenEntity
-                                          ?.performanceMetricList ??
-                                      [],
-                                  userType: UserType.bau),
+                              state.homeScreenEntity?.performanceMetricList ??
+                                  [],
                         )),
                         const SizedBox(height: Constants.kSize16),
                         const QuickUtilitiesHeader(),

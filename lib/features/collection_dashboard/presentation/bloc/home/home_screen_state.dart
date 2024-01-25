@@ -66,6 +66,7 @@ class HomeScreenCompletedState extends HomeScreenState {
         isSearched,
         searchText,
         userInfoEntity,
+        homeScreenEntity,
         notificationCount,
         errorMessage,
         status,

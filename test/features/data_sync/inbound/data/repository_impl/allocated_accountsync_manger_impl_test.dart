@@ -1,5 +1,7 @@
+import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/utils/date_time_helper.dart";
+import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:network/repository/models/result.dart";
 import "package:test/test.dart";
 import "package:mocktail/mocktail.dart";
@@ -11,19 +13,31 @@ import "package:storage/storage.dart";
 class MockAllocatedAccountSyncRepository extends Mock
     implements AllocatedAccountSyncRepository {}
 
+class MockAllocatedAccountSyncDBSourceImpl extends Mock
+    implements AllocatedAccountSyncDBSourceImpl {}
+
+class MockUserInfoRepository extends Mock implements UserInfoRepository {}
+
 class MockStorage extends Mock implements Storage {}
 
 void main() {
   late AllocatedAccountSyncManagerImpl repositoryImpl;
   late MockAllocatedAccountSyncRepository mockAllocatedAccountSyncRepository;
   late MockStorage mockStorage;
-
+  late MockUserInfoRepository mockUserInfoRepository;
+  late MockAllocatedAccountSyncDBSourceImpl
+      mockAllocatedAccountSyncDBSourceImpl;
   setUp(() {
     mockAllocatedAccountSyncRepository = MockAllocatedAccountSyncRepository();
+    mockUserInfoRepository = MockUserInfoRepository();
+    mockAllocatedAccountSyncDBSourceImpl =
+        MockAllocatedAccountSyncDBSourceImpl();
     mockStorage = MockStorage();
     repositoryImpl = AllocatedAccountSyncManagerImpl(
       accountSyncRepository: mockAllocatedAccountSyncRepository,
       storage: mockStorage,
+      userInfoRepository: mockUserInfoRepository,
+      allocatedAccountSyncDBSource: mockAllocatedAccountSyncDBSourceImpl,
     );
   });
 

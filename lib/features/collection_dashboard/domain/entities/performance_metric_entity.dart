@@ -8,13 +8,14 @@ class PerformanceMetricEntity {
 }
 
 enum PerformanceMetricType {
-  collectiveEfficiency,
-  currentDueEfficiency,
-  forwardFlow,
-  thirtyPlusSixMOB,
-  ageing1FF,
-  pnPaCountResolution,
-  nilOdToLiveCases,
-  collected,
-  bDBook,
+  collectionEfficiency,
+  cdEfficiency,
+  forwardFlowCases,
+  is30Plus6MOB,
+  ageing1FFPerf,
+  pnpaCount,
+  nilODToLivePercent,
+  totalAmountCollected,
+  bdBook,
+  undefined,
 }

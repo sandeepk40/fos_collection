@@ -1,21 +1,25 @@
+import "collection_summary_entity.dart";
+import "my_task_entity.dart";
 import "performance_metric_entity.dart";
 
 class HomeScreenEntity {
-  final List<PerformanceMetricEntity> performanceMetricList = [
-    PerformanceMetricEntity(
-        value: 80.150, type: PerformanceMetricType.collectiveEfficiency),
-    PerformanceMetricEntity(
-        value: 20.340, type: PerformanceMetricType.currentDueEfficiency),
-    PerformanceMetricEntity(
-        value: 40.660, type: PerformanceMetricType.forwardFlow),
-    PerformanceMetricEntity(
-        value: 80.5560, type: PerformanceMetricType.thirtyPlusSixMOB),
-    PerformanceMetricEntity(
-        value: 30.660, type: PerformanceMetricType.ageing1FF),
-    PerformanceMetricEntity(
-        value: 60.660, type: PerformanceMetricType.pnPaCountResolution),
-  ];
+  late String? xoxodayIncentive;
+  late String? xoxodayUrl;
+  late List<PerformanceMetricEntity> performanceMetricList;
+  late List<MyTaskEntity> myTasksList;
+  late List<CollectionSummaryEntity> myCollectionSummary;
 
-  HomeScreenEntity();
-
+  HomeScreenEntity({
+    String? xoxodayIncentive,
+    String? xoxodayUrl,
+    List<PerformanceMetricEntity>? performanceMetricList,
+    List<MyTaskEntity>? myTasksList,
+    List<CollectionSummaryEntity>? myCollectionSummary,
+  }) {
+    this.xoxodayIncentive = xoxodayIncentive ?? "";
+    this.xoxodayUrl = xoxodayUrl ?? "";
+    this.performanceMetricList = performanceMetricList ?? [];
+    this.myTasksList = myTasksList ?? [];
+    this.myCollectionSummary = myCollectionSummary ?? [];
+  }
 }

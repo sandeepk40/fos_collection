@@ -64,24 +64,26 @@ class HomePerformanceWidget extends StatelessWidget {
 
   String mapToSubTitle(BuildContext context, PerformanceMetricType type) {
     switch (type) {
-      case PerformanceMetricType.collectiveEfficiency:
+      case PerformanceMetricType.collectionEfficiency:
         return context.collectionCommonLocalization.collectEfficiency;
-      case PerformanceMetricType.currentDueEfficiency:
+      case PerformanceMetricType.cdEfficiency:
         return context.collectionCommonLocalization.cdEfficiency;
-      case PerformanceMetricType.forwardFlow:
+      case PerformanceMetricType.forwardFlowCases:
         return context.collectionCommonLocalization.forwardFlow;
-      case PerformanceMetricType.thirtyPlusSixMOB:
+      case PerformanceMetricType.is30Plus6MOB:
         return context.collectionCommonLocalization.thirtyPlusSixMOB;
-      case PerformanceMetricType.ageing1FF:
+      case PerformanceMetricType.ageing1FFPerf:
         return context.collectionCommonLocalization.ageing1FF;
-      case PerformanceMetricType.pnPaCountResolution:
+      case PerformanceMetricType.pnpaCount:
         return context.collectionCommonLocalization.pnPaCountResolution;
-      case PerformanceMetricType.nilOdToLiveCases:
+      case PerformanceMetricType.nilODToLivePercent:
         return context.collectionCommonLocalization.nilODToLiveCases;
-      case PerformanceMetricType.collected:
+      case PerformanceMetricType.totalAmountCollected:
         return context.collectionCommonLocalization.collected;
-      case PerformanceMetricType.bDBook:
+      case PerformanceMetricType.bdBook:
         return context.collectionCommonLocalization.bdBooked;
+      case PerformanceMetricType.undefined:
+       return "Undefined";
     }
   }
 }

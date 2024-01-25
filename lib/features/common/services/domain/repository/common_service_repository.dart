@@ -8,6 +8,6 @@ abstract class CommonServiceRepository {
     required String page,
     String? comments,
   });
-  
+
   Future<DBStatus> sendErrorApiDetails();
 }

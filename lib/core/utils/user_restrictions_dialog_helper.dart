@@ -4,7 +4,6 @@ import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
-import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:flutter/material.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:geolocator/geolocator.dart";
@@ -104,27 +103,11 @@ class UserRestrictionsDialogHelper {
                       fontSize: Constants.kSize14,
                       color: context.getColor(AppColor.primary_black))),
             ),
-            primaryButtonTitle: kOk,
+            primaryButtonTitle:
+                context.dispositionAndDepositionLocalization.okText,
             onPrimaryButtonClick: () {
               Navigator.pop(context);
             });
-      },
-      barrierDismissible: false,
-    );
-  }
-
-  static void showProgressDialog(
-    BuildContext context,
-    String message,
-  ) {
-    showDialog(
-      useRootNavigator: false,
-      context: context,
-      builder: (BuildContext context) {
-        return DialogBoxWidget(
-          image: AppAsset.circular_loader,
-          title: message,
-        );
       },
       barrierDismissible: false,
     );

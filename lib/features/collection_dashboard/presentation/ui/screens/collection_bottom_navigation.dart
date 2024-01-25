@@ -69,23 +69,20 @@ class _CollectionBottomNavigationViewState
           _currentPageNotifier.value = state.tabIndex;
           _tabController.animateTo(state.tabIndex);
         }
-        if (state.status == CollectionDashboardStatus.uploadLoading) {
-          UserRestrictionsDialogHelper.showProgressDialog(context, kLoading);
-        } else if (state.status == CollectionDashboardStatus.uploadFailure) {
+       else if (state.status == CollectionDashboardStatus.uploadFailure) {
           context.showSnackBarView(
               context.collectionCommonLocalization.failureText);
-        } else if (state.status == CollectionDashboardStatus.uploadSuccess) {
-          Navigator.pop(context);
+        }
+       else if (state.status == CollectionDashboardStatus.uploadSuccess) {
           UserRestrictionsDialogHelper.showPopupForMoreScreen(
-              context, kDebugSuccessTitle, kDebugSuccessSubTitle);
+              context, context.collectionCommonLocalization.debugSuccessTitle, context.collectionCommonLocalization.debugSuccessSubTitle);
         } else if (state.status ==
             CollectionDashboardStatus.uploadPartialSuccess) {
           context.showSnackBarView(
               context.collectionCommonLocalization.failureText);
         } else if (state.status == CollectionDashboardStatus.noLogToUpload) {
-          Navigator.pop(context);
           UserRestrictionsDialogHelper.showPopupForMoreScreen(
-              context, kNoLogFound, "");
+              context, context.collectionCommonLocalization.noLogFound, "");
         }
       },
       builder: (context, state) {
@@ -184,9 +181,11 @@ class _CollectionBottomNavigationViewState
                     );
                   }),
             ),
-            if (state.status == CollectionDashboardStatus.loading) ...[
+            if (state.status == CollectionDashboardStatus.loading||state.status == CollectionDashboardStatus.uploadLoading) ...[
               CustomLoadingIndicator()
             ]
+
+
           ],
         );
       },

@@ -77,10 +77,16 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
   }
 
   UserInfoEntity _fetchUserInfo(UserInfoData userData) {
-    UserRole userRole = UserRole.values
-        .firstWhere((element) => element.name == userData.userRole);
-    UserType userType = UserType.values
-        .firstWhere((element) => element.name == userData.verticalCode);
+    UserRole? userRole;
+    UserType? userType;
+    if(UserRole.values.any((element) => element.name == userData.userRole)){
+      userRole = UserRole.values
+          .firstWhere((element) => element.name == userData.userRole);
+    }
+    if(UserType.values.any((element) => element.name == userData.verticalCode)){
+      userType = UserType.values
+          .firstWhere((element) => element.name == userData.verticalCode);
+    }
     return UserInfoEntity(
         empCode: userData.empCode,
         name: userData.name,

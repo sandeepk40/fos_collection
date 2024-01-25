@@ -3,9 +3,7 @@ import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_colors.dart";
-import "package:dls/widgets/more_utilities/utilities_grid.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
-import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:dls/widgets/more_utilities/utilities_widget.dart";
@@ -265,12 +263,12 @@ class _CollectionBottomNavigationViewState
 
   UtilitiesWidget getBottomSheetWidget() {
     final List<IconData> utilitiesFirstPage = [
-      Icons.feed_outlined,
+      FOSIcons.do_insurance_icon,
       FOSIcons.support_agent_black,
       FOSIcons.content_paste_black,
-      Icons.feed_outlined,
+      FOSIcons.download_icon,
       FOSIcons.handshake_black,
-      Icons.link_outlined,
+      FOSIcons.link,
     ];
 
     final List<String> gridFirstTitleList = [

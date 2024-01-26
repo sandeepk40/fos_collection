@@ -37,7 +37,8 @@ class HpaSearchBloc extends Bloc<HpaSearchEvent, HpaSearchDataState> {
       HpaNumberSearchEvent event, Emitter<HpaSearchDataState> emit) async {
     event.allocatedAccountsReqEntity?.pageNumber = 1;
     event.allocatedAccountsReqEntity?.pageSize = kPageSize;
-    if(event.navigationFrom == NavigationFrom.paymentBottomTab){
+    if (event.navigationFrom == NavigationFrom.paymentBottomTab ||
+        event.navigationFrom == NavigationFrom.ptpMomBottomTab) {
       event.allocatedAccountsReqEntity?.globalSearch = true;
     }
     emit(HpaSearchDataState(hpaSearchStatus: HpaSearchStatus.loading));

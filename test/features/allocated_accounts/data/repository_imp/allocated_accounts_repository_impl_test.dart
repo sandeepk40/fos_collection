@@ -15,6 +15,8 @@ import "package:flutter_test/flutter_test.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
 
+import "../datasource/remote/local/allocated_accounts_db_datasource_test.dart";
+
 class MockAllocatedAccountApi extends Mock implements AllocatedAccountApi {
   MockAllocatedAccountApi(MockDio mockDio);
 }
@@ -33,15 +35,18 @@ void main() {
   late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
   late MockAllocatedAccountsDbDataSource mockAllocatedAccountsDbDataSource;
   late MockDio mockDio;
+  late MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource;
 
   setUp(() => {
         mockDio = MockDio(),
         mockAllocatedAccountApi = MockAllocatedAccountApi(mockDio),
         mockNetworkConnectivityInfo = MockNetworkConnectivityInfo(),
         mockAllocatedAccountsDbDataSource = MockAllocatedAccountsDbDataSource(),
+        mockAllocatedAccountSyncDBSource = MockAllocatedAccountSyncDBSource(),
         allocatedAccountsRepositoryImpl = AllocatedAccountsRepositoryImpl(
             networkInfo: mockNetworkConnectivityInfo,
             accountListingDbDataSource: mockAllocatedAccountsDbDataSource,
+            dbSource: mockAllocatedAccountSyncDBSource,
             allocatedAccountApi: mockAllocatedAccountApi)
       });
 

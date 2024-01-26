@@ -43,7 +43,7 @@ enum PTPMoMFields {
   none
 }
 
-enum DepositionChipFilterType { cash, dD, cheque }
+enum DepositionChipFilterType { cash, dD, cheque,receiptsWithError}
 
 enum ViewPayInSlipType {
   all,

@@ -11,7 +11,6 @@ void main() {
   setUp(
     () => {builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 1)},
   );
-
   testGoldens(
     "Deposition Card widget Test",
     (tester) async {
@@ -20,7 +19,7 @@ void main() {
             "Deposition Card",
             DepositionCardWidget(
               receiptDataEntity: ReceiptDataEntity(
-                  receiptDate: "19 Jun 2023",
+                  receiptDate: "2023-06-19",
                   receiptAmount: 10000,
                   customerName: "Sharad Dusane",
                   hpaNo: "6564050",

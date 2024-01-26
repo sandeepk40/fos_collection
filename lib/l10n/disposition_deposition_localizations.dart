@@ -780,6 +780,36 @@ abstract class DispositionAndDepositionLocalizations {
   /// In en, this message translates to:
   /// **'Payment receipt generated and MOM recorded successfully'**
   String get paymentReceiptGeneratedAndMOMRecordedSuccessfully;
+
+  /// No description provided for @cashText.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get cashText;
+
+  /// No description provided for @ddText.
+  ///
+  /// In en, this message translates to:
+  /// **'DD'**
+  String get ddText;
+
+  /// No description provided for @chequeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheque'**
+  String get chequeText;
+
+  /// No description provided for @receiptsWithErrorText.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipts with error'**
+  String get receiptsWithErrorText;
+
+  /// No description provided for @reportedOnText.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported on'**
+  String get reportedOnText;
 }
 
 class _DispositionAndDepositionLocalizationsDelegate extends LocalizationsDelegate<DispositionAndDepositionLocalizations> {

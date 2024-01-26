@@ -1,13 +1,15 @@
 import "package:equatable/equatable.dart";
 
 import "../../../../../core/collection_enums.dart";
+import "../../../../../core/constants/app_strings.dart";
 
 class UnBatchedPaymentEntity extends Equatable {
-  UnBatchedPaymentEntity(
-      {this.cashListDetails,
-      this.dDListDetails,
-      this.chequeListDetails,
-      this.selectedFilterType});
+  UnBatchedPaymentEntity({
+    this.cashListDetails,
+    this.dDListDetails,
+    this.chequeListDetails,
+    this.selectedFilterType,
+  });
   final UnBatchedPaymentTypeEntity? cashListDetails;
   final UnBatchedPaymentTypeEntity? dDListDetails;
   final UnBatchedPaymentTypeEntity? chequeListDetails;
@@ -26,8 +28,12 @@ class UnBatchedPaymentEntity extends Equatable {
   }
 
   @override
-  List<Object?> get props =>
-      [cashListDetails, dDListDetails, chequeListDetails, selectedFilterType];
+  List<Object?> get props => [
+        cashListDetails,
+        dDListDetails,
+        chequeListDetails,
+        selectedFilterType,
+      ];
 
   UnBatchedPaymentTypeEntity? getUnBatchedPaymentTypeEntityByType(
       DepositionChipFilterType type) {
@@ -38,7 +44,35 @@ class UnBatchedPaymentEntity extends Equatable {
         return dDListDetails;
       case DepositionChipFilterType.cheque:
         return chequeListDetails;
+      case DepositionChipFilterType.receiptsWithError:
+        Map<String, List<ReceiptDataEntity>>? receiptsWithError = {};
+        if (_getReceiptsWithErrorSortedList(cashListDetails?.paymentTypeList)
+            .isNotEmpty) {
+          receiptsWithError[kCash] =
+              _getReceiptsWithErrorSortedList(cashListDetails?.paymentTypeList);
+        }
+        if (_getReceiptsWithErrorSortedList(dDListDetails?.paymentTypeList)
+            .isNotEmpty) {
+          receiptsWithError[kDD] =
+              _getReceiptsWithErrorSortedList(dDListDetails?.paymentTypeList);
+        }
+        if (_getReceiptsWithErrorSortedList(chequeListDetails?.paymentTypeList)
+            .isNotEmpty) {
+          receiptsWithError[kCheque] = _getReceiptsWithErrorSortedList(
+              chequeListDetails?.paymentTypeList);
+        }
+        return UnBatchedPaymentTypeEntity(receiptsWithError: receiptsWithError);
     }
+  }
+
+  List<ReceiptDataEntity> _getReceiptsWithErrorSortedList(
+      List<ReceiptDataEntity>? receiptDataList) {
+    List<ReceiptDataEntity>? sortedList = receiptDataList
+        ?.where((element) => (element.hasError ?? false))
+        .toList();
+    sortedList?.sort((a, b) => DateTime.parse(a.errorReportedDate ?? "")
+        .compareTo(DateTime.parse(b.errorReportedDate ?? "")));
+    return sortedList ?? [];
   }
 }
 
@@ -50,7 +84,9 @@ class ReceiptDataEntity extends Equatable {
       this.receiptDate,
       this.customerName,
       this.receiptAmount,
-      this.accountType});
+      this.accountType,
+      this.errorReportedDate,
+      this.hasError});
   final String? receiptNo;
   final String? hpaNo;
   final double? receiptAmount;
@@ -58,6 +94,9 @@ class ReceiptDataEntity extends Equatable {
   final String? customerName;
   final String? branch;
   final String? accountType;
+  final String? errorReportedDate;
+  final bool? hasError;
+
   @override
   List<Object?> get props => [
         receiptNo,
@@ -72,11 +111,15 @@ class ReceiptDataEntity extends Equatable {
 
 class UnBatchedPaymentTypeEntity extends Equatable {
   final List<ReceiptDataEntity>? paymentTypeList;
+  final Map<String, List<ReceiptDataEntity>>? receiptsWithError;
   final double? totalAmount;
   final int? totalReceipts;
 
   UnBatchedPaymentTypeEntity(
-      {this.paymentTypeList, this.totalAmount, this.totalReceipts});
+      {this.paymentTypeList,
+      this.totalAmount,
+      this.totalReceipts,
+      this.receiptsWithError});
 
   @override
   List<Object?> get props => [paymentTypeList, totalAmount, totalAmount];

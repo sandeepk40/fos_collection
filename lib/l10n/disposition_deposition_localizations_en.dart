@@ -348,4 +348,19 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
 
   @override
   String get paymentReceiptGeneratedAndMOMRecordedSuccessfully => 'Payment receipt generated and MOM recorded successfully';
+
+  @override
+  String get cashText => 'Cash';
+
+  @override
+  String get ddText => 'DD';
+
+  @override
+  String get chequeText => 'Cheque';
+
+  @override
+  String get receiptsWithErrorText => 'Receipts with error';
+
+  @override
+  String get reportedOnText => 'Reported on';
 }

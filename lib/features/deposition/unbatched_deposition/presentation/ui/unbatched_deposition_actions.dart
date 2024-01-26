@@ -1,7 +1,11 @@
 import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
 
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/app_route.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
+import "../../../view_pay_in_slip/presentation/bloc/view_pay_in_slip_bloc.dart";
+import "../../../view_pay_in_slip/presentation/ui/view_pay_in_slip_screen.dart";
 
 class UnbatchedDepositionActions {
   UnbatchedDepositionActions();
@@ -11,5 +15,38 @@ class UnbatchedDepositionActions {
         ?.push(MaterialPageRoute(builder: (context) {
       return RaiseATicketScreen();
     }));
+  }
+
+  Future<void> onViewPISKebabMenuTap() async {
+    collectionGlobalNavigatorKey.currentState?.push(
+      MaterialPageRoute(
+        settings:
+        RouteSettings(name: AppRouteNames.viewPayInSlip),
+        builder: (context) {
+          return BlocProvider(
+            create: (context) =>
+            ViewPayInSlipBloc()..add(GetViewPaySlipEvent()),
+            child: ViewPayInSlipScreen(),
+          );
+        },
+      ),
+    );
+  }
+
+  Future<void>viewPISButtonClick(BuildContext context) async {
+    Navigator.pop(context);
+    collectionGlobalNavigatorKey.currentState?.push(
+      MaterialPageRoute(
+        settings:
+        RouteSettings(name: AppRouteNames.viewPayInSlip),
+        builder: (context) {
+          return BlocProvider(
+            create: (context) => ViewPayInSlipBloc()
+              ..add(GetViewPaySlipEvent()),
+            child: ViewPayInSlipScreen(),
+          );
+        },
+      ),
+    );
   }
 }

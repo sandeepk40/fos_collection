@@ -10,13 +10,12 @@ abstract class AccountDetailsEvent extends Equatable {
 
 class GetAccountDetailsEvent extends AccountDetailsEvent {
   final AccountDetailsRequestModel accountDetailsRequestModel;
-  const GetAccountDetailsEvent({required this.accountDetailsRequestModel});
-}
-
-class GetInitialAccountDetailsEvent extends AccountDetailsEvent {
-  final List<ContactNumberEntity> listContactNumbers;
-  final String customerEmail;
-  const GetInitialAccountDetailsEvent({required this.listContactNumbers,required this.customerEmail});
+  final List<ContactNumberEntity>? listContactNumbers;
+  final String? customerEmail;
+  const GetAccountDetailsEvent(
+      {required this.accountDetailsRequestModel,
+      this.listContactNumbers,
+      this.customerEmail});
 }
 
 class DecideOnlineCall extends AccountDetailsEvent {

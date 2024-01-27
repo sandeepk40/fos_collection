@@ -348,4 +348,13 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
 
   @override
   String get paymentReceiptGeneratedAndMOMRecordedSuccessfully => 'Payment receipt generated and MOM recorded successfully';
+
+  @override
+  String get rejectedPISErrorTitle => 'Please resolve rejected receipts to proceed';
+
+  @override
+  String get rejectedPISErrorMessage => 'Fresh deposition is not allowed until you rectify the rejected Pay-in slips.';
+
+  @override
+  String get rectifyNow => 'Rectify Now';
 }

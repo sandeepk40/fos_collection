@@ -4,6 +4,7 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
+import "package:dls/widgets/chips/applications_chip_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/collection_enums.dart";
@@ -24,7 +25,8 @@ import "../bloc/view_pay_in_slip_bloc.dart";
 import "components/view_pay_in_slip_card_widget.dart";
 
 class ViewPayInSlipScreen extends StatelessWidget {
-  const ViewPayInSlipScreen({
+  ViewPayInSlipType? selectedFilter;
+  ViewPayInSlipScreen({
     super.key,
   });
 
@@ -79,70 +81,79 @@ class ViewPayInSlipScreen extends StatelessWidget {
               key: ViewPayInSlipWidgetKeys.loadingIndicator,
             );
           } else if (state is ViewPayInSlipLoadedState) {
-            if (state.viewPayInSlips.isNotEmpty) {
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding: EdgeInsets.only(
-                        top: Constants.kPadding20,
-                        left: Constants.kPadding10,
-                        bottom: Constants.kPadding10),
-                    child: CustomChipFilterListWidget(
-                      key: ViewPayInSlipWidgetKeys.chipFilter,
-                      onChipSelectionCallback: (val) {
-                        BlocProvider.of<ViewPayInSlipBloc>(context).add(
-                          OnTapFliterViewPaySlipTypeEvent(
-                            CommonUtils.getViewPayInSlipType(val),
-                          ),
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: EdgeInsets.only(
+                      top: Constants.kPadding20,
+                      left: Constants.kPadding10,
+                      bottom: Constants.kPadding10),
+                  child: ApplicationChipWidget<ViewPayInSlipType>(
+                    title: "Chips",
+                    isMandatory: false,
+                    spacing: Constants.kPadding8,
+                    options: ViewPayInSlipType.values,
+                    chipLabelBuilder: (ViewPayInSlipType option) {
+                      final count = state.pisTypeCount[option];
+                      return "${option.text.capitalize()}${count == 0 ? "" : " ($count)"}";
+                    },
+                    chipSuperScriptBuilder: (ViewPayInSlipType option) => null,
+                    defaultSelection: selectedFilter ?? ViewPayInSlipType.all,
+                    onChipSelection: (ViewPayInSlipType? val) {
+                      selectedFilter = val;
+                      BlocProvider.of<ViewPayInSlipBloc>(context).add(
+                        OnTapFliterViewPaySlipTypeEvent(
+                            val ?? ViewPayInSlipType.all),
+                      );
+                    },
+                  ),
+                ),
+                if (state.viewPayInSlips.isNotEmpty)
+                  Expanded(
+                    flex: 9,
+                    child: ListView.builder(
+                      key: ViewPayInSlipWidgetKeys.listview,
+                      itemCount: state.viewPayInSlips.length,
+                      itemBuilder: (BuildContext context, int index) {
+                        return ViewPayInSlipCardWidget(
+                          viewPayInSlipEntity: state.viewPayInSlips[index],
+                          onTapCard: () {
+                            collectionGlobalNavigatorKey.currentState?.push(
+                              MaterialPageRoute(
+                                builder: (context) {
+                                  return BlocProvider(
+                                    create: (context) => PISDetailsBloc()
+                                      ..add(
+                                        GetPISDetailsEvent(
+                                          pisDetailsRequestModel:
+                                              PISDetailsRequestModel(
+                                                  payInSlipNo: state
+                                                      .viewPayInSlips[index]
+                                                      .payInSlipNo),
+                                        ),
+                                      ),
+                                    child: PISDetailsScreen(
+                                        viewPayInSlipEntity:
+                                            state.viewPayInSlips[index],
+                                        isHaveRejectedPIS: (state.pisTypeCount[
+                                                    ViewPayInSlipType
+                                                        .rejected] ??
+                                                0) >
+                                            0),
+                                  );
+                                },
+                              ),
+                            );
+                          },
                         );
                       },
-                      defaultSelection: ViewPayInSlipType.all.text,
-                      chipFilterOption: ViewPayInSlipType.values
-                          .map((e) => e.name.capitalize())
-                          // "${e.name.capitalize()} (${state.viewPayInSlips.where((element) => e == ViewPayInSlipType.all ? true : element.statusType == e).toList().length})")
-                          .toList(),
                     ),
-                  ),
-                  Expanded(
-                      flex: 9,
-                      child: ListView.builder(
-                        key: ViewPayInSlipWidgetKeys.listview,
-                        itemCount: state.viewPayInSlips.length,
-                        itemBuilder: (BuildContext context, int index) {
-                          return ViewPayInSlipCardWidget(
-                            viewPayInSlipEntity: state.viewPayInSlips[index],
-                            onTapCard: () {
-                              collectionGlobalNavigatorKey.currentState?.push(
-                                MaterialPageRoute(
-                                  builder: (context) {
-                                    return BlocProvider(
-                                      create: (context) => PISDetailsBloc()
-                                        ..add(
-                                          GetPISDetailsEvent(
-                                            pisDetailsRequestModel:
-                                                PISDetailsRequestModel(
-                                                    payInSlipNo: state
-                                                        .viewPayInSlips[index]
-                                                        .payInSlipNo),
-                                          ),
-                                        ),
-                                      child: PISDetailsScreen(
-                                          viewPayInSlipEntity:
-                                              state.viewPayInSlips[index]),
-                                    );
-                                  },
-                                ),
-                              );
-                            },
-                          );
-                        },
-                      ))
-                ],
-              );
-            } else {
-              return NoDataFoundWidget();
-            }
+                  )
+                else
+                  NoDataFoundWidget(),
+              ],
+            );
           } else {
             return NoDataFoundWidget();
           }

@@ -1,23 +1,23 @@
-import 'dart:async';
+import "dart:async";
 
-import 'package:bloc/bloc.dart';
-import 'package:equatable/equatable.dart';
+import "package:bloc/bloc.dart";
+import "package:equatable/equatable.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/utils/network_helper.dart";
-import "../../../../../network/network_service.dart";
 import "../../data/datasource/remote/view_pay_in_slip_api.dart";
 import "../../data/repository_imp/view_pay_in_slip_repository_impl.dart";
 import "../../domain/entities/view_pay_in_slip_entity.dart";
 import "../../domain/repositories/view_pay_in_slip_repository.dart";
 
-part 'view_pay_in_slip_event.dart';
-part 'view_pay_in_slip_state.dart';
+part "view_pay_in_slip_event.dart";
+part "view_pay_in_slip_state.dart";
 
 class ViewPayInSlipBloc extends Bloc<ViewPayInSlipEvent, ViewPayInSlipState> {
   late ViewPayInSlipRepository viewPayInSlipRepository;
   List<ViewPayInSlipEntity> listViewPayInSlips = [];
+  final Map<ViewPayInSlipType, int> _pisTypeCount = {};
 
   ViewPayInSlipBloc([ViewPayInSlipRepository? viewPayInSlipRepo])
       : super(ViewPayInSlipInitialState()) {
@@ -39,9 +39,16 @@ class ViewPayInSlipBloc extends Bloc<ViewPayInSlipEvent, ViewPayInSlipState> {
         await viewPayInSlipRepository.fetchViewPayInSlips();
     if (result is Success<ViewPayInSlipDataEntity>) {
       listViewPayInSlips.addAll(result.data.viewPayInSlips);
-      emit(ViewPayInSlipLoadedState(listViewPayInSlips));
+      for (var pisType in ViewPayInSlipType.values) {
+        _pisTypeCount[pisType] = (pisType == ViewPayInSlipType.all
+                ? listViewPayInSlips
+                : listViewPayInSlips
+                    .where((e) => e.statusType == pisType)
+                    .toList())
+            .length;
+      }
+      emit(ViewPayInSlipLoadedState(listViewPayInSlips, _pisTypeCount));
     } else if (result is Fail) {
-      //TODO Handle exceptions
       emit(ViewPayInSlipFailedState((result as Fail).errorMessage ?? ""));
     }
   }
@@ -57,6 +64,7 @@ class ViewPayInSlipBloc extends Bloc<ViewPayInSlipEvent, ViewPayInSlipState> {
                 .where(
                     (element) => element.statusType == event.viewPayInSlipType)
                 .toList(),
+        _pisTypeCount,
       ),
     );
   }

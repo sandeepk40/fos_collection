@@ -1,4 +1,4 @@
-part of 'view_pay_in_slip_bloc.dart';
+part of "view_pay_in_slip_bloc.dart";
 
 abstract class ViewPayInSlipState extends Equatable {
   const ViewPayInSlipState();
@@ -11,12 +11,14 @@ class ViewPayInSlipInitialState extends ViewPayInSlipState {
 
 class ViewPayInSlipLoadedState extends ViewPayInSlipState {
   @override
-  ViewPayInSlipLoadedState(this.viewPayInSlips);
+  ViewPayInSlipLoadedState(this.viewPayInSlips, this.pisTypeCount);
 
   final List<ViewPayInSlipEntity> viewPayInSlips;
+  final Map<ViewPayInSlipType, int> pisTypeCount;
 
   // TODO: implement props
-  List<Object?> get props => [viewPayInSlips];
+  @override
+  List<Object?> get props => [viewPayInSlips, pisTypeCount];
 }
 
 class ViewPayInSlipFailedState extends ViewPayInSlipState {

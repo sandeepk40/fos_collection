@@ -26,9 +26,11 @@ import "pis_details_actions.dart";
 
 class PISDetailsScreen extends StatelessWidget {
   final ViewPayInSlipEntity viewPayInSlipEntity;
+  late bool isHaveRejectedPIS = false;
   PISDetailsScreen({
     super.key,
     required this.viewPayInSlipEntity,
+    required this.isHaveRejectedPIS,
     PISDetailsActions? actions,
   }) : super() {
     pisDetailsActions = actions ?? PISDetailsActions();
@@ -62,7 +64,8 @@ class PISDetailsScreen extends StatelessWidget {
       body: BlocConsumer<PISDetailsBloc, PISDetailsState>(
         listener: (context, state) {
           if (state.pisDetailsState == PISDetailsStatus.failure) {
-            context.showSnackBarView(state.errorMessage ??  context.collectionCommonLocalization.failureText);
+            context.showSnackBarView(state.errorMessage ??
+                context.collectionCommonLocalization.failureText);
           }
         },
         buildWhen: (preState, currentState) {
@@ -102,7 +105,8 @@ class PISDetailsScreen extends StatelessWidget {
                         const SizedBox(height: Constants.kSize4),
                         Row(
                           children: [
-                            Text("${context.dispositionAndDepositionLocalization.statusText}: ",
+                            Text(
+                                "${context.dispositionAndDepositionLocalization.statusText}: ",
                                 style: Theme.of(context).textTheme.titleSmall),
                             Text(
                               "${state.pisDetailsEntity?.status?.capitalizeWithLowercase()}",
@@ -123,7 +127,8 @@ class PISDetailsScreen extends StatelessWidget {
                         const SizedBox(height: Constants.kSize4),
                         Row(
                           children: [
-                            Text("${context.dispositionAndDepositionLocalization.totalAmountText}: ",
+                            Text(
+                                "${context.dispositionAndDepositionLocalization.totalAmountText}: ",
                                 style: Theme.of(context).textTheme.titleSmall),
                             Text(
                                 "${CommonUtils.formatAmountWithCommas(state.pisDetailsEntity?.totalAmount ?? 0)}",
@@ -133,7 +138,8 @@ class PISDetailsScreen extends StatelessWidget {
                         const SizedBox(height: Constants.kSize4),
                         Row(
                           children: [
-                            Text("${context.collectionCommonLocalization.modeText}: ",
+                            Text(
+                                "${context.collectionCommonLocalization.modeText}: ",
                                 style: Theme.of(context).textTheme.titleSmall),
                             Text("${state.pisDetailsEntity?.paymentMode}",
                                 style: Theme.of(context).textTheme.titleSmall),
@@ -147,7 +153,8 @@ class PISDetailsScreen extends StatelessWidget {
                         if (state.pisDetailsEntity?.status?.toLowerCase() !=
                             ViewPayInSlipType.created.name.toLowerCase()) ...[
                           Text(
-                             context.dispositionAndDepositionLocalization.placeOfDepositText,
+                            context.dispositionAndDepositionLocalization
+                                .placeOfDepositText,
                             style: Theme.of(context).textTheme.displayMedium,
                           ),
                           const SizedBox(height: Constants.kSize4),
@@ -182,7 +189,9 @@ class PISDetailsScreen extends StatelessWidget {
                                     child: Row(children: [
                                       RichText(
                                         text: TextSpan(
-                                          text: context.dispositionAndDepositionLocalization.acknowledgementSlipText,
+                                          text: context
+                                              .dispositionAndDepositionLocalization
+                                              .acknowledgementSlipText,
                                           style: Theme.of(context)
                                               .textTheme
                                               .labelMedium
@@ -255,6 +264,22 @@ class PISDetailsScreen extends StatelessWidget {
                                   ),
                                 ],
                               )),
+                          if (state.pisDetailsEntity?.status?.toLowerCase() ==
+                              ViewPayInSlipType.rejected.name) ...[
+                            const SizedBox(height: Constants.kSize20),
+                            Text(
+                              context.dispositionAndDepositionLocalization
+                                  .reasonText,
+                              style: Theme.of(context).textTheme.displayMedium,
+                            ),
+                            const SizedBox(height: Constants.kSize4),
+                            Text(
+                              "${viewPayInSlipEntity.reason ?? ""}",
+                              // TODO: Add reason property in PIS Details Entity
+                              // "${state.pisDetailsEntity?.reason ?? ""}",
+                              style: Theme.of(context).textTheme.bodyMedium,
+                            ),
+                          ],
                           Padding(
                             padding: const EdgeInsets.symmetric(
                                 vertical: Constants.kSize8),
@@ -293,11 +318,12 @@ class PISDetailsScreen extends StatelessWidget {
                   if (state.pisDetailsEntity?.status?.toLowerCase() ==
                       ViewPayInSlipType.created.name.toLowerCase())
                     FilledButtonWidget(
-                      title: context.dispositionAndDepositionLocalization.depositPayInSlipText,
+                      title: context.dispositionAndDepositionLocalization
+                          .depositPayInSlipText,
                       width: Constants.kSize150,
                       onButtonPress: () {
                         pisDetailsActions?.onDepositPayInSlipTap(
-                            context, state);
+                            context, state, isHaveRejectedPIS);
                       },
                     ),
                 ],

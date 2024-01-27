@@ -1,17 +1,13 @@
+import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/widgets/chips/applications_chip_widget.dart";
-import "package:flutter/cupertino.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/constants/allocated_accounts_widget_keys.dart";
-import "package:fos_collection/core/extensions/enum_extensions.dart";
 import "package:fos_collection/features/deposition/view_pay_in_slip/data/repository_imp/view_pay_in_slip_repository_impl.dart";
-import "package:fos_collection/features/deposition/view_pay_in_slip/domain/entities/view_pay_in_slip_entity.dart";
 import "package:fos_collection/features/deposition/view_pay_in_slip/presentation/bloc/view_pay_in_slip_bloc.dart";
 import "package:fos_collection/features/deposition/view_pay_in_slip/presentation/ui/view_pay_in_slip_screen.dart";
-import "package:mocktail/mocktail.dart" as mocktail;
-import "package:bloc_test/bloc_test.dart" as bloc_test;
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
 
@@ -29,7 +25,7 @@ class MockNetworkConnectivityInfo extends Mock
 void main() {
   late ViewPayInSlipRepositoryImpl viewPayInSlipRepositoryImpl;
   late MockViewPayInSlipSuccessApi mockViewPayInSlipSuccessApi;
-  // late MockBankBranchDepositionFailureApi mockBankBranchDepositionFailureApi;
+  late MockViewPayInSlipFailureApi mockViewPayInSlipFailureApi;
   late MockNavigatorObserver mockNavigatorObserver;
   late MockBankBranchDepositionActions mockActions;
 
@@ -37,8 +33,8 @@ void main() {
     TestWidgetsFlutterBinding.ensureInitialized();
     registerFallbackValue(FakeRoute());
     WidgetsFlutterBinding.ensureInitialized();
-    // mockActions = MockBankBranchDepositionActions();
     mockViewPayInSlipSuccessApi = MockViewPayInSlipSuccessApi();
+    mockViewPayInSlipFailureApi = MockViewPayInSlipFailureApi();
     mockActions = MockBankBranchDepositionActions();
   });
 
@@ -74,6 +70,102 @@ void main() {
     final backButton = find.byKey(BankBranchDepositionWidgetKeys.backButton);
     await tester.tap(backButton, warnIfMissed: false);
     await tester.pumpAndSettle();
-    // verify(() => mockNavigatorObserver.didPop(any(), any()));
+    verify(() => mockNavigatorObserver.didPop(any(), any()));
+  });
+
+  testWidgets("ViewPayInSlip Screen - Initial Setup with Help Desk Tap",
+      (WidgetTester tester) async {
+    viewPayInSlipRepositoryImpl = ViewPayInSlipRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      viewPayInSlipApi: mockViewPayInSlipSuccessApi,
+    );
+
+    ViewPayInSlipBloc viewPayInSlipBloc =
+        ViewPayInSlipBloc(viewPayInSlipRepositoryImpl);
+    mockNavigatorObserver = MockNavigatorObserver();
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: mockNavigatorObserver,
+      childWidget: BlocProvider<ViewPayInSlipBloc>(
+        create: (_) => viewPayInSlipBloc..add(GetViewPaySlipEvent()),
+        child: ViewPayInSlipScreen(actions: mockActions),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pump();
+
+    // Click on kebabMenu
+    await tester.tap(find.byIcon(FOSIcons.kebab_menu));
+    await tester.pumpAndSettle();
+
+    // Click on Helpdesk
+    final helpDeskMenu = find.text("Helpdesk").first;
+    await tester.tap(helpDeskMenu);
+    await tester.pumpAndSettle();
+    verify(() => mockNavigatorObserver.didPush(raiseATicketScreen, any()));
+    expect(find.byType(Container), findsOneWidget);
+  });
+
+  testWidgets("ViewPayInSlip Screen - Chip Filter Tap",
+      (WidgetTester tester) async {
+    viewPayInSlipRepositoryImpl = ViewPayInSlipRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      viewPayInSlipApi: mockViewPayInSlipSuccessApi,
+    );
+
+    ViewPayInSlipBloc viewPayInSlipBloc =
+        ViewPayInSlipBloc(viewPayInSlipRepositoryImpl);
+    mockNavigatorObserver = MockNavigatorObserver();
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: mockNavigatorObserver,
+      childWidget: BlocProvider<ViewPayInSlipBloc>(
+        create: (_) => viewPayInSlipBloc..add(GetViewPaySlipEvent()),
+        child: ViewPayInSlipScreen(actions: mockActions),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pump();
+
+    // Check for choice chip widget inside ApplicationChipWidget
+    final chipFilterOptions = find.byType(ChoiceChip, skipOffstage: false);
+    expect(chipFilterOptions, findsWidgets);
+
+    // Tap on Created chip filter option
+    await tester.tap(chipFilterOptions.at(1));
+    await tester.pumpAndSettle();
+
+    // Tap on Completed chip filter option
+    await tester.tap(chipFilterOptions.last);
+    await tester.pumpAndSettle();
+
+    // Tap on All chip filter option
+    await tester.tap(chipFilterOptions.last);
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets("ViewPayInSlip Screen - With failure response",
+      (WidgetTester tester) async {
+    viewPayInSlipRepositoryImpl = ViewPayInSlipRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      viewPayInSlipApi: mockViewPayInSlipFailureApi,
+    );
+
+    ViewPayInSlipBloc viewPayInSlipBloc =
+        ViewPayInSlipBloc(viewPayInSlipRepositoryImpl);
+    mockNavigatorObserver = MockNavigatorObserver();
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: mockNavigatorObserver,
+      childWidget: BlocProvider<ViewPayInSlipBloc>(
+        create: (_) => viewPayInSlipBloc..add(GetViewPaySlipEvent()),
+        child: ViewPayInSlipScreen(actions: mockActions),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pump();
   });
 }

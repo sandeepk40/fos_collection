@@ -37,14 +37,6 @@ final viewPayInListSuccessResponse = json.decode('''{
         "reason": "Pay-in slip & bank acknowledgement slip amount mismatch"
       },
       {
-        "payInSlipNo": "76738889423937877",
-        "status": "COMPLETED",
-        "totalAmount": 88000,
-        "pisCreationDate": "10 September 2023",
-        "placeOfDeposit": "KOTAK - CA - 002323223",
-        "reason": ""
-      },
-      {
         "payInSlipNo": "76738889423938654",
         "status": "PENDING",
         "totalAmount": 99000,
@@ -57,11 +49,34 @@ final viewPayInListSuccessResponse = json.decode('''{
   }
 }''');
 
+final viewPayInListFailureResponse =
+    json.decode('{"status": "failure", "data":[]}');
+
+/*
+ {
+        "payInSlipNo": "76738889423937877",
+        "status": "COMPLETED",
+        "totalAmount": 88000,
+        "pisCreationDate": "10 September 2023",
+        "placeOfDeposit": "KOTAK - CA - 002323223",
+        "reason": ""
+      },
+ */
+
 class MockViewPayInSlipSuccessApi extends Mock implements ViewPayInSlipApi {
   @override
   Future<ViewPayInSlipRespModel> fetchViewPayInSlips() {
     // TODO: implement fetchViewPayInSlips
     final value = ViewPayInSlipRespModel.fromJson(viewPayInListSuccessResponse);
+    return Future.value(value);
+  }
+}
+
+class MockViewPayInSlipFailureApi extends Mock implements ViewPayInSlipApi {
+  @override
+  Future<ViewPayInSlipRespModel> fetchViewPayInSlips() {
+    // TODO: implement fetchViewPayInSlips
+    final value = ViewPayInSlipRespModel.fromJson(viewPayInListFailureResponse);
     return Future.value(value);
   }
 }

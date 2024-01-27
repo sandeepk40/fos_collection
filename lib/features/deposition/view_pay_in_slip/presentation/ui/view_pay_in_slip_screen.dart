@@ -7,6 +7,7 @@ import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:dls/widgets/chips/applications_chip_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:fos_collection/features/deposition/view_pay_in_slip/presentation/ui/view_pay_in_slip_actions.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
@@ -26,9 +27,14 @@ import "components/view_pay_in_slip_card_widget.dart";
 
 class ViewPayInSlipScreen extends StatelessWidget {
   ViewPayInSlipType? selectedFilter;
+  ViewPayInSlipActions? viewPayInSlipActions;
+
   ViewPayInSlipScreen({
-    super.key,
-  });
+    Key? key,
+    ViewPayInSlipActions? actions,
+  }) : super(key: key) {
+    viewPayInSlipActions = actions ?? ViewPayInSlipActions();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -49,13 +55,11 @@ class ViewPayInSlipScreen extends StatelessWidget {
                 context.collectionCommonLocalization.helpdeskText,
               ],
               onItemSelected: (value) {
-                collectionGlobalNavigatorKey.currentState
-                    ?.push(MaterialPageRoute(builder: (context) {
-                  return RaiseATicketScreen();
-                }));
+                viewPayInSlipActions?.onHelpDeskKebabMenuTap();
               })
         ],
         leadingIcon: IconButton(
+          key: BankBranchDepositionWidgetKeys.backButton,
           icon: Icon(
             FOSIcons.back_icon,
             size: Constants.kSize16,
@@ -63,7 +67,7 @@ class ViewPayInSlipScreen extends StatelessWidget {
             semanticLabel: "backButton",
           ),
           onPressed: () {
-            Navigator.pop(context);
+            viewPayInSlipActions?.onBackButtonTap();
           },
         ),
       ),

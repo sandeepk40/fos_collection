@@ -175,6 +175,4 @@ class MockSystemStatusManagerNoData extends Mock
     // TODO: implement requestAllRestrictions
     return Future.value();
   }
-
-
 }

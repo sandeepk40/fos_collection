@@ -164,6 +164,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             accountType: account.accountType,
             isIndividual: account.isIndividual,
             entityName: account.entityName,
+            superVisorVisitStatus: account.superVisorVisitStatus,
             contactNumberList: account.contactNumberDBList
                 .map(
                   (e) => ContactNumberEntity(
@@ -262,10 +263,12 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
   Future<bool> updateAllocatedAccounts(
       {required String hpaNumber,
       int? contactNumberId,
-      bool? invalidContactNumberStatus}) async {
+      bool? invalidContactNumberStatus,
+      String? superVisorVisitStatus}) async {
     return _dbSource.updateAllocatedAccounts(
         hpaNumber: hpaNumber,
         contactNumberId: contactNumberId,
-        invalidContactNumberStatus: invalidContactNumberStatus);
+        invalidContactNumberStatus: invalidContactNumberStatus,
+        superVisorVisitStatus: superVisorVisitStatus);
   }
 }

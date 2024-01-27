@@ -705,6 +705,9 @@ void main() {
           selectDispositionEntity;
       setFormData();
       setDialogData(status: success);
+      when(() => mockAllocatedAccountsRepository.updateAllocatedAccounts(
+              hpaNumber: "", superVisorVisitStatus: kSuperVisorStatusHide))
+          .thenAnswer((_) => Future.value());
       when(() => mockRecordPtpMomRepository.recordPtpMom(
               recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
           .thenAnswer((_) => Future.value(
@@ -739,6 +742,9 @@ void main() {
           selectDispositionEntity;
       setFormData();
       setDialogData(status: success);
+      when(() => mockAllocatedAccountsRepository.updateAllocatedAccounts(
+              hpaNumber: "", superVisorVisitStatus: kSuperVisorStatusHide))
+          .thenAnswer((_) => Future.value());
       when(() => mockRecordPtpMomRepository.recordPtpMom(
               recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
           .thenAnswer((_) => Future.value(
@@ -772,6 +778,9 @@ void main() {
           selectDispositionEntity;
       setFormData();
       setDialogData(status: success);
+      when(() => mockAllocatedAccountsRepository.updateAllocatedAccounts(
+              hpaNumber: "", superVisorVisitStatus: kSuperVisorStatusHide))
+          .thenAnswer((_) => Future.value());
       when(() => mockRecordPtpMomRepository.recordPtpMom(
               recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
           .thenAnswer((_) => Future.value(
@@ -810,6 +819,9 @@ void main() {
           personContactedEntity;
       setFormData();
       setDialogData(status: success);
+      when(() => mockAllocatedAccountsRepository.updateAllocatedAccounts(
+              hpaNumber: "", superVisorVisitStatus: kSuperVisorStatusHide))
+          .thenAnswer((_) => Future.value());
       when(() => mockRecordPtpMomRepository.recordPtpMom(
               recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
           .thenAnswer((_) => Future.value(
@@ -848,6 +860,9 @@ void main() {
           personContactedEntity;
       setFormData();
       setDialogData(status: success);
+      when(() => mockAllocatedAccountsRepository.updateAllocatedAccounts(
+              hpaNumber: "", superVisorVisitStatus: kSuperVisorStatusHide))
+          .thenAnswer((_) => Future.value());
       when(() => mockRecordPtpMomRepository.recordPtpMom(
               recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
           .thenAnswer((_) => Future.value(
@@ -886,6 +901,9 @@ void main() {
           personContactedEntity;
       setFormData();
       setDialogData(status: success);
+      when(() => mockAllocatedAccountsRepository.updateAllocatedAccounts(
+              hpaNumber: "", superVisorVisitStatus: kSuperVisorStatusHide))
+          .thenAnswer((_) => Future.value());
       when(() => mockRecordPtpMomRepository.recordPtpMom(
               recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
           .thenAnswer((_) => Future.value(
@@ -922,6 +940,9 @@ void main() {
           subDispositionEntity;
       setFormData();
       setDialogData(status: success);
+      when(() => mockAllocatedAccountsRepository.updateAllocatedAccounts(
+              hpaNumber: "", superVisorVisitStatus: kSuperVisorStatusHide))
+          .thenAnswer((_) => Future.value());
       when(() => mockRecordPtpMomRepository.recordPtpMom(
               recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
           .thenAnswer((_) => Future.value(
@@ -965,6 +986,9 @@ void main() {
           personContactedEntity;
       setFormData();
       setDialogData(status: success);
+      when(() => mockAllocatedAccountsRepository.updateAllocatedAccounts(
+              hpaNumber: "", superVisorVisitStatus: kSuperVisorStatusHide))
+          .thenAnswer((_) => Future.value());
       when(() => mockRecordPtpMomRepository.recordPtpMom(
               recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
           .thenAnswer((_) => Future.value(
@@ -1003,6 +1027,9 @@ void main() {
           personContactedEntity;
       setFormData();
       setDialogData(status: success);
+      when(() => mockAllocatedAccountsRepository.updateAllocatedAccounts(
+              hpaNumber: "", superVisorVisitStatus: kSuperVisorStatusHide))
+          .thenAnswer((_) => Future.value());
       when(() => mockRecordPtpMomRepository.recordPtpMom(
               recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
           .thenAnswer((_) => Future.value(
@@ -1075,6 +1102,9 @@ void main() {
           subDispositionEntity;
       setFormData();
       setDialogData(status: success);
+      when(() => mockAllocatedAccountsRepository.updateAllocatedAccounts(
+              hpaNumber: "", superVisorVisitStatus: kSuperVisorStatusHide))
+          .thenAnswer((_) => Future.value());
       when(() => mockRecordPtpMomRepository.recordPtpMom(
               recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
           .thenAnswer((_) => Future.value(
@@ -1117,6 +1147,9 @@ void main() {
           personContactedEntity;
       setFormData();
       setDialogData(status: success);
+      when(() => mockAllocatedAccountsRepository.updateAllocatedAccounts(
+              hpaNumber: "", superVisorVisitStatus: kSuperVisorStatusHide))
+          .thenAnswer((_) => Future.value());
       when(() => mockRecordPtpMomRepository.recordPtpMom(
               recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
           .thenAnswer((_) => Future.value(
@@ -1155,6 +1188,9 @@ void main() {
           personContactedEntity;
       setFormData();
       setDialogData(status: success);
+      when(() => mockAllocatedAccountsRepository.updateAllocatedAccounts(
+              hpaNumber: "", superVisorVisitStatus: kSuperVisorStatusHide))
+          .thenAnswer((_) => Future.value());
       when(() => mockRecordPtpMomRepository.recordPtpMom(
               recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
           .thenAnswer((_) => Future.value(
@@ -1191,6 +1227,9 @@ void main() {
           subDispositionEntity;
       setFormData();
       setDialogData(status: success);
+      when(() => mockAllocatedAccountsRepository.updateAllocatedAccounts(
+              hpaNumber: "", superVisorVisitStatus: kSuperVisorStatusHide))
+          .thenAnswer((_) => Future.value());
       when(() => mockRecordPtpMomRepository.recordPtpMom(
               recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
           .thenAnswer((_) => Future.value(
@@ -1229,6 +1268,9 @@ void main() {
           personContactedEntity;
       setFormData();
       setDialogData(status: success);
+      when(() => mockAllocatedAccountsRepository.updateAllocatedAccounts(
+              hpaNumber: "", superVisorVisitStatus: kSuperVisorStatusHide))
+          .thenAnswer((_) => Future.value());
       when(() => mockRecordPtpMomRepository.recordPtpMom(
               recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
           .thenAnswer((_) => Future.value(

@@ -8,6 +8,7 @@ import "package:flutter/cupertino.dart";
 import "package:network/assets/constants.dart";
 import "package:storage/storage_manager.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
+import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
@@ -277,6 +278,15 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       _updateUIBasedOnFields(emit);
     } else if (result is Fail) {
       emit(state.copyWith(showLoader: false));
+    }
+    if (recordPtpMomEntity.superVisorVisitStatus == null &&
+        (recordPtpMomEntity.allocatedAccountEntity?.superVisorVisitStatus ?? "")
+            .isNotEmpty) {
+      recordPtpMomEntity.superVisorVisitStatus =
+          CommonUtils.getSuperVisorStatusType(recordPtpMomEntity
+                  .allocatedAccountEntity?.superVisorVisitStatus ??
+              "");
+      ;
     }
   }
 
@@ -614,6 +624,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     final Result<RecordPtpResponseModel> result = await recordPtpMomRepository
         .recordPtpMom(recordPtpEntity: recordPtpMomEntity);
     if (result is Success<RecordPtpResponseModel>) {
+      await updateSuperVisorVisitStatusToDB();
       handleRecordPtpSuccess(emit, result);
       if (recordPtpMomEntity.selectDispositionEntity?.name ==
               kCustomerNonContactble &&
@@ -653,6 +664,28 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             contactNumberId: contactNumberList.id,
             invalidContactNumberStatus: true);
       }
+    }
+  }
+
+  Future<void> updateSuperVisorVisitStatusToDB() async {
+    if (recordPtpMomEntity.selectedSupervisorVisitStatus == true) {
+      await allocatedAccountsRepository.updateAllocatedAccounts(
+          hpaNumber:
+              recordPtpMomEntity.allocatedAccountEntity?.loanAccountNumber ??
+                  "",
+          superVisorVisitStatus: kSuperVisorStatusDisable);
+    } else {
+      await allocatedAccountsRepository.updateAllocatedAccounts(
+          hpaNumber:
+              recordPtpMomEntity.allocatedAccountEntity?.loanAccountNumber ??
+                  "",
+          superVisorVisitStatus: recordPtpMomEntity.superVisorVisitStatus ==
+                  SuperVisorVisitStatusTypes.enable
+              ? kSuperVisorStatusEnable
+              : recordPtpMomEntity.superVisorVisitStatus ==
+                      SuperVisorVisitStatusTypes.disable
+                  ? kSuperVisorStatusDisable
+                  : kSuperVisorStatusHide);
     }
   }
 

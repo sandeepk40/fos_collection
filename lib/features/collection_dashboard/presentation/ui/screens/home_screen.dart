@@ -88,7 +88,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
           },
           onlineVisibility: true,
           isOnline: state.isNetworkStatus,
-          userLoggedInName: loggedInUserName ?? state.userInfoEntity?.name  ?? "",
+          userLoggedInName:_getUserFullName(loggedInUserName, state.userInfoEntity?.name ),
           hasBellIcon: true,
           notificationCount: state.notificationCount??0,
           toggleVisibility:
@@ -183,12 +183,12 @@ class _HomeScreenViewState extends State<HomeScreenView> {
   }
 }
 
-String _getUserFirstName(String name) {
-  String? userName = "";
-  if (name.isNotEmpty) {
-    userName = name.split(" ").elementAt(0);
+String _getUserFullName(String? fullName, String? userProfileName) {
+  if(userProfileName != null && userProfileName.isNotEmpty) {
+    return userProfileName;
+  } else {
+    return fullName ?? "";
   }
-  return userName;
 }
 
 Future<bool> getNetworkStatus() async {

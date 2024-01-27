@@ -3,6 +3,7 @@ import "dart:convert";
 import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/features/deposition/view_pay_in_slip/data/datasource/remote/view_pay_in_slip_api.dart";
 import "package:fos_collection/features/deposition/view_pay_in_slip/data/model/view_pay_in_slip_resp_model.dart";
+import "package:fos_collection/features/deposition/view_pay_in_slip/presentation/bloc/view_pay_in_slip_bloc.dart";
 import "package:fos_collection/features/deposition/view_pay_in_slip/presentation/ui/view_pay_in_slip_actions.dart";
 import "package:mocktail/mocktail.dart";
 
@@ -91,5 +92,12 @@ class MockBankBranchDepositionActions extends Mock
   @override
   void onBackButtonTap() {
     collectionGlobalNavigatorKey.currentState?.pop();
+  }
+
+  @override
+  Future<void> onViewPayInSlipCardTap(
+      ViewPayInSlipLoadedState state, int index) async {
+    // TODO: implement onViewPayInSlipCardTap
+    collectionGlobalNavigatorKey.currentState?.push(pisDetailScreen);
   }
 }

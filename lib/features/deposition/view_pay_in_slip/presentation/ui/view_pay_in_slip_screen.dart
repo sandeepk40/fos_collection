@@ -16,9 +16,6 @@ import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
-import "../../../../../core/utils/common_utils.dart";
-import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
-import "../../../common/components/chip_filter_list_widget.dart";
 import "../../../pis_details/data/model/pis_details_request_model.dart";
 import "../../../pis_details/presentation/bloc/pis_details_bloc.dart";
 import "../../../pis_details/presentation/ui/pis_details_screen.dart";
@@ -123,32 +120,8 @@ class ViewPayInSlipScreen extends StatelessWidget {
                         return ViewPayInSlipCardWidget(
                           viewPayInSlipEntity: state.viewPayInSlips[index],
                           onTapCard: () {
-                            collectionGlobalNavigatorKey.currentState?.push(
-                              MaterialPageRoute(
-                                builder: (context) {
-                                  return BlocProvider(
-                                    create: (context) => PISDetailsBloc()
-                                      ..add(
-                                        GetPISDetailsEvent(
-                                          pisDetailsRequestModel:
-                                              PISDetailsRequestModel(
-                                                  payInSlipNo: state
-                                                      .viewPayInSlips[index]
-                                                      .payInSlipNo),
-                                        ),
-                                      ),
-                                    child: PISDetailsScreen(
-                                        viewPayInSlipEntity:
-                                            state.viewPayInSlips[index],
-                                        isHaveRejectedPIS: (state.pisTypeCount[
-                                                    ViewPayInSlipType
-                                                        .rejected] ??
-                                                0) >
-                                            0),
-                                  );
-                                },
-                              ),
-                            );
+                            viewPayInSlipActions?.onViewPayInSlipCardTap(
+                                state, index);
                           },
                         );
                       },

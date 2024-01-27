@@ -7,6 +7,7 @@ import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/constants/allocated_accounts_widget_keys.dart";
 import "package:fos_collection/features/deposition/view_pay_in_slip/data/repository_imp/view_pay_in_slip_repository_impl.dart";
 import "package:fos_collection/features/deposition/view_pay_in_slip/presentation/bloc/view_pay_in_slip_bloc.dart";
+import "package:fos_collection/features/deposition/view_pay_in_slip/presentation/ui/components/view_pay_in_slip_card_widget.dart";
 import "package:fos_collection/features/deposition/view_pay_in_slip/presentation/ui/view_pay_in_slip_screen.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
@@ -142,8 +143,21 @@ void main() {
     await tester.pumpAndSettle();
 
     // Tap on All chip filter option
-    await tester.tap(chipFilterOptions.last);
+    await tester.tap(chipFilterOptions.first);
     await tester.pumpAndSettle();
+
+    // Tap on error icon in the view pay in slip card
+    await tester.tap(find.byType(RawMaterialButton).first);
+    await tester.pumpAndSettle();
+
+    // Tap on view pay in slip card
+    final viewPayInSlipWidgets =
+        find.byType(ViewPayInSlipCardWidget, skipOffstage: false);
+    expect(viewPayInSlipWidgets, findsWidgets);
+    await tester.tap(viewPayInSlipWidgets.first);
+    await tester.pumpAndSettle();
+    verify(() => mockNavigatorObserver.didPush(pisDetailScreen, any()));
+    expect(find.byType(Container), findsOneWidget);
   });
 
   testWidgets("ViewPayInSlip Screen - With failure response",

@@ -12,6 +12,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:image_picker/image_picker.dart";
 import "package:localization/localization.dart";
 
+import "../../../../core/components/custom_loading_indicator.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
@@ -43,19 +44,15 @@ class RaiseATicketScreenView extends StatefulWidget {
 
 class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
   bool showBackToTopButton = false;
-  //TODO - Mathi/Dinesh remove TextEditingController
-  late TextEditingController addCommentTextController;
 
   @override
   void initState() {
     super.initState();
-    addCommentTextController = TextEditingController();
   }
 
   @override
   void dispose() {
     super.dispose();
-    addCommentTextController.dispose();
   }
 
   @override
@@ -88,8 +85,8 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
             if (state.status == HelpDeskCreateTicketStatus.popScreen) {
               Navigator.pop(context);
             }
-            if (state.recordPtpMomAlert != null) {
-              _showSuccessPopUp(state.recordPtpMomAlert!);
+            if (state.alert != null) {
+              _showSuccessPopUp(state.alert!);
             }
           },
           builder: (context, state) {
@@ -156,7 +153,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                             ),
                             TextAreaWithCharacterCountWidget(
                               key: const ValueKey("k_add_comments"),
-                              textValue: addCommentTextController.text,
+                              textValue: state.data?.comments ?? "",
                               maxLines: kAddCommentsMinLength,
                               maxLength: kAddCommentsMaxLength,
                               labelText: kAddComments,
@@ -262,7 +259,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                   height: double.infinity,
                   padding: const EdgeInsets.all(Constants.kSize24),
                   child: const Center(
-                    child: CircularProgressIndicator(),
+                    child: CustomLoadingIndicator(),
                   ),
                 ),
               );

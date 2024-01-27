@@ -224,7 +224,7 @@ void main() {
       expected.selectedIssue = "";
       expected.selectedIssuePosition = -1;
       expected.selectedSubIssue = "";
-      expected.comments = "None";
+      expected.comments = "";
       expected.ticketId = "";
       expected.isSubmitEnabled = false;
       expected.files = [];

@@ -13,22 +13,22 @@ class HelpDeskLoadedState extends Equatable {
     final HelpDeskCreateTicketStatus? status,
     final RaiseATicketData? data,
     final Key? state_key,
-    RecordPtpAlert? recordPtpMomAlert,
+    RecordPtpAlert? alert,
   }) {
     return HelpDeskLoadedState(
       state_key: state_key ?? this.state_key,
       data: data ?? this.data,
       status: status ?? this.status,
-      recordPtpMomAlert: recordPtpMomAlert?.copyWith() ?? null,
+      alert: alert?.copyWith() ?? null,
     );
   }
 
   final RaiseATicketData? data;
   final HelpDeskCreateTicketStatus? status;
   final Key? state_key;
-  final RecordPtpAlert? recordPtpMomAlert;
+  final RecordPtpAlert? alert;
   const HelpDeskLoadedState(
-      {this.data, this.state_key, this.status, this.recordPtpMomAlert});
+      {this.data, this.state_key, this.status, this.alert});
   @override
   List<Object?> get props => [data, state_key, status];
 }

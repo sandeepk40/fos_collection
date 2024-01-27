@@ -126,9 +126,6 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
         attachment.add(await imageToBase64(file));
       }
     }
-    if(data.comments.isEmpty){
-      data.comments = "None";
-    }
 
     if (loggedInUserEmail?.isNotEmpty == true) {
       var request = HelpdeskCreateTicketRequestModel(
@@ -136,7 +133,7 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
           applicationName: "FOS APP",
           subCategory1: data.selectedIssue,
           subCategory2: data.selectedSubIssue,
-          briefDescription: data.comments,
+          briefDescription: data.comments.isEmpty ? "None" : data.comments,
           attachments: attachment);
 
       final Result<HelpdeskCreateTicketResponseModel> resultCreateTicket =
@@ -183,9 +180,10 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
   void handleCreateTicketFailure(
       Emitter<HelpDeskLoadedState> emit, Fail failure) {
     count++;
+    _checkSubmitValid();
     emit(state.copyWith(
         data: data,
-        recordPtpMomAlert: RecordPtpAlert(
+        alert: RecordPtpAlert(
             image: AppAsset.document_failed,
             title: kRaiseTicketSubmitFailureMessage,
             description: ""),
@@ -198,9 +196,10 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
     String ticketId =
         "SR-${helpdeskCreateTicketResponseModel.data?.serviceRequest?.id ?? ""}";
     data.ticketId = ticketId;
+    _checkSubmitValid();
     emit(state.copyWith(
         data: data,
-        recordPtpMomAlert: RecordPtpAlert(
+        alert: RecordPtpAlert(
             image: AppAsset.application_success,
             title: kRaiseTicketSubmitSuccessMessage,
             description: kTicketId + ticketId),

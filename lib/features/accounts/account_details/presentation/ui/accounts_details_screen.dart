@@ -94,13 +94,10 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     } catch (e) {
       debugPrint(e.toString());
     }
-    //TODO CLUB both(GetInitialAccountDetailsEvent,GetAccountDetailsEvent) add event to single
-    BlocProvider.of<AccountDetailsBloc>(context).add(
-        GetInitialAccountDetailsEvent(
-            listContactNumbers: widget.listContactNumber,
-            customerEmail: widget.customerEmail));
 
     BlocProvider.of<AccountDetailsBloc>(context).add(GetAccountDetailsEvent(
+        listContactNumbers: widget.listContactNumber,
+        customerEmail: widget.customerEmail,
         accountDetailsRequestModel:
             AccountDetailsRequestModel(hpaNumber: widget.hpaNumber)));
     _scrollController = ScrollController()
@@ -534,6 +531,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
           );
         })).then((value) {
           context.read<AccountDetailsBloc>().add(GetAccountDetailsEvent(
+              listContactNumbers: widget.listContactNumber,
+              customerEmail: widget.customerEmail,
               accountDetailsRequestModel:
                   AccountDetailsRequestModel(hpaNumber: hpaNumber ?? "")));
         });

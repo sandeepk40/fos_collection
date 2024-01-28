@@ -429,6 +429,8 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                         transactionList: state.paymentEntity
                                                 ?.transactionList ??
                                             [],
+                                        recordPtpEntity: state
+                                            .paymentEntity?.recordPtpEntity,
                                         onValueChanged: () {
                                           context.read<CollectPaymentBloc>().add(
                                               CollectPaymentFieldChangeEvent(

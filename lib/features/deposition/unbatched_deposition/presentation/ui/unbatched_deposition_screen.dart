@@ -60,28 +60,21 @@ class UnBatchedDepositionScreen extends StatelessWidget {
           kebabMenuButton(
               key: GlobalKey(),
               popList: [
+                context
+                    .dispositionAndDepositionLocalization.reportErrorOnReceipt,
                 context.dispositionAndDepositionLocalization.viewPayInSlipText,
                 context.collectionCommonLocalization.helpdeskText,
               ],
               onItemSelected: (value) {
                 switch (value) {
                   case 0:
-                    collectionGlobalNavigatorKey.currentState?.push(
-                      MaterialPageRoute(
-                        settings:
-                            RouteSettings(name: AppRouteNames.viewPayInSlip),
-                        builder: (context) {
-                          return BlocProvider(
-                            create: (context) =>
-                                ViewPayInSlipBloc()..add(GetViewPaySlipEvent()),
-                            child: ViewPayInSlipScreen(),
-                          );
-                        },
-                      ),
-                    );
+                    unbatchedDepositionActions?.onReportErrorKebabMenuTap();
+                    break;
+                  case 1:
+                    unbatchedDepositionActions?.onViewAllPisKebabMenuTap();
                     break;
 
-                  case 1:
+                  case 2:
                     unbatchedDepositionActions?.onHelpDeskKebabMenuTap();
                     break;
                 }
@@ -103,7 +96,8 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                 builder: (dialogContext) {
                   return CustomDialogBoxWidget(
                     image: AppAsset.document_success,
-                    primaryButtonTitle: context.dispositionAndDepositionLocalization.viewPayInSlipText,
+                    primaryButtonTitle: context
+                        .dispositionAndDepositionLocalization.viewPayInSlipText,
                     isColumnButton: true,
                     onSecondaryButtonClick: () {
                       Navigator.pop(dialogContext);
@@ -152,7 +146,9 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                         ),
                       );
                     },
-                    secondaryButtonTitle: context.dispositionAndDepositionLocalization.depositPayInSlipText,
+                    secondaryButtonTitle: context
+                        .dispositionAndDepositionLocalization
+                        .depositPayInSlipText,
                     title: state.createPayInSlipEntity?.message ?? "",
                   );
                 },
@@ -278,7 +274,9 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                                           ],
                                         ),
                                         FilledButtonWidget(
-                                          title: context.dispositionAndDepositionLocalization.confirmText,
+                                          title: context
+                                              .dispositionAndDepositionLocalization
+                                              .confirmText,
                                           width: Constants.kSize150,
                                           onButtonPress: () {
                                             List<PaymentCollections>

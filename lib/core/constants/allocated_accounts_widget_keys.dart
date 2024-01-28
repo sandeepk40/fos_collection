@@ -45,3 +45,7 @@ class PaymentScreenWidgetKeys {
   static final sendPaymentButton = Key("send_payment_button");
   static final collectPaymentButton = Key("collect_payment_button");
 }
+
+class ReportErrOnReceiptWidgetKeys {
+  static final backButton = Key("back_button");
+}

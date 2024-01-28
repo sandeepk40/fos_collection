@@ -348,4 +348,10 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
 
   @override
   String get paymentReceiptGeneratedAndMOMRecordedSuccessfully => 'Payment receipt generated and MOM recorded successfully';
+
+  @override
+  String get reportErrorOnReceipt => 'Report error on receipt';
+
+  @override
+  String get infoMsgForErrorOnReceipt => 'Please note that for any receipts marked as error today, you have time until tomorrow to remove the error mark against that receipt and include it for deposition.';
 }

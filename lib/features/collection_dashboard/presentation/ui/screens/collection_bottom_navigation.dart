@@ -48,9 +48,10 @@ class _CollectionBottomNavigationViewState
   void initState() {
     super.initState();
     context.read<CollectionDashboardBloc>().add(TabChangeEvent(tabIndex: 0));
+    context.read<CollectionDashboardBloc>().add(StartAccountSyncEvent());
+
     _tabController = TabController(
         length: 5, vsync: this, initialIndex: _currentPageNotifier.value);
-    context.read<CollectionDashboardBloc>().add(StartAccountSyncEvent());
   }
 
   @override
@@ -58,7 +59,6 @@ class _CollectionBottomNavigationViewState
     super.didChangeDependencies();
     _getBottomListItems(context);
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -81,9 +81,16 @@ class _CollectionBottomNavigationViewState
                 children: [
                   SectionContainer(
                     navigatorKey: homeNavigatorKey,
-                    childWidget: HomeScreen(onToggleButtonTapped: (value) {
-                      widget.onCollectionToggleCallback(value);
-                    }),
+                    childWidget: MultiBlocProvider(
+                      providers: [
+                        BlocProvider.value(
+                            value: BlocProvider.of<CollectionDashboardBloc>(
+                                context))
+                      ],
+                      child: HomeScreen(onToggleButtonTapped: (value) {
+                        widget.onCollectionToggleCallback(value);
+                      }),
+                    ),
                   ),
                   SectionContainer(
                     navigatorKey: dispositionNavigatorKey,
@@ -125,6 +132,11 @@ class _CollectionBottomNavigationViewState
                           bottomListItems: bottomList,
                           selectedIndex: _currentPageNotifier.value,
                           onTapped: (index) {
+                            if (index == 0) {
+                              context
+                                  .read<CollectionDashboardBloc>()
+                                  .add(FetchNotificationEvent());
+                            }
                             if (state.isOffline != null &&
                                 !state.isOffline! &&
                                 index == 3) {
@@ -178,10 +190,12 @@ class _CollectionBottomNavigationViewState
   void showMoreUtilities() {
     sheetController = _key.currentState?.showBottomSheet(
       constraints: BoxConstraints(
-        maxHeight:  MediaQuery.of(context).size.height > Constants.kMinHeightMobile
+        maxHeight:
+            MediaQuery.of(context).size.height > Constants.kMinHeightMobile
                 ? Constants.kSize200
                 : Constants.kSize180,
-        minHeight: MediaQuery.of(context).size.height > Constants.kMinHeightMobile
+        minHeight:
+            MediaQuery.of(context).size.height > Constants.kMinHeightMobile
                 ? Constants.kSize200
                 : Constants.kSize180,
       ),
@@ -241,7 +255,9 @@ class _CollectionBottomNavigationViewState
                 ),
                 Expanded(
                   child: UtilitiesGrid(
-                    gridFirstTitle: [context.collectionCommonLocalization.raiseATicketText, context.collectionCommonLocalization.uploadDebugText,
+                    gridFirstTitle: [
+                      context.collectionCommonLocalization.raiseATicketText,
+                      context.collectionCommonLocalization.uploadDebugText,
                       // context.collectionCommonLocalization.logoutText
                     ],
                     gridOneIconList: [
@@ -324,6 +340,7 @@ class _CollectionBottomNavigationViewState
       ];
     }
   }
+
   @override
   void dispose() {
     _tabController.dispose();

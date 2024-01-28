@@ -1,3 +1,5 @@
+import "dart:async";
+
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:database/collection/user/user_info_data_db_source_impl.dart";
 import "package:equatable/equatable.dart";
@@ -55,33 +57,73 @@ class CollectionDashboardBloc
         NotificationsRepositoryImpl(
             notificationsDbDataSource: NotificationsDbDataSourceImpl(
                 buildNumber: databaseSchemaVersion));
-    on<TabChangeEvent>((event, emit) async {
-      emit(state.copyWith(
-          tabIndex: event.tabIndex,
-          isOffline: await getNetworkStatus(),
-          key: UniqueKey()));
-    });
+    //Events handling
+    on<TabChangeEvent>(_onTabChange);
+    on<StartAccountSyncEvent>(_onDataSync);
+    on<FetchNotificationEvent>(_onFetchNotification);
+  }
+  // on<TabChangeEvent>((event, emit) async {
+  //   emit(state.copyWith(
+  //       tabIndex: event.tabIndex,
+  //       isOffline: await getNetworkStatus(),
+  //       key: UniqueKey()));
+  // });
 
-    on<StartAccountSyncEvent>((event, emit) async {
-      if (!await this.connectivityInfo.isConnected()) {
-        emit(state.copyWith(
-            errorMessage: noInternetConnection,
-            status: CollectionDashboardStatus.loaded));
-        return;
-      }
+  // on<StartAccountSyncEvent>((event, emit) async {
+  //   if (!await this.connectivityInfo.isConnected()) {
+  //     emit(state.copyWith(
+  //         errorMessage: noInternetConnection,
+  //         status: CollectionDashboardStatus.loaded));
+  //     return;
+  //   }
+  //   emit(state.copyWith(
+  //       status: CollectionDashboardStatus.loading,
+  //       message: IsolateOutboundSyncManager.shared.isStartSync
+  //           ? kOutboundSynchronizationInProgressMsg
+  //           : null));
+  //   await IsolateOutboundSyncManager.shared.executeOutbound();
+  //   await this.accountSyncManager.startAccountSync();
+  //   await this.ptpmomMasterDataRepository.fetchPtpMomMasterData();
+  //   await this.ptpmomMasterDataRepository.fetchPtpMomConfigurationsData();
+  //   await this.ptpmomMasterDataRepository.getReceiptNumbers();
+  //   await this.notificationsRepository.fetchStoredUserNotification();
+  //   emit(state.copyWith(status: CollectionDashboardStatus.loaded));
+  // });
+
+  FutureOr<void> _onTabChange(
+      TabChangeEvent event, Emitter<CollectionDashboardDataState> emit) async {
+    emit(state.copyWith(
+        tabIndex: event.tabIndex,
+        isOffline: await getNetworkStatus(),
+        key: UniqueKey()));
+  }
+
+  FutureOr<void> _onDataSync(StartAccountSyncEvent event,
+      Emitter<CollectionDashboardDataState> emit) async {
+    if (!await connectivityInfo.isConnected()) {
       emit(state.copyWith(
-          status: CollectionDashboardStatus.loading,
-          message: IsolateOutboundSyncManager.shared.isStartSync
-              ? kOutboundSynchronizationInProgressMsg
-              : null));
-      await IsolateOutboundSyncManager.shared.executeOutbound();
-      await this.accountSyncManager.startAccountSync();
-      await this.ptpmomMasterDataRepository.fetchPtpMomMasterData();
-      await this.ptpmomMasterDataRepository.fetchPtpMomConfigurationsData();
-      await this.ptpmomMasterDataRepository.getReceiptNumbers();
-      await this.notificationsRepository.fetchStoredUserNotification();
-      emit(state.copyWith(status: CollectionDashboardStatus.loaded));
-    });
+          errorMessage: noInternetConnection,
+          status: CollectionDashboardStatus.loaded));
+      return;
+    }
+    emit(state.copyWith(
+        status: CollectionDashboardStatus.loading,
+        message: IsolateOutboundSyncManager.shared.isStartSync
+            ? kOutboundSynchronizationInProgressMsg
+            : null));
+    await IsolateOutboundSyncManager.shared.executeOutbound();
+    await accountSyncManager.startAccountSync();
+    await ptpmomMasterDataRepository.fetchPtpMomMasterData();
+    await ptpmomMasterDataRepository.fetchPtpMomConfigurationsData();
+    await ptpmomMasterDataRepository.getReceiptNumbers();
+    await notificationsRepository.fetchStoredUserNotification();
+
+    emit(state.copyWith(status: CollectionDashboardStatus.loaded));
+  }
+
+  FutureOr<void> _onFetchNotification(FetchNotificationEvent event,
+      Emitter<CollectionDashboardDataState> emit) async {
+    await notificationsRepository.fetchStoredUserNotification();
   }
 
   Future<bool> getNetworkStatus() async {

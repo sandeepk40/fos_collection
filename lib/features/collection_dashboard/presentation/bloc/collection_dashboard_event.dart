@@ -8,10 +8,10 @@ class TabChangeEvent extends CollectionDashboardEvent {
   final int? tabIndex;
   final bool? isOffline;
 
-  TabChangeEvent({this.tabIndex,this.isOffline});
+  TabChangeEvent({this.tabIndex, this.isOffline});
 
   @override
-  List<Object?> get props => [tabIndex,isOffline];
+  List<Object?> get props => [tabIndex, isOffline];
 }
 
 class StartAccountSyncEvent extends CollectionDashboardEvent {
@@ -19,3 +19,8 @@ class StartAccountSyncEvent extends CollectionDashboardEvent {
   List<Object?> get props => [];
 }
 
+class FetchNotificationEvent extends CollectionDashboardEvent {
+  const FetchNotificationEvent();
+  @override
+  List<Object?> get props => [];
+}

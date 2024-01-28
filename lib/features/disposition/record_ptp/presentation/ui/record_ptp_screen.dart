@@ -37,20 +37,59 @@ import "package:localization/localization.dart";
 import "payment_link_screen.dart";
 import "view_soa_screen.dart";
 
-class RecordPtpScreen extends StatefulWidget {
-  RecordPtpScreen({super.key});
+class RecordPtpPage extends StatelessWidget {
+  const RecordPtpPage(
+      {super.key,
+      this.hpaNumber = "",
+      this.isSendPaymentLinkStatus,
+      this.isCollectPaymentStatus,
+      this.isAllocatedUser = true});
+  final String hpaNumber;
+  final bool? isSendPaymentLinkStatus;
+  final bool? isCollectPaymentStatus;
+  final bool isAllocatedUser;
 
   @override
-  State<RecordPtpScreen> createState() => _RecordPtpScreenState();
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: BlocProvider(
+        create: (context) => RecordPtpBloc(),
+        child: RecordPtpView(
+          hpaNumber: hpaNumber,
+          isSendPaymentLinkStatus: isSendPaymentLinkStatus,
+          isCollectPaymentStatus: isCollectPaymentStatus,
+          isAllocatedUser: isAllocatedUser,
+        ),
+      ),
+    );
+  }
 }
 
-class _RecordPtpScreenState extends State<RecordPtpScreen> {
+class RecordPtpView extends StatefulWidget {
+  RecordPtpView(
+      {super.key,
+      this.hpaNumber = "",
+      this.isSendPaymentLinkStatus,
+      this.isCollectPaymentStatus,
+      this.isAllocatedUser = true});
+  final String hpaNumber;
+  final bool? isSendPaymentLinkStatus;
+  final bool? isCollectPaymentStatus;
+  final bool isAllocatedUser;
+
+  @override
+  State<RecordPtpView> createState() => _RecordPtpViewState();
+}
+
+class _RecordPtpViewState extends State<RecordPtpView> {
   @override
   void initState() {
     super.initState();
-    context.read<RecordPtpBloc>().add(RecordPtpMasterDataEvent());
-    context.read<RecordPtpBloc>().add(RecordPtpGetLocationDetailsEvent());
-    context.read<RecordPtpBloc>().add(GetNetworkStatusEvent());
+    context.read<RecordPtpBloc>().add(GetAllocatedAccountEvent(
+        hpaNumber: widget.hpaNumber,
+        isCollectPaymentStatus: widget.isCollectPaymentStatus,
+        isSendPaymentLinkStatus: widget.isSendPaymentLinkStatus,
+        isAllocatedUser: widget.isAllocatedUser));
   }
 
   @override

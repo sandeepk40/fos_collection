@@ -87,15 +87,11 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
                     NavigationFrom.ptpMomBottomTab) {
                   collectionGlobalNavigatorKey.currentState
                       ?.push(MaterialPageRoute(builder: (context) {
-                    return BlocProvider(
-                      create: (context) => RecordPtpBloc()
-                        ..add(GetAllocatedAccountEvent(
-                            hpaNumber:
-                                state.allocatedAccountEntity?.loanAccountNumber,
-                            isAllocatedUser:
-                                state.allocatedAccountEntity?.allocatedUser ??
-                                    true)),
-                      child: RecordPtpScreen(),
+                    return RecordPtpPage(
+                      hpaNumber:
+                          state.allocatedAccountEntity?.loanAccountNumber ?? "",
+                      isAllocatedUser:
+                          state.allocatedAccountEntity?.allocatedUser ?? true,
                     );
                   }));
                 }

@@ -144,13 +144,10 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
                 timeZoneProvider: DateTimeZoneProviderImpl(
                     platformWrapper: SystemPlatformWrapper(),
                     datetimeSettingWrapper: DatetimeSettingWrapper())));
-    on<RecordPtpMasterDataEvent>(_getMasterData);
     on<RecordPtpFieldChangeEvent>(_getFieldChange);
     on<RecordPtpFieldSubmitEvent>(_onCheckAllDeniedRestriction);
-    on<RecordPtpGetLocationDetailsEvent>(_getLocationDetails);
     on<GetAllocatedAccountEvent>(_getAllocatedAccounts);
     on<RecordPtpCollectPaymentProceedEvent>(_collectPaymentProceed);
-    on<GetNetworkStatusEvent>(_getNetworkStatus);
   }
   FutureOr<void> _onCheckAllDeniedRestriction(
       RecordPtpFieldSubmitEvent event, Emitter<RecordPtpDataState> emit) async {
@@ -169,8 +166,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     return counter;
   }
 
-  FutureOr<void> _getMasterData(
-      RecordPtpMasterDataEvent event, Emitter<RecordPtpDataState> emit) async {
+  FutureOr<void> _getMasterData(Emitter<RecordPtpDataState> emit) async {
     emit(state.copyWith(showLoader: true));
     Result<dynamic> result = await masterDataRepository.fetchPtpMomMasterData();
     if (result is Success<PTPMOMMasterDataOfflineEntity>) {
@@ -215,10 +211,12 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     } else if (result is Fail) {
       emit(state.copyWith(showLoader: false));
     }
+
+    await _getLocationDetails(emit);
+    await _getNetworkStatus(emit);
   }
 
-  FutureOr<void> _getLocationDetails(RecordPtpGetLocationDetailsEvent event,
-      Emitter<RecordPtpDataState> emit) async {
+  FutureOr<void> _getLocationDetails(Emitter<RecordPtpDataState> emit) async {
     CommonUtils.getCurrentPosition().then((position) {
       if (position != null) {
         recordPtpMomEntity.latitude = position.latitude;
@@ -238,8 +236,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     ));
   }
 
-  FutureOr<void> _getNetworkStatus(
-      GetNetworkStatusEvent event, Emitter<RecordPtpDataState> emit) async {
+  FutureOr<void> _getNetworkStatus(Emitter<RecordPtpDataState> emit) async {
     await NetworkConnectivityInfo().isConnected().then((value) {
       recordPtpMomEntity.isOffline = !value;
       _updateUIBasedOnFields(emit,
@@ -264,6 +261,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     } else {
       await getAccountDetailsApi(event.hpaNumber ?? "", emit);
     }
+    await _getMasterData(emit);
     await getSuperVisorVisitDetails(event.hpaNumber ?? "", emit);
     await getCustomerTraceableDetails(event.hpaNumber ?? "", emit);
     await getUnDepositedPayments(emit);

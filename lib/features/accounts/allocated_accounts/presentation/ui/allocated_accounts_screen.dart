@@ -99,11 +99,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
   void _navigateToRecordPTP(String hpaNumber) {
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {
-      return BlocProvider(
-        create: (context) => RecordPtpBloc()
-          ..add(GetAllocatedAccountEvent(hpaNumber: hpaNumber)),
-        child: RecordPtpScreen(),
-      );
+      return RecordPtpPage(hpaNumber: hpaNumber);
     }));
   }
 

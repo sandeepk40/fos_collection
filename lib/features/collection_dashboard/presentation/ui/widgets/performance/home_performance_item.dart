@@ -24,14 +24,16 @@ class HomePerformanceItem extends StatelessWidget {
               fontWeight: FontWeight.w700,
               color: context.getColor(AppColor.primary_black)),
         ),
-        Padding(
-          padding: const EdgeInsets.only(top: 2.0),
-          child: Text(
-            subTitle,
-            style: TextStyle(
-                fontSize: Constants.kSize10,
-                fontWeight: FontWeight.w400,
-                color: context.getColor(AppColor.primary_dark_grey)),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.only(top: 2.0),
+            child: Text(
+              subTitle,
+              style: TextStyle(
+                  fontSize: Constants.kSize10,
+                  fontWeight: FontWeight.w400,
+                  color: context.getColor(AppColor.primary_dark_grey)),
+            ),
           ),
         )
       ],

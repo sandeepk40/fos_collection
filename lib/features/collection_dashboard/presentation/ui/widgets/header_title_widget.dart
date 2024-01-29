@@ -25,7 +25,7 @@ class HeaderTitleWidget extends StatelessWidget {
             child: Text(
               title,
               style: TextStyle(
-                  fontSize: Constants.kSize14,
+                  fontSize: Constants.kSize16,
                   fontWeight: FontWeight.w600,
                   color: context.getColor(AppColor.primary_black)),
             ),

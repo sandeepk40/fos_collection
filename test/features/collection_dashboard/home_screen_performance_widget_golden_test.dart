@@ -1,13 +1,29 @@
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/collection_dashboard/domain/entities/home_screen_entity.dart";
-import "package:fos_collection/features/collection_dashboard/domain/mapper/mapper_home_screen_entity.dart";
+import "package:fos_collection/features/collection_dashboard/domain/entities/performance_metric_entity.dart";
 import "package:fos_collection/features/collection_dashboard/presentation/ui/widgets/performance/home_performance_widget.dart";
-import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 import "../common/testable_widget_wrapper.dart";
 void main() {
   var builder;
+  List<PerformanceMetricEntity> performanceMetricList = [
+    PerformanceMetricEntity(
+      type: PerformanceMetricType.ageing1FFPerf,
+      value: 67.0,
+    ),
+    PerformanceMetricEntity(
+      type: PerformanceMetricType.bdBook,
+      value: 69.0,
+    ),
+    PerformanceMetricEntity(
+      type: PerformanceMetricType.cdEfficiency,
+      value: 7.0,
+    ),
+    PerformanceMetricEntity(
+      type: PerformanceMetricType.is30Plus6MOB,
+      value: 17.0,
+    ),
+  ];
 
   setUp(
         () {
@@ -22,12 +38,7 @@ void main() {
         .addScenario(
             "Performance",
             Flexible(child: HomePerformanceWidget(
-                performanceMetricList:
-                MapperHomeScreenEntity.filterPerformanceMetricsBasedOnUserType(
-                    performanceMetricList: HomeScreenEntity()
-                        .performanceMetricList,
-                    userType: UserType.bau
-            ))
+                performanceMetricList: performanceMetricList)
       ));
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: collectionMaterialWidgetWrapper());

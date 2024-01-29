@@ -458,9 +458,3 @@ const String kQrCodeUrl = "https://do_qr_uat.mahindrafs.com:8081/UI/ValidateQR.a
 const String kSetting = "Setting";
 const String kCallStarted = "STARTED";
 const String kCallCompleted = "COMPLETED";
-
-const String kSuggestedRoutePlan = "Suggested route plan";
-const String kFIAssigned = "FI Assigned";
-const String kContentLibrary = "Content Library";
-const String kReferToWin = "Refer to Win";
-const String kQuickLinks = "Quick Links";

@@ -105,7 +105,9 @@ class ReceiptDataEntity extends Equatable {
         receiptDate,
         customerName,
         receiptAmount,
-        accountType
+        accountType,
+        errorReportedDate,
+        hasError,
       ];
 }
 
@@ -122,5 +124,6 @@ class UnBatchedPaymentTypeEntity extends Equatable {
       this.receiptsWithError});
 
   @override
-  List<Object?> get props => [paymentTypeList, totalAmount, totalAmount];
+  List<Object?> get props =>
+      [paymentTypeList, totalAmount, totalAmount, receiptsWithError];
 }

@@ -27,6 +27,17 @@ final unBatchedPaymentListResponse = json.decode('''{
         "hasError": true
       },
       {
+        "receiptNo": "1004260261",
+        "hpaNo": "6564049",
+        "receiptAmount": 10000,
+        "receiptDate": "2023-12-19",
+        "customerName": "Anjali Shah",
+        "accountType": "FINNONE",
+        "branch": "JNP",
+        "errorReportedDate": "2023-12-20",
+        "hasError": true
+      },
+      {
         "receiptNo": "1004260262",
         "hpaNo": "6564050",
         "receiptAmount": 10000,
@@ -66,7 +77,7 @@ final unBatchedPaymentListResponse = json.decode('''{
     ],
     "totalChequeAmount": 22000,
     "totalChequeReceipts": 2,
-    "DD": [
+    "dd": [
       {
         "receiptNo": "1004260265",
         "hpaNo": "6564053",

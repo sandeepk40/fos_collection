@@ -11,6 +11,7 @@ import "package:fos_collection/features/deposition/unbatched_deposition/data/dat
 import "package:fos_collection/features/deposition/unbatched_deposition/data/repository_imp/create_pay_in_slip_repository_impl.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/data/repository_imp/deposition_repository_impl.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/presentation/bloc/deposition_bloc.dart";
+import "package:fos_collection/features/deposition/unbatched_deposition/presentation/ui/components/receipts_with_error_widget.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/presentation/ui/unbatched_deposition_screen.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:mocktail/mocktail.dart";
@@ -303,7 +304,8 @@ void main() {
         findsOneWidget);
   });
 
-  testWidgets("UnBatched error chip selected", (WidgetTester tester) async {
+  testWidgets("UnBatched select chip filter selected",
+      (WidgetTester tester) async {
     final MockUnBatchedDepositionSuccessApi mockUnBatchedDepositionSuccessApi =
         MockUnBatchedDepositionSuccessApi();
     final MockCreatePISSuccessApi mockCreatePISSuccessApi =
@@ -342,5 +344,19 @@ void main() {
         findsOneWidget);
     final chip = find.byType(ChoiceChip, skipOffstage: false);
     expect(chip, findsWidgets);
+
+//for cheque button
+    await tester.tap(chip.at(1));
+    await tester.pumpAndSettle();
+
+//for dd button
+    await tester.tap(chip.at(2));
+    await tester.pumpAndSettle();
+
+//for Receipt with error button
+    await tester.tap(chip.last);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ReceiptsWithErrorWidget), findsOneWidget);
   });
 }

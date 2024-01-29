@@ -11,7 +11,6 @@ import "../../../../../core/components/bottom_navigation_bar.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/section_container.dart";
 import "../../../../../core/constants/app_constants.dart";
-import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../deposition/unbatched_deposition/presentation/bloc/deposition_bloc.dart";
 import "../../../../deposition/unbatched_deposition/presentation/ui/unbatched_deposition_screen.dart";
@@ -124,6 +123,7 @@ class _CollectionBottomNavigationViewState
                           bottomListItems: bottomList,
                           selectedIndex: _currentPageNotifier.value,
                           onTapped: (index) {
+                            context.read<CollectionDashboardBloc>().add(TabChangeEvent(tabIndex: index));
                             if (state.isOffline != null &&
                                 !state.isOffline! &&
                                 index == 3) {
@@ -131,7 +131,7 @@ class _CollectionBottomNavigationViewState
                             }
 
                             if (index == 4) {
-                              showMoreUtilities();
+                              showMoreUtilities(isOffline: state.isOffline);
                             } else {
                               sheetController?.close();
                             }
@@ -174,7 +174,7 @@ class _CollectionBottomNavigationViewState
     );
   }
 
-  void showMoreUtilities() {
+  void showMoreUtilities({required bool? isOffline}) {
     sheetController = _key.currentState?.showBottomSheet(
       constraints: BoxConstraints(
         maxHeight: Platform.isAndroid
@@ -198,7 +198,7 @@ class _CollectionBottomNavigationViewState
           topRight: Radius.circular(Constants.kBorderRadius16),
         ),
       ),
-      (context) => getBottomSheetWidget(),
+      (context) => getBottomSheetWidget(isOffline: isOffline),
     );
     sheetController?.closed.then((value) {
       // Navigator.pop(context);
@@ -261,7 +261,7 @@ class _CollectionBottomNavigationViewState
     super.dispose();
   }
 
-  UtilitiesWidget getBottomSheetWidget() {
+  UtilitiesWidget getBottomSheetWidget({required bool? isOffline}) {
     final List<IconData> utilitiesFirstPage = [
       FOSIcons.do_insurance_icon,
       FOSIcons.support_agent_black,
@@ -297,13 +297,15 @@ class _CollectionBottomNavigationViewState
       utilitiesSecondGridTitle: gridSecondFirstTitleList,
       heading: context.collectionCommonLocalization.utilitiesText,
       onTapGridFirst: (int index) {
-        if (index == 1) {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-                builder: (context) =>
-                const RaiseATicketScreen()),
-          );
+        switch(index){
+          case 1: {
+            isOffline?? false ? Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (context) =>
+                  const RaiseATicketScreen()),
+            ) : null;
+          }
         }
       },
       onTapGridTwo: (int index) {},

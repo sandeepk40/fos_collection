@@ -810,6 +810,18 @@ abstract class DispositionAndDepositionLocalizations {
   /// In en, this message translates to:
   /// **'Reported on'**
   String get reportedOnText;
+
+  /// No description provided for @sampel.
+  ///
+  /// In en, this message translates to:
+  /// **'Un Batched Screen'**
+  String get sampel;
+
+  /// No description provided for @pleaseComeOnlineMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Please come online to perform deposition.'**
+  String get pleaseComeOnlineMsg;
 }
 
 class _DispositionAndDepositionLocalizationsDelegate extends LocalizationsDelegate<DispositionAndDepositionLocalizations> {

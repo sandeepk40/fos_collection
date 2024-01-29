@@ -363,4 +363,10 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
 
   @override
   String get reportedOnText => 'Reported on';
+
+  @override
+  String get sampel => 'Un Batched Screen';
+
+  @override
+  String get pleaseComeOnlineMsg => 'Please come online to perform deposition.';
 }

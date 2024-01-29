@@ -1,32 +1,12 @@
 class CollectionSummaryEntity {
-  final double totalCollection;
-  final double cashDdChkCollection;
-  final double digitalCollection;
   final CollectionSummaryType type;
-  final CollectionSummaryActivityDetails activityDetails;
+  final List<CollectionSummaryMetrics> collectionSummaryMetrics;
+  final List<CollectionSummaryActivity> activityDetails;
 
   CollectionSummaryEntity({
     required this.type,
-    required this.totalCollection,
-    required this.cashDdChkCollection,
-    required this.digitalCollection,
+    required this.collectionSummaryMetrics,
     required this.activityDetails,
-  });
-}
-
-class CollectionSummaryActivityDetails {
-  final double customersContacted;
-  final double customersVisited;
-  final double receiptsIssued;
-  final double ptpCount;
-  final String ptpDuevsBroken;
-
-  CollectionSummaryActivityDetails({
-    required this.customersContacted,
-    required this.customersVisited,
-    required this.receiptsIssued,
-    required this.ptpCount,
-    required this.ptpDuevsBroken,
   });
 }
 
@@ -34,4 +14,42 @@ enum CollectionSummaryType {
   ftd,
   mtd,
   undefined,
+}
+
+class CollectionSummaryMetrics {
+  final CollectionSummaryMetricsType type;
+  final double value;
+  final String? unit;
+
+  CollectionSummaryMetrics({
+    required this.type,
+    required this.value,
+    this.unit = "L",
+  });
+}
+
+enum CollectionSummaryMetricsType {
+  totalCollection,
+  cashDdChkCollection,
+  digitalCollection
+}
+
+class CollectionSummaryActivity {
+  final CollectionSummaryActivityType type;
+  final String value;
+  final String? unit;
+
+  CollectionSummaryActivity({
+    required this.type,
+    required this.value,
+    this.unit = "",
+  });
+}
+
+enum CollectionSummaryActivityType {
+  customersContacted,
+  customersVisited,
+  receiptsIssued,
+  ptpCount,
+  ptpDuevsBroken
 }

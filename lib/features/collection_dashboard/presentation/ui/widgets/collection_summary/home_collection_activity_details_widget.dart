@@ -18,7 +18,10 @@ class HomeCollectionActivityDetailsWidget extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.only(left: Constants.kPadding16,top: Constants.kPadding8, bottom: Constants.kPadding8),
+          padding: const EdgeInsets.only(
+              left: Constants.kPadding16,
+              top: Constants.kPadding8,
+              bottom: Constants.kPadding8),
           child: Text(
             context.collectionCommonLocalization.activityDetails,
             style: TextStyle(
@@ -32,8 +35,8 @@ class HomeCollectionActivityDetailsWidget extends StatelessWidget {
           shrinkWrap: true,
           itemBuilder: (context, index) {
             return HomeCollectionActivityDetailsItem(
-              title:
-                  mapToSubTitle(context, myCollectionSummaryWidgetList[index].type),
+              title: mapToSubTitle(
+                  context, myCollectionSummaryWidgetList[index].type),
               count:
                   "${myCollectionSummaryWidgetList[index].value} ${myCollectionSummaryWidgetList[index].unit}",
             );

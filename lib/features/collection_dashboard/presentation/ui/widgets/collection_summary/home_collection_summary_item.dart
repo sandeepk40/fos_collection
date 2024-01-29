@@ -13,7 +13,8 @@ class HomeCollectionSummaryItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(left:Constants.kSize8,right: Constants.kSize8),
+      padding: const EdgeInsets.only(
+          left: Constants.kSize8, right: Constants.kSize8),
       child: Column(
         children: [
           Text(

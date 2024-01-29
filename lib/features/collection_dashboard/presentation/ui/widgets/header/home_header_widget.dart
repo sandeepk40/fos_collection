@@ -40,7 +40,8 @@ class HomeHeaderWidget extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Padding(
-                          padding: const EdgeInsets.only(top: Constants.kPadding20),
+                          padding:
+                              const EdgeInsets.only(top: Constants.kPadding20),
                           child: Text(
                             xoXoDayIncentive,
                             style: TextStyle(

@@ -9,7 +9,6 @@ class HomeCollectionActivityDetailsItem extends StatelessWidget {
   final String title;
   final String count;
 
-
   @override
   Widget build(BuildContext context) {
     return ListTile(

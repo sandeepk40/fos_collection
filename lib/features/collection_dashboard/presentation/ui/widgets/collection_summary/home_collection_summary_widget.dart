@@ -73,8 +73,7 @@ class _HomeCollectionSummaryWidgetState
                           if (widget.myCollectionSummary.isNotEmpty) {
                             selectedToggleType = val;
                             collectionSummaryEntity = widget.myCollectionSummary
-                                .firstWhere((element) =>
-                                    element.type == val);
+                                .firstWhere((element) => element.type == val);
                           }
                         });
                       },

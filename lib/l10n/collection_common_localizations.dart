@@ -600,6 +600,12 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'Repo stock'**
   String get repoStock;
+
+  /// No description provided for @undefined.
+  ///
+  /// In en, this message translates to:
+  /// **'Undefined'**
+  String get undefined;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

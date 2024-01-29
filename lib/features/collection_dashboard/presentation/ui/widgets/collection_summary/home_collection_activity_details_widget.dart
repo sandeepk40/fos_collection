@@ -1,18 +1,13 @@
-
 import "package:flutter/material.dart";
 
+import "../../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../domain/entities/collection_summary_entity.dart";
 import "home_collection_activity_details_item.dart";
 
 class HomeCollectionActivityDetailsWidget extends StatelessWidget {
+  final List<CollectionSummaryActivity> myCollectionSummaryWidgetList;
   HomeCollectionActivityDetailsWidget(
-      {super.key});
-  final List<PaymentDetailListModel> paymentDetailList = [
-    const PaymentDetailListModel('No. of customers contacted', '10'),
-    const PaymentDetailListModel('No. of visits', '7'),
-    const PaymentDetailListModel('No. of receipts issued ', '5'),
-    const PaymentDetailListModel('No. of PTPs taken ', '5'),
-    const PaymentDetailListModel('No. of broken PTP vs. due', '4/8'),
-  ];
+      {super.key, required this.myCollectionSummaryWidgetList});
 
   @override
   Widget build(BuildContext context) {
@@ -21,16 +16,31 @@ class HomeCollectionActivityDetailsWidget extends StatelessWidget {
       shrinkWrap: true,
       itemBuilder: (context, index) {
         return HomeCollectionActivityDetailsItem(
-          title: paymentDetailList[index].title,
-          count: paymentDetailList[index].count,
+          title:
+              mapToSubTitle(context, myCollectionSummaryWidgetList[index].type),
+          count:
+              "${myCollectionSummaryWidgetList[index].value} ${myCollectionSummaryWidgetList[index].unit}",
         );
       },
-      itemCount: paymentDetailList.length,
+      itemCount: myCollectionSummaryWidgetList.length,
     );
   }
-}
-class PaymentDetailListModel {
-  const PaymentDetailListModel(this.title, this.count);
-  final String title;
-  final String count;
+
+  String mapToSubTitle(
+      BuildContext context, CollectionSummaryActivityType type) {
+    switch (type) {
+      case CollectionSummaryActivityType.customersContacted:
+        return context.collectionCommonLocalization.noOfCustomersContacted;
+      case CollectionSummaryActivityType.customersVisited:
+        return context.collectionCommonLocalization.noOfVisits;
+      case CollectionSummaryActivityType.receiptsIssued:
+        return context.collectionCommonLocalization.noOfReceiptsIssued;
+      case CollectionSummaryActivityType.ptpCount:
+        return context.collectionCommonLocalization.noOfPTPsTaken;
+      case CollectionSummaryActivityType.ptpDuevsBroken:
+        return context.collectionCommonLocalization.noOfBrokenPTPvsDue;
+      case CollectionSummaryActivityType.undefined:
+        return context.collectionCommonLocalization.undefined;
+    }
+  }
 }

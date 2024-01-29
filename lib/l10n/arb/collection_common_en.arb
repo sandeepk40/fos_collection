@@ -83,5 +83,6 @@
   "unpaidCCCases": "Unpaid CC cases",
   "ageing4to12FF": "Ageing 4-12 FF",
   "fiAssigned": "FI Assigned",
-  "repoStock": "Repo stock"
+  "repoStock": "Repo stock",
+  "undefined": "Undefined"
 }

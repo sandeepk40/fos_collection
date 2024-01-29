@@ -5,6 +5,7 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/cupertino.dart";
 import "package:flutter/material.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../domain/entities/collection_summary_entity.dart";
 import "../header_title_widget.dart";
 import "collection_toggle_button_widget.dart";
 import "home_collection_activity_details_widget.dart";
@@ -12,7 +13,8 @@ import "home_collection_summary_item.dart";
 
 class HomeCollectionSummaryWidget extends StatefulWidget {
   int groupValue = 0;
-  HomeCollectionSummaryWidget();
+  final List<CollectionSummaryEntity> myCollectionSummary;
+  HomeCollectionSummaryWidget({required this.myCollectionSummary});
 
   @override
   State<HomeCollectionSummaryWidget> createState() =>
@@ -21,6 +23,22 @@ class HomeCollectionSummaryWidget extends StatefulWidget {
 
 class _HomeCollectionSummaryWidgetState
     extends State<HomeCollectionSummaryWidget> {
+  CollectionSummaryEntity? collectionSummaryEntity;
+  int selectedToggle = 0;
+
+  @override
+  void initState() {
+    super.initState();
+  }
+
+  @override
+  void didUpdateWidget(covariant HomeCollectionSummaryWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.myCollectionSummary.isNotEmpty) {
+      collectionSummaryEntity = widget.myCollectionSummary.first;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -49,10 +67,25 @@ class _HomeCollectionSummaryWidgetState
                   Container(
                     padding: const EdgeInsets.only(
                         right: Constants.kSize12, top: Constants.kSize8),
-                   child: CollectionToggleButtonWidget(
-                     onToggleSelectionCallback: (val){},
-                     selectedToggle: [true,false],
-                   ),
+                    child: CollectionToggleButtonWidget(
+                      onToggleSelectionCallback: (val) {
+                        selectedToggle = val;
+                        setState(() {
+                          if (widget.myCollectionSummary.isNotEmpty) {
+                            collectionSummaryEntity = widget.myCollectionSummary
+                                .firstWhere((element) =>
+                                    element.type ==
+                                    (val == 1
+                                        ? CollectionSummaryType.mtd
+                                        : CollectionSummaryType.ftd));
+                          }
+                        });
+                      },
+                      selectedToggle: [
+                        selectedToggle == 0,
+                        selectedToggle == 1
+                      ],
+                    ),
                   ),
                 ],
               ),
@@ -63,13 +96,18 @@ class _HomeCollectionSummaryWidgetState
                     top: Constants.kSize8,
                     right: Constants.kSize12),
                 child: ListView.builder(
-                  itemCount: 4,
+                  itemCount:
+                      collectionSummaryEntity?.collectionSummaryMetrics.length,
                   scrollDirection: Axis.horizontal,
                   itemBuilder: (context, index) {
                     return HomeCollectionSummaryItem(
-                      title: "₹XX.XX L",
-                      subTitle:
-                          context.collectionCommonLocalization.totalCollections,
+                      title:
+                          "${collectionSummaryEntity?.collectionSummaryMetrics[index].value} ${collectionSummaryEntity?.collectionSummaryMetrics[index].unit}",
+                      subTitle: mapToSubTitle(
+                          context,
+                          collectionSummaryEntity
+                                  ?.collectionSummaryMetrics[index].type ??
+                              CollectionSummaryMetricsType.undefined),
                     );
                   },
                 ),
@@ -77,11 +115,28 @@ class _HomeCollectionSummaryWidgetState
               const Divider(
                 thickness: Constants.kSize1,
               ),
-              HomeCollectionActivityDetailsWidget(),
+              HomeCollectionActivityDetailsWidget(
+                myCollectionSummaryWidgetList:
+                    collectionSummaryEntity?.activityDetails ?? [],
+              ),
             ],
           ),
         ),
       ],
     );
+  }
+
+  String mapToSubTitle(
+      BuildContext context, CollectionSummaryMetricsType type) {
+    switch (type) {
+      case CollectionSummaryMetricsType.totalCollection:
+        return context.collectionCommonLocalization.totalCollections;
+      case CollectionSummaryMetricsType.cashDdChkCollection:
+        return context.collectionCommonLocalization.cashDDCheque;
+      case CollectionSummaryMetricsType.digitalCollection:
+        return context.collectionCommonLocalization.digitalPayments;
+      case CollectionSummaryMetricsType.undefined:
+        return context.collectionCommonLocalization.undefined;
+    }
   }
 }

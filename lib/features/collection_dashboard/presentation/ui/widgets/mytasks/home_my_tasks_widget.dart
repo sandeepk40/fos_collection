@@ -86,7 +86,7 @@ class HomeMyTasksWidget extends StatelessWidget {
       case MyTaskType.repoStock:
         return context.collectionCommonLocalization.repoStock;
       case MyTaskType.undefined:
-        return "Undefined";
+        return context.collectionCommonLocalization.undefined;
     }
   }
 }

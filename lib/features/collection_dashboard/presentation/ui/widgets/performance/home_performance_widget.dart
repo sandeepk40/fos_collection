@@ -83,7 +83,7 @@ class HomePerformanceWidget extends StatelessWidget {
       case PerformanceMetricType.bdBook:
         return context.collectionCommonLocalization.bdBooked;
       case PerformanceMetricType.undefined:
-       return "Undefined";
+        return context.collectionCommonLocalization.undefined;
     }
   }
 }

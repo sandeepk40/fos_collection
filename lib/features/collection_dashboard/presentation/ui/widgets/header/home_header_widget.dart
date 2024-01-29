@@ -7,11 +7,12 @@ import "package:flutter/widgets.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 
 class HomeHeaderWidget extends StatelessWidget {
-  final String incentive;
+  final String xoxodayIncentive;
+  final String xoxodayUrl;
 
   const HomeHeaderWidget({
     super.key,
-    required this.incentive,
+    required this.xoxodayIncentive,required this.xoxodayUrl
   });
 
   @override
@@ -41,7 +42,7 @@ class HomeHeaderWidget extends StatelessWidget {
                       padding: const EdgeInsets.fromLTRB(
                           0, Constants.kPadding20, 0, 0),
                       child: Text(
-                        incentive,
+                        xoxodayIncentive,
                         style: TextStyle(
                           fontSize: Constants.kSize24,
                           color: AppColors.primaryWhite,

@@ -258,4 +258,7 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get repoStock => 'Repo stock';
+
+  @override
+  String get undefined => 'Undefined';
 }

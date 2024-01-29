@@ -218,7 +218,7 @@ void main() {
     when(() => mockRecordPtpApi.createRecordPtpUniqueIdempotentId(
             requestType: "disposition"))
         .thenAnswer((_) => Future.value(idempotentIdFailureResponse));
-    when(() => mockCommonServiceRepository.sendErrorApiDetails(
+    when(() => mockCommonServiceRepository.saveErrorApiDetailsIntoDB(
           requestBody: any(named: "requestBody"),
           response: any(named: "response"),
           page: ApiPageConstants.recordPtpPage,
@@ -255,7 +255,7 @@ void main() {
                 that: containsPair(
                     RecordPtpRequestMapper.hpaNo, recordPtpDB.hpaNumber))))
         .thenAnswer((_) => Future.value(recordPtpFailureResponse));
-    when(() => mockCommonServiceRepository.sendErrorApiDetails(
+    when(() => mockCommonServiceRepository.saveErrorApiDetailsIntoDB(
           requestBody: any(named: "requestBody"),
           response: any(named: "response"),
           page: ApiPageConstants.recordPtpPage,

@@ -11,6 +11,9 @@ import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../network/network_service.dart";
+import "../../../../disposition/record_ptp/data/datasource/remote/undeposited_payments_api.dart";
+import "../../../../disposition/record_ptp/data/repository_impl/undeposited_payments_repository_impl.dart";
+import "../../../../disposition/record_ptp/domain/repositories/undeposited_payments_repository.dart";
 import "../../data/datasource/remote/bank_branch_deposition_api.dart";
 import "../../data/model/bank_branch_deposition_response_model.dart";
 import "../../data/repository_imp/bank_branch_deposition_repository_impl.dart";
@@ -25,10 +28,12 @@ class BankBranchDepositionBloc
     extends Bloc<BankBranchDepositionEvent, BankBranchDepositionState> {
   late BankBranchDepositionEntity bankBranchDepositionEntity;
   late BankBranchDepositionRepository bankBranchDepositionRepository;
+  late UnDepositedPaymentsRepository unDepositedPaymentsRepository;
   late SystemStatusManager systemStatusManager;
 
   BankBranchDepositionBloc(
       {BankBranchDepositionRepository? bankBranchDepositionRepository,
+      UnDepositedPaymentsRepository? unDepositedPaymentsRepository,
       SystemStatusManager? systemStatusManagerImp})
       : super(BankBranchDepositionState(key: UniqueKey())) {
     this.bankBranchDepositionRepository = bankBranchDepositionRepository ??
@@ -36,6 +41,12 @@ class BankBranchDepositionBloc
           networkInfo: NetworkConnectivityInfo(),
           bankBranchDepositionApi:
               BankBranchDepositionApi(CollectionNetworkClient().dio),
+        );
+    this.unDepositedPaymentsRepository = unDepositedPaymentsRepository ??
+        UnDepositedPaymentsRepositoryImpl(
+          networkInfo: NetworkConnectivityInfo(),
+          unDepositedPaymentsApi:
+              UnDepositedPaymentsApi(CollectionNetworkClient().dio),
         );
     systemStatusManager = systemStatusManagerImp ??
         SystemStatusManagerImpl(
@@ -77,10 +88,10 @@ class BankBranchDepositionBloc
         systemStatusManager.permanentlyDeniedMandatoryRestrictions();
     if (deniedRestrictions.isNotEmpty) {
       emit(state.copyWith(
-          key: UniqueKey(),
-          depositionState:BankBranchDepositionStateStatus.permissionCheck,
-          restriction: deniedRestrictions,
-         ));
+        key: UniqueKey(),
+        depositionState: BankBranchDepositionStateStatus.permissionCheck,
+        restriction: deniedRestrictions,
+      ));
     } else {
       await _submitBankBranchDeposition(event, emit);
     }
@@ -235,6 +246,8 @@ class BankBranchDepositionBloc
           await bankBranchDepositionRepository
               .submitBankBranchDeposition(bankBranchDepositionEntity);
       if (result is Success<BankBranchDepositionResponseModel>) {
+        //Calling unDepositedPayments Api and storing in DB
+        await unDepositedPaymentsRepository.fetchUnDepositedPayments();
         emit(state.copyWith(
             key: UniqueKey(),
             depositionState:

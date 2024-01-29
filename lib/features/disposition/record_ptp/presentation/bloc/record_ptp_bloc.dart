@@ -286,7 +286,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           CommonUtils.getSuperVisorStatusType(recordPtpMomEntity
                   .allocatedAccountEntity?.superVisorVisitStatus ??
               "");
-      ;
     }
   }
 

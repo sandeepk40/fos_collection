@@ -23,10 +23,10 @@ class ViewPayInSlipBloc extends Bloc<ViewPayInSlipEvent, ViewPayInSlipState> {
       : super(ViewPayInSlipInitialState()) {
     viewPayInSlipRepository = viewPayInSlipRepo ??
         ViewPayInSlipRepositoryImpl(
-            networkInfo: NetworkConnectivityInfo(),
-            viewPayInSlipApi: ViewPayInSlipApi(DioHelper.getDioClientMockoon())
-            // ViewPayInSlipApi(CollectionNetworkClient().dio),
-            );
+          networkInfo: NetworkConnectivityInfo(),
+          viewPayInSlipApi: ViewPayInSlipApi(CollectionNetworkClient().dio),
+          // ViewPayInSlipApi(DioHelper.getDioClientMockoon())
+        );
     on<GetViewPaySlipEvent>(_fetchViewPayInSlips);
     on<OnTapFliterViewPaySlipTypeEvent>(_getFilterViewPayInSlips);
   }

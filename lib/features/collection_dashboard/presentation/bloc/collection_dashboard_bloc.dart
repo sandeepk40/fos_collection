@@ -1,15 +1,19 @@
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
-import "package:database/collection/user/user_info_data_db_source_impl.dart";
+import "dart:async";
+import "package:database/collection/upload_debug/upload_debug_db_datasource.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";
-
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
 import "../../../common/user/data/repository_impl/user_info_repository_impl.dart";
+import "../../../../network/network_service.dart";
+import "../../../common/services/data/datasource/common_service_api.dart";
+import "../../../common/services/data/respository_impl/common_service_repository_impl.dart";
+import "../../../common/services/domain/repository/common_service_repository.dart";
 import "../../../data_sync/inbound/data/repository_impl/allocated_accountsync_manager_impl.dart";
 import "../../../data_sync/inbound/data/repository_impl/allocated_accountsync_repository_impl.dart";
 import "../../../data_sync/inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
@@ -21,7 +25,6 @@ import "../../../notifications/data/repository_impl/notifications_repository_imp
 import "../../../notifications/domain/repositories/notifications_repository.dart";
 
 part "collection_dashboard_event.dart";
-
 part "collection_dashboard_state.dart";
 
 class CollectionDashboardBloc
@@ -30,12 +33,14 @@ class CollectionDashboardBloc
   late NetworkConnectivityInfo connectivityInfo;
   late PTPMOMMasterDataRepository ptpmomMasterDataRepository;
   late NotificationsRepository notificationsRepository;
+  late CommonServiceRepository commonServiceRepository;
 
   CollectionDashboardBloc(
       {NetworkConnectivityInfo? connectivityInfo,
       AllocatedAccountSyncManager? accountSyncManager,
       PTPMOMMasterDataRepository? ptpmomMasterDataRepository,
-      NotificationsRepository? notificationsRepository})
+      NotificationsRepository? notificationsRepository,
+      CommonServiceRepository? commonServiceRepository})
       : super(const CollectionDashboardDataState(
             tabIndex: 0, status: CollectionDashboardStatus.intial)) {
     this.connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo();
@@ -55,13 +60,17 @@ class CollectionDashboardBloc
         NotificationsRepositoryImpl(
             notificationsDbDataSource: NotificationsDbDataSourceImpl(
                 buildNumber: databaseSchemaVersion));
+    this.commonServiceRepository = commonServiceRepository ??
+        CommonServiceRepositoryImpl(
+            commonServiceApi: CommonServiceApi(CollectionNetworkClient().dio),
+            uploadDebugDbDataSource: UploadDebugDbDataSourceImpl(
+                buildNumber: databaseSchemaVersion));
     on<TabChangeEvent>((event, emit) async {
       emit(state.copyWith(
           tabIndex: event.tabIndex,
           isOffline: await getNetworkStatus(),
           key: UniqueKey()));
     });
-
     on<StartAccountSyncEvent>((event, emit) async {
       if (!await this.connectivityInfo.isConnected()) {
         emit(state.copyWith(
@@ -69,11 +78,7 @@ class CollectionDashboardBloc
             status: CollectionDashboardStatus.loaded));
         return;
       }
-      emit(state.copyWith(
-          status: CollectionDashboardStatus.loading,
-          message: IsolateOutboundSyncManager.shared.isStartSync
-              ? kOutboundSynchronizationInProgressMsg
-              : null));
+      emit(state.copyWith(status: CollectionDashboardStatus.loading));
       await IsolateOutboundSyncManager.shared.executeOutbound();
       await this.accountSyncManager.startAccountSync();
       await this.ptpmomMasterDataRepository.fetchPtpMomMasterData();
@@ -82,6 +87,34 @@ class CollectionDashboardBloc
       await this.notificationsRepository.fetchStoredUserNotification();
       emit(state.copyWith(status: CollectionDashboardStatus.loaded));
     });
+    on<UploadDebugEvent>(_onUploadDebug);
+  }
+  FutureOr<void> _onUploadDebug(UploadDebugEvent event,
+      Emitter<CollectionDashboardDataState> emit) async {
+    emit(state.copyWith(
+        key: UniqueKey(), isShowLoader: true));
+    DBStatus status = await commonServiceRepository.sendErrorApiDetailsToServer();
+    switch (status) {
+      case DBStatus.success:
+        emit(state.copyWith(
+            key: UniqueKey(), alert: CollectionDashboardAlert.uploadSuccess));
+        break;
+      case DBStatus.partialSuccess:
+        emit(state.copyWith(
+            key: UniqueKey(),
+            toastMessage: CollectionDashboardToastMessage.uploadPartialSuccess));
+        break;
+      case DBStatus.emptyList:
+        emit(state.copyWith(
+            key: UniqueKey(), alert: CollectionDashboardAlert.noLogToUpload));
+        break;
+      case DBStatus.failure:
+        emit(state.copyWith(
+            key: UniqueKey(), toastMessage: CollectionDashboardToastMessage.uploadFailure));
+        break;
+      default:
+        break;
+    }
   }
 
   Future<bool> getNetworkStatus() async {

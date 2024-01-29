@@ -29,16 +29,16 @@ class PtpMomHistoryRepositoryImpl extends PtpMomHistoryRepository {
     if (await networkInfo.isConnected() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
+    //TODO: Will remove when api will deploy
     return Result.success(mapPtpMomHistoryEntity(
         PtpMomHistoryDataResp.fromJson(ptpMomHistroySucsessResponse)
             .dispositionHistory));
+    //TODO: Will uncomment when api will deploy
     // try {
     //   PtpMomHistoryRespModel response =
     //       await _ptpMomHistoryApi.fetchPtpMomHistory(hpaNumber);
     //   switch (checkResponseStatus(response.status.toLowerCase())) {
     //     case APIStatus.success:
-    //       // return Result.success(
-    //       //     mapPtpMomHistoryEntity(response.data?.dispositionHistory));
     //       return Result.success(mapPtpMomHistoryEntity(
     //           PtpMomHistoryDataResp.fromJson(ptpMomHistroySucsessResponse)
     //               .dispositionHistory));
@@ -68,6 +68,7 @@ class PtpMomHistoryRepositoryImpl extends PtpMomHistoryRepository {
             []);
   }
 
+  //TODO: Will remove when api will deploy
   final ptpMomHistroySucsessResponse = json.decode('''{"dispositionHistory":[
     {
         "referenceNumber": "LOREM15687",

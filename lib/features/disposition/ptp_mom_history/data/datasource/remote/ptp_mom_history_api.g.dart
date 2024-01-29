@@ -33,7 +33,7 @@ class _PtpMomHistoryApi implements PtpMomHistoryApi {
     )
             .compose(
               _dio.options,
-              'payment/payinslips',
+              'disposition/dispositionhistory',
               queryParameters: queryParameters,
               data: _data,
             )

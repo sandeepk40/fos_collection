@@ -4,9 +4,11 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
+import "package:dls/widgets/chips/applications_chip_widget.dart";
 import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../../core/collection_enums.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
 import "../../../../../core/components/search_widget_component.dart";
@@ -34,9 +36,9 @@ class PtpMomHistoryScreen extends StatelessWidget {
 
 class PtpMomHistoryView extends StatelessWidget {
   final PtpMomHistoryActions? ptpMomHistoryActions;
+  PtpMomHistoryFilterType? selectedFilter;
 
-  const PtpMomHistoryView({Key? key, this.ptpMomHistoryActions})
-      : super(key: key);
+  PtpMomHistoryView({Key? key, this.ptpMomHistoryActions}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -117,21 +119,29 @@ class PtpMomHistoryView extends StatelessWidget {
                           bottom: Constants.kPadding20,
                           left: Constants.kPadding8,
                           right: Constants.kPadding8),
-                      child: CustomChipFilterListWidget(
-                        key: PtpMomHistoryWidgetKeys.chipList,
-                        onChipSelectionCallback: (val) {
+                      child: ApplicationChipWidget<PtpMomHistoryFilterType>(
+                        title: "",
+                        isMandatory: false,
+                        spacing: Constants.kPadding8,
+                        options: PtpMomHistoryFilterType.values,
+                        chipLabelBuilder: (PtpMomHistoryFilterType option) {
+                          return option == PtpMomHistoryFilterType.ptpHistory
+                              ? context.dispositionAndDepositionLocalization
+                                  .ptpHistory
+                              : context
+                                  .dispositionAndDepositionLocalization.allMom;
+                        },
+                        chipSuperScriptBuilder:
+                            (PtpMomHistoryFilterType option) => null,
+                        defaultSelection: selectedFilter ??
+                            PtpMomHistoryFilterType.ptpHistory,
+                        onChipSelection: (PtpMomHistoryFilterType? val) {
+                          selectedFilter = val;
                           ptpMomHistoryActions?.onTapPtpMomHistoryFilter(
                               context,
-                              CommonUtils.getPtpMomHistoryFilterType(
-                                  val, context));
+                              selectedFilter ??
+                                  PtpMomHistoryFilterType.ptpHistory);
                         },
-                        defaultSelection: context
-                            .dispositionAndDepositionLocalization.ptpHistory,
-                        chipFilterOption: [
-                          context
-                              .dispositionAndDepositionLocalization.ptpHistory,
-                          context.dispositionAndDepositionLocalization.allMom
-                        ],
                       ),
                     ),
                     Expanded(

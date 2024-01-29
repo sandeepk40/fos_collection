@@ -98,10 +98,16 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                   case 0:
                     {
                       collectionGlobalNavigatorKey.currentState
-                          ?.push(MaterialPageRoute(builder: (context) {
+                          ?.push(MaterialPageRoute(builder: (buildContext) {
                         return BlocProvider(
-                          create: (context) => PtpMomHistoryBloc()
-                            ..add(IntialDataEvent(hpaNumber: "5382242")),
+                          create: (buildContext) => PtpMomHistoryBloc()
+                            ..add(IntialDataEvent(
+                                hpaNumber: context
+                                        .read<RecordPtpBloc>()
+                                        .recordPtpMomEntity
+                                        .allocatedAccountEntity
+                                        ?.loanAccountNumber ??
+                                    "")),
                           child: PtpMomHistoryScreen(),
                         );
                       }));

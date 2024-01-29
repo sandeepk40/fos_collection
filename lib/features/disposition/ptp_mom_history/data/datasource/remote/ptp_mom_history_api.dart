@@ -10,6 +10,6 @@ abstract class PtpMomHistoryApi {
 
   factory PtpMomHistoryApi(Dio dio) = _PtpMomHistoryApi;
 
-  @GET("payment/payinslips")
+  @GET("disposition/dispositionhistory")
   Future<PtpMomHistoryRespModel> fetchPtpMomHistory(@Query("hpaNo") String? hpaNumber,);
 }

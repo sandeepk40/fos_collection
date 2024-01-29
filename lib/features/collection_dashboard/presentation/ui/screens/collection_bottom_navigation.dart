@@ -272,12 +272,12 @@ class _CollectionBottomNavigationViewState
     ];
 
     final List<String> gridFirstTitleList = [
-      kSuggestedRoutePlan,
+      context.collectionCommonLocalization.suggestedRoutePlan,
       context.collectionCommonLocalization.helpdeskText,
-      kFIAssigned,
-      kContentLibrary,
-      kReferToWin,
-      kQuickLinks,
+      context.collectionCommonLocalization.fiAssigned,
+      context.collectionCommonLocalization.contentLibrary,
+      context.collectionCommonLocalization.referToWin,
+      context.collectionCommonLocalization.quickLink,
     ];
 
     final List<IconData> utilitiesSecondPage = [Icons.file_upload_outlined];

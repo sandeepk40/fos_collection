@@ -56,5 +56,10 @@
   "nilODToLiveCases": "Nil OD to Live cases",
   "incentiveThisMonth": "Incentive this month",
   "collected": "Collected",
-  "bdBooked": "BD Booked"
+  "bdBooked": "BD Booked",
+  "suggestedRoutePlan": "Suggested route plan",
+  "fiAssigned": "FI Assigned",
+  "contentLibrary": "Content Library",
+  "referToWin": "Refer to Win",
+  "quickLink": "Quick Links"
 }

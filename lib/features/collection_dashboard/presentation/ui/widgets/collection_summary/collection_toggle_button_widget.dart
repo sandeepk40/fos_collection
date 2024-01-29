@@ -6,20 +6,20 @@ import "package:flutter/material.dart";
 
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 
-class CustomToggleButtonWidget extends StatefulWidget {
+class CollectionToggleButtonWidget extends StatefulWidget {
   final Function(int num)? onToggleSelectionCallback;
   List<bool> selectedToggle;
-  CustomToggleButtonWidget({
+  CollectionToggleButtonWidget({
     super.key,
     this.onToggleSelectionCallback,
     this.selectedToggle = const [true, false],
   });
 
   @override
-  State<CustomToggleButtonWidget> createState() => _CustomToggleButtonWidgetState();
+  State<CollectionToggleButtonWidget> createState() => _CollectionToggleButtonWidgetState();
 }
 
-class _CustomToggleButtonWidgetState extends State<CustomToggleButtonWidget> {
+class _CollectionToggleButtonWidgetState extends State<CollectionToggleButtonWidget> {
   @override
   Widget build(BuildContext context) {
     return Center(

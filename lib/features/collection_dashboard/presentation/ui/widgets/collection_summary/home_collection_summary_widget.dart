@@ -6,7 +6,7 @@ import "package:flutter/cupertino.dart";
 import "package:flutter/material.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../header_title_widget.dart";
-import "custom_toggle_button_widget.dart";
+import "collection_toggle_button_widget.dart";
 import "home_collection_activity_details_widget.dart";
 import "home_collection_summary_item.dart";
 
@@ -49,7 +49,7 @@ class _HomeCollectionSummaryWidgetState
                   Container(
                     padding: const EdgeInsets.only(
                         right: Constants.kSize12, top: Constants.kSize8),
-                   child: CustomToggleButtonWidget(
+                   child: CollectionToggleButtonWidget(
                      onToggleSelectionCallback: (val){},
                      selectedToggle: [true,false],
                    ),

@@ -9,7 +9,11 @@ class HomeMyTasksItem extends StatelessWidget {
   String title;
   String subTitle;
   HomeMyTasksItem(
-      {super.key, required this.constraints, required this.tileColor,required this.title,required this.subTitle});
+      {super.key,
+      required this.constraints,
+      required this.tileColor,
+      required this.title,
+      required this.subTitle});
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +36,10 @@ class HomeMyTasksItem extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Padding(
-                  padding: const EdgeInsets.only(left: Constants.kSize6, right: Constants.kSize6, top: Constants.kSize8),
+                  padding: const EdgeInsets.only(
+                      left: Constants.kSize6,
+                      right: Constants.kSize6,
+                      top: Constants.kSize8),
                   child: Text(
                     title,
                     style: TextStyle(
@@ -44,7 +51,10 @@ class HomeMyTasksItem extends StatelessWidget {
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.only(
-                        left: Constants.kSize6, right: Constants.kSize6, bottom: Constants.kSize8, top: Constants.kSize5),
+                        left: Constants.kSize6,
+                        right: Constants.kSize6,
+                        bottom: Constants.kSize8,
+                        top: Constants.kSize5),
                     child: Text(
                       subTitle,
                       maxLines: 2,

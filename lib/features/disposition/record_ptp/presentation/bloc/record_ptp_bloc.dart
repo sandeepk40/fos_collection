@@ -82,6 +82,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   late AllocatedAccountsRepository allocatedAccountsRepository;
   late AccountDetailsRepository accountDetailsRepository;
   late UnDepositedPaymentsRepository unDepositedPaymentsRepository;
+  late Storage storage;
   RecordPtpEntity recordPtpMomEntity = RecordPtpEntity();
   List<UnDepositedPaymentsEntity> unDepositedPaymentsListEntity = [];
   PtpMomFieldError? fieldError;
@@ -94,6 +95,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     AccountDetailsRepository? accountDetailsRepository,
     UnDepositedPaymentsRepository? unDepositedPaymentsRepository,
     SystemStatusManager? systemStatusManager,
+    Storage? storage,
   }) : super(RecordPtpDataState()) {
     this.allocatedAccountsRepository = allocatedAccountsRepository ??
         AllocatedAccountsRepositoryImpl(
@@ -119,6 +121,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             networkInfo: NetworkConnectivityInfo(),
             unDepositedPaymentsApi:
                 UnDepositedPaymentsApi(CollectionNetworkClient().dio));
+    this.storage = storage ?? Storage.localManager;
 
     this.systemStatusManager = systemStatusManager ??
         SystemStatusManagerImpl(
@@ -246,7 +249,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   FutureOr<void> _getAllocatedAccounts(
       GetAllocatedAccountEvent event, Emitter<RecordPtpDataState> emit) async {
-    recordPtpMomEntity.userId = await Storage.localManager.getItem(key: userID);
+    recordPtpMomEntity.userId = await storage.getItem(key: userID);
     recordPtpMomEntity.selectAddressEntity = null;
     recordPtpMomEntity.selectContactEntity = null;
     recordPtpMomEntity.isSendPaymentLinkStatus = event.isSendPaymentLinkStatus;

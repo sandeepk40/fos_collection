@@ -261,4 +261,7 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get undefined => 'Undefined';
+
+  @override
+  String get couldNotLaunch => 'Could not launch';
 }

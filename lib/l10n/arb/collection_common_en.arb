@@ -84,5 +84,6 @@
   "ageing4to12FF": "Ageing 4-12 FF",
   "fiAssigned": "FI Assigned",
   "repoStock": "Repo stock",
-  "undefined": "Undefined"
+  "undefined": "Undefined",
+  "couldNotLaunch": "Could not launch"
 }

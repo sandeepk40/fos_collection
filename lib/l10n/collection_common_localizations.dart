@@ -606,6 +606,12 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'Undefined'**
   String get undefined;
+
+  /// No description provided for @couldNotLaunch.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not launch'**
+  String get couldNotLaunch;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

@@ -123,8 +123,8 @@ class _HomeScreenViewState extends State<HomeScreenView> {
             ),
           ),
           flexibleSpace: HomeHeaderWidget(
-            xoxodayIncentive: state.homeScreenEntity?.xoxodayIncentive ?? "",
-            xoxodayUrl: state.homeScreenEntity?.xoxodayUrl ?? "",
+            xoXoDayIncentive: state.homeScreenEntity?.xoxodayIncentive ?? "",
+            xoXoDayUrl: state.homeScreenEntity?.xoxodayUrl ?? "",
           ),
         ),
         SliverToBoxAdapter(

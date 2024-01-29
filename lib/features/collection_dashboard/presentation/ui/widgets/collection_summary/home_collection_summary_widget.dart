@@ -12,7 +12,6 @@ import "home_collection_activity_details_widget.dart";
 import "home_collection_summary_item.dart";
 
 class HomeCollectionSummaryWidget extends StatefulWidget {
-  int groupValue = 0;
   final List<CollectionSummaryEntity> myCollectionSummary;
   HomeCollectionSummaryWidget({required this.myCollectionSummary});
 
@@ -24,11 +23,12 @@ class HomeCollectionSummaryWidget extends StatefulWidget {
 class _HomeCollectionSummaryWidgetState
     extends State<HomeCollectionSummaryWidget> {
   CollectionSummaryEntity? collectionSummaryEntity;
-  int selectedToggle = 0;
+  CollectionSummaryType? selectedToggleType;
 
   @override
   void initState() {
     super.initState();
+    selectedToggleType = CollectionSummaryType.ftd;
   }
 
   @override
@@ -69,21 +69,18 @@ class _HomeCollectionSummaryWidgetState
                         right: Constants.kSize12, top: Constants.kSize8),
                     child: CollectionToggleButtonWidget(
                       onToggleSelectionCallback: (val) {
-                        selectedToggle = val;
                         setState(() {
                           if (widget.myCollectionSummary.isNotEmpty) {
+                            selectedToggleType = val;
                             collectionSummaryEntity = widget.myCollectionSummary
                                 .firstWhere((element) =>
-                                    element.type ==
-                                    (val == 1
-                                        ? CollectionSummaryType.mtd
-                                        : CollectionSummaryType.ftd));
+                                    element.type == val);
                           }
                         });
                       },
                       selectedToggle: [
-                        selectedToggle == 0,
-                        selectedToggle == 1
+                        selectedToggleType == CollectionSummaryType.ftd,
+                        selectedToggleType == CollectionSummaryType.mtd
                       ],
                     ),
                   ),

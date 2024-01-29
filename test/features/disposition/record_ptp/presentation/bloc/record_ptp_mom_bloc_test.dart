@@ -322,6 +322,7 @@ void main() {
     test(
         "emit RecordPtpDataState when RecordPtpMasterDataEvent is added "
         "with success result", () async {
+      recordPtpMomBloc.recordPtpMomEntity.isOffline = true;
       when(() => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData())
           .thenAnswer((_) => Future.value(
                 Success(PTPMOMMasterDataOfflineEntity(
@@ -360,8 +361,8 @@ void main() {
             ptpMomState: RecordPtpStateStatus.updateField,
             fieldError: fieldError,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity,
-            showLoader: true,
-            stateCounter: 2),
+            showLoader: false,
+            stateCounter: 3),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });

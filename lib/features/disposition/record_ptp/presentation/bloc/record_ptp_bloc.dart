@@ -478,7 +478,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             case kDdActionCode:
               await _restrictNonDigitalPayment(emit);
               break;
-
             default:
               break;
           }

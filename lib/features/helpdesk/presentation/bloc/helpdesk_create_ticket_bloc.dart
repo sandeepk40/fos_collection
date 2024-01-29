@@ -215,8 +215,6 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
         "SR-${helpdeskCreateTicketResponseModel.data?.serviceRequest?.id ?? ""}";
     data.ticketId = ticketId;
     _checkSubmitValid();
-    state.data?.selectedIssue = "";
-    state.data?.selectedSubIssue = "";
     emit(state.copyWith(
         data: data,
         isShowLoader: false,

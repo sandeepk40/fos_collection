@@ -123,7 +123,6 @@ class _CollectionBottomNavigationViewState
                           bottomListItems: bottomList,
                           selectedIndex: _currentPageNotifier.value,
                           onTapped: (index) {
-                            context.read<CollectionDashboardBloc>().add(TabChangeEvent(tabIndex: index));
                             if (state.isOffline != null &&
                                 !state.isOffline! &&
                                 index == 3) {

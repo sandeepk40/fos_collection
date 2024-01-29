@@ -38,6 +38,7 @@ class _CollectionBottomNavigationViewState
   late TabController _tabController;
   final _currentPageNotifier = ValueNotifier<int>(0);
   late double screenSizeWidth;
+  late bool? isOffline;
   int previousTabIndex = 0;
   final GlobalKey<ScaffoldState> _key = GlobalKey<ScaffoldState>();
   PersistentBottomSheetController? sheetController;
@@ -63,9 +64,15 @@ class _CollectionBottomNavigationViewState
     screenSizeWidth = MediaQuery.of(context).size.width;
     return BlocConsumer<CollectionDashboardBloc, CollectionDashboardDataState>(
       listener: (context, state) {
+        isOffline = state.isOffline;
         if (state.tabIndex == 3) {
           _currentPageNotifier.value = state.tabIndex;
           _tabController.animateTo(state.tabIndex);
+        }
+        if (state.tabIndex == 4) {
+          showMoreUtilities(isOffline: isOffline);
+        } else {
+          sheetController?.close();
         }
       },
       builder: (context, state) {
@@ -123,16 +130,11 @@ class _CollectionBottomNavigationViewState
                           bottomListItems: bottomList,
                           selectedIndex: _currentPageNotifier.value,
                           onTapped: (index) {
-                            if (state.isOffline != null &&
-                                !state.isOffline! &&
+                            context.read<CollectionDashboardBloc>().add(TabChangeEvent(tabIndex: index));
+                            if (isOffline != null &&
+                                !isOffline! &&
                                 index == 3) {
                               return;
-                            }
-
-                            if (index == 4) {
-                              showMoreUtilities(isOffline: state.isOffline);
-                            } else {
-                              sheetController?.close();
                             }
 
                             previousTabIndex = _currentPageNotifier.value;

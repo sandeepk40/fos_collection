@@ -15,6 +15,7 @@ import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../notifications/presentation/ui/notification_listing_screen.dart";
 import "../../../../widgets/offline_widget.dart";
 import "../../bloc/home/home_screen_bloc.dart";
+import "../widgets/collection_summary/home_collection_summary_widget.dart";
 import "../widgets/header/home_header_widget.dart";
 import "../widgets/home_quick_utilities.dart";
 import "../widgets/performance/home_performance_widget.dart";
@@ -67,8 +68,16 @@ class _HomeScreenViewState extends State<HomeScreenView> {
   Widget build(BuildContext context) {
     return BlocConsumer<HomeScreenBloc, HomeScreenCompletedState>(
         listener: (context, state) {
-      if (state.status == HomeScreenStatus.failure) {
-        CommonUtils.showSnackBar(state.errorMessage, context);
+      switch (state.status) {
+        case HomeScreenStatus.failure:
+          CommonUtils.showSnackBar(state.errorMessage, context);
+          break;
+        case HomeScreenStatus.urlRedirectFailure:
+          CommonUtils.showSnackBar(
+              context.collectionCommonLocalization.couldNotLaunch, context);
+          break;
+        default:
+          break;
       }
     }, builder: (context, state) {
       return Scaffold(
@@ -125,6 +134,11 @@ class _HomeScreenViewState extends State<HomeScreenView> {
           flexibleSpace: HomeHeaderWidget(
             xoXoDayIncentive: state.homeScreenEntity?.xoxodayIncentive ?? "",
             xoXoDayUrl: state.homeScreenEntity?.xoxodayUrl ?? "",
+            onXOXOClick: (String url) {
+              context
+                  .read<HomeScreenBloc>()
+                  .add(XOXOUrlLaunchTapEvent(url: url));
+            },
           ),
         ),
         SliverToBoxAdapter(

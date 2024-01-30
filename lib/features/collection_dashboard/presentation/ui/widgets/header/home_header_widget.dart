@@ -15,9 +15,13 @@ import "../../../../../../core/extensions/collection_localization_extension.dart
 class HomeHeaderWidget extends StatelessWidget {
   final String xoXoDayIncentive;
   final String xoXoDayUrl;
+  final Function(String url) onXOXOClick;
 
   const HomeHeaderWidget(
-      {super.key, required this.xoXoDayIncentive, required this.xoXoDayUrl});
+      {super.key,
+      required this.xoXoDayIncentive,
+      required this.xoXoDayUrl,
+      required this.onXOXOClick});
 
   @override
   Widget build(BuildContext context) {
@@ -76,7 +80,7 @@ class HomeHeaderWidget extends StatelessWidget {
                   ),
                   InkWell(
                     onTap: () {
-                      _launchXOXOURL(context, xoXoDayUrl);
+                      onXOXOClick(xoXoDayUrl);
                     },
                     child: Container(
                       decoration: BoxDecoration(
@@ -107,14 +111,5 @@ class HomeHeaderWidget extends StatelessWidget {
             ),
           ],
         ));
-  }
-
-  Future<void> _launchXOXOURL(BuildContext context, String xoXoURL) async {
-    final Uri url = Uri.parse(xoXoURL);
-    String exceptionText = context.collectionCommonLocalization.couldNotLaunch;
-    if (!await URLLauncherHelper()
-        .launchUri(url, mode: LaunchMode.externalApplication)) {
-      throw Exception("$exceptionText $url");
-    }
   }
 }

@@ -1,6 +1,7 @@
 import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/collection_dashboard/presentation/bloc/collection_dashboard_bloc.dart";
+import "package:fos_collection/features/common/services/data/respository_impl/common_service_repository_impl.dart";
 import "package:fos_collection/features/data_sync/inbound/data/datasource/ptp_mom_master_data_api.dart";
 import "package:fos_collection/features/data_sync/inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
 import "package:fos_collection/features/notifications/domain/repositories/notifications_repository.dart";
@@ -20,6 +21,8 @@ class MockPTPMOMMasterDataDBSource extends Mock
     implements PTPMOMMasterDataDBSource {}
 class MockNotificationsRepository extends Mock
     implements NotificationsRepository {}
+class MockCommonServiceRepository extends Mock
+    implements CommonServiceRepositoryImpl {}
 
 void main() {
   late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
@@ -29,19 +32,23 @@ void main() {
   late MockPTPMOMMasterDataDBSource mockDBSource;
   late CollectionDashboardBloc bloc;
   late MockNotificationsRepository mockNotificationsRepository;
+  late MockCommonServiceRepository mockCommonServiceRepository;
   setUp(() {
     mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
     mockAllocatedAccountSyncManager = MockAllocatedAccountSyncManager();
     mockApi = MockPTPMOMMasterDataApi();
     mockDBSource = MockPTPMOMMasterDataDBSource();
     mockNotificationsRepository = MockNotificationsRepository();
+    mockCommonServiceRepository = MockCommonServiceRepository();
     mockPTPMOMMasterDataRepositoryImpl = PTPMOMMasterDataRepositoryImpl(
         ptpMomMasterDataApi: mockApi, dataSource: mockDBSource);
     bloc = CollectionDashboardBloc(
         connectivityInfo: mockNetworkConnectivityInfo,
         accountSyncManager: mockAllocatedAccountSyncManager,
         ptpmomMasterDataRepository: mockPTPMOMMasterDataRepositoryImpl,
-        notificationsRepository:mockNotificationsRepository);
+        notificationsRepository:mockNotificationsRepository,
+        commonServiceRepository: mockCommonServiceRepository
+    );
   });
 
   tearDown(() {

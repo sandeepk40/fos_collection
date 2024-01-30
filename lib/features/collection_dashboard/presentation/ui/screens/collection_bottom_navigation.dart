@@ -1,4 +1,3 @@
-import "dart:io";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
@@ -12,14 +11,16 @@ import "../../../../../core/components/bottom_navigation_bar.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/section_container.dart";
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../core/extensions/context_extensions.dart";
+import "../../../../../core/utils/user_restrictions_dialog_helper.dart";
 import "../../../../deposition/unbatched_deposition/presentation/bloc/deposition_bloc.dart";
 import "../../../../deposition/unbatched_deposition/presentation/ui/unbatched_deposition_screen.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../hpa_search/presentation/bloc/hpa_search_bloc.dart";
 import "../../../../hpa_search/presentation/ui/hpa_search_screen.dart";
 import "../../bloc/collection_dashboard_bloc.dart";
-
 import "home_screen.dart";
 
 class CollectionBottomNavigationView extends StatefulWidget {
@@ -59,6 +60,16 @@ class _CollectionBottomNavigationViewState
     _getBottomListItems(context);
   }
 
+  String getToastMessage(
+      {required CollectionDashboardToastMessage message,
+      required BuildContext context}) {
+    switch (message) {
+      case CollectionDashboardToastMessage.uploadPartialSuccess:
+        return context.collectionCommonLocalization.failureText;
+      case CollectionDashboardToastMessage.uploadFailure:
+        return context.collectionCommonLocalization.failureText;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -68,6 +79,20 @@ class _CollectionBottomNavigationViewState
         if (state.tabIndex == 3) {
           _currentPageNotifier.value = state.tabIndex;
           _tabController.animateTo(state.tabIndex);
+        }
+        var toastMessage = state.toastMessage;
+        if (toastMessage != null) {
+          context.showSnackBarView(
+              getToastMessage(message: toastMessage, context: context));
+        }
+        if (state.alert == CollectionDashboardAlert.uploadSuccess) {
+          UserRestrictionsDialogHelper.showPopupForMoreScreen(
+              context,
+              context.collectionCommonLocalization.debugSuccessTitle,
+              context.collectionCommonLocalization.debugSuccessSubTitle);
+        } else if (state.alert == CollectionDashboardAlert.noLogToUpload) {
+          UserRestrictionsDialogHelper.showPopupForMoreScreen(
+              context, context.collectionCommonLocalization.noLogFound, "");
         }
       },
       builder: (context, state) {
@@ -166,9 +191,8 @@ class _CollectionBottomNavigationViewState
                     );
                   }),
             ),
-            if (state.status == CollectionDashboardStatus.loading) ...[
-              CustomLoadingIndicator()
-            ]
+            if (state.status == CollectionDashboardStatus.loading ||
+                state.isShowLoader == true) ...[CustomLoadingIndicator()]
           ],
         );
       },
@@ -178,10 +202,12 @@ class _CollectionBottomNavigationViewState
   void showMoreUtilities() {
     sheetController = _key.currentState?.showBottomSheet(
       constraints: BoxConstraints(
-        maxHeight:  MediaQuery.of(context).size.height > Constants.kMinHeightMobile
+        maxHeight:
+            MediaQuery.of(context).size.height > Constants.kMinHeightMobile
                 ? Constants.kSize200
                 : Constants.kSize180,
-        minHeight: MediaQuery.of(context).size.height > Constants.kMinHeightMobile
+        minHeight:
+            MediaQuery.of(context).size.height > Constants.kMinHeightMobile
                 ? Constants.kSize200
                 : Constants.kSize180,
       ),
@@ -241,7 +267,9 @@ class _CollectionBottomNavigationViewState
                 ),
                 Expanded(
                   child: UtilitiesGrid(
-                    gridFirstTitle: [context.collectionCommonLocalization.raiseATicketText, context.collectionCommonLocalization.uploadDebugText,
+                    gridFirstTitle: [
+                      context.collectionCommonLocalization.raiseATicketText,
+                      context.collectionCommonLocalization.uploadDebugText,
                       // context.collectionCommonLocalization.logoutText
                     ],
                     gridOneIconList: [
@@ -260,6 +288,14 @@ class _CollectionBottomNavigationViewState
                                       const RaiseATicketScreen()),
                             );
                           }
+                          break;
+                        case 1:
+                          {
+                            context
+                                .read<CollectionDashboardBloc>()
+                                .add(UploadDebugEvent());
+                          }
+                          break;
                       }
                     },
                   ),
@@ -324,6 +360,7 @@ class _CollectionBottomNavigationViewState
       ];
     }
   }
+
   @override
   void dispose() {
     _tabController.dispose();

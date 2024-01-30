@@ -10,6 +10,8 @@ import "package:flutter/services.dart";
 import "package:localization/localization.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../core/utils/common_utils.dart";
+import "../../../../disposition/record_ptp/domain/entities/record_ptp_entity.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../domain/entities/transaction_type_entity.dart";
 
@@ -20,6 +22,7 @@ class TransactionWidget extends StatelessWidget {
   Function(String) onAddPressed;
   String accountType;
   String subDispostion;
+  RecordPtpEntity? recordPtpEntity;
   List<String> list = [
     "Installment amount",
     "AIC",
@@ -31,7 +34,11 @@ class TransactionWidget extends StatelessWidget {
     "Travel debt",
   ];
   List<String> insuranceList = ["MLS", "MAS", "Motor"];
-  List<String> finOneList = ["Total overdue amount", "Insurance", "Travel debt"];
+  List<String> finOneList = [
+    "Total overdue amount",
+    "Insurance",
+    "Travel debt"
+  ];
 
   TransactionWidget(
       {super.key,
@@ -40,11 +47,12 @@ class TransactionWidget extends StatelessWidget {
       required this.transactionList,
       required this.onValueChanged,
       required this.onDeletePressed,
+      required this.recordPtpEntity,
       required this.onAddPressed});
 
   @override
   Widget build(BuildContext context) {
-    if(!accountType.contains(kAutofin)){
+    if (!accountType.contains(kAutofin)) {
       list.clear();
       list.addAll(finOneList);
     }
@@ -75,6 +83,8 @@ class TransactionWidget extends StatelessWidget {
               insurancelist: insuranceList,
               list: filterList,
               subDispostion: subDispostion,
+              recordPtpEntity: recordPtpEntity,
+              isEditable: index == transactionList!.length - 1,
               onValueChanged: () {
                 onValueChanged.call();
               },
@@ -154,8 +164,9 @@ class _TransactionRow extends StatefulWidget {
   List<String> list;
   List<String> insurancelist;
   String subDispostion;
-
+  RecordPtpEntity? recordPtpEntity;
   int index;
+  bool isEditable;
 
   _TransactionRow(
       {super.key,
@@ -165,6 +176,8 @@ class _TransactionRow extends StatefulWidget {
       required this.onDeletePressed,
       required this.insurancelist,
       required this.subDispostion,
+      required this.recordPtpEntity,
+      required this.isEditable,
       required this.list});
 
   @override
@@ -247,24 +260,27 @@ class _TransactionRowState extends State<_TransactionRow> {
           width: 1,
         ),
       DropdownWidget(
-            dropdownItems: widget.list,
-            selectedItem: widget.transactionTypeEntity.name,
-            labelText: context.dispositionAndDepositionLocalization.transactionTypeText,
-            jsonKey: "fc_denomination",
-            isEditable:
-                widget.subDispostion.contains(kDynamicQR) ? false : true,
-            onDropDownSelection: (value) {
-              if (value != null) {
-                setState(() {
-                  if (value == kInsurance) {
-                    widget.transactionTypeEntity.insurance = kMls;
-                  } else {
-                    widget.transactionTypeEntity.insurance = "";
-                  }
-                  widget.transactionTypeEntity.name = value;
-                });
-              }
-            }),
+          dropdownItems: widget.list,
+          selectedItem: widget.transactionTypeEntity.name,
+          labelText:
+              context.dispositionAndDepositionLocalization.transactionTypeText,
+          jsonKey: "fc_denomination",
+          isEditable:
+              (widget.subDispostion.contains(kDynamicQR) ? false : true) &&
+                  widget.isEditable,
+          onDropDownSelection: (value) {
+            if (value != null) {
+              setState(() {
+                if (value == kInsurance) {
+                  widget.transactionTypeEntity.insurance = kMls;
+                } else {
+                  widget.transactionTypeEntity.insurance = "";
+                }
+                widget.transactionTypeEntity.name = value;
+                amountController.text = _getAmount(value).round().toString();
+              });
+            }
+          }),
       widget.transactionTypeEntity.name.contains(kInsurance) == true
           ? DropdownWidget(
               dropdownItems: widget.insurancelist,
@@ -276,7 +292,8 @@ class _TransactionRowState extends State<_TransactionRow> {
                           ? widget.insurancelist.indexOf(
                               widget.transactionTypeEntity.insurance ?? "")
                           : 0],
-              labelText: context.dispositionAndDepositionLocalization.transactionTypeText,
+              labelText: context
+                  .dispositionAndDepositionLocalization.transactionTypeText,
               jsonKey: "fc_denomination",
               isEditable: true,
               onDropDownSelection: (value) {
@@ -297,7 +314,8 @@ class _TransactionRowState extends State<_TransactionRow> {
         inputFormatters: [FilteringTextInputFormatter.digitsOnly],
         hintText: "",
         prefixText: kRupees,
-        labelText: context.dispositionAndDepositionLocalization.amountToBeCollectedText,
+        labelText: context
+            .dispositionAndDepositionLocalization.amountToBeCollectedText,
         textEditingController: amountController,
         isMandatory: true,
         isError: widget.transactionTypeEntity.transactionErrorMessage != null &&
@@ -311,6 +329,38 @@ class _TransactionRowState extends State<_TransactionRow> {
     ]);
   }
 
+  double _getAmount(String transactionType) {
+    switch (transactionType) {
+      case kInstallmentAmount:
+        return CommonUtils.computeTotalOverDueAmount(widget.recordPtpEntity);
+      case kAIC:
+        return widget.recordPtpEntity?.allocatedAccountEntity?.aic ?? 0;
+      case kLegalCharges:
+        return widget.recordPtpEntity?.allocatedAccountEntity?.legalCharges ??
+            0;
+      case kChequeReturnCharges:
+        return widget
+                .recordPtpEntity?.allocatedAccountEntity?.chequeReturnCharges ??
+            0;
+      case kCashHandlingCharges:
+        return widget
+                .recordPtpEntity?.allocatedAccountEntity?.cashHandlingCharges ??
+            0;
+      case kVehicleReleaseCharges:
+        return widget.recordPtpEntity?.allocatedAccountEntity
+                ?.vehicleReleaseCharges ??
+            0;
+      case kInsurance:
+        return 0;
+      case kTravelDebt:
+        return 0;
+      case kTotalOverdueAmount:
+        return CommonUtils.computeTotalOverDueAmount(widget.recordPtpEntity);
+      default:
+        return 0;
+    }
+  }
+
   void _onDeleteButtonPopup() {
     showDialog(
       context: context,
@@ -321,7 +371,8 @@ class _TransactionRowState extends State<_TransactionRow> {
           subTitle: RichText(
             textAlign: TextAlign.center,
             text: TextSpan(
-                text: context.dispositionAndDepositionLocalization.doYouWantToDeleteThisRecordText,
+                text: context.dispositionAndDepositionLocalization
+                    .doYouWantToDeleteThisRecordText,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     fontSize: Constants.kSize14,
                     color: context.getColor(AppColor.primary_black))),

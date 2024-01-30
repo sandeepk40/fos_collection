@@ -350,6 +350,9 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
   String get paymentReceiptGeneratedAndMOMRecordedSuccessfully => 'Payment receipt generated and MOM recorded successfully';
 
   @override
+  String get pleaseComeOnlineMsg => 'Please come online to perform deposition.';
+
+  @override
   String get reportErrorOnReceipt => 'Report error on receipt';
 
   @override

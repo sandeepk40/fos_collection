@@ -131,12 +131,15 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
       }
     }
 
-    final Result<HomeScreenEntity> resultHomeScreenData =
-        await dashboardRepository.fetchDashboardDetails(UserType.bau);
-    if (resultHomeScreenData is Success<HomeScreenEntity>) {
-      var homeScreenEntity = resultHomeScreenData.data;
-      await _updateHomeScreenData(emit, HomeScreenStatus.success,
-          homeScreenEntity: homeScreenEntity);
+    if (userInfoEntity.userType != null) {
+      final Result<HomeScreenEntity> resultHomeScreenData =
+          await dashboardRepository
+              .fetchDashboardDetails(userInfoEntity.userType!);
+      if (resultHomeScreenData is Success<HomeScreenEntity>) {
+        var homeScreenEntity = resultHomeScreenData.data;
+        await _updateHomeScreenData(emit, HomeScreenStatus.success,
+            homeScreenEntity: homeScreenEntity);
+      }
     }
   }
 

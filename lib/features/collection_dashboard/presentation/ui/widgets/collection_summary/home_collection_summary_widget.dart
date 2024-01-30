@@ -39,51 +39,51 @@ class _HomeCollectionSummaryWidgetState
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Container(
-          padding: const EdgeInsets.only(
-              top: Constants.kSize8, bottom: Constants.kSize12),
-          child: HeaderTitleWidget(
-            iconData: FOSIcons.collection_summary,
-            title: context.collectionCommonLocalization.collectionSummary,
-          ),
-        ),
-        Card(
-          clipBehavior: Clip.antiAliasWithSaveLayer,
-          elevation: 1,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(Constants.kSize10),
-          ),
-          color: context.getColor(AppColor.primary_white),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
+    return widget.myCollectionSummary.isNotEmpty
+        ? Column(
             children: [
-              Row(
-                children: [
-                  const Spacer(),
-                  Container(
-                    padding: const EdgeInsets.only(
-                        right: Constants.kSize12, top: Constants.kSize8),
-                    child: CollectionToggleButtonWidget(
-                        onToggleSelectionCallback: (val) {
-                          setState(() {
-                            if (widget.myCollectionSummary.isNotEmpty) {
-                              collectionSummaryEntity = widget
-                                  .myCollectionSummary
-                                  .firstWhere((element) => element.type == val);
-                            }
-                          });
-                        },
-                        items: widget.myCollectionSummary
-                            .map((e) => e.type)
-                            .toList()),
-                  ),
-                ],
+              Container(
+                padding: const EdgeInsets.only(
+                    top: Constants.kSize8, bottom: Constants.kSize12),
+                child: HeaderTitleWidget(
+                  iconData: FOSIcons.collection_summary,
+                  title: context.collectionCommonLocalization.collectionSummary,
+                ),
               ),
-              (collectionSummaryEntity?.collectionSummaryMetrics.length ?? 0) >
-                      0
-                  ? Container(
+              Card(
+                clipBehavior: Clip.antiAliasWithSaveLayer,
+                elevation: 1,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(Constants.kSize10),
+                ),
+                color: context.getColor(AppColor.primary_white),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Row(
+                      children: [
+                        const Spacer(),
+                        Container(
+                          padding: const EdgeInsets.only(
+                              right: Constants.kSize12, top: Constants.kSize8),
+                          child: CollectionToggleButtonWidget(
+                              onToggleSelectionCallback: (val) {
+                                setState(() {
+                                  if (widget.myCollectionSummary.isNotEmpty) {
+                                    collectionSummaryEntity =
+                                        widget.myCollectionSummary.firstWhere(
+                                            (element) => element.type == val);
+                                  }
+                                });
+                              },
+                              items: widget.myCollectionSummary
+                                  .map((e) => e.type)
+                                  .toList()),
+                        ),
+                      ],
+                    ),
+                    Container(
                       height: MediaQuery.of(context).size.height * 0.07,
                       margin: EdgeInsets.only(
                           left: Constants.kSize12,
@@ -108,20 +108,20 @@ class _HomeCollectionSummaryWidgetState
                           );
                         },
                       ),
-                    )
-                  : SizedBox(),
-              const Divider(
-                thickness: Constants.kSize1,
-              ),
-              HomeCollectionActivityDetailsWidget(
-                myCollectionSummaryWidgetList:
-                    collectionSummaryEntity?.activityDetails ?? [],
+                    ),
+                    const Divider(
+                      thickness: Constants.kSize1,
+                    ),
+                    HomeCollectionActivityDetailsWidget(
+                      myCollectionSummaryWidgetList:
+                          collectionSummaryEntity?.activityDetails ?? [],
+                    ),
+                  ],
+                ),
               ),
             ],
-          ),
-        ),
-      ],
-    );
+          )
+        : SizedBox();
   }
 
   String mapToSubTitle(

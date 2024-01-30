@@ -22,14 +22,14 @@ class HomeMyTasksWidget extends StatelessWidget {
           children: [
             Container(
               padding: const EdgeInsets.only(
-                  top: Constants.kSize8, bottom: Constants.kSize12),
+                  top: Constants.kPadding12, bottom: Constants.kSize12),
               child: HeaderTitleWidget(
                 iconData: FOSIcons.pending_actions,
                 title: context.collectionCommonLocalization.myTasks,
               ),
             ),
             SizedBox(
-              height: MediaQuery.of(context).size.height * 0.11,
+              height: Constants.kSize80,
               child: ListView.builder(
                 scrollDirection: Axis.horizontal,
                 itemCount: myTasksEntityList.length,

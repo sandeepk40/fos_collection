@@ -18,14 +18,14 @@ class HomeCollectionActivityDetailsItem extends StatelessWidget {
         style: TextStyle(
             fontSize: Constants.kSize14,
             fontWeight: FontWeight.w400,
-            color: context.getColor(AppColor.primary_black)),
+            color: context.getColor(AppColor.primary_dark_grey)),
         textAlign: TextAlign.left,
       ),
       trailing: Text(
         count,
         style: TextStyle(
-            fontSize: Constants.kSize10,
-            fontWeight: FontWeight.w400,
+            fontSize: Constants.kSize12,
+            fontWeight: FontWeight.w500,
             color: context.getColor(AppColor.primary_dark_grey)),
         textAlign: TextAlign.left,
       ),

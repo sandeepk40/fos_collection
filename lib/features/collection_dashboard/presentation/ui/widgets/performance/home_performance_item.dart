@@ -22,7 +22,7 @@ class HomePerformanceItem extends StatelessWidget {
           style: TextStyle(
               fontSize: Constants.kSize14,
               fontWeight: FontWeight.w700,
-              color: context.getColor(AppColor.primary_black)),
+              color: context.getColor(AppColor.primary_dark_grey)),
         ),
         Expanded(
           child: Padding(

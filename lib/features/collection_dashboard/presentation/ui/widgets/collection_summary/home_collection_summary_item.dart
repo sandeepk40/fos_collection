@@ -16,6 +16,9 @@ class HomeCollectionSummaryItem extends StatelessWidget {
       padding: const EdgeInsets.only(
           left: Constants.kSize8, right: Constants.kSize8),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisSize: MainAxisSize.max,
         children: [
           Text(
             title,
@@ -26,7 +29,7 @@ class HomeCollectionSummaryItem extends StatelessWidget {
             textAlign: TextAlign.left,
           ),
           Padding(
-            padding: const EdgeInsets.only(top: Constants.kSize8),
+            padding: const EdgeInsets.only(top: Constants.kPadding2),
             child: Text(
               subTitle,
               style: TextStyle(

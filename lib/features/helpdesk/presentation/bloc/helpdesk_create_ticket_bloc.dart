@@ -2,12 +2,14 @@ import "dart:io";
 import "dart:convert";
 import "dart:typed_data";
 import "package:bloc/bloc.dart";
+import "package:dls/assets/app_asset.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/material.dart";
 import "package:image_picker/image_picker.dart";
 import "package:meta/meta.dart";
 import "package:network/repository/models/result.dart";
 import "../../../../core/constants/app_strings.dart";
+import "../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../data/model/helpdesk_issue_data_model.dart";
 import "../../data/model/helpdesk_create_ticket_response_model.dart";
 import "../../data/model/helpdesk_create_ticket_request_model.dart";
@@ -124,9 +126,6 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
         attachment.add(await imageToBase64(file));
       }
     }
-    if(data.comments.isEmpty){
-      data.comments = "None";
-    }
 
     if (loggedInUserEmail?.isNotEmpty == true) {
       var request = HelpdeskCreateTicketRequestModel(
@@ -134,7 +133,7 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
           applicationName: "FOS APP",
           subCategory1: data.selectedIssue,
           subCategory2: data.selectedSubIssue,
-          briefDescription: data.comments,
+          briefDescription: data.comments.isEmpty ? "None" : data.comments,
           attachments: attachment);
 
       final Result<HelpdeskCreateTicketResponseModel> resultCreateTicket =
@@ -181,10 +180,15 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
   void handleCreateTicketFailure(
       Emitter<HelpDeskLoadedState> emit, Fail failure) {
     count++;
+    _checkSubmitValid();
     emit(state.copyWith(
         data: data,
+        alert: RecordPtpAlert(
+            image: AppAsset.document_failed,
+            title: kRaiseTicketSubmitFailureMessage,
+            description: ""),
         state_key: ValueKey(count),
-        status: HelpDeskCreateTicketStatus.none));
+        status: HelpDeskCreateTicketStatus.failure));
   }
 
   void handleCreateTicketSuccess(Emitter<HelpDeskLoadedState> emit,
@@ -192,8 +196,13 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
     String ticketId =
         "SR-${helpdeskCreateTicketResponseModel.data?.serviceRequest?.id ?? ""}";
     data.ticketId = ticketId;
+    _checkSubmitValid();
     emit(state.copyWith(
         data: data,
+        alert: RecordPtpAlert(
+            image: AppAsset.application_success,
+            title: kRaiseTicketSubmitSuccessMessage,
+            description: kTicketId + ticketId),
         state_key: ValueKey(100),
         status: HelpDeskCreateTicketStatus.success));
   }

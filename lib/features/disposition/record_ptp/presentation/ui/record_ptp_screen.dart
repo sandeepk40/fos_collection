@@ -87,7 +87,7 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
         trailingIcons: <Widget>[
           kebabMenuButton(
               key: GlobalKey(),
-              popList: [ context.collectionCommonLocalization.raiseATicketText],
+              popList: [context.collectionCommonLocalization.raiseATicketText],
               onItemSelected: (onItemSelected) {
                 switch (onItemSelected) {
                   case 0:
@@ -125,8 +125,8 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
           }
           if (state.restriction != null && state.restriction!.isNotEmpty) {
             List<RestrictionType> restriction = state.restriction!;
-            UserRestrictionsDialogHelper.showPopUp(buildContext:
-            context,restrictionType:restriction.first);
+            UserRestrictionsDialogHelper.showPopUp(
+                buildContext: context, restrictionType: restriction.first);
           }
           if (state.isUnDepositedPayments == true &&
               state.unDepositedPaymentsErrMsg != null &&
@@ -135,9 +135,39 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
               context: collectionGlobalNavigatorKey.currentContext!,
               barrierDismissible: true,
               builder: (context) {
+                if (state.recordPtpEntity?.isOffline ?? false) {
+                  return CustomDialogBoxWidget(
+                    title: context.dispositionAndDepositionLocalization
+                        .pleaseComeOnlineMsg,
+                    primaryButtonTitle:
+                        context.dispositionAndDepositionLocalization.okText,
+                    image: AppAsset.document_failed,
+                    isCloseButtonVisible: true,
+                    onCloseButtonClick: () {
+                      Navigator.pop(context);
+                    },
+                    onPrimaryButtonClick: () {
+                      Navigator.pop(context);
+                    },
+                    subTitle: RichText(
+                      textAlign: TextAlign.center,
+                      text: TextSpan(
+                          text: state.unDepositedPaymentsErrMsg,
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodyMedium
+                              ?.copyWith(
+                                  fontSize: Constants.kSize14,
+                                  color: context
+                                      .getColor(AppColor.primary_black))),
+                    ),
+                  );
+                }
                 return CustomDialogBoxWidget(
-                  title: context.dispositionAndDepositionLocalization.pleaseCompleteDepositionToProceedText,
-                  primaryButtonTitle: context.dispositionAndDepositionLocalization.depositNowText,
+                  title: context.dispositionAndDepositionLocalization
+                      .pleaseCompleteDepositionToProceedText,
+                  primaryButtonTitle: context
+                      .dispositionAndDepositionLocalization.depositNowText,
                   image: AppAsset.document_failed,
                   isCloseButtonVisible: true,
                   onCloseButtonClick: () {
@@ -199,7 +229,8 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                           ?.loanAccountNumber ??
                                       "",
                                   isDisableSearch: true,
-                                  label: context.collectionCommonLocalization.hpaText,
+                                  label: context
+                                      .collectionCommonLocalization.hpaText,
                                   isOutLinedSearchBox: true,
                                 ),
                                 if (state.recordPtpEntity
@@ -212,7 +243,9 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                       key: ValueKey("k_ModeOfContactWidget"),
                                       isEnabled: state.recordPtpEntity
                                           ?.isModeOfContactEnable,
-                                      title:  context.dispositionAndDepositionLocalization.modeOfContactText,
+                                      title: context
+                                          .dispositionAndDepositionLocalization
+                                          .modeOfContactText,
                                       isMandatory: true,
                                       titleTextStyle: AppFonts.georamaRegular14,
                                       radioOptions:
@@ -337,8 +370,9 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
                                         }
                                         break;
                                       default:
-                                        context.read<RecordPtpBloc>().add(
-                                            RecordPtpFieldSubmitEvent());
+                                        context
+                                            .read<RecordPtpBloc>()
+                                            .add(RecordPtpFieldSubmitEvent());
                                         break;
                                     }
                                   }
@@ -417,7 +451,8 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
           subTitle: RichText(
             textAlign: TextAlign.center,
             text: TextSpan(
-                text: context.dispositionAndDepositionLocalization.youHaveUnsavedInformationText,
+                text: context.dispositionAndDepositionLocalization
+                    .youHaveUnsavedInformationText,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     fontSize: Constants.kSize14,
                     color: context.getColor(AppColor.primary_black))),

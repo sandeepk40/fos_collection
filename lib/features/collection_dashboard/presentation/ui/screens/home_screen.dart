@@ -5,7 +5,6 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";
-
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/common_utils.dart";
@@ -96,8 +95,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
           },
           onlineVisibility: true,
           isOnline: state.isNetworkStatus,
-          userLoggedInName:
-              loggedInUserName ?? state.userInfoEntity?.name ?? "",
+          userLoggedInName: _getUserFullName(loggedInUserName, state.userInfoEntity?.name ),
           hasBellIcon: true,
           notificationCount: state.notificationCount ?? 0,
           toggleVisibility:
@@ -221,5 +219,13 @@ class _HomeScreenViewState extends State<HomeScreenView> {
         )
       ],
     );
+  }
+
+  String _getUserFullName(String? fullName, String? userProfileName) {
+    if(userProfileName != null && userProfileName.isNotEmpty) {
+      return userProfileName;
+    } else {
+      return fullName ?? "";
+    }
   }
 }

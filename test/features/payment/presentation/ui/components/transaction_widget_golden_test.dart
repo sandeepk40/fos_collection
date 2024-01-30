@@ -36,6 +36,7 @@ void main() {
                 onDeletePressed: (val) {},
                 onAddPressed: (val) {},
                 subDispostion: "",
+                recordPtpEntity: null,
               ),
             ))
         ..addScenario(
@@ -44,6 +45,7 @@ void main() {
               height: 420,
               width: 300,
               child: TransactionWidget(
+                recordPtpEntity: null,
                 accountType: kAutofin,
                 transactionList: multiTransactionList,
                 onValueChanged: () {},
@@ -53,8 +55,7 @@ void main() {
               ),
             ));
       await tester.pumpWidgetBuilder(builder.build(),
-          wrapper: collectionMaterialWidgetWrapper(
-          ));
+          wrapper: collectionMaterialWidgetWrapper());
       await screenMatchesGolden(tester, "fc_transaction_component_golden_test");
     },
   );

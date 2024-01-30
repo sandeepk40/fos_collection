@@ -363,4 +363,7 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
 
   @override
   String get disposition => 'Disposition';
+
+  @override
+  String get pleaseComeOnlineMsg => 'Please come online to perform deposition.';
 }

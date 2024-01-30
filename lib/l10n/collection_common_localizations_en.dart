@@ -144,4 +144,16 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get pleaseEnableAutomaticDateAndTimeText => 'Please enable automatic date and time to continue using the app';
+
+  @override
+  String get debugSuccessTitle => 'Log information uploaded successfully';
+
+  @override
+  String get debugSuccessSubTitle => 'Issue will be resolved shortly';
+
+  @override
+  String get noLogFound => 'No debug log is found !';
+
+  @override
+  String get uploading => 'Uploading...';
 }

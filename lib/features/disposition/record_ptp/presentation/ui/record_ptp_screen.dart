@@ -159,11 +159,37 @@ class _RecordPtpScreenState extends State<RecordPtpScreen> {
               context: collectionGlobalNavigatorKey.currentContext!,
               barrierDismissible: true,
               builder: (context) {
+                if (state.recordPtpEntity?.isOffline ?? false) {
+                  return CustomDialogBoxWidget(
+                    title: context.dispositionAndDepositionLocalization
+                        .pleaseComeOnlineMsg,
+                    primaryButtonTitle:
+                        context.dispositionAndDepositionLocalization.okText,
+                    image: AppAsset.document_failed,
+                    isCloseButtonVisible: true,
+                    onCloseButtonClick: () {
+                      Navigator.pop(context);
+                    },
+                    onPrimaryButtonClick: () {
+                      Navigator.pop(context);
+                    },
+                    subTitle: RichText(
+                      textAlign: TextAlign.center,
+                      text: TextSpan(
+                          text: state.unDepositedPaymentsErrMsg,
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodyMedium
+                              ?.copyWith(
+                                  fontSize: Constants.kSize14,
+                                  color: context
+                                      .getColor(AppColor.primary_black))),
+                    ),
+                  );
+                }
                 return CustomDialogBoxWidget(
-                  title: context.dispositionAndDepositionLocalization
-                      .pleaseCompleteDepositionToProceedText,
-                  primaryButtonTitle: context
-                      .dispositionAndDepositionLocalization.depositNowText,
+                  title: context.dispositionAndDepositionLocalization.pleaseCompleteDepositionToProceedText,
+                  primaryButtonTitle: context.dispositionAndDepositionLocalization.depositNowText,
                   image: AppAsset.document_failed,
                   isCloseButtonVisible: true,
                   onCloseButtonClick: () {

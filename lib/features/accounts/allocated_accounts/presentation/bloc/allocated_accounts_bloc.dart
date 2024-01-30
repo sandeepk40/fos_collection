@@ -435,8 +435,12 @@ class AllocatedAccountsBloc
             .map((e) => _transformMap(category, e))
             .toList();
         if (subCategory?.isNotEmpty ?? false) {
-          var options = Uri.encodeComponent(subCategory!.join(", "));
-          selectedFilterData[category.type.toLowerCase()] = options;
+          // (UDBTEY-7542) NPA by Definition (NBD) collection status it is not working so
+          // comment out below line if any issue comes for filter and sort please
+          // check for mentioned collection status
+          // var options = Uri.encodeComponent(subCategory!.join(", "));
+          selectedFilterData[category.type.toLowerCase()] =
+              subCategory?.join(", ");
         } else {
           selectedFilterData[category.type.toLowerCase()] = null;
         }

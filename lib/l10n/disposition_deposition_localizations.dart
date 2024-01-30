@@ -781,6 +781,12 @@ abstract class DispositionAndDepositionLocalizations {
   /// **'Payment receipt generated and MOM recorded successfully'**
   String get paymentReceiptGeneratedAndMOMRecordedSuccessfully;
 
+  /// No description provided for @pleaseComeOnlineMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Please come online to perform deposition.'**
+  String get pleaseComeOnlineMsg;
+
   /// No description provided for @ptpMomHistory.
   ///
   /// In en, this message translates to:

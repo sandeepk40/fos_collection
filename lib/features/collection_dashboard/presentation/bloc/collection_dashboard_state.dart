@@ -1,27 +1,45 @@
-part of 'collection_dashboard_bloc.dart';
+part of "collection_dashboard_bloc.dart";
 
 abstract class CollectionDashboardState extends Equatable {
   const CollectionDashboardState();
 }
 
-enum CollectionDashboardStatus { intial, loading, loaded, failure }
+enum CollectionDashboardStatus {
+  initial,
+  loading,
+  loaded,
+  failure,
+}
+
+enum CollectionDashboardToastMessage {
+  uploadPartialSuccess,
+  uploadFailure,
+}
+
+enum CollectionDashboardAlert {
+  uploadSuccess,
+  noLogToUpload,
+}
 
 class CollectionDashboardDataState extends CollectionDashboardState {
-  CollectionDashboardDataState copyWith({
-    Key? key,
-    int? tabIndex,
-    CollectionDashboardStatus? status,
-    String? errorMessage,
-    bool? isOffline,
-    String? message,
-  }) {
+  CollectionDashboardDataState copyWith(
+      {Key? key,
+      int? tabIndex,
+      CollectionDashboardStatus? status,
+      String? errorMessage,
+      bool? isOffline,
+      bool? isShowLoader,
+      CollectionDashboardToastMessage? toastMessage,
+      CollectionDashboardAlert? alert}) {
     return CollectionDashboardDataState(
       key: key ?? this.key,
       tabIndex: tabIndex ?? this.tabIndex,
       status: status ?? this.status,
       errorMessage: errorMessage ?? this.errorMessage,
       isOffline: isOffline ?? this.isOffline,
-      toastMessage: message,
+      isShowLoader: isShowLoader,
+      alert: alert,
+      toastMessage: toastMessage,
     );
   }
 
@@ -30,18 +48,29 @@ class CollectionDashboardDataState extends CollectionDashboardState {
   final CollectionDashboardStatus? status;
   final String? errorMessage;
   final bool? isOffline;
-  final String? toastMessage;
+  final bool? isShowLoader;
+  final CollectionDashboardToastMessage? toastMessage;
+  final CollectionDashboardAlert? alert;
 
-  const CollectionDashboardDataState({
-    this.key,
-    required this.tabIndex,
-    required this.status,
-    this.errorMessage,
-    this.isOffline,
-    this.toastMessage,
-  });
+  const CollectionDashboardDataState(
+      {this.key,
+      required this.tabIndex,
+      required this.status,
+      this.errorMessage,
+      this.isOffline,
+      this.isShowLoader,
+      this.toastMessage,
+      this.alert});
 
   @override
-  List<Object?> get props =>
-      [key, tabIndex, status, errorMessage, isOffline, toastMessage];
+  List<Object?> get props => [
+        key,
+        tabIndex,
+        status,
+        errorMessage,
+        isOffline,
+        isShowLoader,
+        toastMessage,
+        alert
+      ];
 }

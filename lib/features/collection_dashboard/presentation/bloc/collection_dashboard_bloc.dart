@@ -41,7 +41,7 @@ class CollectionDashboardBloc
       AllocatedAccountSyncManager? accountSyncManager,
       PTPMOMMasterDataRepository? ptpmomMasterDataRepository,
       NotificationsRepository? notificationsRepository,
-        CommonServiceRepository? commonServiceRepository})
+      CommonServiceRepository? commonServiceRepository})
       : super(const CollectionDashboardDataState(
             tabIndex: 0, status: CollectionDashboardStatus.initial)) {
     this.connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo();
@@ -72,33 +72,6 @@ class CollectionDashboardBloc
     on<FetchNotificationEvent>(_onFetchNotification);
     on<UploadDebugEvent>(_onUploadDebug);
   }
-  // on<TabChangeEvent>((event, emit) async {
-  //   emit(state.copyWith(
-  //       tabIndex: event.tabIndex,
-  //       isOffline: await getNetworkStatus(),
-  //       key: UniqueKey()));
-  // });
-
-  // on<StartAccountSyncEvent>((event, emit) async {
-  //   if (!await this.connectivityInfo.isConnected()) {
-  //     emit(state.copyWith(
-  //         errorMessage: noInternetConnection,
-  //         status: CollectionDashboardStatus.loaded));
-  //     return;
-  //   }
-  //   emit(state.copyWith(
-  //       status: CollectionDashboardStatus.loading,
-  //       message: IsolateOutboundSyncManager.shared.isStartSync
-  //           ? kOutboundSynchronizationInProgressMsg
-  //           : null));
-  //   await IsolateOutboundSyncManager.shared.executeOutbound();
-  //   await this.accountSyncManager.startAccountSync();
-  //   await this.ptpmomMasterDataRepository.fetchPtpMomMasterData();
-  //   await this.ptpmomMasterDataRepository.fetchPtpMomConfigurationsData();
-  //   await this.ptpmomMasterDataRepository.getReceiptNumbers();
-  //   await this.notificationsRepository.fetchStoredUserNotification();
-  //   emit(state.copyWith(status: CollectionDashboardStatus.loaded));
-  // });
 
   FutureOr<void> _onTabChange(
       TabChangeEvent event, Emitter<CollectionDashboardDataState> emit) async {
@@ -131,12 +104,12 @@ class CollectionDashboardBloc
       Emitter<CollectionDashboardDataState> emit) async {
     await notificationsRepository.fetchStoredUserNotification();
   }
+
   FutureOr<void> _onUploadDebug(UploadDebugEvent event,
       Emitter<CollectionDashboardDataState> emit) async {
-    emit(state.copyWith(
-        key: UniqueKey(), isShowLoader: true));
-    DBStatus status = await commonServiceRepository
-        .sendErrorApiDetailsToServer();
+    emit(state.copyWith(key: UniqueKey(), isShowLoader: true));
+    DBStatus status =
+        await commonServiceRepository.sendErrorApiDetailsToServer();
     switch (status) {
       case DBStatus.success:
         emit(state.copyWith(
@@ -145,8 +118,8 @@ class CollectionDashboardBloc
       case DBStatus.partialSuccess:
         emit(state.copyWith(
             key: UniqueKey(),
-            toastMessage: CollectionDashboardToastMessage
-                .uploadPartialSuccess));
+            toastMessage:
+                CollectionDashboardToastMessage.uploadPartialSuccess));
         break;
       case DBStatus.emptyList:
         emit(state.copyWith(

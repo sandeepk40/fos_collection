@@ -179,7 +179,8 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                             ],
                             child: AllocatedAccountsPage(
                                 allocatedAccountsActions:
-                                    AllocatedAccountsActions()));
+                                    AllocatedAccountsActions(),
+                                isNavigatedFromHome: true));
                       }));
                     }
                   },

@@ -35,9 +35,12 @@ import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 
 class AllocatedAccountsPage extends StatelessWidget {
   const AllocatedAccountsPage(
-      {this.allocatedAccountsActions, this.hpaNumbers = ""});
+      {this.allocatedAccountsActions,
+      this.hpaNumbers = "",
+      this.isNavigatedFromHome = false});
   final AllocatedAccountsActions? allocatedAccountsActions;
   final String hpaNumbers;
+  final bool isNavigatedFromHome;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -45,16 +48,21 @@ class AllocatedAccountsPage extends StatelessWidget {
         create: (context) => AllocatedAccountsBloc(),
         child: AllocatedAccountsView(
             allocatedAccountsActions: allocatedAccountsActions,
-            hpaNumbers: hpaNumbers),
+            hpaNumbers: hpaNumbers,
+            isNavigatedFromHome: isNavigatedFromHome),
       ),
     );
   }
 }
 
 class AllocatedAccountsView extends StatefulWidget {
-  AllocatedAccountsView({this.allocatedAccountsActions, this.hpaNumbers = ""});
+  AllocatedAccountsView(
+      {this.allocatedAccountsActions,
+      this.hpaNumbers = "",
+      this.isNavigatedFromHome = false});
   final AllocatedAccountsActions? allocatedAccountsActions;
   final String hpaNumbers;
+  final bool isNavigatedFromHome;
   @override
   State<AllocatedAccountsView> createState() => _AllocatedAccountsViewState();
 }
@@ -245,9 +253,11 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                       .read<AllocatedAccountsBloc>()
                       .add(GetAllocatedAccountsEvent());
                 } else {
-                  context
-                      .read<CollectionDashboardBloc>()
-                      .add(FetchNotificationEvent());
+                  if (widget.isNavigatedFromHome) {
+                    context
+                        .read<CollectionDashboardBloc>()
+                        .add(FetchNotificationEvent());
+                  }
                   //Handle Back and reload list
                   widget.allocatedAccountsActions?.onBackTap(context);
                 }

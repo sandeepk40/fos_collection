@@ -31,7 +31,8 @@ class CollectionSummaryMetrics {
 enum CollectionSummaryMetricsType {
   totalCollection,
   cashDdChkCollection,
-  digitalCollection
+  digitalCollection,
+  undefined
 }
 
 class CollectionSummaryActivity {
@@ -51,5 +52,6 @@ enum CollectionSummaryActivityType {
   customersVisited,
   receiptsIssued,
   ptpCount,
-  ptpDuevsBroken
+  ptpDuevsBroken,
+  undefined
 }

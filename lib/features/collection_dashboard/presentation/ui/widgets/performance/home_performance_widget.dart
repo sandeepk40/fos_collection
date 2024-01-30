@@ -30,7 +30,7 @@ class HomePerformanceWidget extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             HeaderTitleWidget(
-              iconData: FOSIcons.content_paste_black,
+              iconData: FOSIcons.increase_arrow_graph,
               title: context.collectionCommonLocalization.performance,
             ),
             Padding(
@@ -83,7 +83,7 @@ class HomePerformanceWidget extends StatelessWidget {
       case PerformanceMetricType.bdBook:
         return context.collectionCommonLocalization.bdBooked;
       case PerformanceMetricType.undefined:
-       return "Undefined";
+        return context.collectionCommonLocalization.undefined;
     }
   }
 }

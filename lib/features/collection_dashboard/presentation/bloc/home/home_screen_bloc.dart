@@ -3,9 +3,11 @@ import "dart:async";
 import "package:bloc/bloc.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
+import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:meta/meta.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
+import "package:url_launcher/url_launcher.dart";
 
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../network/network_service.dart";
@@ -37,14 +39,17 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
   late NetworkConnectivityInfo networkConnectivityInfo;
   List<AllocatedAccountEntity> listAccounts = [];
   late DashboardRepository dashboardRepository;
+  late URLLauncherHelper urlLauncherHelper;
 
   HomeScreenBloc(
       {UserInfoRepository? userInfoRepository,
       AllocatedAccountsRepository? accountListingRepo,
       NotificationsRepository? notificationsRepo,
       NetworkConnectivityInfo? networkConnectivityInfo,
-      DashboardRepository? dashboardRepository})
+      DashboardRepository? dashboardRepository,
+      URLLauncherHelper? urlLauncherHelper})
       : super(HomeScreenCompletedState(status: HomeScreenStatus.initial)) {
+    this.urlLauncherHelper = urlLauncherHelper ?? URLLauncherHelper();
     this.networkConnectivityInfo =
         networkConnectivityInfo ?? NetworkConnectivityInfo();
     this.userInfoRepository = userInfoRepository ??
@@ -65,6 +70,7 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
     on<GetLandingCollectionsEvent>(_getUserInfo);
     on<HomeSearchIconTapEvent>(_homeScreenSearchIconTap);
     on<SearchScreenSearchIconTapEvent>(_onFetchAllocatedAccountsOnSearch);
+    on<XOXOUrlLaunchTapEvent>(_launchXOXOUrl);
   }
 
   FutureOr<void> _onFetchAllocatedAccountsOnSearch(
@@ -166,5 +172,17 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
 
   Future<bool> _getNetworkStatus() async {
     return networkConnectivityInfo.isConnected();
+  }
+
+  FutureOr<void> _launchXOXOUrl(XOXOUrlLaunchTapEvent event,
+      Emitter<HomeScreenCompletedState> emit) async {
+    var parsedUrl = Uri.parse(event.url.toString());
+    if (await urlLauncherHelper.canLaunchUri(parsedUrl)) {
+      await urlLauncherHelper.launchUri(parsedUrl,
+          mode: LaunchMode.externalApplication);
+    } else {
+      emit(state.copyWith(
+          errorMessage: "", status: HomeScreenStatus.urlRedirectFailure));
+    }
   }
 }

@@ -59,15 +59,18 @@ import 'collection_common_localizations_en.dart';
 /// be consistent with the languages listed in the CollectionCommonLocalizations.supportedLocales
 /// property.
 abstract class CollectionCommonLocalizations {
-  CollectionCommonLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  CollectionCommonLocalizations(String locale)
+      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
   static CollectionCommonLocalizations of(BuildContext context) {
-    return Localizations.of<CollectionCommonLocalizations>(context, CollectionCommonLocalizations)!;
+    return Localizations.of<CollectionCommonLocalizations>(
+        context, CollectionCommonLocalizations)!;
   }
 
-  static const LocalizationsDelegate<CollectionCommonLocalizations> delegate = _CollectionCommonLocalizationsDelegate();
+  static const LocalizationsDelegate<CollectionCommonLocalizations> delegate =
+      _CollectionCommonLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -79,7 +82,8 @@ abstract class CollectionCommonLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
     delegate,
     GlobalMaterialLocalizations.delegate,
     GlobalCupertinoLocalizations.delegate,
@@ -87,9 +91,7 @@ abstract class CollectionCommonLocalizations {
   ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en')
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
 
   /// No description provided for @noInternetConnectionMessage.
   ///
@@ -439,17 +441,185 @@ abstract class CollectionCommonLocalizations {
   /// **'BD Booked'**
   String get bdBooked;
 
-  /// No description provided for @suggestedRoutePlan.
+  /// No description provided for @collectionSummary.
   ///
   /// In en, this message translates to:
-  /// **'Suggested route plan'**
-  String get suggestedRoutePlan;
+  /// **'Collection Summary'**
+  String get collectionSummary;
+
+  /// No description provided for @totalCollections.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Collections'**
+  String get totalCollections;
+
+  /// No description provided for @cashDDCheque.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash/DD/Cheque'**
+  String get cashDDCheque;
+
+  /// No description provided for @digitalPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Digital Payments'**
+  String get digitalPayments;
+
+  /// No description provided for @cashInHand.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash in hand'**
+  String get cashInHand;
+
+  /// No description provided for @activityDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity details'**
+  String get activityDetails;
+
+  /// No description provided for @noOfCustomersContacted.
+  ///
+  /// In en, this message translates to:
+  /// **'No. of customers contacted'**
+  String get noOfCustomersContacted;
+
+  /// No description provided for @noOfVisits.
+  ///
+  /// In en, this message translates to:
+  /// **'No. of visits'**
+  String get noOfVisits;
+
+  /// No description provided for @noOfReceiptsIssued.
+  ///
+  /// In en, this message translates to:
+  /// **'No. of receipts issued'**
+  String get noOfReceiptsIssued;
+
+  /// No description provided for @noOfPTPsTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'No. of PTPs taken'**
+  String get noOfPTPsTaken;
+
+  /// No description provided for @noOfBrokenPTPvsDue.
+  ///
+  /// In en, this message translates to:
+  /// **'No. of broken PTP vs. due'**
+  String get noOfBrokenPTPvsDue;
+
+  /// No description provided for @ftdText.
+  ///
+  /// In en, this message translates to:
+  /// **'FTD'**
+  String get ftdText;
+
+  /// No description provided for @mtdText.
+  ///
+  /// In en, this message translates to:
+  /// **'MTD'**
+  String get mtdText;
+
+  /// No description provided for @myTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'My tasks'**
+  String get myTasks;
+
+  /// No description provided for @casesToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Cases Today'**
+  String get casesToday;
+
+  /// No description provided for @cashTobeDeposited.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash to be deposited'**
+  String get cashTobeDeposited;
+
+  /// No description provided for @stage3Contracts.
+  ///
+  /// In en, this message translates to:
+  /// **'Stage 3 contracts'**
+  String get stage3Contracts;
+
+  /// No description provided for @thirtyPlus6mobContracts.
+  ///
+  /// In en, this message translates to:
+  /// **'30+6 MOB contracts'**
+  String get thirtyPlus6mobContracts;
+
+  /// No description provided for @ffContracts.
+  ///
+  /// In en, this message translates to:
+  /// **'FF Contracts'**
+  String get ffContracts;
+
+  /// No description provided for @threeBrokenPtp.
+  ///
+  /// In en, this message translates to:
+  /// **'3 Broken PTP'**
+  String get threeBrokenPtp;
+
+  /// No description provided for @lastCurrentMonthUnpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Last+current month unpaid'**
+  String get lastCurrentMonthUnpaid;
+
+  /// No description provided for @ageing3FF.
+  ///
+  /// In en, this message translates to:
+  /// **'Ageing 3 FF'**
+  String get ageing3FF;
+
+  /// No description provided for @ageing2FF.
+  ///
+  /// In en, this message translates to:
+  /// **'Ageing 2 FF'**
+  String get ageing2FF;
+
+  /// No description provided for @unpaidCCCases.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpaid CC cases'**
+  String get unpaidCCCases;
+
+  /// No description provided for @ageing4to12FF.
+  ///
+  /// In en, this message translates to:
+  /// **'Ageing 4-12 FF'**
+  String get ageing4to12FF;
 
   /// No description provided for @fiAssigned.
   ///
   /// In en, this message translates to:
   /// **'FI Assigned'**
   String get fiAssigned;
+
+  /// No description provided for @repoStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Repo stock'**
+  String get repoStock;
+
+  /// No description provided for @undefined.
+  ///
+  /// In en, this message translates to:
+  /// **'Undefined'**
+  String get undefined;
+
+  /// No description provided for @couldNotLaunch.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not launch'**
+  String get couldNotLaunch;
+
+  /// No description provided for @suggestedRoutePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested route plan'**
+  String get suggestedRoutePlan;
 
   /// No description provided for @contentLibrary.
   ///
@@ -470,33 +640,35 @@ abstract class CollectionCommonLocalizations {
   String get quickLink;
 }
 
-class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {
+class _CollectionCommonLocalizationsDelegate
+    extends LocalizationsDelegate<CollectionCommonLocalizations> {
   const _CollectionCommonLocalizationsDelegate();
 
   @override
   Future<CollectionCommonLocalizations> load(Locale locale) {
-    return SynchronousFuture<CollectionCommonLocalizations>(lookupCollectionCommonLocalizations(locale));
+    return SynchronousFuture<CollectionCommonLocalizations>(
+        lookupCollectionCommonLocalizations(locale));
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_CollectionCommonLocalizationsDelegate old) => false;
 }
 
-CollectionCommonLocalizations lookupCollectionCommonLocalizations(Locale locale) {
-
-
+CollectionCommonLocalizations lookupCollectionCommonLocalizations(
+    Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en': return CollectionCommonLocalizationsEn();
+    case 'en':
+      return CollectionCommonLocalizationsEn();
   }
 
   throw FlutterError(
-    'CollectionCommonLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-    'an issue with the localizations generation tool. Please file an issue '
-    'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.'
-  );
+      'CollectionCommonLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+      'an issue with the localizations generation tool. Please file an issue '
+      'on GitHub with a reproducible sample app and the gen-l10n configuration '
+      'that was used.');
 }

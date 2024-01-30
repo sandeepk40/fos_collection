@@ -110,19 +110,24 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get amountText => 'Amount';
 
   @override
-  String get currentlyYouAreInOfflineModeText => 'Currently you are in an Offline Mode.';
+  String get currentlyYouAreInOfflineModeText =>
+      'Currently you are in an Offline Mode.';
 
   @override
-  String get dataWillBeUploadedWhenYouAreOnlineText => 'Data will be uploaded when you\'re online';
+  String get dataWillBeUploadedWhenYouAreOnlineText =>
+      'Data will be uploaded when you\'re online';
 
   @override
-  String get locationPermissionPermanentlyDeniedText => 'Location permissions are permanently denied, we cannot request permissions.';
+  String get locationPermissionPermanentlyDeniedText =>
+      'Location permissions are permanently denied, we cannot request permissions.';
 
   @override
-  String get agentMobileNumberNotFoundText => 'Agent mobile number is not found. Please check.';
+  String get agentMobileNumberNotFoundText =>
+      'Agent mobile number is not found. Please check.';
 
   @override
-  String get noContactDetailFoundMessage => 'No contact details found for this account';
+  String get noContactDetailFoundMessage =>
+      'No contact details found for this account';
 
   @override
   String get backButtonLabelText => 'backButton';
@@ -137,13 +142,16 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get settingText => 'Setting';
 
   @override
-  String get pleaseConnectToMobileDataText => 'Please connect to mobile data to continue using the app';
+  String get pleaseConnectToMobileDataText =>
+      'Please connect to mobile data to continue using the app';
 
   @override
-  String get pleaseEnableGPSText => 'Please enable GPS to continue using the app';
+  String get pleaseEnableGPSText =>
+      'Please enable GPS to continue using the app';
 
   @override
-  String get pleaseEnableAutomaticDateAndTimeText => 'Please enable automatic date and time to continue using the app';
+  String get pleaseEnableAutomaticDateAndTimeText =>
+      'Please enable automatic date and time to continue using the app';
 
   @override
   String get performance => 'Performance';
@@ -179,10 +187,94 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get bdBooked => 'BD Booked';
 
   @override
-  String get suggestedRoutePlan => 'Suggested route plan';
+  String get collectionSummary => 'Collection Summary';
+
+  @override
+  String get totalCollections => 'Total Collections';
+
+  @override
+  String get cashDDCheque => 'Cash/DD/Cheque';
+
+  @override
+  String get digitalPayments => 'Digital Payments';
+
+  @override
+  String get cashInHand => 'Cash in hand';
+
+  @override
+  String get activityDetails => 'Activity details';
+
+  @override
+  String get noOfCustomersContacted => 'No. of customers contacted';
+
+  @override
+  String get noOfVisits => 'No. of visits';
+
+  @override
+  String get noOfReceiptsIssued => 'No. of receipts issued';
+
+  @override
+  String get noOfPTPsTaken => 'No. of PTPs taken';
+
+  @override
+  String get noOfBrokenPTPvsDue => 'No. of broken PTP vs. due';
+
+  @override
+  String get ftdText => 'FTD';
+
+  @override
+  String get mtdText => 'MTD';
+
+  @override
+  String get myTasks => 'My tasks';
+
+  @override
+  String get casesToday => 'Cases Today';
+
+  @override
+  String get cashTobeDeposited => 'Cash to be deposited';
+
+  @override
+  String get stage3Contracts => 'Stage 3 contracts';
+
+  @override
+  String get thirtyPlus6mobContracts => '30+6 MOB contracts';
+
+  @override
+  String get ffContracts => 'FF Contracts';
+
+  @override
+  String get threeBrokenPtp => '3 Broken PTP';
+
+  @override
+  String get lastCurrentMonthUnpaid => 'Last+current month unpaid';
+
+  @override
+  String get ageing3FF => 'Ageing 3 FF';
+
+  @override
+  String get ageing2FF => 'Ageing 2 FF';
+
+  @override
+  String get unpaidCCCases => 'Unpaid CC cases';
+
+  @override
+  String get ageing4to12FF => 'Ageing 4-12 FF';
 
   @override
   String get fiAssigned => 'FI Assigned';
+
+  @override
+  String get repoStock => 'Repo stock';
+
+  @override
+  String get undefined => 'Undefined';
+
+  @override
+  String get couldNotLaunch => 'Could not launch';
+
+  @override
+  String get suggestedRoutePlan => 'Suggested route plan';
 
   @override
   String get contentLibrary => 'Content Library';

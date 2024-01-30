@@ -110,19 +110,24 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get amountText => 'Amount';
 
   @override
-  String get currentlyYouAreInOfflineModeText => 'Currently you are in an Offline Mode.';
+  String get currentlyYouAreInOfflineModeText =>
+      'Currently you are in an Offline Mode.';
 
   @override
-  String get dataWillBeUploadedWhenYouAreOnlineText => 'Data will be uploaded when you\'re online';
+  String get dataWillBeUploadedWhenYouAreOnlineText =>
+      'Data will be uploaded when you\'re online';
 
   @override
-  String get locationPermissionPermanentlyDeniedText => 'Location permissions are permanently denied, we cannot request permissions.';
+  String get locationPermissionPermanentlyDeniedText =>
+      'Location permissions are permanently denied, we cannot request permissions.';
 
   @override
-  String get agentMobileNumberNotFoundText => 'Agent mobile number is not found. Please check.';
+  String get agentMobileNumberNotFoundText =>
+      'Agent mobile number is not found. Please check.';
 
   @override
-  String get noContactDetailFoundMessage => 'No contact details found for this account';
+  String get noContactDetailFoundMessage =>
+      'No contact details found for this account';
 
   @override
   String get backButtonLabelText => 'backButton';
@@ -137,13 +142,16 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get settingText => 'Setting';
 
   @override
-  String get pleaseConnectToMobileDataText => 'Please connect to mobile data to continue using the app';
+  String get pleaseConnectToMobileDataText =>
+      'Please connect to mobile data to continue using the app';
 
   @override
-  String get pleaseEnableGPSText => 'Please enable GPS to continue using the app';
+  String get pleaseEnableGPSText =>
+      'Please enable GPS to continue using the app';
 
   @override
-  String get pleaseEnableAutomaticDateAndTimeText => 'Please enable automatic date and time to continue using the app';
+  String get pleaseEnableAutomaticDateAndTimeText =>
+      'Please enable automatic date and time to continue using the app';
 
   @override
   String get performance => 'Performance';
@@ -267,9 +275,6 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get suggestedRoutePlan => 'Suggested route plan';
-
-  @override
-  String get fiAssigned => 'FI Assigned';
 
   @override
   String get contentLibrary => 'Content Library';

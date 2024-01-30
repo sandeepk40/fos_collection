@@ -45,6 +45,9 @@
  "settingText" : "Setting",
  "pleaseConnectToMobileDataText" : "Please connect to mobile data to continue using the app",
  "pleaseEnableGPSText" : "Please enable GPS to continue using the app",
- "pleaseEnableAutomaticDateAndTimeText" : "Please enable automatic date and time to continue using the app"
-
+ "pleaseEnableAutomaticDateAndTimeText" : "Please enable automatic date and time to continue using the app",
+ "debugSuccessTitle" : "Log information uploaded successfully",
+ "debugSuccessSubTitle" : "Issue will be resolved shortly",
+ "noLogFound" : "No debug log is found !",
+ "uploading" : "Uploading..."
 }

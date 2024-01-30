@@ -65,3 +65,10 @@ class OnSubmitEvent extends HelpDeskEvent {
   @override
   List<Object?> get props => [];
 }
+
+class ResetDataEvent extends HelpDeskEvent {
+  ResetDataEvent();
+
+  @override
+  List<Object?> get props => [];
+}

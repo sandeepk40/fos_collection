@@ -107,12 +107,31 @@ class PTPWidgetList extends StatelessWidget {
           break;
         case PTPMoMFields.superVisorVisit:
           if (state.recordPtpEntity?.isOffline ?? false) {
-            if (state.recordPtpEntity?.selectSubDispositionEntity
-                    ?.enableSupervisorFlag ==
-                true) {
-              widgetList.add(SuperVisorVisitWidget(
-                  selectedSupervisorVisitStatus:
-                      state.recordPtpEntity?.selectedSupervisorVisitStatus));
+            if (state.recordPtpEntity?.allocatedAccountEntity
+                        ?.superVisorVisitStatus ==
+                    kSuperVisorStatusEnable ||
+                state.recordPtpEntity?.allocatedAccountEntity
+                        ?.superVisorVisitStatus ==
+                    kSuperVisorStatusDisable) {
+              widgetList.add(IgnorePointer(
+                ignoring: state.recordPtpEntity?.allocatedAccountEntity
+                            ?.superVisorVisitStatus ==
+                        kSuperVisorStatusDisable
+                    ? true
+                    : false,
+                child: SuperVisorVisitWidget(
+                  appColor: state.recordPtpEntity?.allocatedAccountEntity
+                              ?.superVisorVisitStatus ==
+                          kSuperVisorStatusDisable
+                      ? AppColor.primary_disabled_grey
+                      : AppColor.secondary_blue,
+                  selectedSupervisorVisitStatus: state.recordPtpEntity
+                              ?.allocatedAccountEntity?.superVisorVisitStatus ==
+                          kSuperVisorStatusDisable
+                      ? true
+                      : state.recordPtpEntity?.selectedSupervisorVisitStatus,
+                ),
+              ));
             }
           } else {
             if (state.recordPtpEntity?.selectSubDispositionEntity

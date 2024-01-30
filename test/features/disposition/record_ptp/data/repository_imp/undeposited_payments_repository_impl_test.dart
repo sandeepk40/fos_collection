@@ -1,3 +1,4 @@
+import "package:database/collection/undeposited_payments/undeposited_payments_db_source_impl.dart";
 import "package:dio/dio.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/datasource/remote/undeposited_payments_api.dart";
@@ -16,22 +17,29 @@ class MockUnDepositedPaymentsApi extends Mock
   MockUnDepositedPaymentsApi(MockDio mockDio);
 }
 
+class MockUnDepositedPaymentsDbDataSource extends Mock
+    implements UnDepositedPaymentsDbDataSource {}
+
 class MockDio extends Mock implements Dio {}
 
 void main() {
   late UnDepositedPaymentsRepositoryImpl unDepositedPaymentsRepositoryImpl;
   late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
   late MockUnDepositedPaymentsApi mockUnDepositedPaymentsApi;
+  late MockUnDepositedPaymentsDbDataSource mockUnDepositedPaymentsDbDataSource;
+
   late MockDio mockDio;
 
   setUp(() => {
         mockDio = MockDio(),
         mockUnDepositedPaymentsApi = MockUnDepositedPaymentsApi(mockDio),
         mockNetworkConnectivityInfo = MockNetworkConnectivityInfo(),
+        mockUnDepositedPaymentsDbDataSource =
+            MockUnDepositedPaymentsDbDataSource(),
         unDepositedPaymentsRepositoryImpl = UnDepositedPaymentsRepositoryImpl(
-          networkInfo: mockNetworkConnectivityInfo,
-          unDepositedPaymentsApi: mockUnDepositedPaymentsApi,
-        )
+            networkInfo: mockNetworkConnectivityInfo,
+            unDepositedPaymentsApi: mockUnDepositedPaymentsApi,
+            dataSource: mockUnDepositedPaymentsDbDataSource),
       });
 
   group("Get UnDeposited Payment list ", () {
@@ -72,6 +80,8 @@ void main() {
       when(() => mockUnDepositedPaymentsApi.getUnDepositedPayments())
           .thenAnswer(
               (_) => Future.value(getUnDepositedPaymentsResponseModel()));
+      when(() => mockUnDepositedPaymentsDbDataSource
+          .saveUnDepositedPayments(any())).thenAnswer((_) => true);
       // act
       Result<List<UnDepositedPaymentsEntity>> result =
           await unDepositedPaymentsRepositoryImpl.fetchUnDepositedPayments();
@@ -86,6 +96,8 @@ void main() {
       when(() => mockUnDepositedPaymentsApi.getUnDepositedPayments())
           .thenAnswer((_) => Future.value(UnDepositedPaymentsResponseModel(
               status: "success", data: UnDepositedPaymentsResponseData())));
+      when(() => mockUnDepositedPaymentsDbDataSource
+          .saveUnDepositedPayments(any())).thenAnswer((_) => true);
       // act
       Result<List<UnDepositedPaymentsEntity>> result =
           await unDepositedPaymentsRepositoryImpl.fetchUnDepositedPayments();
